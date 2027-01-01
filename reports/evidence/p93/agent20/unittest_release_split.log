@@ -1,0 +1,22 @@
+test_default_chunk_and_limit (__main__.PartNamingTests.test_default_chunk_and_limit) ... ok
+test_part_name (__main__.PartNamingTests.test_part_name) ... ok
+test_part_suffix_sequence (__main__.PartNamingTests.test_part_suffix_sequence) ... ok
+test_validate_chunk_size (__main__.PartNamingTests.test_validate_chunk_size) ... ok
+test_cli_split_verify_join (__main__.ReleaseSplitRoundtripTests.test_cli_split_verify_join) ... ok
+test_exact_multiple_chunk_count (__main__.ReleaseSplitRoundtripTests.test_exact_multiple_chunk_count) ... ok
+test_join_rejects_output_inside_release_dir (__main__.ReleaseSplitRoundtripTests.test_join_rejects_output_inside_release_dir) ... ok
+test_split_rejects_bad_pkg_magic_and_empty (__main__.ReleaseSplitRoundtripTests.test_split_rejects_bad_pkg_magic_and_empty) ... ok
+test_split_rejects_bad_report_and_build_info (__main__.ReleaseSplitRoundtripTests.test_split_rejects_bad_report_and_build_info) ... ok
+test_split_rejects_chunk_size_2gib (__main__.ReleaseSplitRoundtripTests.test_split_rejects_chunk_size_2gib) ... ok
+test_split_rejects_existing_nonempty_without_force (__main__.ReleaseSplitRoundtripTests.test_split_rejects_existing_nonempty_without_force) ... ok
+test_split_rejects_output_same_as_pkg_dir (__main__.ReleaseSplitRoundtripTests.test_split_rejects_output_same_as_pkg_dir) ... ok
+test_split_verify_join_roundtrip (__main__.ReleaseSplitRoundtripTests.test_split_verify_join_roundtrip) ... ok
+test_split_without_metadata (__main__.ReleaseSplitRoundtripTests.test_split_without_metadata) ... ok
+test_verify_detects_tampered_metadata_consistency (__main__.ReleaseSplitRoundtripTests.test_verify_detects_tampered_metadata_consistency) ... ok
+test_verify_detects_tampering (__main__.ReleaseSplitRoundtripTests.test_verify_detects_tampering) ... ok
+test_verify_full_pkg_mismatch (__main__.ReleaseSplitRoundtripTests.test_verify_full_pkg_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.654s
+
+OK

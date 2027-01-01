@@ -1,0 +1,62 @@
+# agent-20 p93 helper: fresh boot-slice rechecks on restored artifacts (2027-01-01, fresh RDP)
+# cli sha256: e4a5054925c32e3da0f15b7ae0017bc00cb1b999aa8b3f8bdcc1d20487f6aaae
+
+== successor_extract_restored root=C:\dgps4-a20\work\succ\build_root\package-work\extract\uroot
+ok=true
+reached_title=true
+final_phase=title
+entered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title
+ticks=2482
+trace_lines=35
+trace_hash=f476557f2ade1144
+assets_loaded=12/12
+active_language=en
+ui_language=en
+logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4
+logo_played=true
+save_mode=memory
+save_recovered=false
+save_writes=2
+error_code=
+error=
+exit_code=0
+
+== negctl_minus_3_boot_pins root=C:\dgps4-a20\work\succ\negctl_c
+ok=false
+reached_title=false
+final_phase=error
+entered_states=boot_checks,loading,error
+ticks=1
+trace_lines=9
+trace_hash=8aa089cfd8f274bd
+assets_loaded=0/12
+active_language=en
+ui_language=en
+logo_uri=
+logo_played=false
+save_mode=memory
+save_recovered=false
+save_writes=0
+error_code=AssetMissing
+error=AssetMissing: missing asset: Boot.umap
+exit_code=1
+
+== interim_6c411665_extract root=C:\dgps4-a20\work\succ\interim_src\uroot
+ok=false
+reached_title=false
+final_phase=error
+entered_states=boot_checks,loading,error
+ticks=1
+trace_lines=9
+trace_hash=8aa089cfd8f274bd
+assets_loaded=0/12
+active_language=en
+ui_language=en
+logo_uri=
+logo_played=false
+save_mode=memory
+save_recovered=false
+save_writes=0
+error_code=AssetMissing
+error=AssetMissing: missing asset: Boot.umap
+exit_code=1

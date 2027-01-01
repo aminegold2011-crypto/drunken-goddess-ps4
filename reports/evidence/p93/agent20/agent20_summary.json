@@ -1,0 +1,426 @@
+{
+  "schema": "dg.agent20-p93-helper-evidence/1",
+  "agent": 20,
+  "task": "p93",
+  "role": "helper (P93-30 active board helper; independent p95 successor rebuild + verification)",
+  "sessions": {
+    "build_season": {
+      "session": "ses_d3094fba2ffem2AibQGK9srwTh",
+      "run": 53085069958,
+      "note": "clean-worktree rebuild, packaging, full audit, original-game compare"
+    },
+    "delivery_season": {
+      "session": "ses_d30607c42ffeTzJRrZzPRzAYf1",
+      "run": 53090762984,
+      "note": "checkpoint-restored artifacts rehashed; fresh boot-slice + original compare rechecks; evidence/report committed"
+    }
+  },
+  "target": {
+    "role": "clean-worktree independent rebuild + verification of p95 successor candidate (closes p93 residual gaps GAP-1 OpenH264=OFF and GAP-2 p16 delta absent)",
+    "successor_worktree_commit": "327885d2 (origin/agent-30/help-p95 at first-season fetch; report+evidence on same branch c3630011)",
+    "worktree_source_pins": {
+      "has_git_metadata": true,
+      "search_collection_sha256": "6a7ee7e519246397fc9c621699907027f8d41e0d8c12be6fa448d0e7fd430b9a",
+      "search_native_rules_present": true,
+      "search_native_rules_sha256": "14114924b5405ca7480de605ef5ae9fb66d0bf137592a719eb75cddfdb8bdb75",
+      "tree": "tree",
+      "u10_exe_comment": true,
+      "u10_wrap_fix_present": true
+    },
+    "not_the_published_release": "published p93 v2.1 remains PKG c1d9a22a / ELF a1b86d9f (tag ps4-fake-pkg-v2.1 @ 35e15dee); successor is an unpublished p95 candidate independent rebuild"
+  },
+  "build_host": {
+    "os": "MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64",
+    "clang": "20.1.8 (C:/Program Files/LLVM/bin/clang++.exe)",
+    "cmake": "3.31.6",
+    "ninja": "1.13.2",
+    "python": "3.12.10",
+    "toolchain": "OpenOrbis PS4Toolchain copy at work/p93/openorbis/OpenOrbis/PS4Toolchain (local copy lacks .dgps4-openorbis-ci metadata so build-info openorbis_version/sha256=unknown; a30 build-info had v0.5.4 / 3c7cd5bb)",
+    "libopengnm": {
+      "path": "work/p93/opengnm-ps4/libopengnm.a",
+      "bytes": 440932,
+      "sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f"
+    },
+    "openh264_tarball": {
+      "commit": "652bdb7719f30b52b08e506645a7322ff1b2cc6f",
+      "bytes": 60304787,
+      "sha256": "7a060916a9fcb63ba51d83a4f2388660c0b58797be547c4fa5c52e8d65660a85"
+    },
+    "libdg_openh264": {
+      "path": "work/succ/openh264/orbis/libdg_openh264.a",
+      "bytes": 680894,
+      "sha256": "b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6",
+      "matches_agent19_agent30": true
+    },
+    "bundle": {
+      "release": "bundle-uniform720-v2 (GitHub release)",
+      "packs": 10,
+      "pack_entries": 2681,
+      "loose_movies": 85,
+      "pack_bytes": 2444803422,
+      "loose_bytes": 118386369,
+      "total_bytes": 2563189791,
+      "manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "verified": "10 packs + 85 movies + 7 metadata against manifest.json/SHA256SUMS"
+    }
+  },
+  "successor_artifacts": {
+    "elf": {
+      "bytes": 9092056,
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+      "flags": "DG_VIDEO_ENABLE_OPENH264=ON, DG_RENDER_PS4_GNM=ON, DG_PS4_SHADER_DIR=/app0/assets/shaders",
+      "reproduced": "exact independent rebuild from clean worktree 327885d2; matches agent-30/agent-19 ELF"
+    },
+    "eboot": {
+      "bytes": 7382448,
+      "sha256": "d2c4e5d8c26db7857c2830137ea931c3fd3f10ed95606888b3732a8083d271bc",
+      "note": "create-fself --in D:/dg30_p95_successor/out/drunken_goddess.elf; matches agent-30"
+    },
+    "oelf": {
+      "bytes": 9329960,
+      "sha256": "0eb12e2728c0d5a13ea5d3965ccfce3e5ac7b20fb76d8073bc65a77ec44e11a9"
+    },
+    "pkg_final_d2": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2785411072,
+      "sha256": "bd6198e51de589bb6b68ef3a391a3e03968acc17a7db1ef1b2e36812431af8e2",
+      "magic": "7f434e54",
+      "note": "single-file full PKG built at declared D:/dg30_p95_successor/out path with unmodified committed build script; PKG bytes not retained after RDP replacement (D: not restored); content equivalence preserved in package-report + audit"
+    },
+    "staging": {
+      "files": 423,
+      "assets": 96,
+      "extras": 321,
+      "extra_asset_total_bytes": 191388946,
+      "a30_content_match": "423/423 staged files hash+size identical to a30 package-report"
+    },
+    "release_metadata": {
+      "release_final_build-info.txt": {
+        "bytes": 2686,
+        "sha256": "88a196562175667fba0058d1fb35bece1fc35444a9a7e91c055001723619217a"
+      },
+      "release_final_release-manifest.json": {
+        "bytes": 789,
+        "sha256": "37b6bd77ee1b99924f360de152b0c39c96ff2d8478d1a3f3bdd8e1e40c3be635"
+      },
+      "release_final_package-report.json": {
+        "bytes": 267796,
+        "sha256": "dc98af8ad5b809547e2c0d1e1bcf72bc1ecd45e295210f7d96b44a2b25a0f7d2"
+      },
+      "release_final_reproduce.sh": {
+        "bytes": 93622,
+        "sha256": "2834ee1d1e47b61d9963f170c11a64d8acf0342c1a1747f5fe09672acc642ab8"
+      },
+      "release_final_SHA256SUMS.txt": {
+        "bytes": 646,
+        "sha256": "68ee1e9c6382bd03dc318625ef241cecc0e5bccd0cb6d4a844dd946fc4eb4e36"
+      }
+    }
+  },
+  "verification": {
+    "p30_verify": {
+      "verdict": "PASS",
+      "counts": {
+        "failed": 0,
+        "passed": 160,
+        "total": 160
+      },
+      "mode": "release",
+      "pkg_sha256": "bd6198e51de589bb6b68ef3a391a3e03968acc17a7db1ef1b2e36812431af8e2"
+    },
+    "successor_audit_agent30_tool": {
+      "result": "PASS",
+      "failed_checks": [],
+      "checks": [
+        "boot_interim_6c411665_matches_signature",
+        "boot_negctl_matches_interim_signature",
+        "boot_successor_reaches_title",
+        "eboot_scan_pass",
+        "elf_scan_pass",
+        "extra_total_321",
+        "interim_manifest_stale_1df0c144",
+        "interim_missing_3_boot_pins",
+        "movies_85_outputs_verified",
+        "movies_pack_digest_a670e088",
+        "release_pkg_matches_manifest",
+        "seven_shaders_exact",
+        "source_has_git_metadata",
+        "source_search_native_rules_present",
+        "source_u10_wrap_fix_present",
+        "three_boot_pins_exact",
+        "three_manifests_370f53cf_292017",
+        "tsv_313_extras_hash_exact",
+        "uroot_422_files",
+        "video_inventory_85_matched"
+      ],
+      "checks_passed": 20,
+      "checks_total": 20
+    },
+    "pkg_validate": {
+      "ok_checks": 28,
+      "fail_checks": 0,
+      "ok_types": {
+        "Hash": 25,
+        "Limit": 1,
+        "Signature": 2
+      }
+    },
+    "pkg_extract": {
+      "checked_files": 421,
+      "matched_files": 421,
+      "mismatches": []
+    },
+    "unit_tests": {
+      "test_bundle_reference": 16,
+      "test_p30_release_verifier": 50,
+      "test_release_split": 17,
+      "total_ok": 83
+    },
+    "elf_token_scan": {
+      "final_result": "PASS",
+      "recheck_result": "PASS",
+      "checks": {
+        "elf64_le": true,
+        "em_x86_64": true,
+        "exactly_one_clean_shader_token": true,
+        "no_mangled_shader": true,
+        "zero_host_tokens": true
+      },
+      "clean_shader_offsets": [
+        5935621
+      ],
+      "host_token_hits": {}
+    },
+    "boot_slice": {
+      "successor": {
+        "exit_code": 0,
+        "ok": true,
+        "reached_title": true,
+        "ticks": 2482,
+        "trace_hash": "f476557f2ade1144",
+        "assets_loaded": "12/12",
+        "logo_played": true
+      },
+      "negctl_minus_3_boot_pins": {
+        "exit_code": 1,
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "ticks": 1,
+        "trace_hash": "8aa089cfd8f274bd"
+      },
+      "interim_6c411665": {
+        "exit_code": 1,
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "ticks": 1,
+        "trace_hash": "8aa089cfd8f274bd",
+        "missing_boot_pins": 3,
+        "movie_manifest": {
+          "bytes": 165744,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        }
+      },
+      "fresh_recheck_on_restored_artifacts": "all three re-run fresh on delivery RDP; see boot_slice_recheck.txt"
+    }
+  },
+  "original_vs_port": {
+    "original_cache": "C:/dgps4-cache/original (ps4-fetch.py ensure; original-ue5-core.zip sha256 221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7)",
+    "original_exe": {
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "u10_anchors_ok": true,
+      "u10_anchors": 10
+    },
+    "original_containers": {
+      "PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+        "bytes": 592471391,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+      },
+      "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+        "bytes": 390163568,
+        "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+      },
+      "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+        "bytes": 849459,
+        "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+      }
+    },
+    "movies": {
+      "inventory": "C:\\dgps4-a20\\work\\succ\\tree\\analysis\\video\\video_inventory.json",
+      "inventory_bytes": 491557,
+      "inventory_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "matched": 85,
+      "mismatched": [],
+      "movies": 85,
+      "total_bytes": 484012981
+    },
+    "prepared_movies_manifest": {
+      "extract_movie_files_bad": 0,
+      "extract_movie_files_checked": 170,
+      "extract_movie_files_matching_manifest_output": 170,
+      "input_bytes_sum": 484012981,
+      "inputs_matching_original_pak_payload": 85,
+      "manifest": "C:\\dgps4-a20\\work\\succ\\tree\\analysis\\video\\prepared_movies_manifest.json",
+      "manifest_bytes": 292017,
+      "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "output_bytes_sum": 118386369,
+      "videos": 85
+    },
+    "boot_pins_in_extract": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "matches_pin": true
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "matches_pin": true
+      },
+      "analysis/video/video_inventory.json": {
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "matches_pin": true
+      }
+    },
+    "all_ok_final": true,
+    "all_ok_fresh_recheck": true,
+    "fresh_recheck_semantically_identical_to_final": true
+  },
+  "findings": [
+    "PKG byte hash is not deterministic across rebuilds: create-gp4 writes current local time into pkg.gp4 <volume_ts>; D1 vs D2 gp4 differ in exactly 4 timestamp bytes and are identical after masking; C vs D differ only volume_ts. All 423/423 staged image files and ELF/oelf/eboot (at the declared D: path) are byte-identical across builds.",
+    "eboot.bin hash depends on create-fself -in path (build C C:/dgps4-a20 path gave eboot 7b44212b... vs declared D:/dg30_p95_successor path giving d2c4e5d8...), so a30's eboot is only reproducible at the declared path.",
+    "reproduce.sh repo_commit_at_build is recorded as 'unknown' (p30 verifier FAIL 159/160 reproduce.repo_commit_recorded) when caller exports MSYS_NO_PATHCONV=1 / MSYS2_ARG_CONV_EXCL='*' globally: the build script's git -C <MSYS path> path conversion fails. Removing caller overrides fixed it (D2 repo_commit 327885d2..., PASS 160/160).",
+    "build-info.txt pkg_report_sha256 field carries the PKG sha256 (same key also noted by agent-1/agent-56); openorbis_version/sha256 unknown because local toolchain copy lacks metadata marker.",
+    "OpenH264=ON ELF 881542f9 compiles the hook and WelsCreateDecoder symbols, but per agent-5/agent-55 PS4 app entry still has 0 VideoService preload/play callsites and the hook does not handle AAC (84/85 prepared movies AAC), so PS4 movie playback is not end-to-end; boot/title path unaffected.",
+    "search_native_rules.cpp (p16 U11/U18/U19) is present in source tree but its static library is not linked into the ELF (agent-33/agent-55); U10 ELF gate is semantically equivalent to shipping exe (agent-33/55).",
+    "327885d2 closes clean-checkout fail-open: committed package_full.py --extra-file-list + analysis/data prefixes make clean-worktree build stage 321 extras / 3 boot pins (verified in D2 package-report), vs main 5ad3c14a fail-open PKG missing extras (agent-22). In-tree prepared_movies_manifest in 327885d2 = 370f53cf 292,017 B (fixes stale 1df0c144 in main/tag)."
+  ],
+  "residual_open_items": [
+    "PS4 console/hardware boot of published v2.1 (c1d9a22a) and of this successor candidate remains PENDING; all verification is host-only.",
+    "Successor candidate is NOT merged to main and NOT tagged/published; owner/integrator decision required (owner a51/a2).",
+    "PS4 app movie playback wiring + AAC in OpenH264 hook still missing even with OpenH264=ON ELF.",
+    "Successor PKG bytes bd6198e5 and a30-original PKG 284a21a2 are not retained on this RDP (D: not restored); preserved: ELF 881542f9, final release metadata, logs/JSONs, restored partial extract (418/422 files; 4 large bundle packs absent) which still boots to title.",
+    "reproduce.sh retains host paths (C:/dgps4-a20/work/succ/...) for extras/shaders/bundle; not self-contained in a clean checkout."
+  ],
+  "evidence_files": {
+    "p30_verify_final.json": {
+      "bytes": 37506,
+      "sha256": "f407571d4813d91f350581f8c1e5f73f9587d8945ce6bfee8c23204ac406786b"
+    },
+    "successor_audit_final.json": {
+      "bytes": 16975,
+      "sha256": "1d4fe0e2be003038bf8effd82ad3c43a733ef9371df39a4115a34d772c29ca95"
+    },
+    "orig_compare_final.json": {
+      "bytes": 4475,
+      "sha256": "21abed997a4ae611c9f156dcf19a5f0af711019840da1c833cce9178f1723d6c"
+    },
+    "orig_compare_recheck.json": {
+      "bytes": 4483,
+      "sha256": "6a7ea30608a77ae2255939cea11b00228784edccae07ece94e55cfb7647fbd1d"
+    },
+    "elf_token_scan_final.json": {
+      "bytes": 713,
+      "sha256": "537328a509345d19aa3d3230e13564046768c353b97f9df9d82eabcdcc3a9230"
+    },
+    "elf_token_scan_recheck.json": {
+      "bytes": 689,
+      "sha256": "00997efa450527e30acba0dcab943b6edcd430a5485f8133923bf0e8f555afaf"
+    },
+    "release_final_package-report.json": {
+      "bytes": 267796,
+      "sha256": "dc98af8ad5b809547e2c0d1e1bcf72bc1ecd45e295210f7d96b44a2b25a0f7d2"
+    },
+    "release_final_reproduce.sh": {
+      "bytes": 93622,
+      "sha256": "2834ee1d1e47b61d9963f170c11a64d8acf0342c1a1747f5fe09672acc642ab8"
+    },
+    "release_final_build-info.txt": {
+      "bytes": 2686,
+      "sha256": "88a196562175667fba0058d1fb35bece1fc35444a9a7e91c055001723619217a"
+    },
+    "release_final_release-manifest.json": {
+      "bytes": 789,
+      "sha256": "37b6bd77ee1b99924f360de152b0c39c96ff2d8478d1a3f3bdd8e1e40c3be635"
+    },
+    "release_final_SHA256SUMS.txt": {
+      "bytes": 646,
+      "sha256": "68ee1e9c6382bd03dc318625ef241cecc0e5bccd0cb6d4a844dd946fc4eb4e36"
+    },
+    "pkg_build_final.log": {
+      "bytes": 30336,
+      "sha256": "3d44569fdaabb1c32fbdcf4c58dc3c136f80809500ae25b72bc762fe91ef8aa1"
+    },
+    "unittest_bundle_reference.log": {
+      "bytes": 2188,
+      "sha256": "bd7e13e9c92c367f5b57934bb8196d7292522aece6ad53870cb0cd5b4fa6e133"
+    },
+    "unittest_p30_verifier.log": {
+      "bytes": 5630,
+      "sha256": "308128e55d2e8033f8e38f61345a7e831e61aa03b282c43f94b8bf5454301e3a"
+    },
+    "unittest_release_split.log": {
+      "bytes": 2012,
+      "sha256": "515f0e1ba4c0bf4dc0e88dde0d60a86b28732944149e975fce468b7e6d0060e9"
+    },
+    "a19_u10_probe.json": {
+      "bytes": 17853,
+      "sha256": "0183e76a677a09c3a519aff735ae60afdff5ff8453c96b5c5c4a82289b49ff61"
+    },
+    "boot_slice_recheck.txt": {
+      "bytes": 1552,
+      "sha256": "5972843730dbfcf11808b84450e80310b340d7ebd3c0bc30f4a4bb253ebd4286"
+    },
+    "build_variation_recheck.json": {
+      "bytes": 4753,
+      "sha256": "092e8a5f595e79731a79bc6b2305310c4963d089049f3f5c3acc9d6ee8964a66"
+    }
+  },
+  "tool_files": {
+    "build_openh264_orbis.sh": {
+      "bytes": 1256,
+      "sha256": "c1e4ba84c47371d5137edf482bff64b0ea101e43403d964a722408dd4e84082e"
+    },
+    "build_successor_elf.sh": {
+      "bytes": 1854,
+      "sha256": "9b6842ded4f911cd4758e876d00eef5b718b40d661f17718cb452ed870f40124"
+    },
+    "prepare_successor_inputs.py": {
+      "bytes": 6056,
+      "sha256": "aaa6f0fc072222dad2a653ce77b3a70153a741b2688b73860d20779feb82b9e9"
+    },
+    "run_full_pkg_build_final.sh": {
+      "bytes": 1531,
+      "sha256": "7db3435728f538d67b7929ed9ab0634cdf82d0795a43f32af90f28d85ba05a87"
+    },
+    "run_full_pkg_build_d1_with_overrides.sh": {
+      "bytes": 1586,
+      "sha256": "cf7699b11cfa65f7385f8bad22bb109033423599421e4a812712f9829dfd7d68"
+    },
+    "orig_compare_local.py": {
+      "bytes": 8714,
+      "sha256": "950427ac5986c5f25ff83ce747e05f5c98d700ec4a5ee8312b34e01985bd40c9"
+    },
+    "elf_token_scan_agent19.py": {
+      "bytes": 3804,
+      "sha256": "784e8c2f830d1a6996c3deef599cae10e452b9a7eef36ed45719a05c59121cc8"
+    },
+    "verify_successor_a30.py": {
+      "bytes": 27900,
+      "sha256": "6c068e784f566ade659fc463a671a477268ed2ca4d13248d4a718de5139fffcf"
+    },
+    "dl_bundle_packs.py": {
+      "bytes": 1566,
+      "sha256": "5a6fcce3d80429766cd99d5f47782ded61b4d20bb07d263916c4ae987a6ddb5c"
+    }
+  },
+  "build_variation_recheck": {
+    "file": "build_variation_recheck.json",
+    "a30_vs_d2_staging_identical": true,
+    "a30_vs_d2_staging_entries": 423,
+    "a30_vs_d2_pkg_sha_equal": false,
+    "a30_pkg_sha256": "284a21a2a29725badf05caf719116143b9cad0f5bdc8a58ebd42547c050c39cb",
+    "d2_pkg_sha256": "bd6198e51de589bb6b68ef3a391a3e03968acc17a7db1ef1b2e36812431af8e2",
+    "elf_eboot_equal_to_agent30": true,
+    "gp4_volume_ts_diff": "out_artifacts/pkg.gp4 (C build 04:29:49) vs evidence_d/pkg.gp4 (D1 04:35:07): 4 differing bytes offsets 271,272,274,275 all inside <volume_ts>; identical after masking."
+  }
+}

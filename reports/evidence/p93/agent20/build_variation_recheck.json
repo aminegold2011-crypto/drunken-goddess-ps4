@@ -1,0 +1,118 @@
+{
+  "schema": "dg.agent20-p93-build-variation/1",
+  "generated_by": "agent-20 p93 helper (fresh delivery-season recheck on restored metadata)",
+  "d2_vs_agent30_package_report": {
+    "agent30_report_sha256": "fd3afde58a1be90bef54d68ac9320c81f77bd766c688b708d2665f32f655df12",
+    "d2_report_sha256": "dc98af8ad5b809547e2c0d1e1bcf72bc1ecd45e295210f7d96b44a2b25a0f7d2",
+    "agent30_pkg": "284a21a2a29725badf05caf719116143b9cad0f5bdc8a58ebd42547c050c39cb",
+    "agent30_pkg_bytes": 2785411072,
+    "d2_pkg": "bd6198e51de589bb6b68ef3a391a3e03968acc17a7db1ef1b2e36812431af8e2",
+    "d2_pkg_bytes": 2785411072,
+    "pkg_bytes_equal": true,
+    "pkg_sha_equal": false,
+    "staging_files_agent30": 423,
+    "staging_files_d2": 423,
+    "staging_entries_differing": [],
+    "staging_423_hash_size_path_identical": true,
+    "extras_agent30": [
+      321,
+      191388946
+    ],
+    "extras_d2": [
+      321,
+      191388946
+    ],
+    "elf_sha_equal": true,
+    "eboot_sha_equal": true,
+    "agent30_elf_sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+    "d2_elf_sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+    "agent30_eboot_sha256": "d2c4e5d8c26db7857c2830137ea931c3fd3f10ed95606888b3732a8083d271bc",
+    "d2_eboot_sha256": "d2c4e5d8c26db7857c2830137ea931c3fd3f10ed95606888b3732a8083d271bc",
+    "agent30_oonself_sha256": null,
+    "note": "a30 package-report oelf is null; a30 build-info records oelf 0eb12e2728c0d5a13ea5d3965ccfce3e5ac7b20fb76d8073bc65a77ec44e11a9 identical to D2 release build-info/files."
+  },
+  "pkg_gp4_volume_ts_nondeterminism": {
+    "c_build_stage": {
+      "path": "out_artifacts/pkg.gp4",
+      "bytes": 53818,
+      "sha256": "d5ff08ea493bc7b30b83821adc764426b7062a500c1e8cf609dcda133e28575c",
+      "volume_ts": "2027-01-01 04:29:49"
+    },
+    "d1_evidence": {
+      "path": "evidence_d/pkg.gp4",
+      "bytes": 53818,
+      "sha256": "fc5ced4fdb429bfbecd240b72fc5d0fa9caef6b03086291cc1c64fc449293d73",
+      "volume_ts": "2027-01-01 04:35:07"
+    },
+    "diff_byte_offsets": [
+      271,
+      272,
+      274,
+      275
+    ],
+    "diff_byte_count": 4,
+    "identical_after_masking_diff_bytes": true,
+    "c_volume_ts_span": [
+      257,
+      275,
+      "2027-01-01 04:29:49"
+    ],
+    "d1_volume_ts": "2027-01-01 04:35:07",
+    "all_diff_bytes_inside_volume_ts": true,
+    "d2_gp4_recorded_in_report": {
+      "bytes": 53818,
+      "path": "D:\\dg30_p95_successor\\out\\pkg.gp4",
+      "sha256": "a08f8625728c508dbda163be59414a53058d193155c891c374cb1d22cc465b0f"
+    },
+    "note": "D2 pkg.gp4 bytes were on D: and not restored; d2 package-report records sha256 a08f8625... (53,818 B). C-stage and D1 gp4 are both restored and differ in exactly 4 bytes inside <volume_ts>. Together with D1 vs D2 pkg sha difference (cb8a03f3 vs bd6198e5) while all 423 staged entries are identical, PKG sha variation is attributed to volume_ts; direct D1-vs-D2 gp4 byte diff observed in build season."
+  },
+  "restored_release_final_files_sha256": {
+    "package-report.json": {
+      "bytes": 267796,
+      "sha256": "dc98af8ad5b809547e2c0d1e1bcf72bc1ecd45e295210f7d96b44a2b25a0f7d2"
+    },
+    "build-info.txt": {
+      "bytes": 2686,
+      "sha256": "88a196562175667fba0058d1fb35bece1fc35444a9a7e91c055001723619217a"
+    },
+    "reproduce.sh": {
+      "bytes": 93622,
+      "sha256": "2834ee1d1e47b61d9963f170c11a64d8acf0342c1a1747f5fe09672acc642ab8"
+    },
+    "release-manifest.json": {
+      "bytes": 789,
+      "sha256": "37b6bd77ee1b99924f360de152b0c39c96ff2d8478d1a3f3bdd8e1e40c3be635"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 646,
+      "sha256": "68ee1e9c6382bd03dc318625ef241cecc0e5bccd0cb6d4a844dd946fc4eb4e36"
+    }
+  },
+  "restored_agent30_metadata_sha256": {
+    "a30_package_report.json": {
+      "bytes": 268651,
+      "sha256": "fd3afde58a1be90bef54d68ac9320c81f77bd766c688b708d2665f32f655df12"
+    },
+    "a30_build-info.txt": {
+      "bytes": 2755,
+      "sha256": "c750615ba947695d38d6f3c151cad879c017986b254d1b0f3fed63104f2386e4"
+    },
+    "a30_reproduce.sh": {
+      "bytes": 96158,
+      "sha256": "3dec3ebdaf58142d39ce32573f1d669baf32a72e755bf559e84b6d3b95e0c8b1"
+    },
+    "a30_release-manifest.json": {
+      "bytes": 789,
+      "sha256": "999eda05e492bc41d2cb8ac4cc0d8d16a2edeb169996fe1f9d714aabbce421d8"
+    },
+    "a30_SHA256SUMS.txt": {
+      "bytes": 646,
+      "sha256": "18a4101b7b6df1b0c9090cd87c27a49e80ec78f0bce626010cbe5ca83e525388"
+    }
+  },
+  "restored_elf": {
+    "path": "out/drunken_goddess.elf",
+    "bytes": 9092056,
+    "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+  }
+}

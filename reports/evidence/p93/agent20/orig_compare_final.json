@@ -1,0 +1,142 @@
+{
+  "all_ok": true,
+  "boot_pins_in_extract": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "matches_pin": true,
+      "present": true,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "matches_pin": true,
+      "present": true,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "matches_pin": true,
+      "present": true,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "original_containers": {
+    "PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    }
+  },
+  "original_exe": {
+    "bytes": 151393064,
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "sha256_matches_known": true,
+    "u10_anchors": [
+      {
+        "actual": "4863da",
+        "desc": "U10 win_plus_one_bits / win_sum loop entry (VA 0x144e08212 -> off)",
+        "expected": "4863da",
+        "offset": 81819519,
+        "ok": true
+      },
+      {
+        "actual": "8b8774020000",
+        "desc": "mov eax,[rdi+0x274]",
+        "expected": "8b8774020000",
+        "offset": 81819666,
+        "ok": true
+      },
+      {
+        "actual": "ffc0",
+        "desc": "inc eax",
+        "expected": "ffc0",
+        "offset": 81819672,
+        "ok": true
+      },
+      {
+        "actual": "83f801",
+        "desc": "cmp eax,1",
+        "expected": "83f801",
+        "offset": 81819674,
+        "ok": true
+      },
+      {
+        "actual": "7cd1",
+        "desc": "jl loop",
+        "expected": "7cd1",
+        "offset": 81819677,
+        "ok": true
+      },
+      {
+        "actual": "486396a8000000",
+        "desc": "movsxd rdx,[rsi+0xa8]",
+        "expected": "486396a8000000",
+        "offset": 81819691,
+        "ok": true
+      },
+      {
+        "actual": "4863c8",
+        "desc": "movsxd rcx,eax",
+        "expected": "4863c8",
+        "offset": 81819702,
+        "ok": true
+      },
+      {
+        "actual": "4803cb",
+        "desc": "add rcx,rbx",
+        "expected": "4803cb",
+        "offset": 81819705,
+        "ok": true
+      },
+      {
+        "actual": "483bca",
+        "desc": "cmp rcx,rdx",
+        "expected": "483bca",
+        "offset": 81819708,
+        "ok": true
+      },
+      {
+        "actual": "7faf",
+        "desc": "jg skip",
+        "expected": "7faf",
+        "offset": 81819711,
+        "ok": true
+      }
+    ],
+    "u10_anchors_ok": true
+  },
+  "prepared_movies_manifest_vs_original": {
+    "extract_dir": "D:\\dg30_p95_successor\\build\\package-work\\extract\\uroot",
+    "extract_movie_bad_sample": [],
+    "extract_movie_files_bad": 0,
+    "extract_movie_files_checked": 170,
+    "extract_movie_files_matching_manifest_output": 170,
+    "input_bytes_sum": 484012981,
+    "input_mismatches": [],
+    "inputs_matching_original_pak_payload": 85,
+    "manifest": "C:\\dgps4-a20\\work\\succ\\tree\\analysis\\video\\prepared_movies_manifest.json",
+    "manifest_bytes": 292017,
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "output_bytes_sum": 118386369,
+    "videos": 85
+  },
+  "schema": "dg.agent20-original-compare/1",
+  "scope": "host-only; original shipped UE5 build vs independently rebuilt successor extract",
+  "video_inventory_vs_original_pak": {
+    "inventory": "C:\\dgps4-a20\\work\\succ\\tree\\analysis\\video\\video_inventory.json",
+    "inventory_bytes": 491557,
+    "inventory_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    "matched": 85,
+    "mismatched": [],
+    "movies": 85,
+    "total_bytes": 484012981
+  }
+}

@@ -1,0 +1,718 @@
+{
+  "anchors": [
+    {
+      "actual_hex": "4863da",
+      "asm": "movsxd rbx, edx                     ; 64-bit sign-extended rounds",
+      "expected_hex": "4863da",
+      "file_offset": 81819519,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e0817f"
+    },
+    {
+      "actual_hex": "488bf9",
+      "asm": "mov rdi, rcx",
+      "expected_hex": "488bf9",
+      "file_offset": 81819522,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08182"
+    },
+    {
+      "actual_hex": "8b8774020000",
+      "asm": "mov eax, dword ptr [rdi + 0x274]   ; win_count",
+      "expected_hex": "8b8774020000",
+      "file_offset": 81819666,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08212"
+    },
+    {
+      "actual_hex": "ffc0",
+      "asm": "inc eax                             ; 32-bit wrap of win+1",
+      "expected_hex": "ffc0",
+      "file_offset": 81819672,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08218"
+    },
+    {
+      "actual_hex": "83f801",
+      "asm": "cmp eax, 1",
+      "expected_hex": "83f801",
+      "file_offset": 81819674,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e0821a"
+    },
+    {
+      "actual_hex": "7cd1",
+      "asm": "jl fail                             ; signed win+1 < 1",
+      "expected_hex": "7cd1",
+      "file_offset": 81819677,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e0821d"
+    },
+    {
+      "actual_hex": "85db",
+      "asm": "test ebx, ebx                       ; rounds (movsxd at 0x144e0817f)",
+      "expected_hex": "85db",
+      "file_offset": 81819679,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e0821f"
+    },
+    {
+      "actual_hex": "7ecd",
+      "asm": "jle fail                            ; rounds <= 0",
+      "expected_hex": "7ecd",
+      "file_offset": 81819681,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08221"
+    },
+    {
+      "actual_hex": "398f38020000",
+      "asm": "cmp dword ptr [rdi + 0x238], ecx    ; coins vs cost",
+      "expected_hex": "398f38020000",
+      "file_offset": 81819683,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08223"
+    },
+    {
+      "actual_hex": "7cc5",
+      "asm": "jl fail                             ; coins < cost",
+      "expected_hex": "7cc5",
+      "file_offset": 81819689,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08229"
+    },
+    {
+      "actual_hex": "486396a8000000",
+      "asm": "movsxd rdx, dword ptr [rsi + 0xa8]  ; required_wins",
+      "expected_hex": "486396a8000000",
+      "file_offset": 81819691,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e0822b"
+    },
+    {
+      "actual_hex": "85d2",
+      "asm": "test edx, edx",
+      "expected_hex": "85d2",
+      "file_offset": 81819698,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08232"
+    },
+    {
+      "actual_hex": "7eba",
+      "asm": "jle fail                            ; required_wins <= 0",
+      "expected_hex": "7eba",
+      "file_offset": 81819700,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08234"
+    },
+    {
+      "actual_hex": "4863c8",
+      "asm": "movsxd rcx, eax                     ; sign-extend wrapped win+1",
+      "expected_hex": "4863c8",
+      "file_offset": 81819702,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08236"
+    },
+    {
+      "actual_hex": "4803cb",
+      "asm": "add rcx, rbx                        ; + sign-extended rounds (i64)",
+      "expected_hex": "4803cb",
+      "file_offset": 81819705,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08239"
+    },
+    {
+      "actual_hex": "483bca",
+      "asm": "cmp rcx, rdx                        ; vs sign-extended required_wins",
+      "expected_hex": "483bca",
+      "file_offset": 81819708,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e0823c"
+    },
+    {
+      "actual_hex": "7faf",
+      "asm": "jg fail                             ; signed 64-bit compare",
+      "expected_hex": "7faf",
+      "file_offset": 81819711,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e0823f"
+    },
+    {
+      "actual_hex": "488b5c2430",
+      "asm": "mov rbx, qword ptr [rsp + 0x30]     ; success epilogue",
+      "expected_hex": "488b5c2430",
+      "file_offset": 81819713,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08241"
+    },
+    {
+      "actual_hex": "b001",
+      "asm": "mov al, 1",
+      "expected_hex": "b001",
+      "file_offset": 81819718,
+      "ok": true,
+      "section": ".text",
+      "va": "0x144e08246"
+    }
+  ],
+  "cases": [
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "win_i32_max_wrap",
+      "prefix_model": false,
+      "required_wins": 3,
+      "rounds": 1,
+      "win_count": 2147483647
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "win_i32_max_minus1_i64_sum",
+      "prefix_model": true,
+      "required_wins": 3,
+      "rounds": 2,
+      "win_count": 2147483646
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "i32_sum_wrap_old_pass_exe_fail",
+      "prefix_model": true,
+      "required_wins": 10,
+      "rounds": 5,
+      "win_count": 2147483645
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": true,
+      "model": true,
+      "model_ok": true,
+      "name": "win_0_rounds_1_req_2_pass",
+      "prefix_model": true,
+      "required_wins": 2,
+      "rounds": 1,
+      "win_count": 0
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "win_0_rounds_1_req_1_fail",
+      "prefix_model": false,
+      "required_wins": 1,
+      "rounds": 1,
+      "win_count": 0
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "win_neg1_win_plus_one_0_fail",
+      "prefix_model": false,
+      "required_wins": 5,
+      "rounds": 1,
+      "win_count": -1
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "win_i32_min_plus_one_neg_fail",
+      "prefix_model": false,
+      "required_wins": 5,
+      "rounds": 1,
+      "win_count": -2147483648
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "rounds_0_fail",
+      "prefix_model": false,
+      "required_wins": 5,
+      "rounds": 0,
+      "win_count": 0
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "rounds_neg_fail",
+      "prefix_model": false,
+      "required_wins": 5,
+      "rounds": -3,
+      "win_count": 0
+    },
+    {
+      "coins": 99,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "coins_lt_cost_fail",
+      "prefix_model": false,
+      "required_wins": 5,
+      "rounds": 1,
+      "win_count": 0
+    },
+    {
+      "coins": 100,
+      "cost": 100,
+      "expected_exe": true,
+      "model": true,
+      "model_ok": true,
+      "name": "coins_eq_cost_pass",
+      "prefix_model": true,
+      "required_wins": 5,
+      "rounds": 1,
+      "win_count": 0
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "required_wins_0_fail",
+      "prefix_model": false,
+      "required_wins": 0,
+      "rounds": 1,
+      "win_count": 0
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": true,
+      "model": true,
+      "model_ok": true,
+      "name": "sum_eq_required_pass",
+      "prefix_model": true,
+      "required_wins": 5,
+      "rounds": 2,
+      "win_count": 2
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "sum_gt_required_fail",
+      "prefix_model": false,
+      "required_wins": 4,
+      "rounds": 2,
+      "win_count": 2
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "rounds_i32_max_i64_sum",
+      "prefix_model": true,
+      "required_wins": 5,
+      "rounds": 2147483647,
+      "win_count": 0
+    },
+    {
+      "coins": 1000,
+      "cost": 100,
+      "expected_exe": false,
+      "model": false,
+      "model_ok": true,
+      "name": "rounds_neg_i32_min_fail",
+      "prefix_model": false,
+      "required_wins": 5,
+      "rounds": -2147483648,
+      "win_count": 0
+    }
+  ],
+  "checks": [
+    {
+      "detail": "151393064 == 151393064",
+      "name": "exe_size",
+      "ok": true
+    },
+    {
+      "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "name": "exe_sha256",
+      "ok": true
+    },
+    {
+      "detail": "0x140000000",
+      "name": "image_base",
+      "ok": true
+    },
+    {
+      "detail": "4863da == 4863da (movsxd rbx, edx                     ; 64-bit sign-extended rounds)",
+      "name": "anchor_0x144e0817f",
+      "ok": true
+    },
+    {
+      "detail": "488bf9 == 488bf9 (mov rdi, rcx)",
+      "name": "anchor_0x144e08182",
+      "ok": true
+    },
+    {
+      "detail": "8b8774020000 == 8b8774020000 (mov eax, dword ptr [rdi + 0x274]   ; win_count)",
+      "name": "anchor_0x144e08212",
+      "ok": true
+    },
+    {
+      "detail": "ffc0 == ffc0 (inc eax                             ; 32-bit wrap of win+1)",
+      "name": "anchor_0x144e08218",
+      "ok": true
+    },
+    {
+      "detail": "83f801 == 83f801 (cmp eax, 1)",
+      "name": "anchor_0x144e0821a",
+      "ok": true
+    },
+    {
+      "detail": "7cd1 == 7cd1 (jl fail                             ; signed win+1 < 1)",
+      "name": "anchor_0x144e0821d",
+      "ok": true
+    },
+    {
+      "detail": "85db == 85db (test ebx, ebx                       ; rounds (movsxd at 0x144e0817f))",
+      "name": "anchor_0x144e0821f",
+      "ok": true
+    },
+    {
+      "detail": "7ecd == 7ecd (jle fail                            ; rounds <= 0)",
+      "name": "anchor_0x144e08221",
+      "ok": true
+    },
+    {
+      "detail": "398f38020000 == 398f38020000 (cmp dword ptr [rdi + 0x238], ecx    ; coins vs cost)",
+      "name": "anchor_0x144e08223",
+      "ok": true
+    },
+    {
+      "detail": "7cc5 == 7cc5 (jl fail                             ; coins < cost)",
+      "name": "anchor_0x144e08229",
+      "ok": true
+    },
+    {
+      "detail": "486396a8000000 == 486396a8000000 (movsxd rdx, dword ptr [rsi + 0xa8]  ; required_wins)",
+      "name": "anchor_0x144e0822b",
+      "ok": true
+    },
+    {
+      "detail": "85d2 == 85d2 (test edx, edx)",
+      "name": "anchor_0x144e08232",
+      "ok": true
+    },
+    {
+      "detail": "7eba == 7eba (jle fail                            ; required_wins <= 0)",
+      "name": "anchor_0x144e08234",
+      "ok": true
+    },
+    {
+      "detail": "4863c8 == 4863c8 (movsxd rcx, eax                     ; sign-extend wrapped win+1)",
+      "name": "anchor_0x144e08236",
+      "ok": true
+    },
+    {
+      "detail": "4803cb == 4803cb (add rcx, rbx                        ; + sign-extended rounds (i64))",
+      "name": "anchor_0x144e08239",
+      "ok": true
+    },
+    {
+      "detail": "483bca == 483bca (cmp rcx, rdx                        ; vs sign-extended required_wins)",
+      "name": "anchor_0x144e0823c",
+      "ok": true
+    },
+    {
+      "detail": "7faf == 7faf (jg fail                             ; signed 64-bit compare)",
+      "name": "anchor_0x144e0823f",
+      "ok": true
+    },
+    {
+      "detail": "488b5c2430 == 488b5c2430 (mov rbx, qword ptr [rsp + 0x30]     ; success epilogue)",
+      "name": "anchor_0x144e08241",
+      "ok": true
+    },
+    {
+      "detail": "b001 == b001 (mov al, 1)",
+      "name": "anchor_0x144e08246",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_win_i32_max_wrap",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=True expected=False",
+      "name": "case_win_i32_max_minus1_i64_sum",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=True expected=False",
+      "name": "case_i32_sum_wrap_old_pass_exe_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=True prefix=True expected=True",
+      "name": "case_win_0_rounds_1_req_2_pass",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_win_0_rounds_1_req_1_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_win_neg1_win_plus_one_0_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_win_i32_min_plus_one_neg_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_rounds_0_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_rounds_neg_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_coins_lt_cost_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=True prefix=True expected=True",
+      "name": "case_coins_eq_cost_pass",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_required_wins_0_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=True prefix=True expected=True",
+      "name": "case_sum_eq_required_pass",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_sum_gt_required_fail",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=True expected=False",
+      "name": "case_rounds_i32_max_i64_sum",
+      "ok": true
+    },
+    {
+      "detail": "model=False prefix=False expected=False",
+      "name": "case_rounds_neg_i32_min_fail",
+      "ok": true
+    },
+    {
+      "detail": "win_i32_max_minus1_i64_sum,i32_sum_wrap_old_pass_exe_fail,rounds_i32_max_i64_sum",
+      "name": "prefix_diverges_on_overflow",
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 39,
+  "checks_total": 39,
+  "disassembly_0x144e08212": [
+    {
+      "bytes": "8b8774020000",
+      "mnemonic": "mov",
+      "op_str": "eax, dword ptr [rdi + 0x274]",
+      "va": "0x144e08212"
+    },
+    {
+      "bytes": "ffc0",
+      "mnemonic": "inc",
+      "op_str": "eax",
+      "va": "0x144e08218"
+    },
+    {
+      "bytes": "83f801",
+      "mnemonic": "cmp",
+      "op_str": "eax, 1",
+      "va": "0x144e0821a"
+    },
+    {
+      "bytes": "7cd1",
+      "mnemonic": "jl",
+      "op_str": "0x144e081f0",
+      "va": "0x144e0821d"
+    },
+    {
+      "bytes": "85db",
+      "mnemonic": "test",
+      "op_str": "ebx, ebx",
+      "va": "0x144e0821f"
+    },
+    {
+      "bytes": "7ecd",
+      "mnemonic": "jle",
+      "op_str": "0x144e081f0",
+      "va": "0x144e08221"
+    },
+    {
+      "bytes": "398f38020000",
+      "mnemonic": "cmp",
+      "op_str": "dword ptr [rdi + 0x238], ecx",
+      "va": "0x144e08223"
+    },
+    {
+      "bytes": "7cc5",
+      "mnemonic": "jl",
+      "op_str": "0x144e081f0",
+      "va": "0x144e08229"
+    },
+    {
+      "bytes": "486396a8000000",
+      "mnemonic": "movsxd",
+      "op_str": "rdx, dword ptr [rsi + 0xa8]",
+      "va": "0x144e0822b"
+    },
+    {
+      "bytes": "85d2",
+      "mnemonic": "test",
+      "op_str": "edx, edx",
+      "va": "0x144e08232"
+    },
+    {
+      "bytes": "7eba",
+      "mnemonic": "jle",
+      "op_str": "0x144e081f0",
+      "va": "0x144e08234"
+    },
+    {
+      "bytes": "4863c8",
+      "mnemonic": "movsxd",
+      "op_str": "rcx, eax",
+      "va": "0x144e08236"
+    },
+    {
+      "bytes": "4803cb",
+      "mnemonic": "add",
+      "op_str": "rcx, rbx",
+      "va": "0x144e08239"
+    },
+    {
+      "bytes": "483bca",
+      "mnemonic": "cmp",
+      "op_str": "rcx, rdx",
+      "va": "0x144e0823c"
+    },
+    {
+      "bytes": "7faf",
+      "mnemonic": "jg",
+      "op_str": "0x144e081f0",
+      "va": "0x144e0823f"
+    },
+    {
+      "bytes": "488b5c2430",
+      "mnemonic": "mov",
+      "op_str": "rbx, qword ptr [rsp + 0x30]",
+      "va": "0x144e08241"
+    },
+    {
+      "bytes": "b001",
+      "mnemonic": "mov",
+      "op_str": "al, 1",
+      "va": "0x144e08246"
+    },
+    {
+      "bytes": "488b742438",
+      "mnemonic": "mov",
+      "op_str": "rsi, qword ptr [rsp + 0x38]",
+      "va": "0x144e08248"
+    },
+    {
+      "bytes": "4883c420",
+      "mnemonic": "add",
+      "op_str": "rsp, 0x20",
+      "va": "0x144e0824d"
+    },
+    {
+      "bytes": "5f",
+      "mnemonic": "pop",
+      "op_str": "rdi",
+      "va": "0x144e08251"
+    },
+    {
+      "bytes": "c3",
+      "mnemonic": "ret",
+      "op_str": "",
+      "va": "0x144e08252"
+    }
+  ],
+  "exe": {
+    "image_base": "0x140000000",
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "function_va": "0x144e08170",
+  "gate": {
+    "end_va": "0x144e08241",
+    "file_offset": 81819666,
+    "hex": "8b8774020000ffc083f8017cd185db7ecd398f380200007cc5486396a800000085d27eba4863c84803cb483bca7faf488b5c24",
+    "section": ".text",
+    "start_va": "0x144e08212"
+  },
+  "prefix_divergences": [
+    "win_i32_max_minus1_i64_sum",
+    "i32_sum_wrap_old_pass_exe_fail",
+    "rounds_i32_max_i64_sum"
+  ],
+  "result": "PASS",
+  "schema": "p16_agent19_u10_can_advance_exe_probe_v1"
+}
