@@ -30,7 +30,7 @@ on hardlink clones with unlink-and-rewrite).
 
 - My own `PkgTool.Core.exe pkg_validate` on the local PKG copy: **exit 0, 28 `[OK]` / 0 `[FAIL]`**
   (Hash 25, Limit 1, Signature 2). Log committed at
-  `reports/evidence/p93/agent28/pkg-validate.agent28.log` (1,206 B, sha
+  `reports/evidence/p93/agent28/pkg-validate.agent28.txt` (1,206 B, sha
   `0ba34f9861d22322...`).
 - My own `pkg_listentries`: **14 entries**, in order
   `DIGESTS, ENTRY_KEYS, IMAGE_KEY, GENERAL_DIGESTS, METAS, ENTRY_NAMES, LICENSE_DAT,
@@ -231,8 +231,10 @@ regression.
     evidence (`verdict: PASS`, measurements + per-check details).
   - `controls_final_c1d9a22a.json` (14,768 B, sha `f57c2eb9e580e7dd...`) — all 29 control
     results, canary=true.
-  - `pkg-validate.agent28.log` (1,206 B, sha `0ba34f9861d22322...`) and
-    `pkg-listentries.agent28.txt` (857 B, sha `7c4a71d558dc0c59...`).
+  - `pkg-validate.agent28.txt` (1,206 B, sha `0ba34f9861d22322...`);
+    `pkg-listentries.agent28.txt` (857 B, sha `7c4a71d558dc0c59...`);
+    `candidate_SHA256SUMS.txt` (1,482 B, sha `769eb36cdfbba95a...`, copy of
+    candidate out `SHA256SUMS.txt`).
 - Added this report.
 
 ## Verification
