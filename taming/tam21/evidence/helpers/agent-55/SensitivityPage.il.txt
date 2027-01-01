@@ -1,0 +1,4502 @@
+// IL code: Assembly-CSharp
+.class public auto ansi beforefieldinit WRMY.Lobby.SensitivityPage
+	extends [UnityEngine.CoreModule]UnityEngine.MonoBehaviour
+{
+	// Fields
+	.field public class [UnityEngine.CoreModule]UnityEngine.GameObject oldContents
+	.custom instance void [UnityEngine.CoreModule]UnityEngine.HeaderAttribute::.ctor(string) = (
+		01 00 12 4f 6c 64 20 74 65 78 74 73 20 28 68 69
+		64 64 65 6e 29 00 00
+	)
+	.field public class [UnityEngine.UI]UnityEngine.UI.Image shirt
+	.custom instance void [UnityEngine.CoreModule]UnityEngine.HeaderAttribute::.ctor(string) = (
+		01 00 0b 41 72 69 6e 20 6c 61 79 65 72 73 00 00
+	)
+	.field public class [UnityEngine.CoreModule]UnityEngine.GameObject pants
+	.field public class [UnityEngine.CoreModule]UnityEngine.GameObject legPants
+	.field public class [UnityEngine.CoreModule]UnityEngine.Sprite shirtPantsOn
+	.field public class [UnityEngine.CoreModule]UnityEngine.Sprite shirtPantsOff
+	.field public static literal float32 ClothesOffAbove = float32(50)
+	.field private static literal int32 KoreanLanguage = int32(2)
+	.field private static literal float32 W = float32(1140)
+	.field private static literal float32 H = float32(972)
+	.field private static literal float32 LineCX = float32(862.5)
+	.field private static literal float32 LabelX = float32(698)
+	.field private static literal float32 ValueRight = float32(1024)
+	.field private static literal float32 TitleY = float32(164.5)
+	.field private static literal float32 LewdY = float32(474.5)
+	.field private static literal float32 TraitY = float32(558)
+	.field private static initonly float32[] RowY
+	.field private static initonly valuetype [UnityEngine.CoreModule]UnityEngine.Rect BoxRect
+	.field private static literal float32 BoxPadX = float32(24)
+	.field private static literal float32 BoxPadY = float32(20)
+	.field private static initonly string[] RowKeys
+	.field private static initonly valuetype [UnityEngine.CoreModule]UnityEngine.Color Pink
+	.field private static initonly valuetype [UnityEngine.CoreModule]UnityEngine.Color Value
+	.field private static initonly valuetype [UnityEngine.CoreModule]UnityEngine.Color BoxInk
+	.field private class [UnityEngine.CoreModule]UnityEngine.RectTransform _root
+	.field private class [UnityEngine.TextRenderingModule]UnityEngine.Font _font
+	.field private class [UnityEngine.UI]UnityEngine.UI.Text _title
+	.field private class [UnityEngine.UI]UnityEngine.UI.Text _lewd
+	.field private class [UnityEngine.UI]UnityEngine.UI.Text _trait
+	.field private class [UnityEngine.UI]UnityEngine.UI.Text _traitValue
+	.field private class [UnityEngine.UI]UnityEngine.UI.Text _desc
+	.field private initonly class [UnityEngine.UI]UnityEngine.UI.Text[] _labels
+	.field private initonly class [UnityEngine.UI]UnityEngine.UI.Text[] _values
+	.field private static literal int32 DescMaxSize = int32(24)
+	.field private static literal int32 DescMinSize = int32(14)
+
+	// Methods
+	.method private hidebysig 
+		instance void OnEnable () cil managed 
+	{
+		// Method begins at RVA 0x18e99c
+		// Header size: 12
+		// Code size: 100 (0x64)
+		.maxstack 0
+		.locals init (
+			[0] class WRMY.Lobby.SensitivityPage,
+			[1] bool,
+			[2] bool
+		)
+
+		IL_0000: br IL_0055
+		// loop start (head: IL_0055)
+			IL_0005: ldarg.0
+			IL_0006: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::oldContents
+			IL_000b: ldnull
+			IL_000c: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_0011: stloc 1
+			IL_0015: ldloc 1
+			IL_0019: ldc.i4.0
+			IL_001a: ceq
+			IL_001c: stloc 2
+			IL_0020: ldloc 2
+			IL_0024: brtrue IL_0043
+
+			IL_0029: br IL_002e
+
+			IL_002e: ldarg.0
+			IL_002f: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::oldContents
+			IL_0034: ldc.i4 0
+			IL_0039: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+			IL_003e: br IL_0043
+
+			IL_0043: ldarg.0
+			IL_0044: call instance void WRMY.Lobby.SensitivityPage::Build()
+			IL_0049: ldarg.0
+			IL_004a: call instance void WRMY.Lobby.SensitivityPage::Refresh()
+			IL_004f: br IL_0054
+
+			IL_0054: ret
+
+			IL_0055: br IL_0005
+		// end loop
+
+		IL_005a: ldstr "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+		IL_005f: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+	} // end of method SensitivityPage::OnEnable
+
+	.method private hidebysig static 
+		int32 Pct (
+			float32 v
+		) cil managed 
+	{
+		// Method begins at RVA 0x18ea0c
+		// Header size: 12
+		// Code size: 134 (0x86)
+		.maxstack 0
+		.locals init (
+			[0] float64,
+			[1] bool,
+			[2] bool,
+			[3] int32
+		)
+
+		IL_0000: br IL_007c
+		// loop start (head: IL_007c)
+			IL_0005: ldstr "Not implemented instruction: \"cvtss2sd xmm0,xmm6\""
+			IL_000a: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_000f: ldc.r8 0.0
+			IL_0018: call float64 [mscorlib]System.Math::Floor(float64)
+			IL_001d: stloc 0
+			IL_0021: ldloc 0
+			IL_0025: ldc.i4 0
+			IL_002a: conv.r8
+			IL_002b: clt
+			IL_002d: stloc 1
+			IL_0031: ldloc 1
+			IL_0035: brtrue IL_006e
+
+			IL_003a: br IL_003f
+
+			IL_003f: ldloc 0
+			IL_0043: ldc.i4 100
+			IL_0048: conv.r8
+			IL_0049: cgt
+			IL_004b: ldc.i4.0
+			IL_004c: ceq
+			IL_004e: stloc 2
+			IL_0052: ldloc 0
+			IL_0056: stloc 3
+			IL_005a: ldloc 2
+			IL_005e: brtrue IL_0081
+
+			IL_0063: br IL_0068
+
+			IL_0068: ldc.i4 100
+			IL_006d: ret
+
+			IL_006e: ldc.i4 0
+			IL_0073: stloc 3
+			IL_0077: br IL_0081
+
+			IL_007c: br IL_0005
+		// end loop
+
+		IL_0081: ldloc 3
+		IL_0085: ret
+	} // end of method SensitivityPage::Pct
+
+	.method private hidebysig static 
+		float32 Avg (
+			float32 a,
+			float32 b
+		) cil managed 
+	{
+		// Method begins at RVA 0x18eaa0
+		// Header size: 12
+		// Code size: 36 (0x24)
+		.maxstack 0
+		.locals init (
+			[0] float32,
+			[1] float32,
+			[2] float32,
+			[3] float32
+		)
+
+		IL_0000: ldarg a
+		IL_0004: conv.r4
+		IL_0005: ldarg b
+		IL_0009: conv.r4
+		IL_000a: add
+		IL_000b: stloc 0
+		IL_000f: ldloc 0
+		IL_0013: conv.r4
+		IL_0014: ldc.r4 0.5
+		IL_0019: conv.r4
+		IL_001a: mul
+		IL_001b: stloc 3
+		IL_001f: ldloc 3
+		IL_0023: ret
+	} // end of method SensitivityPage::Avg
+
+	.method public hidebysig static 
+		bool TopOff (
+			class PlayerData p
+		) cil managed 
+	{
+		// Method begins at RVA 0x18ead0
+		// Header size: 12
+		// Code size: 140 (0x8c)
+		.maxstack 0
+		.locals init (
+			[0] class PlayerData,
+			[1] bool,
+			[2] bool,
+			[3] float32,
+			[4] bool,
+			[5] bool,
+			[6] bool,
+			[7] bool,
+			[8] class [mscorlib]System.NullReferenceException
+		)
+
+		IL_0000: ldarg p
+		IL_0004: ldc.i4 0
+		IL_0009: ceq
+		IL_000b: stloc 1
+		IL_000f: ldloc 1
+		IL_0013: brtrue IL_007e
+
+		IL_0018: br IL_001d
+
+		IL_001d: ldarg p
+		IL_0021: ldfld float32 PlayerData::boobsS
+		IL_0026: ldc.r4 50
+		IL_002b: clt
+		IL_002d: stloc 2
+		IL_0031: ldarg p
+		IL_0035: ldfld float32 PlayerData::boobsS
+		IL_003a: conv.r4
+		IL_003b: ldc.r4 50
+		IL_0040: conv.r4
+		IL_0041: sub
+		IL_0042: stloc 3
+		IL_0046: ldloc 3
+		IL_004a: ldc.i4 0
+		IL_004f: conv.r4
+		IL_0050: ceq
+		IL_0052: stloc 4
+		IL_0056: ldloc 2
+		IL_005a: ldc.i4.0
+		IL_005b: ceq
+		IL_005d: stloc 5
+		IL_0061: ldloc 4
+		IL_0065: ldc.i4.0
+		IL_0066: ceq
+		IL_0068: stloc 6
+		IL_006c: ldloc 6
+		IL_0070: ldloc 5
+		IL_0074: and
+		IL_0075: stloc 7
+		IL_0079: ldloc 7
+		IL_007d: ret
+
+		IL_007e: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+		IL_0083: stloc 8
+		IL_0087: ldloc 8
+		IL_008b: ret
+	} // end of method SensitivityPage::TopOff
+
+	.method public hidebysig static 
+		bool BottomOff (
+			class PlayerData p
+		) cil managed 
+	{
+		// Method begins at RVA 0x18eb68
+		// Header size: 12
+		// Code size: 265 (0x109)
+		.maxstack 0
+		.locals init (
+			[0] class PlayerData,
+			[1] bool,
+			[2] class [mscorlib]System.NullReferenceException,
+			[3] float32,
+			[4] float32,
+			[5] bool,
+			[6] bool,
+			[7] bool,
+			[8] bool,
+			[9] float32,
+			[10] bool,
+			[11] float32,
+			[12] float32,
+			[13] bool
+		)
+
+		IL_0000: br IL_00a3
+
+		IL_0005: br IL_00c0
+
+		IL_000a: ldc.i4 1
+		IL_000f: ret
+
+		IL_0010: br IL_0015
+
+		IL_0015: ldarg p
+		IL_0019: ldfld float32 PlayerData::analS
+		IL_001e: conv.r4
+		IL_001f: ldarg p
+		IL_0023: ldfld float32 PlayerData::buttS
+		IL_0028: conv.r4
+		IL_0029: add
+		IL_002a: stloc 11
+		IL_002e: ldloc 11
+		IL_0032: conv.r4
+		IL_0033: ldc.r4 0.5
+		IL_0038: conv.r4
+		IL_0039: mul
+		IL_003a: stloc 12
+		IL_003e: ldloc 12
+		IL_0042: ldc.r4 50
+		IL_0047: clt
+		IL_0049: stloc 10
+		IL_004d: ldloc 12
+		IL_0051: conv.r4
+		IL_0052: ldc.r4 50
+		IL_0057: conv.r4
+		IL_0058: sub
+		IL_0059: stloc 9
+		IL_005d: ldloc 9
+		IL_0061: ldc.i4 0
+		IL_0066: conv.r4
+		IL_0067: ceq
+		IL_0069: stloc 8
+		IL_006d: ldloc 10
+		IL_0071: ldc.i4.0
+		IL_0072: ceq
+		IL_0074: stloc 7
+		IL_0078: ldloc 8
+		IL_007c: ldc.i4.0
+		IL_007d: ceq
+		IL_007f: stloc 13
+		IL_0083: ldloc 13
+		IL_0087: ldloc 7
+		IL_008b: and
+		IL_008c: stloc 6
+		IL_0090: ldloc 6
+		IL_0094: ret
+		// loop start (head: IL_00a3)
+			IL_0095: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_009a: stloc 2
+			IL_009e: ldloc 2
+			IL_00a2: ret
+
+			IL_00a3: ldarg p
+			IL_00a7: ldc.i4 0
+			IL_00ac: ceq
+			IL_00ae: stloc 1
+			IL_00b2: ldloc 1
+			IL_00b6: brtrue IL_0095
+		// end loop
+
+		IL_00bb: br IL_0005
+
+		IL_00c0: ldarg p
+		IL_00c4: ldfld float32 PlayerData::buttS
+		IL_00c9: conv.r4
+		IL_00ca: ldarg p
+		IL_00ce: ldfld float32 PlayerData::pussyS
+		IL_00d3: conv.r4
+		IL_00d4: add
+		IL_00d5: stloc 3
+		IL_00d9: ldloc 3
+		IL_00dd: conv.r4
+		IL_00de: ldc.r4 0.5
+		IL_00e3: conv.r4
+		IL_00e4: mul
+		IL_00e5: stloc 4
+		IL_00e9: ldloc 4
+		IL_00ed: ldc.r4 50
+		IL_00f2: cgt
+		IL_00f4: ldc.i4.0
+		IL_00f5: ceq
+		IL_00f7: stloc 5
+		IL_00fb: ldloc 5
+		IL_00ff: brtrue IL_0010
+
+		IL_0104: br IL_000a
+	} // end of method SensitivityPage::BottomOff
+
+	.method public hidebysig static 
+		int32 Lewdness (
+			class PlayerData p
+		) cil managed 
+	{
+		// Method begins at RVA 0x18ec80
+		// Header size: 12
+		// Code size: 253 (0xfd)
+		.maxstack 0
+		.locals init (
+			[0] class PlayerData,
+			[1] bool,
+			[2] bool,
+			[3] class [mscorlib]System.NullReferenceException,
+			[4] bool,
+			[5] float32,
+			[6] bool,
+			[7] int32
+		)
+
+		IL_0000: br IL_00db
+
+		IL_0005: ldarg p
+		IL_0009: ldfld int32 PlayerData::smChoice
+		IL_000e: ldc.i4 1
+		IL_0013: ceq
+		IL_0015: ldc.i4.0
+		IL_0016: ceq
+		IL_0018: stloc 2
+		IL_001c: ldloc 2
+		IL_0020: brtrue IL_003c
+
+		IL_0025: br IL_002a
+
+		IL_002a: ldarg p
+		IL_002e: ldfld float32 PlayerData::s
+		IL_0033: stloc 5
+		IL_0037: br IL_00f8
+
+		IL_003c: ldarg p
+		IL_0040: ldfld int32 PlayerData::smChoice
+		IL_0045: ldc.i4 2
+		IL_004a: ceq
+		IL_004c: ldc.i4.0
+		IL_004d: ceq
+		IL_004f: stloc 4
+		IL_0053: ldloc 4
+		IL_0057: brtrue IL_0073
+
+		IL_005c: br IL_0061
+
+		IL_0061: ldarg p
+		IL_0065: ldfld float32 PlayerData::m
+		IL_006a: stloc 5
+		IL_006e: br IL_00f8
+
+		IL_0073: ldarg p
+		IL_0077: ldfld float32 PlayerData::s
+		IL_007c: stloc 5
+		IL_0080: ldarg p
+		IL_0084: ldfld float32 PlayerData::s
+		IL_0089: ldarg p
+		IL_008d: ldfld float32 PlayerData::m
+		IL_0092: clt
+		IL_0094: ldc.i4.0
+		IL_0095: ceq
+		IL_0097: stloc 6
+		IL_009b: ldloc 6
+		IL_009f: brtrue IL_00f8
+
+		IL_00a4: br IL_00a9
+
+		IL_00a9: ldarg p
+		IL_00ad: ldfld float32 PlayerData::m
+		IL_00b2: stloc 5
+		IL_00b6: br IL_00f8
+
+		IL_00bb: ldloc 5
+		IL_00bf: call int32 WRMY.Lobby.SensitivityPage::Pct(float32)
+		IL_00c4: stloc 7
+		IL_00c8: ldloc 7
+		IL_00cc: ret
+		// loop start (head: IL_00db)
+			IL_00cd: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_00d2: stloc 3
+			IL_00d6: ldloc 3
+			IL_00da: ret
+
+			IL_00db: ldarg p
+			IL_00df: ldc.i4 0
+			IL_00e4: ceq
+			IL_00e6: stloc 1
+			IL_00ea: ldloc 1
+			IL_00ee: brtrue IL_00cd
+		// end loop
+
+		IL_00f3: br IL_0005
+
+		IL_00f8: br IL_00bb
+	} // end of method SensitivityPage::Lewdness
+
+	.method public hidebysig static 
+		string TraitKey (
+			class PlayerData p
+		) cil managed 
+	{
+		// Method begins at RVA 0x18ed8c
+		// Header size: 12
+		// Code size: 202 (0xca)
+		.maxstack 0
+		.locals init (
+			[0] class PlayerData,
+			[1] bool,
+			[2] bool,
+			[3] bool,
+			[4] class [mscorlib]System.NullReferenceException,
+			[5] bool,
+			[6] string
+		)
+
+		IL_0000: ldstr "Unmanaged memory load: [1829A7035]"
+		IL_0005: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_000a: ldc.i4.0
+		IL_000b: conv.i
+		IL_000c: ldc.i4 0
+		IL_0011: ceq
+		IL_0013: ldc.i4.0
+		IL_0014: ceq
+		IL_0016: stloc 1
+		IL_001a: ldloc 1
+		IL_001e: brtrue IL_00a8
+
+		IL_0023: br IL_0028
+
+		IL_0028: ldc.i4 1
+		IL_002d: pop
+		IL_002e: br IL_00a8
+		// loop start (head: IL_00a8)
+			IL_0033: ldarg p
+			IL_0037: ldfld int32 PlayerData::smChoice
+			IL_003c: ldc.i4 1
+			IL_0041: ceq
+			IL_0043: ldc.i4.0
+			IL_0044: ceq
+			IL_0046: stloc 3
+			IL_004a: ldloc 3
+			IL_004e: brtrue IL_005e
+
+			IL_0053: br IL_0058
+
+			IL_0058: ldstr "sens.trait.sadist"
+			IL_005d: ret
+
+			IL_005e: ldarg p
+			IL_0062: ldfld int32 PlayerData::smChoice
+			IL_0067: ldc.i4 2
+			IL_006c: ceq
+			IL_006e: ldc.i4.0
+			IL_006f: ceq
+			IL_0071: stloc 5
+			IL_0075: ldstr "sens.trait.vanilla"
+			IL_007a: stloc 6
+			IL_007e: ldloc 5
+			IL_0082: brtrue IL_00c5
+
+			IL_0087: br IL_008c
+
+			IL_008c: ldstr "sens.trait.masochist"
+			IL_0091: stloc 6
+			IL_0095: br IL_00c5
+			// loop start (head: IL_00a8)
+				IL_009a: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+				IL_009f: stloc 4
+				IL_00a3: ldloc 4
+				IL_00a7: ret
+
+				IL_00a8: ldarg p
+				IL_00ac: ldc.i4 0
+				IL_00b1: ceq
+				IL_00b3: stloc 2
+				IL_00b7: ldloc 2
+				IL_00bb: brtrue IL_009a
+			// end loop
+
+			IL_00c0: br IL_0033
+		// end loop
+
+		IL_00c5: ldloc 6
+		IL_00c9: ret
+	} // end of method SensitivityPage::TraitKey
+
+	.method public hidebysig static 
+		string DescKey (
+			class PlayerData p
+		) cil managed 
+	{
+		// Method begins at RVA 0x18ee64
+		// Header size: 12
+		// Code size: 511 (0x1ff)
+		.maxstack 0
+		.locals init (
+			[0] class PlayerData,
+			[1] bool,
+			[2] bool,
+			[3] class [mscorlib]System.NullReferenceException,
+			[4] bool,
+			[5] float32,
+			[6] bool,
+			[7] string,
+			[8] bool,
+			[9] int32,
+			[10] bool,
+			[11] bool,
+			[12] bool,
+			[13] bool,
+			[14] string,
+			[15] string,
+			[16] int32
+		)
+
+		IL_0000: br IL_0187
+
+		IL_0005: br IL_018c
+
+		IL_000a: ldarg p
+		IL_000e: ldfld int32 PlayerData::smChoice
+		IL_0013: ldc.i4 1
+		IL_0018: ceq
+		IL_001a: ldc.i4.0
+		IL_001b: ceq
+		IL_001d: stloc 2
+		IL_0021: ldloc 2
+		IL_0025: brtrue IL_0041
+
+		IL_002a: br IL_002f
+
+		IL_002f: ldarg p
+		IL_0033: ldfld float32 PlayerData::s
+		IL_0038: stloc 5
+		IL_003c: br IL_01a9
+
+		IL_0041: ldarg p
+		IL_0045: ldfld int32 PlayerData::smChoice
+		IL_004a: ldc.i4 2
+		IL_004f: ceq
+		IL_0051: ldc.i4.0
+		IL_0052: ceq
+		IL_0054: stloc 4
+		IL_0058: ldloc 4
+		IL_005c: brtrue IL_0078
+
+		IL_0061: br IL_0066
+
+		IL_0066: ldarg p
+		IL_006a: ldfld float32 PlayerData::m
+		IL_006f: stloc 5
+		IL_0073: br IL_01a9
+
+		IL_0078: ldarg p
+		IL_007c: ldfld float32 PlayerData::s
+		IL_0081: stloc 5
+		IL_0085: ldarg p
+		IL_0089: ldfld float32 PlayerData::s
+		IL_008e: ldarg p
+		IL_0092: ldfld float32 PlayerData::m
+		IL_0097: clt
+		IL_0099: ldc.i4.0
+		IL_009a: ceq
+		IL_009c: stloc 6
+		IL_00a0: ldloc 6
+		IL_00a4: brtrue IL_01a9
+
+		IL_00a9: br IL_00ae
+
+		IL_00ae: ldarg p
+		IL_00b2: ldfld float32 PlayerData::m
+		IL_00b7: stloc 5
+		IL_00bb: br IL_01a9
+
+		IL_00c0: ldloc 5
+		IL_00c4: call int32 WRMY.Lobby.SensitivityPage::Pct(float32)
+		IL_00c9: stloc 9
+		IL_00cd: ldarg p
+		IL_00d1: ldfld int32 PlayerData::smChoice
+		IL_00d6: ldc.i4 0
+		IL_00db: ceq
+		IL_00dd: stloc 10
+		IL_00e1: ldloc 10
+		IL_00e5: brtrue IL_0173
+
+		IL_00ea: br IL_00ef
+
+		IL_00ef: ldloc 9
+		IL_00f3: ldc.i4 20
+		IL_00f8: clt
+		IL_00fa: stloc 11
+		IL_00fe: ldloc 11
+		IL_0102: brtrue IL_0173
+
+		IL_0107: br IL_010c
+
+		IL_010c: ldloc 9
+		IL_0110: ldc.i4 40
+		IL_0115: clt
+		IL_0117: ldc.i4.0
+		IL_0118: ceq
+		IL_011a: stloc 12
+		IL_011e: ldloc 12
+		IL_0122: brtrue IL_0132
+
+		IL_0127: br IL_012c
+
+		IL_012c: nop
+		IL_012d: br IL_01ae
+
+		IL_0132: ldloc 9
+		IL_0136: ldc.i4 60
+		IL_013b: clt
+		IL_013d: ldc.i4.0
+		IL_013e: ceq
+		IL_0140: stloc 13
+		IL_0144: ldloc 13
+		IL_0148: brtrue IL_0158
+
+		IL_014d: br IL_0152
+
+		IL_0152: nop
+		IL_0153: br IL_01ae
+
+		IL_0158: nop
+		IL_0159: nop
+		IL_015a: nop
+		IL_015b: nop
+		IL_015c: nop
+		IL_015d: nop
+		IL_015e: nop
+		IL_015f: nop
+		IL_0160: br IL_01ae
+
+		IL_0165: ldstr "sens.desc.s"
+		IL_016a: stloc 14
+		IL_016e: br IL_01dc
+
+		IL_0173: ldstr "sens.desc.vanilla"
+		IL_0178: ret
+
+		IL_0179: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+		IL_017e: stloc 3
+		IL_0182: ldloc 3
+		IL_0186: ret
+
+		IL_0187: br IL_0005
+
+		IL_018c: ldarg p
+		IL_0190: ldc.i4 0
+		IL_0195: ceq
+		IL_0197: stloc 1
+		IL_019b: ldloc 1
+		IL_019f: brtrue IL_0179
+
+		IL_01a4: br IL_000a
+
+		IL_01a9: br IL_00c0
+
+		IL_01ae: ldarg p
+		IL_01b2: ldfld int32 PlayerData::smChoice
+		IL_01b7: ldc.i4 1
+		IL_01bc: ceq
+		IL_01be: ldc.i4.0
+		IL_01bf: ceq
+		IL_01c1: stloc 8
+		IL_01c5: ldstr "sens.desc.m"
+		IL_01ca: stloc 14
+		IL_01ce: ldloc 8
+		IL_01d2: brtrue IL_01dc
+
+		IL_01d7: br IL_0165
+
+		IL_01dc: ldloca 16
+		IL_01e0: call instance string [mscorlib]System.Int32::ToString()
+		IL_01e5: stloc 15
+		IL_01e9: ldloc 14
+		IL_01ed: ldloc 15
+		IL_01f1: call string [mscorlib]System.String::Concat(string, string)
+		IL_01f6: stloc 7
+		IL_01fa: ldloc 7
+		IL_01fe: ret
+	} // end of method SensitivityPage::DescKey
+
+	.method public hidebysig 
+		instance void Refresh () cil managed 
+	{
+		// Method begins at RVA 0x18f070
+		// Header size: 12
+		// Code size: 3147 (0xc4b)
+		.maxstack 0
+		.locals init (
+			[0] class [UnityEngine.CoreModule]UnityEngine.Object,
+			[1] bool,
+			[2] bool,
+			[3] bool,
+			[4] object,
+			[5] string,
+			[6] object,
+			[7] bool,
+			[8] bool,
+			[9] bool,
+			[10] bool,
+			[11] float32,
+			[12] float32,
+			[13] float32,
+			[14] float32,
+			[15] float64,
+			[16] float64,
+			[17] class [UnityEngine.CoreModule]UnityEngine.Object,
+			[18] int32,
+			[19] string,
+			[20] string,
+			[21] object,
+			[22] string,
+			[23] string,
+			[24] string,
+			[25] string,
+			[26] string,
+			[27] native int,
+			[28] int32,
+			[29] float32,
+			[30] bool,
+			[31] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+			[32] bool,
+			[33] bool,
+			[34] class [UnityEngine.UI]UnityEngine.UI.Text[],
+			[35] class [UnityEngine.UI]UnityEngine.UI.Text[],
+			[36] string[],
+			[37] bool,
+			[38] bool,
+			[39] bool,
+			[40] class [UnityEngine.TextRenderingModule]UnityEngine.Font,
+			[41] bool,
+			[42] bool,
+			[43] bool,
+			[44] float64,
+			[45] float64,
+			[46] bool,
+			[47] bool,
+			[48] class [UnityEngine.UI]UnityEngine.UI.Text[],
+			[49] object,
+			[50] object,
+			[51] bool,
+			[52] bool,
+			[53] string,
+			[54] object,
+			[55] string,
+			[56] bool,
+			[57] bool,
+			[58] bool,
+			[59] string,
+			[60] string,
+			[61] object,
+			[62] bool,
+			[63] bool,
+			[64] bool,
+			[65] int32,
+			[66] string,
+			[67] object,
+			[68] bool,
+			[69] bool,
+			[70] string,
+			[71] bool,
+			[72] bool,
+			[73] bool,
+			[74] int32,
+			[75] bool,
+			[76] bool,
+			[77] bool,
+			[78] string,
+			[79] string,
+			[80] bool,
+			[81] string,
+			[82] bool,
+			[83] int32,
+			[84] object,
+			[85] bool,
+			[86] string,
+			[87] object,
+			[88] native int,
+			[89] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[90] object,
+			[91] float32,
+			[92] bool,
+			[93] int32,
+			[94] float32,
+			[95] bool,
+			[96] bool,
+			[97] float32,
+			[98] bool,
+			[99] object,
+			[100] bool,
+			[101] bool,
+			[102] bool,
+			[103] bool,
+			[104] bool,
+			[105] float32,
+			[106] bool,
+			[107] bool,
+			[108] bool,
+			[109] bool,
+			[110] native int,
+			[111] class WRMY.Lobby.SensitivityPage,
+			[112] float32[],
+			[113] native int,
+			[114] int32,
+			[115] int32,
+			[116] int32
+		)
+
+		IL_0000: br IL_099e
+
+		IL_0005: ldsfld class DataManager DataManager::'instance'
+		IL_000a: ldnull
+		IL_000b: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0010: stloc 1
+		IL_0014: ldloc 1
+		IL_0018: ldc.i4.0
+		IL_0019: ceq
+		IL_001b: stloc 2
+		IL_001f: ldloc 2
+		IL_0023: brtrue IL_099d
+
+		IL_0028: br IL_002d
+
+		IL_002d: ldstr "Unmanaged memory load: [v56 @ rbx_v1 (UnityEngine.Object)+28]"
+		IL_0032: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0037: ldc.i4.0
+		IL_0038: conv.i
+		IL_0039: stloc 6
+		IL_003d: ldstr "Unmanaged memory load: [v56 @ rbx_v1 (UnityEngine.Object)+28]"
+		IL_0042: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0047: ldc.i4.0
+		IL_0048: conv.i
+		IL_0049: ldc.i4 0
+		IL_004e: ceq
+		IL_0050: stloc 9
+		IL_0054: ldloc 9
+		IL_0058: brtrue IL_099d
+
+		IL_005d: br IL_0062
+
+		IL_0062: br IL_0067
+
+		IL_0067: ldarg.0
+		IL_0068: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_006d: ldnull
+		IL_006e: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0073: stloc 7
+		IL_0077: ldloc 7
+		IL_007b: brtrue IL_0085
+
+		IL_0080: br IL_099d
+
+		IL_0085: ldsfld class DataManager DataManager::'instance'
+		IL_008a: call instance class [UnityEngine.TextRenderingModule]UnityEngine.Font DataManager::GetCurrentFont()
+		IL_008f: stloc 40
+		IL_0093: br IL_0098
+
+		IL_0098: ldloc 40
+		IL_009c: ldnull
+		IL_009d: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_00a2: stloc 41
+		IL_00a6: ldloc 41
+		IL_00aa: ldc.i4.0
+		IL_00ab: ceq
+		IL_00ad: stloc 42
+		IL_00b1: nop
+		IL_00b2: ldloc 42
+		IL_00b6: brtrue IL_0167
+
+		IL_00bb: br IL_00c0
+
+		IL_00c0: br IL_00c5
+
+		IL_00c5: ldloc 40
+		IL_00c9: ldarg.0
+		IL_00ca: ldfld class [UnityEngine.TextRenderingModule]UnityEngine.Font WRMY.Lobby.SensitivityPage::_font
+		IL_00cf: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_00d4: stloc 43
+		IL_00d8: ldloc 43
+		IL_00dc: ldc.i4.0
+		IL_00dd: ceq
+		IL_00df: stloc 47
+		IL_00e3: nop
+		IL_00e4: ldloc 47
+		IL_00e8: brtrue IL_0167
+
+		IL_00ed: br IL_00f2
+
+		IL_00f2: ldarg.0
+		IL_00f3: ldloc 40
+		IL_00f7: stfld class [UnityEngine.TextRenderingModule]UnityEngine.Font WRMY.Lobby.SensitivityPage::_font
+		IL_00fc: br IL_0101
+
+		IL_0101: ldarg.0
+		IL_0102: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0107: ldc.i4 1
+		IL_010c: call instance !!0[] [UnityEngine.CoreModule]UnityEngine.Component::GetComponentsInChildren<class [UnityEngine.UI]UnityEngine.UI.Text>(bool)
+		IL_0111: stloc 48
+		IL_0115: br IL_011a
+
+		IL_011a: nop
+		IL_011b: ldc.i4 0
+		IL_0120: stloc 44
+		IL_0124: ldc.i4 0
+		IL_0129: stloc 45
+		IL_012d: br IL_09a3
+
+		IL_0132: ldloc 48
+		IL_0136: ldloc 45
+		IL_013a: ldelem [UnityEngine.UI]UnityEngine.UI.Text
+		IL_013f: ldloc 40
+		IL_0143: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_font(class [UnityEngine.TextRenderingModule]UnityEngine.Font)
+		IL_0148: ldc.i4 0
+		IL_014d: conv.r8
+		IL_014e: ldc.i4 1
+		IL_0153: conv.r8
+		IL_0154: add
+		IL_0155: stloc 45
+		IL_0159: nop
+		IL_015a: ldloc 45
+		IL_015e: stloc 44
+		IL_0162: br IL_09a3
+
+		IL_0167: ldc.i4 5
+		IL_016c: newarr [mscorlib]System.Single
+		IL_0171: stloc 112
+		IL_0175: br IL_017a
+
+		IL_017a: ldloc 112
+		IL_017e: ldc.i4 0
+		IL_0183: ldstr "Unmanaged memory load: [v151 @ r15_v4+88]"
+		IL_0188: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_018d: ldc.i4.0
+		IL_018e: conv.i
+		IL_018f: stelem [mscorlib]System.Single
+		IL_0194: br IL_0199
+
+		IL_0199: ldloc 112
+		IL_019d: ldc.i4 1
+		IL_01a2: ldstr "Unmanaged memory load: [v151 @ r15_v4+80]"
+		IL_01a7: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_01ac: ldc.i4.0
+		IL_01ad: conv.i
+		IL_01ae: stelem [mscorlib]System.Single
+		IL_01b3: br IL_01b8
+
+		IL_01b8: ldloc 112
+		IL_01bc: ldc.i4 2
+		IL_01c1: ldstr "Unmanaged memory load: [v151 @ r15_v4+8C]"
+		IL_01c6: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_01cb: ldc.i4.0
+		IL_01cc: conv.i
+		IL_01cd: stelem [mscorlib]System.Single
+		IL_01d2: br IL_01d7
+
+		IL_01d7: ldloc 112
+		IL_01db: ldc.i4 3
+		IL_01e0: ldstr "Unmanaged memory load: [v151 @ r15_v4+94]"
+		IL_01e5: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_01ea: ldc.i4.0
+		IL_01eb: conv.i
+		IL_01ec: stelem [mscorlib]System.Single
+		IL_01f1: br IL_01f6
+
+		IL_01f6: ldloc 112
+		IL_01fa: ldc.i4 4
+		IL_01ff: ldstr "Unmanaged memory load: [v151 @ r15_v4+98]"
+		IL_0204: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0209: ldc.i4.0
+		IL_020a: conv.i
+		IL_020b: stelem [mscorlib]System.Single
+		IL_0210: ldstr "sens.title"
+		IL_0215: call string UIText::Get(string)
+		IL_021a: stloc 19
+		IL_021e: br IL_0223
+
+		IL_0223: ldarg.0
+		IL_0224: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_title
+		IL_0229: ldloc 19
+		IL_022d: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+		IL_0232: ldc.i4 0
+		IL_0237: stloc 16
+		IL_023b: br IL_09fc
+
+		IL_0240: br IL_09c5
+
+		IL_0245: ldloc 36
+		IL_0249: ldloc 16
+		IL_024d: ldelem [mscorlib]System.String
+		IL_0252: call string UIText::Get(string)
+		IL_0257: stloc 20
+		IL_025b: br IL_0260
+
+		IL_0260: ldloc 34
+		IL_0264: ldloc 16
+		IL_0268: ldelem [UnityEngine.UI]UnityEngine.UI.Text
+		IL_026d: ldloc 20
+		IL_0271: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+		IL_0276: ldarg.0
+		IL_0277: ldfld class [UnityEngine.UI]UnityEngine.UI.Text[] WRMY.Lobby.SensitivityPage::_values
+		IL_027c: stloc 35
+		IL_0280: br IL_0285
+
+		IL_0285: ldloc 112
+		IL_0289: ldloc 16
+		IL_028d: ldelem [mscorlib]System.Single
+		IL_0292: conv.r4
+		IL_0293: ldc.r4 0.0001
+		IL_0298: conv.r4
+		IL_0299: add
+		IL_029a: stloc 11
+		IL_029e: br IL_09d3
+
+		IL_02a3: ldloc 11
+		IL_02a7: call float64 [mscorlib]System.Math::Floor(float64)
+		IL_02ac: stloc 15
+		IL_02b0: ldloc 15
+		IL_02b4: ldc.i4 0
+		IL_02b9: conv.r8
+		IL_02ba: clt
+		IL_02bc: stloc 51
+		IL_02c0: ldloc 51
+		IL_02c4: brtrue IL_02f5
+
+		IL_02c9: br IL_02ce
+
+		IL_02ce: ldloc 15
+		IL_02d2: ldc.i4 100
+		IL_02d7: conv.r8
+		IL_02d8: cgt
+		IL_02da: ldc.i4.0
+		IL_02db: ceq
+		IL_02dd: stloc 52
+		IL_02e1: ldloc 52
+		IL_02e5: brtrue IL_09d8
+
+		IL_02ea: br IL_02ef
+
+		IL_02ef: nop
+		IL_02f0: br IL_09d8
+
+		IL_02f5: nop
+		IL_02f6: br IL_09d8
+
+		IL_02fb: ldloc 35
+		IL_02ff: ldloc 16
+		IL_0303: ldelem [UnityEngine.UI]UnityEngine.UI.Text
+		IL_0308: ldloc 22
+		IL_030c: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+		IL_0311: ldloc 16
+		IL_0315: conv.r8
+		IL_0316: ldc.i4 1
+		IL_031b: conv.r8
+		IL_031c: add
+		IL_031d: stloc 16
+		IL_0321: ldloc 16
+		IL_0325: ldc.i4 5
+		IL_032a: conv.r8
+		IL_032b: clt
+		IL_032d: stloc 37
+		IL_0331: ldloc 37
+		IL_0335: brtrue IL_09fc
+
+		IL_033a: br IL_033f
+
+		IL_033f: ldstr "sens.lewd"
+		IL_0344: call string UIText::Get(string)
+		IL_0349: stloc 23
+		IL_034d: br IL_0352
+
+		IL_0352: ldarg.0
+		IL_0353: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_lewd
+		IL_0358: ldloc 23
+		IL_035c: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+		IL_0361: ldstr "sens.trait"
+		IL_0366: call string UIText::Get(string)
+		IL_036b: stloc 55
+		IL_036f: br IL_0374
+
+		IL_0374: ldstr "Unmanaged memory load: [1829A7035]"
+		IL_0379: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_037e: ldc.i4.0
+		IL_037f: conv.i
+		IL_0380: ldc.i4 0
+		IL_0385: ceq
+		IL_0387: ldc.i4.0
+		IL_0388: ceq
+		IL_038a: stloc 56
+		IL_038e: ldloc 56
+		IL_0392: brtrue IL_0a0b
+
+		IL_0397: br IL_039c
+
+		IL_039c: ldc.i4 1
+		IL_03a1: pop
+		IL_03a2: br IL_0a0b
+
+		IL_03a7: ldstr "sens.trait.sadist"
+		IL_03ac: stloc 59
+		IL_03b0: br IL_0a33
+
+		IL_03b5: ldstr "Unmanaged memory load: [v151 @ r15_v4+70]"
+		IL_03ba: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_03bf: ldc.i4.0
+		IL_03c0: conv.i
+		IL_03c1: ldc.i4 2
+		IL_03c6: ceq
+		IL_03c8: ldc.i4.0
+		IL_03c9: ceq
+		IL_03cb: stloc 58
+		IL_03cf: ldstr "sens.trait.vanilla"
+		IL_03d4: stloc 59
+		IL_03d8: ldloc 58
+		IL_03dc: brtrue IL_0a33
+
+		IL_03e1: br IL_03e6
+
+		IL_03e6: ldstr "sens.trait.masochist"
+		IL_03eb: stloc 59
+		IL_03ef: br IL_0a33
+
+		IL_03f4: ldarg.0
+		IL_03f5: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_trait
+		IL_03fa: ldloc 24
+		IL_03fe: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+		IL_0403: br IL_0a60
+
+		IL_0408: ldstr "Unmanaged memory load: [v151 @ r15_v4+68]"
+		IL_040d: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0412: ldc.i4.0
+		IL_0413: conv.i
+		IL_0414: stloc 12
+		IL_0418: br IL_0a88
+
+		IL_041d: ldstr "Unmanaged memory load: [v151 @ r15_v4+70]"
+		IL_0422: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0427: ldc.i4.0
+		IL_0428: conv.i
+		IL_0429: ldc.i4 2
+		IL_042e: ceq
+		IL_0430: stloc 63
+		IL_0434: ldstr "Unmanaged memory load: [v151 @ r15_v4+6C]"
+		IL_0439: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_043e: ldc.i4.0
+		IL_043f: conv.i
+		IL_0440: stloc 12
+		IL_0444: ldloc 63
+		IL_0448: brtrue IL_0a88
+
+		IL_044d: br IL_0452
+
+		IL_0452: ldstr "Unmanaged memory load: [v151 @ r15_v4+68]"
+		IL_0457: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_045c: ldc.i4.0
+		IL_045d: conv.i
+		IL_045e: stloc 12
+		IL_0462: ldstr "Unmanaged memory load: [v151 @ r15_v4+68]"
+		IL_0467: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_046c: ldc.i4.0
+		IL_046d: conv.i
+		IL_046e: ldstr "Unmanaged memory load: [v151 @ r15_v4+6C]"
+		IL_0473: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0478: ldc.i4.0
+		IL_0479: conv.i
+		IL_047a: cgt
+		IL_047c: stloc 64
+		IL_0480: ldloc 64
+		IL_0484: brtrue IL_0a88
+
+		IL_0489: br IL_048e
+
+		IL_048e: ldstr "Unmanaged memory load: [v151 @ r15_v4+6C]"
+		IL_0493: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0498: ldc.i4.0
+		IL_0499: conv.i
+		IL_049a: stloc 12
+		IL_049e: br IL_0a88
+
+		IL_04a3: ldloc 12
+		IL_04a7: call int32 WRMY.Lobby.SensitivityPage::Pct(float32)
+		IL_04ac: stloc 65
+		IL_04b0: ldloca 115
+		IL_04b4: call instance string [mscorlib]System.Int32::ToString()
+		IL_04b9: stloc 66
+		IL_04bd: br IL_04c2
+
+		IL_04c2: ldloc 66
+		IL_04c6: ldstr "%"
+		IL_04cb: call string [mscorlib]System.String::Concat(string, string)
+		IL_04d0: stloc 25
+		IL_04d4: br IL_04d9
+
+		IL_04d9: ldarg.0
+		IL_04da: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_traitValue
+		IL_04df: ldloc 25
+		IL_04e3: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+		IL_04e8: ldstr "Unmanaged memory load: [v151 @ r15_v4+10]"
+		IL_04ed: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_04f2: ldc.i4.0
+		IL_04f3: conv.i
+		IL_04f4: call bool [mscorlib]System.String::IsNullOrEmpty(string)
+		IL_04f9: stloc 68
+		IL_04fd: ldloc 68
+		IL_0501: ldc.i4.0
+		IL_0502: ceq
+		IL_0504: stloc 69
+		IL_0508: ldloc 69
+		IL_050c: brtrue IL_0531
+
+		IL_0511: br IL_0516
+
+		IL_0516: ldstr "sens.name_fallback"
+		IL_051b: call string UIText::Get(string)
+		IL_0520: stloc 70
+		IL_0524: ldloc 70
+		IL_0528: stloc 5
+		IL_052c: br IL_0a8d
+
+		IL_0531: ldstr "Unmanaged memory load: [v151 @ r15_v4+10]"
+		IL_0536: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_053b: ldc.i4.0
+		IL_053c: conv.i
+		IL_053d: stloc 5
+		IL_0541: br IL_0a8d
+
+		IL_0546: br IL_0a92
+
+		IL_054b: br IL_0a97
+
+		IL_0550: ldstr "Unmanaged memory load: [v151 @ r15_v4+68]"
+		IL_0555: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_055a: ldc.i4.0
+		IL_055b: conv.i
+		IL_055c: stloc 13
+		IL_0560: br IL_0abf
+
+		IL_0565: ldstr "Unmanaged memory load: [v151 @ r15_v4+70]"
+		IL_056a: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_056f: ldc.i4.0
+		IL_0570: conv.i
+		IL_0571: ldc.i4 2
+		IL_0576: ceq
+		IL_0578: stloc 72
+		IL_057c: ldstr "Unmanaged memory load: [v151 @ r15_v4+6C]"
+		IL_0581: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0586: ldc.i4.0
+		IL_0587: conv.i
+		IL_0588: stloc 13
+		IL_058c: ldloc 72
+		IL_0590: brtrue IL_0abf
+
+		IL_0595: br IL_059a
+
+		IL_059a: ldstr "Unmanaged memory load: [v151 @ r15_v4+68]"
+		IL_059f: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_05a4: ldc.i4.0
+		IL_05a5: conv.i
+		IL_05a6: stloc 13
+		IL_05aa: ldstr "Unmanaged memory load: [v151 @ r15_v4+68]"
+		IL_05af: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_05b4: ldc.i4.0
+		IL_05b5: conv.i
+		IL_05b6: ldstr "Unmanaged memory load: [v151 @ r15_v4+6C]"
+		IL_05bb: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_05c0: ldc.i4.0
+		IL_05c1: conv.i
+		IL_05c2: cgt
+		IL_05c4: stloc 73
+		IL_05c8: ldloc 73
+		IL_05cc: brtrue IL_0abf
+
+		IL_05d1: br IL_05d6
+
+		IL_05d6: ldstr "Unmanaged memory load: [v151 @ r15_v4+6C]"
+		IL_05db: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_05e0: ldc.i4.0
+		IL_05e1: conv.i
+		IL_05e2: stloc 13
+		IL_05e6: br IL_0abf
+
+		IL_05eb: ldloc 13
+		IL_05ef: call int32 WRMY.Lobby.SensitivityPage::Pct(float32)
+		IL_05f4: stloc 74
+		IL_05f8: ldstr "Unmanaged memory load: [v151 @ r15_v4+70]"
+		IL_05fd: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0602: ldc.i4.0
+		IL_0603: conv.i
+		IL_0604: ldc.i4 0
+		IL_0609: ceq
+		IL_060b: stloc 75
+		IL_060f: ldloc 75
+		IL_0613: brtrue IL_06a1
+
+		IL_0618: br IL_061d
+
+		IL_061d: ldloc 74
+		IL_0621: ldc.i4 20
+		IL_0626: clt
+		IL_0628: stloc 76
+		IL_062c: ldloc 76
+		IL_0630: brtrue IL_06a1
+
+		IL_0635: br IL_063a
+
+		IL_063a: ldloc 74
+		IL_063e: ldc.i4 40
+		IL_0643: clt
+		IL_0645: ldc.i4.0
+		IL_0646: ceq
+		IL_0648: stloc 77
+		IL_064c: ldloc 77
+		IL_0650: brtrue IL_0660
+
+		IL_0655: br IL_065a
+
+		IL_065a: nop
+		IL_065b: br IL_0ac4
+
+		IL_0660: ldloc 74
+		IL_0664: ldc.i4 60
+		IL_0669: clt
+		IL_066b: ldc.i4.0
+		IL_066c: ceq
+		IL_066e: stloc 82
+		IL_0672: ldloc 82
+		IL_0676: brtrue IL_0686
+
+		IL_067b: br IL_0680
+
+		IL_0680: nop
+		IL_0681: br IL_0ac4
+
+		IL_0686: nop
+		IL_0687: nop
+		IL_0688: nop
+		IL_0689: nop
+		IL_068a: nop
+		IL_068b: nop
+		IL_068c: nop
+		IL_068d: nop
+		IL_068e: br IL_0ac4
+
+		IL_0693: ldstr "sens.desc.s"
+		IL_0698: stloc 78
+		IL_069c: br IL_0ba4
+
+		IL_06a1: ldstr "sens.desc.vanilla"
+		IL_06a6: stloc 79
+		IL_06aa: br IL_0af5
+
+		IL_06af: ldarg.0
+		IL_06b0: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_06b5: ldloc 26
+		IL_06b9: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+		IL_06be: br IL_0b47
+
+		IL_06c3: ldarg.0
+		IL_06c4: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_06c9: ldc.i4 24
+		IL_06ce: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_fontSize(int32)
+		IL_06d3: ldarg.0
+		IL_06d4: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_06d9: stloc 89
+		IL_06dd: br IL_0b5a
+
+		IL_06e2: ldarg.0
+		IL_06e3: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_06e8: call instance float32 [UnityEngine.UI]UnityEngine.UI.Text::get_preferredHeight()
+		IL_06ed: stloc 29
+		IL_06f1: ldloc 13
+		IL_06f5: ldloc 14
+		IL_06f9: cgt
+		IL_06fb: ldc.i4.0
+		IL_06fc: ceq
+		IL_06fe: stloc 39
+		IL_0702: ldloc 39
+		IL_0706: brtrue IL_0755
+
+		IL_070b: br IL_0710
+
+		IL_0710: ldarg.0
+		IL_0711: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0716: call instance int32 [UnityEngine.UI]UnityEngine.UI.Text::get_fontSize()
+		IL_071b: stloc 93
+		IL_071f: ldloc 93
+		IL_0723: ldc.i4 1
+		IL_0728: sub
+		IL_0729: stloc 18
+		IL_072d: ldarg.0
+		IL_072e: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0733: ldloc 18
+		IL_0737: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_fontSize(int32)
+		IL_073c: br IL_0741
+
+		IL_0741: ldarg.0
+		IL_0742: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0747: stloc 89
+		IL_074b: br IL_0750
+
+		IL_0750: br IL_0b5a
+
+		IL_0755: br IL_0b87
+
+		IL_075a: ldc.i4 1
+		IL_075f: stloc 4
+		IL_0763: br IL_0b8c
+
+		IL_0768: br IL_076d
+
+		IL_076d: ldstr "Unmanaged memory load: [v151 @ r15_v4+98]"
+		IL_0772: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0777: ldc.i4.0
+		IL_0778: conv.i
+		IL_0779: ldstr "Unmanaged memory load: [v151 @ r15_v4+94]"
+		IL_077e: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0783: ldc.i4.0
+		IL_0784: conv.i
+		IL_0785: add
+		IL_0786: stloc 99
+		IL_078a: ldloc 99
+		IL_078e: conv.r4
+		IL_078f: ldc.r4 0.5
+		IL_0794: conv.r4
+		IL_0795: mul
+		IL_0796: stloc 94
+		IL_079a: ldloc 94
+		IL_079e: ldc.r4 50
+		IL_07a3: clt
+		IL_07a5: stloc 98
+		IL_07a9: ldloc 94
+		IL_07ad: conv.r4
+		IL_07ae: ldc.r4 50
+		IL_07b3: conv.r4
+		IL_07b4: sub
+		IL_07b5: stloc 97
+		IL_07b9: ldloc 97
+		IL_07bd: ldc.i4 0
+		IL_07c2: conv.r4
+		IL_07c3: ceq
+		IL_07c5: stloc 96
+		IL_07c9: ldloc 98
+		IL_07cd: ldc.i4.0
+		IL_07ce: ceq
+		IL_07d0: stloc 95
+		IL_07d4: ldloc 96
+		IL_07d8: ldc.i4.0
+		IL_07d9: ceq
+		IL_07db: stloc 100
+		IL_07df: ldloc 100
+		IL_07e3: ldloc 95
+		IL_07e7: and
+		IL_07e8: stloc 4
+		IL_07ec: br IL_0b8c
+
+		IL_07f1: ldarg.0
+		IL_07f2: ldfld class [UnityEngine.UI]UnityEngine.UI.Image WRMY.Lobby.SensitivityPage::shirt
+		IL_07f7: ldnull
+		IL_07f8: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_07fd: stloc 30
+		IL_0801: ldloc 30
+		IL_0805: ldc.i4.0
+		IL_0806: ceq
+		IL_0808: stloc 101
+		IL_080c: ldloc 101
+		IL_0810: brtrue IL_08fd
+
+		IL_0815: br IL_081a
+
+		IL_081a: ldarg.0
+		IL_081b: ldfld class [UnityEngine.UI]UnityEngine.UI.Image WRMY.Lobby.SensitivityPage::shirt
+		IL_0820: call instance class [UnityEngine.CoreModule]UnityEngine.GameObject [UnityEngine.CoreModule]UnityEngine.Component::get_gameObject()
+		IL_0825: stloc 31
+		IL_0829: br IL_082e
+
+		IL_082e: ldstr "Unmanaged memory load: [v151 @ r15_v4+80]"
+		IL_0833: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0838: ldc.i4.0
+		IL_0839: conv.i
+		IL_083a: ldc.r4 50
+		IL_083f: clt
+		IL_0841: stloc 104
+		IL_0845: ldstr "Unmanaged memory load: [v151 @ r15_v4+80]"
+		IL_084a: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_084f: ldc.i4.0
+		IL_0850: conv.i
+		IL_0851: conv.r4
+		IL_0852: ldc.r4 50
+		IL_0857: conv.r4
+		IL_0858: sub
+		IL_0859: stloc 105
+		IL_085d: ldloc 105
+		IL_0861: ldc.i4 0
+		IL_0866: conv.r4
+		IL_0867: ceq
+		IL_0869: stloc 106
+		IL_086d: ldloc 104
+		IL_0871: ldloc 106
+		IL_0875: or
+		IL_0876: stloc 107
+		IL_087a: ldloc 31
+		IL_087e: ldloc 107
+		IL_0882: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+		IL_0887: ldloc 4
+		IL_088b: ldc.i4 0
+		IL_0890: ceq
+		IL_0892: stloc 109
+		IL_0896: ldloc 109
+		IL_089a: brtrue IL_08b3
+
+		IL_089f: br IL_08a4
+
+		IL_08a4: ldarg.0
+		IL_08a5: ldfld class [UnityEngine.CoreModule]UnityEngine.Sprite WRMY.Lobby.SensitivityPage::shirtPantsOff
+		IL_08aa: stloc 17
+		IL_08ae: br IL_0b91
+
+		IL_08b3: ldarg.0
+		IL_08b4: ldfld class [UnityEngine.CoreModule]UnityEngine.Sprite WRMY.Lobby.SensitivityPage::shirtPantsOn
+		IL_08b9: stloc 17
+		IL_08bd: br IL_0b91
+
+		IL_08c2: ldloc 17
+		IL_08c6: ldnull
+		IL_08c7: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_08cc: stloc 32
+		IL_08d0: ldloc 32
+		IL_08d4: ldc.i4.0
+		IL_08d5: ceq
+		IL_08d7: stloc 102
+		IL_08db: ldloc 102
+		IL_08df: brtrue IL_08fd
+
+		IL_08e4: br IL_08e9
+
+		IL_08e9: ldarg.0
+		IL_08ea: ldfld class [UnityEngine.UI]UnityEngine.UI.Image WRMY.Lobby.SensitivityPage::shirt
+		IL_08ef: ldloc 17
+		IL_08f3: call instance void [UnityEngine.UI]UnityEngine.UI.Image::set_sprite(class [UnityEngine.CoreModule]UnityEngine.Sprite)
+		IL_08f8: br IL_08fd
+
+		IL_08fd: br IL_0902
+
+		IL_0902: ldarg.0
+		IL_0903: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::pants
+		IL_0908: ldnull
+		IL_0909: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_090e: stloc 33
+		IL_0912: ldloc 33
+		IL_0916: ldc.i4.0
+		IL_0917: ceq
+		IL_0919: stloc 103
+		IL_091d: ldloc 103
+		IL_0921: brtrue IL_094d
+
+		IL_0926: br IL_092b
+
+		IL_092b: ldloc 4
+		IL_092f: ldc.i4 1
+		IL_0934: xor
+		IL_0935: stloc 108
+		IL_0939: ldarg.0
+		IL_093a: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::pants
+		IL_093f: ldloc 108
+		IL_0943: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+		IL_0948: br IL_094d
+
+		IL_094d: br IL_0952
+
+		IL_0952: ldarg.0
+		IL_0953: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::legPants
+		IL_0958: ldnull
+		IL_0959: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_095e: stloc 8
+		IL_0962: ldloc 8
+		IL_0966: ldc.i4.0
+		IL_0967: ceq
+		IL_0969: stloc 10
+		IL_096d: ldloc 10
+		IL_0971: brtrue IL_099d
+
+		IL_0976: br IL_097b
+
+		IL_097b: ldloc 4
+		IL_097f: ldc.i4 1
+		IL_0984: xor
+		IL_0985: stloc 3
+		IL_0989: ldarg.0
+		IL_098a: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::legPants
+		IL_098f: ldloc 3
+		IL_0993: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+		IL_0998: br IL_099d
+
+		IL_099d: ret
+
+		IL_099e: br IL_0b96
+
+		IL_09a3: ldloc 44
+		IL_09a7: ldloc 48
+		IL_09ab: ldlen
+		IL_09ac: conv.i4
+		IL_09ad: conv.r8
+		IL_09ae: clt
+		IL_09b0: ldc.i4.0
+		IL_09b1: ceq
+		IL_09b3: stloc 46
+		IL_09b7: ldloc 46
+		IL_09bb: brtrue IL_0167
+
+		IL_09c0: br IL_0132
+
+		IL_09c5: ldsfld string[] WRMY.Lobby.SensitivityPage::RowKeys
+		IL_09ca: stloc 36
+		IL_09ce: br IL_0245
+
+		IL_09d3: br IL_02a3
+
+		IL_09d8: ldloca 114
+		IL_09dc: call instance string [mscorlib]System.Int32::ToString()
+		IL_09e1: stloc 53
+		IL_09e5: ldloc 53
+		IL_09e9: ldstr "%"
+		IL_09ee: call string [mscorlib]System.String::Concat(string, string)
+		IL_09f3: stloc 22
+		IL_09f7: br IL_02fb
+
+		IL_09fc: ldarg.0
+		IL_09fd: ldfld class [UnityEngine.UI]UnityEngine.UI.Text[] WRMY.Lobby.SensitivityPage::_labels
+		IL_0a02: stloc 34
+		IL_0a06: br IL_0240
+
+		IL_0a0b: ldstr "Unmanaged memory load: [v151 @ r15_v4+70]"
+		IL_0a10: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0a15: ldc.i4.0
+		IL_0a16: conv.i
+		IL_0a17: ldc.i4 1
+		IL_0a1c: ceq
+		IL_0a1e: ldc.i4.0
+		IL_0a1f: ceq
+		IL_0a21: stloc 57
+		IL_0a25: ldloc 57
+		IL_0a29: brtrue IL_03b5
+
+		IL_0a2e: br IL_03a7
+
+		IL_0a33: ldloc 59
+		IL_0a37: call string UIText::Get(string)
+		IL_0a3c: stloc 60
+		IL_0a40: ldloc 55
+		IL_0a44: ldstr " : <color=#000000>"
+		IL_0a49: ldloc 60
+		IL_0a4d: ldstr "</color>"
+		IL_0a52: call string [mscorlib]System.String::Concat(string, string, string, string)
+		IL_0a57: stloc 24
+		IL_0a5b: br IL_03f4
+
+		IL_0a60: ldstr "Unmanaged memory load: [v151 @ r15_v4+70]"
+		IL_0a65: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0a6a: ldc.i4.0
+		IL_0a6b: conv.i
+		IL_0a6c: ldc.i4 1
+		IL_0a71: ceq
+		IL_0a73: ldc.i4.0
+		IL_0a74: ceq
+		IL_0a76: stloc 62
+		IL_0a7a: ldloc 62
+		IL_0a7e: brtrue IL_041d
+
+		IL_0a83: br IL_0408
+
+		IL_0a88: br IL_04a3
+
+		IL_0a8d: br IL_0546
+
+		IL_0a92: br IL_054b
+
+		IL_0a97: ldstr "Unmanaged memory load: [v151 @ r15_v4+70]"
+		IL_0a9c: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0aa1: ldc.i4.0
+		IL_0aa2: conv.i
+		IL_0aa3: ldc.i4 1
+		IL_0aa8: ceq
+		IL_0aaa: ldc.i4.0
+		IL_0aab: ceq
+		IL_0aad: stloc 71
+		IL_0ab1: ldloc 71
+		IL_0ab5: brtrue IL_0565
+
+		IL_0aba: br IL_0550
+
+		IL_0abf: br IL_05eb
+
+		IL_0ac4: ldstr "Unmanaged memory load: [v151 @ r15_v4+70]"
+		IL_0ac9: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0ace: ldc.i4.0
+		IL_0acf: conv.i
+		IL_0ad0: ldc.i4 1
+		IL_0ad5: ceq
+		IL_0ad7: ldc.i4.0
+		IL_0ad8: ceq
+		IL_0ada: stloc 80
+		IL_0ade: ldstr "sens.desc.m"
+		IL_0ae3: stloc 78
+		IL_0ae7: ldloc 80
+		IL_0aeb: brtrue IL_0ba4
+
+		IL_0af0: br IL_0693
+
+		IL_0af5: ldloc 79
+		IL_0af9: call string UIText::Get(string)
+		IL_0afe: stloc 81
+		IL_0b02: call int32 UIText::get_Language()
+		IL_0b07: stloc 83
+		IL_0b0b: ldloc 83
+		IL_0b0f: ldc.i4 2
+		IL_0b14: sub
+		IL_0b15: stloc 84
+		IL_0b19: ldloc 84
+		IL_0b1d: ldc.i4 0
+		IL_0b22: ceq
+		IL_0b24: stloc 85
+		IL_0b28: ldloc 81
+		IL_0b2c: ldloc 5
+		IL_0b30: ldloc 85
+		IL_0b34: ldc.i4 1
+		IL_0b39: call string WRMY.Lobby.SensitivityPage::FillName(string, string, bool, bool)
+		IL_0b3e: stloc 26
+		IL_0b42: br IL_06af
+
+		IL_0b47: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0b4c: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0b51: stloc 88
+		IL_0b55: br IL_0bc7
+
+		IL_0b5a: ldloc 89
+		IL_0b5e: call instance int32 [UnityEngine.UI]UnityEngine.UI.Text::get_fontSize()
+		IL_0b63: stloc 28
+		IL_0b67: ldloc 28
+		IL_0b6b: ldc.i4 14
+		IL_0b70: cgt
+		IL_0b72: ldc.i4.0
+		IL_0b73: ceq
+		IL_0b75: stloc 38
+		IL_0b79: ldloc 38
+		IL_0b7d: brtrue IL_0755
+
+		IL_0b82: br IL_06e2
+
+		IL_0b87: br IL_0bf4
+
+		IL_0b8c: br IL_07f1
+
+		IL_0b91: br IL_08c2
+
+		IL_0b96: ldsfld class DataManager DataManager::'instance'
+		IL_0b9b: stloc 0
+		IL_0b9f: br IL_0005
+
+		IL_0ba4: ldloca 116
+		IL_0ba8: call instance string [mscorlib]System.Int32::ToString()
+		IL_0bad: stloc 86
+		IL_0bb1: ldloc 78
+		IL_0bb5: ldloc 86
+		IL_0bb9: call string [mscorlib]System.String::Concat(string, string)
+		IL_0bbe: stloc 79
+		IL_0bc2: br IL_0af5
+
+		IL_0bc7: ldstr "Unmanaged memory load: [v1565 @ rax_v67 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]"
+		IL_0bcc: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0bd1: ldc.i4.0
+		IL_0bd2: conv.i
+		IL_0bd3: stloc 27
+		IL_0bd7: ldstr "Unmanaged memory load: [v360 @ rax_v68 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]"
+		IL_0bdc: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0be1: ldc.i4.0
+		IL_0be2: conv.i
+		IL_0be3: conv.r4
+		IL_0be4: ldc.r4 40
+		IL_0be9: conv.r4
+		IL_0bea: sub
+		IL_0beb: stloc 14
+		IL_0bef: br IL_06c3
+
+		IL_0bf4: ldstr "Unmanaged memory load: [v151 @ r15_v4+94]"
+		IL_0bf9: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0bfe: ldc.i4.0
+		IL_0bff: conv.i
+		IL_0c00: ldstr "Unmanaged memory load: [v151 @ r15_v4+8C]"
+		IL_0c05: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0c0a: ldc.i4.0
+		IL_0c0b: conv.i
+		IL_0c0c: add
+		IL_0c0d: stloc 90
+		IL_0c11: ldloc 90
+		IL_0c15: conv.r4
+		IL_0c16: ldc.r4 0.5
+		IL_0c1b: conv.r4
+		IL_0c1c: mul
+		IL_0c1d: stloc 91
+		IL_0c21: ldloc 91
+		IL_0c25: ldc.r4 50
+		IL_0c2a: cgt
+		IL_0c2c: ldc.i4.0
+		IL_0c2d: ceq
+		IL_0c2f: stloc 92
+		IL_0c33: ldloc 92
+		IL_0c37: brtrue IL_0768
+
+		IL_0c3c: br IL_075a
+
+		IL_0c41: ldstr "Warning: Method ends with non empty stack (-98), the output could be wrong!"
+		IL_0c46: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+	} // end of method SensitivityPage::Refresh
+
+	.method public hidebysig static 
+		string FillName (
+			string text,
+			string name,
+			bool korean,
+			[opt] bool bold
+		) cil managed 
+	{
+		.param [4] = bool(false)
+		// Method begins at RVA 0x18fcc8
+		// Header size: 12
+		// Code size: 1269 (0x4f5)
+		.maxstack 0
+		.locals init (
+			[0] bool,
+			[1] bool,
+			[2] string,
+			[3] string,
+			[4] bool,
+			[5] bool,
+			[6] bool,
+			[7] string,
+			[8] bool,
+			[9] string,
+			[10] string,
+			[11] string,
+			[12] bool,
+			[13] bool,
+			[14] int32,
+			[15] int32,
+			[16] bool,
+			[17] bool,
+			[18] bool,
+			[19] class [mscorlib]System.NullReferenceException,
+			[20] string,
+			[21] string,
+			[22] string,
+			[23] string,
+			[24] bool,
+			[25] string,
+			[26] string,
+			[27] string,
+			[28] string,
+			[29] bool,
+			[30] bool,
+			[31] bool,
+			[32] bool,
+			[33] object,
+			[34] bool,
+			[35] bool,
+			[36] bool,
+			[37] bool,
+			[38] bool,
+			[39] string,
+			[40] bool,
+			[41] string,
+			[42] char,
+			[43] object,
+			[44] bool,
+			[45] int32,
+			[46] object,
+			[47] object,
+			[48] object,
+			[49] object,
+			[50] object,
+			[51] object,
+			[52] string,
+			[53] string,
+			[54] string
+		)
+
+		IL_0000: ldstr "Unmanaged memory load: [1829A7038]"
+		IL_0005: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_000a: ldc.i4.0
+		IL_000b: conv.i
+		IL_000c: ldc.i4 0
+		IL_0011: ceq
+		IL_0013: ldc.i4.0
+		IL_0014: ceq
+		IL_0016: stloc 4
+		IL_001a: ldloc 4
+		IL_001e: brtrue IL_03bc
+
+		IL_0023: br IL_0028
+
+		IL_0028: ldc.i4 1
+		IL_002d: pop
+		IL_002e: br IL_03bc
+
+		IL_0033: ldarg name
+		IL_0037: ldc.i4 0
+		IL_003c: ceq
+		IL_003e: ldc.i4.0
+		IL_003f: ceq
+		IL_0041: stloc 6
+		IL_0045: ldarg name
+		IL_0049: stloc 7
+		IL_004d: ldloc 6
+		IL_0051: brtrue IL_03d7
+
+		IL_0056: br IL_005b
+
+		IL_005b: ldstr ""
+		IL_0060: stloc 7
+		IL_0064: br IL_03d7
+
+		IL_0069: ldloc 7
+		IL_006d: ldc.i4 0
+		IL_0072: ceq
+		IL_0074: stloc 13
+		IL_0078: ldloc 13
+		IL_007c: brtrue IL_03ae
+
+		IL_0081: br IL_0086
+
+		IL_0086: ldloc 7
+		IL_008a: ldfld int32 [mscorlib]System.String::_stringLength
+		IL_008f: ldc.i4 0
+		IL_0094: cgt
+		IL_0096: ldc.i4.0
+		IL_0097: ceq
+		IL_0099: stloc 16
+		IL_009d: ldloc 16
+		IL_00a1: brtrue IL_0133
+
+		IL_00a6: br IL_00ab
+
+		IL_00ab: ldloc 7
+		IL_00af: ldc.i4 60
+		IL_00b4: call instance int32 [mscorlib]System.String::IndexOf(char)
+		IL_00b9: stloc 14
+		IL_00bd: ldloc 14
+		IL_00c1: ldc.i4 0
+		IL_00c6: clt
+		IL_00c8: ldc.i4.0
+		IL_00c9: ceq
+		IL_00cb: stloc 17
+		IL_00cf: ldloc 17
+		IL_00d3: brtrue IL_0133
+
+		IL_00d8: br IL_00dd
+
+		IL_00dd: ldloc 7
+		IL_00e1: ldc.i4 62
+		IL_00e6: call instance int32 [mscorlib]System.String::IndexOf(char)
+		IL_00eb: stloc 15
+		IL_00ef: ldloc 15
+		IL_00f3: ldc.i4 0
+		IL_00f8: clt
+		IL_00fa: ldc.i4.0
+		IL_00fb: ceq
+		IL_00fd: stloc 18
+		IL_0101: ldloc 18
+		IL_0105: brtrue IL_0133
+
+		IL_010a: br IL_010f
+
+		IL_010f: ldstr "<b>"
+		IL_0114: ldloc 7
+		IL_0118: ldstr "</b>"
+		IL_011d: call string [mscorlib]System.String::Concat(string, string, string)
+		IL_0122: stloc 39
+		IL_0126: ldloc 39
+		IL_012a: stloc 11
+		IL_012e: br IL_03f0
+
+		IL_0133: ldloc 7
+		IL_0137: stloc 11
+		IL_013b: br IL_03f0
+
+		IL_0140: ldloc 7
+		IL_0144: call bool [mscorlib]System.String::IsNullOrEmpty(string)
+		IL_0149: stloc 24
+		IL_014d: ldarg text
+		IL_0151: stloc 10
+		IL_0155: ldloc 24
+		IL_0159: brtrue IL_0411
+
+		IL_015e: br IL_0163
+
+		IL_0163: ldloc 7
+		IL_0167: ldc.i4 0
+		IL_016c: ceq
+		IL_016e: stloc 34
+		IL_0172: ldloc 34
+		IL_0176: brtrue IL_03ae
+
+		IL_017b: br IL_0180
+
+		IL_0180: ldloc 7
+		IL_0184: ldfld int32 [mscorlib]System.String::_stringLength
+		IL_0189: ldc.i4 1
+		IL_018e: sub
+		IL_018f: stloc 45
+		IL_0193: ldloc 7
+		IL_0197: ldloc 45
+		IL_019b: call instance char [mscorlib]System.String::get_Chars(int32)
+		IL_01a0: stloc 42
+		IL_01a4: ldc.i4 21504
+		IL_01a9: ldloc 42
+		IL_01ad: add
+		IL_01ae: stloc 43
+		IL_01b2: ldloc 43
+		IL_01b6: ldc.i4 11171
+		IL_01bb: cgt
+		IL_01bd: stloc 44
+		IL_01c1: ldarg text
+		IL_01c5: stloc 10
+		IL_01c9: ldloc 44
+		IL_01cd: brtrue IL_0411
+
+		IL_01d2: br IL_01d7
+
+		IL_01d7: ldloc 42
+		IL_01db: ldc.i8 4294923264
+		IL_01e4: add
+		IL_01e5: stloc 46
+		IL_01e9: ldstr "Not implemented instruction: \"imul ebx\""
+		IL_01ee: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_01f3: ldc.i4 11171
+		IL_01f8: ldloc 46
+		IL_01fc: add
+		IL_01fd: stloc 47
+		IL_0201: ldloc 47
+		IL_0205: ldc.i4 4
+		IL_020a: shr
+		IL_020b: stloc 48
+		IL_020f: ldloc 48
+		IL_0213: ldc.i4 31
+		IL_0218: shr
+		IL_0219: stloc 49
+		IL_021d: ldloc 48
+		IL_0221: ldloc 49
+		IL_0225: add
+		IL_0226: stloc 50
+		IL_022a: ldloc 50
+		IL_022e: ldc.i4 28
+		IL_0233: mul
+		IL_0234: stloc 51
+		IL_0238: ldloc 46
+		IL_023c: ldloc 51
+		IL_0240: sub
+		IL_0241: stloc 33
+		IL_0245: ldloc 43
+		IL_0249: ldc.i4 11171
+		IL_024e: ceq
+		IL_0250: ldc.i4.0
+		IL_0251: ceq
+		IL_0253: stloc 29
+		IL_0257: ldstr "?"
+		IL_025c: stloc 20
+		IL_0260: ldloc 29
+		IL_0264: brtrue IL_042e
+
+		IL_0269: br IL_026e
+
+		IL_026e: ldstr "?"
+		IL_0273: stloc 20
+		IL_0277: br IL_042e
+
+		IL_027c: ldarg text
+		IL_0280: ldstr "{0}?(?)"
+		IL_0285: ldloc 25
+		IL_0289: call instance string [mscorlib]System.String::Replace(string, string)
+		IL_028e: stloc 52
+		IL_0292: ldloc 33
+		IL_0296: ldc.i4 0
+		IL_029b: ceq
+		IL_029d: ldc.i4.0
+		IL_029e: ceq
+		IL_02a0: stloc 30
+		IL_02a4: ldstr "?"
+		IL_02a9: stloc 21
+		IL_02ad: ldloc 30
+		IL_02b1: brtrue IL_045c
+
+		IL_02b6: br IL_02bb
+
+		IL_02bb: ldstr "?"
+		IL_02c0: stloc 21
+		IL_02c4: br IL_045c
+
+		IL_02c9: ldloc 52
+		IL_02cd: ldstr "{0}?(?)"
+		IL_02d2: ldloc 26
+		IL_02d6: call instance string [mscorlib]System.String::Replace(string, string)
+		IL_02db: stloc 53
+		IL_02df: ldloc 33
+		IL_02e3: ldc.i4 0
+		IL_02e8: ceq
+		IL_02ea: ldc.i4.0
+		IL_02eb: ceq
+		IL_02ed: stloc 31
+		IL_02f1: ldstr "?"
+		IL_02f6: stloc 22
+		IL_02fa: ldloc 31
+		IL_02fe: brtrue IL_048a
+
+		IL_0303: br IL_0308
+
+		IL_0308: ldstr "?"
+		IL_030d: stloc 22
+		IL_0311: br IL_048a
+
+		IL_0316: ldloc 53
+		IL_031a: ldstr "{0}?(?)"
+		IL_031f: ldloc 27
+		IL_0323: call instance string [mscorlib]System.String::Replace(string, string)
+		IL_0328: stloc 54
+		IL_032c: ldloc 33
+		IL_0330: ldc.i4 0
+		IL_0335: ceq
+		IL_0337: ldc.i4.0
+		IL_0338: ceq
+		IL_033a: stloc 32
+		IL_033e: ldstr "?"
+		IL_0343: stloc 23
+		IL_0347: ldloc 32
+		IL_034b: brtrue IL_04b8
+
+		IL_0350: br IL_0355
+
+		IL_0355: ldstr "?"
+		IL_035a: stloc 23
+		IL_035e: br IL_04b8
+
+		IL_0363: ldloc 54
+		IL_0367: ldstr "{0}?(?)"
+		IL_036c: ldloc 28
+		IL_0370: call instance string [mscorlib]System.String::Replace(string, string)
+		IL_0375: stloc 41
+		IL_0379: ldloc 41
+		IL_037d: stloc 10
+		IL_0381: br IL_0411
+
+		IL_0386: ldloc 10
+		IL_038a: ldstr "{0}"
+		IL_038f: ldloc 11
+		IL_0393: call instance string [mscorlib]System.String::Replace(string, string)
+		IL_0398: stloc 9
+		IL_039c: br IL_04e6
+
+		IL_03a1: ldarg text
+		IL_03a5: stloc 9
+		IL_03a9: br IL_04e6
+
+		IL_03ae: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+		IL_03b3: stloc 19
+		IL_03b7: ldloc 19
+		IL_03bb: ret
+
+		IL_03bc: ldarg text
+		IL_03c0: call bool [mscorlib]System.String::IsNullOrEmpty(string)
+		IL_03c5: stloc 5
+		IL_03c9: ldloc 5
+		IL_03cd: brtrue IL_03a1
+
+		IL_03d2: br IL_0033
+
+		IL_03d7: ldarg bold
+		IL_03db: ldc.i4.0
+		IL_03dc: ceq
+		IL_03de: stloc 8
+		IL_03e2: ldloc 8
+		IL_03e6: brtrue IL_0133
+
+		IL_03eb: br IL_0069
+
+		IL_03f0: ldarg korean
+		IL_03f4: ldc.i4.0
+		IL_03f5: ceq
+		IL_03f7: stloc 40
+		IL_03fb: ldarg text
+		IL_03ff: stloc 10
+		IL_0403: ldloc 40
+		IL_0407: brtrue IL_0411
+
+		IL_040c: br IL_0140
+
+		IL_0411: ldloc 10
+		IL_0415: ldc.i4 0
+		IL_041a: ceq
+		IL_041c: stloc 12
+		IL_0420: ldloc 12
+		IL_0424: brtrue IL_03ae
+
+		IL_0429: br IL_0386
+
+		IL_042e: ldloc 11
+		IL_0432: ldloc 20
+		IL_0436: call string [mscorlib]System.String::Concat(string, string)
+		IL_043b: stloc 25
+		IL_043f: ldarg text
+		IL_0443: ldc.i4 0
+		IL_0448: ceq
+		IL_044a: stloc 35
+		IL_044e: ldloc 35
+		IL_0452: brtrue IL_03ae
+
+		IL_0457: br IL_027c
+
+		IL_045c: ldloc 11
+		IL_0460: ldloc 21
+		IL_0464: call string [mscorlib]System.String::Concat(string, string)
+		IL_0469: stloc 26
+		IL_046d: ldloc 52
+		IL_0471: ldc.i4 0
+		IL_0476: ceq
+		IL_0478: stloc 36
+		IL_047c: ldloc 36
+		IL_0480: brtrue IL_03ae
+
+		IL_0485: br IL_02c9
+
+		IL_048a: ldloc 11
+		IL_048e: ldloc 22
+		IL_0492: call string [mscorlib]System.String::Concat(string, string)
+		IL_0497: stloc 27
+		IL_049b: ldloc 53
+		IL_049f: ldc.i4 0
+		IL_04a4: ceq
+		IL_04a6: stloc 37
+		IL_04aa: ldloc 37
+		IL_04ae: brtrue IL_03ae
+
+		IL_04b3: br IL_0316
+
+		IL_04b8: ldloc 11
+		IL_04bc: ldloc 23
+		IL_04c0: call string [mscorlib]System.String::Concat(string, string)
+		IL_04c5: stloc 28
+		IL_04c9: ldloc 54
+		IL_04cd: ldc.i4 0
+		IL_04d2: ceq
+		IL_04d4: stloc 38
+		IL_04d8: ldloc 38
+		IL_04dc: brtrue IL_03ae
+
+		IL_04e1: br IL_0363
+
+		IL_04e6: ldloc 9
+		IL_04ea: ret
+
+		IL_04eb: ldstr "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+		IL_04f0: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+	} // end of method SensitivityPage::FillName
+
+	.method private hidebysig 
+		instance void Build () cil managed 
+	{
+		// Method begins at RVA 0x1901cc
+		// Header size: 12
+		// Code size: 4646 (0x1226)
+		.maxstack 0
+		.locals init (
+			[0] class WRMY.Lobby.SensitivityPage,
+			[1] bool,
+			[2] float32,
+			[3] native int,
+			[4] bool,
+			[5] bool,
+			[6] bool,
+			[7] bool,
+			[8] class [UnityEngine.TextRenderingModule]UnityEngine.Font,
+			[9] int32,
+			[10] class [UnityEngine.TextRenderingModule]UnityEngine.Font,
+			[11] class [UnityEngine.UI]UnityEngine.UI.Text[],
+			[12] class [UnityEngine.UI]UnityEngine.UI.Text[],
+			[13] bool,
+			[14] native int,
+			[15] class [mscorlib]System.Type,
+			[16] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[17] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[18] bool,
+			[19] int32,
+			[20] bool,
+			[21] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[22] int32,
+			[23] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[24] string,
+			[25] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[26] class [UnityEngine.CoreModule]UnityEngine.RectTransform,
+			[27] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+			[28] class [UnityEngine.CoreModule]UnityEngine.Sprite,
+			[29] bool,
+			[30] native int,
+			[31] native int,
+			[32] native int,
+			[33] native int,
+			[34] bool,
+			[35] bool,
+			[36] bool,
+			[37] bool,
+			[38] bool,
+			[39] bool,
+			[40] bool,
+			[41] bool,
+			[42] bool,
+			[43] bool,
+			[44] bool,
+			[45] bool,
+			[46] bool,
+			[47] bool,
+			[48] bool,
+			[49] bool,
+			[50] bool,
+			[51] bool,
+			[52] bool,
+			[53] bool,
+			[54] bool,
+			[55] bool,
+			[56] bool,
+			[57] class [mscorlib]System.Type[],
+			[58] string,
+			[59] object,
+			[60] valuetype [mscorlib]System.RuntimeTypeHandle,
+			[61] bool,
+			[62] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[63] bool,
+			[64] object,
+			[65] object,
+			[66] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[67] bool,
+			[68] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[69] native int,
+			[70] float32,
+			[71] float32,
+			[72] float32,
+			[73] float32,
+			[74] native int,
+			[75] native int,
+			[76] class [mscorlib]System.Type[],
+			[77] object,
+			[78] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+			[79] object,
+			[80] object,
+			[81] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[82] bool,
+			[83] native int,
+			[84] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[85] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[86] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[87] native int,
+			[88] bool,
+			[89] bool,
+			[90] bool,
+			[91] bool,
+			[92] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[93] bool,
+			[94] float32,
+			[95] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[96] bool,
+			[97] int32,
+			[98] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[99] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[100] float32,
+			[101] float32,
+			[102] int32,
+			[103] valuetype [UnityEngine.CoreModule]UnityEngine.Color,
+			[104] bool,
+			[105] string,
+			[106] string,
+			[107] bool,
+			[108] native int,
+			[109] string,
+			[110] bool,
+			[111] native int,
+			[112] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[113] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[114] class LockerMiniGame.FitOneLine,
+			[115] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[116] native int,
+			[117] native int,
+			[118] class [UnityEngine.UI]UnityEngine.UI.Image,
+			[119] bool,
+			[120] float32,
+			[121] float32,
+			[122] float32,
+			[123] float32,
+			[124] bool,
+			[125] valuetype [UnityEngine.CoreModule]UnityEngine.Vector4,
+			[126] object,
+			[127] float32,
+			[128] float32,
+			[129] float32,
+			[130] float32,
+			[131] float32,
+			[132] float32,
+			[133] float32,
+			[134] bool,
+			[135] bool,
+			[136] native int,
+			[137] native int,
+			[138] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[139] native int,
+			[140] native int,
+			[141] native int,
+			[142] native int,
+			[143] native int
+		)
+
+		IL_0000: br IL_0cfb
+
+		IL_0005: ldarg.0
+		IL_0006: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_000b: ldnull
+		IL_000c: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Equality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0011: stloc 1
+		IL_0015: ldloc 1
+		IL_0019: brtrue IL_0023
+
+		IL_001e: br IL_0d00
+
+		IL_0023: br IL_0d01
+
+		IL_0028: ldsfld class DataManager DataManager::'instance'
+		IL_002d: ldnull
+		IL_002e: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0033: stloc 5
+		IL_0037: ldloc 5
+		IL_003b: ldc.i4.0
+		IL_003c: ceq
+		IL_003e: stloc 6
+		IL_0042: ldloc 6
+		IL_0046: brtrue IL_0068
+
+		IL_004b: br IL_0050
+
+		IL_0050: br IL_0d06
+
+		IL_0055: ldsfld class DataManager DataManager::'instance'
+		IL_005a: call instance class [UnityEngine.TextRenderingModule]UnityEngine.Font DataManager::GetCurrentFont()
+		IL_005f: stloc 8
+		IL_0063: br IL_0d37
+
+		IL_0068: ldnull
+		IL_0069: stloc 8
+		IL_006d: br IL_0d37
+
+		IL_0072: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_0077: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_007c: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0081: stloc 15
+		IL_0085: ldloc 57
+		IL_0089: ldc.i4 0
+		IL_008e: ceq
+		IL_0090: stloc 34
+		IL_0094: ldnull
+		IL_0095: stloc 58
+		IL_0099: ldnull
+		IL_009a: stloc 76
+		IL_009e: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_00a3: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_00a8: stloc 60
+		IL_00ac: ldloc 34
+		IL_00b0: brtrue IL_0cef
+
+		IL_00b5: br IL_00ba
+
+		IL_00ba: ldloc 15
+		IL_00be: ldc.i4 0
+		IL_00c3: ceq
+		IL_00c5: stloc 63
+		IL_00c9: ldloc 63
+		IL_00cd: brtrue IL_0123
+
+		IL_00d2: br IL_00d7
+
+		IL_00d7: ldloc 57
+		IL_00db: stloc 69
+		IL_00df: ldstr "Unmanaged memory load: [v1083 @ rdx_v92 (Il2CppClass<System.Type[]>)+40]"
+		IL_00e4: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_00e9: ldc.i4.0
+		IL_00ea: conv.i
+		IL_00eb: stloc 58
+		IL_00ef: ldstr "Method not found @18032B9C0"
+		IL_00f4: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_00f9: ldloc 59
+		IL_00fd: ldc.i4 0
+		IL_0102: ceq
+		IL_0104: stloc 61
+		IL_0108: ldnull
+		IL_0109: stloc 76
+		IL_010d: ldloc 15
+		IL_0111: stloc 60
+		IL_0115: ldloc 61
+		IL_0119: brtrue IL_0d54
+
+		IL_011e: br IL_0123
+
+		IL_0123: ldloc 57
+		IL_0127: ldc.i4 0
+		IL_012c: ldloc 15
+		IL_0130: stelem [mscorlib]System.Type
+		IL_0135: ldstr "Layout"
+		IL_013a: ldloc 57
+		IL_013e: newobj instance void [UnityEngine.CoreModule]UnityEngine.GameObject::.ctor(string, class [mscorlib]System.Type[])
+		IL_0143: stloc 78
+		IL_0147: br IL_014c
+
+		IL_014c: nop
+		IL_014d: ldloc 78
+		IL_0151: ldc.i4 0
+		IL_0156: ceq
+		IL_0158: stloc 35
+		IL_015c: ldnull
+		IL_015d: stloc 74
+		IL_0161: ldstr "Layout"
+		IL_0166: stloc 58
+		IL_016a: ldloc 57
+		IL_016e: stloc 76
+		IL_0172: ldloc 78
+		IL_0176: stloc 60
+		IL_017a: ldloc 35
+		IL_017e: brtrue IL_0cef
+
+		IL_0183: br IL_0188
+
+		IL_0188: ldloc 78
+		IL_018c: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.GameObject::get_transform()
+		IL_0191: stloc 86
+		IL_0195: ldloc 86
+		IL_0199: ldc.i4 0
+		IL_019e: ceq
+		IL_01a0: ldc.i4.0
+		IL_01a1: ceq
+		IL_01a3: stloc 90
+		IL_01a7: ldloc 90
+		IL_01ab: brtrue IL_01c1
+
+		IL_01b0: br IL_01b5
+
+		IL_01b5: ldarg.0
+		IL_01b6: ldnull
+		IL_01b7: stfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_01bc: br IL_0243
+
+		IL_01c1: ldloc 86
+		IL_01c5: callvirt instance class [mscorlib]System.Type [mscorlib]System.Object::GetType()
+		IL_01ca: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_01cf: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_01d4: ceq
+		IL_01d6: ldc.i4.0
+		IL_01d7: ceq
+		IL_01d9: stloc 91
+		IL_01dd: ldnull
+		IL_01de: stloc 92
+		IL_01e2: ldloc 91
+		IL_01e6: brtrue IL_0d81
+
+		IL_01eb: br IL_01f0
+
+		IL_01f0: ldloc 86
+		IL_01f4: stloc 92
+		IL_01f8: br IL_0d81
+
+		IL_01fd: ldarg.0
+		IL_01fe: ldloc 92
+		IL_0202: stfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0207: ldloc 86
+		IL_020b: callvirt instance class [mscorlib]System.Type [mscorlib]System.Object::GetType()
+		IL_0210: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_0215: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_021a: ceq
+		IL_021c: ldc.i4.0
+		IL_021d: ceq
+		IL_021f: stloc 88
+		IL_0223: ldnull
+		IL_0224: stloc 85
+		IL_0228: ldloc 88
+		IL_022c: brtrue IL_0db9
+
+		IL_0231: br IL_0236
+
+		IL_0236: ldloc 86
+		IL_023a: stloc 85
+		IL_023e: br IL_0db9
+
+		IL_0243: ldarg.0
+		IL_0244: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.Component::get_transform()
+		IL_0249: stloc 16
+		IL_024d: br IL_0252
+
+		IL_0252: ldarg.0
+		IL_0253: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0258: ldc.i4 0
+		IL_025d: ceq
+		IL_025f: stloc 36
+		IL_0263: ldnull
+		IL_0264: stloc 74
+		IL_0268: ldnull
+		IL_0269: stloc 58
+		IL_026d: ldloc 57
+		IL_0271: stloc 76
+		IL_0275: ldarg.0
+		IL_0276: stloc 60
+		IL_027a: ldloc 36
+		IL_027e: brtrue IL_0cef
+
+		IL_0283: br IL_0288
+
+		IL_0288: ldarg.0
+		IL_0289: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_028e: ldloc 16
+		IL_0292: ldc.i4 0
+		IL_0297: call instance void [UnityEngine.CoreModule]UnityEngine.Transform::SetParent(class [UnityEngine.CoreModule]UnityEngine.Transform, bool)
+		IL_029c: ldarg.0
+		IL_029d: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_02a2: ldc.i4 0
+		IL_02a7: ceq
+		IL_02a9: stloc 37
+		IL_02ad: ldc.r4 0.5
+		IL_02b2: stloc 73
+		IL_02b6: ldnull
+		IL_02b7: stloc 74
+		IL_02bb: ldloc 16
+		IL_02bf: stloc 58
+		IL_02c3: ldnull
+		IL_02c4: stloc 76
+		IL_02c8: ldarg.0
+		IL_02c9: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_02ce: stloc 60
+		IL_02d2: ldloc 37
+		IL_02d6: brtrue IL_0cef
+
+		IL_02db: br IL_02e0
+
+		IL_02e0: ldarg.0
+		IL_02e1: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_02e6: ldloc 94
+		IL_02ea: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_pivot(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_02ef: ldarg.0
+		IL_02f0: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_02f5: ldloc 94
+		IL_02f9: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_anchorMax(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_02fe: br IL_0303
+
+		IL_0303: ldarg.0
+		IL_0304: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0309: ldloc 94
+		IL_030d: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_anchorMin(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_0312: ldarg.0
+		IL_0313: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0318: ldc.i4 0
+		IL_031d: ceq
+		IL_031f: stloc 38
+		IL_0323: ldc.r4 972
+		IL_0328: stloc 73
+		IL_032c: ldnull
+		IL_032d: stloc 74
+		IL_0331: ldloc 94
+		IL_0335: stloc 58
+		IL_0339: ldnull
+		IL_033a: stloc 76
+		IL_033e: ldarg.0
+		IL_033f: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0344: stloc 60
+		IL_0348: ldloc 38
+		IL_034c: brtrue IL_0cef
+
+		IL_0351: br IL_0356
+
+		IL_0356: ldarg.0
+		IL_0357: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_035c: ldloc 94
+		IL_0360: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_sizeDelta(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_0365: ldarg.0
+		IL_0366: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_036b: stloc 60
+		IL_036f: br IL_0df1
+
+		IL_0374: ldarg.0
+		IL_0375: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_037a: ldloc 94
+		IL_037e: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_anchoredPosition(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_0383: br IL_0388
+
+		IL_0388: ldarg.0
+		IL_0389: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::oldContents
+		IL_038e: ldnull
+		IL_038f: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Equality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0394: stloc 20
+		IL_0398: ldloc 20
+		IL_039c: brtrue IL_03a6
+
+		IL_03a1: br IL_04c5
+
+		IL_03a6: ldarg.0
+		IL_03a7: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.Component::get_transform()
+		IL_03ac: stloc 17
+		IL_03b0: ldloc 17
+		IL_03b4: ldc.i4 0
+		IL_03b9: ceq
+		IL_03bb: stloc 39
+		IL_03bf: ldloc 94
+		IL_03c3: stloc 72
+		IL_03c7: ldnull
+		IL_03c8: stloc 74
+		IL_03cc: ldnull
+		IL_03cd: stloc 58
+		IL_03d1: ldnull
+		IL_03d2: stloc 76
+		IL_03d6: ldarg.0
+		IL_03d7: stloc 60
+		IL_03db: ldloc 39
+		IL_03df: brtrue IL_0cef
+
+		IL_03e4: br IL_03e9
+
+		IL_03e9: ldloc 17
+		IL_03ed: ldstr "XButton"
+		IL_03f2: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.Transform::Find(string)
+		IL_03f7: stloc 95
+		IL_03fb: br IL_0400
+
+		IL_0400: ldloc 95
+		IL_0404: ldnull
+		IL_0405: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_040a: stloc 18
+		IL_040e: ldloc 18
+		IL_0412: ldc.i4.0
+		IL_0413: ceq
+		IL_0415: stloc 96
+		IL_0419: ldloc 96
+		IL_041d: brtrue IL_05ba
+
+		IL_0422: br IL_0427
+
+		IL_0427: ldloc 95
+		IL_042b: ldc.i4 0
+		IL_0430: ceq
+		IL_0432: stloc 40
+		IL_0436: ldloc 94
+		IL_043a: stloc 72
+		IL_043e: ldnull
+		IL_043f: stloc 74
+		IL_0443: ldnull
+		IL_0444: stloc 58
+		IL_0448: ldnull
+		IL_0449: stloc 76
+		IL_044d: ldloc 95
+		IL_0451: stloc 60
+		IL_0455: ldloc 40
+		IL_0459: brtrue IL_0cef
+
+		IL_045e: br IL_0463
+
+		IL_0463: ldloc 95
+		IL_0467: call instance int32 [UnityEngine.CoreModule]UnityEngine.Transform::GetSiblingIndex()
+		IL_046c: stloc 19
+		IL_0470: ldarg.0
+		IL_0471: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0476: ldc.i4 0
+		IL_047b: ceq
+		IL_047d: stloc 41
+		IL_0481: ldloc 94
+		IL_0485: stloc 72
+		IL_0489: ldnull
+		IL_048a: stloc 74
+		IL_048e: ldnull
+		IL_048f: stloc 58
+		IL_0493: ldnull
+		IL_0494: stloc 76
+		IL_0498: ldloc 95
+		IL_049c: stloc 60
+		IL_04a0: ldloc 41
+		IL_04a4: brtrue IL_0cef
+
+		IL_04a9: br IL_04ae
+
+		IL_04ae: ldloc 19
+		IL_04b2: stloc 97
+		IL_04b6: ldarg.0
+		IL_04b7: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_04bc: stloc 98
+		IL_04c0: br IL_0e58
+
+		IL_04c5: ldarg.0
+		IL_04c6: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::oldContents
+		IL_04cb: ldc.i4 0
+		IL_04d0: ceq
+		IL_04d2: stloc 42
+		IL_04d6: ldloc 94
+		IL_04da: stloc 72
+		IL_04de: ldnull
+		IL_04df: stloc 74
+		IL_04e3: ldnull
+		IL_04e4: stloc 58
+		IL_04e8: ldnull
+		IL_04e9: stloc 76
+		IL_04ed: ldarg.0
+		IL_04ee: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::oldContents
+		IL_04f3: stloc 60
+		IL_04f7: ldloc 42
+		IL_04fb: brtrue IL_0cef
+
+		IL_0500: br IL_0505
+
+		IL_0505: ldarg.0
+		IL_0506: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::oldContents
+		IL_050b: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.GameObject::get_transform()
+		IL_0510: stloc 21
+		IL_0514: ldloc 21
+		IL_0518: ldc.i4 0
+		IL_051d: ceq
+		IL_051f: stloc 43
+		IL_0523: ldloc 94
+		IL_0527: stloc 72
+		IL_052b: ldnull
+		IL_052c: stloc 74
+		IL_0530: ldnull
+		IL_0531: stloc 58
+		IL_0535: ldnull
+		IL_0536: stloc 76
+		IL_053a: ldarg.0
+		IL_053b: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.SensitivityPage::oldContents
+		IL_0540: stloc 60
+		IL_0544: ldloc 43
+		IL_0548: brtrue IL_0cef
+
+		IL_054d: br IL_0552
+
+		IL_0552: ldloc 21
+		IL_0556: call instance int32 [UnityEngine.CoreModule]UnityEngine.Transform::GetSiblingIndex()
+		IL_055b: stloc 22
+		IL_055f: ldarg.0
+		IL_0560: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0565: ldc.i4 0
+		IL_056a: ceq
+		IL_056c: stloc 44
+		IL_0570: ldloc 94
+		IL_0574: stloc 72
+		IL_0578: ldnull
+		IL_0579: stloc 74
+		IL_057d: ldnull
+		IL_057e: stloc 58
+		IL_0582: ldnull
+		IL_0583: stloc 76
+		IL_0587: ldloc 21
+		IL_058b: stloc 60
+		IL_058f: ldloc 44
+		IL_0593: brtrue IL_0cef
+
+		IL_0598: br IL_059d
+
+		IL_059d: ldloc 22
+		IL_05a1: ldc.i4 1
+		IL_05a6: add
+		IL_05a7: stloc 97
+		IL_05ab: ldarg.0
+		IL_05ac: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_05b1: stloc 98
+		IL_05b5: br IL_0e58
+
+		IL_05ba: br IL_0e6a
+
+		IL_05bf: ldstr "Unmanaged memory load: [v973 @ rdx_v12 (System.String)+20+v509 @ stack_8_v10 (System.Int32)*4]"
+		IL_05c4: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_05c9: ldc.i4.0
+		IL_05ca: conv.i
+		IL_05cb: conv.r4
+		IL_05cc: ldc.r4 23
+		IL_05d1: conv.r4
+		IL_05d2: sub
+		IL_05d3: stloc 71
+		IL_05d7: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Color WRMY.Lobby.SensitivityPage::Pink
+		IL_05dc: stloc 72
+		IL_05e0: ldarg.0
+		IL_05e1: ldloc 106
+		IL_05e5: ldc.r4 698
+		IL_05ea: ldloc 71
+		IL_05ee: ldloc 100
+		IL_05f2: ldloc 101
+		IL_05f6: ldloc 102
+		IL_05fa: ldloc 103
+		IL_05fe: ldc.r4 220
+		IL_0603: ldc.r4 46
+		IL_0608: call instance class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::NewText(string, float32, float32, float32, float32, int32, valuetype [UnityEngine.CoreModule]UnityEngine.Color, valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor, valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle)
+		IL_060d: stloc 23
+		IL_0611: ldarg.0
+		IL_0612: ldfld class [UnityEngine.UI]UnityEngine.UI.Text[] WRMY.Lobby.SensitivityPage::_labels
+		IL_0617: ldc.i4 0
+		IL_061c: ceq
+		IL_061e: stloc 45
+		IL_0622: ldc.r4 698
+		IL_0627: stloc 70
+		IL_062b: ldloc 106
+		IL_062f: stloc 58
+		IL_0633: ldnull
+		IL_0634: stloc 76
+		IL_0638: ldarg.0
+		IL_0639: stloc 60
+		IL_063d: ldloc 45
+		IL_0641: brtrue IL_0cef
+
+		IL_0646: br IL_064b
+
+		IL_064b: ldloc 23
+		IL_064f: ldc.i4 0
+		IL_0654: ceq
+		IL_0656: stloc 107
+		IL_065a: ldloc 107
+		IL_065e: brtrue IL_06bd
+
+		IL_0663: br IL_0668
+
+		IL_0668: ldloc 12
+		IL_066c: stloc 108
+		IL_0670: ldstr "Unmanaged memory load: [v1652 @ rdx_v78 (Il2CppClass<UnityEngine.UI.Text[]>)+40]"
+		IL_0675: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_067a: ldc.i4.0
+		IL_067b: conv.i
+		IL_067c: stloc 64
+		IL_0680: ldstr "Method not found @18032B9C0"
+		IL_0685: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_068a: ldloc 65
+		IL_068e: ldc.i4 0
+		IL_0693: ceq
+		IL_0695: stloc 67
+		IL_0699: ldc.r4 698
+		IL_069e: stloc 70
+		IL_06a2: ldnull
+		IL_06a3: stloc 76
+		IL_06a7: ldloc 23
+		IL_06ab: stloc 66
+		IL_06af: ldloc 67
+		IL_06b3: brtrue IL_0f1d
+
+		IL_06b8: br IL_06bd
+
+		IL_06bd: ldloc 12
+		IL_06c1: ldloc 10
+		IL_06c5: ldloc 23
+		IL_06c9: stelem [UnityEngine.UI]UnityEngine.UI.Text
+		IL_06ce: ldarg.0
+		IL_06cf: ldfld class [UnityEngine.UI]UnityEngine.UI.Text[] WRMY.Lobby.SensitivityPage::_values
+		IL_06d4: stloc 11
+		IL_06d8: ldloca 9
+		IL_06dc: call instance string [mscorlib]System.Int32::ToString()
+		IL_06e1: stloc 109
+		IL_06e5: br IL_06ea
+
+		IL_06ea: ldstr "Value"
+		IL_06ef: ldloc 109
+		IL_06f3: call string [mscorlib]System.String::Concat(string, string)
+		IL_06f8: stloc 24
+		IL_06fc: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0701: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0706: stloc 3
+		IL_070a: ldstr "Unmanaged memory load: [v159 @ r9_v11 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]"
+		IL_070f: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0714: ldc.i4.0
+		IL_0715: conv.i
+		IL_0716: stloc 32
+		IL_071a: ldsfld float32[] WRMY.Lobby.SensitivityPage::RowY
+		IL_071f: stloc 58
+		IL_0723: ldsfld float32[] WRMY.Lobby.SensitivityPage::RowY
+		IL_0728: ldc.i4 0
+		IL_072d: ceq
+		IL_072f: stloc 46
+		IL_0733: ldc.r4 698
+		IL_0738: stloc 70
+		IL_073c: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0741: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0746: stloc 74
+		IL_074a: ldnull
+		IL_074b: stloc 76
+		IL_074f: ldloc 32
+		IL_0753: stloc 60
+		IL_0757: ldloc 46
+		IL_075b: brtrue IL_0cef
+
+		IL_0760: br IL_0765
+
+		IL_0765: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Color WRMY.Lobby.SensitivityPage::Value
+		IL_076a: stloc 72
+		IL_076e: ldstr "Unmanaged memory load: [v973 @ rdx_v12 (System.String)+20+v509 @ stack_8_v10 (System.Int32)*4]"
+		IL_0773: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0778: ldc.i4.0
+		IL_0779: conv.i
+		IL_077a: conv.r4
+		IL_077b: ldc.r4 23
+		IL_0780: conv.r4
+		IL_0781: sub
+		IL_0782: stloc 71
+		IL_0786: ldarg.0
+		IL_0787: ldloc 24
+		IL_078b: ldc.r4 904
+		IL_0790: ldloc 71
+		IL_0794: ldloc 100
+		IL_0798: ldloc 101
+		IL_079c: ldloc 102
+		IL_07a0: ldloc 103
+		IL_07a4: ldc.r4 120
+		IL_07a9: ldc.r4 46
+		IL_07ae: call instance class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::NewText(string, float32, float32, float32, float32, int32, valuetype [UnityEngine.CoreModule]UnityEngine.Color, valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor, valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle)
+		IL_07b3: stloc 25
+		IL_07b7: ldarg.0
+		IL_07b8: ldfld class [UnityEngine.UI]UnityEngine.UI.Text[] WRMY.Lobby.SensitivityPage::_values
+		IL_07bd: ldc.i4 0
+		IL_07c2: ceq
+		IL_07c4: stloc 47
+		IL_07c8: ldc.r4 904
+		IL_07cd: stloc 70
+		IL_07d1: ldtoken WRMY.Lobby.SensitivityPage
+		IL_07d6: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_07db: stloc 74
+		IL_07df: ldloc 24
+		IL_07e3: stloc 58
+		IL_07e7: ldloc 9
+		IL_07eb: stloc 76
+		IL_07ef: ldarg.0
+		IL_07f0: stloc 60
+		IL_07f4: ldloc 47
+		IL_07f8: brtrue IL_0cef
+
+		IL_07fd: br IL_0802
+
+		IL_0802: ldloc 25
+		IL_0806: ldc.i4 0
+		IL_080b: ceq
+		IL_080d: stloc 110
+		IL_0811: ldloc 110
+		IL_0815: brtrue IL_0885
+
+		IL_081a: br IL_081f
+
+		IL_081f: ldloc 11
+		IL_0823: stloc 111
+		IL_0827: ldstr "Unmanaged memory load: [v1684 @ rdx_v76 (Il2CppClass<UnityEngine.UI.Text[]>)+40]"
+		IL_082c: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0831: ldc.i4.0
+		IL_0832: conv.i
+		IL_0833: stloc 79
+		IL_0837: ldstr "Method not found @18032B9C0"
+		IL_083c: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0841: ldloc 80
+		IL_0845: ldc.i4 0
+		IL_084a: ceq
+		IL_084c: stloc 82
+		IL_0850: ldc.r4 904
+		IL_0855: stloc 70
+		IL_0859: ldtoken WRMY.Lobby.SensitivityPage
+		IL_085e: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0863: stloc 74
+		IL_0867: ldloc 9
+		IL_086b: stloc 76
+		IL_086f: ldloc 25
+		IL_0873: stloc 81
+		IL_0877: ldloc 82
+		IL_087b: brtrue IL_0f43
+
+		IL_0880: br IL_0885
+
+		IL_0885: ldloc 11
+		IL_0889: ldloc 9
+		IL_088d: ldloc 25
+		IL_0891: stelem [UnityEngine.UI]UnityEngine.UI.Text
+		IL_0896: ldloc 9
+		IL_089a: ldc.i4 1
+		IL_089f: add
+		IL_08a0: stloc 10
+		IL_08a4: ldloc 10
+		IL_08a8: ldc.i4 5
+		IL_08ad: clt
+		IL_08af: stloc 104
+		IL_08b3: ldc.r4 904
+		IL_08b8: stloc 70
+		IL_08bc: ldtoken WRMY.Lobby.SensitivityPage
+		IL_08c1: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_08c6: stloc 74
+		IL_08ca: ldloc 104
+		IL_08ce: brtrue IL_0f68
+
+		IL_08d3: br IL_08d8
+
+		IL_08d8: br IL_0fa4
+
+		IL_08dd: ldarg.0
+		IL_08de: ldloc 113
+		IL_08e2: stfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_trait
+		IL_08e7: ldarg.0
+		IL_08e8: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_trait
+		IL_08ed: ldc.i4 0
+		IL_08f2: ceq
+		IL_08f4: stloc 48
+		IL_08f8: ldc.r4 698
+		IL_08fd: stloc 70
+		IL_0901: ldc.r4 535
+		IL_0906: stloc 71
+		IL_090a: ldc.r4 238
+		IL_090f: stloc 72
+		IL_0913: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0918: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_091d: stloc 74
+		IL_0921: ldloc 113
+		IL_0925: stloc 58
+		IL_0929: ldloc 9
+		IL_092d: stloc 76
+		IL_0931: ldarg.0
+		IL_0932: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_trait
+		IL_0937: stloc 60
+		IL_093b: ldloc 48
+		IL_093f: brtrue IL_0cef
+
+		IL_0944: br IL_0949
+
+		IL_0949: ldarg.0
+		IL_094a: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_trait
+		IL_094f: ldc.i4 1
+		IL_0954: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_supportRichText(bool)
+		IL_0959: ldarg.0
+		IL_095a: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_trait
+		IL_095f: ldc.i4 18
+		IL_0964: call class LockerMiniGame.FitOneLine LockerMiniGame.FitOneLine::Add(class [UnityEngine.UI]UnityEngine.UI.Text, int32)
+		IL_0969: stloc 114
+		IL_096d: br IL_0972
+
+		IL_0972: ldarg.0
+		IL_0973: ldstr "TendencyValue"
+		IL_0978: ldc.r4 944
+		IL_097d: ldc.r4 535
+		IL_0982: ldloc 100
+		IL_0986: ldloc 101
+		IL_098a: ldloc 102
+		IL_098e: ldloc 103
+		IL_0992: ldc.r4 80
+		IL_0997: ldc.r4 46
+		IL_099c: call instance class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::NewText(string, float32, float32, float32, float32, int32, valuetype [UnityEngine.CoreModule]UnityEngine.Color, valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor, valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle)
+		IL_09a1: stloc 115
+		IL_09a5: ldarg.0
+		IL_09a6: ldloc 115
+		IL_09aa: stfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_traitValue
+		IL_09af: br IL_09b4
+
+		IL_09b4: ldtoken WRMY.Lobby.SensitivityPage
+		IL_09b9: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_09be: stloc 116
+		IL_09c2: ldstr "Unmanaged memory load: [v1762 @ rcx_v73 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]"
+		IL_09c7: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_09cc: ldc.i4.0
+		IL_09cd: conv.i
+		IL_09ce: stloc 117
+		IL_09d2: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Rect WRMY.Lobby.SensitivityPage::BoxRect
+		IL_09d7: stloc 70
+		IL_09db: ldstr "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+C]"
+		IL_09e0: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_09e5: ldc.i4.0
+		IL_09e6: conv.i
+		IL_09e7: stloc 71
+		IL_09eb: ldstr "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+10]"
+		IL_09f0: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_09f5: ldc.i4.0
+		IL_09f6: conv.i
+		IL_09f7: stloc 73
+		IL_09fb: ldstr "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]"
+		IL_0a00: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0a05: ldc.i4.0
+		IL_0a06: conv.i
+		IL_0a07: stloc 72
+		IL_0a0b: ldarg.0
+		IL_0a0c: ldstr "DescriptionBox"
+		IL_0a11: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Rect WRMY.Lobby.SensitivityPage::BoxRect
+		IL_0a16: ldstr "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+C]"
+		IL_0a1b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0a20: ldc.i4.0
+		IL_0a21: conv.i
+		IL_0a22: ldloc 100
+		IL_0a26: ldloc 101
+		IL_0a2a: call instance class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::Place(string, float32, float32, float32, float32)
+		IL_0a2f: stloc 26
+		IL_0a33: ldloc 26
+		IL_0a37: ldc.i4 0
+		IL_0a3c: ceq
+		IL_0a3e: stloc 49
+		IL_0a42: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0a47: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0a4c: stloc 74
+		IL_0a50: ldstr "DescriptionBox"
+		IL_0a55: stloc 58
+		IL_0a59: ldnull
+		IL_0a5a: stloc 76
+		IL_0a5e: ldarg.0
+		IL_0a5f: stloc 60
+		IL_0a63: ldloc 49
+		IL_0a67: brtrue IL_0cef
+
+		IL_0a6c: br IL_0a71
+
+		IL_0a71: ldloc 26
+		IL_0a75: call instance class [UnityEngine.CoreModule]UnityEngine.GameObject [UnityEngine.CoreModule]UnityEngine.Component::get_gameObject()
+		IL_0a7a: stloc 27
+		IL_0a7e: ldloc 27
+		IL_0a82: ldc.i4 0
+		IL_0a87: ceq
+		IL_0a89: stloc 50
+		IL_0a8d: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0a92: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0a97: stloc 74
+		IL_0a9b: ldnull
+		IL_0a9c: stloc 58
+		IL_0aa0: ldnull
+		IL_0aa1: stloc 76
+		IL_0aa5: ldloc 26
+		IL_0aa9: stloc 60
+		IL_0aad: ldloc 50
+		IL_0ab1: brtrue IL_0cef
+
+		IL_0ab6: br IL_0abb
+
+		IL_0abb: ldloc 27
+		IL_0abf: call instance !!0 [UnityEngine.CoreModule]UnityEngine.GameObject::AddComponent<class [UnityEngine.UI]UnityEngine.UI.Image>()
+		IL_0ac4: stloc 118
+		IL_0ac8: ldstr "Sensitivity/SensitivityBox"
+		IL_0acd: call !!0 [UnityEngine.CoreModule]UnityEngine.Resources::Load<class [UnityEngine.CoreModule]UnityEngine.Sprite>(string)
+		IL_0ad2: stloc 28
+		IL_0ad6: br IL_0adb
+
+		IL_0adb: ldloc 118
+		IL_0adf: ldc.i4 0
+		IL_0ae4: ceq
+		IL_0ae6: stloc 51
+		IL_0aea: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0aef: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0af4: stloc 74
+		IL_0af8: ldc.i4.0
+		IL_0af9: conv.i
+		IL_0afa: stloc 58
+		IL_0afe: ldnull
+		IL_0aff: stloc 76
+		IL_0b03: ldstr "Sensitivity/SensitivityBox"
+		IL_0b08: stloc 60
+		IL_0b0c: ldloc 51
+		IL_0b10: brtrue IL_0cef
+
+		IL_0b15: br IL_0b1a
+
+		IL_0b1a: ldloc 118
+		IL_0b1e: ldloc 28
+		IL_0b22: call instance void [UnityEngine.UI]UnityEngine.UI.Image::set_sprite(class [UnityEngine.CoreModule]UnityEngine.Sprite)
+		IL_0b27: br IL_0b2c
+
+		IL_0b2c: ldloc 118
+		IL_0b30: ldfld class [UnityEngine.CoreModule]UnityEngine.Sprite [UnityEngine.UI]UnityEngine.UI.Image::m_Sprite
+		IL_0b35: ldnull
+		IL_0b36: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0b3b: stloc 29
+		IL_0b3f: ldloc 29
+		IL_0b43: ldc.i4.0
+		IL_0b44: ceq
+		IL_0b46: stloc 119
+		IL_0b4a: ldloc 119
+		IL_0b4e: brtrue IL_0bbe
+
+		IL_0b53: br IL_0b58
+
+		IL_0b58: ldloc 118
+		IL_0b5c: ldfld class [UnityEngine.CoreModule]UnityEngine.Sprite [UnityEngine.UI]UnityEngine.UI.Image::m_Sprite
+		IL_0b61: ldc.i4 0
+		IL_0b66: ceq
+		IL_0b68: stloc 52
+		IL_0b6c: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0b71: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0b76: stloc 74
+		IL_0b7a: ldloc 118
+		IL_0b7e: ldfld class [UnityEngine.CoreModule]UnityEngine.Sprite [UnityEngine.UI]UnityEngine.UI.Image::m_Sprite
+		IL_0b83: stloc 58
+		IL_0b87: ldnull
+		IL_0b88: stloc 76
+		IL_0b8c: ldloc 118
+		IL_0b90: ldfld class [UnityEngine.CoreModule]UnityEngine.Sprite [UnityEngine.UI]UnityEngine.UI.Image::m_Sprite
+		IL_0b95: stloc 60
+		IL_0b99: ldloc 52
+		IL_0b9d: brtrue IL_0cef
+
+		IL_0ba2: br IL_0ba7
+
+		IL_0ba7: ldloc 118
+		IL_0bab: ldfld class [UnityEngine.CoreModule]UnityEngine.Sprite [UnityEngine.UI]UnityEngine.UI.Image::m_Sprite
+		IL_0bb0: call instance valuetype [UnityEngine.CoreModule]UnityEngine.Vector4 [UnityEngine.CoreModule]UnityEngine.Sprite::get_border()
+		IL_0bb5: stloc 125
+		IL_0bb9: br IL_1019
+
+		IL_0bbe: ldc.i4 0
+		IL_0bc3: stloc 13
+		IL_0bc7: br IL_11fc
+
+		IL_0bcc: ldloc 118
+		IL_0bd0: ldfld class [UnityEngine.CoreModule]UnityEngine.Sprite [UnityEngine.UI]UnityEngine.UI.Image::m_Sprite
+		IL_0bd5: ldnull
+		IL_0bd6: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Equality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0bdb: stloc 134
+		IL_0bdf: ldloc 134
+		IL_0be3: ldc.i4.0
+		IL_0be4: ceq
+		IL_0be6: stloc 135
+		IL_0bea: ldloc 135
+		IL_0bee: brtrue IL_0c0c
+
+		IL_0bf3: br IL_0bf8
+
+		IL_0bf8: br IL_0bfd
+
+		IL_0bfd: ldstr "[Sensitivity] Missing Resources/Sensitivity/SensitivityBox.png"
+		IL_0c02: call void [UnityEngine.CoreModule]UnityEngine.Debug::LogWarning(object)
+		IL_0c07: br IL_0c0c
+
+		IL_0c0c: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0c11: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0c16: stloc 136
+		IL_0c1a: br IL_10ed
+
+		IL_0c1f: ldarg.0
+		IL_0c20: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0c25: ldc.r4 1.15
+		IL_0c2a: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_lineSpacing(float32)
+		IL_0c2f: ldarg.0
+		IL_0c30: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0c35: ldc.i4 0
+		IL_0c3a: ceq
+		IL_0c3c: stloc 54
+		IL_0c40: ldc.r4 1.15
+		IL_0c45: stloc 73
+		IL_0c49: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0c4e: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0c53: stloc 74
+		IL_0c57: ldloc 138
+		IL_0c5b: stloc 58
+		IL_0c5f: ldnull
+		IL_0c60: stloc 76
+		IL_0c64: ldarg.0
+		IL_0c65: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0c6a: stloc 60
+		IL_0c6e: ldloc 54
+		IL_0c72: brtrue IL_0cef
+
+		IL_0c77: br IL_0c7c
+
+		IL_0c7c: ldarg.0
+		IL_0c7d: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0c82: ldc.i4 1
+		IL_0c87: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_supportRichText(bool)
+		IL_0c8c: ldarg.0
+		IL_0c8d: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0c92: ldc.i4 0
+		IL_0c97: ceq
+		IL_0c99: stloc 4
+		IL_0c9d: ldc.r4 1.15
+		IL_0ca2: stloc 73
+		IL_0ca6: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0cab: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0cb0: stloc 74
+		IL_0cb4: ldc.i4 1
+		IL_0cb9: stloc 58
+		IL_0cbd: ldnull
+		IL_0cbe: stloc 76
+		IL_0cc2: ldarg.0
+		IL_0cc3: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0cc8: stloc 60
+		IL_0ccc: ldloc 4
+		IL_0cd0: brtrue IL_0cef
+
+		IL_0cd5: br IL_0cda
+
+		IL_0cda: ldarg.0
+		IL_0cdb: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_0ce0: ldc.i4 0
+		IL_0ce5: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_resizeTextForBestFit(bool)
+		IL_0cea: br IL_0d00
+
+		IL_0cef: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+		IL_0cf4: throw
+
+		IL_0cf5: nop
+		IL_0cf6: br IL_0d54
+
+		IL_0cfb: br IL_0005
+
+		IL_0d00: ret
+
+		IL_0d01: br IL_0028
+
+		IL_0d06: ldsfld class DataManager DataManager::'instance'
+		IL_0d0b: ldc.i4 0
+		IL_0d10: ceq
+		IL_0d12: stloc 7
+		IL_0d16: ldnull
+		IL_0d17: stloc 58
+		IL_0d1b: ldnull
+		IL_0d1c: stloc 76
+		IL_0d20: ldsfld class DataManager DataManager::'instance'
+		IL_0d25: stloc 60
+		IL_0d29: ldloc 7
+		IL_0d2d: brtrue IL_0cef
+
+		IL_0d32: br IL_0055
+
+		IL_0d37: ldarg.0
+		IL_0d38: ldloc 8
+		IL_0d3c: stfld class [UnityEngine.TextRenderingModule]UnityEngine.Font WRMY.Lobby.SensitivityPage::_font
+		IL_0d41: ldc.i4 1
+		IL_0d46: newarr [mscorlib]System.Type
+		IL_0d4b: stloc 57
+		IL_0d4f: br IL_0072
+
+		IL_0d54: ldstr "Method not found @18032C370"
+		IL_0d59: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0d5e: ldloc 62
+		IL_0d62: throw
+
+		IL_0d63: nop
+		IL_0d64: ldc.i4 0
+		IL_0d69: stloc 64
+		IL_0d6d: ldloc 62
+		IL_0d71: stloc 66
+		IL_0d75: br IL_0f1d
+
+		IL_0d7a: newobj instance void [mscorlib]System.IndexOutOfRangeException::.ctor()
+		IL_0d7f: throw
+
+		IL_0d80: ret
+
+		IL_0d81: ldloc 92
+		IL_0d85: ldc.i4 0
+		IL_0d8a: ceq
+		IL_0d8c: stloc 93
+		IL_0d90: ldnull
+		IL_0d91: stloc 74
+		IL_0d95: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_0d9a: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0d9f: stloc 75
+		IL_0da3: ldloc 57
+		IL_0da7: stloc 76
+		IL_0dab: ldloc 93
+		IL_0daf: brtrue IL_11d4
+
+		IL_0db4: br IL_01fd
+
+		IL_0db9: ldloc 85
+		IL_0dbd: ldc.i4 0
+		IL_0dc2: ceq
+		IL_0dc4: stloc 89
+		IL_0dc8: ldnull
+		IL_0dc9: stloc 74
+		IL_0dcd: ldloc 57
+		IL_0dd1: stloc 76
+		IL_0dd5: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_0dda: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0ddf: stloc 87
+		IL_0de3: ldloc 89
+		IL_0de7: brtrue IL_11e4
+
+		IL_0dec: br IL_0243
+
+		IL_0df1: ldtoken [UnityEngine.CoreModule]UnityEngine.Vector2
+		IL_0df6: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0dfb: stloc 30
+		IL_0dff: ldstr "Unmanaged memory load: [v644 @ rax_v43 (Il2CppClass<UnityEngine.Vector2>)+B8]"
+		IL_0e04: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0e09: ldc.i4.0
+		IL_0e0a: conv.i
+		IL_0e0b: stloc 14
+		IL_0e0f: ldstr "Unmanaged memory load: [v604 @ rdx_v30 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+		IL_0e14: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0e19: ldc.i4.0
+		IL_0e1a: conv.i
+		IL_0e1b: stloc 73
+		IL_0e1f: ldarg.0
+		IL_0e20: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_0e25: ldc.i4 0
+		IL_0e2a: ceq
+		IL_0e2c: stloc 55
+		IL_0e30: ldloc 94
+		IL_0e34: stloc 72
+		IL_0e38: ldnull
+		IL_0e39: stloc 74
+		IL_0e3d: ldloc 14
+		IL_0e41: stloc 58
+		IL_0e45: ldnull
+		IL_0e46: stloc 76
+		IL_0e4a: ldloc 55
+		IL_0e4e: brtrue IL_0cef
+
+		IL_0e53: br IL_0374
+
+		IL_0e58: ldloc 98
+		IL_0e5c: ldloc 97
+		IL_0e60: call instance void [UnityEngine.CoreModule]UnityEngine.Transform::SetSiblingIndex(int32)
+		IL_0e65: br IL_05ba
+
+		IL_0e6a: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Color WRMY.Lobby.SensitivityPage::Pink
+		IL_0e6f: stloc 72
+		IL_0e73: ldarg.0
+		IL_0e74: ldstr "Title"
+		IL_0e79: ldc.r4 632.5
+		IL_0e7e: ldc.r4 138.5
+		IL_0e83: ldloc 100
+		IL_0e87: ldloc 101
+		IL_0e8b: ldloc 102
+		IL_0e8f: ldloc 103
+		IL_0e93: ldc.r4 460
+		IL_0e98: ldc.r4 52
+		IL_0e9d: call instance class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::NewText(string, float32, float32, float32, float32, int32, valuetype [UnityEngine.CoreModule]UnityEngine.Color, valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor, valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle)
+		IL_0ea2: stloc 99
+		IL_0ea6: ldarg.0
+		IL_0ea7: ldloc 99
+		IL_0eab: stfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_title
+		IL_0eb0: ldc.r4 632.5
+		IL_0eb5: stloc 70
+		IL_0eb9: ldc.r4 138.5
+		IL_0ebe: stloc 71
+		IL_0ec2: ldnull
+		IL_0ec3: stloc 74
+		IL_0ec7: ldnull
+		IL_0ec8: stloc 10
+		IL_0ecc: br IL_0f68
+
+		IL_0ed1: ldstr "Unmanaged memory load: [v645 @ rax_v60 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]"
+		IL_0ed6: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0edb: ldc.i4.0
+		IL_0edc: conv.i
+		IL_0edd: stloc 33
+		IL_0ee1: ldloc 33
+		IL_0ee5: ldfld native int [mscorlib]System.RuntimeTypeHandle::'value'
+		IL_0eea: stloc 58
+		IL_0eee: ldloc 33
+		IL_0ef2: ldfld native int [mscorlib]System.RuntimeTypeHandle::'value'
+		IL_0ef7: ldc.i4 0
+		IL_0efc: ceq
+		IL_0efe: stloc 56
+		IL_0f02: ldnull
+		IL_0f03: stloc 76
+		IL_0f07: ldloc 33
+		IL_0f0b: stloc 60
+		IL_0f0f: ldloc 56
+		IL_0f13: brtrue IL_0cef
+
+		IL_0f18: br IL_05bf
+
+		IL_0f1d: ldstr "Method not found @18032C370"
+		IL_0f22: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0f27: ldloc 68
+		IL_0f2b: throw
+
+		IL_0f2c: nop
+		IL_0f2d: ldc.i4 0
+		IL_0f32: stloc 79
+		IL_0f36: ldloc 68
+		IL_0f3a: stloc 81
+		IL_0f3e: br IL_0f43
+
+		IL_0f43: ldstr "Method not found @18032C370"
+		IL_0f48: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0f4d: ldloc 83
+		IL_0f51: throw
+
+		IL_0f52: nop
+		IL_0f53: ldloc 84
+		IL_0f57: stloc 86
+		IL_0f5b: ldloc 83
+		IL_0f5f: stloc 87
+		IL_0f63: br IL_11e4
+
+		IL_0f68: ldarg.0
+		IL_0f69: ldfld class [UnityEngine.UI]UnityEngine.UI.Text[] WRMY.Lobby.SensitivityPage::_labels
+		IL_0f6e: stloc 12
+		IL_0f72: ldloca 9
+		IL_0f76: call instance string [mscorlib]System.Int32::ToString()
+		IL_0f7b: stloc 105
+		IL_0f7f: ldstr "Label"
+		IL_0f84: ldloc 105
+		IL_0f88: call string [mscorlib]System.String::Concat(string, string)
+		IL_0f8d: stloc 106
+		IL_0f91: ldtoken WRMY.Lobby.SensitivityPage
+		IL_0f96: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0f9b: stloc 31
+		IL_0f9f: br IL_0ed1
+
+		IL_0fa4: ldarg.0
+		IL_0fa5: ldstr "Lewdness"
+		IL_0faa: ldc.r4 632.5
+		IL_0faf: ldc.r4 448.5
+		IL_0fb4: ldloc 100
+		IL_0fb8: ldloc 101
+		IL_0fbc: ldloc 102
+		IL_0fc0: ldloc 103
+		IL_0fc4: ldc.r4 460
+		IL_0fc9: ldc.r4 52
+		IL_0fce: call instance class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::NewText(string, float32, float32, float32, float32, int32, valuetype [UnityEngine.CoreModule]UnityEngine.Color, valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor, valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle)
+		IL_0fd3: stloc 112
+		IL_0fd7: ldarg.0
+		IL_0fd8: ldloc 112
+		IL_0fdc: stfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_lewd
+		IL_0fe1: ldarg.0
+		IL_0fe2: ldstr "Tendency"
+		IL_0fe7: ldc.r4 698
+		IL_0fec: ldc.r4 535
+		IL_0ff1: ldloc 100
+		IL_0ff5: ldloc 101
+		IL_0ff9: ldloc 102
+		IL_0ffd: ldloc 103
+		IL_1001: ldc.r4 238
+		IL_1006: ldc.r4 46
+		IL_100b: call instance class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::NewText(string, float32, float32, float32, float32, int32, valuetype [UnityEngine.CoreModule]UnityEngine.Color, valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor, valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle)
+		IL_1010: stloc 113
+		IL_1014: br IL_08dd
+
+		IL_1019: ldloc 125
+		IL_101d: ldfld float32 [UnityEngine.CoreModule]UnityEngine.Vector4::x
+		IL_1022: conv.r4
+		IL_1023: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Vector4 [UnityEngine.CoreModule]UnityEngine.Vector4::zeroVector
+		IL_1028: conv.r4
+		IL_1029: sub
+		IL_102a: stloc 127
+		IL_102e: ldloc 94
+		IL_1032: conv.r4
+		IL_1033: ldloc 94
+		IL_1037: conv.r4
+		IL_1038: sub
+		IL_1039: stloc 128
+		IL_103d: ldloc 94
+		IL_1041: conv.r4
+		IL_1042: ldloc 94
+		IL_1046: conv.r4
+		IL_1047: sub
+		IL_1048: stloc 129
+		IL_104c: ldloc 94
+		IL_1050: conv.r4
+		IL_1051: ldloc 94
+		IL_1055: conv.r4
+		IL_1056: sub
+		IL_1057: stloc 130
+		IL_105b: ldloc 128
+		IL_105f: conv.r4
+		IL_1060: ldloc 128
+		IL_1064: conv.r4
+		IL_1065: mul
+		IL_1066: stloc 131
+		IL_106a: ldloc 127
+		IL_106e: conv.r4
+		IL_106f: ldloc 127
+		IL_1073: conv.r4
+		IL_1074: mul
+		IL_1075: stloc 121
+		IL_1079: ldloc 129
+		IL_107d: conv.r4
+		IL_107e: ldloc 129
+		IL_1082: conv.r4
+		IL_1083: mul
+		IL_1084: stloc 123
+		IL_1088: ldloc 131
+		IL_108c: conv.r4
+		IL_108d: ldloc 121
+		IL_1091: conv.r4
+		IL_1092: add
+		IL_1093: stloc 132
+		IL_1097: ldloc 130
+		IL_109b: conv.r4
+		IL_109c: ldloc 130
+		IL_10a0: conv.r4
+		IL_10a1: mul
+		IL_10a2: stloc 122
+		IL_10a6: ldloc 132
+		IL_10aa: conv.r4
+		IL_10ab: ldloc 123
+		IL_10af: conv.r4
+		IL_10b0: add
+		IL_10b1: stloc 133
+		IL_10b5: ldloc 133
+		IL_10b9: conv.r4
+		IL_10ba: ldloc 122
+		IL_10be: conv.r4
+		IL_10bf: add
+		IL_10c0: stloc 120
+		IL_10c4: ldc.r4 9.9999994E-11
+		IL_10c9: ldloc 120
+		IL_10cd: cgt
+		IL_10cf: ldc.i4.0
+		IL_10d0: ceq
+		IL_10d2: stloc 124
+		IL_10d6: ldc.i4 1
+		IL_10db: stloc 13
+		IL_10df: ldloc 124
+		IL_10e3: brtrue IL_11fc
+
+		IL_10e8: br IL_0bbe
+
+		IL_10ed: ldstr "Unmanaged memory load: [v2015 @ rcx_v88 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]"
+		IL_10f2: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_10f7: ldc.i4.0
+		IL_10f8: conv.i
+		IL_10f9: stloc 137
+		IL_10fd: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Color WRMY.Lobby.SensitivityPage::BoxInk
+		IL_1102: stloc 72
+		IL_1106: ldstr "Unmanaged memory load: [v2017 @ rax_v107 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+10]"
+		IL_110b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_1110: ldc.i4.0
+		IL_1111: conv.i
+		IL_1112: conv.r4
+		IL_1113: ldc.r4 48
+		IL_1118: conv.r4
+		IL_1119: sub
+		IL_111a: stloc 2
+		IL_111e: ldstr "Unmanaged memory load: [v2017 @ rax_v107 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+C]"
+		IL_1123: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_1128: ldc.i4.0
+		IL_1129: conv.i
+		IL_112a: conv.r4
+		IL_112b: ldc.r4 20
+		IL_1130: conv.r4
+		IL_1131: add
+		IL_1132: stloc 71
+		IL_1136: ldsfld valuetype [UnityEngine.CoreModule]UnityEngine.Rect WRMY.Lobby.SensitivityPage::BoxRect
+		IL_113b: conv.r4
+		IL_113c: ldc.r4 24
+		IL_1141: conv.r4
+		IL_1142: add
+		IL_1143: stloc 70
+		IL_1147: ldloc 94
+		IL_114b: conv.r4
+		IL_114c: ldc.r4 40
+		IL_1151: conv.r4
+		IL_1152: sub
+		IL_1153: stloc 73
+		IL_1157: ldarg.0
+		IL_1158: ldstr "Description"
+		IL_115d: ldloc 70
+		IL_1161: ldloc 71
+		IL_1165: ldloc 100
+		IL_1169: ldloc 101
+		IL_116d: ldloc 102
+		IL_1171: ldloc 103
+		IL_1175: ldloc 2
+		IL_1179: ldloc 73
+		IL_117d: call instance class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::NewText(string, float32, float32, float32, float32, int32, valuetype [UnityEngine.CoreModule]UnityEngine.Color, valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor, valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle)
+		IL_1182: stloc 138
+		IL_1186: ldarg.0
+		IL_1187: ldloc 138
+		IL_118b: stfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_1190: ldarg.0
+		IL_1191: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_1196: ldc.i4 0
+		IL_119b: ceq
+		IL_119d: stloc 53
+		IL_11a1: ldtoken WRMY.Lobby.SensitivityPage
+		IL_11a6: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_11ab: stloc 74
+		IL_11af: ldloc 138
+		IL_11b3: stloc 58
+		IL_11b7: ldnull
+		IL_11b8: stloc 76
+		IL_11bc: ldarg.0
+		IL_11bd: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+		IL_11c2: stloc 60
+		IL_11c6: ldloc 53
+		IL_11ca: brtrue IL_0cef
+
+		IL_11cf: br IL_0c1f
+
+		IL_11d4: ldstr "Method not found @18032B9E0"
+		IL_11d9: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_11de: nop
+		IL_11df: br IL_0d7a
+
+		IL_11e4: ldstr "Method not found @18032B9E0"
+		IL_11e9: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_11ee: nop
+		IL_11ef: ldloc 87
+		IL_11f3: stloc 75
+		IL_11f7: br IL_11d4
+
+		IL_11fc: ldloc 118
+		IL_1200: ldloc 13
+		IL_1204: call instance void [UnityEngine.UI]UnityEngine.UI.Image::set_type(valuetype [UnityEngine.UI]UnityEngine.UI.Image/Type)
+		IL_1209: ldloc 118
+		IL_120d: ldc.i4 0
+		IL_1212: call instance void [UnityEngine.UI]UnityEngine.UI.Graphic::set_raycastTarget(bool)
+		IL_1217: br IL_0bcc
+
+		IL_121c: ldstr "Warning: Method ends with non empty stack (-108), the output could be wrong!"
+		IL_1221: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+	} // end of method SensitivityPage::Build
+
+	.method private hidebysig 
+		instance void FitDescription () cil managed 
+	{
+		// Method begins at RVA 0x191400
+		// Header size: 12
+		// Code size: 261 (0x105)
+		.maxstack 0
+		.locals init (
+			[0] object,
+			[1] native int,
+			[2] native int,
+			[3] float32,
+			[4] int32,
+			[5] int32,
+			[6] float32,
+			[7] bool,
+			[8] bool,
+			[9] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[10] int32,
+			[11] class WRMY.Lobby.SensitivityPage
+		)
+
+		IL_0000: br IL_0098
+		// loop start (head: IL_0098)
+			IL_0005: ldarg.0
+			IL_0006: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+			IL_000b: ldc.i4 24
+			IL_0010: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_fontSize(int32)
+			IL_0015: ldarg.0
+			IL_0016: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+			IL_001b: stloc 9
+			IL_001f: br IL_00ab
+
+			IL_0024: ldarg.0
+			IL_0025: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+			IL_002a: call instance float32 [UnityEngine.UI]UnityEngine.UI.Text::get_preferredHeight()
+			IL_002f: stloc 6
+			IL_0033: ldloc 0
+			IL_0037: ldloc 3
+			IL_003b: cgt
+			IL_003d: ldc.i4.0
+			IL_003e: ceq
+			IL_0040: stloc 8
+			IL_0044: ldloc 8
+			IL_0048: brtrue IL_0097
+
+			IL_004d: br IL_0052
+
+			IL_0052: ldarg.0
+			IL_0053: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+			IL_0058: call instance int32 [UnityEngine.UI]UnityEngine.UI.Text::get_fontSize()
+			IL_005d: stloc 10
+			IL_0061: ldloc 10
+			IL_0065: ldc.i4 1
+			IL_006a: sub
+			IL_006b: stloc 4
+			IL_006f: ldarg.0
+			IL_0070: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+			IL_0075: ldloc 4
+			IL_0079: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_fontSize(int32)
+			IL_007e: br IL_0083
+
+			IL_0083: ldarg.0
+			IL_0084: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Lobby.SensitivityPage::_desc
+			IL_0089: stloc 9
+			IL_008d: br IL_0092
+
+			IL_0092: br IL_00ab
+
+			IL_0097: ret
+
+			IL_0098: ldtoken WRMY.Lobby.SensitivityPage
+			IL_009d: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_00a2: stloc 1
+			IL_00a6: br IL_00d8
+
+			IL_00ab: ldloc 9
+			IL_00af: call instance int32 [UnityEngine.UI]UnityEngine.UI.Text::get_fontSize()
+			IL_00b4: stloc 5
+			IL_00b8: ldloc 5
+			IL_00bc: ldc.i4 14
+			IL_00c1: cgt
+			IL_00c3: ldc.i4.0
+			IL_00c4: ceq
+			IL_00c6: stloc 7
+			IL_00ca: ldloc 7
+			IL_00ce: brtrue IL_0097
+
+			IL_00d3: br IL_0024
+
+			IL_00d8: ldstr "Unmanaged memory load: [v43 @ rax_v3 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]"
+			IL_00dd: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00e2: ldc.i4.0
+			IL_00e3: conv.i
+			IL_00e4: stloc 2
+			IL_00e8: ldstr "Unmanaged memory load: [v46 @ rax_v4 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]"
+			IL_00ed: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00f2: ldc.i4.0
+			IL_00f3: conv.i
+			IL_00f4: conv.r4
+			IL_00f5: ldc.r4 40
+			IL_00fa: conv.r4
+			IL_00fb: sub
+			IL_00fc: stloc 3
+			IL_0100: br IL_0005
+		// end loop
+	} // end of method SensitivityPage::FitDescription
+
+	.method private hidebysig 
+		instance class [UnityEngine.CoreModule]UnityEngine.RectTransform Place (
+			string name,
+			float32 x,
+			float32 y,
+			float32 w,
+			float32 h
+		) cil managed 
+	{
+		// Method begins at RVA 0x191514
+		// Header size: 12
+		// Code size: 731 (0x2db)
+		.maxstack 0
+		.locals init (
+			[0] string,
+			[1] float32,
+			[2] float32,
+			[3] object,
+			[4] object,
+			[5] class [mscorlib]System.Type[],
+			[6] class [mscorlib]System.Type,
+			[7] bool,
+			[8] bool,
+			[9] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[10] bool,
+			[11] bool,
+			[12] bool,
+			[13] native int,
+			[14] object,
+			[15] bool,
+			[16] string,
+			[17] valuetype [mscorlib]System.RuntimeTypeHandle,
+			[18] object,
+			[19] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+			[20] class [mscorlib]System.Type[],
+			[21] object,
+			[22] string,
+			[23] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[24] class [mscorlib]System.IndexOutOfRangeException,
+			[25] bool,
+			[26] bool,
+			[27] class [UnityEngine.CoreModule]UnityEngine.RectTransform,
+			[28] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+			[29] class WRMY.Lobby.SensitivityPage
+		)
+
+		IL_0000: br IL_024c
+
+		IL_0005: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_000a: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_000f: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0014: stloc 6
+		IL_0018: ldloc 5
+		IL_001c: ldc.i4 0
+		IL_0021: ceq
+		IL_0023: stloc 7
+		IL_0027: ldnull
+		IL_0028: stloc 16
+		IL_002c: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_0031: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0036: stloc 17
+		IL_003a: ldloc 7
+		IL_003e: brtrue IL_0240
+
+		IL_0043: br IL_0048
+
+		IL_0048: ldloc 6
+		IL_004c: ldc.i4 0
+		IL_0051: ceq
+		IL_0053: stloc 8
+		IL_0057: ldnull
+		IL_0058: stloc 22
+		IL_005c: ldloc 8
+		IL_0060: brtrue IL_00c1
+
+		IL_0065: br IL_006a
+
+		IL_006a: ldloc 5
+		IL_006e: stloc 13
+		IL_0072: ldstr "Unmanaged memory load: [v137 @ rdx_v19 (Il2CppClass<System.Type[]>)+40]"
+		IL_0077: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_007c: ldc.i4.0
+		IL_007d: conv.i
+		IL_007e: stloc 22
+		IL_0082: ldstr "Method not found @18032B9C0"
+		IL_0087: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_008c: ldloc 14
+		IL_0090: ldc.i4 0
+		IL_0095: ceq
+		IL_0097: stloc 15
+		IL_009b: ldstr "Unmanaged memory load: [v137 @ rdx_v19 (Il2CppClass<System.Type[]>)+40]"
+		IL_00a0: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_00a5: ldc.i4.0
+		IL_00a6: conv.i
+		IL_00a7: stloc 16
+		IL_00ab: ldloc 6
+		IL_00af: stloc 17
+		IL_00b3: ldloc 15
+		IL_00b7: brtrue IL_025f
+
+		IL_00bc: br IL_00c1
+
+		IL_00c1: ldloc 5
+		IL_00c5: ldlen
+		IL_00c6: conv.i4
+		IL_00c7: ldc.i4 0
+		IL_00cc: cgt
+		IL_00ce: ldc.i4.0
+		IL_00cf: ceq
+		IL_00d1: stloc 10
+		IL_00d5: ldloc 10
+		IL_00d9: brtrue IL_0279
+
+		IL_00de: br IL_00e3
+
+		IL_00e3: ldloc 5
+		IL_00e7: ldc.i4 0
+		IL_00ec: ldloc 6
+		IL_00f0: stelem [mscorlib]System.Type
+		IL_00f5: ldarg name
+		IL_00f9: ldloc 5
+		IL_00fd: newobj instance void [UnityEngine.CoreModule]UnityEngine.GameObject::.ctor(string, class [mscorlib]System.Type[])
+		IL_0102: stloc 19
+		IL_0106: br IL_010b
+
+		IL_010b: nop
+		IL_010c: ldloc 19
+		IL_0110: ldc.i4 0
+		IL_0115: ceq
+		IL_0117: stloc 11
+		IL_011b: ldloc 5
+		IL_011f: stloc 20
+		IL_0123: ldc.i4 0
+		IL_0128: stloc 21
+		IL_012c: ldarg name
+		IL_0130: stloc 16
+		IL_0134: ldloc 19
+		IL_0138: stloc 17
+		IL_013c: ldloc 11
+		IL_0140: brtrue IL_0240
+
+		IL_0145: br IL_014a
+
+		IL_014a: ldloc 19
+		IL_014e: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.GameObject::get_transform()
+		IL_0153: stloc 9
+		IL_0157: ldloc 9
+		IL_015b: ldc.i4 0
+		IL_0160: ceq
+		IL_0162: stloc 12
+		IL_0166: ldloc 5
+		IL_016a: stloc 20
+		IL_016e: ldc.i4 0
+		IL_0173: stloc 21
+		IL_0177: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_017c: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0181: stloc 16
+		IL_0185: ldloc 19
+		IL_0189: stloc 17
+		IL_018d: ldloc 12
+		IL_0191: brtrue IL_0240
+
+		IL_0196: br IL_019b
+
+		IL_019b: ldloc 9
+		IL_019f: callvirt instance class [mscorlib]System.Type [mscorlib]System.Object::GetType()
+		IL_01a4: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_01a9: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_01ae: ceq
+		IL_01b0: ldc.i4.0
+		IL_01b1: ceq
+		IL_01b3: stloc 25
+		IL_01b7: ldnull
+		IL_01b8: stloc 23
+		IL_01bc: ldloc 25
+		IL_01c0: brtrue IL_0288
+
+		IL_01c5: br IL_01ca
+
+		IL_01ca: ldloc 9
+		IL_01ce: stloc 23
+		IL_01d2: br IL_0288
+
+		IL_01d7: ldloc 23
+		IL_01db: ldarg.0
+		IL_01dc: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::_root
+		IL_01e1: ldc.i4 0
+		IL_01e6: call instance void [UnityEngine.CoreModule]UnityEngine.Transform::SetParent(class [UnityEngine.CoreModule]UnityEngine.Transform, bool)
+		IL_01eb: ldloc 23
+		IL_01ef: ldloc 28
+		IL_01f3: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_anchorMax(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_01f8: br IL_01fd
+
+		IL_01fd: ldloc 23
+		IL_0201: ldloc 28
+		IL_0205: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_anchorMin(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_020a: ldloc 23
+		IL_020e: ldloc 28
+		IL_0212: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_pivot(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_0217: br IL_021c
+
+		IL_021c: ldloc 23
+		IL_0220: ldloc 28
+		IL_0224: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_sizeDelta(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_0229: ldloc 23
+		IL_022d: ldloc 28
+		IL_0231: call instance void [UnityEngine.CoreModule]UnityEngine.RectTransform::set_anchoredPosition(valuetype [UnityEngine.CoreModule]UnityEngine.Vector2)
+		IL_0236: br IL_023b
+
+		IL_023b: ldloc 23
+		IL_023f: ret
+
+		IL_0240: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+		IL_0245: throw
+
+		IL_0246: nop
+		IL_0247: br IL_025f
+
+		IL_024c: ldc.i4 1
+		IL_0251: newarr [mscorlib]System.Type
+		IL_0256: stloc 5
+		IL_025a: br IL_0005
+
+		IL_025f: ldstr "Method not found @18032C370"
+		IL_0264: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0269: ldloc 18
+		IL_026d: throw
+
+		IL_026e: nop
+		IL_026f: ldnull
+		IL_0270: stloc 22
+		IL_0274: br IL_0279
+
+		IL_0279: newobj instance void [mscorlib]System.IndexOutOfRangeException::.ctor()
+		IL_027e: stloc 24
+		IL_0282: nop
+		IL_0283: br IL_02cc
+
+		IL_0288: ldloc 23
+		IL_028c: ldc.i4 0
+		IL_0291: ceq
+		IL_0293: stloc 26
+		IL_0297: ldloc 5
+		IL_029b: stloc 20
+		IL_029f: ldc.i4 0
+		IL_02a4: stloc 21
+		IL_02a8: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_02ad: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_02b2: stloc 22
+		IL_02b6: ldloc 9
+		IL_02ba: stloc 24
+		IL_02be: ldloc 26
+		IL_02c2: brtrue IL_02cc
+
+		IL_02c7: br IL_01d7
+
+		IL_02cc: ldstr "Method not found @18032B9E0"
+		IL_02d1: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_02d6: ldloc 27
+		IL_02da: ret
+	} // end of method SensitivityPage::Place
+
+	.method private hidebysig 
+		instance class [UnityEngine.UI]UnityEngine.UI.Text NewText (
+			string name,
+			float32 x,
+			float32 y,
+			float32 w,
+			float32 h,
+			int32 size,
+			valuetype [UnityEngine.CoreModule]UnityEngine.Color color,
+			valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor align,
+			valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle style
+		) cil managed 
+	{
+		// Method begins at RVA 0x1917fc
+		// Header size: 12
+		// Code size: 305 (0x131)
+		.maxstack 0
+		.locals init (
+			[0] string,
+			[1] class WRMY.Lobby.SensitivityPage,
+			[2] float32,
+			[3] float32,
+			[4] class [UnityEngine.CoreModule]UnityEngine.RectTransform,
+			[5] float32,
+			[6] float32,
+			[7] bool,
+			[8] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+			[9] class [UnityEngine.UI]UnityEngine.UI.Text,
+			[10] bool,
+			[11] bool,
+			[12] class [mscorlib]System.NullReferenceException,
+			[13] int32,
+			[14] valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle,
+			[15] object,
+			[16] valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor,
+			[17] object,
+			[18] object
+		)
+
+		IL_0000: br IL_00f6
+		// loop start (head: IL_00f6)
+			IL_0005: ldloc 4
+			IL_0009: call instance class [UnityEngine.CoreModule]UnityEngine.GameObject [UnityEngine.CoreModule]UnityEngine.Component::get_gameObject()
+			IL_000e: stloc 8
+			IL_0012: ldloc 8
+			IL_0016: ldc.i4 0
+			IL_001b: ceq
+			IL_001d: stloc 10
+			IL_0021: ldloc 10
+			IL_0025: brtrue IL_00e8
+
+			IL_002a: br IL_002f
+
+			IL_002f: ldloc 8
+			IL_0033: call instance !!0 [UnityEngine.CoreModule]UnityEngine.GameObject::AddComponent<class [UnityEngine.UI]UnityEngine.UI.Text>()
+			IL_0038: stloc 9
+			IL_003c: ldloc 9
+			IL_0040: ldc.i4 0
+			IL_0045: ceq
+			IL_0047: stloc 11
+			IL_004b: ldloc 11
+			IL_004f: brtrue IL_00e8
+
+			IL_0054: br IL_0059
+
+			IL_0059: ldloc 9
+			IL_005d: ldarg.0
+			IL_005e: ldfld class [UnityEngine.TextRenderingModule]UnityEngine.Font WRMY.Lobby.SensitivityPage::_font
+			IL_0063: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_font(class [UnityEngine.TextRenderingModule]UnityEngine.Font)
+			IL_0068: ldloc 9
+			IL_006c: ldloc 13
+			IL_0070: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_fontSize(int32)
+			IL_0075: br IL_007a
+
+			IL_007a: ldloc 9
+			IL_007e: ldloc 14
+			IL_0082: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_fontStyle(valuetype [UnityEngine.TextRenderingModule]UnityEngine.FontStyle)
+			IL_0087: ldloc 9
+			IL_008b: ldloca 18
+			IL_008f: call instance void [UnityEngine.UI]UnityEngine.UI.Graphic::set_color(valuetype [UnityEngine.CoreModule]UnityEngine.Color)
+			IL_0094: ldloc 9
+			IL_0098: ldloc 16
+			IL_009c: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_alignment(valuetype [UnityEngine.TextRenderingModule]UnityEngine.TextAnchor)
+			IL_00a1: br IL_00a6
+
+			IL_00a6: ldloc 9
+			IL_00aa: ldc.i4 0
+			IL_00af: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_horizontalOverflow(valuetype [UnityEngine.TextRenderingModule]UnityEngine.HorizontalWrapMode)
+			IL_00b4: ldloc 9
+			IL_00b8: ldc.i4 0
+			IL_00bd: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_verticalOverflow(valuetype [UnityEngine.TextRenderingModule]UnityEngine.VerticalWrapMode)
+			IL_00c2: br IL_00c7
+
+			IL_00c7: ldloc 9
+			IL_00cb: ldc.i4 0
+			IL_00d0: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_supportRichText(bool)
+			IL_00d5: ldloc 9
+			IL_00d9: ldc.i4 0
+			IL_00de: call instance void [UnityEngine.UI]UnityEngine.UI.Graphic::set_raycastTarget(bool)
+			IL_00e3: ldloc 9
+			IL_00e7: ret
+
+			IL_00e8: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_00ed: stloc 12
+			IL_00f1: ldloc 12
+			IL_00f5: ret
+
+			IL_00f6: ldarg.0
+			IL_00f7: ldarg name
+			IL_00fb: ldarg x
+			IL_00ff: ldarg y
+			IL_0103: ldloc 5
+			IL_0107: ldloc 6
+			IL_010b: call instance class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.SensitivityPage::Place(string, float32, float32, float32, float32)
+			IL_0110: stloc 4
+			IL_0114: ldloc 4
+			IL_0118: ldc.i4 0
+			IL_011d: ceq
+			IL_011f: stloc 7
+			IL_0123: ldloc 7
+			IL_0127: brtrue IL_00e8
+
+			IL_012c: br IL_0005
+		// end loop
+	} // end of method SensitivityPage::NewText
+
+	.method public hidebysig specialname rtspecialname 
+		instance void .ctor () cil managed 
+	{
+		// Method begins at RVA 0x19193c
+		// Header size: 12
+		// Code size: 70 (0x46)
+		.maxstack 0
+		.locals init (
+			[0] class WRMY.Lobby.SensitivityPage,
+			[1] class [UnityEngine.UI]UnityEngine.UI.Text[],
+			[2] class [UnityEngine.UI]UnityEngine.UI.Text[]
+		)
+
+		IL_0000: br IL_001b
+		// loop start (head: IL_001b)
+			IL_0005: ldarg.0
+			IL_0006: ldloc 2
+			IL_000a: stfld class [UnityEngine.UI]UnityEngine.UI.Text[] WRMY.Lobby.SensitivityPage::_values
+			IL_000f: ldarg.0
+			IL_0010: call instance void [UnityEngine.CoreModule]UnityEngine.MonoBehaviour::.ctor()
+			IL_0015: br IL_001a
+
+			IL_001a: ret
+
+			IL_001b: ldc.i4 5
+			IL_0020: newarr [UnityEngine.UI]UnityEngine.UI.Text
+			IL_0025: stloc 1
+			IL_0029: ldarg.0
+			IL_002a: ldloc 1
+			IL_002e: stfld class [UnityEngine.UI]UnityEngine.UI.Text[] WRMY.Lobby.SensitivityPage::_labels
+			IL_0033: ldc.i4 5
+			IL_0038: newarr [UnityEngine.UI]UnityEngine.UI.Text
+			IL_003d: stloc 2
+			IL_0041: br IL_0005
+		// end loop
+	} // end of method SensitivityPage::.ctor
+
+	.method private hidebysig specialname rtspecialname static 
+		void .cctor () cil managed 
+	{
+		// Method begins at RVA 0x191990
+		// Header size: 12
+		// Code size: 238 (0xee)
+		.maxstack 0
+		.locals init (
+			[0] float32[],
+			[1] string[],
+			[2] valuetype [UnityEngine.CoreModule]UnityEngine.Color,
+			[3] native int,
+			[4] native int,
+			[5] native int,
+			[6] native int,
+			[7] native int,
+			[8] native int
+		)
+
+		IL_0000: br IL_00c2
+		// loop start (head: IL_00c2)
+			IL_0005: ldstr "Unmanaged memory load: [181F45950]"
+			IL_000a: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_000f: ldc.i4.0
+			IL_0010: conv.i
+			IL_0011: stsfld valuetype [UnityEngine.CoreModule]UnityEngine.Rect WRMY.Lobby.SensitivityPage::BoxRect
+			IL_0016: br IL_001b
+
+			IL_001b: ldc.i4 5
+			IL_0020: newarr [mscorlib]System.String
+			IL_0025: stloc 1
+			IL_0029: ldloc 1
+			IL_002d: ldc.i4 0
+			IL_0032: ldstr "sens.mouth"
+			IL_0037: stelem [mscorlib]System.String
+			IL_003c: ldloc 1
+			IL_0040: ldc.i4 1
+			IL_0045: ldstr "sens.boobs"
+			IL_004a: stelem [mscorlib]System.String
+			IL_004f: ldloc 1
+			IL_0053: ldc.i4 2
+			IL_0058: ldstr "sens.pussy"
+			IL_005d: stelem [mscorlib]System.String
+			IL_0062: ldloc 1
+			IL_0066: ldc.i4 3
+			IL_006b: ldstr "sens.butt"
+			IL_0070: stelem [mscorlib]System.String
+			IL_0075: ldloc 1
+			IL_0079: ldc.i4 4
+			IL_007e: ldstr "sens.anal"
+			IL_0083: stelem [mscorlib]System.String
+			IL_0088: ldloc 1
+			IL_008c: stsfld string[] WRMY.Lobby.SensitivityPage::RowKeys
+			IL_0091: br IL_0096
+
+			IL_0096: ldstr "Unmanaged memory load: [181F44CB0]"
+			IL_009b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00a0: ldc.i4.0
+			IL_00a1: conv.i
+			IL_00a2: stsfld valuetype [UnityEngine.CoreModule]UnityEngine.Color WRMY.Lobby.SensitivityPage::Pink
+			IL_00a7: ldstr "Unmanaged memory load: [181F44AA0]"
+			IL_00ac: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00b1: ldc.i4.0
+			IL_00b2: conv.i
+			IL_00b3: stsfld valuetype [UnityEngine.CoreModule]UnityEngine.Color WRMY.Lobby.SensitivityPage::Value
+			IL_00b8: ldloc 2
+			IL_00bc: stsfld valuetype [UnityEngine.CoreModule]UnityEngine.Color WRMY.Lobby.SensitivityPage::BoxInk
+			IL_00c1: ret
+
+			IL_00c2: ldc.i4 5
+			IL_00c7: newarr [mscorlib]System.Single
+			IL_00cc: stloc 0
+			IL_00d0: ldloc 0
+			IL_00d4: ldtoken field valuetype '<PrivateImplementationDetails>'/'__StaticArrayInitTypeSize=20' '<PrivateImplementationDetails>'::'3B0FA0A369A618B6EA7E2AE3703401051B3F8B7E5DCD1D25DD40654C2486D6B9'
+			IL_00d9: call void [mscorlib]System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray(class [mscorlib]System.Array, valuetype [mscorlib]System.RuntimeFieldHandle)
+			IL_00de: nop
+			IL_00df: nop
+			IL_00e0: ldloc 0
+			IL_00e4: stsfld float32[] WRMY.Lobby.SensitivityPage::RowY
+			IL_00e9: br IL_0005
+		// end loop
+	} // end of method SensitivityPage::.cctor
+
+} // end of class WRMY.Lobby.SensitivityPage

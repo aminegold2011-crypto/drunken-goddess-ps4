@@ -1,0 +1,64 @@
+{
+  "task": "tam21",
+  "helper": "agent-55",
+  "target": "WRMY/Lobby/SensitivityPage.cs",
+  "baseline": {
+    "errors": 12849,
+    "files_with_errors": 111,
+    "markers_total": 23496,
+    "files_zero_error_zero_markers": 271,
+    "target_errors": 134,
+    "target_markers": 250,
+    "target_sha256": "3c3c8947768e7ba6a83006f89df2e02f722b3d2391f3be18c68c813101f9605f",
+    "target_bytes": 43292
+  },
+  "candidate": {
+    "errors": 12715,
+    "files_with_errors": 110,
+    "markers_total": 23246,
+    "files_zero_error_zero_markers": 272,
+    "target_errors": 0,
+    "target_markers": 0,
+    "target_sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+    "target_bytes": 18730,
+    "target_forbidden_marker_counts": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0
+    },
+    "target_hard_marker_counts": {
+      "/*Error": 0,
+      "Error near IL_": 0,
+      "Stack underflow": 0,
+      "void x =": 0
+    },
+    "target_hypothesis_comments": 10
+  },
+  "delta": {
+    "errors": -134,
+    "markers": -250,
+    "files_with_errors": -1,
+    "zero_error_zero_marker_files": 1,
+    "expected_errors": -134,
+    "expected_markers": -250
+  },
+  "conservation": {
+    "changed_files": [
+      {
+        "file": "WRMY/Lobby/SensitivityPage.cs",
+        "errors_before": 134,
+        "errors_after": 0,
+        "markers_before": 250,
+        "markers_after": 0
+      }
+    ],
+    "only_target_changed": true,
+    "tree_diff_files": [
+      "WRMY/Lobby/SensitivityPage.cs"
+    ],
+    "only_target_file_differs": true,
+    "non_target_error_delta": 0,
+    "non_target_marker_delta": 0
+  },
+  "verdict": "PASS"
+}
