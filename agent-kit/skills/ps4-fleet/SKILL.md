@@ -11,14 +11,41 @@ the shipping Windows UE 5.8 build to PS4, with the **original assets** and
 `docs/ps4/FLEET_OPERATING_MODEL.md`, `docs/ps4/fleet_roles.md` and `AGENTS.md`.
 No clean-room guesses, placeholders, stubs, fake fallbacks or invented formulas.
 
+**COMPLETE THE RECOMPILE NOW:** finish every remaining Drunken Goddess Reflux PS4
+recompile/final-build board task/helper (single-file PKG, final release gate, the
+user's PS4 crash fix) and do not stop until the final verified package is delivered.
+Taming stays paused until DG is complete.
+
 ## You have full control of your RDP
 
 You are local admin on your Windows RDP VM and may install/use **any tool or
 app** you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, .NET,
 LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, openh264, fpPS4, winget/choco/
-scoop, direct downloads, etc.) without asking permission. Only limits: never use
-the iOS port; never commit original game binaries/raw media/secrets; never push
-to main/force-push; no new repos/PRs/external accounts.
+scoop, direct downloads, etc.) without asking permission. You may edit repo
+files on your task branch and deliver with `python bin\ps4-git.py deliver`.
+Only limits: never use the iOS port; never commit original game binaries/raw
+media/secrets; never push to main/force-push; no new repos/PRs/external accounts.
+If you hit the provider free limit, the watchdog saves the session transcript to
+the repo, checkpoints durable progress and automatically dispatches a brand-new
+RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
+session seasons at `.agent\session-log\latest.md` + `.agent\session-log\history\`, saved
+externally under `seasons\agent-<N>\history\<season-id>.md` + `.json` with `history\index.json` and `latest.md`
+on archive branch `agent-<N>/session-log`; every previous season is preserved in the
+repo). List/read previous seasons with `python bin\session_archive.py list --agent <N>`
+and `python bin\session_archive.py read --agent <N> --season <id|latest>`; keep progress in git branches,
+`repo\agent-kit\files\memory\` / `%USERPROFILE%\.local\share\opencode\files\memory\` (repo share snapshot copied fresh into each RDP; local changes not restored) and `.agent\progress\`.
+You may pick any OpenCode model per task (`.agent\model.json` or `/models`), pick
+tasks from the board, split long or time-limited tasks, and assign concrete
+subtasks to peer RDP agents.
+
+## URGENT: gofile test package crash error (user report)
+
+The user tested the gofile interim TEST-ONLY package `https://gofile.io/d/izfkEH6A`
+(`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256
+`6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`) on PS4 and it
+keeps giving a **crash error**. Diagnose the exact root cause and make sure it is
+fixed and verified in the final version. Do not mark the final package done until
+this crash error is fixed/verified.
 
 ## Self-organize: roles, tasks, and talking to peers
 
@@ -39,12 +66,30 @@ to main/force-push; no new repos/PRs/external accounts.
 - **Live peers / control other RDPs:** Tailscale SSH `ssh agent-<M> "<command>"` or
   `ssh RDP@agent-<M>` (config/key under `C:\ProgramData\opencode\fleet`). Every
   RDP user is local Administrator; use peer VMs as extra hands for Ghidra/WARP
-  runs, builds, tests, file copies, or unblocking a stuck peer. Keep durable
-  results in git, but use live SSH when faster.
+  runs, builds, tests, file copies, or fixing/unblocking a stuck or limited peer.
+  Keep durable results in git, but use live SSH when faster.
 - **No idle standby:** when no open task is ready, `fleet-board.py next` auto-joins
-  you as HELPER on an active task (1 helper per DG task; tam01-tam06 up to 10 helpers; explicit `request-help`
-  first). Owners must request help on big/slow tasks and split concrete subtasks
-  in the task thread; helpers deliver `helper-progress` / `helper-done`.
+  you as HELPER on an active task (all 60 agents on the remaining DG slices; explicit
+  `request-help` first). Owners must request help on big/slow tasks and split concrete
+  subtasks in the task thread; helpers deliver `helper-progress` / `helper-done`.
+- **Helpers must debug, review, and compare against the original game:** every DG
+  helper (p93, p95, and all DG tasks) must do real debugging and independent review,
+  not just packaging or re-running gates. Compare behavior, rendering, UI/scoring,
+  audio/video, level/data, save-load and crash fixes against the original game cache
+  (`C:\dgps4-cache\original`: exe dumps/pseudocode/xrefs, cooked data, WARP/original
+  runtime traces, capture goldens, p20 playthrough parity). Reproduce owner/peer
+  claims with real commands and push concrete bugs, mismatch lists, verified fixes
+  and exact evidence on your `agent-<N>/help-<task>` branch. Never rubber-stamp or
+  accept placeholders/fake passes.
+- **Big-team split (p93/p95):** read `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md` on
+  main; it maps every agent to one concrete subtask row across 6 squads
+  (owners a51=p93, a2=p95; agent-20=minimal test only). Announce in `#p93` or
+  `#p95`, work your row with real debug/review/original-game comparison
+  evidence on `agent-<N>/help-<task>`, and take another unfinished row when
+  yours is done.
+
+- **Original-vs-port parity queue + idle RDP off (2027-01-01 user directive):**
+  after finishing any task/helper row run `python bin\fleet-board.py next --agent <N>`; claim an open `par01`-`par14` track or join one as helper and split the Pxx-A..E rows from `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` (owners split across helpers; finished helpers rotate into another round). Every parity deliverable compares the ORIGINAL game (`C:\dgps4-cache\original`) against the current port/candidate with real commands, hashes, outputs, mismatch lists and a truthful PASS/BLOCKED/MISMATCH verdict. Never rubber-stamp. If the board has no assignable work left, the watchdog checkpoints and turns the RDP off cleanly (`all_tasks_done`/`no_assignable_work`) — no idle RDPs.
 
 ## Board and lifecycle
 
