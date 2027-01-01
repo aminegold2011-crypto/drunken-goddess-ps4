@@ -6,6 +6,7 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 #include "gameplay/bar_rules.h"
 #include "gameplay/main_game_session.h"
@@ -477,6 +478,8 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         // Trace ordering witnesses for the recovered lifecycle.
         const int mark_idx = trace_index(ctx, "mark_fam_won", "BustBartender");
         const int script_idx = trace_index(ctx, "script", "BustBartender", "CS_EVENT_010_00 async");
+        const int cmd_idx = trace_index(ctx, "script_command", "BustBartender",
+                                        "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
         const int completed_idx = trace_index(ctx, "script_completed", "BustBartender", "CS_EVENT_010_00");
         const int coin_idx = trace_index(ctx, "victory_coin", "BustBartender");
         const int add_idx = trace_index(ctx, "add_coin", "BustBartender");
@@ -484,10 +487,11 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         const int turn_end_idx = trace_index(ctx, "send_event", "BustBartender", "Turn.End");
         const int transition_idx = trace_index(ctx, "transition", "BustBartender", "to=ChoiseSkillItem T26");
         DG_CHECK(mark_idx >= 0 && mark_idx < script_idx);
-        DG_CHECK(script_idx < completed_idx);
-        DG_CHECK(completed_idx < coin_idx && coin_idx < add_idx);
-        DG_CHECK(add_idx < delay_idx && delay_idx < turn_end_idx);
-        DG_CHECK(turn_end_idx < transition_idx);
+        // Decoded script commands execute inside CS_EVENT_010_00 before
+        // OnCompleted (script_completed); the PopCoin continuation follows.
+        DG_CHECK(script_idx < cmd_idx && cmd_idx < coin_idx && coin_idx < add_idx);
+        DG_CHECK(add_idx < completed_idx && completed_idx < delay_idx);
+        DG_CHECK(delay_idx < turn_end_idx && turn_end_idx < transition_idx);
     }
     {
         Rig rig;
@@ -535,12 +539,18 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(!has_transition(ctx, "T21"));
         DG_CHECK(rig.scripts->has_call("CS_Battle_Draw"));
         DG_CHECK(!rig.scripts->has_call("CS_Battle_GameOver"));
-        const int draw_completed = trace_index(ctx, "script_completed", "BustBoth", "CS_Battle_Draw");
+        const int draw_script = trace_index(ctx, "script", "BustBoth", "CS_Battle_Draw async");
+        const int draw_cmd = trace_index(ctx, "script_command", "BustBoth",
+                                         "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
         const int draw_restart = trace_index(ctx, "restart_main_game", "BustBoth");
         const int draw_start = trace_index(ctx, "start_game_phase", "BustBoth");
+        const int draw_completed = trace_index(ctx, "script_completed", "BustBoth", "CS_Battle_Draw");
         const int draw_transition = trace_index(ctx, "transition", "BustBoth", "to=Start T27");
-        DG_CHECK(draw_completed >= 0 && draw_completed < draw_restart);
-        DG_CHECK(draw_restart < draw_start && draw_start < draw_transition);
+        // Decoded CS_Battle_Draw commands execute inside the script before
+        // OnCompleted (script_completed); T27 transition follows completion.
+        DG_CHECK(draw_script >= 0 && draw_script < draw_cmd && draw_cmd < draw_restart);
+        DG_CHECK(draw_restart < draw_start && draw_start < draw_completed);
+        DG_CHECK(draw_completed < draw_transition);
         // T27 restarts the main game into Start -> PlayDrinkToBoard.
         rig.step(3);
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
@@ -2124,10 +2134,12 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
     // fix12 F1 (agent-25): original GA_MainGameState_BustBoth K2_ActivateAbility
     // @604 -> @127 RunScriptAsync(CS_Battle_Draw); the decoded CS_Battle_Draw
     // commands (AddCoinBattleWin @26 -> HideCoinUI @30 -> RestartMainGame @45)
-    // run only on OnCompleted @556 -> @575 -> K2_EndAbility @10. Original
-    // OnAborted @532 and OnFailed @508 only store Instance and jump to
-    // K2_EndAbility @10, so abort/failure must not run the commands
-    // (fix12a helper agent-28 re-probe, probe sha256 8754a7e9...).
+    // execute inside the async script before OnCompleted (see a46 finding C),
+    // while original OnAborted @532 and OnFailed @508 only store Instance and
+    // jump to K2_EndAbility @10, so abort/failure must not run the commands
+    // (fix12a helper agent-28 re-probe, probe sha256 8754a7e9...); the memory
+    // runner defers the whole script body until pump so nothing may happen at
+    // entry.
     {
         Rig rig({}, false);  // deferred MemoryScriptRunner: async waits for pump
         rig.progress->set_coin(5);
@@ -2152,9 +2164,9 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK(!rig.presentation->has("show_widget", "WB_Ending_Kari"));
         DG_CHECK(ctx.last_bust_transition.empty());
 
-        // Script completion executes the decoded commands in order:
+        // The decoded script body executes in order before script_completed:
         // PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward)
-        // -> HideCoinUI -> RestartMainGame -> Start.
+        // -> HideCoinUI -> RestartMainGame -> script_completed -> Start.
         rig.session.pump(rig.machine);
         rig.step();
         const SessionContext& done = rig.ctx();
@@ -2194,14 +2206,20 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK(done.start_game_phase_finished_opening);
         DG_CHECK_EQ(trace_count(done, "victory_coin", "BustBoth"), 1);
         DG_CHECK_EQ(trace_count(done, "add_coin", "BustBoth"), 1);
-        const int completed_idx =
-            trace_index(done, "script_completed", "BustBoth", "CS_Battle_Draw");
+        const int script_idx = trace_index(done, "script", "BustBoth", "CS_Battle_Draw async");
+        const int cmd_idx = trace_index(done, "script_command", "BustBoth",
+                                        "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
         const int restart_idx = trace_index(done, "restart_main_game", "BustBoth");
         const int start_idx = trace_index(done, "start_game_phase", "BustBoth");
+        const int completed_idx =
+            trace_index(done, "script_completed", "BustBoth", "CS_Battle_Draw");
         const int trans_idx = trace_index(done, "transition", "BustBoth", "to=Start T27");
-        DG_CHECK(completed_idx >= 0);
+        DG_CHECK(script_idx >= 0);
+        DG_CHECK(script_idx < cmd_idx);
+        DG_CHECK(cmd_idx < restart_idx);
         // CS_Battle_Draw decoded top-level order (event_scripts_decoded.json):
-        // AddCoinBattleWin @26 -> HideCoinUI @30 -> RestartMainGame @45.
+        // AddCoinBattleWin @26 -> HideCoinUI @30 -> RestartMainGame @45, all
+        // executed inside the script body before script_completed (a34).
         const int draw_add_cmd_idx =
             trace_index(done, "script_command", "BustBoth", "AddCoinBattleWin");
         const int draw_hide_coin_idx =
@@ -2211,12 +2229,13 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK(draw_add_cmd_idx >= 0);
         DG_CHECK(draw_hide_coin_idx >= 0);
         DG_CHECK(draw_restart_cmd_idx >= 0);
+        DG_CHECK(script_idx < draw_add_cmd_idx);
         DG_CHECK(draw_add_cmd_idx < draw_hide_coin_idx);
         DG_CHECK(draw_hide_coin_idx < draw_restart_cmd_idx);
         DG_CHECK(draw_restart_cmd_idx < restart_idx);
-        DG_CHECK(completed_idx < restart_idx);
         DG_CHECK(restart_idx < start_idx);
-        DG_CHECK(start_idx < trans_idx);
+        DG_CHECK(start_idx < completed_idx);
+        DG_CHECK(completed_idx < trans_idx);
         rig.step(2);
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
     }
@@ -2569,6 +2588,8 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         const int mark_idx = trace_index(done, "mark_fam_won", "BustBartender");
         const int script_idx =
             trace_index(done, "script", "BustBartender", "CS_EVENT_010_00 async");
+        const int cmd_idx = trace_index(done, "script_command", "BustBartender",
+                                        "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
         const int completed_idx =
             trace_index(done, "script_completed", "BustBartender", "CS_EVENT_010_00");
         const int coin_idx = trace_index(done, "victory_coin", "BustBartender");
@@ -2579,10 +2600,11 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         const int transition_idx =
             trace_index(done, "transition", "BustBartender", "to=ChoiseSkillItem T26");
         DG_CHECK(mark_idx >= 0 && mark_idx < script_idx);
-        DG_CHECK(script_idx < completed_idx);
-        DG_CHECK(completed_idx < coin_idx && coin_idx < add_idx);
-        DG_CHECK(add_idx < delay_idx && delay_idx < turn_end_idx);
-        DG_CHECK(turn_end_idx < transition_idx);
+        // Decoded script commands execute inside CS_EVENT_010_00 before
+        // OnCompleted (script_completed); the PopCoin continuation follows.
+        DG_CHECK(script_idx < cmd_idx && cmd_idx < coin_idx && coin_idx < add_idx);
+        DG_CHECK(add_idx < completed_idx && completed_idx < delay_idx);
+        DG_CHECK(delay_idx < turn_end_idx && turn_end_idx < transition_idx);
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
         DG_CHECK_EQ(rig.scripts->completed().size(), static_cast<std::size_t>(1));
         DG_CHECK(!rig.scripts->has_pending());
@@ -2789,5 +2811,77 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK_EQ(rig.scripts->aborted().front(), aborted_script);
         DG_CHECK(rig.scripts->completed().empty());
         DG_CHECK(!rig.scripts->has_pending());
+    }
+}
+
+DG_TEST(fix12_run_script_body_before_completed_and_abort_skips_body) {
+    // fix12 helper agent-34 / a46 finding (C): the original executes the
+    // decoded result-script commands inside the script (RunScriptAsync)
+    // before OnCompleted. SessionContext::run_script therefore invokes the
+    // optional on_executed body before recording script_completed and before
+    // the on_complete continuation; the abort path skips the body.
+    {
+        Rig rig({}, false);  // deferred MemoryScriptRunner
+        SessionContext& ctx = rig.ctx();
+        std::vector<std::string> order;
+        ctx.run_script(
+            "CS_Unit_Body", true,
+            [&order, &ctx]() {
+                order.push_back("completed_cb");
+                DG_CHECK(trace_has(ctx, "script_completed", "MapEntry", "CS_Unit_Body"));
+            },
+            ScriptRunArgs{},
+            [&order]() { order.push_back("aborted_cb"); },
+            {},
+            [&order, &ctx]() {
+                order.push_back("body");
+                ctx.record_active("script_command", ctx.current_tick, "BodyCommand");
+            });
+        DG_CHECK(order.empty());
+        DG_CHECK(rig.scripts->has_pending());
+        DG_CHECK(trace_has(ctx, "script", "MapEntry", "CS_Unit_Body async"));
+        DG_CHECK(!trace_has(ctx, "script_command", "MapEntry", "BodyCommand"));
+        DG_CHECK(!trace_has(ctx, "script_completed", "MapEntry", "CS_Unit_Body"));
+        rig.scripts->pump();
+        DG_CHECK_EQ(order.size(), static_cast<std::size_t>(2));
+        DG_CHECK_EQ(order[0], std::string("body"));
+        DG_CHECK_EQ(order[1], std::string("completed_cb"));
+        const int script_idx =
+            trace_index(ctx, "script", "MapEntry", "CS_Unit_Body async");
+        const int cmd_idx =
+            trace_index(ctx, "script_command", "MapEntry", "BodyCommand");
+        const int completed_idx =
+            trace_index(ctx, "script_completed", "MapEntry", "CS_Unit_Body");
+        DG_CHECK(script_idx >= 0 && script_idx < cmd_idx && cmd_idx < completed_idx);
+        DG_CHECK_EQ(ctx.last_script_completed, std::string("CS_Unit_Body"));
+        DG_CHECK_EQ(rig.scripts->completed().size(), static_cast<std::size_t>(1));
+        DG_CHECK(rig.scripts->aborted().empty());
+    }
+    {
+        Rig rig({}, false);
+        SessionContext& ctx = rig.ctx();
+        std::vector<std::string> order;
+        ctx.run_script(
+            "CS_Unit_Abort", true,
+            [&order]() { order.push_back("completed_cb"); },
+            ScriptRunArgs{},
+            [&order, &ctx]() {
+                order.push_back("aborted_cb");
+                DG_CHECK(trace_has(ctx, "script_aborted", "MapEntry", "CS_Unit_Abort"));
+            },
+            {},
+            [&order, &ctx]() {
+                order.push_back("body");
+                ctx.record_active("script_command", ctx.current_tick, "AbortBodyCommand");
+            });
+        DG_CHECK(rig.scripts->has_pending());
+        rig.scripts->abort_pending();
+        DG_CHECK_EQ(order.size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(order[0], std::string("aborted_cb"));
+        DG_CHECK(trace_has(ctx, "script_aborted", "MapEntry", "CS_Unit_Abort"));
+        DG_CHECK(!trace_has(ctx, "script_completed", "MapEntry", "CS_Unit_Abort"));
+        DG_CHECK(!trace_has(ctx, "script_command", "MapEntry", "AbortBodyCommand"));
+        DG_CHECK(rig.scripts->completed().empty());
+        DG_CHECK_EQ(rig.scripts->aborted().size(), static_cast<std::size_t>(1));
     }
 }
