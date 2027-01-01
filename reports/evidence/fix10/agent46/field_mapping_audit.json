@@ -1,0 +1,1384 @@
+{
+  "schema": "dgps4.fix10.agent46.field_mapping_audit.v1",
+  "generator": "tools/rev/fix10_agent46_field_mapping_audit.py",
+  "repo_base_hint": "candidate a520f1f1 (p95 candidate) + agent-46 helper artifacts",
+  "recovered_schema": {
+    "path": "analysis/gameplay/save_format_recovered.json",
+    "counts": {
+      "BCS_SaveGame": 46,
+      "BCS_SearchSaveState": 12,
+      "BCS_SearchSavedSoulAssignment": 2,
+      "BCS_SearchSavedRabbitAssignment": 3,
+      "BCS_SystemSaveGame": 2,
+      "BCS_GameUserSettings": 18
+    }
+  },
+  "mapping": [
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "SaveDataVersion",
+      "legacy_struct": null,
+      "legacy_field": null,
+      "legacy_location": null,
+      "classification": "policy_not_in_legacy",
+      "severity": "info",
+      "note": "Legacy DGRS carries schemaVersion in its own envelope (kProfileSchemaVersion=2, gameplay.hpp:28). Original captures carry SaveDataVersion=3 (bcs_save.hpp:48-50); writer must set 3 for new saves, not map legacy schemaVersion."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "ClearRoundIndex",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "clear_round_index",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:93",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int; runtime clamps to level round count on import (search_runtime.cpp:513-520)."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "GameLevel",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "game_level",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:127",
+      "classification": "mapped_default_mismatch",
+      "severity": "warn",
+      "note": "legacy default 0 (gameplay.hpp:127) vs BCS default 1 (doc 5.1 #2); SearchRuntime::import_profile seeds <=0 to 1 (search_runtime.cpp:490-494), so a naive fresh-profile conversion writes GameLevel=0 (non-default property) where the original default object omits it."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "LevelWinCount",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "level_win_count",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:128",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "ChallengeMaxStartedInternalLevel",
+      "legacy_struct": "ChallengeSave",
+      "legacy_field": "max_started_internal_level",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:151",
+      "classification": "mapped_cross_file",
+      "severity": "warn",
+      "note": "lives in the separate legacy challenge.sav, not the profile; BCS_SaveGame carries it (slot split GameData/ChallengeData is p12-open-7). legacy default 0 vs BCS default 1 (doc 5.1 #4)."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "ChallengeBattleRound",
+      "legacy_struct": "ChallengeSave",
+      "legacy_field": "battle_round",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:152",
+      "classification": "mapped_cross_file",
+      "severity": "warn",
+      "note": "separate legacy challenge.sav -> BCS_SaveGame field."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bChallengeBattleUsesLevel4",
+      "legacy_struct": "ChallengeSave",
+      "legacy_field": "battle_uses_level4",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:153",
+      "classification": "mapped_cross_file",
+      "severity": "warn",
+      "note": "separate legacy challenge.sav -> BCS_SaveGame field."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "ChallengeBGMGameLevel",
+      "legacy_struct": "ChallengeSave",
+      "legacy_field": "bgm_game_level",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:154",
+      "classification": "mapped_cross_file",
+      "severity": "warn",
+      "note": "separate legacy challenge.sav -> BCS_SaveGame field."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "EachRoundWinCounts",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "each_round_win_counts",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:106",
+      "classification": "mapped_token_int_map",
+      "severity": "warn",
+      "note": "legacy map<string,int> with decimal-int keys -> Map<Int,Int>; drop/report non-numeric keys; BcsMap preserves insertion order."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "UnlockedDrinkIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "unlocked_drink_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:94",
+      "classification": "mapped_token_int_array",
+      "severity": "warn",
+      "note": "legacy decimal-string tokens -> Array<Int>; runtime already drops non-numeric tokens on import (search_runtime.cpp:528-534)."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "CurrentSkillItemIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "current_skill_item_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:95",
+      "classification": "mapped_token_int_array",
+      "severity": "warn",
+      "note": "pass-through in SearchRuntime (search_runtime.cpp:903); sanitize_id_list accepts non-numeric strings -> conversion must drop/report them."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "SkillItemRanks",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "skill_item_ranks",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:129",
+      "classification": "mapped_token_int_map",
+      "severity": "warn",
+      "note": "legacy map<string,int> decimal keys -> Map<Int,Int>; runtime already drops non-numeric keys (search_runtime.cpp:546-551)."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "SeenSkillRanks",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "seen_skill_ranks",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:130",
+      "classification": "mapped_token_int_map",
+      "severity": "warn",
+      "note": "pass-through in SearchRuntime (search_runtime.cpp:907); decimal-string keys -> Map<Int,Int>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "AchievedEndingIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "achieved_ending_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:96",
+      "classification": "mapped_token_int_array",
+      "severity": "warn",
+      "note": "legacy decimal-string tokens -> Array<Int>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "EndingIDsReachedThisRun",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "ending_ids_reached_this_run",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:97",
+      "classification": "mapped_token_int_array",
+      "severity": "warn",
+      "note": "pass-through in SearchRuntime (search_runtime.cpp:903); decimal-string tokens -> Array<Int>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bHasSeenFamRuleSuggest",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "has_seen_fam_rule_suggest",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:108",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bHasSeenDrinkDeckHelp",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "has_seen_drink_deck_help",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:109",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bHasSeenFirstPlayHelp",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "has_seen_first_play_help",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:110",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bHasSeenLevelHelp",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "has_seen_level_help",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:111",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bHasSeenFamTrickHelp",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "has_seen_fam_trick_help",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:112",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bHasAcquiredRabbitMemo",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "has_acquired_rabbit_memo",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:113",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "AcquiredTipIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "acquired_tip_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:98",
+      "classification": "mapped_name_array",
+      "severity": "info",
+      "note": "vector<string> <-> Array<Name>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "ReadTipIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "read_tip_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:99",
+      "classification": "mapped_name_array",
+      "severity": "info",
+      "note": "pass-through in SearchRuntime (search_runtime.cpp:904); vector<string> <-> Array<Name>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "SeenPaintingIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "seen_painting_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:100",
+      "classification": "mapped_name_array",
+      "severity": "info",
+      "note": "vector<string> <-> Array<Name>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bHasPressedChallengeButton",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "has_pressed_challenge_button",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:114",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bFamInRoom",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "fam_in_room",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:134",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bFamRoomMorningTalkPending",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "fam_room_morning_talk_pending",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:133",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "OneNightCount",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "one_night_count",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:115",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bHasWonAgainstFam",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "has_won_against_fam",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:131",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "AlcoholMax",
+      "legacy_struct": null,
+      "legacy_field": null,
+      "legacy_location": null,
+      "classification": "missing_in_legacy",
+      "severity": "high",
+      "note": "no ProfileSave field; the port's runtime derives bar alcohol limits dynamically, so the original persisted AlcoholMax has no legacy source."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "PersistentAlcoholMaxBonus",
+      "legacy_struct": null,
+      "legacy_field": null,
+      "legacy_location": null,
+      "classification": "missing_in_legacy",
+      "severity": "high",
+      "note": "no ProfileSave field; original persisted permanent alcohol-max bonus has no legacy source."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "Coins",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "coins",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:116",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "LP",
+      "legacy_struct": null,
+      "legacy_field": null,
+      "legacy_location": null,
+      "classification": "missing_in_legacy",
+      "severity": "high",
+      "note": "no ProfileSave field; LP exists only as runtime progress (main_game_session.cpp:2412 set_lp) and a hypothesized LP==0 bust predicate (bar_rules.cpp:3470-3472), neither persisted in legacy ProfileSave."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "InitialActiveTrickCount",
+      "legacy_struct": null,
+      "legacy_field": null,
+      "legacy_location": null,
+      "classification": "missing_in_legacy",
+      "severity": "high",
+      "note": "no ProfileSave field; original persisted initial active trick count has no legacy source."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "PlayerLevel",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "player_level",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:117",
+      "classification": "mapped_default_mismatch",
+      "severity": "warn",
+      "note": "legacy default 0 (gameplay.hpp:117) vs BCS default 1 (doc 5.1 #34); a fresh legacy profile writes PlayerLevel=0 (non-default) where the original default object omits it."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "TotalXP",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "total_xp",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:118",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "Difficulty",
+      "legacy_struct": null,
+      "legacy_field": null,
+      "legacy_location": null,
+      "classification": "missing_in_legacy",
+      "severity": "high",
+      "note": "BCS enum EBCS_Difficulty (Normal/Hard, doc 5.1 #36) has no ProfileSave field; legacy code only parses a difficulty summary table (bar_runtime_parse3.cpp:439-463), no persisted difficulty value exists."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "RunAlcoholConsumed",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "run_alcohol_consumed",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:119",
+      "classification": "mapped_lossy",
+      "severity": "warn",
+      "note": "legacy double (gameplay.hpp:119) vs BCS Int (doc 5.1 #37); truncate/round policy needed."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "bBarDrinkBonusPending",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "bar_drink_bonus_pending",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:132",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "LastSavedTime",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "last_saved_time",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:92",
+      "classification": "mapped_convert",
+      "severity": "warn",
+      "note": "legacy sanitized string <=64 chars (sanitize_timestamp, gameplay.cpp:657) vs BCS DateTime u64 ticks tag 0x08 (doc 5.1 #39); conversion/reject policy needed; legacy default '' vs BCS 0."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "AcquiredSoulCounts",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "acquired_soul_counts",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:105",
+      "classification": "mapped_name_int_map",
+      "severity": "info",
+      "note": "map<string,int> <-> Map<Name,Int>; soul ids are Name strings."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "OwnedKeyItemIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "owned_key_item_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:101",
+      "classification": "mapped_name_array",
+      "severity": "info",
+      "note": "vector<string> <-> Array<Name>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "EverAcquiredKeyItemIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "ever_acquired_key_item_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:102",
+      "classification": "mapped_name_array",
+      "severity": "info",
+      "note": "vector<string> <-> Array<Name>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "PendingNextRoundSoulIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "pending_next_round_soul_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:103",
+      "classification": "mapped_name_array",
+      "severity": "info",
+      "note": "vector<string> <-> Array<Name>."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "RecentAcquiredSoulIDs",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "recent_acquired_soul_ids",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:104",
+      "classification": "mapped_name_array",
+      "severity": "info",
+      "note": "vector<string> <-> Array<Name>; runtime enforces native cap 5 (search_runtime.cpp:725-734)."
+    },
+    {
+      "bcs_schema": "BCS_SaveGame",
+      "bcs_property": "SearchState",
+      "legacy_struct": "ProfileSave",
+      "legacy_field": "search",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:107",
+      "classification": "mapped_struct",
+      "severity": "warn",
+      "note": "nested struct; legacy SearchState holds 2 extra fields and bWin default differs; BcsSaveGameFile does not expose whether SearchState was present (bcs_save.cpp:1035-1048)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "bInProgress",
+      "legacy_struct": "SearchState",
+      "legacy_field": "in_progress",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:67",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "bWin",
+      "legacy_struct": "SearchState",
+      "legacy_field": "win",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:68",
+      "classification": "mapped_default_mismatch",
+      "severity": "high",
+      "note": "BCS default TRUE (probe34, doc 5.2) vs legacy default false (gameplay.hpp:68). SearchRuntime derives last_result from in_progress/win: !in_progress && !win -> None, else Win/Lose (search_runtime.cpp:626-636). Loading a default GameData.sav yields search_state.win=true -> fresh profile reads as Win. The typed file does not record whether SearchState was present (bcs_save.cpp:1035-1048), and the writer omits bWin=true (bcs_save.cpp:681), so an explicit presence/fresh policy is required."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "PlayerAlcohol",
+      "legacy_struct": "SearchState",
+      "legacy_field": "player_alcohol",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:69",
+      "classification": "mapped_lossy",
+      "severity": "warn",
+      "note": "legacy double (gameplay.hpp:69) vs BCS Int; runtime clamps double and casts to int for rules (search_runtime.cpp:355,640)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "FamAlcohol",
+      "legacy_struct": "SearchState",
+      "legacy_field": "fam_alcohol",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:70",
+      "classification": "mapped_lossy",
+      "severity": "warn",
+      "note": "legacy double (gameplay.hpp:70) vs BCS Int."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "RemainingSearchCount",
+      "legacy_struct": "SearchState",
+      "legacy_field": "remaining_search_count",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:71",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "signed int32; runtime keeps negative values (search_runtime.cpp:651-657)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "MaxSearchCount",
+      "legacy_struct": "SearchState",
+      "legacy_field": "max_search_count",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:72",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "SoulAssignments",
+      "legacy_struct": "SearchState",
+      "legacy_field": "soul_assignments",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:75",
+      "classification": "mapped_struct_array",
+      "severity": "warn",
+      "note": "vector<SoulAssignment> <-> Array<BCS_SearchSavedSoulAssignment>; see element rows."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "RabbitSpotName",
+      "legacy_struct": "SearchState",
+      "legacy_field": "rabbit_spot_name",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:76",
+      "classification": "mapped_sentinel",
+      "severity": "warn",
+      "note": "BCS Name default 'None' vs legacy default '' (gameplay.hpp:76); map '' <-> 'None'; runtime validates against catalog rabbit spots (search_runtime.cpp:664-672)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "bRabbitFound",
+      "legacy_struct": "SearchState",
+      "legacy_field": "rabbit_found",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:77",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "RabbitAssignments",
+      "legacy_struct": "SearchState",
+      "legacy_field": "rabbit_assignments",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:78",
+      "classification": "mapped_struct_array",
+      "severity": "warn",
+      "note": "vector<RabbitAssignment> <-> Array<BCS_SearchSavedRabbitAssignment>; bFound is inverted vs face_down (see element row)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "bFamRoomDocumentsRead",
+      "legacy_struct": "SearchState",
+      "legacy_field": "fam_room_documents_read",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:79",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SearchSaveState",
+      "bcs_property": "bBarDrinkUsed",
+      "legacy_struct": "SearchState",
+      "legacy_field": "bar_drink_used",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:80",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_SearchSavedSoulAssignment",
+      "bcs_property": "SpotName",
+      "legacy_struct": "SoulAssignment",
+      "legacy_field": "spot_id",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:52",
+      "classification": "mapped_sentinel_type",
+      "severity": "warn",
+      "note": "legacy field is spot_id and holds the catalog spot short name (search_runtime.cpp:149,205); BCS Name SpotName default 'None' vs legacy default '' (gameplay.hpp:52)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSavedSoulAssignment",
+      "bcs_property": "SoulID",
+      "legacy_struct": "SoulAssignment",
+      "legacy_field": "soul_id",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:53",
+      "classification": "mapped_sentinel",
+      "severity": "warn",
+      "note": "BCS Name default 'None' vs legacy default '' (gameplay.hpp:53)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSavedRabbitAssignment",
+      "bcs_property": "SpotName",
+      "legacy_struct": "RabbitAssignment",
+      "legacy_field": "spot_name",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:60",
+      "classification": "mapped_sentinel",
+      "severity": "warn",
+      "note": "BCS Name default 'None' vs legacy default '' (gameplay.hpp:60)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSavedRabbitAssignment",
+      "bcs_property": "MemoID",
+      "legacy_struct": "RabbitAssignment",
+      "legacy_field": "memo_id",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:61",
+      "classification": "mapped_sentinel",
+      "severity": "warn",
+      "note": "BCS Name default 'None' vs legacy default '' (gameplay.hpp:61)."
+    },
+    {
+      "bcs_schema": "BCS_SearchSavedRabbitAssignment",
+      "bcs_property": "bFound",
+      "legacy_struct": "RabbitAssignment",
+      "legacy_field": "face_down",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:62",
+      "classification": "mapped_inverted",
+      "severity": "high",
+      "note": "INVERSE: native bFound==true (discovered) == legacy face_down==false (search_runtime.cpp:776,954-955). Fresh legacy rabbit assignments set face_down=true (search_runtime.cpp:188) i.e. bFound=false; legacy default face_down=false means discovered whereas BCS default bFound=false means not found."
+    },
+    {
+      "bcs_schema": "BCS_SystemSaveGame",
+      "bcs_property": "SaveDataVersion",
+      "legacy_struct": null,
+      "legacy_field": null,
+      "legacy_location": null,
+      "classification": "policy_not_in_legacy",
+      "severity": "info",
+      "note": "bcs_system_culture.sav capture carries SaveDataVersion=3 (doc 9); writer must set 3 for new saves."
+    },
+    {
+      "bcs_schema": "BCS_SystemSaveGame",
+      "bcs_property": "CultureName",
+      "legacy_struct": "SystemSave",
+      "legacy_field": "language",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:172",
+      "classification": "mapped_restricted",
+      "severity": "warn",
+      "note": "BCS Str accepts any culture/UTF-16 (p12_system_utf16.sav, Japanese); legacy sanitize_system_save canonicalizes and clears unsupported cultures to '' (gameplay.cpp:964; 15-name table game_user_settings.hpp:49-55) -> data loss on round-trip for non-table cultures. no_language_select is derived from empty language."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "TextSpeedType",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "text_speed_type",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:77",
+      "classification": "mapped_enum_spelling",
+      "severity": "warn",
+      "note": "legacy stores bare member name Slow/Normal/Fast/Maximum (game_user_settings.hpp:31-34) with numeric values not decoded; GVAS uses EBCS_TextSpeedType::<Member>, INI uses EBCS_TextSpeedType_<Member> (bcs_save.hpp:77, doc 6.2). Convert via member names."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "SoundVolumeMaster",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "sound_volume_master",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:78",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int 0..100."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "SoundVolumeBGM",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "sound_volume_bgm",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:79",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "SoundVolumeSE",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "sound_volume_se",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:80",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "SoundVolumeVoice",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "sound_volume_voice",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:81",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct int."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "LookSensitivityMouse",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "look_sensitivity_mouse",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:82",
+      "classification": "mapped_lossy_default_mismatch",
+      "severity": "warn",
+      "note": "legacy double 1.0 range [0.1,5.0] (game_user_settings.hpp:82) vs BCS Int default 3 (doc 5.5); non-integer legacy values cannot round-trip and legacy default 1 differs from original default 3."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "LookSensitivityGamepad",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "look_sensitivity_gamepad",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:83",
+      "classification": "mapped_lossy_default_mismatch",
+      "severity": "warn",
+      "note": "legacy double 1.0 range [0.1,5.0] (game_user_settings.hpp:83) vs BCS Int default 3."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "bSpecialScreenEffect",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "special_screen_effect",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:84",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool, both default true."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "SearchFieldOfView",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "search_field_of_view",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:85",
+      "classification": "mapped_lossy_default_mismatch",
+      "severity": "warn",
+      "note": "legacy double 90.0 guessed range [60,120] (game_user_settings.hpp:85) vs BCS Int default 80 (doc 5.5)."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "SearchMoveSpeedPercent",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "search_move_speed_percent",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:86",
+      "classification": "mapped_lossy",
+      "severity": "warn",
+      "note": "legacy double 100.0 range [10,200] (game_user_settings.hpp:86) vs BCS Int default 100."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "bInvertLookYMouse",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "invert_look_y_mouse",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:87",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "bInvertLookYGamepad",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "invert_look_y_gamepad",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:88",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "MoveKeyPreset",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "move_key_preset",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:89",
+      "classification": "mapped_type_mismatch",
+      "severity": "warn",
+      "note": "legacy int index 0 (game_user_settings.hpp:89) vs BCS Name default 'WASD' (doc 5.5); no recovered int->keyboard-layout mapping. PS4 controller-only."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "BorderlessRenderResolution",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "borderless_render_resolution",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:90",
+      "classification": "mapped_type_mismatch",
+      "severity": "warn",
+      "note": "legacy string enum 480p..4K default '1080p' (game_user_settings.hpp:38-44,90) vs BCS IntPoint default (0,0) (doc 5.5); no pixel-pair mapping recovered for the named resolutions; original default (0,0) differs from legacy '1080p'."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "DialogueTextSpeedScale",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "dialogue_text_speed_scale",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:91",
+      "classification": "mapped_float",
+      "severity": "info",
+      "note": "double <-> Float 1.0f; GVAS-only property, absent from observed original INI (doc 5.5/6.2)."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "bDialogueIgnoreUserTextSpeed",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "dialogue_ignore_user_text_speed",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:92",
+      "classification": "mapped",
+      "severity": "info",
+      "note": "direct bool; GVAS-only property, absent from observed original INI."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "bBacchusDefaultsApplied",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "bacchus_defaults_applied",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:93",
+      "classification": "mapped_default_mismatch",
+      "severity": "warn",
+      "note": "legacy default false (game_user_settings.hpp:93) vs BCS/original default TRUE (doc 5.5); a fresh legacy settings object writes False explicitly instead of the original default."
+    },
+    {
+      "bcs_schema": "BCS_GameUserSettings",
+      "bcs_property": "bMoveKeyPresetInitialized",
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "move_key_preset_initialized",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:94",
+      "classification": "mapped_default_mismatch",
+      "severity": "warn",
+      "note": "legacy default false (game_user_settings.hpp:94) vs BCS/original default TRUE (doc 5.5)."
+    }
+  ],
+  "legacy_only": [
+    {
+      "legacy_struct": "SearchState",
+      "legacy_field": "lock_drink",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:73",
+      "classification": "missing_in_original_format",
+      "severity": "high",
+      "note": "no BCS_SearchSaveState property; runtime persists and uses it (search_runtime.cpp:339-343,660,878)."
+    },
+    {
+      "legacy_struct": "SearchState",
+      "legacy_field": "reset_glass_location",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:74",
+      "classification": "missing_in_original_format",
+      "severity": "high",
+      "note": "no BCS_SearchSaveState property; runtime persists and uses it (search_runtime.cpp:346-347,661,879)."
+    },
+    {
+      "legacy_struct": "ChallengeSave",
+      "legacy_field": "last_saved_time",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:150",
+      "classification": "duplicate_timestamp",
+      "severity": "warn",
+      "note": "BCS_SaveGame has one LastSavedTime (doc 5.1 #39); legacy ChallengeSave has its own last_saved_time (gameplay.hpp:150). Merging challenge fields into GameData.sav must choose one timestamp."
+    },
+    {
+      "legacy_struct": "SystemSave",
+      "legacy_field": "no_language_select",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:173",
+      "classification": "derived",
+      "severity": "info",
+      "note": "derived from empty language by sanitize_system_save (gameplay.cpp:964) and language.cpp:151-153; map to/from CultureName == ''."
+    },
+    {
+      "legacy_struct": "SystemSave",
+      "legacy_field": "boot_flow_played",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:174",
+      "classification": "missing_in_original_format",
+      "severity": "high",
+      "note": "boot_adapter.cpp:99,142 reads/writes it; BCS_SystemSaveGame has only SaveDataVersion and CultureName (doc 5.4) -> boot flow state cannot round-trip."
+    },
+    {
+      "legacy_struct": "SystemSave",
+      "legacy_field": "last_window_title",
+      "legacy_location": "src/save/include/dg/save/gameplay.hpp:177",
+      "classification": "moved_to_ini",
+      "severity": "info",
+      "note": "no BCS_SystemSaveGame field; original INI carries [/Script/Bacchus.BCS_UserSettingsSubsystem] LastWindowTitle (fixture src/save/tests/fixtures/game_user_settings.ini:50-51)."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "key_mappings",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:95",
+      "classification": "no_original_field",
+      "severity": "warn",
+      "note": "keyboard remaps are not among the 18 BCS_GameUserSettings properties or observed INI keys; PS4 controller-only (game_user_settings.hpp:95)."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "key_swaps",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:96",
+      "classification": "no_original_field",
+      "severity": "warn",
+      "note": "keyboard swaps are not among the 18 BCS_GameUserSettings properties or observed INI keys (game_user_settings.hpp:96)."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "auto_select_layout_keys",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:97",
+      "classification": "no_original_field",
+      "severity": "warn",
+      "note": "no BCS/INI counterpart (game_user_settings.hpp:97)."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "frame_rate_index",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:100",
+      "classification": "no_original_field",
+      "severity": "warn",
+      "note": "int index with guessed bounds [0,64] (game_user_settings.hpp:100) vs inherited INI key FrameRateLimit float (INI fixture:43); index->float mapping unknown."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "window_mode_index",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:101",
+      "classification": "no_original_field",
+      "severity": "warn",
+      "note": "int index (game_user_settings.hpp:101) vs inherited INI key FullscreenMode (INI fixture:41); mapping unproven."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "quality_index",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:102",
+      "classification": "no_original_field",
+      "severity": "warn",
+      "note": "int index (game_user_settings.hpp:102) vs ScalabilityGroups section (INI fixture:4-16); mapping unproven."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "resolution_size_x",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:106",
+      "classification": "moved_to_inherited_ini_key",
+      "severity": "warn",
+      "note": "inherited INI key ResolutionSizeX (INI fixture:37), reported as unknown_keys and left untouched by apply_bcs_game_user_settings_to_ini (bcs_settings_ini.hpp:84-98)."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "resolution_size_y",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:107",
+      "classification": "moved_to_inherited_ini_key",
+      "severity": "warn",
+      "note": "inherited INI key ResolutionSizeY (INI fixture:38); untouched by BCS apply helper."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "last_user_confirmed_resolution_size_x",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:108",
+      "classification": "moved_to_inherited_ini_key",
+      "severity": "warn",
+      "note": "inherited INI key LastUserConfirmedResolutionSizeX (INI fixture:39); untouched by BCS apply helper."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "last_user_confirmed_resolution_size_y",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:109",
+      "classification": "moved_to_inherited_ini_key",
+      "severity": "warn",
+      "note": "inherited INI key LastUserConfirmedResolutionSizeY (INI fixture:40); untouched by BCS apply helper."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "preferred_fullscreen_mode",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:110",
+      "classification": "moved_to_inherited_ini_key",
+      "severity": "warn",
+      "note": "guessed UE enum 0 fullscreen / 1 borderless / 2 windowed (game_user_settings.hpp:110) vs inherited FullscreenMode (INI fixture:41); value encoding not proven identical."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "frame_rate_limit",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:111",
+      "classification": "moved_to_inherited_ini_key",
+      "severity": "warn",
+      "note": "inherited INI key FrameRateLimit (INI fixture:43); untouched by BCS apply helper."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "use_vsync",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:112",
+      "classification": "moved_to_inherited_ini_key",
+      "severity": "warn",
+      "note": "inherited INI key bUseVSync (INI fixture:35); untouched by BCS apply helper."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "audio_quality_level",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:113",
+      "classification": "no_original_field",
+      "severity": "warn",
+      "note": "no observed original INI key (game_user_settings.hpp:113)."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "use_dynamic_resolution",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:114",
+      "classification": "moved_to_inherited_ini_key",
+      "severity": "warn",
+      "note": "inherited INI key bUseDynamicResolution (INI fixture:36); untouched by BCS apply helper."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "last_cpu_benchmark_result",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:115",
+      "classification": "no_original_field",
+      "severity": "info",
+      "note": "guessed default (game_user_settings.hpp:115); no observed original INI key in the captured fixture."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "last_gpu_benchmark_result",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:116",
+      "classification": "no_original_field",
+      "severity": "info",
+      "note": "guessed default (game_user_settings.hpp:116); no observed original INI key in the captured fixture."
+    },
+    {
+      "legacy_struct": "GameUserSettings",
+      "legacy_field": "language",
+      "legacy_location": "src/save/include/dg/save/game_user_settings.hpp:119",
+      "classification": "moved_to_system_save",
+      "severity": "warn",
+      "note": "legacy mirror (game_user_settings.hpp:119); original stores the culture only in BCS_SystemSaveGame.CultureName (doc 5.4), not in GameUserSettings.ini."
+    }
+  ],
+  "extra_legacy_files": [
+    {
+      "legacy_store": "AchievementsSave",
+      "legacy_path": "config/achievements.sav",
+      "classification": "no_original_schema",
+      "severity": "warn",
+      "note": "Records + stats maps have no recovered BCS schema/class in analysis/gameplay/save_format_recovered.json (6 schemas only); original achievements persistence is not recovered."
+    },
+    {
+      "legacy_store": "legacy PS4 path layout",
+      "legacy_path": "/data/DrunkenGoddessReflux/save/{save,config}/*.sav",
+      "classification": "path_mismatch",
+      "severity": "high",
+      "note": "PersistencePaths root resolves PS4 to /data/<app>/save (src/platform/paths.h:102; paths.hpp:90) so legacy files live under /data/DrunkenGoddessReflux/save/save/*.sav and /save/config/*.sav; BCS uses /data/DrunkenGoddessReflux/{GameData,ChallengeData,SystemData}.sav + GameUserSettings.ini (bcs_paths.hpp:32-37, bcs_paths.cpp:87-100)."
+    }
+  ],
+  "summary": {
+    "bcs_properties_total": 83,
+    "mapping_rows": 83,
+    "legacy_only_rows": 24,
+    "by_severity": {
+      "info": 45,
+      "warn": 52,
+      "high": 10
+    },
+    "by_classification": {
+      "policy_not_in_legacy": 2,
+      "mapped": 30,
+      "mapped_default_mismatch": 5,
+      "mapped_cross_file": 4,
+      "mapped_token_int_map": 3,
+      "mapped_token_int_array": 4,
+      "mapped_name_array": 7,
+      "missing_in_legacy": 5,
+      "mapped_lossy": 4,
+      "mapped_convert": 1,
+      "mapped_name_int_map": 1,
+      "mapped_struct": 1,
+      "mapped_struct_array": 2,
+      "mapped_sentinel": 4,
+      "mapped_sentinel_type": 1,
+      "mapped_inverted": 1,
+      "mapped_restricted": 1,
+      "mapped_enum_spelling": 1,
+      "mapped_lossy_default_mismatch": 3,
+      "mapped_type_mismatch": 2,
+      "mapped_float": 1,
+      "missing_in_original_format": 3,
+      "duplicate_timestamp": 1,
+      "derived": 1,
+      "moved_to_ini": 1,
+      "no_original_field": 9,
+      "moved_to_inherited_ini_key": 8,
+      "moved_to_system_save": 1
+    },
+    "bcs_property_classification_counts": {
+      "mapped": 30,
+      "mapped_convert": 1,
+      "mapped_cross_file": 4,
+      "mapped_default_mismatch": 5,
+      "mapped_enum_spelling": 1,
+      "mapped_float": 1,
+      "mapped_inverted": 1,
+      "mapped_lossy": 4,
+      "mapped_lossy_default_mismatch": 3,
+      "mapped_name_array": 7,
+      "mapped_name_int_map": 1,
+      "mapped_restricted": 1,
+      "mapped_sentinel": 4,
+      "mapped_sentinel_type": 1,
+      "mapped_struct": 1,
+      "mapped_struct_array": 2,
+      "mapped_token_int_array": 4,
+      "mapped_token_int_map": 3,
+      "mapped_type_mismatch": 2,
+      "missing_in_legacy": 5,
+      "policy_not_in_legacy": 2
+    }
+  },
+  "cpp_struct_fields": {
+    "BcsSaveGame": {
+      "save_data_version": "src/save/include/dg/save/bcs_save.hpp:186",
+      "clear_round_index": "src/save/include/dg/save/bcs_save.hpp:187",
+      "game_level": "src/save/include/dg/save/bcs_save.hpp:188",
+      "level_win_count": "src/save/include/dg/save/bcs_save.hpp:189",
+      "challenge_max_started_internal_level": "src/save/include/dg/save/bcs_save.hpp:190",
+      "challenge_battle_round": "src/save/include/dg/save/bcs_save.hpp:191",
+      "challenge_battle_uses_level4": "src/save/include/dg/save/bcs_save.hpp:192",
+      "challenge_bgm_game_level": "src/save/include/dg/save/bcs_save.hpp:193",
+      "each_round_win_counts": "src/save/include/dg/save/bcs_save.hpp:194",
+      "unlocked_drink_ids": "src/save/include/dg/save/bcs_save.hpp:195",
+      "current_skill_item_ids": "src/save/include/dg/save/bcs_save.hpp:196",
+      "skill_item_ranks": "src/save/include/dg/save/bcs_save.hpp:197",
+      "seen_skill_ranks": "src/save/include/dg/save/bcs_save.hpp:198",
+      "achieved_ending_ids": "src/save/include/dg/save/bcs_save.hpp:199",
+      "ending_ids_reached_this_run": "src/save/include/dg/save/bcs_save.hpp:200",
+      "has_seen_fam_rule_suggest": "src/save/include/dg/save/bcs_save.hpp:201",
+      "has_seen_drink_deck_help": "src/save/include/dg/save/bcs_save.hpp:202",
+      "has_seen_first_play_help": "src/save/include/dg/save/bcs_save.hpp:203",
+      "has_seen_level_help": "src/save/include/dg/save/bcs_save.hpp:204",
+      "has_seen_fam_trick_help": "src/save/include/dg/save/bcs_save.hpp:205",
+      "has_acquired_rabbit_memo": "src/save/include/dg/save/bcs_save.hpp:206",
+      "acquired_tip_ids": "src/save/include/dg/save/bcs_save.hpp:207",
+      "read_tip_ids": "src/save/include/dg/save/bcs_save.hpp:208",
+      "seen_painting_ids": "src/save/include/dg/save/bcs_save.hpp:209",
+      "has_pressed_challenge_button": "src/save/include/dg/save/bcs_save.hpp:210",
+      "fam_in_room": "src/save/include/dg/save/bcs_save.hpp:211",
+      "fam_room_morning_talk_pending": "src/save/include/dg/save/bcs_save.hpp:212",
+      "one_night_count": "src/save/include/dg/save/bcs_save.hpp:213",
+      "has_won_against_fam": "src/save/include/dg/save/bcs_save.hpp:214",
+      "alcohol_max": "src/save/include/dg/save/bcs_save.hpp:215",
+      "persistent_alcohol_max_bonus": "src/save/include/dg/save/bcs_save.hpp:216",
+      "coins": "src/save/include/dg/save/bcs_save.hpp:217",
+      "lp": "src/save/include/dg/save/bcs_save.hpp:218",
+      "initial_active_trick_count": "src/save/include/dg/save/bcs_save.hpp:219",
+      "player_level": "src/save/include/dg/save/bcs_save.hpp:220",
+      "total_xp": "src/save/include/dg/save/bcs_save.hpp:221",
+      "difficulty": "src/save/include/dg/save/bcs_save.hpp:222",
+      "run_alcohol_consumed": "src/save/include/dg/save/bcs_save.hpp:223",
+      "bar_drink_bonus_pending": "src/save/include/dg/save/bcs_save.hpp:224",
+      "last_saved_time": "src/save/include/dg/save/bcs_save.hpp:225",
+      "acquired_soul_counts": "src/save/include/dg/save/bcs_save.hpp:226",
+      "owned_key_item_ids": "src/save/include/dg/save/bcs_save.hpp:227",
+      "ever_acquired_key_item_ids": "src/save/include/dg/save/bcs_save.hpp:228",
+      "pending_next_round_soul_ids": "src/save/include/dg/save/bcs_save.hpp:229",
+      "recent_acquired_soul_ids": "src/save/include/dg/save/bcs_save.hpp:230",
+      "search_state": "src/save/include/dg/save/bcs_save.hpp:231"
+    },
+    "BcsSearchSaveState": {
+      "in_progress": "src/save/include/dg/save/bcs_save.hpp:151",
+      "win": "src/save/include/dg/save/bcs_save.hpp:152",
+      "player_alcohol": "src/save/include/dg/save/bcs_save.hpp:153",
+      "fam_alcohol": "src/save/include/dg/save/bcs_save.hpp:154",
+      "remaining_search_count": "src/save/include/dg/save/bcs_save.hpp:155",
+      "max_search_count": "src/save/include/dg/save/bcs_save.hpp:156",
+      "soul_assignments": "src/save/include/dg/save/bcs_save.hpp:157",
+      "rabbit_spot_name": "src/save/include/dg/save/bcs_save.hpp:158",
+      "rabbit_found": "src/save/include/dg/save/bcs_save.hpp:159",
+      "rabbit_assignments": "src/save/include/dg/save/bcs_save.hpp:160",
+      "fam_room_documents_read": "src/save/include/dg/save/bcs_save.hpp:161",
+      "bar_drink_used": "src/save/include/dg/save/bcs_save.hpp:162",
+      "unknown_properties": "src/save/include/dg/save/bcs_save.hpp:164"
+    },
+    "BcsSearchSavedSoulAssignment": {
+      "spot_name": "src/save/include/dg/save/bcs_save.hpp:124",
+      "soul_id": "src/save/include/dg/save/bcs_save.hpp:125",
+      "unknown_properties": "src/save/include/dg/save/bcs_save.hpp:126"
+    },
+    "BcsSearchSavedRabbitAssignment": {
+      "spot_name": "src/save/include/dg/save/bcs_save.hpp:136",
+      "memo_id": "src/save/include/dg/save/bcs_save.hpp:137",
+      "found": "src/save/include/dg/save/bcs_save.hpp:138",
+      "unknown_properties": "src/save/include/dg/save/bcs_save.hpp:139"
+    },
+    "BcsSystemSaveGame": {
+      "save_data_version": "src/save/include/dg/save/bcs_save.hpp:243",
+      "culture_name": "src/save/include/dg/save/bcs_save.hpp:240"
+    },
+    "BcsGameUserSettings": {
+      "text_speed_type": "src/save/include/dg/save/bcs_save.hpp:255",
+      "sound_volume_master": "src/save/include/dg/save/bcs_save.hpp:256",
+      "sound_volume_bgm": "src/save/include/dg/save/bcs_save.hpp:257",
+      "sound_volume_se": "src/save/include/dg/save/bcs_save.hpp:258",
+      "sound_volume_voice": "src/save/include/dg/save/bcs_save.hpp:259",
+      "look_sensitivity_mouse": "src/save/include/dg/save/bcs_save.hpp:260",
+      "look_sensitivity_gamepad": "src/save/include/dg/save/bcs_save.hpp:261",
+      "special_screen_effect": "src/save/include/dg/save/bcs_save.hpp:262",
+      "search_field_of_view": "src/save/include/dg/save/bcs_save.hpp:263",
+      "search_move_speed_percent": "src/save/include/dg/save/bcs_save.hpp:264",
+      "invert_look_y_mouse": "src/save/include/dg/save/bcs_save.hpp:265",
+      "invert_look_y_gamepad": "src/save/include/dg/save/bcs_save.hpp:266",
+      "move_key_preset": "src/save/include/dg/save/bcs_save.hpp:267",
+      "borderless_render_resolution_x": "src/save/include/dg/save/bcs_save.hpp:268",
+      "borderless_render_resolution_y": "src/save/include/dg/save/bcs_save.hpp:269",
+      "dialogue_text_speed_scale": "src/save/include/dg/save/bcs_save.hpp:270",
+      "dialogue_ignore_user_text_speed": "src/save/include/dg/save/bcs_save.hpp:271",
+      "bacchus_defaults_applied": "src/save/include/dg/save/bcs_save.hpp:272",
+      "move_key_preset_initialized": "src/save/include/dg/save/bcs_save.hpp:273"
+    }
+  },
+  "audited_files": {
+    "analysis/gameplay/save_format_recovered.json": {
+      "size": 80423,
+      "sha256": "e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210"
+    },
+    "src/save/include/dg/save/bcs_save.hpp": {
+      "size": 16110,
+      "sha256": "ad34a41e10a5eb768f2687748bbcbabe74047c8d6cded7d53e3019a593b96e9c"
+    },
+    "src/save/include/dg/save/bcs_paths.hpp": {
+      "size": 3248,
+      "sha256": "70bc4561e439fd3e5ef466d7644e897027ffc1bd8a2a9c057700001cc476df41"
+    },
+    "src/save/include/dg/save/bcs_settings_ini.hpp": {
+      "size": 4761,
+      "sha256": "8f550b01fc4bf0611cc9a302bffdc0797b5cb9bf769f888cbd281bba854964f2"
+    },
+    "src/save/include/dg/save/gvas.hpp": {
+      "size": 7868,
+      "sha256": "e95a9e4c0a6e5e1c08111ed0ed8e9e0696600352c0cca952f9db0d8faf0abed5"
+    },
+    "src/save/src/bcs_save.cpp": {
+      "size": 71929,
+      "sha256": "41cc89ad942d3ede48e46b19adfb933a4ca5f99c23cd7e518baf4c7f1043d536"
+    },
+    "src/save/src/bcs_settings_ini.cpp": {
+      "size": 22164,
+      "sha256": "0709b7c44429a80a82a16539924b65f3bb980746a71f750c2d48f2beb778c077"
+    },
+    "src/save/src/bcs_paths.cpp": {
+      "size": 3682,
+      "sha256": "f64152a9413b0416defa9ad9e2863bf457a7e36381b47ef385ca4fb274efff2e"
+    },
+    "src/save/src/gvas.cpp": {
+      "size": 46350,
+      "sha256": "67a36d346132380087bcb34b7a7ca91c0a1b182144879c1fa1af8a5e610ae0a3"
+    },
+    "src/save/include/dg/save/gameplay.hpp": {
+      "size": 11984,
+      "sha256": "6f7dd86e57d16a94f810c27f2813cffb42db187516b2225b35ab7337dc080484"
+    },
+    "src/save/include/dg/save/game_user_settings.hpp": {
+      "size": 7684,
+      "sha256": "0f92efecb0d1ca9f6c7e82856578f828525bcf084a818a5c8afbe10a2ea368d4"
+    },
+    "src/gameplay/search_runtime.cpp": {
+      "size": 47423,
+      "sha256": "59b649294163c72d391b20f294848086c96123b40c461711a8d4268c5973b5d6"
+    },
+    "src/event_runtime/src/condition_providers.cpp": {
+      "size": 28695,
+      "sha256": "496a5afdd5c9e6d13fd01f3a0db241890aface9745179d05c4f155946c55a23e"
+    },
+    "src/ps4_app/runtime_engine.cpp": {
+      "size": 37888,
+      "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37"
+    },
+    "src/ps4_app/ps4_runtime_ports.cpp": {
+      "size": 33150,
+      "sha256": "0f8cbf69a1df8c9e482b141dded78af2b28443fead7d2576d1d12d322d980143"
+    },
+    "src/persistence/src/paths.cpp": {
+      "size": 3358,
+      "sha256": "0342d39bb943b87767248a02a8c8701bee1ff4a31f71b390dba7215c73c06a84"
+    },
+    "src/persistence/src/boot_adapter.cpp": {
+      "size": 5698,
+      "sha256": "944095c5893554115017e1187e6f7c78a929d964b3a31babf64a97ac03ce6c1d"
+    },
+    "tools/gameplay/bcs_save_codec.py": {
+      "size": 81811,
+      "sha256": "7330025dd32aad82cb2d6fa4215b70352f47c2b4b384631797c628f4fb61361f"
+    }
+  },
+  "checks": [
+    {
+      "id": "schema.BCS_SaveGame.count",
+      "ok": true,
+      "detail": "json properties=46 property_count=46 expected=46"
+    },
+    {
+      "id": "schema.BCS_SearchSaveState.count",
+      "ok": true,
+      "detail": "json properties=12 property_count=12 expected=12"
+    },
+    {
+      "id": "schema.BCS_SearchSavedSoulAssignment.count",
+      "ok": true,
+      "detail": "json properties=2 property_count=2 expected=2"
+    },
+    {
+      "id": "schema.BCS_SearchSavedRabbitAssignment.count",
+      "ok": true,
+      "detail": "json properties=3 property_count=3 expected=3"
+    },
+    {
+      "id": "schema.BCS_SystemSaveGame.count",
+      "ok": true,
+      "detail": "json properties=2 property_count=2 expected=2"
+    },
+    {
+      "id": "schema.BCS_GameUserSettings.count",
+      "ok": true,
+      "detail": "json properties=18 property_count=18 expected=18"
+    },
+    {
+      "id": "mapping.bcs_coverage",
+      "ok": true,
+      "detail": "mapping rows=83; recovered BCS properties=83; missing=[]; unknown=[]"
+    },
+    {
+      "id": "mapping.legacy_references_exist",
+      "ok": true,
+      "detail": "all mapped legacy fields exist in headers; problems=[]"
+    },
+    {
+      "id": "legacy_only.references_exist",
+      "ok": true,
+      "detail": "all legacy-only rows exist in headers; problems=[]"
+    },
+    {
+      "id": "legacy.coverage",
+      "ok": true,
+      "detail": "every field of ['ChallengeSave', 'GameUserSettings', 'ProfileSave', 'RabbitAssignment', 'SearchState', 'SoulAssignment', 'SystemSave'] is mapped or explicitly legacy-only; uncovered=[]"
+    },
+    {
+      "id": "cpp_struct.BcsSaveGame.field_count",
+      "ok": true,
+      "detail": "mapped_cpp_fields=46 expected_from_schema=46 passthrough=[] missing=[] unexpected=[]"
+    },
+    {
+      "id": "cpp_struct.BcsSearchSaveState.field_count",
+      "ok": true,
+      "detail": "mapped_cpp_fields=12 expected_from_schema=12 passthrough=['unknown_properties'] missing=[] unexpected=[]"
+    },
+    {
+      "id": "cpp_struct.BcsSearchSavedSoulAssignment.field_count",
+      "ok": true,
+      "detail": "mapped_cpp_fields=2 expected_from_schema=2 passthrough=['unknown_properties'] missing=[] unexpected=[]"
+    },
+    {
+      "id": "cpp_struct.BcsSearchSavedRabbitAssignment.field_count",
+      "ok": true,
+      "detail": "mapped_cpp_fields=3 expected_from_schema=3 passthrough=['unknown_properties'] missing=[] unexpected=[]"
+    },
+    {
+      "id": "cpp_struct.BcsSystemSaveGame.field_count",
+      "ok": true,
+      "detail": "mapped_cpp_fields=2 expected_from_schema=2 passthrough=[] missing=[] unexpected=[]"
+    },
+    {
+      "id": "cpp_struct.BcsGameUserSettings.field_count",
+      "ok": true,
+      "detail": "mapped_cpp_fields=19 expected_from_schema=19 passthrough=[] missing=[] unexpected=[]"
+    }
+  ],
+  "problems": [],
+  "check_summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0
+  }
+}

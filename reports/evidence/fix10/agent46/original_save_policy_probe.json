@@ -1,0 +1,399 @@
+{
+  "schema": "dgps4.fix10.agent46.original_save_policy_probe.v1",
+  "generator": "tools/rev/fix10_agent46_save_policy_probe.py",
+  "original_exe": {
+    "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000"
+  },
+  "tool_versions": {
+    "python": "3.12.10",
+    "capstone": "5.0.7",
+    "pefile": "2024.8.26"
+  },
+  "literals": {
+    "LOCALAPPDATA": {
+      "va": "0x1474c7a78",
+      "utf16": "LOCALAPPDATA"
+    },
+    "dotdot": {
+      "va": "0x146939da8",
+      "utf16": ".."
+    },
+    "LocalLow": {
+      "va": "0x1474c7ad0",
+      "utf16": "LocalLow"
+    },
+    "AllianceArts": {
+      "va": "0x14793b368",
+      "utf16": "AllianceArts"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK": {
+      "va": "0x147936a30",
+      "utf16": "PUKEY_GODDESS_SHOT_TRICK"
+    },
+    "DrunkenGoddessReflux": {
+      "va": "0x147e4d1e0",
+      "utf16": "DrunkenGoddessReflux"
+    },
+    "slot_fmt": {
+      "va": "0x147e4d210",
+      "utf16": "%s.sav"
+    },
+    "sav_wildcard": {
+      "va": "0x14705fad0",
+      "utf16": "*.sav"
+    }
+  },
+  "loader": {
+    "va": "0x142890130",
+    "ends_at_ret": "0x1428905a1",
+    "file_version_slot_refs": [
+      {
+        "va": "0x142890291",
+        "mnemonic": "mov",
+        "op_str": "dword ptr [rsp + 0x54], 1"
+      },
+      {
+        "va": "0x1428902b1",
+        "mnemonic": "mov",
+        "op_str": "dword ptr [rsp + 0x54], eax"
+      },
+      {
+        "va": "0x1428902bf",
+        "mnemonic": "lea",
+        "op_str": "rdx, [rsp + 0x54]"
+      },
+      {
+        "va": "0x1428902f1",
+        "mnemonic": "cmp",
+        "op_str": "dword ptr [rsp + 0x54], 3"
+      },
+      {
+        "va": "0x1428903ad",
+        "mnemonic": "cmp",
+        "op_str": "dword ptr [rsp + 0x54], 2"
+      }
+    ],
+    "file_version_cmps": [
+      {
+        "va": "0x1428902f1",
+        "mnemonic": "cmp",
+        "op_str": "dword ptr [rsp + 0x54], 3"
+      },
+      {
+        "va": "0x1428903ad",
+        "mnemonic": "cmp",
+        "op_str": "dword ptr [rsp + 0x54], 2"
+      }
+    ],
+    "package_version_cmps": [],
+    "floor_immediates": [],
+    "pseudocode": [
+      "magic = ReadU32(); if magic != 0x53415647: file_version := 1; goto class_read",
+      "file_version = ReadI32()",
+      "if file_version >= 3: package_version = FPackageFileVersion(UE4,UE5) [0x1412a15c0]",
+      "else: v = ReadI32(); package_version = FPackageFileVersion{UE4=v, UE5=0} [0x141309eb0: mov [rcx],edx; mov [rcx+4],0]   # FileVersion<3 legacy single-version layout",
+      "engine_version = FEngineVersion() [0x1412a1690]",
+      "archive.vtable[+0x100](package_version); archive.vtable[+0x110](engine_version)",
+      "if file_version >= 2: fmt = ReadI32(); FCustomVersionContainer(fmt, archive) [0x1412fb1f0]; archive.vtable[+0x68]",
+      "class_name = ReadFString() [0x14115fda0]; cls = ResolveClass(class_name); if cls == null: log + return null",
+      "obj = NewObject(cls); serialize tagged properties via obj.vtable[+0xc8]; return obj"
+    ],
+    "conclusion": "No FileVersion==3 check and no upper bound: FileVersion=4 follows the identical >=3 path; only signed lower-bound checks (<3 legacy branch, <2 no custom versions). No UE4/UE5 package floor compare. FileVersion<3 is a distinct legacy layout branch, not a literal reject; p73 live probe31 observed a crafted FileVersion=2 file rejected."
+  },
+  "path_builder": {
+    "va": "0x1461b1090",
+    "leas": {
+      "0x1461b10b9": "0x1474c7a78",
+      "0x1461b10cc": "0x147e4d1e0",
+      "0x1461b10d3": "0x146922a20",
+      "0x1461b10fc": "0x146939da8",
+      "0x1461b1112": "0x1474c7ad0",
+      "0x1461b112a": "0x14793b368",
+      "0x1461b113c": "0x147936a30",
+      "0x1461b1156": "0x147e4d210",
+      "0x1461b1215": "0x148b37c88",
+      "0x1461b124b": "0x148b37c88"
+    },
+    "calls_legacy_scan_at": "0x1461b1246",
+    "scan_guard_globals": {
+      "scan_state": "0x148b37c88",
+      "scan_result_byte": "0x148b37c84"
+    },
+    "conclusion": "%LOCALAPPDATA% + .. + LocalLow + AllianceArts + PUKEY_GODDESS_SHOT_TRICK joined, '%s.sav' formatted with slot, then legacy scan 0x1461b0cf0 invoked once under a lazy-init lock guard."
+  },
+  "legacy_scan": {
+    "va": "0x1461b0cf0",
+    "strings": [
+      "..",
+      "LocalLow",
+      "AllianceArts",
+      "DrunkenGoddessReflux",
+      "*.sav"
+    ],
+    "call_sites_in_text": [
+      "0x1461b1246"
+    ],
+    "conclusion": "If active save root exists -> returns immediately. Else builds %LOCALAPPDATA%/../LocalLow/AllianceArts/DrunkenGoddessReflux; if it exists, enumerates *.sav and moves each file into the active root (filename-level move, no GVAS parse)."
+  },
+  "port_on_candidate_a520f1f1": {
+    "fixture_file_version4_sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+    "python_strict_file_version4": "UNSUPPORTED_VERSION: UNSUPPORTED_VERSION: FileVersion 4 refused by strict policy (expected 3)",
+    "python_tolerant_file_version4": "ACCEPTED file_version=4 roundtrip_byte_exact=True",
+    "cpp_gvas_strict_file_version_check": true,
+    "cpp_gvas_tolerant_policy_api": false,
+    "ps4_bcs_paths_sets_legacy_save_root": false,
+    "legacy_save_root_mentions": [
+      "src/persistence/include/dg/persistence/paths.hpp:legacy_save_root",
+      "src/persistence/src/paths.cpp:legacy_save_root",
+      "src/save/src/bcs_paths.cpp:legacy_save_root",
+      "src/save/include/dg/save/bcs_paths.hpp:legacy_save_root"
+    ],
+    "legacy_scan_consumers": [],
+    "legacy_scan_code_outside_bcs_paths": []
+  },
+  "checks": [
+    {
+      "id": "exe.size",
+      "ok": true,
+      "detail": "size=151393064 expected=151393064"
+    },
+    {
+      "id": "exe.sha256",
+      "ok": true,
+      "detail": "sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 expected=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "id": "string.LOCALAPPDATA",
+      "ok": true,
+      "detail": "va=0x1474c7a78 utf16='LOCALAPPDATA' expected='LOCALAPPDATA'"
+    },
+    {
+      "id": "string.dotdot",
+      "ok": true,
+      "detail": "va=0x146939da8 utf16='..' expected='..'"
+    },
+    {
+      "id": "string.LocalLow",
+      "ok": true,
+      "detail": "va=0x1474c7ad0 utf16='LocalLow' expected='LocalLow'"
+    },
+    {
+      "id": "string.AllianceArts",
+      "ok": true,
+      "detail": "va=0x14793b368 utf16='AllianceArts' expected='AllianceArts'"
+    },
+    {
+      "id": "string.PUKEY_GODDESS_SHOT_TRICK",
+      "ok": true,
+      "detail": "va=0x147936a30 utf16='PUKEY_GODDESS_SHOT_TRICK' expected='PUKEY_GODDESS_SHOT_TRICK'"
+    },
+    {
+      "id": "string.DrunkenGoddessReflux",
+      "ok": true,
+      "detail": "va=0x147e4d1e0 utf16='DrunkenGoddessReflux' expected='DrunkenGoddessReflux'"
+    },
+    {
+      "id": "string.slot_fmt",
+      "ok": true,
+      "detail": "va=0x147e4d210 utf16='%s.sav' expected='%s.sav'"
+    },
+    {
+      "id": "string.sav_wildcard",
+      "ok": true,
+      "detail": "va=0x14705fad0 utf16='*.sav' expected='*.sav'"
+    },
+    {
+      "id": "loader.magic_cmp",
+      "ok": true,
+      "detail": "0x142890283 bytes=817c2450475641 -> GVAS cmp"
+    },
+    {
+      "id": "loader.magic_je",
+      "ok": true,
+      "detail": "0x14289028b je 0x14289029e -> 0x14289029e"
+    },
+    {
+      "id": "loader.magic_mismatch_sets_file_version_1",
+      "ok": true,
+      "detail": "bad magic stores 0 at [rbp+0x50], FileVersion=1 at [rsp+0x54], jumps 0x142890426 (class read)"
+    },
+    {
+      "id": "loader.file_version_read",
+      "ok": true,
+      "detail": "0x1428902af mov eax,[rdx]; 0x1428902b1 mov [rsp+0x54],eax (FileVersion)"
+    },
+    {
+      "id": "loader.file_version_ge3_branch",
+      "ok": true,
+      "detail": "0x1428902f1 cmp dword [rsp+0x54],3; 0x1428902f6 jl 0x142890308 (signed <3 -> legacy branch)"
+    },
+    {
+      "id": "loader.package_version_call",
+      "ok": true,
+      "detail": "0x142890301 call 0x1412a15c0 FPackageFileVersion(UE4,UE5) serializer"
+    },
+    {
+      "id": "loader.legacy_branch_lt3",
+      "ok": true,
+      "detail": "0x14289036c call 0x141309eb0 = FPackageFileVersion{lo=[rcx]=edx, hi=[rcx+4]=0} for the single legacy i32 UE4 version (FileVersion<3 path)"
+    },
+    {
+      "id": "loader.engine_version_call",
+      "ok": true,
+      "detail": "0x142890382 call 0x1412a1690 FEngineVersion serializer"
+    },
+    {
+      "id": "loader.archive_package_version_vtable_100",
+      "ok": true,
+      "detail": "0x142890394 call [rax+0x100] package version forwarded to archive, no floor check before it"
+    },
+    {
+      "id": "loader.archive_engine_version_vtable_110",
+      "ok": true,
+      "detail": "0x1428903a7 call [rax+0x110] engine version forwarded to archive"
+    },
+    {
+      "id": "loader.file_version_ge2_branch",
+      "ok": true,
+      "detail": "0x1428903ad cmp dword [rsp+0x54],2; 0x1428903b2 jl 0x142890426 (>=2 reads custom versions)"
+    },
+    {
+      "id": "loader.custom_version_format_call",
+      "ok": true,
+      "detail": "0x142890405 movzx r8d, byte [rbp-0x80]; 0x142890412 call 0x1412fb1f0 custom versions; 0x142890423 call [rax+0x68]"
+    },
+    {
+      "id": "loader.file_version_only_two_signed_lower_bounds",
+      "ok": true,
+      "detail": "all cmp on [rsp+0x54]: 0x1428902f1 cmp dword ptr [rsp + 0x54], 3; 0x1428903ad cmp dword ptr [rsp + 0x54], 2 (no upper-bound/equality compare on FileVersion anywhere in 0x142890130..0x1428905a1)"
+    },
+    {
+      "id": "loader.no_package_or_engine_version_floor",
+      "ok": true,
+      "detail": "cmp/test touching UE4/UE5 pair [rsp+0x58]/[rsp+0x5c] or engine [rsp+0x60] = []"
+    },
+    {
+      "id": "loader.no_522_1018_immediates",
+      "ok": true,
+      "detail": "immediates 0x20a (522) / 0x3fa (1018) referenced in loader = []"
+    },
+    {
+      "id": "loader.class_read_and_resolve",
+      "ok": true,
+      "detail": "0x14289042e ReadFString; 0x14289044d/0x142890468 resolve class; 0x142890470 test rax; jne 0x1428904f2 (null class -> failure path)"
+    },
+    {
+      "id": "builder.env_get_LOCALAPPDATA",
+      "ok": true,
+      "detail": "0x1461b10b9 lea rdx,[LOCALAPPDATA]; 0x1461b10c3 call 0x14131acf0 (GetEnvVar)"
+    },
+    {
+      "id": "builder.literal_leas",
+      "ok": true,
+      "detail": "0x1461b10cc->0x147e4d1e0; 0x1461b10fc->0x146939da8; 0x1461b1112->0x1474c7ad0; 0x1461b112a->0x14793b368; 0x1461b113c->0x147936a30; 0x1461b1156->0x147e4d210"
+    },
+    {
+      "id": "builder.five_segment_join",
+      "ok": true,
+      "detail": "0x1461b1124 mov r8d,5 (segments: env, .., LocalLow, AllianceArts, PUKEY_GODDESS_SHOT_TRICK); 0x1461b114e call 0x1412c6290 join"
+    },
+    {
+      "id": "builder.slot_fmt_call",
+      "ok": true,
+      "detail": "0x1461b1161 call 0x1411756b0 with \"%s.sav\" and slot -> slot filename"
+    },
+    {
+      "id": "builder.second_join_two_segments",
+      "ok": true,
+      "detail": "0x1461b1172 mov r8d,2; 0x1461b11a1 call 0x1412c6290 join(active_root, slot.sav)"
+    },
+    {
+      "id": "builder.legacy_scan_call_once",
+      "ok": true,
+      "detail": "0x1461b1246 call 0x1461b0cf0 (legacy scan)"
+    },
+    {
+      "id": "builder.legacy_scan_lazy_init_guard",
+      "ok": true,
+      "detail": "guard: 0x1461b11b4..0x1461b11d5 TLS init-check; 0x1461b1221 cmp [0x148b37c88],-1; jne skip; 0x1461b1246 call scan; 0x1461b1252 store result byte [0x148b37c84]; lock calls 0x1467caa68/0x1467ca9fc"
+    },
+    {
+      "id": "scan.strings",
+      "ok": true,
+      "detail": "legacy scan builds .. / LocalLow / AllianceArts + arg3(DrunkenGoddessReflux) and uses \"*.sav\" (0x14705fad0)"
+    },
+    {
+      "id": "scan.active_dir_exists_short_circuit",
+      "ok": true,
+      "detail": "0x1461b0d4b call [rax+0x118](active_root); test al,al; jne 0x1461b106d (returns al=1 without scanning when active save dir already exists)"
+    },
+    {
+      "id": "scan.legacy_path_join",
+      "ok": true,
+      "detail": "0x1461b0dde mov r8d,5; 0x1461b0df0 call 0x1412c6290 -> %LOCALAPPDATA%/../LocalLow/AllianceArts/DrunkenGoddessReflux"
+    },
+    {
+      "id": "scan.legacy_dir_exists_check",
+      "ok": true,
+      "detail": "0x1461b0e08 call [rax+0x118](legacy_dir); test al,al; je 0x1461b104e (skip when legacy dir missing)"
+    },
+    {
+      "id": "scan.enumerate_sav_and_move",
+      "ok": true,
+      "detail": "0x1461b0e7f load [vtable+0x78] enumerate fn; 0x1461b0ec7 call it with *.sav; per file 0x1461b0f4c join(active_root, filename); 0x1461b0fc2 call [rax+0x208] (move); 0x1461b1004 load [rax+0x1f8] delete-dir fn; 0x1461b101e call r8 when moved count>0"
+    },
+    {
+      "id": "scan.no_gvas_content_parse",
+      "ok": true,
+      "detail": "no GVAS magic (0x53415647 / 'GVAS') in 0x1461b0cf0..0x1461b108a: migration is filename-level move only"
+    },
+    {
+      "id": "xrefs.legacy_scan_single_call_site",
+      "ok": true,
+      "detail": "call 0x1461b0cf0 sites in .text: ['0x1461b1246']"
+    },
+    {
+      "id": "xrefs.loader_core_call_sites",
+      "ok": true,
+      "detail": "call 0x142890130 sites in .text: ['0x142877d0c']"
+    },
+    {
+      "id": "port.python_strict_refuses_fv4",
+      "ok": true,
+      "detail": "strict=UNSUPPORTED_VERSION: UNSUPPORTED_VERSION: FileVersion 4 refused by strict policy (expected 3)"
+    },
+    {
+      "id": "port.python_tolerant_accepts_fv4",
+      "ok": true,
+      "detail": "ACCEPTED file_version=4 roundtrip_byte_exact=True"
+    },
+    {
+      "id": "port.cpp_strict_refuses_non3",
+      "ok": true,
+      "detail": "src/save/src/gvas.cpp parse_gvas: file_version != kGvasFileVersion -> UnsupportedVersion"
+    },
+    {
+      "id": "port.cpp_has_no_tolerant_policy_on_base",
+      "ok": true,
+      "detail": "src/save/include/dg/save/gvas.hpp has no LoadPolicy/tolerant API on candidate a520f1f1"
+    },
+    {
+      "id": "port.ps4_bcs_builder_no_legacy_root",
+      "ok": true,
+      "detail": "bcs_paths_for_ps4 leaves legacy_save_root empty (only host builder sets it)"
+    },
+    {
+      "id": "port.no_runtime_legacy_scan_consumer",
+      "ok": true,
+      "detail": "no runtime/ps4_app/persistence/playthrough/save code consumes legacy_save_root or implements the legacy DrunkenGoddessReflux/*.sav scan; definitions only in ['src/persistence/include/dg/persistence/paths.hpp:legacy_save_root', 'src/persistence/src/paths.cpp:legacy_save_root', 'src/save/src/bcs_paths.cpp:legacy_save_root', 'src/save/include/dg/save/bcs_paths.hpp:legacy_save_root']; scan code []"
+    }
+  ],
+  "summary": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0
+  }
+}
