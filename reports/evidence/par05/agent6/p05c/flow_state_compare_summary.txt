@@ -1,0 +1,155 @@
+P05-C flow/state comparison summary (helper agent-6)
+verdict: MISMATCH
+
+Inputs/tool:
+  bindings sha256=33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4 bytes=294157
+  demo exe sha256=46956e4b913d63a746c5b5a7ecad87e3b08cc5e1b5f04260a94c092a83edc7b0 bytes=1859550
+  patched bindings sha256=a3363b6ae5476e6dbc4d61fdafd81d51e47bff15ea793bd3f73b6d309d8141b5 bytes=297092 generator-equal=True patch sha256=3543a16614accf3826777a0a77fa5a7c2eb4738aa8ee23ff32bcb44bfc5cfaeb
+  fixture bundle: ui=b4ed9ca442f7 fonts=fe50a97bad93 textures=535eecf66e0a (512 B fixture)
+
+1. Baseline replay (28 scenarios x2, no events):
+  rc0 all=True determinism=28/28 state_contract_matches=28/28 fnv_matches_sidecar=23/28 last_errors_empty_all=True
+  FNV mismatches vs canonical sidecar (fixture-pack sprite gaps): ['difficulty_select', 'game_menu', 'game_menu_quit', 'game_menu_title_confirm', 'game_over']
+    difficulty_select: fresh=0x9196C40C64C01A23 sidecar=0xEB1E74E2D3DCF0DA only_fresh_tex=[] unresolved_fresh=[] upload_failures=None
+    game_menu: fresh=0xA72BC542A19EE9A9 sidecar=0xB669895AAB078784 only_fresh_tex=[] unresolved_fresh=[] upload_failures=None
+    game_menu_quit: fresh=0xE7B9ED6FE069F35D sidecar=0xE1D8DE9C73BE2DF4 only_fresh_tex=[] unresolved_fresh=[] upload_failures=None
+    game_menu_title_confirm: fresh=0x38472DB2F3E09F57 sidecar=0x44A0E8CB8A2467B4 only_fresh_tex=[] unresolved_fresh=[] upload_failures=None
+    game_over: fresh=0x8ED3F728556FB429 sidecar=0xF87866AC47BFCE99 only_fresh_tex=[] unresolved_fresh=[] upload_failures=None
+
+2. Transition suite:
+  cases run=107 rc_nonzero=[]
+  dispatch rules accepted in replay=68/72 uncovered=['flow_05.challenge', 'flow_06.challenge', 'flow_17.blocked', 'flow_30.option_continue'] static_unreachable=['flow_05.challenge', 'flow_06.challenge', 'flow_17.blocked', 'flow_30.option_continue'] diff=[]
+    UNREACHABLE flow_05.challenge (flow_05) guard='top == title and has_challenge_save' :: has_challenge_save truthy never set (seen: ['False'])
+    UNREACHABLE flow_06.challenge (flow_06) guard='top == title and challenge_unlocked' :: challenge_unlocked truthy never set (seen: ['False'])
+    UNREACHABLE flow_17.blocked (flow_17) guard='blocks_game_menu' :: blocks_game_menu truthy never set (seen: ['False'])
+    UNREACHABLE flow_30.option_continue (flow_30) guard='top == choice_simple and choice_context == challenge_continue' :: choice_context == challenge_continue never set (seen: ['', 'challenge_choice'])
+  Key rejected events (baseline):
+    title_continue_nosave: title.continue:OK flow_05.continue -> stack=['main_hud'] trace=[] quit=False
+    newgame_then_confirm: title.new_game:OK flow_03.no_save ; difficulty.confirm:REJ guard_rejected:flow_12.yes -> stack=['title', 'difficulty_select'] trace=[] quit=False
+    title_exit_confirm_yes: settings_confirm.yes:REJ guard_rejected:flow_04.yes,flow_08.yes,flow_09.yes,flow_16.y -> stack=['title', 'settings_confirm'] trace=[] quit=False
+    title_delete_confirm_yes: settings_confirm.yes:REJ guard_rejected:flow_04.yes,flow_08.yes,flow_09.yes,flow_16.y -> stack=['title', 'settings_confirm'] trace=[] quit=False
+    game_menu_title_confirm_yes: settings_confirm.yes:REJ guard_rejected:flow_04.yes,flow_08.yes,flow_09.yes,flow_16.y -> stack=['main_hud', 'game_menu', 'settings_confirm'] trace=[] quit=False
+    game_menu_quit_scenario_yes: game_menu_quit.yes:REJ guard_rejected:flow_20.yes -> stack=['main_hud', 'game_menu', 'game_menu_quit'] trace=[] quit=False
+    settings_confirm_scenario_yes: settings_confirm.yes:REJ guard_rejected:flow_04.yes,flow_08.yes,flow_09.yes,flow_16.y -> stack=['title', 'settings', 'settings_confirm'] trace=[] quit=False
+    trick_back: main_hud.open_game_menu:OK flow_17.open ; game_menu.trick_list:OK flow_18.trick_list ; trick_list.back:REJ unknown_event -> stack=['main_hud', 'game_menu', 'trick_list'] trace=[] quit=False
+    trick_game_menu_back: main_hud.open_game_menu:OK flow_17.open ; game_menu.trick_list:OK flow_18.trick_list ; game_menu.back:REJ guard_rejected:flow_21.back -> stack=['main_hud', 'game_menu', 'trick_list'] trace=[] quit=False
+    gameover_skip_retry: game_over_triggered:OK flow_22.game_over ; game_over.skip:OK flow_24.skip_reveal ; game_over.retry:REJ guard_rejected:flow_25.retry -> stack=['main_hud', 'game_over', 'choice'] trace=['focus:game_over.title_screen:CanvasPanel_12/Root_Hand_Left/NavButtonLeft/NavButton'] quit=False
+    gameover_retry: game_over_triggered:OK flow_22.game_over ; game_over.retry:OK flow_25.retry -> stack=['main_hud'] trace=['trace:retry'] quit=False
+    title_delete_then_continue: title.delete_save:OK flow_09.delete_save ; settings_confirm.yes:OK flow_09.yes ; title.continue:OK flow_05.continue -> stack=['main_hud'] trace=[] quit=False
+    boot_lang_flow: language_select_requested:OK flow_02.request ; language_select.confirm:OK flow_02.confirm ; boot_finished:OK flow_01.boot_finished -> stack=['title'] trace=[] quit=False
+    newgame_cardnormal_confirm: title.new_game:OK flow_03.no_save ; difficulty.card_normal:OK flow_12.card_normal ; difficulty.confirm:OK flow_12.yes -> stack=['main_hud'] trace=['trace:level_start'] quit=False
+
+3. Patch proposal before/after (confirm_context seeds, difficulty seed, Continue has_save guard, trick_list back):
+    confirm_title_exit_yes:
+      BEFORE settings_confirm.yes:REJ(guard_rejected:flow_04.y) stack=['title', 'settings_confirm'] trace=[] quit=False
+      AFTER  settings_confirm.yes:OK(flow_08.yes) stack=['title'] trace=['trace:quit:QuitGame'] quit=True
+    confirm_title_exit_no:
+      BEFORE settings_confirm.no:REJ(guard_rejected:flow_04.n) stack=['title', 'settings_confirm'] trace=[] quit=False
+      AFTER  settings_confirm.no:OK(flow_08.no) stack=['title'] trace=[] quit=False
+    confirm_title_delete_yes:
+      BEFORE settings_confirm.yes:REJ(guard_rejected:flow_04.y) stack=['title', 'settings_confirm'] trace=[] quit=False
+      AFTER  settings_confirm.yes:OK(flow_09.yes) stack=['title'] trace=[] quit=False
+    confirm_title_delete_no:
+      BEFORE settings_confirm.no:REJ(guard_rejected:flow_04.n) stack=['title', 'settings_confirm'] trace=[] quit=False
+      AFTER  settings_confirm.no:OK(flow_09.no) stack=['title'] trace=[] quit=False
+    confirm_game_menu_title_yes:
+      BEFORE settings_confirm.yes:REJ(guard_rejected:flow_04.y) stack=['main_hud', 'game_menu', 'settings_confirm'] trace=[] quit=False
+      AFTER  settings_confirm.yes:OK(flow_19.yes) stack=['title'] trace=[] quit=False
+    confirm_game_menu_title_no:
+      BEFORE settings_confirm.no:REJ(guard_rejected:flow_04.n) stack=['main_hud', 'game_menu', 'settings_confirm'] trace=[] quit=False
+      AFTER  settings_confirm.no:OK(flow_19.no) stack=['main_hud', 'game_menu'] trace=[] quit=False
+    confirm_game_menu_quit_yes:
+      BEFORE game_menu_quit.yes:REJ(guard_rejected:flow_20.y) stack=['main_hud', 'game_menu', 'game_menu_quit'] trace=[] quit=False
+      AFTER  game_menu_quit.yes:OK(flow_20.yes) stack=['main_hud', 'game_menu'] trace=[] quit=True
+    confirm_game_menu_quit_no:
+      BEFORE game_menu_quit.no:REJ(guard_rejected:flow_20.n) stack=['main_hud', 'game_menu', 'game_menu_quit'] trace=[] quit=False
+      AFTER  game_menu_quit.no:OK(flow_20.no) stack=['main_hud', 'game_menu'] trace=[] quit=False
+    confirm_game_menu_quit_scyes:
+      BEFORE settings_confirm.yes:REJ(guard_rejected:flow_04.y) stack=['main_hud', 'game_menu', 'game_menu_quit'] trace=[] quit=False
+      AFTER  settings_confirm.yes:OK(flow_20.yes) stack=['main_hud', 'game_menu'] trace=[] quit=True
+    confirm_settings_yes:
+      BEFORE settings_confirm.yes:REJ(guard_rejected:flow_04.y) stack=['title', 'settings', 'settings_confirm'] trace=[] quit=False
+      AFTER  settings_confirm.yes:OK(flow_16.yes) stack=['title', 'settings'] trace=['trace:settings_commit'] quit=False
+    confirm_settings_no:
+      BEFORE settings_confirm.no:REJ(guard_rejected:flow_04.n) stack=['title', 'settings', 'settings_confirm'] trace=[] quit=False
+      AFTER  settings_confirm.no:OK(flow_16.no) stack=['title', 'settings'] trace=['trace:settings_discard'] quit=False
+    continue_nosave:
+      BEFORE title.continue:OK(flow_05.continue) stack=['main_hud'] trace=[] quit=False
+      AFTER  title.continue:REJ(guard_rejected:flow_05.c) stack=['title'] trace=[] quit=False
+    continue_after_delete:
+      BEFORE title.delete_save:OK(flow_09.delete_save) settings_confirm.yes:OK(flow_09.yes) title.continue:OK(flow_05.continue) stack=['main_hud'] trace=[] quit=False
+      AFTER  title.delete_save:OK(flow_09.delete_save) settings_confirm.yes:OK(flow_09.yes) title.continue:REJ(guard_rejected:flow_05.c) stack=['title'] trace=[] quit=False
+    newgame_confirm_immediate:
+      BEFORE title.new_game:OK(flow_03.no_save) difficulty.confirm:REJ(guard_rejected:flow_12.y) stack=['title', 'difficulty_select'] trace=[] quit=False
+      AFTER  title.new_game:OK(flow_03.no_save) difficulty.confirm:OK(flow_12.yes) stack=['main_hud'] trace=['trace:level_start'] quit=False
+    newgame_hassave_yes_confirm_immediate:
+      BEFORE title.new_game:OK(flow_04.has_save) settings_confirm.yes:OK(flow_04.yes) difficulty.confirm:REJ(guard_rejected:flow_12.y) stack=['title', 'difficulty_select'] trace=[] quit=False
+      AFTER  title.new_game:OK(flow_04.has_save) settings_confirm.yes:OK(flow_04.yes) difficulty.confirm:OK(flow_12.yes) stack=['main_hud'] trace=['trace:level_start'] quit=False
+    trick_list_back:
+      BEFORE main_hud.open_game_menu:OK(flow_17.open) game_menu.trick_list:OK(flow_18.trick_list) trick_list.back:REJ(unknown_event) stack=['main_hud', 'game_menu', 'trick_list'] trace=[] quit=False
+      AFTER  main_hud.open_game_menu:OK(flow_17.open) game_menu.trick_list:OK(flow_18.trick_list) trick_list.back:OK(flow_18.back) stack=['main_hud', 'game_menu'] trace=[] quit=False
+    trick_list_menu_back:
+      BEFORE main_hud.open_game_menu:OK(flow_17.open) game_menu.trick_list:OK(flow_18.trick_list) game_menu.back:REJ(guard_rejected:flow_21.b) stack=['main_hud', 'game_menu', 'trick_list'] trace=[] quit=False
+      AFTER  main_hud.open_game_menu:OK(flow_17.open) game_menu.trick_list:OK(flow_18.trick_list) game_menu.back:OK(flow_18.back) stack=['main_hud', 'game_menu'] trace=[] quit=False
+    trick_list_menu_back_twice:
+      BEFORE main_hud.open_game_menu:OK(flow_17.open) game_menu.trick_list:OK(flow_18.trick_list) game_menu.back:REJ(guard_rejected:flow_21.b) game_menu.back:REJ(guard_rejected:flow_21.b) stack=['main_hud', 'game_menu', 'trick_list'] trace=[] quit=False
+      AFTER  main_hud.open_game_menu:OK(flow_17.open) game_menu.trick_list:OK(flow_18.trick_list) game_menu.back:OK(flow_18.back) game_menu.back:OK(flow_21.back) stack=['main_hud'] trace=[] quit=False
+    challenge_choice_newgame_from_title:
+      BEFORE challenge_choice_requested:OK(flow_29.challenge_choice) choice_simple.new_game:OK(flow_31.new_game) stack=['title', 'difficulty_select'] trace=[] quit=False
+      AFTER  challenge_choice_requested:OK(flow_29.challenge_choice) choice_simple.new_game:OK(flow_31.new_game) stack=['title', 'difficulty_select'] trace=[] quit=False
+  changed=19 unchanged=4 unchanged_ids=['continue_hassave', 'trick_list_from_title_unchanged', 'difficulty_confirm_after_card_unchanged', 'diff_scenario_confirm_unchanged']
+
+4. p18 flow sequences fresh replay (5):
+    seq_title_settings_back: rc=0 all_events_accepted=True stack=['title'] stack_matches_recorded=True fnv_fresh=0xC3521084E0878B53 fnv_recorded=0xCBEC7AA0624A2798 fnv_match=False png_fresh=fcb5a20609fe3aa3 png_recorded=2e7a7306e8c348d8 png_match=False states_match=True trace=[]
+    seq_title_save_newgame_cancel: rc=0 all_events_accepted=True stack=['title'] stack_matches_recorded=True fnv_fresh=0x27E00E9446DA95E8 fnv_recorded=0xCBEC7AA0624A2798 fnv_match=False png_fresh=e500bc16c23838eb png_recorded=2e7a7306e8c348d8 png_match=False states_match=True trace=['trace:new_game_overwrite_cancelled']
+    seq_title_newgame_difficulty_confirm: rc=0 all_events_accepted=True stack=['main_hud'] stack_matches_recorded=True fnv_fresh=0x562D98880B8DFB61 fnv_recorded=0xB3C09E92BB17929C fnv_match=False png_fresh=9d669ebaca03c316 png_recorded=09e0a5ba6d2395a4 png_match=False states_match=True trace=['trace:level_start']
+    seq_pause_tricklist: rc=0 all_events_accepted=True stack=['main_hud', 'game_menu', 'trick_list'] stack_matches_recorded=True fnv_fresh=0xBB995DF54B8358B2 fnv_recorded=0x8DDA125FA4225B49 fnv_match=False png_fresh=2ad8b0184e91b32b png_recorded=4ec5f95a1e83ebf6 png_match=False states_match=True trace=[]
+    seq_game_over_skip_choice: rc=0 all_events_accepted=True stack=['main_hud', 'game_over', 'choice'] stack_matches_recorded=True fnv_fresh=0xCA15C29DB1340BB5 fnv_recorded=0xBF01FBB3AB5BD880 fnv_match=False png_fresh=e8f8932cfa4fdb83 png_recorded=181143dc12bf0141 png_match=False states_match=True trace=['focus:game_over.title_screen:CanvasPanel_12/Root_Hand_Left/NavButtonLeft/NavButton']
+
+5. Stale pin audit:
+    agent40_asset_audit.json: {'old_title_fnv': 1} old_title_fnv_lines=[11142]
+    p18_agent29_parity.json: {'old_title_fnv': 2, 'old_title_png': 2} old_title_fnv_lines=[39, 2996]
+    p18_agent36_flow_golden.json: {'old_title_fnv': 5, 'old_title_png': 3, 'old_language_select_fnv': 5, 'old_boot_fnv': 2, 'old_difficulty_select_fnv': 2} old_title_fnv_lines=[324, 420, 3074, 3075, 4272]
+    p18_capture_evidence.json: {'old_title_fnv': 7, 'old_title_png': 7, 'old_language_select_fnv': 2, 'old_boot_fnv': 1, 'old_difficulty_select_fnv': 2, 'old_seq_newgame_fnv': 1, 'old_seq_tricklist_fnv': 1, 'old_seq_gameover_fnv': 1} old_title_fnv_lines=[138, 257, 967, 1090, 4656, 4890, 8240]
+    p22_capture_evidence.json: {'old_title_fnv': 2, 'old_title_png': 4} old_title_fnv_lines=[8, 836]
+    p88_agent56_runtime_content.json: {'old_title_fnv': 2, 'old_title_png': 2, 'old_language_select_fnv': 3, 'old_boot_fnv': 3, 'old_difficulty_select_fnv': 1} old_title_fnv_lines=[707, 763]
+    p88_capture_harness.json: {'new_title_fnv': 1, 'new_language_select_fnv': 3, 'new_boot_fnv': 3, 'new_difficulty_select_sidecar_fnv': 1}
+    p88_parity.json: {'new_title_fnv': 6, 'new_language_select_fnv': 6, 'new_boot_fnv': 4, 'new_difficulty_select_sidecar_fnv': 5}
+  p18_agent36_flow_golden: match=2/28 stale=26 matching_ids=['ending_kari', 'search_level_round_banner'] stack_mismatch=[] focus_mismatch=[]
+    summary recorded={'unique_golden_frames': 27, 'locale_count': 15, 'locale_render_count': 420, 'p02_pair_count': 10} computed_current={'unique_golden_frames': 28, 'unique_png_frames': 28, 'title_default_fnv': '0xC3521084E0878B53', 'title_has_save_fnv': '0x27E00E9446DA95E8', 'title_default_png_sha256': 'fcb5a20609fe3aa3b193ab1887e8daf0fddbf7839e3db00b3bf51189cb3aa6aa', 'title_has_save_png_sha256': 'e500bc16c23838eb95811f3864d2b7918bcbde01be6a0cde16d1fdbb6f8f8efb', 'title_has_save_visual_change': True} findings.title_has_save_visual_change=False
+    locales: 15 x 28=420 match_current=30 stale=390
+  p18_capture_evidence: golden_frames match=2/28 stale=26 matching_ids=['ending_kari', 'search_level_round_banner']
+    flow_sequences stale_hashes=5/5 pairs stale=14/15 stale_ids=['title_default', 'title_has_save', 'language_select', 'difficulty_select', 'settings_basic', 'settings_ingame', 'settings_language', 'pause_menu', 'pause_title_confirm', 'main_hud', 'bar_hud', 'drink_result', 'search_mode', 'game_over']
+    summary aligned_pairs_invalid=['settings_ingame', 'pause_menu', 'pause_title_confirm', 'search_banner'] full_frame_fail_invalid=['settings_ingame', 'pause_menu', 'pause_title_confirm', 'search_banner'] mapping_counts={'aligned': 9, 'aligned_partial': 4, 'mismatch': 2}
+    inputs sha check match=6/6 renderer_exe_sha_recorded=None actual_demo_sha=46956e4b913d63a7
+
+6. Original captures / mapping:
+  captures=66 (boot_title=13, late_flow=21, p02=32) p88_entries=66 classes={'aligned_state_variant': 4, 'aligned': 24, 'no_port_scenario': 9, 'partial_layer': 29}
+  p88 ids missing from manifests=[] manifest shots missing from p88=[]
+  mapped=57 distinct_scenarios=19 no_port=9 scenarios_without_originals=['credits', 'ending', 'ending_kari', 'game_menu_quit', 'main_hud', 'settings_confirm', 'tips', 'title_delete_confirm', 'title_exit_confirm']
+  no_port ids=['p49_boot_04_splash_alliance', 'p49_boot_04b_boot_video_card', 'p49_late_56_after_rule_accept_b', 'p02_001_probe_01', 'p02_003_after_lang_confirm', 'p02_004_after_splash_wait', 'p02_005_after_splash_wait2', 'p02_118_after_fade', 'p02_141_continue_load2']
+  collisions (>1 original shot -> 1 scenario):
+    bar_hud: 15 shots ['p49_late_10_search_challenge', 'p49_late_11_challenge_start', 'p49_late_27_c_drank', 'p49_late_33_skill_glass_hl', 'p49_late_38_c2_sel', 'p49_late_58_r2_t4_sel', 'p49_late_68_r2_t4_grab2', 'p49_late_72_end_dlg1', 'p02_057_bar_idle_1', 'p02_058_bar_viewhand', 'p02_082_drink_viewstatus', 'p02_086_drink_choose_mid', 'p02_094_turn2_viewhand', 'p02_107_puke_wait1', 'p02_157_search_talk_c4']
+    comic: 4 shots ['p49_boot_11_opening_quote', 'p49_boot_12_opening_cutscene', 'p02_018_story_a1', 'p02_043_event_drink_a']
+    difficulty_select: 2 shots ['p49_boot_10_difficulty', 'p02_014_after_newgame_click']
+    game_menu: 2 shots ['p49_late_79_post_d1', 'p02_127_ingame_pause4']
+    game_over: 2 shots ['p49_late_74_end_dlg3', 'p02_121_after_level_ok2']
+    language_select: 3 shots ['p49_boot_01_lang_select', 'p49_boot_02_lang_select_confirm_hover', 'p02_002_probe_02']
+    search_level_round_banner: 2 shots ['p49_late_04_probe_continue', 'p02_142_continue_load3']
+    search_mode: 5 shots ['p49_late_07_search_talk_menu', 'p49_late_08_search_talk_options', 'p02_030_walk_03', 'p02_149_explore_w3', 'p02_152_search_talk_d1']
+    settings_basic: 4 shots ['p49_boot_06_settings_general', 'p49_late_82_settings_general', 'p02_010_settings_from_title', 'p02_129_ingame_settings2']
+    settings_language: 3 shots ['p49_boot_08_settings_language', 'p49_late_85_settings_language_b', 'p02_012_settings_language']
+    settings_sound: 2 shots ['p49_boot_07_settings_sound', 'p49_late_84_settings_language_sound_tab']
+    title_default: 3 shots ['p49_boot_05_title', 'p49_boot_09_title_after_settings', 'p02_006_video_05']
+    title_has_save: 2 shots ['p49_late_03_probe_title2', 'p02_139_title_after_save_b']
+    trick_list: 3 shots ['p49_late_50_discard_card_sel', 'p49_late_93_drunken_deception_1', 'p02_144_deception_click_b']
+  boot_title sequence: [('01_lang_select', 'language_select'), ('02_lang_select_confirm_hover', 'language_select'), ('03_legal_notice', 'boot'), ('04_splash_alliance', None), ('04b_boot_video_card', None), ('05_title', 'title_default'), ('06_settings_general', 'settings_basic'), ('07_settings_sound', 'settings_sound'), ('08_settings_language', 'settings_language'), ('09_title_after_settings', 'title_default'), ('10_difficulty', 'difficulty_select'), ('11_opening_quote', 'comic'), ('12_opening_cutscene', 'comic')]
+  late_flow sequence: [('probe_title2', 'title_has_save'), ('probe_continue', 'search_level_round_banner'), ('search_talk_menu', 'search_mode'), ('search_talk_options', 'search_mode'), ('search_talk_c1', 'choice_simple'), ('search_challenge', 'bar_hud'), ('challenge_start', 'bar_hud'), ('c_drank', 'bar_hud'), ('skill_glass_hl', 'bar_hud'), ('c2_sel', 'bar_hud'), ('discard_card_sel', 'trick_list'), ('after_rule_accept_b', None), ('r2_t4_sel', 'bar_hud'), ('r2_t4_grab2', 'bar_hud'), ('end_dlg1', 'bar_hud'), ('end_dlg3', 'game_over'), ('post_d1', 'game_menu'), ('settings_general', 'settings_basic'), ('settings_language', 'settings_sound'), ('settings_language_b', 'settings_language'), ('drunken_deception_1', 'trick_list')]
+  p02 sequence: [('probe_01', None), ('probe_02', 'language_select'), ('after_lang_confirm', None), ('after_splash_wait', None), ('after_splash_wait2', None), ('video_05', 'title_default'), ('settings_from_title', 'settings_basic'), ('settings_language', 'settings_language'), ('after_newgame_click', 'difficulty_select'), ('story_a1', 'comic'), ('after_skip_story', 'choice'), ('walk_03', 'search_mode'), ('event_drink_a', 'comic'), ('bar_idle_1', 'bar_hud'), ('bar_viewhand', 'bar_hud'), ('drink_viewstatus', 'bar_hud'), ('drink_choose_mid', 'bar_hud'), ('turn2_viewhand', 'bar_hud'), ('puke_wait1', 'bar_hud'), ('after_fade', None), ('after_level_ok2', 'game_over'), ('ingame_pause4', 'game_menu'), ('ingame_settings2', 'settings_basic'), ('to_title_dlg_b', 'game_menu_title_confirm'), ('title_after_save_b', 'title_has_save'), ('continue_load2', None), ('continue_load3', 'search_level_round_banner'), ('deception_click_b', 'trick_list'), ('explore_w3', 'search_mode'), ('search_talk_d1', 'search_mode'), ('search_talk_c4', 'bar_hud'), ('search_bar_choose5', 'drink_result')]
+
+7. Asset/package coverage:
+  original packages=101 screens=18 screen_pkgs=65 scenario_asset_refs=68 flow_asset_refs=65 true_referenced=68 unreferenced=33 unknown=[]
+  scenario ops={'replace_root': 27, 'sample_animation': 7, 'mount_child': 32, 'set_text': 114, 'set_visibility': 16, 'focus': 15, 'set_state': 5, 'push': 18, 'set_switcher_index': 5, 'push_asset': 4}
+  scenario direct assets not in screen pkgs=['WB_MainGame_DrinkResult', 'WB_SearchLevelRoundBanner', 'WB_SearchMode']
+  flow assets not in screen pkgs=[]
+  unreferenced packages=['WBP_VirtualPointer', 'WB_ApproachMessage', 'WB_AutoSaveToast', 'WB_CardBurnFX', 'WB_Coin', 'WB_CommonButton', 'WB_CommonDialogue', 'WB_CommonDialogue_ForSearch', 'WB_Common_Frame', 'WB_Common_OperateGuide', 'WB_Common_OperateGuideItem', 'WB_Common_SkipButton', 'WB_Common_TrickCancelButton', 'WB_Guide_Button', 'WB_InteractInputButton', 'WB_ItemGet', 'WB_LetterBox', 'WB_MainGame_DrinkResult_Number', 'WB_MessageBlackBelt', 'WB_PaperFlipbook', 'WB_PlayerAnimation', 'WB_RewardAcceptDialogue', 'WB_SharedDialogue', 'WB_ShowImageCommand', 'WB_SoulResult', 'WB_SoulResult_SoulIcon', 'WB_SoulTrickHelpDialog', 'WB_SoulTrickResult', 'WB_TutorialDialog', 'WB_TutorialDialogButton', 'WB_UINavButton_NoImage', 'WB_UINavButton_Text', 'WB_UINavButton_UseImage']

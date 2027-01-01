@@ -1,0 +1,90 @@
+--- a/tools/ui/build_p18_flow_bindings.py
++++ b/tools/ui/build_p18_flow_bindings.py
+@@ -200,14 +200,16 @@
+ 
+     rules.append(R("flow_03.no_save", "flow_03", ["title.new_game"],
+                    "top == title and not has_save",
+-                   [push("difficulty_select")], "title.new_game (no save)"))
++                   [set_state("difficulty", 0), set_state("difficulty_selected", True),
++                    push("difficulty_select")], "title.new_game (no save)"))
+     rules.append(R("flow_04.has_save", "flow_04", ["title.new_game"],
+                    "top == title and has_save",
+                    [push("settings_confirm", context="new_game",
+                          message_key="SYS_05BTN_TTL_080")], "title.new_game (has_save)"))
+     rules.append(R("flow_04.yes", "flow_04", ["settings_confirm.yes"],
+                    "top == settings_confirm and confirm_context == new_game",
+-                   [pop(), push("difficulty_select")], "title.new_game (has_save)"))
++                   [pop(), set_state("difficulty", 0), set_state("difficulty_selected", True),
++                    push("difficulty_select")], "title.new_game (has_save)"))
+     rules.append(R("flow_04.no", "flow_04", ["settings_confirm.no"],
+                    "top == settings_confirm and confirm_context == new_game",
+                    [pop(), trace("new_game_overwrite_cancelled")], "title.new_game (has_save)"))
+@@ -216,7 +218,7 @@
+                    "top == title and has_challenge_save",
+                    [push("choice_simple", context="challenge_continue")], "title.continue"))
+     rules.append(R("flow_05.continue", "flow_05", ["title.continue"],
+-                   "top == title and not has_challenge_save",
++                   "top == title and has_save and not has_challenge_save",
+                    [replace_root("main_hud", entry="continue")], "title.continue"))
+     rules.append(R("flow_06.challenge", "flow_06", ["title.challenge"],
+                    "top == title and challenge_unlocked",
+@@ -313,6 +315,8 @@
+                    "top == game_menu", [push("trick_list")], "game_menu.trick_list/setting"))
+     rules.append(R("flow_18.setting", "flow_18", ["game_menu.setting"], "top == game_menu",
+                    [push("settings")], "game_menu.trick_list/setting"))
++    rules.append(R("flow_18.back", "flow_18", ["trick_list.back", "game_menu.back"],
++                   "top == trick_list", [pop()], "game_menu.trick_list/setting"))
+ 
+     rules.append(R("flow_19.title_button", "flow_19", ["game_menu.title_button"],
+                    "top == game_menu",
+@@ -1057,7 +1061,8 @@
+     # 5/6. confirm dialogs over title
+     add("title_exit_confirm",
+         "Quit-game confirm over title (WB_Setting_Confirm, SYS_05BTN_TTL_090)",
+-        [{"op": "replace_root", "screen": "title"}, {"op": "push", "screen": "settings_confirm"}],
++        [{"op": "replace_root", "screen": "title"}, {"op": "push", "screen": "settings_confirm"},
++         {"op": "set_state", "name": "confirm_context", "value": "exit"}],
+         [T("CanvasPanel_12/DialogBox/MessageBorder/SizeBox_0/MessageText",
+            key="SYS_05BTN_TTL_090", table=SET),
+          {"op": "set_visibility", "path": "CanvasPanel_12/DialogBox/MessageBorder/SizeBox_0/MessageText",
+@@ -1065,7 +1070,9 @@
+          {"op": "focus", "path": "CanvasPanel_12/DialogBox/YesButton"}])
+     add("title_delete_confirm",
+         "Delete-save confirm over title (WB_Setting_Confirm, SYS_05BTN_TTL_071)",
+-        [{"op": "replace_root", "screen": "title"}, {"op": "push", "screen": "settings_confirm"}],
++        [{"op": "replace_root", "screen": "title"}, {"op": "push", "screen": "settings_confirm"},
++         {"op": "set_state", "name": "has_save", "value": True},
++         {"op": "set_state", "name": "confirm_context", "value": "delete_save"}],
+         [T("CanvasPanel_12/DialogBox/MessageBorder/SizeBox_0/MessageText",
+            key="SYS_05BTN_TTL_071", table=SET),
+          {"op": "set_visibility", "path": "CanvasPanel_12/DialogBox/MessageBorder/SizeBox_0/MessageText",
+@@ -1160,7 +1167,8 @@
+     # 12. settings confirm
+     add("settings_confirm", "Apply-settings confirm over settings (WB_Setting_Confirm, SYS_05BTN_SET_060)",
+         [{"op": "replace_root", "screen": "title"}, {"op": "push", "screen": "settings"},
+-         {"op": "push", "screen": "settings_confirm"}],
++         {"op": "push", "screen": "settings_confirm"},
++         {"op": "set_state", "name": "confirm_context", "value": "settings"}],
+         [T("CanvasPanel_12/DialogBox/MessageBorder/SizeBox_0/MessageText",
+            key="SYS_05BTN_SET_060", table=SET),
+          {"op": "focus", "path": "CanvasPanel_12/DialogBox/YesButton"}])
+@@ -1215,7 +1223,8 @@
+     add("game_menu_title_confirm",
+         "Return-to-title confirm over pause menu (WB_Setting_Confirm, SYS_05BTN_MNU_040)",
+         [{"op": "replace_root", "screen": "main_hud"}, {"op": "push", "screen": "game_menu"},
+-         {"op": "push", "screen": "settings_confirm"}],
++         {"op": "push", "screen": "settings_confirm"},
++         {"op": "set_state", "name": "confirm_context", "value": "game_menu_title"}],
+         [T("CanvasPanel_12/DialogBox/MessageBorder/SizeBox_0/MessageText",
+            key="SYS_05BTN_MNU_040", table=SET),
+          {"op": "focus", "path": "CanvasPanel_12/DialogBox/YesButton"}],
+@@ -1226,7 +1235,8 @@
+     add("game_menu_quit",
+         "Quit-game dialogue overlay (WB_GameMenu_QuitDialogue) with SYS_05BTN_MNU_041 text",
+         [{"op": "replace_root", "screen": "main_hud"}, {"op": "push", "screen": "game_menu"},
+-         {"op": "push", "screen": "game_menu_quit"}],
++         {"op": "push", "screen": "game_menu_quit"},
++         {"op": "set_state", "name": "confirm_context", "value": "game_menu_quit"}],
+         [T(dlg + "/HorizontalBox_0/WidgetSwitcher_0/Overlay_54/TextBlock_1Line",
+            key="SYS_05BTN_MNU_041", table=SET),
+          {"op": "set_switcher_index", "path": dlg + "/HorizontalBox_0/WidgetSwitcher_0", "index": 0}])
