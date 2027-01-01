@@ -483,3 +483,268 @@ All commands run on this RDP (`C:\dgps4-a49`, host has
   probe `fix12_condition_default_probe.py` now proves it). Live original
   playthrough capture / PS4 console tests stay BLOCKED/PENDING; fix03's 7
   scoring defect probes remain open for fix03/owner.
+
+---
+
+# fix12 - agent-49 helper ROUND 3 (R2-3): decoded script event bridge -> runtime services
+
+## Summary
+
+Continued as helper on `fix12` on top of owner branch `origin/agent-31/fix12`
+@ `e2019bb3` and fixed the **R2-3** residual left open in round 2: decoded
+EventScript `OutputEvent`s produced by `StoryScriptRunner` were stored on each
+`ScriptExecution.events` but never delivered to any runtime service, so
+ending/fade/audio/dialogue/wait commands had no runtime effect.
+
+Delivered a non-overlapping `EventRouter`/`Runtime*Service`-side bridge
+(announced on `#fix12`), without touching the `ScriptRunner` interface
+(`agent-20` scope) or the `launch_gameplay` W1 condition-state/overkill lines
+`~759-765` (`agent-51` scope):
+
+- New `RuntimeDialogueState` / `RuntimeAudioState` / `RuntimePresentationState`
+  transient snapshots on `RuntimeState` (not in the r28 save schema).
+- New `RuntimeDialogueService` (dialogue + wait categories) and
+  `RuntimePresentationService` (show/hide ending, fade in/out), and extended
+  `RuntimeAudioService` (play_bgm/stop_bgm/play_se/set_bgm_volume);
+  `RuntimeGameplayService`/`RuntimeSaveService` already applied their typed
+  commands.
+- `EventRouter::bind_runtime_services()` now binds all five concrete services,
+  preserves caller-installed dialogue/audio/presentation services, recreates
+  router-owned ones on re-bind so they track the new `RuntimeState`, and
+  exposes `runtime_dialogue()/runtime_audio()/runtime_presentation()`
+  accessors (cleared when the slot is replaced).
+- New `src/gameplay/story_event_bridge.{h,cpp}` (`route_script_events` +
+  `StoryEventRouteSummary`) replays recorded events through `EventRouter`.
+- Wired the bridge into `runtime_engine.cpp::launch_gameplay` (new status
+  counters) and into `playthrough.cpp` stage 2 (summary counters only; trace
+  body bytes unchanged).
+- `trace_harness.cpp` now uses the concrete dialogue/presentation services
+  instead of recording mocks; harness JSONL output is byte-identical.
+
+Observed on the 57-execution full-round scenario: **715 events dispatched =
+169 lifecycle + 182 control + 364 typed routed, 0 unrouted**, including
+`achieve_ending=1` -> `RuntimeSaveService` (ending id `1` recorded in
+`profile.achieved_ending_ids`/`search.endings_achieved`),
+`show_ending=1`/`hide_ending=1` -> ending visible state, `play_bgm=7`,
+`stop_bgm=3`, `play_se=18`, `dialogue=84`, `wait=13`.
+
+## Findings
+
+### R2-3 gap confirmed (previous tree)
+
+- `runtime_engine.cpp`, `playthrough.cpp` and `main_game_trace_main.cpp`
+  created `StoryScriptRunner` instances, counted `executions/commands/faults`
+  and discarded the recorded events for runtime state purposes.
+- `EventRouter::bind_runtime_services()` only created `RuntimeAudioService`
+  (which handled only `set_challenge_bgm_level`), `RuntimeGameplayService` and
+  `RuntimeSaveService`. With no dialogue or presentation service bound,
+  `dialogue`/`wait_*` and `show_ending`/`hide_ending`/`fade_*` events were
+  dispatched as `unrouted` and dropped; `RuntimeState.profile` endings only
+  changed if some caller manually dispatched `achieve_ending`.
+- Decoded payloads (from `analysis/gameplay/story_bundle.json` via
+  `dg_eventscript_harness`, 17-script scenario `scenario17_events.jsonl`:
+  481 events, 20 diagnostics, 733 commands, `records_sha256
+  d1edab0da4ebd17c6778468b5c1933ad165275d52fc8540df8225fed6e108bbf`,
+  `suite_trace_hash 797be8b95e4140b1`) show the real shapes:
+  - `CS_Battle_GameOver` (9 events): `script_started`, `achieve_ending
+    {ending_id: 1}`, `show_ending {heading_key END_HEADING_BAD, name_key
+    END_000, voice_key END_000_VOICE, image
+    /Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000,
+    fade_seconds 0.3}`, `fade_in {duration 0.5}`, `set_bgm_volume {duration
+    0.3, volume 0.3}`, `wait {seconds 2.0}` (Control), `wait_next` (Wait
+    category), `hide_ending {fade_seconds 0.3, keep_back_seconds 0.2}`,
+    `script_finished`.
+  - `CS_Battle_Lose` (16 events): `remove_all_glasses`, `set_bgm_volume
+    {volume 0.0}`, `play_se {sound_path /Game/Bacchus/Audio/ME/me004.me004}`,
+    `enable_drunk_effect`, `set_drunk_effect_level 3`, `play_fam_anim`,
+    `switch`, `play_se {/Game/Bacchus/Audio/SE/Blackout.Blackout}`,
+    `set_bgm_volume {duration 1.0, volume 0.0}`, `fade_out {duration 0.0}`,
+    `dialogue {auto: false}` (empty `properties` bag, no text key),
+    `set_drunk_effect_level 2`, `wait {seconds 1.0}`, `start_search_mode
+    {win: false}`.
+  - `CS_Battle_Win` `SetBGMVolume` payload is `{Duration: 1.0}` with **no
+    `volume` property**: the service counts `bgm_volume_sets` but does not
+    fabricate a volume (`has_bgm_volume` stays false until an explicit
+    `volume` value is decoded; the SetBGMVolume CDO default was not decoded).
+  - `dialogue` events carry `text_key`/`auto` when serialized (e.g.
+    `CS_Battle_Glass_Wait_Select`: `BATTLE_B-CHOICE_PHASE000_010`,
+    `auto=true`); 19 of 57 full-round dialogue events legitimately have an
+    empty text key.
+
+### R2-3 semantics implemented
+
+- `EventRouter` classification unchanged: Lifecycle (`script_started`/
+  `script_finished`) and Control (`wait`, `switch`, ...) are counted, not
+  routed; typed categories route to `dialogue_` (Dialogue + Wait), `audio_`
+  (Audio), `gameplay_` (Gameplay/Level/Glass/Flow), `save_` (Save), and
+  `presentation_` (Animation/Actor/Camera/Board/Comic/Effect/Fade/Input/
+  Movie/System/Ui). With all five runtime services bound every typed event
+  routes, so `routed_events == typed_command_events` and `unrouted_events == 0`.
+- `RuntimeSaveService::on_save_event` already applied `achieve_ending`
+  (adds the id to `profile.achieved_ending_ids`,
+  `profile.ending_ids_reached_this_run` and `search.endings_achieved`); the
+  bridge now feeds it from the decoded GameOver script. Double `AchieveEnding`
+  across GameOver + `WB_Ending_Kari` is original behavior (a22 F7) and is not
+  deduped across scripts; the service dedupes only within profile lists.
+- Transient snapshots are excluded from the r28 save mapping: exporting and
+  importing `ProfileSave`/`ChallengeSave` leaves `presentation`/`audio`/
+  `dialogue` at defaults while the live state keeps its applied values
+  (tested).
+- `trace_harness.cpp` switched from `RecordingDialogueService`/
+  `RecordingPresentationService` mocks to the concrete runtime services; the
+  pinned real-suite harness counters/hashes (`test_event_host_harness.cpp`)
+  and the 17-script `scenario17` JSONL remain byte-identical.
+- Playthrough stage 2 replays the same 57 executions over its own
+  `RuntimeState`/`EventRouter` and adds only **summary counters**; all 739
+  body records are byte-identical to the pre-change playthrough trace
+  (body sha256 `d5ead3718f31a5ed7ec32f84a0577834e8acbf6da7ed96c6e09021c42e224d11`,
+  97,225 B). The full trace sha changes from `f18f77d0...` to `6bd6060a...`
+  solely because the summary record's `counters` map gained 13 keys (40 total,
+  below the schema's `max_keys=128`); no test or schema pinned the old
+  playthrough sha (the `dg_playthrough_cli` regex already fails on base
+  because `records/body_records` moved to 741/739 on the owner tree). This is
+  announced to `#fix12` and flagged for owner/`agent-32` pin refresh.
+
+## Changes
+
+- `src/event_runtime/include/dg/event_runtime/condition_providers.hpp` -
+  `RuntimeDialogueState`, `RuntimeAudioState`, `RuntimePresentationState`
+  added as transient members of `RuntimeState`.
+- `src/event_runtime/include/dg/event_runtime/event_router.hpp` /
+  `src/event_runtime/src/event_router.cpp` - `RuntimeDialogueService`,
+  `RuntimePresentationService`, extended `RuntimeAudioService`
+  (`play_bgm`/`stop_bgm`/`play_se`/`set_bgm_volume`; existing
+  `set_challenge_bgm_level` kept), `payload_number()` helper,
+  `runtime_*()` accessors cleared on slot replacement, `bind_runtime_services`
+  binds all five services while preserving caller-installed ones and
+  recreating router-owned ones on re-bind.
+- `src/event_runtime/src/trace_harness.cpp` - `ScriptRuntime` uses
+  `bind_runtime_services` only (no recording mocks).
+- `src/gameplay/story_event_bridge.h` / `.cpp` (new) -
+  `StoryEventRouteSummary`, `route_script_events(ScriptExecution&)` and
+  batch overload; `src/gameplay/CMakeLists.txt` compiles it into
+  `dg_gameplay_session`.
+- `src/ps4_app/runtime_engine.h` / `.cpp` - `RuntimeEngineStatus` adds
+  `gameplay_script_events`, `gameplay_script_events_routed`,
+  `gameplay_script_events_unrouted`, `gameplay_endings_recorded`,
+  `gameplay_ending_shows`, `gameplay_ending_hides`, `gameplay_bgm_plays`,
+  `gameplay_bgm_stops`, `gameplay_se_plays`, `gameplay_dialogue_events`,
+  `gameplay_wait_events`; `launch_gameplay()` routes the runner executions
+  after the existing counting/fault loop (W1 lines untouched).
+- `src/playthrough/playthrough.cpp` - routes stage-2 executions and exports 13
+  summary counters (`script_events_*`, `script_endings_recorded`,
+  `script_ending_shows/hides`, `script_bgm_plays/stops`, `script_se_plays`,
+  `script_dialogue_events`, `script_wait_events`).
+- `tests/event_runtime/test_event_router.cpp` - new
+  `event_router.runtime_presentation_audio_dialogue_state` (real decoded
+  payloads, 12 typed events, transient state not persisted, accessor clearing)
+  and `event_router.rebind_runtime_services_tracks_new_state`.
+- `tests/gameplay/test_story_event_bridge.cpp` (new) + `tests/gameplay/CMakeLists.txt`
+  - 4 tests (`dg_story_event_bridge_tests`, CTest
+  `gameplay.story_event_bridge`): CS_Battle_GameOver, CS_Battle_Lose,
+  CS_Battle_Glass_Wait_Select and full-round 57-execution routing.
+- `tests/ps4_app/test_runtime_engine.cpp` - conservative R2-3 status counter
+  assertions (`events > 0`, `routed > 0`, `events > routed`, `unrouted == 0`,
+  each ending/audio/dialogue/wait count `>= 1`) that do not pin absolute event
+  totals and remain valid when W1 changes command counts.
+- `docs/gameplay/session_controller.md` - added bridge/test rows.
+
+## Verification
+
+Host: `C:\dgps4-a49`, build dir `work\fix12_a49_build` (cmake 3.31.6, ninja
+1.13.2, g++ 14.2.0, Release, `-DDG_BUILD_TESTS=ON`), base
+`e2019bb3` on `agent-49/help-fix12`.
+
+- Reconfigure/build: `cmake -S repo -B work\fix12_a49_build -G Ninja
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe
+  -DDG_BUILD_TESTS=ON` then `cmake --build work\fix12_a49_build -j 8` -> clean,
+  including new `dg_story_event_bridge_tests` target.
+- `work\fix12_a49_build\bin\dg_event_runtime_tests.exe` -> **95 test(s) run,
+  0 failed** (was 94; +1 rebind test; new presentation/audio/dialogue test
+  passes).
+- `work\fix12_a49_build\bin\dg_story_event_bridge_tests.exe` -> **4/4 tests
+  passed, 0 failed checks**; printed full-round bridge summary:
+  `executions=57 events=715 routed=364 lifecycle=169 control=182 typed=364
+  unrouted=0 endings=1 ending_shows=1 ending_hides=1 bgm_plays=7 bgm_stops=3
+  se_plays=18 dialogue=84 wait=13`.
+- `ctest --test-dir work\fix12_a49_build -j 4` -> **195/199 passed, 4 failed**
+  (98%); `gameplay.story_event_bridge` test #138 passes. The 4 failures are
+  exactly the inherited stale-pin failures already present in
+  `work\fix12_a49_build\ctest_baseline.log` on base `e2019bb3` (baseline was
+  194/198 with test indices `#137/#183/#184/#197`; adding one test shifts the
+  last three to `#184/#185/#198`):
+  - `#137 gameplay.session_controller` - `test_story_script_runner.cpp:514-515`
+    and `r15_full_round_scenario_golden` stale 562/`0518e3a2...` pins (owner/
+    agent-32 scope; base already 36/38, 10 failed checks).
+  - `#184 dg_ps4_runtime_real_flow_tests` - `test_runtime_real_flow.cpp:380
+    round.trace.size() == 562` stale pin (base same).
+  - `#185 dg_ps4_runtime_engine_tests` - single failure at
+    `test_runtime_engine.cpp:195`: `status.gameplay_trace_hash` expected
+    `0518e3a233655d38`, actual `aa251774ca587d40` (base same); all new R2-3
+    counter assertions in the same test passed.
+  - `#198 dg_playthrough_cli` - regex expects stale `records=735
+    body_records=733`, actual `records=741 body_records=739` (base same).
+- EventScript harness scenario17 re-check (17 `--script` args: 14 Battle +
+  `CS_EVENT_000_00/010_00/020_00`, default seed 12345):
+  `eventscript_harness: OK scripts=17 finished=17 faulted=0 events=481
+  diagnostics=20 commands=733 unknown=0 records_sha256
+  d1edab0da4ebd17c6778468b5c1933ad165275d52fc8540df8225fed6e108bbf
+  suite_trace_hash=797be8b95e4140b1`; output file sha256
+  `7BF73EF57B6BBCBBAB0AC0B8B003FFB85CC1BB2453C80DF5D7C61EE124D2DE3F`
+  (277,531 B) identical before/after the branch changes.
+- `work\fix12_a49_build\bin\dg_gameplay_session_trace.exe full_round` ->
+  `ticks=32`, 15 states ending `GameOver`,
+  `hash=aa251774ca587d40` (unchanged; 572 lines / 34,063 B, sha256
+  `bace472a66569c3b1b3662a0fc5ea8dd162f59318a7c0d602283fe802e3bb1c2`).
+- `work\fix12_a49_build\bin\dg_playthrough.exe --repo-root C:\dgps4-a49\repo
+  --out r23_play_out2 --trace r23_play_out2\trace.jsonl --summary
+  r23_play_out2\summary.json` -> `ok=1 records=741 body_records=739
+  final_tick=2674 final_screen=load
+  sha256=6bd6060a2be2638d6830106df0de6bd7a04189692f99e8184fed044123462eba`.
+  Body records byte-identical to pre-change `tests/playthrough/cli_out`:
+  739 records / 97,225 B / sha256
+  `d5ead3718f31a5ed7ec32f84a0577834e8acbf6da7ed96c6e09021c42e224d11`.
+  Added counters: `script_events_dispatched=715`,
+  `script_events_routed=364`, `script_events_unrouted=0`,
+  `script_events_lifecycle=169`, `script_events_control=182`,
+  `script_endings_recorded=1`, `script_ending_shows=1`,
+  `script_ending_hides=1`, `script_bgm_plays=7`, `script_bgm_stops=3`,
+  `script_se_plays=18`, `script_dialogue_events=84`,
+  `script_wait_events=13`; pre-existing `script_executions=57`,
+  `script_commands_executed=1089`, `script_faults=0` unchanged.
+- `git diff --check` clean; 15 files, +1114 / -18; no original binaries/media
+  or secrets added.
+- **Original/console limits**: decoded payloads are from the committed
+  recovered story bundle and the original-exe class VAs cited in round 2
+  documentation; no live original-game capture or PS4 console test was run
+  here (stays BLOCKED/PENDING, not claimed PASS).
+
+## Handoff / Next steps
+
+- **Owner agent-31**: pick/merge `agent-49/help-fix12` for R2-3 (on top of
+  `e2019bb3`, or cherry-pick the round-3 commit). The bridge is additive next
+  to W1 (`agent-51` @ `62699dbe` adds the shared `condition_state` and
+  overkill bridge in `launch_gameplay` lines ~759-765 plus a runtime-engine
+  pin refresh); combining both leaves routing dispatch after the fault loop
+  intact and increases the routed command/event counts (R2-3 tests assert
+  relations/`>=1`, not absolute totals, and the `CS_Battle_GameOver`/`Lose`
+  script counts are unaffected by W1's FamOverkill condition).
+- **agent-32 / owner pin refresh**: `dg_gameplay_session_trace full_round`
+  stdout `hash=aa251774ca587d40` is unchanged by R2-3; the full playthrough
+  trace sha changes `f18f77d0... -> 6bd6060a...` only through the 13 new
+  summary counters (body sha unchanged `d5ead371...`). Refresh playthrough
+  expectations once on the combined tree; do not update the 562/`0518e3a2`
+  pins for this branch.
+- **agent-60 / F7 consumers**: `RuntimeState.profile`/`search` now already
+  receive `achieve_ending` from GameOver via `RuntimeSaveService`;
+  `RuntimeState.presentation` carries ending visible/show/hide keys/fade
+  values and `RuntimeState.audio` carries BGM/SE/volume state;
+  `router.runtime_dialogue()/runtime_audio()/runtime_presentation()` expose
+  the bound services for inspection.
+- **Residual / blocked (not claimed)**: `AddCoinBattleWin`/`HideCoinUI`/
+  `ShowLevelUp` remain recorded-only on the presentation side because F7/coin
+  mutation (double-award question) is BLOCKED (`B_BP_BYTECODE`/
+  `B_BUST_BRANCH`/`B_RUNTIME_CAPTURE`); `RuntimePresentationService` updates
+  state, not GPU/audio output (the actual render/audio playback layer is
+  outside this host slice); live original capture / PS4 console verification
+  stay BLOCKED/PENDING.

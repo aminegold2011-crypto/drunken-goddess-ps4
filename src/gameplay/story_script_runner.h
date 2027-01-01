@@ -126,6 +126,12 @@ public:
     void run_script(std::string_view script_id, bool async, ScriptDone done) override;
     void run_script(const ScriptRequest& request, ScriptDone done,
                     ScriptDone on_aborted) override;
+    // Full invocation with distinct OnFailed continuation (a54 BustPlayer:
+    // 8DE OnFailed@41 no-op, 6F6C OnFailed@349 -> K2_EndAbility@368). A
+    // missing or faulted script is a failure (on_failed, else on_aborted, else
+    // done); an unfinished non-faulted script takes on_aborted (else done).
+    void run_script(const ScriptRequest& request, ScriptDone done,
+                    ScriptDone on_aborted, ScriptDone on_failed) override;
     void pump() override;
     bool has_pending() const override { return !pending_.empty(); }
     // Completes deferred async scripts through their OnAborted continuation

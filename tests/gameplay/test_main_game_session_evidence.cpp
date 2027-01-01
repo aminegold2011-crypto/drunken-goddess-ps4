@@ -530,6 +530,51 @@ DG_TEST(r15_names_enums_and_state_factories) {
     DG_CHECK_EQ(std::string(event_type_name(session_events::kGameOverTitle)),
                 std::string("GameOver.Title"));
     DG_CHECK_EQ(std::string(event_type_name(session_events::kReroll)), std::string("Reroll"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kCoinFlipPressed)),
+                std::string("BustPlayer.CoinFlip.Pressed"));
+    // Cross-branch event-id uniqueness guard (a57 integration review): session
+    // events must not alias each other or the reused core menu events. 1022 is
+    // intentionally unused here (reserved for F5 kGameOverSkipGrowth), so the
+    // coin-flip press lives at 1023.
+    {
+        const dg::core::EventType ids[] = {
+            session_events::kShuffleStart,
+            session_events::kShuffleEnd,
+            session_events::kSkillMovieEnd,
+            session_events::kGlassSelected,
+            session_events::kGlassSelectedFam,
+            session_events::kGlassReturnToDeck,
+            session_events::kTurnEnd,
+            session_events::kDrank,
+            session_events::kCoinFlipFinish,
+            session_events::kCoolOffFinish,
+            session_events::kSkillItemHovered,
+            session_events::kSkillItemUnHovered,
+            session_events::kSkillItemSelected,
+            session_events::kInputNext,
+            session_events::kInputDown,
+            session_events::kInputUp,
+            session_events::kInputRight,
+            session_events::kInputLeft,
+            session_events::kInputInteract,
+            session_events::kGameOverRetry,
+            session_events::kGameOverTitle,
+            session_events::kReroll,
+            session_events::kCoinFlipPressed,
+            session_events::kConfirm,
+            session_events::kCancel,
+            session_events::kPause,
+            session_events::kQuit,
+        };
+        constexpr std::size_t count = sizeof(ids) / sizeof(ids[0]);
+        for (std::size_t i = 0; i < count; ++i) {
+            for (std::size_t j = i + 1; j < count; ++j) {
+                DG_CHECK(ids[i] != ids[j]);
+            }
+        }
+        DG_CHECK_EQ(session_events::kCoinFlipPressed,
+                    static_cast<dg::core::EventType>(1023));
+    }
     DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kAppQuit)),
                 std::string("App.Quit"));
     DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kMenuConfirm)),
@@ -754,8 +799,9 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     SessionContext ctx;
     ctx.progress = progress;
     const SessionPolicies policies = default_session_policies();
-    // Only the four documented blocked seams remain (+ observer); the six
-    // recovered b05 policies were removed in p15.
+    // Three documented advisory seams remain, plus the F6-recovered G10
+    // retry_open_level_options default (still overridable) and the observer;
+    // the six recovered b05 policies were removed in p15.
     DG_CHECK(policies.suggest_rules_fast_path && !policies.suggest_rules_fast_path(ctx));
     DG_CHECK(policies.accept_fam_rule_suggestion &&
              policies.accept_fam_rule_suggestion(ctx, 1));
@@ -768,6 +814,90 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     ctx.challenge_choice_only = true;
     DG_CHECK(policies.retry_open_level_options(ctx).empty());
     ctx.challenge_choice_only = false;
+    // F6 (agent-22): full 32-row truth table from the original Shipping exe
+    // bytes (tools/parity/fix12_agent22_retry_open_level_options.py):
+    // subsystem_present, challenge(+0x3f0==1), continue(+0x1b7), +0x1d4, +0x1b5
+    // -> From=NewGame? 17, From=Continue? 4, "" 11.
+    {
+        SessionContext rctx;
+        int count_new = 0;
+        int count_continue = 0;
+        int count_empty = 0;
+        for (int mask = 0; mask < 32; ++mask) {
+            rctx.retry_has_game_instance = true;
+            rctx.retry_subsystem_present = (mask & 0x10) != 0;
+            rctx.retry_challenge_flag_3f0 = (mask & 0x08) ? 1 : 0;
+            rctx.retry_continue_flag_1b7 = (mask & 0x04) != 0;
+            rctx.retry_block_flag_1d4 = (mask & 0x02) != 0;
+            rctx.retry_block_flag_1b5 = (mask & 0x01) != 0;
+            rctx.retry_demo_build = false;
+            rctx.challenge_choice_only = false;
+            const std::string out = policies.retry_open_level_options(rctx);
+            if (out == "From=NewGame?") {
+                ++count_new;
+            } else if (out == "From=Continue?") {
+                ++count_continue;
+            } else if (out.empty()) {
+                ++count_empty;
+            } else {
+                DG_CHECK(false);
+            }
+        }
+        DG_CHECK_EQ(count_new, 17);
+        DG_CHECK_EQ(count_continue, 4);
+        DG_CHECK_EQ(count_empty, 11);
+    }
+    {
+        // F6 precedence edge cases from the original impl bytes.
+        DG_CHECK_EQ(ctx.retry_has_game_instance, true);
+        DG_CHECK_EQ(ctx.retry_subsystem_present, true);
+        DG_CHECK_EQ(ctx.retry_challenge_flag_3f0, 0);
+        DG_CHECK(!ctx.retry_continue_flag_1b7);
+        DG_CHECK(!ctx.retry_block_flag_1d4);
+        DG_CHECK(!ctx.retry_block_flag_1b5);
+        DG_CHECK(!ctx.retry_demo_build);
+        SessionContext rctx;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // ChallengeCheck 0x144e0c370 cmp byte [rbx+0x3f0],1: only exactly 1.
+        rctx.retry_challenge_flag_3f0 = 2;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        rctx.retry_challenge_flag_3f0 = 1;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        // Challenge beats continue (+0x1b7) and block bytes (+0x1d4/+0x1b5).
+        rctx.retry_continue_flag_1b7 = true;
+        rctx.retry_block_flag_1d4 = true;
+        rctx.retry_block_flag_1b5 = true;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        // Continue (+0x1b7) is checked before block bytes +0x1d4/+0x1b5.
+        rctx.retry_challenge_flag_3f0 = 0;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=Continue?"));
+        // Block bytes alone resolve to the empty option string.
+        rctx.retry_continue_flag_1b7 = false;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        rctx.retry_block_flag_1d4 = false;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        rctx.retry_block_flag_1b5 = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // Missing GI or subsystem short-circuits to From=NewGame?.
+        rctx.retry_challenge_flag_3f0 = 1;
+        rctx.retry_continue_flag_1b7 = true;
+        rctx.retry_has_game_instance = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        rctx.retry_has_game_instance = true;
+        rctx.retry_subsystem_present = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // ShippingDemoFlag 0x144480680 is false in Shipping; when modelled
+        // true (demo build) ChallengeCheck is bypassed -> NewGame path here.
+        rctx.retry_subsystem_present = true;
+        rctx.retry_continue_flag_1b7 = false;
+        rctx.retry_demo_build = true;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // bChallengeChoiceOnly forces the challenge path (+0x3f0 treated as 1).
+        rctx.retry_demo_build = false;
+        rctx.retry_challenge_flag_3f0 = 0;
+        rctx.challenge_choice_only = true;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+    }
     DG_CHECK(policies.retry_text_override_key && policies.retry_text_override_key(ctx).empty());
     DG_CHECK(policies.retry_text_hidden && !policies.retry_text_hidden(ctx));
     DG_CHECK(!policies.on_state_entered);

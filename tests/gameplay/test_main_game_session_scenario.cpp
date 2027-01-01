@@ -81,27 +81,29 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(577));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(577));
-    DG_CHECK_EQ(first.ticks, 32ULL);
-    DG_CHECK_EQ(second.ticks, 32ULL);
-    // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
-    // rebind + p87 level runtime + fix12 P03-C overkill wiring) was 568 trace
-    // entries / 32 ticks (hash aa251774ca587d40). fix12 F1+F2 (agent-25, with
-    // the agent-10 MarkFamWon correction) rebuilds the T26/T27 result flow from
-    // the original Kismet and decoded scripts: BustBartender (T26) marks the
-    // fam won (MarkFamWon returns true on the first win: original exe
-    // 0x144e0d530 flips BCS_SaveGame.bHasWonAgainstFam +0x1b8 0->1), runs a
-    // single async CS_EVENT_010_00 script, shows WB_CoinFlip, executes the
-    // decoded commands (ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI /
-    // HideOverkillBonus / ShowLevelUp / StartSearchMode) and only then records
-    // Delay(3.0) / Out Coin UI / Turn.End / T26; the pre-F1/F2 T26 block had
-    // 10 rows (both scripts, mark_fam_won after coin), the recovered block has
-    // 19 rows (+9 = 577 entries, hash c98f26a4ad3313af). The T26 reward now
-    // comes from the decoded AddCoinBattleWin command: turn-4 Fam 118/6,
-    // excess 112, alcohol score 120, rule 1 x2 => base=800 coins=1600
-    // (coin 0->1600), matching the recovered p07/p86 model.
-    DG_CHECK_EQ(first.trace_hash, std::string("c98f26a4ad3313af"));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(589));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(589));
+    DG_CHECK_EQ(first.ticks, 153ULL);
+    DG_CHECK_EQ(second.ticks, 153ULL);
+    // Combined golden on the a57+a13+a60+a18 tree (p20 recovered bar rules/
+    // state machine + p86 scoring + p87 level runtime + a16 F3/F4/F8 decoded
+    // scripts + a25 P03-C overkill wiring + a49 R2-1/R2-2 condition defaults +
+    // a13 fix12 BustPlayer F3/F4 async coin flip + a60 F7 Ending_01 + a18 F5
+    // GameOver lifecycle): 589 entries, 153 ticks, hash 571eb369dfbe3c52.
+    // Pre-a13 merged golden was 568 entries / 32 ticks / aa251774ca587d40;
+    // a13 split the synchronous coin flip per recovered Kismet (agent-54 CFG
+    // 791a876c...): Start CoinFlip @3275 shows WB_CoinFlip, kCoinFlipPressed ->
+    // OnPressed @2078/Result @3628 (RandomBool + WB_CoinFlipResult IsFront +
+    // WaitDelay 2.0 @3466), OnFinish_37D1 @4114 after 120 ticks, true branch
+    // Shuffle(false)@3965 + per-glass Restart@2504 + Turn.End@2857 +
+    // ChoiseSkillItem@3070 + K2_EndAbility@3260, false branch Bust @3906
+    // re-reads GetLP @3734 (DoOnce -> GameOver@633 + EndAbility@823), 6F6C
+    // OnCompleted/OnFailed -> EndAbility@368: 576 entries / 153 ticks / hash
+    // 59cf0e5d7ee1cf6e. a18 F5 GameOver adds 13 lifecycle rows (WB_GameOver and
+    // growth only after RunScriptAsync(CS_Battle_GameOver) completion, Gauge/
+    // delay/GetLevelParams/AddBattleXP/skip/StartUpdate/AsyncSaveData rows):
+    // 589 entries, same 153 ticks, hash 571eb369dfbe3c52.
+    DG_CHECK_EQ(first.trace_hash, std::string("571eb369dfbe3c52"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -112,7 +114,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "577|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "589|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -128,7 +130,7 @@ DG_TEST(r15_full_round_scenario_golden) {
         DG_CHECK(!entry.state.empty());
         previous_tick = entry.tick;
     }
-    DG_CHECK_EQ(first.trace.back().tick, 32ULL);
+    DG_CHECK_EQ(first.trace.back().tick, 153ULL);
 
     // Confirmed / hypothesized transition counts observed in the round.
     const auto& counts = expected_transition_counts();
@@ -174,18 +176,27 @@ DG_TEST(r15_full_round_scenario_golden) {
                           "to=BustBartender T21 (K2Node_Select Busted)"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
                           "base=800 coins=1600 resolved=true"));
-    DG_CHECK(scenario_has(first, "mark_fam_won", "BustBartender", "fam_won=true"));
-    DG_CHECK(scenario_has(first, "script_select", "BustBartender",
-                          "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
-    DG_CHECK(scenario_has(first, "script", "BustBartender", "CS_EVENT_010_00 async"));
     DG_CHECK(scenario_has(first, "add_coin", "BustBartender",
                           "amount=1600 coin=0->1600"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
+    // a13 fix12: async BustPlayer coin-flip sequence + explicit end-ability rows.
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+    DG_CHECK(scenario_has(first, "coin_flip_start", "BustPlayer", "StartCoinFlip@3275"));
+    DG_CHECK(scenario_has(first, "coin_flip_ui", "BustPlayer",
+                          "OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed"));
+    DG_CHECK(scenario_has(first, "wait_delay", "BustPlayer", "WaitDelay=2.000000"));
+    DG_CHECK(scenario_has(first, "coin_flip_finish", "BustPlayer",
+                          "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
+    DG_CHECK(scenario_has(first, "shuffle", "BustPlayer", "Shuffle(false)@3965"));
+    DG_CHECK(scenario_has(first, "restart_glass", "BustPlayer", "index=0"));
+    DG_CHECK(scenario_has(first, "restart_glass", "BustPlayer", "index=2 slot=2 final_drink=10 Restart@2504"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
                           "to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End"));
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@3260"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
                           "to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100"));
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@290"));
     DG_CHECK(scenario_has(first, "growth_transition", "GameOver",
                           "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 "
                           "finished=true"));
@@ -202,12 +213,12 @@ DG_TEST(r15_full_round_scenario_golden) {
 
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
-    DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(577));
-    // Seed 12345 golden refreshed for the fix12 F1/F2 result flow (+9 rows,
-    // 577 entries) with the corrected first-win CS_EVENT_010_00 selection
-    // (hash 38aade8232eb8e72).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("38aade8232eb8e72"));
+    DG_CHECK_EQ(other_seed.ticks, 153ULL);
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(589));
+    // Combined golden seed 12345 refreshed by a13 fix12 BustPlayer F3/F4 (576 /
+    // 703b4651f574a8a0; pre-a13: 568 / 11582cb9482299e1) then a18 F5 GameOver
+    // (+13 rows): 589 entries, 153 ticks, hash 0d71289b94f44938.
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("0d71289b94f44938"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

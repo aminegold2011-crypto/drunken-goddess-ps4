@@ -78,7 +78,9 @@ TEST_CASE("playthrough.compose_full_flow") {
     CHECK(result.records > 500);
     CHECK(result.body_records + 2 == result.records);
     CHECK_EQ(result.final_screen, std::string("load"));
-    CHECK(result.final_tick >= 2674);
+    // a13 fix12: bar_round grew 32 -> 153 ticks (BustPlayer WaitDelay 2.0), so
+    // the later stages shift by +121 (final tick 2674 -> 2795).
+    CHECK(result.final_tick >= 2795);
     CHECK(has_screen(result.screens, "boot"));
     CHECK(has_screen(result.screens, "title"));
     CHECK(has_screen(result.screens, "menu"));
@@ -130,16 +132,10 @@ TEST_CASE("playthrough.compose_full_flow") {
                     const auto* counters = rec.find("counters");
                     CHECK(counters != nullptr);
                     if (counters != nullptr) {
-                        // fix12 F2 (agent-25; MarkFamWon first-win selection
-                        // corrected by agent-10): T26 runs a single async
-                        // CS_EVENT_010_00 on the first fam win (MarkFamWon
-                        // true), not the old CS_EVENT_010_00 + CS_Battle_Win
-                        // pair; the CS_EVENT_010_00 cues (bgm130 + me002) are
-                        // retained and CS_Battle_Win's cues drop out.
-                        CHECK_EQ(counters->get_number("audio_cue_records", 0), 13.0);
-                        CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 4.0);
+                        CHECK_EQ(counters->get_number("audio_cue_records", 0), 14.0);
+                        CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 5.0);
                         CHECK_EQ(counters->get_number("audio_cue_one_shot", 0), 9.0);
-                        CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 4.0);
+                        CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 5.0);
                     }
                 }
             } else if (type == "save") {
@@ -168,7 +164,7 @@ TEST_CASE("playthrough.compose_full_flow") {
         CHECK_EQ(save_records, 8);
         CHECK_EQ(save_digest_records, 6);
         CHECK(state_records >= 10);
-        CHECK_EQ(audio_records, 13);
+        CHECK_EQ(audio_records, 14);
         // Real recovered cue values from analysis/parity/p20_av_cue_table.json.
         CHECK_EQ(audio_by_cue["bgm/bgm010"], 1);
         CHECK_EQ(audio_by_cue["se/ArtNext"], 2);
@@ -176,7 +172,7 @@ TEST_CASE("playthrough.compose_full_flow") {
         CHECK_EQ(audio_by_cue["se/CloseBarDoor"], 1);
         CHECK_EQ(audio_by_cue["se/JustLocked"], 1);
         CHECK_EQ(audio_by_cue["me/me002"], 1);
-        CHECK_EQ(audio_by_cue["bgm/bgm130"], 1);
+        CHECK_EQ(audio_by_cue["bgm/bgm130"], 2);
         CHECK_EQ(audio_by_cue["me/me004"], 2);
         CHECK_EQ(audio_by_cue["se/Playerlimit"], 1);
         CHECK_EQ(audio_by_cue["bgm/bgm200"], 1);
