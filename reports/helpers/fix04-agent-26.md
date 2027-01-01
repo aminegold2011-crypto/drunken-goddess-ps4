@@ -43,6 +43,20 @@ On my branch `agent-26/help-fix04` (base `origin/agent-2/p95` `a520f1f1`) I
 commit only the independent probe, its JSON result, the evidence document and
 this report. Owner source/tools edits are not duplicated.
 
+**Round 2 update (2027-01-01) - independent final verification of pushed
+`agent-24/fix04` @ `4d9d91c5`** (fix commit `6621c112`, base `a520f1f1`):
+verifier `SUMMARY pass=13 mismatch=0 note=1 verdict=PASS` exit 0, while the
+same verifier against baseline `a520f1f1` returns `pass=3 mismatch=10 note=1
+verdict=MISMATCH` exit 1 (negative control); committed file hashes are
+byte-identical to the `port25` snapshot reviewed above; fresh full CMake/Ninja
+build and `ctest` 198/198 passed; C++ `dg_event_runtime_tests` 92/0
+(`--filter=recovered` 44/0), `dg_story_tests` 19/0, harness 126/126 scripts;
+Python 71 OK (agent-36 manifest residual fixed); my probe 23/23; the
+`CBS_Condition_Random` dossier summary drift is fixed. Residuals are all
+disclosed host abstractions plus the P02C-10 production-wiring NOTE (legacy
+`ScriptVm` still used by production paths), none blocking the fix04 rows.
+Details in "Round 2 verification" below.
+
 ## Findings
 
 ### Original-exe facts (probe-verified; full tables in `reports/evidence/fix04/agent26/wait_jump_random_original_evidence.md`)
@@ -245,27 +259,152 @@ python work\port25\tests\gameplay\test_p17_agent36_bcs_state_handlers.py
 Probe JSON hash and snapshot file hashes are listed in
 `reports/evidence/fix04/agent26/wait_jump_random_original_evidence.md`.
 
+### Round 2 verification - independent re-run on `agent-24/fix04` @ `4d9d91c5`
+
+Owner pushed `agent-24/fix04` (`4d9d91c5` report/pin, `6621c112` fix commit,
+base `a520f1f1`). I checked it out detached into
+`C:\dgps4-a26\work\wt_a26_final` and baseline `a520f1f1` into
+`C:\dgps4-a26\work\wt_a26_base` (both worktrees clean, zero modified files).
+No owner source files were edited by me.
+
+**Committed bytes = previously reviewed snapshot.** `git show` hashes at
+`6621c112` (and unchanged at `4d9d91c5`):
+
+| file | sha256 |
+| --- | --- |
+| `src/story/src/recovered_vm.cpp` | `a01a467737255254407e14d16f8a5efda6257abb0defa9b77ed221ba776cbba5` |
+| `src/story/src/recovered_cbs_control.cpp` | `dcb0a4c1680166beea8d254b8c80924d88751293dd5cba00d9d1a76bc04caa88` |
+| `src/story/include/dg/story/recovered_vm.hpp` | `cc291c9a6926c43a89ffbcd28b55e007868dfa6a949e8afa176a90016f89116b` |
+| `analysis/gameplay/eventscript_vm_recovered.json` | `3c1541bbcb4b555e2755de47475e27247f31eaf1f52ce5ec9a5a277995c64b7d` |
+| `analysis/gameplay/eventscript_vm_inputs.json` | `15983c4e02f2aab403fec9e1af4b5fa014fd8ab5e4667cd36a1aa7f1de81b1f4` |
+| `tools/gameplay/vm_recovered_vectors.py` | `792df50d9ff07b8f3b367482dd598882e6f499f724b042b59a522e1f148a3165` |
+| `tools/gameplay/eventscript_vm_reference.py` | `746c9894514b8f3c7b0a8f242bd033afa87704387f5cb6e2321d40521c5114c7` |
+| `tests/vectors/eventscript_vm_vectors.json` | `4669c708d7307412b7b601bd8867426d651774a654a5ea5781f479cf7cf96481` |
+
+**Original-vs-port verifier (positive + negative control).**
+
+```
+cd C:\dgps4-a26\work\wt_a26_final
+python tools\gameplay\verify_par02_c_vm_original_vs_port.py
+  -> exit 0; SUMMARY pass=13 mismatch=0 note=1 verdict=PASS
+     (log work\a26_final_verify.txt, 7769 B, sha256 16298713a2ed8b1129dcc18a59050ed4ba25fb9af9e0559887e691009ab5c260)
+  -> PASS P02C-PORT-PIN matches candidate 6621c112 (git HEAD 4d9d91c5), all 8 pinned files
+  -> PASS P02C-01/02/03/04/05/06/07/07b/08/09/11; NOTE P02C-10-reachability
+cd C:\dgps4-a26\work\wt_a26_final
+python tools\gameplay\verify_par02_c_vm_original_vs_port.py --port-root C:\dgps4-a26\work\wt_a26_base
+  -> exit 1; SUMMARY pass=3 mismatch=10 note=1 verdict=MISMATCH
+     (log work\a26_negative_control_verify.txt, 5542 B, sha256 ab3dd0fa2471f20abcd4ef406bb373c0c9304c6ffb0dee0464f47da3382c0e3d)
+  -> MISMATCH: P02C-PORT-PIN, 01, 02, 05, 06, 07, 07b, 08, 09, 11
+```
+
+The positive PASS is therefore discriminated by the baseline negative
+control (same verifier, same exe, 10 MISMATCH on `a520f1f1`).
+
+**Fresh build + C++ tests (host, MinGW g++ `C:/mingw64/bin/g++.exe`,
+Release):** configured in `work\build_a26_final`; full `cmake --build -j 8`
+exit 0 (508 steps, `work\build_a26_final_all.log`); `ctest --output-on-failure`
+exit 0, **198/198 tests passed** in 44.31 s (`work\a26_final_ctest.txt`,
+31002 B, sha256 db0580aaf1328011a492bb13159b7296bc42d16ed309d461df0a38c8f4ba7a7c).
+
+```
+work\build_a26_final\bin\dg_event_runtime_tests.exe                -> 92 tests, 0 failed
+work\build_a26_final\bin\dg_event_runtime_tests.exe --filter=recovered -> 44 tests, 0 failed
+work\build_a26_final\bin\dg_story_tests.exe                        -> 19 tests, 0 failed
+work\build_a26_final\bin\dg_eventscript_harness.exe
+  -> OK scripts=126 finished=126 faulted=0 events=3235 diagnostics=30
+     commands=4835 unknown=0 records_sha256=c2fa2917d0c0f4ac6b281c29416605ded5705747b936c7081c4c4324cb5716ae
+     suite_trace_hash=e696e05817b276ce
+```
+
+Logs: `work\a26_final_event_runtime_tests.txt` (sha256 fd55827b...),
+`work\a26_final_event_runtime_recovered.txt` (5feda38a...),
+`work\a26_final_story_tests.txt` (75978ad1...),
+`work\a26_final_eventscript_harness.txt` (1744940 B, 47f0d58a...).
+
+**Python suites and gates (run inside `work\wt_a26_final`, exit 0):**
+71 tests OK (`work\a26_final_py_suites.txt`, sha256 bdbef8a7...):
+17 `tests/gameplay/test_eventscript_vm_recovered.py` + 12
+`tests/gameplay/test_eventscript_recovered_conformance.py` + 16
+`tests/gameplay/test_eventscript_handler_contract.py` + 18
+`tests/gameplay/test_p17_agent2_layout_closure.py` + 8
+`tests/gameplay/test_p17_agent36_bcs_state_handlers.py` (previous residual #4:
+now **8 OK**).
+
+```
+python tools\gameplay\build_eventscript_vm_recovered.py --check
+  -> exit 0; OK dossier 3c1541bb..., docs 3355bcab..., vectors 4669c708...
+     scripts=126 commands=173 conditions=53 vectors_total=481
+     (work\a26_final_build_check.txt)
+python tools\gameplay\verify_eventscript_vm_recovered.py
+  -> exit 0; VERIFY PASS: 134/134 checks passed
+     (work\a26_final_verify_recovered.txt, sha256 48c8fd1f...)
+python tests\gameplay\p17_agent53_gate.py --build-dir C:\dgps4-a26\work\build_a26_final
+  -> exit 0; 21 checks: 20 PASS, 0 FAIL, 0 SKIP, 1 WARN -> PASS
+     (WARN = pre-existing 4 stale generic BP entries in command_table.cpp, unchanged by fix04;
+      work\a26_final_p17_agent53_gate.txt, sha256 dc93eb59...)
+```
+
+**My independent probe re-run:**
+
+```
+python repo\reports\evidence\fix04\agent26\probe_wait_jump_random.py --json work\a26_probe_round2.json
+  -> exit 0; SUMMARY checks=23 pass=23 fail=0
+  -> output sha256 6118587280329ac4c1d4f262c16d8e0f0790be96368787ed10d6e934d5cbf0c4
+     (6517 B), byte-identical to committed probe_result.json (diff_lines=0)
+```
+
+**Verifier quality spot-check (not a rubber stamp).** Read
+`tools/gameplay/verify_par02_c_vm_original_vs_port.py` (1324 lines): it reads
+raw exe bytes via pefile/capstone (`disasm(0x14448E6B0, 884)`, constants
+`0x146952CB4`/`0x146926338`, import slots `rand`/`_finite`, function start
+boundaries, xref/string checks at `0x14756c4a0`/`0x14756c360`), extracts and
+comment-strips candidate C++ bodies before checking required constructs, and
+recomputes file hashes against `PIN_COMMIT`; it does not merely grep a
+hand-written PASS table. I also read `wait_helper` in
+`src/story/src/recovered_vm.cpp` (manager path sets callback registration,
+null-manager path clamps delay and allocates timer/fallback), `exec_random` /
+`rand_roll_unit`, `jump_register`, `jump_handler`, `relocate_jump_target`, and
+`switch_case_match`/`cond_array`; they match the exe facts recorded in
+Findings.
+
+**Residual status after round 2:**
+
+- P02C-PORT-PIN / 8 file hashes: **FIXED** (`6621c112`, HEAD `4d9d91c5`).
+- `test_p17_agent36_bcs_state_handlers.py` stale dossier/manifest: **FIXED**
+  (8 tests OK).
+- `CBS_Condition_Random` dossier summary double/strictness wording: **FIXED**.
+  In UTF-8, `eventscript_vm_recovered.json` and `eventscript_vm_inputs.json`
+  now say `CBS Condition Random: (rand() & 0x7fff) * 3.051851e-05 <
+  clamp(*(float*)(cmd+0x38), 0, 1); returns bool.` (single strict float32
+  comparison), consistent with P02C-07b PASS and the vectors.
+- P02C-06b host `TargetPath` FName relocation (`relocate_jump_target`): still
+  disclosed inside the PASS P02C-06 detail and owner report rather than a
+  separate NOTE row; disclosed host abstraction, non-blocking, must not be
+  read as original-faithful FName relocation.
+- P02C-05 timer-manager scheduling: `wait_timer_manager_available=true` path
+  models manager availability/callback registration only (timer allocation
+  0x28/callback 0x144486cf0 modeled on the null-manager fallback path);
+  disclosed host abstraction, non-blocking.
+- P02C-10 production wiring: explicit **NOTE** row; `RecoveredVm` is still
+  referenced only under `src/story` + tests, production paths still instantiate
+  legacy `ScriptVm`. `RecoveredVm` is the host conformance oracle for fix04;
+  switching production `runtime_engine`/`runtime_adapter` to it is a separate
+  wiring task and **must not be claimed done** from fix04 alone.
+
 ## Handoff / Next steps
 
-- **Owner agent-24:** commit on `agent-24/fix04`; update
-  `EXPECTED_PORT_FILES` (7 files) and `PIN_COMMIT` in
-  `tools/gameplay/verify_par02_c_vm_original_vs_port.py` to the committed bytes
-  and commit hash; rerun the verifier from the repo root and paste the output
-  (expected PASS 13 / MISMATCH 0 / NOTE 1, exit 0). Regenerate the agent-36
-  manifest/test constant (with agent-39) so
-  `tests/gameplay/test_p17_agent36_bcs_state_handlers.py` returns to 8 OK.
-  Consider adding the explicit P02C-06b NOTE row for the host TargetPath
-  relocation and keeping the P02C-05 timer-manager abstraction wording
-  accurate.
-- **Agent-39:** fix the stale `CBS_Condition_Random` dossier summary (still
-  double/strictness-ambiguous) during dossier regeneration; the Random handler
-  summary already reflects the `0x14448e7e8` rand-before-validation order.
-- **Final independent re-run (when `agent-24/fix04` is pushed):** fetch the
-  pushed branch, verify its committed bytes match the port25 snapshot files
-  reviewed here (or review the delta), run
-  `python tools/gameplay/verify_par02_c_vm_original_vs_port.py` inside the
-  checkout, `work\build24\bin\dg_event_runtime_tests.exe`, the Python
-  `test_eventscript_vm_recovered.py`, `test_p17_agent36_bcs_state_handlers.py`,
-  `build_eventscript_vm_recovered.py --check`, `verify_eventscript_vm_recovered.py`,
-  and my probe. `agent-24/fix04` was not yet pushed on origin as of
-  2027-01-01T05:26Z, so this last step remains open.
+- **Round 2 closed the prior handoff items:** `agent-24/fix04` is pushed
+  (`4d9d91c5` / `6621c112`), pins updated to `6621c112`, agent-36 manifest
+  regenerated (8 OK), dossier `CBS_Condition_Random` summary fixed, verifier
+  and tests independently re-run with positive PASS and baseline
+  MISMATCH negative control. Fix04 is verified as delivered on the host side.
+- **Follow-up (not part of fix04, do not claim done):** wire production
+  `runtime_engine`/`runtime_adapter` off legacy `ScriptVm` onto `RecoveredVm`
+  (P02C-10 NOTE); needs the full event/save host bridge and a new parity run.
+  Keep the P02C-06b host `TargetPath` relocation and P02C-05 timer-manager
+  abstraction disclosed in the owner report / docs; optionally split them
+  into dedicated NOTE rows in a later verifier revision.
+- **Reproduce this verification:** use detached worktrees
+  `work\wt_a26_final` (4d9d91c5) / `work\wt_a26_base` (a520f1f1), fresh build
+  `work\build_a26_final`; commands and log hashes are in "Round 2
+  verification" above. Nothing in fix04 is blocked on agent-26.
