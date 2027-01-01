@@ -59,6 +59,11 @@ DirectoryListResult list_directory(const std::string& dir);
 // non-empty directory returns ErrorCode::IoError.
 Result<void> remove_directory(const std::string& dir);
 
+// Creates `dir` and any missing parent directories.  An existing directory is
+// treated as success; an existing regular file or OS error returns
+// ErrorCode::IoError.
+Result<void> create_directories(const std::string& dir);
+
 // Joins base and child with a single '/' (no normalization beyond the join).
 std::string join_path(const std::string& base, const std::string& child);
 

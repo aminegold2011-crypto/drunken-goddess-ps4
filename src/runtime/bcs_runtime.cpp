@@ -125,6 +125,13 @@ boot::BootSaveLoadResult BcsBootSaveStore::load() {
   loaded_version_ = 0;
   last_load_error_.clear();
 
+  // Recovered legacy scan (0x1461b0cf0, once per process): when the active
+  // BCS root is missing and a legacy root with *.sav files exists, copy the
+  // legacy files into the active root before probing the BCS slots.  The
+  // original invokes it from the slot path builder; here is the first point
+  // where the runtime resolves the BCS slot files.
+  legacy_scan_ = ds::run_legacy_save_scan_once(paths_);
+
   std::error_code ec;
   system_file_present_ =
       std::filesystem::is_regular_file(paths_.system_data_path(), ec);

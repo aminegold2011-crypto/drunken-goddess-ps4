@@ -30,6 +30,7 @@
 #include <string>
 #include <vector>
 
+#include "dg/save/bcs_legacy_scan.hpp"
 #include "dg/save/bcs_paths.hpp"
 #include "dg/save/bcs_save.hpp"
 #include "dg/save/bcs_settings_ini.hpp"
@@ -75,12 +76,16 @@ class BcsBootSaveStore final : public dg::gameplay::boot::BootSaveStore {
     return loaded_file_.unknown_properties.size();
   }
   const std::string& last_load_error() const { return last_load_error_; }
+  // Result of the once-per-process recovered legacy *.sav scan
+  // (0x1461b0cf0) that load() runs before probing the BCS slots.
+  const dg::save::LegacyScanResult& legacy_scan() const { return legacy_scan_; }
 
  private:
   dg::save::BcsPaths paths_;
   dg::gameplay::boot::BootSaveLoadResult last_load_;
   std::string last_save_detail_;
   std::string last_load_error_;
+  dg::save::LegacyScanResult legacy_scan_;
   int load_calls_ = 0;
   int save_calls_ = 0;
   bool refuse_overwrite_newer_ = false;

@@ -617,6 +617,17 @@ DirectoryListResult list_directory(const std::string& dir) {
 #endif
 }
 
+Result<void> create_directories(const std::string& dir) {
+    if (dir.empty()) {
+        return Result<void>::failure(ErrorCode::IoError, "create_directories: empty path");
+    }
+    std::string detail;
+    if (!ensure_directory_tree(dir, detail)) {
+        return Result<void>::failure(ErrorCode::IoError, "create_directories: " + detail);
+    }
+    return Result<void>::success();
+}
+
 Result<void> remove_directory(const std::string& dir) {
     if (dir.empty()) {
         return Result<void>::failure(ErrorCode::IoError, "remove_directory: empty path");
