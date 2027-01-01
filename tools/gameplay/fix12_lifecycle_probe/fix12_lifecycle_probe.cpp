@@ -280,6 +280,13 @@ public:
         inner_->out_coin_ui(widget);
     }
 #endif
+#if defined(FIX12_PROBE_HAS_POP_COIN_UI) && FIX12_PROBE_HAS_POP_COIN_UI
+    // Decoded AddCoinBattleWin sink: WB_MainGame Pop Coin UI (WB_Coin.Start).
+    void pop_coin_ui(std::string_view widget) override {
+        log_->add("presentation.pop_coin_ui:" + std::string(widget));
+        inner_->pop_coin_ui(widget);
+    }
+#endif
     void set_text(std::string_view target, std::string_view value) override {
         log_->add("presentation.set_text:" + std::string(target) + "=" + std::string(value));
         inner_->set_text(target, value);
@@ -345,7 +352,9 @@ ProgressSnapshot make_snapshot(int coin, int lp, int total_xp, int player_level,
     ProgressSnapshot snap;
     snap.coin = coin;
     snap.lp = lp;
-    snap.initial_lp = lp;
+    // fix12c removed the host-only ProgressSnapshot::initial_lp member
+    // (original ctor 0x144d11460 sets LP/MaxLP = 0); the probe runs on the
+    // final tree where LP follows the recovered reset/apply-row path.
     snap.total_xp = total_xp;
     snap.player_level = player_level;
     snap.run_alcohol_consumed = run_alcohol_consumed;
@@ -395,7 +404,10 @@ struct Rig {
     }
 
     void enter_ending(int id) {
-        session.enter_ending(machine, id);
+        // fix12d removed the legacy enter_ending hook (T29); tests/tools push
+        // ending states directly through enter_state (Ending_01 / Ending_02).
+        session.enter_state(machine, id == 1 ? StateIndex::Ending_01
+                                             : StateIndex::Ending_02);
         step();
     }
 
@@ -642,8 +654,8 @@ Scenario probe_ending01() {
               "no transition to=GameOver (WB_Ending_Kari creates WB_GameOver directly, no GA_GameOver state)",
               std::string("top=") + sc.after_state + " transition=" + (to_gameover ? "yes" : "no"),
               !to_gameover && sc.after_state != "GameOver",
-              "F7/T29 legacy hook: GA_MainGameState_Ending_* are dead assets (0 inbound); the port "
-              "keeps a Q2 enter_ending hook, but it must not replay CS_Battle_GameOver via GameOverState.");
+              "F7/T29: GA_MainGameState_Ending_* entered directly through enter_state equivalent "
+              "(legacy enter_ending hook removed in fix12d); must not replay CS_Battle_GameOver via GameOverState.");
 
     sc.log = rig.log.entries;
     sc.script_calls = dump_calls(*rig.runner);
