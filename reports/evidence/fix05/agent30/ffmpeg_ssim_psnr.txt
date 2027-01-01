@@ -1,0 +1,8 @@
+### SSIM (orig EN 1080p scaled bilinear to 1280x720 vs bundle-uniform720-v2/movie_68.mp4)
+$ ffmpeg -hide_banner -nostats -v info -i ORIG_EN -i bundle/movie_68.mp4 -lavfi "[0:v]scale=1280:720:flags=bilinear[a];[a][1:v]ssim" -f null -
+[Parsed_ssim_1 @ 0000020c32d61b80] not matching timebases found between first input: 1/24000 and second input 1/12288, results may be incorrect!
+[Parsed_ssim_1 @ 0000020c32d61b80] SSIM Y:0.983660 (17.867561) U:0.984552 (18.111257) V:0.985331 (18.335924) All:0.984087 (17.982567)
+
+### PSNR (same filters, psnr)
+[Parsed_psnr_1 @ 000002218eafa340] not matching timebases found between first input: 1/24000 and second input 1/12288, results may be incorrect!
+[Parsed_psnr_1 @ 000002218eafa340] PSNR y:40.397824 u:46.733097 v:43.806223 average:41.468783 min:34.758368 max:inf
