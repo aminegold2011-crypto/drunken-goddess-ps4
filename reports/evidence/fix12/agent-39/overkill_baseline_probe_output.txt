@@ -1,0 +1,24 @@
+BustBoth: player=17/14 fam=17/6 outcome=BustBoth excess=11 score=34 last_coin_delta=123 coin=128 player_busted=1
+TRACE t=1 overkill|Cheer|player=17/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=34
+TRACE t=1 busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+TRACE t=1 victory_coin|BustBoth|base=123 coins=123 resolved=true unresolved=
+TRACE t=1 add_coin|BustBoth|amount=123 coin=5->128
+PASS outcome==BustBoth
+PASS player_busted=true
+PASS BASELINE BUG: overkill_excess==11 (original 0)
+PASS BASELINE BUG: last_coin_delta==123 (original 68, +55 over-award)
+PASS BASELINE BUG: victory_coin base=123 coins=123 (original 68/68)
+BustBartender: player=1/14 fam=17/6 outcome=BustBartender excess=11 score=18 last_coin_delta=91 coin=96 player_busted=0
+PASS control outcome==BustBartender
+PASS control player_busted=false
+PASS control overkill_excess==11
+PASS control coins==91 (2*18 + 5*11)
+evaluate_overkill(20,10): excess=10 margin=10 overkill=1 resolved=1
+PASS BASELINE BUG: evaluate_overkill(20,10) ignores player busted (true)
+evaluate_victory_coin_reward(score=21,excess=10): pre_mult=92 coins=92
+PASS BASELINE BUG: wrapper always pays +5*excess (92)
+rec calc(17,17) byte0x120=0: overkill=1 base=123 reward=123
+rec calc(17,17) byte0x120=1: overkill=0 base=68 reward=68
+PASS rec model byte0x120=0: overkill true, reward 123
+PASS rec model byte0x120=1: overkill false, reward 68 (original BustBoth)
+a39_overkill_baseline_probe: 13/13 PASS, 0 FAIL

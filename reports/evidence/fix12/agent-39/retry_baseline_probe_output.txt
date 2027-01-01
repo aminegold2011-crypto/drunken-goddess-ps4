@@ -1,0 +1,26 @@
+RestoredLastBattle: fam_won=0 run_alcohol_consumed=0 reset_count=1 lp=0
+  TRACE gameover_retry|Ending_01|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+  TRACE reset_progress_for_new_game|Ending_01|K[40] @1252 lp=0
+  TRACE retry_reset_state|Ending_01|ResetProgressForNewGame 0x144e106f0 branch=RestoredLastBattle returned=true continue_1b7=false block_1d4=false block_1b5=true
+FAIL RestoredLastBattle: baseline reset progress (original early-return preserves fam_won/alcohol/lp)
+ConsumedContinue: fam_won=0 run_alcohol_consumed=0 reset_count=1 lp=0
+  TRACE gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+  TRACE reset_progress_for_new_game|GameOver|K[40] @1252 lp=0
+  TRACE retry_reset_state|GameOver|ResetProgressForNewGame 0x144e106f0 branch=ConsumedContinue returned=true continue_1b7=true block_1d4=false block_1b5=false
+FAIL ConsumedContinue: baseline reset progress
+Blocked: fam_won=0 run_alcohol_consumed=0 reset_count=1 lp=0
+  TRACE gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+  TRACE reset_progress_for_new_game|GameOver|K[40] @1252 lp=0
+  TRACE retry_reset_state|GameOver|ResetProgressForNewGame 0x144e106f0 branch=Blocked returned=false continue_1b7=false block_1d4=false block_1b5=false
+FAIL Blocked: baseline reset progress
+ChallengeRejected: fam_won=0 run_alcohol_consumed=0 reset_count=1 lp=0
+  TRACE gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+  TRACE reset_progress_for_new_game|GameOver|K[40] @1252 lp=0
+  TRACE retry_reset_state|GameOver|ResetProgressForNewGame 0x144e106f0 branch=Challenge returned=false continue_1b7=false block_1d4=false block_1b5=false
+FAIL ChallengeRejected: baseline reset progress
+ClearedToNewGame: fam_won=0 run_alcohol_consumed=0 reset_count=1 lp=0
+  TRACE gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+  TRACE reset_progress_for_new_game|GameOver|K[40] @1252 lp=0
+  TRACE retry_reset_state|GameOver|ResetProgressForNewGame 0x144e106f0 branch=ClearedToNewGame returned=true continue_1b7=false block_1d4=false block_1b5=false
+PASS ClearedToNewGame rebuilt (reset_count=1)
+a39_retry_baseline_probe: 4 baseline-bug FAIL expectations
