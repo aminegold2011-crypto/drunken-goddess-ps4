@@ -1,0 +1,2417 @@
+{
+  "baked_glyph_misses": [],
+  "checks": {
+    "all_faces_have_missing_box_at_all_sizes": true,
+    "all_languages_covered": true,
+    "all_pages_hashed": true,
+    "all_role_glyphs_baked_at_all_role_sizes": true,
+    "all_selected_faces_accounted": true,
+    "all_single_faces_ok": true,
+    "coverage_zero_unexplained_misses": true,
+    "manifest_fragment_page_count_consistent": true
+  },
+  "faces": {
+    "amarante_regular": {
+      "atlas_pages": [
+        0
+      ],
+      "baked_sizes_q4": [
+        132,
+        136,
+        162,
+        168,
+        192,
+        270,
+        300,
+        330,
+        450
+      ],
+      "glyph_records": 855,
+      "kerning_pairs": 0,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 846,
+      "replacement_codepoint": 63,
+      "roles": {
+        "single": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 95,
+          "sizes_q4": [
+            132,
+            136,
+            162,
+            168,
+            192,
+            270,
+            300,
+            330,
+            450
+          ]
+        }
+      },
+      "size_records": 9,
+      "source_bytes": 144788,
+      "source_sha256": "33883758bd97923064ff9af521397fb616942346f8f949b8ecc061bfbb9c7373",
+      "stem": "Amarante-Regular"
+    },
+    "mi_sans_demibold": {
+      "atlas_pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "baked_sizes_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ],
+      "glyph_records": 18564,
+      "kerning_pairs": 1266,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 18538,
+      "replacement_codepoint": 63,
+      "roles": {
+        "main": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 1333,
+          "sizes_q4": [
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            112,
+            128,
+            144,
+            160,
+            192,
+            272
+          ]
+        },
+        "single": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 95,
+          "sizes_q4": [
+            64,
+            72,
+            112
+          ]
+        }
+      },
+      "size_records": 13,
+      "source_bytes": 8066052,
+      "source_sha256": "209bc982dda59dc05f6dda1c6145b91dea8fd24a28f903fe7f009313b06dc8e3",
+      "stem": "MiSans-Demibold"
+    },
+    "mi_sans_tc_demibold": {
+      "atlas_pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "baked_sizes_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ],
+      "glyph_records": 16185,
+      "kerning_pairs": 0,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 16172,
+      "replacement_codepoint": 63,
+      "roles": {
+        "main": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 1244,
+          "sizes_q4": [
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            112,
+            128,
+            144,
+            160,
+            192,
+            272
+          ]
+        }
+      },
+      "size_records": 13,
+      "source_bytes": 4037180,
+      "source_sha256": "3d1562c14c1f1677f389b4cc041bd9b45294215176a2742994c344241e5b05dd",
+      "stem": "MiSansTC-Demibold"
+    },
+    "mi_sans_thai_demibold": {
+      "atlas_pages": [
+        19
+      ],
+      "baked_sizes_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ],
+      "glyph_records": 845,
+      "kerning_pairs": 523,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 845,
+      "replacement_codepoint": null,
+      "roles": {
+        "main": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 65,
+          "sizes_q4": [
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            112,
+            128,
+            144,
+            160,
+            192,
+            272
+          ]
+        }
+      },
+      "size_records": 13,
+      "source_bytes": 36728,
+      "source_sha256": "0f29697791b0f14c58e0465650f2db22511c2bb261c315025bc39a1b98f9064f",
+      "stem": "MiSansThai-Demibold"
+    },
+    "min_sans_semibold": {
+      "atlas_pages": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "baked_sizes_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ],
+      "glyph_records": 10920,
+      "kerning_pairs": 256,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 10907,
+      "replacement_codepoint": 63,
+      "roles": {
+        "main": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 839,
+          "sizes_q4": [
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            112,
+            128,
+            144,
+            160,
+            192,
+            272
+          ]
+        }
+      },
+      "size_records": 13,
+      "source_bytes": 3810156,
+      "source_sha256": "be38facf4fd285e1e1c0d6b898e89e98e0aa2e4406cb23b11dfae44fdd358711",
+      "stem": "MinSans-SemiBold"
+    },
+    "noto_sans_symbols": {
+      "atlas_pages": [
+        25
+      ],
+      "baked_sizes_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ],
+      "glyph_records": 78,
+      "kerning_pairs": 0,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 78,
+      "replacement_codepoint": 63,
+      "roles": {
+        "main": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 5,
+          "sizes_q4": [
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            112,
+            128,
+            144,
+            160,
+            192,
+            272
+          ]
+        }
+      },
+      "size_records": 13,
+      "source_bytes": 372684,
+      "source_sha256": "f7e7e04b4a24b6c78893d50cbfd2b2f6cae49617ab047bfef668d252adb128f7",
+      "stem": "NotoSansSymbols"
+    },
+    "noto_serif_black": {
+      "atlas_pages": [
+        25
+      ],
+      "baked_sizes_q4": [
+        64,
+        96,
+        112,
+        128,
+        160,
+        192
+      ],
+      "glyph_records": 1458,
+      "kerning_pairs": 1410,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 1446,
+      "replacement_codepoint": 65533,
+      "roles": {
+        "heading": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 242,
+          "sizes_q4": [
+            64,
+            96,
+            112,
+            128,
+            160,
+            192
+          ]
+        }
+      },
+      "size_records": 6,
+      "source_bytes": 506576,
+      "source_sha256": "e4eabcacb66e365eebc3aa4a5fbf9ca672725e7cd99966a22b84ae5c60b739ec",
+      "stem": "NotoSerif-Black"
+    },
+    "noto_serif_jp_black": {
+      "atlas_pages": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "baked_sizes_q4": [
+        64,
+        96,
+        112,
+        128,
+        160,
+        192
+      ],
+      "glyph_records": 5220,
+      "kerning_pairs": 2879,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 5214,
+      "replacement_codepoint": 63,
+      "roles": {
+        "heading": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 869,
+          "sizes_q4": [
+            64,
+            96,
+            112,
+            128,
+            160,
+            192
+          ]
+        }
+      },
+      "size_records": 6,
+      "source_bytes": 7651204,
+      "source_sha256": "095f170409309962ab32abbbeade4c5675f17b27bd6e8ce3eda0280e6b941243",
+      "stem": "NotoSerifJP-Black"
+    },
+    "noto_serif_kr_black": {
+      "atlas_pages": [
+        28,
+        29,
+        30
+      ],
+      "baked_sizes_q4": [
+        64,
+        96,
+        112,
+        128,
+        160,
+        192
+      ],
+      "glyph_records": 5034,
+      "kerning_pairs": 638,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 5028,
+      "replacement_codepoint": 63,
+      "roles": {
+        "heading": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 838,
+          "sizes_q4": [
+            64,
+            96,
+            112,
+            128,
+            160,
+            192
+          ]
+        }
+      },
+      "size_records": 6,
+      "source_bytes": 14079148,
+      "source_sha256": "5bd66d49a493c05855bbace8d635022e53d32e731b7141088aba3bdb4c445d2b",
+      "stem": "NotoSerifKR-Black"
+    },
+    "noto_serif_sc_black": {
+      "atlas_pages": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "baked_sizes_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ],
+      "glyph_records": 8058,
+      "kerning_pairs": 682,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 8052,
+      "replacement_codepoint": 63,
+      "roles": {
+        "heading": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 1335,
+          "sizes_q4": [
+            64,
+            96,
+            112,
+            128,
+            160,
+            192
+          ]
+        },
+        "main": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 5,
+          "sizes_q4": [
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            112,
+            128,
+            144,
+            160,
+            192,
+            272
+          ]
+        }
+      },
+      "size_records": 13,
+      "source_bytes": 14808452,
+      "source_sha256": "723e9a6b062f1c6b85c274d1da8724c5d81094c9c8f45c9da8feeba7a60ac3bc",
+      "stem": "NotoSerifSC-Black"
+    },
+    "noto_serif_tc_black": {
+      "atlas_pages": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "baked_sizes_q4": [
+        64,
+        96,
+        112,
+        128,
+        160,
+        192
+      ],
+      "glyph_records": 7488,
+      "kerning_pairs": 550,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 7482,
+      "replacement_codepoint": 63,
+      "roles": {
+        "heading": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 1247,
+          "sizes_q4": [
+            64,
+            96,
+            112,
+            128,
+            160,
+            192
+          ]
+        }
+      },
+      "size_records": 6,
+      "source_bytes": 9960964,
+      "source_sha256": "46a0371a479dd5984d0628f7d37c1cf9326bf781c602bd36775be75ff8beb72d",
+      "stem": "NotoSerifTC-Black"
+    },
+    "noto_serif_thai_black": {
+      "atlas_pages": [
+        39
+      ],
+      "baked_sizes_q4": [
+        64,
+        96,
+        112,
+        128,
+        160,
+        192
+      ],
+      "glyph_records": 396,
+      "kerning_pairs": 2,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 396,
+      "replacement_codepoint": 63,
+      "roles": {
+        "heading": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 65,
+          "sizes_q4": [
+            64,
+            96,
+            112,
+            128,
+            160,
+            192
+          ]
+        }
+      },
+      "size_records": 6,
+      "source_bytes": 61744,
+      "source_sha256": "10e4de572992d04e5562f528bac1e6d6ab17d78291d69ac7b53658824ac5a625",
+      "stem": "NotoSerifThai-Black"
+    },
+    "oswald_medium": {
+      "atlas_pages": [
+        39
+      ],
+      "baked_sizes_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ],
+      "glyph_records": 3120,
+      "kerning_pairs": 3389,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 3094,
+      "replacement_codepoint": 63,
+      "roles": {
+        "main": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 240,
+          "sizes_q4": [
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            112,
+            128,
+            144,
+            160,
+            192,
+            272
+          ]
+        }
+      },
+      "size_records": 13,
+      "source_bytes": 87592,
+      "source_sha256": "d59f15623d7920a75bfc1fbe2e0099d17fd98931fae8c268e3d1777b78c7a30f",
+      "stem": "Oswald-Medium"
+    },
+    "promptfont": {
+      "atlas_pages": [
+        39,
+        40
+      ],
+      "baked_sizes_q4": [
+        112,
+        120
+      ],
+      "glyph_records": 2678,
+      "kerning_pairs": 0,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 2668,
+      "replacement_codepoint": 63,
+      "roles": {
+        "single": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 1339,
+          "sizes_q4": [
+            112,
+            120
+          ]
+        }
+      },
+      "size_records": 2,
+      "source_bytes": 255828,
+      "source_sha256": "a5fe3498acda95c12694ddb5c1b6eccd56a73826977bdda85756b24c7cf0eeb3",
+      "stem": "promptfont"
+    },
+    "shippori_antique_b1_regular": {
+      "atlas_pages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "baked_sizes_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ],
+      "glyph_records": 11258,
+      "kerning_pairs": 0,
+      "missing_box_all_sizes": true,
+      "nonempty_glyphs": 11245,
+      "replacement_codepoint": 65533,
+      "roles": {
+        "main": {
+          "all_glyphs_baked_at_all_sizes": true,
+          "required_codepoints": 865,
+          "sizes_q4": [
+            48,
+            56,
+            64,
+            72,
+            80,
+            88,
+            96,
+            112,
+            128,
+            144,
+            160,
+            192,
+            272
+          ]
+        }
+      },
+      "size_records": 13,
+      "source_bytes": 13051212,
+      "source_sha256": "ea16a672a1441fe2a18366de830b5643022c77f8fd90f9cc7471ff44593ebde0",
+      "stem": "ShipporiAntiqueB1-Regular"
+    }
+  },
+  "generator": "x13-bake-font-atlas/1.0",
+  "inputs": {
+    "atlas_manifest": {
+      "bytes": 4096679,
+      "path": "analysis/fonts/font_atlas_manifest.json",
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+    },
+    "corpus": {
+      "bytes": 36375,
+      "path": "analysis/fonts/font_atlas_corpus.json",
+      "sha256": "b434fd4be75bfebba8e46d2c9720a343b509f9d13294496e5b5494f62f84e28e"
+    },
+    "font_manifest": {
+      "bytes": 57142,
+      "path": "data/ui/font_manifest.json",
+      "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+    },
+    "fragment": {
+      "bytes": 32509,
+      "path": "analysis/fonts/font_atlas_fragment.json",
+      "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+    }
+  },
+  "languages": [
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 115,
+        "required_unique": 279,
+        "smoke": 23,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 279,
+        "resolved": 279
+      },
+      "id": "en",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 279,
+        "resolved": 279
+      },
+      "stack_key": "en",
+      "table_code": "en",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 944,
+        "required_unique": 988,
+        "smoke": 14,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 12.0,
+        "atlas_pages": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 12,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_jp_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 988,
+        "resolved": 988
+      },
+      "id": "ja",
+      "main": {
+        "atlas_mib_composite": 20.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "atlas_pages_composite": 20,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_serif_sc_black",
+          "oswald_medium",
+          "shippori_antique_b1_regular"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 988,
+        "resolved": 988
+      },
+      "stack_key": "ja",
+      "table_code": "ja",
+      "working_set": {
+        "composite_mib": 24.0,
+        "composite_pages": 24,
+        "with_single_faces_mib": 36.0,
+        "with_single_faces_pages": 36
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 1313,
+        "required_unique": 1454,
+        "smoke": 9,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 1454,
+        "resolved": 1454
+      },
+      "id": "zh-Hans",
+      "main": {
+        "atlas_mib_composite": 19.0,
+        "atlas_pages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          39
+        ],
+        "atlas_pages_composite": 19,
+        "faces_used": [
+          "mi_sans_demibold",
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 1454,
+        "resolved": 1454
+      },
+      "stack_key": "zh-Hans",
+      "table_code": "zh-hans",
+      "working_set": {
+        "composite_mib": 27.0,
+        "composite_pages": 27,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 1244,
+        "required_unique": 1370,
+        "smoke": 9,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 13.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "atlas_pages_composite": 13,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_tc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 1370,
+        "resolved": 1370
+      },
+      "id": "zh-Hant",
+      "main": {
+        "atlas_mib_composite": 17.0,
+        "atlas_pages": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          39
+        ],
+        "atlas_pages_composite": 17,
+        "faces_used": [
+          "mi_sans_tc_demibold",
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 1370,
+        "resolved": 1370
+      },
+      "stack_key": "zh-Hant",
+      "table_code": "zh-hant",
+      "working_set": {
+        "composite_mib": 28.0,
+        "composite_pages": 28,
+        "with_single_faces_mib": 39.0,
+        "with_single_faces_pages": 39
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 792,
+        "required_unique": 958,
+        "smoke": 8,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 958,
+        "resolved": 958
+      },
+      "id": "ko",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 958,
+        "resolved": 958
+      },
+      "stack_key": "default",
+      "table_code": "ko",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 167,
+        "required_unique": 337,
+        "smoke": 25,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 337,
+        "resolved": 337
+      },
+      "id": "ru",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 337,
+        "resolved": 337
+      },
+      "stack_key": "default",
+      "table_code": "ru",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 132,
+        "required_unique": 294,
+        "smoke": 20,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 294,
+        "resolved": 294
+      },
+      "id": "fr",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 294,
+        "resolved": 294
+      },
+      "stack_key": "default",
+      "table_code": "fr",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 122,
+        "required_unique": 283,
+        "smoke": 15,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 283,
+        "resolved": 283
+      },
+      "id": "de",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 283,
+        "resolved": 283
+      },
+      "stack_key": "default",
+      "table_code": "de",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 128,
+        "required_unique": 287,
+        "smoke": 18,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 287,
+        "resolved": 287
+      },
+      "id": "es-ES",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 287,
+        "resolved": 287
+      },
+      "stack_key": "default",
+      "table_code": "es",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 132,
+        "required_unique": 290,
+        "smoke": 25,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 290,
+        "resolved": 290
+      },
+      "id": "es-419",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 290,
+        "resolved": 290
+      },
+      "stack_key": "default",
+      "table_code": "es-419",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 124,
+        "required_unique": 286,
+        "smoke": 14,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 286,
+        "resolved": 286
+      },
+      "id": "it",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 286,
+        "resolved": 286
+      },
+      "stack_key": "default",
+      "table_code": "it",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 135,
+        "required_unique": 295,
+        "smoke": 25,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 295,
+        "resolved": 295
+      },
+      "id": "pt-BR",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 295,
+        "resolved": 295
+      },
+      "stack_key": "default",
+      "table_code": "pt-br",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 130,
+        "required_unique": 292,
+        "smoke": 20,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 292,
+        "resolved": 292
+      },
+      "id": "pl",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 292,
+        "resolved": 292
+      },
+      "stack_key": "default",
+      "table_code": "pl",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 126,
+        "required_unique": 286,
+        "smoke": 17,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 286,
+        "resolved": 286
+      },
+      "id": "tr",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 286,
+        "resolved": 286
+      },
+      "stack_key": "default",
+      "table_code": "tr",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    },
+    {
+      "codepoints": {
+        "ascii": 95,
+        "localization": 165,
+        "required_unique": 333,
+        "smoke": 44,
+        "ui_composite": 201
+      },
+      "heading": {
+        "atlas_mib_composite": 10.0,
+        "atlas_pages": [
+          25,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 10,
+        "faces_used": [
+          "noto_serif_black",
+          "noto_serif_kr_black",
+          "noto_serif_sc_black",
+          "noto_serif_thai_black"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 333,
+        "resolved": 333
+      },
+      "id": "th",
+      "main": {
+        "atlas_mib_composite": 14.0,
+        "atlas_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39
+        ],
+        "atlas_pages_composite": 14,
+        "faces_used": [
+          "mi_sans_thai_demibold",
+          "min_sans_semibold",
+          "noto_sans_symbols",
+          "noto_serif_sc_black",
+          "oswald_medium"
+        ],
+        "missing_from_stacks": [],
+        "ok": true,
+        "required": 333,
+        "resolved": 333
+      },
+      "stack_key": "default",
+      "table_code": "th",
+      "working_set": {
+        "composite_mib": 16.0,
+        "composite_pages": 16,
+        "with_single_faces_mib": 28.0,
+        "with_single_faces_pages": 28
+      }
+    }
+  ],
+  "policy": {
+    "heading_tiers_q4": [
+      64,
+      96,
+      112,
+      128,
+      160,
+      192
+    ],
+    "limitations": [
+      "GPOS shaping (ligatures, marks, cursive, contextual pairs) is not baked; only horizontal advances/line metrics and kern-feature PairPos XAdvance deltas are included.",
+      "No bidi/Arabic/Indic reordering; matches d05 layout scope.",
+      "Runtime pixel sizes outside the baked ladder snap to the nearest tier; >=68 px main clamps to 68 px, >=48 px heading clamps to 48 px.",
+      "Dynamic text outside the committed corpus + UI literals + ASCII + replacement glyphs falls back to the replacement glyph / .notdef missing box; rebake with an extended corpus for new content."
+    ],
+    "main_tiers_q4": [
+      48,
+      56,
+      64,
+      72,
+      80,
+      88,
+      96,
+      112,
+      128,
+      144,
+      160,
+      192,
+      272
+    ],
+    "missing_glyph_policy": "missing codepoint -> look up face replacement_codepoint at snapped size (U+FFFD if the face covers it, else '?'); if null draw the size's missing .notdef box; all baked faces/sizes have a non-empty box",
+    "required_per_language": "all printable codepoints in that language's extracted localization strings + all UI composite literal codepoints + printable ASCII 0x20..0x7E + font_manifest smoke_text codepoints",
+    "role_stack_resolution": "first face in font_manifest.stacks[role][stack_key] whose sfnt cmap contains the codepoint",
+    "single_full_cmap_faces": [
+      "promptfont"
+    ],
+    "single_sizes_q4": {
+      "amarante_regular": [
+        132,
+        136,
+        162,
+        168,
+        192,
+        270,
+        300,
+        330,
+        450
+      ],
+      "mi_sans_demibold": [
+        64,
+        72,
+        112
+      ],
+      "promptfont": [
+        112,
+        120
+      ]
+    }
+  },
+  "schema": "dg.font-atlas-coverage/1",
+  "single_baked_misses": [],
+  "single_faces": {
+    "amarante_regular": {
+      "atlas_pages": [
+        0
+      ],
+      "atlas_pages_count": 1,
+      "baked_glyph_slots": 855,
+      "expected_glyph_slots": 855,
+      "full_cmap": false,
+      "missing_from_cmap": [],
+      "ok": true,
+      "replacement_codepoint": 63,
+      "required_codepoints": 95,
+      "resolved_codepoints": 95,
+      "sizes_q4": [
+        132,
+        136,
+        162,
+        168,
+        192,
+        270,
+        300,
+        330,
+        450
+      ]
+    },
+    "mi_sans_demibold": {
+      "atlas_pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "atlas_pages_count": 11,
+      "baked_glyph_slots": 285,
+      "expected_glyph_slots": 285,
+      "full_cmap": false,
+      "missing_from_cmap": [],
+      "ok": true,
+      "replacement_codepoint": 63,
+      "required_codepoints": 95,
+      "resolved_codepoints": 95,
+      "sizes_q4": [
+        64,
+        72,
+        112
+      ]
+    },
+    "promptfont": {
+      "atlas_pages": [
+        39,
+        40
+      ],
+      "atlas_pages_count": 2,
+      "baked_glyph_slots": 2678,
+      "expected_glyph_slots": 2678,
+      "full_cmap": true,
+      "missing_from_cmap": [],
+      "ok": true,
+      "replacement_codepoint": 63,
+      "required_codepoints": 1339,
+      "resolved_codepoints": 1339,
+      "sizes_q4": [
+        112,
+        120
+      ]
+    }
+  },
+  "summary": {
+    "all_ok": true,
+    "atlas_mib": 47.0,
+    "baked_glyph_misses": 0,
+    "faces_baked": 15,
+    "faces_selected": 17,
+    "faces_unbaked": 2,
+    "fragment_bytes": 32509,
+    "glyph_records": 92157,
+    "kerning_pairs": 11595,
+    "languages": 15,
+    "manifest_bytes": 4096679,
+    "nonempty_glyphs": 92011,
+    "padding": 1,
+    "page_bytes": 49283072,
+    "page_size": [
+      1024,
+      1024
+    ],
+    "pages": 47,
+    "pixel_format": "r8",
+    "required_resolutions": 16064,
+    "resolved": 16064,
+    "roles_checked": 30,
+    "single_baked_misses": 0,
+    "size_records": 145,
+    "unexplained_misses": 0,
+    "unresolved_from_stacks": 0
+  },
+  "ui_literal_size_snapping": {
+    "heading": {
+      "distinct_observed_sizes": 7,
+      "max_abs_error_pct": 9.09,
+      "mean_abs_error_pct": 4.14,
+      "observed_literal_sizes": [
+        {
+          "error_pct": 4.92,
+          "nearest_tier_px": 16.0,
+          "nearest_tier_q4": 64,
+          "rows": 1,
+          "size_px": 15.25,
+          "size_q4": 61
+        },
+        {
+          "error_pct": 1.59,
+          "nearest_tier_px": 16.0,
+          "nearest_tier_q4": 64,
+          "rows": 2,
+          "size_px": 15.75,
+          "size_q4": 63
+        },
+        {
+          "error_pct": 3.7,
+          "nearest_tier_px": 28.0,
+          "nearest_tier_q4": 112,
+          "rows": 1,
+          "size_px": 27.0,
+          "size_q4": 108
+        },
+        {
+          "error_pct": -3.03,
+          "nearest_tier_px": 32.0,
+          "nearest_tier_q4": 128,
+          "rows": 1,
+          "size_px": 33.0,
+          "size_q4": 132
+        },
+        {
+          "error_pct": 6.67,
+          "nearest_tier_px": 40.0,
+          "nearest_tier_q4": 160,
+          "rows": 2,
+          "size_px": 37.5,
+          "size_q4": 150
+        },
+        {
+          "error_pct": -9.09,
+          "nearest_tier_px": 40.0,
+          "nearest_tier_q4": 160,
+          "rows": 1,
+          "size_px": 44.0,
+          "size_q4": 176
+        },
+        {
+          "error_pct": 0.0,
+          "nearest_tier_px": 48.0,
+          "nearest_tier_q4": 192,
+          "rows": 1,
+          "size_px": 48.0,
+          "size_q4": 192
+        }
+      ],
+      "observed_rows": 9,
+      "tiers_px": [
+        16.0,
+        24.0,
+        28.0,
+        32.0,
+        40.0,
+        48.0
+      ],
+      "tiers_q4": [
+        64,
+        96,
+        112,
+        128,
+        160,
+        192
+      ]
+    },
+    "main": {
+      "distinct_observed_sizes": 18,
+      "max_abs_error_pct": 7.94,
+      "mean_abs_error_pct": 2.17,
+      "observed_literal_sizes": [
+        {
+          "error_pct": 0.0,
+          "nearest_tier_px": 12.0,
+          "nearest_tier_q4": 48,
+          "rows": 1,
+          "size_px": 12.0,
+          "size_q4": 48
+        },
+        {
+          "error_pct": 3.7,
+          "nearest_tier_px": 14.0,
+          "nearest_tier_q4": 56,
+          "rows": 1,
+          "size_px": 13.5,
+          "size_q4": 54
+        },
+        {
+          "error_pct": -3.45,
+          "nearest_tier_px": 14.0,
+          "nearest_tier_q4": 56,
+          "rows": 1,
+          "size_px": 14.5,
+          "size_q4": 58
+        },
+        {
+          "error_pct": 0.0,
+          "nearest_tier_px": 18.0,
+          "nearest_tier_q4": 72,
+          "rows": 3,
+          "size_px": 18.0,
+          "size_q4": 72
+        },
+        {
+          "error_pct": -5.26,
+          "nearest_tier_px": 18.0,
+          "nearest_tier_q4": 72,
+          "rows": 1,
+          "size_px": 19.0,
+          "size_q4": 76
+        },
+        {
+          "error_pct": 0.0,
+          "nearest_tier_px": 20.0,
+          "nearest_tier_q4": 80,
+          "rows": 2,
+          "size_px": 20.0,
+          "size_q4": 80
+        },
+        {
+          "error_pct": -4.76,
+          "nearest_tier_px": 20.0,
+          "nearest_tier_q4": 80,
+          "rows": 1,
+          "size_px": 21.0,
+          "size_q4": 84
+        },
+        {
+          "error_pct": 0.0,
+          "nearest_tier_px": 22.0,
+          "nearest_tier_q4": 88,
+          "rows": 6,
+          "size_px": 22.0,
+          "size_q4": 88
+        },
+        {
+          "error_pct": -2.22,
+          "nearest_tier_px": 22.0,
+          "nearest_tier_q4": 88,
+          "rows": 3,
+          "size_px": 22.5,
+          "size_q4": 90
+        },
+        {
+          "error_pct": 2.13,
+          "nearest_tier_px": 24.0,
+          "nearest_tier_q4": 96,
+          "rows": 1,
+          "size_px": 23.5,
+          "size_q4": 94
+        },
+        {
+          "error_pct": -7.69,
+          "nearest_tier_px": 24.0,
+          "nearest_tier_q4": 96,
+          "rows": 2,
+          "size_px": 26.0,
+          "size_q4": 104
+        },
+        {
+          "error_pct": 3.7,
+          "nearest_tier_px": 28.0,
+          "nearest_tier_q4": 112,
+          "rows": 4,
+          "size_px": 27.0,
+          "size_q4": 108
+        },
+        {
+          "error_pct": 0.0,
+          "nearest_tier_px": 28.0,
+          "nearest_tier_q4": 112,
+          "rows": 3,
+          "size_px": 28.0,
+          "size_q4": 112
+        },
+        {
+          "error_pct": -6.67,
+          "nearest_tier_px": 28.0,
+          "nearest_tier_q4": 112,
+          "rows": 2,
+          "size_px": 30.0,
+          "size_q4": 120
+        },
+        {
+          "error_pct": 1.59,
+          "nearest_tier_px": 32.0,
+          "nearest_tier_q4": 128,
+          "rows": 4,
+          "size_px": 31.5,
+          "size_q4": 126
+        },
+        {
+          "error_pct": 0.0,
+          "nearest_tier_px": 36.0,
+          "nearest_tier_q4": 144,
+          "rows": 2,
+          "size_px": 36.0,
+          "size_q4": 144
+        },
+        {
+          "error_pct": 7.94,
+          "nearest_tier_px": 68.0,
+          "nearest_tier_q4": 272,
+          "rows": 1,
+          "size_px": 63.0,
+          "size_q4": 252
+        },
+        {
+          "error_pct": 0.74,
+          "nearest_tier_px": 68.0,
+          "nearest_tier_q4": 272,
+          "rows": 1,
+          "size_px": 67.5,
+          "size_q4": 270
+        }
+      ],
+      "observed_rows": 39,
+      "tiers_px": [
+        12.0,
+        14.0,
+        16.0,
+        18.0,
+        20.0,
+        22.0,
+        24.0,
+        28.0,
+        32.0,
+        36.0,
+        40.0,
+        48.0,
+        68.0
+      ],
+      "tiers_q4": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        112,
+        128,
+        144,
+        160,
+        192,
+        272
+      ]
+    },
+    "policy": "Composite roles snap arbitrary requested pixel sizes to the nearest baked tier (size_q4 = round_half_up(px*4); exact-distance ties prefer the smaller tier). Single faces use exact UI literal sizes; emphasis (mi_sans_demibold) also covers all main+heading composite tiers because it shares those roles.",
+    "single": {
+      "amarante_regular": {
+        "exact_observed_sizes": true,
+        "max_abs_error_pct": 0.0,
+        "observed_literal_sizes_q4": [
+          132,
+          136,
+          162,
+          168,
+          192,
+          270,
+          300,
+          330,
+          450
+        ],
+        "tiers_px": [
+          33.0,
+          34.0,
+          40.5,
+          42.0,
+          48.0,
+          67.5,
+          75.0,
+          82.5,
+          112.5
+        ],
+        "tiers_q4": [
+          132,
+          136,
+          162,
+          168,
+          192,
+          270,
+          300,
+          330,
+          450
+        ]
+      },
+      "mi_sans_demibold": {
+        "exact_observed_sizes": true,
+        "max_abs_error_pct": 0.0,
+        "observed_literal_sizes_q4": [
+          64,
+          72,
+          112
+        ],
+        "tiers_px": [
+          16.0,
+          18.0,
+          28.0
+        ],
+        "tiers_q4": [
+          64,
+          72,
+          112
+        ]
+      },
+      "promptfont": {
+        "exact_observed_sizes": true,
+        "max_abs_error_pct": 0.0,
+        "observed_literal_sizes_q4": [
+          112,
+          120
+        ],
+        "tiers_px": [
+          28.0,
+          30.0
+        ],
+        "tiers_q4": [
+          112,
+          120
+        ]
+      }
+    }
+  },
+  "unbaked_faces": {
+    "noto_emoji": {
+      "in_font_manifest": true,
+      "reason": "no_required_codepoints",
+      "required_codepoints": 0
+    },
+    "noto_serif_tibetan": {
+      "in_font_manifest": true,
+      "reason": "no_required_codepoints",
+      "required_codepoints": 0
+    }
+  },
+  "unresolved": []
+}
