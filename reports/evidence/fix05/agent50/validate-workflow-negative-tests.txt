@@ -1,0 +1,31 @@
+[clean-baseline] rc=0
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 0 error(s))
+    validate-workflow: OK
+[drop-AAC_VERSION-env] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 2 error(s))
+    ERROR: AAC_VERSION must be v2.0.3, got ''
+    ERROR: scripts\ps4\ci\fetch-aac-ci.sh default AAC_VERSION does not match workflow ()
+[drop-runtime-fetch-step] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (56 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: ps4-runtime job does not fetch the pinned FDK-AAC source (scripts/ps4/ci/fetch-aac-ci.sh)
+[drop-runtime-ENABLE_AAC-flag] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-runtime.sh does not enforce the OpenH264/AAC decode closure: missing -DDG_VIDEO_ENABLE_AAC=ON
+[rename-full-package-aac-closure] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the OpenH264/AAC decode closure: missing aac-closure.txt
+[wrong-fetch-aac-sha-default] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\fetch-aac-ci.sh default AAC_SHA256 does not match workflow (e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78)
+[tamper-full-package-second-anchor] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the OpenH264/AAC decode closure: missing --undefined=_ZN2dg5video10AacDecoderC1Ev
+[drop-aac-src-from-reproduce-args] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not propagate decode closure input to write_reproduce.py: missing --aac-src
+[drop-AAC_SRC-export-from-reproduce] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\write_reproduce.py does not propagate decode closure input into reproduce.sh: missing AAC_SRC
+[drop-stub-diagnostic-needle] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-runtime.sh does not enforce the OpenH264/AAC decode closure: missing AAC: decoder is not compiled in this build

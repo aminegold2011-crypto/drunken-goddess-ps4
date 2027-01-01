@@ -674,6 +674,9 @@ export PS4_COMPAT_LIBDIR=/opt/pacbrew/ps4/libssl1.1/usr/lib/x86_64-linux-gnu
 # fix05: pinned OpenH264 v2.6.0 source for the real Orbis video decoder linked into drunken_goddess
 bash scripts/ps4/ci/fetch-openh264-ci.sh
 export OPENH264_SRC=/opt/pacbrew/ps4/openh264-2.6.0
+# fix05: pinned FDK-AAC v2.0.3 source for the real Orbis AAC-LC movie audio decoder
+bash scripts/ps4/ci/fetch-aac-ci.sh
+export AAC_SRC=/opt/pacbrew/ps4/fdk-aac-2.0.3
 PS4_PACKAGE_MODE=fixture bash scripts/ps4/ci/build-ps4-full-package.sh
 
 # Full mode with a real x12 bundle directory (payloads required; reference hashes enforced)
@@ -717,6 +720,13 @@ fix05 additions: `OPENH264_SRC` (required when building the ELF; pinned v2.6.0 s
 A built or supplied ELF must contain the real OpenH264 decode closure (`ps4-openh264-software-decode`,
 defined `createPs4OpenH264DecodeHook`/`WelsCreateDecoder`, hook error path) or packaging fails; a
 prebuilt `PS4_EBOOT` without an ELF records `video_decoder_backend=not-checked-prebuilt-eboot`.
+The same applies to movie audio: `AAC_SRC` (required when building the ELF; pinned FDK-AAC v2.0.3
+source from `fetch-aac-ci.sh`) and `AAC_ORBIS_LIBRARY` (optional prebuilt Orbis `libdg_aac.a`).
+A built or supplied ELF must define `aacDecoder_Open`/`ConfigRaw`/`Fill`/`DecodeFrame`/`Close`
+and must not contain the `DG_VIDEO_ENABLE_AAC=OFF` stub diagnostic
+`AAC: decoder is not compiled in this build`, or packaging fails; evidence is written to
+`aac-closure.txt` and `audio_decoder_backend=fdk-aac-v2.0.3-orbis` in `build-info.txt` (a prebuilt
+`PS4_EBOOT` without an ELF records `audio_decoder_backend=not-checked-prebuilt-eboot`).
 
 ### 8.5 Recorded verification run (2026-12-29, Windows Git Bash, OpenOrbis v0.5.4)
 
@@ -860,7 +870,9 @@ payloads, so it is safe to commit as derived evidence.
 
 The wrapper calls `write_reproduce.py` after packaging and before `build-info.txt`/split-release. The
 generated `reproduce.sh` records mode/dry-run, metadata, repo commit, toolchain path/version/SHA-256,
-Python, reference dir, `PS4_BUNDLE_DIR`, shader dir, prepared-movies manifest, `PS4_EXTRA_FILES` mappings,
+Python, reference dir, `PS4_BUNDLE_DIR`, shader dir, prepared-movies manifest, the pinned
+`OPENH264_SRC`/`AAC_SRC` decode-closure source roots (required when the wrapper builds the ELF),
+`PS4_EXTRA_FILES` mappings,
 split-release settings and observed provenance from `package-report.json` (status, bundle build_id/manifest
 SHA-256, counts/totals, reference verified/kind/label, PKG bytes/SHA-256, eboot, extra counts). Inputs use
 overridable `${VAR:-default}` expansion so a replay can redirect `PS4_OUT_DIR`/`PS4_BUILD_ROOT`; the
