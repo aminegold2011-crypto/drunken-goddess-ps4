@@ -2,6 +2,7 @@
 
 #if defined(DG_TARGET_PS4) && DG_TARGET_PS4
 
+#include <atomic>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -26,6 +27,7 @@
 #include "ps4_app/replay_runtime_input.hpp"
 #include "render/ps4/ps4_video_presenter.h"
 #include "render/renderer.h"
+#include "runtime/movie_audio_playback.h"
 #include "runtime/ps4_video_presentation.h"
 #include "runtime/video_service.h"
 #include "video/ps4_videoout.h"
@@ -117,7 +119,47 @@ struct Ps4RuntimePorts::Impl {
   std::unique_ptr<dg::render::ps4::Ps4VideoPresenter> presenter;
   std::unique_ptr<dg::runtime::VideoService> video;
   std::unique_ptr<dg::runtime::Ps4VideoPresentation> presentation;
+
+  // fix05 agent-43: state shared with the Ps4AudioRuntime openWithCallback
+  // audio thread. `mixer` is written before start() and cleared after stop()
+  // joins the thread; `movie_audio` becomes non-null once VideoService exists
+  // (with movieAudioEnabled) and is cleared (release) before the audio thread
+  // is stopped and the service destroyed.
+  struct AudioCallbackState {
+    dg::audio::Mixer* mixer = nullptr;
+    std::atomic<dg::runtime::MovieAudioPlayback*> movie_audio{nullptr};
+  };
+  AudioCallbackState audio_callback_state;
+
+  static void audioRenderCallback(void* user, float* interleavedStereo,
+                                  size_t frames);
 };
+
+// Production audio render callback: the d06 background/SE mixer summed with
+// the decoded movie soundtrack (Mp4MovieAudioPcmSource -> grain feeder ->
+// Ps4AudioOutClock), clamped to [-1, 1]. Runs on the Ps4AudioRuntime audio
+// thread; no allocation, no logging. The movie soundtrack is rendered in
+// 256-frame grain chunks so each chunk is one device grain submitted to the
+// movie clock.
+void Ps4RuntimePorts::Impl::audioRenderCallback(void* user,
+                                                float* interleavedStereo,
+                                                size_t frames) {
+  auto* state = static_cast<AudioCallbackState*>(user);
+  if (state == nullptr || interleavedStereo == nullptr || frames == 0) {
+    return;
+  }
+  constexpr size_t kSamplesPerFrame = dg::video::kMovieAudioChannels;
+  if (state->mixer != nullptr) {
+    state->mixer->renderFloat(interleavedStereo, frames);
+  } else {
+    for (size_t i = 0; i < frames * kSamplesPerFrame; ++i) {
+      interleavedStereo[i] = 0.0f;
+    }
+  }
+  dg::runtime::mixMovieAudio(
+      state->movie_audio.load(std::memory_order_acquire), interleavedStereo,
+      frames);
+}
 
 Ps4RuntimePorts::Ps4RuntimePorts(Ps4RuntimeConfig config)
     : impl_(std::make_unique<Impl>(std::move(config))) {}
@@ -300,14 +342,23 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
     impl_->mixer = std::make_unique<dg::audio::Mixer>(
         kAudioSampleRate, kMixerMaxVoices);
     impl_->audio = std::make_unique<dg::audio::Ps4AudioRuntime>();
+    impl_->audio_callback_state.mixer = impl_->mixer.get();
+    impl_->audio_callback_state.movie_audio.store(nullptr,
+                                                 std::memory_order_release);
     std::string audio_error;
     std::string audio_fail_reason;
-    if (!impl_->audio->openWithMixer(
+    // fix05 agent-43: render through our callback so the mixer output and the
+    // decoded original movie soundtrack can be mixed into the same device
+    // blocks (openWithMixer had no movie audio path at all).
+    if (!impl_->audio->openWithCallback(
             dg::audio::AudioSpec{kAudioSampleRate, kAudioChannels},
-            impl_->mixer.get(), &audio_error)) {
+            &Ps4RuntimePorts::Impl::audioRenderCallback,
+            &impl_->audio_callback_state, &audio_error)) {
       audio_fail_reason = "open-failed";
+      impl_->audio_callback_state.mixer = nullptr;
       impl_->audio.reset();
     } else if (!impl_->audio->start()) {
+      impl_->audio_callback_state.mixer = nullptr;
       audio_fail_reason = "start-failed";
       impl_->audio->close();
       impl_->audio.reset();
@@ -427,6 +478,9 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
           *impl_->presenter, presentation_config);
       video_config.paths.app0Root = kApp0Root;
       video_config.paths.app0Mount = kApp0Root;
+      // Decode the prepared movie's AAC-LC track into the audio runtime
+      // callback (requires the audio runtime; audioSync is Ps4AudioOutClock).
+      video_config.movieAudioEnabled = impl_->config.enable_audio;
     } else {
       video_config.backend = dg::runtime::VideoBackendKind::Auto;
       video_config.audioSync = dg::runtime::AudioSyncMode::AudioMaster;
@@ -440,6 +494,13 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
     impl_->video =
         std::make_unique<dg::runtime::VideoService>(video_config);
     impl_->video_created = true;
+    if (video_config.movieAudioEnabled) {
+      impl_->audio_callback_state.movie_audio.store(
+          &impl_->video->movieAudio(), std::memory_order_release);
+      dg::core::log_info("audio",
+                         "movie audio path enabled: Mp4Demuxer + AAC-LC -> "
+                         "MovieAudioGrainFeeder -> Ps4AudioOutClock");
+    }
     if (impl_->uses_presenter && impl_->presenter) {
       impl_->presentation = std::make_unique<dg::runtime::Ps4VideoPresentation>(
           *impl_->video, *impl_->presenter);
@@ -729,6 +790,14 @@ void Ps4RuntimePorts::shutdownTitle() {
 
   // Destroy the presentation bridge before the service/presenter it references.
   impl_->presentation.reset();
+  // Detach the movie audio from the audio callback and join the audio thread
+  // before destroying the VideoService that owns the PCM source/clock. The
+  // audio block below then stops (again, idempotent) and closes the device.
+  impl_->audio_callback_state.movie_audio.store(nullptr,
+                                               std::memory_order_release);
+  if (impl_->audio) {
+    impl_->audio->stop();
+  }
   if (impl_->video) {
     (void)impl_->video->stop();
     video_closed = !impl_->video->isPlaying();
@@ -770,6 +839,7 @@ void Ps4RuntimePorts::shutdownTitle() {
     impl_->audio.reset();
   }
   impl_->audio_running = false;
+  impl_->audio_callback_state.mixer = nullptr;
   impl_->mixer.reset();
   audio_closed = audio_closed && impl_->audio == nullptr &&
                  !impl_->audio_running && impl_->mixer == nullptr;
