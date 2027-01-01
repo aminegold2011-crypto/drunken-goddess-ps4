@@ -865,9 +865,13 @@ struct SessionContext {
     // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()). When on_failed is
     // empty a runner-reported failure falls back to on_aborted (legacy
     // 2-callback behaviour); when both are empty the runner calls on_complete.
+    // on_executed is the script body: the decoded commands execute inside the
+    // script (RunScriptAsync) before OnCompleted fires, so run_script invokes
+    // it on the success path before recording script_completed (never on
+    // abort/failure).
     void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
                     const ScriptRunArgs& args = {}, ScriptDone on_aborted = {},
-                    ScriptDone on_failed = {});
+                    ScriptDone on_failed = {}, ScriptDone on_executed = {});
     // Consumes decoded StoryScriptRunner executions not yet applied (one pass
     // per ScriptExecution) and routes the recovered ending commands to the
     // session services (evidence: story_bundle.json CS_Battle_GameOver):

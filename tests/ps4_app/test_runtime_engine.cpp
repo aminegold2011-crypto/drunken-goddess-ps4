@@ -198,9 +198,10 @@ int main() {
   // the loaded decoded story bundle (126 scripts). T26 runs a single async
   // CS_EVENT_010_00 (first win -> MarkFamWon TRUE) instead of the old
   // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56), and the F1/F2 result flow
-  // with default bIsRecoverCoinFlip=false produces the 576-entry trace
-  // 3a80607ffc002bcb.
-  CHECK_STR(status.gameplay_trace_hash, std::string("3a80607ffc002bcb"));
+  // with default bIsRecoverCoinFlip=false produces the 597-entry trace
+  // f0f93c9e53e82cc6 (a46 finding C: decoded result-script commands execute
+  // before script_completed).
+  CHECK_STR(status.gameplay_trace_hash, std::string("f0f93c9e53e82cc6"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator reads a dg::event_runtime RuntimeState (game_level=1,

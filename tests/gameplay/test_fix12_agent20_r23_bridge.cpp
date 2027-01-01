@@ -317,15 +317,18 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // merged-tree snapshot observed at delivery was: trace 568 entries
 // aa251774ca587d40 (a13 fix12 BustPlayer F3/F4 async coin flip moves this to
 // 576 entries / 153 ticks / 59cf0e5d7ee1cf6e; a18 F5 GameOver moves it to
-// 589 entries / 153 ticks / 571eb369dfbe3c52, script totals unchanged),
+// 589 entries / 153 ticks / 571eb369dfbe3c52 on the old base; on c73d1677 the
+// F1/F2 union gives 597 entries / 153 ticks / d4693f732f73531a, script totals
+// unchanged; a46 finding C ordering -> f0f93c9e53e82cc6),
 // 57 executions, 1096 commands, 721 events / 369 routed /
 // 0 unrouted (W1 adds 2 ShowOverkillBonus + 4 TiltBoard over base a49's
 // 715/364), 4 StartSearchMode -> 1 started (CS_EVENT_010_00), 1 EventScene
 // rejection (CS_EVENT_000_00), 2 already-active rejections (CS_Battle_Win,
 // CS_Battle_Lose).
 // On the fix12 F1/F2 tree with corrected MarkFamWon polarity: BustBartender
-// runs only CS_EVENT_010_00 (56 executions, 974 commands, trace 576 /
-// 3a80607ffc002bcb), whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
+// runs only CS_EVENT_010_00 (56 executions, 974 commands, trace 597 entries /
+// 153 ticks / f0f93c9e53e82cc6 with a46 finding C ordering), whose W1 If_1
+// adds ShowOverkillBonus (1) + TiltBoard (1);
 // the full round has 3 StartSearchMode requests (CS_EVENT_000_00 rejected
 // EventScene, CS_EVENT_010_00 accepted start, CS_Battle_Lose already-active
 // rejection). The F2-aware assertions below pin those lower bounds.

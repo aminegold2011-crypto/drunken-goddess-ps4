@@ -635,9 +635,9 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
-    DG_CHECK_EQ(with_runner.ticks, 32ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(576));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("3a80607ffc002bcb"));
+    DG_CHECK_EQ(with_runner.ticks, 153ULL);
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(597));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("f0f93c9e53e82cc6"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2
@@ -1119,4 +1119,83 @@ DG_TEST(fix12_f7_ending_flow_decoded_script_effects_applied_once) {
     DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
     DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
     DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+}
+
+DG_TEST(fix12_run_script_body_hook_failure_and_bundle_success) {
+    // fix12 helper agent-34: on_executed (decoded result-script commands)
+    // executes inside the script before script_completed on success, and is
+    // never invoked for a missing/faulted script routed to OnFailed.
+    auto trace_pos = [](const SessionContext& ctx, std::string_view action,
+                        std::string_view detail) {
+        for (std::size_t i = 0; i < ctx.trace.size(); ++i) {
+            if (ctx.trace[i].action == action && ctx.trace[i].detail == detail) {
+                return static_cast<int>(i);
+            }
+        }
+        return -1;
+    };
+    {
+        auto runner = std::make_shared<StoryScriptRunner>(
+            std::make_shared<const story::ScriptLibrary>());
+        SessionRig rig(runner);
+        SessionContext& ctx = rig.ctx();
+        std::vector<std::string> order;
+        ctx.run_script(
+            "CS_Missing_Script", true,
+            [&order]() { order.push_back("completed_cb"); },
+            ScriptRunArgs{},
+            [&order]() { order.push_back("aborted_cb"); },
+            [&order]() { order.push_back("failed_cb"); },
+            [&order, &ctx]() {
+                order.push_back("body");
+                ctx.record_active("script_command", ctx.current_tick,
+                                  "BodyShouldNotRun");
+            });
+        DG_CHECK_EQ(order.size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(order[0], std::string("failed_cb"));
+        DG_CHECK(trace_has(ctx, "script_failed", "MapEntry", "CS_Missing_Script"));
+        DG_CHECK(!trace_has(ctx, "script_completed", "MapEntry", "CS_Missing_Script"));
+        DG_CHECK(!trace_has(ctx, "script_aborted", "MapEntry", "CS_Missing_Script"));
+        DG_CHECK(!trace_has(ctx, "script_command", "MapEntry", "BodyShouldNotRun"));
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+    }
+    {
+        const auto library = bundle_library();
+        DG_CHECK(library != nullptr);
+        if (library == nullptr) {
+            return;
+        }
+        auto runner = std::make_shared<StoryScriptRunner>(library);
+        SessionRig rig(runner);
+        SessionContext& ctx = rig.ctx();
+        std::vector<std::string> order;
+        ctx.run_script(
+            "CS_Battle_Draw", true,
+            [&order, &ctx]() {
+                order.push_back("completed_cb");
+                DG_CHECK(trace_has(ctx, "script_completed", "MapEntry", "CS_Battle_Draw"));
+            },
+            ScriptRunArgs{},
+            [&order]() { order.push_back("aborted_cb"); },
+            {},
+            [&order, &ctx]() {
+                order.push_back("body");
+                ctx.record_active("script_command", ctx.current_tick,
+                                  "BundleBodyCommand");
+            });
+        DG_CHECK_EQ(order.size(), static_cast<std::size_t>(2));
+        if (order.size() == static_cast<std::size_t>(2)) {
+            DG_CHECK_EQ(order[0], std::string("body"));
+            DG_CHECK_EQ(order[1], std::string("completed_cb"));
+        }
+        const int script_pos =
+            trace_pos(ctx, "script", "CS_Battle_Draw async");
+        const int cmd_pos =
+            trace_pos(ctx, "script_command", "BundleBodyCommand");
+        const int completed_pos =
+            trace_pos(ctx, "script_completed", "CS_Battle_Draw");
+        DG_CHECK(script_pos >= 0 && script_pos < cmd_pos);
+        DG_CHECK(cmd_pos >= 0 && cmd_pos < completed_pos);
+        DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
+    }
 }

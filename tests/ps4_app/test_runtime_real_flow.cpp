@@ -370,17 +370,15 @@ int main() {
   const dg::gameplay::session::ScenarioResult round_again =
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
-  CHECK(round.ticks == 32);
+  CHECK(round.ticks == 153);
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
   // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
   // flow with corrected MarkFamWon polarity and default bIsRecoverCoinFlip
-  // gate): 576 trace entries, 32 ticks, hash 3a80607ffc002bcb. fix12 F1/F2
-  // rebuilds T26/T27 from the original
-  // Kismet and decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace:
-  // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result
-  // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion drives
-  // AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
-  CHECK(round.trace.size() == 576);
+  // gate): 597 trace entries, 153 ticks, hash f0f93c9e53e82cc6. fix12 helper
+  // agent-34 (a46 finding C) executes the decoded result-script commands
+  // inside CS_EVENT_010_00 / CS_Battle_Draw before script_completed; the
+  // PopCoin continuation and T27 transition follow completion.
+  CHECK(round.trace.size() == 597);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));
