@@ -50,6 +50,12 @@ int trace_index(const SessionContext& ctx, std::string_view action,
     return -1;
 }
 
+// a18 F5 helper: 3-arg trace lookup without a state filter.
+int find_trace(const SessionContext& ctx, std::string_view action,
+               std::string_view detail_sub = {}) {
+    return trace_index(ctx, action, {}, detail_sub);
+}
+
 }  // namespace
 
 DG_TEST(r15_reduce_alcohol_primary_and_secondary_flow) {
@@ -845,6 +851,464 @@ DG_TEST(r15_game_over_growth_and_navigation) {
             "choice_dialog",
             "left=SYS_05BTN_END_000 right= use_money=false "
             "retry_text_resolved=true"));
+    }
+}
+
+DG_TEST(fix12_f5_gameover_waits_for_script_completion) {
+    // GA_MainGameState_GameOver K2_ActivateAbility @108 RunScriptAsync
+    // (CS_Battle_GameOver): OnStarted @192/215 is a no-op; WB_GameOver_C is
+    // created only from the shared completion block @508 reached by
+    // OnCompleted @256/279, OnAborted @320/343 and OnFailed @384/407.
+    {
+        Rig rig(SessionDependencies{}, false); // deferred async completion
+        rig.progress->set_lp(0);
+        rig.progress->set_run_alcohol_consumed(10);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK(rig.scripts->has_call("CS_Battle_GameOver"));
+        DG_CHECK(last_script_call(*rig.scripts).async);
+        DG_CHECK_EQ(rig.scripts->pending_count(), static_cast<std::size_t>(1));
+        // Before the callback: no WB_GameOver, no growth side effects.
+        DG_CHECK_EQ(rig.presentation->count("show_widget"), 0);
+        DG_CHECK(!rig.presentation->has("show_widget", "WB_GameOver"));
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 0);
+        DG_CHECK_EQ(rig.progress->save_count(), 0);
+        DG_CHECK_EQ(rig.progress->total_xp(), 0);
+        DG_CHECK_EQ(rig.progress->player_level(), 1);
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 10);
+        DG_CHECK_EQ(find_trace(ctx, "wb_gameover_create", "K@508"), -1);
+        DG_CHECK_EQ(find_trace(ctx, "growth_transition"), -1);
+        DG_CHECK_EQ(find_trace(ctx, "choice_dialog"), -1);
+        DG_CHECK_EQ(find_trace(ctx, "async_save_data"), -1);
+        // Inputs aimed at widgets that do not exist yet pass through unhandled.
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->save_count(), 0);
+
+        // OnCompleted -> @508 shared completion runs the lifecycle once.
+        rig.session.pump(rig.machine);
+        rig.step();
+        DG_CHECK_EQ(rig.scripts->pending_count(), static_cast<std::size_t>(0));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+        DG_CHECK_EQ(rig.presentation->count("show_widget"), 1);
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK_EQ(rig.progress->total_xp(), 10);
+        DG_CHECK_EQ(rig.progress->player_level(), 1);
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK(trace_has(ctx, "script_completed", "GameOver", "CS_Battle_GameOver"));
+        DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver",
+                           "K@508 Create WB_GameOver_C SetupChallengeGameOver@561"));
+        DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver",
+                           "bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636"));
+        DG_CHECK(trace_has(ctx, "add_battle_xp", "GameOver", "xp=10 total_xp=10 level=1"));
+        DG_CHECK(trace_has(ctx, "choice_dialog", "GameOver", "left=SYS_05BTN_END_000"));
+        DG_CHECK_EQ(trace_count(ctx, "wb_gameover_create", "GameOver"), 1);
+        DG_CHECK_EQ(trace_count(ctx, "growth_transition", "GameOver"), 1);
+        // A second pump cannot replay the completion block.
+        rig.session.pump(rig.machine);
+        DG_CHECK_EQ(trace_count(ctx, "wb_gameover_create", "GameOver"), 1);
+        DG_CHECK_EQ(rig.presentation->count("show_widget"), 1);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+    }
+    {
+        // OnAborted/OnFailed (@688/@489 -> @508) runs the same completion
+        // block once, starting from the script_aborted trace.
+        Rig rig(SessionDependencies{}, false);
+        rig.progress->set_lp(0);
+        rig.progress->set_run_alcohol_consumed(5);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.scripts->has_call("CS_Battle_GameOver"));
+        DG_CHECK(!rig.presentation->has("show_widget", "WB_GameOver"));
+        rig.scripts->abort_pending();
+        rig.step();
+        DG_CHECK(trace_has(ctx, "script_aborted", "GameOver", "CS_Battle_GameOver"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+        DG_CHECK_EQ(rig.presentation->count("show_widget"), 1);
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK_EQ(rig.progress->total_xp(), 5);
+        DG_CHECK_EQ(trace_count(ctx, "wb_gameover_create", "GameOver"), 1);
+        DG_CHECK_EQ(trace_count(ctx, "choice_dialog", "GameOver"), 1);
+    }
+}
+
+DG_TEST(fix12_f5_gameover_growth_lifecycle_order_and_level_up) {
+    // WB_GameOver Construct/flow order from the shipping WB_GameOver uasset
+    // lift: @2338 SkipButton.SetSkipAvailable(false) -> Init
+    // Gauge.Init(GetTotalXP(), GetPlayerLevel()) L2466-2471 -> @2660 Delay 0.2
+    // -> entry 85 loop @131 GetLevelParams/Add Status Up Item @611 ->
+    // @760 AddBattleXP -> @846 Start Update -> bind OnFinishUpdate @882/905 +
+    // OnLevelUp @946/969 -> @1040 AsyncSaveData -> @1082 ResetSkip ->
+    // @1114 SetSkipAvailable(true) -> OnLevelUp @4455/L2101 diff rows ->
+    // OnFinishUpdate @4367 SetSkipAvailable(false) -> @4400 Delay 0.2 ->
+    // entry 1650 IsLevelUpOnly false -> @1695 ShowChoiseUI @2771.
+    Rig rig;
+    rig.progress->set_lp(0);
+    rig.progress->set_max_lp(0);
+    rig.progress->set_run_alcohol_consumed(30);
+    rig.progress->set_total_xp_and_level(0, 1);
+    rig.enter(StateIndex::GameOver);
+    const SessionContext& ctx = rig.ctx();
+    const scoring::ScoringCatalog& catalog = scoring::default_catalog();
+    DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+    DG_CHECK_EQ(rig.progress->total_xp(), 30);
+    DG_CHECK_EQ(rig.progress->player_level(), 2);
+    DG_CHECK_EQ(rig.progress->save_count(), 1);
+    DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+
+    const int gauge_init = find_trace(ctx, "gauge_init", "GetTotalXP()=0, GetPlayerLevel()=1");
+    const int first_init_row =
+        find_trace(ctx, "status_up_item", "phase=GetLevelParams@131 AddStatusUpItem@611");
+    const int add_xp = find_trace(ctx, "add_battle_xp", "xp=30 total_xp=30 level=2");
+    const int gauge_update = find_trace(ctx, "gauge_update", "Start Update() @846");
+    const int save = find_trace(ctx, "async_save_data", "K[32] AsyncSaveData");
+    const int skip_enable =
+        find_trace(ctx, "skip_button", "ResetSkip @1082 SetSkipAvailable(true) @1114");
+    const int first_levelup_row =
+        find_trace(ctx, "status_up_item", "phase=OnLevelUp@4455 GetLevelUpParamDiff@2101");
+    const int finish = find_trace(ctx, "finish_update", "OnFinishUpdate @4367");
+    const int delay = find_trace(ctx, "delay", "OnFinishUpdate Delay(self,0.2) @4400");
+    const int choice_ui = find_trace(ctx, "choice_ui", "K@1695 ShowChoiseUI @2771 Create WB_Choise_C");
+    const int choice = find_trace(ctx, "choice_dialog", "left=SYS_05BTN_END_000");
+
+    DG_CHECK(gauge_init >= 0);
+    DG_CHECK(first_init_row >= 0);
+    DG_CHECK(add_xp >= 0);
+    DG_CHECK(gauge_update >= 0);
+    DG_CHECK(save >= 0);
+    DG_CHECK(skip_enable >= 0);
+    DG_CHECK(first_levelup_row >= 0);
+    DG_CHECK(finish >= 0);
+    DG_CHECK(delay >= 0);
+    DG_CHECK(choice_ui >= 0);
+    DG_CHECK(choice >= 0);
+    DG_CHECK(gauge_init < first_init_row);
+    DG_CHECK(first_init_row < add_xp);
+    DG_CHECK(add_xp < gauge_update);
+    DG_CHECK(gauge_update < save);
+    DG_CHECK(save < skip_enable);
+    DG_CHECK(skip_enable < first_levelup_row);
+    DG_CHECK(first_levelup_row < finish);
+    DG_CHECK(finish < delay);
+    DG_CHECK(delay < choice_ui);
+    DG_CHECK(choice_ui < choice);
+    DG_CHECK(trace_has(ctx, "growth_transition", "GameOver",
+                       "xp_granted=30 total_xp=0->30 level=1->2"));
+    DG_CHECK(trace_has(ctx, "skip_button", "GameOver",
+                       "SetSkipAvailable(false) K@2338 skip_available=false"));
+    DG_CHECK(trace_has(ctx, "finish_update", "GameOver",
+                       "SkipButton.SetSkipAvailable(false) @4367"));
+    DG_CHECK(trace_has(ctx, "choice_ui", "GameOver", "UseMoney=false K@3095"));
+    DG_CHECK(!trace_has(ctx, "notify_growth_finished", "GameOver"));
+    DG_CHECK(!trace_has(ctx, "growth_skip", "GameOver"));
+
+    // Initial GetLevelParams rows: one per recovered level descriptor, added
+    // before AddBattleXP.
+    const std::vector<scoring::LevelStatRow> init_rows =
+        scoring::level_stat_rows(catalog, 1);
+    DG_CHECK(!init_rows.empty());
+    DG_CHECK_EQ(trace_count(ctx, "status_up_item", "GameOver", "phase=GetLevelParams@131"),
+                static_cast<int>(init_rows.size()));
+    // Recovered MakeLevelParamsFromRow (H4/U04) emits old==new for every
+    // initial GetLevelParams row, so @611 creates rows without arrow/SE.
+    for (const scoring::LevelStatRow& row : init_rows) {
+        const std::string detail =
+            "param=" + std::string(row.parameter_name) +
+            " old=" + std::to_string(row.value) +
+            " new=" + std::to_string(row.value) +
+            " arrow=false new_visible=false";
+        DG_CHECK(trace_has(ctx, "status_up_item", "GameOver", detail));
+    }
+    // OnLevelUp diff rows: one per changed field of GetLevelUpParamDiff(1,2).
+    const std::vector<scoring::LevelParamDiff> diffs =
+        scoring::level_up_param_diff(catalog, 1, 2);
+    DG_CHECK(!diffs.empty());
+    DG_CHECK_EQ(trace_count(ctx, "status_up_item", "GameOver", "phase=OnLevelUp@4455"),
+                static_cast<int>(diffs.size()));
+    for (const scoring::LevelParamDiff& diff : diffs) {
+        const std::string detail =
+            "old=" + std::to_string(diff.old_value) +
+            " new=" + std::to_string(diff.new_value) + " arrow=true new_visible=true";
+        DG_CHECK(trace_has(ctx, "status_up_item", "GameOver", detail));
+    }
+
+    // Layout record keeps the legacy prefix and carries both fade phases and
+    // the @603 bPlayFadeIn=false evidence field.
+    DG_CHECK(trace_has(ctx, "growth_layout", "GameOver",
+                       "fade_out_delay=0.600000 fade_out_choice=0.500000"));
+    DG_CHECK(trace_has(ctx, "growth_layout", "GameOver",
+                       "b_play_fade_in=false bPlayFadeIn_source=K@603_EX_False"));
+    DG_CHECK(trace_has(ctx, "growth_layout", "GameOver",
+                       "growth_controls_hidden=false skip_button_available=true"));
+
+    // Real service side effects: AddBattleXP applied once, save once.
+    DG_CHECK_EQ(trace_count(ctx, "add_battle_xp", "GameOver"), 1);
+    DG_CHECK_EQ(trace_count(ctx, "async_save_data", "GameOver"), 1);
+}
+
+DG_TEST(fix12_f5_gameover_level_up_only_notifies_without_choice) {
+    // Entry 1650 IsLevelUpOnly (byte +0x328 low byte) true -> @1684
+    // NotifyGrowthFinished; ShowChoiseUI @1695 is skipped (no WB_Choise / no
+    // choice_dialog) even though the growth flow itself completed.
+    {
+        Rig rig;
+        rig.ctx().growth_is_level_up_only = true;
+        rig.progress->set_lp(0);
+        rig.progress->set_run_alcohol_consumed(30);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.progress->total_xp(), 30);
+        DG_CHECK_EQ(rig.progress->player_level(), 2);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK(trace_has(ctx, "notify_growth_finished", "GameOver",
+                           "K@1650 IsLevelUpOnly=true K@1684 NotifyGrowthFinished "
+                           "notified=true no_WB_Choise no_choice_dialog"));
+        DG_CHECK(trace_has(ctx, "finish_update", "GameOver", "OnFinishUpdate @4367"));
+        DG_CHECK_EQ(trace_count(ctx, "choice_dialog", "GameOver"), 0);
+        DG_CHECK_EQ(trace_count(ctx, "choice_ui", "GameOver"), 0);
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 0);
+        DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+        // No WB_Choise exists -> Retry/Title inputs are not consumed.
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+    }
+    {
+        // Same branch through the deferred finish seam: NotifyGrowthFinished
+        // fires from OnFinishUpdate on the next tick, never ShowChoiseUI.
+        Rig rig;
+        rig.ctx().growth_is_level_up_only = true;
+        rig.ctx().growth_pause_after_start = true;
+        rig.progress->set_lp(0);
+        rig.progress->set_run_alcohol_consumed(30);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.enter(StateIndex::GameOver);
+        DG_CHECK(!trace_has(rig.ctx(), "notify_growth_finished", "GameOver"));
+        DG_CHECK_EQ(trace_count(rig.ctx(), "choice_dialog", "GameOver"), 0);
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 0);
+        rig.step();
+        DG_CHECK(trace_has(rig.ctx(), "notify_growth_finished", "GameOver",
+                           "K@1650 IsLevelUpOnly=true"));
+        DG_CHECK_EQ(trace_count(rig.ctx(), "choice_dialog", "GameOver"), 0);
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 0);
+    }
+}
+
+DG_TEST(fix12_f5_gameover_challenge_choice_only_lifecycle) {
+    // Construct @2371 JumpIfNot bChallengeChoiceOnly: true collapses
+    // VerticalBox_67 @2385 + SkipButton @2423 and goes L15 Delay(0.2) ->
+    // L70 ShowChoiseUI, bypassing Gauge.Init/GetLevelParams/AddBattleXP/
+    // AsyncSaveData/ResetSkip.
+    SessionDependencies deps;
+    deps.policies.retry_open_level_options = [](const SessionContext&) {
+        return std::string("From=NewGame?");
+    };
+    Rig rig(std::move(deps));
+    rig.ctx().challenge_choice_only = true;
+    rig.progress->set_lp(0);
+    rig.progress->set_run_alcohol_consumed(30);
+    rig.progress->set_total_xp_and_level(0, 1);
+    rig.enter(StateIndex::GameOver);
+    const SessionContext& ctx = rig.ctx();
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    DG_CHECK_EQ(rig.presentation->count("show_widget"), 1);
+    DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver",
+                       "changed=true widget_byte_0x341=1"));
+    DG_CHECK(trace_has(ctx, "skip_button", "GameOver",
+                       "SetSkipAvailable(false) K@2338 skip_available=false"));
+    DG_CHECK(trace_has(ctx, "growth_controls_hidden", "GameOver",
+                       "K@2371 bChallengeChoiceOnly=true JumpIfNot fallthrough "
+                       "VerticalBox_67.SetVisibility(Collapsed) @2385 "
+                       "SkipButton.SetVisibility(Collapsed) @2423"));
+    DG_CHECK(trace_has(ctx, "delay", "GameOver",
+                       "challenge_choice_only bypasses Init/GetLevelParams/AddBattleXP/AsyncSaveData"));
+    // Growth is fully bypassed.
+    DG_CHECK(!trace_has(ctx, "gauge_init", "GameOver"));
+    DG_CHECK(!trace_has(ctx, "gauge_update", "GameOver"));
+    DG_CHECK(!trace_has(ctx, "growth_transition", "GameOver"));
+    DG_CHECK_EQ(trace_count(ctx, "status_up_item", "GameOver"), 0);
+    DG_CHECK_EQ(trace_count(ctx, "add_battle_xp", "GameOver"), 0);
+    DG_CHECK_EQ(trace_count(ctx, "notify_growth_finished", "GameOver"), 0);
+    DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 30);
+    DG_CHECK_EQ(rig.progress->total_xp(), 0);
+    DG_CHECK_EQ(rig.progress->player_level(), 1);
+    DG_CHECK_EQ(rig.progress->save_count(), 0);
+    DG_CHECK_EQ(trace_count(ctx, "async_save_data", "GameOver"), 0);
+    // ShowChoiseUI directly after the 0.2 s delay.
+    DG_CHECK(trace_has(ctx, "choice_ui", "GameOver", "Create WB_Choise_C"));
+    DG_CHECK(trace_has(ctx, "choice_dialog", "GameOver",
+                       "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false "
+                       "retry_text_resolved=true"));
+    DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+    DG_CHECK(trace_has(ctx, "growth_layout", "GameOver",
+                       "growth_controls_hidden=true skip_button_available=false "
+                       "challenge_choice_only=true"));
+    // Skip is unavailable while controls are collapsed.
+    rig.push(session_events::kGameOverSkipGrowth);
+    rig.step();
+    DG_CHECK(trace_has(ctx, "growth_skip_ignored", "GameOver", "skip_available=false"));
+    DG_CHECK_EQ(trace_count(ctx, "growth_skip", "GameOver"), 0);
+    DG_CHECK_EQ(trace_count(ctx, "gauge_skip_to_end", "GameOver"), 0);
+    // Retry still works: bStartNewGame = false and the only save is the retry
+    // AsyncSaveData @1324.
+    rig.push(session_events::kGameOverRetry);
+    rig.step();
+    DG_CHECK(!rig.progress->b_start_new_game());
+    DG_CHECK(trace_has(ctx, "set_b_start_new_game", "GameOver", "value=false"));
+    DG_CHECK_EQ(rig.progress->save_count(), 1);
+    DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+}
+
+DG_TEST(fix12_f5_gameover_skip_growth_event) {
+    // SkipButton OnSkipRequested @4460 -> SkipGrowth(): Gauge.SkipToEnd() +
+    // SkipButton.SetSkipAvailable(false); growth then finishes through
+    // OnFinishUpdate @4367 -> Delay 0.2 @4400 -> ShowChoiseUI @1695.
+    {
+        Rig rig;
+        rig.ctx().growth_pause_after_start = true;
+        rig.progress->set_lp(0);
+        rig.progress->set_run_alcohol_consumed(30);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        // Held after Start Update/bind/AsyncSaveData/skip enable: skip is
+        // available, OnFinishUpdate/choice UI have not run.
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK_EQ(rig.progress->total_xp(), 30);
+        DG_CHECK_EQ(rig.progress->player_level(), 2);
+        DG_CHECK(trace_has(ctx, "skip_button", "GameOver",
+                           "ResetSkip @1082 SetSkipAvailable(true) @1114 skip_available=true"));
+        DG_CHECK(trace_has(ctx, "gauge_update", "GameOver", "Start Update() @846"));
+        DG_CHECK(trace_has(ctx, "async_save_data", "GameOver", "K[32] AsyncSaveData"));
+        DG_CHECK(!trace_has(ctx, "finish_update", "GameOver"));
+        DG_CHECK_EQ(trace_count(ctx, "choice_dialog", "GameOver"), 0);
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 0);
+        const int gauge_update = find_trace(ctx, "gauge_update", "Start Update() @846");
+        const int save = find_trace(ctx, "async_save_data", "K[32] AsyncSaveData");
+        const int skip_enable =
+            find_trace(ctx, "skip_button", "ResetSkip @1082 SetSkipAvailable(true) @1114");
+        DG_CHECK(gauge_update >= 0 && save > gauge_update && skip_enable > save);
+
+        rig.push(session_events::kGameOverSkipGrowth);
+        rig.step();
+        DG_CHECK(trace_has(ctx, "growth_skip", "GameOver",
+                           "OnSkipRequested @4460 SkipGrowth -> "
+                           "WB_GameOver_Gauge.SkipToEnd() + SkipButton.SetSkipAvailable(false)"));
+        DG_CHECK(trace_has(ctx, "skip_button", "GameOver",
+                           "SetSkipAvailable(false) SkipGrowth skip_available=false"));
+        DG_CHECK(trace_has(ctx, "gauge_skip_to_end", "GameOver",
+                           "WB_GameOver_Gauge.SkipToEnd @4088 snap total_xp=30 level=2 "
+                           "leveled_up=true"));
+        DG_CHECK(trace_has(ctx, "finish_update", "GameOver",
+                           "OnFinishUpdate @4367 SkipButton.SetSkipAvailable(false) @4367"));
+        DG_CHECK(trace_has(ctx, "delay", "GameOver",
+                           "OnFinishUpdate Delay(self,0.2) @4400"));
+        DG_CHECK(trace_count(ctx, "status_up_item", "GameOver", "phase=OnLevelUp@4455") > 0);
+        DG_CHECK(trace_has(ctx, "choice_dialog", "GameOver", "left=SYS_05BTN_END_000"));
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 1);
+
+        // Second SkipGrowth is ignored (SetSkipAvailable(false) already ran).
+        rig.push(session_events::kGameOverSkipGrowth);
+        rig.step();
+        DG_CHECK(trace_has(ctx, "growth_skip_ignored", "GameOver", "growth_finished=true"));
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+        DG_CHECK_EQ(trace_count(ctx, "choice_dialog", "GameOver"), 1);
+        DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 1);
+    }
+    {
+        // Held growth without skip completes OnFinishUpdate on the next
+        // update tick (no SkipToEnd).
+        Rig rig;
+        rig.ctx().growth_pause_after_start = true;
+        rig.progress->set_lp(0);
+        rig.progress->set_run_alcohol_consumed(10);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 0);
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 0);
+        rig.step();
+        DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 1);
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+        DG_CHECK_EQ(trace_count(ctx, "gauge_skip_to_end", "GameOver"), 0);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+    }
+    {
+        // SkipToEnd snaps CurrentLevel straight to the target; OnLevelUp gets
+        // one GetLevelUpParamDiff(old_level, new_level) even when the jump
+        // crosses several levels.
+        Rig rig;
+        rig.ctx().growth_pause_after_start = true;
+        rig.progress->set_lp(0);
+        rig.progress->set_run_alcohol_consumed(400);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        const int level_after = rig.progress->player_level();
+        DG_CHECK(level_after >= 3);
+        rig.push(session_events::kGameOverSkipGrowth);
+        rig.step();
+        const scoring::ScoringCatalog& catalog = scoring::default_catalog();
+        const std::vector<scoring::LevelParamDiff> diffs =
+            scoring::level_up_param_diff(catalog, 1, level_after);
+        DG_CHECK(!diffs.empty());
+        DG_CHECK_EQ(trace_count(ctx, "status_up_item", "GameOver", "phase=OnLevelUp@4455"),
+                    static_cast<int>(diffs.size()));
+        for (const scoring::LevelParamDiff& diff : diffs) {
+            const std::string detail =
+                "param=" + std::string(diff.parameter_name) +
+                " old=" + std::to_string(diff.old_value) +
+                " new=" + std::to_string(diff.new_value) + " arrow=true new_visible=true";
+            DG_CHECK(trace_has(ctx, "status_up_item", "GameOver", detail));
+        }
+        DG_CHECK(trace_has(ctx, "gauge_skip_to_end", "GameOver",
+                           "level=" + std::to_string(level_after) + " leveled_up=true"));
+        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
+    }
+}
+
+DG_TEST(fix12_f5_gameover_retry_title_use_both_fade_fields) {
+    // On Retry @3956/@4116 0.5 s FadeOut -> WB_Choise.FadeOut @4276/@1710 ->
+    // Delay(0.6) @4312/@1746: both layout fields are used.
+    {
+        Rig rig;
+        rig.enter(StateIndex::GameOver);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "gameover_retry", "GameOver",
+                           "On Retry WB_Choise right button fade_out_delay=0.600000 "
+                           "fade_out_choice=0.500000"));
+        DG_CHECK(trace_has(ctx, "gameover_retry", "GameOver",
+                           "K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay"));
+        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+    }
+    {
+        Rig rig;
+        rig.enter(StateIndex::GameOver);
+        rig.push(session_events::kGameOverTitle);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "gameover_title", "GameOver",
+                           "On Title WB_Choise left button fade_out_delay=0.600000 "
+                           "fade_out_choice=0.500000"));
+        DG_CHECK(trace_has(ctx, "gameover_title", "GameOver",
+                           "K@4116 FadeOut K@1710 WB_Choise.FadeOut K@1746 Delay"));
+        DG_CHECK(trace_has(ctx, "transition", "GameOver",
+                           "to=Boot G11 options=From=Menu?"));
+        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
     }
 }
 
