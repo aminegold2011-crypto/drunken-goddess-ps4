@@ -270,8 +270,7 @@ Commands (RDP `C:\dgps4-a41`, harness `C:\taming`, clone
   `evidence/verification.json` `cec015de53ef…`;
   `evidence/compile_before.json` `a99964fc5b8d…`;
   `evidence/compile_after.json` `d7dc206eb2ab…`;
-  `evidence/pushlist.json` `c11aee369ea6…` (pre-instructions value; current
-  file includes integrator instructions).
+  `evidence/pushlist.json` `dbf33ac4d88dfe5d91c594916fd6b6fca74514b4eb9da765a8906d527ad72a86`.
 - Honest limitation: host Roslyn csc harness only. No Unity import/iOS
   build/device PASS is claimed; tam14 CI run history has 0 Unity `error CS`
   so far because it failed earlier in MovedFromExtractor.
