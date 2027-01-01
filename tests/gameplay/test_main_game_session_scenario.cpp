@@ -90,16 +90,19 @@ DG_TEST(r15_full_round_scenario_golden) {
     // entries / 32 ticks (hash aa251774ca587d40). fix12 F1+F2 (agent-25)
     // rebuilds the T26/T27 result flow from the original Kismet and decoded
     // scripts: BustBartender (T26) marks the fam won, runs a single async
-    // CS_Battle_Win script (fam_won=false), shows WB_CoinFlip, executes the
-    // decoded commands (ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI /
-    // HideOverkillBonus / ShowLevelUp / StartSearchMode) and only then records
-    // Delay(3.0) / Out Coin UI / Turn.End / T26; the pre-F1/F2 T26 block had
-    // 10 rows (both scripts, mark_fam_won after coin), the recovered block has
-    // 19 rows (+9 = 577 entries, hash 9f4a407c8322093e). The T26 reward now
-    // comes from the decoded AddCoinBattleWin command: turn-4 Fam 118/6,
+    // CS_EVENT_010_00 script (fresh save fam_won=false -> MarkFamWon=true ->
+    // SwitchValue true, original impl 0x144e0d530), shows WB_CoinFlip,
+    // executes the decoded commands (ShowOverkillBonus -> AddCoinBattleWin ->
+    // HideCoinUI / HideOverkillBonus / ShowLevelUp / StartSearchMode) and only
+    // then records Delay(3.0) / Out Coin UI / Turn.End / T26; the pre-F1/F2
+    // T26 block had 10 rows (both scripts, mark_fam_won after coin), the
+    // recovered block has 19 rows (+9 = 577 entries). Corrected polarity hash
+    // c98f26a4ad3313af (agent-25's inverted CS_Battle_Win selection was
+    // 9f4a407c8322093e, same 577-row shape, different script id rows). The T26
+    // reward comes from the decoded AddCoinBattleWin command: turn-4 Fam 118/6,
     // excess 112, alcohol score 120, rule 1 x2 => base=800 coins=1600
     // (coin 0->1600), matching the recovered p07/p86 model.
-    DG_CHECK_EQ(first.trace_hash, std::string("9f4a407c8322093e"));
+    DG_CHECK_EQ(first.trace_hash, std::string("c98f26a4ad3313af"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -198,9 +201,10 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(577));
-    // Seed 12345 golden refreshed for the fix12 F1/F2 result flow (+9 rows,
-    // 577 entries, hash c8e8f9c22cebcee7).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("c8e8f9c22cebcee7"));
+    // Seed 12345 golden refreshed for the fix12 F1/F2 result flow with the
+    // agent-53 F2 polarity correction (+9 rows, 577 entries, hash
+    // 38aade8232eb8e72; inverted-polarity hash was c8e8f9c22cebcee7).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("38aade8232eb8e72"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

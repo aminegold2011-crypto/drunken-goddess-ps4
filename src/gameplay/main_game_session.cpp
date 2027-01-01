@@ -2097,8 +2097,17 @@ public:
         // fix12 F2 (agent-23/agent-46 Kismet evidence, original
         // GA_MainGameState_BustBartender): K2_ActivateAbility @6117 gate ->
         // Bust @6909 -> @4319 PlayerProgress->MarkFamWon() @4349 ->
-        // SwitchValue @4546 selects exactly ONE script (fam_won true ->
-        // CS_EVENT_010_00, false -> CS_Battle_Win) -> RunScriptAsync @4546 ->
+        // SwitchValue @4546 selects exactly ONE script. Original MarkFamWon
+        // impl 0x144e0d530 (thunk 0x144d248f0, BCS_PlayerProgressSubsystem
+        // name->exec table 0x7918510 entry #101) returns TRUE iff it newly set
+        // save bFamWon (+0x1b8) 0->1, FALSE when already set (reset
+        // 0x144e106f0 clears +0x1b8); @4391 Temp_bool_Variable =
+        // MarkFamWon_ReturnValue; SwitchValue: true -> CS_EVENT_010_00
+        // (@4410), false -> CS_Battle_Win (@4429). Hence FIRST win
+        // (fam_won false before the call -> MarkFamWon=true) runs
+        // CS_EVENT_010_00 and a repeat win (already fam_won -> MarkFamWon=
+        // false) runs CS_Battle_Win (fix12 agent-53 polarity correction of
+        // agent-25 0bec5b2a) -> RunScriptAsync @4546 ->
         // Activate @4926 -> Create WB_CoinFlip_C @4963 + AddToViewport(0)
         // @5035. CalcVictoryCoinReward @1596 / AddCoin @1646 / Delay(3.0)
         // @1687 / Out Coin UI @1485 / OnPressedAccept @1521 live in the later
@@ -2106,12 +2115,17 @@ public:
         // The port drives that continuation from the script completion
         // callback (a23 lifecycle probe contract) and executes the decoded
         // result-script commands through scoring::plan_battle_coin_flow.
-        const bool was_fam_won = ctx.progress->fam_won();
+        // Original MarkFamWon() returns true iff bFamWon was 0 before the call
+        // (newly won). Port ProgressService::mark_fam_won() keeps its void
+        // interface (a23 lifecycle probe overrides it), so model the return
+        // value by sampling fam_won() immediately before the call.
+        const bool newly_fam_won = !ctx.progress->fam_won();
         ctx.progress->mark_fam_won();
         ctx.record("mark_fam_won", name(), sm.tick_index(), "fam_won=true");
-        const std::string script_id = was_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win";
+        const std::string script_id =
+            newly_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win";
         ctx.record("script_select", name(), sm.tick_index(),
-                   "MarkFamWon=" + bool_text(was_fam_won) + " -> " + script_id +
+                   "MarkFamWon=" + bool_text(newly_fam_won) + " -> " + script_id +
                        " (SwitchValue @4546)");
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_CoinFlip");
