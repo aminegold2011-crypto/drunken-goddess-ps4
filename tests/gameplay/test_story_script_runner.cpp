@@ -513,12 +513,14 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     DG_CHECK_EQ(with_runner.ticks, 32ULL);
     DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(577));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("9f4a407c8322093e"));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("c98f26a4ad3313af"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2
-    // (agent-25): T26 runs a single async CS_Battle_Win (fam_won=false) instead
-    // of the old CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56 dispatches).
+    // (agent-25; polarity corrected by agent-53): T26 runs a single async
+    // CS_EVENT_010_00 on the fresh save (fam_won=false before MarkFamWon ->
+    // MarkFamWon=true -> SwitchValue @4546 true branch) instead of the old
+    // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56 dispatches).
     int script_rows = 0;
     for (const SessionTraceEntry& entry : with_runner.trace) {
         if (entry.action == "script") {
@@ -538,8 +540,8 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
             ++event_010_calls;
         }
     }
-    DG_CHECK_EQ(win_calls, 1);
-    DG_CHECK_EQ(event_010_calls, 0);
+    DG_CHECK_EQ(win_calls, 0);
+    DG_CHECK_EQ(event_010_calls, 1);
     DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(0));
     DG_CHECK(!runner->has_pending());
     long long executed_commands = 0;
@@ -553,7 +555,9 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
         unknown_commands += static_cast<int>(exec.unknown_commands);
     }
     DG_CHECK_EQ(unknown_commands, 0);
-    DG_CHECK(executed_commands > 1000);
+    // 972 = 915 other scenario scripts + 57 from CS_EVENT_010_00 at T26
+    // (pre-polarity-fix CS_Battle_Win executed 117 -> 1032 total).
+    DG_CHECK(executed_commands > 900);
 
     // CS_Battle_Lose in the scenario receives RemainLife=GetLP() (LP=1 ->
     // Case_0 export 28 because the omitted Value defaults to 1 per original
@@ -584,7 +588,8 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     }
 
     // CS_Battle_GameOver executes AchieveEnding(1) / ShowEnding / WaitNext /
-    // HideEnding; CS_Battle_Win executes its decoded result commands.
+    // HideEnding; CS_EVENT_010_00 (fresh-save T26) executes its decoded
+    // result commands.
     const ScriptExecution* game_over = runner->last_execution("CS_Battle_GameOver");
     DG_CHECK(game_over != nullptr);
     if (game_over != nullptr) {
@@ -605,19 +610,22 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
             DG_CHECK_EQ(payload_int(*achieve, "ending_id"), 1);
         }
     }
-    const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
-    DG_CHECK(win != nullptr);
-    if (win != nullptr) {
-        DG_CHECK(win->finished && !win->faulted);
-        DG_CHECK(win->executed_commands > 100ULL);
-        // AddCoinBattleWin emits its command event plus the latent Delay(0.5s)
-        // resume event (pc 26); HideCoinUI emits a single command event.
-        DG_CHECK(win->class_count("BP_ChobiCommand_AddCoinBattleWin_C") >= 1);
-        DG_CHECK(win->event_count("bp_addcoinbattlewin") >= 1);
-        DG_CHECK_EQ(win->class_count("BP_ChobiCommand_HideCoinUI_C"), 1);
-        DG_CHECK_EQ(win->class_count("BCS_ChobiCommand_HideOverkillBonus"), 1);
-        DG_CHECK_EQ(win->class_count("BCS_ChobiCommand_ShowLevelUp"), 1);
-        DG_CHECK(win->class_count("BCS_ChobiCommand_StartSearchMode") >= 1);
+    const ScriptExecution* event_010 = runner->last_execution("CS_EVENT_010_00");
+    DG_CHECK(event_010 != nullptr);
+    if (event_010 != nullptr) {
+        DG_CHECK(event_010->finished && !event_010->faulted);
+        DG_CHECK(event_010->executed_commands > 50ULL);
+        // CS_EVENT_010_00 decoded command list (a49 spec): ShowOverkillBonus@7,
+        // AddCoinBattleWin@8, Wait@9, HideCoinUI@20, HideOverkillBonus@21,
+        // Wait@29, Wait@38, HideCoinUI@41, ShowLevelUp@44, StartSearchMode@46,
+        // Wait@49. AddCoinBattleWin emits its command event plus the latent
+        // Delay(0.5s) resume event (pc 26); HideCoinUI appears twice.
+        DG_CHECK(event_010->class_count("BP_ChobiCommand_AddCoinBattleWin_C") >= 1);
+        DG_CHECK(event_010->event_count("bp_addcoinbattlewin") >= 1);
+        DG_CHECK_EQ(event_010->class_count("BP_ChobiCommand_HideCoinUI_C"), 2);
+        DG_CHECK_EQ(event_010->class_count("BCS_ChobiCommand_HideOverkillBonus"), 1);
+        DG_CHECK_EQ(event_010->class_count("BCS_ChobiCommand_ShowLevelUp"), 1);
+        DG_CHECK(event_010->class_count("BCS_ChobiCommand_StartSearchMode") >= 1);
     }
 }
 

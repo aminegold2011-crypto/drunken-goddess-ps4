@@ -358,13 +358,16 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
                            "to=BustBartender T21 (K2Node_Select Busted)"));
         DG_CHECK(trace_has(ctx, "enter", "BustBartender"));
         DG_CHECK(trace_has(ctx, "achievement_stat", "BustBartender", "FAM_WIN"));
-        // fix12 F2: MarkFamWon -> single async CS_Battle_Win (fam_won=false)
-        // -> WB_CoinFlip -> decoded CS_Battle_Win commands -> T26.
-        DG_CHECK(trace_has(ctx, "script", "BustBartender", "CS_Battle_Win async"));
-        DG_CHECK(!trace_has(ctx, "script", "BustBartender", "CS_EVENT_010_00"));
-        DG_CHECK(!rig.scripts->has_call("CS_EVENT_010_00"));
+        // fix12 F2 (agent-53 polarity correction): original MarkFamWon
+        // 0x144e0d530 returns TRUE when bFamWon goes 0->1 (first win), and
+        // Kismet @4546 SwitchValue sends true -> CS_EVENT_010_00, false ->
+        // CS_Battle_Win. Fresh save (fam_won=false) => single async
+        // CS_EVENT_010_00 -> WB_CoinFlip -> decoded commands -> T26.
+        DG_CHECK(trace_has(ctx, "script", "BustBartender", "CS_EVENT_010_00 async"));
+        DG_CHECK(!trace_has(ctx, "script", "BustBartender", "CS_Battle_Win"));
+        DG_CHECK(!rig.scripts->has_call("CS_Battle_Win"));
         DG_CHECK(trace_has(ctx, "script_select", "BustBartender",
-                           "MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)"));
+                           "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
         DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustBartender",
                            "WB_CoinFlip Create @4963 -> AddToViewport(0) @5035"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
@@ -380,7 +383,7 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(trace_has(ctx, "script_command", "BustBartender", "ShowLevelUp"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBartender", "StartSearchMode win=true"));
         DG_CHECK(trace_has(ctx, "search_mode_start", "BustBartender",
-                           "SearchModeService::start(true, false) <- CS_Battle_Win StartSearchMode"));
+                           "SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode"));
         DG_CHECK_EQ(rig.search_mode->calls().size(), static_cast<std::size_t>(1));
         if (!rig.search_mode->calls().empty()) {
             DG_CHECK(rig.search_mode->calls().front().arg_a);
@@ -413,12 +416,13 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK_EQ(trace_count(ctx, "add_coin", "BustBartender"), 1);
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(3));
         const MemoryScriptRunner::Call last = last_script_call(*rig.scripts);
-        DG_CHECK_EQ(last.script, std::string("CS_Battle_Win"));
+        DG_CHECK_EQ(last.script, std::string("CS_EVENT_010_00"));
         DG_CHECK(last.async);
         // Trace ordering witnesses for the recovered lifecycle.
         const int mark_idx = trace_index(ctx, "mark_fam_won", "BustBartender");
-        const int script_idx = trace_index(ctx, "script", "BustBartender", "CS_Battle_Win async");
-        const int completed_idx = trace_index(ctx, "script_completed", "BustBartender", "CS_Battle_Win");
+        const int script_idx = trace_index(ctx, "script", "BustBartender", "CS_EVENT_010_00 async");
+        const int completed_idx =
+            trace_index(ctx, "script_completed", "BustBartender", "CS_EVENT_010_00");
         const int coin_idx = trace_index(ctx, "victory_coin", "BustBartender");
         const int add_idx = trace_index(ctx, "add_coin", "BustBartender");
         const int delay_idx = trace_index(ctx, "wait_delay", "BustBartender", "Delay=3.000000");
@@ -1634,13 +1638,18 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
 }
 
 DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
-    // fix12 F2 (agent-25): original GA_MainGameState_BustBartender
-    // K2_ActivateAbility @6117 gate -> Bust @6909 -> MarkFamWon @4349 ->
-    // SwitchValue @4546 runs exactly ONE script (fam_won=true ->
-    // CS_EVENT_010_00, false -> CS_Battle_Win, async) -> WB_CoinFlip @4963 ->
-    // decoded commands -> Delay(3.0) @1687 -> Out Coin UI @1485 ->
-    // OnPressedAccept @1521 -> Turn.End @875 -> ChoiseSkillItem (T26).
+    // fix12 F2 (agent-25; polarity corrected by agent-53): original
+    // GA_MainGameState_BustBartender K2_ActivateAbility @6117 gate -> Bust
+    // @6909 -> MarkFamWon @4349 (impl 0x144e0d530 returns TRUE iff save
+    // bFamWon +0x1b8 goes 0->1; FALSE if already set) -> SwitchValue @4546
+    // runs exactly ONE async script: MarkFamWon=true -> CS_EVENT_010_00
+    // (@4410, first win), MarkFamWon=false -> CS_Battle_Win (@4429, repeat
+    // win) -> WB_CoinFlip @4963 -> decoded commands -> Delay(3.0) @1687 ->
+    // Out Coin UI @1485 -> OnPressedAccept @1521 -> Turn.End @875 ->
+    // ChoiseSkillItem (T26).
     {
+        // Fresh save: fam_won=false before entry -> MarkFamWon returns true
+        // -> CS_EVENT_010_00.
         Rig rig({}, false);
         rig.progress->set_coin(5);
         rig.ctx().active_fam_rule_id = 1;
@@ -1650,9 +1659,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         rig.enter(StateIndex::BustBartender);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
-        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_Battle_Win"));
+        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_EVENT_010_00"));
         DG_CHECK(rig.scripts->calls().front().async);
-        DG_CHECK(!rig.scripts->has_call("CS_EVENT_010_00"));
+        DG_CHECK(!rig.scripts->has_call("CS_Battle_Win"));
         DG_CHECK(rig.scripts->pending_count() == 1);
         DG_CHECK(rig.progress->fam_won());
         DG_CHECK_EQ(rig.progress->coin(), 5);
@@ -1660,7 +1669,7 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK_EQ(ctx.last_bust_transition, std::string(""));
         DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "fam_won=true"));
         DG_CHECK(trace_has(ctx, "script_select", "BustBartender",
-                           "MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)"));
+                           "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
         DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustBartender",
                            "WB_CoinFlip Create @4963 -> AddToViewport(0) @5035"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
@@ -1670,7 +1679,7 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
 
-        // Completion runs the decoded CS_Battle_Win commands, the coin-UI
+        // Completion runs the decoded CS_EVENT_010_00 commands, the coin-UI
         // continuation, Turn.End broadcast and T26 exactly once.
         rig.session.pump(rig.machine);
         rig.step(2);
@@ -1693,7 +1702,7 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "ShowLevelUp"));
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "StartSearchMode win=true"));
         DG_CHECK(trace_has(done, "search_mode_start", "BustBartender",
-                           "SearchModeService::start(true, false) <- CS_Battle_Win StartSearchMode"));
+                           "SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode"));
         DG_CHECK_EQ(rig.search_mode->calls().size(), static_cast<std::size_t>(1));
         if (!rig.search_mode->calls().empty()) {
             DG_CHECK(rig.search_mode->calls().front().arg_a);
@@ -1715,9 +1724,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
                            "to=ChoiseSkillItem T26"));
         const int mark_idx = trace_index(done, "mark_fam_won", "BustBartender");
         const int script_idx =
-            trace_index(done, "script", "BustBartender", "CS_Battle_Win async");
+            trace_index(done, "script", "BustBartender", "CS_EVENT_010_00 async");
         const int completed_idx =
-            trace_index(done, "script_completed", "BustBartender", "CS_Battle_Win");
+            trace_index(done, "script_completed", "BustBartender", "CS_EVENT_010_00");
         const int coin_idx = trace_index(done, "victory_coin", "BustBartender");
         const int add_idx = trace_index(done, "add_coin", "BustBartender");
         const int delay_idx =
@@ -1735,8 +1744,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(!rig.scripts->has_pending());
     }
     {
-        // fam_won already true at entry: SwitchValue selects CS_EVENT_010_00
-        // only; its decoded commands and a single reward still apply.
+        // fam_won already true at entry: MarkFamWon returns false (bFamWon
+        // already set) -> SwitchValue selects CS_Battle_Win only; its decoded
+        // commands and a single reward still apply.
         SessionDependencies deps;
         deps.scoring_hooks.victory_coin_reward =
             [](const scoring::VictoryCoinInput&) -> std::optional<int> { return 100; };
@@ -1746,11 +1756,11 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         rig.enter(StateIndex::BustBartender);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
-        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_EVENT_010_00"));
+        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_Battle_Win"));
         DG_CHECK(rig.scripts->calls().front().async);
-        DG_CHECK(!rig.scripts->has_call("CS_Battle_Win"));
+        DG_CHECK(!rig.scripts->has_call("CS_EVENT_010_00"));
         DG_CHECK(trace_has(ctx, "script_select", "BustBartender",
-                           "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
+                           "MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)"));
         DG_CHECK_EQ(rig.progress->coin(), 5);
         DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "fam_won=true"));
         rig.session.pump(rig.machine);
@@ -1772,8 +1782,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
     }
     {
         // OnAborted shares the same continuation: aborting the deferred
-        // CS_Battle_Win still runs the decoded commands and reaches T26;
-        // overkill_excess==0 skips ShowOverkillBonus (decoded FamOverkill If).
+        // result script (fresh save -> CS_EVENT_010_00) still runs the decoded
+        // commands and reaches T26; overkill_excess==0 skips ShowOverkillBonus
+        // (decoded FamOverkill If).
         Rig rig({}, false);
         rig.progress->set_coin(5);
         rig.ctx().overkill_excess = 0;

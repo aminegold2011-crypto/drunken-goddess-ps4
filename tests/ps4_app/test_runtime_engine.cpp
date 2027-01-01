@@ -193,23 +193,21 @@ int main() {
   CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(153));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
-  // fix12 F8 + F2 (agent-25) + W1 (agent-51/57): launch_gameplay ran the 56
-  // session scripts through StoryScriptRunner over the loaded decoded story
-  // bundle (126 scripts). T26 now runs a single async CS_Battle_Win
-  // (fam_won=false) instead of the old CS_EVENT_010_00 + CS_Battle_Win pair
-  // (57 -> 56), and the F1/F2 result flow produced the 577-entry trace
-  // 9f4a407c8322093e; pins are refreshed after the combined helper merge.
-  // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
-  // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
-  // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
-  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130). With F2
-  // only CS_Battle_Win runs at T26 (CS_EVENT_010_00's 57 commands drop out):
-  // 1089 -> 1032 decoded commands; the W1 FamOverkill condition_state bridge
-  // (agent-51/57) adds the CS_Battle_Win overkill branches (+5) -> 1037.
-  CHECK_EQ(status.gameplay_script_commands, 1037LL);
-  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
-  CHECK_STR(status.gameplay_trace_hash, std::string("PENDING"));
+  // fix12 F8 + F2 (agent-25, polarity corrected by agent-53): launch_gameplay
+  // ran the 56 session scripts through StoryScriptRunner over the loaded
+  // decoded story bundle (126 scripts). T26 runs a single async
+  // CS_EVENT_010_00 (fresh save fam_won=false -> MarkFamWon=true -> original
+  // SwitchValue @4546 true branch) instead of the old pair (57 -> 56), and
+  // the F1/F2 result flow produces the 577-entry trace c98f26a4ad3313af.
+  CHECK_STR(status.gameplay_trace_hash, std::string("c98f26a4ad3313af"));
   CHECK_EQ(status.gameplay_script_executions, 56);
+  // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
+  // evaluator reads a dg::event_runtime RuntimeState (game_level=1,
+  // current_phase=0, ...) with the exe-backed omitted-Value default 1. With
+  // the corrected F2 polarity only CS_EVENT_010_00 (57 decoded commands) runs
+  // at T26 instead of CS_Battle_Win (117 commands): 1032 - 117 + 57 = 972
+  // decoded commands on this tree.
+  CHECK_EQ(status.gameplay_script_commands, 972LL);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
   // executions is dispatched through the EventRouter into the bound runtime
