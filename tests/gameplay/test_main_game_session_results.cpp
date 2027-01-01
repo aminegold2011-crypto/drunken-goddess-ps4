@@ -449,9 +449,11 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         const int turn_end_idx = trace_index(ctx, "send_event", "BustBartender", "Turn.End");
         const int transition_idx = trace_index(ctx, "transition", "BustBartender", "to=ChoiseSkillItem T26");
         DG_CHECK(mark_idx >= 0 && mark_idx < script_idx);
-        DG_CHECK(script_idx < completed_idx);
-        DG_CHECK(completed_idx < coin_idx && coin_idx < add_idx);
-        DG_CHECK(add_idx < delay_idx && delay_idx < turn_end_idx);
+        // fix12a (agent-34 e604718c): decoded commands execute inside the
+        // script before script_completed; OnCompleted continuation follows.
+        DG_CHECK(script_idx < coin_idx && coin_idx < add_idx);
+        DG_CHECK(add_idx < completed_idx);
+        DG_CHECK(completed_idx < delay_idx && delay_idx < turn_end_idx);
         DG_CHECK(turn_end_idx < transition_idx);
     }
     {
@@ -504,8 +506,12 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         const int draw_restart = trace_index(ctx, "restart_main_game", "BustBoth");
         const int draw_start = trace_index(ctx, "start_game_phase", "BustBoth");
         const int draw_transition = trace_index(ctx, "transition", "BustBoth", "to=Start T27");
-        DG_CHECK(draw_completed >= 0 && draw_completed < draw_restart);
-        DG_CHECK(draw_restart < draw_start && draw_start < draw_transition);
+        // fix12a (agent-34 e604718c): CS_Battle_Draw commands (AddCoin @26,
+        // HideCoinUI @30, RestartMainGame @45) run inside the script before
+        // script_completed; OnCompleted continuation performs the T27 switch.
+        DG_CHECK(draw_restart >= 0 && draw_restart < draw_start);
+        DG_CHECK(draw_start < draw_completed);
+        DG_CHECK(draw_completed < draw_transition);
         // T27 restarts the main game into Start -> PlayDrinkToBoard.
         rig.step(3);
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
@@ -2161,13 +2167,22 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK_EQ(trace_count(done, "add_coin", "BustBoth"), 1);
         const int completed_idx =
             trace_index(done, "script_completed", "BustBoth", "CS_Battle_Draw");
+        const int coin_idx = trace_index(done, "add_coin", "BustBoth");
+        const int hide_idx =
+            trace_index(done, "script_command", "BustBoth", "HideCoinUI");
+        const int restart_cmd_idx =
+            trace_index(done, "script_command", "BustBoth", "RestartMainGame");
         const int restart_idx = trace_index(done, "restart_main_game", "BustBoth");
         const int start_idx = trace_index(done, "start_game_phase", "BustBoth");
         const int trans_idx = trace_index(done, "transition", "BustBoth", "to=Start T27");
-        DG_CHECK(completed_idx >= 0);
-        DG_CHECK(completed_idx < restart_idx);
-        DG_CHECK(restart_idx < start_idx);
-        DG_CHECK(start_idx < trans_idx);
+        // fix12a (agent-34 e604718c): decoded CS_Battle_Draw commands execute
+        // inside the script before script_completed (RunScriptAsync @127),
+        // OnCompleted @556 then performs the T27 transition.
+        DG_CHECK(coin_idx >= 0 && hide_idx >= 0 && restart_cmd_idx >= 0);
+        DG_CHECK(coin_idx < hide_idx && hide_idx < restart_cmd_idx);
+        DG_CHECK(restart_cmd_idx < restart_idx && restart_idx < start_idx);
+        DG_CHECK(start_idx < completed_idx);
+        DG_CHECK(completed_idx < trans_idx);
         rig.step(2);
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
     }
@@ -2341,9 +2356,12 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         const int transition_idx =
             trace_index(done, "transition", "BustBartender", "to=ChoiseSkillItem T26");
         DG_CHECK(mark_idx >= 0 && mark_idx < script_idx);
-        DG_CHECK(script_idx < completed_idx);
-        DG_CHECK(completed_idx < coin_idx && coin_idx < add_idx);
-        DG_CHECK(add_idx < delay_idx && delay_idx < turn_end_idx);
+        // fix12a (agent-34 e604718c): CS_EVENT_010_00 decoded commands execute
+        // inside the script before script_completed; the OnCompleted
+        // continuation (wait_delay/coin_ui/Turn.End/T26) follows it.
+        DG_CHECK(script_idx < coin_idx && coin_idx < add_idx);
+        DG_CHECK(add_idx < completed_idx);
+        DG_CHECK(completed_idx < delay_idx && delay_idx < turn_end_idx);
         DG_CHECK(turn_end_idx < transition_idx);
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
         DG_CHECK_EQ(rig.scripts->completed().size(), static_cast<std::size_t>(1));

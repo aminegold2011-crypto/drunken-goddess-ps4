@@ -797,7 +797,7 @@ void SessionContext::apply_script_execution_effects() {
 
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
                                 const ScriptRunArgs& args, ScriptDone on_aborted,
-                                ScriptDone on_failed) {
+                                ScriptDone on_failed, ScriptDone on_executed) {
     last_script = std::string(script_id);
     ++running_scripts;
     std::string detail = std::string(script_id) + (async ? " async" : " sync");
@@ -807,7 +807,15 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
     }
     record("script", active_trace_name(*this), current_tick, detail);
     std::string script_copy(script_id);
-    auto finish = [this, script_copy, cb = std::move(on_complete)]() {
+    auto finish = [this, script_copy, body = std::move(on_executed),
+                   cb = std::move(on_complete)]() {
+        // Original semantics (RunScriptAsync): the script's decoded commands
+        // execute inside the script body and OnCompleted fires only after the
+        // script finishes, so body effects record before script_completed.
+        // Abort/failure paths below never invoke the body (agent-28 routing).
+        if (body) {
+            body();
+        }
         if (running_scripts > 0) {
             --running_scripts;
         }
@@ -2543,20 +2551,33 @@ public:
                    "MarkFamWon=" + bool_text(mark_fam_won_result) + " -> " +
                        script_id + " (SwitchValue @4546)");
         auto fired = std::make_shared<bool>(false);
-        auto on_script_finished = [self, machine, fired, script_id]() {
+        const scoring::BattleCoinFlowPlan plan =
+            scoring::plan_battle_coin_flow(script_id, ctx.scoring_hooks);
+        // Decoded CS_EVENT_010_00 / CS_Battle_Win commands execute inside the
+        // script (RunScriptAsync @4546) before OnCompleted: run_script calls
+        // this body before recording script_completed (agent-34 e604718c,
+        // adapted to HEAD's on_failed contract).
+        auto execute_script_body = [self, machine, script_id, plan]() {
+            if (self->active_state != StateIndex::BustBartender) {
+                return;
+            }
+            SessionContext& c = *self;
+            apply_battle_result_script_commands(c, "BustBartender",
+                                                machine->tick_index(), script_id,
+                                                plan);
+        };
+        // OnCompleted continuation: PopCoin coin-UI host model -> Delay(3.0)
+        // @1687 (SkipOffset=1367) -> WB_MainGame Out Coin UI @1485 ->
+        // OnPressedAccept @1521 -> fade -> Turn.End @875 -> ChoiseSkillItem
+        // (T26). Host model: statically unlinked from the @6117 Bust path
+        // (see above).
+        auto on_script_completed = [self, machine, fired, script_id]() {
             if (*fired || self->active_state != StateIndex::BustBartender) {
                 return;
             }
             *fired = true;
             SessionContext& c = *self;
             const std::uint64_t tick = machine->tick_index();
-            const scoring::BattleCoinFlowPlan plan =
-                scoring::plan_battle_coin_flow(script_id, c.scoring_hooks);
-            apply_battle_result_script_commands(c, "BustBartender", tick, script_id, plan);
-            // PopCoin coin-UI continuation: Delay(3.0) @1687 (SkipOffset=1367)
-            // -> WB_MainGame Out Coin UI @1485 -> OnPressedAccept @1521 ->
-            // fade -> Turn.End @875 -> ChoiseSkillItem (T26). Host model:
-            // statically unlinked from the @6117 Bust path (see above).
             c.record("wait_delay", "BustBartender", tick,
                      "Delay=3.000000 SkipOffset=1367");
             c.record("coin_ui", "BustBartender", tick,
@@ -2576,9 +2597,9 @@ public:
         // @4299 are identical stubs: EX_LetObj stores Instance then
         // EX_PopExecutionFlow. None of them runs decoded script commands,
         // awards a coin, hides coin UI, sends Turn.End or transitions. Those
-        // effects belong to the CBS_ScriptAsset / widget continuation, so an
-        // aborted or faulted result script (which never completes its decoded
-        // command list) must leave the state active and run no continuation.
+        // effects belong to the script body (run_script on_executed, only on
+        // success) and the widget continuation, so an aborted or faulted
+        // result script leaves the state active and runs no body/continuation.
         auto on_script_aborted = [self, machine, fired, script_id]() {
             if (*fired || self->active_state != StateIndex::BustBartender) {
                 return;
@@ -2590,8 +2611,8 @@ public:
                          " OnAborted @4259/OnFailed @4239 -> store Instance + "
                          "PopExecutionFlow (no continuation)");
         };
-        ctx.run_script(script_id, true, on_script_finished, ScriptRunArgs{},
-                       on_script_aborted);
+        ctx.run_script(script_id, true, on_script_completed, ScriptRunArgs{},
+                       on_script_aborted, execute_script_body);
     }
 };
 
@@ -2625,15 +2646,18 @@ public:
         StateMachine* machine = &sm;
         const std::shared_ptr<SessionContext> self = ctx_;
         auto fired = std::make_shared<bool>(false);
-        auto on_script_finished = [self, machine, fired]() {
-            if (*fired || self->active_state != StateIndex::BustBoth) {
+        const scoring::BattleCoinFlowPlan plan =
+            scoring::plan_battle_coin_flow("CS_Battle_Draw", ctx.scoring_hooks);
+        // Decoded CS_Battle_Draw commands (exec order: AddCoinBattleWin @26,
+        // HideCoinUI @30, RestartMainGame @45) execute inside the script
+        // (RunScriptAsync @127) before OnCompleted: run_script calls this
+        // body before recording script_completed (agent-34 e604718c).
+        auto execute_script_body = [self, machine, plan]() {
+            if (self->active_state != StateIndex::BustBoth) {
                 return;
             }
-            *fired = true;
             SessionContext& c = *self;
             const std::uint64_t tick = machine->tick_index();
-            const scoring::BattleCoinFlowPlan plan =
-                scoring::plan_battle_coin_flow("CS_Battle_Draw", c.scoring_hooks);
             apply_battle_result_script_commands(c, "BustBoth", tick, "CS_Battle_Draw", plan);
             if (plan.runs_restart_main_game) {
                 c.record("script_command", "BustBoth", tick, "RestartMainGame");
@@ -2648,6 +2672,16 @@ public:
                 c.start_game_phase_finished_opening = true;
                 c.record("start_game_phase", "BustBoth", tick,
                          "StartGamePhase 0x144df8240 -> GA_MainGameState_Start");
+            }
+        };
+        // OnCompleted continuation: RestartMainGame -> StartGamePhase ->
+        // GA_MainGameState_Start (T27).
+        auto on_script_completed = [self, machine, fired, plan]() {
+            if (*fired || self->active_state != StateIndex::BustBoth) {
+                return;
+            }
+            *fired = true;
+            if (plan.runs_restart_main_game) {
                 replace_with(*machine, self, StateIndex::BustBoth, StateIndex::Start, "T27",
                              "CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> "
                              "GA_MainGameState_Start");
@@ -2661,7 +2695,8 @@ public:
         // store Instance and end the ability. Only a completed CS_Battle_Draw
         // can let its decoded commands (AddCoinBattleWin @26 -> HideCoinUI @30
         // -> RestartMainGame @45) take effect; abort/failure must not award a
-        // coin, hide the coin UI, restart or transition.
+        // coin, hide the coin UI, restart or transition (run_script skips the
+        // body and this callback only records the Kismet no-op).
         auto on_script_aborted = [self, machine, fired]() {
             if (*fired || self->active_state != StateIndex::BustBoth) {
                 return;
@@ -2672,8 +2707,8 @@ public:
                      "CS_Battle_Draw OnAborted @532/OnFailed @508 -> "
                      "K2_EndAbility @10 (no script commands)");
         };
-        ctx.run_script("CS_Battle_Draw", true, on_script_finished, ScriptRunArgs{},
-                       on_script_aborted);
+        ctx.run_script("CS_Battle_Draw", true, on_script_completed, ScriptRunArgs{},
+                       on_script_aborted, execute_script_body);
     }
 };
 
