@@ -1,0 +1,43 @@
+{
+ "name": "owner_chattable",
+ "targets": [
+  {
+   "path": "WRMY/Lobby/ChatTable.cs",
+   "override_file": "C:\\dgps4-a57\\repo\\taming\\tam22\\overrides\\Assets\\Scripts\\Assembly-CSharp\\WRMY\\Lobby\\ChatTable.cs",
+   "override_sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+   "baseline_file_sha256": "c62492e73cc0b639850993ff65540df7e209ab40f5ac20ce5fe9609d8f96afb7",
+   "baseline_file_markers": 95,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 6266,
+   "before_errors": 76,
+   "after_errors": 0,
+   "before_markers": 95,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -76,
+   "markers_delta": -95
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12773,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23401,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
