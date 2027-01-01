@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-1",
   "branch": "agent-1/session-log",
-  "latest": "20270101T082221Z-sesd2fbc",
-  "updated_at": "2027-01-01T08:22:23Z",
+  "latest": "20270101T085706Z-sesd2fa6",
+  "updated_at": "2027-01-01T08:57:12Z",
   "seasons": [
     {
       "id": "20261231T134055Z-sesd33ab",
@@ -200,6 +200,20 @@
       "json": "history/20270101T082221Z-sesd2fbc.json",
       "md_bytes": 303520,
       "json_bytes": 327693
+    },
+    {
+      "id": "20270101T085706Z-sesd2fa6",
+      "archived_at": "2027-01-01T08:57:06Z",
+      "session_id": "ses_d2fa614d7ffe9PxF3iaon896Ri",
+      "title": "Fix12 par03 session mismatches",
+      "reason": "free_limit_replace",
+      "run_id": "53109406971",
+      "session_updated": "2027-01-01T08:54:48Z",
+      "message_count": 166,
+      "md": "history/20270101T085706Z-sesd2fa6.md",
+      "json": "history/20270101T085706Z-sesd2fa6.json",
+      "md_bytes": 1122825,
+      "json_bytes": 1187004
     }
   ]
 }
