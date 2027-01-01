@@ -1,0 +1,1017 @@
+{
+ "schema": "dgps4.par01.agent39.original_boot_needs/1",
+ "original_artifacts": {
+  "executable": {
+   "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "bytes": 151393064,
+   "expected_bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "match": true
+  },
+  "main_pak": {
+   "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+   "bytes": 592471391,
+   "expected_bytes": 592471391,
+   "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+   "expected_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+   "match": true
+  },
+  "main_utoc": {
+   "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+   "bytes": 849459,
+   "expected_bytes": 849459,
+   "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+   "expected_sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+   "match": true
+  },
+  "main_ucas": {
+   "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+   "bytes": 390163568,
+   "expected_bytes": 390163568,
+   "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b",
+   "expected_sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b",
+   "match": true
+  },
+  "global_utoc": {
+   "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+   "bytes": 842,
+   "expected_bytes": 842,
+   "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada",
+   "expected_sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada",
+   "match": true
+  },
+  "global_ucas": {
+   "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+   "bytes": 3485872,
+   "expected_bytes": 3485872,
+   "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412",
+   "expected_sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412",
+   "match": true
+  }
+ },
+ "exe_string_offsets": {
+  "checked": 185,
+  "matched": 185,
+  "encodings": {
+   "ascii": 142,
+   "utf-16-le": 43
+  },
+  "mismatched": []
+ },
+ "exe_boot_chain_evidence": [
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7552b00",
+   "text": "FEngineLoop::PreInitPreStartupScreen",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7552b70",
+   "text": "LaunchSetGameName",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7552be8",
+   "text": "Fix up the relative project path",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7552c98",
+   "text": "IFileManager::Get().ProcessCommandLineOptions",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7552cc8",
+   "text": "InitializeNewAsyncIO",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7552ef0",
+   "text": "IProjectManager::Get().LoadProjectFile",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7552f30",
+   "text": "FTaskGraphInterface::Startup",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7552fa0",
+   "text": "LoadCoreModules",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553048",
+   "text": "LoadPreInitModules",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553140",
+   "text": "AppInit",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553198",
+   "text": "System settings and cvar init",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553210",
+   "text": "InitScalabilitySystem",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553268",
+   "text": "LoadConsoleVariablesFromINI",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553288",
+   "text": "Platform Initialization",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x75532c0",
+   "text": "InitIoDispatcher",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553430",
+   "text": "IPlatformFeaturesModule::Get()",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x75534b0",
+   "text": "FPlatformSplash::Show()",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x75534c8",
+   "text": "FSlateApplication::Create()",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553608",
+   "text": "RHIInit",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553778",
+   "text": "InitializeShaderTypes",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x75537c8",
+   "text": "CompileGlobalShaderMap",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x75537e0",
+   "text": "CreateMoviePlayer",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x75537f8",
+   "text": "FPreLoadScreenManager::Create",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553818",
+   "text": "PostInitRHI",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553868",
+   "text": "FEngineFontServices::Create",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x7553888",
+   "text": "LoadModulesForProject(ELoadingPhase::PostSplashScreen)",
+   "verified": true
+  },
+  {
+   "group": "engine_loop_preinit",
+   "file_offset": "0x75538c0",
+   "text": "PlayFirstPreLoadScreen",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x69e6df0",
+   "text": "WindowsApplication.ShowSplash",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x69e6d70",
+   "text": "Whether to show the splash screen on Windows (default = true).",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x69e8650",
+   "text": "SplashScreenClass",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x69e8698",
+   "text": "NOSPLASH",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x6965bf2",
+   "text": "-nullrhi",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x69dfb48",
+   "text": "-SkipStartupPaksWildCard=",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x6c87960",
+   "text": "EarlyStartup=",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x716c6a0",
+   "text": "bWaitForMoviesToComplete",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x716c6c0",
+   "text": "bMoviesAreSkippable",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x716c6d8",
+   "text": "StartupMovies",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x716d258",
+   "text": "bWaitForMoviesToComplete",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x716d2e0",
+   "text": "bMoviesAreSkippable",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x716d308",
+   "text": "StartupMovies",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x716d328",
+   "text": "Default_Startup",
+   "verified": true
+  },
+  {
+   "group": "splash_movies",
+   "file_offset": "0x716d6c0",
+   "text": "MoviePlayerSettings",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x75549b0",
+   "text": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7554a10",
+   "text": "/Script/EngineSettings.GeneralProjectSettings",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7554a70",
+   "text": "LastWindowTitle",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7554ae0",
+   "text": " -NoEOS",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7554af0",
+   "text": "BacchusBootWindowTitle",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7554b20",
+   "text": "BacchusBoot",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7939ba8",
+   "text": "DA_LocalizeTextData_System",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7939be0",
+   "text": "SYS_WINDOW_TITLE_010",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7939c10",
+   "text": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7939c68",
+   "text": "LastWindowTitle",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7939c88",
+   "text": "SystemData",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7939cb0",
+   "text": "zh-Hant",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7939cc0",
+   "text": "zh-Hans",
+   "verified": true
+  },
+  {
+   "group": "window_and_project",
+   "file_offset": "0x7939ce0",
+   "text": "es-419",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784a6f8",
+   "text": "UBCS_BootFlowSubsystem",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x785bdd0",
+   "text": "BCS_BootFlowSubsystem",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784a058",
+   "text": "HasPlayedBootFlow",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784a480",
+   "text": "ShouldPlayBootFlow",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x7868fd0",
+   "text": "SkipBootFlow",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784aba8",
+   "text": "InMediaPlayer",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784abb8",
+   "text": "BeginLogoMovie",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784ac48",
+   "text": "GetLocalizedLogoMovie",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784ace8",
+   "text": "HandleLogoMovieEndReached",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784ad08",
+   "text": "bWasInterrupted",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784ad18",
+   "text": "HandleApproachMessageChanged",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784ad60",
+   "text": "BCS_WaitDelayOrInputDelegate__DelegateSignature",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784af40",
+   "text": "bSkipped",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784b120",
+   "text": "OnLogoMovieFinished",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784b138",
+   "text": "InterruptInputAction",
+   "verified": true
+  },
+  {
+   "group": "boot_flow_classes",
+   "file_offset": "0x784b150",
+   "text": "InterruptTriggerEvent",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b7d8",
+   "text": "UBCS_BootNoticeWidget",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x785c368",
+   "text": "BCS_BootNoticeWidget",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b1b0",
+   "text": "TextBlock_Message",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b450",
+   "text": "WaitDelayOrInput",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b5c0",
+   "text": "SkipButton",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b5d0",
+   "text": "HoldTime",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b5e0",
+   "text": "FadeInEndTime",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b5f0",
+   "text": "MinInputTime",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b620",
+   "text": "LogoMovieJP",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b630",
+   "text": "LogoMovieEN",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b678",
+   "text": "LogoMovieSC",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784b688",
+   "text": "LogoMediaPlayer",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784ba18",
+   "text": "TimeoutSeconds",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x784ba88",
+   "text": "WaitNegaPulse",
+   "verified": true
+  },
+  {
+   "group": "boot_notice_widget",
+   "file_offset": "0x793cd58",
+   "text": "BootNoticeAutoAdvance",
+   "verified": true
+  },
+  {
+   "group": "first_language_select",
+   "file_offset": "0x784f340",
+   "text": "UBCS_AsyncAction_FirstLanguageSelect",
+   "verified": true
+  },
+  {
+   "group": "first_language_select",
+   "file_offset": "0x78582e0",
+   "text": "BCS_AsyncAction_FirstLanguageSelect",
+   "verified": true
+  },
+  {
+   "group": "first_language_select",
+   "file_offset": "0x784e3a8",
+   "text": "BCS_FirstLanguageSelectFinished__DelegateSignature",
+   "verified": true
+  },
+  {
+   "group": "first_language_select",
+   "file_offset": "0x784e3f0",
+   "text": "HandleLanguageDecided",
+   "verified": true
+  },
+  {
+   "group": "first_language_select",
+   "file_offset": "0x784e438",
+   "text": "IsSkipping",
+   "verified": true
+  },
+  {
+   "group": "first_language_select",
+   "file_offset": "0x784ea08",
+   "text": "ShowFirstLanguageSelectIfNeeded",
+   "verified": true
+  },
+  {
+   "group": "first_language_select",
+   "file_offset": "0x79290d0",
+   "text": "NeedsFirstLanguageSelect",
+   "verified": true
+  },
+  {
+   "group": "first_language_select",
+   "file_offset": "0x7912300",
+   "text": "BCS_LanguageSelectWidget",
+   "verified": true
+  },
+  {
+   "group": "save_paths",
+   "file_offset": "0x705ecb8",
+   "text": "SaveGames/",
+   "verified": true
+  },
+  {
+   "group": "save_paths",
+   "file_offset": "0x705ecf8",
+   "text": "%s.sav",
+   "verified": true
+  },
+  {
+   "group": "save_paths",
+   "file_offset": "0x793a530",
+   "text": "AchievementPending_EOS.sav",
+   "verified": true
+  }
+ ],
+ "utoc_string_offsets": {
+  "checked": 25,
+  "matched": 25,
+  "mismatched": [],
+  "entries": [
+   {
+    "file_offset": "0x9b88c",
+    "text": "Boot.umap",
+    "note": "First map, referenced by GameDefaultMap and TitleMap; occurrence count in utoc name table: 1."
+   },
+   {
+    "file_offset": "0x808c1",
+    "text": "Entry.umap",
+    "note": "Engine default server map / generic entry map present."
+   },
+   {
+    "file_offset": "0x8c00a",
+    "text": "BP_GameMode_Boot.uasset",
+    "note": "Boot game mode blueprint."
+   },
+   {
+    "file_offset": "0x92124",
+    "text": "BP_PlayerController_Boot.uasset",
+    "note": "Boot player controller blueprint."
+   },
+   {
+    "file_offset": "0xa4cf4",
+    "text": "WB_Boot.uasset",
+    "note": "Boot widget blueprint."
+   },
+   {
+    "file_offset": "0x8c199",
+    "text": "WB_LanguageSelect.uasset",
+    "note": "First-run language select widget."
+   },
+   {
+    "file_offset": "0x92be2",
+    "text": "WB_Title.uasset",
+    "note": "Title menu widget."
+   },
+   {
+    "file_offset": "0x8d5e8",
+    "text": "WB_Title_Logo.uasset"
+   },
+   {
+    "file_offset": "0x85eb8",
+    "text": "MP_Logo.uasset",
+    "note": "Media player used with LogoMediaPlayer."
+   },
+   {
+    "file_offset": "0x9e4c9",
+    "text": "MP_Logo_Video.uasset"
+   },
+   {
+    "file_offset": "0x910bd",
+    "text": "CS_Title_NewGame.uasset"
+   },
+   {
+    "file_offset": "0xab53f",
+    "text": "CS_Title_Continue.uasset"
+   },
+   {
+    "file_offset": "0xa2721",
+    "text": "CS_Title_Exit.uasset"
+   },
+   {
+    "file_offset": "0x82fa0",
+    "text": "CS_Title_Settings.uasset"
+   },
+   {
+    "file_offset": "0x92d87",
+    "text": "DA_ComicMovie_Title.uasset"
+   },
+   {
+    "file_offset": "0xa4c1d",
+    "text": "SYS_STARTUP_000.uasset",
+    "note": "Startup text/asset; paired ubulk at 0x908e6."
+   },
+   {
+    "file_offset": "0xa7756",
+    "text": "SYS_STARTUP_010.uasset",
+    "note": "Startup text/asset; paired ubulk at 0xa9352."
+   },
+   {
+    "file_offset": "0x8ecbd",
+    "text": "BACCHUS_logo_mihon_JP_fix.uasset"
+   },
+   {
+    "file_offset": "0xaab84",
+    "text": "BACCHUS_logo_mihon_EN.uasset"
+   },
+   {
+    "file_offset": "0x8f6e3",
+    "text": "BACCHUS_logo_A_RGB_SC_20260416.uasset"
+   },
+   {
+    "file_offset": "0x9d30a",
+    "text": "AA_logo.uasset"
+   },
+   {
+    "file_offset": "0xa8091",
+    "text": "ZenLogo_64.uasset"
+   },
+   {
+    "file_offset": "0xa1330",
+    "text": "SYS_WINDOW_TITLE_010.uasset"
+   },
+   {
+    "file_offset": "0x8edbf",
+    "text": "SMix_UserSettings.uasset"
+   },
+   {
+    "file_offset": "0x8167b",
+    "text": "WB_Setting.uasset"
+   }
+  ]
+ },
+ "required_assets": {
+  "count": 12,
+  "required": [
+   "Boot.umap",
+   "BP_GameMode_Boot",
+   "BP_PlayerController_Boot",
+   "WB_Boot",
+   "WB_LanguageSelect",
+   "WB_Title",
+   "WB_Title_Logo",
+   "WB_Setting",
+   "CS_Title_NewGame",
+   "CS_Title_Continue",
+   "CS_Title_Settings",
+   "CS_Title_Exit"
+  ],
+  "in_utoc_name_table_evidence": [
+   "Boot.umap",
+   "BP_GameMode_Boot",
+   "BP_PlayerController_Boot",
+   "WB_Boot",
+   "WB_LanguageSelect",
+   "WB_Title",
+   "WB_Title_Logo",
+   "WB_Setting",
+   "CS_Title_NewGame",
+   "CS_Title_Continue",
+   "CS_Title_Settings",
+   "CS_Title_Exit"
+  ],
+  "missing_from_utoc_evidence": []
+ },
+ "original_logo_movies": [
+  {
+   "name": "T_PRERENDER_OP_EN",
+   "pak_relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+   "data_offset": 292827189,
+   "data_offset_hex": "0x11743035",
+   "data_size": 83715183,
+   "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+   "matches_video_inventory": true,
+   "matches_boot_b18_evidence": true,
+   "video": {
+    "codec_name": "h264",
+    "profile": "High",
+    "level_name": "4.2",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1",
+    "nb_frames": 973,
+    "duration_seconds": 40.541667
+   },
+   "audio": {
+    "codec_name": "aac",
+    "profile": "LC",
+    "sample_rate_hz": 48000,
+    "channels": 2
+   },
+   "referenced_by": [
+    "Bacchus/Art/UI/Boot/WB_Boot.uasset"
+   ],
+   "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset",
+   "electra_player_strings": true
+  },
+  {
+   "name": "T_PRERENDER_OP_JP",
+   "pak_relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4",
+   "data_offset": 376543285,
+   "data_offset_hex": "0x16719835",
+   "data_size": 83685215,
+   "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+   "matches_video_inventory": true,
+   "matches_boot_b18_evidence": true,
+   "video": {
+    "codec_name": "h264",
+    "profile": "High",
+    "level_name": "4.2",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1",
+    "nb_frames": 973,
+    "duration_seconds": 40.541667
+   },
+   "audio": {
+    "codec_name": "aac",
+    "profile": "LC",
+    "sample_rate_hz": 48000,
+    "channels": 2
+   },
+   "referenced_by": [
+    "Bacchus/Art/UI/Boot/WB_Boot.uasset"
+   ],
+   "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset",
+   "electra_player_strings": true
+  },
+  {
+   "name": "T_PRERENDER_OP_SC",
+   "pak_relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4",
+   "data_offset": 460228661,
+   "data_offset_hex": "0x1b6e8835",
+   "data_size": 53918832,
+   "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+   "matches_video_inventory": true,
+   "matches_boot_b18_evidence": true,
+   "video": {
+    "codec_name": "h264",
+    "profile": "High",
+    "level_name": "4.2",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1",
+    "nb_frames": 973,
+    "duration_seconds": 40.541667
+   },
+   "audio": {
+    "codec_name": "aac",
+    "profile": "LC",
+    "sample_rate_hz": 48000,
+    "channels": 2
+   },
+   "referenced_by": [
+    "Bacchus/Art/UI/Boot/WB_Boot.uasset"
+   ],
+   "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset",
+   "electra_player_strings": true
+  }
+ ],
+ "video_inventory_vs_original_pak": {
+  "checked": 85,
+  "matched": 85,
+  "mismatched": [],
+  "total_bytes": 484012981
+ },
+ "notice_text": {
+  "heading_key": "SYS_ATTENTION_010",
+  "body_key": "SYS_ATTENTION_020",
+  "table": "DA_LocalizeTextData_UI",
+  "heading_en": "A Request from Hell's Bar",
+  "body_en": "This game contains depictions of alcohol and drinking.\n\nWhen it comes to Hell's liquor, drink as much as you like.\nWith real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.\n\nIn your match against the demon, wager your soul if you must, but never your life.\n\nAnd now, cheers to Hell.",
+  "heading_matches_b18": true,
+  "body_matches_b18": true,
+  "heading_matches_boot_config": true,
+  "body_matches_boot_config": true,
+  "heading_language_count": 15,
+  "body_language_count": 15,
+  "boot_config_languages": 15
+ },
+ "original_boot_sequence_summary": {
+  "maps": {
+   "game_default_map": "/Game/Bacchus/Maps/Boot.Boot",
+   "title_map": "/Game/Bacchus/Maps/Boot.Boot"
+  },
+  "engine_chain_offsets": [
+   {
+    "label": "FEngineLoop::PreInitPreStartupScreen",
+    "file_offset": "0x7552b00"
+   },
+   {
+    "label": "RHIInit",
+    "file_offset": "0x7553608"
+   },
+   {
+    "label": "CompileGlobalShaderMap",
+    "file_offset": "0x75537c8"
+   }
+  ],
+  "boot_flow_methods": [
+   "UBCS_BootFlowSubsystem",
+   "BCS_BootFlowSubsystem",
+   "HasPlayedBootFlow",
+   "ShouldPlayBootFlow",
+   "SkipBootFlow",
+   "InMediaPlayer",
+   "BeginLogoMovie",
+   "GetLocalizedLogoMovie",
+   "HandleLogoMovieEndReached",
+   "bWasInterrupted",
+   "HandleApproachMessageChanged",
+   "BCS_WaitDelayOrInputDelegate__DelegateSignature",
+   "bSkipped",
+   "OnLogoMovieFinished",
+   "InterruptInputAction",
+   "InterruptTriggerEvent"
+  ],
+  "boot_notice_fields": [
+   "UBCS_BootNoticeWidget",
+   "BCS_BootNoticeWidget",
+   "TextBlock_Message",
+   "WaitDelayOrInput",
+   "SkipButton",
+   "HoldTime",
+   "FadeInEndTime",
+   "MinInputTime",
+   "LogoMovieJP",
+   "LogoMovieEN",
+   "LogoMovieSC",
+   "LogoMediaPlayer",
+   "TimeoutSeconds",
+   "WaitNegaPulse",
+   "BootNoticeAutoAdvance"
+  ],
+  "logo_media": {
+   "fam_clip": {
+    "audio": "AAC-LC 48000 Hz stereo",
+    "bytes": 445146,
+    "duration_seconds": 1.0,
+    "name": "T_FAM_STANDBY_A_TYPEC_07",
+    "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+    "sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550",
+    "video": "2560x1440 H.264 Main@L5.0 24fps 24 frames yuv420p"
+   },
+   "movie_duration_seconds": 40.541667,
+   "movies": {
+    "EN": {
+     "audio": "AAC-LC 48000 Hz stereo",
+     "bytes": 83715183,
+     "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset",
+     "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+    },
+    "JP": {
+     "audio": "AAC-LC 48000 Hz stereo",
+     "bytes": 83685215,
+     "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset",
+     "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+    },
+    "SC": {
+     "audio": "AAC-LC 48000 Hz stereo",
+     "bytes": 53918832,
+     "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset",
+     "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+    }
+   },
+   "variant_rule": "case-insensitive exact switch: en->EN, ja->JP, zh-Hans->SC, default->EN"
+  },
+  "engine_media_notes": {
+   "default_log_category": "LogElectraPlayer=warning",
+   "logo_companions_carrying_electra_strings": 3,
+   "plugin": "ElectraPlayer",
+   "ps4_recommendation": "Keep/remux 1080p H.264 High@L4.2 + AAC-LC 48 kHz stereo faststart; downscale 2560x1440 Fam clip to 1920x1080 for conservative hardware decode.",
+   "runtime_decode_performed": false
+  }
+ }
+}

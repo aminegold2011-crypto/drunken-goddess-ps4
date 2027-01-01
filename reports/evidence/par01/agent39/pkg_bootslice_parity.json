@@ -1,0 +1,1584 @@
+{
+ "schema": "dgps4.par01.agent39.pkg_bootslice_parity/1",
+ "agent": 39,
+ "task": "par01",
+ "row": "P01-B",
+ "packages": {
+  "canonical": {
+   "gofile": "https://gofile.io/d/mIkbc6ge",
+   "file_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+   "download_bytes": 2784952320,
+   "download_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "download_md5": "2ff15c6578807a96f54cb398f18ca41a",
+   "http_status": 200,
+   "dest": "D:\\p01b_a39\\dl_canon\\canonical_mIkbc6ge_c1d9a22a.pkg",
+   "pkg_validate": {
+    "lines": 28,
+    "ok": 28,
+    "fail": 0,
+    "first": [
+     "[OK]    (Limit) PKG Size @ 0x418",
+     "[OK]    (Hash) Content Digest @ 0x2920"
+    ],
+    "last": [
+     "[OK]    (Signature) PKG Header Signature @ 0x1000",
+     "[OK]    (Signature) Debug RIF Signature @ 0x2CC70"
+    ]
+   },
+   "pkg_listentries": {
+    "lines": 15,
+    "ok": 0,
+    "fail": 0,
+    "first": [
+     "Offset      Size      Flags      Index Enc? Name",
+     "0x2C40      0x1C0     40000000   0          DIGESTS"
+    ],
+    "last": [
+     "0x2C800     0x170     00000000   12         PLAYGO_MANIFEST_XML",
+     "0x2F3B0     0x954D    00000000   13         ICON0_PNG"
+    ]
+   }
+  },
+  "interim": {
+   "gofile": "https://gofile.io/d/izfkEH6A",
+   "file_name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+   "download_bytes": 2783248384,
+   "download_sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+   "download_md5": "b969116a7c79717b5c768f4bb501d628",
+   "http_status": 200,
+   "dest": "D:\\p01b_a39\\dl_interim\\interim_izfkEH6A_6c411665.pkg",
+   "pkg_validate": {
+    "lines": 28,
+    "ok": 28,
+    "fail": 0,
+    "first": [
+     "[OK]    (Limit) PKG Size @ 0x418",
+     "[OK]    (Hash) Content Digest @ 0x2920"
+    ],
+    "last": [
+     "[OK]    (Signature) PKG Header Signature @ 0x1000",
+     "[OK]    (Signature) Debug RIF Signature @ 0x2CC00"
+    ]
+   },
+   "pkg_listentries": {
+    "lines": 15,
+    "ok": 0,
+    "fail": 0,
+    "first": [
+     "Offset      Size      Flags      Index Enc? Name",
+     "0x2C40      0x1C0     40000000   0          DIGESTS"
+    ],
+    "last": [
+     "0x2C790     0x170     00000000   12         PLAYGO_MANIFEST_XML",
+     "0x2F340     0x954D    00000000   13         ICON0_PNG"
+    ]
+   }
+  },
+  "uroot_diff": {
+   "canonical": {
+    "files": 422,
+    "bytes": 2762823233,
+    "top": {
+     "analysis": [
+      184,
+      65050395
+     ],
+     "assets": [
+      104,
+      2564615540
+     ],
+     "data": [
+      43,
+      7366096
+     ],
+     "(root)": [
+      1,
+      6904240
+     ],
+     "movies": [
+      86,
+      118678386
+     ],
+     "sce_module": [
+      2,
+      105616
+     ],
+     "sce_sys": [
+      2,
+      102960
+     ]
+    },
+    "boot_pins": {
+     "analysis/gameplay/blueprint_probe.json": {
+      "size": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "prefix_ok": true
+     },
+     "analysis/gameplay/extracted/event_scripts/title.json": {
+      "size": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "prefix_ok": true
+     },
+     "analysis/video/video_inventory.json": {
+      "size": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "prefix_ok": true
+     }
+    }
+   },
+   "interim": {
+    "files": 419,
+    "bytes": 2761293162,
+    "top": {
+     "analysis": [
+      181,
+      64304182
+     ],
+     "assets": [
+      104,
+      2564489267
+     ],
+     "data": [
+      43,
+      7366096
+     ],
+     "(root)": [
+      1,
+      6372928
+     ],
+     "movies": [
+      86,
+      118552113
+     ],
+     "sce_module": [
+      2,
+      105616
+     ],
+     "sce_sys": [
+      2,
+      102960
+     ]
+    },
+    "boot_pins": {
+     "analysis/gameplay/blueprint_probe.json": null,
+     "analysis/gameplay/extracted/event_scripts/title.json": null,
+     "analysis/video/video_inventory.json": null
+    }
+   },
+   "only_canonical": [
+    "analysis/gameplay/blueprint_probe.json",
+    "analysis/gameplay/extracted/event_scripts/title.json",
+    "analysis/video/video_inventory.json"
+   ],
+   "only_interim": [],
+   "changed": [
+    {
+     "path": "analysis/video/prepared_movies_manifest.json",
+     "canonical": {
+      "size": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+     },
+     "interim": {
+      "size": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+     }
+    },
+    {
+     "path": "assets/prepared_movies_manifest.json",
+     "canonical": {
+      "size": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+     },
+     "interim": {
+      "size": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+     }
+    },
+    {
+     "path": "eboot.bin",
+     "canonical": {
+      "size": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+     },
+     "interim": {
+      "size": 6372928,
+      "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f"
+     }
+    },
+    {
+     "path": "movies/prepared_movies_manifest.json",
+     "canonical": {
+      "size": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+     },
+     "interim": {
+      "size": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+     }
+    }
+   ],
+   "shader_files_canonical": [
+    "assets/shaders/clear.frag.sb",
+    "assets/shaders/dg_2d.frag.sb",
+    "assets/shaders/dg_2d.vert.sb",
+    "assets/shaders/dg_scene3d.frag.sb",
+    "assets/shaders/dg_scene3d.vert.sb",
+    "assets/shaders/tri_static.frag.sb",
+    "assets/shaders/tri_static.vert.sb"
+   ],
+   "shader_files_interim": [
+    "assets/shaders/clear.frag.sb",
+    "assets/shaders/dg_2d.frag.sb",
+    "assets/shaders/dg_2d.vert.sb",
+    "assets/shaders/dg_scene3d.frag.sb",
+    "assets/shaders/dg_scene3d.vert.sb",
+    "assets/shaders/tri_static.frag.sb",
+    "assets/shaders/tri_static.vert.sb"
+   ],
+   "same_manifest_files": {
+    "data/config/boot_config.json": {
+     "canonical": {
+      "size": 43321,
+      "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+     },
+     "interim": {
+      "size": 43321,
+      "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+     }
+    },
+    "analysis/fonts/font_atlas_manifest.json": {
+     "canonical": {
+      "size": 4096679,
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+     },
+     "interim": {
+      "size": 4096679,
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+     }
+    },
+    "data/ui/font_manifest.json": {
+     "canonical": {
+      "size": 57142,
+      "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+     },
+     "interim": {
+      "size": 57142,
+      "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+     }
+    },
+    "analysis/ui/runtime/ui_texture_index.json": {
+     "canonical": {
+      "size": 56881,
+      "sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694"
+     },
+     "interim": {
+      "size": 56881,
+      "sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694"
+     }
+    },
+    "analysis/ui/runtime/p18_flow_bindings.json": {
+     "canonical": {
+      "size": 294157,
+      "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+     },
+     "interim": {
+      "size": 294157,
+      "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+     }
+    },
+    "analysis/gameplay/story_bundle.json": {
+     "canonical": {
+      "size": 3475630,
+      "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+     },
+     "interim": {
+      "size": 3475630,
+      "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+     }
+    },
+    "data/audio/audio_cue_manifest.json": {
+     "canonical": {
+      "size": 125487,
+      "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+     },
+     "interim": {
+      "size": 125487,
+      "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+     }
+    },
+    "assets/manifest.json": {
+     "canonical": {
+      "size": 1131680,
+      "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+     },
+     "interim": {
+      "size": 1131680,
+      "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+     }
+    }
+   },
+   "prepared_manifest_files": {
+    "assets/prepared_movies_manifest.json": {
+     "canonical": {
+      "size": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+     },
+     "interim": {
+      "size": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+     }
+    },
+    "analysis/video/prepared_movies_manifest.json": {
+     "canonical": {
+      "size": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+     },
+     "interim": {
+      "size": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+     }
+    },
+    "movies/prepared_movies_manifest.json": {
+     "canonical": null,
+     "interim": null
+    }
+   }
+  }
+ },
+ "bootslice_runs": {
+  "source_5ad3c14a_clean": {
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "boot_notice",
+    "boot_logo",
+    "language_select",
+    "title"
+   ],
+   "ticks": 2482,
+   "simulated_seconds": 41.366667,
+   "trace_lines": 35,
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "error_code": "",
+   "error": "",
+   "logo": {
+    "variant": "EN",
+    "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "played": true,
+    "finished": true,
+    "duration_seconds": 40.541667
+   },
+   "warnings": [],
+   "media": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "variant": "EN",
+     "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+     "data_size": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "variant": "JP",
+     "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+     "data_size": 83685215,
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "variant": "SC",
+     "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+     "data_size": 53918832,
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    }
+   ],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 319,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\src5ad\\summary.json",
+   "cli_log": [
+    "ok=false",
+    "reached_title=false",
+    "final_phase=error",
+    "entered_states=boot_checks,loading,boot_notice,boot_logo,error",
+    "ticks=48",
+    "trace_lines=26",
+    "trace_hash=2a569a8e1a8c004d",
+    "assets_loaded=12/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "logo_played=true",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=0",
+    "error_code=MediaPlaybackFailed",
+    "error=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: D:/p01b_a39/uroot_canon_extract/uroot/analysis/video/video_inventory.json"
+   ]
+  },
+  "canonical_uroot_full": {
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "boot_notice",
+    "boot_logo",
+    "language_select",
+    "title"
+   ],
+   "ticks": 2482,
+   "simulated_seconds": 41.366667,
+   "trace_lines": 35,
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "error_code": "",
+   "error": "",
+   "logo": {
+    "variant": "EN",
+    "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "played": true,
+    "finished": true,
+    "duration_seconds": 40.541667
+   },
+   "warnings": [],
+   "media": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "variant": "EN",
+     "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+     "data_size": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "variant": "JP",
+     "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+     "data_size": 83685215,
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "variant": "SC",
+     "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+     "data_size": 53918832,
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    }
+   ],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 319,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\canon_full\\summary.json",
+   "cli_log": [
+    "ok=true",
+    "reached_title=true",
+    "final_phase=title",
+    "entered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title",
+    "ticks=2482",
+    "trace_lines=35",
+    "trace_hash=f476557f2ade1144",
+    "assets_loaded=12/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "logo_played=true",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=2",
+    "error_code=",
+    "error="
+   ]
+  },
+  "canonical_uroot_verify_golden": {
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "boot_notice",
+    "boot_logo",
+    "language_select",
+    "title"
+   ],
+   "ticks": 2482,
+   "simulated_seconds": 41.366667,
+   "trace_lines": 35,
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "error_code": "",
+   "error": "",
+   "logo": {
+    "variant": "EN",
+    "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "played": true,
+    "finished": true,
+    "duration_seconds": 40.541667
+   },
+   "warnings": [],
+   "media": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "variant": "EN",
+     "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+     "data_size": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "variant": "JP",
+     "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+     "data_size": 83685215,
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "variant": "SC",
+     "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+     "data_size": 53918832,
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    }
+   ],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 319,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\canon_golden\\summary.json",
+   "cli_log": [
+    "ok=true",
+    "reached_title=true",
+    "final_phase=title",
+    "entered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title",
+    "ticks=2482",
+    "trace_lines=35",
+    "trace_hash=f476557f2ade1144",
+    "assets_loaded=12/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "logo_played=true",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=2",
+    "error_code=",
+    "error=",
+    "golden_verified=319 keys"
+   ]
+  },
+  "interim_uroot_full": {
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "error"
+   ],
+   "ticks": 1,
+   "simulated_seconds": 0.016667,
+   "trace_lines": 9,
+   "trace_hash": "8aa089cfd8f274bd",
+   "assets_loaded": "0/12",
+   "error_code": "AssetMissing",
+   "error": "AssetMissing: missing asset: Boot.umap",
+   "logo": {
+    "variant": "",
+    "uri": "",
+    "played": false,
+    "finished": false,
+    "duration_seconds": 0.0
+   },
+   "warnings": [
+    "media: load analysis/video/video_inventory.json: cannot open file: D:/p01b_a39/uroot_interim_extract/uroot/analysis/video/video_inventory.json"
+   ],
+   "media": [],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 244,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\interim_full\\summary.json",
+   "cli_log": [
+    "ok=false",
+    "reached_title=false",
+    "final_phase=error",
+    "entered_states=boot_checks,loading,error",
+    "ticks=1",
+    "trace_lines=9",
+    "trace_hash=8aa089cfd8f274bd",
+    "assets_loaded=0/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=",
+    "logo_played=false",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=0",
+    "error_code=AssetMissing",
+    "error=AssetMissing: missing asset: Boot.umap"
+   ]
+  },
+  "interim_uroot_plus_3_canonical_pins": {
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "boot_notice",
+    "boot_logo",
+    "language_select",
+    "title"
+   ],
+   "ticks": 2482,
+   "simulated_seconds": 41.366667,
+   "trace_lines": 35,
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "error_code": "",
+   "error": "",
+   "logo": {
+    "variant": "EN",
+    "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "played": true,
+    "finished": true,
+    "duration_seconds": 40.541667
+   },
+   "warnings": [],
+   "media": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "variant": "EN",
+     "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+     "data_size": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "variant": "JP",
+     "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+     "data_size": 83685215,
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "variant": "SC",
+     "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+     "data_size": 53918832,
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    }
+   ],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 319,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\interim_plus_3pins\\summary.json",
+   "cli_log": [
+    "ok=true",
+    "reached_title=true",
+    "final_phase=title",
+    "entered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title",
+    "ticks=2482",
+    "trace_lines=35",
+    "trace_hash=f476557f2ade1144",
+    "assets_loaded=12/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "logo_played=true",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=2",
+    "error_code=",
+    "error="
+   ]
+  },
+  "canonical_uroot_minus_blueprint_probe": {
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "error"
+   ],
+   "ticks": 1,
+   "simulated_seconds": 0.016667,
+   "trace_lines": 9,
+   "trace_hash": "8aa089cfd8f274bd",
+   "assets_loaded": "0/12",
+   "error_code": "AssetMissing",
+   "error": "AssetMissing: missing asset: Boot.umap",
+   "logo": {
+    "variant": "",
+    "uri": "",
+    "played": false,
+    "finished": false,
+    "duration_seconds": 0.0
+   },
+   "warnings": [],
+   "media": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "variant": "EN",
+     "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+     "data_size": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "variant": "JP",
+     "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+     "data_size": 83685215,
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "variant": "SC",
+     "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+     "data_size": 53918832,
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    }
+   ],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 283,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\neg_no_pin1\\summary.json",
+   "cli_log": [
+    "ok=false",
+    "reached_title=false",
+    "final_phase=error",
+    "entered_states=boot_checks,loading,error",
+    "ticks=1",
+    "trace_lines=9",
+    "trace_hash=8aa089cfd8f274bd",
+    "assets_loaded=0/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=",
+    "logo_played=false",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=0",
+    "error_code=AssetMissing",
+    "error=AssetMissing: missing asset: Boot.umap"
+   ]
+  },
+  "canonical_uroot_minus_title_json": {
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "error"
+   ],
+   "ticks": 1,
+   "simulated_seconds": 0.016667,
+   "trace_lines": 9,
+   "trace_hash": "7a16c07247bdba74",
+   "assets_loaded": "0/12",
+   "error_code": "AssetMissing",
+   "error": "AssetMissing: missing asset: CS_Title_NewGame",
+   "logo": {
+    "variant": "",
+    "uri": "",
+    "played": false,
+    "finished": false,
+    "duration_seconds": 0.0
+   },
+   "warnings": [],
+   "media": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "variant": "EN",
+     "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+     "data_size": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "variant": "JP",
+     "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+     "data_size": 83685215,
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "variant": "SC",
+     "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+     "data_size": 53918832,
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    }
+   ],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 283,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\neg_no_pin2\\summary.json",
+   "cli_log": [
+    "ok=false",
+    "reached_title=false",
+    "final_phase=error",
+    "entered_states=boot_checks,loading,error",
+    "ticks=1",
+    "trace_lines=9",
+    "trace_hash=7a16c07247bdba74",
+    "assets_loaded=0/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=",
+    "logo_played=false",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=0",
+    "error_code=AssetMissing",
+    "error=AssetMissing: missing asset: CS_Title_NewGame"
+   ]
+  },
+  "canonical_uroot_minus_video_inventory": {
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "boot_notice",
+    "boot_logo",
+    "error"
+   ],
+   "ticks": 48,
+   "simulated_seconds": 0.8,
+   "trace_lines": 26,
+   "trace_hash": "2a569a8e1a8c004d",
+   "assets_loaded": "12/12",
+   "error_code": "MediaPlaybackFailed",
+   "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: D:/p01b_a39/uroot_canon_extract/uroot/analysis/video/video_inventory.json",
+   "logo": {
+    "variant": "EN",
+    "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "played": true,
+    "finished": false,
+    "duration_seconds": 0.0
+   },
+   "warnings": [
+    "media: load analysis/video/video_inventory.json: cannot open file: D:/p01b_a39/uroot_canon_extract/uroot/analysis/video/video_inventory.json"
+   ],
+   "media": [],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 262,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\neg_no_pin3\\summary.json",
+   "cli_log": [
+    "ok=false",
+    "reached_title=false",
+    "final_phase=error",
+    "entered_states=boot_checks,loading,boot_notice,boot_logo,error",
+    "ticks=48",
+    "trace_lines=26",
+    "trace_hash=2a569a8e1a8c004d",
+    "assets_loaded=12/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "logo_played=true",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=0",
+    "error_code=MediaPlaybackFailed",
+    "error=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: D:/p01b_a39/uroot_canon_extract/uroot/analysis/video/video_inventory.json"
+   ]
+  },
+  "canonical_uroot_with_stale_interim_manifest": {
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "boot_notice",
+    "boot_logo",
+    "language_select",
+    "title"
+   ],
+   "ticks": 2482,
+   "simulated_seconds": 41.366667,
+   "trace_lines": 35,
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "error_code": "",
+   "error": "",
+   "logo": {
+    "variant": "EN",
+    "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "played": true,
+    "finished": true,
+    "duration_seconds": 40.541667
+   },
+   "warnings": [],
+   "media": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "variant": "EN",
+     "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+     "data_size": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "variant": "JP",
+     "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+     "data_size": 83685215,
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "variant": "SC",
+     "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+     "data_size": 53918832,
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "duration_seconds": 40.541667,
+     "width": 1920,
+     "height": 1080,
+     "metadata_verified": true,
+     "payload_present": false,
+     "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+    }
+   ],
+   "golden_format": "boot-slice-golden-v1",
+   "golden_entry_count": 319,
+   "summary_path": "D:\\p01b_a39\\bootslice_run\\canon_stale_manifest\\summary.json",
+   "cli_log": [
+    "ok=true",
+    "reached_title=true",
+    "final_phase=title",
+    "entered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title",
+    "ticks=2482",
+    "trace_lines=35",
+    "trace_hash=f476557f2ade1144",
+    "assets_loaded=12/12",
+    "active_language=en",
+    "ui_language=en",
+    "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "logo_played=true",
+    "save_mode=persistence",
+    "save_recovered=false",
+    "save_writes=2",
+    "error_code=",
+    "error="
+   ]
+  },
+  "canonical_assets": [
+   {
+    "asset_id": "Boot.umap",
+    "kind": "map",
+    "role": "blueprint_probe",
+    "primary_source": "analysis/gameplay/blueprint_probe.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   },
+   {
+    "asset_id": "BP_GameMode_Boot",
+    "kind": "blueprint",
+    "role": "blueprint_probe",
+    "primary_source": "analysis/gameplay/blueprint_probe.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   },
+   {
+    "asset_id": "BP_PlayerController_Boot",
+    "kind": "blueprint",
+    "role": "blueprint_probe",
+    "primary_source": "analysis/gameplay/blueprint_probe.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   },
+   {
+    "asset_id": "WB_Boot",
+    "kind": "widget_layout",
+    "role": "widget_layout",
+    "primary_source": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 38330,
+    "sha256": "52460b28317e60efd638e8904b4703e128fa5fd2be6df08a0b5f585413597d75"
+   },
+   {
+    "asset_id": "WB_LanguageSelect",
+    "kind": "widget_layout",
+    "role": "widget_layout",
+    "primary_source": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 12439,
+    "sha256": "e29e34ec6ef72df41fed38954a5a9610e290931731f2da71e6e5229768b1a406"
+   },
+   {
+    "asset_id": "WB_Title",
+    "kind": "widget_layout",
+    "role": "widget_layout",
+    "primary_source": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 218373,
+    "sha256": "1be7cd65857598857e65604dfafd5c12827d7dfa3561320131900a834c16f646"
+   },
+   {
+    "asset_id": "WB_Title_Logo",
+    "kind": "widget_layout",
+    "role": "widget_layout",
+    "primary_source": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 7396,
+    "sha256": "b2fb8aba7e76380964efc8afb66a27645d48e678765251ad5ea4b3ed2b518cd4"
+   },
+   {
+    "asset_id": "WB_Setting",
+    "kind": "widget_layout",
+    "role": "widget_layout",
+    "primary_source": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 81331,
+    "sha256": "569cd6d9cd49346cf3e6c2caa0bf6bfd9572c537f240f37dbf393b4d13f17b7b"
+   },
+   {
+    "asset_id": "CS_Title_NewGame",
+    "kind": "event_script",
+    "role": "event_script",
+    "primary_source": "analysis/gameplay/extracted/event_scripts/title.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   },
+   {
+    "asset_id": "CS_Title_Continue",
+    "kind": "event_script",
+    "role": "event_script",
+    "primary_source": "analysis/gameplay/extracted/event_scripts/title.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   },
+   {
+    "asset_id": "CS_Title_Settings",
+    "kind": "event_script",
+    "role": "event_script",
+    "primary_source": "analysis/gameplay/extracted/event_scripts/title.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   },
+   {
+    "asset_id": "CS_Title_Exit",
+    "kind": "event_script",
+    "role": "event_script",
+    "primary_source": "analysis/gameplay/extracted/event_scripts/title.json",
+    "present": true,
+    "loaded": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   }
+  ],
+  "canonical_ui_screens": [
+   {
+    "phase": "notice",
+    "asset": "WB_Boot",
+    "language": "en",
+    "node_count": 12,
+    "drawn_count": 11,
+    "focusable_count": 0,
+    "text_count": 3,
+    "appended_language_buttons": 0,
+    "texts": [
+     {
+      "path": "Root/Attention/TextBlock_Heading",
+      "key": "SYS_ATTENTION_010",
+      "text": "A Request from Hell's Bar"
+     },
+     {
+      "path": "Root/Attention/TextBlock_Body",
+      "key": "SYS_ATTENTION_020",
+      "text": "This game contains depictions of alcohol and drinking.\n\nWhen it comes to Hell's liquor, drink as much as you like.\nWith real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.\n\nIn your match against the demon, wager your soul if you must, but never your life.\n\nAnd now, cheers to Hell."
+     },
+     {
+      "path": "Root/SkipButton/SkipButton/LabelText",
+      "key": "D651668342C85F92565DEB8F88AE0DA8",
+      "text": "\u30b9\u30ad\u30c3\u30d7"
+     }
+    ],
+    "language_labels": []
+   },
+   {
+    "phase": "logo",
+    "asset": "WB_Title_Logo",
+    "language": "en",
+    "node_count": 4,
+    "drawn_count": 2,
+    "focusable_count": 0,
+    "text_count": 0,
+    "appended_language_buttons": 0,
+    "texts": [],
+    "language_labels": []
+   },
+   {
+    "phase": "language_select",
+    "asset": "WB_LanguageSelect",
+    "language": "en",
+    "node_count": 84,
+    "drawn_count": 69,
+    "focusable_count": 16,
+    "text_count": 16,
+    "appended_language_buttons": 15,
+    "texts": [
+     {
+      "path": "Root/Content/DecideButton/NavButton/NavText",
+      "key": "SYS_05BTN_SET_051",
+      "text": "Confirm"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_0/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "English"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_1/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "\u65e5\u672c\u8a9e"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_2/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "\u7b80\u4f53\u4e2d\u6587"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_3/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "\u7e41\u9ad4\u4e2d\u6587"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_4/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "\ud55c\uad6d\uc5b4"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_5/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_6/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "Fran\u00e7ais"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_7/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "Deutsch"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_8/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "Espa\u00f1ol (Espa\u00f1a)"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_9/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "Espa\u00f1ol (Latinoam\u00e9rica)"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_10/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "Italiano"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_11/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "Portugu\u00eas (Brasil)"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_12/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "Polski"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_13/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "T\u00fcrk\u00e7e"
+     },
+     {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_14/Overlay_Root/NavButton/NavText",
+      "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+      "text": "\u0e44\u0e17\u0e22"
+     }
+    ],
+    "language_labels": [
+     "English",
+     "\u65e5\u672c\u8a9e",
+     "\u7b80\u4f53\u4e2d\u6587",
+     "\u7e41\u9ad4\u4e2d\u6587",
+     "\ud55c\uad6d\uc5b4",
+     "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+     "Fran\u00e7ais",
+     "Deutsch",
+     "Espa\u00f1ol (Espa\u00f1a)",
+     "Espa\u00f1ol (Latinoam\u00e9rica)",
+     "Italiano",
+     "Portugu\u00eas (Brasil)",
+     "Polski",
+     "T\u00fcrk\u00e7e",
+     "\u0e44\u0e17\u0e22"
+    ]
+   },
+   {
+    "phase": "title",
+    "asset": "WB_Title",
+    "language": "en",
+    "node_count": 73,
+    "drawn_count": 54,
+    "focusable_count": 10,
+    "text_count": 17,
+    "appended_language_buttons": 0,
+    "texts": [
+     {
+      "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+      "key": "SYS_05BTN_MNU_030",
+      "text": "NEW"
+     },
+     {
+      "path": "Root/VerticalBox_1/Overlay_Issue/Text_Issue",
+      "key": "SYS_05BTN_TTL_060",
+      "text": "Report a Bug"
+     },
+     {
+      "path": "Root/Box_StreamGuide/Overlay_StreamGuide/Text_StreamGuide",
+      "key": "SYS_05BTN_TTL_063",
+      "text": "streaming guidelines"
+     },
+     {
+      "path": "Root/Version",
+      "key": "SYS_VERSION_DEMO_000",
+      "text": "DEMO"
+     },
+     {
+      "path": "Root/\u00a9Alliance Arts Inc.",
+      "key": "SYS_COPYRIGHT",
+      "text": "\u00a9Alliance Arts Inc."
+     },
+     {
+      "path": "Root/VerticalBox_0/Button_NewGame/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_000",
+      "text": "New Game"
+     },
+     {
+      "path": "Root/VerticalBox_0/Button_Continue/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_010",
+      "text": "Continue"
+     },
+     {
+      "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_005",
+      "text": "99 Showdowns in Hell"
+     },
+     {
+      "path": "Root/VerticalBox_0/Button_Setting/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_020",
+      "text": "Settings"
+     },
+     {
+      "path": "Root/VerticalBox_0/Button_Exit/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_030",
+      "text": "Quit Game"
+     },
+     {
+      "path": "Root/VerticalBox_1/Button_Discord/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_040",
+      "text": "Discord"
+     },
+     {
+      "path": "Root/VerticalBox_1/Button_Twitter/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_050",
+      "text": "X (Twitter)"
+     },
+     {
+      "path": "Root/VerticalBox_1/Button_Credits/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_061",
+      "text": "CREDITS"
+     },
+     {
+      "path": "Root/Button_DeleteSaveGame/NavButton/NavText",
+      "key": "SYS_05BTN_TTL_070",
+      "text": "Delete Save Data"
+     },
+     {
+      "path": "Root/WB_MainGame_DialogueText/HorizontalBox_0/WidgetSwitcher_0/Overlay_54/TextBlock_1Line_Size",
+      "key": "DB98014D4BBC4B0D1A9DEC9835EF674C",
+      "text": "WWWWWWWWWWWWW"
+     },
+     {
+      "path": "Root/WB_MainGame_DialogueText/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay/TextBlock_2Line_Size_0",
+      "key": "75DB2B90495B04861C1FCF9F442A83EB",
+      "text": "WWWWWWWWWWWWW"
+     },
+     {
+      "path": "Root/WB_MainGame_DialogueText/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay_1/TextBlock_2Line_Size_1",
+      "key": "5D26D8A044A67BEF95D91DB5E2E1FF3D",
+      "text": "WWWWWWWWWWWWW"
+     }
+    ],
+    "language_labels": []
+   }
+  ],
+  "canonical_languages": [
+   {
+    "order": 0,
+    "boot_code": "en",
+    "ui_language_id": "en",
+    "key": "SYS_05BTN_LNG_000",
+    "label": "English",
+    "found": true
+   },
+   {
+    "order": 1,
+    "boot_code": "ja",
+    "ui_language_id": "ja",
+    "key": "SYS_05BTN_LNG_010",
+    "label": "\u65e5\u672c\u8a9e",
+    "found": true
+   },
+   {
+    "order": 2,
+    "boot_code": "zh-Hans",
+    "ui_language_id": "zh-Hans",
+    "key": "SYS_05BTN_LNG_020",
+    "label": "\u7b80\u4f53\u4e2d\u6587",
+    "found": true
+   },
+   {
+    "order": 3,
+    "boot_code": "zh-Hant",
+    "ui_language_id": "zh-Hant",
+    "key": "SYS_05BTN_LNG_030",
+    "label": "\u7e41\u9ad4\u4e2d\u6587",
+    "found": true
+   },
+   {
+    "order": 4,
+    "boot_code": "ko",
+    "ui_language_id": "ko",
+    "key": "SYS_05BTN_LNG_040",
+    "label": "\ud55c\uad6d\uc5b4",
+    "found": true
+   },
+   {
+    "order": 5,
+    "boot_code": "ru",
+    "ui_language_id": "ru",
+    "key": "SYS_05BTN_LNG_050",
+    "label": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+    "found": true
+   },
+   {
+    "order": 6,
+    "boot_code": "fr",
+    "ui_language_id": "fr",
+    "key": "SYS_05BTN_LNG_060",
+    "label": "Fran\u00e7ais",
+    "found": true
+   },
+   {
+    "order": 7,
+    "boot_code": "de",
+    "ui_language_id": "de",
+    "key": "SYS_05BTN_LNG_070",
+    "label": "Deutsch",
+    "found": true
+   },
+   {
+    "order": 8,
+    "boot_code": "es-ES",
+    "ui_language_id": "es",
+    "key": "SYS_05BTN_LNG_080",
+    "label": "Espa\u00f1ol (Espa\u00f1a)",
+    "found": true
+   },
+   {
+    "order": 9,
+    "boot_code": "es-419",
+    "ui_language_id": "es-419",
+    "key": "SYS_05BTN_LNG_090",
+    "label": "Espa\u00f1ol (Latinoam\u00e9rica)",
+    "found": true
+   },
+   {
+    "order": 10,
+    "boot_code": "it",
+    "ui_language_id": "it",
+    "key": "SYS_05BTN_LNG_100",
+    "label": "Italiano",
+    "found": true
+   },
+   {
+    "order": 11,
+    "boot_code": "pt-BR",
+    "ui_language_id": "pt-BR",
+    "key": "SYS_05BTN_LNG_110",
+    "label": "Portugu\u00eas (Brasil)",
+    "found": true
+   },
+   {
+    "order": 12,
+    "boot_code": "pl",
+    "ui_language_id": "pl",
+    "key": "SYS_05BTN_LNG_120",
+    "label": "Polski",
+    "found": true
+   },
+   {
+    "order": 13,
+    "boot_code": "tr",
+    "ui_language_id": "tr",
+    "key": "SYS_05BTN_LNG_130",
+    "label": "T\u00fcrk\u00e7e",
+    "found": true
+   },
+   {
+    "order": 14,
+    "boot_code": "th",
+    "ui_language_id": "th",
+    "key": "SYS_05BTN_LNG_140",
+    "label": "\u0e44\u0e17\u0e22",
+    "found": true
+   }
+  ]
+ },
+ "bootslice_cli_sha256": "6daed43b15b5a5d2da18c4141469aea02eebcede63b794cea40cf73a3fc87ae4",
+ "bootslice_cli_path": "C:\\dgps4-a39\\work\\p93_build39\\bin\\dg_boot_slice_cli.exe",
+ "golden_source": {
+  "path": "C:\\dgps4-a39\\work\\src_5ad3c14a\\tests\\bootslice\\golden\\boot_slice_golden.txt",
+  "sha256": "1f09f5741bde71fd57808d56f97a117dde9b5980a3602e9b94fb7f364c3467de",
+  "entry_count": 319
+ }
+}
