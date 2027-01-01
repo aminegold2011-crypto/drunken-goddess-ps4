@@ -1,9 +1,9 @@
 {
   "binaries": {
-    "boot_harness_cli": "C:\\dgps4-a22\\work\\build_fix12c\\bin\\dg_boot_harness_cli.exe",
-    "boot_harness_cli_sha256": "d54132041ab4e859a63c80f5dce54e62f05a08d3b95e5ed1f166bd38fa47dfa3",
-    "playthrough": "C:\\dgps4-a22\\work\\build_fix12c\\bin\\dg_playthrough.exe",
-    "playthrough_sha256": "36200e3f5e231deefb71c90d5cb128f672ee52e745ca15682abc2d6e696f1503"
+    "boot_harness_cli": "C:\\dgps4-a25\\work\\build_fix12a\\bin\\dg_boot_harness_cli.exe",
+    "boot_harness_cli_sha256": "88370b058bf1f3e30505fa4d7215391e2f3d054d7ff14d7f083f90bc5800258b",
+    "playthrough": "C:\\dgps4-a25\\work\\build_fix12a\\bin\\dg_playthrough.exe",
+    "playthrough_sha256": "e8e5eb406c929759e6ef39afe5ea3defbf29b21d74b71caad7ae97184ef46fb1"
   },
   "checks": {
     "audio_provenance": {
@@ -41,7 +41,7 @@
       "table_generator_check": {
         "pass": true,
         "stderr": "",
-        "stdout": "OK C:\\dgps4-a22\\repo\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+        "stdout": "OK C:\\dgps4-a25\\repo\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
       },
       "table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
       "ticks": [
@@ -76,14 +76,14 @@
     "determinism": {
       "errors": [],
       "pass": true,
-      "records": 769,
+      "records": 770,
       "save_files_identical": {
         "save_state/GameData.sav": true,
         "save_state/GameUserSettings.ini": true,
         "save_state/SystemData.sav": true
       },
-      "trace_bytes": 106311,
-      "trace_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+      "trace_bytes": 106429,
+      "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     },
     "linkage": {
       "errors": [],
@@ -129,10 +129,10 @@
       "pass": true,
       "returncode": 0,
       "stderr": "",
-      "stdout": "VALID trace=C:\\dgps4-a22\\work\\fix12_agent22\\agent9_work\\run1\\trace.jsonl records=769 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+      "stdout": "VALID trace=C:\\dgps4-a25\\work\\a9host\\run1\\trace.jsonl records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     },
     "p20_profile": {
-      "body_records": 767,
+      "body_records": 768,
       "cue_record_types_present": [
         "audio",
         "event",
@@ -157,7 +157,7 @@
         "video"
       ],
       "pass": true,
-      "records": 769,
+      "records": 770,
       "save_digest_pairs": [
         "GameData",
         "SystemData",
@@ -181,11 +181,11 @@
     "p20_trace_tool": {
       "pass": true,
       "result": {
-        "bytes": 106311,
+        "bytes": 106429,
         "canonical": true,
         "checks": [
           {
-            "detail": "769 records validated against dg-parity-trace-v1",
+            "detail": "770 records validated against dg-parity-trace-v1",
             "id": "schema",
             "ok": true
           },
@@ -236,7 +236,7 @@
         ],
         "cues": {
           "audio": 13,
-          "event": 595,
+          "event": 596,
           "input": 39,
           "save": 8,
           "ui": 32,
@@ -263,7 +263,7 @@
         "pass": true,
         "record_counts": {
           "audio": 13,
-          "event": 595,
+          "event": 596,
           "header": 1,
           "input": 39,
           "save": 8,
@@ -273,7 +273,7 @@
           "ui": 32,
           "video": 2
         },
-        "records": 769,
+        "records": 770,
         "required_cue_types": [
           "input",
           "event",
@@ -350,7 +350,7 @@
         },
         "scenario": "p20.full_playthrough",
         "schema": "dg-p20-trace-check-v1",
-        "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
         "source": "port",
         "state_screens": [
           "boot",
@@ -373,7 +373,7 @@
       "returncode": 0,
       "stderr": "",
       "stdout": "",
-      "tool": "C:\\dgps4-a22\\repo\\tools\\parity\\p20_trace_tool.py",
+      "tool": "C:\\dgps4-a25\\repo\\tools\\parity\\p20_trace_tool.py",
       "tool_sha256": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
     "save_load": {
@@ -630,27 +630,27 @@
   },
   "gaps": [],
   "pass": true,
-  "repo": "C:\\dgps4-a22\\repo",
+  "repo": "C:\\dgps4-a25\\repo",
   "runs": [
     {
-      "dir": "C:\\dgps4-a22\\work\\fix12_agent22\\agent9_work\\run1",
-      "records": 769,
+      "dir": "C:\\dgps4-a25\\work\\a9host\\run1",
+      "records": 770,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 trace=C:\\dgps4-a22\\work\\fix12_agent22\\agent9_work\\run1/trace.jsonl",
+      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\\dgps4-a25\\work\\a9host\\run1/trace.jsonl",
       "summary": {
-        "body_records": 767,
+        "body_records": 768,
         "counters": {
           "audio_cue_bgm": 4,
           "audio_cue_one_shot": 9,
           "audio_cue_records": 13,
           "audio_cue_scripts": 4,
-          "body_records": 767,
+          "body_records": 768,
           "boot_harness_records": 108,
           "boot_harness_ticks": 2550,
           "final_tick": 2795,
           "menu_bound": 27,
-          "records": 769,
+          "records": 770,
           "result_bound": 37,
           "result_status_rows": 4,
           "save_profile_bytes": 4623,
@@ -677,7 +677,7 @@
           "search_events": 8,
           "search_log_hash_low32": 240265576,
           "search_rabbit_coin": 50,
-          "session_entries": 597,
+          "session_entries": 598,
           "session_score_records": 1,
           "session_states": 15,
           "session_ticks": 153
@@ -687,13 +687,13 @@
         "notes": [
           "boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -> menu (no title_action exit record)",
           "menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select",
-          "bar_round = r15 run_full_round_scenario(seed=20261229) entries=597 ticks=153 fnv_hash=a6ce4727d645f155; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)",
+          "bar_round = r15 run_full_round_scenario(seed=20261229) entries=598 ticks=153 fnv_hash=84d8b725fc947348; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)",
           "search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968",
           "result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37",
           "save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files"
         ],
         "ok": true,
-        "records": 769,
+        "records": 770,
         "screens": [
           "boot",
           "title",
@@ -708,31 +708,31 @@
           "pause",
           "video"
         ],
-        "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
       },
-      "trace": "C:\\dgps4-a22\\work\\fix12_agent22\\agent9_work\\run1\\trace.jsonl",
-      "trace_bytes": 106311,
-      "trace_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+      "trace": "C:\\dgps4-a25\\work\\a9host\\run1\\trace.jsonl",
+      "trace_bytes": 106429,
+      "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     },
     {
-      "dir": "C:\\dgps4-a22\\work\\fix12_agent22\\agent9_work\\run2",
-      "records": 769,
+      "dir": "C:\\dgps4-a25\\work\\a9host\\run2",
+      "records": 770,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 trace=C:\\dgps4-a22\\work\\fix12_agent22\\agent9_work\\run2/trace.jsonl",
+      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\\dgps4-a25\\work\\a9host\\run2/trace.jsonl",
       "summary": {
-        "body_records": 767,
+        "body_records": 768,
         "counters": {
           "audio_cue_bgm": 4,
           "audio_cue_one_shot": 9,
           "audio_cue_records": 13,
           "audio_cue_scripts": 4,
-          "body_records": 767,
+          "body_records": 768,
           "boot_harness_records": 108,
           "boot_harness_ticks": 2550,
           "final_tick": 2795,
           "menu_bound": 27,
-          "records": 769,
+          "records": 770,
           "result_bound": 37,
           "result_status_rows": 4,
           "save_profile_bytes": 4623,
@@ -759,7 +759,7 @@
           "search_events": 8,
           "search_log_hash_low32": 240265576,
           "search_rabbit_coin": 50,
-          "session_entries": 597,
+          "session_entries": 598,
           "session_score_records": 1,
           "session_states": 15,
           "session_ticks": 153
@@ -769,13 +769,13 @@
         "notes": [
           "boot/title/pause/settings prefix = dg_boot_harness replay_boot_flow records 0..2549; the scripted Quit Game tail after the final title_entered event is omitted so the playthrough continues Title -> menu (no title_action exit record)",
           "menu = extracted WB_DifficultySelect driven by UiFlowRuntime scenario difficulty_select + scoring_ui::bind_difficulty_select",
-          "bar_round = r15 run_full_round_scenario(seed=20261229) entries=597 ticks=153 fnv_hash=a6ce4727d645f155; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)",
+          "bar_round = r15 run_full_round_scenario(seed=20261229) entries=598 ticks=153 fnv_hash=84d8b725fc947348; WB_MainGame/WB_MainGame_Board mounted from extracted layouts; 13 audio cue records from 4 executed scripts via recovered p13 table; session scripts executed via StoryScriptRunner over decoded story_bundle.json (56 executions, 974 commands, 0 faults)",
           "search = r18 SearchRuntime(default_catalog): start_search_from_lose, execute_interaction(ToiletMirror), collect_soul_at_spot(WallMirror, SOULS_SPECIAL_SILVER01), resolve_rabbit(RabbitBarTable) +50 coins, reduce_search_count; events=8 hash=6851bd110e522968",
           "result = WB_GameOver + WB_Choise mounted over real WB_MainGame layout; growth transition input matches the r15 GameOver trace (xp 0, level 1, run alcohol 0); status rows=4 bound=37",
           "save/load = recovered p73 dg_save format: GVAS BCS_SaveGame (GameData.sav), GVAS BCS_SystemSaveGame (SystemData.sav), GameUserSettings.ini [/Script/Bacchus.BCS_GameUserSettings]; bytes written by the recovered serializers, re-read from disk and parsed by the recovered loaders; digests/sizes read from the written files"
         ],
         "ok": true,
-        "records": 769,
+        "records": 770,
         "screens": [
           "boot",
           "title",
@@ -790,37 +790,20 @@
           "pause",
           "video"
         ],
-        "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
       },
-      "trace": "C:\\dgps4-a22\\work\\fix12_agent22\\agent9_work\\run2\\trace.jsonl",
-      "trace_bytes": 106311,
-      "trace_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+      "trace": "C:\\dgps4-a25\\work\\a9host\\run2\\trace.jsonl",
+      "trace_bytes": 106429,
+      "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     }
   ],
   "schema": "dgps4.p20-agent9-host-integration/1",
   "source_state": {
     "dirty": [
-      " M analysis/gameplay/r15_full_round_trace.txt",
       " M analysis/parity/p20_agent21_reference_flow_evidence.json",
-      " M analysis/parity/p20_full_playthrough.trace.jsonl",
-      " M analysis/parity/p20_trace_golden.json",
       " M docs/gameplay/session_controller.md",
       " M docs/parity_playthrough.md",
-      " M tests/gameplay/CMakeLists.txt",
-      " M tests/gameplay/test_main_game_session_evidence.cpp",
-      " M tests/gameplay/test_main_game_session_scenario.cpp",
-      " M tests/gameplay/test_story_script_runner.cpp",
-      " M tests/parity/test_p20_agent21_reference_flow.py",
-      " M tests/parity/test_p20_agent47_scoring_flow_audit.py",
-      " M tests/playthrough/CMakeLists.txt",
-      " M tests/playthrough/test_playthrough.cpp",
-      " M tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
-      " M tests/ps4_app/test_runtime_engine.cpp",
-      " M tests/ps4_app/test_runtime_real_flow.cpp",
-      " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
-      " M tools/parity/p20_agent47_scoring_flow_audit.py",
-      "?? reports/evidence/fix12/agent22c/",
-      "?? tools/parity/fix12_agent22c_retry_witness_ledger.py"
+      " M src/gameplay/main_game_session.cpp"
     ],
     "file_sha256": {
       "CMakeLists.txt": "53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327",
@@ -831,7 +814,7 @@
       "src/playthrough/playthrough_main.cpp": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f",
       "tools/parity/p20_trace_tool.py": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
-    "head": "522ffa4918f0028902af8d2697e45ef2c3e83862"
+    "head": "c3eaa84a5e2a649e63f7edb2909565dd32a33e77"
   },
   "tool": "tools/parity/p20_agent9_host_integration_check.py",
   "warnings": [
