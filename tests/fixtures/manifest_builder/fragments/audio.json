@@ -1,0 +1,54 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "e03-audio/1.0",
+  "notes": "synthetic fixture audio payloads (not game content)",
+  "entries": [
+    {
+      "path": "audio/se/click",
+      "type": "audio",
+      "format": "pcm_s16le",
+      "source": "../source/audio/se_click.bin",
+      "residency": "ondemand",
+      "priority": 100,
+      "meta": {
+        "sample_rate": 8000,
+        "channels": 1,
+        "sample_format": "s16le",
+        "duration_ms": 32,
+        "loop": false
+      }
+    },
+    {
+      "path": "audio/bgm/title_theme",
+      "type": "audio",
+      "format": "ogg_vorbis",
+      "source": "../source/audio/bgm_title_theme.bin",
+      "residency": "stream",
+      "priority": 80,
+      "chunk_size": 4096,
+      "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "vorbis",
+        "duration_ms": 1000,
+        "loop": true,
+        "bitrate_kbps": 160
+      }
+    },
+    {
+      "path": "audio/voice/tutorial_01",
+      "type": "audio",
+      "format": "ogg_vorbis",
+      "source": "../source/audio/voice_tutorial_01.bin",
+      "residency": "stream",
+      "priority": 200,
+      "chunk_size": 4096,
+      "meta": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "sample_format": "vorbis",
+        "duration_ms": 500
+      }
+    }
+  ]
+}
