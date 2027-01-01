@@ -70,7 +70,7 @@ env:
   LIBSSL11_DEB_SHA256: "82e424d50e144320319414a1964d3a980abde4bc39fc7d8c2885819328cb5cb4"
   LIBSSL11_ROOT: "/opt/pacbrew/ps4/libssl1.1"
   PS4_OUT_DIR: "${{ github.workspace }}/emu-out"
-  PS4_BUILD_ROOT: "${{ runner.temp }}/dgps4-emu-build"
+  PS4_BUILD_ROOT: "${{ github.workspace }}/emu-build"
   BUNDLE_DIR: "${{ github.workspace }}/bundle-v2"
 
 jobs:
