@@ -1,0 +1,791 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "tools/gameplay/GameplayExtractor",
+    "version": "1.0.0",
+    "runtime": ".NET 10 / CUE4Parse 1.2.2.202612",
+    "engineVersionGame": "EGame.GAME_UE5_6",
+    "mappings": "usmap generated from original shipping exe via UsmapGenerator (not committed)"
+  },
+  "source": {
+    "game": "Drunken Goddess Reflux (PUKEY_GODDESS_SHOT_TRICK) original Windows UE5 build",
+    "originalDir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+    "paksDir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks",
+    "exe": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "mountedFiles": 9998,
+    "bacchusUassets": 3651
+  },
+  "stats": {
+    "bacchusUassets": 3651,
+    "packagesLoaded": 3651,
+    "packageLoadFailures": 0,
+    "rootUnavailable": 0,
+    "packagesWithDecodeLogs": 368,
+    "inScopeAssetCount": 1294,
+    "genericScopeRecords": 258,
+    "dataTables": 3,
+    "localizeTables": 17,
+    "eventScripts": 127,
+    "soundWaves": 890,
+    "soundCues": 5,
+    "soundSystemAssets": 11,
+    "writtenFilesIncludingManifest": 60
+  },
+  "bacchusRootClassCounts": {
+    "BCS_AbilitySet": 1,
+    "BCS_BartenderSelectGlassAlgorithmDataAsset": 1,
+    "BCS_ChobiAssetTable": 1,
+    "BCS_DrinkDataAsset": 12,
+    "BCS_DrinkDeckTemplateDataAsset": 4,
+    "BCS_DrinkerDataAsset": 2,
+    "BCS_EventScriptDataAsset": 1,
+    "BCS_FamAnimationDataAsset": 83,
+    "BCS_FamMouthDataAsset": 1,
+    "BCS_FamSkillItemDataAsset": 19,
+    "BCS_FamTrickCutInDataAsset": 1,
+    "BCS_GameLevelDataAsset": 5,
+    "BCS_InputConfig": 1,
+    "BCS_InteractPointDataAsset": 14,
+    "BCS_KeyItemDataAsset": 3,
+    "BCS_LevelLookDataAsset": 3,
+    "BCS_MainGameRuleDataAsset": 1,
+    "BCS_NegaPulseDataAsset": 1,
+    "BCS_PostProcessDarkBlendable": 2,
+    "BCS_SearchModeCharacterDataAsset": 1,
+    "BCS_SkillItemDataAsset": 21,
+    "BCS_SkillItemDeckDataAsset": 1,
+    "BCS_SoulDataAsset": 54,
+    "BCS_StaffRollDataAsset": 3,
+    "BCS_SubmixEffectVoiceReflectionsPreset": 2,
+    "BCS_TipsDataAsset": 1,
+    "BlueprintGeneratedClass": 161,
+    "CBS_ScriptAsset": 126,
+    "CameraAsset": 1,
+    "CameraRigAsset": 11,
+    "CameraShakeAsset": 2,
+    "CameraVariableCollection": 3,
+    "ChooserTable": 2,
+    "CurveFloat": 3,
+    "CurveVector": 3,
+    "DataTable": 3,
+    "FileMediaSource": 85,
+    "Font": 20,
+    "FontFace": 18,
+    "InputAction": 13,
+    "InputMappingContext": 6,
+    "LevelSequence": 2,
+    "LocalizeTextData": 17,
+    "Material": 64,
+    "MaterialFunction": 1,
+    "MaterialInstanceConstant": 154,
+    "MaterialParameterCollection": 1,
+    "MediaPlayer": 7,
+    "MediaTexture": 7,
+    "NiagaraSystem": 5,
+    "PaperFlipbook": 74,
+    "PaperSprite": 527,
+    "SIB_SteamInputActionMappings": 1,
+    "SoundAttenuation": 1,
+    "SoundClass": 4,
+    "SoundCue": 5,
+    "SoundMix": 1,
+    "SoundSubmix": 2,
+    "SoundWave": 890,
+    "StaticMesh": 88,
+    "SubmixEffectReverbPreset": 1,
+    "TargetingPreset": 1,
+    "Texture2D": 993,
+    "Texture2DArray": 9,
+    "WB_ApproachMessage_C": 1,
+    "WB_AutoSaveToast_C": 1,
+    "WB_Boot_C": 1,
+    "WB_CardBurnFX_C": 1,
+    "WB_ChoiseHandItem_Right_C": 1,
+    "WB_ChoiseSimpleButton_C": 1,
+    "WB_ChoiseSimple_C": 1,
+    "WB_Choise_C": 1,
+    "WB_CoinFlipResult_C": 1,
+    "WB_CoinFlip_C": 1,
+    "WB_Coin_C": 1,
+    "WB_ComicEvent_C": 1,
+    "WB_CommonButton_C": 1,
+    "WB_CommonDialogue_C": 1,
+    "WB_CommonDialogue_ForSearch_C": 1,
+    "WB_Common_Frame_C": 1,
+    "WB_Common_OperateGuideItem_C": 1,
+    "WB_Common_OperateGuide_C": 1,
+    "WB_Common_SkipButton_C": 1,
+    "WB_Common_TrickCancelButton_C": 1,
+    "WB_Credits_C": 1,
+    "WB_DifficultyCard_C": 1,
+    "WB_DifficultySelect_C": 1,
+    "WB_Ending_C": 1,
+    "WB_Ending_Kari_C": 1,
+    "WB_GameMenu_C": 1,
+    "WB_GameMenu_OpenButton_C": 1,
+    "WB_GameMenu_QuitDialogue_C": 1,
+    "WB_GameMenu_SoulButton_C": 1,
+    "WB_GameOver_C": 1,
+    "WB_GameOver_Gauge_C": 1,
+    "WB_GameOver_StatusUp_C": 1,
+    "WB_GlassLabel_C": 1,
+    "WB_Guide_Button_C": 1,
+    "WB_InteractInputButton_C": 1,
+    "WB_ItemGet_C": 1,
+    "WB_LanguageSelect_C": 1,
+    "WB_LetterBox_C": 1,
+    "WB_LevelUpOk_C": 1,
+    "WB_MainGame_BeforeStart_C": 1,
+    "WB_MainGame_BeforeStart_V2_C": 1,
+    "WB_MainGame_Board_Back_C": 1,
+    "WB_MainGame_Board_C": 1,
+    "WB_MainGame_Board_Drink_C": 1,
+    "WB_MainGame_Board_Score_C": 1,
+    "WB_MainGame_C": 1,
+    "WB_MainGame_CurrentFamRule_C": 1,
+    "WB_MainGame_DialogueText_C": 1,
+    "WB_MainGame_DrawCard_C": 1,
+    "WB_MainGame_DrinkDeckBonus_C": 1,
+    "WB_MainGame_DrinkResult_C": 1,
+    "WB_MainGame_DrinkResult_Number_C": 1,
+    "WB_MainGame_FamTrickHelpDialog_C": 1,
+    "WB_MainGame_HandCheckButton_C": 1,
+    "WB_MainGame_HandCheck_C": 1,
+    "WB_MainGame_Rope_C": 1,
+    "WB_MainGame_RountTurnCount_C": 1,
+    "WB_MainGame_RunSkill_C": 1,
+    "WB_MainGame_SelectGlassGuide_C": 1,
+    "WB_MainGame_SelectSkillCard_C": 1,
+    "WB_MainGame_SelectSkillItem_C": 1,
+    "WB_MainGame_SelectSkillItem_Hover_C": 1,
+    "WB_MainGame_SkillCard_C": 1,
+    "WB_MainGame_SkillCard_Draw_C": 1,
+    "WB_MainGame_StatusCheckButton_C": 1,
+    "WB_MainGame_StatusCheck_C": 1,
+    "WB_MainGame_SuggestFamRule_C": 1,
+    "WB_MessageBlackBelt_C": 1,
+    "WB_OverkillBonus_C": 1,
+    "WB_PaperFlipbook_C": 1,
+    "WB_PlayerAnimation_C": 1,
+    "WB_RewardAcceptDialogue_C": 1,
+    "WB_SearchLevelRoundBanner_C": 1,
+    "WB_SearchMode_C": 1,
+    "WB_Setting_C": 1,
+    "WB_Setting_ChoiceButtonLang_C": 1,
+    "WB_Setting_ChoiceButton_C": 1,
+    "WB_Setting_Confirm_C": 1,
+    "WB_Setting_OptionList_C": 1,
+    "WB_Setting_OptionRow_C": 1,
+    "WB_Setting_TabButton_C": 1,
+    "WB_Setting_VolumeRow_C": 1,
+    "WB_SharedDialogue_C": 1,
+    "WB_ShowImageCommand_C": 1,
+    "WB_SoulResult_C": 1,
+    "WB_SoulResult_SoulIcon_C": 1,
+    "WB_SoulTrickHelpDialog_C": 1,
+    "WB_SoulTrickResult_C": 1,
+    "WB_TipsList_C": 1,
+    "WB_TipsList_Entry_C": 1,
+    "WB_Title_C": 1,
+    "WB_Title_Logo_C": 1,
+    "WB_TrickList_C": 1,
+    "WB_TrickList_Card_C": 1,
+    "WB_TrickList_RankPanel_C": 1,
+    "WB_TutorialDialogButton_C": 1,
+    "WB_TutorialDialog_C": 1,
+    "WB_UINavButton_NoImage_C": 1,
+    "WB_UINavButton_Text_C": 1,
+    "WB_UINavButton_UseImage_C": 1
+  },
+  "categories": {
+    "audio_cues": {
+      "recordCount": 890,
+      "files": [
+        "audio/cues.json"
+      ]
+    },
+    "audio_sound_cues": {
+      "recordCount": 5,
+      "files": [
+        "audio/sound_cues.json"
+      ]
+    },
+    "audio_sound_system": {
+      "recordCount": 11,
+      "files": [
+        "audio/sound_system.json"
+      ]
+    },
+    "character_setup": {
+      "recordCount": 5,
+      "files": [
+        "data/character_setup.json"
+      ]
+    },
+    "characters": {
+      "recordCount": 2,
+      "files": [
+        "data/characters.json"
+      ]
+    },
+    "chobi_asset_table": {
+      "recordCount": 1,
+      "files": [
+        "data/chobi_asset_table.json"
+      ]
+    },
+    "curves": {
+      "recordCount": 6,
+      "files": [
+        "data/curves.json"
+      ]
+    },
+    "data_tables": {
+      "recordCount": 3,
+      "files": [
+        "data/tables/DT_PlayerLevelStatus.json",
+        "data/tables/DT_StaffRoll.json",
+        "data/tables/DT_StaffRoll_Ending.json"
+      ]
+    },
+    "deck_templates": {
+      "recordCount": 4,
+      "files": [
+        "data/deck_templates.json"
+      ]
+    },
+    "drinks": {
+      "recordCount": 12,
+      "files": [
+        "data/drinks.json"
+      ]
+    },
+    "event_scripts": {
+      "recordCount": 127,
+      "files": [
+        "event_scripts/battle.json",
+        "event_scripts/comic.json",
+        "event_scripts/event.json",
+        "event_scripts/fam_anim.json",
+        "event_scripts/menu.json",
+        "event_scripts/script_assets.json",
+        "event_scripts/search.json",
+        "event_scripts/title.json",
+        "event_scripts/trick.json"
+      ]
+    },
+    "fam_animations": {
+      "recordCount": 72,
+      "files": [
+        "data/fam_animations.json"
+      ]
+    },
+    "fam_mouth_table": {
+      "recordCount": 1,
+      "files": [
+        "data/fam_mouth_table.json"
+      ]
+    },
+    "fam_skill_deck": {
+      "recordCount": 1,
+      "files": [
+        "data/fam_skill_deck.json"
+      ]
+    },
+    "fam_skills": {
+      "recordCount": 19,
+      "files": [
+        "data/fam_skills.json"
+      ]
+    },
+    "fam_trick_cutin": {
+      "recordCount": 1,
+      "files": [
+        "data/fam_trick_cutin.json"
+      ]
+    },
+    "game_levels": {
+      "recordCount": 5,
+      "files": [
+        "data/game_levels.json"
+      ]
+    },
+    "interact_points": {
+      "recordCount": 14,
+      "files": [
+        "data/interact_points.json"
+      ]
+    },
+    "key_items": {
+      "recordCount": 3,
+      "files": [
+        "data/key_items.json"
+      ]
+    },
+    "level_looks": {
+      "recordCount": 3,
+      "files": [
+        "data/level_looks.json"
+      ]
+    },
+    "main_game_rule": {
+      "recordCount": 1,
+      "files": [
+        "data/main_game_rule.json"
+      ]
+    },
+    "nega_pulse": {
+      "recordCount": 1,
+      "files": [
+        "data/nega_pulse.json"
+      ]
+    },
+    "reports": {
+      "recordCount": 0,
+      "files": [
+        "inventory.tsv",
+        "references_report.json",
+        "undecodable_assets.json"
+      ]
+    },
+    "skill_items": {
+      "recordCount": 21,
+      "files": [
+        "data/skill_items.json"
+      ]
+    },
+    "souls": {
+      "recordCount": 54,
+      "files": [
+        "data/souls.json"
+      ]
+    },
+    "text_tables": {
+      "recordCount": 17,
+      "files": [
+        "text/DA_LocalizeTextData_BarTalk.json",
+        "text/DA_LocalizeTextData_Bar_Femme.json",
+        "text/DA_LocalizeTextData_Bar_Souls.json",
+        "text/DA_LocalizeTextData_Battle.json",
+        "text/DA_LocalizeTextData_DEMO.json",
+        "text/DA_LocalizeTextData_Drink.json",
+        "text/DA_LocalizeTextData_EndingCall.json",
+        "text/DA_LocalizeTextData_Event.json",
+        "text/DA_LocalizeTextData_FamRule.json",
+        "text/DA_LocalizeTextData_Help.json",
+        "text/DA_LocalizeTextData_Item.json",
+        "text/DA_LocalizeTextData_Past.json",
+        "text/DA_LocalizeTextData_SoulsSkill.json",
+        "text/DA_LocalizeTextData_System.json",
+        "text/DA_LocalizeTextData_Trick.json",
+        "text/DA_LocalizeTextData_Trophy.json",
+        "text/DA_LocalizeTextData_UI.json",
+        "text/index.json"
+      ]
+    },
+    "tips": {
+      "recordCount": 1,
+      "files": [
+        "data/tips.json"
+      ]
+    },
+    "ui_asset_index": {
+      "recordCount": 214,
+      "files": [
+        "ui/ui_asset_index.json"
+      ]
+    },
+    "ui_comic_movies": {
+      "recordCount": 11,
+      "files": [
+        "ui/comic_movies.json"
+      ]
+    },
+    "ui_staff_rolls": {
+      "recordCount": 3,
+      "files": [
+        "ui/staff_rolls.json"
+      ]
+    }
+  },
+  "files": {
+    "audio/cues.json": {
+      "category": "audio_cues",
+      "recordCount": 890,
+      "bytes": 666166,
+      "sha256": "85fbebfa17fdcd92491606c4ad59623aa232b61f1535b349238b67e29eed1964"
+    },
+    "audio/sound_cues.json": {
+      "category": "audio_sound_cues",
+      "recordCount": 5,
+      "bytes": 7782,
+      "sha256": "a6560ce3c2cbcba86da8cfe458ce7e40301cb312a7c687cc49192e00a6424730"
+    },
+    "audio/sound_system.json": {
+      "category": "audio_sound_system",
+      "recordCount": 11,
+      "bytes": 3614,
+      "sha256": "c61b1f4580b920a25e4665663a9c8603c599cc393dfb44a7208fd3d804912c63"
+    },
+    "data/character_setup.json": {
+      "category": "character_setup",
+      "recordCount": 5,
+      "bytes": 3184,
+      "sha256": "c5498c8f2f767edb22bc3a1607fbcc851cf690c4c40dc9788a0f7b902ae5fb54"
+    },
+    "data/characters.json": {
+      "category": "characters",
+      "recordCount": 2,
+      "bytes": 666,
+      "sha256": "d5c0564af2a8939c1db804173d4c278902a2b77030947d5811f9d2a051453a5c"
+    },
+    "data/chobi_asset_table.json": {
+      "category": "chobi_asset_table",
+      "recordCount": 1,
+      "bytes": 1330,
+      "sha256": "3ba0587999e5fbf21f48bc9d5c7f961c66322b68281de9437abcb0b6d4c982da"
+    },
+    "data/curves.json": {
+      "category": "curves",
+      "recordCount": 6,
+      "bytes": 4081,
+      "sha256": "cd4ecc396caf96f7d9f12014c3b2444ae6b1c113b04068eacd2dac708f0fe885"
+    },
+    "data/deck_templates.json": {
+      "category": "deck_templates",
+      "recordCount": 4,
+      "bytes": 897,
+      "sha256": "7d34d7c095f54eed4fef97bfaa501cce42df313182fe335e3f2aab6b2225865d"
+    },
+    "data/drinks.json": {
+      "category": "drinks",
+      "recordCount": 12,
+      "bytes": 8848,
+      "sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+    },
+    "data/fam_animations.json": {
+      "category": "fam_animations",
+      "recordCount": 72,
+      "bytes": 65670,
+      "sha256": "a582a82fa61818f8a04f6d79949cf9412393fe5b4706ca483c9040ad0d319970"
+    },
+    "data/fam_mouth_table.json": {
+      "category": "fam_mouth_table",
+      "recordCount": 1,
+      "bytes": 13746,
+      "sha256": "2b4990f9105301c43155030ec5ab3f150289bea5070ec2d9709aba90ffd3e19a"
+    },
+    "data/fam_skill_deck.json": {
+      "category": "fam_skill_deck",
+      "recordCount": 1,
+      "bytes": 1196,
+      "sha256": "defc51da415345c4d08204a247230f299af4452983bfec37d7a25e33f317df43"
+    },
+    "data/fam_skills.json": {
+      "category": "fam_skills",
+      "recordCount": 19,
+      "bytes": 26190,
+      "sha256": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6"
+    },
+    "data/fam_trick_cutin.json": {
+      "category": "fam_trick_cutin",
+      "recordCount": 1,
+      "bytes": 1553,
+      "sha256": "414a2244833bf89dc05ed33bfcd5c37dea5174b7642fa507adb14daf3db85dc2"
+    },
+    "data/game_levels.json": {
+      "category": "game_levels",
+      "recordCount": 5,
+      "bytes": 31339,
+      "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+    },
+    "data/interact_points.json": {
+      "category": "interact_points",
+      "recordCount": 14,
+      "bytes": 5355,
+      "sha256": "d1f0a786cf6e1544d2669a8c9f8c3f49213f31b84e29c916a1b584c92e12bf55"
+    },
+    "data/key_items.json": {
+      "category": "key_items",
+      "recordCount": 3,
+      "bytes": 1640,
+      "sha256": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e"
+    },
+    "data/level_looks.json": {
+      "category": "level_looks",
+      "recordCount": 3,
+      "bytes": 1883,
+      "sha256": "2315da3e915399037d04fc747ec05e6b39ee96937ec5510416d88e6f80abdcdc"
+    },
+    "data/main_game_rule.json": {
+      "category": "main_game_rule",
+      "recordCount": 1,
+      "bytes": 4912,
+      "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7"
+    },
+    "data/nega_pulse.json": {
+      "category": "nega_pulse",
+      "recordCount": 1,
+      "bytes": 763,
+      "sha256": "b518ee942c82a228c7d51c25499a21235b638035d3b1ae53af0eba958b277060"
+    },
+    "data/skill_items.json": {
+      "category": "skill_items",
+      "recordCount": 21,
+      "bytes": 68653,
+      "sha256": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215"
+    },
+    "data/souls.json": {
+      "category": "souls",
+      "recordCount": 54,
+      "bytes": 56694,
+      "sha256": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25"
+    },
+    "data/tables/DT_PlayerLevelStatus.json": {
+      "category": "data_tables",
+      "recordCount": 1,
+      "bytes": 2891,
+      "sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf"
+    },
+    "data/tables/DT_StaffRoll.json": {
+      "category": "data_tables",
+      "recordCount": 1,
+      "bytes": 75199,
+      "sha256": "5976875f7e3ce16e6151abb05e4e3d4efd0441217c3540ed4465178226b68c28"
+    },
+    "data/tables/DT_StaffRoll_Ending.json": {
+      "category": "data_tables",
+      "recordCount": 1,
+      "bytes": 10388,
+      "sha256": "9ede9b7b80d9acf0e92a9199d4be09e3e1ad92c954d3f1d98c78e5964df7e591"
+    },
+    "data/tips.json": {
+      "category": "tips",
+      "recordCount": 1,
+      "bytes": 2482,
+      "sha256": "f3e56059e246b74bfac816b1fbcb8c00d9526eb40d5b595ea6a214eeb1e7a97c"
+    },
+    "event_scripts/battle.json": {
+      "category": "event_scripts",
+      "recordCount": 20,
+      "bytes": 226733,
+      "sha256": "0c1faf89ea66a46f4f04b27e3895cebb8a70e85383f6a84ff6ce691029052461"
+    },
+    "event_scripts/comic.json": {
+      "category": "event_scripts",
+      "recordCount": 9,
+      "bytes": 12257,
+      "sha256": "74022b7562dcdfc9144d2444a08a11ee924bef415441c60896c7b311e1cad653"
+    },
+    "event_scripts/event.json": {
+      "category": "event_scripts",
+      "recordCount": 37,
+      "bytes": 444705,
+      "sha256": "e60f7d41d0e359d4ce8e3eacc255984906699b5f15a05eb53db674850b860a2e"
+    },
+    "event_scripts/fam_anim.json": {
+      "category": "event_scripts",
+      "recordCount": 8,
+      "bytes": 9355,
+      "sha256": "bd2481c2d51237f1436d6267b98cd0757eea8108e9e52107fee85a684ca4c258"
+    },
+    "event_scripts/menu.json": {
+      "category": "event_scripts",
+      "recordCount": 1,
+      "bytes": 3125,
+      "sha256": "74ca08cba18feebc24bb59f0b89b3e5cf2ddf9b910aed40251b7d9dc015617c3"
+    },
+    "event_scripts/script_assets.json": {
+      "category": "event_scripts",
+      "recordCount": 1,
+      "bytes": 1214,
+      "sha256": "ef1bbac1dc4d6fb2f44aa191c119a24a4ae33dd3e25da21b2e644fe7be645043"
+    },
+    "event_scripts/search.json": {
+      "category": "event_scripts",
+      "recordCount": 27,
+      "bytes": 489496,
+      "sha256": "bcfd37aaf24df312e30c154e3ea63f1bcc823d57f31e3e2eebed4e39c197fa06"
+    },
+    "event_scripts/title.json": {
+      "category": "event_scripts",
+      "recordCount": 4,
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "event_scripts/trick.json": {
+      "category": "event_scripts",
+      "recordCount": 20,
+      "bytes": 56863,
+      "sha256": "57b08114f8fa10622ce76cc6a02692c44490f52872076336732478be71f55838"
+    },
+    "inventory.tsv": {
+      "category": "reports",
+      "recordCount": 0,
+      "bytes": 419456,
+      "sha256": "f7351d37891ad68b368ee70cebed06ef5a5278813d82c60faf41004175dac459"
+    },
+    "references_report.json": {
+      "category": "reports",
+      "recordCount": 0,
+      "bytes": 44106,
+      "sha256": "ba9c6e4a5c799c265593c4bbcab597826c83cee2ffe624b4f4fa8969e814a5f3"
+    },
+    "text/DA_LocalizeTextData_BarTalk.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 257369,
+      "sha256": "73c19b6b63e549d44ec86c9e7e4f4c8c97c6899fe0832f0c9d8399afb6c0e721"
+    },
+    "text/DA_LocalizeTextData_Bar_Femme.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 47418,
+      "sha256": "469c200fcedd5f0d371a8bc90cc3698d6c43f995e9e34443f6226939d529e1eb"
+    },
+    "text/DA_LocalizeTextData_Bar_Souls.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 216460,
+      "sha256": "03a421672da4e20e24b343aeb80f421a649b47b395a0c93073766217dc584c27"
+    },
+    "text/DA_LocalizeTextData_Battle.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 146073,
+      "sha256": "43f10e2a6df60a15bb83cb7bfc1cc94a32895b34b4c21937cff5fa08727d8e65"
+    },
+    "text/DA_LocalizeTextData_DEMO.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 4540,
+      "sha256": "84c3dd82718c0b6cf3d7febcf81e617108c93f6ee9ebcb1827b074e393c59984"
+    },
+    "text/DA_LocalizeTextData_Drink.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 4813,
+      "sha256": "81c92dd367e84ab83a5fbdcd27c91d0dace24540159926d70ff01bf3b7d79494"
+    },
+    "text/DA_LocalizeTextData_EndingCall.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 14940,
+      "sha256": "6df9d4be1569c434e95d84248682dd83eddaccccec9319ddd7da8c5d7d8d9f4b"
+    },
+    "text/DA_LocalizeTextData_Event.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 228397,
+      "sha256": "6bcc4e6320b7b4fda57f55816943168c5c15d017c6cfa03faa9b9ea371ab0a14"
+    },
+    "text/DA_LocalizeTextData_FamRule.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 40828,
+      "sha256": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d"
+    },
+    "text/DA_LocalizeTextData_Help.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 25734,
+      "sha256": "8356adbb464612837e7e610d350fdc998084cef0d14533d3a5000e5b3fffa8f9"
+    },
+    "text/DA_LocalizeTextData_Item.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 63066,
+      "sha256": "b00bb15b9e6585df3f7eaaa026fd0790102c70badae3f1e2c25ba92e59066207"
+    },
+    "text/DA_LocalizeTextData_Past.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 41450,
+      "sha256": "9e28cebe0f1e1165236b855ab1a073a49a6032cde125248d786180f851f31674"
+    },
+    "text/DA_LocalizeTextData_SoulsSkill.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 132850,
+      "sha256": "05ec5b5b31537959876153d0ded1a2e0f132143e98c264960cc5dbd0ebc9d262"
+    },
+    "text/DA_LocalizeTextData_System.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 22549,
+      "sha256": "b4c3582c4426274ca431ec32c9cc253e5aeae2154b95c1734b76b447abf39f4a"
+    },
+    "text/DA_LocalizeTextData_Trick.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 110136,
+      "sha256": "6094d64640ae969043ba50d46cb16fe593fe997eca3e1161478888215ed02515"
+    },
+    "text/DA_LocalizeTextData_Trophy.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 45200,
+      "sha256": "7561a4bca48747b5ba7ccf7bd57159c9d485cb30011061368e67bd11eb2d830f"
+    },
+    "text/DA_LocalizeTextData_UI.json": {
+      "category": "text_tables",
+      "recordCount": 1,
+      "bytes": 98405,
+      "sha256": "8597dcdc42094e83526af9441d7fca476b102d121fb623166719be3cdb636be6"
+    },
+    "text/index.json": {
+      "category": "text_tables",
+      "recordCount": 0,
+      "bytes": 2790,
+      "sha256": "664984afed5cd559fe5cca91e042081819410b5aa6db412cb73e7350b7cfbf39"
+    },
+    "ui/comic_movies.json": {
+      "category": "ui_comic_movies",
+      "recordCount": 11,
+      "bytes": 8597,
+      "sha256": "0f487b3c9ab79b87b5c2295e1cabb87e3c93c34e041f59b46a049b7b09242ed6"
+    },
+    "ui/staff_rolls.json": {
+      "category": "ui_staff_rolls",
+      "recordCount": 3,
+      "bytes": 9748,
+      "sha256": "4f485ab9e2680c9533863df9bad2578411715d0b8ea6368607478ddc0e5895a4"
+    },
+    "ui/ui_asset_index.json": {
+      "category": "ui_asset_index",
+      "recordCount": 214,
+      "bytes": 36174,
+      "sha256": "7762ff60fc26dd2a8ff3dd0d68ef33d55572d11bb59adb6c185f8f7983cc0513"
+    },
+    "undecodable_assets.json": {
+      "category": "reports",
+      "recordCount": 0,
+      "bytes": 290868,
+      "sha256": "1db53b7ec750f80de9d55b6ded32d7de6d3ea4444429725b98cf7ef98abd6528"
+    }
+  },
+  "references": {
+    "reportFile": "references_report.json",
+    "uniqueExternalReferences": 717,
+    "resolvedToUassetPackages": 705,
+    "resolvedToUmapMaps": 9,
+    "resolvedToOtherContentOrEnginePaths": 0,
+    "unresolved": 3
+  },
+  "undecodableReport": {
+    "file": "undecodable_assets.json",
+    "inScopeIssues": 44,
+    "allBacchusPackagesWithDecodeLogs": 368
+  },
+  "inventoryFile": "inventory.tsv",
+  "canonicalization": {
+    "ftext": "{table, key} for localized table references, {literal} for inline string literals, {text} for culture-invariant strings, null for empty FText.",
+    "soundWave": "Root properties omit CookedEnvelopeTimeData (waveform preview points, summarized as envelopePointCount); raw audio chunk bytes are never included; stream/audio summaries carry format, sizes, channels, sample rate, duration.",
+    "assetReference": "{asset: '/Game/...'} for root asset references; {asset, export?, class?, name?} for non-root external object references; {$ref: '#/objects/N'} or {$ref: '#'} for same-package exports.",
+    "softObjectPath": "{asset, subPath?}.",
+    "gameplayTag": "Flattened to dotted tag string.",
+    "maps": "TMap is an ordered array of {Key, Value} entries (raw CUE4Parse shape).",
+    "enums": "Strings of form EnumName::Value.",
+    "objects": "Per-record map keyed by export index string for non-root exports; refs use #/objects/<index>."
+  }
+}
