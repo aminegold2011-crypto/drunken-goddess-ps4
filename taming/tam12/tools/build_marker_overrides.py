@@ -22,11 +22,14 @@ lines.  Each rewrite below is backed by the recovered Assembly-CSharp.dll IL
    (Cpp2IL "Indirect call: v4"), load DisplayClass18_0.onFinish, unresolved
    delegate invoke ("Indirect jump: v52"), then end of method (missing ret).
    Rewrite: onOutfitChange(); onFinish();
-4. WRMY.Lobby.HStatusPage.Refresh (void method):
-   the stray marker sits after the `if (num2 > 0f) { ... return; }` block and
-   directly before the `IL_05ef:` label; both branches reaching it continue at
-   IL_05ef, so no return is missing.  Only the hard marker line is removed
-   (the adjacent Cpp2IL warning note is kept as evidence).
+4. WRMY.Lobby.HStatusPage.Refresh (RVA 0x177244, void method, code size 0x705):
+   IL_06a9..06f6 computes num2 = num3 + 20f and branches; the `num2 > 0f` true
+   path updates _content and _scroll.verticalNormalizedPosition then branches to
+   IL_0593 ret.  The false path falls into the Cpp2IL stack-warning stub
+   (`/*Error: End of method reached without returning.*/;`) with no ret, so the
+   false path returns instead of continuing at IL_05ef (IL_05ef is targeted by
+   the earlier `goto IL_0105` / `goto IL_05ef` branches).  Rewrite: replace the
+   stack-warning Note + hard marker with `return;`.
 
 Note: these are targeted hard-marker fixes, NOT full-file reconstructions.
 The four files still carry their remaining raw Cpp2IL decompiler issues and
@@ -154,15 +157,17 @@ CE_NEW_B = '''\t\t\t\t// tam12 IL evidence: <StartOutfitChangeFlow>b__3, RVA 0x1
 \t\t\t\t};
 '''
 
-# 4. HStatusPage.Refresh stray marker between the early-return block and IL_05ef
+# 4. HStatusPage.Refresh false-path fallthrough must return (not reach IL_05ef)
 HS_OLD = '''\t\t\tCpp2ILHelpers.NoteDecompilerIssue("Warning: Method ends with non empty stack (-58), the output could be wrong!");
 \t\t\t/*Error: End of method reached without returning.*/;
 \t\t\tIL_05ef:
 '''
-HS_NEW = '''\t\t\tCpp2ILHelpers.NoteDecompilerIssue("Warning: Method ends with non empty stack (-58), the output could be wrong!");
-\t\t\t// tam12 IL evidence: the stray ILSpy end-of-method marker is not a
-\t\t\t// missing return - Refresh is void and both the IL_06a9 fall-through
-\t\t\t// and the IL_05ef goto targets continue at the IL_05ef label below.
+HS_NEW = '''\t\t\t// tam12 IL evidence: RVA 0x177244 Refresh, false path of `num2 > 0f`
+\t\t\t// (IL_06a9..06f6) ends at the Cpp2IL 'non empty stack (-58)' stub with
+\t\t\t// no ret; the true path branches to IL_0593 ret. The false path returns
+\t\t\t// here instead of falling into IL_05ef (reached by the earlier
+\t\t\t// goto IL_0105 / goto IL_05ef branches).
+\t\t\treturn;
 \t\t\tIL_05ef:
 '''
 

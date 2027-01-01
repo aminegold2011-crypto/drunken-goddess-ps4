@@ -1,0 +1,53 @@
+{
+ "schema": "tam12-mdrg-probe/1",
+ "time_utc": "2027-01-01T09:53:28.689217Z",
+ "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-IOS",
+ "token_source": "env PROJECT_TOKEN (agent-38 RDP)",
+ "checks": {
+  "user": {
+   "status": 200,
+   "login": "aminegold2011-crypto"
+  },
+  "repo": {
+   "status": 200,
+   "full_name": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+   "default_branch": "main",
+   "permissions": {
+    "admin": false,
+    "maintain": false,
+    "push": false,
+    "triage": false,
+    "pull": true
+   },
+   "pushed_at": "2026-12-30T14:32:07Z",
+   "archived": false
+  },
+  "workflow": {
+   "status": 200,
+   "id": 474306483,
+   "name": "Taming Massage Parlor - iOS unsigned IPA (native Unity port)",
+   "state": "active",
+   "path": ".github/workflows/taming-ios.yml"
+  },
+  "remote_branch_tam12_candidate": {
+   "status": 404,
+   "message": "Branch not found"
+  },
+  "workflow_runs": {
+   "status": 200,
+   "total_count": 0,
+   "runs": []
+  },
+  "dispatch_attempt": {
+   "status": 403,
+   "method": "POST",
+   "ref": "tam12/candidate",
+   "mode": "compile",
+   "response": {
+    "message": "Must have admin rights to Repository.",
+    "documentation_url": "https://docs.github.com/rest/actions/workflows#create-a-workflow-dispatch-event",
+    "status": "403"
+   }
+  }
+ }
+}

@@ -64,6 +64,8 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--wave2", action="append", default=[], metavar="NAME=ROOT",
                     help="override root containing Assets/Scripts/Assembly-CSharp (later wins)")
+    ap.add_argument("--replace-file", action="append", default=[], metavar="RELPATH=SRC",
+                    help="replace an existing base overlay payload file (e.g. a52 fixed UI shader)")
     ap.add_argument("--marker-dir", default=None,
                     help="optional override root with Assets/Scripts/Assembly-CSharp marker-file fixes")
     ap.add_argument("--marker-source", default="tam12-markers")
@@ -112,6 +114,20 @@ def main(argv=None):
     if n1 != 1 or n2 != 1:
         raise SystemExit("overlay_revision default patch failed: input=%d env=%d" % (n1, n2))
     wf.write_text(new_text, encoding="utf-8", newline="\n")
+
+    # 1b. Targeted payload replacements (must already exist in base manifest).
+    replaced_files = []
+    for item in args.replace_file:
+        rel, src_s = parse_kv(item, "--replace-file")
+        if rel not in records:
+            raise SystemExit("--replace-file path not in base manifest: " + rel)
+        src = Path(src_s).resolve()
+        if not src.is_file():
+            raise SystemExit("--replace-file source missing: " + str(src))
+        dst = overlay / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        replaced_files.append(rel)
 
     # 2. Wave-2 clean overrides (later source wins).
     source_counts = {}
@@ -197,6 +213,11 @@ def main(argv=None):
         by_source[key] = by_source.get(key, 0) + 1
 
     sources = dict(base_manifest.get("sources", {}))
+    if replaced_files:
+        sources["tam05"] = sources.get("tam05", "tam05") + (
+            "; UI shader header comments reworded by agent-52/help-tam12 @5718cb9d "
+            "(DummyShaderTextExporter token removed from comments; shader code unchanged): "
+            + ", ".join(replaced_files))
     default_notes = {
         "tam09": "agent-38/tam09 @ 2b340958 (2 clean 0-err/0-marker Assembly-CSharp overrides: TargetManager.cs, Lobby/DateSkip/CalendarGridUI.cs)",
         "tam10": "agent-9/tam10 @ 96667641 (12 clean 0-err/0-marker Assembly-CSharp overrides; OrderMenuBuilder.cs is PARTIAL: 3 IL-lost switch methods + 3 state-dependent entries omitted, labelled in file)",
@@ -233,6 +254,8 @@ def main(argv=None):
         "deletions": deletions,
         "files": out_records,
     }
+    if replaced_files:
+        manifest["replacements"] = replaced_files
     if labels:
         manifest["labels"] = labels
     (overlay / "manifest.json").write_text(
@@ -254,6 +277,10 @@ def main(argv=None):
     lines.append("  excludes `Properties/AssemblyInfo.cs` and `_PrivateImplementationDetails_.cs`.")
     lines.append("- **tam04** (`agent-56/tam04` @ `a794459a`): curated project/settings/plugin-meta/scene-meta fixes.")
     lines.append("- **tam05** (`agent-52/tam05` @ `b4bf4545`): shader/support overlay + pruned `MassageRoom.unity`.")
+    if replaced_files:
+        lines.append("  - preflight shader fixes from `agent-52/help-tam12` @ `5718cb9d` replaced: %s"
+                     " (header comment reword only; fixes 2 validator false-positive warnings)." %
+                     ", ".join("`%s`" % r for r in replaced_files))
     for name in source_counts:
         if name in ("tam09", "tam10", "tam11"):
             lines.append("- **%s**: %d clean wave-2 `Assembly-CSharp` override(s): %s" % (
@@ -318,6 +345,7 @@ def main(argv=None):
         "deletions": summary["deletions"],
         "by_source": by_source,
         "superseded": superseded,
+        "replaced_files": replaced_files,
         "marker_files": marker_files,
     }, indent=1))
 

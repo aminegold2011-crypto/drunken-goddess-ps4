@@ -25,7 +25,10 @@ import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CANDIDATE = os.path.join(HERE, "candidate")
+# tools/ lives under taming/tam12/ in the DG repo; candidate/ is its sibling.
+# Also accept a candidate/ placed directly next to this script (tam07 layout).
+_cands = [os.path.join(HERE, "candidate"), os.path.join(os.path.dirname(HERE), "candidate")]
+CANDIDATE = next((p for p in _cands if os.path.isdir(p)), _cands[1])
 TARGETS = (
     ".github/workflows/taming-ios.yml",
     "scripts/taming/apply_taming_overlay.py",

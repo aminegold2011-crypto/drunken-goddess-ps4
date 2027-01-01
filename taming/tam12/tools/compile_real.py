@@ -32,6 +32,8 @@ FLAGS = ("-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsa
          "CS0114,CS0660,CS0661,CS0472,CS0252,CS0253,CS1701,CS1702").split()
 RX = re.compile(r"^(.*?)\((\d+),(\d+)\): error (CS\d+): (.*?)(?: \[.*\])?$")
 MARKERS = ("//IL_", "NoteDecompilerIssue", "Method not found @")
+# Same hard blockers validate_taming_project.py rejects before Unity import.
+HARD_MARKER = re.compile(r"/\*Error\b|Error near IL_|Stack underflow|^\s*void\s+\w+\s*=", re.MULTILINE)
 
 
 def main():
@@ -74,6 +76,7 @@ def main():
             per_code[m.group(4)] += 1
 
     file_markers = {}
+    file_hard = {}
     marker_parts = {m: 0 for m in MARKERS}
     for f in files:
         txt = Path(f).read_text(encoding="utf-8", errors="replace")
@@ -82,6 +85,7 @@ def main():
             marker_parts[m] += txt.count(m)
         rel = os.path.relpath(f, src).replace("\\", "/")
         file_markers[rel] = c
+        file_hard[rel] = len(HARD_MARKER.findall(txt))
 
     summary = {
         "rc": proc.returncode,
@@ -93,15 +97,22 @@ def main():
         "files_zero_error_zero_markers": sum(
             1 for k in file_markers if per_file.get(k, 0) == 0 and file_markers[k] == 0
         ),
+        "files_zero_error_zero_markers_zero_hard": sum(
+            1 for k in file_markers
+            if per_file.get(k, 0) == 0 and file_markers[k] == 0 and file_hard.get(k, 0) == 0
+        ),
         "markers_total": sum(file_markers.values()),
         "marker_parts": marker_parts,
+        "hard_markers_total": sum(file_hard.values()),
+        "hard_marker_files": sorted(k for k, v in file_hard.items() if v),
         "per_code": dict(per_code.most_common()),
         "per_file_errors": dict(sorted(per_file.items(), key=lambda kv: kv[1])),
         "per_file_markers": file_markers,
+        "per_file_hard_markers": file_hard,
     }
     print(json.dumps({k: summary[k] for k in (
         "rc", "sources", "refs", "errors", "files_with_errors",
-        "files_zero_error", "files_zero_error_zero_markers", "markers_total")}))
+        "files_zero_error", "files_zero_error_zero_markers", "markers_total", "hard_markers_total")}))
     print("top codes:", per_code.most_common(12))
     if args.json:
         Path(args.json).write_text(json.dumps(summary, indent=1), encoding="utf-8")
