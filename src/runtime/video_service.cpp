@@ -169,6 +169,7 @@ void VideoService::setCatalog(MovieCatalog catalog) {
     currentHasAudio_ = false;
   }
   catalog_ = std::move(catalog);
+  lastMovie_ = nullptr;
 }
 
 void VideoService::setPathConfig(VideoPathConfig paths) {
@@ -500,6 +501,7 @@ bool VideoService::preloadImpl(std::string_view movieKey,
   stats_.lastFrameIndex = first.frameIndex;
 
   state_ = VideoServiceState::Ready;
+  lastMovie_ = movie;
   opacity_ = 0.0;
   fadeFromOpacity_ = 0.0;
   fadeElapsedSeconds_ = 0.0;

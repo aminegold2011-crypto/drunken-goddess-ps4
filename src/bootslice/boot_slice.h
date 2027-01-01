@@ -141,13 +141,40 @@ struct ConvertedLogoMediaInfo {
     std::string detail;
 };
 
+// Optional real decoded-video backend for the localized boot logo (fix05).
+// ConvertedBootMediaPlayer alone only verifies the metadata records and times
+// the logo from the inventory duration because the original MP4 payloads are
+// not committed to the repository. When a backend is injected (the runtime
+// passes a VideoService-backed one), play()/update()/stop() delegate to it:
+// the shipped MP4 payload is really opened, decoded and uploaded, and the
+// elapsed time / Finished transition derive from decoded playback.
+class BootLogoVideoBackend {
+public:
+    virtual ~BootLogoVideoBackend() = default;
+    // Starts real playback for logo `variant` ("EN"/"JP"/"SC") and inventory
+    // `uri` ("Movie/Logo/T_PRERENDER_OP_EN.mp4"). Returns false + *error when
+    // the payload is missing or cannot be decoded (never fakes success).
+    virtual bool start(const std::string& variant, const std::string& uri,
+                       double fallback_duration_seconds, std::string* error) = 0;
+    // Advances playback by dt. Writes the current decoded elapsed position and
+    // clip duration and returns Playing / Finished / Failed.
+    virtual dg::gameplay::boot::BootMediaStatus update(
+        double dt, double* elapsed_seconds, double* duration_seconds,
+        std::string* error) = 0;
+    virtual void stop() = 0;
+};
+
 // Verifies the T_PRERENDER_OP_{EN,JP,SC} records in
-// analysis/video/video_inventory.json and plays them as a deterministic timer
-// (actual MP4 payloads are original media and are not committed). play()
-// fails if the requested URI has no verified metadata record.
+// analysis/video/video_inventory.json. Without a video backend it plays them
+// as a deterministic metadata timer (actual MP4 payloads are original media
+// and are not committed); with an injected BootLogoVideoBackend the real MP4
+// is decoded/played through that backend. play() fails if the requested URI
+// has no verified metadata record.
 class ConvertedBootMediaPlayer final : public dg::gameplay::boot::BootMediaPlayer {
 public:
-    explicit ConvertedBootMediaPlayer(std::string repo_root);
+    explicit ConvertedBootMediaPlayer(
+        std::string repo_root,
+        std::shared_ptr<BootLogoVideoBackend> video_backend = nullptr);
     ~ConvertedBootMediaPlayer() override;
 
     ConvertedBootMediaPlayer(const ConvertedBootMediaPlayer&) = delete;
@@ -200,6 +227,9 @@ struct BootSliceOptions {
     std::string missing_asset;
     std::string failing_asset;
     bool media_failure = false;
+    // Optional real decode backend for the boot logo (fix05). Empty keeps the
+    // metadata-timer player used by the headless host slice without payloads.
+    std::shared_ptr<BootLogoVideoBackend> logo_backend;
     int max_ticks = kBootSliceDefaultMaxTicks;
 };
 

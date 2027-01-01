@@ -618,8 +618,14 @@ void Ps4RuntimePorts::stepFrame(double deltaSeconds) {
     // is observed (never synthesized from startup/config alone).
     const dg::runtime::VideoServiceStats& stats = impl_->video->stats();
     const dg::runtime::VideoServiceState state = impl_->video->state();
+    // A movie that already completed (for example the localized boot logo,
+    // decoded synchronously by the boot slice before the first pumped frame)
+    // releases its texture on end; lastMovie() retains the real catalog entry
+    // so the marker below still reports its true dimensions and frame counts.
     const dg::runtime::PreparedMovieInfo* movie =
-        impl_->video->currentMovie();
+        impl_->video->currentMovie() != nullptr
+            ? impl_->video->currentMovie()
+            : impl_->video->lastMovie();
     VideoMarkerObservation video_obs;
     bool have_marker = false;
     if (state == dg::runtime::VideoServiceState::Error) {
@@ -862,6 +868,60 @@ bool Ps4RuntimePorts::lastFrameOk() const noexcept {
 
 const std::string& Ps4RuntimePorts::lastError() const noexcept {
   return impl_->last_error;
+}
+
+dg::runtime::VideoService* Ps4RuntimePorts::videoService() noexcept {
+  return impl_->video ? impl_->video.get() : nullptr;
+}
+
+bool Ps4RuntimePorts::preloadMovie(std::string_view movie_key,
+                                   std::string* error) {
+  if (!impl_->video) {
+    if (error != nullptr) {
+      *error = "video service is not initialized (enable_video=false)";
+    }
+    return false;
+  }
+  if (impl_->presentation) {
+    return impl_->presentation->preload(movie_key, error);
+  }
+  return impl_->video->preload(movie_key, error);
+}
+
+bool Ps4RuntimePorts::playMovie(std::string_view movie_key,
+                                std::string* error) {
+  if (!preloadMovie(movie_key, error)) {
+    return false;
+  }
+  if (!impl_->video->play(0.0)) {
+    if (error != nullptr) {
+      *error = impl_->video->lastError().empty()
+                   ? std::string("video play failed")
+                   : impl_->video->lastError();
+    }
+    return false;
+  }
+  dg::core::log_info("video_service",
+                     "movie playback started key=" + std::string(movie_key));
+  return true;
+}
+
+bool Ps4RuntimePorts::playBootLogo(std::string_view variant,
+                                   std::string* error) {
+  const std::string key =
+      "T_PRERENDER_OP_" + std::string(variant) + ".mp4";
+  return playMovie(key, error);
+}
+
+bool Ps4RuntimePorts::stopMovie() {
+  if (!impl_->video) {
+    return false;
+  }
+  return impl_->video->stop();
+}
+
+bool Ps4RuntimePorts::moviePlaying() const noexcept {
+  return impl_->video && impl_->video->isPlaying();
 }
 
 }  // namespace dg::ps4app

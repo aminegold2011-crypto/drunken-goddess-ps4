@@ -50,6 +50,10 @@ namespace dg::core {
 class Telemetry;
 }
 
+namespace dg::runtime {
+class VideoService;
+}
+
 namespace dg::ui {
 class RenderSink;
 }
@@ -146,6 +150,18 @@ struct RuntimeEngineConfig {
   std::string asset_root;
   // Empty -> <repo_root>/analysis/video/prepared_movies_manifest.json.
   std::string movies_manifest_path;
+  // Shared single VideoService owned by the caller (fix05, P01-D): on the PS4
+  // entry this is Ps4RuntimePorts::videoService(), the one service wired to
+  // the PS4 decode backend, the unified presenter uploader and the audio-out
+  // clock. When set, RuntimeEngine does not construct a second VideoService:
+  // it reuses the shared catalog for status and drives the localized boot
+  // logo through it. The owner keeps ticking the service (the ports
+  // presentation tick); RuntimeEngine::tick() does not double-update it.
+  dg::runtime::VideoService* shared_video_service = nullptr;
+  // Optional preload override for shared-service boot-logo playback (e.g.
+  // Ps4VideoPresentation::preload so the presenter texture is configured);
+  // empty -> shared_video_service->preload(key, error).
+  std::function<bool(std::string_view, std::string*)> shared_video_preload;
 
   // Logical viewport used for UI flow layout/render; PS4 ports may override
   // this to the 1920x1080 design surface.
@@ -255,6 +271,9 @@ class RuntimeEngine {
   RuntimeEngineConfig& config();
   const RuntimeEngineConfig& config() const;
   const RuntimeEngineStatus& status() const;
+  // The active VideoService (the shared injected instance when configured,
+  // otherwise the engine-owned one). Null when video is disabled/uninitialized.
+  dg::runtime::VideoService* videoService() const;
 
  private:
   struct Impl;

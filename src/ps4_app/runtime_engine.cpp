@@ -31,6 +31,7 @@
 #include "input/input_manager.hpp"
 #include "input/raw_input.hpp"
 #include "runtime/video_service.h"
+#include "ps4_app/boot_logo_video_backend.h"
 #include "ui/flow/ui_flow_runtime.h"
 #include "ui/real/dg_texture_library.h"
 #include "ui/real/font_atlas_runtime.h"
@@ -138,7 +139,11 @@ struct RuntimeEngine::Impl {
   dg::audio::CueManifest cue_manifest;
   dg::audio::MemoryCueAssetProvider cue_provider;
   dg::audio::CueController cue_controller;
-  std::unique_ptr<dg::runtime::VideoService> video_service;
+  // fix05: exactly one VideoService. owned_video_service is only created when
+  // the caller did not inject config.shared_video_service; video_service is
+  // the active (owned or shared, non-owning) pointer.
+  std::unique_ptr<dg::runtime::VideoService> owned_video_service;
+  dg::runtime::VideoService* video_service = nullptr;
   std::unique_ptr<dg::input::InputManager> input_manager;
 
   // ---- helpers ----
@@ -276,7 +281,11 @@ void RuntimeEngine::Impl::FrameStepper::tick(Impl& owner, double dt) {
     const dg::input::RawInputFrame raw;
     owner.input_manager->update(raw, dt);
   }
-  if (owner.video_service && owner.status.video_manifest_loaded) {
+  // Only the engine-owned service is ticked here. A shared injected service
+  // (Ps4RuntimePorts) is ticked by its owner (the PS4 presentation tick), so
+  // it is never advanced twice per frame.
+  if (owner.owned_video_service && owner.video_service &&
+      owner.status.video_manifest_loaded) {
     const dg::runtime::VideoServiceUpdateResult update = owner.video_service->update(dt);
     (void)update;
   }
@@ -510,23 +519,39 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
 
   // ---- Video: prepared movie manifest catalog ----
   if (config.enable_video) {
-    const std::string manifest_path =
-        config.movies_manifest_path.empty()
-            ? join_path(config.repo_root,
-                        "analysis/video/prepared_movies_manifest.json")
-            : config.movies_manifest_path;
-    auto service = std::make_unique<dg::runtime::VideoService>(
-        dg::runtime::VideoServiceConfig{});
-    dg::runtime::ManifestValidationReport report;
-    std::string video_error;
-    if (service->loadManifest(manifest_path, &report, &video_error)) {
-      video_service = std::move(service);
-      status.video_manifest_loaded = true;
-      status.video_movie_count = video_service->catalog().size();
-    } else if (config.allow_missing_assets) {
-      note("video: " + video_error);
+    if (config.shared_video_service != nullptr) {
+      // fix05 / P01-D: reuse the single shared service (ports-owned, PS4
+      // decode backend + presenter uploader + audio-out clock) instead of
+      // constructing a second dead VideoService.
+      video_service = config.shared_video_service;
+      if (video_service->hasCatalog()) {
+        status.video_manifest_loaded = true;
+        status.video_movie_count = video_service->catalog().size();
+      } else if (config.allow_missing_assets) {
+        note("video: shared video service has no manifest loaded");
+      } else {
+        return fail(error, "shared video service has no manifest loaded");
+      }
     } else {
-      return fail(error, "video manifest load failed: " + video_error);
+      const std::string manifest_path =
+          config.movies_manifest_path.empty()
+              ? join_path(config.repo_root,
+                          "analysis/video/prepared_movies_manifest.json")
+              : config.movies_manifest_path;
+      auto service = std::make_unique<dg::runtime::VideoService>(
+          dg::runtime::VideoServiceConfig{});
+      dg::runtime::ManifestValidationReport report;
+      std::string video_error;
+      if (service->loadManifest(manifest_path, &report, &video_error)) {
+        owned_video_service = std::move(service);
+        video_service = owned_video_service.get();
+        status.video_manifest_loaded = true;
+        status.video_movie_count = video_service->catalog().size();
+      } else if (config.allow_missing_assets) {
+        note("video: " + video_error);
+      } else {
+        return fail(error, "video manifest load failed: " + video_error);
+      }
     }
   }
 
@@ -613,7 +638,8 @@ void RuntimeEngine::Impl::teardown_modules() {
   story_library.reset();
   story_state.reset();
   search_runtime.reset();
-  video_service.reset();
+  video_service = nullptr;
+  owned_video_service.reset();
   input_manager.reset();
   persistence.reset();
   assets.reset();
@@ -659,6 +685,15 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
     options.system_language =
         config.system_language.empty() ? config.language : config.system_language;
     options.max_ticks = dg::bootslice::kBootSliceDefaultMaxTicks;
+    // fix05: when a shared VideoService with a loaded prepared-movie catalog
+    // is injected, the localized boot logo is decoded/played for real through
+    // it (instead of only timing the inventory metadata).
+    if (config.shared_video_service != nullptr && config.enable_video &&
+        config.shared_video_service->hasCatalog()) {
+      options.logo_backend =
+          std::make_shared<dg::ps4app::VideoServiceBootLogoBackend>(
+              *config.shared_video_service, config.shared_video_preload);
+    }
     boot_result = dg::bootslice::run_boot_slice(options);
 
     status.boot_slice_ok = boot_result.ok;
@@ -1105,6 +1140,10 @@ const RuntimeEngineConfig& RuntimeEngine::config() const {
 
 const RuntimeEngineStatus& RuntimeEngine::status() const {
   return impl_->status;
+}
+
+dg::runtime::VideoService* RuntimeEngine::videoService() const {
+  return impl_->video_service;
 }
 
 }  // namespace dg::ps4app
