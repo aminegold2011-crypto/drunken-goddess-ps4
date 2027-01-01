@@ -124,7 +124,10 @@ struct RuntimeEngine::Impl {
   // Story / EventScript runtime.
   std::unique_ptr<dg::story::ScriptLibrary> story_library;
   std::unique_ptr<dg::story::ScriptVm> story_vm;
-  std::unique_ptr<dg::event_runtime::RuntimeState> story_state;
+  // Shared with the session StoryScriptRunner (Options::condition_state) so
+  // the P03-C on_overkill_evaluated updates (apply_battle_overkill) are read
+  // by BCS_ChobiCondition_FamOverkill when the session scripts execute.
+  std::shared_ptr<dg::event_runtime::RuntimeState> story_state;
   dg::event_runtime::ConditionEvaluator condition_evaluator;
   std::unique_ptr<dg::event_runtime::EventRouter> event_router;
   std::unique_ptr<dg::event_runtime::RuntimeAdapter> story_adapter;
@@ -435,7 +438,7 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
       story_library = std::make_unique<dg::story::ScriptLibrary>(loaded.take());
       story_vm = std::make_unique<dg::story::ScriptVm>(*story_library,
                                                        dg::story::VmConfig{});
-      story_state = std::make_unique<dg::event_runtime::RuntimeState>(
+      story_state = std::make_shared<dg::event_runtime::RuntimeState>(
           dg::event_runtime::make_runtime_state(search_catalog));
       condition_evaluator.set_state(*story_state);
       event_router = std::make_unique<dg::event_runtime::EventRouter>();
@@ -759,23 +762,45 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     if (story_library) {
       std::shared_ptr<const dg::story::ScriptLibrary> library(
           story_library.get(), [](const dg::story::ScriptLibrary*) {});
+      // P03-C / W1 wiring (agent-51, cross-reviewed by agent-57): the runner
+      // must evaluate decoded BCS_ChobiCondition_* predicates over the same
+      // RuntimeState the on_overkill_evaluated handler updates
+      // (runtime_gameplay->apply_battle_overkill writes battle.fam_overkill
+      // into story_state). Without this option the runner allocates a private
+      // default state and the BCS_ChobiCondition_FamOverkill Then branches
+      // (CS_Battle_Win If_0 export 235 / If_9 export 237, CS_EVENT_010_00 If_1
+      // export 55) always see FamOverkill=false on launch_gameplay.
+      dg::gameplay::session::StoryScriptRunner::Options runner_options;
+      runner_options.condition_state = story_state;
       auto script_runner =
-          std::make_shared<dg::gameplay::session::StoryScriptRunner>(std::move(library));
+          std::make_shared<dg::gameplay::session::StoryScriptRunner>(
+              std::move(library), runner_options);
       round = dg::gameplay::session::run_full_round_scenario(
           20261229, script_runner, std::move(session_policies));
       status.gameplay_script_executions =
           static_cast<int>(script_runner->executions().size());
       int faults = 0;
       long long commands = 0;
+      int show_overkill_commands = 0;
       for (const dg::gameplay::session::ScriptExecution& execution :
            script_runner->executions()) {
         commands += static_cast<long long>(execution.executed_commands);
         if (!execution.found || !execution.finished || execution.faulted) {
           ++faults;
         }
+        for (const dg::story::OutputEvent& event : execution.events) {
+          // Mapped handlers emit their own kind (show_overkill_bonus), so
+          // match the decoded class like ScriptExecution::class_count does.
+          if (event.export_index >= 0 &&
+              event.command_class == "BCS_ChobiCommand_ShowOverkillBonus") {
+            ++show_overkill_commands;
+          }
+        }
       }
       status.gameplay_script_commands = commands;
       status.gameplay_script_faults = faults;
+      status.gameplay_script_show_overkill_bonus_commands =
+          show_overkill_commands;
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
           20261229, std::move(session_policies));
