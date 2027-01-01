@@ -1,0 +1,1477 @@
+{
+  "tool": "verify_p93_05_runtime_inputs",
+  "schema": "dgps4.ps4.p93.agent15.runtime_inputs_audit.v1",
+  "task": "fix05 / P93-05 helper agent-15",
+  "generated_utc": "2027-01-01T07:18:04Z",
+  "verdict": "PASS_WITH_OPEN_GAPS",
+  "summary": {
+    "verdict": "PASS_WITH_OPEN_GAPS",
+    "checks_total": 82,
+    "counts": {
+      "PASS": 53,
+      "FAIL": 0,
+      "OPEN": 13,
+      "INFO": 16
+    },
+    "open_gaps": [
+      "provenance.p93_branch_carries_p91_p92",
+      "provenance.p16_delta_in_build",
+      "wiring.video_play_calls",
+      "wiring.engine_video_service_empty_config",
+      "wiring.live_boot_video_backend",
+      "movies.logo_720p_downgrade",
+      "movies.notice_720p_downgrade",
+      "docs.p92_bridge_drift",
+      "docs.sec5_stale_pending",
+      "residual.openh264_off",
+      "residual.console_hardware",
+      "residual.closure_viewport_override",
+      "residual.stale_repo_default_manifest"
+    ],
+    "failed": []
+  },
+  "pins": {
+    "build_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "p91_commit": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+    "manifest_commit": "56097fe2f20ebd6891d40dbc40ccdccbbf342efc",
+    "p93_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "a17_tip": "32aae23a49b40068062c17c9c1564b7ab74d3217",
+    "p16_commit": "b713d4efb9eb3b3c185477444c264138dae6fd9a",
+    "resolved_refs": {
+      "build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "p91": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+      "manifest_commit": "56097fe2f20ebd6891d40dbc40ccdccbbf342efc",
+      "p93_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+      "p93_branch": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+      "a17_tip": "32aae23a49b40068062c17c9c1564b7ab74d3217",
+      "a17_ref": "32aae23a49b40068062c17c9c1564b7ab74d3217",
+      "main": "c51e21314b54c6527e39877aeffbe926511fe54d",
+      "helper_fix05_branch": "50a60f91d1048e391db64719284f6ea66a3406f2",
+      "p16": "b713d4efb9eb3b3c185477444c264138dae6fd9a"
+    }
+  },
+  "original_files": {
+    "exe": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "present": true,
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "pin_ok": true
+    },
+    "pak": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "present": true,
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "pin_ok": true
+    },
+    "ucas": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "present": true,
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b",
+      "pin_ok": true
+    },
+    "utoc": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "present": true,
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+      "pin_ok": true
+    },
+    "global_ucas": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+      "present": true,
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412",
+      "pin_ok": true
+    },
+    "global_utoc": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+      "present": true,
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    }
+  },
+  "entry_flow_comparison": [
+    {
+      "aspect": "boot engine / map",
+      "original": "Original UE5.8 Win64 shipping exe (151393064 B, sha 9c657b78...) with Boot.umap, BP_GameMode_Boot, BP_PlayerController_Boot, CS_Title_NewGame (utoc/ucas tokens).",
+      "port": "Native PS4 ELF drunken_goddess.elf 8561560 B sha a1b86d9f... (package-report), entry ps4_entry.cpp drives RuntimeEngine/RuntimeFacade over /app0.",
+      "status": "PORT_REIMPLEMENTATION",
+      "note": "ELF not extracted locally; hashes cited from package-report.json; original tokens locally scanned."
+    },
+    {
+      "aspect": "boot media player",
+      "original": "ElectraPlayer media player tokens in exe/pak/ucas; logo and notice clips from package media.",
+      "port": "VideoService loads 85-movie manifest from /app0/movies/prepared_movies_manifest.json; no .play() call in src/ps4_app at 5ad3c14a; p93 report states shipped ELF has OpenH264 OFF (decode hook factory returns null).",
+      "status": "OPEN",
+      "note": "Live decode/playback parity pending fix05 work; cited OpenH264 state not re-derived from ELF here."
+    },
+    {
+      "aspect": "boot logo movies",
+      "original": "3 variants EN/JP/SC: 1920x1080 High@L4.2 24fps, 973 frames, 40.541667 s, AAC 48k stereo (uniform720 manifest input fields; T_PRERENDER_OP tokens in pak/ucas/utoc).",
+      "port": "movie_68/69/70.mp4: 1280x720 High@L4.0 24fps, 973 frames, 40.541667 s, AAC LC 48k stereo; staged under movies/ and assets/video/. boot_config logo_movies map EN/JP/SC.",
+      "status": "OPEN",
+      "note": "Resolution/profile downgraded by uniform720 policy; on-screen parity unverified."
+    },
+    {
+      "aspect": "boot notice / fam clip",
+      "original": "boot_config logo_media.fam_clip=T_FAM_STANDBY_A_TYPEC_07 (2560x1440 Main@L5.0 24fps 24f 1.0 s, 445146 B sha b57ec5a2...); notice_timeline fade_in/hold values extracted from original data.",
+      "port": "manifest index 60 movie_60.mp4 1280x720 24fps 24f 1.0 s; boot_sequence.h notice defaults fade_in 0.25/hold 0.75/min_input 0.50/timeout 5.0 s (only logo_fallback 40.541667 s confirmed).",
+      "status": "OPEN",
+      "note": "Notice clip transcode + timeline defaults not verified against original runtime playback."
+    },
+    {
+      "aspect": "launch options",
+      "original": "Original exe has no /app0, prepared_movies_manifest, --replay tokens (port-only layout).",
+      "port": "ps4_entry.cpp adds --replay --save-root --asset-root --repo-root --movies-manifest --language and core CLI (--help/--version/--self-test/--console-commands-check/--max-frames/telemetry).",
+      "status": "EXPECTED_DIVERGENCE",
+      "note": "PS4 /app0 launch surface; documented in runtime_entry_v2.md."
+    },
+    {
+      "aspect": "movies manifest source",
+      "original": "Original pak holds the 85 source .mp4 assets (484012981 B, 354.18329 s); uniform720 manifest records per-movie input sha256 matching source inventory.",
+      "port": "Repo default analysis/video/prepared_movies_manifest.json is stale (sha 1df0c144, 165744 B) at main/p93/5ad3c14a; package staging overrides 3 /app0 copies with 370f53cf (292017 B).",
+      "status": "OPEN",
+      "note": "Commit the uniform720 manifest (or a reproducible pointer) to the source tree so repo == package."
+    },
+    {
+      "aspect": "render viewport",
+      "original": "Original Windows runtime renders UE5 viewport (source assets up to 2560x1440/1920x1080).",
+      "port": "ps4_entry.cpp engine_config default viewport = render_width/render_height (1280x720 default); closure_a44 ran with viewport override 1920x1080 (2,073,600 px/frame, 16 rendered frames).",
+      "status": "OPEN",
+      "note": "Closure evidence exercises 1920x1080 override, not the compiled 1280x720 default."
+    },
+    {
+      "aspect": "language selection",
+      "original": "Original boot_config default_language=en, ja->JP, zh-Hans->SC, other 12 languages->EN.",
+      "port": "ps4_entry.cpp kDefaultLanguage=\"en\" + --language override; same mapping in staged boot_config.",
+      "status": "ALIGNED",
+      "note": "Mapping is extracted from original data."
+    },
+    {
+      "aspect": "entry flow docs vs source",
+      "original": "n/a (port documentation).",
+      "port": "runtime_entry_v2.md (p91, sha 8d5ea5d9) describes 11-step flow; 5ad3c14a has p92 RuntimeEntryBridge/dispatchEntryFlowInput/overlay_callback not in doc.",
+      "status": "OPEN",
+      "note": "Doc drift between p91 doc and p92/p93 source."
+    },
+    {
+      "aspect": "branch provenance / residual deltas",
+      "original": "n/a (port repository state).",
+      "port": "p93 tip origin/agent-51/p93 lacks p91/p92 merge (legacy entry shell); p16 b713d4ef not in 5ad3c14a; successor candidates 515bfc8f/881542f9 cited as not adopted.",
+      "status": "OPEN",
+      "note": "Merge p91+p92+p16 and rebuild final candidate; then re-run parity + console checks."
+    },
+    {
+      "aspect": "RuntimeEngine VideoService path config",
+      "original": "n/a (port defect).",
+      "port": "runtime_engine.cpp line ~518 constructs VideoService(VideoServiceConfig{}) with empty app0Root; Ps4RuntimePorts constructs a second VideoService with app0Root=/app0. No play() call anywhere.",
+      "status": "OPEN",
+      "note": "Latent defect: unify on one /app0-configured VideoService before enabling playback."
+    }
+  ],
+  "checks": [
+    {
+      "id": "refs.resolve",
+      "title": "all pinned refs resolve in local clone",
+      "status": "PASS",
+      "detail": "build=5ad3c14af19980e608cbaf7f840f82773c52d967 p91=6d4211a677f80b335d576c0be6a12a5e36df1bd3 manifest=56097fe2f20ebd6891d40dbc40ccdccbbf342efc p93=d8d0a25f634d0058f6997891dc3a73ffde1f6945 main=c51e21314b54c6527e39877aeffbe926511fe54d a17=32aae23a49b40068062c17c9c1564b7ab74d3217"
+    },
+    {
+      "id": "provenance.p91_in_build",
+      "title": "p91 (6d4211a) is an ancestor of p93 build source 5ad3c14a",
+      "status": "PASS",
+      "detail": "merge-base --is-ancestor rc=True"
+    },
+    {
+      "id": "provenance.p93_branch_carries_p91_p92",
+      "title": "origin/agent-51/p93 tip contains the p91/p92 RuntimeEngine entry",
+      "status": "OPEN",
+      "detail": "p93 evidence branch tip d8d0a25f634d0058f6997891dc3a73ffde1f6945 is not a descendant of p91/p92; its ps4_entry.cpp is the legacy pre-p91 shell (5369 bytes, no RuntimeEngine). Package source 5ad3c14a is only reachable on helper/build refs; merge p91+p92+p93 source into the delivery branch.",
+      "data": {
+        "p93_entry_bytes": 5369,
+        "p91_ancestor_of_p93_tip": false
+      }
+    },
+    {
+      "id": "provenance.build_in_main",
+      "title": "build source 5ad3c14a is reachable from origin/main",
+      "status": "INFO",
+      "detail": "is_ancestor=False (package was built from a branch-local commit; integrate before release)"
+    },
+    {
+      "id": "provenance.uniform_manifest_commit",
+      "title": "uniform720 manifest evidence commit 56097fe2 is in build/p93 history",
+      "status": "INFO",
+      "detail": "manifest bytes ship only as staging override (blob 56097fe2:reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json); ancestor_of_build=False ancestor_of_p93=False"
+    },
+    {
+      "id": "provenance.p16_delta_in_build",
+      "title": "p16 search-collection/native-rules delta (b713d4ef) is included in 5ad3c14a",
+      "status": "OPEN",
+      "detail": "is_ancestor(b713d4ef, 5ad3c14a)=False; p16 fixes (search_collection U10 overflow, search_native_rules U11/U18/U19) are not in the package source"
+    },
+    {
+      "id": "provenance.helper_branch_contains_build",
+      "title": "fix05 helper tip (50a60f91) is based on p93 build source 5ad3c14a",
+      "status": "INFO",
+      "detail": "is_ancestor(5ad3c14a, agent-2/help-fix05)=True; helper tip contains build tree for decode work"
+    },
+    {
+      "id": "source.a17_pin_hashes",
+      "title": "a17 launch/fail-fast source hashes match 5ad3c14a",
+      "status": "PASS",
+      "detail": "checked=12 mismatches=0",
+      "data": {
+        "mismatches": [],
+        "a17_launch_failfast_blob": {
+          "bytes": 17341,
+          "sha256": "ce9860c65b86d0287339ed34eec937ab37e4168ca3c82ed1f39771d92304e2c3"
+        }
+      }
+    },
+    {
+      "id": "source.ps4_app_inventory",
+      "title": "p93 build tree src/ps4_app file inventory",
+      "status": "INFO",
+      "detail": "files=16 (p91 baseline had 14; p92 adds runtime_entry_flow.cpp/.h)",
+      "data": {
+        "files": {
+          "src/ps4_app/CMakeLists.txt": {
+            "bytes": 2255,
+            "sha256": "91f6bdbccb7dfe4a386237b3e28c4b138241ed702ba3ca719d9fa0656778519b"
+          },
+          "src/ps4_app/device_markers.cpp": {
+            "bytes": 24368,
+            "sha256": "6aa92f0871bf1ee92d71637f6488917284637ed557f2ca4fa1c498aebc6017c1"
+          },
+          "src/ps4_app/device_markers.h": {
+            "bytes": 8398,
+            "sha256": "6eb5a0b579dc7f6c6aca18a72a22b64544b7cf7309c92da3f16cb9f40d85faa9"
+          },
+          "src/ps4_app/ps4_entry.cpp": {
+            "bytes": 21405,
+            "sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8"
+          },
+          "src/ps4_app/ps4_runtime_ports.cpp": {
+            "bytes": 33150,
+            "sha256": "0f8cbf69a1df8c9e482b141dded78af2b28443fead7d2576d1d12d322d980143"
+          },
+          "src/ps4_app/ps4_runtime_ports.h": {
+            "bytes": 7964,
+            "sha256": "c7f6e3cba92ece5c91ad24c6b022981fa5247cc34bd63deb469bf4a86c98c0dd"
+          },
+          "src/ps4_app/replay_runtime_input.cpp": {
+            "bytes": 7000,
+            "sha256": "7bb5f6832abe95229682aaf4c60ce19cde9a004c841afe1f3127f2889871834f"
+          },
+          "src/ps4_app/replay_runtime_input.hpp": {
+            "bytes": 3411,
+            "sha256": "5834c25c3ee7272d0e58520c9ef62915f51541c566c1d579a47ef6ec849b00ed"
+          },
+          "src/ps4_app/runtime_engine.cpp": {
+            "bytes": 37888,
+            "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37"
+          },
+          "src/ps4_app/runtime_engine.h": {
+            "bytes": 10205,
+            "sha256": "2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29"
+          },
+          "src/ps4_app/runtime_entry_flow.cpp": {
+            "bytes": 3667,
+            "sha256": "044a12ec41329139d976e779af20610de2d1e44dc80e24f74e985b30146e7b6d"
+          },
+          "src/ps4_app/runtime_entry_flow.h": {
+            "bytes": 1660,
+            "sha256": "381e828ed064bf68f46dcf951c2926114fbe4bd600efc25ece2791546538caa1"
+          },
+          "src/ps4_app/runtime_facade.cpp": {
+            "bytes": 3753,
+            "sha256": "2b905fb1e47038ef79da8e2a406a4c208cfd67546a036a9319df70f8aa5d361b"
+          },
+          "src/ps4_app/runtime_facade.h": {
+            "bytes": 4803,
+            "sha256": "7cff599ca277c738af4be18ed25ee33dee74a14d5665c676dc0e8abf5f0c5b6c"
+          },
+          "src/ps4_app/runtime_state_telemetry.cpp": {
+            "bytes": 8184,
+            "sha256": "8cc49e783d7e9fbb2bcc99439666e66c2702ad4f65f249b56c4509f27bc84ab9"
+          },
+          "src/ps4_app/runtime_state_telemetry.h": {
+            "bytes": 6459,
+            "sha256": "b8ed635c83f5f7e50e4cb75f661a238fa0ce403f4a61d6cff7f6ff15da19a824"
+          }
+        }
+      }
+    },
+    {
+      "id": "wiring.entry_defaults",
+      "title": "ps4_entry.cpp default roots (/app0, /app0/assets, en)",
+      "status": "PASS",
+      "detail": "checked=7 missing=0 forbidden_present=0",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.launch_options",
+      "title": "ps4_entry.cpp parses the 6 runtime launch options (--name value / --name=value, -- separator)",
+      "status": "PASS",
+      "detail": "checked=9 missing=0 forbidden_present=0",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.manifest_candidate_order",
+      "title": "movies manifest resolution order: explicit -> /app0/movies -> asset_root -> /app0 -> repo_root/analysis/video",
+      "status": "PASS",
+      "detail": "resolver=True positions=[6173, 6225, 6278, 6323]",
+      "data": {
+        "candidates": [
+          "\"/app0/movies/prepared_movies_manifest.json\"",
+          "asset_root + \"/prepared_movies_manifest.json\"",
+          "\"/app0/prepared_movies_manifest.json\"",
+          "launch.repo_root + \"/analysis/video/prepared_movies_manifest.json\""
+        ],
+        "explicit_override_present": true
+      }
+    },
+    {
+      "id": "wiring.engine_lifecycle",
+      "title": "ps4_entry.cpp RuntimeEngine/RuntimeFacade lifecycle and telemetry wiring",
+      "status": "PASS",
+      "detail": "checked=13 missing=0 forbidden_present=0",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.overlay_bridge",
+      "title": "p92 input-driven entry bridge renders D04RenderSink overlay inside engine.tick",
+      "status": "PASS",
+      "detail": "checked=7 missing=0 forbidden_present=0",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.fail_fast_config",
+      "title": "ps4_entry.cpp fail-closed config: allow_missing_assets=false and real runtime slices enabled",
+      "status": "PASS",
+      "detail": "checked=10 missing=0 forbidden_present=0",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.cli_preflight",
+      "title": "core CLI + preflight ordering before logger/engine start",
+      "status": "PASS",
+      "detail": "checked=4 missing=0 forbidden_present=0",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.cli_flags",
+      "title": "core CLI implements --help/--version/--self-test/--console-commands-check/--max-frames/telemetry flags",
+      "status": "PASS",
+      "detail": "checked=9 missing=0 forbidden_present=0",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.ports_defaults",
+      "title": "ps4_runtime_ports.cpp defaults to /app0 and /app0/assets and configures VideoService app0Root",
+      "status": "PASS",
+      "detail": "checked=7 missing=0 forbidden_present=0",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.default_runtime_dirs",
+      "title": "doc default runtime dirs documented/used: /data/DrunkenGoddessReflux/save and /temp0 cache",
+      "status": "PASS",
+      "detail": "checked=3 missing=0 forbidden_present=0 (verified in code comments/declarations; not executed on PS4 in this audit)",
+      "data": {
+        "missing": [],
+        "forbidden_present": []
+      }
+    },
+    {
+      "id": "wiring.video_play_calls",
+      "title": "some src/ps4_app file actually invokes VideoService::play()",
+      "status": "OPEN",
+      "detail": "play call sites in src/ps4_app at 5ad3c14a: 0",
+      "data": {
+        "call_sites": {}
+      }
+    },
+    {
+      "id": "wiring.engine_video_service_empty_config",
+      "title": "RuntimeEngine-owned VideoService has /app0 path config",
+      "status": "OPEN",
+      "detail": "runtime_engine.cpp constructs VideoService with VideoServiceConfig{} (empty app0Root) without setPathConfig; Ps4RuntimePorts builds a second VideoService with app0Root=/app0. Any play() through the engine-owned service would fail path resolution; unify on one configured service before enabling playback.",
+      "data": {
+        "engine_play_calls": {}
+      }
+    },
+    {
+      "id": "wiring.live_boot_video_backend",
+      "title": "boot logo video backend (tickBootVideo / BootLogoVideoBackend) exists in build source",
+      "status": "OPEN",
+      "detail": "tickBootVideo=False BootLogoVideoBackend=False at 5ad3c14a; live video decode wiring is pending fix05 decode work"
+    },
+    {
+      "id": "meta.SHA256SUMS_txt",
+      "title": "reports/evidence/p93/release_metadata/SHA256SUMS.txt pinned bytes/sha integrity",
+      "status": "PASS",
+      "detail": "bytes=646 sha256=ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3 expected_bytes=646 expected_sha_prefix=ff70bcb4"
+    },
+    {
+      "id": "meta.build-info_txt",
+      "title": "reports/evidence/p93/release_metadata/build-info.txt pinned bytes/sha integrity",
+      "status": "PASS",
+      "detail": "bytes=2776 sha256=2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc expected_bytes=2776 expected_sha_prefix=2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+    },
+    {
+      "id": "meta.package-report_json",
+      "title": "reports/evidence/p93/release_metadata/package-report.json pinned bytes/sha integrity",
+      "status": "PASS",
+      "detail": "bytes=272190 sha256=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 expected_bytes=272190 expected_sha_prefix=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+    },
+    {
+      "id": "meta.release-manifest_json",
+      "title": "reports/evidence/p93/release_metadata/release-manifest.json pinned bytes/sha integrity",
+      "status": "PASS",
+      "detail": "bytes=789 sha256=732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf expected_bytes=789 expected_sha_prefix=732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf"
+    },
+    {
+      "id": "meta.reproduce_sh",
+      "title": "reports/evidence/p93/release_metadata/reproduce.sh pinned bytes/sha integrity",
+      "status": "PASS",
+      "detail": "bytes=96268 sha256=7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c expected_bytes=96268 expected_sha_prefix=7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+    },
+    {
+      "id": "meta.sha256sums_crosscheck",
+      "title": "SHA256SUMS.txt matches the 4 metadata blobs and the single-file PKG hash",
+      "status": "PASS",
+      "detail": "entries=5 metadata_mismatches=[] pkg_hash_matches_report=True",
+      "data": {
+        "pkg_bytes": 2784952320,
+        "note": "PKG itself is not present on this RDP; only report hash cross-checked"
+      }
+    },
+    {
+      "id": "meta.release_manifest_crosscheck",
+      "title": "release-manifest.json file list matches the 3 referenced metadata blobs",
+      "status": "PASS",
+      "detail": "files=3 mismatches=[] generated_utc=2027-01-01T00:55:25Z"
+    },
+    {
+      "id": "meta.build_info_pins",
+      "title": "build-info.txt pins ELF/EBOOT/PKG/bundle-manifest/uniform720-manifest hashes",
+      "status": "PASS",
+      "detail": "keys=69 mismatches=[]",
+      "data": {
+        "build_info_subset": {
+          "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+          "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+          "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+          "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+          "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+        }
+      }
+    },
+    {
+      "id": "meta.reproduce_repo_commit",
+      "title": "reproduce.sh records repo_commit_at_build=5ad3c14a (package source commit)",
+      "status": "PASS",
+      "detail": "token_found=True"
+    },
+    {
+      "id": "staging.package_report",
+      "title": "package-report.json schema=status=ok mode=full",
+      "status": "PASS",
+      "detail": "schema=dg.ps4-package-report/1 status=ok mode=full generated_utc=2027-01-01T00:26:57Z"
+    },
+    {
+      "id": "staging.counts_and_sums",
+      "title": "staging 423 files = 321 extras + 96 assets + 6 core files; byte sums and subsets consistent",
+      "status": "PASS",
+      "detail": "files=423 extras=321 assets=96 other=6 total_bytes=2762861862",
+      "data": {
+        "file_count": 423,
+        "unique_paths": 423,
+        "extras": 321,
+        "assets": 96,
+        "non_extra_non_asset": 6,
+        "total_bytes": 2762861862,
+        "extras_bytes": 191388946,
+        "assets_bytes": 2564321471,
+        "kinds": {
+          "app": 1,
+          "toolchain-sample": 3,
+          "icon": 1,
+          "manifest": 1,
+          "pack": 10,
+          "loose": 85,
+          "shader": 7,
+          "extra": 314,
+          "generated-sfo": 1
+        },
+        "extras_subset_of_files": true,
+        "assets_subset_of_files": true,
+        "extras_assets_disjoint": true
+      }
+    },
+    {
+      "id": "staging.app_and_pkg_pins",
+      "title": "staging eboot.bin matches reported EBoot; ELF/PKG hashes match p93 release pins",
+      "status": "PASS",
+      "detail": "eboot_staged=38ff5b9ef7352b13 elf=a1b86d9f9535428e(8561560) pkg=c1d9a22a29b881b2(2784952320) magic=7f434e54",
+      "data": {
+        "note": "ELF/EBoot/PKG binaries are not downloaded on this RDP; values are from the signed-off package-report.json blob"
+      }
+    },
+    {
+      "id": "staging.reproduce_rows_vs_extras",
+      "title": "reproduce.sh has 313 extra_file rows = staging extras minus 7 shaders and assets/ manifest copy",
+      "status": "PASS",
+      "detail": "rows=313 extras=321 rows_minus_extras=0 extras_minus_rows=['assets/prepared_movies_manifest.json', 'assets/shaders/clear.frag.sb', 'assets/shaders/dg_2d.frag.sb', 'assets/shaders/dg_2d.vert.sb', 'assets/shaders/dg_scene3d.frag.sb', 'assets/shaders/dg_scene3d.vert.sb', 'assets/shaders/tri_static.frag.sb', 'assets/shaders/tri_static.vert.sb']",
+      "data": {
+        "reproduce_repo_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+      }
+    },
+    {
+      "id": "staging.bundle_v2_manifest",
+      "title": "bundle_v2 manifest (10 packs/85 loose) matches staged assets/manifest.json + packs + loose files",
+      "status": "PASS",
+      "detail": "manifest_sha_matches=True packs_matched=10/10 loose_matched=85/85 loose_bytes=118386369 entries=2681"
+    },
+    {
+      "id": "layout.required_paths",
+      "title": "all required /app0 runtime inputs (UI/fonts/story/audio/config/movies/manifests) are staged",
+      "status": "PASS",
+      "detail": "required=21 present=21 missing=[]",
+      "data": {
+        "present": {
+          "eboot.bin": {
+            "bytes": 6904240,
+            "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+          },
+          "assets/manifest.json": {
+            "bytes": 1131680,
+            "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+          },
+          "analysis/ui/runtime/ui_texture_index.json": {
+            "bytes": 56881,
+            "sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694"
+          },
+          "analysis/ui/runtime/p18_flow_bindings.json": {
+            "bytes": 294157,
+            "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+          },
+          "analysis/ui/widget_inventory.json": {
+            "bytes": 1085431,
+            "sha256": "737f664951681bd7530f9a2f55cc7f54139124b8a8473f1e19639ebdbb95d0dd"
+          },
+          "analysis/ui/layouts/index.json": {
+            "bytes": 106729,
+            "sha256": "dc46786499a603639c3c7efc06cdbcb8b640a361bb004f70153bc017a0a8e315"
+          },
+          "analysis/ui/layouts/screens.json": {
+            "bytes": 102621,
+            "sha256": "22aa8b3531093d900471676d880a8f17e2a606151b61877be29641af91d5a508"
+          },
+          "analysis/ui/layouts/README.md": {
+            "bytes": 14772,
+            "sha256": "8d7d50b81f9e9544a2c85e8b13b7bcfa83d85a50e44986002f50ef3daf223d4d"
+          },
+          "analysis/fonts/font_atlas_manifest.json": {
+            "bytes": 4096679,
+            "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+          },
+          "data/ui/font_manifest.json": {
+            "bytes": 57142,
+            "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+          },
+          "data/ui/font_cmap_ranges.json": {
+            "bytes": 249590,
+            "sha256": "696b0a15ea2269ff86bc3b3f09d2df09b9ebf01415e4d296f0690d9b8bb030e5"
+          },
+          "analysis/gameplay/story_bundle.json": {
+            "bytes": 3475630,
+            "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+          },
+          "analysis/gameplay/blueprint_probe.json": {
+            "bytes": 119926,
+            "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+          },
+          "analysis/gameplay/extracted/event_scripts/title.json": {
+            "bytes": 8457,
+            "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+          },
+          "data/audio/audio_cue_manifest.json": {
+            "bytes": 125487,
+            "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+          },
+          "data/config/boot_config.json": {
+            "bytes": 43321,
+            "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+          },
+          "analysis/video/video_inventory.json": {
+            "bytes": 491557,
+            "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+          },
+          "data/localization/localization.json": {
+            "bytes": 1489004,
+            "sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854"
+          },
+          "movies/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "assets/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "analysis/video/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        }
+      }
+    },
+    {
+      "id": "layout.ps4_core_files",
+      "title": "PS4 core files present: eboot.bin, param.sfo (generated), icon0.png, sce_module prx",
+      "status": "PASS",
+      "detail": "",
+      "data": {
+        "non_asset_non_extra_files": 6
+      }
+    },
+    {
+      "id": "layout.directory_counts",
+      "title": "staged runtime directory file counts (atlas 47, layouts 104, widgets 101, movies 85, packs 10, shaders 7)",
+      "status": "INFO",
+      "detail": "{\"analysis/fonts/atlas/\": 47, \"analysis/ui/layouts/\": 104, \"analysis/ui/layouts/widgets/\": 101, \"assets/video/\": 85, \"assets/packs/\": 10, \"movies/movie_\": 85, \"assets/shaders/\": 7, \"analysis/video/\": 2, \"analysis/ui/\": 108}",
+      "data": {
+        "counts": {
+          "analysis/fonts/atlas/": 47,
+          "analysis/ui/layouts/": 104,
+          "analysis/ui/layouts/widgets/": 101,
+          "assets/video/": 85,
+          "assets/packs/": 10,
+          "movies/movie_": 85,
+          "assets/shaders/": 7,
+          "analysis/video/": 2,
+          "analysis/ui/": 108
+        }
+      }
+    },
+    {
+      "id": "layout.font_atlas",
+      "title": "font_atlas_manifest.json (47 pages) matches staged analysis/fonts/atlas/*.r8 bytes+sha",
+      "status": "PASS",
+      "detail": "pages=47 staged_atlas=47 mismatched=[] unexpected=[]",
+      "data": {
+        "manifest_sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+      }
+    },
+    {
+      "id": "layout.widget_catalog",
+      "title": "analysis/ui/layouts/index.json widget packages (101) + screens.json + README staged",
+      "status": "PASS",
+      "detail": "packages=101 missing=[]"
+    },
+    {
+      "id": "layout.manifest_copies",
+      "title": "3 staged manifest copies carry uniform720 sha 370f53cf (292017 B); stale 1df0c144 manifest absent",
+      "status": "PASS",
+      "detail": "uniform720_manifest_sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f copies={'movies/prepared_movies_manifest.json': ('370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 292017), 'assets/prepared_movies_manifest.json': ('370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 292017), 'analysis/video/prepared_movies_manifest.json': ('370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 292017)} stale_staged=[]",
+      "data": {
+        "manifest_commit_blob": {
+          "ref": "56097fe2f20ebd6891d40dbc40ccdccbbf342efc",
+          "path": "reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json",
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        }
+      }
+    },
+    {
+      "id": "layout.extras_vs_build_tree",
+      "title": "staged extras reconcile with build tree tracked files; only generated/override inputs differ",
+      "status": "INFO",
+      "detail": "extras=321 tracked_at_build=180 identical=179 differ=['analysis/video/prepared_movies_manifest.json'] untracked=141 (font atlas, movies, shaders, staging overrides)",
+      "data": {
+        "mismatched_tracked": [
+          "analysis/video/prepared_movies_manifest.json"
+        ]
+      }
+    },
+    {
+      "id": "layout.shaders",
+      "title": "7 staged assets/shaders/*.sb match a17 p92 shader manifest bytes+sha",
+      "status": "PASS",
+      "detail": "shaders=7 mismatched=[]"
+    },
+    {
+      "id": "layout.override_files",
+      "title": "staged /app0 data/manifest files equal build tree except analysis/video manifest override",
+      "status": "PASS",
+      "detail": "compared=174 identical=173 overridden=['analysis/video/prepared_movies_manifest.json']",
+      "data": {
+        "expected_override": [
+          "analysis/video/prepared_movies_manifest.json"
+        ]
+      }
+    },
+    {
+      "id": "movies.uniform720_manifest",
+      "title": "uniform720 manifest: 85/85 transcode passed, 1280x720 High@L4.0, output 118386369 B, pack digest recomputed",
+      "status": "PASS",
+      "detail": "sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f bytes=292017 videos=85 passed=85 failed=0 output_bytes=118386369 digest_match=True res_720p=True",
+      "data": {
+        "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "pack_digest_expected": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+      }
+    },
+    {
+      "id": "movies.staged_payload_match",
+      "title": "85 assets/video/movie_XX.mp4 + 85 movies/movie_XX.mp4 staged files match manifest output sha+bytes",
+      "status": "PASS",
+      "detail": "assets_video=85 matched=85 movies=85 matched=85 bytes=118386369"
+    },
+    {
+      "id": "movies.logo_variants",
+      "title": "3 logo variants detected: original 1920x1080 High@L4.2 973f/40.541667s -> prepared 1280x720 973f/40.541667s",
+      "status": "PASS",
+      "detail": "variants=3 inputs_1080p_High42=True outputs_720p_973f=True",
+      "data": {
+        "logos": {
+          "T_PRERENDER_OP_EN.mp4": {
+            "index": 68,
+            "output_relpath": "movies/movie_68.mp4",
+            "input": {
+              "width": 1920,
+              "height": 1080,
+              "profile": "High",
+              "level": 42,
+              "fps": "24/1",
+              "nb_frames": 973,
+              "duration": 40.541667,
+              "bytes": 83715183,
+              "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+              "has_audio": true
+            },
+            "output": {
+              "width": 1280,
+              "height": 720,
+              "profile": "High",
+              "level": 40,
+              "fps": "24/1",
+              "nb_frames": 973,
+              "duration": 40.541667,
+              "bytes": 20567661,
+              "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+              "has_audio": true
+            }
+          },
+          "T_PRERENDER_OP_JP.mp4": {
+            "index": 69,
+            "output_relpath": "movies/movie_69.mp4",
+            "input": {
+              "width": 1920,
+              "height": 1080,
+              "profile": "High",
+              "level": 42,
+              "fps": "24/1",
+              "nb_frames": 973,
+              "duration": 40.541667,
+              "bytes": 83685215,
+              "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+              "has_audio": true
+            },
+            "output": {
+              "width": 1280,
+              "height": 720,
+              "profile": "High",
+              "level": 40,
+              "fps": "24/1",
+              "nb_frames": 973,
+              "duration": 40.541667,
+              "bytes": 20693764,
+              "sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+              "has_audio": true
+            }
+          },
+          "T_PRERENDER_OP_SC.mp4": {
+            "index": 70,
+            "output_relpath": "movies/movie_70.mp4",
+            "input": {
+              "width": 1920,
+              "height": 1080,
+              "profile": "High",
+              "level": 42,
+              "fps": "24/1",
+              "nb_frames": 973,
+              "duration": 40.541667,
+              "bytes": 53918832,
+              "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+              "has_audio": true
+            },
+            "output": {
+              "width": 1280,
+              "height": 720,
+              "profile": "High",
+              "level": 40,
+              "fps": "24/1",
+              "nb_frames": 973,
+              "duration": 40.541667,
+              "bytes": 20171956,
+              "sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+              "has_audio": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "movies.logo_720p_downgrade",
+      "title": "boot logo movies preserve original 1080p resolution/profile (parity with original ElectraPlayer playback)",
+      "status": "OPEN",
+      "detail": "Original T_PRERENDER_OP_{EN,JP,SC}.mp4 are 1920x1080 High@L4.2; packaged uniform720 copies are 1280x720 High@L4.0 with identical frame count/duration. Output resolution/profile differ from the original shipping asset; visual parity on PS4 output is unverified (uniform720 policy).",
+      "data": {
+        "output_resolutions": {
+          "1280x720": 85
+        }
+      }
+    },
+    {
+      "id": "movies.boot_config_logo_metadata",
+      "title": "boot_config.json logo_media.movies (EN/JP/SC) bytes+sha256 match uniform720 manifest input fields",
+      "status": "PASS",
+      "detail": "variants=3 mismatches=[]",
+      "data": {
+        "boot_config_logo_media": {
+          "fam_clip": {
+            "audio": "AAC-LC 48000 Hz stereo",
+            "bytes": 445146,
+            "duration_seconds": 1.0,
+            "name": "T_FAM_STANDBY_A_TYPEC_07",
+            "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+            "sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550",
+            "video": "2560x1440 H.264 Main@L5.0 24fps 24 frames yuv420p"
+          },
+          "movie_duration_seconds": 40.541667,
+          "movies": {
+            "EN": {
+              "audio": "AAC-LC 48000 Hz stereo",
+              "bytes": 83715183,
+              "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset",
+              "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+              "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+              "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+            },
+            "JP": {
+              "audio": "AAC-LC 48000 Hz stereo",
+              "bytes": 83685215,
+              "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset",
+              "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+              "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+              "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+            },
+            "SC": {
+              "audio": "AAC-LC 48000 Hz stereo",
+              "bytes": 53918832,
+              "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset",
+              "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+              "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+              "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+            }
+          },
+          "variant_rule": "case-insensitive exact switch: en->EN, ja->JP, zh-Hans->SC, default->EN"
+        }
+      }
+    },
+    {
+      "id": "movies.notice_fam_clip",
+      "title": "boot_config logo_media.fam_clip (T_FAM_STANDBY_A_TYPEC_07) is present in prepared manifest",
+      "status": "PASS",
+      "detail": "fam_clip=T_FAM_STANDBY_A_TYPEC_07 manifest_match=True output=movies/movie_60.mp4",
+      "data": {
+        "boot_config_logo_media": {
+          "fam_clip": {
+            "audio": "AAC-LC 48000 Hz stereo",
+            "bytes": 445146,
+            "duration_seconds": 1.0,
+            "name": "T_FAM_STANDBY_A_TYPEC_07",
+            "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+            "sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550",
+            "video": "2560x1440 H.264 Main@L5.0 24fps 24 frames yuv420p"
+          },
+          "movie_duration_seconds": 40.541667,
+          "movies": {
+            "EN": {
+              "audio": "AAC-LC 48000 Hz stereo",
+              "bytes": 83715183,
+              "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset",
+              "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+              "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+              "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+            },
+            "JP": {
+              "audio": "AAC-LC 48000 Hz stereo",
+              "bytes": 83685215,
+              "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset",
+              "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+              "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+              "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+            },
+            "SC": {
+              "audio": "AAC-LC 48000 Hz stereo",
+              "bytes": 53918832,
+              "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset",
+              "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+              "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+              "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+            }
+          },
+          "variant_rule": "case-insensitive exact switch: en->EN, ja->JP, zh-Hans->SC, default->EN"
+        },
+        "manifest_index": 60,
+        "filename": "T_FAM_STANDBY_A_TYPEC_07.mp4",
+        "output_relpath": "movies/movie_60.mp4",
+        "input": {
+          "width": 2560,
+          "height": 1440,
+          "profile": "Main",
+          "level": 50,
+          "fps": "24/1",
+          "nb_frames": 24,
+          "duration": 1.0,
+          "bytes": 445146,
+          "sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550"
+        },
+        "output": {
+          "width": 1280,
+          "height": 720,
+          "profile": "High",
+          "level": 40,
+          "fps": "24/1",
+          "nb_frames": 24,
+          "duration": 1.0,
+          "bytes": 84073,
+          "sha256": "559eeef4c83c522a056c20b9fdbb8903ec073406e3c38515ba5e2598cf030100"
+        }
+      }
+    },
+    {
+      "id": "movies.notice_720p_downgrade",
+      "title": "notice fam clip preserves original 2560x1440 Main@L5.0 source (timeline/scale parity)",
+      "status": "OPEN",
+      "detail": "boot_config fam_clip resolves to T_FAM_STANDBY_A_TYPEC_07; package ships movies/movie_60.mp4 as 1280x720 transcode; notice timeline (fade_in 0.25/hold 0.75/min_input 0.50/timeout 5.0 s in boot_sequence.h) and clip framing/duration parity vs original are not confirmed by a live playback comparison here.",
+      "data": {
+        "boot_config_notice_timeline": {
+          "display_rate": "20/1",
+          "fade_in_end_ticks": 30000,
+          "fade_in_seconds": 0.5,
+          "fade_out_seconds": 0.5,
+          "fade_out_start_ticks": 300000,
+          "fam_clip": "T_FAM_STANDBY_A_TYPEC_07",
+          "fam_clip_seconds": 1.0,
+          "fam_transform": {
+            "rotation_end_deg": 90.0,
+            "rotation_hold_deg": 0.0,
+            "rotation_start_deg": 0.0,
+            "scale_end": 0.0,
+            "scale_hold": 1.0,
+            "scale_start": 1.0
+          },
+          "hold_end_ticks": 300000,
+          "hold_seconds": 4.5,
+          "playback_range_end_exclusive_ticks": 330001,
+          "source": "WB_Boot Start_INST export 41",
+          "ticks_per_second": 60000,
+          "total_seconds": 5.5,
+          "widgets": {
+            "AA_logo": {
+              "initial_visibility": "Collapsed",
+              "material": "MP_Logo_Video_Mat"
+            },
+            "Attention": {
+              "initial_opacity": 0.0
+            },
+            "Fam": {
+              "initial_opacity": 0.0,
+              "material": "MI_Boot_Fam_ChromaKey"
+            },
+            "SkipButton": "WB_Common_SkipButton_C"
+          }
+        }
+      }
+    },
+    {
+      "id": "movies.language_mapping",
+      "title": "original boot_config language->logo variant mapping (ja->JP, zh-Hans->SC, default en->EN)",
+      "status": "PASS",
+      "detail": "default_language=en ja=JP zh-Hans=SC en=EN"
+    },
+    {
+      "id": "movies.original_inventory",
+      "title": "analysis/video/video_inventory.json records 85 original movies / 484012981 bytes (source for manifest)",
+      "status": "PASS",
+      "detail": "movies=85 total_bytes=484012981 duration=354.18329 frames=8811"
+    },
+    {
+      "id": "movies.boot_state_machine_doc",
+      "title": "docs/gameplay/boot_state_machine.md documents original boot flow (ElectraPlayer/logo/title)",
+      "status": "PASS",
+      "detail": "doc_bytes=34222 contains_T_PRERENDER_OP=True ElectraPlayer=True Boot.umap=True"
+    },
+    {
+      "id": "docs.runtime_entry_v2_identity",
+      "title": "runtime_entry_v2.md at 5ad3c14a equals p91 doc 6d4211a (unchanged since p91)",
+      "status": "INFO",
+      "detail": "sha256=8d5ea5d93ff916729a53d5162db763e145d4e2dab354b4939c5e360a55a1f045 bytes=14105 same_as_p91=True present_at_p93_tip=False",
+      "data": {
+        "p91_sha256": "8d5ea5d93ff916729a53d5162db763e145d4e2dab354b4939c5e360a55a1f045"
+      }
+    },
+    {
+      "id": "docs.p92_bridge_drift",
+      "title": "runtime_entry_v2.md documents p92 input-driven RuntimeEntryBridge/overlay flow present in build source",
+      "status": "OPEN",
+      "detail": "doc mentions ['overlay_callback']; build ps4_entry.cpp uses ['RuntimeEntryBridge', 'dispatchEntryFlowInput', 'drawEngineOverlay', 'overlay_callback']. Doc still describes the p91 11-step entry flow while 5ad3c14a runs the p92 overlay_callback bridge.",
+      "data": {
+        "doc_tokens": [
+          "overlay_callback"
+        ],
+        "source_tokens": [
+          "RuntimeEntryBridge",
+          "dispatchEntryFlowInput",
+          "drawEngineOverlay",
+          "overlay_callback"
+        ]
+      }
+    },
+    {
+      "id": "docs.sec5_paths_staged",
+      "title": "all /app0 paths listed in runtime_entry_v2.md section 5 layout table are present in p93 staging",
+      "status": "PASS",
+      "detail": "table_paths=12 app0_paths=10 missing=[]",
+      "data": {
+        "table_paths": [
+          "/app0/eboot.bin",
+          "/app0/assets",
+          "/app0/analysis/ui/runtime/ui_texture_index.json",
+          "/app0/analysis/ui/runtime/p18_flow_bindings.json",
+          "/app0/analysis/fonts/font_atlas_manifest.json",
+          "/app0/analysis/fonts/atlas",
+          "/app0/data/ui/font_manifest.json",
+          "/app0/analysis/gameplay/story_bundle.json",
+          "/app0/data/audio/audio_cue_manifest.json",
+          "/app0/movies/prepared_movies_manifest.json",
+          "/data/DrunkenGoddessReflux/save",
+          "/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log"
+        ],
+        "app0_state": {
+          "/app0/eboot.bin": "file",
+          "/app0/assets": "dir",
+          "/app0/analysis/ui/runtime/ui_texture_index.json": "file",
+          "/app0/analysis/ui/runtime/p18_flow_bindings.json": "file",
+          "/app0/analysis/fonts/font_atlas_manifest.json": "file",
+          "/app0/analysis/fonts/atlas": "dir",
+          "/app0/data/ui/font_manifest.json": "file",
+          "/app0/analysis/gameplay/story_bundle.json": "file",
+          "/app0/data/audio/audio_cue_manifest.json": "file",
+          "/app0/movies/prepared_movies_manifest.json": "file"
+        }
+      }
+    },
+    {
+      "id": "docs.sec5_stale_pending",
+      "title": "runtime_entry_v2.md section 5 staging PENDING statement matches current package staging",
+      "status": "OPEN",
+      "detail": "doc still says these /app0 inputs are PENDING in PS4 staging scripts; p93 staging now ships them (321 extras). Update doc when staging script/doc are merged."
+    },
+    {
+      "id": "docs.runtime_dirs",
+      "title": "documented /data and /temp0 default dirs align with platform/paths.h conventions",
+      "status": "PASS",
+      "detail": "doc_dirs=['/data/DrunkenGoddessReflux/save', '/temp0/DrunkenGoddessReflux/cache/logs/telemetry.log'] platform_paths_comment=True"
+    },
+    {
+      "id": "original.file_exe",
+      "title": "original exe matches pinned size/sha256",
+      "status": "PASS",
+      "detail": "bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "id": "original.file_pak",
+      "title": "original pak matches pinned size/sha256",
+      "status": "PASS",
+      "detail": "bytes=592471391 sha256=5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    {
+      "id": "original.file_ucas",
+      "title": "original ucas matches pinned size/sha256",
+      "status": "PASS",
+      "detail": "bytes=390163568 sha256=03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    {
+      "id": "original.file_utoc",
+      "title": "original utoc matches pinned size/sha256",
+      "status": "PASS",
+      "detail": "bytes=849459 sha256=6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    {
+      "id": "original.file_global_ucas",
+      "title": "original global_ucas matches pinned size/sha256",
+      "status": "PASS",
+      "detail": "bytes=3485872 sha256=40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+    },
+    {
+      "id": "original.file_global_utoc",
+      "title": "original global.utoc recorded",
+      "status": "INFO",
+      "detail": "bytes=842 sha256=df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    },
+    {
+      "id": "original.tokens_exe",
+      "title": "original exe token scan matches expected presence/absence",
+      "status": "PASS",
+      "detail": "missing=[] unexpected=[]",
+      "data": {
+        "counts": {
+          "ElectraPlayer": 14,
+          "DrunkenGoddessReflux_utf16": 1,
+          "-fullscreen_utf16": 1,
+          "T_PRERENDER_OP": 0,
+          "Movie/Logo": 0,
+          "prepared_movies_manifest": 0,
+          "/app0": 0,
+          "Boot.umap": 0
+        }
+      }
+    },
+    {
+      "id": "original.tokens_pak",
+      "title": "original pak token scan matches expected presence/absence",
+      "status": "PASS",
+      "detail": "missing=[] unexpected=[]",
+      "data": {
+        "counts": {
+          "T_PRERENDER_OP": 3,
+          "Movie/Logo": 1,
+          "T_PRERENDER_OP_EN.mp4": 1,
+          "ElectraPlayer": 4,
+          "prepared_movies_manifest": 0
+        }
+      }
+    },
+    {
+      "id": "original.tokens_ucas",
+      "title": "original ucas token scan matches expected presence/absence",
+      "status": "PASS",
+      "detail": "missing=[] unexpected=[]",
+      "data": {
+        "counts": {
+          "T_PRERENDER_OP": 9,
+          "Movie/Logo": 10,
+          "CS_Title_NewGame": 2,
+          "ElectraPlayer": 3
+        }
+      }
+    },
+    {
+      "id": "original.tokens_utoc",
+      "title": "original utoc token scan matches expected presence/absence",
+      "status": "PASS",
+      "detail": "missing=[] unexpected=[]",
+      "data": {
+        "counts": {
+          "T_PRERENDER_OP": 3,
+          "T_PRERENDER_OP_EN": 1,
+          "BP_GameMode_Boot": 1,
+          "BP_PlayerController_Boot": 1,
+          "CS_Title_NewGame": 1,
+          "Boot.umap": 1
+        }
+      }
+    },
+    {
+      "id": "comparison.entry_flow_rows",
+      "title": "original-vs-port entry-flow comparison rows recorded",
+      "status": "INFO",
+      "detail": "11 rows",
+      "data": {
+        "rows": [
+          {
+            "aspect": "boot engine / map",
+            "original": "Original UE5.8 Win64 shipping exe (151393064 B, sha 9c657b78...) with Boot.umap, BP_GameMode_Boot, BP_PlayerController_Boot, CS_Title_NewGame (utoc/ucas tokens).",
+            "port": "Native PS4 ELF drunken_goddess.elf 8561560 B sha a1b86d9f... (package-report), entry ps4_entry.cpp drives RuntimeEngine/RuntimeFacade over /app0.",
+            "status": "PORT_REIMPLEMENTATION",
+            "note": "ELF not extracted locally; hashes cited from package-report.json; original tokens locally scanned."
+          },
+          {
+            "aspect": "boot media player",
+            "original": "ElectraPlayer media player tokens in exe/pak/ucas; logo and notice clips from package media.",
+            "port": "VideoService loads 85-movie manifest from /app0/movies/prepared_movies_manifest.json; no .play() call in src/ps4_app at 5ad3c14a; p93 report states shipped ELF has OpenH264 OFF (decode hook factory returns null).",
+            "status": "OPEN",
+            "note": "Live decode/playback parity pending fix05 work; cited OpenH264 state not re-derived from ELF here."
+          },
+          {
+            "aspect": "boot logo movies",
+            "original": "3 variants EN/JP/SC: 1920x1080 High@L4.2 24fps, 973 frames, 40.541667 s, AAC 48k stereo (uniform720 manifest input fields; T_PRERENDER_OP tokens in pak/ucas/utoc).",
+            "port": "movie_68/69/70.mp4: 1280x720 High@L4.0 24fps, 973 frames, 40.541667 s, AAC LC 48k stereo; staged under movies/ and assets/video/. boot_config logo_movies map EN/JP/SC.",
+            "status": "OPEN",
+            "note": "Resolution/profile downgraded by uniform720 policy; on-screen parity unverified."
+          },
+          {
+            "aspect": "boot notice / fam clip",
+            "original": "boot_config logo_media.fam_clip=T_FAM_STANDBY_A_TYPEC_07 (2560x1440 Main@L5.0 24fps 24f 1.0 s, 445146 B sha b57ec5a2...); notice_timeline fade_in/hold values extracted from original data.",
+            "port": "manifest index 60 movie_60.mp4 1280x720 24fps 24f 1.0 s; boot_sequence.h notice defaults fade_in 0.25/hold 0.75/min_input 0.50/timeout 5.0 s (only logo_fallback 40.541667 s confirmed).",
+            "status": "OPEN",
+            "note": "Notice clip transcode + timeline defaults not verified against original runtime playback."
+          },
+          {
+            "aspect": "launch options",
+            "original": "Original exe has no /app0, prepared_movies_manifest, --replay tokens (port-only layout).",
+            "port": "ps4_entry.cpp adds --replay --save-root --asset-root --repo-root --movies-manifest --language and core CLI (--help/--version/--self-test/--console-commands-check/--max-frames/telemetry).",
+            "status": "EXPECTED_DIVERGENCE",
+            "note": "PS4 /app0 launch surface; documented in runtime_entry_v2.md."
+          },
+          {
+            "aspect": "movies manifest source",
+            "original": "Original pak holds the 85 source .mp4 assets (484012981 B, 354.18329 s); uniform720 manifest records per-movie input sha256 matching source inventory.",
+            "port": "Repo default analysis/video/prepared_movies_manifest.json is stale (sha 1df0c144, 165744 B) at main/p93/5ad3c14a; package staging overrides 3 /app0 copies with 370f53cf (292017 B).",
+            "status": "OPEN",
+            "note": "Commit the uniform720 manifest (or a reproducible pointer) to the source tree so repo == package."
+          },
+          {
+            "aspect": "render viewport",
+            "original": "Original Windows runtime renders UE5 viewport (source assets up to 2560x1440/1920x1080).",
+            "port": "ps4_entry.cpp engine_config default viewport = render_width/render_height (1280x720 default); closure_a44 ran with viewport override 1920x1080 (2,073,600 px/frame, 16 rendered frames).",
+            "status": "OPEN",
+            "note": "Closure evidence exercises 1920x1080 override, not the compiled 1280x720 default."
+          },
+          {
+            "aspect": "language selection",
+            "original": "Original boot_config default_language=en, ja->JP, zh-Hans->SC, other 12 languages->EN.",
+            "port": "ps4_entry.cpp kDefaultLanguage=\"en\" + --language override; same mapping in staged boot_config.",
+            "status": "ALIGNED",
+            "note": "Mapping is extracted from original data."
+          },
+          {
+            "aspect": "entry flow docs vs source",
+            "original": "n/a (port documentation).",
+            "port": "runtime_entry_v2.md (p91, sha 8d5ea5d9) describes 11-step flow; 5ad3c14a has p92 RuntimeEntryBridge/dispatchEntryFlowInput/overlay_callback not in doc.",
+            "status": "OPEN",
+            "note": "Doc drift between p91 doc and p92/p93 source."
+          },
+          {
+            "aspect": "branch provenance / residual deltas",
+            "original": "n/a (port repository state).",
+            "port": "p93 tip origin/agent-51/p93 lacks p91/p92 merge (legacy entry shell); p16 b713d4ef not in 5ad3c14a; successor candidates 515bfc8f/881542f9 cited as not adopted.",
+            "status": "OPEN",
+            "note": "Merge p91+p92+p16 and rebuild final candidate; then re-run parity + console checks."
+          },
+          {
+            "aspect": "RuntimeEngine VideoService path config",
+            "original": "n/a (port defect).",
+            "port": "runtime_engine.cpp line ~518 constructs VideoService(VideoServiceConfig{}) with empty app0Root; Ps4RuntimePorts constructs a second VideoService with app0Root=/app0. No play() call anywhere.",
+            "status": "OPEN",
+            "note": "Latent defect: unify on one /app0-configured VideoService before enabling playback."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cited.closure_a44",
+      "title": "a13 runtime_package_closure on package payload (cited)",
+      "status": "INFO",
+      "detail": "checks=50/50 passed=True boot_phase=title boot_ticks=2482 movies=85 assets=2681 stages=8 viewport=1920x1080 [cited_not_rerun; blob sha256=5f69cc88189545bacbfa46eba9af24eb75ee9243953d4ad65ef3378d74b0d3f9 bytes=11751]"
+    },
+    {
+      "id": "cited.closure_negctl",
+      "title": "a13 negative control without the 3 boot pins (cited)",
+      "status": "INFO",
+      "detail": "started=False start_error=boot slice failed: AssetMissing: missing asset: Boot.umap: AssetMissing: missing asset: Boot.umap [cited_not_rerun; blob sha256=e7c80ebecd3c286feabd58fd497b9e764267837a470ec4cc0842e525d97a24a0 bytes=5044]"
+    },
+    {
+      "id": "cited.staging_boot_cases",
+      "title": "a13 staging boot cases: 321-file base + 3 boot pins positive, base negative (cited)",
+      "status": "INFO",
+      "detail": "cases=4 [cited_not_rerun; blob sha256=363cbc53b64c587ea84e257e6a3e789f7c80a76f4e539e07026bea48547ff20b bytes=5380]"
+    },
+    {
+      "id": "cited.candidate_audit",
+      "title": "agent27 candidate audit of pkg c1d9a22a (cited)",
+      "status": "INFO",
+      "detail": "summary={\"artifact_checks\": 10, \"passed\": 10, \"failed\": 0, \"skipped\": 0, \"gap_checks\": 1, \"open_gaps\": 1, \"verdict\": \"PASS\"} [cited_not_rerun; blob sha256=3cb2e7c10ebb0af52315982b69d25caafa681ba1f9b1df6aef9e8d51d5e036de bytes=16581]"
+    },
+    {
+      "id": "cited.closure_ledger",
+      "title": "agent27 closure ledger of pkg c1d9a22a (cited)",
+      "status": "INFO",
+      "detail": "keys=['schema', 'tool', 'generated_utc', 'candidate_audit_summary', 'pins', 'ref_tips', 'rows', 'committed_evidence'] [cited_not_rerun; blob sha256=e78983348261e76a55d2d23f7a5ba76f03fa2b670342d2f2cf2390b70f258145 bytes=19126]"
+    },
+    {
+      "id": "cited.a17_canonical_summary",
+      "title": "a17 canonical package summary for pkg c1d9a22a (cited)",
+      "status": "INFO",
+      "detail": "summary={\"schema\": \"dgps4.p93.agent17-canonical-summary/1\", \"generated_utc\": \"2027-01-01T01:00:00Z\", \"candidate\": {\"pkg_name\": \"a44_p95p87_c1d9a22a.pkg\", \"pkg_bytes\": 2784952320, \"pkg_sha256\": \"c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\", \"pkg_md [cited_not_rerun; blob sha256=ac509c428f9fe62802f0798f621979bf665c3ba39f936d5403b07bfee73f9bfb bytes=12193]"
+    },
+    {
+      "id": "cited.a17_original_compare",
+      "title": "a17 original game comparison evidence (cited)",
+      "status": "INFO",
+      "detail": "keys=['schema', 'checks', 'bad', 'original_movies', 'blueprint_probe', 'title', 'video_inventory', 'uniform720'] [cited_not_rerun; blob sha256=7e172ac9e23da7efe4995bfd98a24c2b9a0f96d1ff8d5e6221264fd0393ec28a bytes=10510]"
+    },
+    {
+      "id": "residual.openh264_off",
+      "title": "shipped ELF decodes H.264 via OpenH264 (decode hook factory returns non-null)",
+      "status": "OPEN",
+      "detail": "p93 owner report records DG_VIDEO_ENABLE_OPENH264=OFF in final ELF a1b86d9f and runtime decode failure 'PS4 decode hook factory returned null'; ON variant (9092056 B prefix 8A3B...) and a29 libdg_openh264.a not adopted. Cited from p93 report; ELF not extracted locally.",
+      "data": {
+        "cited_tokens": {
+          "DG_VIDEO_ENABLE_OPENH264=OFF": true
+        }
+      }
+    },
+    {
+      "id": "residual.console_hardware",
+      "title": "PS4 console hardware run of final PKG (install, boot video decode, no crash)",
+      "status": "OPEN",
+      "detail": "No PS4 console/hardware execution was available in this audit; p93/closure evidence is host-side (staging boot cases/closure harness) and cited_not_rerun. Hardware PASS remains PENDING."
+    },
+    {
+      "id": "residual.closure_viewport_override",
+      "title": "closure harness exercises the compiled default 1280x720 viewport",
+      "status": "OPEN",
+      "detail": "closure_a44 config viewport_width/height=1920x1080 while ps4_entry.cpp default render_width/render_height is 1280x720; closure therefore does not cover the compiled default viewport."
+    },
+    {
+      "id": "residual.stale_repo_default_manifest",
+      "title": "repo default analysis/video/prepared_movies_manifest.json matches packaged uniform720 manifest",
+      "status": "OPEN",
+      "detail": "At 5ad3c14a/main/p93 the tracked analysis/video/prepared_movies_manifest.json is sha 1df0c144 (165744 B); package ships 370f53cf (292017 B) via staging override. Rebuilds without the override would package the stale non-uniform720 manifest (resolution mismatch with what was tested)."
+    }
+  ],
+  "token_scans": {
+    "exe": {
+      "ElectraPlayer": 14,
+      "DrunkenGoddessReflux_utf16": 1,
+      "-fullscreen_utf16": 1,
+      "T_PRERENDER_OP": 0,
+      "Movie/Logo": 0,
+      "prepared_movies_manifest": 0,
+      "/app0": 0,
+      "Boot.umap": 0
+    },
+    "pak": {
+      "T_PRERENDER_OP": 3,
+      "Movie/Logo": 1,
+      "T_PRERENDER_OP_EN.mp4": 1,
+      "ElectraPlayer": 4,
+      "prepared_movies_manifest": 0
+    },
+    "ucas": {
+      "T_PRERENDER_OP": 9,
+      "Movie/Logo": 10,
+      "CS_Title_NewGame": 2,
+      "ElectraPlayer": 3
+    },
+    "utoc": {
+      "T_PRERENDER_OP": 3,
+      "T_PRERENDER_OP_EN": 1,
+      "BP_GameMode_Boot": 1,
+      "BP_PlayerController_Boot": 1,
+      "CS_Title_NewGame": 1,
+      "Boot.umap": 1
+    }
+  },
+  "source_summary": {
+    "src/ps4_app/CMakeLists.txt": {
+      "bytes": 2255,
+      "sha256": "91f6bdbccb7dfe4a386237b3e28c4b138241ed702ba3ca719d9fa0656778519b"
+    },
+    "src/ps4_app/device_markers.cpp": {
+      "bytes": 24368,
+      "sha256": "6aa92f0871bf1ee92d71637f6488917284637ed557f2ca4fa1c498aebc6017c1"
+    },
+    "src/ps4_app/device_markers.h": {
+      "bytes": 8398,
+      "sha256": "6eb5a0b579dc7f6c6aca18a72a22b64544b7cf7309c92da3f16cb9f40d85faa9"
+    },
+    "src/ps4_app/ps4_entry.cpp": {
+      "bytes": 21405,
+      "sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8"
+    },
+    "src/ps4_app/ps4_runtime_ports.cpp": {
+      "bytes": 33150,
+      "sha256": "0f8cbf69a1df8c9e482b141dded78af2b28443fead7d2576d1d12d322d980143"
+    },
+    "src/ps4_app/ps4_runtime_ports.h": {
+      "bytes": 7964,
+      "sha256": "c7f6e3cba92ece5c91ad24c6b022981fa5247cc34bd63deb469bf4a86c98c0dd"
+    },
+    "src/ps4_app/replay_runtime_input.cpp": {
+      "bytes": 7000,
+      "sha256": "7bb5f6832abe95229682aaf4c60ce19cde9a004c841afe1f3127f2889871834f"
+    },
+    "src/ps4_app/replay_runtime_input.hpp": {
+      "bytes": 3411,
+      "sha256": "5834c25c3ee7272d0e58520c9ef62915f51541c566c1d579a47ef6ec849b00ed"
+    },
+    "src/ps4_app/runtime_engine.cpp": {
+      "bytes": 37888,
+      "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37"
+    },
+    "src/ps4_app/runtime_engine.h": {
+      "bytes": 10205,
+      "sha256": "2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29"
+    },
+    "src/ps4_app/runtime_entry_flow.cpp": {
+      "bytes": 3667,
+      "sha256": "044a12ec41329139d976e779af20610de2d1e44dc80e24f74e985b30146e7b6d"
+    },
+    "src/ps4_app/runtime_entry_flow.h": {
+      "bytes": 1660,
+      "sha256": "381e828ed064bf68f46dcf951c2926114fbe4bd600efc25ece2791546538caa1"
+    },
+    "src/ps4_app/runtime_facade.cpp": {
+      "bytes": 3753,
+      "sha256": "2b905fb1e47038ef79da8e2a406a4c208cfd67546a036a9319df70f8aa5d361b"
+    },
+    "src/ps4_app/runtime_facade.h": {
+      "bytes": 4803,
+      "sha256": "7cff599ca277c738af4be18ed25ee33dee74a14d5665c676dc0e8abf5f0c5b6c"
+    },
+    "src/ps4_app/runtime_state_telemetry.cpp": {
+      "bytes": 8184,
+      "sha256": "8cc49e783d7e9fbb2bcc99439666e66c2702ad4f65f249b56c4509f27bc84ab9"
+    },
+    "src/ps4_app/runtime_state_telemetry.h": {
+      "bytes": 6459,
+      "sha256": "b8ed635c83f5f7e50e4cb75f661a238fa0ce403f4a61d6cff7f6ff15da19a824"
+    }
+  }
+}
