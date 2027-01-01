@@ -1,0 +1,43 @@
+{
+ "name": "owner_orderslotdrag",
+ "targets": [
+  {
+   "path": "OrderSlotDrag.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\candidates\\OrderSlotDrag.cs",
+   "override_sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+   "baseline_file_sha256": "46e096f1c2f1e80a6c5156e5086aea97532d408c5a29c699173c3edd18eb2b5d",
+   "baseline_file_markers": 125,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 5730,
+   "before_errors": 60,
+   "after_errors": 0,
+   "before_markers": 125,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -60,
+   "markers_delta": -125
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12789,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23371,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
