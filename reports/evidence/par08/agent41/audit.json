@@ -1,0 +1,6592 @@
+{
+ "schema": "dgps4.par08.agent41-audit/1",
+ "tool": "tools/par08/agent41_av_cue_audit.py",
+ "tool_version": "1.0.0",
+ "task": "par08",
+ "helper": "agent-41",
+ "row": "P08-D",
+ "provenance": {
+  "candidate_root": "C:\\dgps4-a41\\work\\par08_agent41\\cand",
+  "candidate_commit_pinned": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "fresh_dir": "C:\\dgps4-a41\\work\\par08_agent41",
+  "uroot": "C:\\dgps4-a41\\work\\p93_agent41\\extract_fresh\\uroot",
+  "audit_final_path": "C:\\dgps4-a41\\work\\p93_agent41\\audit_fresh\\audit_final.json",
+  "elf_path": "C:\\dgps4-a41\\work\\p93_agent41\\declared_a30\\out\\drunken_goddess.elf",
+  "exe_verify_path": "C:\\dgps4-a41\\repo\\reports\\evidence\\par08\\agent41\\av_cues_exe_verify_fresh.json",
+  "original_cache_note": "C:\\dgps4-cache is absent in this environment; original-exe and original-cache rehashing was not rerun. This audit uses committed original-derived manifests (analysis/audio/audio_cues.json, analysis/audio/audio_fragment.json, analysis/gameplay/extracted/event_scripts/*.json, analysis/video/video_inventory.json, analysis/gameplay/extracted/ui/comic_movies.json) plus the fresh exe verification output captured earlier in this helper session (av_cues_exe_verify_fresh.json)."
+ },
+ "inputs": {
+  "candidate_files": [
+   {
+    "path": "analysis/parity/p20_av_cue_table.json",
+    "bytes": 25213,
+    "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+   },
+   {
+    "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "bytes": 99102,
+    "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+   },
+   {
+    "path": "data/audio/audio_cue_manifest.json",
+    "bytes": 125487,
+    "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+   },
+   {
+    "path": "analysis/audio/audio_cues.json",
+    "bytes": 1830326,
+    "sha256": "33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa"
+   },
+   {
+    "path": "analysis/audio/audio_fragment.json",
+    "bytes": 509104,
+    "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+   },
+   {
+    "path": "analysis/rev/av_cue_p13_crosscheck.json",
+    "bytes": 54425,
+    "sha256": "2717e2b0ea806eea320671938c3e7befe9d948845a182ff6b0ab1d39602f0ffa"
+   },
+   {
+    "path": "analysis/video/video_inventory.json",
+    "bytes": 491557,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+   },
+   {
+    "path": "analysis/video/prepared_movies_manifest.json",
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+   },
+   {
+    "path": "analysis/gameplay/extracted/ui/comic_movies.json",
+    "bytes": 8597,
+    "sha256": "0f487b3c9ab79b87b5c2295e1cabb87e3c93c34e041f59b46a049b7b09242ed6"
+   },
+   {
+    "path": "tools/parity/p20_build_av_cue_table.py",
+    "bytes": 8270,
+    "sha256": "c775d00359633040258c51cda2a5ddfc5d7357fa17a9fb7d125967c8dc8b0bb1"
+   },
+   {
+    "path": "tools/gameplay/recover_av_cues.py",
+    "bytes": 188851,
+    "sha256": "80f83b48406f44a5ebf0cb74cb9a455d4a8e2680aba77615e574f5d7add1cd7b"
+   },
+   {
+    "path": "src/event_runtime/src/event_router.cpp",
+    "bytes": 17294,
+    "sha256": "f0aff7fd71fb7b90f82fe8daf661ebaa66b0c45e8c69582b43999a3248197c29"
+   },
+   {
+    "path": "src/event_runtime/src/trace_harness.cpp",
+    "bytes": 14844,
+    "sha256": "e2ccbaea6dfedf95e39d4e60d184a5ad2287c873fab7dd16e72d5b726f52503e"
+   },
+   {
+    "path": "src/ps4_app/runtime_engine.cpp",
+    "bytes": 37888,
+    "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37"
+   },
+   {
+    "path": "src/ps4_app/ps4_runtime_ports.cpp",
+    "bytes": 33150,
+    "sha256": "0f8cbf69a1df8c9e482b141dded78af2b28443fead7d2576d1d12d322d980143"
+   },
+   {
+    "path": "src/ps4_app/ps4_entry.cpp",
+    "bytes": 21405,
+    "sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8"
+   },
+   {
+    "path": "src/playthrough/playthrough.cpp",
+    "bytes": 68571,
+    "sha256": "7fb33e9cf87969d560dd44c368b3700e183ddece5dc8ae8ffe1123646645ec6c"
+   },
+   {
+    "path": "src/video/ps4_decode_hook.cpp",
+    "bytes": 8485,
+    "sha256": "3669a51b0bf03e92efede564582e64b102b86a5dac01881c6aaea324d7d31794"
+   },
+   {
+    "path": "src/video/ps4_openh264_hook.cpp",
+    "bytes": 19654,
+    "sha256": "6131a6c4cc8ed24668ce967a23e76e3c2b17cfcea5f894a68a68ef7b52bc6401"
+   },
+   {
+    "path": "src/runtime/video_service.cpp",
+    "bytes": 36115,
+    "sha256": "0c59187dafccd6c867f5a7827030a112888862d23c07c5b04d7e0483922e1285"
+   },
+   {
+    "path": "src/runtime/av_runtime.cpp",
+    "bytes": 17587,
+    "sha256": "6a8d9962df1144b2a8c3a534e38190034c2b475c2775830200ca9e7674d55d43"
+   },
+   {
+    "path": "src/host_av/host_av_player.cpp",
+    "bytes": 27794,
+    "sha256": "6f2e712a75606f71675e67c875bc7ed6cc214cc55e06b9ed3be777107ec7622e"
+   },
+   {
+    "path": "src/host_av/host_av_player.h",
+    "bytes": 13185,
+    "sha256": "90671f86b946d1afe08eaa0014e0e69e56563ffb2eb459ebc5bc54e706a024c7"
+   },
+   {
+    "path": "src/runtime/av_loop_adapter.cpp",
+    "bytes": 5368,
+    "sha256": "2fa8dbf4c31632767226a47f444d12d8b672e7356ac8655b63c4dc27546ca954"
+   },
+   {
+    "path": "src/gameplay/native_script_effects_data.inc",
+    "bytes": 25756,
+    "sha256": "9e2775791c0b50919ce830100204ba9d9b617e821c0d2e787de1c17f230a40b3"
+   },
+   {
+    "path": "src/bootslice/boot_slice.cpp",
+    "bytes": 102271,
+    "sha256": "660ffc3d2c70e7b834274d3b770c85a420f7a77c043db6e1a344fc9b9adeb6d5"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/battle.json",
+    "bytes": 226733,
+    "sha256": "0c1faf89ea66a46f4f04b27e3895cebb8a70e85383f6a84ff6ce691029052461"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/comic.json",
+    "bytes": 12257,
+    "sha256": "74022b7562dcdfc9144d2444a08a11ee924bef415441c60896c7b311e1cad653"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/event.json",
+    "bytes": 444705,
+    "sha256": "e60f7d41d0e359d4ce8e3eacc255984906699b5f15a05eb53db674850b860a2e"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/fam_anim.json",
+    "bytes": 9355,
+    "sha256": "bd2481c2d51237f1436d6267b98cd0757eea8108e9e52107fee85a684ca4c258"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/menu.json",
+    "bytes": 3125,
+    "sha256": "74ca08cba18feebc24bb59f0b89b3e5cf2ddf9b910aed40251b7d9dc015617c3"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/script_assets.json",
+    "bytes": 1214,
+    "sha256": "ef1bbac1dc4d6fb2f44aa191c119a24a4ae33dd3e25da21b2e644fe7be645043"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/search.json",
+    "bytes": 489496,
+    "sha256": "bcfd37aaf24df312e30c154e3ea63f1bcc823d57f31e3e2eebed4e39c197fa06"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/title.json",
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   },
+   {
+    "path": "analysis/gameplay/extracted/event_scripts/trick.json",
+    "bytes": 56863,
+    "sha256": "57b08114f8fa10622ce76cc6a02692c44490f52872076336732478be71f55838"
+   }
+  ],
+  "candidate_tree_vs_pinned_commit": {
+   "available": true,
+   "repo": "C:\\dgps4-a41\\repo",
+   "commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+   "commit_type": "commit",
+   "files_checked": 35,
+   "matched": 35,
+   "mismatches": [],
+   "all_match": true
+  },
+  "fresh_files": [
+   {
+    "path": "run1/trace.jsonl",
+    "bytes": 99258,
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+   },
+   {
+    "path": "run2/trace.jsonl",
+    "bytes": 99258,
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+   },
+   {
+    "path": "run1/summary.json",
+    "bytes": 2189,
+    "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+   },
+   {
+    "path": "run2/summary.json",
+    "bytes": 2189,
+    "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+   },
+   {
+    "path": "av_cues_recovered_fresh.json",
+    "bytes": 6852781,
+    "sha256": "25f47d646129ac437d171a33358c6ec7e9cf89024f5481737607dd5f15f73b73"
+   },
+   {
+    "path": "av_cues_exe_verify_fresh.json",
+    "bytes": 51962,
+    "sha256": "e591dcc4713bd4650b56dd5e463df0198d0fdc89532bb7f44ca18036391d6557"
+   }
+  ],
+  "uroot_files": [
+   {
+    "path": "assets/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   {
+    "path": "movies/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   {
+    "path": "analysis/video/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   {
+    "path": "eboot.bin",
+    "bytes": 6904240,
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+   }
+  ],
+  "audit_final_file": {
+   "bytes": 74393,
+   "sha256": "a0c6478038d15717a301cbc05720264a5ccae481cdf3a0c259e6a1d717ae581e",
+   "path": "C:\\dgps4-a41\\work\\p93_agent41\\audit_fresh\\audit_final.json"
+  }
+ },
+ "raw_event_scripts_vs_p20_table": {
+  "raw_files": [
+   "battle.json",
+   "comic.json",
+   "event.json",
+   "fam_anim.json",
+   "menu.json",
+   "script_assets.json",
+   "search.json",
+   "title.json",
+   "trick.json"
+  ],
+  "raw_scripts": 126,
+  "non_script_assets": [
+   "DA_EventScript_FamAnim_Drink_Strong"
+  ],
+  "raw_all_play_commands": {
+   "total": 154,
+   "scripts": 57,
+   "by_command": {
+    "PlaySE": 116,
+    "PlayBGM": 38
+   },
+   "explicit_property_counts": {
+    "PlayBGM.FadeInTime": 16,
+    "PlayBGM.FadeOutTime": 11,
+    "PlayBGM.Sound": 38,
+    "PlayBGM.bKeepAfterScriptEnd": 17,
+    "PlaySE.Loop": 4,
+    "PlaySE.Name": 12,
+    "PlaySE.Sound": 116
+   },
+   "nondefault_property_counts": {
+    "PlayBGM.FadeInTime": 16,
+    "PlayBGM.FadeOutTime": 11,
+    "PlayBGM.bKeepAfterScriptEnd": 17,
+    "PlaySE.Loop": 4,
+    "PlaySE.Name": 12
+   }
+  },
+  "raw_direct_top_level": {
+   "total": 109,
+   "scripts": 50,
+   "by_command": {
+    "PlaySE": 82,
+    "PlayBGM": 27
+   },
+   "explicit_property_counts": {
+    "PlayBGM.FadeInTime": 11,
+    "PlayBGM.FadeOutTime": 10,
+    "PlayBGM.Sound": 27,
+    "PlayBGM.bKeepAfterScriptEnd": 15,
+    "PlaySE.Loop": 3,
+    "PlaySE.Name": 5,
+    "PlaySE.Sound": 82
+   },
+   "nondefault_property_counts": {
+    "PlayBGM.FadeInTime": 11,
+    "PlayBGM.FadeOutTime": 10,
+    "PlayBGM.bKeepAfterScriptEnd": 15,
+    "PlaySE.Loop": 3,
+    "PlaySE.Name": 5
+   },
+   "unresolved": []
+  },
+  "raw_vs_p20_table": {
+   "reconstructed_entries": 109,
+   "reconstructed_scripts": 50,
+   "committed_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+   "committed_table_bytes": 25213,
+   "committed_counts": {
+    "entries": 109,
+    "play_bgm": 27,
+    "play_se": 82,
+    "scripts": 50
+   },
+   "missing_entries_in_table": [],
+   "extra_entries_in_table": [],
+   "field_mismatches": [],
+   "exact_equal": true,
+   "selection_skipped_unresolved": [],
+   "table_cue_manifest_sha256_declared": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+   "cue_manifest_sha256_actual": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+   "table_field_counts": {
+    "action": 109,
+    "asset": 109,
+    "category": 109,
+    "channel": 109,
+    "command": 109,
+    "cue": 109,
+    "export_index": 109,
+    "loop": 108,
+    "name": 5,
+    "order": 109,
+    "volume": 82
+   },
+   "unique_cue_ids": 67,
+   "unresolved_cue_ids": []
+  },
+  "p13_fresh_crosscheck": {
+   "recovery_schema": "dgps4.av-cues-recovered/1",
+   "recovery_generator": "tools/gameplay/recover_av_cues.py",
+   "recovery_generator_version": "1.2.0",
+   "all_play_keys": 154,
+   "direct_play_keys": 109,
+   "raw_all_keys_equal": true,
+   "raw_all_keys_only_raw": [],
+   "raw_all_keys_only_fresh": [],
+   "raw_direct_keys_equal": true,
+   "raw_direct_keys_only_raw": [],
+   "raw_direct_keys_only_fresh": []
+  },
+  "semantic_omissions": {
+   "direct_entries_nondefault_omitted_count": 44,
+   "all_play_commands_nondefault_omitted_count": 60,
+   "direct_by_field": {
+    "PlayBGM.FadeInTime": 11,
+    "PlayBGM.FadeOutTime": 10,
+    "PlayBGM.bKeepAfterScriptEnd": 15,
+    "PlaySE.Loop": 3,
+    "PlaySE.Name": 5
+   },
+   "all_by_field": {
+    "PlayBGM.FadeInTime": 16,
+    "PlayBGM.FadeOutTime": 11,
+    "PlayBGM.bKeepAfterScriptEnd": 17,
+    "PlaySE.Loop": 4,
+    "PlaySE.Name": 12
+   },
+   "represented_in_table_fields_direct_count": 8,
+   "represented_in_table_fields_direct_by_field": {
+    "PlaySE.Loop": 3,
+    "PlaySE.Name": 5
+   },
+   "not_represented_in_table_direct_count": 36,
+   "not_represented_in_table_direct_by_field": {
+    "PlayBGM.FadeInTime": 11,
+    "PlayBGM.FadeOutTime": 10,
+    "PlayBGM.bKeepAfterScriptEnd": 15
+   },
+   "not_represented_in_table_all_count": 44,
+   "not_represented_in_table_all_by_field": {
+    "PlayBGM.FadeInTime": 16,
+    "PlayBGM.FadeOutTime": 11,
+    "PlayBGM.bKeepAfterScriptEnd": 17
+   },
+   "not_represented_in_table_direct": [
+    {
+     "script": "CS_EVENT_000_00",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 2.0
+    },
+    {
+     "script": "CS_EVENT_000_01",
+     "export_index": 34,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_020_00",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_090_00",
+     "export_index": 21,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_100_00",
+     "export_index": 9,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_100_00",
+     "export_index": 9,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_100_00",
+     "export_index": 9,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_220_00",
+     "export_index": 22,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_EVENT_220_00",
+     "export_index": 22,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_230_00",
+     "export_index": 27,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 2.0
+    },
+    {
+     "script": "CS_EVENT_230_00",
+     "export_index": 27,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 1.5
+    },
+    {
+     "script": "CS_EVENT_CHALLENGE_100_00",
+     "export_index": 19,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_EVENT_CHALLENGE_100_00",
+     "export_index": 19,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END02_00",
+     "export_index": 39,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 19,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 19,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 20,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END05_00",
+     "export_index": 8,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END05_00",
+     "export_index": 8,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END06_00",
+     "export_index": 10,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END06_00",
+     "export_index": 10,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END07_01",
+     "export_index": 17,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END07_01",
+     "export_index": 17,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END08_00",
+     "export_index": 23,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END08_00",
+     "export_index": 23,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 29,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 30,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 30,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 31,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_Search_Painting_Bar",
+     "export_index": 13,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_Bar",
+     "export_index": 13,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 15,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 15,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    }
+   ],
+   "raw_vs_fresh_effective_direct_map_equal": true,
+   "raw_vs_fresh_effective_all_map_equal": true,
+   "raw_vs_fresh_effective_direct_only_raw": {},
+   "raw_vs_fresh_effective_direct_only_fresh": {},
+   "direct_entries": [
+    {
+     "script": "CS_EVENT_000_00",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 2.0
+    },
+    {
+     "script": "CS_EVENT_000_01",
+     "export_index": 34,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_020_00",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_090_00",
+     "export_index": 21,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_100_00",
+     "export_index": 9,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_100_00",
+     "export_index": 9,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_100_00",
+     "export_index": 9,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 28,
+     "command": "PlaySE",
+     "property": "Loop",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 28,
+     "command": "PlaySE",
+     "property": "Name",
+     "value": "Painful"
+    },
+    {
+     "script": "CS_EVENT_220_00",
+     "export_index": 22,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_EVENT_220_00",
+     "export_index": 22,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_230_00",
+     "export_index": 27,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 2.0
+    },
+    {
+     "script": "CS_EVENT_230_00",
+     "export_index": 27,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 1.5
+    },
+    {
+     "script": "CS_EVENT_CHALLENGE_100_00",
+     "export_index": 19,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_EVENT_CHALLENGE_100_00",
+     "export_index": 19,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_CHALLENGE_100_00",
+     "export_index": 24,
+     "command": "PlaySE",
+     "property": "Name",
+     "value": "WinJingle"
+    },
+    {
+     "script": "CS_EVENT_CHALLENGE_100_00",
+     "export_index": 25,
+     "command": "PlaySE",
+     "property": "Name",
+     "value": "OverkillVoice"
+    },
+    {
+     "script": "CS_EVENT_END02_00",
+     "export_index": 39,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 19,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 19,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 20,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END05_00",
+     "export_index": 8,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END05_00",
+     "export_index": 8,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END06_00",
+     "export_index": 10,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END06_00",
+     "export_index": 10,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END07_01",
+     "export_index": 17,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END07_01",
+     "export_index": 17,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END08_00",
+     "export_index": 23,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END08_00",
+     "export_index": 23,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END09_00",
+     "export_index": 20,
+     "command": "PlaySE",
+     "property": "Loop",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END09_00",
+     "export_index": 20,
+     "command": "PlaySE",
+     "property": "Name",
+     "value": "EndNoise"
+    },
+    {
+     "script": "CS_EVENT_END09_00",
+     "export_index": 24,
+     "command": "PlaySE",
+     "property": "Loop",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END09_00",
+     "export_index": 24,
+     "command": "PlaySE",
+     "property": "Name",
+     "value": "EndNoise"
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 29,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 30,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.0
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 30,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 31,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    },
+    {
+     "script": "CS_Search_Painting_Bar",
+     "export_index": 13,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_Bar",
+     "export_index": 13,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 15,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 15,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "FadeOutTime",
+     "value": 0.5
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    }
+   ],
+   "on_dispatched_table_scripts": [
+    {
+     "script": "CS_EVENT_000_00",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "FadeInTime",
+     "value": 2.0
+    },
+    {
+     "script": "CS_EVENT_020_00",
+     "export_index": 16,
+     "command": "PlayBGM",
+     "property": "bKeepAfterScriptEnd",
+     "value": true
+    }
+   ],
+   "on_dispatched_table_scripts_count": 2
+  },
+  "bgm_loop_modeling": {
+   "play_bgm_entries_total": 27,
+   "play_bgm_entries_with_loop_true": 26,
+   "play_bgm_entries_without_loop_field": 1,
+   "entries_without_loop": [
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 30,
+     "order": 60,
+     "cue": "SC_bgm210_Once",
+     "asset": "/Game/Bacchus/Audio/BGM/SC_bgm210_Once"
+    }
+   ],
+   "bgm_wave_assets_looping": 31,
+   "bgm_wave_assets_total": 31,
+   "manifest_sound_cue_sc_bgm210_once": {
+    "src": "SC",
+    "cat": "bgm",
+    "bus": "BGM",
+    "mode": "once",
+    "variants": [
+     "bgm/bgm210"
+    ],
+    "nodes": [
+     "SoundNodeWavePlayer"
+    ],
+    "switch": [],
+    "cs_refs": [
+     "CS_EVENT_END10_00"
+    ]
+   },
+   "note": "The PlayBGM entry targeting SoundCue SC_bgm210_Once has no loop field because SC_bgm210_Once is in manifest cues, not assets. All 31 bgm/* wave assets carry flags loop. CS_EVENT_END10_00 is not dispatched in the p20 trace."
+  }
+ },
+ "host_trace_audio_and_video": {
+  "fresh_run1": {
+   "bytes": 99258,
+   "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "path": "run1/trace.jsonl"
+  },
+  "fresh_run2": {
+   "bytes": 99258,
+   "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "path": "run2/trace.jsonl"
+  },
+  "fresh_run1_equals_run2_bytes": true,
+  "committed_trace": {
+   "bytes": 99102,
+   "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+   "path": "analysis/parity/p20_full_playthrough.trace.jsonl"
+  },
+  "record_counts": {
+   "fresh": 733,
+   "committed": 732,
+   "fresh_types": {
+    "audio": 14,
+    "event": 558,
+    "header": 1,
+    "input": 39,
+    "save": 8,
+    "score": 4,
+    "state": 74,
+    "summary": 1,
+    "ui": 32,
+    "video": 2
+   },
+   "committed_types": {
+    "audio": 14,
+    "event": 557,
+    "header": 1,
+    "input": 39,
+    "save": 8,
+    "score": 4,
+    "state": 74,
+    "summary": 1,
+    "ui": 32,
+    "video": 2
+   }
+  },
+  "audio_projection": {
+   "fresh_audio_records": 14,
+   "committed_audio_records": 14,
+   "projected_records": 14,
+   "projection_equals_fresh_audio": true,
+   "fresh_audio_equals_committed_audio": true,
+   "distinct_cues": 11,
+   "bgm_records": 5,
+   "one_shot_records": 9,
+   "script_dispatches_total": 57,
+   "script_dispatches_unique": 17,
+   "matched_table_scripts": [
+    "CS_Battle_Lose",
+    "CS_Battle_Win",
+    "CS_EVENT_000_00",
+    "CS_EVENT_010_00",
+    "CS_EVENT_020_00"
+   ],
+   "matched_table_script_dispatch_counts": {
+    "CS_Battle_Lose": 1,
+    "CS_Battle_Win": 1,
+    "CS_EVENT_000_00": 1,
+    "CS_EVENT_010_00": 1,
+    "CS_EVENT_020_00": 1
+   },
+   "table_scripts_not_dispatched": [
+    "CS_Battle_Draw",
+    "CS_EVENT_000_01",
+    "CS_EVENT_020_Vomit",
+    "CS_EVENT_090_00",
+    "CS_EVENT_100_00",
+    "CS_EVENT_110_00",
+    "CS_EVENT_110_03",
+    "CS_EVENT_120_00",
+    "CS_EVENT_200_00",
+    "CS_EVENT_220_00",
+    "CS_EVENT_230_00",
+    "CS_EVENT_CHALLENGE_100_00",
+    "CS_EVENT_END02_00",
+    "CS_EVENT_END03_00",
+    "CS_EVENT_END05_00",
+    "CS_EVENT_END06_00",
+    "CS_EVENT_END07_01",
+    "CS_EVENT_END08_00",
+    "CS_EVENT_END09_00",
+    "CS_EVENT_END10_00",
+    "CS_EVENT_GoddessFragment_00",
+    "CS_FamAnim_Win_00",
+    "CS_Menu_Exit",
+    "CS_Search_AcquireSoul",
+    "CS_Search_BarDrink_DrinkVoice",
+    "CS_Search_DoorToBar",
+    "CS_Search_GetKey_Gold",
+    "CS_Search_GetKey_Silver",
+    "CS_Search_Painting_Bar",
+    "CS_Search_Painting_FamRoom",
+    "CS_Search_Rabbit",
+    "CS_Search_Tips",
+    "CS_Title_Continue",
+    "CS_Title_Exit",
+    "CS_Trick_Breakthrough",
+    "CS_Trick_Check",
+    "CS_Trick_CoolDown",
+    "CS_Trick_DemonBlessing",
+    "CS_Trick_Doping",
+    "CS_Trick_HeavenHell",
+    "CS_Trick_MadnessBell",
+    "CS_Trick_MadnessBell_Reaction",
+    "CS_Trick_PukeyKiss",
+    "CS_Trick_ResetShot",
+    "CS_Trick_TwoHand"
+   ],
+   "by_script": [
+    {
+     "tick": 2571,
+     "script": "CS_EVENT_000_00",
+     "dispatch_detail": "CS_EVENT_000_00 async",
+     "cue_count": 6,
+     "records": [
+      {
+       "type": "audio",
+       "tick": 2571,
+       "action": "play",
+       "channel": "bgm",
+       "cue": "bgm/bgm010",
+       "loop": true
+      },
+      {
+       "type": "audio",
+       "tick": 2571,
+       "action": "one_shot",
+       "channel": "se",
+       "cue": "se/ArtNext",
+       "volume": 1,
+       "loop": false
+      },
+      {
+       "type": "audio",
+       "tick": 2571,
+       "action": "play",
+       "channel": "bgm",
+       "cue": "bgm/bgm070",
+       "loop": true
+      },
+      {
+       "type": "audio",
+       "tick": 2571,
+       "action": "one_shot",
+       "channel": "se",
+       "cue": "se/CloseBarDoor",
+       "volume": 1,
+       "loop": false
+      },
+      {
+       "type": "audio",
+       "tick": 2571,
+       "action": "one_shot",
+       "channel": "se",
+       "cue": "se/ArtNext",
+       "volume": 1,
+       "loop": false
+      },
+      {
+       "type": "audio",
+       "tick": 2571,
+       "action": "one_shot",
+       "channel": "se",
+       "cue": "se/JustLocked",
+       "volume": 1,
+       "loop": false
+      }
+     ]
+    },
+    {
+     "tick": 2590,
+     "script": "CS_EVENT_010_00",
+     "dispatch_detail": "CS_EVENT_010_00 async",
+     "cue_count": 2,
+     "records": [
+      {
+       "type": "audio",
+       "tick": 2590,
+       "action": "one_shot",
+       "channel": "me",
+       "cue": "me/me002",
+       "volume": 1,
+       "loop": false
+      },
+      {
+       "type": "audio",
+       "tick": 2590,
+       "action": "play",
+       "channel": "bgm",
+       "cue": "bgm/bgm130",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "tick": 2590,
+     "script": "CS_Battle_Win",
+     "dispatch_detail": "CS_Battle_Win sync",
+     "cue_count": 1,
+     "records": [
+      {
+       "type": "audio",
+       "tick": 2590,
+       "action": "play",
+       "channel": "bgm",
+       "cue": "bgm/bgm130",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "tick": 2596,
+     "script": "CS_Battle_Lose",
+     "dispatch_detail": "CS_Battle_Lose async",
+     "cue_count": 2,
+     "records": [
+      {
+       "type": "audio",
+       "tick": 2596,
+       "action": "one_shot",
+       "channel": "me",
+       "cue": "me/me004",
+       "volume": 1,
+       "loop": false
+      },
+      {
+       "type": "audio",
+       "tick": 2596,
+       "action": "one_shot",
+       "channel": "se",
+       "cue": "se/Blackout",
+       "volume": 1,
+       "loop": false
+      }
+     ]
+    },
+    {
+     "tick": 2601,
+     "script": "CS_EVENT_020_00",
+     "dispatch_detail": "CS_EVENT_020_00 async",
+     "cue_count": 3,
+     "records": [
+      {
+       "type": "audio",
+       "tick": 2601,
+       "action": "one_shot",
+       "channel": "me",
+       "cue": "me/me004",
+       "volume": 1,
+       "loop": false
+      },
+      {
+       "type": "audio",
+       "tick": 2601,
+       "action": "one_shot",
+       "channel": "se",
+       "cue": "se/Playerlimit",
+       "volume": 1,
+       "loop": false
+      },
+      {
+       "type": "audio",
+       "tick": 2601,
+       "action": "play",
+       "channel": "bgm",
+       "cue": "bgm/bgm200",
+       "loop": true
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm010",
+     "loop": true,
+     "tick": 2571,
+     "type": "audio"
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/ArtNext",
+     "loop": false,
+     "tick": 2571,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm070",
+     "loop": true,
+     "tick": 2571,
+     "type": "audio"
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/CloseBarDoor",
+     "loop": false,
+     "tick": 2571,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/ArtNext",
+     "loop": false,
+     "tick": 2571,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/JustLocked",
+     "loop": false,
+     "tick": 2571,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "me",
+     "cue": "me/me002",
+     "loop": false,
+     "tick": 2590,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm130",
+     "loop": true,
+     "tick": 2590,
+     "type": "audio"
+    },
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm130",
+     "loop": true,
+     "tick": 2590,
+     "type": "audio"
+    },
+    {
+     "action": "one_shot",
+     "channel": "me",
+     "cue": "me/me004",
+     "loop": false,
+     "tick": 2596,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/Blackout",
+     "loop": false,
+     "tick": 2596,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "me",
+     "cue": "me/me004",
+     "loop": false,
+     "tick": 2601,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/Playerlimit",
+     "loop": false,
+     "tick": 2601,
+     "type": "audio",
+     "volume": 1
+    },
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm200",
+     "loop": true,
+     "tick": 2601,
+     "type": "audio"
+    }
+   ]
+  },
+  "video_trace": {
+   "fresh_video_records": 2,
+   "committed_video_records": 2,
+   "fresh_video_equals_committed_video": true,
+   "video_records": [
+    {
+     "action": "play",
+     "asset": "T_PRERENDER_OP_EN",
+     "duration_ticks": 2433,
+     "loop": false,
+     "tick": 56,
+     "type": "video"
+    },
+    {
+     "action": "end",
+     "asset": "T_PRERENDER_OP_EN",
+     "duration_ticks": 2433,
+     "tick": 2489,
+     "type": "video"
+    }
+   ],
+   "video_assets_in_trace": [
+    "T_PRERENDER_OP_EN"
+   ],
+   "story_video_records": [],
+   "video_related_events": [
+    {
+     "action": "play",
+     "asset": "T_PRERENDER_OP_EN",
+     "duration_ticks": 2433,
+     "loop": false,
+     "tick": 56,
+     "type": "video"
+    },
+    {
+     "data": {
+      "asset": "T_PRERENDER_OP_EN",
+      "duration_ticks": 2433,
+      "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "variant": "EN"
+     },
+     "name": "logo_started",
+     "tick": 56,
+     "type": "event"
+    },
+    {
+     "action": "end",
+     "asset": "T_PRERENDER_OP_EN",
+     "duration_ticks": 2433,
+     "tick": 2489,
+     "type": "video"
+    },
+    {
+     "data": {
+      "note": "EN logo movie runs to media_end (2433 updates = 40.541667 s)",
+      "state": "title",
+      "step": 2
+     },
+     "name": "script_note",
+     "tick": 2490,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 41,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2573,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 127,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2578,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 212,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2583,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 306,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2588,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 402,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2594,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 494,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2599,
+     "type": "event"
+    }
+   ],
+   "skill_movie_end_send_event_markers": 6,
+   "skill_movie_end_marker_records": [
+    {
+     "data": {
+      "seq": 41,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2573,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 127,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2578,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 212,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2583,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 306,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2588,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 402,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2594,
+     "type": "event"
+    },
+    {
+     "data": {
+      "seq": 494,
+      "state": "SelectTrickCard"
+     },
+     "detail": "Skill.Movie.End",
+     "name": "send_event",
+     "tick": 2599,
+     "type": "event"
+    }
+   ],
+   "note": "Only the boot logo T_PRERENDER_OP_EN emits video records (play tick 56, end tick 2489, 2433 ticks). 6 Skill.Movie.End send_event markers are state markers with no accompanying video record. No story/ending/staff-roll movie produces a video record."
+  },
+  "fresh_vs_committed_delta": {
+   "fresh_record_count": 733,
+   "committed_record_count": 732,
+   "header_diff_keys": [
+    "evidence"
+   ],
+   "header_fresh_evidence": "Stage provenance: boot/title/pause/settings from dg_boot_harness replay_boot_flow (data/config/boot_harness_scenarios.json; Boot.umap order p48/p02); menu from WB_DifficultySelect (analysis/ui/layouts) + scoring_ui::bind_difficulty_select; bar_round from r15 run_full_round_scenario seed=20261229 (559-entry reference trace hash be9a6e1aeb039f74) + WB_MainGame/WB_MainGame_Board; search from r18 SearchRuntime default catalog (event log hash 6851bd110e522968) + WB_SearchMode; result from WB_GameOver/WB_Choise + scoring_ui::bind_game_over; save/load from p73 dg_save recovered UE 5.8 format (GVAS BCS_SaveGame GameData.sav, GVAS BCS_SystemSaveGame SystemData.sav, GameUserSettings.ini BCS_GameUserSettings section); audio cues from analysis/parity/p20_av_cue_table.json sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 (tools/parity/p20_build_av_cue_table.py extracting the unconditional direct PlaySE/PlayBGM commands recovered by tools/gameplay/recover_av_cues.py p13, emitted at each executed script's dispatch tick in the r15 scenario). Original shipping exe reference sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (not re-executed by this host run).",
+   "header_committed_evidence": "Stage provenance: boot/title/pause/settings from dg_boot_harness replay_boot_flow (data/config/boot_harness_scenarios.json; Boot.umap order p48/p02); menu from WB_DifficultySelect (analysis/ui/layouts) + scoring_ui::bind_difficulty_select; bar_round from r15 run_full_round_scenario seed=20261229 (559-entry reference trace hash f142f4eacaa64e57) + WB_MainGame/WB_MainGame_Board; search from r18 SearchRuntime default catalog (event log hash 6851bd110e522968) + WB_SearchMode; result from WB_GameOver/WB_Choise + scoring_ui::bind_game_over; save/load from p73 dg_save recovered UE 5.8 format (GVAS BCS_SaveGame GameData.sav, GVAS BCS_SystemSaveGame SystemData.sav, GameUserSettings.ini BCS_GameUserSettings section); audio cues from analysis/parity/p20_av_cue_table.json sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 (tools/parity/p20_build_av_cue_table.py extracting the unconditional direct PlaySE/PlayBGM commands recovered by tools/gameplay/recover_av_cues.py p13, emitted at each executed script's dispatch tick in the r15 scenario). Original shipping exe reference sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (not re-executed by this host run).",
+   "summary_counter_diffs": {
+    "body_records": {
+     "fresh": 731,
+     "committed": 730
+    },
+    "records": {
+     "fresh": 733,
+     "committed": 732
+    },
+    "save_profile_bytes": {
+     "fresh": 4623,
+     "committed": 5752
+    },
+    "save_profile_sha256": {
+     "fresh": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+     "committed": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+    },
+    "session_entries": {
+     "fresh": 560,
+     "committed": 559
+    },
+    "session_trace_hash": {
+     "fresh": "be9a6e1aeb039f74",
+     "committed": "f142f4eacaa64e57"
+    }
+   },
+   "body_normalized_fresh_only_count": 9,
+   "body_normalized_committed_only_count": 8,
+   "body_normalized_fresh_only_records": [
+    {
+     "count": 1,
+     "record": {
+      "action": "load",
+      "result": "ok",
+      "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "size": 4623,
+      "slot": "GameData",
+      "tick": 2671,
+      "type": "save"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "action": "save",
+      "result": "ok",
+      "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "size": 4623,
+      "slot": "GameData",
+      "tick": 2651,
+      "type": "save"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6",
+      "name": "drink",
+      "tick": 2575,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6",
+      "name": "drink",
+      "tick": 2580,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6",
+      "name": "drink",
+      "tick": 2585,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+      "name": "drink",
+      "tick": 2596,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+      "name": "drink",
+      "tick": 2601,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6",
+      "name": "drink",
+      "tick": 2590,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Start"
+      },
+      "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+      "name": "level_runtime",
+      "tick": 2571,
+      "type": "event"
+     }
+    }
+   ],
+   "body_normalized_committed_only_records": [
+    {
+     "count": 1,
+     "record": {
+      "action": "load",
+      "result": "ok",
+      "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+      "size": 5752,
+      "slot": "GameData",
+      "tick": 2671,
+      "type": "save"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "action": "save",
+      "result": "ok",
+      "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+      "size": 5752,
+      "slot": "GameData",
+      "tick": 2651,
+      "type": "save"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14",
+      "name": "drink",
+      "tick": 2575,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/14",
+      "name": "drink",
+      "tick": 2580,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/14",
+      "name": "drink",
+      "tick": 2585,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+      "name": "drink",
+      "tick": 2596,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+      "name": "drink",
+      "tick": 2601,
+      "type": "event"
+     }
+    },
+    {
+     "count": 1,
+     "record": {
+      "data": {
+       "state": "Cheer"
+      },
+      "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/14",
+      "name": "drink",
+      "tick": 2590,
+      "type": "event"
+     }
+    }
+   ],
+   "audio_and_video_records_identical": true,
+   "note": "Delta is confined to header provenance, level_runtime/drink detail text, save/load profile bytes+sha and summary counters; no audio or video records differ."
+  }
+ },
+ "audio_refs_original_vs_manifest": {
+  "source_files": {
+   "audio_cues": {
+    "bytes": 1830326,
+    "sha256": "33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa",
+    "path": "analysis/audio/audio_cues.json"
+   },
+   "audio_cue_manifest": {
+    "bytes": 125487,
+    "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+    "path": "data/audio/audio_cue_manifest.json"
+   },
+   "audio_fragment": {
+    "bytes": 509104,
+    "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+    "path": "analysis/audio/audio_fragment.json"
+   },
+   "p13_crosscheck": {
+    "bytes": 54425,
+    "sha256": "2717e2b0ea806eea320671938c3e7befe9d948845a182ff6b0ab1d39602f0ffa",
+    "path": "analysis/rev/av_cue_p13_crosscheck.json"
+   }
+  },
+  "original_inventory": {
+   "audio_assets_total": 906,
+   "audio_ubulk_total": 890,
+   "counts_by_kind": {
+    "sound_wave": 890,
+    "sound_cue": 5,
+    "voice_effect_preset": 5,
+    "sound_class": 4,
+    "attenuation": 1,
+    "sound_mix": 1
+   },
+   "counts_by_category": {
+    "voice": 709,
+    "se": 147,
+    "bgm": 33,
+    "me": 6,
+    "master": 5,
+    "voiceeffect": 5,
+    "attenuation": 1
+   },
+   "external_reference_packages": 183,
+   "cs_event_script_packages": 95,
+   "sound_cues": 5,
+   "name_collisions": [
+    "BATTLE_TRICK_PUKEYKISS_000",
+    "BATTLE_TRICK_PUKEYKISS_010",
+    "BATTLE_TRICK_PUKEYKISS_020",
+    "BATTLE_TRICK_PUKEYKISS_030"
+   ],
+   "alias_name_refs_nonempty": 0,
+   "alias_path_refs_nonempty": 6
+  },
+  "port_manifest": {
+   "summary": {
+    "b12_assets": 906,
+    "waves": 890,
+    "waves_by_category": {
+     "bgm": 31,
+     "me": 6,
+     "se": 144,
+     "voice": 709
+    },
+    "sound_cues": 5,
+    "controls": 11,
+    "controls_by_kind": {
+     "attenuation": 1,
+     "sound_class": 4,
+     "sound_mix": 1,
+     "voice_effect_preset": 5
+    },
+    "playable_assets": 890,
+    "sc_cues": 5,
+    "cs_cues": 95,
+    "total_cues": 100,
+    "sc_cues_by_category": {
+     "bgm": 2,
+     "se": 3
+    },
+    "cs_cues_by_category": {
+     "me": 2,
+     "mixed": 38,
+     "se": 18,
+     "voice": 37
+    },
+    "cs_direct_refs_by_category": {
+     "bgm": 32,
+     "se": 99,
+     "me": 16,
+     "voice": 718
+    },
+    "cs_distinct_direct_assets": 768,
+    "cs_distinct_effective_assets": 777,
+    "cs_effective_by_category": {
+     "bgm": 12,
+     "se": 78,
+     "me": 6,
+     "voice": 681
+    },
+    "sc_cue_variant_assets": 24,
+    "sc_cue_variants_by_category": {
+     "bgm": 2,
+     "se": 22
+    },
+    "mapped_assets": 790,
+    "mapped_by_category": {
+     "bgm": 12,
+     "se": 91,
+     "me": 6,
+     "voice": 681
+    },
+    "unmapped_waves": 100,
+    "unmapped_by_category": {
+     "bgm": 19,
+     "se": 53,
+     "me": 0,
+     "voice": 28
+    },
+    "coverage_percent": 88.76,
+    "unreferenced_assets": 14,
+    "unresolved_sound_class": 4,
+    "name_collisions": 4,
+    "cs_resolution": {
+     "cs_path_refs": 152,
+     "cs_path_refs_to_wave": 146,
+     "cs_path_refs_to_sound_cue": 6,
+     "cs_path_refs_to_control": 0,
+     "cs_path_refs_unresolved": 0,
+     "cs_alias_refs": 4,
+     "cs_alias_refs_unresolved": 0,
+     "cs_alias_assets_added": 5,
+     "cs_name_refs": 847,
+     "cs_name_refs_unique": 837,
+     "cs_name_refs_collision_resolved": 4,
+     "cs_name_refs_sound_cue": 6,
+     "cs_name_refs_ambiguous": 0,
+     "cs_name_refs_unresolved": 0
+    }
+   },
+   "assets_count": 890,
+   "cues_count": 100,
+   "cs_cues_count": 95,
+   "sc_cues_count": 5,
+   "controls_count": 11,
+   "name_collision_names": [
+    "BATTLE_TRICK_PUKEYKISS_000",
+    "BATTLE_TRICK_PUKEYKISS_010",
+    "BATTLE_TRICK_PUKEYKISS_020",
+    "BATTLE_TRICK_PUKEYKISS_030"
+   ],
+   "unresolved": {
+    "pending_conversion": {
+     "task": "e03",
+     "converted": 0,
+     "pending": 890,
+     "note": "No audio conversion pipeline output exists yet; all wave PCM is supplied at runtime via CueAssetProvider."
+    },
+    "unreferenced_assets": [
+     "se/TextNext",
+     "voice/BATTLE_TRICK_PUKEYKISS_000_",
+     "voice/EVE_020_000",
+     "voice/EVE_020_010",
+     "voice/EVE_020_020",
+     "voice/EVE_020_030",
+     "voice/EVE_020_040",
+     "voice/EVE_020_050",
+     "voice/EVE_020_060",
+     "voice/EVE_270_000",
+     "voice/EVE_270_010",
+     "voice/EVE_270_020",
+     "voiceeffect/SMX_VoiceAbyss_Reflections",
+     "voiceeffect/SMX_VoiceAbyss_Reverb"
+    ],
+    "unresolved_sound_class": [
+     "se/Footstep_Bar_L",
+     "se/Footstep_Bar_R",
+     "se/Footstep_Toilet_L",
+     "se/Footstep_Toilet_R"
+    ],
+    "unresolved_sound_class_note": "Waves without an embedded SC_* path; SC_MainGame_Serach_FootStep resolves them to SC_SE/SC_SFX.",
+    "ambiguous_name_refs": [],
+    "unresolved_refs": [],
+    "unmapped_waves": [
+     "bgm/bgm020-1",
+     "bgm/bgm020-2",
+     "bgm/bgm020-4",
+     "bgm/bgm030-1",
+     "bgm/bgm030-2",
+     "bgm/bgm030-4",
+     "bgm/bgm040-1",
+     "bgm/bgm040-2",
+     "bgm/bgm040-4",
+     "bgm/bgm050-1",
+     "bgm/bgm050-2",
+     "bgm/bgm050-4",
+     "bgm/bgm060_1",
+     "bgm/bgm060_2",
+     "bgm/bgm060_4",
+     "bgm/bgm080",
+     "bgm/bgm090",
+     "bgm/bgm100",
+     "bgm/bgm140",
+     "se/Bodyfall",
+     "se/BottleChange",
+     "se/CancelSelected",
+     "se/ChallengeBonus",
+     "se/CheckButton",
+     "se/CheersReaction",
+     "se/ClickButton",
+     "se/ClickButton_Important",
+     "se/ClickHand",
+     "se/ClickLeftHand2",
+     "se/ClickRightHand2",
+     "se/Cointoss_Decided",
+     "se/DoorBell",
+     "se/DrinkingReaction",
+     "se/Error",
+     "se/ExpGauge_Loop",
+     "se/ExpGauge_Stop",
+     "se/ExtinguishLife",
+     "se/FocusButton",
+     "se/FocusGlass",
+     "se/FocusHand",
+     "se/Framein",
+     "se/GainCoins",
+     "se/GainTP",
+     "se/JudgeBottleSlotin",
+     "se/LevelCountUp",
+     "se/LevelUp",
+     "se/LoseCoins",
+     "se/MoveSlider",
+     "se/OpenInfoPanel",
+     "se/OpenMenu",
+     "se/Opendialog",
+     "se/PlayerVomit_Toilet",
+     "se/RackDown",
+     "se/RotateBoard",
+     "se/RoundCountUp",
+     "se/RoundStart",
+     "se/SearchFocus",
+     "se/SoulAura_Loop",
+     "se/Soul_Interact",
+     "se/SpecialBottleApper",
+     "se/StatUp",
+     "se/SwitchPhase",
+     "se/SwitchTab",
+     "se/TakeTrickCard",
+     "se/TextNext",
+     "se/TrickCardError",
+     "se/TrickCardServe",
+     "se/TrickCard_Lost",
+     "se/Trick_Check_Ignite",
+     "se/Trick_DemonBlessing_Effect",
+     "se/Trick_HeavenHell_Spirytus",
+     "se/Trick_HeavenHell_Water",
+     "voice/BAR_F_NEXTBATTLE_PHASE000_100",
+     "voice/BAR_F_NEXTBATTLE_PHASE020_000",
+     "voice/BATTLE_TRICK_PUKEYKISS_000",
+     "voice/BATTLE_TRICK_PUKEYKISS_000_",
+     "voice/BATTLE_TRICK_PUKEYKISS_010",
+     "voice/BATTLE_TRICK_PUKEYKISS_020",
+     "voice/BATTLE_TRICK_PUKEYKISS_030",
+     "voice/EVE_020_000",
+     "voice/EVE_020_010",
+     "voice/EVE_020_020",
+     "voice/EVE_020_030",
+     "voice/EVE_020_040",
+     "voice/EVE_020_050",
+     "voice/EVE_020_060",
+     "voice/EVE_060_030",
+     "voice/EVE_060_040",
+     "voice/EVE_090_030",
+     "voice/EVE_200_070",
+     "voice/EVE_230_010",
+     "voice/EVE_230_020",
+     "voice/EVE_270_000",
+     "voice/EVE_270_010",
+     "voice/EVE_270_020",
+     "voice/EVE_END04_000",
+     "voice/SYS_STARTUP_000",
+     "voice/SYS_STARTUP_010",
+     "voice/SYS_WINDOW_TITLE_010",
+     "voice/SYS_WINDOW_TITLE_020"
+    ]
+   }
+  },
+  "cs_cue_ref_comparison": {
+   "cs_cues_compared": 95,
+   "cs_cues_present_in_manifest": 95,
+   "exact_matches": 94,
+   "mismatch_count": 1,
+   "mismatches": [
+    {
+     "cue": "CS_Trick_PukeyKiss",
+     "expected_only": [
+      "voice/BATTLE_TRICK_PUKEYKISS_000",
+      "voice/BATTLE_TRICK_PUKEYKISS_010",
+      "voice/BATTLE_TRICK_PUKEYKISS_020",
+      "voice/BATTLE_TRICK_PUKEYKISS_030"
+     ],
+     "actual_only": [],
+     "expected_count": 13,
+     "actual_count": 9
+    }
+   ],
+   "alias_resolutions": [
+    {
+     "cue": "CS_Battle_Lose",
+     "aliases": [
+      {
+       "alias_path": "/Game/Bacchus/Audio/BGM/bgm150",
+       "expanded_ref": "bgm/bgm150_2"
+      }
+     ]
+    },
+    {
+     "cue": "CS_EVENT_000_01",
+     "aliases": [
+      {
+       "alias_path": "/Game/Bacchus/Audio/BGM/bgm150",
+       "expanded_ref": "bgm/bgm150_2"
+      }
+     ]
+    },
+    {
+     "cue": "CS_EVENT_090_00",
+     "aliases": [
+      {
+       "alias_path": "/Game/Bacchus/Audio/SE/EVE_090_020_SE",
+       "expanded_ref": "se/EVE_090_020_SE_1"
+      },
+      {
+       "alias_path": "/Game/Bacchus/Audio/SE/EVE_090_020_SE",
+       "expanded_ref": "se/EVE_090_020_SE_2"
+      }
+     ]
+    },
+    {
+     "cue": "CS_Search_FamTalk_Normal",
+     "aliases": [
+      {
+       "alias_path": "/Game/Bacchus/Audio/BGM/bgm150",
+       "expanded_ref": "bgm/bgm150_2"
+      }
+     ]
+    }
+   ],
+   "alias_added_refs": 5,
+   "alias_added_refs_present_in_manifest": 5,
+   "per_cue": {
+    "CS_Battle_Bottle_Cancel": {
+     "expected_count": 14,
+     "actual_count": 14,
+     "exact": true
+    },
+    "CS_Battle_Bottle_Confirm": {
+     "expected_count": 14,
+     "actual_count": 14,
+     "exact": true
+    },
+    "CS_Battle_Bottle_Wait_Select": {
+     "expected_count": 46,
+     "actual_count": 46,
+     "exact": true
+    },
+    "CS_Battle_Cheers": {
+     "expected_count": 18,
+     "actual_count": 18,
+     "exact": true
+    },
+    "CS_Battle_Draw": {
+     "expected_count": 6,
+     "actual_count": 6,
+     "exact": true
+    },
+    "CS_Battle_Drink_High": {
+     "expected_count": 11,
+     "actual_count": 11,
+     "exact": true
+    },
+    "CS_Battle_Drink_Low": {
+     "expected_count": 8,
+     "actual_count": 8,
+     "exact": true
+    },
+    "CS_Battle_FamRule_CutIn": {
+     "expected_count": 5,
+     "actual_count": 5,
+     "exact": true
+    },
+    "CS_Battle_FamRule_Suggest": {
+     "expected_count": 47,
+     "actual_count": 47,
+     "exact": true
+    },
+    "CS_Battle_GameOver": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Battle_Glass_Wait_Select": {
+     "expected_count": 6,
+     "actual_count": 6,
+     "exact": true
+    },
+    "CS_Battle_Lose": {
+     "expected_count": 10,
+     "actual_count": 10,
+     "exact": true
+    },
+    "CS_Battle_Pose": {
+     "expected_count": 5,
+     "actual_count": 5,
+     "exact": true
+    },
+    "CS_Battle_Start": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Battle_Trick_Wait_Select": {
+     "expected_count": 12,
+     "actual_count": 12,
+     "exact": true
+    },
+    "CS_Battle_Win": {
+     "expected_count": 31,
+     "actual_count": 31,
+     "exact": true
+    },
+    "CS_EVENT_000_00": {
+     "expected_count": 8,
+     "actual_count": 8,
+     "exact": true
+    },
+    "CS_EVENT_000_01": {
+     "expected_count": 19,
+     "actual_count": 19,
+     "exact": true
+    },
+    "CS_EVENT_010_00": {
+     "expected_count": 10,
+     "actual_count": 10,
+     "exact": true
+    },
+    "CS_EVENT_020_00": {
+     "expected_count": 10,
+     "actual_count": 10,
+     "exact": true
+    },
+    "CS_EVENT_020_Vomit": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_EVENT_030_00": {
+     "expected_count": 7,
+     "actual_count": 7,
+     "exact": true
+    },
+    "CS_EVENT_040_00": {
+     "expected_count": 2,
+     "actual_count": 2,
+     "exact": true
+    },
+    "CS_EVENT_040_01": {
+     "expected_count": 2,
+     "actual_count": 2,
+     "exact": true
+    },
+    "CS_EVENT_050_00": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_EVENT_060_01": {
+     "expected_count": 3,
+     "actual_count": 3,
+     "exact": true
+    },
+    "CS_EVENT_070_00": {
+     "expected_count": 3,
+     "actual_count": 3,
+     "exact": true
+    },
+    "CS_EVENT_070_01": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_EVENT_080_00": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_EVENT_090_00": {
+     "expected_count": 10,
+     "actual_count": 10,
+     "exact": true
+    },
+    "CS_EVENT_090_01": {
+     "expected_count": 3,
+     "actual_count": 3,
+     "exact": true
+    },
+    "CS_EVENT_100_00": {
+     "expected_count": 7,
+     "actual_count": 7,
+     "exact": true
+    },
+    "CS_EVENT_110_00": {
+     "expected_count": 8,
+     "actual_count": 8,
+     "exact": true
+    },
+    "CS_EVENT_110_01": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_EVENT_110_03": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_EVENT_120_00": {
+     "expected_count": 19,
+     "actual_count": 19,
+     "exact": true
+    },
+    "CS_EVENT_200_00": {
+     "expected_count": 13,
+     "actual_count": 13,
+     "exact": true
+    },
+    "CS_EVENT_220_00": {
+     "expected_count": 8,
+     "actual_count": 8,
+     "exact": true
+    },
+    "CS_EVENT_220_01": {
+     "expected_count": 2,
+     "actual_count": 2,
+     "exact": true
+    },
+    "CS_EVENT_230_00": {
+     "expected_count": 18,
+     "actual_count": 18,
+     "exact": true
+    },
+    "CS_EVENT_CHALLENGE_000_00": {
+     "expected_count": 2,
+     "actual_count": 2,
+     "exact": true
+    },
+    "CS_EVENT_CHALLENGE_100_00": {
+     "expected_count": 10,
+     "actual_count": 10,
+     "exact": true
+    },
+    "CS_EVENT_END02_00": {
+     "expected_count": 16,
+     "actual_count": 16,
+     "exact": true
+    },
+    "CS_EVENT_END03_00": {
+     "expected_count": 14,
+     "actual_count": 14,
+     "exact": true
+    },
+    "CS_EVENT_END05_00": {
+     "expected_count": 6,
+     "actual_count": 6,
+     "exact": true
+    },
+    "CS_EVENT_END06_00": {
+     "expected_count": 6,
+     "actual_count": 6,
+     "exact": true
+    },
+    "CS_EVENT_END07_00": {
+     "expected_count": 7,
+     "actual_count": 7,
+     "exact": true
+    },
+    "CS_EVENT_END07_01": {
+     "expected_count": 5,
+     "actual_count": 5,
+     "exact": true
+    },
+    "CS_EVENT_END08_00": {
+     "expected_count": 10,
+     "actual_count": 10,
+     "exact": true
+    },
+    "CS_EVENT_END09_00": {
+     "expected_count": 9,
+     "actual_count": 9,
+     "exact": true
+    },
+    "CS_EVENT_END10_00": {
+     "expected_count": 8,
+     "actual_count": 8,
+     "exact": true
+    },
+    "CS_EVENT_GoddessFragment_00": {
+     "expected_count": 5,
+     "actual_count": 5,
+     "exact": true
+    },
+    "CS_FamAnim_Drink_Final_C_00": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_FamAnim_Win_00": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Menu_Exit": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Search_AcquireSoul": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Search_BarDrinkTalk": {
+     "expected_count": 200,
+     "actual_count": 200,
+     "exact": true
+    },
+    "CS_Search_BarDrink_CheersVoice": {
+     "expected_count": 5,
+     "actual_count": 5,
+     "exact": true
+    },
+    "CS_Search_BarDrink_DrinkVoice": {
+     "expected_count": 5,
+     "actual_count": 5,
+     "exact": true
+    },
+    "CS_Search_DoorToBar": {
+     "expected_count": 12,
+     "actual_count": 12,
+     "exact": true
+    },
+    "CS_Search_FamTalk_Normal": {
+     "expected_count": 14,
+     "actual_count": 14,
+     "exact": true
+    },
+    "CS_Search_GetKey_Gold": {
+     "expected_count": 7,
+     "actual_count": 7,
+     "exact": true
+    },
+    "CS_Search_GetKey_Silver": {
+     "expected_count": 6,
+     "actual_count": 6,
+     "exact": true
+    },
+    "CS_Search_InteractSoul": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Search_Rabbit": {
+     "expected_count": 2,
+     "actual_count": 2,
+     "exact": true
+    },
+    "CS_Search_Tips": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Serach_ConfirmFinishSearch": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Search_FamRoomDoor": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Search_FamRoomExit": {
+     "expected_count": 2,
+     "actual_count": 2,
+     "exact": true
+    },
+    "CS_Search_Painting_Bar": {
+     "expected_count": 8,
+     "actual_count": 8,
+     "exact": true
+    },
+    "CS_Search_Painting_FamRoom": {
+     "expected_count": 11,
+     "actual_count": 11,
+     "exact": true
+    },
+    "CS_Search_Painting_Toilet": {
+     "expected_count": 11,
+     "actual_count": 11,
+     "exact": true
+    },
+    "CS_Title_Continue": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Title_Exit": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Title_NewGame": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Title_Settings": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Trick_Breakthrough": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_Breakthrough_Reaction": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Trick_Check": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_Check_Reaction": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Trick_CoolDown": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_CoolDown_Reaction": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Trick_DemonBlessing": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_DemonBlessing_Reaction": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Trick_Doping": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_Doping_Reaction": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Trick_HeavenHell": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_HeavenHell_Reaction": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Trick_MadnessBell": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_MadnessBell_Reaction": {
+     "expected_count": 5,
+     "actual_count": 5,
+     "exact": true
+    },
+    "CS_Trick_PukeyKiss": {
+     "expected_count": 13,
+     "actual_count": 9,
+     "exact": false
+    },
+    "CS_Trick_ResetShot": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_ResetShot_Reaction": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    },
+    "CS_Trick_TwoHand": {
+     "expected_count": 1,
+     "actual_count": 1,
+     "exact": true
+    },
+    "CS_Trick_TwoHand_Reaction": {
+     "expected_count": 4,
+     "actual_count": 4,
+     "exact": true
+    }
+   }
+  },
+  "sound_cue_links": {
+   "expected": {
+    "CS_EVENT_040_01": [
+     "SC_MainGame_Board_Count_Up"
+    ],
+    "CS_EVENT_070_01": [
+     "SC_MainGame_Board_Count_Up"
+    ],
+    "CS_EVENT_220_01": [
+     "SC_MainGame_Board_Count_Up"
+    ],
+    "CS_EVENT_END02_00": [
+     "SC_bgm010_Once"
+    ],
+    "CS_EVENT_END08_00": [
+     "SC_MainGame_Board_Count_Up"
+    ],
+    "CS_EVENT_END10_00": [
+     "SC_bgm210_Once"
+    ]
+   },
+   "manifest_cs_cues": {
+    "CS_EVENT_040_01": [
+     "SC_MainGame_Board_Count_Up"
+    ],
+    "CS_EVENT_070_01": [
+     "SC_MainGame_Board_Count_Up"
+    ],
+    "CS_EVENT_220_01": [
+     "SC_MainGame_Board_Count_Up"
+    ],
+    "CS_EVENT_END02_00": [
+     "SC_bgm010_Once"
+    ],
+    "CS_EVENT_END08_00": [
+     "SC_MainGame_Board_Count_Up"
+    ],
+    "CS_EVENT_END10_00": [
+     "SC_bgm210_Once"
+    ]
+   },
+   "exact_equal": true,
+   "scripts": 6,
+   "links": 6
+  },
+  "name_collision_details": [
+   {
+    "name": "BATTLE_TRICK_PUKEYKISS_000",
+    "paths": [
+     {
+      "logical_path": "/Game/Bacchus/Audio/SE/BATTLE_TRICK_PUKEYKISS_000",
+      "category": "se",
+      "used_by_kinds": [
+       "name_ref",
+       "path_ref"
+      ],
+      "used_by_packages": [
+       "Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.uasset",
+       "Bacchus/Text/DA_LocalizeTextData_Battle.uasset"
+      ],
+      "ubulk": {
+       "chunk": 2295,
+       "chunk_id": "aff0c5ebdb110c63",
+       "chunk_type": "0x02000000",
+       "offset": 1505296384,
+       "length": 116353,
+       "stored_bytes": 96561,
+       "blocks": [
+        22969,
+        22970
+       ],
+       "block_count": 2,
+       "compression": [
+        "oodle"
+       ],
+       "magic": "SEEK"
+      },
+      "fragment": {
+       "path": "audio/se/battle_trick_pukeykiss_000",
+       "sha256": "80cf6be4bfe2592b48dd9010bcd16b880293eb2dfe0e259d78ea2b0ad759bf2b",
+       "raw_size": 2352000,
+       "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 12250,
+        "loop": false
+       }
+      }
+     },
+     {
+      "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_000",
+      "category": "voice",
+      "used_by_kinds": [
+       "name_ref",
+       "name_ref"
+      ],
+      "used_by_packages": [
+       "Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.uasset",
+       "Bacchus/Text/DA_LocalizeTextData_Battle.uasset"
+      ],
+      "ubulk": {
+       "chunk": 1512,
+       "chunk_id": "385b269467a01111",
+       "chunk_type": "0x02000000",
+       "offset": 1472724992,
+       "length": 116353,
+       "stored_bytes": 96561,
+       "blocks": [
+        22472,
+        22473
+       ],
+       "block_count": 2,
+       "compression": [
+        "oodle"
+       ],
+       "magic": "SEEK"
+      },
+      "fragment": {
+       "path": "audio/voice/battle_trick_pukeykiss_000",
+       "sha256": "80cf6be4bfe2592b48dd9010bcd16b880293eb2dfe0e259d78ea2b0ad759bf2b",
+       "raw_size": 2352000,
+       "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 12250,
+        "loop": false
+       }
+      }
+     }
+    ],
+    "ubulk_payload_descriptor_equal": true,
+    "ubulk_payload_descriptor": {
+     "length": 116353,
+     "stored_bytes": 96561,
+     "block_count": 2,
+     "compression": [
+      "oodle"
+     ],
+     "magic": "SEEK"
+    },
+    "ubulk_distinct_chunk_locations": true,
+    "fragment_sha_equal": true,
+    "fragment_meta_equal": true,
+    "fragment_sha256": "80cf6be4bfe2592b48dd9010bcd16b880293eb2dfe0e259d78ea2b0ad759bf2b",
+    "manifest_refs_for_cue": [
+     "voice/BATTLE_TRICK_PUKEYKISS_001",
+     "voice/BATTLE_TRICK_PUKEYKISS_011",
+     "voice/BATTLE_TRICK_PUKEYKISS_021",
+     "voice/BATTLE_TRICK_PUKEYKISS_031",
+     "se/BATTLE_TRICK_PUKEYKISS_000",
+     "se/BATTLE_TRICK_PUKEYKISS_010",
+     "se/BATTLE_TRICK_PUKEYKISS_020",
+     "se/BATTLE_TRICK_PUKEYKISS_030",
+     "se/T_PLAYER_PUKEYKISS_A_SE"
+    ],
+    "missing_from_manifest": [
+     "voice/BATTLE_TRICK_PUKEYKISS_000"
+    ]
+   },
+   {
+    "name": "BATTLE_TRICK_PUKEYKISS_010",
+    "paths": [
+     {
+      "logical_path": "/Game/Bacchus/Audio/SE/BATTLE_TRICK_PUKEYKISS_010",
+      "category": "se",
+      "used_by_kinds": [
+       "name_ref",
+       "path_ref"
+      ],
+      "used_by_packages": [
+       "Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.uasset",
+       "Bacchus/Text/DA_LocalizeTextData_Battle.uasset"
+      ],
+      "ubulk": {
+       "chunk": 4513,
+       "chunk_id": "7ad74f2dffaeea23",
+       "chunk_type": "0x02000000",
+       "offset": 1478230016,
+       "length": 137145,
+       "stored_bytes": 117645,
+       "blocks": [
+        22556,
+        22558
+       ],
+       "block_count": 3,
+       "compression": [
+        "oodle"
+       ],
+       "magic": "SEEK"
+      },
+      "fragment": {
+       "path": "audio/se/battle_trick_pukeykiss_010",
+       "sha256": "d50b6297ae6a79827f27fc3b283d41554531031ed94038fbafb93e21237aefbf",
+       "raw_size": 2352000,
+       "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 12250,
+        "loop": false
+       }
+      }
+     },
+     {
+      "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_010",
+      "category": "voice",
+      "used_by_kinds": [
+       "name_ref",
+       "name_ref"
+      ],
+      "used_by_packages": [
+       "Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.uasset",
+       "Bacchus/Text/DA_LocalizeTextData_Battle.uasset"
+      ],
+      "ubulk": {
+       "chunk": 1201,
+       "chunk_id": "a259d7fed2389d99",
+       "chunk_type": "0x02000000",
+       "offset": 1519058944,
+       "length": 137145,
+       "stored_bytes": 117645,
+       "blocks": [
+        23179,
+        23181
+       ],
+       "block_count": 3,
+       "compression": [
+        "oodle"
+       ],
+       "magic": "SEEK"
+      },
+      "fragment": {
+       "path": "audio/voice/battle_trick_pukeykiss_010",
+       "sha256": "d50b6297ae6a79827f27fc3b283d41554531031ed94038fbafb93e21237aefbf",
+       "raw_size": 2352000,
+       "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 12250,
+        "loop": false
+       }
+      }
+     }
+    ],
+    "ubulk_payload_descriptor_equal": true,
+    "ubulk_payload_descriptor": {
+     "length": 137145,
+     "stored_bytes": 117645,
+     "block_count": 3,
+     "compression": [
+      "oodle"
+     ],
+     "magic": "SEEK"
+    },
+    "ubulk_distinct_chunk_locations": true,
+    "fragment_sha_equal": true,
+    "fragment_meta_equal": true,
+    "fragment_sha256": "d50b6297ae6a79827f27fc3b283d41554531031ed94038fbafb93e21237aefbf",
+    "manifest_refs_for_cue": [
+     "voice/BATTLE_TRICK_PUKEYKISS_001",
+     "voice/BATTLE_TRICK_PUKEYKISS_011",
+     "voice/BATTLE_TRICK_PUKEYKISS_021",
+     "voice/BATTLE_TRICK_PUKEYKISS_031",
+     "se/BATTLE_TRICK_PUKEYKISS_000",
+     "se/BATTLE_TRICK_PUKEYKISS_010",
+     "se/BATTLE_TRICK_PUKEYKISS_020",
+     "se/BATTLE_TRICK_PUKEYKISS_030",
+     "se/T_PLAYER_PUKEYKISS_A_SE"
+    ],
+    "missing_from_manifest": [
+     "voice/BATTLE_TRICK_PUKEYKISS_010"
+    ]
+   },
+   {
+    "name": "BATTLE_TRICK_PUKEYKISS_020",
+    "paths": [
+     {
+      "logical_path": "/Game/Bacchus/Audio/SE/BATTLE_TRICK_PUKEYKISS_020",
+      "category": "se",
+      "used_by_kinds": [
+       "name_ref",
+       "path_ref"
+      ],
+      "used_by_packages": [
+       "Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.uasset",
+       "Bacchus/Text/DA_LocalizeTextData_Battle.uasset"
+      ],
+      "ubulk": {
+       "chunk": 5201,
+       "chunk_id": "788212cea459109f",
+       "chunk_type": "0x02000000",
+       "offset": 1521614848,
+       "length": 158069,
+       "stored_bytes": 140009,
+       "blocks": [
+        23218,
+        23220
+       ],
+       "block_count": 3,
+       "compression": [
+        "oodle"
+       ],
+       "magic": "SEEK"
+      },
+      "fragment": {
+       "path": "audio/se/battle_trick_pukeykiss_020",
+       "sha256": "e669aa9ed2bc8f8989ec4c9657ed342283761c731b854151d2ed7e5992286c9d",
+       "raw_size": 2352000,
+       "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 12250,
+        "loop": false
+       }
+      }
+     },
+     {
+      "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_020",
+      "category": "voice",
+      "used_by_kinds": [
+       "name_ref",
+       "name_ref"
+      ],
+      "used_by_packages": [
+       "Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.uasset",
+       "Bacchus/Text/DA_LocalizeTextData_Battle.uasset"
+      ],
+      "ubulk": {
+       "chunk": 5097,
+       "chunk_id": "9673e0a7ddbf6d10",
+       "chunk_type": "0x02000000",
+       "offset": 1472397312,
+       "length": 158069,
+       "stored_bytes": 140009,
+       "blocks": [
+        22467,
+        22469
+       ],
+       "block_count": 3,
+       "compression": [
+        "oodle"
+       ],
+       "magic": "SEEK"
+      },
+      "fragment": {
+       "path": "audio/voice/battle_trick_pukeykiss_020",
+       "sha256": "e669aa9ed2bc8f8989ec4c9657ed342283761c731b854151d2ed7e5992286c9d",
+       "raw_size": 2352000,
+       "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 12250,
+        "loop": false
+       }
+      }
+     }
+    ],
+    "ubulk_payload_descriptor_equal": true,
+    "ubulk_payload_descriptor": {
+     "length": 158069,
+     "stored_bytes": 140009,
+     "block_count": 3,
+     "compression": [
+      "oodle"
+     ],
+     "magic": "SEEK"
+    },
+    "ubulk_distinct_chunk_locations": true,
+    "fragment_sha_equal": true,
+    "fragment_meta_equal": true,
+    "fragment_sha256": "e669aa9ed2bc8f8989ec4c9657ed342283761c731b854151d2ed7e5992286c9d",
+    "manifest_refs_for_cue": [
+     "voice/BATTLE_TRICK_PUKEYKISS_001",
+     "voice/BATTLE_TRICK_PUKEYKISS_011",
+     "voice/BATTLE_TRICK_PUKEYKISS_021",
+     "voice/BATTLE_TRICK_PUKEYKISS_031",
+     "se/BATTLE_TRICK_PUKEYKISS_000",
+     "se/BATTLE_TRICK_PUKEYKISS_010",
+     "se/BATTLE_TRICK_PUKEYKISS_020",
+     "se/BATTLE_TRICK_PUKEYKISS_030",
+     "se/T_PLAYER_PUKEYKISS_A_SE"
+    ],
+    "missing_from_manifest": [
+     "voice/BATTLE_TRICK_PUKEYKISS_020"
+    ]
+   },
+   {
+    "name": "BATTLE_TRICK_PUKEYKISS_030",
+    "paths": [
+     {
+      "logical_path": "/Game/Bacchus/Audio/SE/BATTLE_TRICK_PUKEYKISS_030",
+      "category": "se",
+      "used_by_kinds": [
+       "name_ref",
+       "path_ref"
+      ],
+      "used_by_packages": [
+       "Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.uasset",
+       "Bacchus/Text/DA_LocalizeTextData_Battle.uasset"
+      ],
+      "ubulk": {
+       "chunk": 5784,
+       "chunk_id": "f4a7cd2a460fd130",
+       "chunk_type": "0x02000000",
+       "offset": 1484455936,
+       "length": 172893,
+       "stored_bytes": 152743,
+       "blocks": [
+        22651,
+        22653
+       ],
+       "block_count": 3,
+       "compression": [
+        "oodle"
+       ],
+       "magic": "SEEK"
+      },
+      "fragment": {
+       "path": "audio/se/battle_trick_pukeykiss_030",
+       "sha256": "ce453f8d72e3738fcba525d948644f935a21b1bcebca4ecf3873d8bbcebff197",
+       "raw_size": 2352000,
+       "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 12250,
+        "loop": false
+       }
+      }
+     },
+     {
+      "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_030",
+      "category": "voice",
+      "used_by_kinds": [
+       "name_ref",
+       "name_ref"
+      ],
+      "used_by_packages": [
+       "Bacchus/EventScript/Trick/CS_Trick_PukeyKiss.uasset",
+       "Bacchus/Text/DA_LocalizeTextData_Battle.uasset"
+      ],
+      "ubulk": {
+       "chunk": 5900,
+       "chunk_id": "a76ef0425925060e",
+       "chunk_type": "0x02000000",
+       "offset": 1471807488,
+       "length": 172893,
+       "stored_bytes": 152743,
+       "blocks": [
+        22458,
+        22460
+       ],
+       "block_count": 3,
+       "compression": [
+        "oodle"
+       ],
+       "magic": "SEEK"
+      },
+      "fragment": {
+       "path": "audio/voice/battle_trick_pukeykiss_030",
+       "sha256": "ce453f8d72e3738fcba525d948644f935a21b1bcebca4ecf3873d8bbcebff197",
+       "raw_size": 2352000,
+       "meta": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_format": "s16le",
+        "duration_ms": 12250,
+        "loop": false
+       }
+      }
+     }
+    ],
+    "ubulk_payload_descriptor_equal": true,
+    "ubulk_payload_descriptor": {
+     "length": 172893,
+     "stored_bytes": 152743,
+     "block_count": 3,
+     "compression": [
+      "oodle"
+     ],
+     "magic": "SEEK"
+    },
+    "ubulk_distinct_chunk_locations": true,
+    "fragment_sha_equal": true,
+    "fragment_meta_equal": true,
+    "fragment_sha256": "ce453f8d72e3738fcba525d948644f935a21b1bcebca4ecf3873d8bbcebff197",
+    "manifest_refs_for_cue": [
+     "voice/BATTLE_TRICK_PUKEYKISS_001",
+     "voice/BATTLE_TRICK_PUKEYKISS_011",
+     "voice/BATTLE_TRICK_PUKEYKISS_021",
+     "voice/BATTLE_TRICK_PUKEYKISS_031",
+     "se/BATTLE_TRICK_PUKEYKISS_000",
+     "se/BATTLE_TRICK_PUKEYKISS_010",
+     "se/BATTLE_TRICK_PUKEYKISS_020",
+     "se/BATTLE_TRICK_PUKEYKISS_030",
+     "se/T_PLAYER_PUKEYKISS_A_SE"
+    ],
+    "missing_from_manifest": [
+     "voice/BATTLE_TRICK_PUKEYKISS_030"
+    ]
+   }
+  ],
+  "p13_voice_sync_correction": {
+   "crosscheck_schema": "dgps4.av-cue-p13-crosscheck/1",
+   "crosscheck_task": "p47",
+   "crosscheck_summary": {
+    "all_23_command_counts_match": true,
+    "default_delta_commands": [
+     "AcceptDialogue",
+     "ChoiceDialogue",
+     "DialogueNoVoice"
+    ],
+    "effective_property_float_rounding_deltas": 42,
+    "effective_property_presence_deltas": 3,
+    "effective_property_semantic_deltas": 0,
+    "event_asset_ref_differences": 13,
+    "event_asset_ref_differences_by_command": {
+     "Dialogue": 1,
+     "VoiceSyncDialogue": 12
+    },
+    "intersection": 1328,
+    "own_asset_refs_total": 1062,
+    "own_cue_events": 1328,
+    "own_distinct_node_ids": 1328,
+    "own_only": 0,
+    "own_ref_status_counts": {
+     "candidates": 4,
+     "path_only_unresolved_hash": 1,
+     "resolved": 1051,
+     "unresolved": 6
+    },
+    "p13_only_in_scope": 0,
+    "p13_out_of_scope_audio_kind_events": 8,
+    "p13_out_of_scope_by_av_kind": {
+     "audio": 8,
+     "fam": 416,
+     "visual": 30
+    },
+    "p13_out_of_scope_by_command": {
+     "CountUpFamAlcoholMax": 3,
+     "HideDeathCall": 1,
+     "HideEnding": 11,
+     "PlayFamAnim": 95,
+     "PlayFamAnimKeepCamera": 2,
+     "PlayFamAnimNoVoice": 6,
+     "PlayFamTrickCutIn": 1,
+     "PlayFullscreenFlipbook": 1,
+     "PlaySearchFamAnim": 309,
+     "PlayStaffRoll": 2,
+     "PreloadFamAnim": 2,
+     "PreloadFamTrickCutIn": 1,
+     "ShowBoardPlayerAlcoholMaxPreview": 1,
+     "ShowComicFlipbook": 3,
+     "ShowDeathCall": 1,
+     "ShowEnding": 11,
+     "StopFullscreenFlipbook": 1,
+     "VanishActor": 1,
+     "WaitPickKeyItems": 2
+    },
+    "p13_out_of_scope_cue_events": 454,
+    "p13_out_of_scope_visual_voice_channel_events": 11,
+    "p13_partial_handlers_in_p47_scope": [
+     "AcceptDialogue",
+     "ChoiceDialogue",
+     "Dialogue",
+     "DialogueNoVoice",
+     "VoiceSyncDialogue"
+    ],
+    "p13_scoped_asset_refs_total": 1073,
+    "p13_scoped_cue_events": 1328,
+    "p13_scoped_ref_status_counts": {
+     "candidates": 4,
+     "path_only_unresolved_hash": 1,
+     "resolved": 1063,
+     "unresolved": 5
+    },
+    "p13_total_cue_events": 1782,
+    "shared_ref_occurrences_compared": 1061,
+    "shared_resolved_ref_hash_mismatches": 0,
+    "shared_resolved_refs_hash_checked": 1051,
+    "voice_links_own_keys": 684,
+    "voice_links_p13_keys": 663,
+    "voice_sync_voice_ref_delta": 12
+   },
+   "crosscheck_delta_by_command": {
+    "Dialogue": 1,
+    "VoiceSyncDialogue": 12
+   },
+   "crosscheck_voice_sync_nodes": [
+    "cs_battle_win#79",
+    "cs_battle_win#80",
+    "cs_event_110_00#24",
+    "cs_event_110_00#25",
+    "cs_trick_pukeykiss#10",
+    "cs_trick_pukeykiss#11",
+    "cs_trick_pukeykiss#12",
+    "cs_trick_pukeykiss#13",
+    "cs_trick_pukeykiss#14",
+    "cs_trick_pukeykiss#15",
+    "cs_trick_pukeykiss#16",
+    "cs_trick_pukeykiss#9"
+   ],
+   "fresh_voice_sync_events": 12,
+   "fresh_voice_sync_events_with_voice_refs": 12,
+   "fresh_voice_sync_nodes": [
+    "cs_battle_win#79",
+    "cs_battle_win#80",
+    "cs_event_110_00#24",
+    "cs_event_110_00#25",
+    "cs_trick_pukeykiss#10",
+    "cs_trick_pukeykiss#11",
+    "cs_trick_pukeykiss#12",
+    "cs_trick_pukeykiss#13",
+    "cs_trick_pukeykiss#14",
+    "cs_trick_pukeykiss#15",
+    "cs_trick_pukeykiss#16",
+    "cs_trick_pukeykiss#9"
+   ],
+   "fresh_voice_sync_nodes_match_crosscheck": true,
+   "fresh_voice_sync_refs": [
+    {
+     "script": "CS_Battle_Win",
+     "export_index": 79,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_010"
+     ]
+    },
+    {
+     "script": "CS_Battle_Win",
+     "export_index": 80,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_030"
+     ]
+    },
+    {
+     "script": "CS_EVENT_110_00",
+     "export_index": 24,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_010"
+     ]
+    },
+    {
+     "script": "CS_EVENT_110_00",
+     "export_index": 25,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_030"
+     ]
+    },
+    {
+     "script": "CS_Trick_PukeyKiss",
+     "export_index": 9,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_000"
+     ]
+    },
+    {
+     "script": "CS_Trick_PukeyKiss",
+     "export_index": 10,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_001"
+     ]
+    },
+    {
+     "script": "CS_Trick_PukeyKiss",
+     "export_index": 11,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_010"
+     ]
+    },
+    {
+     "script": "CS_Trick_PukeyKiss",
+     "export_index": 12,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_011"
+     ]
+    },
+    {
+     "script": "CS_Trick_PukeyKiss",
+     "export_index": 13,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_020"
+     ]
+    },
+    {
+     "script": "CS_Trick_PukeyKiss",
+     "export_index": 14,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_021"
+     ]
+    },
+    {
+     "script": "CS_Trick_PukeyKiss",
+     "export_index": 15,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_030"
+     ]
+    },
+    {
+     "script": "CS_Trick_PukeyKiss",
+     "export_index": 16,
+     "voice_refs": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_031"
+     ]
+    }
+   ],
+   "voice_sync_gating_evidence": {
+    "addresses": {
+     "DialogueNoVoice_ctor": "0x144d7e720",
+     "Dialogue_ctor": "0x144d7bee0",
+     "VoiceSyncDialogue_ctor": "0x144d8c660",
+     "VoiceSyncDialogue_vtable": "0x147891320",
+     "dialogue_exec": "0x144d7c790",
+     "ui_voice_sync_call_a": "0x144de2ce0",
+     "ui_voice_sync_call_b": "0x144de29b0"
+    },
+    "command": "VoiceSyncDialogue",
+    "exe_facts": [
+     "DialogueNoVoice ctor 0x144d7e720 calls Dialogue ctor 0x144d7bee0 and stores byte +0xc0 = 1 (voice playback suppressed).",
+     "VoiceSyncDialogue ctor 0x144d8c660 calls DialogueNoVoice ctor 0x144d7e720 and additionally stores byte +0xc1 = 1 (voice-sync UI flag).",
+     "dialogue_exec 0x144d7c790 gates the entire Voice branch on *(byte *)(param_1 + 0x18) == 0 (object offset 0xc0; 0x18 is the dialogue object pointer's +0x18 byte); +0xc0=1 skips voice start.",
+     "dialogue_exec copies +0xc1 into the UI parameter structure passed to 0x144de2ce0 / 0x144de29b0; that is the voice-sync request, not an automatic audio asset play."
+    ],
+    "own_channel_policy": [
+     "text"
+    ],
+    "own_verification": {
+     "checks": [
+      "constructors: VoiceSyncDialogue ctor stored +0xc0/+0xc1 bytes and call to DialogueNoVoice ctor",
+      "executor_calls: VoiceSyncDialogue executes 0x144d7c790"
+     ],
+     "file": "analysis/rev/av_cue_exe_verification.json"
+    },
+    "peer_channel_policy": [
+     "voice",
+     "text"
+    ],
+    "recommended_peer_action": "Change VoiceSyncDialogue channels to ['text'], suppress automatic voice refs for its 12 events, and keep confirming that +0xc1 is a UI voice-sync flag separately from asset playback.",
+    "summary": "VoiceSyncDialogue inherits DialogueNoVoice (+0xc0=1) and sets the additional UI voice-sync byte +0xc1=1. dialogue_exec only enters the voice-playback branch when *(byte *)(param_1 + 0x18) == 0, i.e. +0xc0 == 0. VoiceSyncDialogue therefore never starts automatic or explicit Voice playback; p13's 12 auto-voice refs for this class are over-attributed. +0xc1 is passed to the UI subsystem as a voice-sync parameter."
+   }
+  },
+  "exe_verify_fresh_run": {
+   "file": {
+    "bytes": 51962,
+    "sha256": "e591dcc4713bd4650b56dd5e463df0198d0fdc89532bb7f44ca18036391d6557",
+    "path": "C:\\dgps4-a41\\repo\\reports\\evidence\\par08\\agent41\\av_cues_exe_verify_fresh.json"
+   },
+   "schema": "dgps4.av-cues-exe-verification/1",
+   "task": "p13",
+   "tool": "tools/gameplay/verify_av_cues_exe.py",
+   "exe": {
+    "committed": false,
+    "file": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "image_base": "0x140000000",
+    "matches_generator_source_exe": true,
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "pdata_function_count": 458625,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size_bytes": 151393064
+   },
+   "summary": {
+    "commands_checked": 42,
+    "commands_failed": 0,
+    "commands_passed": 42,
+    "ctor_fields_checked": 130,
+    "failed_checks": 0,
+    "pdata_ctor_and_exec_matches": 42,
+    "total_checks": 386,
+    "vtable_slot_0x2a0_matches": 42
+   },
+   "passed": true,
+   "failures": [],
+   "all_commands_ok": true,
+   "derived_from_command_checks": {
+    "commands_checked": 42,
+    "commands_failed": 0,
+    "total_checks": 386,
+    "failed_checks": 0,
+    "ctor_fields_checked": 130,
+    "pdata_ctor_and_exec_matches": 42,
+    "vtable_slot_0x2a0_matches": 42
+   },
+   "summary_consistency": {
+    "commands_checked": {
+     "declared": 42,
+     "derived": 42,
+     "matches": true
+    },
+    "commands_failed": {
+     "declared": 0,
+     "derived": 0,
+     "matches": true
+    },
+    "total_checks": {
+     "declared": 386,
+     "derived": 386,
+     "matches": true
+    },
+    "failed_checks": {
+     "declared": 0,
+     "derived": 0,
+     "matches": true
+    },
+    "ctor_fields_checked": {
+     "declared": 130,
+     "derived": 130,
+     "matches": true
+    },
+    "pdata_ctor_and_exec_matches": {
+     "declared": 42,
+     "derived": 42,
+     "matches": true
+    },
+    "vtable_slot_0x2a0_matches": {
+     "declared": 42,
+     "derived": 42,
+     "matches": true
+    }
+   },
+   "summary_consistent": true,
+   "key_commands": {
+    "PlaySE": {
+     "ctor": "0x144d64c20",
+     "execute": "0x144d64e40",
+     "vtable": "0x1478748a0",
+     "ok": true
+    },
+    "PlayBGM": {
+     "ctor": "0x144d646d0",
+     "execute": "0x144d64890",
+     "vtable": "0x147872510",
+     "ok": true
+    },
+    "PlayMovie": {
+     "ctor": "0x144d81600",
+     "execute": "0x144d81860",
+     "vtable": "0x147874230",
+     "ok": true
+    },
+    "PlayFullscreenMovie": {
+     "ctor": "0x144d80f90",
+     "execute": "0x144d812a0",
+     "vtable": "0x147873ef0",
+     "ok": true
+    },
+    "PlaySkillMovie": {
+     "ctor": "0x144d81d30",
+     "execute": "0x144d81e90",
+     "vtable": "0x147875230",
+     "ok": true
+    },
+    "PlayStaffRoll": {
+     "ctor": "0x144d828e0",
+     "execute": "0x144d82ad0",
+     "vtable": "0x147875560",
+     "ok": true
+    },
+    "VoiceSyncDialogue": {
+     "ctor": "0x144d8c660",
+     "execute": "0x144d7c790",
+     "vtable": "0x147891320",
+     "ok": true
+    },
+    "DialogueNoVoice": {
+     "ctor": "0x144d7e720",
+     "execute": "0x144d7c790",
+     "vtable": "0x147860f98",
+     "ok": true
+    }
+   }
+  }
+ },
+ "video_cues_and_prepared_movies": {
+  "video_events": {
+   "total": 40,
+   "by_command": {
+    "HideFullscreenMovie": 3,
+    "PauseMovie": 1,
+    "PlayFullscreenMovie": 9,
+    "PlayMovie": 13,
+    "PlaySequence": 1,
+    "PlaySkillMovie": 2,
+    "PlayStaffRoll": 2,
+    "PreloadMovie": 2,
+    "StopMovie": 1,
+    "WaitFullscreenMovie": 4,
+    "WaitMovieTime": 2
+   },
+   "by_av_kind": {
+    "video": 38,
+    "visual": 2
+   },
+   "asset_ref_kinds": {
+    "asset_other": 1,
+    "data_asset": 2,
+    "event_script": 1,
+    "video_movie": 26
+   },
+   "movie_refs": 26,
+   "unique_movie_targets": 19,
+   "unique_video_movie_logical_paths": 20,
+   "comic_wrapper_logical_paths": 11,
+   "direct_movie_logical_paths": 9,
+   "rows": [
+    {
+     "script": "CS_Battle_FamRule_CutIn",
+     "export_index": 2,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Fam",
+       "logical_path": "/Game/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN",
+       "movie_name": "T_FAM_RULE_CUTIN",
+       "movie_package_path": "/Game/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Battle_Trick_PukeyKiss_AfterCheer",
+     "export_index": 0,
+     "command": "PlaySkillMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Player",
+       "logical_path": "/Game/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A",
+       "movie_name": "T_PLAYER_PUKEYKISS_A",
+       "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A",
+       "status": "resolved"
+      },
+      {
+       "kind": "event_script",
+       "category": "Trick",
+       "logical_path": "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_000_01",
+     "export_index": 52,
+     "command": "PreloadMovie",
+     "av_kind": "video",
+     "action": "preload",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090",
+       "movie_name": "T_EVENT_010_090",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_EVENT_010_090",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_000_01",
+     "export_index": 41,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090",
+       "movie_name": "T_EVENT_010_090",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_EVENT_010_090",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 25,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY",
+       "movie_name": "T_PRERENDER_PUKEY",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 37,
+     "command": "WaitFullscreenMovie",
+     "av_kind": "video",
+     "action": "wait",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 21,
+     "command": "HideFullscreenMovie",
+     "av_kind": "video",
+     "action": "hide",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 26,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Painful",
+       "movie_name": "T_PRERENDER_PAINFUL",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_PAINFUL",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 35,
+     "command": "StopMovie",
+     "av_kind": "video",
+     "action": "stop",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END02_00",
+     "export_index": 41,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido",
+       "movie_name": "T_PRERENDER_CORRIDO",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_CORRIDO",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END02_00",
+     "export_index": 42,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Title",
+       "movie_name": "T_PRERENDER_TITLE",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TITLE",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END02_00",
+     "export_index": 43,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV030_030",
+       "movie_name": "T_EVENT_030_030",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_EVENT_030_030",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END02_00",
+     "export_index": 52,
+     "command": "PlayStaffRoll",
+     "av_kind": "visual",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "data_asset",
+       "category": "data_asset",
+       "logical_path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020",
+       "asset_name": "DA_StaffRoll_END020",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 21,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Player",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PlayerBloodVomit",
+       "movie_name": "T_PLAYER_BLOODVOMIT_A",
+       "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 34,
+     "command": "WaitMovieTime",
+     "av_kind": "video",
+     "action": "wait_time",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 22,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido",
+       "movie_name": "T_PRERENDER_CORRIDO",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_CORRIDO",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 18,
+     "command": "PauseMovie",
+     "av_kind": "video",
+     "action": "pause",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 26,
+     "command": "PreloadMovie",
+     "av_kind": "video",
+     "action": "preload",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido",
+       "movie_name": "T_PRERENDER_PUKEY_CORRIDO",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 23,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido",
+       "movie_name": "T_PRERENDER_PUKEY_CORRIDO",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 35,
+     "command": "WaitMovieTime",
+     "av_kind": "video",
+     "action": "wait_time",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END05_00",
+     "export_index": 9,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH",
+       "movie_name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END05_00",
+     "export_index": 17,
+     "command": "WaitFullscreenMovie",
+     "av_kind": "video",
+     "action": "wait",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END07_00",
+     "export_index": 11,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000",
+       "movie_name": "T_SPECIALART_000",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_SPECIALART_000",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END07_01",
+     "export_index": 18,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt030",
+       "movie_name": "T_SPECIALART_030",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_SPECIALART_030",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 33,
+     "command": "PlayStaffRoll",
+     "av_kind": "visual",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "data_asset",
+       "category": "data_asset",
+       "logical_path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending",
+       "asset_name": "DA_StaffRoll_Ending",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_AcquireSoul",
+     "export_index": 8,
+     "command": "PlaySkillMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Player",
+       "logical_path": "/Game/Bacchus/Movie/Player/T_PLAYER_PRAY_SOUL_A",
+       "movie_name": "T_PLAYER_PRAY_SOUL_A",
+       "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_PRAY_SOUL_A",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_DoorToBar",
+     "export_index": 23,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS",
+       "movie_name": "T_PRERENDER_TOILET_STAIRS",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Gold",
+     "export_index": 10,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Player",
+       "logical_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME",
+       "movie_name": "T_PRERENDER_CRIME",
+       "movie_package_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Gold",
+     "export_index": 11,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Player",
+       "logical_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT",
+       "movie_name": "T_PRERENDER_PUNISHMENT",
+       "movie_package_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Gold",
+     "export_index": 27,
+     "command": "WaitFullscreenMovie",
+     "av_kind": "video",
+     "action": "wait",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Gold",
+     "export_index": 9,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Player",
+       "logical_path": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+       "movie_name": "T_PLAYER_BLOODVOMIT_A",
+       "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Gold",
+     "export_index": 5,
+     "command": "HideFullscreenMovie",
+     "av_kind": "video",
+     "action": "hide",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Silver",
+     "export_index": 9,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Player",
+       "logical_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME",
+       "movie_name": "T_PRERENDER_CRIME",
+       "movie_package_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Silver",
+     "export_index": 25,
+     "command": "WaitFullscreenMovie",
+     "av_kind": "video",
+     "action": "wait",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Silver",
+     "export_index": 10,
+     "command": "PlayFullscreenMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Player",
+       "logical_path": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+       "movie_name": "T_PLAYER_BLOODVOMIT_A",
+       "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_GetKey_Silver",
+     "export_index": 5,
+     "command": "HideFullscreenMovie",
+     "av_kind": "video",
+     "action": "hide",
+     "refs": [],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_StartFromLose",
+     "export_index": 4,
+     "command": "PlaySequence",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "asset_other",
+       "logical_path": "/Game/Bacchus/Art/LevelSequence/LS_PukePlayer",
+       "status": "path_only_unresolved_hash"
+      }
+     ],
+     "blockers": [
+      "LevelSequence package /Game/Bacchus/Art/LevelSequence/LS_PukePlayer.uasset appears only in data_assets.directory_index_sorted_paths; it is absent from data_assets.inventory and committed manifests contain neither its package hash nor its LevelSequence track/audio bindings."
+     ]
+    },
+    {
+     "script": "CS_Search_Painting_Bar",
+     "export_index": 14,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt020",
+       "movie_name": "T_SPECIALART_020",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_SPECIALART_020",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_Painting_FamRoom",
+     "export_index": 17,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000",
+       "movie_name": "T_SPECIALART_000",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_SPECIALART_000",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    },
+    {
+     "script": "CS_Search_Painting_Toilet",
+     "export_index": 17,
+     "command": "PlayMovie",
+     "av_kind": "video",
+     "action": "play",
+     "refs": [
+      {
+       "kind": "video_movie",
+       "category": "Event",
+       "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt010",
+       "movie_name": "T_SPECIALART_010",
+       "movie_package_path": "/Game/Bacchus/Movie/Event/T_SPECIALART_010",
+       "status": "resolved"
+      }
+     ],
+     "blockers": []
+    }
+   ]
+  },
+  "movie_targets": [
+   {
+    "movie_name": "T_EVENT_010_090",
+    "occurrences": 2,
+    "events": [
+     "CS_EVENT_000_01#52:PreloadMovie",
+     "CS_EVENT_000_01#41:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_00.mp4",
+     "bytes": 1265876,
+     "sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_00.mp4",
+     "bytes": 129552,
+     "sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_EVENT_030_030",
+    "occurrences": 1,
+    "events": [
+     "CS_EVENT_END02_00#43:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV030_030"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_01.mp4",
+     "bytes": 331536,
+     "sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42",
+     "action": "transcode"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_01.mp4",
+     "bytes": 331536,
+     "sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_FAM_RULE_CUTIN",
+    "occurrences": 1,
+    "events": [
+     "CS_Battle_FamRule_CutIn#2:PlayFullscreenMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_51.mp4",
+     "bytes": 653777,
+     "sha256": "3592f4097c38249726c718cc1683625483776a4c086aca0db0144d9f2d7ca116",
+     "action": "remux_faststart"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_51.mp4",
+     "bytes": 100550,
+     "sha256": "727efba09d16524dfac9f49d299e2d5b47a8e45a3c87c3fc7f6aa1cd72d992ac",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PLAYER_BLOODVOMIT_A",
+    "occurrences": 3,
+    "events": [
+     "CS_EVENT_END03_00#21:PlayMovie",
+     "CS_Search_GetKey_Gold#9:PlayFullscreenMovie",
+     "CS_Search_GetKey_Silver#10:PlayFullscreenMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PlayerBloodVomit",
+     "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_72.mp4",
+     "bytes": 248837,
+     "sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c",
+     "action": "transcode"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_72.mp4",
+     "bytes": 248837,
+     "sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PLAYER_PRAY_SOUL_A",
+    "occurrences": 1,
+    "events": [
+     "CS_Search_AcquireSoul#8:PlaySkillMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Movie/Player/T_PLAYER_PRAY_SOUL_A"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_79.mp4",
+     "bytes": 460731,
+     "sha256": "023c31befc673d42d9f5f1a43274287e06fe7be73d6fa29ad75c709a2ff06135",
+     "action": "transcode"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_79.mp4",
+     "bytes": 460731,
+     "sha256": "023c31befc673d42d9f5f1a43274287e06fe7be73d6fa29ad75c709a2ff06135",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PLAYER_PUKEYKISS_A",
+    "occurrences": 1,
+    "events": [
+     "CS_Battle_Trick_PukeyKiss_AfterCheer#0:PlaySkillMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_80.mp4",
+     "bytes": 1386209,
+     "sha256": "0f14e83da445e415a26ebd26dd1949109f79292b8c6c7e898806dc2119f26a01",
+     "action": "transcode"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_80.mp4",
+     "bytes": 1386209,
+     "sha256": "0f14e83da445e415a26ebd26dd1949109f79292b8c6c7e898806dc2119f26a01",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_CORRIDO",
+    "occurrences": 2,
+    "events": [
+     "CS_EVENT_END02_00#41:PlayMovie",
+     "CS_EVENT_END03_00#22:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_02.mp4",
+     "bytes": 6482153,
+     "sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_02.mp4",
+     "bytes": 452830,
+     "sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_CRIME",
+    "occurrences": 2,
+    "events": [
+     "CS_Search_GetKey_Gold#10:PlayFullscreenMovie",
+     "CS_Search_GetKey_Silver#9:PlayFullscreenMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_83.mp4",
+     "bytes": 11957809,
+     "sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_83.mp4",
+     "bytes": 2360270,
+     "sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_PAINFUL",
+    "occurrences": 1,
+    "events": [
+     "CS_EVENT_200_00#26:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Painful"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_04.mp4",
+     "bytes": 21125210,
+     "sha256": "1340b9d7fbf1937bc780cc4709266b699ba4a1d9e5315a9da69cf27a1c1b2cc4",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_04.mp4",
+     "bytes": 12888287,
+     "sha256": "1dd796b1bcd66983b9a33a9e6c935a0830f105efb7999a3bdde8a74cc5885117",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_PUKEY",
+    "occurrences": 1,
+    "events": [
+     "CS_EVENT_200_00#25:PlayFullscreenMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_05.mp4",
+     "bytes": 4305618,
+     "sha256": "c53ab00dba65f1510b19f4580cc343e9ddf3451c00c564aafd367f60ad5d7717",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_05.mp4",
+     "bytes": 702678,
+     "sha256": "cecd59f28f7b3da589d58d7ae25d3db874bf812a6c543bba4d43468a68fe0ddd",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_PUKEY_CORRIDO",
+    "occurrences": 2,
+    "events": [
+     "CS_EVENT_END03_00#26:PreloadMovie",
+     "CS_EVENT_END03_00#23:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_06.mp4",
+     "bytes": 4628199,
+     "sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_06.mp4",
+     "bytes": 550855,
+     "sha256": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_PUNISHMENT",
+    "occurrences": 1,
+    "events": [
+     "CS_Search_GetKey_Gold#11:PlayFullscreenMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_84.mp4",
+     "bytes": 11977261,
+     "sha256": "2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_84.mp4",
+     "bytes": 3415819,
+     "sha256": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_TITLE",
+    "occurrences": 1,
+    "events": [
+     "CS_EVENT_END02_00#42:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Title"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_07.mp4",
+     "bytes": 3344485,
+     "sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_07.mp4",
+     "bytes": 491570,
+     "sha256": "7a542f91eccf851758c3b8ab56c374a5adf64cff1065fa1fdec6ecc8b665380a",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_TOILET_STAIRS",
+    "occurrences": 1,
+    "events": [
+     "CS_Search_DoorToBar#23:PlayFullscreenMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_08.mp4",
+     "bytes": 8685704,
+     "sha256": "05781f159ea251257ec5e1e9b38f2c5264acf8ab35832f99ccefdc1af6888351",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_08.mp4",
+     "bytes": 1041513,
+     "sha256": "62257e1967357393f8fcf05d54d03b262e6dc2bab58365e0e02d1e32250b43d9",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+    "occurrences": 1,
+    "events": [
+     "CS_EVENT_END05_00#9:PlayFullscreenMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_09.mp4",
+     "bytes": 15337586,
+     "sha256": "8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_09.mp4",
+     "bytes": 1951820,
+     "sha256": "61da4e667b93d7765722bd84ef00c85048ceacf20083bc25800ce67620636b3b",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_SPECIALART_000",
+    "occurrences": 2,
+    "events": [
+     "CS_EVENT_END07_00#11:PlayMovie",
+     "CS_Search_Painting_FamRoom#17:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_10.mp4",
+     "bytes": 6974345,
+     "sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_10.mp4",
+     "bytes": 2892366,
+     "sha256": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_SPECIALART_010",
+    "occurrences": 1,
+    "events": [
+     "CS_Search_Painting_Toilet#17:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt010"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_11.mp4",
+     "bytes": 11856031,
+     "sha256": "beb0d990c87c7f88661cc75b7b2e37adeb640210919fa5e875d166b69db332c9",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_11.mp4",
+     "bytes": 3106015,
+     "sha256": "f467b5d12e614c3b80f961fbba8756dd6615c55ca5a7204f755b1180dedb2a39",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_SPECIALART_020",
+    "occurrences": 1,
+    "events": [
+     "CS_Search_Painting_Bar#14:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt020"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_12.mp4",
+     "bytes": 11255570,
+     "sha256": "cb4b068a8b886f09a56cb8ef6ec5f49c32ec060ed40bb015fc6c0273325ed3e6",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_12.mp4",
+     "bytes": 2658101,
+     "sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc",
+     "action": "transcode"
+    }
+   },
+   {
+    "movie_name": "T_SPECIALART_030",
+    "occurrences": 1,
+    "events": [
+     "CS_EVENT_END07_01#18:PlayMovie"
+    ],
+    "logical_paths": [
+     "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt030"
+    ],
+    "in_video_inventory": true,
+    "in_candidate_prepared_manifest": true,
+    "in_uroot_prepared_manifest": true,
+    "candidate_output": {
+     "output_relpath": "movies/movie_13.mp4",
+     "bytes": 13557218,
+     "sha256": "0325a1b54d84ca001fae7d7870f25f4f0e5523361a3f4b9dc54a1f00231ab5e7",
+     "action": "copy"
+    },
+    "uroot_output": {
+     "output_relpath": "movies/movie_13.mp4",
+     "bytes": 4968808,
+     "sha256": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94",
+     "action": "transcode"
+    }
+   }
+  ],
+  "movie_targets_all_in_inventory": true,
+  "movie_targets_all_in_candidate_prepared": true,
+  "movie_targets_all_in_uroot_prepared": true,
+  "comic_movie_mapping": {
+   "assets": 11,
+   "all_resolve_to_fresh_movie_name": true,
+   "all_used_by_fresh_refs": true,
+   "mapping": [
+    {
+     "comic_asset": "DA_ComicMovie_Corrido",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido",
+     "media_source": "/Game/Bacchus/Movie/Event/T_PRERENDER_CORRIDO",
+     "movie_name": "T_PRERENDER_CORRIDO",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 2
+    },
+    {
+     "comic_asset": "DA_ComicMovie_EV010_090",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090",
+     "media_source": "/Game/Bacchus/Movie/Event/T_EVENT_010_090",
+     "movie_name": "T_EVENT_010_090",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 2
+    },
+    {
+     "comic_asset": "DA_ComicMovie_EV030_030",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV030_030",
+     "media_source": "/Game/Bacchus/Movie/Event/T_EVENT_030_030",
+     "movie_name": "T_EVENT_030_030",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 1
+    },
+    {
+     "comic_asset": "DA_ComicMovie_Painful",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Painful",
+     "media_source": "/Game/Bacchus/Movie/Event/T_PRERENDER_PAINFUL",
+     "movie_name": "T_PRERENDER_PAINFUL",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 1
+    },
+    {
+     "comic_asset": "DA_ComicMovie_PlayerBloodVomit",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PlayerBloodVomit",
+     "media_source": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+     "movie_name": "T_PLAYER_BLOODVOMIT_A",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 1
+    },
+    {
+     "comic_asset": "DA_ComicMovie_PukeyCorrido",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido",
+     "media_source": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO",
+     "movie_name": "T_PRERENDER_PUKEY_CORRIDO",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 2
+    },
+    {
+     "comic_asset": "DA_ComicMovie_SpecialArt000",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000",
+     "media_source": "/Game/Bacchus/Movie/Event/T_SPECIALART_000",
+     "movie_name": "T_SPECIALART_000",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 2
+    },
+    {
+     "comic_asset": "DA_ComicMovie_SpecialArt010",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt010",
+     "media_source": "/Game/Bacchus/Movie/Event/T_SPECIALART_010",
+     "movie_name": "T_SPECIALART_010",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 1
+    },
+    {
+     "comic_asset": "DA_ComicMovie_SpecialArt020",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt020",
+     "media_source": "/Game/Bacchus/Movie/Event/T_SPECIALART_020",
+     "movie_name": "T_SPECIALART_020",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 1
+    },
+    {
+     "comic_asset": "DA_ComicMovie_SpecialArt030",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt030",
+     "media_source": "/Game/Bacchus/Movie/Event/T_SPECIALART_030",
+     "movie_name": "T_SPECIALART_030",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 1
+    },
+    {
+     "comic_asset": "DA_ComicMovie_Title",
+     "logical_path": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Title",
+     "media_source": "/Game/Bacchus/Movie/Event/T_PRERENDER_TITLE",
+     "movie_name": "T_PRERENDER_TITLE",
+     "fresh_refs_resolve_to_media_source": true,
+     "fresh_ref_count": 1
+    }
+   ]
+  },
+  "non_movie_targets": {
+   "staff_roll_data_assets": [
+    {
+     "script": "CS_EVENT_END02_00",
+     "export_index": 52,
+     "command": "PlayStaffRoll",
+     "logical_path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020",
+     "status": "resolved"
+    },
+    {
+     "script": "CS_EVENT_END10_00",
+     "export_index": 33,
+     "command": "PlayStaffRoll",
+     "logical_path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending",
+     "status": "resolved"
+    }
+   ],
+   "event_script_targets": [
+    {
+     "script": "CS_Battle_Trick_PukeyKiss_AfterCheer",
+     "export_index": 0,
+     "command": "PlaySkillMovie",
+     "logical_path": "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss",
+     "status": "resolved"
+    }
+   ],
+   "unresolved_or_blocked_targets": [
+    {
+     "script": "CS_Search_StartFromLose",
+     "export_index": 4,
+     "command": "PlaySequence",
+     "ref": {
+      "kind": "asset_other",
+      "logical_path": "/Game/Bacchus/Art/LevelSequence/LS_PukePlayer",
+      "status": "path_only_unresolved_hash"
+     },
+     "blockers": [
+      "LevelSequence package /Game/Bacchus/Art/LevelSequence/LS_PukePlayer.uasset appears only in data_assets.directory_index_sorted_paths; it is absent from data_assets.inventory and committed manifests contain neither its package hash nor its LevelSequence track/audio bindings."
+     ]
+    }
+   ],
+   "control_commands_without_asset_refs": [
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 37,
+     "command": "WaitFullscreenMovie"
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 21,
+     "command": "HideFullscreenMovie"
+    },
+    {
+     "script": "CS_EVENT_200_00",
+     "export_index": 35,
+     "command": "StopMovie"
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 34,
+     "command": "WaitMovieTime"
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 18,
+     "command": "PauseMovie"
+    },
+    {
+     "script": "CS_EVENT_END03_00",
+     "export_index": 35,
+     "command": "WaitMovieTime"
+    },
+    {
+     "script": "CS_EVENT_END05_00",
+     "export_index": 17,
+     "command": "WaitFullscreenMovie"
+    },
+    {
+     "script": "CS_Search_GetKey_Gold",
+     "export_index": 27,
+     "command": "WaitFullscreenMovie"
+    },
+    {
+     "script": "CS_Search_GetKey_Gold",
+     "export_index": 5,
+     "command": "HideFullscreenMovie"
+    },
+    {
+     "script": "CS_Search_GetKey_Silver",
+     "export_index": 25,
+     "command": "WaitFullscreenMovie"
+    },
+    {
+     "script": "CS_Search_GetKey_Silver",
+     "export_index": 5,
+     "command": "HideFullscreenMovie"
+    }
+   ],
+   "control_commands_without_asset_refs_by_command": {
+    "HideFullscreenMovie": 3,
+    "PauseMovie": 1,
+    "StopMovie": 1,
+    "WaitFullscreenMovie": 4,
+    "WaitMovieTime": 2
+   }
+  },
+  "video_inventory": {
+   "schema": "drunken-goddess-ps4/video-inventory/v1",
+   "movie_count": 85,
+   "summary": {
+    "movie_count": 85,
+    "total_bytes": 484012981,
+    "total_duration_seconds": 354.18329,
+    "total_video_frames": 8811,
+    "all_mp4_entries_in_pak": true,
+    "video_extensions_found": {
+     ".mp4": 85
+    },
+    "by_category": {
+     "Event": {
+      "movie_count": 14,
+      "total_bytes": 114515253,
+      "total_duration_seconds": 74.566666
+     },
+     "Fam": {
+      "movie_count": 54,
+      "total_bytes": 70432027,
+      "total_duration_seconds": 91.08329
+     },
+     "Logo": {
+      "movie_count": 3,
+      "total_bytes": 221319230,
+      "total_duration_seconds": 121.625001
+     },
+     "Player": {
+      "movie_count": 14,
+      "total_bytes": 77746471,
+      "total_duration_seconds": 66.908333
+     }
+    },
+    "video": {
+     "container": "ISO BMFF / MP4; 84x major mp42 + compatible mp42,mp41; 1x major mp42 + compatible mp41,isom",
+     "codec": "h264 (avc1)",
+     "profiles_codec_tag_pix_fmt": {
+      "h264/avc1/High/yuv420p": 17,
+      "h264/avc1/Main/yuv420p": 68
+     },
+     "profile_levels": {
+      "High@L4.2": 17,
+      "Main@L3.1": 1,
+      "Main@L4.2": 1,
+      "Main@L5.0": 66
+     },
+     "level_values": {
+      "High@L4.2 (42)": 17,
+      "Main@L3.1 (31)": 1,
+      "Main@L4.2 (42)": 1,
+      "Main@L5.0 (50)": 66
+     },
+     "resolutions": {
+      "2560x1440": 66,
+      "1920x1080": 18,
+      "1320x600": 1
+     },
+     "frame_rates": {
+      "24/1": 75,
+      "30/1": 10
+     },
+     "category_resolution_profile_level_fps_audio": {
+      "Event | 1320x600 | Main@L3.1 | 24/1 | aac": 1,
+      "Event | 1920x1080 | High@L4.2 | 24/1 | aac": 4,
+      "Event | 1920x1080 | High@L4.2 | 30/1 | aac": 8,
+      "Event | 2560x1440 | Main@L5.0 | 24/1 | aac": 1,
+      "Fam | 1920x1080 | Main@L4.2 | 24/1 | none": 1,
+      "Fam | 2560x1440 | Main@L5.0 | 24/1 | aac": 53,
+      "Logo | 1920x1080 | High@L4.2 | 24/1 | aac": 3,
+      "Player | 1920x1080 | High@L4.2 | 30/1 | aac": 2,
+      "Player | 2560x1440 | Main@L5.0 | 24/1 | aac": 12
+     },
+     "durations_seconds": {
+      "min": 0.083333,
+      "max": 40.541667,
+      "sum": 354.18329,
+      "mean": 4.166862
+     },
+     "video_bitrate_bps": {
+      "min": 1841795,
+      "max": 17724740,
+      "mean": 7823671,
+      "median": 7342712
+     },
+     "format_bitrate_bps": {
+      "min": 2265920,
+      "max": 18076290,
+      "mean": 8235033,
+      "median": 7757744
+     },
+     "total_video_frames": {
+      "min": 2,
+      "max": 973,
+      "sum": 8811
+     },
+     "has_b_frames": [
+      {
+       "name": "T_EVENT_010_090",
+       "has_b_frames": 1
+      }
+     ],
+     "color_metadata_present": {
+      "T_EVENT_010_090": {
+       "color_range": "tv",
+       "color_space": "bt709",
+       "color_transfer": "bt709",
+       "color_primaries": "bt709"
+      },
+      "T_SPECIALART_030": {
+       "color_range": "tv",
+       "color_space": "bt709",
+       "color_transfer": null,
+       "color_primaries": null
+      }
+     },
+     "video_encoder_tags": {
+      "AVC Coding": 85
+     },
+     "video_handler_names": {
+      "Mainconcept Video Media Handler": 84,
+      "VideoHandler": 1
+     }
+    },
+    "audio": {
+     "present_distribution": {
+      "aac/LC/48000Hz/2ch/stereo/fltp": 84,
+      "none": 1
+     },
+     "files_without_audio": [
+      "T_FAM_RULE_CUTIN"
+     ],
+     "codec": "aac (mp4a)",
+     "profile": "LC",
+     "sample_rate_hz": 48000,
+     "channels": 2,
+     "channel_layout": "stereo",
+     "sample_fmt": "fltp",
+     "bitrate_bps": {
+      "min": 266400,
+      "max": 317240,
+      "mean": 312788,
+      "median": 314692
+     },
+     "handler_names": {
+      "#Mainconcept MP4 Sound Media Handler": 84
+     }
+    },
+    "container": {
+     "top_level_box_layouts": {
+      "ftyp moov uuid free mdat": 65,
+      "ftyp moov uuid mdat": 15,
+      "ftyp moov skip mdat": 4,
+      "ftyp uuid mdat moov": 1
+     },
+     "moov_before_mdat": 84,
+     "faststart_missing": [
+      "T_FAM_RULE_CUTIN"
+     ],
+     "fragmented_mvex": [],
+     "xmp_uuid_metadata_files_count": 80,
+     "non_xmp_uuid_files": {
+      "T_FAM_RULE_CUTIN": [
+       "5ca708fb328e4205a861650eca0a9596"
+      ]
+     }
+    },
+    "largest_files": [
+     {
+      "name": "T_PRERENDER_OP_EN",
+      "data_size": 83715183,
+      "duration_seconds": 40.541667,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_OP_JP",
+      "data_size": 83685215,
+      "duration_seconds": 40.541667,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_OP_SC",
+      "data_size": 53918832,
+      "duration_seconds": 40.541667,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_PAINFUL",
+      "data_size": 21125210,
+      "duration_seconds": 10.033333,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+      "data_size": 15337586,
+      "duration_seconds": 9.0,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_SPECIALART_030",
+      "data_size": 13557218,
+      "duration_seconds": 6.0,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PLAYER_PUKEYKISS_A",
+      "data_size": 13224699,
+      "duration_seconds": 12.25,
+      "resolution": "2560x1440",
+      "profile_level": "Main@L5.0"
+     },
+     {
+      "name": "T_PRERENDER_PUNISHMENT",
+      "data_size": 11977261,
+      "duration_seconds": 6.466667,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_CRIME",
+      "data_size": 11957809,
+      "duration_seconds": 6.233333,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_SPECIALART_010",
+      "data_size": 11856031,
+      "duration_seconds": 10.041667,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_SPECIALART_020",
+      "data_size": 11255570,
+      "duration_seconds": 10.041667,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_TOILET_STAIRS",
+      "data_size": 8685704,
+      "duration_seconds": 4.633333,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     }
+    ],
+    "longest_durations": [
+     {
+      "name": "T_PRERENDER_OP_EN",
+      "duration_seconds": 40.541667,
+      "data_size": 83715183
+     },
+     {
+      "name": "T_PRERENDER_OP_JP",
+      "duration_seconds": 40.541667,
+      "data_size": 83685215
+     },
+     {
+      "name": "T_PRERENDER_OP_SC",
+      "duration_seconds": 40.541667,
+      "data_size": 53918832
+     },
+     {
+      "name": "T_PLAYER_PUKEYKISS_A",
+      "duration_seconds": 12.25,
+      "data_size": 13224699
+     },
+     {
+      "name": "T_SPECIALART_010",
+      "duration_seconds": 10.041667,
+      "data_size": 11856031
+     },
+     {
+      "name": "T_SPECIALART_020",
+      "duration_seconds": 10.041667,
+      "data_size": 11255570
+     },
+     {
+      "name": "T_PRERENDER_PAINFUL",
+      "duration_seconds": 10.033333,
+      "data_size": 21125210
+     },
+     {
+      "name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+      "duration_seconds": 9.0,
+      "data_size": 15337586
+     },
+     {
+      "name": "T_PRERENDER_PUNISHMENT",
+      "duration_seconds": 6.466667,
+      "data_size": 11977261
+     },
+     {
+      "name": "T_PRERENDER_CRIME",
+      "duration_seconds": 6.233333,
+      "data_size": 11957809
+     }
+    ],
+    "highest_bitrates": [
+     {
+      "name": "T_SPECIALART_030",
+      "format_bit_rate_bps": 18076290,
+      "video_bit_rate_bps": 17724740,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_PAINFUL",
+      "format_bit_rate_bps": 16844021,
+      "video_bit_rate_bps": 16513647,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_OP_EN",
+      "format_bit_rate_bps": 16519337,
+      "video_bit_rate_bps": 16196683,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_OP_JP",
+      "format_bit_rate_bps": 16513423,
+      "video_bit_rate_bps": 16190769,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_PUKEY_CORRIDO",
+      "format_bit_rate_bps": 15868113,
+      "video_bit_rate_bps": 15505484,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_CRIME",
+      "format_bit_rate_bps": 15346921,
+      "video_bit_rate_bps": 15010414,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_TOILET_STAIRS",
+      "format_bit_rate_bps": 14996900,
+      "video_bit_rate_bps": 14654883,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_PUNISHMENT",
+      "format_bit_rate_bps": 14817229,
+      "video_bit_rate_bps": 14481227,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_PUKEY",
+      "format_bit_rate_bps": 14762120,
+      "video_bit_rate_bps": 14399492,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+      "format_bit_rate_bps": 13633409,
+      "video_bit_rate_bps": 13302368,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_PRERENDER_CORRIDO",
+      "format_bit_rate_bps": 13073248,
+      "video_bit_rate_bps": 12728924,
+      "resolution": "1920x1080",
+      "profile_level": "High@L4.2"
+     },
+     {
+      "name": "T_FAM_YES_A_TYPEC",
+      "format_bit_rate_bps": 12271668,
+      "video_bit_rate_bps": 11662104,
+      "resolution": "2560x1440",
+      "profile_level": "Main@L5.0"
+     }
+    ]
+   },
+   "unique_names": 85,
+   "event_category_count": 14,
+   "boot_logo_in_inventory": true
+  },
+  "candidate_prepared_manifest": {
+   "file": {
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "path": "analysis/video/prepared_movies_manifest.json"
+   },
+   "schema": "dgps4.prepared-movies.v1",
+   "policy": "action",
+   "summary": {
+    "inputs": 85,
+    "outputs": 85,
+    "passed": 85,
+    "failed": 0,
+    "actions": {
+     "copy": 18,
+     "remux_faststart": 1,
+     "transcode": 66
+    },
+    "escalated": 0,
+    "input_audio_tracks": 84,
+    "input_bytes": 484012981,
+    "output_bytes": 376766973,
+    "output_ratio": 0.778423,
+    "input_duration_seconds": 354.18329,
+    "output_duration_seconds": 354.183332,
+    "output_resolutions": {
+     "1280x720": 66,
+     "1320x600": 1,
+     "1920x1080": 18
+    },
+    "output_video_profiles": {
+     "High@L4.0": 66,
+     "High@L4.2": 17,
+     "Main@L3.1": 1,
+     "Main@L4.2": 1
+    },
+    "checks": {
+     "probe_ok": 85,
+     "faststart_ok": 85,
+     "decode_ok": 85,
+     "frames_ok": 85,
+     "fps_ok": 85,
+     "duration_ok": 85,
+     "audio_ok": 85,
+     "no_ctts_ok": 66
+    },
+    "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+    "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+    "wall_seconds": 38.762
+   },
+   "video_count": 85,
+   "derived_actions": {
+    "copy": 18,
+    "remux_faststart": 1,
+    "transcode": 66
+   },
+   "derived_resolutions": {
+    "1280x720": 66,
+    "1320x600": 1,
+    "1920x1080": 18
+   },
+   "derived_input_bytes": 484012981,
+   "derived_output_bytes": 376766973,
+   "pack_digest_recomputed": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+   "pack_digest_matches_summary": true
+  },
+  "uroot_prepared_manifest": {
+   "file": {
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "path": "movies/prepared_movies_manifest.json"
+   },
+   "schema": "dgps4.prepared-movies.v1",
+   "policy": "uniform720",
+   "summary": {
+    "inputs": 85,
+    "outputs": 85,
+    "passed": 85,
+    "failed": 0,
+    "actions": {
+     "transcode": 85
+    },
+    "escalated": 0,
+    "input_audio_tracks": 84,
+    "input_bytes": 484012981,
+    "output_bytes": 118386369,
+    "output_ratio": 0.244593,
+    "input_duration_seconds": 354.18329,
+    "output_duration_seconds": 354.183332,
+    "output_resolutions": {
+     "1280x720": 85
+    },
+    "output_video_profiles": {
+     "High@L4.0": 85
+    },
+    "checks": {
+     "probe_ok": 85,
+     "faststart_ok": 85,
+     "decode_ok": 85,
+     "frames_ok": 85,
+     "fps_ok": 85,
+     "duration_ok": 85,
+     "audio_ok": 85,
+     "no_ctts_ok": 85
+    },
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+    "wall_seconds": 14.341
+   },
+   "video_count": 85,
+   "derived_actions": {
+    "transcode": 85
+   },
+   "derived_resolutions": {
+    "1280x720": 85
+   },
+   "derived_profiles": {
+    "High@40": 85
+   },
+   "derived_input_bytes": 484012981,
+   "derived_output_bytes": 118386369,
+   "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "pack_digest_matches_summary": true,
+   "manifest_copies": [
+    {
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "path": "assets/prepared_movies_manifest.json",
+     "exists": true
+    },
+    {
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "path": "movies/prepared_movies_manifest.json",
+     "exists": true
+    },
+    {
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "path": "analysis/video/prepared_movies_manifest.json",
+     "exists": true
+    }
+   ],
+   "copies_identical": true
+  },
+  "uroot_file_verification": {
+   "movies_expected": 85,
+   "movies_hash_matched": 85,
+   "movies_hash_mismatches": [],
+   "movies_total_bytes": 118386369,
+   "assets_video_files": 85,
+   "assets_video_matched_to_movies": 85,
+   "assets_video_mismatches": [],
+   "audit_final_outputs_match_shipped_files": "85/85",
+   "audit_final_output_bytes_total": 118386369
+  },
+  "candidate_vs_uroot_manifest": {
+   "candidate_count": 85,
+   "uroot_count": 85,
+   "max_count": 85,
+   "filenames_and_input_sha256_equal": 85,
+   "output_sha256_equal": 66,
+   "output_sha256_differ": 19,
+   "output_differences": [
+    {
+     "index": 0,
+     "filename": "T_EVENT_010_090.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+     "candidate_output_bytes": 1265876,
+     "uroot_output_sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+     "uroot_output_bytes": 129552
+    },
+    {
+     "index": 2,
+     "filename": "T_PRERENDER_CORRIDO.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+     "candidate_output_bytes": 6482153,
+     "uroot_output_sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3",
+     "uroot_output_bytes": 452830
+    },
+    {
+     "index": 3,
+     "filename": "T_PRERENDER_DOOR_OPEN.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "a5c596a9afea5a39257bd16f2add8b0bfb05121419f7ce87eedd17e761d73bcc",
+     "candidate_output_bytes": 3223201,
+     "uroot_output_sha256": "ea25d428128f55f78d4d4a8c59b1cb5a6ef0c0e52cb25700c2fecf85f3eb31b6",
+     "uroot_output_bytes": 424254
+    },
+    {
+     "index": 4,
+     "filename": "T_PRERENDER_PAINFUL.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "1340b9d7fbf1937bc780cc4709266b699ba4a1d9e5315a9da69cf27a1c1b2cc4",
+     "candidate_output_bytes": 21125210,
+     "uroot_output_sha256": "1dd796b1bcd66983b9a33a9e6c935a0830f105efb7999a3bdde8a74cc5885117",
+     "uroot_output_bytes": 12888287
+    },
+    {
+     "index": 5,
+     "filename": "T_PRERENDER_PUKEY.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "c53ab00dba65f1510b19f4580cc343e9ddf3451c00c564aafd367f60ad5d7717",
+     "candidate_output_bytes": 4305618,
+     "uroot_output_sha256": "cecd59f28f7b3da589d58d7ae25d3db874bf812a6c543bba4d43468a68fe0ddd",
+     "uroot_output_bytes": 702678
+    },
+    {
+     "index": 6,
+     "filename": "T_PRERENDER_PUKEY_CORRIDO.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+     "candidate_output_bytes": 4628199,
+     "uroot_output_sha256": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0",
+     "uroot_output_bytes": 550855
+    },
+    {
+     "index": 7,
+     "filename": "T_PRERENDER_TITLE.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+     "candidate_output_bytes": 3344485,
+     "uroot_output_sha256": "7a542f91eccf851758c3b8ab56c374a5adf64cff1065fa1fdec6ecc8b665380a",
+     "uroot_output_bytes": 491570
+    },
+    {
+     "index": 8,
+     "filename": "T_PRERENDER_TOILET_STAIRS.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "05781f159ea251257ec5e1e9b38f2c5264acf8ab35832f99ccefdc1af6888351",
+     "candidate_output_bytes": 8685704,
+     "uroot_output_sha256": "62257e1967357393f8fcf05d54d03b262e6dc2bab58365e0e02d1e32250b43d9",
+     "uroot_output_bytes": 1041513
+    },
+    {
+     "index": 9,
+     "filename": "T_PRERENDER_TOILET_STAIRS_DEATH.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7",
+     "candidate_output_bytes": 15337586,
+     "uroot_output_sha256": "61da4e667b93d7765722bd84ef00c85048ceacf20083bc25800ce67620636b3b",
+     "uroot_output_bytes": 1951820
+    },
+    {
+     "index": 10,
+     "filename": "T_SPECIALART_000.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+     "candidate_output_bytes": 6974345,
+     "uroot_output_sha256": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c",
+     "uroot_output_bytes": 2892366
+    },
+    {
+     "index": 11,
+     "filename": "T_SPECIALART_010.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "beb0d990c87c7f88661cc75b7b2e37adeb640210919fa5e875d166b69db332c9",
+     "candidate_output_bytes": 11856031,
+     "uroot_output_sha256": "f467b5d12e614c3b80f961fbba8756dd6615c55ca5a7204f755b1180dedb2a39",
+     "uroot_output_bytes": 3106015
+    },
+    {
+     "index": 12,
+     "filename": "T_SPECIALART_020.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "cb4b068a8b886f09a56cb8ef6ec5f49c32ec060ed40bb015fc6c0273325ed3e6",
+     "candidate_output_bytes": 11255570,
+     "uroot_output_sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc",
+     "uroot_output_bytes": 2658101
+    },
+    {
+     "index": 13,
+     "filename": "T_SPECIALART_030.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "0325a1b54d84ca001fae7d7870f25f4f0e5523361a3f4b9dc54a1f00231ab5e7",
+     "candidate_output_bytes": 13557218,
+     "uroot_output_sha256": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94",
+     "uroot_output_bytes": 4968808
+    },
+    {
+     "index": 51,
+     "filename": "T_FAM_RULE_CUTIN.mp4",
+     "candidate_action": "remux_faststart",
+     "candidate_output_sha256": "3592f4097c38249726c718cc1683625483776a4c086aca0db0144d9f2d7ca116",
+     "candidate_output_bytes": 653777,
+     "uroot_output_sha256": "727efba09d16524dfac9f49d299e2d5b47a8e45a3c87c3fc7f6aa1cd72d992ac",
+     "uroot_output_bytes": 100550
+    },
+    {
+     "index": 68,
+     "filename": "T_PRERENDER_OP_EN.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "candidate_output_bytes": 83715183,
+     "uroot_output_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+     "uroot_output_bytes": 20567661
+    },
+    {
+     "index": 69,
+     "filename": "T_PRERENDER_OP_JP.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "candidate_output_bytes": 83685215,
+     "uroot_output_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+     "uroot_output_bytes": 20693764
+    },
+    {
+     "index": 70,
+     "filename": "T_PRERENDER_OP_SC.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "candidate_output_bytes": 53918832,
+     "uroot_output_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+     "uroot_output_bytes": 20171956
+    },
+    {
+     "index": 83,
+     "filename": "T_PRERENDER_CRIME.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+     "candidate_output_bytes": 11957809,
+     "uroot_output_sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd",
+     "uroot_output_bytes": 2360270
+    },
+    {
+     "index": 84,
+     "filename": "T_PRERENDER_PUNISHMENT.mp4",
+     "candidate_action": "copy",
+     "candidate_output_sha256": "2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98",
+     "candidate_output_bytes": 11977261,
+     "uroot_output_sha256": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74",
+     "uroot_output_bytes": 3415819
+    }
+   ],
+   "output_diff_by_candidate_action": {
+    "copy": 18,
+    "remux_faststart": 1
+   },
+   "same_inputs": true,
+   "verdict": "STALE_CANDIDATE_MANIFEST",
+   "note": "Candidate policy=action (copy 18, remux_faststart 1, transcode 66) differs from canonical PKG uniform720 manifest (transcode 85). Inputs/names match 85/85; 66 transcode outputs are byte-identical, 19 copy/remux outputs differ. Canonical PKG uroot manifest and loose movies/ and assets/video/ files all hash-match their manifest."
+  },
+  "trace_video": {
+   "boot_logo_asset_in_inventory": true,
+   "video_assets_in_trace": [
+    "T_PRERENDER_OP_EN"
+   ]
+  }
+ },
+ "runtime_wiring_and_elf": {
+  "event_router_movie_route": {
+   "file": "src/event_runtime/src/event_router.cpp",
+   "case_line": 490,
+   "lines": [
+    {
+     "line": 482,
+     "text": "    case RouteCategory::Animation:"
+    },
+    {
+     "line": 483,
+     "text": "    case RouteCategory::Actor:"
+    },
+    {
+     "line": 484,
+     "text": "    case RouteCategory::Camera:"
+    },
+    {
+     "line": 485,
+     "text": "    case RouteCategory::Board:"
+    },
+    {
+     "line": 486,
+     "text": "    case RouteCategory::Comic:"
+    },
+    {
+     "line": 487,
+     "text": "    case RouteCategory::Effect:"
+    },
+    {
+     "line": 488,
+     "text": "    case RouteCategory::Fade:"
+    },
+    {
+     "line": 489,
+     "text": "    case RouteCategory::Input:"
+    },
+    {
+     "line": 490,
+     "text": "    case RouteCategory::Movie:"
+    },
+    {
+     "line": 491,
+     "text": "    case RouteCategory::System:"
+    },
+    {
+     "line": 492,
+     "text": "    case RouteCategory::Ui:"
+    },
+    {
+     "line": 493,
+     "text": "      if (presentation_ == nullptr) {"
+    },
+    {
+     "line": 494,
+     "text": "        mark_unrouted();"
+    },
+    {
+     "line": 495,
+     "text": "      } else {"
+    },
+    {
+     "line": 496,
+     "text": "        presentation_->on_presentation_event(category, event);"
+    },
+    {
+     "line": 497,
+     "text": "        ++stats_.routed_events;"
+    },
+    {
+     "line": 498,
+     "text": "      }"
+    },
+    {
+     "line": 499,
+     "text": "      break;"
+    },
+    {
+     "line": 500,
+     "text": "    case RouteCategory::Lifecycle:"
+    }
+   ],
+   "checks": {
+    "movie_routes_only_to_presentation": true
+   }
+  },
+  "event_router_bind_runtime_services": {
+   "file": "src/event_runtime/src/event_router.cpp",
+   "lines": [
+    {
+     "line": 394,
+     "text": "RuntimeGameplayService& EventRouter::bind_runtime_services("
+    },
+    {
+     "line": 395,
+     "text": "    RuntimeState& state, const gameplay::search::Catalog* catalog) {"
+    },
+    {
+     "line": 396,
+     "text": "  adopt_audio_service(std::make_unique<RuntimeAudioService>(state));"
+    },
+    {
+     "line": 397,
+     "text": "  auto gameplay_service ="
+    },
+    {
+     "line": 398,
+     "text": "      std::make_unique<RuntimeGameplayService>(state, catalog);"
+    },
+    {
+     "line": 399,
+     "text": "  RuntimeGameplayService& reference = *gameplay_service;"
+    },
+    {
+     "line": 400,
+     "text": "  adopt_gameplay_service(std::move(gameplay_service));"
+    },
+    {
+     "line": 401,
+     "text": "  adopt_save_service(std::make_unique<RuntimeSaveService>(state));"
+    },
+    {
+     "line": 402,
+     "text": "  return reference;"
+    },
+    {
+     "line": 403,
+     "text": "}"
+    }
+   ],
+   "binds_audio_gameplay_save_only": true,
+   "binds_presentation_service": false
+  },
+  "presentation_service_bindings": [
+   {
+    "file": "event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 253,
+    "text": "void set_presentation_service(PresentationService* service) {"
+   },
+   {
+    "file": "event_runtime/include/dg/event_runtime/event_router.hpp",
+    "line": 262,
+    "text": "void adopt_presentation_service(std::unique_ptr<PresentationService> service);"
+   },
+   {
+    "file": "event_runtime/src/event_router.cpp",
+    "line": 377,
+    "text": "void EventRouter::adopt_presentation_service("
+   },
+   {
+    "file": "event_runtime/src/trace_harness.cpp",
+    "line": 66,
+    "text": "router.set_presentation_service(&presentation);"
+   }
+  ],
+  "presentation_service_bindings_in_ps4_app": [],
+  "ps4_runtime_ports_video": {
+   "file": "src/ps4_app/ps4_runtime_ports.cpp",
+   "lines": [
+    {
+     "line": 434,
+     "text": "      impl_->video_uploader = std::make_unique<dg::video::Ps4VideoOutUploader>("
+    },
+    {
+     "line": 435,
+     "text": "          &impl_->video_device, &impl_->video_clock, &impl_->video_allocator);"
+    },
+    {
+     "line": 436,
+     "text": "      video_config.uploader = impl_->video_uploader.get();"
+    },
+    {
+     "line": 437,
+     "text": "#endif"
+    },
+    {
+     "line": 438,
+     "text": "      video_config.renderer = &impl_->renderer;"
+    },
+    {
+     "line": 439,
+     "text": "    }"
+    },
+    {
+     "line": 440,
+     "text": "    impl_->video ="
+    },
+    {
+     "line": 441,
+     "text": "        std::make_unique<dg::runtime::VideoService>(video_config);"
+    },
+    {
+     "line": 442,
+     "text": "    impl_->video_created = true;"
+    },
+    {
+     "line": 443,
+     "text": "    if (impl_->uses_presenter && impl_->presenter) {"
+    },
+    {
+     "line": 444,
+     "text": "      impl_->presentation = std::make_unique<dg::runtime::Ps4VideoPresentation>("
+    },
+    {
+     "line": 445,
+     "text": "          *impl_->video, *impl_->presenter);"
+    },
+    {
+     "line": 446,
+     "text": "    }"
+    },
+    {
+     "line": 447,
+     "text": ""
+    },
+    {
+     "line": 448,
+     "text": "    std::vector<std::string> candidates;"
+    },
+    {
+     "line": 449,
+     "text": "    if (!impl_->config.movies_manifest_path.empty()) {"
+    },
+    {
+     "line": 450,
+     "text": "      candidates.push_back(impl_->config.movies_manifest_path);"
+    },
+    {
+     "line": 451,
+     "text": "    } else {"
+    },
+    {
+     "line": 452,
+     "text": "      candidates.push_back(kDefaultMoviesManifest);"
+    },
+    {
+     "line": 453,
+     "text": "      candidates.push_back("
+    },
+    {
+     "line": 454,
+     "text": "          \"/app0/assets/prepared_movies_manifest.json\");"
+    }
+   ],
+   "constructs_video_and_presentation": true,
+   "calls_video_play": false,
+   "calls_video_preload": false,
+   "calls_video_stop": true,
+   "calls_preload_helper_on_presentation": false
+  },
+  "all_src_video_play_preload_note": "Whole-src matches: VideoService::play/preload definitions in runtime/video_service.cpp; runtime/av_runtime.cpp calls video_.preload/play for AvRuntime (not referenced by ps4_app); gameplay/fam_runtime.cpp video_->play() is the flipbook player, not story/movie video. No production story/movie play or preload call exists in ps4_app/event_runtime/story.",
+  "runtime_engine_video_update_tick": {
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "lines": [
+    {
+     "line": 279,
+     "text": "  if (owner.video_service && owner.status.video_manifest_loaded) {"
+    },
+    {
+     "line": 280,
+     "text": "    const dg::runtime::VideoServiceUpdateResult update = owner.video_service->update(dt);"
+    },
+    {
+     "line": 281,
+     "text": "    (void)update;"
+    },
+    {
+     "line": 282,
+     "text": "  }"
+    },
+    {
+     "line": 283,
+     "text": "  if (owner.cue_controller.isLoaded()) {"
+    },
+    {
+     "line": 284,
+     "text": "    const std::vector<dg::audio::CueEvent> cue_events = owner.cue_controller.takeEvents();"
+    },
+    {
+     "line": 285,
+     "text": "    (void)cue_events;"
+    },
+    {
+     "line": 286,
+     "text": "  }"
+    }
+   ],
+   "discards_update_result": true
+  },
+  "runtime_engine_event_router_setup": {
+   "file": "src/ps4_app/runtime_engine.cpp",
+   "lines": [
+    {
+     "line": 436,
+     "text": "          dg::event_runtime::make_runtime_state(search_catalog));"
+    },
+    {
+     "line": 437,
+     "text": "      condition_evaluator.set_state(*story_state);"
+    },
+    {
+     "line": 438,
+     "text": "      event_router = std::make_unique<dg::event_runtime::EventRouter>();"
+    },
+    {
+     "line": 439,
+     "text": "      event_router->bind_runtime_services(*story_state, search_catalog);"
+    },
+    {
+     "line": 440,
+     "text": "      story_adapter = std::make_unique<dg::event_runtime::RuntimeAdapter>("
+    },
+    {
+     "line": 441,
+     "text": "          *story_vm, *story_state, condition_evaluator, *event_router);"
+    },
+    {
+     "line": 442,
+     "text": "      story_adapter->attach();"
+    }
+   ],
+   "adopts_presentation_service": false
+  },
+  "runtime_audio_service": {
+   "file": "src/event_runtime/src/event_router.cpp",
+   "lines": [
+    {
+     "line": 223,
+     "text": "void RuntimeAudioService::on_audio_event(const story::OutputEvent& event) {"
+    },
+    {
+     "line": 224,
+     "text": "  events_.push_back(event);"
+    },
+    {
+     "line": 225,
+     "text": "  if (event.kind == \"set_challenge_bgm_level\") {"
+    },
+    {
+     "line": 226,
+     "text": "    const int level = static_cast<int>(payload_int(event.payload, \"level\", 0));"
+    },
+    {
+     "line": 227,
+     "text": "    state_.search.challenge_bgm_level = level;"
+    },
+    {
+     "line": 228,
+     "text": "    state_.challenge.bgm_game_level = level;"
+    },
+    {
+     "line": 229,
+     "text": "  }"
+    },
+    {
+     "line": 230,
+     "text": "}"
+    },
+    {
+     "line": 231,
+     "text": ""
+    }
+   ],
+   "state_sink_only_evidence": "on_audio_event appends OutputEvent to events_ and updates challenge bgm levels in RuntimeState; no audio device/output call in this method."
+  },
+  "production_video_play_or_preload_calls": [],
+  "production_video_stop_pause_calls": [
+   {
+    "file": "src/ps4_app/ps4_runtime_ports.cpp",
+    "line": 727,
+    "text": "(void)impl_->video->stop();"
+   }
+  ],
+  "production_av_runtime_references": [],
+  "all_src_video_play_preload_call_sites": [
+   {
+    "file": "gameplay/fam_runtime.cpp",
+    "line": 353,
+    "text": "video_->play();"
+   },
+   {
+    "file": "gameplay/fam_runtime.cpp",
+    "line": 830,
+    "text": "video_->play();"
+   },
+   {
+    "file": "gameplay/fam_runtime.h",
+    "line": 673,
+    "text": "// Calls video_->play() + update(0) and emits VideoFramePresented (or"
+   },
+   {
+    "file": "runtime/av_runtime.cpp",
+    "line": 132,
+    "text": "const bool ok = video_.preload(key, options, &preloadError);"
+   },
+   {
+    "file": "runtime/av_runtime.cpp",
+    "line": 161,
+    "text": "// VideoService::play first: from Ended it restarts at t=0 and calls"
+   },
+   {
+    "file": "runtime/av_runtime.cpp",
+    "line": 164,
+    "text": "if (!video_.play(fadeInSeconds)) {"
+   },
+   {
+    "file": "runtime/ps4_video_presentation.cpp",
+    "line": 72,
+    "text": "// (e.g. VideoService::preload called directly rather than through preload())."
+   },
+   {
+    "file": "runtime/ps4_video_presentation.h",
+    "line": 56,
+    "text": "// (after VideoService::preload succeeds). Safe to call repeatedly."
+   },
+   {
+    "file": "runtime/video_service.cpp",
+    "line": 392,
+    "text": "bool VideoService::preload(std::string_view movieKey,"
+   },
+   {
+    "file": "runtime/video_service.cpp",
+    "line": 397,
+    "text": "bool VideoService::preload(std::string_view movieKey,"
+   },
+   {
+    "file": "runtime/video_service.cpp",
+    "line": 515,
+    "text": "bool VideoService::play(double fadeInSeconds) {"
+   }
+  ],
+  "native_script_effect_counts": {
+   "StartMainGame": 18,
+   "StartSearchMode": 6,
+   "RestartMainGame": 1,
+   "AchieveEnding": 11,
+   "HideEnding": 11,
+   "ShowEnding": 11,
+   "PlayStaffRoll": 0,
+   "PlayMovie": 0,
+   "PlayFullscreenMovie": 0,
+   "PlaySkillMovie": 0
+  },
+  "native_script_effect_note": "native_script_effects_data.inc contains zero PlayStaffRoll/PlayMovie/PlayFullscreenMovie/PlaySkillMovie NativeScriptKind entries; Q8 native effects cover StartMainGame/StartSearchMode/AchieveEnding/HideEnding/ShowEnding/RestartMainGame only.",
+  "playthrough_audio_projection_source": {
+   "path": "C:\\dgps4-a41\\work\\par08_agent41\\cand\\src\\playthrough\\playthrough.cpp",
+   "anchor": "Recovered AV cue projection",
+   "found": true,
+   "lines": [
+    {
+     "line": 289,
+     "text": "// Recovered AV cue projection (p13 trigger table -> p20 audio trace records)."
+    },
+    {
+     "line": 290,
+     "text": "//"
+    },
+    {
+     "line": 291,
+     "text": "// analysis/parity/p20_av_cue_table.json is generated deterministically by"
+    },
+    {
+     "line": 292,
+     "text": "// tools/parity/p20_build_av_cue_table.py from tools/gameplay/recover_av_cues.py"
+    },
+    {
+     "line": 293,
+     "text": "// (p13). It holds only the unconditional direct top-level PlaySE/PlayBGM"
+    },
+    {
+     "line": 294,
+     "text": "// commands of each EventScript (no IF/Switch/Random branch). When the r15"
+    },
+    {
+     "line": 295,
+     "text": "// session trace reports `script <name>`, the cues below are emitted at that"
+    },
+    {
+     "line": 296,
+     "text": "// script's dispatch tick; intra-script Wait timing is not modelled by the host"
+    },
+    {
+     "line": 297,
+     "text": "// scenario and is documented in docs/parity_playthrough.md."
+    },
+    {
+     "line": 298,
+     "text": "// ---------------------------------------------------------------------------"
+    },
+    {
+     "line": 299,
+     "text": "struct AvCue {"
+    },
+    {
+     "line": 300,
+     "text": "    std::string action;"
+    },
+    {
+     "line": 301,
+     "text": "    std::string cue;"
+    },
+    {
+     "line": 302,
+     "text": "    std::string channel;"
+    },
+    {
+     "line": 303,
+     "text": "    bool has_volume = false;"
+    },
+    {
+     "line": 304,
+     "text": "    long long volume = 1;"
+    },
+    {
+     "line": 305,
+     "text": "    bool has_loop = false;"
+    },
+    {
+     "line": 306,
+     "text": "    bool loop = false;"
+    },
+    {
+     "line": 307,
+     "text": "};"
+    },
+    {
+     "line": 308,
+     "text": ""
+    },
+    {
+     "line": 309,
+     "text": "using AvCueTable = std::map<std::string, std::vector<AvCue>>;"
+    },
+    {
+     "line": 310,
+     "text": ""
+    },
+    {
+     "line": 311,
+     "text": "bool load_av_cue_table(const std::string& repo_root, AvCueTable* table,"
+    },
+    {
+     "line": 312,
+     "text": "                       std::string* table_sha, std::string* error) {"
+    },
+    {
+     "line": 313,
+     "text": "    const std::string rel = \"analysis/parity/p20_av_cue_table.json\";"
+    },
+    {
+     "line": 314,
+     "text": "    const std::string path = join_path(repo_root, rel);"
+    },
+    {
+     "line": 315,
+     "text": "    ui::JsonValue doc;"
+    },
+    {
+     "line": 316,
+     "text": "    std::string perr;"
+    },
+    {
+     "line": 317,
+     "text": "    if (!ui::load_json_file(path, &doc, &perr)) {"
+    }
+   ]
+  },
+  "decode_backend_source": {
+   "ps4_decode_hook": {
+    "path": "C:\\dgps4-a41\\work\\par08_agent41\\cand\\src\\video\\ps4_decode_hook.cpp",
+    "anchor": "createPs4VideoDecodeHook()",
+    "found": true,
+    "lines": [
+     {
+      "line": 98,
+      "text": "std::unique_ptr<Ps4VideoDecodeHook> createPs4VideoDecodeHook() {"
+     },
+     {
+      "line": 99,
+      "text": "  const Ps4VideoBackendAvailability availability ="
+     },
+     {
+      "line": 100,
+      "text": "      queryPs4VideoBackendAvailability();"
+     },
+     {
+      "line": 101,
+      "text": "  const Ps4DecodeSelection selection ="
+     },
+     {
+      "line": 102,
+      "text": "      selectPs4DecodeBackend(Ps4DecodeBackend::Auto, availability, true);"
+     },
+     {
+      "line": 103,
+      "text": "  if (selection.backend == Ps4DecodeBackend::SoftwareFfmpeg) {"
+     },
+     {
+      "line": 104,
+      "text": "    if (auto hook = createPs4FfmpegDecodeHook()) {"
+     },
+     {
+      "line": 105,
+      "text": "      return hook;"
+     },
+     {
+      "line": 106,
+      "text": "    }"
+     },
+     {
+      "line": 107,
+      "text": "  } else if (selection.backend == Ps4DecodeBackend::SoftwareOpenH264) {"
+     },
+     {
+      "line": 108,
+      "text": "    if (auto hook = createPs4OpenH264DecodeHook()) {"
+     },
+     {
+      "line": 109,
+      "text": "      return hook;"
+     },
+     {
+      "line": 110,
+      "text": "    }"
+     },
+     {
+      "line": 111,
+      "text": "  }"
+     },
+     {
+      "line": 112,
+      "text": "  // No real software decoder is compiled into this build: return nullptr so"
+     },
+     {
+      "line": 113,
+      "text": "  // callers (VideoService, smoke drivers) report the missing backend instead"
+     },
+     {
+      "line": 114,
+      "text": "  // of handing out an object that cannot decode any frame."
+     },
+     {
+      "line": 115,
+      "text": "  return nullptr;"
+     },
+     {
+      "line": 116,
+      "text": "}"
+     }
+    ]
+   },
+   "ps4_openh264_off_branch": {
+    "path": "C:\\dgps4-a41\\work\\par08_agent41\\cand\\src\\video\\ps4_openh264_hook.cpp",
+    "anchor": "#else  // !DG_VIDEO_ENABLE_OPENH264",
+    "found": true,
+    "lines": [
+     {
+      "line": 540,
+      "text": "#else  // !DG_VIDEO_ENABLE_OPENH264"
+     },
+     {
+      "line": 541,
+      "text": ""
+     },
+     {
+      "line": 542,
+      "text": "namespace dg::video {"
+     },
+     {
+      "line": 543,
+      "text": ""
+     },
+     {
+      "line": 544,
+      "text": "bool ps4OpenH264HookCompiled() noexcept { return false; }"
+     },
+     {
+      "line": 545,
+      "text": ""
+     },
+     {
+      "line": 546,
+      "text": "std::unique_ptr<Ps4VideoDecodeHook> createPs4OpenH264DecodeHook() {"
+     },
+     {
+      "line": 547,
+      "text": "  return nullptr;"
+     },
+     {
+      "line": 548,
+      "text": "}"
+     },
+     {
+      "line": 549,
+      "text": ""
+     },
+     {
+      "line": 550,
+      "text": "}  // namespace dg::video"
+     },
+     {
+      "line": 551,
+      "text": ""
+     }
+    ]
+   },
+   "video_service_factory_null_error": {
+    "path": "C:\\dgps4-a41\\work\\par08_agent41\\cand\\src\\runtime\\video_service.cpp",
+    "anchor": "PS4 decode hook factory returned null",
+    "found": true,
+    "lines": [
+     {
+      "line": 312,
+      "text": "      dg::video::Ps4DecoderConfig decoderConfig = config_.ps4Decoder;"
+     },
+     {
+      "line": 313,
+      "text": "      decoderConfig.streamUri = uri;"
+     },
+     {
+      "line": 314,
+      "text": "      std::unique_ptr<dg::video::Ps4VideoDecodeHook> hook;"
+     },
+     {
+      "line": 315,
+      "text": "      if (config_.ps4HookFactory) {"
+     },
+     {
+      "line": 316,
+      "text": "        hook = config_.ps4HookFactory();"
+     },
+     {
+      "line": 317,
+      "text": "      } else {"
+     },
+     {
+      "line": 318,
+      "text": "        hook = dg::video::createPs4VideoDecodeHook();"
+     },
+     {
+      "line": 319,
+      "text": "      }"
+     },
+     {
+      "line": 320,
+      "text": "      if (!hook) {"
+     },
+     {
+      "line": 321,
+      "text": "        setError(error,"
+     },
+     {
+      "line": 322,
+      "text": "                 \"video preload failed: PS4 decode hook factory returned null\");"
+     },
+     {
+      "line": 323,
+      "text": "        return nullptr;"
+     },
+     {
+      "line": 324,
+      "text": "      }"
+     }
+    ]
+   }
+  },
+  "elf_verification": {
+   "available": true,
+   "path": "C:\\dgps4-a41\\work\\p93_agent41\\declared_a30\\out\\drunken_goddess.elf",
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "matches_pins_elf_sha256": true,
+   "matches_pins_elf_bytes": true,
+   "token_counts": {
+    "WelsCreateDecoder": {
+     "elf_bytes_count": 0,
+     "audit_final_decode_tokens": 0,
+     "matches": true
+    },
+    "ISVCDecoder": {
+     "elf_bytes_count": 0,
+     "audit_final_decode_tokens": 0,
+     "matches": true
+    },
+    "ps4-openh264-software-decode": {
+     "elf_bytes_count": 0,
+     "audit_final_decode_tokens": 0,
+     "matches": true
+    },
+    "PS4 decode hook factory returned null": {
+     "elf_bytes_count": 1,
+     "audit_final_decode_tokens": 1,
+     "matches": true
+    },
+    "DG_VIDEO_ENABLE_OPENH264": {
+     "elf_bytes_count": 2,
+     "audit_final_decode_tokens": 2,
+     "matches": true
+    }
+   },
+   "openh264_symbols_audit_final": {
+    "WelsCreateDecoder": 0,
+    "ISVCDecoder": 0,
+    "ps4-openh264-software-decode": 0
+   },
+   "decode_tokens_audit_final": {
+    "WelsCreateDecoder": 0,
+    "ISVCDecoder": 0,
+    "ps4-openh264-software-decode": 0,
+    "PS4 decode hook factory returned null": 1,
+    "DG_VIDEO_ENABLE_OPENH264": 2,
+    "/app0/assets/shaders": 1,
+    "opengnm": 2,
+    "gnmShader": 0,
+    "dg_scene3d": 0
+   },
+   "openh264_symbols_actual": {
+    "WelsCreateDecoder": 0,
+    "ISVCDecoder": 0,
+    "ps4-openh264-software-decode": 0
+   }
+  },
+  "uroot_eboot_verification": {
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "path": "eboot.bin",
+   "exists": true,
+   "matches_pins_eboot_sha256": true
+  },
+  "canonical_pkg": {
+   "pins": {
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": 2784952320,
+    "pkg_md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "oelf_bytes": 8797320,
+    "repo_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+   },
+   "package": {
+    "path": "C:\\dgps4-a41\\work\\p93_agent41\\dl_gofile\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic_hex": "7f434e54"
+   },
+   "audit_final_summary": {
+    "total": 184,
+    "passed": 184,
+    "failed": 0,
+    "verdict": "PASS"
+   },
+   "audit_final_tool": "tools/ps4/p93/agent41/verify_p93_agent41.py",
+   "audit_final_version": "1.0.0",
+   "audit_final_generated_utc": "2027-01-01T01:19:31Z",
+   "audit_final_repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+   "audit_final_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "open_h264_gap": {
+    "id": "open_h264_off",
+    "severity": "owner-decision",
+    "detail": "Canonical ELF has no OpenH264 software decoder symbols (WelsCreateDecoder/ISVCDecoder); ELF log strings confirm DG_VIDEO_ENABLE_OPENH264=OFF; movies/cut-ins cannot decode in this ELF. a29 built an OPENH264=ON ELF (8a3b199b, 9,092,056 B) not in this PKG.",
+    "evidence": {
+     "symbols": {
+      "WelsCreateDecoder": 0,
+      "ISVCDecoder": 0,
+      "ps4-openh264-software-decode": 0
+     },
+     "off_banner": "DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not compiled in this build",
+     "factory_null_string": "PS4 decode hook factory returned null"
+    }
+   },
+   "elf_open_h264_gap_in_gaps": true
+  }
+ },
+ "verdicts": [
+  {
+   "id": "P08-D.1",
+   "scope": "raw EventScript direct PlaySE/PlayBGM -> p20 cue table (data parity)",
+   "verdict": "PASS",
+   "detail": "109/109 entries across 50/50 scripts exact; 82 PlaySE + 27 PlayBGM; 67/67 cue ids resolve in manifest; all 154 PlaySE/PlayBGM raw keys match fresh p13 recovery; of 44 non-default property occurrences on direct entries, 8 (PlaySE Name/Loop) are represented in table fields and 36 (PlayBGM FadeInTime/FadeOutTime/bKeepAfterScriptEnd) are not modeled; 1 PlayBGM loop field omitted (SC_bgm210_Once SoundCue not in assets map)."
+  },
+  {
+   "id": "P08-D.2",
+   "scope": "host playthrough trace audio cue projection (synthetic, deterministic)",
+   "verdict": "PASS",
+   "detail": "14 audio records from 5 dispatched scripts match table projection exactly; run1/run2 byte-identical; fresh vs committed audio/video records identical; 11 distinct cues (5 BGM, 9 one-shot). Synthetic dispatch-tick projection only: no intra-script timing/decode; 2 omitted properties affect dispatched entries (CS_EVENT_000_00#16 PlayBGM FadeInTime=2.0; CS_EVENT_020_00#16 PlayBGM bKeepAfterScriptEnd=true)."
+  },
+  {
+   "id": "P08-D.3",
+   "scope": "original audio reference packages vs port cue manifest",
+   "verdict": "MISMATCH",
+   "detail": "95/95 CS cues present; 94/95 exact wave ref sets; CS_Trick_PukeyKiss missing 4 voice refs (000/010/020/030); 5 alias expansions legitimate; 6/6 SoundCue links exact; 4 name collisions documented."
+  },
+  {
+   "id": "P08-D.4",
+   "scope": "original video cue targets -> video inventory / prepared manifests",
+   "verdict": "PASS",
+   "detail": "40 video-related events classified; 26 video_movie refs -> 19 unique story movies, all in 85-movie inventory, candidate manifest and uroot manifest; 11/11 comic wrappers map to raw MediaSource; 2 staff-roll data assets, 1 unresolved LevelSequence LS_PukePlayer, 11 no-asset control/state commands accounted."
+  },
+  {
+   "id": "P08-D.5",
+   "scope": "candidate prepared video manifest vs canonical PKG uroot manifest/files",
+   "verdict": "MISMATCH",
+   "detail": "Candidate 1df0c144 (policy action: copy 18, remux 1, transcode 66) vs PKG 370f53cf (uniform720, transcode 85); inputs/names equal 85/85, outputs identical 66/85, differ 19/85; canonical PKG uroot 85/85 movie hashes + 85/85 assets/video copies match uniform720 manifest (118,386,369 B). Candidate manifest is stale relative to canonical PKG and should be regenerated/replaced."
+  },
+  {
+   "id": "P08-D.6",
+   "scope": "story video trace + runtime wiring",
+   "verdict": "BLOCKED",
+   "detail": "Host trace has only boot logo T_PRERENDER_OP_EN video records (2) and 6 Skill.Movie.End state markers; 0 story/ending/staff-roll movie video records. EventRouter Movie routes only to presentation_ (null in runtime_engine -> mark_unrouted); 0 production VideoService play/preload call sites; runtime_engine discards video update + cue events; no presentation adopted in ps4_app; canonical ELF has OpenH264 OFF and decode hook returns null."
+  },
+  {
+   "id": "P08-D.7",
+   "scope": "PS4 console decode/playback/A-V sync",
+   "verdict": "BLOCKED / PS4 PENDING",
+   "detail": "No PS4 console run exists for this audit. Canonical ELF a1b86d9f lacks OpenH264 symbols, decode hook factory returns null and the PKG audit itself lists open_h264_off; manifest notes 890 audio waves pending conversion (e03); no console decode/playback/sync capture can be claimed."
+  }
+ ]
+}
