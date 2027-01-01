@@ -1,24 +1,24 @@
 {
   "schema": "dgps4.p85.release_gate_verify_agent35.v1",
-  "generated_utc": "2026-12-30T14:27:28Z",
+  "generated_utc": "2027-01-01T00:22:48Z",
   "scope": "offline adversarial verification of the p85 release-gate orchestrator; synthetic fixtures are not hardware evidence",
   "tool": {
     "path": "tools/ps4/release_gate/verify_release_gate_agent35.py",
-    "sha256": "4a1624b13512435499941b24624b92953cb849545d922e88dfd3505a8326d458",
-    "bytes": 68555
+    "sha256": "4f3efb040714b8568a29ecab157221509b319b9f348b0e337d38c01e13452aed",
+    "bytes": 69900
   },
   "gate": {
     "source": "git",
     "ref": "origin/agent-2/p85",
-    "commit": "21941ba2f35aac351bf7cf1c9632696402fa1878",
+    "commit": "f32138b4f01e1ce838db38ff289ba395c95d1103",
     "path": "tools/ps4/release_gate/release_gate.py",
-    "sha256": "a5e74a95fa1fb16d4a5565f3d50a9240d1b60321436f3fcff50ebbc097d76a23",
-    "bytes": 47864,
-    "matches_baseline_sha256_21941ba": true,
+    "sha256": "ed806a66007abdd20c0c13560d137b9e1782371e8110bc5c3e500d6370d4adcc",
+    "bytes": 63255,
+    "matches_baseline_sha256_21941ba": false,
     "builtin_selftest": {
       "exit_code": 0,
-      "passed": 14,
-      "total": 14,
+      "passed": 27,
+      "total": 27,
       "fail_lines": 0,
       "ok": true
     }
@@ -28,17 +28,17 @@
     "controls_passed": 31,
     "controls_failed": 0,
     "hardening_probes_total": 9,
-    "hardening_probes_fail_closed": 0,
+    "hardening_probes_fail_closed": 9,
     "hardening_gaps_total": 5,
-    "hardening_gaps_open": 5,
-    "hardening_gaps_closed": 0,
+    "hardening_gaps_open": 0,
+    "hardening_gaps_closed": 5,
     "observations_total": 1,
     "baseline_ok": true,
     "controls_ok": true
   },
   "verdict": {
-    "status": "CONTROLS_PASS_GAPS_OPEN",
-    "strict_exit_code": 1,
+    "status": "PASS",
+    "strict_exit_code": 0,
     "allow_open_gaps_exit_code": 0,
     "exit_code": 0,
     "release_ready": false,
@@ -51,7 +51,7 @@
       "title": "Empty evidence_files list/dict or empty evidence_manifest is accepted as a valid hash anchor",
       "affected": "release_gate.py verify_evidence_bundle() / evaluate() host_checks_passed",
       "recommendation": "Require at least one verified anchored evidence file (non-empty files/evidence_files and len(verified_files) > 0) before anchored/host_checks_passed can be true; reject empty anchors as 'no evidence hash anchoring' (BLOCKED exit 2).",
-      "status": "OPEN",
+      "status": "CLOSED",
       "probes": [
         {
           "id": "probe_empty_evidence_files_list",
@@ -61,17 +61,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 3,
-            "status": "PENDING_CONSOLE",
+            "exit_code": 2,
+            "status": "BLOCKED",
             "release_ready": false,
-            "host_checks_passed": true,
-            "evidence_integrity": "PASS",
-            "anchored": true,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": false,
             "verified_files_count": 0,
             "run_manifest_checked": 0,
             "record_complete": false
           },
-          "fail_closed": false
+          "fail_closed": true
         },
         {
           "id": "probe_empty_evidence_files_dict",
@@ -81,17 +81,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 3,
-            "status": "PENDING_CONSOLE",
+            "exit_code": 2,
+            "status": "BLOCKED",
             "release_ready": false,
-            "host_checks_passed": true,
-            "evidence_integrity": "PASS",
-            "anchored": true,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": false,
             "verified_files_count": 0,
             "run_manifest_checked": 0,
             "record_complete": false
           },
-          "fail_closed": false
+          "fail_closed": true
         },
         {
           "id": "probe_empty_evidence_manifest",
@@ -101,17 +101,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 3,
-            "status": "PENDING_CONSOLE",
+            "exit_code": 2,
+            "status": "BLOCKED",
             "release_ready": false,
-            "host_checks_passed": true,
-            "evidence_integrity": "PASS",
-            "anchored": true,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": false,
             "verified_files_count": 0,
             "run_manifest_checked": 0,
             "record_complete": false
           },
-          "fail_closed": false
+          "fail_closed": true
         }
       ]
     },
@@ -121,7 +121,7 @@
       "title": "Zero-file device run directory + hand-written run_record.json yields RELEASE_READY (exit 0)",
       "affected": "release_gate.py verify_device_run()",
       "recommendation": "Fail verify_device_run when manifest_checked == 0 (no evidence file hashed) and require record.manifest.sha256 to be present and equal to the on-disk manifest hash; optionally cross-check run_record against a fresh device_run.py evaluate --json and require the expected logs/captures listed in release_signoff.md.",
-      "status": "OPEN",
+      "status": "CLOSED",
       "probes": [
         {
           "id": "probe_zero_file_device_run_release_ready",
@@ -131,17 +131,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 0,
-            "status": "RELEASE_READY",
-            "release_ready": true,
-            "host_checks_passed": true,
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
             "evidence_integrity": "PASS",
             "anchored": true,
             "verified_files_count": 13,
             "run_manifest_checked": 0,
             "record_complete": true
           },
-          "fail_closed": false
+          "fail_closed": true
         },
         {
           "id": "probe_zero_file_run_manifest_sha_absent",
@@ -151,17 +151,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 0,
-            "status": "RELEASE_READY",
-            "release_ready": true,
-            "host_checks_passed": true,
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
             "evidence_integrity": "PASS",
             "anchored": true,
             "verified_files_count": 13,
             "run_manifest_checked": 0,
             "record_complete": true
           },
-          "fail_closed": false
+          "fail_closed": true
         }
       ]
     },
@@ -171,7 +171,7 @@
       "title": "Per-component evidence paths are not checked for containment/existence unless they carry a sha256",
       "affected": "release_gate.py verify_evidence_bundle() component evidence loop",
       "recommendation": "Run every component evidence entry (string, dict or evidence_sha256 key) through contained_path + is_file and require it to be covered by the evidence hash anchor; record any unsafe/missing path as an integrity error (BLOCKED exit 2).",
-      "status": "OPEN",
+      "status": "CLOSED",
       "probes": [
         {
           "id": "probe_unsafe_plain_component_evidence_paths",
@@ -181,17 +181,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 3,
-            "status": "PENDING_CONSOLE",
+            "exit_code": 2,
+            "status": "BLOCKED",
             "release_ready": false,
-            "host_checks_passed": true,
-            "evidence_integrity": "PASS",
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
             "anchored": true,
             "verified_files_count": 13,
             "run_manifest_checked": 0,
             "record_complete": false
           },
-          "fail_closed": false
+          "fail_closed": true
         },
         {
           "id": "probe_dict_evidence_without_sha_missing_file",
@@ -201,17 +201,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 3,
-            "status": "PENDING_CONSOLE",
+            "exit_code": 2,
+            "status": "BLOCKED",
             "release_ready": false,
-            "host_checks_passed": true,
-            "evidence_integrity": "PASS",
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
             "anchored": true,
             "verified_files_count": 13,
             "run_manifest_checked": 0,
             "record_complete": false
           },
-          "fail_closed": false
+          "fail_closed": true
         }
       ]
     },
@@ -221,7 +221,7 @@
       "title": "evidence_manifest.json schema is never validated (wrong schema accepted)",
       "affected": "release_gate.py verify_evidence_bundle() Anchor 2",
       "recommendation": "Require mdata.get('schema') == 'dgps4.p85.evidence-manifest.v1' (as documented in tools/ps4/release_gate/README.md), otherwise BLOCKED.",
-      "status": "OPEN",
+      "status": "CLOSED",
       "probes": [
         {
           "id": "probe_evidence_manifest_wrong_schema",
@@ -231,17 +231,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 3,
-            "status": "PENDING_CONSOLE",
+            "exit_code": 2,
+            "status": "BLOCKED",
             "release_ready": false,
-            "host_checks_passed": true,
-            "evidence_integrity": "PASS",
-            "anchored": true,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": false,
             "verified_files_count": 13,
             "run_manifest_checked": 0,
             "record_complete": false
           },
-          "fail_closed": false
+          "fail_closed": true
         }
       ]
     },
@@ -251,7 +251,7 @@
       "title": "Sign-off record completeness ignores 4 documented fields (artifact PKG/ELF SHA-256, evaluate, signoff)",
       "affected": "release_gate.py RECORD_FIELD_EXPECTED / parse_signoff()",
       "recommendation": "Add all 12 fields from docs/ps4/release_signoff.md to RECORD_FIELD_EXPECTED and validate the two artifact SHA-256 fields as 64-hex values and the evaluate/signoff fields as PASS/exit 0 before RELEASE_READY.",
-      "status": "OPEN",
+      "status": "CLOSED",
       "probes": [
         {
           "id": "probe_record_omits_documented_fields",
@@ -261,17 +261,17 @@
             "status": "BLOCKED"
           },
           "observed": {
-            "exit_code": 0,
-            "status": "RELEASE_READY",
-            "release_ready": true,
-            "host_checks_passed": true,
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
             "evidence_integrity": "PASS",
             "anchored": true,
             "verified_files_count": 13,
             "run_manifest_checked": 1,
-            "record_complete": true
+            "record_complete": false
           },
-          "fail_closed": false
+          "fail_closed": true
         }
       ]
     }
@@ -306,8 +306,8 @@
         "process_exit": 0,
         "exit_code": 0,
         "status": "SELFTEST_PASS",
-        "selftest_passed": 14,
-        "selftest_total": 14,
+        "selftest_passed": 27,
+        "selftest_total": 27,
         "selftest_fail_lines": 0
       },
       "ok": true,
@@ -964,9 +964,14 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 14,
         "blockers": [
-          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed"
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed",
+          "[evidence_integrity] component host_build_tests evidence path not covered by hash anchor: components/host_build_tests.json",
+          "[evidence_integrity] component release_artifacts evidence path not covered by hash anchor: components/release_artifacts.json",
+          "[evidence_integrity] component parity_original evidence path not covered by hash anchor: components/parity_original.json",
+          "[evidence_integrity] component no_placeholder evidence path not covered by hash anchor: components/no_placeholder.json",
+          "[evidence_integrity] component device_evaluator_machinery evidence path not covered by hash anchor: components/device_evaluator_machinery.json"
         ],
         "truth_errors": [],
         "advisory_count": 0,
@@ -1811,12 +1816,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] fabricated/unverified PASS: 12 sign-off row(s) marked PASS but no --run-dir with verified evidence manifest was supplied"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "fabricated/unverified PASS: 12 sign-off row(s) marked PASS but no --run-dir with verified evidence manifest was supplied"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -1906,12 +1921,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] sign-off table has PASS row(s) but --run-dir verification failed: run_record overall is 'pending', not 'pass'"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "sign-off table has PASS row(s) but --run-dir verification failed: run_record overall is 'pending', not 'pass'"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -2001,12 +2026,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] sign-off table has PASS row(s) but --run-dir verification failed: sha256 mismatch for logs/telemetry.log: expected b02be71dd5af32e2143400284a3c31aa6b624adce41aa7e493fe226bd28190b5, actual a58a028aaee47335cc03cecc17fe6bdea63ed35b1dae87fb44510c948cc52c0c; size mismatch for logs/telemetry.log: expected 74, actual 75"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "sign-off table has PASS row(s) but --run-dir verification failed: sha256 mismatch for logs/telemetry.log: expected b02be71dd5af32e2143400284a3c31aa6b624adce41aa7e493fe226bd28190b5, actual a58a028aaee47335cc03cecc17fe6bdea63ed35b1dae87fb44510c948cc52c0c; size mismatch for logs/telemetry.log: expected 74, actual 75"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -2096,12 +2131,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] sign-off table has PASS row(s) but --run-dir verification failed: sha256 mismatch for logs/telemetry.log: expected d5c1cfd726f23f404a430ff932cca5b89a07d94e4f8324be9731b1deee98920b, actual b02be71dd5af32e2143400284a3c31aa6b624adce41aa7e493fe226bd28190b5; size mismatch for logs/telemetry.log: expected 52, actual 74; unsafe manifest path rejected: '../outside.txt'"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "sign-off table has PASS row(s) but --run-dir verification failed: sha256 mismatch for logs/telemetry.log: expected d5c1cfd726f23f404a430ff932cca5b89a07d94e4f8324be9731b1deee98920b, actual b02be71dd5af32e2143400284a3c31aa6b624adce41aa7e493fe226bd28190b5; size mismatch for logs/telemetry.log: expected 52, actual 74; unsafe manifest path rejected: '../outside.txt'"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -2191,12 +2236,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] sign-off table has PASS row(s) but --run-dir verification failed: unlisted extra evidence file(s): logs/extra.log"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "sign-off table has PASS row(s) but --run-dir verification failed: unlisted extra evidence file(s): logs/extra.log"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -2286,12 +2341,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 25,
         "blockers": [
-          "[signoff] all 12 gates PASS but hardware sign-off record is incomplete (placeholder/missing fields: ['Run ID', 'Date (UTC)', 'Console model / firmware', 'GoldHEN build / exploit entry', 'Artifact `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` SHA-256', 'Artifact `drunken_goddess.elf` SHA-256 (if used)', 'Evidence manifest SHA-256', 'Startup profile', '`device_run.py evaluate` overall', '`device_run.py signoff --strict`', 'Open risks / follow-ups', 'Signed off by'])"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "all 12 gates PASS but hardware sign-off record is incomplete (placeholder/missing fields: ['Run ID', 'Date (UTC)', 'Console model / firmware', 'GoldHEN build / exploit entry', 'Artifact `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` SHA-256', 'Artifact `drunken_goddess.elf` SHA-256 (if used)', 'Evidence manifest SHA-256', 'Startup profile', '`device_run.py evaluate` overall', '`device_run.py signoff --strict`', 'Open risks / follow-ups', 'Signed off by'])"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -2852,12 +2917,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] sign-off table has PASS row(s) but --run-dir verification failed: run_record full_startup is not true"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "sign-off table has PASS row(s) but --run-dir verification failed: run_record full_startup is not true"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -2947,12 +3022,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] sign-off table has PASS row(s) but --run-dir verification failed: run_record manifest sha256 does not match evidence_manifest.json"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "sign-off table has PASS row(s) but --run-dir verification failed: run_record manifest sha256 does not match evidence_manifest.json"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -3042,12 +3127,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] sign-off table has PASS row(s) but --run-dir verification failed: evidence manifest file_count does not match files list length"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "sign-off table has PASS row(s) but --run-dir verification failed: evidence manifest file_count does not match files list length"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -3137,12 +3232,22 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 1,
+        "blocker_count": 13,
         "blockers": [
-          "[signoff] sign-off table has PASS row(s) but --run-dir verification failed: evidence manifest: cannot parse evidence_manifest.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "truth_errors": [
-          "sign-off table has PASS row(s) but --run-dir verification failed: evidence manifest: cannot parse evidence_manifest.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
         ],
         "advisory_count": 0,
         "advisories": []
@@ -3159,25 +3264,25 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 3,
-        "exit_code": 3,
-        "status": "PENDING_CONSOLE",
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
         "release_ready": false,
-        "host_checks_passed": true,
+        "host_checks_passed": false,
         "gates_pass": 0,
         "gates_pending": 12,
         "gates_fail": 0,
         "console_status": "PENDING",
         "record_complete": false,
         "run_dir_verified": false,
-        "evidence_integrity": "PASS",
-        "anchored": true,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
         "verified_files_count": 0,
         "run_manifest_checked": 0,
         "components": [
           {
             "id": "evidence_integrity",
-            "status": "PASS"
+            "status": "BLOCKED"
           },
           {
             "id": "host_build_tests",
@@ -3232,17 +3337,21 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
+        "blocker_count": 15,
+        "blockers": [
+          "[evidence_integrity] components.json evidence_files is empty (no hashed files)",
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed",
+          "[evidence_integrity] component host_build_tests evidence path not covered by hash anchor: components/host_build_tests.json",
+          "[evidence_integrity] component release_artifacts evidence path not covered by hash anchor: components/release_artifacts.json",
+          "[evidence_integrity] component parity_original evidence path not covered by hash anchor: components/parity_original.json",
+          "[evidence_integrity] component no_placeholder evidence path not covered by hash anchor: components/no_placeholder.json"
+        ],
         "truth_errors": [],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 3",
-        "status: expected 'BLOCKED', got 'PENDING_CONSOLE'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "probe_empty_evidence_files_dict",
@@ -3253,25 +3362,25 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 3,
-        "exit_code": 3,
-        "status": "PENDING_CONSOLE",
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
         "release_ready": false,
-        "host_checks_passed": true,
+        "host_checks_passed": false,
         "gates_pass": 0,
         "gates_pending": 12,
         "gates_fail": 0,
         "console_status": "PENDING",
         "record_complete": false,
         "run_dir_verified": false,
-        "evidence_integrity": "PASS",
-        "anchored": true,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
         "verified_files_count": 0,
         "run_manifest_checked": 0,
         "components": [
           {
             "id": "evidence_integrity",
-            "status": "PASS"
+            "status": "BLOCKED"
           },
           {
             "id": "host_build_tests",
@@ -3326,17 +3435,21 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
+        "blocker_count": 15,
+        "blockers": [
+          "[evidence_integrity] components.json evidence_files is empty (no hashed files)",
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed",
+          "[evidence_integrity] component host_build_tests evidence path not covered by hash anchor: components/host_build_tests.json",
+          "[evidence_integrity] component release_artifacts evidence path not covered by hash anchor: components/release_artifacts.json",
+          "[evidence_integrity] component parity_original evidence path not covered by hash anchor: components/parity_original.json",
+          "[evidence_integrity] component no_placeholder evidence path not covered by hash anchor: components/no_placeholder.json"
+        ],
         "truth_errors": [],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 3",
-        "status: expected 'BLOCKED', got 'PENDING_CONSOLE'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "probe_empty_evidence_manifest",
@@ -3347,25 +3460,25 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 3,
-        "exit_code": 3,
-        "status": "PENDING_CONSOLE",
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
         "release_ready": false,
-        "host_checks_passed": true,
+        "host_checks_passed": false,
         "gates_pass": 0,
         "gates_pending": 12,
         "gates_fail": 0,
         "console_status": "PENDING",
         "record_complete": false,
         "run_dir_verified": false,
-        "evidence_integrity": "PASS",
-        "anchored": true,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
         "verified_files_count": 0,
         "run_manifest_checked": 0,
         "components": [
           {
             "id": "evidence_integrity",
-            "status": "PASS"
+            "status": "BLOCKED"
           },
           {
             "id": "host_build_tests",
@@ -3420,17 +3533,21 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
+        "blocker_count": 15,
+        "blockers": [
+          "[evidence_integrity] evidence_manifest.json has no files (empty hash anchor)",
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed",
+          "[evidence_integrity] component host_build_tests evidence path not covered by hash anchor: components/host_build_tests.json",
+          "[evidence_integrity] component release_artifacts evidence path not covered by hash anchor: components/release_artifacts.json",
+          "[evidence_integrity] component parity_original evidence path not covered by hash anchor: components/parity_original.json",
+          "[evidence_integrity] component no_placeholder evidence path not covered by hash anchor: components/no_placeholder.json"
+        ],
         "truth_errors": [],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 3",
-        "status: expected 'BLOCKED', got 'PENDING_CONSOLE'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "probe_zero_file_device_run_release_ready",
@@ -3441,17 +3558,17 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 0,
-        "exit_code": 0,
-        "status": "RELEASE_READY",
-        "release_ready": true,
-        "host_checks_passed": true,
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
         "gates_pass": 12,
         "gates_pending": 0,
         "gates_fail": 0,
-        "console_status": "PASS",
+        "console_status": "BLOCKED",
         "record_complete": true,
-        "run_dir_verified": true,
+        "run_dir_verified": false,
         "evidence_integrity": "PASS",
         "anchored": true,
         "verified_files_count": 13,
@@ -3514,17 +3631,28 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
-        "truth_errors": [],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 0",
-        "status: expected 'BLOCKED', got 'RELEASE_READY'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "probe_zero_file_run_manifest_sha_absent",
@@ -3535,17 +3663,17 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 0,
-        "exit_code": 0,
-        "status": "RELEASE_READY",
-        "release_ready": true,
-        "host_checks_passed": true,
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
         "gates_pass": 12,
         "gates_pending": 0,
         "gates_fail": 0,
-        "console_status": "PASS",
+        "console_status": "BLOCKED",
         "record_complete": true,
-        "run_dir_verified": true,
+        "run_dir_verified": false,
         "evidence_integrity": "PASS",
         "anchored": true,
         "verified_files_count": 13,
@@ -3608,17 +3736,28 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
-        "truth_errors": [],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 0",
-        "status: expected 'BLOCKED', got 'RELEASE_READY'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "probe_unsafe_plain_component_evidence_paths",
@@ -3629,25 +3768,25 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 3,
-        "exit_code": 3,
-        "status": "PENDING_CONSOLE",
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
         "release_ready": false,
-        "host_checks_passed": true,
+        "host_checks_passed": false,
         "gates_pass": 0,
         "gates_pending": 12,
         "gates_fail": 0,
         "console_status": "PENDING",
         "record_complete": false,
         "run_dir_verified": false,
-        "evidence_integrity": "PASS",
+        "evidence_integrity": "BLOCKED",
         "anchored": true,
         "verified_files_count": 13,
         "run_manifest_checked": 0,
         "components": [
           {
             "id": "evidence_integrity",
-            "status": "PASS"
+            "status": "BLOCKED"
           },
           {
             "id": "host_build_tests",
@@ -3702,17 +3841,17 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
+        "blocker_count": 2,
+        "blockers": [
+          "[evidence_integrity] component host_build_tests evidence missing/unsafe: ../../outside.txt",
+          "[evidence_integrity] component host_build_tests evidence missing/unsafe: components/does-not-exist.json"
+        ],
         "truth_errors": [],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 3",
-        "status: expected 'BLOCKED', got 'PENDING_CONSOLE'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "probe_dict_evidence_without_sha_missing_file",
@@ -3723,25 +3862,25 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 3,
-        "exit_code": 3,
-        "status": "PENDING_CONSOLE",
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
         "release_ready": false,
-        "host_checks_passed": true,
+        "host_checks_passed": false,
         "gates_pass": 0,
         "gates_pending": 12,
         "gates_fail": 0,
         "console_status": "PENDING",
         "record_complete": false,
         "run_dir_verified": false,
-        "evidence_integrity": "PASS",
+        "evidence_integrity": "BLOCKED",
         "anchored": true,
         "verified_files_count": 13,
         "run_manifest_checked": 0,
         "components": [
           {
             "id": "evidence_integrity",
-            "status": "PASS"
+            "status": "BLOCKED"
           },
           {
             "id": "host_build_tests",
@@ -3796,17 +3935,16 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
+        "blocker_count": 1,
+        "blockers": [
+          "[evidence_integrity] component host_build_tests evidence missing/unsafe: ../ghost.json"
+        ],
         "truth_errors": [],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 3",
-        "status: expected 'BLOCKED', got 'PENDING_CONSOLE'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "probe_evidence_manifest_wrong_schema",
@@ -3817,25 +3955,25 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 3,
-        "exit_code": 3,
-        "status": "PENDING_CONSOLE",
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
         "release_ready": false,
-        "host_checks_passed": true,
+        "host_checks_passed": false,
         "gates_pass": 0,
         "gates_pending": 12,
         "gates_fail": 0,
         "console_status": "PENDING",
         "record_complete": false,
         "run_dir_verified": false,
-        "evidence_integrity": "PASS",
-        "anchored": true,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
         "verified_files_count": 13,
         "run_manifest_checked": 0,
         "components": [
           {
             "id": "evidence_integrity",
-            "status": "PASS"
+            "status": "BLOCKED"
           },
           {
             "id": "host_build_tests",
@@ -3890,17 +4028,17 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
+        "blocker_count": 2,
+        "blockers": [
+          "[evidence_integrity] evidence_manifest.json schema must be dgps4.p85.evidence-manifest.v1",
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed"
+        ],
         "truth_errors": [],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 3",
-        "status: expected 'BLOCKED', got 'PENDING_CONSOLE'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "probe_record_omits_documented_fields",
@@ -3911,16 +4049,16 @@
         "status": "BLOCKED"
       },
       "observed": {
-        "process_exit": 0,
-        "exit_code": 0,
-        "status": "RELEASE_READY",
-        "release_ready": true,
-        "host_checks_passed": true,
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
         "gates_pass": 12,
         "gates_pending": 0,
         "gates_fail": 0,
-        "console_status": "PASS",
-        "record_complete": true,
+        "console_status": "BLOCKED",
+        "record_complete": false,
         "run_dir_verified": true,
         "evidence_integrity": "PASS",
         "anchored": true,
@@ -3984,17 +4122,28 @@
             "status": "PASS"
           }
         ],
-        "blocker_count": 0,
-        "blockers": [],
-        "truth_errors": [],
+        "blocker_count": 27,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
         "advisory_count": 0,
         "advisories": []
       },
-      "ok": false,
-      "assertion_failures": [
-        "exit_code: expected 2, got 0",
-        "status: expected 'BLOCKED', got 'RELEASE_READY'"
-      ]
+      "ok": true,
+      "assertion_failures": []
     },
     {
       "id": "obs_forged_run_record_one_file",
@@ -4090,7 +4239,7 @@
   ],
   "real_tree_baseline": {
     "signoff_source": "origin/agent-2/p85:docs/ps4/release_signoff.md",
-    "signoff_sha256": "7f5361c244bb1cfc02f32156affe156bf12f6008c3df0b462387a002663d95cd",
+    "signoff_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
     "ok": true,
     "note": "clean temp root with the real release_signoff.md and no evidence bundle; must report BLOCKED (never PASS)",
     "observed": {

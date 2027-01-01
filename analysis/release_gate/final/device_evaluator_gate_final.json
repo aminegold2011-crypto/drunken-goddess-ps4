@@ -4,7 +4,7 @@
   "slice": "S3-device-evaluator-12gate-machinery",
   "agent": "agent-26",
   "role": "helper/S3-lead",
-  "generated_at_utc": "2026-12-30T15:31:32Z",
+  "generated_at_utc": "2027-01-01T00:22:01Z",
   "repo_root_note": "all commands run from repo root; <WORK> is a temporary directory removed after run",
   "environment": {
     "python": "3.12.10",
@@ -12,8 +12,8 @@
     "sys_executable_basename": "python.exe"
   },
   "base": {
-    "branch": "agent-2/p85",
-    "commit": "21941ba2f35aac351bf7cf1c9632696402fa1878"
+    "branch": "agent-4/help-p95",
+    "commit": "a900566a502579624460917ada274978ec62195b"
   },
   "file_hashes_sha256": {
     "scripts/ps4/device/selftest.py": "a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822",
@@ -21,8 +21,8 @@
     "scripts/ps4/device/evidence_manifest.py": "a2720d9eb7a5843ce3d01f55723808b5f5a949c7d2d93eed8c3900aec805c58a",
     "scripts/ps4/device/telemetry_check.py": "d090eb6af136c47cd3716b9d81abe990745887db9bb31b048e39b597b8cd2c6d",
     "scripts/ps4/device/probe_run.py": "fe2fb72f5ce9fe1f07a116e2105d93c733c7789336e74a9ab864d0de2ff8a7fe",
-    "docs/ps4/release_signoff.md": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
-    "docs/ps4/device_testing.md": "a3afd99f569b39646bbcfca14f33cd2c1c37c0fd9793358f967f728b217aa06f"
+    "docs/ps4/release_signoff.md": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+    "docs/ps4/device_testing.md": "cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0"
   },
   "selftest": {
     "command": "python scripts/ps4/device/selftest.py",
@@ -68,7 +68,7 @@
     {
       "id": "init_run_creates_pending_record",
       "group": "empty_run",
-      "command": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a2\\repo\\scripts\\ps4\\device\\device_run.py init-run <WORK>\\empty-run --run-id p85-a26-empty --host 127.0.0.1 --json",
+      "command": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a4\\repo\\scripts\\ps4\\device\\device_run.py init-run <WORK>\\empty-run --run-id p85-a26-empty --host 127.0.0.1 --json",
       "expected": "init-run exit 0; dgps4.device_run.v1 record; overall pending; 10/10 subsystems pending; checklist+captures created",
       "exit_code": 0,
       "status": "PASS",
@@ -558,9 +558,9 @@
       "command": "audit docs/ps4/release_signoff.md",
       "expected": "status paragraph states no physical PS4 hardware run executed yet; PENDING consistent with 0 PASS rows",
       "exit_code": 0,
-      "status": "PASS",
+      "status": "FAIL",
       "observed": {
-        "no_hardware_run_statement": true,
+        "no_hardware_run_statement": false,
         "pass_rows": 0
       }
     },
@@ -586,9 +586,10 @@
       "status": "FAIL",
       "observed": {
         "repo_evidence_manifests": [
-          "analysis/ps4/p31/evidence_manifest.json"
+          "analysis/ps4/p31/evidence_manifest.json",
+          "analysis/release_gate/final/evidence_manifest.json"
         ],
-        "manifest_count": 1,
+        "manifest_count": 2,
         "run_record_count": 1,
         "cache_present": []
       }
@@ -786,17 +787,17 @@
           },
           {
             "file": "src/main.cpp",
-            "line": 115,
+            "line": 116,
             "binary": "other_source"
           },
           {
             "file": "src/main.cpp",
-            "line": 122,
+            "line": 123,
             "binary": "other_source"
           },
           {
             "file": "src/main.cpp",
-            "line": 141,
+            "line": 160,
             "binary": "other_source"
           },
           {
@@ -806,7 +807,7 @@
           },
           {
             "file": "src/ps4_app/ps4_entry.cpp",
-            "line": 128,
+            "line": 372,
             "binary": "packaged_elf_ps4_entry"
           },
           {
@@ -836,27 +837,27 @@
           },
           {
             "file": "src/runtime/runtime_app.cpp",
-            "line": 1280,
+            "line": 1780,
             "binary": "other_source"
           },
           {
             "file": "src/runtime/runtime_app.cpp",
-            "line": 1281,
+            "line": 1781,
             "binary": "other_source"
           },
           {
             "file": "src/runtime/runtime_app.cpp",
-            "line": 1287,
+            "line": 1787,
             "binary": "other_source"
           },
           {
             "file": "src/runtime/runtime_app.cpp",
-            "line": 1290,
+            "line": 1790,
             "binary": "other_source"
           },
           {
             "file": "src/runtime/runtime_app.cpp",
-            "line": 1292,
+            "line": 1792,
             "binary": "other_source"
           }
         ]
@@ -889,9 +890,10 @@
   ],
   "summary": {
     "checks_total": 39,
-    "checks_passed": 37,
-    "checks_failed": 2,
+    "checks_passed": 36,
+    "checks_failed": 3,
     "failed_ids": [
+      "signoff_status_paragraph_honest_pending",
       "hardware_evidence_inventory_zero_real_runs",
       "packaged_entry_missing_console_gate_markers"
     ],
@@ -1004,7 +1006,7 @@
     "pass_rows_with_sha256": 0,
     "hardware_record_fields": 12,
     "hardware_record_placeholders": 12,
-    "no_hardware_run_statement_present": true
+    "no_hardware_run_statement_present": false
   },
   "synthetic_evidence_contract": {
     "telemetry_full_milestones": [
@@ -1216,17 +1218,17 @@
         },
         {
           "file": "src/main.cpp",
-          "line": 115,
+          "line": 116,
           "binary": "other_source"
         },
         {
           "file": "src/main.cpp",
-          "line": 122,
+          "line": 123,
           "binary": "other_source"
         },
         {
           "file": "src/main.cpp",
-          "line": 141,
+          "line": 160,
           "binary": "other_source"
         },
         {
@@ -1236,7 +1238,7 @@
         },
         {
           "file": "src/ps4_app/ps4_entry.cpp",
-          "line": 128,
+          "line": 372,
           "binary": "packaged_elf_ps4_entry"
         },
         {
@@ -1266,27 +1268,27 @@
         },
         {
           "file": "src/runtime/runtime_app.cpp",
-          "line": 1280,
+          "line": 1780,
           "binary": "other_source"
         },
         {
           "file": "src/runtime/runtime_app.cpp",
-          "line": 1281,
+          "line": 1781,
           "binary": "other_source"
         },
         {
           "file": "src/runtime/runtime_app.cpp",
-          "line": 1287,
+          "line": 1787,
           "binary": "other_source"
         },
         {
           "file": "src/runtime/runtime_app.cpp",
-          "line": 1290,
+          "line": 1790,
           "binary": "other_source"
         },
         {
           "file": "src/runtime/runtime_app.cpp",
-          "line": 1292,
+          "line": 1792,
           "binary": "other_source"
         }
       ],
@@ -1307,87 +1309,87 @@
       "ui_2d_marker": [
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 86,
+          "line": 176,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 88,
+          "line": 178,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 91,
+          "line": 181,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 98,
+          "line": 190,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 99,
+          "line": 191,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 121,
+          "line": 212,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 124,
+          "line": 216,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 134,
+          "line": 226,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 135,
+          "line": 227,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 142,
+          "line": 234,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 157,
+          "line": 247,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 158,
+          "line": 248,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 167,
+          "line": 257,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 169,
+          "line": 259,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 203,
+          "line": 293,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 222,
+          "line": 312,
           "binary": "other_source"
         },
         {
           "file": "src/ui/ps4/ps4_ui2d_main.cpp",
-          "line": 225,
+          "line": 315,
           "binary": "other_source"
         }
       ],
@@ -1416,37 +1418,47 @@
         },
         {
           "file": "src/render/ps4/ps4_video_smoke_main.cpp",
-          "line": 323,
+          "line": 380,
           "binary": "other_source"
         },
         {
           "file": "src/render/ps4/ps4_video_smoke_main.cpp",
-          "line": 349,
+          "line": 385,
           "binary": "other_source"
         },
         {
           "file": "src/render/ps4/ps4_video_smoke_main.cpp",
-          "line": 363,
+          "line": 813,
           "binary": "other_source"
         },
         {
           "file": "src/render/ps4/ps4_video_smoke_main.cpp",
-          "line": 383,
+          "line": 850,
           "binary": "other_source"
         },
         {
           "file": "src/render/ps4/ps4_video_smoke_main.cpp",
-          "line": 441,
+          "line": 865,
           "binary": "other_source"
         },
         {
           "file": "src/render/ps4/ps4_video_smoke_main.cpp",
-          "line": 525,
+          "line": 887,
           "binary": "other_source"
         },
         {
           "file": "src/render/ps4/ps4_video_smoke_main.cpp",
-          "line": 528,
+          "line": 947,
+          "binary": "other_source"
+        },
+        {
+          "file": "src/render/ps4/ps4_video_smoke_main.cpp",
+          "line": 1038,
+          "binary": "other_source"
+        },
+        {
+          "file": "src/render/ps4/ps4_video_smoke_main.cpp",
+          "line": 1041,
           "binary": "other_source"
         }
       ],
@@ -1507,7 +1519,7 @@
         },
         {
           "file": "src/ps4_app/ps4_entry.cpp",
-          "line": 139,
+          "line": 383,
           "binary": "packaged_elf_ps4_entry"
         }
       ],
@@ -1562,13 +1574,14 @@
   },
   "hardware_evidence_inventory": {
     "repo_evidence_manifests": [
-      "analysis/ps4/p31/evidence_manifest.json"
+      "analysis/ps4/p31/evidence_manifest.json",
+      "analysis/release_gate/final/evidence_manifest.json"
     ],
     "repo_run_records": [
       "analysis/ps4/p31/run_record.json"
     ],
     "cache_device_evidence_dirs": [],
-    "real_console_runs_found": 1
+    "real_console_runs_found": 2
   },
   "hardening_gaps": [
     {
@@ -1643,7 +1656,7 @@
   },
   "verdict": {
     "offline_contract_checks_ok": false,
-    "offline_contract_checks": "37/39",
+    "offline_contract_checks": "36/39",
     "selftest": "116/116",
     "hardening_gaps_detected": 3,
     "hardening_gaps_open": [],
@@ -1654,7 +1667,7 @@
     "gates_pending": 12,
     "gates_fail": 0,
     "gate_clean": false,
-    "summary": "GATE INCONSISTENT: contract_failed=2 open_gaps=[] hardware_status=PENDING_NO_CONSOLE_EVIDENCE",
+    "summary": "GATE INCONSISTENT: contract_failed=3 open_gaps=[] hardware_status=PENDING_NO_CONSOLE_EVIDENCE",
     "release_gate_implication": "Hardware gates remain PENDING (BLK-HW-01): final release cannot be signed off until a real GoldHEN PS4 run produces a verified evidence manifest and all 12 gates PASS. Before signing off a PASS run, fix the open gate-script hardening gaps so tampered/truncated evidence cannot pass.",
     "exit_code": 2,
     "exit_code_note": "0 only if all contract checks pass, signoff table is truthful, and no hardening gaps are open (or --allow-open-hardening-gaps for a baseline run); 2 otherwise"

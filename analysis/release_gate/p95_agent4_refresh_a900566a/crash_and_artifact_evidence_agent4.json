@@ -1,0 +1,311 @@
+{
+  "schema": "dgps4.p95.a4.crash-and-artifact-evidence.v1",
+  "generated_utc": "2027-01-01T00:25:52Z",
+  "candidate_tree": {
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "branch": "agent-4/help-p95",
+    "note": "local refresh tree; origin/agent-2/p95 at time of refresh"
+  },
+  "scope_note": "Independent byte/metadata checks run by agent-4 on this RDP from files copied read-only from peer RDPs; no original game files are included. The fixed-ELF candidate package was NOT downloaded/extracted end-to-end by agent-4 (SCP throughput too low; no published gofile link existed at generation time) - metadata-only, clearly labelled.",
+  "boot_slice_negative_controls": {
+    "binary": "dg_boot_slice_cli.exe built by agent-4 from a900566a host build (C:\\dgps4-build-p95-a4-r1\\bin\\dg_boot_slice_cli.exe)",
+    "fixture_repo": "temp copy of repo analysis/ inputs (C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\bootslice_neg_a4); no source modified",
+    "cases": [
+      {
+        "name": "all_three_present",
+        "removed": [],
+        "ok": true,
+        "reached_title": true,
+        "ticks": 2482,
+        "trace_hash": "f476557f2ade1144",
+        "exit_code": 0
+      },
+      {
+        "name": "minus_blueprint_probe",
+        "removed": [
+          "analysis/gameplay/blueprint_probe.json"
+        ],
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "ok": false,
+        "ticks": 1,
+        "trace_hash": "8aa089cfd8f274bd",
+        "exit_code": 1
+      },
+      {
+        "name": "minus_title_scripts",
+        "removed": [
+          "analysis/gameplay/extracted/event_scripts/title.json"
+        ],
+        "error": "AssetMissing: missing asset: CS_Title_NewGame",
+        "ok": false,
+        "trace_hash": "7a16c07247bdba74",
+        "exit_code": 1
+      },
+      {
+        "name": "minus_video_inventory",
+        "removed": [
+          "analysis/video/video_inventory.json"
+        ],
+        "error": "MediaPlaybackFailed: logo Movie/Logo/TPRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file",
+        "ok": false,
+        "ticks": 48,
+        "trace_hash": "d76eed6ff3dcbf01",
+        "exit_code": 1
+      }
+    ],
+    "required_boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      },
+      "analysis/video/video_inventory.json": {
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      }
+    }
+  },
+  "elf_byte_scans": {
+    "note": "ELF files copied via scp from peer RDP work dirs; token scan is a raw byte count + offset over the whole ELF. NUL_wrapped counts either '/app0/assets/shaders\\0' or '\\0/app0/assets/shaders'.",
+    "be81fbd2": {
+      "bytes": 8424520,
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "tokens": {
+        "C:/Program Files/Git": 1,
+        "C:/Program Files": 1,
+        "C:/": 1,
+        "C:\\\\": 0,
+        "/app0/assets/shaders": 1,
+        "NUL_wrapped_/app0/assets/shaders": 1
+      },
+      "cpath_offsets_hex": [
+        "0x531030"
+      ],
+      "app0_token_offsets_hex": [
+        "0x531044"
+      ],
+      "verdict": "REJECTED: embeds host-mangled default shader dir 'C:/Program Files/Git/app0/assets/shaders' (MSYS path conversion); GNM shader load on PS4 would look under a non-/app0 host path",
+      "source": "agent-14 C:/dgps4-a14/work/p93/final_out2/drunken_goddess.elf"
+    },
+    "f5f288ed": {
+      "bytes": 8424520,
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "tokens": {
+        "C:/Program Files/Git": 0,
+        "C:/Program Files": 0,
+        "C:/": 0,
+        "C:\\\\": 0,
+        "/app0/assets/shaders": 1,
+        "NUL_wrapped_/app0/assets/shaders": 2
+      },
+      "cpath_offsets_hex": [],
+      "app0_token_offsets_hex": [
+        "0x533a62"
+      ],
+      "verdict": "CLEAN host-path tokens: 0 'C:/' strings, single '/app0/assets/shaders' token at 0x533a62",
+      "source": "agent-30 C:/dgps4-a30/work/p93_agent24_fixed/out/drunken_goddess.elf"
+    },
+    "a1b86d9f": {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "tokens": {
+        "C:/Program Files/Git": 0,
+        "C:/Program Files": 0,
+        "C:/": 0,
+        "D:/": 0,
+        "/app0/assets/shaders": 1,
+        "NUL_wrapped_/app0/assets/shaders": 2
+      },
+      "app0_token_offsets_hex": [
+        "0x5459b5"
+      ],
+      "verdict": "CLEAN host-path tokens; single /app0/assets/shaders",
+      "source": "agent-30 C:/dgps4-a30/work/p93/fixed_elf_p95p87/drunken_goddess.elf",
+      "note": "ELF built from p95+p87 5ad3c14a tree per agents-6/15/44; recommended canonical ELF pending owner a2/a51 decision"
+    }
+  },
+  "interim_6c411665_negative_control": {
+    "source_branch": "origin/agent-58/help-p93",
+    "source_path": "analysis/release_gate/p93_agent58_v21_fullfile_interim_negative_control.json",
+    "source_bytes": 150646,
+    "source_sha256": "77a463c00b4739f2cb132afbf5025681c50b1939cbb56788b3a3700ab4744b72",
+    "generated_utc": "2026-12-30T20:03:20Z",
+    "verdict": "FAIL",
+    "summary": {
+      "api": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "build_info": {
+        "failed": 1,
+        "passed": 34,
+        "total": 35
+      },
+      "bundle": {
+        "failed": 0,
+        "passed": 11,
+        "total": 11
+      },
+      "delivery": {
+        "failed": 2,
+        "passed": 17,
+        "total": 19
+      },
+      "extras": {
+        "failed": 1,
+        "passed": 47,
+        "total": 48
+      },
+      "files": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "final": {
+        "failed": 0,
+        "passed": 15,
+        "total": 15
+      },
+      "pkg": {
+        "failed": 1,
+        "passed": 14,
+        "total": 15
+      },
+      "pkgtool": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      },
+      "report": {
+        "failed": 0,
+        "passed": 51,
+        "total": 51
+      },
+      "reproduce": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      },
+      "runtime": {
+        "failed": 10,
+        "passed": 10,
+        "total": 20
+      },
+      "split": {
+        "failed": 3,
+        "passed": 9,
+        "total": 12
+      }
+    },
+    "failure_count": 18,
+    "key_failures": [
+      "runtime.boot.extract.*: analysis/gameplay/blueprint_probe.json, analysis/gameplay/extracted/event_scripts/title.json, analysis/video/video_inventory.json absent from extracted package (verified 0/3)",
+      "runtime.manifest.not_stale_action_policy: manifest sha256 1df0c144... == stale action-policy manifest (must differ)",
+      "runtime.movies.mismatch_indices: 19/85 manifest rows mismatched (indices 0,2-13,51,68-70,83,84); manifest_output_bytes 376766973 vs 118386369",
+      "report.extras.count_runtime: 318 vs required 321; split part-aa/part-ab present / interim TEST-ONLY labels present",
+      "extract: 419 files vs required 421; embedded ELF expected d6942f9a (7,950,664 B, interim), eboot 7922a2a2"
+    ],
+    "peer_byte_note": "agent-15 #p93 reported interim ELF d6942f9a also contains the MSYS-mangled shader default string at 0x4D898B (peer evidence, not re-scanned by agent-4; interim ELF not present on this RDP)."
+  },
+  "candidate_artifacts_audited": [
+    {
+      "builder": "agent-14 final_out",
+      "pkg_sha256": "2f3fd939f7e6bf7f4e616fabcca4a7f5e9de17c34053e4496a711a6bbd40498e",
+      "pkg_bytes": 2784821248,
+      "gofile_url": "https://gofile.io/d/dww6Xc9S",
+      "embedded_elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "elf_verdict": "REJECTED (host-mangled shader default string in ELF)",
+      "other_metadata": {
+        "extras": 321,
+        "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "manifest_copies": 3,
+        "pkg_validate": "28/0",
+        "pkg_extract": "421/421",
+        "note": "build-info extra_file_count=0 (stale script pre-patch)"
+      },
+      "independently_verified_by_agent4": "metadata only (from local copies of a14 report/build-info); fresh download aborted by agent-4 after ELF reject notice"
+    },
+    {
+      "builder": "agent-14 final_out2",
+      "pkg_sha256": "9619874f79ec242191dc9bcefbba6c89284887c36dfe8299519618ceb0e9f906",
+      "pkg_bytes": 2784821248,
+      "gofile_url": "https://gofile.io/d/N2uNRxCH",
+      "embedded_elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "elf_verdict": "REJECTED (host-mangled shader default string in ELF; eboot c1780dc1)",
+      "other_metadata": {
+        "extras": 321,
+        "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "manifest_copies": 3,
+        "pkg_validate": "28/0",
+        "pkg_extract": "421/421",
+        "a24_tree_audit": "PASS 32/32",
+        "a12_verifier_pre_pin_update": "PASS 160/160 (superseded: a12 @e9e2b904 rejects be81fbd2)"
+      },
+      "independently_verified_by_agent4": "not downloaded end-to-end; rejected on ELF identity before download completed (download process killed)"
+    },
+    {
+      "builder": "agent-24 / agent-30 fixed-ELF build",
+      "out_dir": "C:/dgps4-a30/work/p93_agent24_fixed/out",
+      "pkg_sha256": "6a334b321d6badcfa4aa125829d0fca527aad26ef36d21b2adb1d6ff81764823",
+      "pkg_bytes": 2784821248,
+      "embedded_elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "elf_verdict": "CLEAN host-path tokens (verified by agent-4 byte scan); eboot 5f8b231a",
+      "metadata": {
+        "report_status": "ok",
+        "generated_utc": "2027-01-01T00:15:31Z",
+        "extras": 321,
+        "extra_asset_total_bytes": 191388946,
+        "boot_pins_present": 3,
+        "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "manifest_copies": 3,
+        "pkg_validate": "28/0",
+        "pkg_extract": "421/421",
+        "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "caveats": [
+        "build-info.txt came from old build-ps4-full-package.sh: extra_file_count=0 (false; report extra_asset_file_count=321) and no prepared_movies_manifest_sha256 field",
+        "source tree is /c/dgps4-a30/work/p93_a48/tree (pre-p95; fixed ELF f5f288ed built from ef7b95f4+5 p28 files per agent-15/29), not p95 head a900566a or owner p87 merge",
+        "not uploaded/published at evidence generation time; not downloaded/extracted by agent-4"
+      ],
+      "elf_verdict_summary": "ELF fixed; metadata stale-script and source-tree caveats -> NOT FINAL"
+    },
+    {
+      "builder": "agent-59 p93_a59_final/out (fixed-ELF build)",
+      "pkg_sha256": "85696293147fe7373374c93aed914cef5e0db5ca0f3d7753214d80dc7cba57e0",
+      "pkg_bytes": 2784821248,
+      "embedded_elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "elf_verdict": "CLEAN host-path tokens (agent-4 byte scan of f5f288ed); eboot 75457076",
+      "metadata": {
+        "report_status": "ok",
+        "generated_utc": "2027-01-01T00:18:25Z",
+        "extras": 321,
+        "extra_asset_total_bytes": 191388946,
+        "build_info_extra_file_count": 321,
+        "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "pkg_validate": "28/0",
+        "pkg_extract": "421/421",
+        "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "split_release": 0
+      },
+      "peer_verification": "agent-44 reported extracted uroot=422 files, 3/3 boot pins, 3x manifest 370f53cf, 7 shaders, closure harness 50/50 PASS, build-info complete; agent-6 reported payload 29/30 with only failure build_info.elf_sha_not_stale_source (ef7-era F5F288ED has synthetic 100-coin victory hook; tree pre-p95)",
+      "caveats": [
+        "ELF/tree is ef7b95f4+p28 era (F5F288ED), NOT p95/p87; agent-6/17 recommend p95+p87 ELF a1b86d9f (8,561,560 B) as canonical",
+        "not downloaded/extracted by agent-4; metadata copied from a30 out/build-info.txt + package-report.json"
+      ],
+      "verdict": "fixed-ELF payload complete with correct build-info, but stale-source tree (F5F288ED) -> NOT FINAL under current canonical-tree recommendation"
+    },
+    {
+      "builder": "agent-44 p93_a44_final_p95p87 (in progress at evidence generation)",
+      "out_dir": "C:/dgps4-a30/work/p93_a44_final_p95p87/out",
+      "planned_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "planned_elf_bytes": 8561560,
+      "elf_verdict": "CLEAN host-path tokens (agent-4 byte scan: 0 C:/, 1 /app0/assets/shaders @0x5459b5)",
+      "status": "in progress at evidence time: only create-fself.log, eboot, elf/oelf headers/logs present; no PKG yet; not verified"
+    }
+  ],
+  "conclusion": "Interim TEST-ONLY 6c411665 had two independent crash causes: (1) three boot-required files missing from the package (AssetMissing Boot.umap reproduced by agent-4 boot-slice negative controls), and (2) host-mangled GNM shader default path in the interim ELF (peer byte scan). Both a14 uploaded packages still embed the mangled-shader-path ELF be81fbd2 and must not ship; the a30 fixed-ELF build fixes the ELF/321 extras/boot pins but is not from the canonical p95 tree and has stale-script build-info metadata; no published, independently downloaded final v2.1 package exists -> release_artifacts/p30_release remain BLOCKED. Update: agent-59 fixed-ELF PKG 85696293 has complete fixed build-info and payload (peer-verified) but uses the ef7-era F5F288ED ELF; agent-6/17/44 recommend the p95+p87 clean ELF a1b86d9f (byte-scanned clean by agent-4) as canonical, and an agent-44 build from that ELF was still in progress at evidence time."
+}

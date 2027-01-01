@@ -1,0 +1,37 @@
+{
+  "schema": "dgps4.p95.parity-audit-refresh.v1",
+  "generated_utc": "2027-01-01T00:23:31Z",
+  "parity_tool_present": true,
+  "manifest_present": true,
+  "host_binary": "dg_runtime_app_tests.exe",
+  "entries_total": 9,
+  "original_entries": 3,
+  "synthetic_entries": 6,
+  "gate": {
+    "rc": 1,
+    "pass": false,
+    "coverage_ok": true,
+    "require_original": true,
+    "gate_entries_passed": 6,
+    "gate_entries_failed": 0,
+    "host_smoke_ok": false,
+    "entries_total": 9,
+    "notes": [
+      "synthetic entries are clearly labelled harness unit vectors, not game evidence"
+    ]
+  },
+  "port_vs_original_reports": [
+    {
+      "path": "analysis/parity/p89_port_vs_original.json",
+      "verdict": "ORIGINAL_PARITY_GAP",
+      "summary": "Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutscene', 'load', 'menu', 'pause', 'result', 'search', 'settings'].",
+      "ok": false
+    }
+  ],
+  "blockers": [
+    "parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+    "original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)"
+  ],
+  "original_parity_ok": false,
+  "status": "BLOCKED"
+}

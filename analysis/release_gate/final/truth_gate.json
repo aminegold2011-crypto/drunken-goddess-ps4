@@ -1,9 +1,9 @@
 {
   "schema": "dg.release_truth_gate/1",
-  "generated_utc": "2026-12-30T15:29:13Z",
+  "generated_utc": "2027-01-01T00:20:27Z",
   "tree": {
-    "root": "agent-2/p85-candidate",
-    "head": "21941ba2f35aac351bf7cf1c9632696402fa1878",
+    "root": "C:\\dgps4-a4\\repo",
+    "head": "a900566a502579624460917ada274978ec62195b",
     "dirty": true
   },
   "inputs": {
@@ -12,8 +12,8 @@
     "run_dir": "",
     "src_dir": "src",
     "with_device_selftest": true,
-    "signoff_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
-    "device_testing_sha256": "a3afd99f569b39646bbcfca14f33cd2c1c37c0fd9793358f967f728b217aa06f"
+    "signoff_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+    "device_testing_sha256": "cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0"
   },
   "truth_errors": [],
   "warnings": [],
@@ -44,7 +44,7 @@
       "fail": 0,
       "unknown": 0
     },
-    "gate_table_line": 70,
+    "gate_table_line": 48,
     "gate_keys": [
       "boot",
       "gnm_firstlight",
@@ -253,7 +253,7 @@
   "marker_scan": {
     "skipped": false,
     "summary": {
-      "files_scanned": 460,
+      "files_scanned": 582,
       "files_scanned_probe": 5,
       "all_full": true,
       "all_covered": true,
@@ -352,9 +352,9 @@
       "locations": [
         "src/render/ps4/ps4_firstlight_main.cpp:120",
         "src/render/ps4/ps4_firstlight_main.cpp:135",
-        "src/render/ps4/ps4_video_smoke_main.cpp:506",
-        "src/ui/ps4/ps4_ui2d_main.cpp:143",
-        "src/ui/ps4/ps4_ui2d_main.cpp:204"
+        "src/render/ps4/ps4_video_smoke_main.cpp:673",
+        "src/render/ps4/ps4_video_smoke_main.cpp:1017",
+        "src/ui/ps4/ps4_ui2d_main.cpp:235"
       ]
     },
     {
@@ -362,7 +362,7 @@
       "description": "ui_2d: RESULT PASS",
       "coverage": "full",
       "locations": [
-        "src/ui/ps4/ps4_ui2d_main.cpp:225"
+        "src/ui/ps4/ps4_ui2d_main.cpp:315"
       ]
     },
     {
@@ -413,7 +413,7 @@
       "coverage": "full",
       "locations": [
         "src/ps4_app/device_markers.h:76",
-        "src/render/ps4/ps4_video_smoke_main.cpp:528"
+        "src/render/ps4/ps4_video_smoke_main.cpp:1041"
       ]
     },
     {
