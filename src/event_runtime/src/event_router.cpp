@@ -642,8 +642,9 @@ void RuntimeGameplayService::on_gameplay_event(
 
 bool RuntimeGameplayService::apply_battle_overkill(
     int fam_intoxication, int fam_alcohol_max,
-    const gameplay::scoring::ScoringHooks& hooks) {
-  return apply_fam_overkill(state_, fam_intoxication, fam_alcohol_max, hooks);
+    const gameplay::scoring::ScoringHooks& hooks, bool player_busted) {
+  return apply_fam_overkill(state_, fam_intoxication, fam_alcohol_max, hooks,
+                            player_busted);
 }
 
 int RuntimeGameplayService::count_kind(std::string_view kind) const {

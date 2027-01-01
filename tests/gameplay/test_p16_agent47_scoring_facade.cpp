@@ -59,9 +59,9 @@ JsonValue make_fam(long long alcohol, long long alcohol_max) {
   return JsonValue::make_object(std::move(o));
 }
 
-JsonValue make_status() {
+JsonValue make_status(bool player_busted = false) {
   JsonValue::Object o;
-  o["byte_0x120"] = JsonValue::make_number(0.0);
+  o["byte_0x120"] = JsonValue::make_number(player_busted ? 1.0 : 0.0);
   return JsonValue::make_object(std::move(o));
 }
 
@@ -476,6 +476,28 @@ DG_TEST(p16_agent47_coin_signed_step_and_victory_parity) {
   below_margin.alcohol_score = 42;
   below_margin.overkill_excess = 8;
   DG_CHECK_EQ(evaluate_victory_coin_reward(below_margin, ScoringHooks{}).coins, 84);
+  // IsFamOverkill 0x144df26b0 requires playerStatus.byte_0x120 == 0: a
+  // busted player suppresses the 5*12=60 overkill bonus even at excess 12.
+  VictoryCoinInput busted_input = base_input;
+  busted_input.player_busted = true;
+  const VictoryCoinReward busted =
+      evaluate_victory_coin_reward(busted_input, ScoringHooks{});
+  const JsonValue busted_status = make_status(true);
+  const JsonValue busted_fam = make_fam(42, 30);
+  JsonValue::Object busted_player_obj;
+  busted_player_obj["alcohol"] = JsonValue::make_number(0.0);
+  const JsonValue busted_player =
+      JsonValue::make_object(std::move(busted_player_obj));
+  const JsonValue level_multiplier_busted;
+  const rec::VictoryCoinReward busted_expected = rec::calc_victory_coin_reward(
+      &busted_fam, &busted_player, &level_multiplier_busted, &rule, 1.0, 1.0,
+      &busted_status);
+  DG_CHECK(busted.resolved);
+  DG_CHECK_EQ(busted.coins_before_multipliers, 84);
+  DG_CHECK_EQ(busted.coins, 84);
+  DG_CHECK_EQ(busted.coins_before_multipliers,
+              static_cast<int>(busted_expected.pre_multiplier_reward));
+  DG_CHECK_EQ(busted.coins, static_cast<int>(busted_expected.reward));
   VictoryCoinInput double_input = base_input;
   double_input.fam_rule_coin_multiplier = 2;
   double_input.has_miser_soul = true;
@@ -578,6 +600,34 @@ DG_TEST(p16_agent47_deck_bonus_and_overkill_parity) {
   DG_CHECK(evaluate_overkill(24, 14, ScoringHooks{}).overkill);
   DG_CHECK_EQ(evaluate_overkill(10, 20, ScoringHooks{}).excess, 0);
   DG_CHECK_EQ(evaluate_overkill(24, 14, ScoringHooks{}).reference_margin, 10);
+  // Player Busted byte +0x120: IsFamOverkill 0x144df26b0 returns false even
+  // when Fam excess 10 reaches margin 10.
+  const JsonValue busted_status = make_status(true);
+  const JsonValue fam24 = make_fam(24, 14);
+  DG_CHECK(!rec::is_fam_overkill(&fam24, &busted_status, &rule));
+  const OverkillEvaluation busted_eval =
+      evaluate_overkill(24, 14, ScoringHooks{}, true);
+  DG_CHECK(busted_eval.player_busted);
+  DG_CHECK(!busted_eval.overkill);
+  DG_CHECK_EQ(busted_eval.excess, 10);
+  DG_CHECK_EQ(busted_eval.reference_margin, 10);
+  DG_CHECK(busted_eval.resolved);
+  DG_CHECK(!evaluate_overkill(24, 14, ScoringHooks{}).player_busted);
+  // The predicate hook receives the corrected reference (false) when the
+  // player is busted.
+  bool hook_saw_busted_reference = false;
+  ScoringHooks busted_hooks;
+  busted_hooks.overkill_predicate = [&](int intox, int max, bool reference) {
+    if (intox == 24 && max == 14 && !reference) {
+      hook_saw_busted_reference = true;
+    }
+    return false;
+  };
+  const OverkillEvaluation busted_overridden =
+      evaluate_overkill(24, 14, busted_hooks, true);
+  DG_CHECK(hook_saw_busted_reference);
+  DG_CHECK(busted_overridden.player_busted);
+  DG_CHECK(!busted_overridden.overkill);
 
   // Predicate hook receives the recovered reference answer.
   bool seen = false;

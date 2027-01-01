@@ -258,8 +258,11 @@ class RuntimeGameplayService final : public GameplayService {
   // Rule+0xec CDO 10) and stores state.battle.fam_overkill so
   // BCS_ChobiCondition_FamOverkill reflects the current battle round.
   // Returns the evaluated predicate.
+  // player_busted mirrors the player status byte +0x120 required to be 0
+  // by IsFamOverkill (0x144df26b0).
   bool apply_battle_overkill(int fam_intoxication, int fam_alcohol_max,
-                             const gameplay::scoring::ScoringHooks& hooks = {});
+                             const gameplay::scoring::ScoringHooks& hooks = {},
+                             bool player_busted = false);
   const std::vector<std::string>& applied() const { return applied_; }
   const std::vector<story::OutputEvent>& events() const { return events_; }
   int count_kind(std::string_view kind) const;

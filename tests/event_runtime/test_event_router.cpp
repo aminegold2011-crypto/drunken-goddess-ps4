@@ -437,6 +437,14 @@ TEST_CASE("event_router.runtime_gameplay_apply_battle_overkill") {
   CHECK(!state.battle.fam_overkill);
   CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
 
+  // Player Busted (+0x120) suppresses FamOverkill at excess 10.
+  CHECK(!gameplay.apply_battle_overkill(60, 50, {}, true));
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  CHECK(gameplay.apply_battle_overkill(60, 50));
+  CHECK(state.battle.fam_overkill);
+  CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
+
   // ScoringHooks.overkill_predicate overrides the recovered predicate.
   dg::gameplay::scoring::ScoringHooks suppress;
   suppress.overkill_predicate = [](int, int, bool) { return false; };

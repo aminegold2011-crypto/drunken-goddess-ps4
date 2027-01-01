@@ -566,6 +566,13 @@ TEST_CASE("event_conditions.level_and_fam_bridges") {
   CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
   CHECK(!er::apply_fam_overkill(state, 59, 50));
   CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  // Player Busted (+0x120) suppresses FamOverkill even at excess 10.
+  CHECK(!er::apply_fam_overkill(state, 60, 50, gscoring::ScoringHooks{}, true));
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  CHECK(er::apply_fam_overkill(state, 60, 50));
+  CHECK(state.battle.fam_overkill);
+  CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
   gscoring::ScoringHooks hooks;
   hooks.overkill_predicate = [](int intoxication, int alcohol_max,
                                 bool reference) {
