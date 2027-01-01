@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-2",
   "branch": "agent-2/session-log",
-  "latest": "20261231T234524Z-sesd3181",
-  "updated_at": "2026-12-31T23:45:25Z",
+  "latest": "20270101T003427Z-sesd317a",
+  "updated_at": "2027-01-01T00:34:39Z",
   "seasons": [
     {
       "id": "20261231T134121Z-sesd33aa",
@@ -32,6 +32,20 @@
       "json": "history/20261231T234524Z-sesd3181.json",
       "md_bytes": 6480,
       "json_bytes": 6559
+    },
+    {
+      "id": "20270101T003427Z-sesd317a",
+      "archived_at": "2027-01-01T00:34:27Z",
+      "session_id": "ses_d317ab574ffer3FliBxTsmTtv7",
+      "title": "p95 release gate rerun",
+      "reason": "free_limit_replace",
+      "run_id": "53057412761",
+      "session_updated": "2027-01-01T00:34:18Z",
+      "message_count": 228,
+      "md": "history/20270101T003427Z-sesd317a.md",
+      "json": "history/20270101T003427Z-sesd317a.json",
+      "md_bytes": 1205699,
+      "json_bytes": 1293081
     }
   ]
 }
