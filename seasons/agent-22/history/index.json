@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-22",
   "branch": "agent-22/session-log",
-  "latest": "20270101T012941Z-sesd3148",
-  "updated_at": "2027-01-01T01:29:42Z",
+  "latest": "20270101T020159Z-sesd311d",
+  "updated_at": "2027-01-01T02:02:00Z",
   "seasons": [
     {
       "id": "20261231T134019Z-sesd33ab",
@@ -46,6 +46,20 @@
       "json": "history/20270101T012941Z-sesd3148.json",
       "md_bytes": 1011894,
       "json_bytes": 1085140
+    },
+    {
+      "id": "20270101T020159Z-sesd311d",
+      "archived_at": "2027-01-01T02:01:59Z",
+      "session_id": "ses_d311d3ba6ffeO7B0n5MjkV3hBQ",
+      "title": "p95 release gate and PS4 crash",
+      "reason": "free_limit_replace",
+      "run_id": "53063376415",
+      "session_updated": "2027-01-01T02:01:50Z",
+      "message_count": 121,
+      "md": "history/20270101T020159Z-sesd311d.md",
+      "json": "history/20270101T020159Z-sesd311d.json",
+      "md_bytes": 768228,
+      "json_bytes": 817729
     }
   ]
 }
