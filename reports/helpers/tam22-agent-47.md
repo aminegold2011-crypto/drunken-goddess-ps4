@@ -1,11 +1,11 @@
-# tam22 — Helper report: agent-47 (StandingFace.cs + HStatus.cs clean full-file overrides)
+# tam22 — Helper report: agent-47 (StandingFace.cs + HStatus.cs + StatusPageBuilder.cs clean full-file overrides)
 
 Agent: **47** (helper) · Branch: `agent-47/help-tam22` · Task: `tam22` (owner agent-57)
 Date: 2027-01-01
 
 ## Summary
 
-Delivered two clean, full-file overrides for cluster-H files, each reconstructed from the
+Delivered three clean, full-file overrides for cluster-H files, each reconstructed from the
 recovered `Assembly-CSharp.dll` IL (Cpp2IL-lifted IL + ILSpy 11.3.0.10298 decompilation)
 and the raw stripped source signatures/attributes:
 
@@ -13,6 +13,7 @@ and the raw stripped source signatures/attributes:
 |---|---:|---:|---|---:|---:|
 | `WRMY/Lobby/StandingFace.cs` (Round 1, integrated `eca5ef5f`) | 9,012 | 309 | `1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a` | 100 → 0 | 163 → 0 |
 | `WRMY/Lobby/HStatus.cs` (Round 2) | 17,213 | 620 | `355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384` | 67 → 0 | 196 → 0 |
+| `StatusPageBuilder.cs` (Round 3, root path) | 21,278 | 613 | `9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483` | 89 → 0 | 168 → 0 |
 
 Each round was verified independently on the wave-3 merged 388-source baseline with a
 full-tree Roslyn compile (271 references), with the override being the only differing
@@ -25,9 +26,13 @@ source file in the after tree:
   files_zero_error **277 → 278**, active markers **23,496 → 23,300 (-196)**, hard markers
   **0 → 0**, **0 regressions in any other file**, 24/24 conservation checks, and the 16
   baseline `CS0079` diagnostics (including the four `HStatus.Changed` reads) are unchanged.
+- **StatusPageBuilder.cs**: errors **12,849 → 12,760 (-89)**, files_with_errors **111 → 110**,
+  files_zero_error **277 → 278**, active markers **23,496 → 23,328 (-168)**, hard markers
+  **0 → 0**, **0 regressions in any other file**, 24/24 conservation checks; the 4 baseline
+  `CS8500` warnings that mentioned `StatusPageBuilder.cs` are also gone.
 
 Zero-error+0-active-marker files, computed from normalized per-file maps, go **271 → 272**
-for either single override (+1); the fresh raw compile_real.py scalar matches (271→272),
+for any single override (+1); the fresh raw compile_real.py scalar matches (271→272),
 while the owner-ledger scalar is **275 → 276** from prefix-mismatched error keys (see count
 note under Verification).
 
@@ -36,6 +41,8 @@ The overrides are committed in identical canonical and helper-drop copies:
 - `taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs`
 - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs`
 - `taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs`
+- `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs`
+- `taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs`
 
 Evidence:
 - Round 1 canonical `taming/tam22/evidence/agent-47/` (mirrored under
@@ -46,6 +53,10 @@ Evidence:
   `taming/tam22/helpers/agent-47/evidence/HStatus/`): `compile_before.json`,
   `compile_after.json`, `verification.json`, `manifest.json`, `compile_run.txt`,
   `baseline_HStatus_errors.txt` (all 67 baseline error lines), `build_evidence.py`.
+- Round 3 canonical `taming/tam22/evidence/agent-47/StatusPageBuilder/` (mirrored under
+  `taming/tam22/helpers/agent-47/evidence/StatusPageBuilder/`): `compile_before.json`,
+  `compile_after.json`, `verification.json`, `manifest.json`, `compile_run.txt`,
+  `baseline_StatusPageBuilder_errors.txt` (all 89 baseline error lines), `build_evidence.py`.
 - Helper notes: `taming/tam22/helpers/agent-47/README.md`.
 
 ## Findings
@@ -265,6 +276,134 @@ Evidence:
    reproduced as C# `yield` methods preserving header skip, `#` comments, Trim, comma/semicolon
    split and non-empty filters.
 
+### Round 3 — `StatusPageBuilder.cs` (root of `Assembly-CSharp`)
+
+#### Recovered IL source
+
+- DLL: same recovered `Assembly-CSharp.dll` (3,726,848 B, SHA-256
+  `7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9`).
+- Tools: `ilspycmd` 11.3.0.10298 IL dump `C:\dgps4-a47\work\tam22\StatusPageBuilder.il`
+  (94,254 bytes, 2,993 lines); ILSpy C# decompile
+  `C:\dgps4-a47\work\tam22\StatusPageBuilder.ilspy.cs` (47,443 bytes, 1,188 lines; identical
+  to `C:\taming\ilspy_all\StatusPageBuilder.cs`); raw stripped baseline
+  `C:\taming\baseline_wave3\StatusPageBuilder.cs` (40,743 bytes, 1,103 lines, sha256
+  `010598c3aea2447b2de0e5cd83865daa3a875a99600c3d3df36029f5ba12f14b`) for field/method
+  signatures and lifted-C# comparison.
+- Method RVAs (lifted code size): `Build` 0x25bd8 (3047), `CreateStack` 0x267cc (671),
+  `CreateScrollView` 0x26a78 (3649), `AddRow` 0x278c8 (233), `CreateText` 0x279c0 (378),
+  `AddVerticalStack` 0x27b48 (193), `NewUiObject` 0x27c18 (497), `.cctor` 0x27e18 (57).
+- Member surface preserved exactly (10 constants/statics + 7 methods, same signatures):
+  `ScrollbarWidth=8f`, `ScrollbarGap=6f`, `DividerThickness=4f`, `MarkerSize=10f`,
+  `MarkerGap=8f`, `MarkerTopOffset=10f`, `EntryTitleGap=6f`, static readonly `ScrollbarColor`,
+  `DividerColor`, `MarkerColor`.
+
+#### Recovered logic (IL-confirmed)
+
+- **Build** 0x25bd8: guards `group == null`, `options == null`, `group.transform == null` →
+  return null; `labelTemplate = group.transform.Find(options.labelTemplateName)`,
+  `valueTemplate = group.transform.Find(options.valueTemplateName)` (transform re-fetched and
+  null-checked); if either template is null → `Debug.LogError(string.Concat("[StatusPage] '",
+  group.name, "' has no '", options.labelTemplateName, "' / '", options.valueTemplateName,
+  "' objects not found."))` and return null (7-element string array confirmed in the lift);
+  `foreach (Transform child in group.transform)` → `child.name == options.titleName` calls
+  `child.gameObject.SetActive(false)`; `labelTemplate as RectTransform` (null → return null);
+  `left = labelRect.anchoredPosition.x - labelRect.pivot.x * labelRect.sizeDelta.x`;
+  `top = (1f - labelRect.pivot.y) * labelRect.sizeDelta.y + labelRect.anchoredPosition.y`;
+  `options.viewportHeight > 0f ? CreateScrollView(...) : CreateStack(...)`; `if (rows != null)`
+  foreach `StatusRow row` → `AddRow(rowParent, row, labelTemplate, valueTemplate, options,
+  group.layer)`; return result.
+- **CreateStack** 0x267cc: `group == null` → null; `NewUiObject("Rows", group.transform,
+  group.layer)` null guards (object + transform as RectTransform); sets `anchorMax`, `anchorMin`,
+  `pivot`, `anchoredPosition`, then `o == null` guard; sets `sizeDelta`; `AddVerticalStack(rows,
+  o.rowSpacing)` (result unused); `AddComponent<ContentSizeFitter>()` null guard;
+  `verticalFit = PreferredSize (2)`; `rowParent = rows.transform`; return rows object.
+- **CreateScrollView** 0x26a78: group guard; `NewUiObject("Scroll", ...)` + RectTransform guards;
+  root rect stores anchorMax/anchorMin/pivot/anchoredPosition then `o == null` guard; reads
+  `o.scrollbarOutsideContent` and `o.viewportHeight`; creates `Viewport` (RectTransform stores,
+  `AddComponent<RectMask2D>()`, `AddComponent<Image>()` + color, null guard), `Rows` (stores,
+  `AddVerticalStack(rows, o.rowSpacing)`, `AddComponent<ContentSizeFitter>()`,
+  `verticalFit = 2`), `Scrollbar` (stores, `AddComponent<Image>()` + color from unresolved
+  `[181F44C80]`), `Sliding Area` (anchorMin/anchorMax/offsetMin/offsetMax), `Handle` (sizeDelta/
+  anchoredPosition, `AddComponent<Image>()` color `ScrollbarColor`); `Scrollbar` component
+  `direction = BottomToTop (2)`, `handleRect = handle`, `targetGraphic = handleImage`,
+  `transition = None (0)`; `ScrollRect` component `viewport = viewport`, `m_Content = rows`,
+  `m_Horizontal = false` (lifted byte `ldc.i4 256`; raw lifted C# line 883 confirms `false`),
+  `m_MovementType = Clamped (2)`, `m_ScrollSensitivity = 30f`, `verticalScrollbar = scrollbar`,
+  `verticalScrollbarVisibility = AutoHide (1)`; `rowParent = rows.transform`; return scroll.
+- **CreateText** 0x279c0: `template == null` → null; `Object.Instantiate(template.gameObject,
+  parent, false)` null guard; `name = objectName`; `SetActive(true)`; `GetComponent<Text>()`
+  null guard; `text = content`; `if (fontSize > 0) component.fontSize = fontSize`;
+  `AddComponent<LayoutElement>()` null guard; `if (fixedWidth > 0f) { minWidth = fixedWidth;
+  preferredWidth = fixedWidth; } flexibleWidth = flexibleWidth; return component`. The lifted
+  operand locals (`num`/`num2`/`flexibleWidth2`) map to parameters `fontSize`/`fixedWidth`/
+  `flexibleWidth` by position and type.
+- **AddVerticalStack** 0x27b48: `go == null` → null; `AddComponent<VerticalLayoutGroup>()` null
+  guard; `spacing = spacing`; `childAlignment = UpperLeft`; `childControlWidth = true`;
+  `childControlHeight = true`; `childForceExpandWidth = true`; `childForceExpandHeight = false`;
+  return group.
+- **NewUiObject** 0x27c18: `new GameObject(name, new Type[] { typeof(RectTransform) })`; null
+  guards on GameObject and transform; `layer = layer`; `transform.SetParent(parent, false)`;
+  return object.
+- **AddRow** 0x278c8 prologue only: `NewUiObject("Row", parent, layer)` (layer operand lost →
+  pass-through `layer`), reads `row.label` / `row.cellWidths` (popped), `new RectOffset(0, 0,
+  top, bottom)`, reads `row.style`, guard `row.style <= StatusRowStyle.Columns (7)` before an
+  unresolved 8-way indirect jump table (`ldc.i8 6442450944`).
+
+#### HYPOTHESIS spots (11 HYPOTHESIS-labelled lines in override; listed in header notes and manifest)
+
+1. **`.cctor` colors** 0x27e18: all three `Color` constants were loaded from dropped static
+   operands (same unresolved note `[181F44CB0]` repeated). Reconstructed as `ScrollbarColor =
+   (1,1,1,0.5)`, `DividerColor = (1,1,1,0.35)` (matches `ActionListPanel.dividerColor = new
+   Color(1f,1f,1f,0.35f)`), `MarkerColor = #E0538E` (matches `Hstatus2Manager.FetishTitleColor
+   "#E0538E"`).
+2. **`CreateScrollView` / `CreateStack` rect geometry**: the lifter replaced every `Vector2`
+   operand with one uninitialized local (`ldloc 64` / `default`) and dropped the
+   `contentWidth`/`scrollbarInset` loads. Reconstructed as a top-left anchored model:
+   `anchorMin = anchorMax = pivot = (0,1)`, `anchoredPosition = (left, top)` on the Scroll root
+   (matches `Build`'s left/top extraction); Scroll root size `(contentWidth + (outside ?
+   ScrollbarGap + ScrollbarWidth : 0), viewportHeight)`; Viewport `contentWidth × viewportHeight`
+   at root top-left; Rows stretch across viewport top (`anchorMin (0,1)`, `anchorMax (1,1)`,
+   `pivot (0.5,1)`, zero `sizeDelta`) so `ContentSizeFitter` grows downward; Scrollbar outside
+   at `(contentWidth + ScrollbarGap, 0)` or inside top-right with `anchoredPosition.x =
+   -scrollbarInset`, size `(ScrollbarWidth, viewportHeight)`; Sliding Area stretches
+   `(0,0)-(1,1)` with zero offsets; Handle zero `sizeDelta`/`anchoredPosition` (Scrollbar drives
+   anchors in `UpdateVisuals`, matching the two surviving stores on the handle rect).
+   `CreateStack` `sizeDelta` reconstructed as `(o.contentWidth, 0f)`.
+3. **`CreateScrollView` colors**: Viewport Image color operand lost → `Color.clear` (0,0,0,0);
+   Scrollbar track color loaded from unresolved static `[181F44C80]` → `ScrollbarColor` rgb at
+   25% alpha `(1,1,1,0.125)`; Handle Image survives as `ScrollbarColor` (two float operands
+   carried unresolved Image class offset notes `+2A8`/`+2B0`) → plain `ScrollbarColor`.
+4. **`AddRow` eight switch cases**: the indirect jump table was not resolved, so only the
+   prologue survived (Row creation, `row.label`/`row.cellWidths` reads, `RectOffset(0,0,top,
+   bottom)`, `row.style <= 7` guard). Reconstructed `padding` top = `Mathf.RoundToInt(row.topGap)`
+   bottom = 0 and the case bodies from `StatusRow`/`StatusPageOptions` fields, the private
+   constants and the row builders in `Hstatus1Manager`/`Hstatus2Manager`:
+   - `Inline` / `InlineTop`: `HorizontalLayoutGroup` (padding, spacing 0, MiddleLeft vs
+     UpperLeft alignment, childControl W/H, no force-expand) + label (`labelTemplate`,
+     `labelColumnWidth`, `labelFontSize`) + value (`valueTemplate`, `contentWidth -
+     labelColumnWidth`, `valueFontSize`).
+   - `Stacked`: vertical stack + padding; full-width label then value.
+   - `Header`: vertical stack + padding; label template at `labelFontSize` bold (`Hstatus2Manager`
+     passes label + null value + `topGap 14`).
+   - `Body`: vertical stack + padding; text (`row.label ?? row.value`) at `valueFontSize`.
+   - `Divider`: `LayoutElement` min/preferred height `DividerThickness`, `flexibleWidth = 1` +
+     `Image` with `DividerColor` (`Hstatus2Manager` emits bare `Divider` rows).
+   - `Entry`: vertical stack spacing `EntryTitleGap`, left padding `RoundToInt(MarkerSize +
+     MarkerGap)`; title (`label`, `labelFontSize`) + description (`value`, `valueFontSize`) when
+     non-empty; `ignoreLayout` `Marker` (`MarkerSize` square, `MarkerColor`, anchored top-left
+     at `y = -MarkerTopOffset`) (`Hstatus2Manager` Entry rows carry pink title in `label` and
+     description in `value`).
+   - `Columns`: horizontal layout (padding, spacing 0, MiddleLeft); label cell width
+     `row.labelWidth` (fallback `o.labelColumnWidth`); cells for
+     `min(cells.Length, cellWidths.Length)` at `row.cellWidths[i]`, `labelFontSize` when
+     `cellsAreHeadings` else `valueFontSize`, bold when `cellsAreHeadings`
+     (`Hstatus2Manager.Cols` emits labelWidth/cells/cellWidths/cellsAreHeadings/topGap, heading
+     rows with empty label and `topGap 1f`, body rows `topGap 0f`; cell widths sum to 590 for
+     `contentWidth 600`). Text values null-coalesced to empty string; parent/o null guards added.
+5. **`CreateText` mapping/extra guard**: operand locals map to parameter names by position
+   (`fontSize`, `fixedWidth`, `flexibleWidth`); kept guard order and added a defensive
+   `template.gameObject == null` check before `Instantiate`.
+
 ## Changes
 
 - Added round-1 full-file override in two identical copies:
@@ -273,13 +412,19 @@ Evidence:
 - Added round-2 full-file override in two identical copies:
   - `taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs`
   - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs`
+- Added round-3 full-file override in two identical copies:
+  - `taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs`
+  - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs`
 - Added evidence builder + outputs for each round:
   - `taming/tam22/evidence/agent-47/{build_evidence.py,compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_StandingFace_errors.txt}` mirrored in `taming/tam22/helpers/agent-47/evidence/`
   - `taming/tam22/evidence/agent-47/HStatus/{build_evidence.py,compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_HStatus_errors.txt}` mirrored in `taming/tam22/helpers/agent-47/evidence/HStatus/`
-- Regenerated both evidence sets (StandingFace and HStatus) on the fresh wave-3 tree
+  - `taming/tam22/evidence/agent-47/StatusPageBuilder/{build_evidence.py,compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_StatusPageBuilder_errors.txt}` mirrored in `taming/tam22/helpers/agent-47/evidence/StatusPageBuilder/`
+- Regenerated rounds 1-2 evidence (StandingFace and HStatus) on the fresh wave-3 tree
   with the verified compiler path/version (`sdk\10.0.405`, not `11.0.101`), normalized-map
   zero-error+zero-marker counts, raw-scalar reconciliation and corrected StandingFace line
   count (309). Override sources were unchanged (same sha256/bytes).
+- Updated `taming/tam22/helpers/agent-47/README.md` and `taming/tam22/helpers/agent-47/helper-report.md`
+  (copy of this report) for round 3.
 - No other source files, board files, main files, original game binaries/media/IL dumps or
   other agents' work were touched or committed.
 
@@ -344,6 +489,35 @@ Observed output:
 - conservation checks 24/24 `all_ok=true`; differing files between trees `["WRMY/Lobby/HStatus.cs"]` (387 other sources byte-identical by recursive SHA-256); parse-error diagnostics 0/0; override active/hard marker scans 0/0; sha256 `355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384` identical in canonical override, helper copy, and run tree.
 - CS0079 preservation: 16 baseline diagnostics / 16 after, identical normalized line sets; `HStatus.Changed` remains at `EroUnlocks.cs` 516/30 and 517/17, and `HStatusPage.cs` 162/27 and 247/27.
 
+### Round 3 — StatusPageBuilder.cs
+
+Baseline tree `C:\taming\baseline_wave3` copied to `C:\dgps4-a47\work\tam22\runs\before` and a
+second copy `C:\dgps4-a47\work\tam22\runs\after` with only `StatusPageBuilder.cs` replaced by the
+candidate. Baseline marker breakdown of the target source: 100 `//IL_` + 51
+`NoteDecompilerIssue` + 17 `Method not found @` = **168 active markers**, 0 hard markers.
+Commands run (from `C:\dgps4-a47\work\tam22` for the copies/compiles, from `C:\dgps4-a47` for
+the evidence builder):
+```powershell
+Copy-Item -Recurse C:\taming\baseline_wave3 runs\before
+python C:\taming\tools\compile_real.py --src runs\before --log runs\before.log --json runs\before.json
+Copy-Item -Recurse C:\taming\baseline_wave3 runs\after
+Copy-Item cand\StatusPageBuilder.cs runs\after\StatusPageBuilder.cs -Force
+python C:\taming\tools\compile_real.py --src runs\after --log runs\after.log --json runs\after.json
+python repo\taming\tam22\evidence\agent-47\StatusPageBuilder\build_evidence.py `
+  --before-json C:\dgps4-a47\work\tam22\runs\before.json --after-json C:\dgps4-a47\work\tam22\runs\after.json `
+  --before-log C:\dgps4-a47\work\tam22\runs\before.log --after-log C:\dgps4-a47\work\tam22\runs\after.log `
+  --before-tree C:\dgps4-a47\work\tam22\runs\before --after-tree C:\dgps4-a47\work\tam22\runs\after `
+  --override C:\dgps4-a47\work\tam22\cand\StatusPageBuilder.cs `
+  --out-dir C:\dgps4-a47\repo\taming\tam22\evidence\agent-47\StatusPageBuilder
+```
+
+Observed output:
+- baseline: `{"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}` (normalized strict count; raw harness scalar 275); markers 23,496; target `StatusPageBuilder.cs` **89 errors / 168 active markers**, histogram `CS0019=6, CS0030=67, CS0037=5, CS0177=4, CS0266=1, CS1061=4, CS1510=1, CS8172=1`, plus 4 `CS8500` warnings mentioning the target.
+- after: `{"rc": 1, "sources": 388, "refs": 271, "errors": 12760, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}` (raw harness scalar 276); markers 23,328; target **0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics / 0 warnings**.
+- per-code delta: `{'CS0019': -6, 'CS0030': -67, 'CS0037': -5, 'CS0177': -4, 'CS0266': -1, 'CS1061': -4, 'CS1510': -1, 'CS8172': -1}` (sum -89), exactly matching the baseline target histogram.
+- regressions: error increases `[]`, marker increases `[]`, other zero-status changes `[]`; error decreases `[("StatusPageBuilder.cs", 89, 0)]`, marker decreases `[("StatusPageBuilder.cs", 168, 0)]`.
+- conservation checks **24/24** `all_ok=true`; differing files between trees `["StatusPageBuilder.cs"]` (387 other sources byte-identical by recursive SHA-256); parse-error diagnostics 0/0; override active/hard marker scans 0/0; sha256 `9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483` identical in canonical override, helper copy, and run tree; 11 HYPOTHESIS-labelled lines in the source; evidence mirror 7 files byte-identical.
+
 ### Count note — zero-error+zero-marker files
 
 `compile_real.py` computes `files_zero_error_zero_markers` by matching `per_file_errors`
@@ -353,7 +527,7 @@ error files and the scalar counted every zero-marker file, including 4 baseline 
 with zero markers: owner-ledger scalar **275 baseline → 276 after one clean override**
 (271 + 4 → 272 + 4). The fresh compiles in this evidence have clean tree-relative error
 keys (absolute csc paths normalized by `compile_real.py`), so both the raw scalar and the
-normalized-map strict zero-error+0-marker count read **271 baseline → 272** for either
+normalized-map strict zero-error+0-marker count read **271 baseline → 272** for any
 single override. The committed evidence records both values
 (`zero_error_zero_marker_reconciliation` in `verification.json`/`manifest.json`, plus
 `raw_harness_files_zero_error_zero_markers` in `compile_before/after.json`); errors,
@@ -366,10 +540,19 @@ conventions.
   integrate `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs`
   over `WRMY/Lobby/HStatus.cs`; expected 67→0 errors and 196→0 active markers, 0 regressions,
   with `HStatus.Changed` CS0079 diagnostics preserved for `EroUnlocks.cs` and `HStatusPage.cs`.
+- For round 3, copy `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs`
+  over the merged tree's `StatusPageBuilder.cs` (root of `Assembly-CSharp`, not under
+  `WRMY/Lobby/`); expected 89→0 errors and 168→0 active markers, 0 regressions, and the 4
+  baseline `CS8500` warnings mentioning the file also clear. Reproduce with
+  `taming/tam22/evidence/agent-47/StatusPageBuilder/` (`verification.json` 24/24 checks,
+  `compile_before.json`, `compile_after.json`, `manifest.json`).
 - If a future higher-fidelity IL source (native decompile or full IL2CPP metadata) becomes
-  available, re-check these HYPOTHESIS areas first: `Level` `@1804EC260` gate, `OnNewDay`
-  `{0}/{1}` format arguments, `Touch` long-widening saturation, `Changed` explicit accessors
-  vs field-like event, and `OnActionContact` pairKey lookup precedence.
-- Per owner a57's 15:59Z message, next slice after HStatus is `StatusPageBuilder.cs`
-  (baseline 89e/168mk, ILSpy 3e/1187 lines, root path `StatusPageBuilder.cs`) unless
-  reassigned; HStatus files above are the only deliverables in this branch update.
+  available, re-check these HYPOTHESIS areas first:
+  - HStatus: `Level` `@1804EC260` gate, `OnNewDay` `{0}/{1}` format arguments, `Touch`
+    long-widening saturation, `Changed` explicit accessors vs field-like event,
+    `OnActionContact` pairKey lookup precedence.
+  - StatusPageBuilder: `.cctor` color values, all RectTransform geometry/colors in
+    `CreateScrollView` (lost `Vector2`/`Color` operands and `[181F44C80]`), `CreateStack`
+    `sizeDelta`, and the entire eight-case `AddRow` switch body (unresolved jump table).
+- Round 3 (`StatusPageBuilder.cs`) is the latest deliverable in this branch update; the
+  three overrides above are the only files delivered by agent-47.

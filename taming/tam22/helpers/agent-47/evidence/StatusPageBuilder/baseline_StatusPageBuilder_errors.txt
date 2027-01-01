@@ -1,0 +1,94 @@
+Baseline compiler errors for StatusPageBuilder.cs from C:\dgps4-a47\work\tam22\runs\before.log
+total lines: 89
+per code: CS0019=6, CS0030=67, CS0037=5, CS0177=4, CS0266=1, CS1061=4, CS1510=1, CS8172=1
+additional baseline warnings mentioning target (not errors, excluded from error count): 4
+
+runs\before\StatusPageBuilder.cs(139,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+runs\before\StatusPageBuilder.cs(164,18): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(170,24): error CS0030: Cannot convert type 'StatusPageOptions' to 'nint'
+runs\before\StatusPageBuilder.cs(177,32): error CS0030: Cannot convert type 'int' to 'StatusPageOptions'
+runs\before\StatusPageBuilder.cs(181,27): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+runs\before\StatusPageBuilder.cs(183,22): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(187,38): error CS0019: Operator '+' cannot be applied to operands of type 'Transform' and 'int'
+runs\before\StatusPageBuilder.cs(190,17): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+runs\before\StatusPageBuilder.cs(196,26): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+runs\before\StatusPageBuilder.cs(199,26): error CS0019: Operator '<<' cannot be applied to operands of type 'object' and 'int'
+runs\before\StatusPageBuilder.cs(200,26): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+runs\before\StatusPageBuilder.cs(201,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'nint'
+runs\before\StatusPageBuilder.cs(207,23): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(210,18): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(213,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(224,19): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(227,18): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(233,32): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(235,20): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(238,19): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(244,21): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(246,20): error CS0030: Cannot convert type 'string' to 'nint'
+runs\before\StatusPageBuilder.cs(252,22): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(256,31): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+runs\before\StatusPageBuilder.cs(262,22): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(264,31): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+runs\before\StatusPageBuilder.cs(277,31): error CS0030: Cannot convert type 'int' to 'StatusPageOptions'
+runs\before\StatusPageBuilder.cs(281,25): error CS0030: Cannot convert type 'StatusPageOptions*' to 'object'
+runs\before\StatusPageBuilder.cs(284,25): error CS0030: Cannot convert type 'StatusPageOptions*' to 'object'
+runs\before\StatusPageBuilder.cs(309,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(319,24): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+runs\before\StatusPageBuilder.cs(329,25): error CS8172: Cannot initialize a by-reference variable with a value
+runs\before\StatusPageBuilder.cs(329,37): error CS1510: A ref or out value must be an assignable variable
+runs\before\StatusPageBuilder.cs(335,19): error CS0030: Cannot convert type 'StatusPageOptions' to 'nint'
+runs\before\StatusPageBuilder.cs(342,19): error CS0030: Cannot convert type 'StatusPageOptions' to 'nint'
+runs\before\StatusPageBuilder.cs(359,28): error CS0030: Cannot convert type 'System.Collections.Generic.List<StatusRow>.Enumerator*' to 'StatusRow'
+runs\before\StatusPageBuilder.cs(359,79): error CS0030: Cannot convert type 'void*' to 'StatusPageOptions'
+runs\before\StatusPageBuilder.cs(360,20): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+runs\before\StatusPageBuilder.cs(375,14): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<StatusRow>'
+runs\before\StatusPageBuilder.cs(422,9): error CS0030: Cannot convert type 'System.Collections.Generic.List<StatusRow>' to 'nint'
+runs\before\StatusPageBuilder.cs(478,19): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(489,20): error CS0030: Cannot convert type 'int' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(495,8): error CS0177: The out parameter 'rowParent' must be assigned to before control leaves the current method
+runs\before\StatusPageBuilder.cs(506,3): error CS0177: The out parameter 'rowParent' must be assigned to before control leaves the current method
+runs\before\StatusPageBuilder.cs(584,19): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(628,21): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(641,22): error CS0030: Cannot convert type 'int' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(645,24): error CS0030: Cannot convert type 'UnityEngine.Vector2*' to 'UnityEngine.Color'
+runs\before\StatusPageBuilder.cs(650,20): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+runs\before\StatusPageBuilder.cs(658,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+runs\before\StatusPageBuilder.cs(671,22): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+runs\before\StatusPageBuilder.cs(691,25): error CS0030: Cannot convert type 'int' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(731,27): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(743,28): error CS0030: Cannot convert type 'int' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(747,26): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+runs\before\StatusPageBuilder.cs(748,31): error CS0030: Cannot convert type 'UnityEngine.Vector2*' to 'UnityEngine.Color'
+runs\before\StatusPageBuilder.cs(779,29): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(793,30): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(832,32): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(841,32): error CS0030: Cannot convert type 'nint' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(845,33): error CS0030: Cannot convert type 'System.Type' to 'nint'
+runs\before\StatusPageBuilder.cs(856,33): error CS0030: Cannot convert type 'int' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(859,34): error CS0030: Cannot convert type 'UnityEngine.UI.Image' to 'nint'
+runs\before\StatusPageBuilder.cs(860,31): error CS0030: Cannot convert type 'UnityEngine.Color' to 'UnityEngine.Vector2'
+runs\before\StatusPageBuilder.cs(862,41): error CS0030: Cannot convert type 'int' to 'StatusPageOptions'
+runs\before\StatusPageBuilder.cs(865,36): error CS0030: Cannot convert type 'UnityEngine.Vector2*' to 'UnityEngine.Color'
+runs\before\StatusPageBuilder.cs(868,34): error CS0030: Cannot convert type 'int' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(878,35): error CS0030: Cannot convert type 'int' to 'UnityEngine.Transform'
+runs\before\StatusPageBuilder.cs(882,34): error CS1061: 'ScrollRect' does not contain a definition for 'm_Content' and no accessible extension method 'm_Content' accepting a first argument of type 'ScrollRect' could be found (are you missing a using directive or an assembly reference?)
+runs\before\StatusPageBuilder.cs(883,34): error CS1061: 'ScrollRect' does not contain a definition for 'm_Horizontal' and no accessible extension method 'm_Horizontal' accepting a first argument of type 'ScrollRect' could be found (are you missing a using directive or an assembly reference?)
+runs\before\StatusPageBuilder.cs(884,34): error CS1061: 'ScrollRect' does not contain a definition for 'm_MovementType' and no accessible extension method 'm_MovementType' accepting a first argument of type 'ScrollRect' could be found (are you missing a using directive or an assembly reference?)
+runs\before\StatusPageBuilder.cs(885,34): error CS1061: 'ScrollRect' does not contain a definition for 'm_ScrollSensitivity' and no accessible extension method 'm_ScrollSensitivity' accepting a first argument of type 'ScrollRect' could be found (are you missing a using directive or an assembly reference?)
+runs\before\StatusPageBuilder.cs(890,23): error CS0177: The out parameter 'rowParent' must be assigned to before control leaves the current method
+runs\before\StatusPageBuilder.cs(928,3): error CS0177: The out parameter 'rowParent' must be assigned to before control leaves the current method
+runs\before\StatusPageBuilder.cs(940,16): error CS0030: Cannot convert type 'object*' to 'object'
+runs\before\StatusPageBuilder.cs(1036,48): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+runs\before\StatusPageBuilder.cs(1040,41): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+runs\before\StatusPageBuilder.cs(1045,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+runs\before\StatusPageBuilder.cs(1047,12): error CS0030: Cannot convert type 'int' to 'string'
+runs\before\StatusPageBuilder.cs(1052,25): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+runs\before\StatusPageBuilder.cs(1057,12): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+runs\before\StatusPageBuilder.cs(1067,10): error CS0030: Cannot convert type 'System.Type[]' to 'int'
+runs\before\StatusPageBuilder.cs(1068,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+runs\before\StatusPageBuilder.cs(1070,24): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+runs\before\StatusPageBuilder.cs(1077,22): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+runs\before\StatusPageBuilder.cs(1079,25): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+runs\before\StatusPageBuilder.cs(1096,20): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+runs\before\StatusPageBuilder.cs(1098,18): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+runs\before\StatusPageBuilder.cs(1100,17): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'

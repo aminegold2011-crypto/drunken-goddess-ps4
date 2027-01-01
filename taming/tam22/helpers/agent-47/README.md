@@ -76,17 +76,56 @@ HYPOTHESIS-labelled spots (header notes and `evidence/HStatus/manifest.json`):
 - `OnActionContact` pairKey TryGetValue lift, `PartFromMassage` string-hash switch,
   `ReadCsv`/`SplitList` iterator state machines reproduced from lift structure.
 
-## Count note — zero-error+zero-marker files
+## Round 3 - `StatusPageBuilder.cs` (root of `Assembly-CSharp`)
+
+- `Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs` - **89 -> 0 errors**,
+  **168 -> 0 active markers**, 21,278 bytes, 613 lines, sha256
+  `9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483`.
+- Identical copies committed at:
+  - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs`
+  - `taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs`
+
+Full-tree 388-source Roslyn compile (baseline + StatusPageBuilder only, 271 references):
+errors **12,849 -> 12,760 (-89)**, files_with_errors **111 -> 110**, files_zero_error
+**277 -> 278**, strict zero-error+zero-marker **271 -> 272 (+1)** (owner-ledger scalar
+**275 -> 276**, see count note), active markers **23,496 -> 23,328 (-168)**, hard markers
+**0 -> 0**, **0 regressions in any other file**. Only `StatusPageBuilder.cs` differs
+between the two trees. Per-code error delta matches the baseline `StatusPageBuilder.cs`
+histogram exactly (CS0030 67, CS0019 6, CS0037 5, CS0177 4, CS1061 4, CS1510 1, CS8172 1,
+CS0266 1 = 89); 24/24 conservation checks pass; the 4 baseline CS8500 warnings that
+mentioned the file also clear.
+
+HYPOTHESIS-labelled spots (11 lines in the override header/body and manifest):
+- `.cctor` colors: lost static operands; ScrollbarColor = (1,1,1,0.5), DividerColor =
+  (1,1,1,0.35) (matches ActionListPanel.dividerColor), MarkerColor = #E0538E (matches
+  Hstatus2Manager.FetishTitleColor).
+- `CreateScrollView` / `CreateStack` geometry: every Vector2 operand lost (lifter used one
+  uninitialised local); reconstructed top-left anchored layout, Scroll root width =
+  contentWidth + (scrollbarOutsideContent ? ScrollbarGap + ScrollbarWidth : 0), viewport =
+  contentWidth x viewportHeight, Rows stretched on viewport top for ContentSizeFitter,
+  scrollbar outside at right of content or inside right-aligned with -scrollbarInset,
+  Sliding Area full stretch, Handle zero rect driven by Scrollbar.UpdateVisuals;
+  CreateStack sizeDelta = (contentWidth, 0).
+- `CreateScrollView` colors: Viewport Image = Color.clear; Scrollbar track = ScrollbarColor
+  rgb at 25% alpha (lost `[181F44C80]`); Handle = ScrollbarColor.
+- `AddRow`: 8-way switch body lost (unresolved indirect jump table); cases Inline, InlineTop,
+  Stacked, Header, Body, Divider, Entry and Columns reconstructed from StatusRow /
+  StatusPageOptions fields, the surviving constants and Hstatus1Manager/Hstatus2Manager row
+  usage (padding top = RoundToInt(topGap); Divider = DividerThickness image DividerColor;
+  Entry = title + description with MarkerSize marker in MarkerColor; Columns = label cell +
+  cells at cellWidths, headings bold at labelFontSize).
+
+## Count note - zero-error+zero-marker files
 
 `compile_real.py` computes `files_zero_error_zero_markers` by matching `per_file_errors`
 keys against tree-relative `per_file_markers` keys. In the owner-ledger run the error keys
 carried a `baseline_w3\` prefix, so matching failed and the scalar counted every zero-marker
 file, including 4 baseline error files with zero markers: owner-ledger scalar
 **275 baseline / 276 after one clean override** (271 + 4 / 272 + 4). The fresh compiles in
-both evidence sets have clean tree-relative error keys (absolute csc paths normalized by
-`compile_real.py`), so both the raw scalar and the strict normalized-map count read
-**271 baseline -> 272** for either single override. Both evidence sets record the normalized
-map count, raw harness scalar and owner-ledger scalar
+all three evidence sets have clean tree-relative error keys (absolute csc paths normalized
+by `compile_real.py`), so both the raw scalar and the strict normalized-map count read
+**271 baseline -> 272** for any single override. All three evidence sets record the
+normalized map count, raw harness scalar and owner-ledger scalar
 (`zero_error_zero_marker_reconciliation`); errors (12,849), files_with_errors (111),
 files_zero_error (277) and active markers (23,496) are identical under both conventions.
 Compiler used: `C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll` version
@@ -95,10 +134,12 @@ Compiler used: `C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll` ver
 Evidence:
 - Round 1 canonical: `taming/tam22/evidence/agent-47/{compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_StandingFace_errors.txt,build_evidence.py}`; mirrored under this helper drop's `evidence/`.
 - Round 2 canonical: `taming/tam22/evidence/agent-47/HStatus/{compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_HStatus_errors.txt,build_evidence.py}`; mirrored under this helper drop's `evidence/HStatus/`.
+- Round 3 canonical: `taming/tam22/evidence/agent-47/StatusPageBuilder/{compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_StatusPageBuilder_errors.txt,build_evidence.py}`; mirrored under this helper drop's `evidence/StatusPageBuilder/`.
 
 Helper report: `reports/helpers/tam22-agent-47.md` (copy: `helper-report.md`).
 
 For owner a57: copy the required path under `Assets/Scripts/Assembly-CSharp/` over the
-merged tree's `WRMY/Lobby/` file; no other files were touched. Only `StandingFace.cs` and
-`HStatus.cs` were delivered in these helper slices; other cluster-H files remain for other
+merged tree's `WRMY/Lobby/` file (round 1-2) or root `StatusPageBuilder.cs` (round 3); no
+other files were touched. Only `StandingFace.cs`, `HStatus.cs` and `StatusPageBuilder.cs`
+were delivered in these helper slices; other cluster-H files remain for other
 helpers/owner.
