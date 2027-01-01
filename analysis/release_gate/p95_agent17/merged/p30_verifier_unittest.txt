@@ -1,0 +1,55 @@
+test_bad_sums_full_package_comment_fails (test_p30_release_verifier.P30VerifierTests.test_bad_sums_full_package_comment_fails) ... ok
+test_build_info_dry_run_fails (test_p30_release_verifier.P30VerifierTests.test_build_info_dry_run_fails) ... ok
+test_build_info_semantic_mismatch_fails (test_p30_release_verifier.P30VerifierTests.test_build_info_semantic_mismatch_fails) ... ok
+test_build_info_wrong_pkg_sha_fails (test_p30_release_verifier.P30VerifierTests.test_build_info_wrong_pkg_sha_fails) ... ok
+test_chunk_size_limit_fails (test_p30_release_verifier.P30VerifierTests.test_chunk_size_limit_fails) ... ok
+test_cli_failure_exit_one_and_missing_args_exit_two (test_p30_release_verifier.P30VerifierTests.test_cli_failure_exit_one_and_missing_args_exit_two) ... ok
+test_cli_positive_json_out (test_p30_release_verifier.P30VerifierTests.test_cli_positive_json_out) ... ok
+test_expected_sha_and_bytes_mismatch_fails (test_p30_release_verifier.P30VerifierTests.test_expected_sha_and_bytes_mismatch_fails) ... ok
+test_full_pkg_mismatch_fails (test_p30_release_verifier.P30VerifierTests.test_full_pkg_mismatch_fails) ... ok
+test_manifest_schema_mismatch_fails (test_p30_release_verifier.P30VerifierTests.test_manifest_schema_mismatch_fails) ... ok
+test_missing_manifest_fails (test_p30_release_verifier.P30VerifierTests.test_missing_manifest_fails) ... ok
+test_missing_reference_dir_fails (test_p30_release_verifier.P30VerifierTests.test_missing_reference_dir_fails) ... ok
+test_missing_release_dir_fails (test_p30_release_verifier.P30VerifierTests.test_missing_release_dir_fails) ... ok
+test_missing_reproduce_fails (test_p30_release_verifier.P30VerifierTests.test_missing_reproduce_fails) ... ok
+test_missing_sums_entry_fails (test_p30_release_verifier.P30VerifierTests.test_missing_sums_entry_fails) ... ok
+test_part_over_two_gib_manifest_record_fails (test_p30_release_verifier.P30VerifierTests.test_part_over_two_gib_manifest_record_fails) ... ok
+test_positive_reference_only_pass (test_p30_release_verifier.P30VerifierTests.test_positive_reference_only_pass) ... ok
+test_positive_release_pass (test_p30_release_verifier.P30VerifierTests.test_positive_release_pass) ... ok
+test_reference_anchor_mismatch_fails (test_p30_release_verifier.P30VerifierTests.test_reference_anchor_mismatch_fails) ... ok
+test_reference_cross_check_report_hash_mismatch_fails (test_p30_release_verifier.P30VerifierTests.test_reference_cross_check_report_hash_mismatch_fails) ... ok
+test_reference_manifest_tamper_fails (test_p30_release_verifier.P30VerifierTests.test_reference_manifest_tamper_fails) ... ok
+test_reference_missing_file_fails (test_p30_release_verifier.P30VerifierTests.test_reference_missing_file_fails) ... ok
+test_reference_only_unexpected_file_fails (test_p30_release_verifier.P30VerifierTests.test_reference_only_unexpected_file_fails) ... ok
+test_report_allow_nonreference_true_fails (test_p30_release_verifier.P30VerifierTests.test_report_allow_nonreference_true_fails) ... ok
+test_report_budget_not_compliant_fails (test_p30_release_verifier.P30VerifierTests.test_report_budget_not_compliant_fails) ... ok
+test_report_dry_run_fails (test_p30_release_verifier.P30VerifierTests.test_report_dry_run_fails) ... ok
+test_report_extract_mismatch_fails (test_p30_release_verifier.P30VerifierTests.test_report_extract_mismatch_fails) ... ok
+test_report_fixture_mode_fails (test_p30_release_verifier.P30VerifierTests.test_report_fixture_mode_fails) ... ok
+test_report_missing_app_eboot_fails (test_p30_release_verifier.P30VerifierTests.test_report_missing_app_eboot_fails) ... ok
+test_report_pinned_v1_reference_kind_fails (test_p30_release_verifier.P30VerifierTests.test_report_pinned_v1_reference_kind_fails) ... ok
+test_report_pkg_validate_failure_fails (test_p30_release_verifier.P30VerifierTests.test_report_pkg_validate_failure_fails) ... ok
+test_report_pkg_validate_sections_differ_fails (test_p30_release_verifier.P30VerifierTests.test_report_pkg_validate_sections_differ_fails) ... ok
+test_report_pkg_validate_too_few_ok_checks_fails (test_p30_release_verifier.P30VerifierTests.test_report_pkg_validate_too_few_ok_checks_fails) ... ok
+test_report_reference_not_verified_fails (test_p30_release_verifier.P30VerifierTests.test_report_reference_not_verified_fails) ... ok
+test_report_wrong_label_fails (test_p30_release_verifier.P30VerifierTests.test_report_wrong_label_fails) ... ok
+test_report_wrong_package_identity_fails (test_p30_release_verifier.P30VerifierTests.test_report_wrong_package_identity_fails) ... ok
+test_reproduce_chunk_mismatch_fails (test_p30_release_verifier.P30VerifierTests.test_reproduce_chunk_mismatch_fails) ... ok
+test_reproduce_not_full_mode_fails (test_p30_release_verifier.P30VerifierTests.test_reproduce_not_full_mode_fails) ... ok
+test_single_file_build_info_split_release_fails (test_p30_release_verifier.P30VerifierTests.test_single_file_build_info_split_release_fails) ... ok
+test_single_file_manifest_with_parts_fails (test_p30_release_verifier.P30VerifierTests.test_single_file_manifest_with_parts_fails) ... ok
+test_single_file_release_pass (test_p30_release_verifier.P30VerifierTests.test_single_file_release_pass) ... ok
+test_single_file_split_reproduce_fails (test_p30_release_verifier.P30VerifierTests.test_single_file_split_reproduce_fails) ... ok
+test_single_file_tampered_pkg_fails (test_p30_release_verifier.P30VerifierTests.test_single_file_tampered_pkg_fails) ... ok
+test_single_file_unexpected_file_fails (test_p30_release_verifier.P30VerifierTests.test_single_file_unexpected_file_fails) ... ok
+test_tampered_metadata_file_fails_before_manifest_resign (test_p30_release_verifier.P30VerifierTests.test_tampered_metadata_file_fails_before_manifest_resign) ... ok
+test_tampered_part_byte_fails (test_p30_release_verifier.P30VerifierTests.test_tampered_part_byte_fails) ... ok
+test_tampered_sums_digest_fails (test_p30_release_verifier.P30VerifierTests.test_tampered_sums_digest_fails) ... ok
+test_truncated_part_fails (test_p30_release_verifier.P30VerifierTests.test_truncated_part_fails) ... ok
+test_unexpected_file_in_release_fails (test_p30_release_verifier.P30VerifierTests.test_unexpected_file_in_release_fails) ... ok
+test_unsafe_manifest_file_name_fails_without_escape (test_p30_release_verifier.P30VerifierTests.test_unsafe_manifest_file_name_fails_without_escape) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 3.994s
+
+OK

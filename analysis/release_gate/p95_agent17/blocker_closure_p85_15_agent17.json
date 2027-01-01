@@ -1,0 +1,128 @@
+{
+  "schema": "dgps4.p95.agent17.p85-blocker-closure/1",
+  "generated_utc": "2027-01-01T02:25:00Z",
+  "auditor": "agent-17 (p95 helper, branch agent-17/help-p95)",
+  "candidate": {
+    "head": "e1035078",
+    "branch": "agent-17/help-p95",
+    "composition": "origin/agent-2/p95 @ 2c594d42 (owner refreshed bundle on 4bf6eace) + merge origin/agent-51/p93 @ d8d0a25f (only .gitattributes union conflict resolved)",
+    "baseline": "agent-2/p85 @ f32138b4 final verdict (BLOCKED exit 2, 15 blockers P85-B01..B15)"
+  },
+  "summary": {
+    "total": 15,
+    "closed": 6,
+    "partial": 7,
+    "open": 2,
+    "closed_ids": ["B01", "B04", "B05", "B06", "B08", "B09"],
+    "partial_ids": ["B03", "B07", "B10", "B11", "B13", "B14", "B15"],
+    "open_ids": ["B02", "B12"],
+    "verdict": "BLOCKED"
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "component": "[release_artifacts]",
+      "prior_blocker": "published PKG v2 embeds p21 GNM-ON ELF 796913c1 (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+      "status": "CLOSED",
+      "agent17_evidence": "Canonical single-file v2.1 PKG locally re-verified on agent-17: sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755, 2,784,952,320 B, md5 2ff15c6578807a96f54cb398f18ca41a, magic 7f434e54; embeds ELF a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 (8,561,560 B), eboot 38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70, 321 extras, pkg_validate 28 OK/0 FAIL, pkg_extract 422 files/2,762,823,233 B, p30 single-file release verifier PASS 160/160, payload verifier PASS. Note: publication provenance gap remains (tag ps4-fake-pkg-v2.1 35e15dee is not a descendant of declared source 5ad3c14a; 1,512 paths differ), and published release assets do not include the PKG."
+    },
+    {
+      "id": "B02",
+      "component": "[release_artifacts]",
+      "prior_blocker": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "status": "OPEN",
+      "agent17_evidence": "Independent release_truth_gate.py --with-device-selftest on e1035078: rc 3 PENDING, 0 PASS / 12 PENDING / 0 FAIL, truth_errors 0, device selftest 116/116 (machinery only); release_gate.py rc 2 BLOCKED blocker [release_artifacts] 0/12 console gates PASS. No PS4 console hardware evidence exists in fleet."
+    },
+    {
+      "id": "B03",
+      "component": "[parity_original]",
+      "prior_blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "status": "PARTIAL",
+      "agent17_evidence": "release_gate blocker [parity_original]: parity gate rc 1 pass=False coverage_ok=True require_original=True; analysis/parity/p89_port_vs_original.json verdict=ORIGINAL_PARITY_GAP, exact-profile diffs 0/6, runtime-profile diffs 0/6, semantic matches 0/6, port screenshots 0 vs original 66. Parity tooling/goldens manifest are merged (B04 closed) but parity vs original is not demonstrated."
+    },
+    {
+      "id": "B04",
+      "component": "[parity_original]",
+      "prior_blocker": "p14 parity tool not merged into candidate tree; original game cache not present on this host",
+      "status": "CLOSED",
+      "agent17_evidence": "tools/parity/run_parity.py and tools/parity/goldens/manifest.json present in candidate tree; parity gate runs (coverage_ok=True) with 9 manifest entries (3 original, 6 synthetic) per owner refresh bundle."
+    },
+    {
+      "id": "B05",
+      "component": "[no_placeholder]",
+      "prior_blocker": "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+      "status": "CLOSED",
+      "agent17_evidence": "check_wave5_no_placeholders.py --strict on 2c594d42 and e1035078: rc 0 PASS, status=PASS blockers=0 warnings=0 findings=0 rules_triggered=0/10 files_scanned=292; release_gate component no_placeholder PASS."
+    },
+    {
+      "id": "B06",
+      "component": "[p28_runtime]",
+      "prior_blocker": "origin/agent-13/p28 @ 20ad5406 is WIP with no reports/tasks/p28.md",
+      "status": "CLOSED",
+      "agent17_evidence": "reports/tasks/p28.md present; src/ps4_app/runtime_engine.{h,cpp}, docs/ps4/runtime_entry_v2.md (14,105 B), src/runtime/bcs_runtime/... modules present in tree; owner refresh p28_runtime_audit.json generated 2027-01-01T01:48:26Z still status=BLOCKED only for entry console-command tokens (see B07)."
+    },
+    {
+      "id": "B07",
+      "component": "[p28_runtime]",
+      "prior_blocker": "ps4_entry.cpp does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 (boot/gameplay/ui/story_event real-flow symbols missing)",
+      "status": "PARTIAL",
+      "agent17_evidence": "release_gate rc 2 component p28_runtime BLOCKED: entry_has_console_command_support false (ps4_entry.cpp missing console-commands-check/simulate-fatal tokens); owner p28_runtime_audit.json status=BLOCKED."
+    },
+    {
+      "id": "B08",
+      "component": "[p28_runtime]",
+      "prior_blocker": "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+      "status": "CLOSED",
+      "agent17_evidence": "Recovered runtime module sources are present in candidate e1035078 (e.g. src/runtime/bcs_runtime.cpp present; owner p28 audit checks runtime_engine_sources=true); no longer branch-only."
+    },
+    {
+      "id": "B09",
+      "component": "[p28_runtime]",
+      "prior_blocker": "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+      "status": "CLOSED",
+      "agent17_evidence": "src/ps4_app/runtime_engine.h, src/ps4_app/runtime_engine.cpp and docs/ps4/runtime_entry_v2.md present on candidate tree; host build/ctest evidence from owner refresh: build rc 0 658 steps, ctest 198/198 PASS."
+    },
+    {
+      "id": "B10",
+      "component": "[p30_release]",
+      "prior_blocker": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "status": "PARTIAL",
+      "agent17_evidence": "Canonical v2.1 PKG c1d9a22a exists and was locally verified by agent-17: p30 single-file verifier PASS 160/160 with p93 final metadata d8d0a25f; payload/original-compare/staging PASS. Still PARTIAL because: (a) 0/12 console gates PENDING; (b) p93 final d8d0a25f was not merged into owner tip 2c594d42 (agent-17 merged it as e1035078); (c) repo-tracked default manifest analysis/video/prepared_movies_manifest.json is still stale 1df0c144 (165,744 B) vs shipped uniform720 370f53cf (292,017 B); (d) embedded ELF a1b86d9f has OPENH264=OFF (movie decode hook null / AAC gap); (e) p16 post-closure delta 7fbce423 not in artifact source 5ad3c14a; (f) tag provenance 35e15dee != declared source 5ad3c14a; (g) release_gate refresh reports no published final-runtime PKG re-verified and p30 BLOCKED (3 blockers)."
+    },
+    {
+      "id": "B11",
+      "component": "[p30_release]",
+      "prior_blocker": "agent-4/p30 @ 75e5882 unmerged into main 4d32e97",
+      "status": "PARTIAL",
+      "agent17_evidence": "p30 tooling present and working on candidate: verify_p30_release.py reference mode PASS 37/37, single-file release mode PASS 160/160 on staged canonical pkg + p93 metadata, tests/ps4/test_p30_release_verifier.py 50 unittest PASS; still PARTIAL because the p93 final verifier/metadata are only on agent-17 branch/agent-51/p93, not on owner tip or main integration."
+    },
+    {
+      "id": "B12",
+      "component": "[docs_claims]",
+      "prior_blocker": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "status": "OPEN",
+      "agent17_evidence": "Same as B02: release_truth_gate rc 3, 0 PASS / 12 PENDING / 0 FAIL; release_gate docs_claims BLOCKED with HARDWARE_PENDING."
+    },
+    {
+      "id": "B13",
+      "component": "[docs_claims]",
+      "prior_blocker": "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 retains stale wave-4 claims",
+      "status": "PARTIAL",
+      "agent17_evidence": "release_gate component docs_claims BLOCKED (6 blockers) on owner refresh bundle; WAVE5_NOT_ON_TREE and doc_audit_agent8 wave5_deliverables_merged_on_tree=false remain; p29_device_markers FAIL still flags stale doc text docs/ps4/release_signoff.md:78/57 and docs/ps4/runtime_constraints.md:10 plus STALE-16 pending."
+    },
+    {
+      "id": "B14",
+      "component": "[docs_claims]",
+      "prior_blocker": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+      "status": "PARTIAL",
+      "agent17_evidence": "release_gate docs_claims blocker OPEN_GAPS_ON_MAIN: analysis/release_gaps.json still registers 66 placeholder/unknown items and 11 partial subsystems; no reduction to hardware-PENDING-only remainder."
+    },
+    {
+      "id": "B15",
+      "component": "[docs_claims]",
+      "prior_blocker": "wave-5 parity vs original and no-placeholder criteria unmet",
+      "status": "PARTIAL",
+      "agent17_evidence": "No-placeholder half is PASS (strict scan 0 findings / 292 files; no_placeholder component PASS); parity half remains BLOCKED (ORIGINAL_PARITY_GAP, 0/6 diffs, 0 port screenshots vs 66)."
+    }
+  ]
+}

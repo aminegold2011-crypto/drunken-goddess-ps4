@@ -1,0 +1,139 @@
+{
+  "schema": "dgps4.p95.agent17.merged-candidate-pins/1",
+  "generated_utc": "2027-01-01T02:03:06Z",
+  "branch": "agent-17/help-p95",
+  "head": "e10350782657b7b62562590847ef50ae144c58af",
+  "head_short": "e1035078",
+  "base_owner_tip": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "p93_final_merged": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "parent_owner_tip": "5b0ba425e9637dec9101f08c89b6a17ee5fa5cd3",
+  "parent_p93_final": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "pkg_local_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_local_bytes": 2784952320,
+  "pkg_local_md5": "2ff15c6578807a96f54cb398f18ca41a",
+  "pkg_expected_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_expected_bytes": 2784952320,
+  "boot_pins": {
+    "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+    "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+  },
+  "manifests": {
+    "pkg_uniform720_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "pkg_uniform720_bytes": 292017,
+    "pkg_uniform720_copies": 3,
+    "uniform720_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "repo_tracked_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "repo_tracked_manifest_bytes": 165744,
+    "repo_source_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+    "repo_source_manifest_bytes": 401626
+  },
+  "pkg_validate": {
+    "ok": 28,
+    "fail": 0
+  },
+  "pkg_listentries": 14,
+  "pkg_extract": {
+    "files": 422,
+    "bytes": 2762823233
+  },
+  "gates_merged": {
+    "release_gate": {
+      "rc": 2,
+      "verdict": "BLOCKED",
+      "release_ready": false,
+      "host_checks_passed": false,
+      "blockers": 19,
+      "components": {
+        "evidence_integrity": "PASS",
+        "host_build_tests": "FAIL",
+        "release_artifacts": "BLOCKED",
+        "parity_original": "BLOCKED",
+        "no_placeholder": "PASS",
+        "device_evaluator_machinery": "PASS",
+        "signoff_truth": "PASS",
+        "release_pipeline": "PASS",
+        "p28_runtime": "BLOCKED",
+        "p29_device_markers": "FAIL",
+        "p30_release": "BLOCKED",
+        "p31_hardware_attempt": "FAIL",
+        "p34_performance": "FAIL",
+        "docs_claims": "BLOCKED"
+      }
+    },
+    "truth_gate": {
+      "rc": 3,
+      "verdict": "PENDING"
+    },
+    "placeholders_strict": {
+      "rc": 0,
+      "verdict": "PASS",
+      "findings": 0,
+      "files_scanned": 292
+    },
+    "p30_reference": {
+      "rc": 0,
+      "passed": 37,
+      "total": 37,
+      "verdict": "PASS"
+    },
+    "p30_single_release": {
+      "rc": 0,
+      "passed": 160,
+      "total": 160,
+      "verdict": "PASS"
+    },
+    "p30_verifier_unittest": {
+      "rc": 0,
+      "tests": 50,
+      "verdict": "PASS"
+    },
+    "test_compile_gameplay_data": {
+      "rc": 0,
+      "tests": 22,
+      "verdict": "PASS"
+    },
+    "p93_payload_verify": {
+      "rc": 0,
+      "verdict": "PASS"
+    },
+    "p93_original_compare": {
+      "rc": 0,
+      "passed": 21,
+      "total": 21,
+      "verdict": "PASS"
+    },
+    "p93_staging_verify": {
+      "rc": 0,
+      "verdict": "PASS",
+      "required_ok": 349,
+      "required_total": 349
+    }
+  },
+  "tag_ps4_fake_pkg_v2_1": {
+    "tag_object": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "declared_source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "source_is_ancestor_of_tag": false,
+    "merge_base": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "changed_paths_between_source_and_tag": 1512,
+    "tree_files_tag": 1588,
+    "tree_files_source": 2821
+  },
+  "owner_audit": {
+    "checks_total": 15,
+    "checks_ok": 8,
+    "failed_checks": [
+      "final_verdict.not_stale_p85_sha",
+      "final_verdict.tree_not_p85",
+      "final_verdict.matches_components_head",
+      "final_verdict.blockers_match_components",
+      "report.claims_refreshed_final_verdict",
+      "p93.integrated_on_owner_tip",
+      "host.validate_repo_zero_failures"
+    ]
+  },
+  "commit_evidence": {
+    "audit_commit": "5b0ba425",
+    "merge_commit": "e1035078"
+  }
+}

@@ -1,0 +1,341 @@
+{
+ "schema": "dgps4.p93.agent17-canonical-summary/1",
+ "generated_utc": "2027-01-01T01:00:00Z",
+ "candidate": {
+  "pkg_name": "a44_p95p87_c1d9a22a.pkg",
+  "pkg_bytes": 2784952320,
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_md5": "2ff15c6578807a96f54cb398f18ca41a",
+  "pkg_magic": "7f434e54",
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": 8561560,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "eboot_bytes": 6904240,
+  "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+  "build_info_bytes": 2776,
+  "sha256sums_sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023",
+  "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "packaging_recipe": "a30 work/p93_a44_final_p95p87 (p95 a900566a + p87 + 321 extras / uniform720 manifest 370f53cf / 7 shaders)",
+  "official_gofile_link": "https://gofile.io/d/mIkbc6ge",
+  "mirror_links": [
+   "https://gofile.io/d/shdjU7So",
+   "https://gofile.io/d/bIQhZEZ8"
+  ]
+ },
+ "local_a17_verification": {
+  "pkgtool": {
+   "version": "0.2.231.0",
+   "validate_exit": 0,
+   "validate_ok": 28,
+   "validate_fail": 0,
+   "listentries_exit": 0,
+   "listentries_count": 14,
+   "extract_exit": 0,
+   "extract_seconds": 19,
+   "extract_files": 422,
+   "extract_bytes": 2762823233
+  },
+  "payload": {
+   "verdict": "PASS",
+   "analysis_data_files": 227,
+   "analysis_data_bytes": 72416491,
+   "movies_ok": 85,
+   "movies_count": 85,
+   "movie_dims": {
+    "(1280, 720)": 85
+   },
+   "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "manifest_copies": {
+    "movies/prepared_movies_manifest.json": {
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "assets/prepared_movies_manifest.json": {
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "analysis/video/prepared_movies_manifest.json": {
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    }
+   },
+   "shaders": {
+    "clear.frag.sb": {
+     "bytes": 240,
+     "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+    },
+    "dg_2d.frag.sb": {
+     "bytes": 340,
+     "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+    },
+    "dg_2d.vert.sb": {
+     "bytes": 228,
+     "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+    },
+    "dg_scene3d.frag.sb": {
+     "bytes": 384,
+     "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+    },
+    "dg_scene3d.vert.sb": {
+     "bytes": 308,
+     "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+    },
+    "tri_static.frag.sb": {
+     "bytes": 248,
+     "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+    },
+    "tri_static.vert.sb": {
+     "bytes": 304,
+     "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+    }
+   },
+   "eboot": {
+    "bytes": 6904240,
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "host_tokens": {
+     "C:/": 1,
+     "C:\\": 0,
+     "D:/": 0,
+     "Program Files": 0,
+     "\\Users\\": 0,
+     "/Users/": 0,
+     "dgps4-a": 1,
+     "/c/": 0,
+     "AppData": 0,
+     "OneDrive": 0,
+     "/Git/": 0
+    },
+    "clean_shader_dir_nul": 1,
+    "mangled_shader_dir": 0,
+    "c_slash_paths": [
+     "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+    ],
+    "trailing_program_files": []
+   }
+  },
+  "boot_slice": {
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+   "ticks": 2482,
+   "trace_lines": 35,
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "active_language": "en",
+   "ui_language": "en",
+   "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+   "logo_played": true,
+   "save_mode": "memory",
+   "save_recovered": false,
+   "save_writes": 2,
+   "error_code": "",
+   "error": ""
+  },
+  "staging_v21_override": {
+   "verdict": "PASS",
+   "required_ok": 349,
+   "required_total": 349,
+   "optional_present": 2,
+   "optional_total": 2,
+   "extract_files_total": 422,
+   "warnings": 0,
+   "failures": 0,
+   "prepared_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "prepared_manifest_source_tree_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "staging_strict_stale_tree_manifest": {
+   "verdict": "FAIL",
+   "failures": [
+    "staged movies manifest candidate assets/prepared_movies_manifest.json differs from the expected prepared movies manifest (1df0c14414401366, 165744 B)",
+    "staged movies manifest candidate analysis/video/prepared_movies_manifest.json differs from the expected prepared movies manifest (1df0c14414401366, 165744 B)",
+    "staged movie payloads (bundle-uniform720-v2) differ from prepared_movies_manifest output sha256/bytes for 19/85 entries (indices: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 51, 68, 69, 70, 83, 84]); VideoService preload does not verify output.sha256 (path+decoder only), metadata is stale for these",
+    "hash/size mismatch for movies/prepared_movies_manifest.json: expected 165744B 1df0c14414401366 got 292017B 370f53cf05afeefb"
+   ],
+   "explanation": "expected delta: clean source tree 5ad3c14a still carries stale action-policy manifest 1df0c144 (165,744 B); final PKG ships canonical uniform720 manifest 370f53cf (292,017 B) -- re-run with --prepared-movies-manifest (or the extracted manifest) passes 349/349"
+  },
+  "elf_refs_vs_extras": {
+   "verdict": "PASS",
+   "checks": {
+    "host_tokens_clean": true,
+    "exact_clean_shader_dir_present": true,
+    "no_mangled_shader_dir": true,
+    "extras_count_321": true,
+    "tsv_rows_313": true,
+    "all_app0_strings_expected": true,
+    "uncovered_literals_classified": true
+   },
+   "host_token_counts": {
+    "C:/": 0,
+    "C:\\": 0,
+    "D:/": 0,
+    "Program Files": 0,
+    "\\Users\\": 0,
+    "/Users/": 0,
+    "dgps4-a": 0,
+    "AppData": 0,
+    "OneDrive": 0,
+    "/Git/": 0
+   },
+   "relative_path_literals": {
+    "total": 46,
+    "exact_count": 25,
+    "dir_prefix_count": 2,
+    "not_in_extras_count": 19,
+    "not_in_extras_all_classified": true
+   },
+   "app0_strings_count": 9,
+   "mangled_shader_dir_count": 0
+  },
+  "launch_failfast": {
+   "verdict": "PASS",
+   "checks_passed": 21,
+   "checks_total": 21,
+   "observations": [
+    {
+     "id": "engine.video_service_empty_config",
+     "status": "latent_defect_observed",
+     "detail": "RuntimeEngine::Impl::initialize constructs its own dg::runtime::VideoService with VideoServiceConfig{} (empty paths.app0Root) and never calls setPathConfig/sets paths.app0Root; loadManifest succeeds, but any preload/play through this engine-owned service would fail in resolvePreparedMoviePath with 'video payload root is not configured'. Ps4RuntimePorts creates a separate VideoService with paths.app0Root=/app0. No .play()/->play() call exists in src/ps4_app, so playback is not currently invoked from the PS4 entry.",
+     "evidence": [
+      {
+       "file": "src/ps4_app/runtime_engine.cpp",
+       "line": 519,
+       "text": "dg::runtime::VideoServiceConfig{});"
+      },
+      {
+       "file": "src/ps4_app/runtime_engine.cpp",
+       "line": 522,
+       "text": "if (service->loadManifest(manifest_path, &report, &video_error)) {"
+      },
+      {
+       "file": "src/ps4_app/ps4_runtime_ports.cpp",
+       "line": 420,
+       "text": "video_config.paths.app0Root = kApp0Root;"
+      }
+     ],
+     "set_path_config_called_in_runtime_engine": false,
+     "play_call_files_in_src_ps4_app": []
+    },
+    {
+     "id": "runtime.engine_config_default_true_overridden_in_entry",
+     "status": "observed",
+     "detail": "RuntimeEngineConfig.allow_missing_assets defaults to true in runtime_engine.h; ps4_entry.cpp explicitly sets engine_config.allow_missing_assets = false before engine.initialize, so the packaged PS4 entry is fail-closed.",
+     "evidence": [
+      {
+       "file": "src/ps4_app/runtime_engine.h",
+       "line": 183,
+       "text": "bool allow_missing_assets = true;"
+      },
+      {
+       "file": "src/ps4_app/ps4_entry.cpp",
+       "line": 457,
+       "text": "engine_config.allow_missing_assets = false;"
+      }
+     ]
+    }
+   ]
+  },
+  "original_game_compare": {
+   "verdict": "PASS",
+   "passed": 21,
+   "total": 21,
+   "original_movies": {
+    "files": 85,
+    "bytes": 484012981
+   },
+   "uniform720": {
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "bytes": 292017,
+    "input_resolutions": {
+     "1320x600": 1,
+     "1920x1080": 18,
+     "2560x1440": 66
+    },
+    "output_resolutions": {
+     "1280x720": 85
+    },
+    "output_bytes": 118386369,
+    "pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "inputs_matched_originals": 85,
+    "outputs_ok": 85
+   }
+  },
+  "shader_manifest_regen": {
+   "file_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+   "bytes": 3059,
+   "matches_pin_8cfd506e": true
+  }
+ },
+ "peer_evidence_on_a30": {
+  "a30_extract": {
+   "analysis_data_files": 227,
+   "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "eboot_clean_shader_dir": 1,
+   "eboot_bad_shader_dir": 0,
+   "movies_ok": 85,
+   "movies_count": 85,
+   "movie_dims": {
+    "(1280, 720)": 85
+   },
+   "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "manifest_bytes": 292017,
+   "bad": []
+  },
+  "agent12_verifier": {
+   "script": "origin/agent-12/help-p93@165d518f tools/ps4/p93/agent12/verify_final_v21_agent12.py",
+   "verdict": "PASS",
+   "summary": {
+    "total": 163,
+    "passed": 163,
+    "failed": 0,
+    "by_group": {
+     "delivery": {
+      "passed": 17,
+      "failed": 0
+     },
+     "metadata": {
+      "passed": 55,
+      "failed": 0
+     },
+     "label": {
+      "passed": 4,
+      "failed": 0
+     },
+     "pkgtool": {
+      "passed": 19,
+      "failed": 0
+     },
+     "staging": {
+      "passed": 47,
+      "failed": 0
+     },
+     "final": {
+      "passed": 21,
+      "failed": 0
+     }
+    }
+   },
+   "ran_against": "a30 copy D:\\a17_verify\\a44_p95p87.pkg + a44 out metadata + a30 ELF + toolchain bundle + --release-tag ps4-fake-pkg-v2.1"
+  },
+  "agent12_bootslice_a30": {
+   "trace_hash": "f476557f2ade1144",
+   "reached_title": true,
+   "final_phase": "title",
+   "ticks": 2482,
+   "assets_loaded": "12/12"
+  }
+ },
+ "a17_fresh_download_attempt": {
+  "official_url": "https://gofile.io/d/mIkbc6ge",
+  "verdict": "DELIVERY_DOWNLOAD_FAIL",
+  "error": "guest account creation failed",
+  "account_error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected ho",
+  "note": "a17 RDP has no direct egress to gofile.io/api.gofile.io (URLError 10060 timeout); fresh-download PASS on official link recorded by a25/a38/a45/a57/a59 with agent-38 verifier; a17 verified the identical bytes pulled from a30 (sha256 c1d9a22a)"
+ },
+ "caveats": [
+  "Physical PS4 console boot is still PENDING (no console run by agent-17).",
+  "Canonical candidate c1d9a22a/a1b86d9f predates the p16 post-closure gameplay delta (b713d4ef: U10 CanAdvanceChallenge overflow + search_native_rules); agent-19 rebuilt ELF 9f39fd06 (5ad3c14a+b713d4ef) and requested an a44-style PKG rebuild. If the owner replaces the canonical PKG, all agent-17 verifiers must be re-run against the new hashes.",
+  "ELF a1b86d9f has OPENH264=OFF (stub decode hook): boot logo/title path passes (boot slice reached title, logo_played=true) but movie/cut-in pixel decode is PENDING per agent-3/agent-5; agent-3 audited OPENH264=ON ELF 8a3b199b separately."
+ ]
+}
