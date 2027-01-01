@@ -1,0 +1,5 @@
+p20-agent47-scoring-flow-v1: trace=C:\dgps4-a4\work\r4-evidence\5226584c\pt1\trace.jsonl bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
+checks passed: 77/79
+FAIL session.entries: expected 597, got 598
+FAIL session.trace_hash: expected 'a6ce4727d645f155', got '84d8b725fc947348'
+RESULT: FAIL (2 failing checks)

@@ -1,0 +1,6 @@
+dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=0 checks=21/26 skipped=0 errors=5
+ERROR evidence: evidence.a53_markfamwon_polarity: missing evidence file reports/evidence/fix12/agent-53/f2_markfamwon_polarity_audit.json
+ERROR executables: exe.bridge_tests: saved-progress bridge regression test exits 0 with 'all passed'
+ERROR executables: exe.session_trace_fresh: dg_gameplay_session_trace full_round --seed 20261229 -> hash=84d8b725fc947348
+ERROR executables: exe.session_trace_12345: dg_gameplay_session_trace full_round --seed 12345 -> hash=e8295db5d337a882
+ERROR executables: exe.playthrough: dg_playthrough host full playthrough unchanged (749/747 records, final_screen=load, sha256 8123915321318b23...)

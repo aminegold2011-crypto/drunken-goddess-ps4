@@ -1,0 +1,32 @@
+CASE BustBoth: state_after_enter=BustBoth pending=1 coin_before_abort=5
+  after abort: state=BustBoth coin=5 last_bust_transition=
+    trace enter | state=BustBoth | tick=1 | 
+    trace script | state=BustBoth | tick=1 | CS_Battle_Draw async
+    trace script_aborted | state=BustBoth | tick=1 | CS_Battle_Draw
+    trace script_abort_handler | state=BustBoth | tick=1 | CS_Battle_Draw OnAborted @532/OnFailed @508 -> K2_EndAbility @10 (no script commands)
+  PASS BustBoth abort awards no coin
+  PASS BustBoth abort has no victory_coin
+  PASS BustBoth abort runs no script_command
+  PASS BustBoth abort has no restart_main_game
+  PASS BustBoth abort has no start_game_phase
+  PASS BustBoth abort has no transition
+  PASS BustBoth abort leaves no T27 transition
+  PASS BustBoth abort records script_abort_handler
+  PASS BustBoth stays active after abort
+CASE BustBartender: state_after_enter=BustBartender pending=1 coin_before_abort=5
+  after abort: state=BustBartender coin=5 last_bust_transition=
+    trace enter | state=BustBartender | tick=1 | 
+    trace script | state=BustBartender | tick=1 | CS_EVENT_010_00 async
+    trace script_aborted | state=BustBartender | tick=1 | CS_EVENT_010_00
+    trace script_abort_handler | state=BustBartender | tick=1 | CS_EVENT_010_00 OnAborted @4259/OnFailed @4239 -> store Instance + PopExecutionFlow (no continuation)
+  PASS BustBartender abort awards no coin
+  PASS BustBartender abort has no victory_coin
+  PASS BustBartender abort runs no script_command
+  PASS BustBartender abort has no wait_delay
+  PASS BustBartender abort has no coin_ui
+  PASS BustBartender abort sends no Turn.End
+  PASS BustBartender abort has no transition
+  PASS BustBartender abort leaves no T26 transition
+  PASS BustBartender abort records script_abort_handler
+  PASS BustBartender stays active after abort
+SUMMARY failures=0

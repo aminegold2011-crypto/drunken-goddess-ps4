@@ -1,0 +1,7 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe reconcile_release_gaps_agent11.py --root . --check --json
+
+reconcile_release_gaps_agent11: FAIL (2 error(s))
+  ERROR: baseline: docs/ps4/release_signoff.md bytes drift: pinned 14840, actual 16218
+  ERROR: baseline: docs/ps4/release_signoff.md sha256 drift: pinned 159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696, actual fa7b77aa500b231d5324a66973d1498fa477dbea9bfdad4605510ae73662219d
+
+[exit_code=1]

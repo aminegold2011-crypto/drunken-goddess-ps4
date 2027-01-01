@@ -1,0 +1,25 @@
+{
+  "schema": "dgps4.fix12a-agent52-polarity-bridge-audit/1",
+  "tool": "tools/parity/fix12a_agent52_polarity_bridge_audit.py",
+  "summary": {
+    "checks_total": 1,
+    "checks_passed": 0,
+    "checks_failed": 1,
+    "failed": [
+      "exe.present"
+    ],
+    "pass": false
+  },
+  "checks": [
+    {
+      "id": "exe.present",
+      "pass": false,
+      "detail": "missing original exe at PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+    }
+  ],
+  "result": {
+    "exe": {
+      "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+FAIL C:/dgps4-a4/work/cand-fix12a/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:388: fresh.trace.size() == static_cast<std::size_t>(577)
+  actual:   598
+  expected: 577
+FAIL C:/dgps4-a4/work/cand-fix12a/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:389: fresh.trace_hash == std::string("c98f26a4ad3313af")
+  actual:   84d8b725fc947348
+  expected: c98f26a4ad3313af
+FAIL C:/dgps4-a4/work/cand-fix12a/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:424: seeded.trace.size() == static_cast<std::size_t>(577)
+  actual:   597
+  expected: 577
+FAIL C:/dgps4-a4/work/cand-fix12a/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:490: status.gameplay_trace_hash == std::string("c98f26a4ad3313af")
+  actual:   84d8b725fc947348
+  expected: c98f26a4ad3313af
+FAIL C:/dgps4-a4/work/cand-fix12a/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:553: rstatus.gameplay_trace_hash == std::string("c98f26a4ad3313af")
+  actual:   84d8b725fc947348
+  expected: c98f26a4ad3313af
+FAIL C:/dgps4-a4/work/cand-fix12a/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:588: status.gameplay_trace_hash == std::string("c98f26a4ad3313af")
+  actual:   84d8b725fc947348
+  expected: c98f26a4ad3313af
+FAIL C:/dgps4-a4/work/cand-fix12a/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:634: status.gameplay_trace_hash == std::string("c98f26a4ad3313af")
+  actual:   84d8b725fc947348
+  expected: c98f26a4ad3313af
+FAIL C:/dgps4-a4/work/cand-fix12a/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:656: cstatus.gameplay_trace_hash == std::string("c98f26a4ad3313af")
+  actual:   84d8b725fc947348
+  expected: c98f26a4ad3313af
+dg_fix12_agent9_saved_progress_bridge_tests: 8 failure(s)

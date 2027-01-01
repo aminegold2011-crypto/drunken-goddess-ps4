@@ -1,0 +1,94 @@
+{
+  "tool": "fix12a_agent16_overkill_busted_audit",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256_expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "checks": 21,
+  "passed": 6,
+  "failed": 15,
+  "results": [
+    {
+      "ok": false,
+      "detail": "missing original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+    },
+    {
+      "ok": true,
+      "detail": "is_fam_overkill vectors count 11 (expected 11)"
+    },
+    {
+      "ok": true,
+      "detail": "vector V125 present"
+    },
+    {
+      "ok": true,
+      "detail": "vector V128 present"
+    },
+    {
+      "ok": true,
+      "detail": "V125 non-busted overflow 10 >= 10 -> true: args=[10, True, True, True, False, False, 0] expect=True"
+    },
+    {
+      "ok": true,
+      "detail": "V128 busted player overflow 10 >= 10 -> false: args=[10, True, True, True, True, False, 0] expect=False"
+    },
+    {
+      "ok": true,
+      "detail": "all is_fam_overkill vectors match reference"
+    },
+    {
+      "ok": false,
+      "detail": "VictoryCoinInput player_busted field: 'bool player_busted = false;' in src/gameplay/scoring.h"
+    },
+    {
+      "ok": false,
+      "detail": "evaluate_overkill player_busted parameter: 'bool player_busted = false);' in src/gameplay/scoring.h"
+    },
+    {
+      "ok": false,
+      "detail": "evaluate_victory_coin_reward feeds player_busted into byte_0x120: 'status_obj[\"byte_0x120\"] =\\n        JsonValue::make_number(input.player_busted ? 1.0 : 0.0);' in src/gameplay/scoring.cpp"
+    },
+    {
+      "ok": false,
+      "detail": "evaluate_overkill feeds player_busted into byte_0x120: 'JsonValue::make_number(player_busted ? 1.0 : 0.0)' in src/gameplay/scoring.cpp"
+    },
+    {
+      "ok": false,
+      "detail": "apply_fam_overkill forwards player_busted: 'hooks, player_busted);' in src/event_runtime/src/condition_providers.cpp"
+    },
+    {
+      "ok": false,
+      "detail": "apply_fam_overkill declaration: 'bool player_busted = false);' in src/event_runtime/include/dg/event_runtime/condition_providers.hpp"
+    },
+    {
+      "ok": false,
+      "detail": "RuntimeEngine forwards ctx.last_player_busted to apply_battle_overkill: 'ctx.fam_alcohol_max, ctx.scoring_hooks,\\n                ctx.last_player_busted);' in src/ps4_app/runtime_engine.cpp"
+    },
+    {
+      "ok": false,
+      "detail": "bind_overkill honours player_busted: 'predicate.player_status_byte_0x120 = player_busted ? 1 : 0;' in src/scoring_ui/scoring_ui.cpp"
+    },
+    {
+      "ok": false,
+      "detail": "scoring regression test: 'fix12a_agent16_is_fam_overkill_excludes_busted_player' in tests/gameplay/test_scoring.cpp"
+    },
+    {
+      "ok": false,
+      "detail": "BustBoth Draw coin regression test: 'fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player' in tests/gameplay/test_main_game_session_results.cpp"
+    },
+    {
+      "ok": false,
+      "detail": "event-router busted-player test: 'apply_battle_overkill(60, 50, {}, true)' in tests/event_runtime/test_event_router.cpp"
+    },
+    {
+      "ok": false,
+      "detail": "CheerState resolves player_busted before evaluate_overkill/overkill_excess"
+    },
+    {
+      "ok": false,
+      "detail": "evaluate_session_victory_coin forwards ctx.last_player_busted"
+    },
+    {
+      "ok": false,
+      "detail": "full-round StoryScriptRunner apply_fam_overkill receives ctx.last_player_busted"
+    }
+  ]
+}

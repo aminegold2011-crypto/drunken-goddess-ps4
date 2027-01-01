@@ -1,0 +1,10 @@
+scripts_json sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c bytes=3447156
+CS_Battle_Draw: exec=48 exports=64 result_flow=[Wait@16,AddCoinBattleWin@26,Wait@27,HideCoinUI@30,Wait@34,Wait@38,RestartMainGame@45,Wait@46]
+CS_Battle_Win: exec=103 exports=325 result_flow=[Wait@20,Wait@20,Wait@20,Wait@20,ShowOverkillBonus@25,AddCoinBattleWin@26,Wait@33,Wait@45,Wait@49,HideCoinUI@53,HideOverkillBonus@54,Wait@57,ShowLevelUp@60,StartSearchMode@66,Wait@67,StartSearchMode@79,Wait@80,StartSearchMode@92,Wait@96]
+CS_Battle_Lose: exec=19 exports=42 result_flow=[Wait@17,StartSearchMode@18]
+CS_Battle_GameOver: exec=19 exports=20 result_flow=[AchieveEnding@5,ShowEnding@7,Wait@13,WaitNext@15,HideEnding@18]
+CS_EVENT_010_00: exec=57 exports=61 result_flow=[ShowOverkillBonus@7,AddCoinBattleWin@8,Wait@9,HideCoinUI@20,HideOverkillBonus@21,Wait@29,Wait@38,HideCoinUI@41,ShowLevelUp@44,StartSearchMode@46,Wait@49]
+CS_EVENT_020_00: exec=63 exports=64 result_flow=[Wait@13,Wait@18,Wait@21,Wait@25,Wait@29,Wait@34,WaitNext@58]
+exe: SKIPPED
+script_checks=81/81 exe_checks=0/0 spec_canonical_sha256=e0b38ab08613db958f0aabc12a68b6c77181b73812d4198d2f5d83f21d62c32f
+PASS: 81 script checks, 0 exe checks (exe checks skipped)
