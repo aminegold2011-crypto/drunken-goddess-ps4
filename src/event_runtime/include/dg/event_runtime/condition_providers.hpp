@@ -34,6 +34,7 @@
 
 #include "dg/save/gameplay.hpp"
 #include "dg/story/vm.hpp"
+#include "gameplay/growth_widget_state.h"
 #include "gameplay/scoring.h"
 #include "gameplay/search_collection.h"
 
@@ -103,9 +104,12 @@ struct RuntimeAudioState {
 // Transient presentation snapshot updated by RuntimePresentationService from
 // the decoded ShowEnding/HideEnding commands (BCS_ChobiCommand_ShowEnding
 // 0x144d86610 / HideEnding 0x144d7f010; EndingPresentation and HideEndingSpec
-// in gameplay/native_script_effects.h), FadeIn/FadeOut events, and the four
-// decoded BP_ChobiCommand_*_C command classes (fix12 P03-C B_BP_BYTECODE).
-// Not part of the r28 save schema.
+// in gameplay/native_script_effects.h), FadeIn/FadeOut events, the three
+// decoded growth-widget commands (ShowGrowthScreen 0x144d86f30 /
+// ShowGrowthScreenLeftOnly virtual slot +0x2e8 0x144d872c0 / ShowLevelUp
+// 0x144d890b0 -> gameplay::GrowthWidgetState, fresh WB_GameOver_C per command),
+// and the four decoded BP_ChobiCommand_*_C command classes (fix12 P03-C
+// B_BP_BYTECODE). Not part of the r28 save schema.
 //
 // BP command wiring: the typed bp_addcoinbattlewin / bp_hidecoinui /
 // bp_showselectglassguide / bp_hideselectglassguide events emitted by
@@ -165,6 +169,14 @@ struct RuntimePresentationState {
   int victory_coin_add_invocations = 0;
   int64_t last_victory_coin_reward = 0;
   int64_t victory_coin_reward_total = 0;
+
+  // fix12 P03-C decoded growth-widget command state (ShowGrowthScreen /
+  // ShowGrowthScreenLeftOnly / ShowLevelUp). Each decoded command creates a
+  // fresh WB_GameOver_C, so is_level_up_only (+0x328), retry_override_key
+  // (+0x330) and retry_hidden (+0x340) are reconfigured from scratch on every
+  // command; resolve_retry_text_key() applies ResolveRetryButtonText
+  // 0x144e65ec0 (hidden -> "", non-empty override -> override, else default).
+  gameplay::GrowthWidgetState growth_widget;
 };
 
 // Transient snapshot of decoded BCS_ChobiCommand_StartSearchMode routing.
@@ -330,7 +342,8 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
 // Evaluates g02 overkill for the Fam actor and stores battle.fam_overkill.
 bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
                         int fam_alcohol_max,
-                        const gameplay::scoring::ScoringHooks& hooks = {});
+                        const gameplay::scoring::ScoringHooks& hooks = {},
+                        bool player_busted = false);
 
 // Computes integer fam alcohol percent and optional required threshold.
 void apply_fam_alcohol_percent(RuntimeState& state, int fam_intoxication,

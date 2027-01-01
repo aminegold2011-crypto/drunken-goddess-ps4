@@ -571,10 +571,11 @@ bool apply_fam_rule_alcohol_requirement(RuntimeState& state,
 
 bool apply_fam_overkill(RuntimeState& state, int fam_intoxication,
                         int fam_alcohol_max,
-                        const gameplay::scoring::ScoringHooks& hooks) {
+                        const gameplay::scoring::ScoringHooks& hooks,
+                        bool player_busted) {
   const gameplay::scoring::OverkillEvaluation evaluation =
       gameplay::scoring::evaluate_overkill(fam_intoxication, fam_alcohol_max,
-                                           hooks);
+                                           hooks, player_busted);
   state.battle.fam_overkill = evaluation.overkill;
   return evaluation.overkill;
 }

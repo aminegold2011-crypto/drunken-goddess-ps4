@@ -1,4 +1,4 @@
-Running 69 dg_gameplay_session tests
+Running 71 dg_gameplay_session tests
 [ RUN  ] fix12_agent6_retry_command_branches_exact_bytes
 [  OK  ] fix12_agent6_retry_command_branches_exact_bytes
 [ RUN  ] fix12_agent6_reset_progress_branches_exact_bytes
@@ -99,6 +99,10 @@ Running 69 dg_gameplay_session tests
 [  OK  ] fix12_f7_ending_wb_gameover_retry_title_navigation
 [ RUN  ] fix12a_result_script_command_order_matches_decoded
 [  OK  ] fix12a_result_script_command_order_matches_decoded
+[ RUN  ] fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player
+[  OK  ] fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player
+[ RUN  ] fix12_agent49_retry_branches_preserve_progress_baseline
+[  OK  ] fix12_agent49_retry_branches_preserve_progress_baseline
 [ RUN  ] r15_map_entry_new_game_sync_and_trace
 [  OK  ] r15_map_entry_new_game_sync_and_trace
 [ RUN  ] r15_map_entry_new_game_deferred_async
@@ -138,4 +142,4 @@ Running 69 dg_gameplay_session tests
 [ RUN  ] fix12c_f6_retry_open_level_witness_table
 fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11
 [  OK  ] fix12c_f6_retry_open_level_witness_table
-Summary: 69/69 tests passed, 0 failed checks
+Summary: 71/71 tests passed, 0 failed checks

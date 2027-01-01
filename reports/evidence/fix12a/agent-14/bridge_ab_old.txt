@@ -1,0 +1,17 @@
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:398: report.invalid_ending_tokens == 2
+  actual:   5
+  expected: 2
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:400: exported.achieved_ending_ids == (std::vector<std::string>{"-5", "1", "2000000000", "2147483647"})
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:405: exported.achieved_ending_ids == (std::vector<std::string>{"-5", "1", "7", "2000000000", "2147483647"})
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:411: reload_report.invalid_ending_tokens == 0
+  actual:   1
+  expected: 0
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:412: reloaded.state().endings_achieved == (std::vector<int>{-5, 1, 7, 2000000000, 2147483647})
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:416: int32_bridge.achieved_ending_ids == (std::vector<int>{-5, 1, 7, 2000000000, 2147483647})
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:749: !launched
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:751: !status.gameplay_progress_written_back
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:753: status.gameplay_persisted_achieved_ending_count == 0
+  actual:   1
+  expected: 0
+FAIL C:/dgps4-a14/repo/tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:755: error.find("profile persist failed") != std::string::npos
+dg_fix12_agent9_saved_progress_bridge_tests: 10 failure(s)

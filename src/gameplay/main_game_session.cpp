@@ -855,6 +855,25 @@ void SessionContext::apply_script_execution_effects() {
     // Host deterministic step for player-gated UI waits; read from the active
     // runner so a custom step_seconds keeps the replay timeline consistent.
     const double auto_advance_seconds = story_runner->options().step_seconds;
+    // FText payload extraction: ScriptVm FieldNormalization::Text emits both
+    // "<field>_key" (StringTableEntry key) and "<field>" (raw FText struct);
+    // fall back to the struct's "key" member if only the struct is present.
+    auto payload_text_key = [](const dg::story::OutputEvent& event,
+                               std::string_view key_field,
+                               std::string_view struct_field) -> std::string {
+        if (const dg::story::Json* direct = event.payload.find(key_field);
+            direct != nullptr && direct->is_string()) {
+            return direct->as_string();
+        }
+        const dg::story::Json* value = event.payload.find(struct_field);
+        if (value != nullptr && value->is_object()) {
+            const dg::story::Json* key = value->find("key");
+            if (key != nullptr && key->is_string()) {
+                return key->as_string();
+            }
+        }
+        return std::string{};
+    };
     // Re-read executions().size() each pass and copy the event list: a
     // presentation adapter may re-enter run_script and grow the runner's
     // execution vector while effects are applied (the nested call returns
@@ -947,6 +966,24 @@ void SessionContext::apply_script_execution_effects() {
                     effect.volume = volume->as_double();
                 }
                 queue_effect(std::move(effect));
+            } else if (event.kind == "show_growth_screen") {
+                // BCS_ChobiCommand_ShowGrowthScreen Execute 0x144d86f30:
+                // fresh WB_GameOver_C with IsLevelUpOnly=0, RetryText override
+                // = decoded RetryText (8 exports, all SYS_05BTN_END_020) and
+                // hide byte +0x340 = 0. No trace row; the GameOver-state flag
+                // and the command-widget instance are separate.
+                growth_widget.apply_show_growth_screen(
+                    payload_text_key(event, "retry_text_key", "retry_text"));
+            } else if (event.kind == "show_growth_screen_left_only") {
+                // BCS_ChobiCommand_ShowGrowthScreenLeftOnly virtual slot
+                // +0x2e8 -> 0x144d872c0: fresh WB_GameOver_C with
+                // IsLevelUpOnly=0, empty override, hide byte +0x340 = 1.
+                growth_widget.apply_show_growth_screen_left_only();
+            } else if (event.kind == "show_level_up") {
+                // BCS_ChobiCommand_ShowLevelUp Execute 0x144d890b0: fresh
+                // WB_GameOver_C with IsLevelUpOnly=1, empty override, hide=0
+                // (OnGrowthFinished opens WB_LevelUpOk).
+                growth_widget.apply_show_level_up();
             }
         }
     }
@@ -2182,6 +2219,13 @@ public:
         ctx.player_alcohol_max = fam_app.state.player_alcohol_max;
         ctx.fam_intoxication = fam_app.state.fam_intoxication;
         ctx.fam_alcohol_max = fam_app.state.fam_alcohol_max;
+        // Original IsFamOverkill 0x144df26b0 reads the live player status byte
+        // (+0x120, set to 1 by drink_apply on bust), so resolve the bust flags
+        // before evaluating overkill and publish them for observer callbacks.
+        const bool player_busted = is_bust_outcome(player_app.outcome);
+        const bool fam_busted = is_bust_outcome(fam_app.outcome);
+        ctx.last_player_busted = player_busted;
+        ctx.last_fam_busted = fam_busted;
         ctx.record("drink", name(), sm.tick_index(),
                    "actor=Player drink=" + std::to_string(player_drink) +
                        " delta=" + std::to_string(player_res.delta) +
@@ -2199,9 +2243,11 @@ public:
         // GetExcessAlcohol 0x144daa4d0 feed the next victory-coin calculation
         // (CalcVictoryCoinReward 0x144ded2b0 sums player+Fam alcohol and adds
         // Rule.OverkillCoinPerAlcohol (+0xf0, CDO 5) * Fam excess when the Fam
-        // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)).
+        // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)), and only
+        // while the Player status byte +0x120 is 0 (not busted).
         const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(
-            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
+            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,
+            player_busted);
         ctx.overkill_excess = overkill.overkill ? overkill.excess : 0;
         ctx.battle_alcohol_score = ctx.player_intoxication + ctx.fam_intoxication;
         ctx.record("overkill", name(), sm.tick_index(),
@@ -2239,10 +2285,6 @@ public:
             ctx.record("variable", name(), sm.tick_index(), "bIsFinished1stCheer=true");
         }
         ctx.cheer_count += 1;
-        const bool player_busted = is_bust_outcome(player_app.outcome);
-        const bool fam_busted = is_bust_outcome(fam_app.outcome);
-        ctx.last_player_busted = player_busted;
-        ctx.last_fam_busted = fam_busted;
         ctx.record("busted_select", name(), sm.tick_index(),
                    "isBustedPlayer=" + bool_text(player_busted) +
                        " isBustedBartender=" + bool_text(fam_busted));
@@ -2526,6 +2568,9 @@ scoring::VictoryCoinReward evaluate_session_victory_coin(const SessionContext& c
     input.game_level_index = ctx.game_level_index;
     input.player_level = ctx.progress->player_level();
     input.overkill_excess = ctx.overkill_excess;
+    // Live playerStatus.byte[+0x120]: a busted Player suppresses IsFamOverkill
+    // in CalcVictoryCoinReward 0x144ded2b0 (0x144ded350 call site).
+    input.player_busted = ctx.last_player_busted;
     input.difficulty = ctx.progress->difficulty();
     // p16 agent-12: recovered item effect magnitude (MultiplyCostCoin)
     // replaces bar::describe_fam_rule on the default session path.
@@ -2934,6 +2979,46 @@ public:
 
 namespace {
 
+// fix12 agent-6 recovered ResetProgressForNewGame 0x144e106f0 retry-state
+// transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4) when a RetryFrom*OnRetry
+// command engaged the retry-save state, then projects the subsystem bytes read
+// by GetRetryOpenLevelOptions 0x144e65a70 into the SessionContext mirrors.
+// Shared by GameOverState and WB_GameOver On Retry in Ending_01/Ending_02/
+// Ending: the original handler lives on the WB_GameOver widget itself, so all
+// states must run the identical reset transition (fix12d integration, a33/a49).
+struct RetryStateApplication {
+    bool applied = false;
+    bool returned_true = false;
+    RetryResetBranch branch = RetryResetBranch::ClearedToNewGame;
+    std::string trace_detail;
+};
+
+RetryStateApplication apply_retry_save_state(SessionContext& ctx) {
+    RetryStateApplication out;
+    if (!(ctx.retry_state && ctx.retry_state->engaged)) {
+        return out;
+    }
+    RetrySaveState& rs = *ctx.retry_state;
+    rs.challenge_flag_3f0 =
+        ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+    rs.demo_build = ctx.retry_demo_build;
+    const RetryResetResult retry_reset = rs.reset_progress_for_new_game();
+    ctx.retry_continue_flag_1b7 = rs.byte_1b7;
+    ctx.retry_block_flag_1d4 = rs.byte_1d4;
+    ctx.retry_block_flag_1b5 = rs.byte_1b5;
+    out.applied = true;
+    out.returned_true = retry_reset.returned_true;
+    out.branch = retry_reset.branch;
+    out.trace_detail =
+        std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
+        retry_reset_branch_name(retry_reset.branch) +
+        " returned=" + bool_text(retry_reset.returned_true) +
+        " continue_1b7=" + bool_text(rs.byte_1b7) +
+        " block_1d4=" + bool_text(rs.byte_1d4) +
+        " block_1b5=" + bool_text(rs.byte_1b5);
+    return out;
+}
+
 // WB_GameOver UMG bytecode "On Retry" (G10) / "On Title" (G11): the handlers
 // live on the WB_GameOver widget itself (analysis/ui/umg_bytecode_lift.json
 // entries 3956 / 4116), not on GA_MainGameState_GameOver. They must therefore
@@ -2965,31 +3050,38 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
                        " fade_out_choice=" +
                        std::to_string(layout.fade_out_choice_seconds) +
                        " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
-        ctx.progress->reset_progress_for_new_game();
+        // Original ResetProgressForNewGame 0x144e106f0 (called through the
+        // UMG thunk 0x144d273e0) only reaches the new-game rebuild at
+        // 0x144e10ca9 (DeleteOldSave 0x144e11540 at 0x144e11135, baseline
+        // recompute 0x144e10cb7..0x144e111ff) on ClearedToNewGame. The
+        // Challenge tail 0x144e0e970 rebuilds the save and writes
+        // save+0x1b8=1 at 0x144e0ea8a. Blocked and the three retry-restore
+        // branches return before 0x144e10ca9 (0x144e10773 PendingToken1b0,
+        // 0x144e1082f ConsumedContinue, 0x144e10ca4 RestoredLastBattle) and
+        // leave the progress baseline / fam_won untouched (fix12 helper a49;
+        // see tools/parity/fix12_agent49_retry_branch_progress_audit.py).
+        const RetryStateApplication retry_apply = apply_retry_save_state(ctx);
+        const bool challenge_rebuilt =
+            retry_apply.applied &&
+            retry_apply.branch == RetryResetBranch::Challenge &&
+            retry_apply.returned_true;
+        const bool rebuild_progress =
+            !retry_apply.applied ||
+            retry_apply.branch == RetryResetBranch::ClearedToNewGame ||
+            challenge_rebuilt;
+        if (rebuild_progress) {
+            ctx.progress->reset_progress_for_new_game();
+            if (challenge_rebuilt) {
+                // 0x144e0ea8a: mov BYTE PTR [save+0x1b8], 1 (bHasWonAgainstFam)
+                (void)ctx.progress->mark_fam_won();
+            }
+        }
         ctx.record("reset_progress_for_new_game", trace_state, sm.tick_index(),
                    "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
-            if (ctx.retry_state && ctx.retry_state->engaged) {
-                // fix12 agent-6: recovered ResetProgressForNewGame 0x144e106f0
-                // retry transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4),
-                // then project the subsystem bytes read by
-                // GetRetryOpenLevelOptions into the SessionContext mirrors.
-                RetrySaveState& rs = *ctx.retry_state;
-                rs.challenge_flag_3f0 =
-                    ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
-                rs.demo_build = ctx.retry_demo_build;
-                const RetryResetResult retry_reset =
-                    rs.reset_progress_for_new_game();
-                ctx.retry_continue_flag_1b7 = rs.byte_1b7;
-                ctx.retry_block_flag_1d4 = rs.byte_1d4;
-                ctx.retry_block_flag_1b5 = rs.byte_1b5;
-                ctx.record("retry_reset_state", trace_state, sm.tick_index(),
-                           std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
-                               retry_reset_branch_name(retry_reset.branch) +
-                               " returned=" + bool_text(retry_reset.returned_true) +
-                               " continue_1b7=" + bool_text(rs.byte_1b7) +
-                               " block_1d4=" + bool_text(rs.byte_1d4) +
-                               " block_1b5=" + bool_text(rs.byte_1b5));
-            }
+        if (retry_apply.applied) {
+            ctx.record("retry_reset_state", trace_state, sm.tick_index(),
+                       retry_apply.trace_detail);
+        }
         ctx.progress->async_save_data();
         ctx.record("async_save_data", trace_state, sm.tick_index(),
                    "K[42] @1324 AsyncSaveData");
@@ -3915,7 +4007,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                 const SessionContext& ctx) {
                 dg::event_runtime::apply_fam_overkill(
                     story_runner->condition_state(), ctx.fam_intoxication,
-                    ctx.fam_alcohol_max, ctx.scoring_hooks);
+                    ctx.fam_alcohol_max, ctx.scoring_hooks,
+                    ctx.last_player_busted);
                 if (previous) {
                     previous(ctx);
                 }

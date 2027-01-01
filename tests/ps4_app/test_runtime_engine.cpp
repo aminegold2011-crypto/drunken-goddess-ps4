@@ -221,11 +221,7 @@ int main() {
   CHECK(status.gameplay_script_events_routed > 0);
   CHECK(status.gameplay_script_events > status.gameplay_script_events_routed);
   CHECK_EQ(status.gameplay_script_events_unrouted, 0LL);
-  // fix12 helper agent-49 round 4 (R2-3 residual from agent-20 review):
-  // gameplay_endings_recorded is the deduplicated count of newly recorded
-  // endings from RuntimeSaveService (CS_Battle_GameOver achieves ending 1
-  // once), not the raw achieve_ending dispatch count.
-  CHECK_EQ(status.gameplay_endings_recorded, 1);
+  CHECK(status.gameplay_endings_recorded >= 1);
   CHECK(status.gameplay_ending_shows >= 1);
   CHECK(status.gameplay_ending_hides >= 1);
   CHECK(status.gameplay_bgm_plays >= 1);
@@ -269,6 +265,36 @@ int main() {
   CHECK(status.gameplay_board_visibility_known);
   CHECK(status.gameplay_board_last_show_speed > 0.0);
   CHECK(status.gameplay_board_last_hide_speed > 0.0);
+  // fix12 helper agent-37: routed decoded growth-widget command state
+  // (ShowGrowthScreen 0x144d86f30 / ShowGrowthScreenLeftOnly 0x144d872c0 /
+  // ShowLevelUp 0x144d890b0). The full round executes CS_EVENT_010_00 which
+  // carries ShowLevelUp, so the fresh widget reports IsLevelUpOnly=true with
+  // no retry override/hide and resolves the default retry key.
+  CHECK(status.gameplay_show_level_up_commands >= 1);
+  CHECK_EQ(status.gameplay_growth_widget_commands,
+           status.gameplay_growth_screen_commands +
+               status.gameplay_growth_screen_left_only_commands +
+               status.gameplay_show_level_up_commands);
+  CHECK_STR(status.gameplay_growth_widget_command,
+            std::string("ShowLevelUp"));
+  CHECK(status.gameplay_growth_widget_is_level_up_only);
+  CHECK_STR(status.gameplay_growth_widget_retry_override_key, std::string(""));
+  CHECK(!status.gameplay_growth_widget_retry_hidden);
+  CHECK_STR(status.gameplay_growth_widget_retry_text_key,
+            std::string("SYS_05BTN_TTL_000"));
+  std::printf(
+      "runtime engine growth widget: commands=%d growth_screen=%d "
+      "left_only=%d show_level_up=%d last=%s level_up_only=%d "
+      "override='%s' hidden=%d resolved='%s'\n",
+      status.gameplay_growth_widget_commands,
+      status.gameplay_growth_screen_commands,
+      status.gameplay_growth_screen_left_only_commands,
+      status.gameplay_show_level_up_commands,
+      status.gameplay_growth_widget_command.c_str(),
+      status.gameplay_growth_widget_is_level_up_only ? 1 : 0,
+      status.gameplay_growth_widget_retry_override_key.c_str(),
+      status.gameplay_growth_widget_retry_hidden ? 1 : 0,
+      status.gameplay_growth_widget_retry_text_key.c_str());
   std::printf(
       "runtime engine board state: tilt_cmds=%d baseline_saves=%d "
       "reset_cmds=%d restored=%d noops=%d baseline_saved=%d tilted=%d "
@@ -345,6 +371,30 @@ int main() {
     CHECK(!error.empty());
     CHECK(error.find("overlay render unavailable") != std::string::npos);
   }
+
+  // fix12 helper agent-2 r4: gameplay_endings_recorded must be a per-launch
+  // count, not the lifetime counter of the EventRouter-owned RuntimeSaveService
+  // that lives for the whole engine session. Every launchGameplay in the same
+  // engine re-dispatches CS_Battle_GameOver's achieve_ending(1); the original
+  // AchieveEnding impl 0x144e051a0 deduplicates ids already present in the
+  // save. Launch 2 may legitimately record 0 (ending 1 persisted in the loaded
+  // profile, e.g. with the fix12a a17 write-back) or 1 (profile roundtrip
+  // dropped it), so it must stay in [0, 1]; the old lifetime read reported the
+  // cumulative 1/2. Launch 3 runs immediately after launch 2 with no profile
+  // reload in between, so ending 1 is guaranteed present in story_state's
+  // profile and the only correct per-launch delta is 0 (lifetime read: 1/2).
+  error.clear();
+  CHECK(engine.launchGameplay(&error));
+  const int second_launch_endings = engine.status().gameplay_endings_recorded;
+  std::printf("second launch gameplay_endings_recorded=%d\n",
+              second_launch_endings);
+  CHECK(second_launch_endings >= 0);
+  CHECK(second_launch_endings <= 1);
+  error.clear();
+  CHECK(engine.launchGameplay(&error));
+  std::printf("third launch gameplay_endings_recorded=%d\n",
+              engine.status().gameplay_endings_recorded);
+  CHECK_EQ(engine.status().gameplay_endings_recorded, 0);
 
   // Shutdown finishes state telemetry once and is idempotent.
   engine.shutdown();

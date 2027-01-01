@@ -1,9 +1,9 @@
 {
   "binaries": {
     "boot_harness_cli": "C:\\dgps4-a20\\work\\build-a20-final\\bin\\dg_boot_harness_cli.exe",
-    "boot_harness_cli_sha256": "aa04804594a39ef64abde6ecf869792a2f143461a09d6c125f859af95e7ac934",
+    "boot_harness_cli_sha256": "23797f622bd679653231cb4fb20fb2363fcd7e3e6cdb5a39dcb469e934ddf5bf",
     "playthrough": "C:\\dgps4-a20\\work\\build-a20-final\\bin\\dg_playthrough.exe",
-    "playthrough_sha256": "f50b9464d8bbe4797939db5e2033441cc0f9f1603111c56552e4f242f101b6b2"
+    "playthrough_sha256": "0c65a4866dcf40dcf3c8e3f3fa91be38591549d33a6fe7647f179ae02d0bda3d"
   },
   "checks": {
     "audio_provenance": {
@@ -41,7 +41,7 @@
       "table_generator_check": {
         "pass": true,
         "stderr": "",
-        "stdout": "OK C:\\dgps4-a20\\work\\wt-a20-final\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+        "stdout": "OK C:\\dgps4-a20\\repo\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
       },
       "table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
       "ticks": [
@@ -129,7 +129,7 @@
       "pass": true,
       "returncode": 0,
       "stderr": "",
-      "stdout": "VALID trace=C:\\dgps4-a20\\work\\agent9_final\\run1\\trace.jsonl records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      "stdout": "VALID trace=C:\\dgps4-a20\\work\\p20_final_a9\\run1\\trace.jsonl records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     },
     "p20_profile": {
       "body_records": 768,
@@ -373,7 +373,7 @@
       "returncode": 0,
       "stderr": "",
       "stdout": "",
-      "tool": "C:\\dgps4-a20\\work\\wt-a20-final\\tools\\parity\\p20_trace_tool.py",
+      "tool": "C:\\dgps4-a20\\repo\\tools\\parity\\p20_trace_tool.py",
       "tool_sha256": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
     "save_load": {
@@ -630,14 +630,14 @@
   },
   "gaps": [],
   "pass": true,
-  "repo": "C:\\dgps4-a20\\work\\wt-a20-final",
+  "repo": "C:\\dgps4-a20\\repo",
   "runs": [
     {
-      "dir": "C:\\dgps4-a20\\work\\agent9_final\\run1",
+      "dir": "C:\\dgps4-a20\\work\\p20_final_a9\\run1",
       "records": 770,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\\dgps4-a20\\work\\agent9_final\\run1/trace.jsonl",
+      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\\dgps4-a20\\work\\p20_final_a9\\run1/trace.jsonl",
       "summary": {
         "body_records": 768,
         "counters": {
@@ -710,16 +710,16 @@
         ],
         "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
       },
-      "trace": "C:\\dgps4-a20\\work\\agent9_final\\run1\\trace.jsonl",
+      "trace": "C:\\dgps4-a20\\work\\p20_final_a9\\run1\\trace.jsonl",
       "trace_bytes": 106429,
       "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     },
     {
-      "dir": "C:\\dgps4-a20\\work\\agent9_final\\run2",
+      "dir": "C:\\dgps4-a20\\work\\p20_final_a9\\run2",
       "records": 770,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\\dgps4-a20\\work\\agent9_final\\run2/trace.jsonl",
+      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\\dgps4-a20\\work\\p20_final_a9\\run2/trace.jsonl",
       "summary": {
         "body_records": 768,
         "counters": {
@@ -792,7 +792,7 @@
         ],
         "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
       },
-      "trace": "C:\\dgps4-a20\\work\\agent9_final\\run2\\trace.jsonl",
+      "trace": "C:\\dgps4-a20\\work\\p20_final_a9\\run2\\trace.jsonl",
       "trace_bytes": 106429,
       "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     }
@@ -800,12 +800,18 @@
   "schema": "dgps4.p20-agent9-host-integration/1",
   "source_state": {
     "dirty": [
-      " M analysis/parity/p20_agent31_full_run_acceptance.json",
-      " D reports/evidence/fix12/agent-20/pytest_parity.txt",
-      " M reports/evidence/fix12/agent-20/unittest_parity.txt",
-      "?? reports/evidence/fix12/agent-20/ctest.txt",
-      "?? reports/evidence/fix12/agent-20/head_sha.txt",
-      "?? reports/evidence/fix12/agent-20/session_tests.txt"
+      " M reports/evidence/fix12/agent-20/ctest.txt",
+      " M reports/evidence/fix12/agent-20/p20_agent31_acceptance.txt",
+      " M reports/evidence/fix12/agent-20/p20_check_golden.txt",
+      " M reports/evidence/fix12/agent-20/p20_determinism.txt",
+      " M reports/evidence/fix12/agent-20/p20_trace_validate.txt",
+      " M reports/evidence/fix12/agent-20/p20_validate.txt",
+      " M reports/evidence/fix12/agent-20/par03_boundary_audit.json",
+      " M reports/evidence/fix12/agent-20/par03_boundary_audit.txt",
+      " M reports/evidence/fix12/agent-20/par03_independent_exe_audit.json",
+      " M reports/evidence/fix12/agent-20/par03_independent_exe_audit.txt",
+      " M reports/evidence/fix12/agent-20/pin_audit_verify.txt",
+      " M reports/evidence/fix12/agent-20/session_tests.txt"
     ],
     "file_sha256": {
       "CMakeLists.txt": "53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327",
@@ -816,7 +822,7 @@
       "src/playthrough/playthrough_main.cpp": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f",
       "tools/parity/p20_trace_tool.py": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
-    "head": "7e1e29a8057f14bf63f2df046b074f54c45f0cb0"
+    "head": "168120a5f6b9ec46497091e4d248b481722fbfdc"
   },
   "tool": "tools/parity/p20_agent9_host_integration_check.py",
   "warnings": [
