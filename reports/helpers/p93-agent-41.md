@@ -172,8 +172,9 @@ This is a **host-side** audit. PS4 console/hardware boot remains **PENDING** (no
 - Added evidence under `reports/evidence/p93/agent41/`:
   `audit_final_c1d9a22a.json` (sha256 `a0c64780…`, 74,393 B — full 184-check run on fresh download
   + fresh extract), `delivery_official_mIkbc6ge.json` (sha256 `34258ffe…`, 18/18 delivery checks),
-  `audit_failclosed_wrong_md5.json` (sha256 `72ff842a…`, expected exit 1), `pkg_validate_fresh.log`,
-  `pkg_listentries.txt`, `shader-manifest.generated.json` (CRLF `8cfd506e…`, 3,059 B).
+  `audit_failclosed_wrong_md5.json` (sha256 `72ff842a…`, expected exit 1), `pkg_validate_fresh.txt`
+  (raw 28-OK/0-FAIL output; `.log` extension is gitignored), `pkg_listentries.txt`,
+  `shader-manifest.generated.json` (CRLF `8cfd506e…`, 3,059 B).
 - Added this report `reports/helpers/p93-agent-41.md`.
 
 ## Verification
