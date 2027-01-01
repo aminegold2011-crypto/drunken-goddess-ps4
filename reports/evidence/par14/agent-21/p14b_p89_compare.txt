@@ -1,0 +1,27 @@
+{
+  "verdict": "ORIGINAL_PARITY_GAP",
+  "port_replays": [
+    "p89.port.p49_boot_title:60 records sha ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+    "p89.port.p02_full_flow:60 records sha 98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659"
+  ],
+  "diffs_exact": "0/6",
+  "diffs_runtime": "0/6",
+  "semantic_matches": "0/6",
+  "missing_port_screens": [
+    "bar_round",
+    "cutscene",
+    "load",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings"
+  ],
+  "port_screens": [
+    "boot",
+    "gameplay",
+    "title"
+  ],
+  "out": "C:\\dgps4-a21\\work\\par14\\p14b\\p89_port_vs_original_now.json",
+  "out_sha256": "e9e5e8071d876e123d9ea577dee06be27be406dad1d0e0ddd263566d5c970e57"
+}

@@ -1,0 +1,6 @@
+hardlinked=422
+A_minus_all3 rc=1 ok=False reached_title=False phase=error ticks=1 error_code=AssetMissing error=AssetMissing: missing asset: Boot.umap trace_hash=8aa089cfd8f274bd assets_loaded=0/12 golden_entries=244
+B_plus_blueprint rc=1 ok=False reached_title=False phase=error ticks=1 error_code=AssetMissing error=AssetMissing: missing asset: CS_Title_NewGame trace_hash=7a16c07247bdba74 assets_loaded=0/12 golden_entries=244
+C_plus_title rc=1 ok=False reached_title=False phase=error ticks=48 error_code=MediaPlaybackFailed error=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a21/work/par14/p14c/stage_neg/analysis/video/video_inventory.json trace_hash=219fca26d40c0374 assets_loaded=12/12 golden_entries=262
+D_plus_video_inventory rc=0 ok=True reached_title=True phase=title ticks=2482 error_code= error= trace_hash=f476557f2ade1144 assets_loaded=12/12 golden_entries=319
+E_only_title_and_video_no_blueprint rc=1 ok=False reached_title=False phase=error ticks=1 error_code=AssetMissing error=AssetMissing: missing asset: Boot.umap trace_hash=8aa089cfd8f274bd assets_loaded=0/12 golden_entries=283

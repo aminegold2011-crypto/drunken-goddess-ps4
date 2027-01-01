@@ -1,0 +1,158 @@
+{
+ "schema": "dgps4.par14.a21_e2e/1",
+ "generated_utc": "2027-01-01T03:29:28Z",
+ "candidate": "origin/agent-2/p95 @ a520f1f10b4615923f5560f90e2937974afea171",
+ "host_build": {
+  "toolchain": "MinGW g++ 14.2.0 / CMake 3.31.6 / Ninja 1.13.2",
+  "build_rc": 0,
+  "ctest": "198/198 passed",
+  "build_log": "work/par14/build.log",
+  "ctest_log": "work/par14/ctest.log",
+  "ctest_rc": 0
+ },
+ "dg_playthrough_exe": {
+  "bytes": 5894406,
+  "sha256": "36bc471d713fe737a5de460ab638d803e7f6bf567d397b6dbd47e31663ddbb56"
+ },
+ "fresh_traces": {
+  "run1": {
+   "bytes": 99251,
+   "sha256": "bd53207cc5a9729739f3b76b3a1b3d694725dea9296640eaf8a9652c6787a543",
+   "records": 733
+  },
+  "run2": {
+   "bytes": 99251,
+   "sha256": "bd53207cc5a9729739f3b76b3a1b3d694725dea9296640eaf8a9652c6787a543",
+   "records": 733
+  },
+  "def1": {
+   "bytes": 99258,
+   "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "records": 733
+  },
+  "def2": {
+   "bytes": 99258,
+   "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "records": 733
+  },
+  "seed2": {
+   "bytes": 99248,
+   "sha256": "90f3e15604c0ff90c22e6c62b8aaea5dacedb0c5cfa8bdb0541ec31cb8179f02",
+   "records": 733
+  }
+ },
+ "committed_reference": {
+  "trace": {
+   "bytes": 99102,
+   "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+   "records": 732
+  },
+  "golden": {
+   "bytes": 2595,
+   "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+  },
+  "golden_summary": {
+   "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+   "bytes": 99102,
+   "records": 732
+  }
+ },
+ "fresh_default_trace": {
+  "bytes": 99258,
+  "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+  "records": 733
+ },
+ "seed_note": "run1/run2 used --seed 1 (bd53207c...), def1/def2 default seed (47417b66...), seed2 --seed 2 (90f3e156...): all deterministic 733 records / 99,251-99,258 bytes; differences are seed-dependent setup_drink_deck pattern records (5 differing records default vs seed1), not nondeterminism.",
+ "p20_tool_results": {
+  "validate_def1": "PASS rc=0 sha256=47417b66... bytes=99258 records=733 source=port scenario=p20.full_playthrough",
+  "determinism_def1_def2": "PASS rc=0 runs=2 identical=true",
+  "determinism_run1_run2": "PASS rc=0 runs=2 identical=true",
+  "validate_seed2": "PASS rc=0",
+  "check_golden": "FAIL rc=1 errors: trace_sha256 8b579471 vs 47417b66; trace_bytes 99102 vs 99258; records 732 vs 733; record_counts event 557 vs 558; cues; save_load digest/matches differ",
+  "run_parity_validate": "VALID rc=0 records=733 scenario=p20.full_playthrough",
+  "p20_agent35_acceptance_audit": "FAIL rc=2 19/20 hard checks; only deliverables.reference_trace_and_golden (8b579471 vs 47417b66); gaps=8 incl. eventscript_vm_not_linked, save_format_not_recovered_gvas_ini"
+ },
+ "parity_gate": {
+  "fresh_host_smoke": {
+   "bytes": 14155,
+   "sha256": "391d5b3f20b0bdcf8267c7f6656e9452e08625a6dd1f658a59b65d1cce94062e",
+   "rc": 0,
+   "pass_": true,
+   "entries_total": 9,
+   "gate_passed": 6,
+   "gate_failed": 0,
+   "loaded_only": 3,
+   "sources": {
+    "original": 3,
+    "synthetic": 6
+   },
+   "host_smoke": "PASS ticks=24 records=41 sha256=dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d deterministic=True",
+   "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400"
+  },
+  "fresh_no_smoke": {
+   "bytes": 10966,
+   "sha256": "e27c128c5d2426ce35b452c430461f6e85d2a1c88d1b70f4756239d5ccb3fd85",
+   "rc": 0,
+   "pass_": true
+  },
+  "committed_parity_gate_agent4": {
+   "path": "analysis/release_gate/final/parity_gate_agent4.json",
+   "pass": false,
+   "host_smoke_ok": false,
+   "host_smoke": {
+    "name": "host-smoke",
+    "pass": false,
+    "ticks": 24,
+    "error": "dg_runtime did not write the requested trace file"
+   },
+   "host_binary": "dg_runtime_app_tests.exe",
+   "note": "wrong binary; fresh run with dg_runtime.exe --host-smoke PASS rc=0"
+  }
+ },
+ "original_compare": {
+  "p89": {
+   "output": {
+    "bytes": 32542,
+    "sha256": "e9e5e8071d876e123d9ea577dee06be27be406dad1d0e0ddd263566d5c970e57"
+   },
+   "rc": 0,
+   "verdict": "ORIGINAL_PARITY_GAP",
+   "exact": "0/6",
+   "runtime_profile": "0/6",
+   "semantic": "0/6",
+   "screenshots": "0 port vs 66 original",
+   "port_screens": [
+    "boot",
+    "gameplay",
+    "title"
+   ]
+  },
+  "original_goldens": {
+   "p02.full_flow": "178 records src=original gate=false",
+   "p49.boot_title": "32 records",
+   "p49.late_flow": "106 records",
+   "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+   "limitation": "reference-only; no per-tick EventScript/save digest/audio/video records"
+  }
+ },
+ "crossreview": {
+  "tool": "tools/gameplay/p95_agent1_original_crossreview.py --root .",
+  "output": {
+   "bytes": 6124,
+   "sha256": "11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab"
+  },
+  "rc": 0,
+  "verdict": "PASS",
+  "counts": {
+   "pass": 14,
+   "warn": 2,
+   "fail": 0,
+   "total": 16
+  },
+  "warns": [
+   "code.level_advance_and_rule_change_cost_wiring",
+   "code.reroll_cost_rule_multiplier_layer"
+  ]
+ },
+ "verdict": "MISMATCH (host determinism/validity PASS; committed trace/golden stale; original state/visual parity BLOCKED / ORIGINAL_PARITY_GAP; console BLOCKED)"
+}

@@ -1,0 +1,29 @@
+verdict=FAIL trace_sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 bytes=99258 records=733
+  [PASS] deliverables.cmake_wired: root add_subdirectory(src/playthrough)=True; tests add_subdirectory(tests/playthrough)=True
+  [PASS] deliverables.docs_parity_playthrough: docs/parity_playthrough.md bytes=23308 (min 900)
+  [FAIL] deliverables.reference_trace_and_golden: reference_trace_sha=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace_sha=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 golden_sha=8b579471bca03c72d49cae8211b87
+  [PASS] deliverables.runner_source: src/playthrough/{CMakeLists.txt,playthrough.cpp,playthrough.h,playthrough_main.cpp} all present and non-empty
+  [PASS] deliverables.task_report: reports/tasks/p20.md bytes=13663; missing_headings=[]; next_steps=True; unchecked_boxes=False
+  [PASS] recovered.module_linkage: missing_libs=[] forbidden=[] missing_includes=[]
+  [PASS] recovered.no_cleanroom_or_placeholder_code: markers=[]
+  [PASS] recovered.p86_scoring_conformance: synthetic_u08_coin_hook=False old_status_rows_pin=False status_rows=4 victory_coin=['base=0 coins=0 resolved=true unresolved='] expected_post_p86={'synthetic_hook': False, 'status_rows': 4, 'victory_c
+  [PASS] trace.audio_cues_resolve: audio=14 unresolved_manifest=[] unresolved_table=[]
+  [PASS] trace.audio_projection_matches_table: expected=14 actual=14 mismatches=[] manifest_sha256_matches=True
+  [PASS] trace.av_cue_table_regenerates: regenerates=True table_sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 regenerated_sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052
+  [PASS] trace.canonical: errors=[]
+  [PASS] trace.cue_types: counts={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8} missing=[]
+  [PASS] trace.header_and_summary: source=port result=ok monotonic=True
+  [PASS] trace.p14_schema_valid: errors=0
+  [PASS] trace.save_load_digest_pairs: pairs=[{'slot': 'GameData', 'saves': [{'tick': 2651, 'sha256': '7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851', 'size': 4623, 'on_disk': True, 'disk_rel': 'save/GameData.sav'}], 'lo
+  [PASS] trace.screen_coverage: header=['boot', 'title', 'menu', 'bar_round', 'gameplay', 'search', 'result', 'save', 'load', 'settings', 'pause', 'video'] state=['bar_round', 'boot', 'gameplay', 'load', 'menu', 'pause', 'result', '
+  [PASS] trace.video_assets_resolve: videos=[{'tick': 56, 'action': 'play', 'asset': 'T_PRERENDER_OP_EN', 'in_inventory': True}, {'tick': 2489, 'action': 'end', 'asset': 'T_PRERENDER_OP_EN', 'in_inventory': True}]
+gaps=8
+  - eventscript_vm_not_linked (high): dg_playthrough_core does not link dg_event_runtime/dg_story (EventScript VM). The p20 brief requires driving the flow using recovered EventScript/gameplay/UI/save/input/AV cue logic; only gameplay_ses
+  - post_title_stages_have_no_input_records (medium): all 39 input records belong to the boot_harness prefix (tick < 2550); menu/bar_round/search/result/save/load stages are scripted module calls with no input records and no interactive wiring.
+  - hand_authored_stage_transitions (medium): 6 state 'replace' records from tick 2550 onward are emitted by the playthrough composition at fixed tick bases rather than produced by one recovered state machine; stages run as independent scenarios 
+  - growth_transition_inputs (low): result growth_transition bind event tick=2630 uses total_xp_before=0 xp_granted=0 level=1->1 status_rows=4 bound=37 (scenario inputs mirroring the r15 GameOver trace, where the loss round granted 0 xp
+  - save_format_not_recovered_gvas_ini (medium): save/load stage does not write the recovered p73 GVAS/INI files (GameData.sav, SystemData.sav, GameUserSettings.ini); see save_format evidence.
+  - audio_cue_semantics_scope (medium): 14 audio records emitted from recovered p13 unconditional direct PlaySE/PlayBGM commands of scripts executed by the r15 scenario (see analysis/parity/p20_av_cue_table.json); emitted at script dispatch
+  - original_golden_gate_status (medium): original p02/p49 goldens in the p14 corpus are reference-only (gate=false); no port trace is diff-gated against an original golden.
+  - docs_honesty_keywords (low): expected limitation keywords in docs/parity_playthrough.md; missing entries must be explicitly documented by the owner.
+wrote C:\dgps4-a21\work\par14\p14b\audit_def1

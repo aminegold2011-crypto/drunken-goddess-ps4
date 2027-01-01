@@ -1,0 +1,419 @@
+{
+ "schema": "dgps4.par14.a21_reports_manifest/1",
+ "generated_utc": "2027-01-01T03:29:28Z",
+ "repo": "C:\\dgps4-a21\\repo",
+ "origin_main_at_snapshot": "b4908bf559c39cff1bac2c4f7f3b82df94692749",
+ "origin_agent2_p95_at_snapshot": "a520f1f10b4615923f5560f90e2937974afea171",
+ "origin_agent51_p93_at_snapshot": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+ "done_refs": [
+  {
+   "ref": "done/par01",
+   "date": "2027-01-01T02:48:04Z"
+  },
+  {
+   "ref": "done/par02",
+   "date": "2027-01-01T03:13:56Z"
+  },
+  {
+   "ref": "done/par04",
+   "date": "2027-01-01T03:21:11Z"
+  },
+  {
+   "ref": "done/par06",
+   "date": "2027-01-01T03:22:04Z"
+  },
+  {
+   "ref": "done/par07",
+   "date": "2027-01-01T03:15:17Z"
+  },
+  {
+   "ref": "done/par08",
+   "date": "2027-01-01T02:53:39Z"
+  },
+  {
+   "ref": "done/par10",
+   "date": "2027-01-01T03:26:21Z"
+  },
+  {
+   "ref": "done/par11",
+   "date": "2027-01-01T03:22:05Z"
+  },
+  {
+   "ref": "done/par12",
+   "date": "2027-01-01T03:26:21Z"
+  },
+  {
+   "ref": "done/par13",
+   "date": "2027-01-01T03:27:42Z"
+  }
+ ],
+ "report_count": 52,
+ "owner_reports": 8,
+ "helper_reports": 44,
+ "reports": {
+  "reports/helpers/par01-agent-10.md": {
+   "ref": "agent-10/help-par01",
+   "commit": "599d1996",
+   "committer_date": "2027-01-01T02:59:16Z",
+   "bytes": 39386,
+   "sha256": "66f0e1ed3ae9c64b8c18491550b5980a58f39c7c623a5473929c87c0fa2fb3fb"
+  },
+  "reports/helpers/par01-agent-13.md": {
+   "ref": "agent-13/help-par01",
+   "commit": "bfed702c",
+   "committer_date": "2027-01-01T03:10:50Z",
+   "bytes": 27965,
+   "sha256": "42d0f3ed883321015e612466ec5bbe40713c16dd3e0a1e06bf0cca091ce142db"
+  },
+  "reports/helpers/par01-agent-18.md": {
+   "ref": "agent-18/help-par01",
+   "commit": "f0acddcf",
+   "committer_date": "2027-01-01T02:26:39Z",
+   "bytes": 16261,
+   "sha256": "6260d221fa4a43239ec0a523d5e670ddda99181b024554ba96e7b6dd9ec88aaa"
+  },
+  "reports/helpers/par01-agent-24.md": {
+   "ref": "agent-24/help-par01",
+   "commit": "a5bb6e5d",
+   "committer_date": "2027-01-01T02:24:16Z",
+   "bytes": 18260,
+   "sha256": "31866d5141a8a3f5afaf461de4609af328d42cde4e93dce91c9869337c74f099"
+  },
+  "reports/helpers/par01-agent-32.md": {
+   "ref": "agent-32/help-par01",
+   "commit": "b24d14c9",
+   "committer_date": "2027-01-01T02:27:35Z",
+   "bytes": 35340,
+   "sha256": "a259fb1a2934a6873730e8455044121792ec2969967d8ee0975acc83ad0413c5"
+  },
+  "reports/helpers/par01-agent-36.md": {
+   "ref": "agent-36/help-par01",
+   "commit": "a4f9507e",
+   "committer_date": "2027-01-01T03:04:45Z",
+   "bytes": 23210,
+   "sha256": "4ad147af86aea85f3fa563cd548bfc5bf54b9cb10ddbfc7f800a281828ac9d4d"
+  },
+  "reports/helpers/par01-agent-37.md": {
+   "ref": "agent-37/help-par01",
+   "commit": "1da36207",
+   "committer_date": "2027-01-01T02:26:49Z",
+   "bytes": 35871,
+   "sha256": "2ff79d8cd13a8fd6db117a5e8996e9e5b9bcfed547c41fe616fd7e8ef4fbb54d"
+  },
+  "reports/helpers/par01-agent-39.md": {
+   "ref": "agent-39/help-par01",
+   "commit": "900bd193",
+   "committer_date": "2027-01-01T02:27:10Z",
+   "bytes": 31638,
+   "sha256": "3a4522101e763d73b3d07681dcae367127bc88d135a1a77307fcda4587da9d81"
+  },
+  "reports/helpers/par01-agent-43.md": {
+   "ref": "agent-43/help-par01",
+   "commit": "3ca30b35",
+   "committer_date": "2027-01-01T02:47:00Z",
+   "bytes": 21219,
+   "sha256": "032c6a8374b90123a4b6eb681c3e0d6e767170524193dd95b462ed19dbdd25bd"
+  },
+  "reports/helpers/par01-agent-49.md": {
+   "ref": "agent-49/help-par01",
+   "commit": "422ffb09",
+   "committer_date": "2027-01-01T02:30:23Z",
+   "bytes": 28780,
+   "sha256": "bec821af3beddcd6f8b7636c5170bbc5c920751c6601f7e9a5f34601753e7ead"
+  },
+  "reports/helpers/par01-agent-5.md": {
+   "ref": "agent-5/help-par01",
+   "commit": "ccff839a",
+   "committer_date": "2027-01-01T02:37:48Z",
+   "bytes": 33957,
+   "sha256": "52b8fb84bf395816198554dab15c653cdd60f8af5efb4c527c9bb522e6d3978a"
+  },
+  "reports/helpers/par01-agent-50.md": {
+   "ref": "agent-50/help-par01",
+   "commit": "9f748d64",
+   "committer_date": "2027-01-01T02:40:09Z",
+   "bytes": 40528,
+   "sha256": "de65896e14c52947892ed607126211d943cad91026ea86ec8949e1a1de162799"
+  },
+  "reports/helpers/par01-agent-55.md": {
+   "ref": "agent-55/help-par01",
+   "commit": "5bdcd155",
+   "committer_date": "2027-01-01T02:57:38Z",
+   "bytes": 32999,
+   "sha256": "45d6cbdb8ba27e3964dd382a2d35e789012168f7ef949867b928075030102613"
+  },
+  "reports/helpers/par01-agent-7.md": {
+   "ref": "agent-7/help-par01",
+   "commit": "ba19bac4",
+   "committer_date": "2027-01-01T03:18:31Z",
+   "bytes": 31263,
+   "sha256": "984acd492a37e3c6ff344eb58a653c4b3caaef95e02869f86208bcad83b2a1f9"
+  },
+  "reports/helpers/par02-agent-14.md": {
+   "ref": "agent-14/help-par02",
+   "commit": "e670cfa6",
+   "committer_date": "2027-01-01T02:43:39Z",
+   "bytes": 18384,
+   "sha256": "23f8fb9fa69661ee80507b1ad3b204130e1b59b336ad4c743d3dd482ac3a0e19"
+  },
+  "reports/helpers/par02-agent-17.md": {
+   "ref": "agent-17/help-par02",
+   "commit": "acd90eb5",
+   "committer_date": "2027-01-01T02:44:31Z",
+   "bytes": 16260,
+   "sha256": "c28c1d211f4e9a49df3511c54cff6a165c6e8ef7c72fce710e641dfe25c8df49"
+  },
+  "reports/helpers/par02-agent-23.md": {
+   "ref": "agent-23/help-par02",
+   "commit": "def219a5",
+   "committer_date": "2027-01-01T03:03:26Z",
+   "bytes": 22088,
+   "sha256": "4d4ab5559c41722b991bb8768c6f2835cd6f012c3d319f2dc7625f3dbeb81410"
+  },
+  "reports/helpers/par02-agent-29.md": {
+   "ref": "agent-29/help-par02",
+   "commit": "db80f3e6",
+   "committer_date": "2027-01-01T02:27:22Z",
+   "bytes": 13405,
+   "sha256": "8754661e000b02a2be564ebb03f2f48c4facb0ca202558c443d8828754d64b31"
+  },
+  "reports/helpers/par02-agent-3.md": {
+   "ref": "agent-3/help-par02",
+   "commit": "fa921a80",
+   "committer_date": "2027-01-01T03:19:12Z",
+   "bytes": 21351,
+   "sha256": "35d2d364104f45915489cbe8f24c2ed032f00f69eb0380266d8a731b32b5168b"
+  },
+  "reports/helpers/par02-agent-33.md": {
+   "ref": "agent-33/help-par02",
+   "commit": "e351d120",
+   "committer_date": "2027-01-01T02:36:06Z",
+   "bytes": 22683,
+   "sha256": "ba19615a2f24a56ff915562d449917dc07af1e93dfcea45db66cad16d9250a3a"
+  },
+  "reports/helpers/par02-agent-35.md": {
+   "ref": "agent-35/help-par02",
+   "commit": "5362beff",
+   "committer_date": "2027-01-01T02:44:18Z",
+   "bytes": 24901,
+   "sha256": "3fa4c2cc985296236bbd6bc96796e1e845645b9e3c00824441e6762723dbe6b3"
+  },
+  "reports/helpers/par02-agent-54.md": {
+   "ref": "agent-54/help-par02",
+   "commit": "e493c5e0",
+   "committer_date": "2027-01-01T03:09:41Z",
+   "bytes": 31530,
+   "sha256": "bb710cb0d5bb8dbd0ab3752bb9bd7ef5fcd110ccc944339315bb8ebda829223a"
+  },
+  "reports/helpers/par02-agent-59.md": {
+   "ref": "agent-59/help-par02",
+   "commit": "a237adf2",
+   "committer_date": "2027-01-01T02:35:39Z",
+   "bytes": 19061,
+   "sha256": "241acac036c81adf6ff2dc2f65a579672b68f1e77aa4e4bd2a97420628af4e2b"
+  },
+  "reports/helpers/par03-agent-1.md": {
+   "ref": "agent-1/help-par03",
+   "commit": "233b6587",
+   "committer_date": "2027-01-01T02:33:05Z",
+   "bytes": 20470,
+   "sha256": "2226f69777ee7543c146c23e2bd58f3b041fa96f059f8b144ba11f4977cb9676"
+  },
+  "reports/helpers/par03-agent-15.md": {
+   "ref": "agent-15/help-par03",
+   "commit": "6f49b530",
+   "committer_date": "2027-01-01T02:28:37Z",
+   "bytes": 27012,
+   "sha256": "d68435e7ae867449b7efe0ef86b57fe48895afe1157d1ed32aa1e74166319390"
+  },
+  "reports/helpers/par03-agent-8.md": {
+   "ref": "agent-8/help-par03",
+   "commit": "c0258a8a",
+   "committer_date": "2027-01-01T03:09:32Z",
+   "bytes": 25117,
+   "sha256": "22c5be8407e583f68a3b4c1610d1c325bfea2ae04f4690ccb9a8c5f0c3fdfc01"
+  },
+  "reports/helpers/par04-agent-40.md": {
+   "ref": "agent-40/help-par04",
+   "commit": "28acb149",
+   "committer_date": "2027-01-01T03:12:43Z",
+   "bytes": 22669,
+   "sha256": "65fc2fbbf34f9a00cd0254af7261714d05de751d507f95db4681aae152e03adb"
+  },
+  "reports/helpers/par04-agent-56.md": {
+   "ref": "agent-56/help-par04",
+   "commit": "d1f9b1be",
+   "committer_date": "2027-01-01T02:32:52Z",
+   "bytes": 19812,
+   "sha256": "60f0522252b0503cc5909b0f43580702d61140e538a8e3d4e19f198467d5d18b"
+  },
+  "reports/helpers/par05-agent-6.md": {
+   "ref": "agent-6/help-par05",
+   "commit": "c40495d7",
+   "committer_date": "2027-01-01T03:24:01Z",
+   "bytes": 36437,
+   "sha256": "7d1800033122418f4a1e81156aa3825405004f53f2b88387396ed5c6b93db96a"
+  },
+  "reports/helpers/par06-agent-1.md": {
+   "ref": "agent-11/par06",
+   "commit": "0b842de0",
+   "committer_date": "2027-01-01T03:20:00Z",
+   "bytes": 29565,
+   "sha256": "55532372187844e487c220c2ecbe0020a72f482c5f0268ac0e6a466b7aa41c3a"
+  },
+  "reports/helpers/par06-agent-12.md": {
+   "ref": "agent-11/par06",
+   "commit": "0b842de0",
+   "committer_date": "2027-01-01T03:20:00Z",
+   "bytes": 17299,
+   "sha256": "d222ce6dcdfa2fcfd8eb4089aabe30adb5df716a24d219126cad0d808b07f288"
+  },
+  "reports/helpers/par07-agent-24.md": {
+   "ref": "agent-24/help-par07",
+   "commit": "a1654f42",
+   "committer_date": "2027-01-01T02:53:09Z",
+   "bytes": 42697,
+   "sha256": "2fd129349e524fc6cc44f74877c9a103928240a2f2a5ef644042288359c33ef1"
+  },
+  "reports/helpers/par07-agent-37.md": {
+   "ref": "agent-37/help-par07",
+   "commit": "d489fd28",
+   "committer_date": "2027-01-01T02:52:31Z",
+   "bytes": 24003,
+   "sha256": "ad134baef91ac75eb184324759755eb62ffa4a3a81215a5c2852c42338fc68b4"
+  },
+  "reports/helpers/par07-agent-44.md": {
+   "ref": "agent-44/help-par07",
+   "commit": "e269c72e",
+   "committer_date": "2027-01-01T02:54:59Z",
+   "bytes": 24527,
+   "sha256": "c5d41157a9d77c81c9db71f5ee5d754c87fa81f3490c226087c383b66718564f"
+  },
+  "reports/helpers/par08-agent-29.md": {
+   "ref": "agent-29/help-par08",
+   "commit": "4508986a",
+   "committer_date": "2027-01-01T03:12:31Z",
+   "bytes": 22477,
+   "sha256": "2e53ba8191367154a3a5a3d8350a49537b5086b558c37309e2d940bef85ca433"
+  },
+  "reports/helpers/par08-agent-32.md": {
+   "ref": "agent-32/help-par08",
+   "commit": "22663d4f",
+   "committer_date": "2027-01-01T03:23:36Z",
+   "bytes": 36501,
+   "sha256": "f9b531ea151e9d37efbc953a5d6ed68882f5282da6735a956f200387b2533d56"
+  },
+  "reports/helpers/par09-agent-28.md": {
+   "ref": "agent-28/help-par09",
+   "commit": "c55c6ab5",
+   "committer_date": "2027-01-01T02:56:11Z",
+   "bytes": 21856,
+   "sha256": "0fa406e25b4858c62eca9bccbd78eba1195641826d1704f4e66af8a4756c6de4"
+  },
+  "reports/helpers/par09-agent-30.md": {
+   "ref": "agent-30/help-par09",
+   "commit": "336a36d2",
+   "committer_date": "2027-01-01T03:02:18Z",
+   "bytes": 16862,
+   "sha256": "cea4e30a33244b401dd7e7df034ef0833f3c3f97fb88315d6102752d420797ff"
+  },
+  "reports/helpers/par10-agent-15.md": {
+   "ref": "agent-15/help-par10",
+   "commit": "9ceeec4e",
+   "committer_date": "2027-01-01T02:58:45Z",
+   "bytes": 25157,
+   "sha256": "77d757dea09e912a9a2724048f2e1c44d03daa08a1f8226014e6f4b4daa1485e"
+  },
+  "reports/helpers/par11-agent-12.md": {
+   "ref": "agent-46/par11",
+   "commit": "70384cbe",
+   "committer_date": "2027-01-01T03:19:58Z",
+   "bytes": 19893,
+   "sha256": "880d291a1d1992b252d97a4989ef426729b7badf363025affd79cd666c1c6dd8"
+  },
+  "reports/helpers/par13-agent-17.md": {
+   "ref": "agent-17/help-par13",
+   "commit": "0512cc76",
+   "committer_date": "2027-01-01T03:05:37Z",
+   "bytes": 26711,
+   "sha256": "100df6cf91600ec4b2d3126af9b8073ad18b14891a7f714d9ee6a77a14169d8c"
+  },
+  "reports/helpers/par13-agent-33.md": {
+   "ref": "agent-33/help-par13",
+   "commit": "e0a65128",
+   "committer_date": "2027-01-01T03:24:12Z",
+   "bytes": 20251,
+   "sha256": "bde5b9294721060f6f23df29e0c69d70872e4c6054f0e90d9ef66120946f684e"
+  },
+  "reports/helpers/par13-agent-35.md": {
+   "ref": "agent-35/help-par13",
+   "commit": "53576168",
+   "committer_date": "2027-01-01T03:14:54Z",
+   "bytes": 29774,
+   "sha256": "fbeab5131e33ec27bf0b9f760772f3d67656d4c5c520fb3736d7ce65db70fb4f"
+  },
+  "reports/helpers/par14-agent-5.md": {
+   "ref": "agent-5/help-par14",
+   "commit": "05308a40",
+   "committer_date": "2027-01-01T03:02:31Z",
+   "bytes": 19689,
+   "sha256": "efe577cb49b7f4471b305cecc46c39db34458bb5e1f699d750e70fcdf779d67b"
+  },
+  "reports/tasks/par01.md": {
+   "ref": "agent-3/par01",
+   "commit": "e2465b36",
+   "committer_date": "2027-01-01T02:46:07Z",
+   "bytes": 34219,
+   "sha256": "3e901ad11e8613144a82044f086e7deb06676ed0a218aeefb4f2060447fbba62"
+  },
+  "reports/tasks/par02.md": {
+   "ref": "agent-31/par02",
+   "commit": "e87c3c8a",
+   "committer_date": "2027-01-01T03:12:25Z",
+   "bytes": 47468,
+   "sha256": "0a6a96dea3a52c6d2ed9d99c493a3810bab95ee5c625a3bd62681c813534cd7b"
+  },
+  "reports/tasks/par04.md": {
+   "ref": "agent-27/par04",
+   "commit": "341db385",
+   "committer_date": "2027-01-01T03:19:36Z",
+   "bytes": 37435,
+   "sha256": "40b907b406753bb6e7adf2853da9ecd5387f8783921470c37a048db30a2a1153"
+  },
+  "reports/tasks/par06.md": {
+   "ref": "agent-11/par06",
+   "commit": "0b842de0",
+   "committer_date": "2027-01-01T03:20:00Z",
+   "bytes": 44897,
+   "sha256": "9461e29672e3a52b3f9f87047081ad7e1e7c4a8e0c6a8890d8fbafe4481f85c8"
+  },
+  "reports/tasks/par07.md": {
+   "ref": "agent-34/par07",
+   "commit": "d86b33a4",
+   "committer_date": "2027-01-01T03:13:04Z",
+   "bytes": 57003,
+   "sha256": "ff5b3cbd129f15ef509106ebe3d002a249c535e98cb5ca26bf26e2c1376a8764"
+  },
+  "reports/tasks/par08.md": {
+   "ref": "agent-26/par08",
+   "commit": "c7af6d67",
+   "committer_date": "2027-01-01T02:52:12Z",
+   "bytes": 40048,
+   "sha256": "ae3c62106045c2c1e0cd9d3301a1b597454c1a10fca8a6186f2dac27507c8539"
+  },
+  "reports/tasks/par10.md": {
+   "ref": "agent-53/par10",
+   "commit": "2a4f717e",
+   "committer_date": "2027-01-01T03:24:17Z",
+   "bytes": 31610,
+   "sha256": "0034081cc6f670b3287526b69039ad6acb5862010e12b741241aafa6902d335b"
+  },
+  "reports/tasks/par11.md": {
+   "ref": "agent-46/par11",
+   "commit": "70384cbe",
+   "committer_date": "2027-01-01T03:19:58Z",
+   "bytes": 51485,
+   "sha256": "4f8767244ddaa5e77789b9b0d8408ab3bf20dab3981136de88534a1084e7e518"
+  }
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "schema": "dgps4.par14.a21_final_readiness/1",
+ "generated_utc": "2027-01-01T03:29:28Z",
+ "pkg": {
+  "canonical": {
+   "file": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+   "bytes": 2784952320,
+   "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "gofile": "https://gofile.io/d/mIkbc6ge",
+   "eboot_bytes": 6904240,
+   "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "PkgTool_validate": "28 OK / 0 FAIL",
+   "entries": 14,
+   "uroot_files": 422,
+   "uroot_bytes": 2762823233
+  },
+  "interim_crash": {
+   "file": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+   "bytes": 2783248384,
+   "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+   "gofile": "https://gofile.io/d/izfkEH6A",
+   "eboot_bytes": 6372928,
+   "eboot_sha256": "7922a2a2d695...",
+   "PkgTool_validate": "28 OK / 0 FAIL",
+   "uroot_files": 419,
+   "uroot_bytes": 2761293162
+  },
+  "diff_canonical_vs_interim": {
+   "only_canonical": [
+    {
+     "path": "analysis/gameplay/blueprint_probe.json",
+     "bytes": 119926,
+     "sha256_prefix": "f65d1295"
+    },
+    {
+     "path": "analysis/gameplay/extracted/event_scripts/title.json",
+     "bytes": 8457,
+     "sha256_prefix": "f393fbe3"
+    },
+    {
+     "path": "analysis/video/video_inventory.json",
+     "bytes": 491557,
+     "sha256_prefix": "a706f8b9"
+    }
+   ],
+   "changed": [
+    {
+     "path": "analysis/video/prepared_movies_manifest.json (x3 copies)",
+     "canonical": "292017 B 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "interim": "165744 B 1df0c1441440..."
+    },
+    {
+     "path": "eboot.bin",
+     "canonical": "6904240 B 38ff5b9e...",
+     "interim": "6372928 B 7922a2a2d695..."
+    }
+   ]
+  }
+ },
+ "boot_slice": {
+  "tool": "work/par14/build/bin/dg_boot_slice_cli.exe",
+  "cases": {
+   "pos": {
+    "summary_file": "work/par14/p14c/pos/summary.json",
+    "summary_sha256": "f76a703dc051b4da7e16ed74e0c0fd0c3febdb679970c159d2a2314f497d4f6d",
+    "ok": true,
+    "error_code": "",
+    "error": "",
+    "ticks": 2482,
+    "reached_title": true
+   },
+   "interim": {
+    "summary_file": "work/par14/p14c/interim/summary.json",
+    "summary_sha256": "5f2167c5c26aca39a9f2bb4d18ccf9eaeb11a59bd0160cb9719593f83ed754e0",
+    "ok": false,
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: Boot.umap",
+    "ticks": 1,
+    "reached_title": false
+   },
+   "A_minus_all3": {
+    "summary_file": "work/par14/p14c/A_minus_all3/summary.json",
+    "summary_sha256": "e10b5088dcdfe576d2e9b0f57c45a0cd2a0dfc0282ad91980e5ee02e99c0262f",
+    "ok": false,
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: Boot.umap",
+    "ticks": 1,
+    "reached_title": false
+   },
+   "B_plus_blueprint": {
+    "summary_file": "work/par14/p14c/B_plus_blueprint/summary.json",
+    "summary_sha256": "000ec9617cdd4e3a7993a6bdbb37adb33ebca2f63db334b9d98f81c017ef29a0",
+    "ok": false,
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: CS_Title_NewGame",
+    "ticks": 1,
+    "reached_title": false
+   },
+   "C_plus_title": {
+    "summary_file": "work/par14/p14c/C_plus_title/summary.json",
+    "summary_sha256": "cf2a1f616d2ecd0e0a265508f13291bc6ad1774e0dd3033218f6f446a254d5c7",
+    "ok": false,
+    "error_code": "MediaPlaybackFailed",
+    "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a21/work/par14/p14c/stage_neg/analysis/video/video_inventory.json",
+    "ticks": 48,
+    "reached_title": false
+   },
+   "D_plus_video_inventory": {
+    "summary_file": "work/par14/p14c/D_plus_video_inventory/summary.json",
+    "summary_sha256": "f76a703dc051b4da7e16ed74e0c0fd0c3febdb679970c159d2a2314f497d4f6d",
+    "ok": true,
+    "error_code": "",
+    "error": "",
+    "ticks": 2482,
+    "reached_title": true
+   },
+   "E_only_title_and_video_no_blueprint": {
+    "summary_file": "work/par14/p14c/E_only_title_and_video_no_blueprint/summary.json",
+    "summary_sha256": "ec2bdb0c534151c79a22684444d504936fc247e0a47c2477ba3fc5fb98d4b429",
+    "ok": false,
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: Boot.umap",
+    "ticks": 1,
+    "reached_title": false
+   }
+  },
+  "negatives_script": "work/par14/run_boot_negatives.ps1",
+  "conclusion": "Canonical extraction reaches title (ticks=2482, trace f476557f2ade1144, assets 12/12); interim fails tick 1 AssetMissing Boot.umap (trace 8aa089cfd8f274bd). All 3 pins (blueprint_probe, title scripts, video_inventory) required; C_plus_title error is path-dependent (stage path in message)."
+ },
+ "eboot_token_scan": {
+  "canonical": {
+   "Program Files/Git": 0,
+   "/app0/assets/shaders": 1,
+   "WelsCreateDecoder": 0,
+   "DG_VIDEO_ENABLE_OPENH264=OFF": 1,
+   "PS4 decode hook factory returned null": 1,
+   "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf": 1,
+   "DG_VIDEO_ENABLE_FFMPEG=ON": 1
+  },
+  "interim": {
+   "Program Files/Git": 1,
+   "benign_path": 0
+  }
+ },
+ "independent_extractentry": {
+  "param_sfo": {
+   "entry": 9,
+   "size": 1076,
+   "sha256": "f2d9feb375ac29d17de815b426f2325c1c28d2ffdd0c861a5259d4a6e703af2a",
+   "magic": "PSF",
+   "discrepancy": "package-report lists 504 B f8b6ad25..."
+  },
+  "icon0_png": {
+   "entry": 13,
+   "size": 38221,
+   "sha256": "594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e"
+  }
+ },
+ "release_readiness": {
+  "final_verdict": {
+   "bytes": 25856,
+   "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+   "path": "analysis/release_gate/final_verdict.json",
+   "generated_utc": "2026-12-30T15:41:38Z",
+   "tree": "p85 tree df88f5dd",
+   "branch": "agent-2/p85",
+   "status": "BLOCKED",
+   "host_checks_passed": false,
+   "stale": true
+  },
+  "components": {
+   "bytes": 50792,
+   "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120",
+   "path": "analysis/release_gate/final/components.json",
+   "generated_utc": "2027-01-01T01:17:33Z",
+   "tree_label": "p95-owner-4bf6eace",
+   "tree_head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+   "counts": {
+    "PASS": 4,
+    "FAIL": 4,
+    "BLOCKED": 5
+   },
+   "pass_ids": [
+    "no_placeholder",
+    "device_evaluator_machinery",
+    "signoff_truth",
+    "release_pipeline"
+   ],
+   "fail_ids": [
+    "host_build_tests",
+    "p29_device_markers",
+    "p31_hardware_attempt",
+    "p34_performance"
+   ],
+   "blocked_ids": [
+    "release_artifacts",
+    "parity_original",
+    "p28_runtime",
+    "p30_release",
+    "docs_claims"
+   ],
+   "blockers": 19,
+   "stale": true
+  },
+  "truth_gate": {
+   "bytes": 12121,
+   "sha256": "91a4c1e9d40f11fedbae082f53ca840468834c549f868a800f6686abe613ad82",
+   "path": "analysis/release_gate/final/truth_gate.json",
+   "generated_utc": "2027-01-01T01:40:52Z",
+   "tree_head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+   "dirty": true,
+   "inputs_signoff_sha256": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696",
+   "tip_signoff_sha256": "fa7b77aa500b231d5324a66973d1498fa477dbea9bfdad4605510ae73662219d",
+   "tip_signoff_bytes": 16218,
+   "gates": {
+    "pass": 0,
+    "pending": 12,
+    "fail": 0
+   },
+   "status": "pending",
+   "exit_code": 3,
+   "release_ready": false,
+   "stale": true
+  },
+  "p95_report": "reports/tasks/p95.md at tip 167 lines lacks promised gate-results section",
+  "tracked_manifest": "1df0c1441440... 165,744 B on main/p95/p93/5ad3c14a/tag 35e15dee vs canonical PKG 370f53cf 292,017 B x3",
+  "fresh_release_gate_a520f1f1": {
+   "bytes": 49790,
+   "sha256": "9abf8f0d0393066a6c81bdfc23cca2533313fea09861930c3efd891eb664d24c",
+   "rc": 2,
+   "status": "BLOCKED",
+   "release_ready": false,
+   "host_checks_passed": false,
+   "blockers": 19,
+   "components": {
+    "PASS": 5,
+    "FAIL": 4,
+    "BLOCKED": 5
+   },
+   "pass_ids": [
+    "evidence_integrity",
+    "no_placeholder",
+    "device_evaluator_machinery",
+    "signoff_truth",
+    "release_pipeline"
+   ],
+   "fail_ids": [
+    "host_build_tests",
+    "p29_device_markers",
+    "p31_hardware_attempt",
+    "p34_performance"
+   ],
+   "blocked_ids": [
+    "release_artifacts",
+    "parity_original",
+    "p28_runtime",
+    "p30_release",
+    "docs_claims"
+   ],
+   "console_gates": {
+    "pass": 0,
+    "pending": 12
+   }
+  }
+ },
+ "helper_agent5": {
+  "report": "reports/helpers/par14-agent-5.md",
+  "ref": "agent-5/help-par14 @ 05308a40",
+  "bytes": 19689,
+  "sha256": "efe577cb49b7f4471b305cecc46c39db34458bb5e1f699d750e70fcdf779d67b",
+  "agreement": "reproduces artifact integrity, boot-slice matrix, stale final readiness; a5-only (not independently rerun by owner): GitHub release 8 metadata assets/CRLF variants, build-info pkg_report_sha256 mislabel, extra_file_count 321 vs list 313, reproduce.sh 313 rows/312 unique host paths, ELF a1b86d9f 8,561,560 B standalone not locally present."
+ },
+ "verdict": "PASS host artifact/crash-chain reproduction (canonical reaches title, interim fails Boot.umap, 3-pin chain reproduced); MISMATCH stale release evidence + metadata; BLOCKED final release readiness (0/12 console gates, OpenH264 OFF)"
+}

@@ -1,0 +1,104 @@
+placeholder gate: FAIL
+  baseline: analysis/placeholder_scan.json (sha256 1be35d7ba1379aa2..., 554 findings)
+  current:  525 findings across 661 files
+  new:      32
+  stale:    61
+  config:   matched (baseline 117014065a6779ae..., current 117014065a6779ae...)
+  suppressed benign: 136
+  NEW findings not present in baseline:
+  NEW [STUB-PS4-BUILD-GNM-OFF] STUB-PS4-BUILD-GNM-OFF [REND-02,PKG-05] match='nullptr GCM hook' | log "GNM renderer disabled (DG_RENDER_PS4_GNM=OFF): using nullptr GCM hook stub"
+  NEW [STUB-PS4-BUILD-GNM-OFF] STUB-PS4-BUILD-GNM-OFF [REND-02,PKG-05] match='nullptr GCM hook' | # the nullptr GCM hook stub for diagnostics.
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "remainder carry (progress -= 3); result is passed to RuleHooks::fam_rule_trigger.",
+  NEW [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypotheses' | // scoring defaults with p07 recovered runtime and keeps remaining hypotheses
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='SessionPolicies' | // behind explicit SessionPolicies; see main_game_session.h).
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='SessionPolicies' | // * Remaining policy-gated branches are isolated behind SessionPolicies or a
+  NEW [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypotheses' | // remaining hypotheses are: T06 player_glass_reselect, T08 both_glass_selected
+  NEW [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // (replaces the CDO RerollCost placeholder; CDO RerollCost=10 matches L1R1).
+  NEW [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // placeholders for the level/round/cost state that the native
+  NEW [CLAIM-UNVERIFIED] CLAIM-UNVERIFIED match='assumed' | // UObject zero-initialized memory. The Ctx pointer itself is assumed present
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // board play rate. Explicit ScoringHooks overrides still take precedence.
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='unresolved_mechanics' | // unresolved_mechanics() with their remaining captures.
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Default uses recovered evaluate_overkill and overkill-widget Tick state machine; ScoringHooks overrides remain available.",
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Catalog records recovered defaults and declared fields; ScoringHooks::hard_modifier_value supplies overrides.",
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "CoinAnimator implements the recovered clamp and End state; ScoringHooks::coin_tick overrides.",
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Default uses recovered trick_rank_thresholds/evaluate_trick_rank; ScoringHooks overrides remain.",
+  NEW [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | // * Confidence::Low/Blocked - explicit hook override signalling that a
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "native_can_resume_from_save implements the save predicate; SearchState carries search_active/suspended_search/search_resumed and continue_search/start_search flow outcomes with RuleHooks::can_resume_search override. Persistence counterp...
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "Caller supplies trace_hit/occluded/side_ok/front_ok per candidate; RuleHooks::front_facing_ok replaces the facing rule; catalog carries the serialized 5-task order and filter flags.",
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "native_get_skip_cost/native_challenge_lookup_cost/native_can_advance_challenge/native_advance_challenge_rounds implement the recovered native logic; native_advance_challenge_rounds enforces every inline gate with explicit reasons and le...
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "Residual documented native side effect: SetLevelWinCount also writes record+0x1a0 = (CurrentRound % 10 == 0) and broadcasts progress+0x40 {old,new coins}/+0xb0; this module tracks coins/level_win_count/challenge_rounds_advanced only. Ru...
+  NEW [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | {"U16", "Base FText placeholders resolved",
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | // GetSkipCost(N) == costArg and performs the mutation. RuleHooks::
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='unresolved_mechanics' | // (unresolved_mechanics()) and replaceable via RuleHooks.
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | const scoring::ScoringHooks default_scoring_hooks;
+  NEW [STUB-RENDER-BACKEND] STUB-RENDER-BACKEND [REND-01,REND-02,REND-03,INPUT-03] match='stub' | // Host builds (without DG_PS4_GNM) compile a nullptr stub factory so the
+  NEW [STUB-RENDER-BACKEND] STUB-RENDER-BACKEND [REND-01,REND-02,REND-03,INPUT-03] match='stub' | // On a host build createGnmScene3DSink() resolves to the nullptr stub and the
+  NEW [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // precedence with the existing ScoringHooks kept as overrides. Scoring
+  NEW [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // colors only; the magenta template placeholder is ignored).
+  NEW [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // magenta UseColor_Foreground placeholder, which parsing ignores).
+  NEW [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // placeholder is not a real color).
+  NEW [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // (ESlateColorStylingMode::UseColor_Specified). Template placeholders using
+  stale baseline entries no longer present:
+  STALE [STUB-PS4-BUILD-GNM-OFF] STUB-PS4-BUILD-GNM-OFF [REND-02,PKG-05] match='nullptr GCM hook' | # headers/libopengnm.a (not part of OpenOrbis), so keep the nullptr GCM hook
+  STALE [STUB-PS4-BUILD-GNM-OFF] STUB-PS4-BUILD-GNM-OFF [REND-02,PKG-05] match='stub for this runtime' | # stub for this runtime ELF/OELF/PKG build.
+  STALE [STUB-PS4-BUILD-GNM-OFF] STUB-PS4-BUILD-GNM-OFF [REND-02,PKG-05] match='-DDG_RENDER_PS4_GNM=OFF' | "-DDG_RENDER_PS4_GNM=OFF" \
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "RuleHooks::fam_rule_trigger. blessing_multiplier() is used by the U10 bartender base "
+  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room main-game session controller.
+  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room main-game session controller.
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypothesized' | // entry flow (G06-G08) and the hypothesized StartGamePhase -> Start link (G09).
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='SessionPolicies' | // transitions) is isolated behind SessionPolicies or a service interface,
+  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room scoring, difficulty and
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Hypotheses' | // * Hypotheses (H1..H10) and native methods without bytecode are isolated
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // behind ScoringHooks and documented as U01..U20 in unresolved_mechanics().
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Blocked' | "confirmed.difficulty.hard_modifiers_declared_but_unserialized", Confidence::Blocked,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Blocked' | "confirmed.rule_data_asset.unserialized_unknown (30 properties)", Confidence::Blocked,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypotheses' | "hypotheses H1 + blueprint_logic.WB_GameOver_Gauge (@1816/@2139)", Confidence::Low,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypothesis' | "Prefix-sum of the XP column is a hypothesis; native GetCumulativeXPTable is untraced (U01)."},
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypotheses' | "hypotheses H2 + blueprint_logic.WB_GameOver_Gauge.notes", Confidence::Low,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypotheses' | "1-based CurrentLevel 1..20 and GetMaxPlayerLevel()=20 are hypotheses; MaxPlayerLevelOverride un-serialized (U02)."},
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | "blueprint_logic.WB_GameOver.lifecycle (@710/@760) + H3", Confidence::Low,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | "blueprint_logic.WB_GameOver.lifecycle OnLevelUp (@1836) + H4", Confidence::Low,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypotheses' | "hypotheses H5 + DT_PlayerLevelStatus LP column", Confidence::Low,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Blocked' | "unresolved.native_methods_without_bytecode BCS_MainGameSubsystem.CalcVictoryCoinReward + H7", Confidence::Blocked,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Blocked' | "blueprint_logic.WB_MainGame_DrinkDeckBonus @60 + H8", Confidence::Blocked,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | "WB_MainGame_DrinkDeckBonus @2787-@2825 + WB_Coin On Update Coin @406-@889", Confidence::Low,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | "SYS_01RUL_14_01 + scoring.json H9", Confidence::Low,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Blocked' | "blueprint_logic.WB_OverkillBonus", Confidence::Blocked,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Blocked' | "blueprint_logic.WB_MainGame_Board_Score.notes (@1166-@1560)", Confidence::Blocked,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | "assets[].properties.AdvanceCondition", Confidence::Low,
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | "unresolved native/trick consumers + skill_items.json rank modes", Confidence::Low,
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::cumulative_xp_table; default is documented prefix-sum (Low).",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::max_player_level; default uses row count (20).",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::xp_multiplier and battle_xp_grant; default grants 1 XP per consumed alcohol * 1.0.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::resolve_lp; reference exposes the raw column value.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::difficulty_preview; reference copies level-1 row values with resolved=false.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "hard_modifier_value returns nullopt unless ScoringHooks::hard_modifier_value is supplied; never assumed 1.0/0.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::victory_coin_reward and apply_coin_multipliers; unresolved default returns 0 with resolved=false.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::deck_bonus_result; unresolved default leaves bonus_text empty.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::overkill_predicate; widget is represented only by SYS_05BTN_ING_070 text key.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::coin_tick; reference moves Current toward Goal by Step without overshooting.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::board_play_rate; reference fallback is 1.0.",
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypothesis' | "BP_ChobiCommand_AddCoinBattleWin_C and HideCoinUI_C graphs are generic unknowns; draw/lose consequences hypothesis H10.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::level_advance; reference checks required keys, script approval and RequiredLevelWinCount.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::resolve_retry_text; reference uses the supplied override key else SYS_05BTN_TTL_000.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::format_signed_number; reference uses +N / -N for signed text and +N for positive coin delta.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::trick_rank_thresholds and ScoringHooks::trick_rank; default exposes table-derived thresholds.",
+  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room scoring, difficulty and
+  STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | // * Confidence::Low/Blocked - hypothesis or untraced native method, always
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // isolated behind ScoringHooks and listed in unresolved_mechanics().
+  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "SearchState carries search_active/suspended_search/search_resumed; RuleHooks::can_resume_search can override CanResumeSearch.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "Caller supplies trace_hit/occluded/side_ok/front_ok per candidate; RuleHooks::front_facing_ok replaces the facing rule.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "Reference policy advances 5/10 rounds, deducts 400/800 coins and fails when coins are insufficient; RuleHooks::challenge_advance replaces it.",
+  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | {"U16", "Unresolved Base FText placeholders",
+  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | "Bar glass label Base:c4ca4238a0b923820dcc509a6f75849b and BP_InteractObjectReward CDO action text are placeholders without text-table entries.",
+  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | "Check original localization tables at runtime; supply clean-room fallback labels if placeholders are intentional.",
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | // advertised coins, replaceable through RuleHooks::challenge_advance.
+  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='unresolved_mechanics' | // unresolved_mechanics() and replaceable via RuleHooks).
+  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | std::string_view unresolved_glass_label; // Base FText placeholder token from b10
+  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | catalog.limitations = {"BlueprintGeneratedClass Kismet bytecode was not disassembled; only class defaults, component defaults, function names, imports and the referenced Chobi script assets are extracted.", "CBS_Command_Comment nodes car...
+  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // precedence with the existing ScoringHooks kept as overrides. Non-result
+  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // "+28" placeholder. `hooks.deck_bonus_result` / `hooks.format_signed_number`
+  note: run --write-baseline to ratchet the baseline down
+placeholder gate: FAIL

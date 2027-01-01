@@ -1,0 +1,498 @@
+{
+ "schema": "dgps4.par14.a21_ledger/1",
+ "generated_utc": "2027-01-01T03:29:28Z",
+ "candidate_pin": {
+  "origin_agent2_p95": "a520f1f10b4615923f5560f90e2937974afea171",
+  "origin_agent51_p93": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "origin_main": "b4908bf559c39cff1bac2c4f7f3b82df94692749",
+  "tag_ps4_fake_pkg_v2_1": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+  "declared_elf_source": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "reports_manifest": "p14a_reports_manifest.json"
+ },
+ "counts_by_severity": {
+  "BLOCKER": 11,
+  "HIGH": 19,
+  "MEDIUM": 3,
+  "GAP": 1,
+  "INFO": 1
+ },
+ "counts_by_status": {
+  "BLOCKED": 1,
+  "OPEN (host evidence)": 1,
+  "OPEN": 13,
+  "OPEN (MISMATCH)": 13,
+  "OPEN (MISMATCH/BLOCKER)": 1,
+  "BLOCKED / ORIGINAL_PARITY_GAP": 1,
+  "MISMATCH / BLOCKED": 1,
+  "OPEN (MISMATCH/STALE BASELINE)": 1,
+  "OPEN (STALE EVIDENCE)": 1,
+  "COVERAGE GAP (not passed)": 1,
+  "PASS (host) / BLOCKED console": 1
+ },
+ "ledger": [
+  {
+   "id": "L01",
+   "severity": "BLOCKER",
+   "area": "console/release",
+   "title": "No PS4 console verification (0/12 gates PASS)",
+   "detail": "release_gate fresh run on a520f1f1 = BLOCKED rc=2, 19 blockers, 0/12 console gates PASS (12 PENDING); no PS4 hardware in fleet; user-reported crash fix unverified on console.",
+   "status": "BLOCKED",
+   "fix_task": null,
+   "sources": [
+    "par13 a17 0512cc76",
+    "par13 a35 53576168",
+    "par14 P14-C/C fresh release_gate_fresh.json"
+   ]
+  },
+  {
+   "id": "L02",
+   "severity": "BLOCKER",
+   "area": "video/ps4-runtime",
+   "title": "Canonical ELF has no working video decode backend (OpenH264 OFF; stub returns)",
+   "detail": "P02A-02: exact return-false/null-writer stubs at VAs 0x4b8df0, 0x4b8e00, 0x4b8e10, 0x4b8e20 + 5 disabled-backend strings; eboot tokens DG_VIDEO_ENABLE_OPENH264=OFF=1, 'PS4 decode hook factory returned null'=1; movies unwired in runtime; host logo_played is metadata-only.",
+   "status": "OPEN (host evidence)",
+   "fix_task": "fix05 (claimed a44)",
+   "sources": [
+    "par02 a31 e87c3c8a P02-A",
+    "par02 a33 e351d120",
+    "par01 a3 e2465b36 P01-B",
+    "par08 a26 c7af6d67 P08-D",
+    "par14 P14-C eboot token scan"
+   ]
+  },
+  {
+   "id": "L03",
+   "severity": "BLOCKER",
+   "area": "gameplay/ps4-runtime",
+   "title": "PS4 default gameplay path uses 89 mock/memory symbols + 46 unresolved mechanics",
+   "detail": "P02A-03: Memory*Service 68, SyntheticBootMediaPlayer 9, MemoryScriptRunner 6, MockConditionProvider 4, build_synthetic_screen 2; P02A-04: 46 unresolved in unresolved_mechanics() (bar 16, scoring 9, search 21).",
+   "status": "OPEN",
+   "fix_task": "fix06 (claimed a28)",
+   "sources": [
+    "par02 a31 e87c3c8a P02-A",
+    "par02 a33 e351d120"
+   ]
+  },
+  {
+   "id": "L04",
+   "severity": "BLOCKER",
+   "area": "audio/ps4-runtime",
+   "title": "PS4 production app audio is disconnected",
+   "detail": "P10-D: RuntimeEngine loads cue manifest with MemoryCueAssetProvider never populated, drains takeEvents() into (void)cue_events, dg_ps4_app does not link dg_audio_service, Ps4AudioRuntime mixer receives no voices/samples; P10-C: no production grain feed for AV clock.",
+   "status": "OPEN",
+   "fix_task": null,
+   "sources": [
+    "par10 a53 2a4f717e P10-C/P10-D"
+   ]
+  },
+  {
+   "id": "L05",
+   "severity": "BLOCKER",
+   "area": "save/ps4-runtime",
+   "title": "PS4 target uses legacy DGRS save schema, not recovered BCS/GVAS/INI",
+   "detail": "P07-A/B: host BCS codec round-trips 20 vectors/8 original captures, but PS4 target writes legacy clean-room DGRS JSON (different fields/types/defaults/paths); P07-D: original DrunkenGoddessReflux/*.sav scan not wired, strict policy rejects GVAS FileVersion>3 tolerated by original loader.",
+   "status": "OPEN",
+   "fix_task": "fix06 (partial) + follow-up",
+   "sources": [
+    "par07 a34 d86b33a4 P07-A/B/D",
+    "par07 a24 a1654f42",
+    "par07 a37 d489fd28"
+   ]
+  },
+  {
+   "id": "L06",
+   "severity": "BLOCKER",
+   "area": "build/ps4-linkage",
+   "title": "Host-only exe-backed modules excluded from PS4 link closure; GNM capture/MSAA limits",
+   "detail": "P02A-05: 34/62 CMake targets included; excluded src/scoring_ui (39 exe-VA cites) and src/boot_harness (10 cites), settings_ui/pause symbols absent. P02A-06: unimplemented GNM capture/MSAA strings compiled into ELF.",
+   "status": "OPEN",
+   "fix_task": "no dedicated fixNN",
+   "sources": [
+    "par02 a31 e87c3c8a P02-A",
+    "par02 a33 e351d120"
+   ]
+  },
+  {
+   "id": "L07",
+   "severity": "BLOCKER",
+   "area": "progression/gameplay",
+   "title": "Level advance / rule-change cost / price_scale wiring gaps",
+   "detail": "P07-E + par04 M3 + p95 crossreview 2 WARN: ctx.game_level_index writes in session=0 (stays 1; levels 2-5 unreachable), T13 rule change never charges PayFamRuleChangeCost, SessionContext::price_scale never written (stays 1.0), reroll stacks MultiplyCostCoin over GetRerollCost.",
+   "status": "OPEN",
+   "fix_task": null,
+   "sources": [
+    "par07 a34 d86b33a4 P07-E",
+    "par04 a27 341db385 M3",
+    "par14 P14-B crossreview 14 PASS/2 WARN/0 FAIL"
+   ]
+  },
+  {
+   "id": "L08",
+   "severity": "BLOCKER",
+   "area": "boot/startup",
+   "title": "Startup-to-first-frame mismatch vs original",
+   "detail": "P01-E: original first visible frame = interactive Language Select -> Legal Notice (ENTER) -> Alliance Arts splash -> logo video card (Skip) -> Title; port runs synchronous headless notice/logo/language/title in 41.37 simulated s with auto-advance/auto-confirm, no splash, metadata-only logo.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": "fix01 (claimed a14)",
+   "sources": [
+    "par01 a3 e2465b36 P01-E"
+   ]
+  },
+  {
+   "id": "L09",
+   "severity": "BLOCKER",
+   "area": "entry/runtime",
+   "title": "Entry wiring defects (duplicate mount, sync boot, language hard-pin, no crash handler)",
+   "detail": "P01-D: duplicate dgpack mount ~4.55 GiB, first presented frame = Title/sync boot, memory-only boot save, metadata-only logo, language hard-pin en, no crash handler, doc drifts, packaging allowlist gap.",
+   "status": "OPEN (MISMATCH/BLOCKER)",
+   "fix_task": "fix02 (claimed a26)",
+   "sources": [
+    "par01 a3 e2465b36 P01-D"
+   ]
+  },
+  {
+   "id": "L10",
+   "severity": "BLOCKER",
+   "area": "parity-oracle",
+   "title": "No original runtime capture oracle; host-vs-original parity unproven",
+   "detail": "3 imported original goldens are reference-only (gate=false, no per-tick EventScript/save digest/audio/video); p89 fresh: 0/6 exact, 0/6 runtime-profile, 0/6 semantic, 0 port screenshots vs 66 original; p20 golden drift; host trace is a scripted composition (8 gaps incl. EventScript VM not linked).",
+   "status": "BLOCKED / ORIGINAL_PARITY_GAP",
+   "fix_task": null,
+   "sources": [
+    "par06 a11 0b842de0 P06-A/B",
+    "par14 P14-B p89 + audit_def1 (19/20 FAIL)"
+   ]
+  },
+  {
+   "id": "L11",
+   "severity": "BLOCKER",
+   "area": "story/endings",
+   "title": "Endings/credits runtime flow has no effect handler",
+   "detail": "P08-C: StaffRoll assets/tables match original, but PlayStaffRoll has 0 runtime effect handler, staffRolls/staffRollTables never read by src/, ending trigger T29 unobserved; no original ending/credits captures.",
+   "status": "MISMATCH / BLOCKED",
+   "fix_task": null,
+   "sources": [
+    "par08 a26 c7af6d67 P08-C"
+   ]
+  },
+  {
+   "id": "L12",
+   "severity": "HIGH",
+   "area": "scoring",
+   "title": "Scoring core M1-M4 rules mismatch original exe (23/129 cases)",
+   "detail": "M1 XPMultiplier +inf saturation (exe keeps +inf -> INT_MAX; port -> 1.0); M2 ApplyLevelRow +0x41a one-shot flag/+0xb0 broadcast/+0x1ec cached-alcohol branch; M3 AddBattleXP broadcast order/+0xa0; M4 difficulty uint8 vs full int ==1.",
+   "status": "OPEN",
+   "fix_task": "fix03 (claimed a37)",
+   "sources": [
+    "par02 a17 acd90eb5",
+    "par02 a31 e87c3c8a P02-C"
+   ]
+  },
+  {
+   "id": "L13",
+   "severity": "HIGH",
+   "area": "eventscript-vm",
+   "title": "EventScript VM 7 mismatches (P02C-01..09)",
+   "detail": "cond_array, switch_case, Wait, Jump, Random, RunScript, CallFunction mismatches vs original exe decomposition.",
+   "status": "OPEN",
+   "fix_task": "fix04 (claimed a24)",
+   "sources": [
+    "par02 a35 5362beff",
+    "par02 a31 e87c3c8a P02-C"
+   ]
+  },
+  {
+   "id": "L14",
+   "severity": "HIGH",
+   "area": "level-data/fam",
+   "title": "P04-E M5: RandomFamSkillPairCostPercent default 70 vs port 100",
+   "detail": "Original CDO default 70 (0x46 at [level+0x14c], ctor 0x144de6880); raw cooked JSON omits it in all 5 levels; port dossier/header/incs/generators/vectors assume 100 (C1-C5).",
+   "status": "OPEN",
+   "fix_task": "NO fixNN yet (posted #proposals)",
+   "sources": [
+    "par04 a27 341db385 P04-E M5"
+   ]
+  },
+  {
+   "id": "L15",
+   "severity": "HIGH",
+   "area": "level-data/fam",
+   "title": "P04-E M6: SelectFamSkillCombo random-pair selection/cost flow missing",
+   "detail": "Original 0x144df35a0 32-attempt loop (WeightedPick 0x144df3e30 x2 + RandomPairCompatibilityPredicate 0x144ded3f0), cost trunc(min(...,INT32_MAX)); port lacks flow (C1-C5 mismatch).",
+   "status": "OPEN",
+   "fix_task": "NO fixNN yet (posted #proposals)",
+   "sources": [
+    "par04 a27 341db385 P04-E M6"
+   ]
+  },
+  {
+   "id": "L16",
+   "severity": "HIGH",
+   "area": "level-data",
+   "title": "P04-B M1: stale levels.json SHA-256 pins break generators/tests",
+   "detail": "levels.json pin a5c8bc3e vs actual 51dc316c; breaks 3 p87 generators + C++ test; 5 stale a1 wiring pins; stale SHA in 3 evidence JSONs + docs/formats/gameplay_data.md:107.",
+   "status": "OPEN",
+   "fix_task": "fix07 (claimed a55)",
+   "sources": [
+    "par04 a27 341db385 P04-A/B M1",
+    "par04 a56 d1f9b1be"
+   ]
+  },
+  {
+   "id": "L17",
+   "severity": "HIGH",
+   "area": "level-data",
+   "title": "P04-B M4: EBCS_FamSkillWeightScaling enum wrong",
+   "detail": "Original exe None=0, FamAlcoholRatio=1, FamAlcoholHalfDouble=2; port model.h omits Ratio so HalfDouble=1, loader/rules apply ratio 0.5 at 6/12 instead of 2.0; test_rules.cpp:447-463 asserts wrong value.",
+   "status": "OPEN",
+   "fix_task": "fix07 (claimed a55)",
+   "sources": [
+    "par04 a56 d1f9b1be",
+    "par04 a27 341db385 P04-B M4"
+   ]
+  },
+  {
+   "id": "L18",
+   "severity": "HIGH",
+   "area": "level-data/legacy",
+   "title": "P04-A M2: legacy fam_skill_runtime.cpp 30/832 divergences",
+   "detail": "Legacy API differs from original exe on 30/832 a57 checks (4 categories); no live callers (live p87_agent43 module has native semantics).",
+   "status": "OPEN",
+   "fix_task": null,
+   "sources": [
+    "par04 a27 341db385 P04-A M2"
+   ]
+  },
+  {
+   "id": "L19",
+   "severity": "HIGH",
+   "area": "parity/trace",
+   "title": "p20 committed trace/golden stale vs fresh deterministic trace",
+   "detail": "Committed trace 8b579471 732 rec / 99,102 B / GameData 5752 B 7a3a1ba2; fresh default 47417b66 733 rec / 99,258 B / GameData 4623 B 7d65aa32; only SearchState.SoulAssignments 12->3; check-golden FAIL 6 error classes; p20 audit 19/20 FAIL; agent47 77/79; docs/559 pin stale.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": "fix08 (claim conflict: a10 earlier, a52 per par06 #lobby 03:14Z)",
+   "sources": [
+    "par06 a11 0b842de0 P06-A",
+    "par07 a34 d86b33a4 P07-C",
+    "par14 P14-B fresh runs",
+    "par06 a12 6074c6f7",
+    "par07 a44 e269c72e"
+   ]
+  },
+  {
+   "id": "L20",
+   "severity": "HIGH",
+   "area": "assets/movies",
+   "title": "Tracked prepared_movies_manifest.json is the stale 165,744 B action-policy manifest",
+   "detail": "Tracked analysis/video/prepared_movies_manifest.json = 1df0c144 165,744 B on origin/main, agent-2/p95, agent-51/p93, 5ad3c14a and tag 35e15dee; canonical PKG ships uniform720 370f53cf 292,017 B x3 copies; tracked manifest outputs match only 66/85 movies.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": "fix09 / fix11",
+   "sources": [
+    "par01 a3 e2465b36 P01-C",
+    "par02 a31 P02-E",
+    "par08 a26 P08-D/E",
+    "par09 a30 336a36d2",
+    "par11 a46 70384cbe",
+    "par14 P14-C/D"
+   ]
+  },
+  {
+   "id": "L21",
+   "severity": "HIGH",
+   "area": "assets/bundle",
+   "title": "Tracked analysis/bundle/manifest.json stale (v1) vs shipped PKG",
+   "detail": "Tracked default analysis/bundle/manifest.json = v1 2e4720f6 vs PKG uroot assets/manifest.json e74af7a2 (2,681 entries, 10 packs).",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": "fix11",
+   "sources": [
+    "par11 a46 70384cbe P11-A",
+    "par11 a12 d5cd9759"
+   ]
+  },
+  {
+   "id": "L22",
+   "severity": "HIGH",
+   "area": "release-provenance",
+   "title": "Packaging/build provenance is non-hermetic and tag/main mismatch",
+   "detail": "Release tag ps4-fake-pkg-v2.1 35e15dee unrelated to declared ELF source 5ad3c14a (neither ancestor); source_commit 5ad3c14a not ancestor of p93 tip d8d0a25f; packaging hotfix uncommitted; clean packager rejects canonical staging prefixes + CLI flag; prebuilt ELF input not pipeline build; origin/main b2ebf335 lacks RuntimeEngine.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": "fix11 (claimed a30)",
+   "sources": [
+    "par02 a31 e87c3c8a P02-B/E",
+    "par02 a23 def219a5",
+    "par11 a46 70384cbe P11-C",
+    "par01 a3 P01-D",
+    "par14 P14-C"
+   ]
+  },
+  {
+   "id": "L23",
+   "severity": "HIGH",
+   "area": "release-metadata",
+   "title": "Release metadata defects (param.sfo, pkg_report_sha256, extra_file_count, reproduce.sh)",
+   "detail": "package-report lists param.sfo 504 B f8b6ad25 vs actual PKG entry 9 1,076 B f2d9feb3 (owner re-extracted); build-info pkg_report_sha256 mislabel (c1d9a22a = PKG sha vs package-report acecfb6f); extra_file_count 321 vs list 313; reproduce.sh 313 rows / 312 unique host paths; P13-A 49/50.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": "fix11 / cleanup",
+   "sources": [
+    "par14 P14-C independent pkg_extractentry",
+    "par13 a33 e0a65128 P13-A",
+    "par14 a5 05308a40 (a5-only: build-info/reproduce.sh/GitHub assets)"
+   ]
+  },
+  {
+   "id": "L24",
+   "severity": "HIGH",
+   "area": "text/localization",
+   "title": "P08-B gameplay/text.json System table language-key casing defect",
+   "detail": "99 missing values for 33 System keys x zh-Hans/zh-Hant/pt-BR because System table stores lowercase language keys; same defect inside canonical PKG gameplay/text entry (localization.json itself 21,705 values / 15 languages 0 mismatches).",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": null,
+   "sources": [
+    "par08 a26 c7af6d67 P08-B"
+   ]
+  },
+  {
+   "id": "L25",
+   "severity": "HIGH",
+   "area": "story/cues",
+   "title": "P08-D CS_Trick_PukeyKiss drops 4 medium-strength name-ref voice waves",
+   "detail": "94/95 cue ref sets exact; CS_Trick_PukeyKiss drops 4 medium-strength name-ref voice waves due to name collision policy.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": null,
+   "sources": [
+    "par08 a26 c7af6d67 P08-D"
+   ]
+  },
+  {
+   "id": "L26",
+   "severity": "HIGH",
+   "area": "audio/metadata",
+   "title": "P10-A audio/cue metadata mismatches + stale pending strings",
+   "detail": "4 SE loop flags missing in manifest/catalog (also bundle meta.loop P11-E), 4 SE bus assignments SC_Voice->SFX, 6 CS cue-ref scripts differ vs p13 semantics, 3 catalog + 64 manifest frame/duration rounding diffs; stale 'pending'/x02 strings in data/audio/audio_cue_manifest.json.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": null,
+   "sources": [
+    "par10 a53 2a4f717e P10-A",
+    "par11 a46 70384cbe P11-E"
+   ]
+  },
+  {
+   "id": "L27",
+   "severity": "HIGH",
+   "area": "audio/runtime-trace",
+   "title": "P10-C p20 audio trace semantics incomplete vs runtime cues",
+   "detail": "Fresh p20 trace emits only unconditional PlayBGM/PlaySE at dispatch ticks (no StopBGM/SetBGMVolume/fades/duck/voice/WaitMovieTime; duplicate same-tick bgm130 x2, me004 at 2596+2601; branch-dependent bgm150_2 omitted); PS4 runtime AV clock has no production grain feed.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": null,
+   "sources": [
+    "par10 a53 2a4f717e P10-C"
+   ]
+  },
+  {
+   "id": "L28",
+   "severity": "HIGH",
+   "area": "story/build",
+   "title": "P08-A stale story schema hash in compile_story --check",
+   "detail": "126 scripts/6,421 raw objects == decoded 6,547 exports/6,541 properties == bundle and harness trace byte-identical, but compile_story.py --check rc=1 on stale source.command_schema_sha256 553d6405 vs current d53eb1ef.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": null,
+   "sources": [
+    "par08 a26 c7af6d67 P08-A"
+   ]
+  },
+  {
+   "id": "L29",
+   "severity": "HIGH",
+   "area": "boot/wiring",
+   "title": "P01-A launch-switch/save-path/viewport/duplicate-movie/manifest-order mismatches",
+   "detail": "M3 launch switches; M4 save path + boot-state persistence; M5 viewport 1280x720 vs original 1920x1080; M6 85 movies duplicated byte-identically; M7 manifest resolution order; M8 sync boot flow; M9 language hard-pin (default unproven).",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": "fix01/fix02/fix09",
+   "sources": [
+    "par01 a3 e2465b36 P01-A",
+    "par01 helpers a5/a18/a32/a49"
+   ]
+  },
+  {
+   "id": "L30",
+   "severity": "HIGH",
+   "area": "video/boot-logo",
+   "title": "P01-B boot-logo video transcoded to 720p and undecodable on ELF",
+   "detail": "Boot logo media is 720p transcode vs original 1080p and canonical ELF has no decoder (OpenH264 OFF); host logo_played=true is metadata-only.",
+   "status": "OPEN (MISMATCH)",
+   "fix_task": "fix05/fix09",
+   "sources": [
+    "par01 a3 e2465b36 P01-B",
+    "par13 a33 P13-A"
+   ]
+  },
+  {
+   "id": "L31",
+   "severity": "MEDIUM",
+   "area": "qa/placeholder-gate",
+   "title": "placeholder_scan.py --gate FAILS against stale baseline (32 NEW / 61 STALE)",
+   "detail": "Owner P14-D: baseline analysis/placeholder_scan.json sha 1be35d7b 554 findings vs current 525 findings across 661 files; 32 NEW, 61 STALE, 136 suppressed benign; NEW by rule GAME-RULEHOOK 17, PH-GENERIC-PLACEHOLDER 7, GAME-HYPOTHESIS 3, STUB-PS4-BUILD-GNM-OFF 2, STUB-RENDER-BACKEND 2, CLAIM-UNVERIFIED 1; validate_repo placeholder-gate (--gate --strict-stale) fails rc=1; all 32 NEW are comments/strings/scripts, no new runtime placeholder block found. Contrast: release component no_placeholder PASS comes from tools/ci/check_wave5_no_placeholders.py --strict (rc=0, 292 files, 0 findings).",
+   "status": "OPEN (MISMATCH/STALE BASELINE)",
+   "fix_task": null,
+   "sources": [
+    "par14 P14-D owner run",
+    "par06 a11 P06-C advisory"
+   ]
+  },
+  {
+   "id": "L32",
+   "severity": "MEDIUM",
+   "area": "release-evidence",
+   "title": "Committed p95 release evidence is stale vs a520f1f1; committed parity_gate_agent4 FAIL is a wrong-binary artifact",
+   "detail": "final_verdict.json 8f615b4d (tree p85 df88f5dd, agent-2/p85, 2026-12-30T15:41:38Z, BLOCKED host_checks_passed=false); components.json 4fda8ec0 (tree 4bf6eace, 13 comps 4 PASS/4 FAIL/5 BLOCKED, 19 blockers); truth_gate.json 91a4c1e9 (tree 4bf6eace dirty, inputs signoff_sha256 159693ab=14,840 B vs tip fa7b77aa=16,218 B, pass 0 pending 12 fail 0); reports/tasks/p95.md lacks promised gate results; committed parity_gate_agent4.json pass=false host_smoke_ok=false ('dg_runtime did not write the requested trace file' with dg_runtime_app_tests.exe) while fresh run with dg_runtime.exe --host-smoke = PASS rc=0. Fresh release_gate on a520f1f1 = BLOCKED rc=2, 5 PASS/4 FAIL/5 BLOCKED, 19 blockers.",
+   "status": "OPEN (STALE EVIDENCE)",
+   "fix_task": null,
+   "sources": [
+    "par14 P14-C owner fresh release_gate_fresh.json + file hashes",
+    "par13 a17 0512cc76",
+    "par13 a35 53576168"
+   ]
+  },
+  {
+   "id": "L33",
+   "severity": "MEDIUM",
+   "area": "docs/claims",
+   "title": "Stale docs/limitations text (pending package lists, docs claims)",
+   "detail": "P10: data/audio/audio_cue_manifest.json says conversion pending 0/890; docs/ps4/runtime_entry_v2.md lists /app0 assets/fonts/movies as PENDING; P01-D doc drifts; release truth gate notes WAVE5_NOT_ON_TREE / 66 open gaps on main.",
+   "status": "OPEN",
+   "fix_task": null,
+   "sources": [
+    "par10 a53 2a4f717e",
+    "par01 a3 P01-D",
+    "par14 P14-C fresh release gate blockers"
+   ]
+  },
+  {
+   "id": "L34",
+   "severity": "GAP",
+   "area": "coverage",
+   "title": "Parity tracks without owner report at snapshot (par03, par05, par09, par12, par13; par10 report not yet done)",
+   "detail": "At 2027-01-01T03:25Z origin snapshot: owner reports exist for par01/02/04/06/07/08/10/11; done refs for par01/02/04/06/07/08/11. Helper-only: par03 (P03-A a1/a15 PASS host; P03-C a8 PASS host; P03-B/D/E uncovered), par09 (P09-A a30 PASS+MISMATCH manifest=L20; P09-D a28 PASS; P09-B/C/E uncovered), par13 (P13-A a33 PASS_WITH_CAVEATS; P13-D a17/a35 BLOCKED; P13-B/C/E uncovered). par05 and par12: zero delivered report/branch. Non-delivered helpers: par04 a45/a23, par06 a50/a39, par10 a15/a49 (no report), par02 a3 (superseded), par01 fine.",
+   "status": "COVERAGE GAP (not passed)",
+   "fix_task": null,
+   "sources": [
+    "reports_extract3/_manifest.json",
+    "done refs"
+   ]
+  },
+  {
+   "id": "L35",
+   "severity": "INFO",
+   "area": "scoring/verification",
+   "title": "P03-A/P03-C host PASS with BLOCKED caveats",
+   "detail": "P03-A: 0 mismatches across 414 p07 vectors + 72 extra = 486 expected outputs; 88/88 function-entry fingerprints, 14/14 rodata/data, 5/5 cooked extract hashes; 78/414 recomputed 78/78; 12/30 p07 dossier items partial with 15 named blockers. P03-C: p86 3249452b merged in 2c594d42/a520f1f1; synthetic victory_coin_reward=100 hook removed; scoring hooks wired/invoked for Win/GameOver/Ending host paths; console BLOCKED.",
+   "status": "PASS (host) / BLOCKED console",
+   "fix_task": null,
+   "sources": [
+    "par03 a1 233b6587",
+    "par03 a15 6f49b530",
+    "par03 a8 c0258a8a"
+   ]
+  }
+ ]
+}

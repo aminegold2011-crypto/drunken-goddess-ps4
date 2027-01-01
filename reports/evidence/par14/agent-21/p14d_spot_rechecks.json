@@ -1,0 +1,157 @@
+{
+ "schema": "dgps4.par14.a21_spot_rechecks/1",
+ "generated_utc": "2027-01-01T03:29:28Z",
+ "helpers_assigned": {
+  "agent-59": "auto-offer FLEET note only, no branch/report",
+  "agent-31": "auto-offer FLEET note only, no branch/report",
+  "owner": "covered P14-D independently"
+ },
+ "checks": [
+  {
+   "id": "D1_movies_85_vs_original",
+   "command": "python work/par14/verify_movies_85.py",
+   "result": "PASS",
+   "detail": {
+    "input_checked": 85,
+    "input_mismatch": 0,
+    "output_checked": 85,
+    "output_mismatch": 0,
+    "assets_video_checked": 85,
+    "assets_video_mismatch": 0,
+    "total_input_bytes": 484012981,
+    "total_output_bytes": 118386369,
+    "original_pak": {
+     "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+     "bytes": 592471391,
+     "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "prepared_manifest": {
+     "bytes": 292017,
+     "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "policy": "uniform720",
+     "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    "manifest_copies": {
+     "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+     "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    }
+   },
+   "output_file": {
+    "bytes": 2309,
+    "sha256": "55323744a412eec09e3e83999c4bde424148d34fca29fbb0d9eeed45403ccacf"
+   }
+  },
+  {
+   "id": "D2_original_crossreview_p95_agent1",
+   "command": "python tools/gameplay/p95_agent1_original_crossreview.py --root .",
+   "result": "PASS",
+   "detail": {
+    "counts": {
+     "fail": 0,
+     "pass": 14,
+     "total": 16,
+     "warn": 2
+    },
+    "warns": [
+     "code.level_advance_and_rule_change_cost_wiring",
+     "code.reroll_cost_rule_multiplier_layer"
+    ]
+   },
+   "output_file": {
+    "bytes": 6124,
+    "sha256": "11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab"
+   }
+  },
+  {
+   "id": "D3_shaders_7_pins_3_original_hashes",
+   "command": "hash check of 7 shaders + 3 boot pins in canonical extraction; hash original cache files",
+   "result": "PASS",
+   "detail": {
+    "shaders_present": "7/7 in uroot assets/shaders with exact hashes",
+    "shader_sha256": {
+     "clear.frag": "be391a2b",
+     "dg_2d.frag": "411de9fa",
+     "dg_2d.vert": "7a93aa8f",
+     "dg_scene3d.frag": "3bde9545",
+     "dg_scene3d.vert": "78423400",
+     "tri_static.frag": "a85b5ac8",
+     "tri_static.vert": "dbc2c7f4"
+    },
+    "boot_pins_present": "3/3 in canonical PKG extraction with exact hashes",
+    "original_hashes": {
+     "exe": "9c657b7870bdf0cb... 151,393,064 B",
+     "pak": "5ce71aed... 592,471,391 B",
+     "ucas": "03a5b87e... 390,163,568 B",
+     "utoc": "6a4290fe... 849,459 B",
+     "global.ucas": "40c9c3bb... 3,485,872 B",
+     "global.utoc": "df13f8e8... 842 B"
+    }
+   }
+  },
+  {
+   "id": "D4_verify_boot_evidence",
+   "command": "python tools/verify_boot_evidence.py --original C:\\dgps4-cache\\original",
+   "result": "PASS rc=0 checks=366",
+   "log": {
+    "bytes": 96,
+    "sha256": "d8f1f07d19704d6d6277d52b3e4a97b5d5a87c6e0ee8ed3914f2ef82466a94eb"
+   }
+  },
+  {
+   "id": "D5_placeholder_gate_recheck",
+   "command": "python tools/qa/placeholder_scan.py --gate --strict-stale --baseline analysis\\placeholder_scan.json",
+   "result": "FAIL rc=1 (new finding: stale/un-ratcheted baseline)",
+   "detail": {
+    "baseline_sha256": "1be35d7ba1379aa2...",
+    "baseline_findings": 554,
+    "current_findings": 525,
+    "current_files": 661,
+    "new": 32,
+    "stale": 61,
+    "suppressed_benign": 136,
+    "config_matched": true,
+    "new_by_rule": {
+     "GAME-RULEHOOK": 17,
+     "PH-GENERIC-PLACEHOLDER": 7,
+     "GAME-HYPOTHESIS": 3,
+     "STUB-PS4-BUILD-GNM-OFF": 2,
+     "STUB-RENDER-BACKEND": 2,
+     "CLAIM-UNVERIFIED": 1
+    },
+    "new_are_comments_strings_scripts_only": true,
+    "wave5_no_placeholder_strict": {
+     "command": "python tools/ci/check_wave5_no_placeholders.py --strict --root .",
+     "rc": 0,
+     "files_scanned": 292,
+     "findings": 0,
+     "result": "PASS"
+    },
+    "note": "release component no_placeholder uses check_wave5_no_placeholders.py --strict, not placeholder_scan.py --gate; validate_repo.py placeholder-gate runs --gate --strict-stale and fails; baseline needs ratchet/refresh; no new runtime placeholder block found"
+   },
+   "output_file": {
+    "bytes": 331242,
+    "sha256": "7a50583f45623685a51d6fb52351df2039b7fc2fa8836794dc88ba314a1806e9"
+   },
+   "log": {
+    "bytes": 18420,
+    "sha256": "3261e369de36b85c24eb79862c68b5f0316ff2c5d120a9e129524fea99611f91"
+   }
+  },
+  {
+   "id": "D6_committed_parity_gate_evidence_vs_fresh",
+   "command": "python tools/parity/run_parity.py gate --manifest tools\\parity\\goldens\\manifest.json --require-original --host-smoke --host-binary work\\par14\\build\\bin\\dg_runtime.exe --report work\\par14\\p14b\\gate_report_hostsmoke.json",
+   "result": "fresh PASS rc=0 (host-smoke PASS ticks=24 records=41 sha256=dd7b82db...) vs committed analysis/release_gate/final/parity_gate_agent4.json FAIL (host_smoke_ok=false, wrong binary dg_runtime_app_tests.exe)",
+   "log": {
+    "hostsmoke": {
+     "bytes": 1242,
+     "sha256": "51be793477562b636d5ee5609e4fe306b1503d61e4b1668561d817e3c8e0abc8"
+    },
+    "wrongbin": {
+     "bytes": 1184,
+     "sha256": "a391186444cb9d225e416ca480d70ad5e10d7ae902c45a7f18e224d8aefe679f"
+    }
+   }
+  }
+ ]
+}
