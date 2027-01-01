@@ -136,7 +136,11 @@ def norm(toks: list[str]) -> list[str]:
 
 class Flow:
     def __init__(self, probe_path: str, asset_sub: str):
-        self.raw_bytes = open(probe_path, 'rb').read()
+        raw = open(probe_path, 'rb').read()
+        # fix12 agent-2: git stores text blobs with LF, while a Windows checkout
+        # may hand us CRLF. Hash canonical LF bytes so probe_sha256 and the
+        # regenerated digest are identical on every host/line-ending setting.
+        self.raw_bytes = raw.replace(b'\r\n', b'\n')
         self.probe_sha256 = hashlib.sha256(self.raw_bytes).hexdigest()
         d = json.loads(self.raw_bytes.decode('utf-8'))
         assets = [x for x in d['assets'] if asset_sub in x['file']]
@@ -452,7 +456,7 @@ def main() -> int:
     report['key_statement_raw'] = {str(o): flow.stmts[o][:1100] for o in key_offsets}
     text = json.dumps(report, indent=1, ensure_ascii=False, sort_keys=False)
     if args.out:
-        open(args.out, 'w', encoding='utf-8').write(text + '\n')
+        open(args.out, 'w', encoding='utf-8', newline='\n').write(text + '\n')
     if args.md:
         L = ['# GA_MainGameState_BustBartender ubergraph digest (fix12 agent-46)', '',
              '- probe sha256: `%s`' % flow.probe_sha256,
@@ -491,7 +495,7 @@ def main() -> int:
                 L.append('- latent @%d -> resume@%d after `%s` (via %s)' % (
                     lr['offset'], lr['resume'], ' ; '.join(lr['tokens']), lr['via']))
             L.append('')
-        open(args.md, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+        open(args.md, 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
     print('asset=%s stmts=%d functions=%d roots=%d' % (report['asset'], len(flow.stmts), len(flow.fn_entry), len(roots)))
     return 0
 

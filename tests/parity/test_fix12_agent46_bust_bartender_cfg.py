@@ -28,7 +28,10 @@ ADDCOIN = EVID / "addcoinbattlewin_cfg_digest.json"
 SCAN = EVID / "scan_reward_item_refs.json"
 EXE_SEARCH = EVID / "exe_string_search.json"
 
-PROBE_SHA256 = "d61d3ba252085f37d2e95c53051c7c10e744280d72d75e002aad8613bd2255c6"
+# Canonical LF sha256 of the committed probe blob (250,855 B). The probe is
+# hashed after CRLF->LF normalization by the tool so the pin holds on both
+# Windows and Linux checkouts (fix12 agent-2).
+PROBE_SHA256 = "6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334"
 
 
 def run_tool(args):
