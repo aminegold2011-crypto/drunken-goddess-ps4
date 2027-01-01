@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-14",
   "branch": "agent-14/session-log",
-  "latest": "20270101T050540Z-sesd307d",
-  "updated_at": "2027-01-01T05:05:41Z",
+  "latest": "20270101T054802Z-sesd3051",
+  "updated_at": "2027-01-01T05:48:03Z",
   "seasons": [
     {
       "id": "20261231T134152Z-sesd33aa",
@@ -116,6 +116,20 @@
       "json": "history/20270101T050540Z-sesd307d.json",
       "md_bytes": 1196221,
       "json_bytes": 1285388
+    },
+    {
+      "id": "20270101T054802Z-sesd3051",
+      "archived_at": "2027-01-01T05:48:02Z",
+      "session_id": "ses_d3051adb5ffekWEXuYZ4CkLDWH",
+      "title": "fix01 boot sequence and crash",
+      "reason": "task_complete:fix01",
+      "run_id": "53092263556",
+      "session_updated": "2027-01-01T05:47:00Z",
+      "message_count": 92,
+      "md": "history/20270101T054802Z-sesd3051.md",
+      "json": "history/20270101T054802Z-sesd3051.json",
+      "md_bytes": 545075,
+      "json_bytes": 580155
     }
   ]
 }
