@@ -217,8 +217,8 @@ Canonical `build-info.txt` (2,776 B, git blob at `a520f1f1` sha256 `2f973fc08064
 ## Changes
 
 - Added helper report `reports/helpers/par01-agent-10.md` (this file).
-- Added 24 derived evidence files (246,078 B, including `sha256sums.txt`) under `reports/evidence/par01/agent10/`:
-  - `scan_orig_exe.py/.json/.log`, `xref_scan.py/.json`, `original_raw_probes.json`, `orig_entry_xrefs.txt`, `string_context.txt`, `dump_string_context.py`, `dis_ctx.py` — independent raw original exe/launcher scans, xref/disassembly context and switch/save/language probes.
+- Added 24 derived evidence files (246,085 B, including `sha256sums.txt`) under `reports/evidence/par01/agent10/`:
+  - `scan_orig_exe.py/.json`, `scan_orig_exe_output.txt`, `xref_scan.py/.json`, `original_raw_probes.json`, `orig_entry_xrefs.txt`, `string_context.txt`, `dump_string_context.py`, `dis_ctx.py` — independent raw original exe/launcher scans, xref/disassembly context and switch/save/language probes.
   - `orig_key_inventory.json`, `orig_container_summary.txt`, `original_config_excerpts.json`, `boot_asset_map.json` — original file hashes, container tool outputs, config line excerpts, original boot package -> chunk -> converted canonical input map.
   - `check_canonical.py/.json`, `canonical_eboot_probe.json`, `candidate_build_facts.json`, `compare_uroot_repo.py`, `uroot_vs_repo.json`, `uroot_vs_repo_summary.json`, `uroot_vs_git_commits.json`, `gameplay_provenance_diff.json` — canonical inventory/manifest/movie/sha checks, eboot string probe, build provenance facts and repo/candidate comparison.
 - No runtime source was modified on this helper branch. No original binaries, raw movie/audio, full original ini files, keys or secrets were committed; only hashes, short excerpts, disassembly snippets and derived manifests are stored.
