@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -148,11 +149,16 @@ def build_raw_edges():
     return rows
 
 
-def file_ref(path: Path):
+def file_ref(path: Path, root: Path | None = None):
+    base = root if root is not None else REPO_ROOT
+    try:
+        rel = path.relative_to(base).as_posix()
+    except ValueError:
+        rel = Path(os.path.relpath(path, base)).as_posix()
     if not path.exists():
-        return {"path": path.relative_to(REPO_ROOT).as_posix(), "exists": False}
+        return {"path": rel, "exists": False}
     return {
-        "path": path.relative_to(REPO_ROOT).as_posix(),
+        "path": rel,
         "exists": True,
         "bytes": path.stat().st_size,
         "sha256": sha256_file(path),
@@ -201,7 +207,7 @@ def crosscheck_a22_probe(repo: Path):
     call_checks = doc["call_checks"]
     lea_checks = doc["lea_checks"]
     return {
-        "evidence": file_ref(repo / rel),
+        "evidence": file_ref(repo / rel, repo),
         "exe": doc["exe"],
         "verdict": doc.get("verdict"),
         "anchors": {
@@ -263,7 +269,7 @@ def crosscheck_a40_probe(repo: Path):
     if model.get("outcome_counts") != expected_counts:
         problems.append(f"probe outcome_counts mismatch: {model.get('outcome_counts')}")
     return {
-        "evidence": file_ref(repo / rel),
+        "evidence": file_ref(repo / rel, repo),
         "schema": doc.get("schema"),
         "checks": {
             "source_pin_ok": checks.get("source_pin_ok"),
@@ -290,10 +296,14 @@ def cpp_verification(repo: Path, ctest_output: str | None):
         if not path.is_absolute():
             path = (repo / path).resolve()
         if path.exists():
-            output_ref = file_ref(path)
+            output_ref = file_ref(path, repo)
             for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-                if line.strip() == CPP_EXPECTED_LINE:
-                    observed = line.strip()
+                stripped = line.strip().lstrip("\ufeff")
+                # Accept raw test-executable output and `ctest -V` output
+                # (`<test-number>: <line>`) and `ctest --output-on-failure`
+                # (`137: <line>`).
+                if stripped == CPP_EXPECTED_LINE or stripped.endswith(": " + CPP_EXPECTED_LINE):
+                    observed = CPP_EXPECTED_LINE
                     break
     return {
         "test": "fix12c_f6_retry_open_level_witness_table",
@@ -314,7 +324,8 @@ def cpp_verification(repo: Path, ctest_output: str | None):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo", default=str(REPO_ROOT))
-    ap.add_argument("--ctest-output", default=None)
+    ap.add_argument("--ctest-output",
+                    default="reports/evidence/fix12/agent22c/f6_witness_ctest.txt")
     ap.add_argument("--out", default="reports/evidence/fix12/agent22c/f6_witness_ledger.json")
     ap.add_argument("--out-text", default="reports/evidence/fix12/agent22c/f6_witness_ledger.txt")
     args = ap.parse_args()
@@ -573,7 +584,7 @@ def main() -> int:
             "agent40_writers_probe": a40,
         },
         "cpp_verification": cpp,
-        "evidence_files": [file_ref(repo / rel) for rel in evidence_files],
+        "evidence_files": [file_ref(repo / rel, repo) for rel in evidence_files],
         "evidence_ledger": evidence_ledger,
         "problems": problems,
         "verdict": "PASS" if not problems else "FAIL",
@@ -646,8 +657,14 @@ def main() -> int:
         for p in problems:
             print("PROBLEM:", p)
         return 1
-    print(f"wrote: {out_path.relative_to(repo).as_posix()}")
-    print(f"wrote: {out_text.relative_to(repo).as_posix()}")
+    def display_path(path: Path) -> str:
+        try:
+            return path.relative_to(repo).as_posix()
+        except ValueError:
+            return path.as_posix()
+
+    print(f"wrote: {display_path(out_path)}")
+    print(f"wrote: {display_path(out_text)}")
     return 0
 
 
