@@ -826,6 +826,17 @@ TEST_CASE("bootslice.zh_hans_select_and_replay_sc_logo") {
     CHECK(replay.reached_title);
     CHECK_EQ(replay.entered_states_joined,
              std::string("boot_checks,loading,boot_notice,splash,boot_logo,title"));
+    CHECK_EQ(replay.ticks, 3396);
+    CHECK_EQ(replay.save_writes, static_cast<std::uint64_t>(1));
+    CHECK(contains_text(
+        replay.trace_text,
+        "gate|boot_checks|boot_flow=play language_select=skip splash=show"));
+    CHECK(contains_text(
+        replay.trace_text,
+        "splash_timing|splash|lead_in=4.000000 white=11.500000"));
+    CHECK(contains_text(
+        replay.trace_text,
+        "play_media|boot_logo|uri=Movie/Logo/T_PRERENDER_OP_SC.mp4 variant=SC"));
     CHECK_EQ(replay.active_language, std::string("zh-Hans"));
     CHECK_EQ(replay.ui_language, std::string("zh-Hans"));
     CHECK_EQ(replay.logo_variant, std::string("SC"));
@@ -1121,6 +1132,109 @@ TEST_CASE("bootslice.determinism_and_committed_golden") {
         dg::bootslice::verify_boot_slice_golden(ja, kGoldenPath);
     CHECK(!bad.ok);
     CHECK(!bad.mismatches.empty());
+}
+
+TEST_CASE("bootslice.skip_splash_bypasses_splash_phase") {
+    TempDir tmp;
+    BootSliceOptions options = base_options(tmp);
+    options.skip_splash = true;
+    const BootSliceResult result = dg::bootslice::run_boot_slice(options);
+
+    CHECK(result.ok);
+    CHECK(result.reached_title);
+    CHECK_EQ(result.entered_states_joined,
+             std::string("boot_checks,loading,language_select,boot_notice,"
+                         "boot_logo,title"));
+    // Full first run is 3426 ticks; skipping the 15.5 s splash (lead-in 4.0 s +
+    // white card 11.5 s = 930 ticks at 60 Hz) leaves 2496 ticks.
+    CHECK_EQ(result.ticks, 2496);
+    CHECK_EQ(result.simulated_seconds,
+             static_cast<double>(result.ticks) * dg::bootslice::kBootSliceFixedDt);
+    CHECK(contains_text(
+        result.trace_text,
+        "gate|boot_checks|boot_flow=play language_select=show splash=skip"));
+    CHECK(!contains_text(result.trace_text, "|splash|"));
+    CHECK(!contains_text(result.trace_text, "splash_timing|splash"));
+    CHECK(contains_text(result.trace_text, "input_script|language_select|confirm language=en"));
+    CHECK(contains_text(result.trace_text, "input_script|boot_notice|confirm"));
+    CHECK(contains_text(result.trace_text, "auto_advance|boot_notice|off"));
+    CHECK(contains_text(result.trace_text, "play_media|boot_logo|uri=Movie/Logo/"
+                                           "T_PRERENDER_OP_EN.mp4 variant=EN"));
+    CHECK(result.notice_shown);
+    CHECK_EQ(result.notice_heading, std::string("A Request from Hell's Bar"));
+    CHECK(result.logo_played);
+    CHECK(result.logo_finished);
+    CHECK_EQ(result.logo_variant, std::string("EN"));
+    CHECK_EQ(result.save_writes, static_cast<std::uint64_t>(2));
+    CHECK_EQ(result.ui_screens.size(), static_cast<std::size_t>(4));
+    CHECK(find_screen(result, "notice") != nullptr);
+    CHECK(find_screen(result, "logo") != nullptr);
+    CHECK(find_screen(result, "language_select") != nullptr);
+    CHECK(find_screen(result, "title") != nullptr);
+
+    // A skipped-splash run must not verify against the full-splash golden.
+    const BootSliceGoldenVerifyResult against_default =
+        dg::bootslice::verify_boot_slice_golden(result, kGoldenPath);
+    CHECK(!against_default.ok);
+    bool saw_splash_mismatch = false;
+    for (const std::string& mismatch : against_default.mismatches) {
+        if (contains_text(mismatch, "entered_states") ||
+            contains_text(mismatch, "ticks")) {
+            saw_splash_mismatch = true;
+        }
+    }
+    CHECK(saw_splash_mismatch);
+}
+
+TEST_CASE("bootslice.fresh_wipes_previous_run_outputs") {
+    TempDir tmp;
+    BootSliceOptions first_options = base_options(tmp, "shared");
+    first_options.select_language = "ja";
+    const BootSliceResult first = dg::bootslice::run_boot_slice(first_options);
+    REQUIRE(first.ok);
+    REQUIRE(first.saved_language == "ja");
+    const std::string shared_out = tmp.sub("shared");
+    const std::string save_path = shared_out + "/save/save/system.sav";
+    const std::string ja_system = read_file_text(save_path);
+    REQUIRE(!ja_system.empty());
+    REQUIRE(write_file_text(shared_out + "/stale_file.txt", "stale"));
+    REQUIRE(file_exists(shared_out + "/stale_file.txt"));
+
+    // Same output dir with fresh=true and default options must wipe the
+    // previous save/outputs and behave as a true first launch (en, full flow).
+    BootSliceOptions wipe_options = base_options(tmp, "shared");
+    const BootSliceResult wiped = dg::bootslice::run_boot_slice(wipe_options);
+    CHECK(wiped.ok);
+    CHECK(wiped.reached_title);
+    CHECK(!wiped.save_recovered);
+    CHECK(!file_exists(shared_out + "/stale_file.txt"));
+    CHECK_EQ(wiped.entered_states_joined,
+             std::string("boot_checks,loading,language_select,boot_notice,splash,"
+                         "boot_logo,title"));
+    CHECK_EQ(wiped.ticks, 3426);
+    CHECK_EQ(wiped.active_language, std::string("en"));
+    CHECK_EQ(wiped.ui_language, std::string("en"));
+    CHECK_EQ(wiped.saved_language, std::string("en"));
+    CHECK_EQ(wiped.save_writes, static_cast<std::uint64_t>(2));
+
+    // Outputs must be byte-identical to a control fresh run in a new dir.
+    TempDir control_tmp;
+    const BootSliceResult control =
+        dg::bootslice::run_boot_slice(base_options(control_tmp));
+    REQUIRE(control.ok);
+    CHECK_EQ(dg::bootslice::format_boot_slice_golden(wiped),
+             dg::bootslice::format_boot_slice_golden(control));
+    CHECK_EQ(wiped.trace_text, control.trace_text);
+    CHECK_EQ(wiped.trace_hash, control.trace_hash);
+    CHECK_EQ(wiped.system_save_sha256, control.system_save_sha256);
+    CHECK_EQ(read_file_text(save_path),
+             read_file_text(system_save_path(control_tmp)));
+    CHECK_NE(wiped.system_save_sha256, first.system_save_sha256);
+    const BootSliceGoldenVerifyResult verified =
+        dg::bootslice::verify_boot_slice_golden(wiped, kGoldenPath);
+    CHECK(verified.ok);
+    CHECK(verified.error.empty());
+    CHECK(verified.mismatches.empty());
 }
 
 int main(int argc, char** argv) {

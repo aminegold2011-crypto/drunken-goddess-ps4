@@ -1,0 +1,25 @@
+Usage: dg_boot_slice_cli [options]
+
+Real-data boot-to-title runtime slice (task r12).
+
+Options:
+  --repo-root <path>        Repository root containing data/ and analysis/ (default: .)
+  --output-dir <path>       Output directory for trace.txt/golden.txt/summary.json
+                            (default: boot_slice_output)
+  --save-dir <path>         Persistence save root (default: <output-dir>/save)
+  --fresh                   Remove output-dir (and explicit save-dir) before running
+  --memory-save             Use MemoryBootSaveStore instead of persistence files
+  --no-write-outputs        Run completely in memory (implies --memory-save)
+  --replay-boot-flow        Replay notice/splash/logo even with a save
+                            (language select stays skipped when a language
+                            is already saved)
+  --skip-splash             Skip the optional splash phase
+  --system-language <code>  Seed initial language (e.g. en, ja, es-ES, zh-Hans)
+  --select-language <code>  Navigate to and confirm this language at LanguageSelect
+  --missing-asset <id>      Inject a missing converted asset (e.g. WB_Title)
+  --failing-asset <id>      Inject a converted asset load failure
+  --media-failure           Inject a logo media playback failure
+  --max-ticks <n>           Fixed-step tick budget (default: 12000)
+  --emit-golden <path>      Write the deterministic golden file to <path>
+  --verify-golden <path>    Verify the run result against a golden file
+  --help                    Show this help text
