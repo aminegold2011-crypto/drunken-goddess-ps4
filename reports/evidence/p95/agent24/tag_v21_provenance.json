@@ -1,0 +1,55 @@
+{
+  "schema": "dgps4.p95.agent24.tag_provenance.v1",
+  "generated_utc": "2027-01-01T01:22:28Z",
+  "tag": "ps4-fake-pkg-v2.1",
+  "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+  "tag_parent": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+  "tag_commit_subject": "p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report",
+  "declared_source_commit_in_final_delivery_json": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "final_delivery_json_sha256_at_tag": "4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a",
+  "merge_base": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+  "source_commit_is_ancestor_of_tag": false,
+  "tag_is_ancestor_of_source_commit": false,
+  "commits_tag_behind_source": 260,
+  "commits_tag_behind_owner_tip_393df311": 262,
+  "commits_source_ahead_after_tag": 1,
+  "file_count_tag": 1588,
+  "file_count_source_5ad3c14a": 2821,
+  "file_count_owner_tip_393df311": 2823,
+  "missing_key_files_at_tag": [
+    "tools/ps4/release_gate/release_gate.py",
+    "src/gameplay/fam_rules.cpp",
+    "reports/tasks/p95.md",
+    "reports/tasks/p87.md",
+    "src/ps4_app/runtime_engine.cpp",
+    "src/ps4_app/runtime_engine.h"
+  ],
+  "stale_blobs_at_tag": {
+    "src/gameplay/search_collection.cpp": {
+      "tag": "3c9eb41531db55bce681ad66df16dfd918ab14f6",
+      "source_5ad3c14a": "92c5a4807e6ecfba413a1e79473aeafb73b522c8",
+      "identical": false
+    },
+    "src/ps4_app/ps4_entry.cpp": {
+      "tag": "03cc01ae64edd94a89d91137a56fcf0102a7c2db",
+      "source_5ad3c14a": "9d8061bd4693b92bd1872736d79a1d5300acd382",
+      "identical": false
+    },
+    "CMakeLists.txt": {
+      "tag": "9fee014309e095a9bad76fbe5177864fecb89aba",
+      "source_5ad3c14a": "5fe7a73d951e64b3aac5a0b45e48dc64e6651f4f",
+      "identical": false
+    },
+    "docs/ps4/release_signoff.md": {
+      "tag": "7e258699ce3feae055c4e8747416872e40c8f8f5",
+      "source_5ad3c14a": "d4898e028cf863fc4debfa44a0b3ad0df06d0eef",
+      "identical": false
+    },
+    "data/gameplay/fam_rules.json": {
+      "tag": "ce6748590110a491e8848f3694064a442da8060f",
+      "source_5ad3c14a": "ce6748590110a491e8848f3694064a442da8060f",
+      "identical": true
+    }
+  },
+  "other_p93_branch_head_after_tag": "d8d0a25f p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance"
+}

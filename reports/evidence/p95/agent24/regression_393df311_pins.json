@@ -1,0 +1,34 @@
+{
+  "schema": "dgps4.p95.agent24.pin_refresh_regression.v1",
+  "generated_utc": "2027-01-01T01:22:28Z",
+  "candidate": "393df311c31d61910f020ac22d059e5ecaea4d24",
+  "findings": [
+    {
+      "test": "dg_bar_runtime_tests",
+      "file": "tests/test_bar_runtime.cpp",
+      "detail": "lines 496/497 hardcode old source censusSha256 abc965127d999ae1... while candidate data/gameplay/config.json source.censusSha256=bd61f6a789985ae3... (old pin in test=True, new pin in test=False). Agent-3 reproduced 197/198 ctest: dg_bar_runtime_tests FAILED \"mutation target not found in config: censusSha256:abc96512...\""
+    },
+    {
+      "test": "tests/assets/test_compile_gameplay_data.py",
+      "detail": "test hardcodes old hashes 7599992a/d1ce65b0/97069611/abc96512; 393df311 changed index.json, gameplay_fragment.json, config.json. Agent-3 reproduced 4/22 FAIL."
+    }
+  ],
+  "data_sha256": {
+    "data/gameplay/index.json": {
+      "5ad3c14a": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686",
+      "393df311": "ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb"
+    },
+    "analysis/gameplay/gameplay_fragment.json": {
+      "5ad3c14a": "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c",
+      "393df311": "75ca8457adcf32e06b1794930dfa8e55057b66b631db1f74af3395ae40aa0dc2"
+    },
+    "data/gameplay/config.json": {
+      "5ad3c14a": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+      "393df311": "175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77"
+    }
+  },
+  "candidate_changes_vs_5ad3c14a": {
+    "src_CMakeLists_tests_cmake_diff_lines": 0,
+    "note": "git diff --stat 5ad3c14a 393df311 -- src CMakeLists.txt tests cmake is empty; diff is 23 data/gameplay pins + analysis/gameplay/gameplay_fragment.json + reports/helpers/p95-agent-1.md + tools/gameplay/p95_agent1_original_crossreview.py"
+  }
+}
