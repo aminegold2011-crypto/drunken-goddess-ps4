@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-60",
   "branch": "agent-60/session-log",
-  "latest": "20270101T142554Z-sesd2e7c",
-  "updated_at": "2027-01-01T14:25:58Z",
+  "latest": "20270101T144553Z-sesd2e59",
+  "updated_at": "2027-01-01T14:45:56Z",
   "seasons": [
     {
       "id": "20261231T134128Z-sesd33aa",
@@ -312,6 +312,20 @@
       "json": "history/20270101T142554Z-sesd2e7c.json",
       "md_bytes": 952268,
       "json_bytes": 1023431
+    },
+    {
+      "id": "20270101T144553Z-sesd2e59",
+      "archived_at": "2027-01-01T14:45:53Z",
+      "session_id": "ses_d2e59302affelZ5xZvhvICBaoe",
+      "title": "tam16 helper cluster B errors",
+      "reason": "free_limit_replace",
+      "run_id": "53145967543",
+      "session_updated": "2027-01-01T14:45:48Z",
+      "message_count": 101,
+      "md": "history/20270101T144553Z-sesd2e59.md",
+      "json": "history/20270101T144553Z-sesd2e59.json",
+      "md_bytes": 817379,
+      "json_bytes": 869758
     }
   ]
 }
