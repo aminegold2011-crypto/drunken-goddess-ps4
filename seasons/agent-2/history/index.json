@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-2",
   "branch": "agent-2/session-log",
-  "latest": "20270101T033528Z-sesd30c4",
-  "updated_at": "2027-01-01T03:35:29Z",
+  "latest": "20270101T035031Z-sesd30ae",
+  "updated_at": "2027-01-01T03:50:32Z",
   "seasons": [
     {
       "id": "20261231T134121Z-sesd33aa",
@@ -116,6 +116,20 @@
       "json": "history/20270101T033528Z-sesd30c4.json",
       "md_bytes": 845779,
       "json_bytes": 900242
+    },
+    {
+      "id": "20270101T035031Z-sesd30ae",
+      "archived_at": "2027-01-01T03:50:31Z",
+      "session_id": "ses_d30ae2720ffeVNG7u5vps69Diw",
+      "title": "fix08 playthrough trace drift",
+      "reason": "free_limit_replace",
+      "run_id": "53078018147",
+      "session_updated": "2027-01-01T03:50:28Z",
+      "message_count": 70,
+      "md": "history/20270101T035031Z-sesd30ae.md",
+      "json": "history/20270101T035031Z-sesd30ae.json",
+      "md_bytes": 450810,
+      "json_bytes": 476177
     }
   ]
 }
