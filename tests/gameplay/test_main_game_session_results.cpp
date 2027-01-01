@@ -3045,6 +3045,8 @@ DG_TEST(fix12_f5_gameover_deferred_completion_pause_window) {
         DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 1);
         DG_CHECK_EQ(trace_count(ctx, "choice_dialog", "GameOver"), 1);
         DG_CHECK_EQ(rig.progress->save_count(), 1);
+    }
+}
 
 DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
     {
