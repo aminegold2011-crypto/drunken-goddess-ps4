@@ -1,0 +1,105 @@
+Baseline compiler errors for M1Massage.cs from C:\dgps4-a48\work\tam22\evidence_raw\before.log
+total lines: 101
+per code: CS0019=3, CS0029=1, CS0030=42, CS0037=9, CS0103=1, CS0104=10, CS0117=1, CS0122=10, CS0266=8, CS1061=14, CS1661=1, CS1678=1
+
+baseline_w3\M1Massage.cs(1266,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_w3\M1Massage.cs(1290,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_w3\M1Massage.cs(1339,32): error CS0103: The name '__ldftn' does not exist in the current context
+baseline_w3\M1Massage.cs(1339,10): error CS1061: 'Action' does not contain a definition for '_002Ector' and no accessible extension method '_002Ector' accepting a first argument of type 'Action' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1370,16): error CS0030: Cannot convert type 'float' to 'UnityEngine.Color'
+baseline_w3\M1Massage.cs(1388,12): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_w3\M1Massage.cs(1403,3): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+baseline_w3\M1Massage.cs(1500,11): error CS0122: 'M1Massage._003CPlayRoutine_003Ed__40._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(1511,45): error CS0030: Cannot convert type 'object*' to 'M1Massage._003C_003Ec__DisplayClass38_0'
+baseline_w3\M1Massage.cs(1516,17): error CS0030: Cannot convert type 'System.Collections.Generic.List<M1Massage.M1Action>.Enumerator*' to 'ActionListPanel.CustomEntry'
+baseline_w3\M1Massage.cs(1526,13): error CS0030: Cannot convert type 'object*' to 'ActionListPanel.CustomEntry'
+baseline_w3\M1Massage.cs(1527,19): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+baseline_w3\M1Massage.cs(1528,80): error CS0030: Cannot convert type 'UnityEngine.Color?*' to 'object'
+baseline_w3\M1Massage.cs(1541,8): error CS0122: 'M1Massage._003CPlayRoutine_003Ed__40._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(1543,17): error CS0030: Cannot convert type 'string' to 'M1Massage.M1Action'
+baseline_w3\M1Massage.cs(1555,7): error CS0122: 'M1Massage._003CPlayRoutine_003Ed__40._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(1557,16): error CS0030: Cannot convert type 'string' to 'M1Massage.M1Action'
+baseline_w3\M1Massage.cs(1584,3): error CS0104: 'Animation' is an ambiguous reference between 'Spine.Animation' and 'UnityEngine.Animation'
+baseline_w3\M1Massage.cs(1584,35): error CS1061: 'Skeleton' does not contain a definition for 'data' and no accessible extension method 'data' accepting a first argument of type 'Skeleton' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1587,4): error CS0104: 'AnimationState' is an ambiguous reference between 'Spine.AnimationState' and 'UnityEngine.AnimationState'
+baseline_w3\M1Massage.cs(1590,4): error CS0104: 'Animation' is an ambiguous reference between 'Spine.Animation' and 'UnityEngine.Animation'
+baseline_w3\M1Massage.cs(1590,37): error CS1061: 'Skeleton' does not contain a definition for 'data' and no accessible extension method 'data' accepting a first argument of type 'Skeleton' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1593,5): error CS0104: 'AnimationState' is an ambiguous reference between 'Spine.AnimationState' and 'UnityEngine.AnimationState'
+baseline_w3\M1Massage.cs(1604,7): error CS0122: 'M1Massage._003CLimitRoutine_003Ed__42._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(1613,7): error CS0122: 'M1Massage._003CClimaxRoutine_003Ed__43._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(1622,7): error CS0122: 'M1Massage._003CEnd_003Ed__44._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(1631,7): error CS0122: 'M1Massage._003CUndress_003Ed__45._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(1684,10): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_w3\M1Massage.cs(1721,33): error CS1061: 'List<object>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1722,19): error CS1061: 'List<object>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1723,36): error CS1061: 'List<object>' does not contain a definition for '_items' and no accessible extension method '_items' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1724,25): error CS1061: 'List<object>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1725,23): error CS1061: 'List<object>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1727,20): error CS1061: 'List<object>' does not contain a definition for 'AddWithResize' and no accessible extension method 'AddWithResize' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1734,31): error CS1061: 'List<object>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1735,20): error CS1061: 'List<object>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1758,15): error CS0019: Operator '-' cannot be applied to operands of type 'int' and 'object'
+baseline_w3\M1Massage.cs(1763,4): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+baseline_w3\M1Massage.cs(1773,10): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'nint'
+baseline_w3\M1Massage.cs(1774,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(1814,14): error CS0019: Operator '/' cannot be applied to operands of type 'int' and 'object'
+baseline_w3\M1Massage.cs(1844,77): error CS1661: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types
+baseline_w3\M1Massage.cs(1844,74): error CS1678: Parameter 1 is declared as type 'ArinTolerance' but should be 'object'
+baseline_w3\M1Massage.cs(1872,16): error CS0030: Cannot convert type 'object*' to 'object'
+baseline_w3\M1Massage.cs(1887,35): error CS1061: 'List<List<string>>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<List<string>>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1890,15): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1894,16): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+baseline_w3\M1Massage.cs(1930,23): error CS0030: Cannot convert type 'void*' to 'M1Massage.M1Action'
+baseline_w3\M1Massage.cs(1943,4): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+baseline_w3\M1Massage.cs(1952,8): error CS0117: 'MonoBehaviour' does not contain a definition for '_002Ector'
+baseline_w3\M1Massage.cs(1127,21): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+baseline_w3\M1Massage.cs(544,18): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\M1Massage.cs(566,10): error CS0122: 'M1Massage._003CLimitRoutine_003Ed__42._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(576,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(577,14): error CS0030: Cannot convert type 'M1Massage' to 'nint'
+baseline_w3\M1Massage.cs(592,10): error CS0122: 'M1Massage._003CClimaxRoutine_003Ed__43._003C_003E1__state' is inaccessible due to its protection level
+baseline_w3\M1Massage.cs(609,23): error CS0030: Cannot convert type 'M1Massage.M1Action' to 'string'
+baseline_w3\M1Massage.cs(610,30): error CS0030: Cannot convert type 'M1Massage.M1Action' to 'string'
+baseline_w3\M1Massage.cs(623,28): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(630,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(631,13): error CS0030: Cannot convert type 'M1Massage' to 'nint'
+baseline_w3\M1Massage.cs(641,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(645,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(649,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(660,10): error CS0030: Cannot convert type 'DataManager' to 'nint'
+baseline_w3\M1Massage.cs(712,18): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\M1Massage.cs(716,14): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\M1Massage.cs(719,15): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\M1Massage.cs(746,24): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_w3\M1Massage.cs(772,30): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(773,19): error CS0030: Cannot convert type 'M1Massage' to 'nint'
+baseline_w3\M1Massage.cs(777,31): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+baseline_w3\M1Massage.cs(778,20): error CS0030: Cannot convert type 'M1Massage' to 'nint'
+baseline_w3\M1Massage.cs(816,19): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(827,13): error CS0029: Cannot implicitly convert type 'M1Massage.M1Action' to 'System.Exception'
+baseline_w3\M1Massage.cs(831,9): error CS0019: Operator '!=' cannot be applied to operands of type 'M1Massage.M1Action' and 'M1Massage.M1Action'
+baseline_w3\M1Massage.cs(833,19): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(844,13): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\M1Massage.cs(852,19): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(863,13): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\M1Massage.cs(873,19): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(884,13): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\M1Massage.cs(892,19): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(903,13): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\M1Massage.cs(915,20): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(927,14): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\M1Massage.cs(942,22): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(954,16): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\M1Massage.cs(962,22): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(974,16): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\M1Massage.cs(989,24): error CS0030: Cannot convert type 'object[]' to 'nint'
+baseline_w3\M1Massage.cs(1001,18): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_w3\M1Massage.cs(1007,10): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+baseline_w3\M1Massage.cs(1019,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_w3\M1Massage.cs(374,5): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+baseline_w3\M1Massage.cs(396,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_w3\M1Massage.cs(278,19): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_w3\M1Massage.cs(163,5): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+baseline_w3\M1Massage.cs(200,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_w3\M1Massage.cs(92,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_w3\M1Massage.cs(65,6): error CS0122: 'M1Massage._003CPlayRoutine_003Ed__40._003C_003E1__state' is inaccessible due to its protection level

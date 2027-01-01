@@ -1,0 +1,65 @@
+tam22 helper agent-48 - full-tree Roslyn compile evidence (M1Massage.cs, round 4)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\dgps4-a48\work\tam22\il\M1Massage.il (182,947 B, 6,401 lines)
+  ILSpy C# decompile C:\taming\ilspy_all\M1Massage.cs (59,555 B, 1,976 lines)
+  stripped baseline C:\taming\baseline_wave3\M1Massage.cs (55,790 B, 1,954 lines, 101 errors / 241 markers)
+  Method RVAs from IL dump comments: get_Instance 0x64c7c, set_Instance 0x64c94,
+    get_CanUndress 0x64cb0, get_IsActive 0x64d9c, get_Playable 0x64e20, get_State 0x64e78,
+    get_Runner 0x64ec8, Awake 0x64f18, OnDestroy 0x64f70, OnLanguageChanged 0x64fe4,
+    Begin 0x65018, Stop 0x65218, Refresh 0x652dc, Play 0x65698, PlayRoutine 0x6576c,
+    PlayCutAnimation 0x657cc, LimitRoutine 0x65980, ClimaxRoutine 0x659c4, End 0x65a08,
+    Undress 0x65a4c, MinOrgasm 0x65ab8, MaxToleranceLevel 0x65b80, GetToleranceLevel 0x65ca8,
+    ExpToNext 0x65cf0, AddToleranceExp 0x65d10, RefreshTolerance 0x66104, FindTolerance 0x6622c,
+    LoadTable 0x66330, .ctor 0x66758; iterator MoveNext: PlayRoutine d__40 0x1c5094,
+    LimitRoutine d__42 0x1c4e40, ClimaxRoutine d__43 0x1c4980, End d__44 0x1c4c70,
+    Undress d__45 0x1c645c
+
+Candidate file:
+  M1Massage.cs
+  17396 bytes, 643 lines
+  SHA-256 31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled comment lines: 9
+
+Tree construction:
+  baseline_w3 = wave-3 merged 388-source baseline (raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides)
+  after       = copy of baseline_w3 with only M1Massage.cs replaced by the override
+  diff check  = 387 other sources byte-identical (full recursive file hash comparison)
+
+Commands:
+  python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\baseline_w3 --log C:\dgps4-a48\work\tam22\evidence_raw\before.log --json C:\dgps4-a48\work\tam22\evidence_raw\before.json --out-dll C:\dgps4-a48\work\tam22\evidence_raw\before.dll
+  python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\after --log C:\dgps4-a48\work\tam22\evidence_raw\after.log --json C:\dgps4-a48\work\tam22\evidence_raw\after.json --out-dll C:\dgps4-a48\work\tam22\evidence_raw\after.dll
+
+Harness output:
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 275}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12748, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+
+Per-file check (M1Massage.cs):
+  before: 101 errors / 241 active markers
+  after:  0 errors / 0 active markers / 0 hard markers
+  baseline error codes fixed: CS0019=3, CS0029=1, CS0030=42, CS0037=9, CS0103=1, CS0104=10, CS0117=1, CS0122=10, CS0266=8, CS1061=14, CS1661=1, CS1678=1
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 275 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12748 errors / 110 files_with_errors / 278 files_zero_error / 276 zero-error+zero-marker / 23255 active markers / 0 hard markers
+  delta:  -101 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -241 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['M1Massage.cs', 101, 0]]
+  marker decreases: [['M1Massage.cs', 241, 0]]
+
+Conservation checks (18/18 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -3, 'CS0029': -1, 'CS0030': -42, 'CS0037': -9, 'CS0103': -1, 'CS0104': -10, 'CS0117': -1, 'CS0122': -10, 'CS0266': -8, 'CS1061': -14, 'CS1661': -1, 'CS1678': -1}
+  target_before_codes={'CS0019': 3, 'CS0029': 1, 'CS0030': 42, 'CS0037': 9, 'CS0103': 1, 'CS0104': 10, 'CS0117': 1, 'CS0122': 10, 'CS0266': 8, 'CS1061': 14, 'CS1661': 1, 'CS1678': 1}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}

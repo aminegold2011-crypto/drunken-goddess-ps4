@@ -15,10 +15,14 @@ source (field/method signatures, serialized tooltips and headers):
   **147 -> 0 active markers**, 23,393 bytes, 821 lines, sha256
   `b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae` (22 HYPOTHESIS
   comment lines; pattern tables PE-verified at RVAs 0x2100 / 0x2218).
+- Round 4: `Assets/Scripts/Assembly-CSharp/M1Massage.cs` - **101 -> 0 errors**,
+  **241 -> 0 active markers**, 17,396 bytes, 643 lines, sha256
+  `31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4` (9 HYPOTHESIS
+  comment lines, 11 HYPOTHESIS entries in `manifest.json`; 12 baseline error codes).
 
 Identical copies are committed at:
-- `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/{ModeRuleHint,ArinNextPanel,MapManager}.cs` (canonical override path)
-- `taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/{ModeRuleHint,ArinNextPanel,MapManager}.cs` (helper drop)
+- `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/{ModeRuleHint,ArinNextPanel,MapManager,M1Massage}.cs` (canonical override path)
+- `taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/{ModeRuleHint,ArinNextPanel,MapManager,M1Massage}.cs` (helper drop)
 
 Full-tree 388-source Roslyn compile on the wave-3 merged baseline (271 refs):
 - ModeRuleHint: errors 12,849 -> 12,744 (-105), files_with_errors 111 -> 110,
@@ -34,19 +38,27 @@ Full-tree 388-source Roslyn compile on the wave-3 merged baseline (271 refs):
   23,496 -> 23,349 (-147), hard markers 0 -> 0, **0 regressions in any other file**
   (18/18 conservation checks pass; only `MapManager.cs` differs between the 710-file
   baseline and after trees).
+- M1Massage: errors 12,849 -> 12,748 (-101), files_with_errors 111 -> 110,
+  files_zero_error 277 -> 278, zero-error+zero-marker 275 -> 276, active markers
+  23,496 -> 23,255 (-241), hard markers 0 -> 0, **0 regressions in any other file**
+  (18/18 conservation checks pass; only `M1Massage.cs` differs between the baseline and
+  after trees; per-code delta matches the 12 baseline error codes exactly).
 All HYPOTHESIS-labelled spots are listed in each `evidence/manifest.json` and marked inline
 in the source (`HYPOTHESIS`). `MapManager.WL`/`ML` lost constants return `default(Vector2)`
-instead of invented coordinates.
+instead of invented coordinates. `M1Massage.cs` uses natural C# `yield` iterators and no
+compiler-generated state-machine noise; dropped boxed log arguments / struct or CustomEntry
+stores are labelled HYPOTHESIS inline.
 
 Evidence:
 - canonical: `taming/tam22/evidence/agent-48/{compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_ModeRuleHint_errors.txt,build_evidence.py}`
-  and `taming/tam22/evidence/agent-48/ArinNextPanel/` and
-  `taming/tam22/evidence/agent-48/MapManager/` (same file set per round)
-- mirrored here under `evidence/`, `evidence/ArinNextPanel/` and `evidence/MapManager/`
-  (identical bytes)
+  and `taming/tam22/evidence/agent-48/ArinNextPanel/`,
+  `taming/tam22/evidence/agent-48/MapManager/`, `taming/tam22/evidence/agent-48/M1Massage/`
+  (same file set per round)
+- mirrored here under `evidence/`, `evidence/ArinNextPanel/`, `evidence/MapManager/` and
+  `evidence/M1Massage/` (identical bytes)
 
 Helper report: `reports/helpers/tam22-agent-48.md` (copy: `helper-report.md`).
 
-For owner a57: copy `Assets/Scripts/Assembly-CSharp/{ModeRuleHint,ArinNextPanel,MapManager}.cs`
+For owner a57: copy `Assets/Scripts/Assembly-CSharp/{ModeRuleHint,ArinNextPanel,MapManager,M1Massage}.cs`
 over the merged tree; no other files were touched. Other cluster-H files remain for
 other helpers/owner.

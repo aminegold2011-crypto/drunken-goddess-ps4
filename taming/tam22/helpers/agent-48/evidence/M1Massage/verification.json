@@ -1,0 +1,177 @@
+{
+ "schema": "tam22-agent-48-roslyn-verification/1",
+ "task": "tam22",
+ "helper": "agent-48",
+ "branch": "agent-48/help-tam22",
+ "round": 4,
+ "date_utc": "2027-01-01",
+ "target": "M1Massage.cs",
+ "harness": {
+  "compile_script": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- with tam13 warning suppressions",
+  "refs": "C:\\taming\\unityrefs\\refs2",
+  "refs_count": 271,
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "baseline_tree": "wave-3 merged 388-source baseline (C:\\taming\\baseline_wave3 restored from agent-47 taming_full.tgz; totals identical to rounds 1-3 baseline: 12849/111/277/275/23496)",
+  "after_tree": "baseline + agent-48 M1Massage.cs override (only M1Massage.cs differs; all other 387 sources byte-identical)"
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "before_per_code_top": {
+  "CS0030": 6795,
+  "CS1061": 1463,
+  "CS0019": 1235,
+  "CS0266": 769,
+  "CS0037": 685,
+  "CS0122": 680,
+  "CS0029": 294,
+  "CS0023": 211,
+  "CS0104": 169,
+  "CS0117": 147,
+  "CS1503": 77,
+  "CS1510": 67
+ },
+ "before_target": {
+  "file": "M1Massage.cs",
+  "errors": 101,
+  "active_markers": 241,
+  "error_codes": {
+   "CS0019": 3,
+   "CS0029": 1,
+   "CS0030": 42,
+   "CS0037": 9,
+   "CS0103": 1,
+   "CS0104": 10,
+   "CS0117": 1,
+   "CS0122": 10,
+   "CS0266": 8,
+   "CS1061": 14,
+   "CS1661": 1,
+   "CS1678": 1
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12748,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23255,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "after_per_code_top": {
+  "CS0030": 6753,
+  "CS1061": 1449,
+  "CS0019": 1232,
+  "CS0266": 761,
+  "CS0037": 676,
+  "CS0122": 670,
+  "CS0029": 293,
+  "CS0023": 211,
+  "CS0104": 159,
+  "CS0117": 146,
+  "CS1503": 77,
+  "CS1510": 67
+ },
+ "after_target": {
+  "file": "M1Massage.cs",
+  "errors": 0,
+  "active_markers": 0,
+  "hard_markers": 0
+ },
+ "delta": {
+  "errors": -101,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -241,
+  "hard_markers": 0,
+  "target_errors": -101,
+  "target_markers": -241
+ },
+ "per_code_delta": {
+  "CS0019": -3,
+  "CS0029": -1,
+  "CS0030": -42,
+  "CS0037": -9,
+  "CS0103": -1,
+  "CS0104": -10,
+  "CS0117": -1,
+  "CS0122": -10,
+  "CS0266": -8,
+  "CS1061": -14,
+  "CS1661": -1,
+  "CS1678": -1
+ },
+ "per_code_delta_matches_target_before_codes": true,
+ "error_decreases": [
+  [
+   "M1Massage.cs",
+   101,
+   0
+  ]
+ ],
+ "marker_decreases": [
+  [
+   "M1Massage.cs",
+   241,
+   0
+  ]
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "tree_diff_files": [
+  "M1Massage.cs"
+ ],
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "only_target_file_differs_between_trees": true,
+   "target_zero_errors": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true
+  },
+  "all_ok": true
+ },
+ "override": {
+  "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+  "bytes": 17396,
+  "lines": 643,
+  "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+  "hypothesis_labels": 9,
+  "active_marker_scan": {},
+  "hard_marker_scan": {}
+ }
+}

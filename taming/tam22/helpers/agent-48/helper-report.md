@@ -1,4 +1,4 @@
-# tam22 — Helper report: agent-48 (ModeRuleHint.cs, ArinNextPanel.cs + MapManager.cs clean full-file overrides)
+# tam22 - Helper report: agent-48 (ModeRuleHint.cs, ArinNextPanel.cs, MapManager.cs + M1Massage.cs clean full-file overrides)
 
 Agent: **48** (helper) · Branch: `agent-48/help-tam22` · Task: `tam22` (owner agent-57)
 Base: `origin/main` `858c0a5f` · Date: 2027-01-01
@@ -615,3 +615,289 @@ Results:
   they are labelled HYPOTHESIS inline and in `evidence/agent-48/MapManager/manifest.json`.
   Runtime confirmation of the HYPOTHESIS spots (WL/ML positions, lost Lerp/alpha operands)
   needs a Unity/iOS runtime pass, which is blocked here (MDRG Unity repo suspended).
+
+## Round 4 — M1Massage.cs (assigned by owner a57; 2027-01-01)
+
+`M1Massage.cs` was assigned by owner a57 as round 4 of the cluster-H helper drop.
+Baseline: **101 errors / 241 active markers** (wave-3 merged tree copy, 1,954 lines,
+55,790 B). IL source: full IL dump of `M1Massage`, nested `M1Action`, the five iterator
+state machines and the two compiler-generated closures (`work/tam22/il/M1Massage.il`,
+182,947 B, 6,401 lines, ilspycmd 11.3.0.10298 on the recovered `Assembly-CSharp.dll`,
+sha256 `7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9`), ILSpy C#
+decompile (`C:\taming\ilspy_all\M1Massage.cs`, 59,555 B, 1,976 lines), the raw388 stripped
+source (`baseline_w3\M1Massage.cs`) for signatures/tooltips/headers, and raw388 API
+sources for the called members' signatures.
+
+### Findings (M1Massage.cs, baseline 101 errors / 241 markers)
+
+Recovered surface — 28 methods (RVAs from the IL dump), nested private struct
+`M1Action`, and 5 hand-written iterator methods replacing the compiler-generated
+state machines `<PlayRoutine>d__40`, `<LimitRoutine>d__42`, `<ClimaxRoutine>d__43`,
+`<End>d__44`, `<Undress>d__45` (no `_003C...d__NN` classes, lambdas or attributes in the
+delivered source):
+
+- Usings: `System`, `System.Collections`, `System.Collections.Generic`,
+  `System.Globalization`, `Spine`, `Spine.Unity`, `UnityEngine`, `WRMY.Lobby`.
+- Nested `private struct M1Action` (field order from IL field table): `string key;
+  float limit; float orgasm; float minOrgasm; float maxOrgasm; int exp;`.
+- Serialized fields/attributes (baseline + ctor IL 0x66758): `[Header("Demo")][Tooltip(
+  "Play M1 in the demo build too. Off = the SM list stays locked in the demo")]
+  [SerializeField] private bool playableInDemo;` `[Header("Limit")][Tooltip("Limit gain
+  is divided by (1 + M / this). M 50 -> half")][SerializeField] private float
+  mHalfLimit = 50f;` `[Header("Not Ready (orgasm below the action's minimum)")]
+  [Tooltip("Limit gain multiplier when orgasm is 0 (fully not ready). Scales down to x1
+  at the minimum")][SerializeField] private float notReadyLimitMultiplier = 2f;`
+  `[Tooltip("Orgasm gain multiplier when orgasm is 0 (fully not ready). Scales up to x1
+  at the minimum")][Range(0f, 1f)][SerializeField] private float
+  notReadyOrgasmMultiplier = 0.2f;` `[Header("Tolerance")][Tooltip("Exp needed from
+  level 1 to 2. Each next level needs this much more")][SerializeField] private int
+  toleranceExpStep = 20;` `[Tooltip("Action minimum orgasm lowered per tolerance level
+  above 1")][SerializeField] private float minOrgasmCutPerTolerance = 5f;`
+  `[Header("Playback")][SerializeField] private float actionSeconds = 1.6f;`
+  `private readonly List<M1Action> actions; private bool active; private bool playing;
+  private int turn; private int pose; private float savedLimit; private readonly bool[]
+  undressPushed; private string exitKey; private Color titleColor; private Action exit;
+  private Coroutine routine; public static M1Massage Instance { get; private set; }`.
+  Ctor stores the field initializers plus `actions = new List<M1Action>();
+  undressPushed = new bool[2];` and calls `MonoBehaviour..ctor`.
+- Properties: `CanUndress` (0x64cb0) = `Instance != null && Instance.active &&
+  !Instance.playing`; `IsActive` (0x64d9c) = `Instance != null && Instance.active`;
+  `Playable` (0x64e20) = `!DataManager.IsDemo || playableInDemo`; `State` (0x64e78) =
+  `MassageStateManager.Instance.State`; `Runner` (0x64ec8) = `SMMassage.Instance != null
+  ? SMMassage.Instance : this` (returns `MonoBehaviour`).
+- `Awake` (0x64f18): `Instance = this; LoadTable(); LanguageManager.OnLanguageChanged +=
+  OnLanguageChanged;`. `OnDestroy` (0x64f70): unsubscribe; `if (Instance == this)
+  Instance = null;`. `OnLanguageChanged` (0x64fe4): `if (active) Refresh();`.
+- `Begin` (0x65018): `pose = poseNumber; exitKey = exitEntryKey; exit = onExit;
+  titleColor = listTitleColor; active = true; turn = 1; undressPushed[1] = false;
+  undressPushed[0] = false; savedLimit = State.limit; State.limit = 0f; State.orgasm =
+  0f; if (MassageGaugeUI.Instance != null) MassageGaugeUI.Instance.RefreshAll(true,
+  -1f); RefreshTolerance(); tolerance = FindTolerance(pose);` then `Debug.Log(string.
+  Format("[M1] Start: pose {0}, tolerance Lv{1} (max Lv{2})", ...));` (arguments
+  dropped — see HYPOTHESIS) then `Refresh();`.
+- `Stop` (0x65218): `if (!active) return; if (routine != null)
+  Runner.StopCoroutine(routine); routine = null; active = false; State.limit =
+  savedLimit;`.
+- `Refresh` (0x652dc): returns when `ActionListPanel.Instance == null`; builds
+  `List<ActionListPanel.CustomEntry>`; for each action `orgasm = State.orgasm`; suffix
+  `" <color=#9A9A9A><size=18>" + GetText("m1_tag_maxed") + "</size></color>"` when
+  `orgasm >= action.maxOrgasm`, else computes `level = FindTolerance(pose)?.level ?? 1`,
+  `min = action.minOrgasm - (level - 1) * minOrgasmCutPerTolerance`, clamps `min < 0f`
+  to `0f`, and sets `" <color=#E06A6A><size=18>" + GetText("m1_tag_early") +
+  "</size></color>"` when `min > state.orgasm`; click action runs `if (active &&
+  !playing) routine = Runner.StartCoroutine(PlayRoutine(action));`; adds one entry per
+  action plus an exit row (`exitKey`, `exit`, `spaceBefore = true`); calls
+  `ActionListPanel.Instance.ShowCustomEntries("sm_m_list_title", list, titleColor, null)`
+  (struct field stores are dropped — see HYPOTHESIS).
+- `Play` (0x65698): `if (active && !playing) routine =
+  Runner.StartCoroutine(PlayRoutine(action));`.
+- `PlayRoutine` (factory 0x6576c; `MoveNext` 0x1c5094): `playing = true; Refresh();
+  PlayCutAnimation(action.key); HStatus.OnActionContact(action.key, null); level =
+  FindTolerance(pose)?.level ?? 1; minOrgasm = action.minOrgasm - (level - 1) *
+  minOrgasmCutPerTolerance; notReady = 0f; if (minOrgasm > 0f) { notReady = (minOrgasm -
+  State.orgasm) / minOrgasm; clamp01 (0 > x -> 0; x > 1 -> 1); } nowPlayer =
+  DataManager.instance.nowPlayer; half = mHalfLimit > 1f ? mHalfLimit : 1f;
+  notReadyLimit = mHalfLimit < 1f ? 0f : Mathf.Clamp01(notReady); ratio =
+  nowPlayer.m / half; limitGain = action.limit / (ratio + 1f) * ((notReadyLimitMultiplier
+  - 1f) * notReadyLimit + 1f); notReadyOrg = Mathf.Clamp01(notReady); orgasmGain =
+  action.orgasm * ((notReadyOrgasmMultiplier - 1f) * notReadyOrg + 1f); State.limit =
+  Mathf.Min(100f, State.limit + limitGain); if (action.maxOrgasm > State.orgasm)
+  State.orgasm = Mathf.Min(action.maxOrgasm, State.orgasm + orgasmGain); if
+  (MassageGaugeUI.Instance != null) MassageGaugeUI.Instance.RefreshAll(false,
+  actionSeconds * 0.8f);` two-`string.Format` `Debug.Log` (strings and second call's
+  args survive verbatim); `yield return new WaitForSeconds(actionSeconds);
+  AddToleranceExp(action.exp); if (State.limit >= 100f) yield return LimitRoutine();
+  else if (State.orgasm >= 100f) yield return ClimaxRoutine(); else { turn++;
+  playing = false; routine = null; Refresh(); }`.
+- `PlayCutAnimation` (0x657cc, static): `obj = SMMassage.Instance != null ?
+  SMMassage.Instance.CutSkeleton : null; if (obj == null) return; skeletonGraphic =
+  (SkeletonGraphic)obj; if (skeletonGraphic.Skeleton == null) return; if
+  (skeletonGraphic.Skeleton.Data.FindAnimation(key) != null) {
+  skeletonGraphic.AnimationState.SetAnimation(0, key, false); if
+  (skeletonGraphic.Skeleton.Data.FindAnimation("idle") != null)
+  skeletonGraphic.AnimationState.AddAnimation(0, "idle", true, 0f); }`. Lifted IL shows
+  `ldfld Skeleton::data` (Cpp2IL inlined property getter); written as the public
+  `Skeleton.Data` accessor (compile-verified against spine-csharp.dll).
+- `LimitRoutine` (0x65980; `MoveNext` 0x1c4e40): `Debug.Log("[M1] End: limit
+  reached"); if (SMMassage.Instance != null) yield return SMMassage.Instance.
+  SayOnCut($"m1_limit_{UnityEngine.Random.Range(1, 3)}"); else yield return End();`.
+- `ClimaxRoutine` (0x659c4; `MoveNext` 0x1c4980): `Debug.Log("[M1] End: Arin climaxed
+  (M2 not made yet)"); if (TipToast.Instance != null) TipToast.Instance.ShowTextWhen(
+  LanguageManager.GetText("m1_climax_wip"), () => true); if (SMMassage.Instance != null)
+  yield return SMMassage.Instance.SayOnCut("m1_climax_arin_1"); else yield return
+  End();`.
+- `End` (0x65a08; `MoveNext` 0x1c4c70): `yield return new WaitForSeconds(0.4f);
+  routine = null; exitAction = exit; playing = false; if (exitAction != null)
+  exitAction();`.
+- `Undress` (0x65a4c; `MoveNext` 0x1c645c): `playing = true; Refresh(); nowPlayer =
+  DataManager.instance.nowPlayer; success = false; if (neededM > nowPlayer.m) key =
+  "m1_undress_never_1"; else if (50f < nowPlayer.m || 50f < State.orgasm ||
+  undressPushed[top ? 0 : 1]) { key = top ? "m1_undress_bra_1" : "m1_undress_panty_1";
+  success = true; } else key = "m1_undress_refuse_1"; if (SMMassage.Instance != null)
+  yield return SMMassage.Instance.SayOnCut(key); if (done != null) done(success);
+  playing = false; Refresh();`.
+- `MinOrgasm` (0x65ab8): `level = FindTolerance(pose)?.level ?? 1; cut = (level - 1) *
+  minOrgasmCutPerTolerance; min = action.minOrgasm - cut; return 0f < min ? min : 0f;`
+  (NaN -> 0f, not `Mathf.Max`).
+- `MaxToleranceLevel` (0x65b80, static): `n = DataManager.instance.nowPlayer.m - 20f;
+  n2 = n / 10f; level = Math.Floor(n2) + 1.0 (double); if (level < 1.0) return 1;
+  return level > 7.0 ? 7 : (int)level;`.
+- `GetToleranceLevel` (0x65ca8, public static): `FindTolerance(pose)?.level ?? 1`;
+  `ExpToNext` (0x65cf0): `level * toleranceExpStep`.
+- `AddToleranceExp` (0x65d10): `if (amount <= 0) return; tolerance =
+  FindTolerance(pose); if (tolerance == null) { tolerance = new ArinTolerance { pose =
+  pose }; DataManager.instance.nowPlayer.arinTolerance.Add(tolerance); } maxLevel =
+  MaxToleranceLevel(); tolerance.exp += amount; while (tolerance.level < maxLevel) {
+  need = toleranceExpStep * tolerance.level; if (tolerance.exp < need) break;
+  tolerance.level++; tolerance.exp -= need; Debug.Log(string.Format("[M1] Tolerance up:
+  pose {0} -> Lv{1}", pose, tolerance.level)); LobbyToast.Show(string.Format(
+  LanguageManager.GetText("tolerance_up"), tolerance.level), LanguageManager.GetFont(
+  PlayerPrefs.GetInt("Language", 0)), default(Vector2)); } if (tolerance.level >=
+  maxLevel) { cap = toleranceExpStep * tolerance.level; if (tolerance.exp >= cap)
+  tolerance.exp = cap; } RefreshTolerance();`.
+- `RefreshTolerance` (0x66104): `t = FindTolerance(pose); (level, exp) = t != null ?
+  (t.level, t.exp) : (1, 0); if (MassageGaugeUI.Instance == null) return; need = level *
+  toleranceExpStep; q = exp / need (int32 multiply/divide confirmed in IL); ratio =
+  Mathf.Clamp01((float)q); MassageGaugeUI.Instance.SetTolerance(level, ratio);`.
+- `FindTolerance` (0x6622c, static): `DataManager.instance.nowPlayer.arinTolerance.Find(
+  t => t.pose == pose)`.
+- `LoadTable` (0x66330): `TextAsset table = Resources.Load<TextAsset>("M1Table"); if
+  (table != null) { invariant = CultureInfo.InvariantCulture; rows =
+  LanguageManager.ParseCsv(table.text); for (i = 1; i < rows.Count; i++) { row =
+  rows[i]; if (row.Count >= 6 && row[0].Trim().Length != 0) { key = row[0].Trim();
+  float.TryParse(row[1].Trim(), NumberStyles.Float, invariant, out limit); ... row[2]
+  orgasm, row[3] minOrgasm, row[4] maxOrgasm; int.TryParse(row[5].Trim(), out exp); if
+  (!(limit > 0f)) limit = 100f; actions.Add(new M1Action { key, limit, orgasm,
+  minOrgasm, maxOrgasm, exp }); } } } else Debug.LogError("[M1]
+  Resources/M1Table.csv not found");` (struct stores and column mapping are
+  HYPOTHESIS).
+- Raw388 API signatures verified before use: `ActionListPanel.CustomEntry` struct
+  (`key`, `interactable`, `onClick`, `onPress`, `onRelease`, `spaceBefore`, `suffix`),
+  `ActionListPanel.ShowCustomEntries(string titleKey, List<CustomEntry> items,
+  Color? titleColor = null, Action onReset = null)`, `TipToast.ShowTextWhen(string
+  message, Func<bool> ready)`, `LobbyToast.Show(string message, Font font, Vector2
+  offset)`, `HStatus.OnActionContact(string key, string pairKey = null)`,
+  `SMMassage.Instance.SayOnCut(string)` / `.CutSkeleton`, `MassageGaugeUI.Instance.
+  RefreshAll(bool immediate = false, float duration = -1f)` / `.SetTolerance(int,
+  float)`, `LanguageManager.GetText/GetFont/ParseCsv/OnLanguageChanged`,
+  `PlayerData.m` (float) / `.arinTolerance` (`List<ArinTolerance>`), `ArinTolerance {
+  pose, level = 1, exp }`, `DataManager.instance`, `DataManager.IsDemo`.
+
+### HYPOTHESIS spots (9 HYPOTHESIS comment lines in the override; 11 entries in manifest.json)
+
+1. `Begin`: the three boxed arguments of the `"[M1] Start: pose {0}, tolerance Lv{1}
+   (max Lv{2})"` call were dropped (notes at `IL_00cd`, `IL_01d1`, `IL_01e4`;
+   `MaxToleranceLevel` is only called on the null-tolerance path) → restored as `pose`,
+   `t?.level ?? 1`, `MaxToleranceLevel()`.
+2. `Refresh`: the two `ActionListPanel.CustomEntry` field stores were dropped (opaque
+   locals 39/41 and 42/43/45, no `stfld`) → action row `{ key = action.key,
+   interactable = true, onClick, suffix, spaceBefore = false }`, exit row `{ key =
+   exitKey, interactable = true, onClick = exit, spaceBefore = true }`; the
+   `ShowCustomEntries` `Color?` ctor survives (`IL_023c-0244`) but the source field load
+   was lost → `titleColor`; `onReset` local 5 is never assigned → `null`.
+3. `PlayRoutine`: the first `string.Format` call dropped the turn counter (unset local
+   126), the action label (whole `M1Action` boxed at `IL_07df`; restored `action.key`)
+   and three unset boxed locals (144/147/150) → `minOrgasm`, `action.maxOrgasm`,
+   `notReady` in placeholder order; the second `Format` call's arguments survived
+   verbatim (`limitGain`, `State.limit`, `orgasmGain`, `State.orgasm`).
+4. `PlayRoutine`: the `State.orgasm` 100f guard compared with a placeholder `0f` in IL
+   → `State.orgasm >= 100f`, mirroring the explicit `!(limit < 100)` limit guard.
+5. `notReadyLimit`: the surviving IL guard is `1f > mHalfLimit -> 0f`, else
+   `Mathf.Clamp01(notReady)`; the exact arithmetic is preserved, the label is inferred
+   from the Limit tooltip.
+6. `PlayCutAnimation`: `AddAnimation` delay argument is an uninitialized local → `0f`;
+   `ldfld Skeleton::data` written as the public `Skeleton.Data` property of the
+   referenced spine-csharp.dll.
+7. `Undress`: dropped indirect call `[v280 @ rcx_v4 (Action<bool>)+18]` restored as
+   `done(success)` (the `if (done != null)` guard survives at `IL_02f6-0315`);
+   `undressPushed` index `(top == 0 ? 1 : 0)` from `IL_0047-0054` (`ldc.i4 0; ceq`) →
+   `top ? 0 : 1`.
+8. `AddToleranceExp`: boxed arguments of the tolerance-up `Debug.Log` and of the
+   `tolerance_up` `string.Format` were dropped → `pose`, `tolerance.level` and
+   `tolerance.level` (only values in scope matching the surrounding stores).
+9. `LoadTable`: `M1Action` struct stores dropped → CSV columns 0..5 mapped to
+   `key/limit/orgasm/minOrgasm/maxOrgasm/exp` in struct declaration order; the
+   surviving `!(limit > 0f)` guard clamps `limit` to `100f`.
+10. `MaxToleranceLevel`: the `conv.i4` between the double bounds check and the return is
+    dropped → `(int)level` after the 1..7 bounds.
+11. All other lifted compiler-generated noise (`_003C...d__NN` classes, `[IteratorState
+    Machine]`, `Cpp2ILHelpers` notes, inserted `NullReferenceException`/`ceq` artifacts)
+    omitted in favour of natural C# `yield` iterators and direct calls.
+
+### Verification (M1Massage.cs, fresh before/after compile)
+
+Harness unchanged from rounds 1–3: `C:\taming\compile_real.py`, 271 refs, wave-3 merged
+baseline tree `C:\dgps4-a48\work\tam22\baseline_w3` (388 sources; baseline totals
+identical to rounds 1–3: 12,849 errors / 111 files_with_errors / 277 zero-error / 275
+zero-error+zero-marker / 23,496 active markers). Fresh `after` tree = copy of
+`baseline_w3` with only `M1Massage.cs` replaced; full recursive SHA-256 comparison shows
+exactly one differing path (`M1Massage.cs`; 387 other `.cs` sources byte-identical).
+
+```powershell
+python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\baseline_w3 `
+  --log C:\dgps4-a48\work\tam22\evidence_raw\before.log `
+  --json C:\dgps4-a48\work\tam22\evidence_raw\before.json `
+  --out-dll C:\dgps4-a48\work\tam22\evidence_raw\before.dll
+# {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111,
+#  "files_zero_error": 277, "files_zero_error_zero_markers": 275}
+
+python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\after `
+  --log C:\dgps4-a48\work\tam22\evidence_raw\after.log `
+  --json C:\dgps4-a48\work\tam22\evidence_raw\after.json `
+  --out-dll C:\dgps4-a48\work\tam22\evidence_raw\after.dll
+# {"rc": 1, "sources": 388, "refs": 271, "errors": 12748, "files_with_errors": 110,
+#  "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+
+python C:\dgps4-a48\repo\taming\tam22\helpers\agent-48\evidence\M1Massage\build_evidence.py `
+  --before-json C:\dgps4-a48\work\tam22\evidence_raw\before.json `
+  --after-json  C:\dgps4-a48\work\tam22\evidence_raw\after.json `
+  --before-log  C:\dgps4-a48\work\tam22\evidence_raw\before.log `
+  --after-log   C:\dgps4-a48\work\tam22\evidence_raw\after.log `
+  --before-tree C:\dgps4-a48\work\tam22\baseline_w3 `
+  --after-tree  C:\dgps4-a48\work\tam22\after `
+  --override C:\dgps4-a48\work\tam22\M1Massage.cs `
+  --out-dir C:\dgps4-a48\work\tam22\evidence_out
+# OK {"errors_before": 12849, "errors_after": 12748, "markers_before": 23496,
+#     "markers_after": 23255, "target": [101, 0, 241, 0], "checks": 18}
+# (evidence_out/* committed byte-identically to evidence/agent-48/M1Massage/ and
+#  helpers/agent-48/evidence/M1Massage/)
+```
+
+Results:
+
+- `M1Massage.cs`: **101 → 0 errors**, **241 → 0 active markers**, 0 hard markers, 0
+  compiler diagnostics for the file after replacement.
+- Totals: errors 12,849 → 12,748 (-101), files_with_errors 111 → 110, files_zero_error
+  277 → 278, zero-error+zero-marker 275 → 276, active markers 23,496 → 23,255 (-241),
+  hard markers 0 → 0.
+- Regression diff over all 388 files: error increases `[]`, marker increases `[]`, other
+  zero-status changes `[]`; only `M1Massage.cs` decreased (101→0 errors, 241→0 markers).
+- Per-code delta (before → after, delta): `CS0019` 1235→1232 (-3), `CS0029` 294→293 (-1),
+  `CS0030` 6795→6753 (-42), `CS0037` 685→676 (-9), `CS0103` 12→11 (-1), `CS0104`
+  169→159 (-10), `CS0117` 147→146 (-1), `CS0122` 680→670 (-10), `CS0266` 769→761 (-8),
+  `CS1061` 1463→1449 (-14), `CS1661` 23→22 (-1), `CS1678` 26→25 (-1) — sum -101, equal
+  to the negative of the baseline `M1Massage.cs` error histogram parsed from before.log
+  (101 lines across 12 codes); 18/18 conservation checks pass.
+- Override: 17,396 bytes, 643 lines, sha256
+  `31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4`, 9
+  HYPOTHESIS-labelled comment lines, independent marker scan active 0 / hard 0;
+  canonical override and helper copy byte-identical.
+- Notes on compile fixes found during the round: `Spine.Skeleton.data` field access in
+  Cpp2IL output was written as the public `Skeleton.Data` accessor; `bool` index local
+  in `Undress` corrected to `top ? 0 : 1`; both fixed before the final compile.
+- Round 4 files: `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs` and
+  `taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/M1Massage.cs`; evidence in
+  `taming/tam22/evidence/agent-48/M1Massage/` mirrored under
+  `taming/tam22/helpers/agent-48/evidence/M1Massage/`.
+
+### Handoff (M1Massage.cs)
+
+- Owner a57: copy `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs`
+  over the merged tree's `M1Massage.cs` (or use the helper copy); no other files touched,
+  0 errors / 0 active markers / 0 hard markers / 0 regressions.
+- HYPOTHESIS spots (dropped boxed args / struct stores / `CustomEntry` fields) are
+  labelled inline and listed in `evidence/agent-48/M1Massage/manifest.json`; they cannot
+  be recovered from managed IL alone and need a Unity/iOS runtime/asset pass (blocked:
+  MDRG Unity repo suspended).
+- No partial candidates left behind. Next cluster-H file if the owner still wants
+  another round: `OptionButtons.cs` (re-confirm with owner a57/a47 first).
