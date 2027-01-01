@@ -1,0 +1,60 @@
+P02-E (par02) agent-23 independent read-only probe of agent-30
+==============================================================
+Local UTC: 2027-01-01T02:58Z
+Purpose: attempt independent re-hash of the canonical packaging tree
+         C:/dgps4-a30/work/p93_a44_final_p95p87/tree (E-15).
+Method: ssh agent-30 read-only PowerShell Test-Path/Get-ChildItem/Get-Date.
+        No remote files were created, modified or deleted.
+
+1) Connectivity probe
+   Command: ssh -o ConnectTimeout=6 -o BatchMode=yes agent-30 hostname
+   Output:  runnervm4wwbs
+   rc=0
+
+2) Identity + tree path probe
+   Command: ssh -o ConnectTimeout=10 agent-30 'whoami; hostname; Test-Path "C:\dgps4-a30\work\p93_a44_final_p95p87\tree"; Get-Content "C:\dgps4-a30\work\p93_a44_final_p95p87\tree\.git" -ErrorAction SilentlyContinue; Get-ChildItem "C:\dgps4-a30\work\p93_a44_final_p95p87" -Force | Select-Object Name,Length | Format-Table -AutoSize'
+   Output:
+     runnervm4wwbs\rdp
+     runnervm4wwbs
+     False
+     Get-ChildItem : Cannot find path 'C:\dgps4-a30\work\p93_a44_final_p95p87' because it does not exist.
+   exit code 1
+
+3) Earlier path probe
+   Command: ssh -o ConnectTimeout=10 agent-30 'Get-ChildItem C:\ -Force -Directory | Select-Object -ExpandProperty Name; "UP=$env:USERPROFILE"; Test-Path C:\dgps4-a30; Get-ChildItem $env:USERPROFILE -Force | Select-Object -First 15 Name'
+   Relevant output:
+     dgps4-a30 present under C:\
+     UP=C:\Users\RDP
+     Test-Path C:\dgps4-a30 -> True
+   Command: ssh -o ConnectTimeout=10 agent-30 'Get-ChildItem C:\dgps4-a30 -Force | Select-Object Mode,Name,Length | Format-Table -AutoSize; Get-ChildItem C:\dgps4-a30\work -Force -ErrorAction SilentlyContinue | Select-Object Mode,Name,LastWriteTime | Format-Table -AutoSize'
+   Relevant output:
+     C:\dgps4-a30 exists with .agent, bin, repo, reports, skills, work, __pycache__, AGENTS.md, checkpoint.py, GLOBAL_AGENTS.md, TASK.md.
+     C:\dgps4-a30\work contains only freshly written a30_* helper/verification files at probe time
+     (a30_bundle_v2_SHA256SUMS.txt, a30_bundle_v2_sha256_index.json, a30_candidate_manifest_370f53cf.json,
+      a30_canon_a28_hashes.txt, a30_canon_a4_hashes.txt, a30_extracted_manifest_regen.json,
+      a30_fragment_uniform720_regen.json, a30_manifest_struct_diff.json, a30_p09a_verify_results.json,
+      a30_rev_manifests.py, a30_struct_diff.py, a30_uniform720_regen_manifest.json, a30_verify_p09a.py,
+      fix1.py, hash_canon_remote.ps1, hash_canon_remote4.ps1, probe_peer.ps1, probe_peer28.ps1).
+   Command: ssh -o ConnectTimeout=10 agent-30 'Get-ChildItem C:\dgps4-a30\work -Recurse -Depth 2 -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "p93|p95|tree|a44" } | Select-Object -First 30 FullName; Get-ChildItem C:\dgps4-a30\work -Recurse -Depth 3 -Filter package_full.py -ErrorAction SilentlyContinue | Select-Object -First 10 FullName,Length'
+   Output: (no matching directories or package_full.py found)
+
+4) Final timestamped probe
+   Command: ssh -o ConnectTimeout=8 agent-30 'Get-Date -Format o; Test-Path "C:\dgps4-a30\work\p93_a44_final_p95p87\tree"; Get-ChildItem "C:\dgps4-a30\work" -Force | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize'
+   Output (first lines):
+     2027-01-01T02:58:50.5075885+00:00
+     False
+     <work dir listing of only a30_* files, newest LastWriteTime 2:58:34 AM>
+
+Conclusion
+----------
+Agent-30 is reachable over SSH, but the canonical packaging tree path
+C:/dgps4-a30/work/p93_a44_final_p95p87/tree no longer exists, so the exact
+final-tree hash list (owner-reported 1566 files) cannot be regenerated
+independently now. Local transfer snapshot work/a30xfer/a23_tree_manifest.txt
+(1565 entries, sha256 f5659187f6e375bc9638b37e3b18da14750404135854a4cea6fa8912d024826f;
+owner-provided/transfer copy, not re-hashed on agent-30) is compared in
+p02e_results.json E-15: it reproduces the owner's 5ad3c14a counts exactly
+(common 1559, same 1330, changed 229, only_tree 6, only_ref 1262) and shows
+p93 d8 lineage (common 1563, same 1558, changed 5, only_tree 2, only_ref 25),
+with the extra diff being the older build-ps4-full-package.sh (08b01432,
+30768 B) vs p93 d8 (c70393b4, 31408 B).

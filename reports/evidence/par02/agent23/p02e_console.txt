@@ -1,0 +1,26 @@
+{
+  "verdict": "MISMATCH",
+  "summary": {
+    "PASS": 2,
+    "MISMATCH": 12,
+    "BLOCKED": 1,
+    "INFO": 1
+  },
+  "out": "reports\\evidence\\par02\\agent23\\p02e_results.json"
+}
+E-01 PASS      Canonical release metadata hashes self-consistent
+E-02 MISMATCH  Canonical package was assembled from a prebuilt ELF input whose path/flags are not recorded in build-info or reproduce.sh
+E-03 MISMATCH  build-info.txt pkg_report_sha256 carries the PKG sha256 instead of package-report.json sha256
+E-04 MISMATCH  reproduce.sh declares repo_commit_at_build=5ad3c14a but the p93/tag delivery lineage does not contain it
+E-05 MISMATCH  reproduce.sh is not self-contained: hard-coded external C:/dgps4-a30 paths for repo, toolchain, bundle, shaders, manifest and extras
+E-06 MISMATCH  Canonical 321-extra payload includes analysis/ and data/ staged paths that clean package_full.py rejects
+E-07 MISMATCH  Clean package_full.py argparse rejects --extra-file-list rc=2 while p93/tag build wrapper passes it
+E-08 MISMATCH  Canonical PKG was built with an uncommitted package_full.py hotfix; committed fix only exists on unmerged agent-30 branch
+E-09 MISMATCH  In-tree prepared_movies_manifest.json is stale (1df0c144) on all release/candidate refs vs canonical 370f53cf uniform720
+E-10 PASS      Canonical inputs are original-derived (original exe/pak hashes, extracted_manifest 5a3c8e2b, uniform720 manifest, bundle_v2 loose payloads 85/85)
+E-11 MISMATCH  Clean default full-package build is a synthetic fixture / GNM-OFF path; canonical release required many explicit env overrides
+E-12 MISMATCH  Canonical ELF a1b86d9f has no compiled OpenH264/FFmpeg decoder backend, references 3 of 7 staged shaders, and predates p16 delta 7fbce423
+E-13 MISMATCH  p93/tag/main source trees lack dg_scene3d.{frag,vert}.glsl while the canonical 7-shader payload includes dg_scene3d.*.sb from an external dir
+E-14 MISMATCH  Integrated candidate head (p95 tip after merging p93) combines p93 --extra-file-list build wrapper with old package_full.py that rejects the flag
+E-15 BLOCKED   Independent re-hash of agent-30 final packaging tree could not be rerun (path no longer exists); local transfer snapshot reproduces owner's 5ad comparison counts and p93 d8 lineage
+E-16 INFO      Canonical staging/extract counts recorded for P02-D cross-check
