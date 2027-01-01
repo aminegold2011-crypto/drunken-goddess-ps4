@@ -6,8 +6,12 @@ namespace WRMY.Lobby
 {
 	/// <summary>
 	/// Runtime-created modal tooltip shown near the mouse cursor.
-	/// Reconstructed from the recovered Cpp2IL IL (C:\taming\refs_tam11\HintTooltip.il):
+	/// Reconstructed from the recovered managed-assembly IL (tam11 evidence):
 	/// RVA 0x179d88 Show, 0x179fd0 Follow, 0x17b618 Rounded, 0x17b92c .cctor.
+	/// The .cctor lost both Color constructor argument lists in the recovered IL;
+	/// Ink is corroborated by the recovered same-namespace WRMY/Lobby/XwitterPage.cs
+	/// Ink palette constant, while Bg is an explicitly uncorroborated reconstruction
+	/// (see reports/taming/tam11.md, unrecovered-constants ledger).
 	/// </summary>
 	public class HintTooltip : MonoBehaviour
 	{
@@ -24,10 +28,14 @@ namespace WRMY.Lobby
 		//   ldc.i8 3251634176 (0xC1D00000 = -26f) paired as the second component.
 		private static readonly Vector2 CursorOffset;
 
-		// NOTE: The Color ctor arguments for Bg/Ink were lost by Cpp2IL in the
-		// recovered assembly (.cctor RVA 0x17b92c: "ldloc 2; stsfld Bg" where the
-		// Color local was never constructed). The values below are the documented
-		// hypothesis (see reports/taming/tam11.md) - not IL-recovered constants.
+		// NOTE: The Color ctor arguments for Bg/Ink were lost in the recovered
+		// assembly (.cctor RVA 0x17b92c: "ldloc 2; stsfld Bg" where the Color
+		// local was never constructed; no Color ldc.r4 survives in the file).
+		// - Ink = (0.95, 0.96, 0.97, 1): corroborated by the DLL-recovered sibling
+		//   WRMY/Lobby/XwitterPage.cs static Ink palette constant.
+		// - Bg = (0.10, 0.08, 0.07, 0.92): UNRECOVERED and uncorroborated - an
+		//   arbitrary placeholder palette value, NOT an IL-recovered constant.
+		// Documented in reports/taming/tam11.md (unrecovered-constants ledger).
 		private static readonly Color Bg;
 
 		private static readonly Color Ink;

@@ -9,8 +9,8 @@ namespace WRMY.Lobby
 {
 	/// <summary>
 	/// Lobby clickable easter eggs: the lamp flicker and the flower pot.
-	/// Reconstructed from the recovered Cpp2IL IL
-	/// (C:\taming\refs_tam11\LobbyEasterEggs.il, RVA 0x15b664..0x15d6d0):
+	/// Reconstructed from the recovered managed-assembly IL
+	/// (tam11 evidence, RVAs 0x15b664..0x15d6d0):
 	///   Attach 0x15b7a0, SetLampLit 0x15b870, Init 0x15b9b0, SetUpPot 0x15bcfc,
 	///   ShowPot 0x15bfb4, Update 0x15c1cc, OnLampClick 0x15c2b8, Flicker 0x15c4f0,
 	///   LampScold 0x15c540, Today 0x15c8bc, OnPotClick 0x15c954, Wobble 0x15cac8,
@@ -80,12 +80,6 @@ namespace WRMY.Lobby
 		private const string LampSelfDialogue = "Lobby/lamp_self";
 
 		private const string LampStopDialogue = "Lobby/lamp_stop";
-
-		[Tooltip("Lobby outline sprite for the lamp (recovered call site loaded a Resources sprite; exact path lost in decompilation)")]
-		private const string LampOutlineSprite = "LobbyProps/lamp_outline";
-
-		[Tooltip("Lobby outline sprite for the flower pot (recovered call site loaded a Resources sprite; exact path lost in decompilation)")]
-		private const string PotOutlineSprite = "LobbyProps/pot_outline";
 
 		private int _lampCombo;
 
@@ -232,7 +226,9 @@ namespace WRMY.Lobby
 			if (lampRoot != null && lampRoot.Find("LampHit") == null)
 			{
 				Vector2 parentPos = ToLocal(new Vector2(LampBox.center.x, LampBox.center.y));
-				GameObject outline = CreateOutline("LampOutline", lampRoot, LampBox, parentPos, LampOutlineSprite);
+				// UNRECOVERED sprite path: the IL string operand for Resources.Load was
+				// lost; "LobbyProps/lamp_outline" is a reconstruction estimate only.
+				GameObject outline = CreateOutline("LampOutline", lampRoot, LampBox, parentPos, "LobbyProps/lamp_outline");
 				CreateHit("LampHit", lampRoot, LampBox, parentPos, OnLampClick, outline);
 			}
 			Transform lobbyRoot = ((lampRoot != null) ? lampRoot.parent : null);
@@ -268,7 +264,8 @@ namespace WRMY.Lobby
 			_potPivot.sizeDelta = Vector2.zero;
 			normal.SetParent(_potPivot, true);
 			broken.SetParent(_potPivot, true);
-			GameObject outline = CreateOutline("PotOutline", _potPivot, PotBox, potPos, PotOutlineSprite);
+			// UNRECOVERED sprite path (see Init); reconstruction estimate only.
+			GameObject outline = CreateOutline("PotOutline", _potPivot, PotBox, potPos, "LobbyProps/pot_outline");
 			_potHit = CreateHit("PotHit", _potPivot, PotBox, potPos, OnPotClick, outline);
 			RectTransform sparkleRt = NewRect("PotSparkle", _potPivot);
 			sparkleRt.anchoredPosition = Vector2.zero;

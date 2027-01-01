@@ -25,7 +25,11 @@ namespace Reception.UI
 
 		private float shownFill;
 
-		public float shownValue;
+		// Recovered DLL metadata marks this field private (HeartGauge::shownValue,
+		// no [SerializeField]); external readers use the public ShownValue getter
+		// (get_ShownValue, RVA 0xd8558). The native StatusHeartsUI IL reads the field
+		// directly at IL_0300 and IL_0426, which is consistent with getter inlining.
+		private float shownValue;
 
 		private Func<float, string> format;
 
@@ -38,6 +42,9 @@ namespace Reception.UI
 		public void SetValue(float fill01, float numericValue, Func<float, string> formatter, bool tweenNumber = true)
 		{
 			format = formatter;
+			// Recovered metadata marks parameter [4] optional with default true.
+			// Cpp2IL lost the argument load at IL_0036 and emitted an uninitialized
+			// local (ldloc 7) instead; the named parameter restores the recovered call.
 			numberTweened = tweenNumber;
 			float clamped = Mathf.Clamp01(fill01);
 			if (targetFill < 0f)
@@ -49,6 +56,9 @@ namespace Reception.UI
 				ApplyShown();
 				return;
 			}
+			// The two calls at IL_00a2/IL_00c9 are unresolved operands (@180433350);
+			// their float/float signature and short-circuit structure match
+			// Mathf.Approximately (HYPOTHESIS, no GameAssembly.dll to resolve the VA).
 			if (Mathf.Approximately(targetFill, clamped) && Mathf.Approximately(targetValue, numericValue))
 			{
 				return;
@@ -75,6 +85,8 @@ namespace Reception.UI
 				}
 				ApplyShown();
 			};
+			// IL passes Ease value 6; DOTween.dll Ease enum: Unset=0, Linear=1,
+			// InSine=2, OutSine=3, InOutSine=4, InQuad=5, OutQuad=6 (verified).
 			fillTween = DOTween.To(() => 0f, setter, 1f, FillTweenDuration).SetEase(Ease.OutQuad);
 		}
 
@@ -86,6 +98,9 @@ namespace Reception.UI
 			}
 			if (valueText != null && format != null)
 			{
+				// IL_0091 loads format and then hits an unresolved indirect call whose
+				// result local is never assigned; format(shownValue) is the only
+				// matching Func<float, string> use for the Text.
 				valueText.text = format(shownValue);
 			}
 		}

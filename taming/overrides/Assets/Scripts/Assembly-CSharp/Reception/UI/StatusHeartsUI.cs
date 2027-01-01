@@ -64,12 +64,13 @@ namespace Reception.UI
 			{
 				return;
 			}
-			// HYPOTHESIS (documented in tam11 report): the recovered IL loads an
-			// unassigned bool local (ldloc 19, three SetValue call sites) where the
-			// original passed the tween flag. HeartGauge.SetValue defaults
-			// tweenNumber to true and the orgasm hold below waits for shownValue to
-			// reach 99.95 (only possible while number tweening is enabled), so the
-			// original value must be true.
+			// Recovered IL loads an unassigned bool local (ldloc 19) at all three
+			// HeartGauge.SetValue call sites (IL_0095, IL_01f2, IL_036f); no store to
+			// local 19 survives anywhere in Update. HeartGauge.SetValue marks its
+			// tweenNumber parameter ([4]) optional with default true and initializes
+			// numberTweened=true in the ctor, and the 99.95 ShownValue gates below are
+			// only meaningful while number tweening is enabled. true is therefore the
+			// evidence-backed reconstruction (the exact constant store is lost in IL).
 			bool tweenNumber = true;
 			if (obedienceHeart != null)
 			{
@@ -124,7 +125,9 @@ namespace Reception.UI
 					}
 					else
 					{
-						bool flag = orgasmHeart.shownValue < 99.95f;
+						// HeartGauge::shownValue is private in the recovered metadata;
+						// the public ShownValue getter (RVA 0xd8558) returns the field.
+						bool flag = orgasmHeart.ShownValue < 99.95f;
 						num5 = 100f;
 						if (!flag)
 						{
@@ -149,7 +152,7 @@ namespace Reception.UI
 			}
 			if (arousalFullPulse != null && arousalHeart != null)
 			{
-				if (gameState.arousal >= 100 && !(arousalHeart.shownValue < 99.95f))
+				if (gameState.arousal >= 100 && !(arousalHeart.ShownValue < 99.95f))
 				{
 					arousalFullPulse.StartPulse();
 				}
