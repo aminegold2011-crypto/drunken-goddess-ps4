@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "agent": "agent-1",
+  "branch": "agent-1/session-log",
+  "latest": "20270101T000908Z-sesd3182",
+  "updated_at": "2027-01-01T00:09:09Z",
+  "seasons": [
+    {
+      "id": "20261231T134055Z-sesd33ab",
+      "archived_at": "2026-12-31T13:40:55Z",
+      "session_id": "ses_d33ab1802ffe3JE62SunhjnC1t",
+      "title": "",
+      "reason": "free_limit_replace",
+      "run_id": "52974288119",
+      "session_updated": "2026-12-31T13:40:48Z",
+      "message_count": 3,
+      "md": "history/20261231T134055Z-sesd33ab.md",
+      "json": "history/20261231T134055Z-sesd33ab.json",
+      "md_bytes": 5652,
+      "json_bytes": 5859
+    },
+    {
+      "id": "20270101T000908Z-sesd3182",
+      "archived_at": "2027-01-01T00:09:08Z",
+      "session_id": "ses_d318259eaffenm36IpetLowP25",
+      "title": "p95 final release gate rerun",
+      "reason": "task_complete:p95",
+      "run_id": "53056497750",
+      "session_updated": "2027-01-01T00:08:17Z",
+      "message_count": 115,
+      "md": "history/20270101T000908Z-sesd3182.md",
+      "json": "history/20270101T000908Z-sesd3182.json",
+      "md_bytes": 637647,
+      "json_bytes": 679357
+    }
+  ]
+}
