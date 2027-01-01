@@ -1,0 +1,184 @@
+# agent-55 owner-adapter Orbis ELF: focused call-chain disassembly (llvm-objdump 20.1.8)
+## Ps4RuntimePorts::Impl::audioRenderCallback (0xd91c0, tail-call to mixMovieAudio at 0xd9237)
+
+out\drunken_goddess.elf:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000000d91c0 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm>:
+   d91c0:      	testq	%rdi, %rdi
+   d91c3:      	sete	%al
+   d91c6:      	testq	%rsi, %rsi
+   d91c9:      	sete	%cl
+   d91cc:      	orb	%al, %cl
+   d91ce:      	testq	%rdx, %rdx
+   d91d1:      	sete	%al
+   d91d4:      	orb	%cl, %al
+   d91d6:      	je	0xd91d9 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm+0x19>
+   d91d8:      	retq
+   d91d9:      	pushq	%rbp
+   d91da:      	movq	%rsp, %rbp
+   d91dd:      	pushq	%r15
+   d91df:      	pushq	%r14
+   d91e1:      	pushq	%rbx
+   d91e2:      	pushq	%rax
+   d91e3:      	movq	%rdi, %rbx
+   d91e6:      	movq	(%rdi), %rdi
+   d91e9:      	testq	%rdi, %rdi
+   d91ec:      	je	0xd91fb <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm+0x3b>
+   d91ee:      	movq	%rsi, %r14
+   d91f1:      	movq	%rdx, %r15
+   d91f4:      	callq	0x42aec0 <_ZN2dg5audio5Mixer11renderFloatEPfm>
+   d91f9:      	jmp	0xd9223 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm+0x63>
+   d91fb:      	leaq	(,%rdx,2), %rax
+   d9203:      	testq	%rax, %rax
+   d9206:      	je	0xd9229 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm+0x69>
+   d9208:      	leaq	(,%rdx,8), %rax
+   d9210:      	movq	%rsi, %rdi
+   d9213:      	movq	%rsi, %r14
+   d9216:      	xorl	%esi, %esi
+   d9218:      	movq	%rdx, %r15
+   d921b:      	movq	%rax, %rdx
+   d921e:      	callq	0xb430 <memset>
+   d9223:      	movq	%r14, %rsi
+   d9226:      	movq	%r15, %rdx
+   d9229:      	movq	0x8(%rbx), %rdi
+   d922d:      	addq	$0x8, %rsp
+   d9231:      	popq	%rbx
+   d9232:      	popq	%r14
+   d9234:      	popq	%r15
+   d9236:      	popq	%rbp
+   d9237:      	jmp	0x3d80a0 <_ZN2dg7runtime13mixMovieAudioEPNS0_18MovieAudioPlaybackEPfm>
+   d923c:      	nopl	(%rax)
+## prepareTitle: leaq audioRenderCallback + call openWithCallback (0xdbf00-0xdbf25)
+
+out\drunken_goddess.elf:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000000db570 <_ZN2dg6ps4app15Ps4RuntimePorts12prepareTitleEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>:
+   dbf00:      	addl	$0x548, %ecx            # imm = 0x548
+   dbf06:      	leaq	-0x2d4d(%rip), %rdx     # 0xd91c0 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm>
+   dbf0d:      	leaq	-0x2f0(%rbp), %rsi
+   dbf14:      	leaq	-0xa0(%rbp), %r8
+   dbf1b:      	callq	0x42eb10 <_ZN2dg5audio15Ps4AudioRuntime16openWithCallbackERKNS0_9AudioSpecEPFvPvPfmES5_PNSt3__112basic_stringIcNS9_11char_traitsIcEENS9_9allocatorIcEEEE>
+   dbf20:      	testb	%al, %al
+   dbf22:      	je	0xdc027 <_ZN2dg6ps4app15Ps4RuntimePorts12prepareTitleEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0xab7>
+## MovieAudioPlayback::prepare prologue (0x3d7860-0x3d7960): demux_.openFile + source_.open(demux_)
+
+out\drunken_goddess.elf:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000003d7860 <_ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_>:
+  3d7860:      	pushq	%rbp
+  3d7861:      	movq	%rsp, %rbp
+  3d7864:      	pushq	%r15
+  3d7866:      	pushq	%r14
+  3d7868:      	pushq	%r13
+  3d786a:      	pushq	%r12
+  3d786c:      	pushq	%rbx
+  3d786d:      	subq	$0x68, %rsp
+  3d7871:      	movq	%rdx, %rbx
+  3d7874:      	movq	%rsi, %r15
+  3d7877:      	movq	%rdi, %r14
+  3d787a:      	movb	$0x0, 0x3358(%rdi)
+  3d7881:      	leaq	0x2c8(%rdi), %r12
+  3d7888:      	movq	%r12, %rdi
+  3d788b:      	xorl	%esi, %esi
+  3d788d:      	xorl	%edx, %edx
+  3d788f:      	callq	0x4bd9d0 <_ZN2dg5video21MovieAudioGrainFeeder9setSourceEPNS0_19MovieAudioPcmSourceEPNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE>
+  3d7894:      	leaq	0x198(%r14), %r13
+  3d789b:      	movq	%r13, %rdi
+  3d789e:      	callq	0x4c7a20 <_ZN2dg5video22Mp4MovieAudioPcmSource5closeEv>
+  3d78a3:      	movq	%r14, %rdi
+  3d78a6:      	callq	0x4be610 <_ZN2dg5video10Mp4Demuxer5closeEv>
+  3d78ab:      	movq	$0x0, 0x3368(%r14)
+  3d78b6:      	movq	$0x0, 0x33a0(%r14)
+  3d78c1:      	movq	%r12, %rdi
+  3d78c4:      	callq	0x4be260 <_ZN2dg5video21MovieAudioGrainFeeder10resetStatsEv>
+  3d78c9:      	leaq	0x3370(%r14), %rdi
+  3d78d0:      	movq	%r15, %rsi
+  3d78d3:      	callq	0xada10 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_>
+  3d78d8:      	testb	$0x1, 0x3388(%r14)
+  3d78e0:      	jne	0x3d78ee <_ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_+0x8e>
+  3d78e2:      	movw	$0x0, 0x3388(%r14)
+  3d78ec:      	jmp	0x3d7903 <_ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_+0xa3>
+  3d78ee:      	movq	0x3398(%r14), %rax
+  3d78f5:      	movb	$0x0, (%rax)
+  3d78f8:      	movq	$0x0, 0x3390(%r14)
+  3d7903:      	xorpd	%xmm0, %xmm0
+  3d7907:      	movapd	%xmm0, -0x60(%rbp)
+  3d790c:      	movq	$0x0, -0x50(%rbp)
+  3d7914:      	leaq	-0x60(%rbp), %rdx
+  3d7918:      	movq	%r14, %rdi
+  3d791b:      	movq	%r15, %rsi
+  3d791e:      	callq	0x4be7b0 <_ZN2dg5video10Mp4Demuxer8openFileERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_>
+  3d7923:      	leaq	0x3388(%r14), %r15
+  3d792a:      	testb	%al, %al
+  3d792c:      	je	0x3d79c1 <_ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_+0x161>
+  3d7932:      	leaq	-0x60(%rbp), %rdx
+  3d7936:      	movq	%r13, %rdi
+  3d7939:      	movq	%r14, %rsi
+  3d793c:      	callq	0x4c7b20 <_ZN2dg5video22Mp4MovieAudioPcmSource4openERKNS0_10Mp4DemuxerEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE>
+  3d7941:      	testb	%al, %al
+  3d7943:      	je	0x3d7a84 <_ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_+0x224>
+  3d7949:      	xorpd	%xmm0, %xmm0
+  3d794d:      	movapd	%xmm0, -0x40(%rbp)
+  3d7952:      	movq	$0x0, -0x30(%rbp)
+  3d795a:      	leaq	-0x40(%rbp), %rdx
+  3d795e:      	movq	%r12, %rdi
+  3d7961:      	movq	%r13, %rsi
+  3d7964:      	callq	0x4bd9d0 <_ZN2dg5video21MovieAudioGrainFeeder9setSourceEPNS0_19MovieAudioPcmSourceEPNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE>
+## Ps4RuntimePorts::tickBootVideo (0xdf680): calls Ps4VideoPresentation::tick at 0xdf6b7
+
+out\drunken_goddess.elf:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000000df680 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>:
+   df680:      	pushq	%rbp
+   df681:      	movq	%rsp, %rbp
+   df684:      	pushq	%r14
+   df686:      	pushq	%rbx
+   df687:      	subq	$0x170, %rsp            # imm = 0x170
+   df68e:      	movq	%rsi, %rbx
+   df691:      	movq	0x8(%rdi), %rax
+   df695:      	movq	0x540(%rax), %rsi
+   df69c:      	testq	%rsi, %rsi
+   df69f:      	je	0xdf6d1 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x51>
+   df6a1:      	movq	$0x0, -0x20(%rbp)
+   df6a9:      	leaq	-0x178(%rbp), %rdi
+   df6b0:      	leaq	-0x40(%rbp), %r14
+   df6b4:      	movq	%r14, %rdx
+   df6b7:      	callq	0x408f20 <_ZN2dg7runtime20Ps4VideoPresentation4tickEdRKNSt3__18functionIFbRNS_6render8RendererERKNS4_3ps422Ps4VideoPresentContextEPNS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEE>
+   df6bc:      	movq	-0x20(%rbp), %rdi
+   df6c0:      	cmpq	%r14, %rdi
+   df6c3:      	je	0xdf6f5 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x75>
+   df6c5:      	movl	$0x28, %eax
+   df6ca:      	testq	%rdi, %rdi
+   df6cd:      	jne	0xdf6fa <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x7a>
+   df6cf:      	jmp	0xdf700 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x80>
+   df6d1:      	movq	0x538(%rax), %rsi
+## main lambda jmp tickBootVideo at 0x53e0
+
+out\drunken_goddess.elf:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000000053c0 <_ZNSt3__110__function6__funcIZ4mainE3$_8NS_9allocatorIS2_EEFbdPNS_12basic_stringIcNS_11char_traitsIcEENS3_IcEEEEEE18destroy_deallocateEv>:
+    53c0:      	pushq	%rbp
+    53c1:      	movq	%rsp, %rbp
+    53c4:      	movl	$0x10, %esi
+    53c9:      	popq	%rbp
+    53ca:      	jmp	0x44280 <_ZdlPvm>
+    53cf:      	nop
+
+00000000000053d0 <_ZNSt3__110__function6__funcIZ4mainE3$_8NS_9allocatorIS2_EEFbdPNS_12basic_stringIcNS_11char_traitsIcEENS3_IcEEEEEEclEOdOSA_>:
+    53d0:      	pushq	%rbp
+    53d1:      	movq	%rsp, %rbp
+    53d4:      	movq	0x8(%rdi), %rdi
+    53d8:      	movsd	(%rsi), %xmm0
+    53dc:      	movq	(%rdx), %rsi
+    53df:      	popq	%rbp
+    53e0:      	jmp	0xdf680 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>

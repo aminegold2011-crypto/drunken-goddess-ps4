@@ -185,3 +185,133 @@ the tail; the pre-seek assertion checked the exact expected tail
   and on-console timing remain PENDING and unclaimed.
 - No build scripts/workflow files changed on this branch (agent-50 owns D6
   closure); no original media committed.
+
+## Round 2 — real Orbis GNM=ON cross-build + ELF closure of the owner-adapter path
+
+### Summary
+
+Second helper round on `fix05` (branch `agent-55/help-fix05`, now `9e6a7d3b`
+= round-1 `4272de7d` + clean merge of a50 `9bf32356`). Peer Orbis builds
+(a2 `91a2b605…`, a21 `30c7db23…`, a45) compiled the a43 **path-based**
+`Mp4MovieAudioPcmSource::open(const std::string&)` variant. This round proves
+the **owner-adapter path** (owner a44 `58eb89f8` demuxer-borrowing
+`Mp4MovieAudioPcmSource::open(const Mp4Demuxer&, std::string*)` + a33
+`d78ed761` boot-logo presentation + a43 `a676018f` playback chain adapted to
+it) cross-compiles and links for PS4 with Orbis GNM=ON + OpenH264 v2.6.0 +
+FDK-AAC v2.0.3, with the real decode closure present in the ELF.
+
+### Changes (round 2)
+
+- Merged a50 `9bf32356` (FDK-AAC Orbis build closure in
+  `scripts/ps4/ci/build-ps4-runtime.sh` / `build-ps4-full-package.sh`,
+  workflow pin, `validate-workflow.py`, `write_reproduce.py`, docs/evidence);
+  no conflicts, no source/test changes.
+- No `src/` or `tests/` edits were needed: the owner-adapter tree compiled for
+  PS4 as-is (no PS4-only compile/link fixes required).
+- Added evidence under `reports/evidence/fix05/agent55/round2/`:
+  `commands.md`, `build-info.txt`, `SHA256SUMS.txt`, `video-closure.txt`,
+  `aac-closure.txt`, `elf_closure_a55.json`, `elf_closure_check.txt`,
+  `verify_closure_out.txt`, `elf_decode_xrefs_a55.txt`,
+  `chain_disasm_a55.txt`, `elf-symbols-key.txt`, `shader-manifest.json`,
+  `shader-validate.log`, `orbis-build-console-tail.txt`,
+  `host-build-console-tail.txt`, `host_tests/*.log`, and the reproduction
+  scripts in `tools/` (`run_build.sh`, `run_host_build.ps1`,
+  `verify_closure.py`, `analyze_xrefs.py`, a12's
+  `check_elf_decode_closure.py`).
+
+### Verification (round 2)
+
+Toolchain (all downloaded/verified locally, details in `round2/commands.md`):
+OpenOrbis v0.5.4 (`toolchain-llvm-18.tar.gz` sha256 `3c7cd5bb…`);
+clang/clang++ 20.1.8 + LLD 20.1.8; CMake 4.5.0 + Ninja; glslang 16.7.0
+Windows (`33ac5264…`); Python 3.12.10 + PyYAML 6.0.5 + Mako 1.4.3; MinGW GCC
+15.2.0 for host builds. OpenH264 source v2.6.0 and FDK-AAC v2.0.3
+(`e25671cd…`) pinned as in CI. `build-ps4-runtime.sh` was the only build path
+used (`PS4_RENDER_PS4_GNM=ON`, `DG_VIDEO_ENABLE_AAC=ON`,
+`DG_VIDEO_ENABLE_OPENH264=ON`).
+
+1. **Real Orbis build** — `bash scripts/ps4/ci/build-ps4-runtime.sh` exit 0:
+   `runtime ELF/OELF/eboot + fake PKG complete (28 pkg_validate checks OK)`.
+   - OpenH264 Orbis `libdg_openh264_orbis.a`: 680,894 B, sha256
+     `b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6`
+   - FDK-AAC Orbis `libdg_aac_orbis.a`: 1,384,316 B, sha256
+     `20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1`
+   - libopengnm.a 440,932 B `fd82adff…`; psbc 92,299,671 B `d5f0028b…`;
+     7 `.sb` shaders, `shader-manifest.json` sha256 `8cfd506e…` (matches a2).
+   - **ELF** `drunken_goddess.elf`: 10,142,000 B sha256
+     `47f0e481a8566beeb69c3905f0c514b52eab5a57018139da8a0769606f301607`
+     (distinct from a2's a43-path ELF `91a2b605…` 10,142,496 B, as expected).
+   - **OELF** 10,391,216 B `d1eeb672…`; **eboot** 8,330,016 B `69e9e507…`
+     (fSELF `4f153d1d`); **PKG** 10,944,512 B `6591d178…`, 28/28
+     `pkg_validate` OK.
+
+2. **Closure gate** — a12 `check_elf_decode_closure.py drunken_goddess.elf
+   --require-openh264 --require-gnm` exit 0: `openh264_compiled=compiled_true`,
+   `openh264_create=non_stub_other`, `wels=True/True`, `openh264_ok=True`,
+   `gnm_ok=True`; DT_NEEDED `libkernel.so, libScePad.so, libSceAudioOut.so,
+   libSceUserService.so, libSceGnmDriver.so, libSceVideoOut.so`.
+   Direct stdlib ELF verification (`tools/verify_closure.py`):
+   - `ps4OpenH264HookCompiled` @ `0x4cb220` and `aacDecoderCompiled` @
+     `0x4b4660` both `55 48 89 e5 b0 01 5d c3` (return true, not OFF stubs).
+   - `WelsCreateDecoder` @ `0x4de8d0`, `WelsDestroyDecoder` @ `0x4de910`, and
+     `aacDecoder_Open/ConfigRaw/Fill/DecodeFrame/Close/SetParam/GetStreamInfo`
+     all defined FUNC in `.text`.
+   - Only the demuxer-borrowing `Mp4MovieAudioPcmSource::open(const Mp4Demuxer&,
+     std::string*)` overload @ `0x4c7b20` (2007 B) exists; path-based
+     `open(std::string const&)` is absent.
+   - `_ZTVN2dg5video22Mp4MovieAudioPcmSourceE` @ `0x7a3eb8`: `.rela.dyn`
+     `R_X86_64_RELATIVE` slots point at `~D1 0x4c7890`, `~D0 0x4c7af0`,
+     `seekTo 0x4c8450`, `readPcm 0x4c8ba0`, `atEnd 0x4c8d20`.
+
+3. **Direct xrefs** (`llvm-objdump -d` + `tools/analyze_xrefs.py`, 20
+   decode-library call xrefs):
+   - OpenH264: `WelsCreateDecoder` 1 (`OpenH264DecodeHook::resetDecoder`),
+     `WelsDestroyDecoder` 3 (`close`/`resetDecoder`), factory
+     `createPs4OpenH264DecodeHook` called from `createPs4VideoDecodeHook`,
+     `ps4OpenH264HookCompiled` from `queryPs4VideoBackendAvailability`.
+   - FDK-AAC: `aacDecoder_Open` 1, `ConfigRaw` 1, `SetParam` 1,
+     `GetStreamInfo` 2, `Fill` 2, `DecodeFrame` 2, `Close` 7 — all from
+     `AacDecoder` / `AacDecoder::Impl` (`openHandle`, `tryDecode`,
+     `replayHistory`, dtor/close/open).
+   - Owner-adapter chain: `Ps4RuntimePorts::prepareTitle` passes
+     `&Impl::audioRenderCallback` to `Ps4AudioRuntime::openWithCallback`
+     (`0xdbf06 leaq 0xd91c0`, `0xdbf1b callq 0x42eb10`);
+     `audioRenderCallback` tail-jumps to `mixMovieAudio` (`0xd9237`);
+     `mixMovieAudio` calls `MovieAudioGrainFeeder::renderFloat`;
+     `VideoService::preloadImpl` -> `MovieAudioPlayback::prepare` ->
+     `Mp4Demuxer::openFile` (`0x3d791e`) then
+     `Mp4MovieAudioPcmSource::open(Mp4Demuxer const&)` (`0x3d793c`) then
+     `MovieAudioGrainFeeder::setSource` (`0x3d7964`);
+     `Mp4MovieAudioPcmSource::open` -> `beginAtPresentationFrame` +
+     `AacDecoder::open`; `readPcm` -> `decodeNextAccessUnit` ->
+     `AacDecoder::decodeAccessUnit`.
+   - a33 boot path: `main` lambda -> `Ps4RuntimePorts::tickBootVideo`
+     (`0x53e0`); `tickBootVideo` -> `Ps4VideoPresentation::tick` (`0xdf6b7`);
+     `playBootLogo` -> `playMovie`.
+
+4. **Host rebuild + static checks after a50 merge** — clean MinGW
+   CMake/Ninja configure+build (275 targets, exit 0), all 11 suites PASS with
+   the same counts as round 1 (`dg_mp4_movie_audio_source_tests` 16,476;
+   `dg_movie_audio_playback_tests` 9,780; `dg_runtime_tests` 6,694;
+   `dg_video_tests` 1,117; `dg_ps4_video_presentation_tests` 683;
+   `dg_video_ps4_tests` 7,014; `dg_ps4_boot_logo_video_tests` 168;
+   `dg_ps4_boot_logo_present_tests` 126; logs in `round2/host_tests/`).
+   `validate-workflow.py` OK (57 steps, 4 pinned actions, 0 errors);
+   `test_bundle_reference.py` 16 tests OK; `bash -n` OK on all four CI
+   scripts.
+
+### Remaining / handoff (round 2)
+
+- The earlier round-1 note that the PS4-only TUs were not compiled is now
+  resolved for this branch: `ps4_runtime_ports.cpp`, `ps4_entry.cpp`,
+  `runtime_engine.cpp` and `boot_logo_video_backend.cpp` are compiled and
+  linked into the Orbis ELF above (GNM=ON, OpenH264+FDK-AAC ON).
+- **PENDING on real PS4 hardware**: no console boot/playback was run in this
+  slice; `sceAudioOut` callback audibility/timing, GNM on-screen output and
+  the 11/973 boot-logo dropped-frame audio-clock question (owned by a48) are
+  not claimed here.
+- Owner a44 / integrator a2 may choose either API for the final tree; this
+  evidence shows the owner-adapter API is PS4-buildable and decode-closed,
+  with the same 28/28 package validation and 7-shader GNM stack as the
+  path-based variant. The a50 merge commit `9e6a7d3b` can be cherry-picked
+  as-is if the owner adopts the a43 path instead.

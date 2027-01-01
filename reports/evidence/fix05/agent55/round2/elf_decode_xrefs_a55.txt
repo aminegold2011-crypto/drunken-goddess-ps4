@@ -1,0 +1,124 @@
+agent-55 fix05 round 2: inter-function direct call/tail-jump xref scan
+ELF: drunken_goddess.elf, 10142000 bytes, sha256 47f0e481a8566beeb69c3905f0c514b52eab5a57018139da8a0769606f301607
+Disassembly: llvm-objdump 20.1.8 -d --no-show-raw-insn (C:/Program Files/LLVM/bin/llvm-objdump.exe)
+Only xrefs whose target address lies outside the caller function range are counted.
+
+== WelsCreateDecoder: 1 xref(s)
+   4ce0ca: callq -> WelsCreateDecoder  [caller: _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE]
+== WelsDestroyDecoder: 3 xref(s)
+   4cdeb3: callq -> WelsDestroyDecoder  [caller: _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook5closeEv]
+   4ce0ae: callq -> WelsDestroyDecoder  [caller: _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE]
+   4ce1ad: callq -> WelsDestroyDecoder  [caller: _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE]
+== ps4OpenH264HookCompiled: 1 xref(s)
+   4c9e82: callq -> ps4OpenH264HookCompiled  [caller: _ZN2dg5video32queryPs4VideoBackendAvailabilityEv]
+== createPs4OpenH264DecodeHook: 2 xref(s)
+   4c9f40: callq -> createPs4OpenH264DecodeHook  [caller: _ZN2dg5video24createPs4VideoDecodeHookEv]
+   4ca0d2: callq -> createPs4OpenH264DecodeHook  [caller: _ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb]
+== aacDecoder_Open: 1 xref(s)
+   4b5dd9: callq -> aacDecoder_Open  [caller: _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE]
+== aacDecoder_ConfigRaw: 1 xref(s)
+   4b5edd: callq -> aacDecoder_ConfigRaw  [caller: _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE]
+== aacDecoder_Fill: 2 xref(s)
+   4b60cb: callq -> aacDecoder_Fill  [caller: _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj]
+   4b6711: callq -> aacDecoder_Fill  [caller: _ZN2dg5video10AacDecoder4Impl13replayHistoryEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE]
+== aacDecoder_DecodeFrame: 2 xref(s)
+   4b618c: callq -> aacDecoder_DecodeFrame  [caller: _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj]
+   4b6721: callq -> aacDecoder_DecodeFrame  [caller: _ZN2dg5video10AacDecoder4Impl13replayHistoryEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE]
+== aacDecoder_Close: 7 xref(s)
+   4b4708: callq -> aacDecoder_Close  [caller: _ZN2dg5video10AacDecoderD2Ev]
+   4b47f5: callq -> aacDecoder_Close  [caller: _ZN2dg5video10AacDecoder5closeEv]
+   4b48e2: callq -> aacDecoder_Close  [caller: _ZN2dg5video10AacDecoder4openERKNSt3__16vectorIhNS2_9allocatorIhEEEEPNS2_12basic_stringIcNS2_11char_traitsIcEENS4_IcEEEE]
+   4b5db2: callq -> aacDecoder_Close  [caller: _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE]
+   4b5e06: callq -> aacDecoder_Close  [caller: _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE]
+   4b5ef3: callq -> aacDecoder_Close  [caller: _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE]
+   53050b: callq -> aacDecoder_Close  [caller: aacDecoder_Open]
+== aacDecoder_SetParam: 1 xref(s)
+   4b5df4: callq -> aacDecoder_SetParam  [caller: _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE]
+== aacDecoder_GetStreamInfo: 2 xref(s)
+   4b5f9d: callq -> aacDecoder_GetStreamInfo  [caller: _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE]
+   4b60f9: callq -> aacDecoder_GetStreamInfo  [caller: _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj]
+== AacDecoder::open: 2 xref(s)
+   4c7c88: callq -> AacDecoder::open  [caller: _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNS0_10Mp4DemuxerEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE]
+   4c85a2: callq -> AacDecoder::open  [caller: _ZN2dg5video22Mp4MovieAudioPcmSource6seekToEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE]
+== AacDecoder::decodeAccessUnit: 1 xref(s)
+   4c8863: callq -> AacDecoder::decodeAccessUnit  [caller: _ZN2dg5video22Mp4MovieAudioPcmSource20decodeNextAccessUnitEv]
+== AacDecoder::flush: 0 xref(s)
+== aacDecoderCompiled: 0 xref(s)
+== Mp4MovieAudioPcmSource::open(Mp4Demuxer const&): 1 xref(s)
+   3d793c: callq -> Mp4MovieAudioPcmSource::open(Mp4Demuxer const&)  [caller: _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_]
+== Mp4MovieAudioPcmSource::seekTo: 0 xref(s)
+== Mp4MovieAudioPcmSource::beginAtPresentationFrame: 1 xref(s)
+   4c7df1: callq -> Mp4MovieAudioPcmSource::beginAtPresentationFrame  [caller: _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNS0_10Mp4DemuxerEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE]
+== Mp4MovieAudioPcmSource::readPcm: 0 xref(s)
+== Mp4MovieAudioPcmSource::decodeNextAccessUnit: 1 xref(s)
+   4c8c40: callq -> Mp4MovieAudioPcmSource::decodeNextAccessUnit  [caller: _ZN2dg5video22Mp4MovieAudioPcmSource7readPcmEPsm]
+== Mp4MovieAudioPcmSource::totalPresentationFrames: 0 xref(s)
+== Mp4MovieAudioPcmSource::close: 4 xref(s)
+   3d7771: callq -> Mp4MovieAudioPcmSource::close  [caller: _ZN2dg7runtime18MovieAudioPlaybackD2Ev]
+   3d7827: callq -> Mp4MovieAudioPcmSource::close  [caller: _ZN2dg7runtime18MovieAudioPlayback4stopEv]
+   3d789e: callq -> Mp4MovieAudioPcmSource::close  [caller: _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_]
+   3d7bcb: callq -> Mp4MovieAudioPcmSource::close  [caller: _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_]
+== Mp4Demuxer::openFile: 2 xref(s)
+   3d791e: callq -> Mp4Demuxer::openFile  [caller: _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_]
+   4cb8f2: callq -> Mp4Demuxer::openFile  [caller: _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook4openERKNS0_16Ps4DecoderConfigEPNS0_9VideoInfoEPNSt3__112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE]
+== MovieAudioPlayback::prepare: 1 xref(s)
+   3e5364: callq -> MovieAudioPlayback::prepare  [caller: _ZN2dg7runtime12VideoService11preloadImplENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEERKNS_5video15PlaybackOptionsEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE]
+== MovieAudioPlayback::start: 2 xref(s)
+   3e5e3b: callq -> MovieAudioPlayback::start  [caller: _ZN2dg7runtime12VideoService4playEd]
+   3e6c4b: callq -> MovieAudioPlayback::start  [caller: _ZN2dg7runtime12VideoService6updateEd]
+== MovieAudioPlayback::seek: 1 xref(s)
+   3e63bb: callq -> MovieAudioPlayback::seek  [caller: _ZN2dg7runtime12VideoService4seekEd]
+== MovieAudioPlayback::stop: 2 xref(s)
+   3e30d7: callq -> MovieAudioPlayback::stop  [caller: _ZN2dg7runtime12VideoServiceD2Ev]
+   3e3f85: callq -> MovieAudioPlayback::stop  [caller: _ZN2dg7runtime12VideoService12stopInternalEb]
+== MovieAudioPlayback::renderFloat: 0 xref(s)
+== mixMovieAudio: 1 xref(s)
+   d9237: jmp -> mixMovieAudio  [caller: _ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm]
+== MovieAudioGrainFeeder::renderFloat: 2 xref(s)
+   3d806b: jmp -> MovieAudioGrainFeeder::renderFloat  [caller: _ZN2dg7runtime18MovieAudioPlayback11renderFloatEPfm]
+   3d816b: callq -> MovieAudioGrainFeeder::renderFloat  [caller: _ZN2dg7runtime13mixMovieAudioEPNS0_18MovieAudioPlaybackEPfm]
+== MovieAudioGrainFeeder::seek: 1 xref(s)
+   3d7e8e: callq -> MovieAudioGrainFeeder::seek  [caller: _ZN2dg7runtime18MovieAudioPlayback4seekEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE]
+== MovieAudioGrainFeeder::restart: 2 xref(s)
+   3d7d00: callq -> MovieAudioGrainFeeder::restart  [caller: _ZN2dg7runtime18MovieAudioPlayback5startEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE]
+   4bdd0e: callq -> MovieAudioGrainFeeder::restart  [caller: _ZN2dg5video21MovieAudioGrainFeeder4seekEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE]
+== MovieAudioGrainFeeder::setSource: 4 xref(s)
+   3d7762: callq -> MovieAudioGrainFeeder::setSource  [caller: _ZN2dg7runtime18MovieAudioPlaybackD2Ev]
+   3d781b: callq -> MovieAudioGrainFeeder::setSource  [caller: _ZN2dg7runtime18MovieAudioPlayback4stopEv]
+   3d788f: callq -> MovieAudioGrainFeeder::setSource  [caller: _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_]
+   3d7964: callq -> MovieAudioGrainFeeder::setSource  [caller: _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_]
+== MovieAudioGrainFeeder::renderGrainLocked: 3 xref(s)
+   4be033: callq -> MovieAudioGrainFeeder::renderGrainLocked  [caller: _ZN2dg5video21MovieAudioGrainFeeder11renderGrainEPsjPNS0_16Ps4AudioOutClockE]
+   4be0e0: callq -> MovieAudioGrainFeeder::renderGrainLocked  [caller: _ZN2dg5video21MovieAudioGrainFeeder11renderFloatEPfmPNS0_16Ps4AudioOutClockE]
+   4be39f: callq -> MovieAudioGrainFeeder::renderGrainLocked  [caller: _ZN2dg5video25MovieAudioRuntimeCallback10trampolineEPvPfm]
+== Ps4AudioRuntime::openWithCallback: 1 xref(s)
+   dbf1b: callq -> Ps4AudioRuntime::openWithCallback  [caller: _ZN2dg6ps4app15Ps4RuntimePorts12prepareTitleEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE]
+== Ps4RuntimePorts::Impl::audioRenderCallback: 0 xref(s)
+== Ps4RuntimePorts::playMovie: 1 xref(s)
+   df5ed: callq -> Ps4RuntimePorts::playMovie  [caller: _ZN2dg6ps4app15Ps4RuntimePorts12playBootLogoENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE]
+== Ps4RuntimePorts::playBootLogo: 0 xref(s)
+== Ps4RuntimePorts::tickBootVideo: 1 xref(s)
+   53e0: jmp -> Ps4RuntimePorts::tickBootVideo  [caller: _ZNSt3__110__function6__funcIZ4mainE3$_8NS_9allocatorIS2_EEFbdPNS_12basic_stringIcNS_11char_traitsIcEENS3_IcEEEEEEclEOdOSA_]
+== Ps4VideoPresentation::tick: 2 xref(s)
+   de7cb: callq -> Ps4VideoPresentation::tick  [caller: _ZN2dg6ps4app15Ps4RuntimePorts9stepFrameEd]
+   df6b7: callq -> Ps4VideoPresentation::tick  [caller: _ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE]
+== Ps4VideoPresentation::present: 0 xref(s)
+== Ps4AudioOutClock::submitGrain: 2 xref(s)
+   4bde11: callq -> Ps4AudioOutClock::submitGrain  [caller: _ZN2dg5video21MovieAudioGrainFeeder17renderGrainLockedEPsjPNS0_16Ps4AudioOutClockE]
+   4bdfbe: callq -> Ps4AudioOutClock::submitGrain  [caller: _ZN2dg5video21MovieAudioGrainFeeder17renderGrainLockedEPsjPNS0_16Ps4AudioOutClockE]
+
+Decode-library direct call xrefs (OpenH264 + FDK-AAC): 20
+
+CHAIN Mp4MovieAudioPcmSource::open(Mp4Demuxer const&): 1 xref(s)
+CHAIN Mp4MovieAudioPcmSource::readPcm: 0 xref(s)
+CHAIN Mp4Demuxer::openFile: 2 xref(s)
+CHAIN MovieAudioPlayback::prepare: 1 xref(s)
+CHAIN MovieAudioPlayback::start: 2 xref(s)
+CHAIN MovieAudioPlayback::seek: 1 xref(s)
+CHAIN MovieAudioPlayback::stop: 2 xref(s)
+CHAIN mixMovieAudio: 1 xref(s)
+CHAIN MovieAudioGrainFeeder::renderFloat: 2 xref(s)
+CHAIN Ps4AudioRuntime::openWithCallback: 1 xref(s)
+CHAIN Ps4RuntimePorts::Impl::audioRenderCallback: 0 xref(s)
+CHAIN Ps4RuntimePorts::tickBootVideo: 1 xref(s)
+CHAIN Ps4VideoPresentation::tick: 2 xref(s)

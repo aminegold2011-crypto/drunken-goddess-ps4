@@ -1,0 +1,41 @@
+agent-55 fix05 round 2: independent owner-adapter Orbis ELF closure verification (verify_closure.py)
+ARTIFACT drunken_goddess.elf: 10142000 bytes sha256=47f0e481a8566beeb69c3905f0c514b52eab5a57018139da8a0769606f301607
+ARTIFACT drunken_goddess.oelf: 10391216 bytes sha256=d1eeb672680acccfb387c78b2c706c99216b810e01c6af11d8b45c2290f8c2c0
+ARTIFACT drunken_goddess.eboot.bin: 8330016 bytes sha256=69e9e507d280a0d63b38f4de080a347377f069789cb8fd4be1b6e9a4495531a8
+ARTIFACT IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg: 10944512 bytes sha256=6591d1784b63866631a35665dde519b89376dd65df4f360f685e4b0b195296a7
+SELF magic eboot: 4f153d1d (fSELF)
+HOOK _ZN2dg5video23ps4OpenH264HookCompiledEv: va=0x4cb220 size=8 bytes=554889e5b0015dc3 compiled_true=True
+HOOK _ZN2dg5video18aacDecoderCompiledEv: va=0x4b4660 size=8 bytes=554889e5b0015dc3 compiled_true=True
+VIDEO_LIB WelsCreateDecoder: va=0x4de8d0 size=52 type=2 defined_in_text=True
+VIDEO_LIB WelsDestroyDecoder: va=0x4de910 size=18 type=2 defined_in_text=True
+AUDIO_LIB aacDecoder_Open: va=0x5303d0 size=495 type=2 defined_in_text=True
+AUDIO_LIB aacDecoder_ConfigRaw: va=0x52fa80 size=153 type=2 defined_in_text=True
+AUDIO_LIB aacDecoder_Fill: va=0x530970 size=116 type=2 defined_in_text=True
+AUDIO_LIB aacDecoder_DecodeFrame: va=0x5309f0 size=7368 type=2 defined_in_text=True
+AUDIO_LIB aacDecoder_Close: va=0x5308e0 size=139 type=2 defined_in_text=True
+AUDIO_LIB aacDecoder_SetParam: va=0x52fcf0 size=1013 type=2 defined_in_text=True
+AUDIO_LIB aacDecoder_GetStreamInfo: va=0x5326c0 size=10 type=2 defined_in_text=True
+SOURCE OPEN OVERLOADS:
+  _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNS0_10Mp4DemuxerEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE va=0x4c7b20 size=2007 [demuxer-borrowing (owner adapter)]
+  _ZZN2dg5video22Mp4MovieAudioPcmSource4openERKNS0_10Mp4DemuxerEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEEENK3$_0clERKSB_ va=0x4c8300 size=53 [demuxer-borrowing (owner adapter)]
+  path-based open(std::string) present: False
+VTABLE _ZTVN2dg5video22Mp4MovieAudioPcmSourceE relocations (SHT_RELA):
+  0x7a3ec0: type=8 -> 0x7a3ef0 _ZTIN2dg5video22Mp4MovieAudioPcmSourceE
+  0x7a3ec8: type=8 -> 0x4c7890 _ZN2dg5video22Mp4MovieAudioPcmSourceD1Ev
+  0x7a3ed0: type=8 -> 0x4c7af0 _ZN2dg5video22Mp4MovieAudioPcmSourceD0Ev
+  0x7a3ed8: type=8 -> 0x4c8450 _ZN2dg5video22Mp4MovieAudioPcmSource6seekToEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  0x7a3ee0: type=8 -> 0x4c8ba0 _ZN2dg5video22Mp4MovieAudioPcmSource7readPcmEPsm
+  0x7a3ee8: type=8 -> 0x4c8d20 _ZNK2dg5video22Mp4MovieAudioPcmSource5atEndEv
+VTABLE slot roles: 0x7a3ec8=~D1, 0x7a3ed0=~D0 (deleting), 0x7a3ed8=seekTo, 0x7a3ee0=readPcm, 0x7a3ee8=atEnd
+CHAIN SYMBOLS:
+  DEFINED 0x4c7b20 size=2007 _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNS0_10Mp4DemuxerEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE
+  DEFINED 0x4be7b0 size=1318 _ZN2dg5video10Mp4Demuxer8openFileERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_
+  DEFINED 0x3d7860 size=1117 _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_
+  DEFINED 0x3d7cc0 size=398 _ZN2dg7runtime18MovieAudioPlayback5startEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  DEFINED 0x3d7e50 size=396 _ZN2dg7runtime18MovieAudioPlayback4seekEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  DEFINED 0x3d80a0 size=576 _ZN2dg7runtime13mixMovieAudioEPNS0_18MovieAudioPlaybackEPfm
+  DEFINED 0xd91c0 size=124 _ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm
+  DEFINED 0x42eb10 size=37 _ZN2dg5audio15Ps4AudioRuntime16openWithCallbackERKNS0_9AudioSpecEPFvPvPfmES5_PNSt3__112basic_stringIcNS9_11char_traitsIcEENS9_9allocatorIcEEEE
+  DEFINED 0xdf680 size=454 _ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  DEFINED 0xdf4d0 size=422 _ZN2dg6ps4app15Ps4RuntimePorts12playBootLogoENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE
+  DEFINED 0x408f20 size=1675 _ZN2dg7runtime20Ps4VideoPresentation4tickEdRKNSt3__18functionIFbRNS_6render8RendererERKNS4_3ps422Ps4VideoPresentContextEPNS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEE
