@@ -1,0 +1,110 @@
+{
+ "schema": "tam24-agent42-tam19-audit/1",
+ "task": "tam19",
+ "branch": "origin/agent-47/tam19",
+ "report": "reports/taming/tam19.md",
+ "verdict": "INCOMPLETE / NOT ACCEPTABLE AS FINAL: report is an unresolved placeholder (25 lines, 902 chars / 904 bytes) with pending sections; no overrides, no blockers.json, no manifest.json, no before/after verification JSON. Only baseline evidence + tools were pushed. Board done record is 'auto: validated idle delivery'.",
+ "report_lines": 25,
+ "report_chars": 902,
+ "report_placeholder_lines": [
+  "(pending final verification)",
+  "(pending final overrides/blockers)",
+  "(pending fresh full-tree before/after compile)",
+  "(pending)"
+ ],
+ "files_on_branch": [
+  "reports/taming/tam19.md",
+  "taming/tam19/evidence/compile_baseline.json",
+  "taming/tam19/notes/owner-notes.md",
+  "taming/tam19/tools/build_manifest.py",
+  "taming/tam19/tools/compile_real.py",
+  "taming/tam19/tools/extract_baseline.py",
+  "taming/tam19/tools/ilsplit.py",
+  "taming/tam19/tools/map.py",
+  "taming/tam19/tools/method_map.py",
+  "taming/tam19/tools/norm_ilspy.py",
+  "taming/tam19/tools/split_il.py",
+  "taming/tam19/tools/tryfile.py",
+  "taming/tam19/tools/verify_compile.py",
+  "taming/tam19/tools/verify_tam19.py"
+ ],
+ "missing_deliverables": [
+  "overrides/ (or documented blockers.json)",
+  "evidence/roslyn/manifest.json",
+  "before/after full-tree verification JSON",
+  "final report sections"
+ ],
+ "baseline_evidence": {
+  "claimed": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "independent": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers_true": 271
+  },
+  "per_file_errors_equal_after_key_normalization": true,
+  "per_file_markers_equal": true,
+  "error_key_prefix_inconsistency": [
+   "work/tam19_a47/baseline_tree/"
+  ],
+  "note": "all per_file_errors keys carry the work-tree prefix while per_file_markers keys are tree-relative; totals and normalized maps match independent baseline exactly (12849e / 111f / 23496mk)."
+ },
+ "cluster_e_baseline": [
+  {
+   "path": "ResultPanel.cs",
+   "errors": 216,
+   "markers": 338
+  },
+  {
+   "path": "WRMY/Lobby/HStatusPage.cs",
+   "errors": 212,
+   "markers": 412
+  },
+  {
+   "path": "WRMY/Lobby/TimeSlotCard.cs",
+   "errors": 203,
+   "markers": 311
+  },
+  {
+   "path": "ArinMood.cs",
+   "errors": 184,
+   "markers": 361
+  },
+  {
+   "path": "WRMY/Lobby/ProfileArinLook.cs",
+   "errors": 182,
+   "markers": 302
+  },
+  {
+   "path": "S1Massage.cs",
+   "errors": 181,
+   "markers": 202
+  }
+ ],
+ "cluster_e_totals": {
+  "errors": 1178,
+  "markers": 1926
+ },
+ "board_done": {
+  "agent": 47,
+  "branch": "agent-47/tam19",
+  "report": "reports/taming/tam19.md",
+  "progress": 100,
+  "status": "done",
+  "task": "tam19",
+  "ts": "2027-01-01T14:18:05Z",
+  "note": "auto: validated idle delivery"
+ },
+ "recommendation": "Reopen/reassign tam19 before wave-3 closeout: 6 cluster-E files (1178 errors / 1926 markers) have no override and no blocker evidence; placeholder report violates acceptance."
+}

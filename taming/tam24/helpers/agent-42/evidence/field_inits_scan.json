@@ -1,0 +1,192 @@
+{
+ "ArinNextPanel.cs": [
+  {
+   "field": "rowFontSize",
+   "baseline_ctor_value": "24",
+   "resolved": "24",
+   "kind": "raw_bits_in_baseline"
+  }
+ ],
+ "Lobby/DateSkip/DateSkipController.cs": [
+  {
+   "field": "cellSize",
+   "baseline_ctor_value": "(Vector2)1120403456",
+   "resolved": "(Vector2)1120403456",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "previewDay",
+   "baseline_ctor_value": "15",
+   "resolved": "15",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "previewArinDay",
+   "baseline_ctor_value": "20",
+   "resolved": "20",
+   "kind": "raw_bits_in_baseline"
+  }
+ ],
+ "M1Massage.cs": [
+  {
+   "field": "actions",
+   "baseline_ctor_value": "list",
+   "resolved": "new List<M1Action>()",
+   "kind": "NOT_ASSIGNED_IN_OVERRIDE"
+  },
+  {
+   "field": "undressPushed",
+   "baseline_ctor_value": "new bool[2]",
+   "resolved": "new bool[2]",
+   "kind": "NOT_ASSIGNED_IN_OVERRIDE"
+  }
+ ],
+ "MapManager.cs": [
+  {
+   "field": "landryRoom",
+   "baseline_ctor_value": "(Vector2)3274244096L",
+   "resolved": "(Vector2)3274244096L",
+   "kind": "raw_bits_in_baseline"
+  }
+ ],
+ "MassageModeUI.cs": [
+  {
+   "field": "savedPositions",
+   "baseline_ctor_value": "new List<(RectTransform, Vector3, Vector2)>()",
+   "resolved": "new List<(RectTransform, Vector3, Vector2)>()",
+   "override_assignments": [
+    "new List<(RectTransform rect, Vector3 position, Vector2 sizeDelta)>()"
+   ],
+   "kind": "value_differs"
+  }
+ ],
+ "ModeRuleHint.cs": [
+  {
+   "field": "panelOffset",
+   "baseline_ctor_value": "(Vector2)1106247680",
+   "resolved": "(Vector2)1106247680",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "titleFontSize",
+   "baseline_ctor_value": "26",
+   "resolved": "26",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "fontSize",
+   "baseline_ctor_value": "21",
+   "resolved": "21",
+   "kind": "raw_bits_in_baseline"
+  }
+ ],
+ "MRouteMassage.cs": [
+  {
+   "field": "limitZoneWidth",
+   "baseline_ctor_value": "(Vector2)1050253722",
+   "resolved": "(Vector2)1050253722",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "mZoneWidth",
+   "baseline_ctor_value": "(Vector2)1034147594",
+   "resolved": "(Vector2)1034147594",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "properWidth",
+   "baseline_ctor_value": "(Vector2)1041865114",
+   "resolved": "(Vector2)1041865114",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "harshShare",
+   "baseline_ctor_value": "(Vector2)1050253722",
+   "resolved": "(Vector2)1050253722",
+   "kind": "raw_bits_in_baseline"
+  }
+ ],
+ "WRMY/Lobby/AnalPulse.cs": [
+  {
+   "field": "OpenTime",
+   "baseline_ctor_value": "(Vector2)1057803469",
+   "resolved": "(Vector2)1057803469",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "Strength",
+   "baseline_ctor_value": "(Vector2)1057803469",
+   "resolved": "(Vector2)1057803469",
+   "kind": "raw_bits_in_baseline"
+  }
+ ],
+ "WRMY/Lobby/ChatTable.cs": [
+  {
+   "field": "file",
+   "baseline_ctor_value": "(string)0",
+   "resolved": "(string)0",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "file",
+   "baseline_ctor_value": "(string)0",
+   "resolved": "(string)0",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "file",
+   "baseline_ctor_value": "(string)0",
+   "resolved": "(string)0",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "Talks",
+   "baseline_ctor_value": "array",
+   "resolved": "new ChatEntry[4]",
+   "kind": "NOT_ASSIGNED_IN_OVERRIDE"
+  }
+ ],
+ "WRMY/Lobby/SpeakerFocus.cs": [
+  {
+   "field": "_actors",
+   "baseline_ctor_value": "actors",
+   "resolved": "actors",
+   "override_assignments": [
+    "new Dictionary<Transform, Actor>()"
+   ],
+   "kind": "value_differs"
+  },
+  {
+   "field": "Nudges",
+   "baseline_ctor_value": "nudges",
+   "resolved": "nudges",
+   "override_assignments": [
+    "new Dictionary<Transform, Vector2>()"
+   ],
+   "kind": "value_differs"
+  },
+  {
+   "field": "Zooms",
+   "baseline_ctor_value": "zooms",
+   "resolved": "zooms",
+   "override_assignments": [
+    "new Dictionary<Transform, float>()"
+   ],
+   "kind": "value_differs"
+  }
+ ],
+ "WRMY/Opening/OpeningIntro.cs": [
+  {
+   "field": "markSize",
+   "baseline_ctor_value": "(Vector2)1118437376",
+   "resolved": "(Vector2)1118437376",
+   "kind": "raw_bits_in_baseline"
+  },
+  {
+   "field": "voiceFontSize",
+   "baseline_ctor_value": "44",
+   "resolved": "44",
+   "kind": "raw_bits_in_baseline"
+  }
+ ]
+}

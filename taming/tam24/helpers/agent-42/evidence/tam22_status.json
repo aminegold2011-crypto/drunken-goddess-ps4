@@ -1,0 +1,278 @@
+{
+ "schema": "tam24-agent42-tam22-status/1",
+ "task": "tam22",
+ "cluster_size": 30,
+ "cluster": [
+  "WRMY/Opening/OpeningIntro.cs",
+  "SMMassage.cs",
+  "WRMY/Lobby/SpeakerFocus.cs",
+  "Lobby/DateSkip/DateSkipController.cs",
+  "ModeRuleHint.cs",
+  "SubPoseTogglePill.cs",
+  "UIManager.cs",
+  "Lobby/DateSkip/DateSkipSidePanel.cs",
+  "M1Massage.cs",
+  "WRMY/Lobby/StandingFace.cs",
+  "OptionButtons.cs",
+  "MapManager.cs",
+  "ArinNextPanel.cs",
+  "StatusPageBuilder.cs",
+  "LockerMiniGame/ArinLobbyFlow.cs",
+  "MRouteMassage.cs",
+  "Reception/Controllers/PlayerController.cs",
+  "Reception/UI/ObedienceLevelHint.cs",
+  "WRMY/Lobby/ChatTable.cs",
+  "WRMY/Lobby/HStatus.cs",
+  "WRMY/Lobby/StartButtonGlow.cs",
+  "OrderSlotDrag.cs",
+  "Reception/Controllers/PlayerActionSequencer.cs",
+  "MassageModeUI.cs",
+  "LockerMiniGame/TimerGauge.cs",
+  "WRMY/Lobby/FertilityIcon.cs",
+  "WRMY/Lobby/AnalPulse.cs",
+  "WRMY/Lobby/EroUnlocks.cs",
+  "LanguageManager.cs",
+  "WRMY/Lobby/DanaLaundryDay.cs"
+ ],
+ "owner_branch": {
+  "ref": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "overrides": 24
+ },
+ "openingintro_branch": {
+  "ref": "origin/agent-55/help-tam22",
+  "commit": "acbc15d7aaa97ea1cc6b711770f7854a9d70d85c",
+  "present_on_owner_branch": false,
+  "file": "WRMY/Opening/OpeningIntro.cs",
+  "sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+  "bytes": 31863
+ },
+ "verified_override_count": 25,
+ "verified_override_list": [
+  "ArinNextPanel.cs",
+  "LanguageManager.cs",
+  "Lobby/DateSkip/DateSkipController.cs",
+  "Lobby/DateSkip/DateSkipSidePanel.cs",
+  "LockerMiniGame/TimerGauge.cs",
+  "M1Massage.cs",
+  "MRouteMassage.cs",
+  "MapManager.cs",
+  "MassageModeUI.cs",
+  "ModeRuleHint.cs",
+  "OrderSlotDrag.cs",
+  "Reception/Controllers/PlayerController.cs",
+  "Reception/UI/ObedienceLevelHint.cs",
+  "StatusPageBuilder.cs",
+  "SubPoseTogglePill.cs",
+  "WRMY/Lobby/AnalPulse.cs",
+  "WRMY/Lobby/ChatTable.cs",
+  "WRMY/Lobby/DanaLaundryDay.cs",
+  "WRMY/Lobby/EroUnlocks.cs",
+  "WRMY/Lobby/FertilityIcon.cs",
+  "WRMY/Lobby/HStatus.cs",
+  "WRMY/Lobby/SpeakerFocus.cs",
+  "WRMY/Lobby/StandingFace.cs",
+  "WRMY/Lobby/StartButtonGlow.cs",
+  "WRMY/Opening/OpeningIntro.cs"
+ ],
+ "missing_count": 5,
+ "missing_files": [
+  {
+   "path": "SMMassage.cs",
+   "baseline_errors": 109,
+   "baseline_markers": 174,
+   "pushed_override_found": false
+  },
+  {
+   "path": "UIManager.cs",
+   "baseline_errors": 103,
+   "baseline_markers": 169,
+   "pushed_override_found": false
+  },
+  {
+   "path": "OptionButtons.cs",
+   "baseline_errors": 93,
+   "baseline_markers": 175,
+   "pushed_override_found": false
+  },
+  {
+   "path": "LockerMiniGame/ArinLobbyFlow.cs",
+   "baseline_errors": 84,
+   "baseline_markers": 146,
+   "pushed_override_found": false
+  },
+  {
+   "path": "Reception/Controllers/PlayerActionSequencer.cs",
+   "baseline_errors": 59,
+   "baseline_markers": 209,
+   "pushed_override_found": false
+  }
+ ],
+ "missing_totals": {
+  "errors": 448,
+  "markers": 873
+ },
+ "cluster_baseline_totals": {
+  "errors": 2399,
+  "markers": 4522
+ },
+ "owner_report_remaining_claimed": {
+  "count": 6,
+  "errors": 560,
+  "markers": 1110,
+  "note": "owner report lists OpeningIntro + the 5 pending files; OpeningIntro has since landed on agent-55/help-tam22"
+ },
+ "pushed_help_tam22_branches_checked": [
+  "agent-41/help-tam22 (bac53677)",
+  "agent-43/help-tam22 (14458155)",
+  "agent-44/help-tam22 (e919505a)",
+  "agent-47/help-tam22 (e6f3b591)",
+  "agent-48/help-tam22 (f2c01682)",
+  "agent-50/help-tam22 (4ea26f24)",
+  "agent-51/help-tam22 (a139ef97)",
+  "agent-53/help-tam22 (7120197f)",
+  "agent-55/help-tam22 (acbc15d7)"
+ ],
+ "board_done": {
+  "agent": 57,
+  "branch": "agent-57/tam22",
+  "report": "reports/taming/tam22.md",
+  "progress": 100,
+  "status": "done",
+  "task": "tam22",
+  "ts": "2027-01-01T19:17:32Z",
+  "note": "auto: validated idle delivery",
+  "finding": "board shows done before a55 OpeningIntro helper-done (19:26:46Z) and with 24/30 overrides on owner branch; 5 cluster files never delivered and not covered by evidence-backed blockers"
+ },
+ "owner_evidence_24_match": {
+  "targets_compared": 24,
+  "mismatches": 0
+ },
+ "compile_owner24": {
+  "baseline": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers_reported": 275,
+   "files_zero_error_zero_markers_norm": 271,
+   "zero_error_norm": 277,
+   "markers_total": 23496,
+   "hard_markers_total": 0,
+   "hard_marker_files": []
+  },
+  "after": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 11010,
+   "files_with_errors": 87,
+   "files_zero_error": 301,
+   "files_zero_error_zero_markers_reported": 299,
+   "files_zero_error_zero_markers_norm": 295,
+   "zero_error_norm": 301,
+   "markers_total": 20084,
+   "hard_markers_total": 0,
+   "hard_marker_files": []
+  },
+  "delta": {
+   "errors": -1839,
+   "files_with_errors": -24,
+   "files_zero_error": 24,
+   "files_zero_error_zero_markers_norm": 24,
+   "markers": -3412,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -1839,
+   "sum_target_error_delta": -1839,
+   "sum_non_target_error_delta": 0,
+   "error_delta_conserved": true,
+   "total_marker_delta": -3412,
+   "sum_target_marker_delta": -3412,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_error_regressions_in_other_files": true,
+   "zero_marker_regressions_in_other_files": true,
+   "zero_hard_marker_regressions": true,
+   "all_conserved_with_zero_regressions": true
+  },
+  "isolation_summary": {
+   "checked": 24,
+   "isolated_clean": 23,
+   "isolated_not_clean": {
+    "Lobby/DateSkip/DateSkipController.cs": {
+     "errors": 9,
+     "markers": 0,
+     "hard": 0,
+     "tree_errors": 12753
+    }
+   }
+  },
+  "isolation_note": "DateSkipController alone gives 9 CS0122 because it depends on the internal members published by the clean DateSkipSidePanel pair; combined 24/24 and 25/25 compile clean (pair proof also in a41 report)."
+ },
+ "compile_plus25": {
+  "baseline": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers_reported": 275,
+   "files_zero_error_zero_markers_norm": 271,
+   "zero_error_norm": 277,
+   "markers_total": 23496,
+   "hard_markers_total": 0,
+   "hard_marker_files": []
+  },
+  "after": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 10898,
+   "files_with_errors": 86,
+   "files_zero_error": 302,
+   "files_zero_error_zero_markers_reported": 300,
+   "files_zero_error_zero_markers_norm": 296,
+   "zero_error_norm": 302,
+   "markers_total": 19847,
+   "hard_markers_total": 0,
+   "hard_marker_files": []
+  },
+  "delta": {
+   "errors": -1951,
+   "files_with_errors": -25,
+   "files_zero_error": 25,
+   "files_zero_error_zero_markers_norm": 25,
+   "markers": -3649,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -1951,
+   "sum_target_error_delta": -1951,
+   "sum_non_target_error_delta": 0,
+   "error_delta_conserved": true,
+   "total_marker_delta": -3649,
+   "sum_target_marker_delta": -3649,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_error_regressions_in_other_files": true,
+   "zero_marker_regressions_in_other_files": true,
+   "zero_hard_marker_regressions": true,
+   "all_conserved_with_zero_regressions": true
+  },
+  "clean_targets": 25,
+  "override_count": 25,
+  "all_overrides_zero_active_and_hard_markers": true,
+  "hypothesis_lines_total": 222,
+  "targets_with_hypothesis_labels": 25
+ },
+ "audited_at_utc": "2027-01-01T19:37:22Z"
+}

@@ -1,0 +1,90 @@
+{
+ "schema": "tam24-agent42-finding/1",
+ "severity": "high",
+ "status": "confirmed_static_defect (compile metrics clean; runtime-null fields)",
+ "task": "tam22",
+ "file": "M1Massage.cs",
+ "override_sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+ "override_bytes": 17396,
+ "branches_with_identical_blob": [
+  "origin/agent-57/tam22:taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs",
+  "origin/agent-48/help-tam22:taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs"
+ ],
+ "git_blob": "9227d15e62354e5cb0792482d5a255685a96d146",
+ "defect": "Explicit constructor M1Massage() (RVA 0x66758) was dropped. Readonly fields 'actions' and 'undressPushed' are declared without initializers and assigned nowhere in the override.",
+ "override_evidence": {
+  "line_125": "private readonly List<M1Action> actions;",
+  "line_137": "private readonly bool[] undressPushed;",
+  "constructor_present_in_override": false,
+  "assignments_to_actions": [],
+  "assignments_to_undressPushed": [],
+  "uses_of_actions": [
+   "line 263: foreach (M1Action action in actions)",
+   "line 627: actions.Add(new M1Action"
+  ],
+  "uses_of_undressPushed": [
+   "line 225: undressPushed[1] = false;",
+   "line 226: undressPushed[0] = false;",
+   "line 467: else if (50f < nowPlayer.m || 50f < State.orgasm || undressPushed[top ? 0 : 1])"
+  ]
+ },
+ "baseline_evidence": {
+  "file_sha256": "7307280039a98ec9692d9d9d55d7c472d7d817dfad7e327e7e576294614b9dcf",
+  "ctor": [
+   "line 1947: public M1Massage()",
+   "line 1948: {",
+   "line 1949: List<M1Action> list = new List<M1Action>();",
+   "line 1950: actions = list;",
+   "line 1951: undressPushed = new bool[2];",
+   "line 1952: base._002Ector();",
+   "line 1953: }"
+  ]
+ },
+ "ilspy_evidence": {
+  "path": "C:\\taming\\ilspy_all\\M1Massage.cs",
+  "ctor": [
+   "line 1968: public M1Massage()",
+   "line 1969: {",
+   "line 1970: List<M1Action> list = new List<M1Action>();",
+   "line 1971: actions = list;",
+   "line 1972: bool[] array = new bool[2];",
+   "line 1973: undressPushed = array;",
+   "line 1974: ((MonoBehaviour)this)._002Ector();",
+   "line 1975: }"
+  ]
+ },
+ "runtime_impact": [
+  "ActionOrderManager.cs:1129-1131 creates the component with gameObject.AddComponent<M1Massage>(); the implicit C# ctor leaves both private readonly fields null.",
+  "M1Massage.Awake() (override lines 193-198) calls LoadTable() (lines 594-642); when Resources/M1Table loads, line 627 executes actions.Add(new M1Action {...}) -> NullReferenceException.",
+  "If the table is missing, Begin() (lines 217-239) lines 225-226 write undressPushed[1]=false / undressPushed[0]=false -> NullReferenceException.",
+  "Even if those are bypassed, Refresh()/PlayRoutine() iterate 'actions' (line 263 foreach) -> NullReferenceException.",
+  "compile_real.py suppresses warning CS0649 (-nowarn:...,CS0649,...), so the missing initialization is invisible in the 0-error/0-marker compile metrics."
+ ],
+ "hypothesis_notes_in_override_header": [
+  "// expressions are HYPOTHESIS: Cpp2IL dropped the loads (uninitialized locals /"
+ ],
+ "cmp_ctor_note_in_header": [
+  "//   .ctor 0x66758; compiler-generated iterator MoveNext bodies (not written"
+ ],
+ "suggested_fix": "Restore the parameterless constructor setting both fields (or use field initializers).",
+ "suggested_diff_file": "suggested_fixes/M1Massage_ctor_init.diff",
+ "fix_verification": {
+  "fixed_file_sha256": "63a1247e2b4db804fec68acb0b36454189a674fedb8fa100ef42d8103267d032",
+  "after_metrics_unchanged": {
+   "errors": 10898,
+   "files_with_errors": 86,
+   "files_zero_error": 302,
+   "files_zero_error_zero_markers_norm": 296,
+   "markers_total": 19847,
+   "hard_markers_total": 0
+  },
+  "clean_targets": 25,
+  "override_count": 25,
+  "regressions": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  }
+ },
+ "recommendation": "REJECT/quarantine tam22 M1Massage.cs for wave-3 merged candidate until constructor initialization is restored; re-run merged compile after fix (expected metrics identical, 10898e/19847mk for the 25 verified overrides)."
+}

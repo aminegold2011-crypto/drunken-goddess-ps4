@@ -1,0 +1,14 @@
+--- a/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs
++++ b/taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/M1Massage.cs
+@@ -640,4 +640,11 @@
+ 			Debug.LogError("[M1] Resources/M1Table.csv not found");
+ 		}
+ 	}
++
++	public M1Massage()
++	{
++		actions = new List<M1Action>();
++		undressPushed = new bool[2];
++	}
++
+ }

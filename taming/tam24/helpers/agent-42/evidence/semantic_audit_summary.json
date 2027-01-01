@@ -1,0 +1,171 @@
+{
+ "schema": "tam24-agent42-semantic-summary/1",
+ "scope": "25 verified tam22 overrides (24 owner + OpeningIntro) vs wave-3 baseline + ILSpy decompile",
+ "files": 25,
+ "real_non_generated_missing_methods": 0,
+ "note_missing_methods": "all remaining missing methods are compiler-generated nested iterator state machines (<X>d__N) rewritten as C# yield methods; original non-generated methods/ctors/properties/fields all present by name (0 missing after filtering).",
+ "missing_field_false_positives_auto_events": [
+  "LanguageManager::m_OnLanguageChanged replaced by public static event Action OnLanguageChanged (auto-event backing field)",
+  "MapManager::m_Arrived replaced by public event Action<Vector2> Arrived (auto-event backing field)",
+  "EroUnlocks::m_Changed replaced by public static event Action Changed (auto-event backing field)"
+ ],
+ "stubbed_or_trivial_methods": [
+  {
+   "path": "Lobby/DateSkip/DateSkipController.cs",
+   "key": "DateSkipController::_003CRunSkip_003Ed__54::Reset()",
+   "baseline_body": {
+    "len": 135,
+    "stmts": 4,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": false
+   },
+   "override_body": {
+    "len": 32,
+    "stmts": 1,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": true
+   }
+  },
+  {
+   "path": "Lobby/DateSkip/DateSkipController.cs",
+   "key": "_003CRunSkip_003Ed__54::Reset()",
+   "baseline_body": {
+    "len": 135,
+    "stmts": 4,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": false
+   },
+   "override_body": {
+    "len": 32,
+    "stmts": 1,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": true
+   }
+  },
+  {
+   "path": "MapManager.cs",
+   "key": "MapManager::_003CMoveCoroutine_003Ed__74::Reset()",
+   "baseline_body": {
+    "len": 135,
+    "stmts": 4,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": false
+   },
+   "override_body": {
+    "len": 32,
+    "stmts": 1,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": true
+   }
+  },
+  {
+   "path": "MapManager.cs",
+   "key": "MapManager::MapManager()",
+   "baseline_body": {
+    "len": 77,
+    "stmts": 4,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": false
+   },
+   "override_body": {
+    "len": 0,
+    "stmts": 0,
+    "empty": true,
+    "trivial_return": false,
+    "throw_only": false
+   }
+  },
+  {
+   "path": "MapManager.cs",
+   "key": "_003CMoveCoroutine_003Ed__74::Reset()",
+   "baseline_body": {
+    "len": 135,
+    "stmts": 4,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": false
+   },
+   "override_body": {
+    "len": 32,
+    "stmts": 1,
+    "empty": false,
+    "trivial_return": false,
+    "throw_only": true
+   }
+  }
+ ],
+ "stubbed_method_classification": {
+  "compiler_generated_iterator_Reset": [
+   "Lobby/DateSkip/DateSkipController.cs <RunSkip>d__54 IEnumerator.Reset(): throw NotSupportedException (standard compiler-generated iterator stub)",
+   "MapManager.cs <MoveCoroutine>d__74 IEnumerator.Reset(): throw NotSupportedException (standard compiler-generated iterator stub)"
+  ],
+  "false_positive_empty_ctor": [
+   "MapManager.cs public MapManager(): empty explicit ctor; all lifted ctor field stores were moved to field initializers (moveDuration=2f, lobby=(0,0), hall=(-650,-269), landryRoom=(-169,-447)) which are present at lines 296/313 and comments lines 817-819"
+  ],
+  "real_defects_in_this_scan": 0,
+  "note": "the M1Massage missing-ctor defect was found by the constructor/field-initializer audit (check_field_inits.py), not by the method-body scan; see m1massage_ctor_bug.json."
+ },
+ "constructor_initialization_defect": {
+  "path": "M1Massage.cs",
+  "fields": [
+   "actions",
+   "undressPushed"
+  ],
+  "baseline": "public M1Massage(): actions = new List<M1Action>(); undressPushed = new bool[2]();",
+  "override": "readonly fields declared with no initializer and no constructor -> null at runtime",
+  "evidence_file": "evidence/m1massage_ctor_bug.json"
+ },
+ "resolved_raw_bit_fields_documented_in_overrides": {
+  "note": "Cpp2IL raw-bit ctor constants were resolved to concrete values in override field initializers (with HYPOTHESIS/recovery comments where inferred)",
+  "files": [
+   "ArinNextPanel.cs",
+   "Lobby/DateSkip/DateSkipController.cs",
+   "M1Massage.cs",
+   "MRouteMassage.cs",
+   "MapManager.cs",
+   "MassageModeUI.cs",
+   "ModeRuleHint.cs",
+   "WRMY/Lobby/AnalPulse.cs",
+   "WRMY/Lobby/ChatTable.cs",
+   "WRMY/Lobby/SpeakerFocus.cs",
+   "WRMY/Opening/OpeningIntro.cs"
+  ]
+ },
+ "hypothesis_lines_total": 222,
+ "per_file_hypothesis_lines": {
+  "ArinNextPanel.cs": 35,
+  "LanguageManager.cs": 1,
+  "Lobby/DateSkip/DateSkipController.cs": 8,
+  "Lobby/DateSkip/DateSkipSidePanel.cs": 38,
+  "LockerMiniGame/TimerGauge.cs": 1,
+  "M1Massage.cs": 9,
+  "MapManager.cs": 22,
+  "MassageModeUI.cs": 1,
+  "ModeRuleHint.cs": 10,
+  "MRouteMassage.cs": 6,
+  "OrderSlotDrag.cs": 1,
+  "Reception/Controllers/PlayerController.cs": 2,
+  "Reception/UI/ObedienceLevelHint.cs": 1,
+  "StatusPageBuilder.cs": 11,
+  "SubPoseTogglePill.cs": 18,
+  "WRMY/Lobby/AnalPulse.cs": 4,
+  "WRMY/Lobby/ChatTable.cs": 2,
+  "WRMY/Lobby/DanaLaundryDay.cs": 1,
+  "WRMY/Lobby/EroUnlocks.cs": 1,
+  "WRMY/Lobby/FertilityIcon.cs": 7,
+  "WRMY/Lobby/HStatus.cs": 5,
+  "WRMY/Lobby/SpeakerFocus.cs": 2,
+  "WRMY/Lobby/StandingFace.cs": 2,
+  "WRMY/Lobby/StartButtonGlow.cs": 11,
+  "WRMY/Opening/OpeningIntro.cs": 23
+ },
+ "all_overrides_have_hypothesis_labels": true,
+ "hard_or_active_markers_in_overrides": 0
+}

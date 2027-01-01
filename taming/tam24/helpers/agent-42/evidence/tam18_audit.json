@@ -1,0 +1,311 @@
+{
+ "schema": "tam24-agent42-tam18-audit/1",
+ "task": "tam18",
+ "branch": "origin/agent-6/tam18",
+ "report": "reports/taming/tam18.md",
+ "verdict": "blocker evidence counts/hashes reproduce independently; manifest hash table is stale for LF-normalized committed blobs (proven CRLF cause); low-severity evidence-integrity finding.",
+ "baseline_independent": {
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers_true": 271,
+  "reported_scalar_quirk": 271,
+  "markers_total": 23496
+ },
+ "targets": [
+  {
+   "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "claimed_before_errors": 269,
+   "independent_before_errors": 269,
+   "claimed_before_markers": 395,
+   "independent_before_markers": 395,
+   "counts_match": true,
+   "claimed_baseline_sha256": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce",
+   "independent_baseline_sha256": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce",
+   "sha_match": true,
+   "override_files_present": 0
+  },
+  {
+   "path": "SleepCutController.cs",
+   "claimed_before_errors": 248,
+   "independent_before_errors": 248,
+   "claimed_before_markers": 391,
+   "independent_before_markers": 391,
+   "counts_match": true,
+   "claimed_baseline_sha256": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259",
+   "independent_baseline_sha256": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259",
+   "sha_match": true,
+   "override_files_present": 0
+  },
+  {
+   "path": "TooltipPanel.cs",
+   "claimed_before_errors": 248,
+   "independent_before_errors": 248,
+   "claimed_before_markers": 440,
+   "independent_before_markers": 440,
+   "counts_match": true,
+   "claimed_baseline_sha256": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+   "independent_baseline_sha256": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+   "sha_match": true,
+   "override_files_present": 0
+  },
+  {
+   "path": "VoiceReferenceReel.cs",
+   "claimed_before_errors": 230,
+   "independent_before_errors": 230,
+   "claimed_before_markers": 310,
+   "independent_before_markers": 310,
+   "counts_match": true,
+   "claimed_baseline_sha256": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+   "independent_baseline_sha256": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+   "sha_match": true,
+   "override_files_present": 0
+  },
+  {
+   "path": "LockerMiniGame/LockerGameManager.cs",
+   "claimed_before_errors": 217,
+   "independent_before_errors": 217,
+   "claimed_before_markers": 536,
+   "independent_before_markers": 536,
+   "counts_match": true,
+   "claimed_baseline_sha256": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f",
+   "independent_baseline_sha256": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f",
+   "sha_match": true,
+   "override_files_present": 0
+  }
+ ],
+ "override_files_in_repo": 0,
+ "blockers_bytes": 77936,
+ "blockers_sha256_committed": "b3192fd2f74946637332a6dd7b88cf986ecaa5c11ceb9de0f74a750edbdc12b1",
+ "blockers_per_file": {
+  "WRMY/Legal/BuyFullVersionMenu.cs": {
+   "status": "blocked_documented",
+   "hard_note_count": 37,
+   "unresolved_address_count": 6,
+   "methods_with_loss_notes": 12,
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 259,
+    "markers": 114,
+    "note_categories": {
+     "unmanaged_memory_access": 44,
+     "unresolved_call": 32,
+     "indirect_call": 5
+    },
+    "note_calls": 81
+   }
+  },
+  "SleepCutController.cs": {
+   "status": "blocked_documented",
+   "hard_note_count": 27,
+   "unresolved_address_count": 10,
+   "methods_with_loss_notes": 17,
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 302,
+    "markers": 124,
+    "note_categories": {
+     "unmanaged_memory_access": 58,
+     "unresolved_call": 24,
+     "indirect_call": 3
+    },
+    "note_calls": 85
+   }
+  },
+  "TooltipPanel.cs": {
+   "status": "blocked_documented",
+   "hard_note_count": 50,
+   "unresolved_address_count": 4,
+   "methods_with_loss_notes": 9,
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 240,
+    "markers": 174,
+    "note_categories": {
+     "unmanaged_memory_access": 76,
+     "unresolved_call": 48,
+     "indirect_jump": 2
+    },
+    "note_calls": 126
+   }
+  },
+  "VoiceReferenceReel.cs": {
+   "status": "blocked_documented",
+   "hard_note_count": 23,
+   "unresolved_address_count": 5,
+   "methods_with_loss_notes": 15,
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 232,
+    "markers": 136,
+    "note_categories": {
+     "unmanaged_memory_access": 87,
+     "unresolved_call": 20,
+     "indirect_call": 2,
+     "indirect_jump": 1
+    },
+    "note_calls": 110
+   }
+  },
+  "LockerMiniGame/LockerGameManager.cs": {
+   "status": "blocked_documented",
+   "hard_note_count": 79,
+   "unresolved_address_count": 9,
+   "methods_with_loss_notes": 22,
+   "best_effort_normalized": {
+    "description": "work/tam18/trial3: ilspy_all decompile + norm_ilspy.py (strips //IL_, rewrites (Type)(ref x), backing fields, Object alias); 0 non-target regressions vs baseline",
+    "errors": 295,
+    "markers": 231,
+    "note_categories": {
+     "unresolved_call": 72,
+     "unmanaged_memory_access": 63,
+     "indirect_jump": 2,
+     "indirect_call": 5
+    },
+    "note_calls": 142
+   }
+  }
+ },
+ "manifest_findings": {
+  "entries_total": 11,
+  "entries_matching_committed_blob": 3,
+  "entries_mismatched": 8,
+  "mismatches_explained_by_crlf": 8,
+  "root_cause": "manifest.json was generated from Windows CRLF working-tree files; git committed LF-normalized blobs (.gitattributes text normalization), so bytes/sha256 differ for text files containing newline changes. Converting committed LF bytes to CRLF reproduces the manifest hash exactly for every mismatched entry.",
+  "entries": [
+   {
+    "kind": "evidence_files",
+    "name": "blockers.json",
+    "manifest_bytes": 81084,
+    "manifest_sha256": "23a4328b45049dbd0cf4e4ba58298a6df12c537e4cf606dfb1dba2fb3c9691ef",
+    "actual_bytes": 77936,
+    "actual_sha256": "b3192fd2f74946637332a6dd7b88cf986ecaa5c11ceb9de0f74a750edbdc12b1",
+    "matches_committed_blob": false,
+    "crlf_converted_sha256_matches_manifest": true,
+    "lf_sha256_matches_manifest": false
+   },
+   {
+    "kind": "evidence_files",
+    "name": "helpers_status.json",
+    "manifest_bytes": 1707,
+    "manifest_sha256": "25432ea7586dcfb4eb40e2bdf85a49fd686cb35fdfb5eb5a6755c371b177df25",
+    "actual_bytes": 1672,
+    "actual_sha256": "e4e0dbdb5b9b326d0300a98c4625350b8873179185d02d022df02e0f09e88786",
+    "matches_committed_blob": false,
+    "crlf_converted_sha256_matches_manifest": true,
+    "lf_sha256_matches_manifest": false
+   },
+   {
+    "kind": "evidence_files",
+    "name": "roslyn/compile_after.json",
+    "manifest_bytes": 19008,
+    "manifest_sha256": "4d36ff6a90020231e9d5a751ce0c48ea476b8dac3ae154fef2cb782a7e190e2e",
+    "actual_bytes": 18460,
+    "actual_sha256": "00c06f4c253402429c0c5d3530bc965bf859ddda8248bcb4158bbf07eaa46237",
+    "matches_committed_blob": false,
+    "crlf_converted_sha256_matches_manifest": true,
+    "lf_sha256_matches_manifest": false
+   },
+   {
+    "kind": "evidence_files",
+    "name": "roslyn/compile_before.json",
+    "manifest_bytes": 19008,
+    "manifest_sha256": "a6b09c3ded174e7bfe10dd68a264597e70c31c734850a1225fc62ee1160ba280",
+    "actual_bytes": 18460,
+    "actual_sha256": "701aee90df8a31edb22f2b8cfa2ee445642cc7c5630265ec27f059f7366689ab",
+    "matches_committed_blob": false,
+    "crlf_converted_sha256_matches_manifest": true,
+    "lf_sha256_matches_manifest": false
+   },
+   {
+    "kind": "evidence_files",
+    "name": "roslyn/verification.json",
+    "manifest_bytes": 4794,
+    "manifest_sha256": "6ddad8c9e26415a379cb5a1f00d9a8e8a876c290062db0496be3611c9f06a2f0",
+    "actual_bytes": 4612,
+    "actual_sha256": "2d67c107236d39a6472d1c829b5797d033850f651ba85e6c26f434484962443f",
+    "matches_committed_blob": false,
+    "crlf_converted_sha256_matches_manifest": true,
+    "lf_sha256_matches_manifest": false
+   },
+   {
+    "kind": "evidence_files",
+    "name": "trial3_best_effort.json",
+    "manifest_bytes": 2016,
+    "manifest_sha256": "3462e56db7f42211aa339d4b0106ac358e7ad202ee714b20fc54f33aeb3d5a65",
+    "actual_bytes": 1961,
+    "actual_sha256": "2cf7bbc0698937e6e111bc7f1899fda7c0195aa86173391d40650945cc84659e",
+    "matches_committed_blob": false,
+    "crlf_converted_sha256_matches_manifest": true,
+    "lf_sha256_matches_manifest": false
+   },
+   {
+    "kind": "tools",
+    "name": "analyze_blockers.py",
+    "manifest_bytes": 5942,
+    "manifest_sha256": "fa66d6239c9ac1b511d901ce6bce88a6fa54e23809501170028b5ade68b3ba28",
+    "actual_bytes": 5942,
+    "actual_sha256": "fa66d6239c9ac1b511d901ce6bce88a6fa54e23809501170028b5ade68b3ba28",
+    "matches_committed_blob": true,
+    "crlf_converted_sha256_matches_manifest": false,
+    "lf_sha256_matches_manifest": true
+   },
+   {
+    "kind": "tools",
+    "name": "best_effort_norm_ilspy.py",
+    "manifest_bytes": 1120,
+    "manifest_sha256": "57582ff007535f5b53ef0abafbdc3adea4d9a65b2af59c48c74efea99a506287",
+    "actual_bytes": 1102,
+    "actual_sha256": "357ba87eed6dbb9cf83cebc04f43c9dcd3e0b5115162b9db7e8eb43f2d63bfb8",
+    "matches_committed_blob": false,
+    "crlf_converted_sha256_matches_manifest": true,
+    "lf_sha256_matches_manifest": false
+   },
+   {
+    "kind": "tools",
+    "name": "build_evidence.py",
+    "manifest_bytes": 9443,
+    "manifest_sha256": "c83492c76cf608ac16c7d99f2f16d3d81af59f513fe2be45059a94008d8cd978",
+    "actual_bytes": 9443,
+    "actual_sha256": "c83492c76cf608ac16c7d99f2f16d3d81af59f513fe2be45059a94008d8cd978",
+    "matches_committed_blob": true,
+    "crlf_converted_sha256_matches_manifest": false,
+    "lf_sha256_matches_manifest": true
+   },
+   {
+    "kind": "tools",
+    "name": "compile_real.py",
+    "manifest_bytes": 3798,
+    "manifest_sha256": "5710de3bcf204d5857daf8a3bab38067a1ebf1d1772e496734a7a06907dcb921",
+    "actual_bytes": 3720,
+    "actual_sha256": "38ed3708ecbd36385b5fa8b54abca2ab835bda8675a71d4ef384465b8fa0d3d9",
+    "matches_committed_blob": false,
+    "crlf_converted_sha256_matches_manifest": true,
+    "lf_sha256_matches_manifest": false
+   },
+   {
+    "kind": "tools",
+    "name": "verify_tam18.py",
+    "manifest_bytes": 15337,
+    "manifest_sha256": "1d4272c918517dff2e03be74be70211353bed3f3d4c3be47e0c2bbccdb7dad0f",
+    "actual_bytes": 15337,
+    "actual_sha256": "1d4272c918517dff2e03be74be70211353bed3f3d4c3be47e0c2bbccdb7dad0f",
+    "matches_committed_blob": true,
+    "crlf_converted_sha256_matches_manifest": false,
+    "lf_sha256_matches_manifest": true
+   }
+  ],
+  "severity": "low",
+  "recommended_fix": "hash committed/LF bytes (or set eol=lf for evidence paths) and regenerate manifest.json; counts and blocker content are valid."
+ },
+ "board_done": {
+  "agent": 6,
+  "branch": "agent-6/tam18",
+  "report": "reports/taming/tam18.md",
+  "status": "done",
+  "task": "tam18",
+  "ts": "2027-01-01T12:24:26Z"
+ }
+}
