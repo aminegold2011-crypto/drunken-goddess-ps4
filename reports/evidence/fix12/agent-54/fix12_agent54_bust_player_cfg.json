@@ -1,0 +1,5495 @@
+{
+ "asset_file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+ "cdo": [
+  {
+   "name": "UberGraphFrame",
+   "type": "StructProperty",
+   "value": {}
+  },
+  {
+   "name": "StateName",
+   "type": "TextProperty",
+   "value": "FText[Base]:嘔吐 PL :"
+  },
+  {
+   "name": "AchievementStatOnActivate",
+   "type": "NameProperty",
+   "value": "FAM_LOSE"
+  },
+  {
+   "name": "ActivationOwnedTags",
+   "type": "StructProperty",
+   "value": "Bacchus.MainGame.Camera.Mode.Near"
+  }
+ ],
+ "class_export": {
+  "class": "BlueprintGeneratedClass",
+  "export_index": 0,
+  "export_type": "BlueprintGeneratedClass",
+  "is_top_level": true,
+  "name": "GA_MainGameState_BustPlayer_C",
+  "outer_index": null,
+  "properties": [
+   {
+    "name": "UberGraphFunction",
+    "type": "ObjectProperty",
+    "value": "Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'"
+   }
+  ]
+ },
+ "counts": {
+  "add_multicast_delegates": 10,
+  "bind_delegates": 10,
+  "exports": 19,
+  "functions": 17,
+  "import_count": 96,
+  "imports_materialized": 0,
+  "invariants": 20,
+  "invariants_ok": 20,
+  "local_calls": 2,
+  "names": 86,
+  "ubergraph_dead": 4,
+  "ubergraph_reachable": 158,
+  "ubergraph_statements": 162,
+  "witnesses": 27,
+  "witnesses_passing": 27,
+  "wrappers": 16
+ },
+ "digest": {
+  "algorithm": "sha256",
+  "over": "canonical JSON (sort_keys=True, ensure_ascii=False, separators=(',',':')) of this object without the 'digest' key",
+  "value": "791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c"
+ },
+ "functions": {
+  "Bust": {
+   "entry": 3704,
+   "export_index": 1,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 0,
+   "statement_count": 3,
+   "wrapper_stmts": [
+    "EX_LocalFinalFunction@0",
+    "EX_Return@15",
+    "EX_EndOfScript@17"
+   ]
+  },
+  "ExecuteUbergraph_GA_MainGameState_BustPlayer": {
+   "entry": null,
+   "export_index": 2,
+   "function_flags": "FUNC_Final, FUNC_UbergraphFunction, FUNC_HasDefaults",
+   "kind": "function",
+   "parameter_count": 63,
+   "statement_count": 162,
+   "wrapper_stmts": null
+  },
+  "K2_ActivateAbility": {
+   "entry": 863,
+   "export_index": 3,
+   "function_flags": "FUNC_Event, FUNC_Protected, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 0,
+   "statement_count": 3,
+   "wrapper_stmts": [
+    "EX_LocalFinalFunction@0",
+    "EX_Return@15",
+    "EX_EndOfScript@17"
+   ]
+  },
+  "OnAborted_6F6C47534C391EF16726079CE92C9E31": {
+   "entry": 383,
+   "export_index": 4,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 1,
+   "statement_count": 4,
+   "wrapper_stmts": [
+    "EX_LetValueOnPersistentFrame@0",
+    "EX_LocalFinalFunction@18",
+    "EX_Return@33",
+    "EX_EndOfScript@35"
+   ]
+  },
+  "OnAborted_8DE477744C469914F1D5CBAECEB8B11F": {
+   "entry": 61,
+   "export_index": 5,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 1,
+   "statement_count": 4,
+   "wrapper_stmts": [
+    "EX_LetValueOnPersistentFrame@0",
+    "EX_LocalFinalFunction@18",
+    "EX_Return@33",
+    "EX_EndOfScript@35"
+   ]
+  },
+  "OnCompleted_6F6C47534C391EF16726079CE92C9E31": {
+   "entry": 403,
+   "export_index": 6,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 1,
+   "statement_count": 4,
+   "wrapper_stmts": [
+    "EX_LetValueOnPersistentFrame@0",
+    "EX_LocalFinalFunction@18",
+    "EX_Return@33",
+    "EX_EndOfScript@35"
+   ]
+  },
+  "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F": {
+   "entry": 305,
+   "export_index": 7,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 1,
+   "statement_count": 4,
+   "wrapper_stmts": [
+    "EX_LetValueOnPersistentFrame@0",
+    "EX_LocalFinalFunction@18",
+    "EX_Return@33",
+    "EX_EndOfScript@35"
+   ]
+  },
+  "OnFailed_6F6C47534C391EF16726079CE92C9E31": {
+   "entry": 349,
+   "export_index": 8,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 1,
+   "statement_count": 4,
+   "wrapper_stmts": [
+    "EX_LetValueOnPersistentFrame@0",
+    "EX_LocalFinalFunction@18",
+    "EX_Return@33",
+    "EX_EndOfScript@35"
+   ]
+  },
+  "OnFailed_8DE477744C469914F1D5CBAECEB8B11F": {
+   "entry": 41,
+   "export_index": 9,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 1,
+   "statement_count": 4,
+   "wrapper_stmts": [
+    "EX_LetValueOnPersistentFrame@0",
+    "EX_LocalFinalFunction@18",
+    "EX_Return@33",
+    "EX_EndOfScript@35"
+   ]
+  },
+  "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B": {
+   "entry": 4114,
+   "export_index": 10,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 0,
+   "statement_count": 3,
+   "wrapper_stmts": [
+    "EX_LocalFinalFunction@0",
+    "EX_Return@15",
+    "EX_EndOfScript@17"
+   ]
+  },
+  "OnPressed_Event": {
+   "entry": 2078,
+   "export_index": 11,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 0,
+   "statement_count": 3,
+   "wrapper_stmts": [
+    "EX_LocalFinalFunction@0",
+    "EX_Return@15",
+    "EX_EndOfScript@17"
+   ]
+  },
+  "OnPressed_Event_0": {
+   "entry": 4112,
+   "export_index": 12,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 0,
+   "statement_count": 3,
+   "wrapper_stmts": [
+    "EX_LocalFinalFunction@0",
+    "EX_Return@15",
+    "EX_EndOfScript@17"
+   ]
+  },
+  "OnPressed_Event_1": {
+   "entry": 4113,
+   "export_index": 13,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 0,
+   "statement_count": 3,
+   "wrapper_stmts": [
+    "EX_LocalFinalFunction@0",
+    "EX_Return@15",
+    "EX_EndOfScript@17"
+   ]
+  },
+  "OnStarted_6F6C47534C391EF16726079CE92C9E31": {
+   "entry": 427,
+   "export_index": 14,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 1,
+   "statement_count": 4,
+   "wrapper_stmts": [
+    "EX_LetValueOnPersistentFrame@0",
+    "EX_LocalFinalFunction@18",
+    "EX_Return@33",
+    "EX_EndOfScript@35"
+   ]
+  },
+  "OnStarted_8DE477744C469914F1D5CBAECEB8B11F": {
+   "entry": 329,
+   "export_index": 15,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 1,
+   "statement_count": 4,
+   "wrapper_stmts": [
+    "EX_LetValueOnPersistentFrame@0",
+    "EX_LocalFinalFunction@18",
+    "EX_Return@33",
+    "EX_EndOfScript@35"
+   ]
+  },
+  "Result": {
+   "entry": 3628,
+   "export_index": 16,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 0,
+   "statement_count": 3,
+   "wrapper_stmts": [
+    "EX_LocalFinalFunction@0",
+    "EX_Return@15",
+    "EX_EndOfScript@17"
+   ]
+  },
+  "Start CoinFlip": {
+   "entry": 3275,
+   "export_index": 17,
+   "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+   "kind": "function",
+   "parameter_count": 0,
+   "statement_count": 3,
+   "wrapper_stmts": [
+    "EX_LocalFinalFunction@0",
+    "EX_Return@15",
+    "EX_EndOfScript@17"
+   ]
+  }
+ },
+ "generator": "tools/parity/fix12_agent54_bust_player_cfg.py",
+ "invariants": [
+  {
+   "detail": {
+    "exports": 19,
+    "failed": 0,
+    "flags": "PKG_Cooked, PKG_UnversionedProperties, PKG_RequiresLocalizationGather, PKG_LoadUncooked, PKG_FilterEditorOnly",
+    "functions": 17,
+    "import_count": 96,
+    "imports_materialized": 0,
+    "loaded": 1,
+    "names": 86
+   },
+   "id": "INV-01-probe-pins",
+   "ok": true
+  },
+  {
+   "detail": {
+    "computed_jump_at_5": [
+     "EntryPoint"
+    ],
+    "end_of_script_at": 4121,
+    "function_count": 17,
+    "offset_max": 4121,
+    "offset_min": 0,
+    "push_at_0": 4119,
+    "return_at": 4119,
+    "statement_count": 162
+   },
+   "id": "INV-02-prologue-epilogue",
+   "ok": true
+  },
+  {
+   "detail": {
+    "entries": {
+     "Bust": 3704,
+     "K2_ActivateAbility": 863,
+     "OnAborted_6F6C47534C391EF16726079CE92C9E31": 383,
+     "OnAborted_8DE477744C469914F1D5CBAECEB8B11F": 61,
+     "OnCompleted_6F6C47534C391EF16726079CE92C9E31": 403,
+     "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F": 305,
+     "OnFailed_6F6C47534C391EF16726079CE92C9E31": 349,
+     "OnFailed_8DE477744C469914F1D5CBAECEB8B11F": 41,
+     "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B": 4114,
+     "OnPressed_Event": 2078,
+     "OnPressed_Event_0": 4112,
+     "OnPressed_Event_1": 4113,
+     "OnStarted_6F6C47534C391EF16726079CE92C9E31": 427,
+     "OnStarted_8DE477744C469914F1D5CBAECEB8B11F": 329,
+     "Result": 3628,
+     "Start CoinFlip": 3275
+    },
+    "expected": {
+     "Bust": 3704,
+     "K2_ActivateAbility": 863,
+     "OnAborted_6F6C47534C391EF16726079CE92C9E31": 383,
+     "OnAborted_8DE477744C469914F1D5CBAECEB8B11F": 61,
+     "OnCompleted_6F6C47534C391EF16726079CE92C9E31": 403,
+     "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F": 305,
+     "OnFailed_6F6C47534C391EF16726079CE92C9E31": 349,
+     "OnFailed_8DE477744C469914F1D5CBAECEB8B11F": 41,
+     "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B": 4114,
+     "OnPressed_Event": 2078,
+     "OnPressed_Event_0": 4112,
+     "OnPressed_Event_1": 4113,
+     "OnStarted_6F6C47534C391EF16726079CE92C9E31": 427,
+     "OnStarted_8DE477744C469914F1D5CBAECEB8B11F": 329,
+     "Result": 3628,
+     "Start CoinFlip": 3275
+    }
+   },
+   "id": "INV-03-wrapper-entries-exact",
+   "ok": true
+  },
+  {
+   "detail": {
+    "bad": [],
+    "handlers_with_Instance_param": [
+     "OnAborted_6F6C47534C391EF16726079CE92C9E31",
+     "OnAborted_8DE477744C469914F1D5CBAECEB8B11F",
+     "OnCompleted_6F6C47534C391EF16726079CE92C9E31",
+     "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F",
+     "OnFailed_6F6C47534C391EF16726079CE92C9E31",
+     "OnFailed_8DE477744C469914F1D5CBAECEB8B11F",
+     "OnStarted_6F6C47534C391EF16726079CE92C9E31",
+     "OnStarted_8DE477744C469914F1D5CBAECEB8B11F"
+    ],
+    "wrappers": 16
+   },
+   "id": "INV-04-wrapper-shapes",
+   "ok": true
+  },
+  {
+   "detail": {
+    "local_calls": [
+     {
+      "callee": "Result",
+      "callee_entry": 3628,
+      "offset": 26,
+      "resume": 40
+     },
+     {
+      "callee": "Bust",
+      "callee_entry": 3704,
+      "offset": 3906,
+      "resume": 3920
+     }
+    ]
+   },
+   "id": "INV-05-local-calls-exact",
+   "ok": true
+  },
+  {
+   "detail": {
+    "bind_delegates_to_start_coinflip": [],
+    "refs_in_ubergraph": []
+   },
+   "id": "INV-06-start-coinflip-no-local-caller",
+   "ok": true
+  },
+  {
+   "detail": {
+    "AchievementStatOnActivate": "FAM_LOSE",
+    "ActivationOwnedTags": "Bacchus.MainGame.Camera.Mode.Near",
+    "StateName": "FText[Base]:嘔吐 PL :"
+   },
+   "id": "INV-07-cdo",
+   "ok": true
+  },
+  {
+   "detail": {
+    "remain_life_map_offset": 1542,
+    "runs": [
+     {
+      "activate": 1425,
+      "binds": [
+       1169,
+       1233,
+       1297,
+       1361
+      ],
+      "guard": 1159,
+      "isvalid": 1130,
+      "offset": 1089,
+      "script": "CS_EVENT_020_00"
+     },
+     {
+      "activate": 1951,
+      "binds": [
+       1695,
+       1759,
+       1823,
+       1887
+      ],
+      "guard": 1685,
+      "isvalid": 1656,
+      "offset": 1615,
+      "script": "CS_Battle_Lose"
+     }
+    ]
+   },
+   "id": "INV-08-activate-two-runscript-paths",
+   "ok": true
+  },
+  {
+   "detail": {
+    "lp0_8de": {
+     "OnAborted": "GameOver@100+K2_EndAbility@290",
+     "OnCompleted": "GameOver@100+K2_EndAbility@290",
+     "OnFailed": "noop",
+     "OnStarted": "noop"
+    },
+    "lp_ne_0_6f6c": {
+     "OnAborted": "noop",
+     "OnCompleted": "K2_EndAbility@368",
+     "OnFailed": "K2_EndAbility@368",
+     "OnStarted": "noop"
+    }
+   },
+   "id": "INV-09-callback-outcomes",
+   "ok": true
+  },
+  {
+   "detail": {
+    "add_to_player_screen": [
+     {
+      "offset": 519,
+      "widget_var": "CallFunc_Create_ReturnValue",
+      "z_order": 0
+     },
+     {
+      "offset": 3419,
+      "widget_var": "CallFunc_Create_ReturnValue_1",
+      "z_order": 0
+     }
+    ],
+    "creates": [
+     {
+      "offset": 447,
+      "return_var": "CallFunc_Create_ReturnValue",
+      "widget_class": "WB_CoinFlip_C"
+     },
+     {
+      "offset": 3325,
+      "return_var": "CallFunc_Create_ReturnValue_1",
+      "widget_class": "WB_CoinFlipResult_C"
+     }
+    ]
+   },
+   "id": "INV-10-widget-creates-and-start-coinflip",
+   "ok": true
+  },
+  {
+   "detail": {
+    "clear_ref": [
+     {
+      "assignment": "EX_NoObject()",
+      "offset": 15,
+      "var": "WB CoinFlip"
+     }
+    ],
+    "local_call": {
+     "callee": "Result",
+     "callee_entry": 3628,
+     "offset": 26,
+     "resume": 40
+    },
+    "remove_from_parent": [
+     {
+      "offset": 2078,
+      "target_var": "WB CoinFlip"
+     },
+     {
+      "offset": 4071,
+      "target_var": "CallFunc_Create_ReturnValue_1"
+     }
+    ]
+   },
+   "id": "INV-11-onpressed-event-chain",
+   "ok": true
+  },
+  {
+   "detail": {
+    "coinflip_assign": [
+     {
+      "let_src": {
+       "kind": "var",
+       "name": "CallFunc_RandomBool_ReturnValue",
+       "value": null
+      },
+      "let_var": "CoinFlip Result",
+      "offset": 3305
+     }
+    ],
+    "random_bool": [
+     {
+      "call": "RandomBool",
+      "let_var": "CallFunc_RandomBool_ReturnValue",
+      "offset": 3285
+     }
+    ],
+    "ready": [
+     {
+      "offset": 3595,
+      "var": "CallFunc_WaitDelay_ReturnValue"
+     }
+    ],
+    "set_bool_property": [
+     {
+      "call": "SetBoolPropertyByName",
+      "offset": 3378,
+      "prop": "IsFront",
+      "target_var": "CallFunc_Create_ReturnValue_1",
+      "value_var": "CoinFlip Result"
+     }
+    ],
+    "wait_delay": [
+     {
+      "args_floats": [
+       2.0
+      ],
+      "call": "WaitDelay",
+      "offset": 3466,
+      "return_var": "CallFunc_WaitDelay_ReturnValue"
+     }
+    ]
+   },
+   "id": "INV-12-result-randombool-widget-waitdelay",
+   "ok": true
+  },
+  {
+   "detail": {
+    "coinflip_branch": {
+     "false_target": 3906,
+     "jump_ifnot_offset": 3921,
+     "true_fallthrough": 3935
+    },
+    "grants": [
+     {
+      "ability": "GA_MainGameState_GameOver_C",
+      "ints": [
+       0,
+       -1
+      ],
+      "offset": 100
+     },
+     {
+      "ability": "GA_MainGameState_GameOver_C",
+      "ints": [
+       0,
+       -1
+      ],
+      "offset": 633
+     },
+     {
+      "ability": "GA_MainGameState_ChoiseSkillItem_C",
+      "ints": [
+       0,
+       -1
+      ],
+      "offset": 3070
+     }
+    ],
+    "k2_end_ability": [
+     290,
+     368,
+     823,
+     1988,
+     3260
+    ],
+    "shuffle": [
+     {
+      "call": "Shuffle",
+      "ex_false_args": 1,
+      "offset": 3965
+     }
+    ],
+    "turn_end": [
+     {
+      "call": "SendGameplayEventToAll",
+      "offset": 2857,
+      "tag": "Bacchus.Event.Turn.End"
+     }
+    ]
+   },
+   "id": "INV-13-onfinish-true-false-branches",
+   "ok": true
+  },
+  {
+   "detail": {
+    "get_lp_offsets": [
+     893,
+     1492,
+     3734
+    ],
+    "lp_gates": {
+     "activate_compare_943": {
+      "jump_ifnot_977_target": 1462,
+      "lp0_off": 977,
+      "lp_ne_off": 1462
+     },
+     "bust_compare_3784": {
+      "jump_ifnot_3818_target": 3837,
+      "lp0_jump_3832_target": 567,
+      "lp_ne_off": 3837
+     }
+    },
+    "lp_setter_offsets": [],
+    "search_mode_start": [
+     {
+      "args": "EX_False(), EX_False()",
+      "ex_false_args": 2,
+      "offset": 3867
+     }
+    ]
+   },
+   "id": "INV-14-bust-lp-branch-and-no-lp-mutation",
+   "ok": true
+  },
+  {
+   "detail": {
+    "dead_statements": [
+     851,
+     862,
+     3661,
+     3672
+    ],
+    "pop_ifnot_ex_false_offsets": [
+     849,
+     3659
+    ],
+    "reachable": 158
+   },
+   "id": "INV-15-dead-code-and-semantics",
+   "ok": true
+  },
+  {
+   "detail": {
+    "add_multicast_delegates": 10,
+    "bind_delegates": 10,
+    "skip_offset_constants": []
+   },
+   "id": "INV-16-no-skipoffset-async-only-via-delegates",
+   "ok": true
+  },
+  {
+   "detail": {
+    "add_int_int": 2541,
+    "loop": {
+     "array_length_2640": 2640,
+     "back_jump_2822": 2822,
+     "entry_push_2119": 2119,
+     "exit_2827": 2827,
+     "guards": {
+      "cast_success_2494": "pop->2541",
+      "is_valid_2286": "pop->2541"
+     },
+     "header_2610": 2610,
+     "increment_2541": 2541,
+     "index_assign_2795": 2795,
+     "jump_2610_4066": 4066,
+     "less_2781": 2781,
+     "prep_4020": 4020,
+     "prep_4043": 4043,
+     "writeback_2583": 2583
+    },
+    "restart": [
+     {
+      "call": "Restart",
+      "kind": "local_virtual",
+      "offset": 2504,
+      "target_var": "K2Node_DynamicCast_AsBP_Glass"
+     }
+    ]
+   },
+   "id": "INV-17-loop-details",
+   "ok": true
+  },
+  {
+   "detail": {
+    "function_flags": "FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+    "parameter_count": 0
+   },
+   "id": "INV-18-start-coinflip-flags",
+   "ok": true
+  },
+  {
+   "detail": {
+    "passing": 27,
+    "witnesses": 27
+   },
+   "id": "INV-19-all-witnesses-pass",
+   "ok": true
+  },
+  {
+   "detail": {
+    "UberGraphFunction": "ExecuteUbergraph_GA_MainGameState_BustPlayer"
+   },
+   "id": "INV-20-ubergraph-property",
+   "ok": true
+  }
+ ],
+ "package_flags": "PKG_Cooked, PKG_UnversionedProperties, PKG_RequiresLocalizationGather, PKG_LoadUncooked, PKG_FilterEditorOnly",
+ "probe": {
+  "bytes": 122642,
+  "cue4parse_version": "1.2.2.202612",
+  "engine": {
+   "egame": "GAME_UE5_8"
+  },
+  "failed_count": 0,
+  "file": "reports/evidence/fix12/agent-54/a54_bustplayer_stateprobe.json",
+  "loaded_count": 1,
+  "schema": "dgps4.state_probe/1",
+  "sha256": "efcee2833f12791831f58aa9ca63f28e9424f1fc1a195bdaf2373db67bdb34f7"
+ },
+ "schema": "dgps4.fix12_agent54.bust_player_cfg/1",
+ "sites": {
+  "ability_grants": [
+   {
+    "ability": "GA_MainGameState_GameOver_C",
+    "ints": [
+     0,
+     -1
+    ],
+    "offset": 100
+   },
+   {
+    "ability": "GA_MainGameState_GameOver_C",
+    "ints": [
+     0,
+     -1
+    ],
+    "offset": 633
+   },
+   {
+    "ability": "GA_MainGameState_ChoiseSkillItem_C",
+    "ints": [
+     0,
+     -1
+    ],
+    "offset": 3070
+   }
+  ],
+  "add_multicast_delegates": [
+   {
+    "delegate": "OnStarted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_2",
+    "offset": 1192,
+    "target_var": "CallFunc_RunScriptAsync_ReturnValue_1"
+   },
+   {
+    "delegate": "OnCompleted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_1",
+    "offset": 1256,
+    "target_var": "CallFunc_RunScriptAsync_ReturnValue_1"
+   },
+   {
+    "delegate": "OnAborted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate",
+    "offset": 1320,
+    "target_var": "CallFunc_RunScriptAsync_ReturnValue_1"
+   },
+   {
+    "delegate": "OnFailed",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_7",
+    "offset": 1384,
+    "target_var": "CallFunc_RunScriptAsync_ReturnValue_1"
+   },
+   {
+    "delegate": "OnStarted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_6",
+    "offset": 1718,
+    "target_var": "CallFunc_RunScriptAsync_ReturnValue"
+   },
+   {
+    "delegate": "OnCompleted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_5",
+    "offset": 1782,
+    "target_var": "CallFunc_RunScriptAsync_ReturnValue"
+   },
+   {
+    "delegate": "OnAborted",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_4",
+    "offset": 1846,
+    "target_var": "CallFunc_RunScriptAsync_ReturnValue"
+   },
+   {
+    "delegate": "OnFailed",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_3",
+    "offset": 1910,
+    "target_var": "CallFunc_RunScriptAsync_ReturnValue"
+   },
+   {
+    "delegate": "OnPressed",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_8",
+    "offset": 2036,
+    "target_var": "WB CoinFlip"
+   },
+   {
+    "delegate": "OnFinish",
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_9",
+    "offset": 3554,
+    "target_var": "CallFunc_WaitDelay_ReturnValue"
+   }
+  ],
+  "add_to_player_screen": [
+   {
+    "offset": 519,
+    "widget_var": "CallFunc_Create_ReturnValue",
+    "z_order": 0
+   },
+   {
+    "offset": 3419,
+    "widget_var": "CallFunc_Create_ReturnValue_1",
+    "z_order": 0
+   }
+  ],
+  "bind_delegates": [
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_2",
+    "function": "OnStarted_8DE477744C469914F1D5CBAECEB8B11F",
+    "offset": 1169
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_1",
+    "function": "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F",
+    "offset": 1233
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate",
+    "function": "OnAborted_8DE477744C469914F1D5CBAECEB8B11F",
+    "offset": 1297
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_7",
+    "function": "OnFailed_8DE477744C469914F1D5CBAECEB8B11F",
+    "offset": 1361
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_6",
+    "function": "OnStarted_6F6C47534C391EF16726079CE92C9E31",
+    "offset": 1695
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_5",
+    "function": "OnCompleted_6F6C47534C391EF16726079CE92C9E31",
+    "offset": 1759
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_4",
+    "function": "OnAborted_6F6C47534C391EF16726079CE92C9E31",
+    "offset": 1823
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_3",
+    "function": "OnFailed_6F6C47534C391EF16726079CE92C9E31",
+    "offset": 1887
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_8",
+    "function": "OnPressed_Event",
+    "offset": 2013
+   },
+   {
+    "delegate_var": "K2Node_CreateDelegate_OutputDelegate_9",
+    "function": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+    "offset": 3531
+   }
+  ],
+  "callbacks": {
+   "6f6c_onaborted": {
+    "body": [
+     383,
+     402
+    ],
+    "entry": 383
+   },
+   "6f6c_oncompleted": {
+    "body": [
+     403,
+     422,
+     368,
+     382
+    ],
+    "entry": 403
+   },
+   "6f6c_onfailed": {
+    "body": [
+     349,
+     368,
+     382
+    ],
+    "entry": 349
+   },
+   "6f6c_onstarted": {
+    "body": [
+     427,
+     446
+    ],
+    "entry": 427
+   },
+   "8de_onaborted": {
+    "body": [
+     61,
+     80,
+     100,
+     290,
+     304
+    ],
+    "entry": 61
+   },
+   "8de_oncompleted": {
+    "body": [
+     305,
+     324,
+     80,
+     100,
+     290,
+     304
+    ],
+    "entry": 305
+   },
+   "8de_onfailed": {
+    "body": [
+     41,
+     60
+    ],
+    "entry": 41
+   },
+   "8de_onstarted": {
+    "body": [
+     329,
+     348
+    ],
+    "entry": 329
+   },
+   "8de_shared_gameover_body": [
+    80,
+    100,
+    290,
+    304
+   ]
+  },
+  "coinflip_result_assign": [
+   {
+    "let_src": {
+     "kind": "var",
+     "name": "CallFunc_RandomBool_ReturnValue",
+     "value": null
+    },
+    "let_var": "CoinFlip Result",
+    "offset": 3305
+   }
+  ],
+  "coinflip_result_branch": {
+   "false_target": 3906,
+   "jump_ifnot_offset": 3921,
+   "true_fallthrough": 3935
+  },
+  "do_once_gates": [
+   {
+    "closed_flag": "Temp_bool_IsClosed_Variable",
+    "closed_set": 602,
+    "dead_fallthrough": [
+     851,
+     862
+    ],
+    "init_flag": "Temp_bool_Has_Been_Initd_Variable",
+    "init_set": 838,
+    "name": "Bust_DoOnce",
+    "pop_ifnot_false_offset": 849,
+    "pop_offsets": [
+     586,
+     601,
+     837
+    ],
+    "push_offset": 567,
+    "pushed_addr": 587
+   },
+   {
+    "closed_flag": "Temp_bool_IsClosed_Variable_1",
+    "closed_set": 3688,
+    "dead_fallthrough": [
+     3661,
+     3672
+    ],
+    "init_flag": "Temp_bool_Has_Been_Initd_Variable_1",
+    "init_set": 3648,
+    "name": "Result_DoOnce",
+    "pop_ifnot_false_offset": 3659,
+    "pop_offsets": [
+     3647,
+     3687,
+     3627
+    ],
+    "push_offset": 3628,
+    "pushed_addr": 3673
+   }
+  ],
+  "function_names": [
+   "Bust",
+   "ExecuteUbergraph_GA_MainGameState_BustPlayer",
+   "K2_ActivateAbility",
+   "OnAborted_6F6C47534C391EF16726079CE92C9E31",
+   "OnAborted_8DE477744C469914F1D5CBAECEB8B11F",
+   "OnCompleted_6F6C47534C391EF16726079CE92C9E31",
+   "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F",
+   "OnFailed_6F6C47534C391EF16726079CE92C9E31",
+   "OnFailed_8DE477744C469914F1D5CBAECEB8B11F",
+   "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+   "OnPressed_Event",
+   "OnPressed_Event_0",
+   "OnPressed_Event_1",
+   "OnStarted_6F6C47534C391EF16726079CE92C9E31",
+   "OnStarted_8DE477744C469914F1D5CBAECEB8B11F",
+   "Result",
+   "Start CoinFlip"
+  ],
+  "glass_restart": [
+   {
+    "call": "Restart",
+    "kind": "local_virtual",
+    "offset": 2504,
+    "target_var": "K2Node_DynamicCast_AsBP_Glass"
+   }
+  ],
+  "glass_shuffle": [
+   {
+    "call": "Shuffle",
+    "ex_false_args": 1,
+    "offset": 3965
+   }
+  ],
+  "k2_end_ability": [
+   290,
+   368,
+   823,
+   1988,
+   3260
+  ],
+  "local_calls": [
+   {
+    "callee": "Result",
+    "callee_entry": 3628,
+    "offset": 26,
+    "resume": 40
+   },
+   {
+    "callee": "Bust",
+    "callee_entry": 3704,
+    "offset": 3906,
+    "resume": 3920
+   }
+  ],
+  "loop": {
+   "array_length_2640": 2640,
+   "back_jump_2822": 2822,
+   "entry_push_2119": 2119,
+   "exit_2827": 2827,
+   "guards": {
+    "cast_success_2494": "pop->2541",
+    "is_valid_2286": "pop->2541"
+   },
+   "header_2610": 2610,
+   "increment_2541": 2541,
+   "index_assign_2795": 2795,
+   "jump_2610_4066": 4066,
+   "less_2781": 2781,
+   "prep_4020": 4020,
+   "prep_4043": 4043,
+   "writeback_2583": 2583
+  },
+  "lp_gates": {
+   "activate_compare_943": {
+    "jump_ifnot_977_target": 1462,
+    "lp0_off": 977,
+    "lp_ne_off": 1462
+   },
+   "bust_compare_3784": {
+    "jump_ifnot_3818_target": 3837,
+    "lp0_jump_3832_target": 567,
+    "lp_ne_off": 3837
+   }
+  },
+  "random_bool": [
+   {
+    "call": "RandomBool",
+    "let_var": "CallFunc_RandomBool_ReturnValue",
+    "offset": 3285
+   }
+  ],
+  "ready_for_activation": [
+   {
+    "offset": 3595,
+    "var": "CallFunc_WaitDelay_ReturnValue"
+   }
+  ],
+  "remove_from_parent": [
+   {
+    "offset": 2078,
+    "target_var": "WB CoinFlip"
+   },
+   {
+    "offset": 4071,
+    "target_var": "CallFunc_Create_ReturnValue_1"
+   }
+  ],
+  "run_script_async": [
+   {
+    "activate_offset": 1425,
+    "adds": [
+     {
+      "delegate": "OnStarted",
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_2",
+      "offset": 1192,
+      "target_var": "CallFunc_RunScriptAsync_ReturnValue_1"
+     },
+     {
+      "delegate": "OnCompleted",
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_1",
+      "offset": 1256,
+      "target_var": "CallFunc_RunScriptAsync_ReturnValue_1"
+     },
+     {
+      "delegate": "OnAborted",
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate",
+      "offset": 1320,
+      "target_var": "CallFunc_RunScriptAsync_ReturnValue_1"
+     },
+     {
+      "delegate": "OnFailed",
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_7",
+      "offset": 1384,
+      "target_var": "CallFunc_RunScriptAsync_ReturnValue_1"
+     }
+    ],
+    "args_var": "Temp_struct_Variable",
+    "binds": [
+     {
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_2",
+      "function": "OnStarted_8DE477744C469914F1D5CBAECEB8B11F",
+      "offset": 1169
+     },
+     {
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_1",
+      "function": "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F",
+      "offset": 1233
+     },
+     {
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate",
+      "function": "OnAborted_8DE477744C469914F1D5CBAECEB8B11F",
+      "offset": 1297
+     },
+     {
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_7",
+      "function": "OnFailed_8DE477744C469914F1D5CBAECEB8B11F",
+      "offset": 1361
+     }
+    ],
+    "isvalid_offset": 1130,
+    "isvalid_pop_guard": 1159,
+    "isvalid_var": "CallFunc_IsValid_ReturnValue_3",
+    "offset": 1089,
+    "return_var": "CallFunc_RunScriptAsync_ReturnValue_1",
+    "script": "CS_EVENT_020_00",
+    "script_object": "CBS_ScriptAsset'/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_00.CS_EVENT_020_00'"
+   },
+   {
+    "activate_offset": 1951,
+    "adds": [
+     {
+      "delegate": "OnStarted",
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_6",
+      "offset": 1718,
+      "target_var": "CallFunc_RunScriptAsync_ReturnValue"
+     },
+     {
+      "delegate": "OnCompleted",
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_5",
+      "offset": 1782,
+      "target_var": "CallFunc_RunScriptAsync_ReturnValue"
+     },
+     {
+      "delegate": "OnAborted",
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_4",
+      "offset": 1846,
+      "target_var": "CallFunc_RunScriptAsync_ReturnValue"
+     },
+     {
+      "delegate": "OnFailed",
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_3",
+      "offset": 1910,
+      "target_var": "CallFunc_RunScriptAsync_ReturnValue"
+     }
+    ],
+    "args_var": "K2Node_MakeStruct_CBS_ScriptArgs",
+    "binds": [
+     {
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_6",
+      "function": "OnStarted_6F6C47534C391EF16726079CE92C9E31",
+      "offset": 1695
+     },
+     {
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_5",
+      "function": "OnCompleted_6F6C47534C391EF16726079CE92C9E31",
+      "offset": 1759
+     },
+     {
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_4",
+      "function": "OnAborted_6F6C47534C391EF16726079CE92C9E31",
+      "offset": 1823
+     },
+     {
+      "delegate_var": "K2Node_CreateDelegate_OutputDelegate_3",
+      "function": "OnFailed_6F6C47534C391EF16726079CE92C9E31",
+      "offset": 1887
+     }
+    ],
+    "isvalid_offset": 1656,
+    "isvalid_pop_guard": 1685,
+    "isvalid_var": "CallFunc_IsValid_ReturnValue_2",
+    "offset": 1615,
+    "return_var": "CallFunc_RunScriptAsync_ReturnValue",
+    "script": "CS_Battle_Lose",
+    "script_object": "CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_Lose.CS_Battle_Lose'"
+   }
+  ],
+  "search_mode_start": [
+   {
+    "args": "EX_False(), EX_False()",
+    "ex_false_args": 2,
+    "offset": 3867
+   }
+  ],
+  "send_gameplay_event": [
+   {
+    "call": "SendGameplayEventToAll",
+    "offset": 2857,
+    "tag": "Bacchus.Event.Turn.End"
+   }
+  ],
+  "set_bool_property_by_name": [
+   {
+    "call": "SetBoolPropertyByName",
+    "offset": 3378,
+    "prop": "IsFront",
+    "target_var": "CallFunc_Create_ReturnValue_1",
+    "value_var": "CoinFlip Result"
+   }
+  ],
+  "skip_offset_constants": [],
+  "start_coinflip_refs_in_kismet": [],
+  "wait_delay": [
+   {
+    "args_floats": [
+     2.0
+    ],
+    "call": "WaitDelay",
+    "offset": 3466,
+    "return_var": "CallFunc_WaitDelay_ReturnValue"
+   }
+  ],
+  "widget_creates": [
+   {
+    "offset": 447,
+    "return_var": "CallFunc_Create_ReturnValue",
+    "widget_class": "WB_CoinFlip_C"
+   },
+   {
+    "offset": 3325,
+    "return_var": "CallFunc_Create_ReturnValue_1",
+    "widget_class": "WB_CoinFlipResult_C"
+   }
+  ],
+  "widget_ref_cleared": [
+   {
+    "assignment": "EX_NoObject()",
+    "offset": 15,
+    "var": "WB CoinFlip"
+   }
+  ],
+  "wrapper_entries": {
+   "Bust": 3704,
+   "K2_ActivateAbility": 863,
+   "OnAborted_6F6C47534C391EF16726079CE92C9E31": 383,
+   "OnAborted_8DE477744C469914F1D5CBAECEB8B11F": 61,
+   "OnCompleted_6F6C47534C391EF16726079CE92C9E31": 403,
+   "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F": 305,
+   "OnFailed_6F6C47534C391EF16726079CE92C9E31": 349,
+   "OnFailed_8DE477744C469914F1D5CBAECEB8B11F": 41,
+   "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B": 4114,
+   "OnPressed_Event": 2078,
+   "OnPressed_Event_0": 4112,
+   "OnPressed_Event_1": 4113,
+   "OnStarted_6F6C47534C391EF16726079CE92C9E31": 427,
+   "OnStarted_8DE477744C469914F1D5CBAECEB8B11F": 329,
+   "Result": 3628,
+   "Start CoinFlip": 3275
+  }
+ },
+ "ubergraph": {
+  "dead_statements": [
+   851,
+   862,
+   3661,
+   3672
+  ],
+  "name": "ExecuteUbergraph_GA_MainGameState_BustPlayer",
+  "offset_max": 4121,
+  "offset_min": 0,
+  "opcode_histogram": {
+   "EX_AddMulticastDelegate": 10,
+   "EX_BindDelegate": 10,
+   "EX_CallMath": 1,
+   "EX_ComputedJump": 1,
+   "EX_Context": 11,
+   "EX_EndOfScript": 1,
+   "EX_Jump": 12,
+   "EX_JumpIfNot": 8,
+   "EX_Let": 16,
+   "EX_LetBool": 17,
+   "EX_LetObj": 27,
+   "EX_LocalVirtualFunction": 2,
+   "EX_PopExecutionFlow": 26,
+   "EX_PopExecutionFlowIfNot": 7,
+   "EX_PushExecutionFlow": 6,
+   "EX_Return": 1,
+   "EX_SetMap": 1,
+   "EX_VirtualFunction": 5
+  },
+  "reachable_count": 158,
+  "statement_count": 162,
+  "statements": [
+   {
+    "i": 0,
+    "offset": 0,
+    "opcode": "EX_PushExecutionFlow",
+    "push_addr": 4119,
+    "succ": [
+     {
+      "to": 5,
+      "when": "push:4119"
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "offset": 5,
+    "opcode": "EX_ComputedJump",
+    "succ": [
+     {
+      "to": "ComputedJump(EntryPoint)",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "offset": 15,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 26,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "local_call": "Result",
+    "offset": 26,
+    "opcode": "EX_LocalVirtualFunction",
+    "succ": [
+     {
+      "to": 3628,
+      "when": "call"
+     },
+     {
+      "to": 40,
+      "when": "return"
+     }
+    ],
+    "virtual_fn": "Result"
+   },
+   {
+    "i": 4,
+    "offset": 40,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "offset": 41,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 60,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "offset": 60,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 7,
+    "offset": 61,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 80,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetAbilitySystemComponentFromActorInfo"
+    ],
+    "i": 8,
+    "offset": 80,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 100,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GiveAbilityAndActivateOnceWithEventData"
+    ],
+    "floats": [
+     0.0
+    ],
+    "i": 9,
+    "ints": [
+     0,
+     -1
+    ],
+    "name_consts": [
+     "None"
+    ],
+    "objects": [
+     "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C'"
+    ],
+    "offset": 100,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 290,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 10,
+    "offset": 290,
+    "opcode": "EX_VirtualFunction",
+    "succ": [
+     {
+      "to": 304,
+      "when": "next"
+     }
+    ],
+    "virtual_fn": "K2_EndAbility"
+   },
+   {
+    "i": 11,
+    "offset": 304,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 12,
+    "offset": 305,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 324,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 13,
+    "offset": 324,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 80,
+      "when": "always"
+     }
+    ],
+    "target": 80
+   },
+   {
+    "i": 14,
+    "offset": 329,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 348,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 15,
+    "offset": 348,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 16,
+    "offset": 349,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 368,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 17,
+    "offset": 368,
+    "opcode": "EX_VirtualFunction",
+    "succ": [
+     {
+      "to": 382,
+      "when": "next"
+     }
+    ],
+    "virtual_fn": "K2_EndAbility"
+   },
+   {
+    "i": 18,
+    "offset": 382,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 19,
+    "offset": 383,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 402,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 20,
+    "offset": 402,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 21,
+    "offset": 403,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 422,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 22,
+    "offset": 422,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 368,
+      "when": "always"
+     }
+    ],
+    "target": 368
+   },
+   {
+    "i": 23,
+    "offset": 427,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 446,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 24,
+    "offset": 446,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Create"
+    ],
+    "i": 25,
+    "objects": [
+     "WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.WB_CoinFlip_C'",
+     "Class'/Script/UMG.Default__WidgetBlueprintLibrary'"
+    ],
+    "offset": 447,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 500,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 26,
+    "offset": 500,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 519,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "AddToPlayerScreen"
+    ],
+    "i": 27,
+    "ints": [
+     0
+    ],
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_AddToPlayerScreen_ReturnValue",
+    "offset": 519,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 566,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 28,
+    "offset": 566,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 29,
+    "offset": 567,
+    "opcode": "EX_PushExecutionFlow",
+    "push_addr": 587,
+    "succ": [
+     {
+      "to": 572,
+      "when": "push:587"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[Temp_bool_Has_Been_Initd_Variable] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "Temp_bool_Has_Been_Initd_Variable"
+    },
+    "i": 30,
+    "offset": 572,
+    "opcode": "EX_JumpIfNot",
+    "succ": [
+     {
+      "to": 838,
+      "when": "cond_false"
+     },
+     {
+      "to": 586,
+      "when": "cond_true"
+     }
+    ],
+    "target": 838
+   },
+   {
+    "i": 31,
+    "offset": 586,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[Temp_bool_IsClosed_Variable] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "Temp_bool_IsClosed_Variable"
+    },
+    "i": 32,
+    "offset": 587,
+    "opcode": "EX_JumpIfNot",
+    "succ": [
+     {
+      "to": 602,
+      "when": "cond_false"
+     },
+     {
+      "to": 601,
+      "when": "cond_true"
+     }
+    ],
+    "target": 602
+   },
+   {
+    "i": 33,
+    "offset": 601,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 34,
+    "let_src": {
+     "kind": "const",
+     "name": null,
+     "value": true
+    },
+    "let_var": "Temp_bool_IsClosed_Variable",
+    "offset": 602,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 613,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetAbilitySystemComponentFromActorInfo"
+    ],
+    "i": 35,
+    "offset": 613,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 633,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GiveAbilityAndActivateOnceWithEventData"
+    ],
+    "floats": [
+     0.0
+    ],
+    "i": 36,
+    "ints": [
+     0,
+     -1
+    ],
+    "name_consts": [
+     "None"
+    ],
+    "objects": [
+     "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C'"
+    ],
+    "offset": 633,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 823,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 37,
+    "offset": 823,
+    "opcode": "EX_VirtualFunction",
+    "succ": [
+     {
+      "to": 837,
+      "when": "next"
+     }
+    ],
+    "virtual_fn": "K2_EndAbility"
+   },
+   {
+    "i": 38,
+    "offset": 837,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 39,
+    "let_src": {
+     "kind": "const",
+     "name": null,
+     "value": true
+    },
+    "let_var": "Temp_bool_Has_Been_Initd_Variable",
+    "offset": 838,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 849,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_False()",
+    "cond": {
+     "kind": "const",
+     "value": false,
+     "var": null
+    },
+    "i": 40,
+    "offset": 849,
+    "opcode": "EX_PopExecutionFlowIfNot",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "cond_false"
+     }
+    ]
+   },
+   {
+    "i": 41,
+    "let_src": {
+     "kind": "const",
+     "name": null,
+     "value": true
+    },
+    "let_var": "Temp_bool_IsClosed_Variable",
+    "offset": 851,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 862,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 42,
+    "offset": 862,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetGameInstanceSubsystem"
+    ],
+    "i": 43,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_PlayerProgressSubsystem'"
+    ],
+    "offset": 863,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 893,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetLP"
+    ],
+    "i": 44,
+    "offset": 893,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 943,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "EqualEqual_IntInt"
+    ],
+    "i": 45,
+    "ints": [
+     0
+    ],
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_EqualEqual_IntInt_ReturnValue",
+    "offset": 943,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 977,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[CallFunc_EqualEqual_IntInt_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "CallFunc_EqualEqual_IntInt_ReturnValue"
+    },
+    "i": 46,
+    "offset": 977,
+    "opcode": "EX_JumpIfNot",
+    "succ": [
+     {
+      "to": 1462,
+      "when": "cond_false"
+     },
+     {
+      "to": 991,
+      "when": "cond_true"
+     }
+    ],
+    "target": 1462
+   },
+   {
+    "i": 47,
+    "offset": 991,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 1089,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "RunScriptAsync"
+    ],
+    "i": 48,
+    "objects": [
+     "CBS_ScriptAsset'/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_00.CS_EVENT_020_00'"
+    ],
+    "offset": 1089,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 1130,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "IsValid"
+    ],
+    "i": 49,
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_IsValid_ReturnValue_3",
+    "offset": 1130,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 1159,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[CallFunc_IsValid_ReturnValue_3] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "CallFunc_IsValid_ReturnValue_3"
+    },
+    "i": 50,
+    "offset": 1159,
+    "opcode": "EX_PopExecutionFlowIfNot",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "cond_false"
+     },
+     {
+      "to": 1169,
+      "when": "cond_true"
+     }
+    ]
+   },
+   {
+    "function_name": "OnStarted_8DE477744C469914F1D5CBAECEB8B11F",
+    "i": 51,
+    "offset": 1169,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 1192,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 52,
+    "offset": 1192,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 1233,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "function_name": "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F",
+    "i": 53,
+    "offset": 1233,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 1256,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 54,
+    "offset": 1256,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 1297,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "function_name": "OnAborted_8DE477744C469914F1D5CBAECEB8B11F",
+    "i": 55,
+    "offset": 1297,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 1320,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 56,
+    "offset": 1320,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 1361,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "function_name": "OnFailed_8DE477744C469914F1D5CBAECEB8B11F",
+    "i": 57,
+    "offset": 1361,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 1384,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 58,
+    "offset": 1384,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 1425,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "context_fn": "Activate",
+    "context_kind": "virtual",
+    "i": 59,
+    "offset": 1425,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 1461,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 60,
+    "offset": 1461,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetGameInstanceSubsystem"
+    ],
+    "i": 61,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_PlayerProgressSubsystem'"
+    ],
+    "offset": 1462,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 1492,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetLP"
+    ],
+    "i": 62,
+    "offset": 1492,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 1542,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 63,
+    "name_consts": [
+     "RemainLife"
+    ],
+    "offset": 1542,
+    "opcode": "EX_SetMap",
+    "succ": [
+     {
+      "to": 1579,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 64,
+    "offset": 1579,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 1615,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "RunScriptAsync"
+    ],
+    "i": 65,
+    "objects": [
+     "CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_Lose.CS_Battle_Lose'"
+    ],
+    "offset": 1615,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 1656,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "IsValid"
+    ],
+    "i": 66,
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_IsValid_ReturnValue_2",
+    "offset": 1656,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 1685,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[CallFunc_IsValid_ReturnValue_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "CallFunc_IsValid_ReturnValue_2"
+    },
+    "i": 67,
+    "offset": 1685,
+    "opcode": "EX_PopExecutionFlowIfNot",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "cond_false"
+     },
+     {
+      "to": 1695,
+      "when": "cond_true"
+     }
+    ]
+   },
+   {
+    "function_name": "OnStarted_6F6C47534C391EF16726079CE92C9E31",
+    "i": 68,
+    "offset": 1695,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 1718,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 69,
+    "offset": 1718,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 1759,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "function_name": "OnCompleted_6F6C47534C391EF16726079CE92C9E31",
+    "i": 70,
+    "offset": 1759,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 1782,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 71,
+    "offset": 1782,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 1823,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "function_name": "OnAborted_6F6C47534C391EF16726079CE92C9E31",
+    "i": 72,
+    "offset": 1823,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 1846,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 73,
+    "offset": 1846,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 1887,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "function_name": "OnFailed_6F6C47534C391EF16726079CE92C9E31",
+    "i": 74,
+    "offset": 1887,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 1910,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 75,
+    "offset": 1910,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 1951,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "context_fn": "Activate",
+    "context_kind": "virtual",
+    "i": 76,
+    "offset": 1951,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 1987,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 77,
+    "offset": 1987,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 78,
+    "offset": 1988,
+    "opcode": "EX_VirtualFunction",
+    "succ": [
+     {
+      "to": 2002,
+      "when": "next"
+     }
+    ],
+    "virtual_fn": "K2_EndAbility"
+   },
+   {
+    "i": 79,
+    "offset": 2002,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 80,
+    "offset": 2003,
+    "opcode": "EX_PushExecutionFlow",
+    "push_addr": 2013,
+    "succ": [
+     {
+      "to": 2008,
+      "when": "push:2013"
+     }
+    ]
+   },
+   {
+    "i": 81,
+    "offset": 2008,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 447,
+      "when": "always"
+     }
+    ],
+    "target": 447
+   },
+   {
+    "function_name": "OnPressed_Event",
+    "i": 82,
+    "offset": 2013,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 2036,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 83,
+    "offset": 2036,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 2077,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 84,
+    "offset": 2077,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "context_fn": "RemoveFromParent",
+    "context_kind": "virtual",
+    "i": 85,
+    "offset": 2078,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 2114,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 86,
+    "offset": 2114,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 15,
+      "when": "always"
+     }
+    ],
+    "target": 15
+   },
+   {
+    "i": 87,
+    "offset": 2119,
+    "opcode": "EX_PushExecutionFlow",
+    "push_addr": 2541,
+    "succ": [
+     {
+      "to": 2124,
+      "when": "push:2541"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetWorldSubsystem"
+    ],
+    "i": 88,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_MainGameSubsystem'"
+    ],
+    "offset": 2124,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 2154,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Array_Get"
+    ],
+    "context_fn": "Array_Get",
+    "context_kind": "final",
+    "i": 89,
+    "objects": [
+     "Class'/Script/Engine.Default__KismetArrayLibrary'"
+    ],
+    "offset": 2154,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 2257,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "IsValid"
+    ],
+    "i": 90,
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_IsValid_ReturnValue_1",
+    "offset": 2257,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 2286,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[CallFunc_IsValid_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "CallFunc_IsValid_ReturnValue_1"
+    },
+    "i": 91,
+    "offset": 2286,
+    "opcode": "EX_PopExecutionFlowIfNot",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "cond_false"
+     },
+     {
+      "to": 2296,
+      "when": "cond_true"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetWorldSubsystem"
+    ],
+    "i": 92,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_MainGameSubsystem'"
+    ],
+    "offset": 2296,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 2326,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Array_Get"
+    ],
+    "context_fn": "Array_Get",
+    "context_kind": "final",
+    "i": 93,
+    "objects": [
+     "Class'/Script/Engine.Default__KismetArrayLibrary'"
+    ],
+    "offset": 2326,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 2429,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 94,
+    "offset": 2429,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 2465,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 95,
+    "offset": 2465,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 2494,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[K2Node_DynamicCast_bSuccess] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "K2Node_DynamicCast_bSuccess"
+    },
+    "i": 96,
+    "offset": 2494,
+    "opcode": "EX_PopExecutionFlowIfNot",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "cond_false"
+     },
+     {
+      "to": 2504,
+      "when": "cond_true"
+     }
+    ]
+   },
+   {
+    "context_fn": "Restart",
+    "context_kind": "local_virtual",
+    "i": 97,
+    "offset": 2504,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 2540,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 98,
+    "offset": 2540,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Add_IntInt"
+    ],
+    "i": 99,
+    "ints": [
+     1
+    ],
+    "offset": 2541,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 2583,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 100,
+    "offset": 2583,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 2610,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetWorldSubsystem"
+    ],
+    "i": 101,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_MainGameSubsystem'"
+    ],
+    "offset": 2610,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 2640,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Array_Length"
+    ],
+    "i": 102,
+    "objects": [
+     "Class'/Script/Engine.Default__KismetArrayLibrary'"
+    ],
+    "offset": 2640,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 2743,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Less_IntInt"
+    ],
+    "i": 103,
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_Less_IntInt_ReturnValue",
+    "offset": 2743,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 2781,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[CallFunc_Less_IntInt_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "CallFunc_Less_IntInt_ReturnValue"
+    },
+    "i": 104,
+    "offset": 2781,
+    "opcode": "EX_JumpIfNot",
+    "succ": [
+     {
+      "to": 2827,
+      "when": "cond_false"
+     },
+     {
+      "to": 2795,
+      "when": "cond_true"
+     }
+    ],
+    "target": 2827
+   },
+   {
+    "i": 105,
+    "offset": 2795,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 2822,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 106,
+    "offset": 2822,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 2119,
+      "when": "always"
+     }
+    ],
+    "target": 2119
+   },
+   {
+    "calls": [
+     "GetWorldSubsystem"
+    ],
+    "i": 107,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_GlobalAbilitySystem'"
+    ],
+    "offset": 2827,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 2857,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "SendGameplayEventToAll"
+    ],
+    "context_fn": "SendGameplayEventToAll",
+    "context_kind": "final",
+    "floats": [
+     0.0
+    ],
+    "i": 108,
+    "name_consts": [
+     "Bacchus.Event.Turn.End",
+     "None"
+    ],
+    "offset": 2857,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 3050,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetAbilitySystemComponentFromActorInfo"
+    ],
+    "i": 109,
+    "offset": 3050,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 3070,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GiveAbilityAndActivateOnceWithEventData"
+    ],
+    "floats": [
+     0.0
+    ],
+    "i": 110,
+    "ints": [
+     0,
+     -1
+    ],
+    "name_consts": [
+     "None"
+    ],
+    "objects": [
+     "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C'"
+    ],
+    "offset": 3070,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 3260,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 111,
+    "offset": 3260,
+    "opcode": "EX_VirtualFunction",
+    "succ": [
+     {
+      "to": 3274,
+      "when": "next"
+     }
+    ],
+    "virtual_fn": "K2_EndAbility"
+   },
+   {
+    "i": 112,
+    "offset": 3274,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 113,
+    "offset": 3275,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 2003,
+      "when": "always"
+     }
+    ],
+    "target": 2003
+   },
+   {
+    "i": 114,
+    "offset": 3280,
+    "opcode": "EX_PushExecutionFlow",
+    "push_addr": 3325,
+    "succ": [
+     {
+      "to": 3285,
+      "when": "push:3325"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "RandomBool"
+    ],
+    "i": 115,
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_RandomBool_ReturnValue",
+    "offset": 3285,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 3305,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 116,
+    "let_src": {
+     "kind": "var",
+     "name": "CallFunc_RandomBool_ReturnValue",
+     "value": null
+    },
+    "let_var": "CoinFlip Result",
+    "offset": 3305,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 3324,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 117,
+    "offset": 3324,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Create"
+    ],
+    "i": 118,
+    "objects": [
+     "WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.WB_CoinFlipResult_C'",
+     "Class'/Script/UMG.Default__WidgetBlueprintLibrary'"
+    ],
+    "offset": 3325,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 3378,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "SetBoolPropertyByName"
+    ],
+    "i": 119,
+    "math_fn": "SetBoolPropertyByName",
+    "name_consts": [
+     "IsFront"
+    ],
+    "offset": 3378,
+    "opcode": "EX_CallMath",
+    "succ": [
+     {
+      "to": 3419,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "AddToPlayerScreen"
+    ],
+    "i": 120,
+    "ints": [
+     0
+    ],
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_AddToPlayerScreen_ReturnValue_1",
+    "offset": 3419,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 3466,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "WaitDelay"
+    ],
+    "floats": [
+     2.0
+    ],
+    "i": 121,
+    "offset": 3466,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 3492,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "IsValid"
+    ],
+    "i": 122,
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_IsValid_ReturnValue",
+    "offset": 3492,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 3521,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[CallFunc_IsValid_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "CallFunc_IsValid_ReturnValue"
+    },
+    "i": 123,
+    "offset": 3521,
+    "opcode": "EX_PopExecutionFlowIfNot",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "cond_false"
+     },
+     {
+      "to": 3531,
+      "when": "cond_true"
+     }
+    ]
+   },
+   {
+    "function_name": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+    "i": 124,
+    "offset": 3531,
+    "opcode": "EX_BindDelegate",
+    "succ": [
+     {
+      "to": 3554,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 125,
+    "offset": 3554,
+    "opcode": "EX_AddMulticastDelegate",
+    "succ": [
+     {
+      "to": 3595,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "ReadyForActivation"
+    ],
+    "context_fn": "ReadyForActivation",
+    "context_kind": "final",
+    "i": 126,
+    "offset": 3595,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 3627,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 127,
+    "offset": 3627,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 128,
+    "offset": 3628,
+    "opcode": "EX_PushExecutionFlow",
+    "push_addr": 3673,
+    "succ": [
+     {
+      "to": 3633,
+      "when": "push:3673"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[Temp_bool_Has_Been_Initd_Variable_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "Temp_bool_Has_Been_Initd_Variable_1"
+    },
+    "i": 129,
+    "offset": 3633,
+    "opcode": "EX_JumpIfNot",
+    "succ": [
+     {
+      "to": 3648,
+      "when": "cond_false"
+     },
+     {
+      "to": 3647,
+      "when": "cond_true"
+     }
+    ],
+    "target": 3648
+   },
+   {
+    "i": 130,
+    "offset": 3647,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 131,
+    "let_src": {
+     "kind": "const",
+     "name": null,
+     "value": true
+    },
+    "let_var": "Temp_bool_Has_Been_Initd_Variable_1",
+    "offset": 3648,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 3659,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_False()",
+    "cond": {
+     "kind": "const",
+     "value": false,
+     "var": null
+    },
+    "i": 132,
+    "offset": 3659,
+    "opcode": "EX_PopExecutionFlowIfNot",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "cond_false"
+     }
+    ]
+   },
+   {
+    "i": 133,
+    "let_src": {
+     "kind": "const",
+     "name": null,
+     "value": true
+    },
+    "let_var": "Temp_bool_IsClosed_Variable_1",
+    "offset": 3661,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 3672,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 134,
+    "offset": 3672,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[Temp_bool_IsClosed_Variable_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "Temp_bool_IsClosed_Variable_1"
+    },
+    "i": 135,
+    "offset": 3673,
+    "opcode": "EX_JumpIfNot",
+    "succ": [
+     {
+      "to": 3688,
+      "when": "cond_false"
+     },
+     {
+      "to": 3687,
+      "when": "cond_true"
+     }
+    ],
+    "target": 3688
+   },
+   {
+    "i": 136,
+    "offset": 3687,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 137,
+    "let_src": {
+     "kind": "const",
+     "name": null,
+     "value": true
+    },
+    "let_var": "Temp_bool_IsClosed_Variable_1",
+    "offset": 3688,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 3699,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 138,
+    "offset": 3699,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 3280,
+      "when": "always"
+     }
+    ],
+    "target": 3280
+   },
+   {
+    "calls": [
+     "GetGameInstanceSubsystem"
+    ],
+    "i": 139,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_PlayerProgressSubsystem'"
+    ],
+    "offset": 3704,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 3734,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "GetLP"
+    ],
+    "i": 140,
+    "offset": 3734,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 3784,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "EqualEqual_IntInt"
+    ],
+    "i": 141,
+    "ints": [
+     0
+    ],
+    "let_src": {
+     "kind": "expr",
+     "name": null,
+     "value": null
+    },
+    "let_var": "CallFunc_EqualEqual_IntInt_ReturnValue_1",
+    "offset": 3784,
+    "opcode": "EX_LetBool",
+    "succ": [
+     {
+      "to": 3818,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_LocalVariable(Variable={New:{Path:[CallFunc_EqualEqual_IntInt_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})",
+    "cond": {
+     "instance": false,
+     "kind": "var",
+     "value": null,
+     "var": "CallFunc_EqualEqual_IntInt_ReturnValue_1"
+    },
+    "i": 142,
+    "offset": 3818,
+    "opcode": "EX_JumpIfNot",
+    "succ": [
+     {
+      "to": 3837,
+      "when": "cond_false"
+     },
+     {
+      "to": 3832,
+      "when": "cond_true"
+     }
+    ],
+    "target": 3837
+   },
+   {
+    "i": 143,
+    "offset": 3832,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 567,
+      "when": "always"
+     }
+    ],
+    "target": 567
+   },
+   {
+    "calls": [
+     "GetWorldSubsystem"
+    ],
+    "i": 144,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_SearchModeSubsystem'"
+    ],
+    "offset": 3837,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 3867,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Start"
+    ],
+    "context_fn": "Start",
+    "context_kind": "final",
+    "i": 145,
+    "offset": 3867,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 3901,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 146,
+    "offset": 3901,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 1988,
+      "when": "always"
+     }
+    ],
+    "target": 1988
+   },
+   {
+    "i": 147,
+    "local_call": "Bust",
+    "offset": 3906,
+    "opcode": "EX_LocalVirtualFunction",
+    "succ": [
+     {
+      "to": 3704,
+      "when": "call"
+     },
+     {
+      "to": 3920,
+      "when": "return"
+     }
+    ],
+    "virtual_fn": "Bust"
+   },
+   {
+    "i": 148,
+    "offset": 3920,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "bool_expr": "EX_InstanceVariable(Variable={New:{Path:[CoinFlip Result] ResolvedOwner:BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C'}})",
+    "cond": {
+     "instance": true,
+     "kind": "var",
+     "value": null,
+     "var": "CoinFlip Result"
+    },
+    "i": 149,
+    "offset": 3921,
+    "opcode": "EX_JumpIfNot",
+    "succ": [
+     {
+      "to": 3906,
+      "when": "cond_false"
+     },
+     {
+      "to": 3935,
+      "when": "cond_true"
+     }
+    ],
+    "target": 3906
+   },
+   {
+    "calls": [
+     "GetWorldSubsystem"
+    ],
+    "i": 150,
+    "objects": [
+     "Class'/Script/Bacchus.BCS_MainGameSubsystem'"
+    ],
+    "offset": 3935,
+    "opcode": "EX_LetObj",
+    "succ": [
+     {
+      "to": 3965,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "calls": [
+     "Shuffle"
+    ],
+    "context_fn": "Shuffle",
+    "context_kind": "final",
+    "i": 151,
+    "offset": 3965,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 4020,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 152,
+    "ints": [
+     0
+    ],
+    "offset": 4020,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 4043,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 153,
+    "ints": [
+     0
+    ],
+    "offset": 4043,
+    "opcode": "EX_Let",
+    "succ": [
+     {
+      "to": 4066,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 154,
+    "offset": 4066,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 2610,
+      "when": "always"
+     }
+    ],
+    "target": 2610
+   },
+   {
+    "context_fn": "RemoveFromParent",
+    "context_kind": "virtual",
+    "i": 155,
+    "offset": 4071,
+    "opcode": "EX_Context",
+    "succ": [
+     {
+      "to": 4107,
+      "when": "next"
+     }
+    ]
+   },
+   {
+    "i": 156,
+    "offset": 4107,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 3921,
+      "when": "always"
+     }
+    ],
+    "target": 3921
+   },
+   {
+    "i": 157,
+    "offset": 4112,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 158,
+    "offset": 4113,
+    "opcode": "EX_PopExecutionFlow",
+    "succ": [
+     {
+      "to": "pop",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 159,
+    "offset": 4114,
+    "opcode": "EX_Jump",
+    "succ": [
+     {
+      "to": 4071,
+      "when": "always"
+     }
+    ],
+    "target": 4071
+   },
+   {
+    "i": 160,
+    "offset": 4119,
+    "opcode": "EX_Return",
+    "succ": [
+     {
+      "to": "return_from_frame",
+      "when": "always"
+     }
+    ]
+   },
+   {
+    "i": 161,
+    "offset": 4121,
+    "opcode": "EX_EndOfScript",
+    "succ": [
+     {
+      "to": "end_of_script",
+      "when": "always"
+     }
+    ]
+   }
+  ]
+ },
+ "witnesses": [
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_EqualEqual_IntInt_ReturnValue": true,
+    "CallFunc_IsValid_ReturnValue_3": true
+   },
+   "entry": "K2_ActivateAbility",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    1462,
+    1615,
+    1951
+   ],
+   "id": "activate_lp0_runscript_cs_event_020_00",
+   "init_state": {},
+   "ordered": [
+    863,
+    943,
+    977,
+    1089,
+    1130,
+    1159,
+    1169,
+    1192,
+    1233,
+    1256,
+    1297,
+    1320,
+    1361,
+    1384,
+    1425,
+    1461,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 19,
+   "trace": [
+    863,
+    893,
+    943,
+    977,
+    991,
+    1089,
+    1130,
+    1159,
+    1169,
+    1192,
+    1233,
+    1256,
+    1297,
+    1320,
+    1361,
+    1384,
+    1425,
+    1461,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_EqualEqual_IntInt_ReturnValue": true,
+    "CallFunc_IsValid_ReturnValue_3": false
+   },
+   "entry": "K2_ActivateAbility",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    1169,
+    1425,
+    1462,
+    1615
+   ],
+   "id": "activate_lp0_runscript_invalid_pop",
+   "init_state": {},
+   "ordered": [
+    863,
+    943,
+    977,
+    1089,
+    1130,
+    1159,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 9,
+   "trace": [
+    863,
+    893,
+    943,
+    977,
+    991,
+    1089,
+    1130,
+    1159,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_EqualEqual_IntInt_ReturnValue": false,
+    "CallFunc_IsValid_ReturnValue_2": true
+   },
+   "entry": "K2_ActivateAbility",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    991,
+    1089,
+    1169,
+    1425
+   ],
+   "id": "activate_lp_nonzero_runscript_cs_battle_lose",
+   "init_state": {},
+   "ordered": [
+    863,
+    977,
+    1462,
+    1492,
+    1542,
+    1579,
+    1615,
+    1656,
+    1685,
+    1695,
+    1718,
+    1759,
+    1782,
+    1823,
+    1846,
+    1887,
+    1910,
+    1951,
+    1987,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 22,
+   "trace": [
+    863,
+    893,
+    943,
+    977,
+    1462,
+    1492,
+    1542,
+    1579,
+    1615,
+    1656,
+    1685,
+    1695,
+    1718,
+    1759,
+    1782,
+    1823,
+    1846,
+    1887,
+    1910,
+    1951,
+    1987,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_EqualEqual_IntInt_ReturnValue": false,
+    "CallFunc_IsValid_ReturnValue_2": false
+   },
+   "entry": "K2_ActivateAbility",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    1695,
+    1951,
+    991,
+    1425
+   ],
+   "id": "activate_lp_nonzero_runscript_invalid_pop",
+   "init_state": {},
+   "ordered": [
+    863,
+    977,
+    1462,
+    1492,
+    1542,
+    1579,
+    1615,
+    1656,
+    1685,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 12,
+   "trace": [
+    863,
+    893,
+    943,
+    977,
+    1462,
+    1492,
+    1542,
+    1579,
+    1615,
+    1656,
+    1685,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnStarted_8DE477744C469914F1D5CBAECEB8B11F",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    100,
+    80,
+    290
+   ],
+   "id": "callback_8de_onstarted_noop",
+   "init_state": {},
+   "ordered": [
+    329,
+    348,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 3,
+   "trace": [
+    329,
+    348,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnFailed_8DE477744C469914F1D5CBAECEB8B11F",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    100,
+    80,
+    290
+   ],
+   "id": "callback_8de_onfailed_noop",
+   "init_state": {},
+   "ordered": [
+    41,
+    60,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 3,
+   "trace": [
+    41,
+    60,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnAborted_8DE477744C469914F1D5CBAECEB8B11F",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [],
+   "id": "callback_8de_onaborted_gameover",
+   "init_state": {},
+   "ordered": [
+    61,
+    80,
+    100,
+    290,
+    304,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 6,
+   "trace": [
+    61,
+    80,
+    100,
+    290,
+    304,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [],
+   "id": "callback_8de_oncompleted_gameover",
+   "init_state": {},
+   "ordered": [
+    305,
+    324,
+    80,
+    100,
+    290,
+    304,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 7,
+   "trace": [
+    305,
+    324,
+    80,
+    100,
+    290,
+    304,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnStarted_6F6C47534C391EF16726079CE92C9E31",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    368,
+    290,
+    100,
+    80
+   ],
+   "id": "callback_6f6c_onstarted_noop",
+   "init_state": {},
+   "ordered": [
+    427,
+    446,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 3,
+   "trace": [
+    427,
+    446,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnAborted_6F6C47534C391EF16726079CE92C9E31",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    368,
+    290,
+    100,
+    80
+   ],
+   "id": "callback_6f6c_onaborted_noop",
+   "init_state": {},
+   "ordered": [
+    383,
+    402,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 3,
+   "trace": [
+    383,
+    402,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnCompleted_6F6C47534C391EF16726079CE92C9E31",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    290,
+    100,
+    80
+   ],
+   "id": "callback_6f6c_oncompleted_endability",
+   "init_state": {},
+   "ordered": [
+    403,
+    422,
+    368,
+    382,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 5,
+   "trace": [
+    403,
+    422,
+    368,
+    382,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnFailed_6F6C47534C391EF16726079CE92C9E31",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    290,
+    100,
+    80
+   ],
+   "id": "callback_6f6c_onfailed_endability",
+   "init_state": {},
+   "ordered": [
+    349,
+    368,
+    382,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 4,
+   "trace": [
+    349,
+    368,
+    382,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "Start CoinFlip",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    3285,
+    3325,
+    3419,
+    3466,
+    3628
+   ],
+   "id": "start_coinflip_creates_wb_coinflip_widget",
+   "init_state": {},
+   "ordered": [
+    3275,
+    2003,
+    2008,
+    447,
+    500,
+    519,
+    566,
+    2013,
+    2036,
+    2077,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 11,
+   "trace": [
+    3275,
+    2003,
+    2008,
+    447,
+    500,
+    519,
+    566,
+    2013,
+    2036,
+    2077,
+    4119
+   ]
+  },
+  {
+   "call_events": [
+    {
+     "at": 26,
+     "callee": "Result",
+     "entry": 3628
+    }
+   ],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_IsValid_ReturnValue": true,
+    "CallFunc_RandomBool_ReturnValue": true
+   },
+   "entry": "OnPressed_Event",
+   "final_state": {
+    "CoinFlip Result": true,
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": true,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": true
+   },
+   "forbidden": [
+    3906,
+    3704,
+    3965,
+    2857
+   ],
+   "id": "onpressed_event_remove_then_result",
+   "init_state": {},
+   "ordered": [
+    2078,
+    2114,
+    15,
+    26,
+    3628,
+    3633,
+    3648,
+    3659,
+    3673,
+    3688,
+    3699,
+    3280,
+    3285,
+    3305,
+    3324,
+    3325,
+    3378,
+    3419,
+    3466,
+    3492,
+    3521,
+    3531,
+    3554,
+    3595,
+    3627,
+    4119,
+    40,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {
+    "CoinFlip Result": true
+   },
+   "steps": 28,
+   "trace": [
+    2078,
+    2114,
+    15,
+    26,
+    3628,
+    3633,
+    3648,
+    3659,
+    3673,
+    3688,
+    3699,
+    3280,
+    3285,
+    3305,
+    3324,
+    3325,
+    3378,
+    3419,
+    3466,
+    3492,
+    3521,
+    3531,
+    3554,
+    3595,
+    3627,
+    4119,
+    40,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_IsValid_ReturnValue": true,
+    "CallFunc_RandomBool_ReturnValue": false
+   },
+   "entry": "Result",
+   "final_state": {
+    "CoinFlip Result": false,
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": true,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": true
+   },
+   "forbidden": [
+    3906,
+    3704,
+    3965,
+    2857,
+    3070
+   ],
+   "id": "result_first_call_runs_body",
+   "init_state": {},
+   "ordered": [
+    3628,
+    3633,
+    3648,
+    3659,
+    3673,
+    3688,
+    3699,
+    3280,
+    3285,
+    3305,
+    3324,
+    3325,
+    3378,
+    3419,
+    3466,
+    3492,
+    3521,
+    3531,
+    3554,
+    3595,
+    3627,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {
+    "CoinFlip Result": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": true,
+    "Temp_bool_IsClosed_Variable_1": true
+   },
+   "steps": 22,
+   "trace": [
+    3628,
+    3633,
+    3648,
+    3659,
+    3673,
+    3688,
+    3699,
+    3280,
+    3285,
+    3305,
+    3324,
+    3325,
+    3378,
+    3419,
+    3466,
+    3492,
+    3521,
+    3531,
+    3554,
+    3595,
+    3627,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "Result",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": true,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": true
+   },
+   "forbidden": [
+    3285,
+    3325,
+    3466,
+    3531,
+    3595
+   ],
+   "id": "result_second_call_is_noop",
+   "init_state": {
+    "Temp_bool_Has_Been_Initd_Variable_1": true,
+    "Temp_bool_IsClosed_Variable_1": true
+   },
+   "ordered": [
+    3628,
+    3633,
+    3647,
+    3673,
+    3687,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 6,
+   "trace": [
+    3628,
+    3633,
+    3647,
+    3673,
+    3687,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_IsValid_ReturnValue": false,
+    "CallFunc_RandomBool_ReturnValue": true
+   },
+   "entry": "Result",
+   "final_state": {
+    "CoinFlip Result": true,
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": true,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": true
+   },
+   "forbidden": [
+    3531,
+    3554,
+    3595,
+    3627
+   ],
+   "id": "result_first_call_waitdelay_invalid_returns",
+   "init_state": {},
+   "ordered": [
+    3628,
+    3633,
+    3648,
+    3659,
+    3673,
+    3688,
+    3699,
+    3280,
+    3285,
+    3305,
+    3324,
+    3325,
+    3378,
+    3419,
+    3466,
+    3492,
+    3521,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 18,
+   "trace": [
+    3628,
+    3633,
+    3648,
+    3659,
+    3673,
+    3688,
+    3699,
+    3280,
+    3285,
+    3305,
+    3324,
+    3325,
+    3378,
+    3419,
+    3466,
+    3492,
+    3521,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_EqualEqual_IntInt_ReturnValue_1": true
+   },
+   "entry": "Bust",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": true,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": true,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    3867,
+    1988
+   ],
+   "id": "bust_direct_lp0_gameover",
+   "init_state": {},
+   "ordered": [
+    3704,
+    3734,
+    3784,
+    3818,
+    3832,
+    567,
+    572,
+    838,
+    849,
+    587,
+    602,
+    613,
+    633,
+    823,
+    837,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {
+    "Temp_bool_Has_Been_Initd_Variable": true,
+    "Temp_bool_IsClosed_Variable": true
+   },
+   "steps": 16,
+   "trace": [
+    3704,
+    3734,
+    3784,
+    3818,
+    3832,
+    567,
+    572,
+    838,
+    849,
+    587,
+    602,
+    613,
+    633,
+    823,
+    837,
+    4119
+   ]
+  },
+  {
+   "call_events": [
+    {
+     "at": 3906,
+     "callee": "Bust",
+     "entry": 3704
+    }
+   ],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_EqualEqual_IntInt_ReturnValue_1": true
+   },
+   "entry": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+   "final_state": {
+    "CoinFlip Result": false,
+    "Temp_bool_Has_Been_Initd_Variable": true,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": true,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    3867,
+    1988,
+    3965,
+    3070
+   ],
+   "id": "onfinish_false_bust_lp0_gameover",
+   "init_state": {
+    "CoinFlip Result": false
+   },
+   "ordered": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3906,
+    3704,
+    3734,
+    3784,
+    3818,
+    3832,
+    567,
+    572,
+    838,
+    849,
+    587,
+    602,
+    613,
+    633,
+    823,
+    837,
+    4119,
+    3920,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 23,
+   "trace": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3906,
+    3704,
+    3734,
+    3784,
+    3818,
+    3832,
+    567,
+    572,
+    838,
+    849,
+    587,
+    602,
+    613,
+    633,
+    823,
+    837,
+    4119,
+    3920,
+    4119
+   ]
+  },
+  {
+   "call_events": [
+    {
+     "at": 3906,
+     "callee": "Bust",
+     "entry": 3704
+    }
+   ],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_EqualEqual_IntInt_ReturnValue_1": true
+   },
+   "entry": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+   "final_state": {
+    "CoinFlip Result": false,
+    "Temp_bool_Has_Been_Initd_Variable": true,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": true,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    633,
+    823,
+    100,
+    3867,
+    3070
+   ],
+   "id": "onfinish_false_bust_lp0_second_call_noop",
+   "init_state": {
+    "CoinFlip Result": false,
+    "Temp_bool_Has_Been_Initd_Variable": true,
+    "Temp_bool_IsClosed_Variable": true
+   },
+   "ordered": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3906,
+    3704,
+    3734,
+    3784,
+    3818,
+    3832,
+    567,
+    572,
+    586,
+    587,
+    601,
+    4119,
+    3920,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 18,
+   "trace": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3906,
+    3704,
+    3734,
+    3784,
+    3818,
+    3832,
+    567,
+    572,
+    586,
+    587,
+    601,
+    4119,
+    3920,
+    4119
+   ]
+  },
+  {
+   "call_events": [
+    {
+     "at": 3906,
+     "callee": "Bust",
+     "entry": 3704
+    }
+   ],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_EqualEqual_IntInt_ReturnValue_1": false
+   },
+   "entry": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+   "final_state": {
+    "CoinFlip Result": false,
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    633,
+    823,
+    100,
+    3070,
+    3965
+   ],
+   "id": "onfinish_false_bust_lp_nonzero_searchmode",
+   "init_state": {
+    "CoinFlip Result": false
+   },
+   "ordered": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3906,
+    3704,
+    3734,
+    3784,
+    3818,
+    3837,
+    3867,
+    3901,
+    1988,
+    2002,
+    4119,
+    3920,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 17,
+   "trace": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3906,
+    3704,
+    3734,
+    3784,
+    3818,
+    3837,
+    3867,
+    3901,
+    1988,
+    2002,
+    4119,
+    3920,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "CallFunc_Less_IntInt_ReturnValue": false
+   },
+   "entry": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+   "final_state": {
+    "CoinFlip Result": true,
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    3906,
+    3704,
+    633,
+    3867,
+    2504,
+    2119
+   ],
+   "id": "onfinish_true_win_zero_glasses_turn_end_choise",
+   "init_state": {
+    "CoinFlip Result": true
+   },
+   "ordered": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3935,
+    3965,
+    4020,
+    4043,
+    4066,
+    2610,
+    2640,
+    2743,
+    2781,
+    2827,
+    2857,
+    3050,
+    3070,
+    3260,
+    3274,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 20,
+   "trace": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3935,
+    3965,
+    4020,
+    4043,
+    4066,
+    2610,
+    2640,
+    2743,
+    2781,
+    2827,
+    2857,
+    3050,
+    3070,
+    3260,
+    3274,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "2781": [
+     true,
+     false
+    ],
+    "CallFunc_IsValid_ReturnValue_1": true,
+    "K2Node_DynamicCast_bSuccess": true
+   },
+   "entry": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+   "final_state": {
+    "CoinFlip Result": true,
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    3906,
+    3704,
+    633,
+    3867
+   ],
+   "id": "onfinish_true_win_glass_restart_loop_once",
+   "init_state": {
+    "CoinFlip Result": true
+   },
+   "ordered": [
+    3935,
+    3965,
+    4020,
+    4043,
+    4066,
+    2610,
+    2640,
+    2743,
+    2781,
+    2795,
+    2822,
+    2119,
+    2124,
+    2154,
+    2257,
+    2286,
+    2296,
+    2326,
+    2429,
+    2465,
+    2494,
+    2504,
+    2540,
+    2541,
+    2583,
+    2610,
+    2640,
+    2743,
+    2781,
+    2827,
+    2857,
+    3070,
+    3260,
+    3274,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 40,
+   "trace": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3935,
+    3965,
+    4020,
+    4043,
+    4066,
+    2610,
+    2640,
+    2743,
+    2781,
+    2795,
+    2822,
+    2119,
+    2124,
+    2154,
+    2257,
+    2286,
+    2296,
+    2326,
+    2429,
+    2465,
+    2494,
+    2504,
+    2540,
+    2541,
+    2583,
+    2610,
+    2640,
+    2743,
+    2781,
+    2827,
+    2857,
+    3050,
+    3070,
+    3260,
+    3274,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "2781": [
+     true,
+     false
+    ],
+    "CallFunc_IsValid_ReturnValue_1": false
+   },
+   "entry": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+   "final_state": {
+    "CoinFlip Result": true,
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    2504,
+    2296,
+    2429,
+    3906,
+    633
+   ],
+   "id": "onfinish_true_win_glass_invalid_skips_restart",
+   "init_state": {
+    "CoinFlip Result": true
+   },
+   "ordered": [
+    2119,
+    2124,
+    2154,
+    2257,
+    2286,
+    2541,
+    2583,
+    2610,
+    2781,
+    2827,
+    3070
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 33,
+   "trace": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3935,
+    3965,
+    4020,
+    4043,
+    4066,
+    2610,
+    2640,
+    2743,
+    2781,
+    2795,
+    2822,
+    2119,
+    2124,
+    2154,
+    2257,
+    2286,
+    2541,
+    2583,
+    2610,
+    2640,
+    2743,
+    2781,
+    2827,
+    2857,
+    3050,
+    3070,
+    3260,
+    3274,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {
+    "2781": [
+     true,
+     false
+    ],
+    "CallFunc_IsValid_ReturnValue_1": true,
+    "K2Node_DynamicCast_bSuccess": false
+   },
+   "entry": "OnFinish_37D1A22146FBFCF2625FB7B1BE50022B",
+   "final_state": {
+    "CoinFlip Result": true,
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    2504,
+    2540,
+    3906,
+    633
+   ],
+   "id": "onfinish_true_win_glass_cast_fail_skips_restart",
+   "init_state": {
+    "CoinFlip Result": true
+   },
+   "ordered": [
+    2119,
+    2257,
+    2286,
+    2296,
+    2326,
+    2429,
+    2465,
+    2494,
+    2541,
+    2583,
+    2610,
+    2781,
+    2827,
+    3070
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 38,
+   "trace": [
+    4114,
+    4071,
+    4107,
+    3921,
+    3935,
+    3965,
+    4020,
+    4043,
+    4066,
+    2610,
+    2640,
+    2743,
+    2781,
+    2795,
+    2822,
+    2119,
+    2124,
+    2154,
+    2257,
+    2286,
+    2296,
+    2326,
+    2429,
+    2465,
+    2494,
+    2541,
+    2583,
+    2610,
+    2640,
+    2743,
+    2781,
+    2827,
+    2857,
+    3050,
+    3070,
+    3260,
+    3274,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnPressed_Event_0",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    2078,
+    26,
+    15
+   ],
+   "id": "stub_onpressed_event_0_pops_sentinel",
+   "init_state": {},
+   "ordered": [
+    4112,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 2,
+   "trace": [
+    4112,
+    4119
+   ]
+  },
+  {
+   "call_events": [],
+   "checks": {
+    "forbidden_absent": true,
+    "forbidden_hits": [],
+    "ordered": true,
+    "state": true,
+    "terminal_return_4119": true
+   },
+   "decisions": {},
+   "entry": "OnPressed_Event_1",
+   "final_state": {
+    "Temp_bool_Has_Been_Initd_Variable": false,
+    "Temp_bool_Has_Been_Initd_Variable_1": false,
+    "Temp_bool_IsClosed_Variable": false,
+    "Temp_bool_IsClosed_Variable_1": false
+   },
+   "forbidden": [
+    2078,
+    26,
+    15
+   ],
+   "id": "stub_onpressed_event_1_pops_sentinel",
+   "init_state": {},
+   "ordered": [
+    4113,
+    4119
+   ],
+   "outcome": "return@4119",
+   "pass": true,
+   "state_checked": {},
+   "steps": 2,
+   "trace": [
+    4113,
+    4119
+   ]
+  }
+ ]
+}

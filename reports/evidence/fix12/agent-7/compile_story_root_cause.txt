@@ -1,0 +1,10 @@
+compile_story.py --check root cause (agent-7)
+observed on worktree at e4803e4d: rc=1
+same failure observed on origin/main @ 19ab3e97 (clone C:\dgps4-a7\repo)
+mismatches: story_bundle.json expected 1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257 got 07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70 (same 3475630 bytes); story_index.json expected b90cff5c... got b587603b... (same 262850 bytes)
+regenerated bundle diff vs committed: single JSON path /source/command_schema_sha256 committed=553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad regenerated=d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2
+event_command_schema.json committed worktree bytes (LF, 689679 B) sha256=d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2
+CRLF re-encoding of schema sha256=553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad (pinned value in bundle + src/story/src/bundle.cpp kCommandSchemaSha256)
+src/story/src/bundle.cpp enforces embedded 553d6405 (runtime bundle load passes ctest; only compile_story --check reproducibility fails on LF checkout)
+known fix on origin/agent-8/help-p93 @ 4dbe1b6f (EOL-equivalent fallback in compile_story.py + tests) is not merged into origin/agent-20/fix12 or origin/main
+conclusion: pre-existing main issue, not a fix12 regression; handle before packaging/final story artifact claim

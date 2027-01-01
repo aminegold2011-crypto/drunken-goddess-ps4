@@ -1,0 +1,139 @@
+
+=== ShowGrowthScreen 0x144d86f30 key lines ===
+[PASS] ShowGrowthScreen calls SetLevelUpOnly 0x144e65f50
+[PASS] ShowGrowthScreen calls SetRetryText 0x144e65f60
+   ... 0x144d870c3: 0f8f04010000           jg 0x144d871cd  ; -> 0x144d871cd
+   ... 0x144d870c9: 488bc8                 mov rcx, rax
+   ... 0x144d870cc: 488b4230               mov rax, qword ptr [rdx + 0x30]
+   ... 0x144d870d0: 4c3904c8               cmp qword ptr [rax + rcx*8], r8
+   ... 0x144d870d4: 0f85f3000000           jne 0x144d871cd  ; -> 0x144d871cd
+   ... 0x144d870da: 40382ddf18b903         cmp byte ptr [rip + 0x3b918df], bpl
+   ... 0x144d870e1: 7408                   je 0x144d870eb  ; -> 0x144d870eb
+   ... 0x144d870e3: 488bcf                 mov rcx, rdi
+   ... 0x144d870e6: e8b53169fc             call 0x14141a2a0  ; -> 0x14141a2a0
+   ... 0x144d870eb: 33d2                   xor edx, edx
+   ... 0x144d870ed: 4889bba8000000         mov qword ptr [rbx + 0xa8], rdi
+   ... 0x144d870f4: 488bcf                 mov rcx, rdi
+   >>> 0x144d870f7: e854ee0d00             call 0x144e65f50  ; -> 0x144e65f50
+[PASS] ShowGrowthScreen passes 0 to SetLevelUpOnly (edx=0 before call)
+
+=== ShowGrowthScreenLeftOnly slot 0x144d872c0 key lines ===
+[PASS] LeftOnly writes byte [reg+0x340] (hide) with immediate
+
+--- full LeftOnly slot 0x144d872c0 ---
+  0x144d872c0: 4053                   push rbx
+  0x144d872c2: 4883ec20               sub rsp, 0x20
+  0x144d872c6: 488bda                 mov rbx, rdx
+  0x144d872c9: e8b28b47fc             call 0x1411ffe80  ; -> 0x1411ffe80
+  0x144d872ce: 488bd0                 mov rdx, rax
+  0x144d872d1: 488bcb                 mov rcx, rbx
+  0x144d872d4: e887ec0d00             call 0x144e65f60  ; -> 0x144e65f60
+  0x144d872d9: c6834003000001         mov byte ptr [rbx + 0x340], 1
+  0x144d872e0: 4883c420               add rsp, 0x20
+  0x144d872e4: 5b                     pop rbx
+  0x144d872e5: c3                     ret 
+  0x144d872e6: cc                     int3 
+  0x144d872e7: cc                     int3 
+  0x144d872e8: cc                     int3 
+  0x144d872e9: cc                     int3 
+  0x144d872ea: cc                     int3 
+  0x144d872eb: cc                     int3 
+  0x144d872ec: cc                     int3 
+  0x144d872ed: cc                     int3 
+  0x144d872ee: cc                     int3 
+  0x144d872ef: cc                     int3 
+  0x144d872f0: 4053                   push rbx
+  0x144d872f2: 4883ec20               sub rsp, 0x20
+  0x144d872f6: 488bd9                 mov rbx, rcx
+  0x144d872f9: e832f0fcff             call 0x144d56330  ; -> 0x144d56330
+  0x144d872fe: 488d051336b002         lea rax, [rip + 0x2b03613]
+  0x144d87305: 488d8b98000000         lea rcx, [rbx + 0x98]
+  0x144d8730c: 488903                 mov qword ptr [rbx], rax
+  0x144d8730f: e88c7a3dfc             call 0x14115eda0  ; -> 0x14115eda0
+  0x144d87314: 33c0                   xor eax, eax
+
+=== ShowLevelUp 0x144d890b0 key lines ===
+  IsLevelUpOnly call: 0x144d89288: b201                   mov dl, 1 | 0x144d8928a: 4889b3a0000000         mov qword ptr [rbx + 0xa0], rsi | 0x144d89294: e8b7cc0d00             call 0x144e65f50  ; -> 0x144e65f50
+[PASS] ShowLevelUp sets dl=1 and calls SetLevelUpOnly 0x144e65f50 (+0x328=1)
+[PASS] ShowLevelUp binds OnGrowthFinished 0x144d89400 (lea/call reference)
+
+--- ResolveRetryButtonText 0x144e65ec0 ---
+  0x144e65ec0: 48895c2408             mov qword ptr [rsp + 8], rbx
+  0x144e65ec5: 4889742410             mov qword ptr [rsp + 0x10], rsi
+  0x144e65eca: 57                     push rdi
+  0x144e65ecb: 4883ec20               sub rsp, 0x20
+  0x144e65ecf: 80b94003000000         cmp byte ptr [rcx + 0x340], 0
+  0x144e65ed6: 498bf0                 mov rsi, r8
+  0x144e65ed9: 488bda                 mov rbx, rdx
+  0x144e65edc: 7422                   je 0x144e65f00  ; -> 0x144e65f00
+  0x144e65ede: e89d9f39fc             call 0x1411ffe80  ; -> 0x1411ffe80
+  0x144e65ee3: 48c70300000000         mov qword ptr [rbx], 0
+  0x144e65eea: 488bf8                 mov rdi, rax
+  0x144e65eed: 488b08                 mov rcx, qword ptr [rax]
+  0x144e65ef0: 48890b                 mov qword ptr [rbx], rcx
+  0x144e65ef3: 4885c9                 test rcx, rcx
+  0x144e65ef6: 7435                   je 0x144e65f2d  ; -> 0x144e65f2d
+  0x144e65ef8: 488b11                 mov rdx, qword ptr [rcx]
+  0x144e65efb: ff5208                 call qword ptr [rdx + 8]
+  0x144e65efe: eb2d                   jmp 0x144e65f2d  ; -> 0x144e65f2d
+  0x144e65f00: 488db930030000         lea rdi, [rcx + 0x330]
+  0x144e65f07: 488bcf                 mov rcx, rdi
+  0x144e65f0a: e821fe39fc             call 0x141205d30  ; -> 0x141205d30
+  0x144e65f0f: 84c0                   test al, al
+  0x144e65f11: 48c70300000000         mov qword ptr [rbx], 0
+  0x144e65f18: 480f45fe               cmovne rdi, rsi
+  0x144e65f1c: 488b0f                 mov rcx, qword ptr [rdi]
+  0x144e65f1f: 48890b                 mov qword ptr [rbx], rcx
+  0x144e65f22: 4885c9                 test rcx, rcx
+  0x144e65f25: 7406                   je 0x144e65f2d  ; -> 0x144e65f2d
+  0x144e65f27: 488b01                 mov rax, qword ptr [rcx]
+  0x144e65f2a: ff5008                 call qword ptr [rax + 8]
+  0x144e65f2d: 8b4708                 mov eax, dword ptr [rdi + 8]
+  0x144e65f30: 488b742438             mov rsi, qword ptr [rsp + 0x38]
+  0x144e65f35: 894308                 mov dword ptr [rbx + 8], eax
+  0x144e65f38: 488bc3                 mov rax, rbx
+  0x144e65f3b: 488b5c2430             mov rbx, qword ptr [rsp + 0x30]
+  0x144e65f40: 4883c420               add rsp, 0x20
+  0x144e65f44: 5f                     pop rdi
+  0x144e65f45: c3                     ret 
+  0x144e65f46: cc                     int3 
+  0x144e65f47: cc                     int3 
+  0x144e65f48: cc                     int3 
+  0x144e65f49: cc                     int3 
+  0x144e65f4a: cc                     int3 
+  0x144e65f4b: cc                     int3 
+  0x144e65f4c: cc                     int3 
+  0x144e65f4d: cc                     int3 
+  0x144e65f4e: cc                     int3 
+  0x144e65f4f: cc                     int3 
+  0x144e65f50: 889128030000           mov byte ptr [rcx + 0x328], dl
+  0x144e65f56: c3                     ret 
+  0x144e65f57: cc                     int3 
+  0x144e65f58: cc                     int3 
+  0x144e65f59: cc                     int3 
+  0x144e65f5a: cc                     int3 
+  0x144e65f5b: cc                     int3 
+  0x144e65f5c: cc                     int3 
+  0x144e65f5d: cc                     int3 
+  0x144e65f5e: cc                     int3 
+  0x144e65f5f: cc                     int3 
+  0x144e65f60: 48895c2410             mov qword ptr [rsp + 0x10], rbx
+[PASS] ResolveRetryButtonText reads hide byte +0x340
+[PASS] ResolveRetryButtonText reads override +0x330
+[PASS] ResolveRetryButtonText compares byte +0x340 against 0
+[PASS] ResolveRetryButtonText has cmovne (override vs default)
+
+=== AchieveEnding 0x144e051a0 key lines ===
+[PASS] AchieveEnding touches dword array at +0x168 region
+[PASS] AchieveEnding has loop/comparison of int32 ids (cmp/jne/je present)
+  * 0x144e052f5: 4881c668010000         add rsi, 0x168
+[PASS] GetRetryOpenLevelOptions reads +0x1b7
+[PASS] GetRetryOpenLevelOptions reads +0x1d4
+[PASS] GetRetryOpenLevelOptions reads +0x1b5
+
+--- GetRetryOpenLevelOptions fetches ---
+  0x144e65ac2: 4438b3b7010000         cmp byte ptr [rbx + 0x1b7], r14b
+  0x144e65ad9: 4438b3d4010000         cmp byte ptr [rbx + 0x1d4], r14b
+  0x144e65ae2: 4438b3b5010000         cmp byte ptr [rbx + 0x1b5], r14b
+
+SUMMARY: 15/15 checks passed, failed=0

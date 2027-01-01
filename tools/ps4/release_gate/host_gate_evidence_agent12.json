@@ -1,0 +1,173 @@
+{
+  "schema": "dgps4.p85.host-gate-evidence.v1",
+  "agent": 12,
+  "slice": "S2 HOST GATES (with agent-42)",
+  "task": "p85",
+  "generated_utc": "2026-12-30T14:20:00Z",
+  "verdict": {
+    "host_gates_on_candidate": "PASS_WITH_KNOWN_BOARD_HYGIENE_FAILURES",
+    "release_ready": false,
+    "reason": "Host build, 141/141 ctest, inventory, wave-5 CI gates (6/6) and p14 parity gate (6/6 synthetic) pass on a merged candidate; validate_repo --quick has 2 pre-existing repo-hygiene FAILs caused by board/tasks.json tam01-tam06 vs audit_repo.py (not host code); real ELF/bundle v2/PKG v2 artifacts and hardware evidence are absent on main and not verified in this slice."
+  },
+  "trees": {
+    "main": "b4cdd43c",
+    "main_note": "1a767a9..b4cdd43 differs only in agent-kit/bin/fleet-board.py; C++ sources identical",
+    "candidate_merge_commit": "ef7955f246f8a65650f1bb30dccc234f1bf8998b",
+    "candidate_branches_merged": {
+      "p77_placeholder_scan": "origin/agent-9/p77 @ ec580ad5",
+      "p78_wave5_ci_gates": "origin/agent-53/p78 @ 085b2edb",
+      "p76_evidence_validator": "origin/agent-60/p76 @ 0f623a7b",
+      "p39_bar_rules_vectors": "origin/agent-9/p39 @ ef7955f2"
+    },
+    "p14_detached_worktree": "origin/agent-17/p14 @ 99ff3779",
+    "not_merged_p14": "origin/agent-17/p14 conflicts with origin/agent-9/p77 in tools/ci/validate_repo.py (both insert checker functions at the same location); verified separately"
+  },
+  "toolchain": {
+    "os": "Windows Server (win32)",
+    "compiler": "g++ (MinGW-Builds) 14.2.0 x86_64-posix-seh-rev2",
+    "cmake": "3.31.6",
+    "generator": "Ninja 1.13.2",
+    "python": "3.12.10",
+    "pyyaml": "6.0.2 (pip installed for workflow-policy gate)"
+  },
+  "host_build": {
+    "configure_cmd": "cmake -S repo -B C:\\dgps4-a12\\build\\host-main -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_CXX_STANDARD=20 -DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=g++",
+    "configure_exit": 0,
+    "build_cmd": "cmake --build C:\\dgps4-a12\\build\\host-main --parallel 8",
+    "build_exit": 0,
+    "ninja_steps": 458,
+    "source_note": "built from repo C++ tree identical to origin/main b4cdd43 (worktree was on agent-12/help-p31 whose delta is analysis/reports/tools only)"
+  },
+  "ctest": {
+    "command": "ctest --test-dir C:\\dgps4-a12\\build\\host-main --output-on-failure --no-tests=error",
+    "exit_code": 0,
+    "tests_registered": 141,
+    "tests_passed": 141,
+    "tests_failed": 0,
+    "wall_seconds": 42.53,
+    "log_sha256": "1b836da7e51174958ea607e30d740e0608f9d67f5f8eb0e163bd7bba7de09780"
+  },
+  "host_test_inventory": {
+    "command": "python repo/tools/ci/host_test_inventory.py --build-dir C:\\dgps4-a12\\build\\host-main --cxx-standard 20",
+    "exit_code": 0,
+    "result": "host-test-inventory: OK 22 modules, 131 required, 141 registered, C++20"
+  },
+  "validate_repo_quick_candidate": {
+    "command": "python tools/ci/validate_repo.py --quick --json-out C:\\dgps4-a12\\build\\validate_repo_quick_candidate.json",
+    "workdir": "C:\\dgps4-a12\\wt-candidate (candidate merge committed clean)",
+    "exit_code": 1,
+    "summary": {"total": 39, "passed": 25, "failed": 2, "skipped": 12, "elapsed_s": 299.991},
+    "json_sha256": "5d50638d2822c40daaf02e7a8aa87529fe1594a5776697ade87d43754cf24758",
+    "failed_checks": [
+      {
+        "id": "repo-hygiene-tests",
+        "exit_code": 1,
+        "detail": "test_cli_working_tree_clean fails; audit_repo rejects board/tasks.json taming tasks: invalid task id 'tam06', unknown area 'taming', report path 'reports/taming/tam06.md' != 'reports/tasks/index-231.md' (same class for tam01-tam06). Pre-existing on main, not caused by merge."
+      },
+      {
+        "id": "repo-hygiene-audit",
+        "exit_code": 1,
+        "detail": "tasks[230]: report path 'reports/taming/tam05.md' != 'reports/tasks/index-230.md' (plus tam invalid id/area entries). Requires audit_repo.py taming allowance or board/tasks.json schema fix; owner agent-2 notes audit_repo taming fix on agent-2/p85."
+      }
+    ],
+    "notable_passes": {
+      "markdown-reports": "142 task reports + 1 helper reports passed gate",
+      "workflow-validator": "validate-workflow: OK",
+      "evidence-validator-tests": "39 tests OK (1 skipped)",
+      "evidence-ledgers": "pass: 1 ledgers, 3 claims, 0 errors, 10394 uncited report warnings",
+      "placeholder-scan-tests": "35 tests OK",
+      "placeholder-gate": "716 baselined findings, 0 new, 0 stale, config matched",
+      "device-helper-selftest": "90/90 checks passed",
+      "ps-scripts-pwsh": "9 scripts parsed, agent-kit compiles, board tasks: 232",
+      "json-files": "329 JSON + 5 JSONL (15411 JSONL records) valid",
+      "py-compile": "162 Python files compiled"
+    },
+    "skipped_reasons": "6 original-cache-dependent checks (no C:\\dgps4-cache\\original), repak/third-party OpenGNM absent, 6 native C++ suites skipped by --quick (host ctest covers the C++20 host build separately)"
+  },
+  "wave5_gates_full_candidate": {
+    "command": "python tools/ci/wave5_gates.py run --profile full --json-out C:\\dgps4-a12\\build\\wave5_gates_candidate.json",
+    "workdir": "C:\\dgps4-a12\\wt-candidate",
+    "exit_code": 0,
+    "result": "WAVE5-CI: PASS gates=6 passed=6 failed=0 skipped=0",
+    "selftest": "python tools/ci/wave5_gates.py selftest -> WAVE5-GATES-SELFTEST 5/5 checks passed",
+    "json_sha256": "b58e2d5f4ffc3d940e7a2548ef330021389c18efeb9629c181d644877b0a6a27",
+    "gates": {
+      "evidence": "PASS tools/rev/validate_evidence.py check: ledgers=1 claims=3 reports=143 errors=0 warnings=10394",
+      "placeholder-scan": "PASS tools/qa/placeholder_scan.py: placeholder gate: PASS",
+      "deterministic-probes": "PASS 2 probes: p39-bar-rules-vectors=RESULT: PASS; b20-token-evidence B20_VERIFICATION: OK tokens=39 required=17 not_required=22 unknown=0 artifacts_skipped mappings_evidence=11 checks=1141 errors=0",
+      "host-modules": "PASS reachable CMakeLists dirs=46; src modules wired=23/23; tests modules wired=19/19; inventory=22 modules/131 tests",
+      "artifact-budget": "PASS analysis: 274 files, 87.50 MiB total, max 4.66 MiB within 400 files/120 MiB/5 MiB; wave5 artifacts: 4 files, 268480 B, max 138248 B within 2 MiB/file",
+      "workflow-policy": "PASS 5 workflow files parsed; core policy workflows=2; wave5 wiring present; problems=0 (requires PyYAML 6.0.2)"
+    },
+    "note": "First run without PyYAML produced 5 PASS + 1 SKIP (workflow-policy); after pip install pyyaml==6.0.2 run gave 6/6 PASS."
+  },
+  "placeholder_scan": {
+    "command": "python tools/qa/placeholder_scan.py --gate --strict-stale --baseline analysis/placeholder_scan.json --summary-only",
+    "exit_code": 0,
+    "gate": "PASS",
+    "baseline_sha256": "2118ddf349e6cf4e...",
+    "findings_current": 716,
+    "files": 520,
+    "new": 0,
+    "stale": 0,
+    "suppressed_benign": 136,
+    "tests": "python tools/qa/test_placeholder_scan.py -> Ran 35 tests OK"
+  },
+  "parity_p14": {
+    "command": "python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json",
+    "workdir": "C:\\dgps4-a12\\wt-p14 (origin/agent-17/p14 @ 99ff3779)",
+    "exit_code": 0,
+    "result": "PARITY GATE PASS",
+    "manifest_sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637",
+    "entries": {"total": 6, "gate_passed": 6, "gate_failed": 0, "loaded_only": 0, "sources": {"original": 0, "synthetic": 6}},
+    "coverage_ok": true,
+    "entries_detail": [
+      "synthetic.bar_round records=24 compared=23 mismatches=0",
+      "synthetic.boot_title_menu records=19 compared=18 mismatches=0",
+      "synthetic.result records=14 compared=13 mismatches=0",
+      "synthetic.save_load records=25 compared=24 mismatches=0",
+      "synthetic.search records=25 compared=24 mismatches=0",
+      "synthetic.settings records=23 compared=22 mismatches=0"
+    ],
+    "tests": "python -m unittest discover -s tests/parity -p test_*.py -> Ran 54 tests OK (skipped=1)",
+    "limitation": "All 6 parity vectors are synthetic; original-exe parity is NOT demonstrated by this gate (sources.original=0)."
+  },
+  "integration_findings": [
+    {
+      "id": "INT-1",
+      "severity": "blocker-for-merge",
+      "text": "origin/agent-17/p14 and origin/agent-9/p77 both edit tools/ci/validate_repo.py at the same insertion point (check_placeholder_* vs check_parity_harness_tests); git merge origin/agent-17/p14 onto a tree with p77 gives content conflict markers (confirmed in wt-candidate, aborted merge). Integrator must resolve by keeping both check groups."
+    },
+    {
+      "id": "INT-2",
+      "severity": "blocker-for-green-validate_repo",
+      "text": "board/tasks.json tam01-tam06 entries fail tools/ci/audit_repo.py on main b4cdd43: invalid task id, unknown area 'taming', report path mismatch. Fix in audit_repo.py (allow taming area/tamNN ids/reports/taming/tamNN.md) is required for validate_repo repo-hygiene-tests and repo-hygiene-audit to pass; owner agent-2 has this fix on agent-2/p85."
+    },
+    {
+      "id": "INT-3",
+      "severity": "info",
+      "text": "p78 wave5_gates.py integrates cleanly with p77+p76+p39 and exercises all six gates with presence guards; workflow-policy needs PyYAML (installed 6.0.2; CI installs pyyaml==6.0.2). p14 parity gate and p51/p52 tools are not yet referenced as wave5_gates deterministic probes on this candidate because p14 was not merged."
+    }
+  ],
+  "commands": [
+    "cmake -S repo -B C:\\dgps4-a12\\build\\host-main -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_CXX_STANDARD=20 -DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=g++",
+    "cmake --build C:\\dgps4-a12\\build\\host-main --parallel 8",
+    "ctest --test-dir C:\\dgps4-a12\\build\\host-main --output-on-failure --no-tests=error",
+    "python repo/tools/ci/host_test_inventory.py --build-dir C:\\dgps4-a12\\build\\host-main --cxx-standard 20",
+    "python tools/ci/wave5_gates.py selftest",
+    "python tools/ci/wave5_gates.py run --profile full --json-out C:\\dgps4-a12\\build\\wave5_gates_candidate.json",
+    "python tools/qa/test_placeholder_scan.py",
+    "python tools/rev/test_validate_evidence.py",
+    "python tools/qa/placeholder_scan.py --gate --strict-stale --baseline analysis/placeholder_scan.json --summary-only",
+    "python tools/ci/validate_repo.py --quick --json-out C:\\dgps4-a12\\build\\validate_repo_quick_candidate.json",
+    "python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json",
+    "python -m unittest discover -s tests/parity -p test_*.py"
+  ],
+  "blockers_and_limitations": [
+    "Real wave-5 release artifacts (runtime ELF, bundle v2, full-mode fake PKG v2) are not present on origin/main b4cdd43 nor in the candidate branches; artifact verification is S1 (agent-32/57) and p28/p30 owner scope, not verified here.",
+    "origin/main does not yet contain wave-5 task merges; candidate evidence is for the explicit merge of p77+p78+p76+p39 (ef7955f2) plus p14 separately (99ff3779), and must be re-run by the integrator/owner on the final agent-2/p85 tree.",
+    "No physical PS4 console evidence; all 12 hardware gates remain PENDING (per S3 artifacts).",
+    "No original game cache (C:\\dgps4-cache\\original absent on a12); 6 cache-dependent validate_repo checks SKIPped and original parity remains unproven.",
+    "Full validate_repo (C++17+C++20 native suites) was run by agent-42, not duplicated here; only --quick was run by agent-12 plus independent full host build/ctest C++20."
+  ]
+}

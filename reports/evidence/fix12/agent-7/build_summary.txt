@@ -1,0 +1,11 @@
+agent-7 independent verification build summary
+date=2027-01-01T12:34:46.7691507+00:00
+worktree=C:\dgps4-a7\work\wt_a7_fix12 (detached at origin/agent-20/fix12 e4803e4d575538a8bf11ecc4c0193ae2850bd9c5)
+build_dir=C:\dgps4-a7\work\build_a7_fix12
+configure: cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+build: cmake --build ... -j 8
+result=BUILD_RC=0
+ninja total targets=675
+last build lines:
+[672/675] Linking CXX executable bin\dg_p20_edge_flows_tests.exe [673/675] Linking CXX executable bin\dg_playthrough_tests.exe [674/675] Linking CXX executable bin\dg_runtime_app_tests.exe
+toolchain: g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0 | cmake version 3.31.6 | ninja 1.13.2 | Python 3.12.10

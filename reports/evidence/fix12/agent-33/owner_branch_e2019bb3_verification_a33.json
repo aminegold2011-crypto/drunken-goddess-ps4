@@ -1,0 +1,136 @@
+{
+ "base": "d0f86b3d (a16 90e138db + a49 R2 d0f86b3d)",
+ "build": {
+  "build_type": "Release",
+  "compiler": "g++ 14.2.0",
+  "configure_and_build_ok": true,
+  "dir": "C:/dgps4-a33/work/a31_build",
+  "generator": "Ninja",
+  "worktree": "C:/dgps4-a33/work/wt_a31"
+ },
+ "commits_reviewed": [
+  "7b6872e1 (merge d0f86b3d + a5269a8d a25 P03-C)",
+  "e2019bb3 (cherry-pick a22 be83b8a3 add_battle_xp)"
+ ],
+ "head": "e2019bb368bbc7bafa36161aa157658d698625ba",
+ "helper": "agent-33",
+ "includes": [
+  "a16 F3/F4/F8",
+  "a49 R2-1/R2-2",
+  "a25 P03-C overkill wiring + pins",
+  "a22 add_battle_xp"
+ ],
+ "missing": [
+  "agent-33 StoryScriptRunner fault/OnAborted fix",
+  "F1 BustBoth/T27 coin flow",
+  "F2 BustBartender/T26 order + CS_Battle_Win side effects",
+  "F5 GameOver OnFailed/gauge/save/choice order",
+  "F6 GetRetryOpenLevelOptions 0x144e65a70",
+  "F7 Endings/T29 legacy hook duplicates",
+  "R2-3 ScriptExecution.events service consumption"
+ ],
+ "owner_branch": "agent-31/fix12",
+ "results": {
+  "ctest": {
+   "failed": [
+    "gameplay.session_controller",
+    "dg_ps4_runtime_engine_tests",
+    "dg_ps4_runtime_real_flow_tests",
+    "dg_playthrough_cli"
+   ],
+   "passed": 194,
+   "total": 198
+  },
+  "dg_gameplay_session_tests": {
+   "failed_checks": 10,
+   "failures": [
+    "test_story_script_runner.cpp:514 with_runner.trace.size()==562 got 568",
+    "test_story_script_runner.cpp:515 with_runner.trace_hash==0518e3a233655d38 got aa251774ca587d40",
+    "test_main_game_session_scenario.cpp:84/85 first/second.trace.size()==562 got 568",
+    "test_main_game_session_scenario.cpp:101 first.trace_hash==0518e3a233655d38 got aa251774ca587d40",
+    "test_main_game_session_scenario.cpp:114 last transition line mismatch (568|32|... vs 562|32|...)",
+    "test_main_game_session_scenario.cpp:172 victory_coin base=0 coins=0 resolved=true not found (actual base=800 coins=1600 resolved=true)",
+    "test_main_game_session_scenario.cpp:174 add_coin amount=0 coin=0->0 not found (actual amount=1600 coin=0->1600)",
+    "test_main_game_session_scenario.cpp:199 other_seed.trace.size()==562 got 568",
+    "test_main_game_session_scenario.cpp:203 other_seed.trace_hash==41db792585b3d4c9 got 11582cb9482299e1"
+   ],
+   "passed": 36,
+   "total": 38
+  },
+  "dg_gameplay_session_trace_full_round": {
+   "entries": 568,
+   "overkill_rows": 6,
+   "seed12345": {
+    "entries": 568,
+    "hash": "11582cb9482299e1"
+   },
+   "stdout_sha256": "bace472a66569c3b1b3662a0fc5ea8dd162f59318a7c0d602283fe802e3bb1c2",
+   "ticks": 32,
+   "trace_hash": "aa251774ca587d40"
+  },
+  "dg_playthrough": {
+   "body_records": 739,
+   "final_screen": "load",
+   "final_tick": 2674,
+   "ok": 1,
+   "overkill_event_rows": 6,
+   "records": 741,
+   "script_commands_executed": 1089,
+   "script_executions": 57,
+   "script_faults": 0,
+   "trace_sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+  },
+  "failed_details": {
+   "dg_playthrough_cli": "PASS_REGULAR_EXPRESSION ok=1 records=735 body_records=733 missing (actual records=741 body_records=739)",
+   "dg_ps4_runtime_engine_tests": "test_runtime_engine.cpp:195 status.gameplay_trace_hash == 0518e3a233655d38 failed (actual aa251774ca587d40)",
+   "dg_ps4_runtime_real_flow_tests": "test_runtime_real_flow.cpp:380 round.trace.size()==562 failed (actual 568; round_hash=aa251774ca587d40)",
+   "gameplay.session_controller": "session tests 36/38 (10 failed checks, stale r15/victory pins)"
+  },
+  "par03_boundary_audit": {
+   "boundary_passed": 171,
+   "boundary_total": 171,
+   "defect_probes_fixed": 0,
+   "defect_probes_open": 7,
+   "defect_probes_total": 7,
+   "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+  },
+  "par03_independent_exe_audit": {
+   "checks": 216,
+   "failed": 0,
+   "passed": 216,
+   "verdict": "PASS"
+  },
+  "python_probe_spec": {
+   "fix12_condition_default_probe": "CHECK PASS (11/11 offline, 7/7 exe)",
+   "fix12_script_command_spec": "CHECK PASS (81 script, 7 exe)",
+   "p16_literal_tests": "20 tests OK",
+   "p20_python_tests": "50 tests OK (2 skipped)"
+  },
+  "stale_pins_after_merge": [
+   "analysis/gameplay/r15_full_round_trace.txt (562 entries, hash 0518e3a233655d38; actual merged 568 entries, hash aa251774ca587d40)",
+   "tests/gameplay/test_story_script_runner.cpp:514-515 (562 / 0518e3a233655d38)",
+   "tests/gameplay/test_main_game_session_scenario.cpp:84,85,101,112,172,174,199,203 (562, 0518e3a2, last line 562|32|, victory_coin base=0 coins=0, add_coin amount=0, seed 41db792585b3d4c9)",
+   "tests/ps4_app/test_runtime_engine.cpp:195 (0518e3a233655d38)",
+   "tests/ps4_app/test_runtime_real_flow.cpp:380 (562)",
+   "tests/playthrough/CMakeLists.txt (ok=1 records=735 body_records=733)",
+   "analysis/parity/p20_trace_golden.json + analysis/parity/p20_full_playthrough.trace.jsonl + docs/parity_playthrough.md (a25-base 739 records/0ff5ad29; actual merged 741 records/f18f77d0...)"
+  ],
+  "wiring_findings": [
+   {
+    "file": "src/ps4_app/runtime_engine.cpp:762-763",
+    "finding": "StoryScriptRunner is constructed with only the library; Options::condition_state is not set, so the session script evaluator uses its own default RuntimeState. P03-C on_overkill_evaluated (lines 742-752) updates RuntimeEngine::Impl::story_state via runtime_gameplay->apply_battle_overkill, which no session script reads. BCS_ChobiCondition_FamOverkill in CS_Battle_Win If@25 and CS_EVENT_010_00 If@7 therefore stays false on the production session/scenario path even after the a25 merge.",
+    "fix": "Pass a shared state: StoryScriptRunner::Options opts; opts.condition_state = story_state; make_shared<StoryScriptRunner>(library, opts). story_state is created before launch_gameplay and is alive there (runtime_engine.cpp:127/436-442).",
+    "id": "W1",
+    "severity": "high"
+   },
+   {
+    "file": "analysis/parity/*, docs/parity_playthrough.md",
+    "finding": "Owner merged a25 p20 evidence/golden (739 records, sha from a520f1f1 base) and kept a16/a49 r15 pins (562/0518e3a2) without regenerating on the merged tree; committed p20 golden no longer matches the merged binary (741 records, f18f77d0...).",
+    "fix": "After W1 and merging agent-33/help-fix12, regenerate r15 trace, playthrough, p20 golden/evidence/docs and all pins once on the merged tree.",
+    "id": "W2",
+    "severity": "medium"
+   }
+  ]
+ },
+ "schema": "dgps4.fix12.agent33_owner_branch_check/1"
+}

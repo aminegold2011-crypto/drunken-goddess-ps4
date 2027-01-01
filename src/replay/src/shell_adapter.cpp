@@ -24,8 +24,8 @@ GoldenVerifySummary ShellReplayAdapter::verifyGolden(const std::string& entry_id
     return verify_golden_corpus(golden_manifest_path_, options);
 }
 
-DemoRecordResult ShellReplayAdapter::recordBuiltinDemo(const std::string& scenario) {
-    return record_placeholder_demo(scenario);
+BootFlowRecordResult ShellReplayAdapter::recordBootFlowScenario(const std::string& scenario) {
+    return record_boot_flow_scenario(scenario);
 }
 
 ShellReplayOutcome ShellReplayAdapter::replayOnMachine(const ReplayData& data,

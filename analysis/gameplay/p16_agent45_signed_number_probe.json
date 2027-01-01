@@ -1,0 +1,344 @@
+{
+ "byte_anchors": {
+  "failures": [],
+  "ok": 54,
+  "total": 54
+ },
+ "call_targets": {
+  "details": {
+   "CultureInit->FormatterCtor": {
+    "call_va": "0x1411C1121",
+    "expected": "0x1411B7960",
+    "ok": true,
+    "target": "0x1411B7960"
+   },
+   "FText::AsNumber->culture_formatter": {
+    "call_va": "0x1411F2418",
+    "expected": "0x1411C7400",
+    "ok": true,
+    "target": "0x1411C7400"
+   },
+   "FText::AsNumber->i18n_singleton": {
+    "call_va": "0x1411F23F2",
+    "expected": "0x1411FE200",
+    "ok": true,
+    "target": "0x1411FE200"
+   },
+   "FText::AsNumber->number_formatter": {
+    "call_va": "0x1411F246E",
+    "expected": "0x1411CC9F0",
+    "ok": true,
+    "target": "0x1411CC9F0"
+   },
+   "FormatterCtor->OptionsDefault": {
+    "call_va": "0x1411B79B4",
+    "expected": "0x1411E52F0",
+    "ok": true,
+    "target": "0x1411E52F0"
+   },
+   "MakeSignedNumberText->FText::AsNumber": {
+    "call_va": "0x144E572B1",
+    "expected": "0x1411F23C0",
+    "ok": true,
+    "target": "0x1411F23C0"
+   },
+   "NumberFormatter->NumberBuilder": {
+    "call_va": "0x1411CCAA6",
+    "expected": "0x1411CCB50",
+    "ok": true,
+    "target": "0x1411CCB50"
+   }
+  },
+  "ok": 7,
+  "total": 7
+ },
+ "checks": {
+  "emulate_errors": [],
+  "emulate_ok": true,
+  "static_errors": [],
+  "static_ok": true
+ },
+ "errors": [],
+ "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "exe_size_bytes": 151393064,
+ "fingerprints": {
+  "details": {
+   "CultureFormatterInit": {
+    "bytes": "48895c241048896c2420565741544156",
+    "ok": true,
+    "va": "0x1411C10F0"
+   },
+   "FText_AsNumber": {
+    "bytes": "48895c241048896c2418488974242057",
+    "ok": true,
+    "va": "0x1411F23C0"
+   },
+   "MakeSignedNumberText": {
+    "bytes": "48895c240848896c2410565741564881",
+    "ok": true,
+    "va": "0x144E57270"
+   },
+   "NumberBuilder": {
+    "bytes": "48895c240848896c2410488974242057",
+    "ok": true,
+    "va": "0x1411CCB50"
+   },
+   "NumberFormatter": {
+    "bytes": "48895c24085556574154415541564157",
+    "ok": true,
+    "va": "0x1411CC9F0"
+   },
+   "NumberFormatterCtor": {
+    "bytes": "40534883ec2033c0c641760148890148",
+    "ok": true,
+    "va": "0x1411B7960"
+   },
+   "OptionsDefault": {
+    "bytes": "33c066c7010001894104488bc1c64102",
+    "ok": true,
+    "va": "0x1411E52F0"
+   }
+  },
+  "ok": 7,
+  "total": 7
+ },
+ "image_base": "0x140000000",
+ "literals": {
+  "details": {
+   "empty": {
+    "bytes": "0000",
+    "ok": true,
+    "text": "",
+    "va": "0x146922A20"
+   },
+   "format_{0}{1}{2}": {
+    "bytes": "7b0030007d007b0031007d007b0032007d000000",
+    "ok": true,
+    "text": "{0}{1}{2}",
+    "va": "0x147120488"
+   },
+   "minus": {
+    "bytes": "2d000000",
+    "ok": true,
+    "text": "-",
+    "va": "0x1469372B0"
+   },
+   "plus": {
+    "bytes": "2b000000",
+    "ok": true,
+    "text": "+",
+    "va": "0x1469372B8"
+   },
+   "space": {
+    "bytes": "20000000",
+    "ok": true,
+    "text": " ",
+    "va": "0x146925788"
+   }
+  },
+  "ok": 5,
+  "total": 5
+ },
+ "ok": true,
+ "options_default_bytes": "33c066c7010001894104488bc1c6410200c741080100000048c7410c44010000c7411403000000c3",
+ "tool": "p16_agent45_signed_number_exe_probe",
+ "unicorn": {
+  "available": true,
+  "builder_scenarios": [
+   {
+    "actual": "0",
+    "expected": "0",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 1,
+    "secondary": 3,
+    "sep": 44,
+    "value": 0
+   },
+   {
+    "actual": "1",
+    "expected": "1",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 1,
+    "secondary": 3,
+    "sep": 44,
+    "value": 1
+   },
+   {
+    "actual": "28",
+    "expected": "28",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 2,
+    "secondary": 3,
+    "sep": 44,
+    "value": 28
+   },
+   {
+    "actual": "999",
+    "expected": "999",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 3,
+    "secondary": 3,
+    "sep": 44,
+    "value": 999
+   },
+   {
+    "actual": "1,000",
+    "expected": "1,000",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 5,
+    "secondary": 3,
+    "sep": 44,
+    "value": 1000
+   },
+   {
+    "actual": "1,234",
+    "expected": "1,234",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 5,
+    "secondary": 3,
+    "sep": 44,
+    "value": 1234
+   },
+   {
+    "actual": "9,999",
+    "expected": "9,999",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 5,
+    "secondary": 3,
+    "sep": 44,
+    "value": 9999
+   },
+   {
+    "actual": "10,000",
+    "expected": "10,000",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 6,
+    "secondary": 3,
+    "sep": 44,
+    "value": 10000
+   },
+   {
+    "actual": "1,234,567",
+    "expected": "1,234,567",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 9,
+    "secondary": 3,
+    "sep": 44,
+    "value": 1234567
+   },
+   {
+    "actual": "2,147,483,647",
+    "expected": "2,147,483,647",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 13,
+    "secondary": 3,
+    "sep": 44,
+    "value": 2147483647
+   },
+   {
+    "actual": "2,147,483,648",
+    "expected": "2,147,483,648",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 13,
+    "secondary": 3,
+    "sep": 44,
+    "value": 2147483648
+   },
+   {
+    "actual": "9,223,372,036,854,775,807",
+    "expected": "9,223,372,036,854,775,807",
+    "grouping": 1,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 25,
+    "secondary": 3,
+    "sep": 44,
+    "value": 9223372036854775807
+   },
+   {
+    "actual": "1234",
+    "expected": "1234",
+    "grouping": 0,
+    "min_grouping": 1,
+    "nul_terminated": true,
+    "ok": true,
+    "primary": 3,
+    "return_len": 4,
+    "secondary": 3,
+    "sep": 44,
+    "value": 1234
+   }
+  ],
+  "failed_ops": 0,
+  "formatter_ctor": {
+   "embedded_equals_default": true,
+   "embedded_options_0x8c": "000100000000000001000000440100000000000003000000",
+   "min_grouping_byte_0x76": 1,
+   "ok": true,
+   "va": "0x1411B7960"
+  },
+  "ops": 15,
+  "options_default": {
+   "AlwaysSign": 0,
+   "MaxFractionalDigits": 3,
+   "MaxIntegralDigits": 324,
+   "MinFractionalDigits": 0,
+   "MinIntegralDigits": 1,
+   "RoundingMode": 0,
+   "UseGrouping": 1,
+   "dword4": 0,
+   "ok": true,
+   "pad": 0,
+   "raw": "000100000000000001000000440100000000000003000000",
+   "va": "0x1411E52F0"
+  },
+  "scenarios": 15
+ }
+}

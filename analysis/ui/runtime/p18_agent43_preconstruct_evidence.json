@@ -1,0 +1,2420 @@
+{
+  "bytecode": {
+    "construct_simple_parameter_bindings": [
+      {
+        "argument": "Text_Right",
+        "call": "TextBox_UseCoin_Right_00.SetText(Text_Right)",
+        "package": "WB_Choise",
+        "target": "TextBox_UseCoin_Right_00"
+      },
+      {
+        "argument": "Text_Right",
+        "call": "TextBox_Right.SetText(Text_Right)",
+        "package": "WB_ChoiseHandItem_Right",
+        "target": "TextBox_Right"
+      },
+      {
+        "argument": "In Text",
+        "call": "TextBlock.SetText(In Text)",
+        "package": "WB_CommonButton",
+        "target": "TextBlock"
+      },
+      {
+        "argument": "In Text",
+        "call": "TextBlock_54.SetText(In Text)",
+        "package": "WB_Common_OperateGuideItem",
+        "target": "TextBlock_54"
+      },
+      {
+        "argument": "CallFunc_Format_ReturnValue",
+        "call": "TextBlock_EndingID.SetText(CallFunc_Format_ReturnValue)",
+        "package": "WB_Ending_Kari",
+        "target": "TextBlock_EndingID"
+      },
+      {
+        "argument": "Name",
+        "call": "TextBlock_Name.SetText(Name)",
+        "package": "WB_MainGame_Board_Score",
+        "target": "TextBlock_Name"
+      },
+      {
+        "argument": "CallFunc_Format_ReturnValue",
+        "call": "TextBlock_Round.SetText(CallFunc_Format_ReturnValue)",
+        "package": "WB_MainGame_RountTurnCount",
+        "target": "TextBlock_Round"
+      },
+      {
+        "argument": "In Text",
+        "call": "TextBlock_38.SetText(In Text)",
+        "package": "WB_MessageBlackBelt",
+        "target": "TextBlock_38"
+      },
+      {
+        "argument": "Text Head",
+        "call": "Text_Heading.SetText(Text Head)",
+        "package": "WB_RewardAcceptDialogue",
+        "target": "Text_Heading"
+      }
+    ],
+    "packages_scanned": 101,
+    "preconstruct_entry_count": 37,
+    "preconstruct_non_simple_set_text_calls": [
+      {
+        "argument": "InteractPointData.RewardChoiceTitle",
+        "call": "Text_Heading.SetText(InteractPointData.RewardChoiceTitle)",
+        "entry": 243,
+        "package": "WB_CommonDialogue_ForSearch",
+        "simple_parameter": false,
+        "target": "Text_Heading"
+      },
+      {
+        "argument": "InteractPointData.RewardChoiceDescriptionSub",
+        "call": "Text_Sub.SetText(InteractPointData.RewardChoiceDescriptionSub)",
+        "entry": 243,
+        "package": "WB_CommonDialogue_ForSearch",
+        "simple_parameter": false,
+        "target": "Text_Sub"
+      },
+      {
+        "argument": "Switch(Temp_bool_Variable) { false => Temp_text_Variable; true => Temp_text_Variable_1; default => K2Node_Select_Default }",
+        "call": "Version.SetText(Switch(Temp_bool_Variable) { false => Temp_text_Variable; true => Temp_text_Variable_1; default => K2Node_Select_Default })",
+        "entry": 7726,
+        "package": "WB_Title",
+        "simple_parameter": false,
+        "target": "Version"
+      }
+    ],
+    "preconstruct_set_text_calls": [
+      {
+        "argument": "Text_Right",
+        "call": "TextBox_Right.SetText(Text_Right)",
+        "entry": 1129,
+        "package": "WB_ChoiseHandItem_Right",
+        "simple_parameter": true,
+        "target": "TextBox_Right"
+      },
+      {
+        "argument": "In Text",
+        "call": "TextBlock.SetText(In Text)",
+        "entry": 466,
+        "package": "WB_CommonButton",
+        "simple_parameter": true,
+        "target": "TextBlock"
+      },
+      {
+        "argument": "InteractPointData.RewardChoiceTitle",
+        "call": "Text_Heading.SetText(InteractPointData.RewardChoiceTitle)",
+        "entry": 243,
+        "package": "WB_CommonDialogue_ForSearch",
+        "simple_parameter": false,
+        "target": "Text_Heading"
+      },
+      {
+        "argument": "InteractPointData.RewardChoiceDescriptionSub",
+        "call": "Text_Sub.SetText(InteractPointData.RewardChoiceDescriptionSub)",
+        "entry": 243,
+        "package": "WB_CommonDialogue_ForSearch",
+        "simple_parameter": false,
+        "target": "Text_Sub"
+      },
+      {
+        "argument": "In Text",
+        "call": "TextBlock_54.SetText(In Text)",
+        "entry": 10,
+        "package": "WB_Common_OperateGuideItem",
+        "simple_parameter": true,
+        "target": "TextBlock_54"
+      },
+      {
+        "argument": "CallFunc_Conv_StringToText_ReturnValue",
+        "call": "Text_Category.SetText(CallFunc_Conv_StringToText_ReturnValue)",
+        "entry": 737,
+        "package": "WB_GameOver_StatusUp",
+        "simple_parameter": true,
+        "target": "Text_Category"
+      },
+      {
+        "argument": "CallFunc_Conv_IntToText_ReturnValue",
+        "call": "Text_Old.SetText(CallFunc_Conv_IntToText_ReturnValue)",
+        "entry": 737,
+        "package": "WB_GameOver_StatusUp",
+        "simple_parameter": true,
+        "target": "Text_Old"
+      },
+      {
+        "argument": "CallFunc_Conv_IntToText_ReturnValue_1",
+        "call": "Text_New.SetText(CallFunc_Conv_IntToText_ReturnValue_1)",
+        "entry": 737,
+        "package": "WB_GameOver_StatusUp",
+        "simple_parameter": true,
+        "target": "Text_New"
+      },
+      {
+        "argument": "Name",
+        "call": "TextBlock_Name.SetText(Name)",
+        "entry": 83,
+        "package": "WB_MainGame_Board_Score",
+        "simple_parameter": true,
+        "target": "TextBlock_Name"
+      },
+      {
+        "argument": "LabelText",
+        "call": "Label.SetText(LabelText)",
+        "entry": 10,
+        "package": "WB_Setting_TabButton",
+        "simple_parameter": true,
+        "target": "Label"
+      },
+      {
+        "argument": "LabelText",
+        "call": "Label.SetText(LabelText)",
+        "entry": 10,
+        "package": "WB_Setting_VolumeRow",
+        "simple_parameter": true,
+        "target": "Label"
+      },
+      {
+        "argument": "Switch(Temp_bool_Variable) { false => Temp_text_Variable; true => Temp_text_Variable_1; default => K2Node_Select_Default }",
+        "call": "Version.SetText(Switch(Temp_bool_Variable) { false => Temp_text_Variable; true => Temp_text_Variable_1; default => K2Node_Select_Default })",
+        "entry": 7726,
+        "package": "WB_Title",
+        "simple_parameter": false,
+        "target": "Version"
+      }
+    ],
+    "preconstruct_simple_parameter_bindings": [
+      {
+        "argument": "Text_Right",
+        "call": "TextBox_Right.SetText(Text_Right)",
+        "entry": 1129,
+        "package": "WB_ChoiseHandItem_Right",
+        "target": "TextBox_Right"
+      },
+      {
+        "argument": "In Text",
+        "call": "TextBlock.SetText(In Text)",
+        "entry": 466,
+        "package": "WB_CommonButton",
+        "target": "TextBlock"
+      },
+      {
+        "argument": "In Text",
+        "call": "TextBlock_54.SetText(In Text)",
+        "entry": 10,
+        "package": "WB_Common_OperateGuideItem",
+        "target": "TextBlock_54"
+      },
+      {
+        "argument": "CallFunc_Conv_StringToText_ReturnValue",
+        "call": "Text_Category.SetText(CallFunc_Conv_StringToText_ReturnValue)",
+        "entry": 737,
+        "package": "WB_GameOver_StatusUp",
+        "target": "Text_Category"
+      },
+      {
+        "argument": "CallFunc_Conv_IntToText_ReturnValue",
+        "call": "Text_Old.SetText(CallFunc_Conv_IntToText_ReturnValue)",
+        "entry": 737,
+        "package": "WB_GameOver_StatusUp",
+        "target": "Text_Old"
+      },
+      {
+        "argument": "CallFunc_Conv_IntToText_ReturnValue_1",
+        "call": "Text_New.SetText(CallFunc_Conv_IntToText_ReturnValue_1)",
+        "entry": 737,
+        "package": "WB_GameOver_StatusUp",
+        "target": "Text_New"
+      },
+      {
+        "argument": "Name",
+        "call": "TextBlock_Name.SetText(Name)",
+        "entry": 83,
+        "package": "WB_MainGame_Board_Score",
+        "target": "TextBlock_Name"
+      },
+      {
+        "argument": "LabelText",
+        "call": "Label.SetText(LabelText)",
+        "entry": 10,
+        "package": "WB_Setting_TabButton",
+        "target": "Label"
+      },
+      {
+        "argument": "LabelText",
+        "call": "Label.SetText(LabelText)",
+        "entry": 10,
+        "package": "WB_Setting_VolumeRow",
+        "target": "Label"
+      }
+    ]
+  },
+  "checks": {
+    "five_preconstruct_size_templates": true,
+    "leak_assets_11": true,
+    "leak_instances_25": true,
+    "operate_guide_cdo_select": true,
+    "operate_guide_glyph_stays_umg_default": true,
+    "operate_guide_target_is_textblock_54": true,
+    "operate_guide_three_items": true,
+    "other_size_templates_have_host_instances": true,
+    "promoted_text_bindings_match_runtime": true,
+    "size_templates_have_cdo_defaults": true,
+    "standalone_only_choise_simple_button": true,
+    "width_and_height_pairs_complete": true
+  },
+  "checks_passed": true,
+  "embedded_instances": {
+    "all_instances": [
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 486.2039,
+        "outer_height_override": null,
+        "outer_width_override": 486.2039,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "CanvasPanel_12/Root_Hand_Left/NavButtonLeft"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 437.5779,
+        "effective_width": 437.2373,
+        "outer_height_override": 437.5779,
+        "outer_width_override": 437.2373,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "CanvasPanel_12/Root_Hand_Right/NavButtonRight"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_DrinkDeck"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_FamTrick"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_Round"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_Coin"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_Level"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_ActiveFamTrick"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_FamTrick2"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_ActiveFamTrick2"
+      },
+      {
+        "asset": "WB_Credits",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 310.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 310.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/FooterOverlay/BackButton"
+      },
+      {
+        "asset": "WB_DifficultySelect",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 84.0,
+        "effective_width": 460.0,
+        "outer_height_override": 84.0,
+        "outer_width_override": 460.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/FooterOverlay/YesButton"
+      },
+      {
+        "asset": "WB_DifficultySelect",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 80.0,
+        "effective_width": 452.0,
+        "outer_height_override": 80.0,
+        "outer_width_override": 452.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/FooterOverlay/NoButton"
+      },
+      {
+        "asset": "WB_GameMenu",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 72.0,
+        "effective_width": 480.0,
+        "outer_height_override": 72.0,
+        "outer_width_override": 480.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/MenuButtons/TrickListButton"
+      },
+      {
+        "asset": "WB_GameMenu",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 72.0,
+        "effective_width": 480.0,
+        "outer_height_override": 72.0,
+        "outer_width_override": 480.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/MenuButtons/SettingButton"
+      },
+      {
+        "asset": "WB_GameMenu",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 72.0,
+        "effective_width": 480.0,
+        "outer_height_override": 72.0,
+        "outer_width_override": 480.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/MenuButtons/TitleButton"
+      },
+      {
+        "asset": "WB_GameMenu",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 72.0,
+        "effective_width": 480.0,
+        "outer_height_override": 72.0,
+        "outer_width_override": 480.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/MenuButtons/QuitButton"
+      },
+      {
+        "asset": "WB_GameMenu",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 310.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 310.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/BackButton"
+      },
+      {
+        "asset": "WB_ItemGet",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/OkButton"
+      },
+      {
+        "asset": "WB_LanguageSelect",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 66.0,
+        "effective_width": 450.0,
+        "outer_height_override": null,
+        "outer_width_override": 450.0,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/Content/DecideButton"
+      },
+      {
+        "asset": "WB_LevelUpOk",
+        "class": "WB_TutorialDialogButton_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 380.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_TutorialDialogButton",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/OkButton"
+      },
+      {
+        "asset": "WB_LevelUpOk",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "Root/HelpNav"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/StatusCheckNav"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/HelpNav_DrunkTrick"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/HelpNav_ActiveFamTrick"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/HelpNav_ActiveFamTrick2"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/HelpNav_Coin"
+      },
+      {
+        "asset": "WB_MainGame_FamTrickHelpDialog",
+        "class": "WB_TutorialDialogButton_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 380.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_TutorialDialogButton",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/OkButton"
+      },
+      {
+        "asset": "WB_MainGame_HandCheck",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 310.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 310.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/BackButton"
+      },
+      {
+        "asset": "WB_MainGame_StatusCheck",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/BackButton"
+      },
+      {
+        "asset": "WB_Setting",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 66.0,
+        "effective_width": 380.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton"
+      },
+      {
+        "asset": "WB_Setting",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 66.0,
+        "effective_width": 450.0,
+        "outer_height_override": null,
+        "outer_width_override": 450.0,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/FooterOverlay/DecideButton"
+      },
+      {
+        "asset": "WB_Setting",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 310.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 310.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/FooterOverlay/BackButton"
+      },
+      {
+        "asset": "WB_Setting_Confirm",
+        "class": "WB_TutorialDialogButton_C",
+        "effective_height": 81.5,
+        "effective_width": 469.5,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_TutorialDialogButton",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "CanvasPanel_12/DialogBox/YesButton"
+      },
+      {
+        "asset": "WB_Setting_Confirm",
+        "class": "WB_TutorialDialogButton_C",
+        "effective_height": 81.5,
+        "effective_width": 469.5,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_TutorialDialogButton",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "CanvasPanel_12/DialogBox/NoButton"
+      },
+      {
+        "asset": "WB_SoulResult",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/OkButton"
+      },
+      {
+        "asset": "WB_SoulTrickHelpDialog",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/DialogBox/OkButton"
+      },
+      {
+        "asset": "WB_SoulTrickResult",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 310.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 310.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/BackButton"
+      },
+      {
+        "asset": "WB_SoulTrickResult",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/OkButton"
+      },
+      {
+        "asset": "WB_TipsList",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 310.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 310.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/BackButton"
+      },
+      {
+        "asset": "WB_TipsList",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 80.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 80.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/PreviousPageButton"
+      },
+      {
+        "asset": "WB_TipsList",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 80.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 80.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/NextPageButton"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 70.0,
+        "effective_width": 400.0,
+        "outer_height_override": 70.0,
+        "outer_width_override": 400.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/VerticalBox_0/Button_NewGame"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 70.0,
+        "effective_width": 400.0,
+        "outer_height_override": 70.0,
+        "outer_width_override": 400.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/VerticalBox_0/Button_Continue"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 70.0,
+        "effective_width": 400.0,
+        "outer_height_override": 70.0,
+        "outer_width_override": 400.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 70.0,
+        "effective_width": 400.0,
+        "outer_height_override": 70.0,
+        "outer_width_override": 400.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/VerticalBox_0/Button_Setting"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 70.0,
+        "effective_width": 400.0,
+        "outer_height_override": 70.0,
+        "outer_width_override": 400.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/VerticalBox_0/Button_Exit"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 71.0,
+        "effective_width": 362.5,
+        "outer_height_override": 71.0,
+        "outer_width_override": 362.5,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/VerticalBox_1/Button_Discord"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 71.0,
+        "effective_width": 362.5,
+        "outer_height_override": 71.0,
+        "outer_width_override": 362.5,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/VerticalBox_1/Button_Twitter"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 71.0,
+        "effective_width": 362.5,
+        "outer_height_override": 71.0,
+        "outer_width_override": 362.5,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/VerticalBox_1/Overlay_Issue/Button_Issue"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 71.0,
+        "effective_width": 362.5,
+        "outer_height_override": 71.0,
+        "outer_width_override": 362.5,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/VerticalBox_1/Button_Credits"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 71.0,
+        "effective_width": 362.5,
+        "outer_height_override": 71.0,
+        "outer_width_override": 362.5,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/Box_StreamGuide/Overlay_StreamGuide/Button_StreamGuide"
+      },
+      {
+        "asset": "WB_Title",
+        "class": "WB_UINavButton_UseImage_C",
+        "effective_height": 60.0,
+        "effective_width": 300.0,
+        "outer_height_override": 60.0,
+        "outer_width_override": 300.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_UseImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/Button_DeleteSaveGame"
+      },
+      {
+        "asset": "WB_TrickList",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 310.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 310.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/BackButton"
+      },
+      {
+        "asset": "WB_TutorialDialog",
+        "class": "WB_TutorialDialogButton_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": 380.0,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": false,
+        "template": "WB_TutorialDialogButton",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/DialogBox/OkButton"
+      }
+    ],
+    "by_template": {
+      "WB_ChoiseSimpleButton": {
+        "assets": [],
+        "count": 0
+      },
+      "WB_TutorialDialogButton": {
+        "assets": [
+          "WB_LevelUpOk",
+          "WB_MainGame_FamTrickHelpDialog",
+          "WB_Setting_Confirm",
+          "WB_TutorialDialog"
+        ],
+        "count": 5
+      },
+      "WB_UINavButton_NoImage": {
+        "assets": [
+          "WB_Choise",
+          "WB_LevelUpOk",
+          "WB_MainGame_BeforeStart_V2"
+        ],
+        "count": 16
+      },
+      "WB_UINavButton_Text": {
+        "assets": [
+          "WB_Credits",
+          "WB_DifficultySelect",
+          "WB_GameMenu",
+          "WB_ItemGet",
+          "WB_LanguageSelect",
+          "WB_MainGame_HandCheck",
+          "WB_MainGame_StatusCheck",
+          "WB_Setting",
+          "WB_SoulResult",
+          "WB_SoulTrickHelpDialog",
+          "WB_SoulTrickResult",
+          "WB_TipsList",
+          "WB_TrickList"
+        ],
+        "count": 23
+      },
+      "WB_UINavButton_UseImage": {
+        "assets": [
+          "WB_Title"
+        ],
+        "count": 11
+      }
+    },
+    "class_default_reliant_assets": [
+      "WB_Choise",
+      "WB_ItemGet",
+      "WB_LanguageSelect",
+      "WB_LevelUpOk",
+      "WB_MainGame_BeforeStart_V2",
+      "WB_MainGame_StatusCheck",
+      "WB_Setting",
+      "WB_Setting_Confirm",
+      "WB_SoulResult",
+      "WB_SoulTrickHelpDialog",
+      "WB_SoulTrickResult"
+    ],
+    "class_default_reliant_by_asset": {
+      "WB_Choise": 9,
+      "WB_ItemGet": 1,
+      "WB_LanguageSelect": 1,
+      "WB_LevelUpOk": 1,
+      "WB_MainGame_BeforeStart_V2": 5,
+      "WB_MainGame_StatusCheck": 1,
+      "WB_Setting": 2,
+      "WB_Setting_Confirm": 2,
+      "WB_SoulResult": 1,
+      "WB_SoulTrickHelpDialog": 1,
+      "WB_SoulTrickResult": 1
+    },
+    "class_default_reliant_instances": 25,
+    "instances_relying_on_class_default": [
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 486.2039,
+        "outer_height_override": null,
+        "outer_width_override": 486.2039,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "CanvasPanel_12/Root_Hand_Left/NavButtonLeft"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_DrinkDeck"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_FamTrick"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_Round"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_Coin"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_Level"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_ActiveFamTrick"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_FamTrick2"
+      },
+      {
+        "asset": "WB_Choise",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_12/HelpNav_ActiveFamTrick2"
+      },
+      {
+        "asset": "WB_ItemGet",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/OkButton"
+      },
+      {
+        "asset": "WB_LanguageSelect",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 66.0,
+        "effective_width": 450.0,
+        "outer_height_override": null,
+        "outer_width_override": 450.0,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/Content/DecideButton"
+      },
+      {
+        "asset": "WB_LevelUpOk",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "Root/HelpNav"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/StatusCheckNav"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/HelpNav_DrunkTrick"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/HelpNav_ActiveFamTrick"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/HelpNav_ActiveFamTrick2"
+      },
+      {
+        "asset": "WB_MainGame_BeforeStart_V2",
+        "class": "WB_UINavButton_NoImage_C",
+        "effective_height": 100.0,
+        "effective_width": 200.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_NoImage",
+        "visibility": "ESlateVisibility::Collapsed",
+        "widget": "CanvasPanel_32/HelpNav_Coin"
+      },
+      {
+        "asset": "WB_MainGame_StatusCheck",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/BackButton"
+      },
+      {
+        "asset": "WB_Setting",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 66.0,
+        "effective_width": 380.0,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton"
+      },
+      {
+        "asset": "WB_Setting",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 66.0,
+        "effective_width": 450.0,
+        "outer_height_override": null,
+        "outer_width_override": 450.0,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": false,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/FooterOverlay/DecideButton"
+      },
+      {
+        "asset": "WB_Setting_Confirm",
+        "class": "WB_TutorialDialogButton_C",
+        "effective_height": 81.5,
+        "effective_width": 469.5,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_TutorialDialogButton",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "CanvasPanel_12/DialogBox/YesButton"
+      },
+      {
+        "asset": "WB_Setting_Confirm",
+        "class": "WB_TutorialDialogButton_C",
+        "effective_height": 81.5,
+        "effective_width": 469.5,
+        "outer_height_override": null,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": true,
+        "reliant_on_class_default_width": true,
+        "template": "WB_TutorialDialogButton",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "CanvasPanel_12/DialogBox/NoButton"
+      },
+      {
+        "asset": "WB_SoulResult",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/OkButton"
+      },
+      {
+        "asset": "WB_SoulTrickHelpDialog",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/DialogBox/OkButton"
+      },
+      {
+        "asset": "WB_SoulTrickResult",
+        "class": "WB_UINavButton_Text_C",
+        "effective_height": 56.0,
+        "effective_width": 380.0,
+        "outer_height_override": 56.0,
+        "outer_width_override": null,
+        "reliant_on_class_default_height": false,
+        "reliant_on_class_default_width": true,
+        "template": "WB_UINavButton_Text",
+        "visibility": "ESlateVisibility::Visible",
+        "widget": "Root/PanelOverlay/Content/OkButton"
+      }
+    ],
+    "total": 55
+  },
+  "generator": {
+    "tool": "tools/ui/agent43_preconstruct_audit.py",
+    "version": "1.0.0"
+  },
+  "inputs": {
+    "layout_files": 101,
+    "layouts_digest": "7be4707d3b59471f760236724631e6482ccf511586420996d064ba04375d7d42",
+    "layouts_index": {
+      "path": "analysis/ui/layouts/index.json",
+      "sha256": "dc46786499a603639c3c7efc06cdbcb8b640a361bb004f70153bc017a0a8e315"
+    },
+    "umg_bytecode_lift": {
+      "path": "analysis/ui/umg_bytecode_lift.json",
+      "sha256": "24034d0b6b10f59b1dc5c3571c5178451036dae5863787b73d56c9185a06db66"
+    }
+  },
+  "operate_guide_item": {
+    "call": "TextBlock_54.SetText(In Text)",
+    "class_default_text": {
+      "history_type": "Base",
+      "key": "1750907248CB0D6C326F3F989A7AA8C7",
+      "localized_string": "選択",
+      "namespace": "",
+      "source_string": "選択",
+      "text": "選択"
+    },
+    "controller_glyph_placeholder": {
+      "class": "BCS_ButtonGuideGlyph",
+      "font_name": "promptfont_Font",
+      "path": "HorizontalBox_22/GlyphText",
+      "text": {
+        "history_type": "Base",
+        "key": "TextBlockDefaultValue",
+        "localized_string": "Text Block",
+        "namespace": "UMG",
+        "source_string": "Text Block",
+        "text": "Text Block"
+      }
+    },
+    "design_text": {
+      "history_type": "Base",
+      "key": "816BFCA34C1681456E071C847E104CA3",
+      "localized_string": "Select",
+      "namespace": "",
+      "source_string": "Select",
+      "text": "Select"
+    },
+    "host_asset": "WB_Common_OperateGuide",
+    "host_layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuide.json",
+    "instances": [
+      {
+        "effective_text": {
+          "history_type": "Base",
+          "key": "1750907248CB0D6C326F3F989A7AA8C7",
+          "localized_string": "選択",
+          "namespace": "",
+          "source_string": "選択",
+          "text": "選択"
+        },
+        "outer_in_text": null,
+        "source": "class_default",
+        "widget": "HorizontalBox_0/WB_Common_OperateGuideItem"
+      },
+      {
+        "effective_text": {
+          "history_type": "Base",
+          "key": "C5B84CFB42B4F371E65F2D95ACBBA8A2",
+          "localized_string": "決定 / 引く",
+          "namespace": "",
+          "source_string": "決定 / 引く",
+          "text": "決定 / 引く"
+        },
+        "outer_in_text": {
+          "history_type": "Base",
+          "key": "C5B84CFB42B4F371E65F2D95ACBBA8A2",
+          "localized_string": "決定 / 引く",
+          "namespace": "",
+          "source_string": "決定 / 引く",
+          "text": "決定 / 引く"
+        },
+        "source": "instance",
+        "widget": "HorizontalBox_0/WB_Common_OperateGuideItem_1"
+      },
+      {
+        "effective_text": {
+          "history_type": "Base",
+          "key": "D03B96B046FC53AB05A9EB82B2AB1709",
+          "localized_string": "ポーズ",
+          "namespace": "",
+          "source_string": "ポーズ",
+          "text": "ポーズ"
+        },
+        "outer_in_text": {
+          "history_type": "Base",
+          "key": "D03B96B046FC53AB05A9EB82B2AB1709",
+          "localized_string": "ポーズ",
+          "namespace": "",
+          "source_string": "ポーズ",
+          "text": "ポーズ"
+        },
+        "source": "instance",
+        "widget": "HorizontalBox_0/WB_Common_OperateGuideItem_2"
+      }
+    ],
+    "preconstruct_entry": 10,
+    "target_class": "TextBlock",
+    "target_node": "HorizontalBox_22/TextBlock_54",
+    "template": "WB_Common_OperateGuideItem",
+    "template_layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.json"
+  },
+  "promoted_text_bindings": [
+    {
+      "binding_call": "TextBox_Right.SetText(Text_Right)",
+      "binding_entry": 1129,
+      "binding_verified": true,
+      "class_default_present": true,
+      "class_default_text": {
+        "history_type": "Base",
+        "key": "005F04E047D062A225E16EB9242D552A",
+        "localized_string": "XXXXXX",
+        "namespace": "",
+        "source_string": "XXXXXX",
+        "text": "XXXXXX"
+      },
+      "design_text": {
+        "history_type": "Base",
+        "key": "854A4CC54B7207984327329B1BD19D44",
+        "localized_string": "XXXXXXXX",
+        "namespace": "",
+        "source_string": "XXXXXXXX",
+        "text": "XXXXXXXX"
+      },
+      "host_instance_count": 1,
+      "host_instances": [
+        {
+          "asset": "WB_MainGame_BeforeStart_V2",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_ING_030",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_ING_030",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "CanvasPanel_32/WB_ChoiseHandItem_Right"
+        }
+      ],
+      "in_preconstruct": true,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseHandItem_Right.json",
+      "preconstruct_entries": [
+        1129
+      ],
+      "property": "Text_Right",
+      "target_class": "TextBlock",
+      "target_node": "TextBox_Right",
+      "target_path": "Overlay_19/Root_Hand_Right/Root_Hand_text_Right/TextBox_Right",
+      "widget": "WB_ChoiseHandItem_Right"
+    },
+    {
+      "binding_call": "TextBlock.SetText(In Text)",
+      "binding_entry": 466,
+      "binding_verified": true,
+      "class_default_present": true,
+      "class_default_text": {
+        "history_type": "Base",
+        "key": "A1EB91BC4B30455282CC96918C27D3F0",
+        "localized_string": "Accept",
+        "namespace": "",
+        "source_string": "Accept",
+        "text": "Accept"
+      },
+      "design_text": {
+        "history_type": "Base",
+        "key": "9F2CCD1F4E5E6A252C43FFAE9C6DA0F0",
+        "localized_string": "Accept",
+        "namespace": "",
+        "source_string": "Accept",
+        "text": "Accept"
+      },
+      "host_instance_count": 2,
+      "host_instances": [
+        {
+          "asset": "WB_MainGame_SelectSkillItem",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "Base",
+            "key": "5BB158EF45C79200A5F4C7A002F85CEB",
+            "localized_string": "獲得",
+            "namespace": "",
+            "source_string": "獲得",
+            "text": "獲得"
+          },
+          "instance_value": {
+            "history_type": "Base",
+            "key": "5BB158EF45C79200A5F4C7A002F85CEB",
+            "localized_string": "獲得",
+            "namespace": "",
+            "source_string": "獲得",
+            "text": "獲得"
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Overlay_15/HorizontalBox_0/Button_Accept"
+        },
+        {
+          "asset": "WB_MainGame_SelectSkillItem",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "Base",
+            "key": "69ED88EB45635C09333FAE88DEFDC376",
+            "localized_string": "もどる",
+            "namespace": "",
+            "source_string": "もどる",
+            "text": "もどる"
+          },
+          "instance_value": {
+            "history_type": "Base",
+            "key": "69ED88EB45635C09333FAE88DEFDC376",
+            "localized_string": "もどる",
+            "namespace": "",
+            "source_string": "もどる",
+            "text": "もどる"
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Overlay_15/HorizontalBox_0/ButtonCancel"
+        }
+      ],
+      "in_preconstruct": true,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_CommonButton.json",
+      "preconstruct_entries": [
+        466
+      ],
+      "property": "In Text",
+      "target_class": "TextBlock",
+      "target_node": "TextBlock",
+      "target_path": "Overlay_0/SizeBox_0/Base/TextBlock",
+      "widget": "WB_CommonButton"
+    },
+    {
+      "binding_call": "TextBlock_54.SetText(In Text)",
+      "binding_entry": 10,
+      "binding_verified": true,
+      "class_default_present": true,
+      "class_default_text": {
+        "history_type": "Base",
+        "key": "1750907248CB0D6C326F3F989A7AA8C7",
+        "localized_string": "選択",
+        "namespace": "",
+        "source_string": "選択",
+        "text": "選択"
+      },
+      "design_text": {
+        "history_type": "Base",
+        "key": "816BFCA34C1681456E071C847E104CA3",
+        "localized_string": "Select",
+        "namespace": "",
+        "source_string": "Select",
+        "text": "Select"
+      },
+      "host_instance_count": 3,
+      "host_instances": [
+        {
+          "asset": "WB_Common_OperateGuide",
+          "effective_source": "class_default",
+          "effective_text": {
+            "history_type": "Base",
+            "key": "1750907248CB0D6C326F3F989A7AA8C7",
+            "localized_string": "選択",
+            "namespace": "",
+            "source_string": "選択",
+            "text": "選択"
+          },
+          "instance_value": null,
+          "property_supplied": false,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "HorizontalBox_0/WB_Common_OperateGuideItem"
+        },
+        {
+          "asset": "WB_Common_OperateGuide",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "Base",
+            "key": "C5B84CFB42B4F371E65F2D95ACBBA8A2",
+            "localized_string": "決定 / 引く",
+            "namespace": "",
+            "source_string": "決定 / 引く",
+            "text": "決定 / 引く"
+          },
+          "instance_value": {
+            "history_type": "Base",
+            "key": "C5B84CFB42B4F371E65F2D95ACBBA8A2",
+            "localized_string": "決定 / 引く",
+            "namespace": "",
+            "source_string": "決定 / 引く",
+            "text": "決定 / 引く"
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "HorizontalBox_0/WB_Common_OperateGuideItem_1"
+        },
+        {
+          "asset": "WB_Common_OperateGuide",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "Base",
+            "key": "D03B96B046FC53AB05A9EB82B2AB1709",
+            "localized_string": "ポーズ",
+            "namespace": "",
+            "source_string": "ポーズ",
+            "text": "ポーズ"
+          },
+          "instance_value": {
+            "history_type": "Base",
+            "key": "D03B96B046FC53AB05A9EB82B2AB1709",
+            "localized_string": "ポーズ",
+            "namespace": "",
+            "source_string": "ポーズ",
+            "text": "ポーズ"
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "HorizontalBox_0/WB_Common_OperateGuideItem_2"
+        }
+      ],
+      "in_preconstruct": true,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem.json",
+      "preconstruct_entries": [
+        10
+      ],
+      "property": "In Text",
+      "target_class": "TextBlock",
+      "target_node": "TextBlock_54",
+      "target_path": "HorizontalBox_22/TextBlock_54",
+      "widget": "WB_Common_OperateGuideItem"
+    },
+    {
+      "binding_call": "TextBlock_Name.SetText(Name)",
+      "binding_entry": 83,
+      "binding_verified": true,
+      "class_default_present": true,
+      "class_default_text": {
+        "history_type": "Base",
+        "key": "FF01A0DE4CA7467046D6C1A44183BEC4",
+        "localized_string": "FAM",
+        "namespace": "",
+        "source_string": "FAM",
+        "text": "FAM"
+      },
+      "design_text": {
+        "history_type": "Base",
+        "key": "F5B0CF694C1B7C9D800D4CB9CC4C9073",
+        "localized_string": "FAM",
+        "namespace": "",
+        "source_string": "FAM",
+        "text": "FAM"
+      },
+      "host_instance_count": 2,
+      "host_instances": [
+        {
+          "asset": "WB_MainGame_Board",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_BOARD_000",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_BOARD_000",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_0/Score_Fam"
+        },
+        {
+          "asset": "WB_MainGame_Board",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_BOARD_010",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_BOARD_010",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_1/Score_Player"
+        }
+      ],
+      "in_preconstruct": true,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score.json",
+      "preconstruct_entries": [
+        83
+      ],
+      "property": "Name",
+      "target_class": "TextBlock",
+      "target_node": "TextBlock_Name",
+      "target_path": "Overlay_Score/VerticalBox/TextBlock_Name",
+      "widget": "WB_MainGame_Board_Score"
+    },
+    {
+      "binding_call": "TextBlock_38.SetText(In Text)",
+      "binding_entry": 61,
+      "binding_verified": true,
+      "class_default_present": false,
+      "class_default_text": null,
+      "design_text": {
+        "history_type": "Base",
+        "key": "FC263AE846DD12418F3CEDBC3E2CBDDD",
+        "localized_string": "XXXXXXXX",
+        "namespace": "",
+        "source_string": "XXXXXXXX",
+        "text": "XXXXXXXX"
+      },
+      "host_instance_count": 0,
+      "host_instances": [],
+      "in_preconstruct": false,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_MessageBlackBelt.json",
+      "preconstruct_entries": [],
+      "property": "In Text",
+      "target_class": "TextBlock",
+      "target_node": "TextBlock_38",
+      "target_path": "Overlay_18/TextBlock_38",
+      "widget": "WB_MessageBlackBelt"
+    },
+    {
+      "binding_call": "Label.SetText(LabelText)",
+      "binding_entry": 10,
+      "binding_verified": true,
+      "class_default_present": true,
+      "class_default_text": {
+        "history_type": "Base",
+        "key": "FCD9B97D443196B2DB1882BE1CDB7763",
+        "localized_string": "XXXXX",
+        "namespace": "",
+        "source_string": "XXXXX",
+        "text": "XXXXX"
+      },
+      "design_text": {
+        "history_type": "Base",
+        "key": "C52D51AB413F4388D56F77B0604590F1",
+        "localized_string": "TAB",
+        "namespace": "",
+        "source_string": "TAB",
+        "text": "TAB"
+      },
+      "host_instance_count": 3,
+      "host_instances": [
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_010",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_010",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic"
+        },
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_011",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_011",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound"
+        },
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_012",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_012",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage"
+        }
+      ],
+      "in_preconstruct": true,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_TabButton.json",
+      "preconstruct_entries": [
+        10
+      ],
+      "property": "LabelText",
+      "target_class": "TextBlock",
+      "target_node": "Label",
+      "target_path": "SizeBox_Root/Overlay_Root/Label",
+      "widget": "WB_Setting_TabButton"
+    },
+    {
+      "binding_call": "Label.SetText(LabelText)",
+      "binding_entry": 10,
+      "binding_verified": true,
+      "class_default_present": false,
+      "class_default_text": null,
+      "design_text": {
+        "history_type": "Base",
+        "key": "B38289244FF5D3086536E7B9504B755A",
+        "localized_string": "Volume",
+        "namespace": "",
+        "source_string": "Volume",
+        "text": "Volume"
+      },
+      "host_instance_count": 7,
+      "host_instances": [
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_035",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_035",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity"
+        },
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_ADD_010",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_ADD_010",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView"
+        },
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_ADD_020",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_ADD_020",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed"
+        },
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_040",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_040",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster"
+        },
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_041",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_041",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM"
+        },
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_042",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_042",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE"
+        },
+        {
+          "asset": "WB_Setting",
+          "effective_source": "instance",
+          "effective_text": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_043",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "instance_value": {
+            "history_type": "StringTableEntry",
+            "key": "SYS_05BTN_SET_043",
+            "localized_string": "",
+            "namespace": null,
+            "source_string": "",
+            "table": "DA_LocalizeTextData_UI",
+            "text": ""
+          },
+          "property_supplied": true,
+          "visibility": "ESlateVisibility::Visible",
+          "widget": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice"
+        }
+      ],
+      "in_preconstruct": true,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.json",
+      "preconstruct_entries": [
+        10
+      ],
+      "property": "LabelText",
+      "target_class": "BCS_FitTextBlock",
+      "target_node": "Label",
+      "target_path": "SizeBox_Root/Overlay_Root/HBox/Label",
+      "widget": "WB_Setting_VolumeRow"
+    }
+  ],
+  "schema": "dgps4.p18_agent43_preconstruct_evidence/1",
+  "size_override_templates": [
+    {
+      "asset": "WB_ChoiseSimpleButton",
+      "class_default_height": 81.5,
+      "class_default_width": 469.5,
+      "default_overrides_design_sizebox": true,
+      "design_sizebox": {
+        "bOverride_HeightOverride": true,
+        "bOverride_WidthOverride": true,
+        "height": 200.0,
+        "path": "SizeBox_0",
+        "width": 488.4855
+      },
+      "height_call_sites": [
+        {
+          "argument": "In Height Override",
+          "call": "SizeBox_0->SizeBox.SetHeightOverride(In Height Override)",
+          "entry": 143,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ],
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.json",
+      "other_call_sites": [],
+      "preconstruct_entries": [
+        143
+      ],
+      "root": {
+        "class": "SizeBox",
+        "design_height": 200.0,
+        "design_width": 488.4855,
+        "path": "SizeBox_0"
+      },
+      "width_call_sites": [
+        {
+          "argument": "In Width Override",
+          "call": "SizeBox_0->SizeBox.SetWidthOverride(In Width Override)",
+          "entry": 143,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ]
+    },
+    {
+      "asset": "WB_TutorialDialogButton",
+      "class_default_height": 81.5,
+      "class_default_width": 469.5,
+      "default_overrides_design_sizebox": true,
+      "design_sizebox": {
+        "bOverride_HeightOverride": true,
+        "bOverride_WidthOverride": true,
+        "height": 82.0,
+        "path": "SizeBox_0",
+        "width": 470.0
+      },
+      "height_call_sites": [
+        {
+          "argument": "In Height Override",
+          "call": "SizeBox_0->SizeBox.SetHeightOverride(In Height Override)",
+          "entry": 143,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ],
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_TutorialDialogButton.json",
+      "other_call_sites": [],
+      "preconstruct_entries": [
+        143
+      ],
+      "root": {
+        "class": "SizeBox",
+        "design_height": 82.0,
+        "design_width": 470.0,
+        "path": "SizeBox_0"
+      },
+      "width_call_sites": [
+        {
+          "argument": "In Width Override",
+          "call": "SizeBox_0->SizeBox.SetWidthOverride(In Width Override)",
+          "entry": 143,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ]
+    },
+    {
+      "asset": "WB_UINavButton_NoImage",
+      "class_default_height": 100.0,
+      "class_default_width": 200.0,
+      "default_overrides_design_sizebox": true,
+      "design_sizebox": {
+        "bOverride_HeightOverride": true,
+        "bOverride_WidthOverride": true,
+        "height": 200.0,
+        "path": "SizeBox_0",
+        "width": 200.0
+      },
+      "height_call_sites": [
+        {
+          "argument": "In Height Override",
+          "call": "SizeBox_0->SizeBox.SetHeightOverride(In Height Override)",
+          "entry": 107,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ],
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.json",
+      "other_call_sites": [],
+      "preconstruct_entries": [
+        107
+      ],
+      "root": {
+        "class": "SizeBox",
+        "design_height": 200.0,
+        "design_width": 200.0,
+        "path": "SizeBox_0"
+      },
+      "width_call_sites": [
+        {
+          "argument": "In Width Override",
+          "call": "SizeBox_0->SizeBox.SetWidthOverride(In Width Override)",
+          "entry": 107,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ]
+    },
+    {
+      "asset": "WB_UINavButton_Text",
+      "class_default_height": 66.0,
+      "class_default_width": 380.0,
+      "default_overrides_design_sizebox": true,
+      "design_sizebox": {
+        "bOverride_HeightOverride": true,
+        "bOverride_WidthOverride": true,
+        "height": 200.0,
+        "path": "SizeBox_0",
+        "width": 488.4855
+      },
+      "height_call_sites": [
+        {
+          "argument": "In Height Override",
+          "call": "SizeBox_0->SizeBox.SetHeightOverride(In Height Override)",
+          "entry": 143,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ],
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_Text.json",
+      "other_call_sites": [],
+      "preconstruct_entries": [
+        143
+      ],
+      "root": {
+        "class": "SizeBox",
+        "design_height": 200.0,
+        "design_width": 488.4855,
+        "path": "SizeBox_0"
+      },
+      "width_call_sites": [
+        {
+          "argument": "In Width Override",
+          "call": "SizeBox_0->SizeBox.SetWidthOverride(In Width Override)",
+          "entry": 143,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ]
+    },
+    {
+      "asset": "WB_UINavButton_UseImage",
+      "class_default_height": 100.0,
+      "class_default_width": 200.0,
+      "default_overrides_design_sizebox": true,
+      "design_sizebox": {
+        "bOverride_HeightOverride": true,
+        "bOverride_WidthOverride": true,
+        "height": 200.0,
+        "path": "SizeBox_0",
+        "width": 200.0
+      },
+      "height_call_sites": [
+        {
+          "argument": "In Height Override",
+          "call": "SizeBox_0->SizeBox.SetHeightOverride(In Height Override)",
+          "entry": 143,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ],
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_UseImage.json",
+      "other_call_sites": [],
+      "preconstruct_entries": [
+        143
+      ],
+      "root": {
+        "class": "SizeBox",
+        "design_height": 200.0,
+        "design_width": 200.0,
+        "path": "SizeBox_0"
+      },
+      "width_call_sites": [
+        {
+          "argument": "In Width Override",
+          "call": "SizeBox_0->SizeBox.SetWidthOverride(In Width Override)",
+          "entry": 143,
+          "label": null,
+          "target": "SizeBox_0"
+        }
+      ]
+    }
+  ],
+  "standalone_template_roots": [
+    {
+      "asset": "WB_UINavButton_Text",
+      "design_sizebox_height": 200.0,
+      "design_sizebox_width": 488.4855,
+      "effective_height": 66.0,
+      "effective_width": 380.0,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_Text.json",
+      "root_path": "SizeBox_0"
+    },
+    {
+      "asset": "WB_UINavButton_NoImage",
+      "design_sizebox_height": 200.0,
+      "design_sizebox_width": 200.0,
+      "effective_height": 100.0,
+      "effective_width": 200.0,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.json",
+      "root_path": "SizeBox_0"
+    },
+    {
+      "asset": "WB_UINavButton_UseImage",
+      "design_sizebox_height": 200.0,
+      "design_sizebox_width": 200.0,
+      "effective_height": 100.0,
+      "effective_width": 200.0,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_UseImage.json",
+      "root_path": "SizeBox_0"
+    },
+    {
+      "asset": "WB_TutorialDialogButton",
+      "design_sizebox_height": 82.0,
+      "design_sizebox_width": 470.0,
+      "effective_height": 81.5,
+      "effective_width": 469.5,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_TutorialDialogButton.json",
+      "root_path": "SizeBox_0"
+    },
+    {
+      "asset": "WB_ChoiseSimpleButton",
+      "design_sizebox_height": 200.0,
+      "design_sizebox_width": 488.4855,
+      "effective_height": 81.5,
+      "effective_width": 469.5,
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Choice/WB_ChoiseSimpleButton.json",
+      "root_path": "SizeBox_0"
+    }
+  ]
+}

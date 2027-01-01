@@ -1,0 +1,39 @@
+{
+  "agent": "agent-13",
+  "task": "fix12",
+  "round": 2,
+  "role": "helper",
+  "branch": "agent-13/help-fix12",
+  "parent_commit": "68e0ff0e",
+  "slice": "BustPlayer F3/F4 OnFailed callback routing (a54 8DE OnFailed@41 no-op, 6F6C OnFailed@349 -> K2_EndAbility@368) + cross-branch event-id collision fix (kCoinFlipPressed 1022 -> 1023, uniqueness guard)",
+  "findings": [
+    "ScriptRunner exposed only OnCompleted/OnAborted; a54 callback table requires a distinct OnFailed: 8DE (LP==0, CS_EVENT_020_00) OnFailed@41 is a no-op while OnCompleted@305/OnAborted@61 -> GameOver_C@100 + K2_EndAbility@290; 6F6C (LP!=0, CS_Battle_Lose) OnFailed@349 -> K2_EndAbility@368 while OnAborted@383 is a no-op. Before this fix a missing/faulted CS_EVENT_020_00 wrongly routed through OnAborted to T23 GameOver, and a failed CS_Battle_Lose lost K2_EndAbility@368.",
+    "a57 integration review: kCoinFlipPressed=1022 collided with a18 8898db4e kGameOverSkipGrowth=1022 (GameOver.SkipGrowth). Renumbered kCoinFlipPressed=1023; 1022 left free for F5; uniqueness guard test added."
+  ],
+  "changes": [
+    "src/gameplay/main_game_session.h: new 4-callback ScriptRunner::run_script(request, done, on_aborted, on_failed) with default fallback; kCoinFlipPressed = 1023; SessionContext::run_script takes optional on_failed.",
+    "src/gameplay/main_game_session.cpp: MemoryScriptRunner 4-arg override; SessionContext records script_failed and invokes on_failed; BustPlayer LP==0 CS_EVENT_020_00 passes no-op OnFailed; CS_Battle_Lose passes no-op OnAborted + OnFailed=K2_EndAbility@368 handler.",
+    "src/gameplay/story_script_runner.h/.cpp: 4-arg override; missing/faulted script -> on_failed (else on_aborted, else done); executed-but-unfinished non-faulted -> on_aborted (else done); legacy 2-arg entry forwards with empty on_failed.",
+    "tests/gameplay/test_story_script_runner.cpp: fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed (8DE failure no-op vs GameOver; 6F6C failure emits K2_EndAbility@368; 6F6C abort no-op vs completion/pump emits @368).",
+    "tests/gameplay/test_main_game_session_evidence.cpp: BustPlayer.CoinFlip.Pressed name check + session event-id uniqueness guard including kCoinFlipPressed==1023."
+  ],
+  "verification": {
+    "build": "cmake --build work/build-a13-bust -j 8 -> rc=0",
+    "session_tests": "dg_gameplay_session_tests.exe -> Summary: 41/41 tests passed, 0 failed checks",
+    "ctest": "ctest --test-dir work/build-a13-bust --output-on-failure -j 8 -> 100% tests passed, 0 tests failed out of 201",
+    "r15_full_round": {"entries": 576, "ticks": 153, "trace_hash": "59cf0e5d7ee1cf6e", "file_bytes": 34797, "file_sha256": "1f2b3307a4179c2cec49e376b359db9def8ac7ce7ddd3200a46d98aa49fd69fd", "unchanged_vs_round1": true},
+    "p20_playthrough": {"ok": 1, "records": 749, "body_records": 747, "final_tick": 2795, "final_screen": "load", "sha256": "2e91704b8769901881209d1d5d93afbce672459f138f0b37a4b955f6a903ca3a", "script_commands_executed": 1096, "session_entries": 576, "session_ticks": 153, "session_trace_hash": "59cf0e5d7ee1cf6e", "unchanged_vs_round1": true},
+    "p20_trace_tool_validate": "PASS records=749 bytes=102188 sha256=2e91704b...",
+    "p20_trace_tool_check_golden": "PASS golden=p20.full_playthrough trace_sha256=2e91704b... bytes=102188 records=749",
+    "run_parity_validate": "VALID records=749 source=port scenario=p20.full_playthrough",
+    "p20_agent47_scoring_flow_audit": "checks passed: 79/79, RESULT: PASS",
+    "unittest_p20": "without env: Ran 134 tests OK (skipped=2); with DG_P20_21_BUILD_DIR=work/build-a13-bust: Ran 150 tests OK (skipped=1)",
+    "reference_flow": "test_p20_agent21_reference_flow: Ran 16 tests OK",
+    "agent54_cfg_test": "test_fix12_agent54_bust_player_cfg: Ran 9 tests OK",
+    "par03_boundary_audit": "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=0/7 open=7 verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN (fix03 not merged on this base)"
+  },
+  "blocked": [
+    "Live original runtime capture / PS4 console (RandomBool equivalence, external Start CoinFlip caller, F1/F2 double-award): B_RUNTIME_CAPTURE",
+    "fix03 7 defect probes (M1/M2/M3/M5/M6) remain open on this base; fix03 is a separate task branch not merged here"
+  ]
+}

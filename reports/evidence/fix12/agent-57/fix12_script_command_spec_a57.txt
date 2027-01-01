@@ -1,0 +1,4 @@
+command: python tools/parity/fix12_script_command_spec.py --repo . --exe <original> --quiet --check reports/evidence/fix12/agent-49/fix12_script_command_spec.json
+CHECK PASS: generated spec matches reports\evidence\fix12\agent-49\fix12_script_command_spec.json (full spec (exe+scripts+checks))
+PASS: 81 script checks, 7 exe checks
+exit_code: 0

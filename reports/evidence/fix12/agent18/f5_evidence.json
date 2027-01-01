@@ -1,0 +1,208 @@
+{
+  "agent": 18,
+  "task": "fix12",
+  "slice": "F5 GameOver enter / WB_GameOver lifecycle",
+  "branch": "agent-18/help-fix12",
+  "base_owner_ref": "e2019bb368bbc7bafa36161aa157658d698625ba",
+  "commands": {
+    "build": "cmake --build C:\\dgps4-a18\\work\\a18_build -j 8",
+    "session_tests": "work\\a18_build\\bin\\dg_gameplay_session_tests.exe",
+    "trace": "work\\a18_build\\bin\\dg_gameplay_session_trace.exe full_round",
+    "ctest": "cd work\\a18_build; ctest --output-on-failure -j 8",
+    "probe": "tools/gameplay/fix12_lifecycle_probe/run_probe.ps1 (extracted from origin/agent-23/help-fix12) -BuildDir work\\a18_build -CandidateRoot repo"
+  },
+  "original_evidence": [
+    "origin/agent-23/help-fix12:reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json (GA_MainGameState_GameOver direct shipping uasset Kismet @108/@192/@256/@320/@384/@489/@508/@561/@603/@636/@688/@712/@736/@780)",
+    "analysis/ui/umg_bytecode_lift.json packages WB_GameOver + WB_GameOver_Gauge (lift labels cited in report)",
+    "docs/gameplay/scoring_recovered.md H4/U04 + analysis/gameplay/scoring_recovered.json L331/L736: MakeLevelParamsFromRow 0x144e03bd0 old==new; MakeLevelUpParamDiff 0x144e03bf0 only changed values",
+    "origin/agent-22/help-fix12:reports/evidence/fix12/agent22/gameover_lifecycle_review.md (F5-1..F5-9 review + acceptance checks)"
+  ],
+  "tests": {
+    "session_tests_summary": "42/44 tests passed, 10 failed checks",
+    "failed_tests": [
+      "fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (stale trace golden: got 581/090192b9b954a3d9 vs 562/0518e3a233655d38)",
+      "r15_full_round_scenario_golden (stale trace golden + inherited victory_coin/add_coin expectations)"
+    ],
+    "f5_new_tests": [
+      "fix12_f5_gameover_waits_for_script_completion",
+      "fix12_f5_gameover_growth_lifecycle_order_and_level_up",
+      "fix12_f5_gameover_level_up_only_notifies_without_choice",
+      "fix12_f5_gameover_challenge_choice_only_lifecycle",
+      "fix12_f5_gameover_skip_growth_event",
+      "fix12_f5_gameover_retry_title_use_both_fade_fields"
+    ],
+    "ctest": "194/198 passed (98%); failed #137 gameplay.session_controller, #183 dg_ps4_runtime_real_flow_tests, #184 dg_ps4_runtime_engine_tests, #197 dg_playthrough_cli - all four inherited stale-pin tests at base e2019bb3 (562/0518e3a233655d38/playthrough 735) now carrying the F5 delta"
+  },
+  "full_round_trace": {
+    "base_e2019bb3_rows": 568,
+    "base_e2019bb3_hash": "aa251774ca587d40",
+    "candidate_rows": 581,
+    "candidate_hash": "090192b9b954a3d9",
+    "candidate_ticks": 32,
+    "f5_new_rows": 13,
+    "f5_new_row_actions": [
+      "wb_gameover_create",
+      "skip_button@2338",
+      "gauge_init",
+      "delay@2660",
+      "status_up_item x4 initial",
+      "gauge_update",
+      "skip_button enable",
+      "finish_update",
+      "delay@4400",
+      "choice_ui"
+    ],
+    "seed12345_rows": 581,
+    "seed12345_hash": "dcf65f02bf92e7c2",
+    "last_line": "581|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?"
+  },
+  "playthrough_cli": {
+    "base_e2019bb3": "records=741 body_records=739",
+    "candidate": "ok=1 records=754 body_records=752 final_tick=2674 final_screen=load sha256=8b838760789c137226580c33f219e041cfb3454af87d4ce0afe811e5c5285258",
+    "f5_delta_records": 13,
+    "dg_playthrough_tests": "PASS"
+  },
+  "lifecycle_probe": {
+    "base_a23_owner_e2019bb3_summary": {
+      "checks": 36,
+      "passed": 14,
+      "failed": 22
+    },
+    "candidate_summary": {
+      "checks": 36,
+      "passed": 17,
+      "failed": 19
+    },
+    "candidate_f5": {
+      "question": "Original GA_MainGameState_GameOver waits for RunScriptAsync(CS_Battle_GameOver) OnCompleted/OnAborted/OnFailed before creating WB_GameOver (OnStarted is a no-op)",
+      "before_state": "GameOver",
+      "after_state": "GameOver",
+      "checks": [
+        {
+          "name": "gameover_script_called_once_async",
+          "pass": true,
+          "expected": "CS_Battle_GameOver calls==1 (async=true) [@108 RunScriptAsync]",
+          "actual": "calls=1 async=1 sync=0",
+          "note": ""
+        },
+        {
+          "name": "pending_async_after_enter",
+          "pass": true,
+          "expected": "pending async script after enter (deferred runner)",
+          "actual": "pending=true",
+          "note": ""
+        },
+        {
+          "name": "wb_gameover_absent_before_completion",
+          "pass": true,
+          "expected": "show_widget WB_GameOver count==0 before script completion (OnStarted @736->780 no-op)",
+          "actual": "count=0",
+          "note": ""
+        },
+        {
+          "name": "growth_absent_before_completion",
+          "pass": true,
+          "expected": "no add_battle_xp / show_choice_dialog / async_save_data before completion",
+          "actual": "xp=0 dialog=0 save=0",
+          "note": ""
+        },
+        {
+          "name": "wb_gameover_shown_after_completion",
+          "pass": true,
+          "expected": "show_widget WB_GameOver count>=1 after OnCompleted (create @508)",
+          "actual": "count=1",
+          "note": ""
+        },
+        {
+          "name": "wb_gameover_shown_once",
+          "pass": true,
+          "expected": "show_widget WB_GameOver count==1",
+          "actual": "count=1",
+          "note": ""
+        },
+        {
+          "name": "growth_after_completion",
+          "pass": true,
+          "expected": "WB_GameOver lifecycle (add_battle_xp / choice dialog / async_save_data) after completion",
+          "actual": "xp=1 dialog=1 save=1",
+          "note": ""
+        },
+        {
+          "name": "gameover_no_extra_script_call",
+          "pass": true,
+          "expected": "CS_Battle_GameOver total calls==1 after completion",
+          "actual": "total=1",
+          "note": ""
+        }
+      ],
+      "script_calls": [
+        "CS_Battle_GameOver:async"
+      ],
+      "event_log": [
+        "script:CS_Battle_GameOver:async",
+        "script_complete:CS_Battle_GameOver",
+        "presentation.show_widget:WB_GameOver",
+        "progress.add_battle_xp:0",
+        "progress.async_save_data",
+        "presentation.show_choice_dialog:Title Screen|New Game"
+      ],
+      "trace": [
+        "1|1|enter|GameOver",
+        "2|1|script|GameOver|CS_Battle_GameOver async",
+        "3|1|script_completed|GameOver|CS_Battle_GameOver",
+        "4|1|wb_gameover_create|GameOver|K@508 Create WB_GameOver_C SetupChallengeGameOver@561 changed=false widget_byte_0x341=0 bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636",
+        "5|1|skip_button|GameOver|SetSkipAvailable(false) K@2338 skip_available=false",
+        "6|1|gauge_init|GameOver|WB_GameOver_Gauge.Init(GetTotalXP()=0, GetPlayerLevel()=1) L2466-2471 bPlayFadeIn=false @603",
+        "7|1|delay|GameOver|K@2660 Delay(self,0.2) -> main flow entry 85",
+        "8|1|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_020 param=AlcoholMax old=15 new=15 arrow=false new_visible=false",
+        "9|1|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_022 param=TrickCount old=0 new=0 arrow=false new_visible=false",
+        "10|1|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_023 param=HandLimit old=2 new=2 arrow=false new_visible=false",
+        "11|1|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_021 param=LP old=0 new=0 arrow=false new_visible=false",
+        "12|1|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+        "13|1|add_battle_xp|GameOver|xp=0 total_xp=0 level=1",
+        "14|1|gauge_update|GameOver|Start Update() @846 BindDelegate OnFinishUpdate @882/905 BindDelegate OnLevelUp @946/969",
+        "15|1|async_save_data|GameOver|K[32] AsyncSaveData",
+        "16|1|skip_button|GameOver|ResetSkip @1082 SetSkipAvailable(true) @1114 skip_available=true",
+        "17|1|finish_update|GameOver|OnFinishUpdate @4367 SkipButton.SetSkipAvailable(false) @4367",
+        "18|1|delay|GameOver|OnFinishUpdate Delay(self,0.2) @4400 -> entry 1650 IsLevelUpOnly",
+        "19|1|choice_ui|GameOver|K@1695 ShowChoiseUI @2771 Create WB_Choise_C Text_Left=SYS_05BTN_END_000 Text_Right=ResolveRetryButtonText(\"SYS_05BTN_TTL_000\")=SYS_05BTN_TTL_000 UseMoney=false K@3095 AddToPlayerScreen(0) @3275",
+        "20|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true",
+        "21|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000 fade_out_choice=0.500000 init_delay=0.200000 b_play_fade_in=false bPlayFadeIn_source=K@603_EX_False growth_controls_hidden=false skip_button_available=true challenge_choice_only=false"
+      ]
+    },
+    "pass_status_delta": [
+      {
+        "scenario": "f5_gameover",
+        "check": "wb_gameover_absent_before_completion",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "base_actual": "count=1",
+        "candidate_actual": "count=0"
+      },
+      {
+        "scenario": "f5_gameover",
+        "check": "growth_absent_before_completion",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "base_actual": "xp=1 dialog=1 save=1",
+        "candidate_actual": "xp=0 dialog=0 save=0"
+      },
+      {
+        "scenario": "f7_ending_01",
+        "check": "ending_wb_gameover_shown_once",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "base_actual": "count=2",
+        "candidate_actual": "count=1"
+      }
+    ]
+  },
+  "pin_refresh_required": {
+    "tests/gameplay/test_story_script_runner.cpp:514-515": "581 / 090192b9b954a3d9",
+    "tests/gameplay/test_main_game_session_scenario.cpp:84,85,101,112,199,203": "581 / 090192b9b954a3d9 / last_line 581|... / seed12345 581 / dcf65f02bf92e7c2",
+    "tests/ps4_app/test_runtime_real_flow.cpp:380": "581",
+    "tests/ps4_app/test_runtime_engine.cpp:195": "090192b9b954a3d9",
+    "playthrough CLI ctest regex": "ok=1 records=754 body_records=752 final_screen=load",
+    "note": "Refresh once on owner a31 final integrated tree after F1/F2/F5/F7/fix03 merges; no pin files were edited on agent-18/help-fix12."
+  }
+}

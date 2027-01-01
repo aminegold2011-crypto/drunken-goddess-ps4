@@ -18,6 +18,7 @@
 
 #include "render/ps4/ps4_gnm_backend.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -27,6 +28,8 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+
+#include "render/texture_decode.h"
 
 #if defined(DG_PS4_GNM)
 #include "render/ps4/ps4_gnm_device_ps4.h"
@@ -120,9 +123,20 @@ void pack_gnm_2d_vertices(const Vertex* vertices, std::size_t count, std::uint32
 
 std::uint64_t gnm_required_texture_bytes(std::uint32_t width, std::uint32_t height,
                                          TextureFormat format) {
-  const std::uint64_t texels = static_cast<std::uint64_t>(width) *
-                               static_cast<std::uint64_t>(height);
-  return texels * static_cast<std::uint64_t>(texture_bytes_per_pixel(format));
+  return texture_storage_size(width, height, format);
+}
+
+bool gnm_texture_gpu_direct(TextureFormat format) {
+  switch (format) {
+    case TextureFormat::BGRA8:
+    case TextureFormat::R8:
+    case TextureFormat::BC1:
+    case TextureFormat::BC3:
+    case TextureFormat::BC7:
+      return true;
+    default:
+      return false;
+  }
 }
 
 void expand_rgb8_to_rgba8(const std::uint8_t* rgb, std::size_t texel_count, std::uint8_t* rgba) {
@@ -186,6 +200,42 @@ struct PipelineRecord {
   PipelineDesc desc{};
   GnmPipelineState state{};
 };
+
+// Fills `upload`/`scratch` with the payload the GNM device consumes:
+//   * RGBA8/RGB8: normalized on the CPU to straight-alpha RGBA8
+//     (build_gnm_rgba8_upload) and sent as TextureFormat::RGBA8.
+//   * BGRA8/R8/BC1/BC3/BC7: native GPU formats; only the top-level storage
+//     (gnm_required_texture_bytes, ignoring any trailing mip chain in the
+//     converted pack payload) is copied verbatim.
+bool prepare_gnm_texture_upload(std::uint32_t width, std::uint32_t height, TextureFormat format,
+                                const void* pixels, std::size_t pixels_size,
+                                std::vector<std::uint8_t>* scratch, GnmTextureUpload* upload,
+                                std::string* error) {
+  const std::uint64_t required = gnm_required_texture_bytes(width, height, format);
+  if (required == 0) {
+    *error = "unsupported texture format";
+    return false;
+  }
+  if (pixels != nullptr && static_cast<std::uint64_t>(pixels_size) < required) {
+    *error = "texture initial data buffer is smaller than width*height*bpp";
+    return false;
+  }
+  if (gnm_texture_gpu_direct(format)) {
+    scratch->assign(static_cast<std::size_t>(required), 0u);
+    if (pixels != nullptr) {
+      std::memcpy(scratch->data(), pixels, static_cast<std::size_t>(required));
+    }
+    upload->format = format;
+  } else {
+    build_gnm_rgba8_upload(width, height, format, pixels, scratch);
+    upload->format = TextureFormat::RGBA8;
+  }
+  upload->width = width;
+  upload->height = height;
+  upload->rgba8 = scratch->data();
+  upload->size = scratch->size();
+  return true;
+}
 
 class Ps4GnmBackend final : public RenderBackend {
  public:
@@ -302,15 +352,8 @@ class Ps4GnmBackend final : public RenderBackend {
       reject(error, "invalid texture dimensions");
       return kInvalidTexture;
     }
-    if (desc.format != TextureFormat::RGBA8 && desc.format != TextureFormat::RGB8) {
+    if (!is_supported_texture_format(desc.format)) {
       reject(error, "unsupported texture format");
-      return kInvalidTexture;
-    }
-    const std::uint64_t required =
-        gnm_required_texture_bytes(desc.width, desc.height, desc.format);
-    if (desc.pixels != nullptr &&
-        static_cast<std::uint64_t>(desc.pixels_size) < required) {
-      reject(error, "texture initial data buffer is smaller than width*height*bpp");
       return kInvalidTexture;
     }
     if (next_texture_id_ == 0) {
@@ -318,12 +361,13 @@ class Ps4GnmBackend final : public RenderBackend {
       return kInvalidTexture;
     }
 
-    build_gnm_rgba8_upload(desc.width, desc.height, desc.format, desc.pixels, &upload_scratch_);
     GnmTextureUpload upload;
-    upload.width = desc.width;
-    upload.height = desc.height;
-    upload.rgba8 = upload_scratch_.data();
-    upload.size = upload_scratch_.size();
+    std::string prep_error;
+    if (!prepare_gnm_texture_upload(desc.width, desc.height, desc.format, desc.pixels,
+                                    desc.pixels_size, &upload_scratch_, &upload, &prep_error)) {
+      reject(error, prep_error.c_str());
+      return kInvalidTexture;
+    }
     std::uint64_t device_handle = 0;
     std::string device_error;
     if (!device_->createTexture(upload, &device_handle, &device_error)) {
@@ -361,13 +405,12 @@ class Ps4GnmBackend final : public RenderBackend {
     if (pixels == nullptr || static_cast<std::uint64_t>(bytes) < required) {
       return reject(error, "texture update buffer is null or too small");
     }
-    build_gnm_rgba8_upload(it->second.width, it->second.height, it->second.format, pixels,
-                           &upload_scratch_);
     GnmTextureUpload upload;
-    upload.width = it->second.width;
-    upload.height = it->second.height;
-    upload.rgba8 = upload_scratch_.data();
-    upload.size = upload_scratch_.size();
+    std::string prep_error;
+    if (!prepare_gnm_texture_upload(it->second.width, it->second.height, it->second.format,
+                                    pixels, bytes, &upload_scratch_, &upload, &prep_error)) {
+      return reject(error, prep_error.c_str());
+    }
     std::string device_error;
     if (!device_->updateTexture(it->second.device_handle, upload, &device_error)) {
       stats_.rejected_commands += 1;

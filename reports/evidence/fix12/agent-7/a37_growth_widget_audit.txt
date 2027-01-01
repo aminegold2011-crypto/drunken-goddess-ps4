@@ -1,0 +1,62 @@
+PASS bundle.show_growth_screen.count: 8 exports in 8 scripts
+PASS bundle.show_growth_screen.retry_text_override: all 8 exports carry RetryText DA_LocalizeTextData_UI/SYS_05BTN_END_020
+PASS bundle.show_growth_screen_left_only.count_and_props: 2 exports in 2 scripts, 0 properties
+PASS bundle.show_level_up.count_and_props: 3 exports in 3 scripts, 0 properties
+PASS bundle.left_only.inherits_show_growth_screen: super_type=BCS_ChobiCommand_ShowGrowthScreen
+PASS bundle.command_classes.export_counts: command_classes export_count matches decoded export scan
+PASS exe.size: 151393064 bytes
+PASS exe.sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+PASS exe.image_base: 0x140000000
+PASS exe.pdata.count: 458625 RUNTIME_FUNCTION entries
+PASS exe.anchor.BCS_ChobiCommand_ShowGrowthScreen.Execute: va=0x144d86f30 pdata_size=853 (expected 853) sha256_first32=a813bc0100e38831bf02af1fdfceb31c559293b2282da780d9a60a60ab9539ef
+PASS exe.anchor.BCS_ChobiCommand_ShowGrowthScreenLeftOnly.virtual_0x2e8: va=0x144d872c0 pdata_size=38 (expected 38) sha256_first32=4dd3395bb844a107e21939c904f85e57c583a38c99186e5242e1ac609b9e1c49
+PASS exe.anchor.BCS_ChobiCommand_ShowLevelUp.Execute: va=0x144d890b0 pdata_size=550 (expected 550) sha256_first32=1dc02cb7e43867c5e9374e0ddc7b5b419336c825c05632113104e7a2211baa51
+PASS exe.anchor.ResolveRetryButtonText: va=0x144e65ec0 pdata_size=134 (expected 134) sha256_first32=77f0e98d5c9f4ddc160e5a386e96a678b2c2e57ca3af60acb5f8b6dd530f3c1f
+PASS exe.anchor.SetRetryText: va=0x144e65f60 pdata_size=103 (expected 103) sha256_first32=ea656a1c942989b5c20184f8a08c59c4b64fa7bf766b0a2393f0a94051c51fd1
+PASS exe.anchor.SetLevelUpOnly.leaf: leaf without .pdata entry (checked by byte body)
+PASS exe.anchor.OnGrowthFinished: va=0x144d89400 pdata_size=160 (expected 160) sha256_first32=c5363923dadbf7dbc75b8bffbc058db61794e91b84a40304e884725c38eb85da
+PASS exe.anchor.CreateWidget: va=0x143dc77f0 pdata_size=425 (expected 425) sha256_first32=caa64d054ca0609392e6d701d3be3e038e26b50268c253081dca8122dc1c2a90
+PASS exe.anchor.WidgetClassLookup: va=0x144d61f60 pdata_size=126 (expected 126) sha256_first32=d6e3464081f304b03488569032a64384596e5fad9dce67984c94c28331e88775
+PASS exe.insn.ShowGrowthScreen.SetLevelUpOnly.arg0: va=0x144d870eb expected=33d2 actual=33d2
+PASS exe.insn.ShowGrowthScreen.SetLevelUpOnly.load_rcx: va=0x144d870f4 expected=488bcf actual=488bcf
+PASS exe.insn.ShowGrowthScreen.call_SetLevelUpOnly: va=0x144d870f7 expected=e854ee0d00 actual=e854ee0d00
+PASS exe.insn.ShowGrowthScreen.lea_retry_text: va=0x144d870fc expected=488d9398000000 actual=488d9398000000
+PASS exe.insn.ShowGrowthScreen.call_SetRetryText: va=0x144d87106 expected=e855ee0d00 actual=e855ee0d00
+PASS exe.insn.ShowGrowthScreen.call_virtual_0x2e8: va=0x144d87114 expected=ff90e8020000 actual=ff90e8020000
+PASS exe.insn.LeftOnly.call_GetEmpty: va=0x144d872c9 expected=e8b28b47fc actual=e8b28b47fc
+PASS exe.insn.LeftOnly.call_SetRetryText: va=0x144d872d4 expected=e887ec0d00 actual=e887ec0d00
+PASS exe.insn.LeftOnly.mov_hide_1: va=0x144d872d9 expected=c6834003000001 actual=c6834003000001
+PASS exe.insn.ShowLevelUp.mov_dl_1: va=0x144d89288 expected=b201 actual=b201
+PASS exe.insn.ShowLevelUp.store_widget: va=0x144d8928a expected=4889b3a0000000 actual=4889b3a0000000
+PASS exe.insn.ShowLevelUp.call_SetLevelUpOnly: va=0x144d89294 expected=e8b7cc0d00 actual=e8b7cc0d00
+PASS exe.insn.ShowLevelUp.lea_delegate: va=0x144d89299 expected=488d8e50030000 actual=488d8e50030000
+PASS exe.insn.ShowLevelUp.lea_OnGrowthFinished: va=0x144d892a3 expected=4c8d0d56010000 actual=4c8d0d56010000
+PASS exe.insn.ShowLevelUp.call_bind_delegate: va=0x144d892b2 expected=e889c86fff actual=e889c86fff
+PASS exe.insn.Resolve.cmp_hide_0x340: va=0x144e65ecf expected=80b94003000000 actual=80b94003000000
+PASS exe.insn.Resolve.call_FText_GetEmpty: va=0x144e65ede expected=e89d9f39fc actual=e89d9f39fc
+PASS exe.insn.Resolve.lea_override_0x330: va=0x144e65f00 expected=488db930030000 actual=488db930030000
+PASS exe.insn.Resolve.call_FText_IsEmpty: va=0x144e65f0a expected=e821fe39fc actual=e821fe39fc
+PASS exe.insn.Resolve.cmovne_rdi_rsi: va=0x144e65f18 expected=480f45fe actual=480f45fe
+PASS exe.insn.SetLevelUpOnly.body: va=0x144e65f50 expected=889128030000c3 actual=889128030000c3
+PASS exe.insn.SetRetryText.store_override_0x330: va=0x144e65f84 expected=48898b30030000 actual=48898b30030000
+PASS exe.call_target.ShowGrowthScreen.call_SetLevelUpOnly: va=0x144d870f7 target=0x144e65f50 expected=0x144e65f50
+PASS exe.call_target.ShowGrowthScreen.call_SetRetryText: va=0x144d87106 target=0x144e65f60 expected=0x144e65f60
+PASS exe.call_target.LeftOnly.call_GetEmpty: va=0x144d872c9 target=0x1411ffe80 expected=0x1411ffe80
+PASS exe.call_target.LeftOnly.call_SetRetryText: va=0x144d872d4 target=0x144e65f60 expected=0x144e65f60
+PASS exe.call_target.ShowLevelUp.call_SetLevelUpOnly: va=0x144d89294 target=0x144e65f50 expected=0x144e65f50
+PASS exe.call_target.ShowLevelUp.call_bind_delegate: va=0x144d892b2 target=0x144485b40 expected=0x144485b40
+PASS exe.call_target.Resolve.call_FText_GetEmpty: va=0x144e65ede target=0x1411ffe80 expected=0x1411ffe80
+PASS exe.call_target.Resolve.call_FText_IsEmpty: va=0x144e65f0a target=0x141205d30 expected=0x141205d30
+PASS exe.lea_target.ShowLevelUp.lea_OnGrowthFinished: va=0x144d892a3 target=0x144d89400 expected=0x144d89400
+PASS exe.resolve_retry_button_text.single_caller: callers=['0x144d27570'] call_bytes=e84be91300
+PASS exe.ascii.OnGrowthFinished: count=2 expected=2
+PASS exe.ascii.ResolveRetryButtonText: count=1 expected=1
+PASS cpp.src/gameplay/growth_widget_state.h.tokens: 9 tokens checked, 0 missing
+PASS cpp.src/gameplay/main_game_session.h.tokens: 2 tokens checked, 0 missing
+PASS cpp.src/gameplay/main_game_session.cpp.tokens: 7 tokens checked, 0 missing
+PASS cpp.src/event_runtime/include/dg/event_runtime/condition_providers.hpp.tokens: 2 tokens checked, 0 missing
+PASS cpp.src/event_runtime/src/event_router.cpp.tokens: 7 tokens checked, 0 missing
+PASS cpp.src/ps4_app/runtime_engine.cpp.tokens: 3 tokens checked, 0 missing
+PASS cpp.harness.growth_widget_tests: exit=0 summary=Summary: 4/4 tests passed, 0 failed checks
+summary: 60/60 checks passed, 0 failed
+out: C:\dgps4-a7\.agent\progress\a7_ev\a37_audit.json

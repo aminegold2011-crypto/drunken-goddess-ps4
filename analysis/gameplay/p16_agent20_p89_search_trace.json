@@ -1,0 +1,748 @@
+{
+  "agent": 20,
+  "captures": {
+    "p02.full_flow": {
+      "source": {
+        "bytes": 27434,
+        "capture_session": "p02_full_flow",
+        "capture_tool": "dg_capture_interactive.py (p02)",
+        "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "path": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+        "provenance": "original-p02-capture-transcription-p20-agent1",
+        "record_type_counts": {
+          "event": 105,
+          "header": 1,
+          "input": 24,
+          "screenshot": 32,
+          "state": 15,
+          "summary": 1
+        },
+        "records": 178,
+        "relpath": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+        "scenario": "p02_full_flow",
+        "screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "load",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+        "tick_rate": 1000
+      },
+      "windows": [
+        {
+          "derived_trace": {
+            "record_count": 17,
+            "scenario": "p02_full_flow_search_window",
+            "screens": [
+              "menu",
+              "search"
+            ],
+            "sha256": "8e305a5706f5278bb786bab0b7a34ebb23ad383495908bf82271aabd175f85f9"
+          },
+          "end_index": 176,
+          "entry_index": 162,
+          "entry_state": {
+            "from": "menu",
+            "phase": "replace",
+            "raw": "explore_w3",
+            "screen": "search",
+            "tick": 3350537,
+            "type": "state"
+          },
+          "exit_followthrough_records": [],
+          "exit_state": null,
+          "exit_state_index": null,
+          "pre_entry_records": [
+            {
+              "height": 540,
+              "id": "deception_click_b",
+              "screen": "menu",
+              "sha256": "7b8e3eb13266dc648f7966478ba82f72214cc039d31f8273c376469b32775772",
+              "tick": 3286117,
+              "type": "screenshot",
+              "width": 960
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 818,
+                "screen_y": 481,
+                "wait_ms": 2500,
+                "x": 810,
+                "y": 450
+              },
+              "name": "capture.mouse",
+              "tick": 3306594,
+              "type": "event"
+            },
+            {
+              "device": "keyboard",
+              "key": "W",
+              "state": "hold",
+              "tick": 3312425,
+              "type": "input"
+            },
+            {
+              "data": {
+                "hold_ms": 1500,
+                "key": "W",
+                "scan": 17,
+                "vk": 87
+              },
+              "name": "capture.key_hold",
+              "tick": 3312425,
+              "type": "event"
+            },
+            {
+              "device": "keyboard",
+              "key": "ESC",
+              "state": "press",
+              "tick": 3335300,
+              "type": "input"
+            },
+            {
+              "device": "keyboard",
+              "key": "W",
+              "state": "hold",
+              "tick": 3342620,
+              "type": "input"
+            },
+            {
+              "data": {
+                "hold_ms": 2200,
+                "key": "W",
+                "scan": 17,
+                "vk": 87
+              },
+              "name": "capture.key_hold",
+              "tick": 3342620,
+              "type": "event"
+            },
+            {
+              "device": "keyboard",
+              "key": "W",
+              "state": "hold",
+              "tick": 3347639,
+              "type": "input"
+            },
+            {
+              "data": {
+                "hold_ms": 2200,
+                "key": "W",
+                "scan": 17,
+                "vk": 87
+              },
+              "name": "capture.key_hold",
+              "tick": 3347639,
+              "type": "event"
+            }
+          ],
+          "prev_state": {
+            "from": "bar_round",
+            "phase": "replace",
+            "raw": "deception_click_b",
+            "screen": "menu",
+            "tick": 3286117,
+            "type": "state"
+          },
+          "prev_state_index": 152,
+          "records": [
+            {
+              "from": "menu",
+              "phase": "replace",
+              "raw": "explore_w3",
+              "screen": "search",
+              "tick": 3350537,
+              "type": "state"
+            },
+            {
+              "height": 540,
+              "id": "explore_w3",
+              "screen": "search",
+              "sha256": "51cd61fa9f645a4b5809169d844e2462ad2e2beabedc05d5d56a06f570f383c5",
+              "tick": 3350537,
+              "type": "screenshot",
+              "width": 960
+            },
+            {
+              "device": "keyboard",
+              "key": "E",
+              "state": "press",
+              "tick": 3379012,
+              "type": "input"
+            },
+            {
+              "height": 540,
+              "id": "search_talk_d1",
+              "screen": "search",
+              "sha256": "c10788a53cbc3f99aa0bf9a9e8c1cb028ce0299b0d2fdabaef466249e640a15d",
+              "tick": 3416545,
+              "type": "screenshot",
+              "width": 960
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 488,
+                "screen_y": 331,
+                "wait_ms": 1600,
+                "x": 480,
+                "y": 300
+              },
+              "name": "capture.mouse",
+              "tick": 3450783,
+              "type": "event"
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 488,
+                "screen_y": 331,
+                "wait_ms": 1600,
+                "x": 480,
+                "y": 300
+              },
+              "name": "capture.mouse",
+              "tick": 3454869,
+              "type": "event"
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 488,
+                "screen_y": 331,
+                "wait_ms": 1600,
+                "x": 480,
+                "y": 300
+              },
+              "name": "capture.mouse",
+              "tick": 3457813,
+              "type": "event"
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 488,
+                "screen_y": 331,
+                "wait_ms": 1600,
+                "x": 480,
+                "y": 300
+              },
+              "name": "capture.mouse",
+              "tick": 3460217,
+              "type": "event"
+            },
+            {
+              "height": 540,
+              "id": "search_talk_c4",
+              "screen": "search",
+              "sha256": "249d2e67f5604632f76e0ce4c082c9f7ccfec5e184792c665fb1dc3bd7f3811d",
+              "tick": 3463908,
+              "type": "screenshot",
+              "width": 960
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 487,
+                "screen_y": 507,
+                "wait_ms": 2200,
+                "x": 479,
+                "y": 476
+              },
+              "name": "capture.mouse",
+              "tick": 3484146,
+              "type": "event"
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 487,
+                "screen_y": 411,
+                "wait_ms": 2000,
+                "x": 479,
+                "y": 380
+              },
+              "name": "capture.mouse",
+              "tick": 3488993,
+              "type": "event"
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 487,
+                "screen_y": 507,
+                "wait_ms": 2500,
+                "x": 479,
+                "y": 476
+              },
+              "name": "capture.mouse",
+              "tick": 3493725,
+              "type": "event"
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 487,
+                "screen_y": 507,
+                "wait_ms": 2500,
+                "x": 479,
+                "y": 476
+              },
+              "name": "capture.mouse",
+              "tick": 3523257,
+              "type": "event"
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 487,
+                "screen_y": 507,
+                "wait_ms": 2500,
+                "x": 479,
+                "y": 476
+              },
+              "name": "capture.mouse",
+              "tick": 3528103,
+              "type": "event"
+            },
+            {
+              "height": 540,
+              "id": "search_bar_choose5",
+              "screen": "search",
+              "sha256": "4140f374801b0ec8597f3480eb01399f93b814d49066efb86e42db2b56d8f3cb",
+              "tick": 3532767,
+              "type": "screenshot",
+              "width": 960
+            }
+          ],
+          "summary": {
+            "event_count": 9,
+            "first_tick": 3350537,
+            "input_count": 1,
+            "last_tick": 3532767,
+            "record_count": 15,
+            "screenshot_count": 4,
+            "state_count": 1
+          }
+        }
+      ]
+    },
+    "p49.late_flow": {
+      "source": {
+        "bytes": 17896,
+        "capture_session": "p49_owner_late_flow_960x540",
+        "capture_tool": "p49_capture.py (interactive ctl)",
+        "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "path": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+        "provenance": "original-p49-late-flow-capture-transcription-p20-agent1",
+        "record_type_counts": {
+          "event": 65,
+          "header": 1,
+          "input": 8,
+          "screenshot": 21,
+          "state": 10,
+          "summary": 1
+        },
+        "records": 106,
+        "relpath": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+        "scenario": "p49_late_flow",
+        "screens": [
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+        "tick_rate": 1000
+      },
+      "windows": [
+        {
+          "derived_trace": {
+            "record_count": 10,
+            "scenario": "p49_late_flow_search_window",
+            "screens": [
+              "bar_round",
+              "search"
+            ],
+            "sha256": "271249250c49a37b68a383a8fcc65402de1fb900dc327a4dad487e0fa36b5e1a"
+          },
+          "end_index": 23,
+          "entry_index": 16,
+          "entry_state": {
+            "from": "bar_round",
+            "phase": "replace",
+            "raw": "talk_dialogue_bottom",
+            "screen": "search",
+            "tick": 433476,
+            "type": "state"
+          },
+          "exit_followthrough_records": [
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 488,
+                "screen_y": 501,
+                "wait_ms": 2500,
+                "x": 480,
+                "y": 470
+              },
+              "name": "capture.mouse",
+              "tick": 703443,
+              "type": "event"
+            },
+            {
+              "height": 540,
+              "id": "challenge_start",
+              "screen": "bar_round",
+              "sha256": "02394d76b02ad1d259ae74504defb3a9007214c3f115cfd6095e286595cb46be",
+              "tick": 709629,
+              "type": "screenshot",
+              "width": 960
+            }
+          ],
+          "exit_state": {
+            "from": "search",
+            "phase": "replace",
+            "raw": "challenge_intro_table",
+            "screen": "bar_round",
+            "tick": 575528,
+            "type": "state"
+          },
+          "exit_state_index": 22,
+          "pre_entry_records": [
+            {
+              "height": 540,
+              "id": "probe_continue",
+              "screen": "bar_round",
+              "sha256": "e51691e1db76f964ef31236cfa01a86dbfff8602501e2b4a463250c38011d07d",
+              "tick": 313391,
+              "type": "screenshot",
+              "width": 960
+            },
+            {
+              "device": "keyboard",
+              "key": "E",
+              "state": "press",
+              "tick": 333149,
+              "type": "input"
+            },
+            {
+              "device": "keyboard",
+              "key": "W",
+              "state": "hold",
+              "tick": 412574,
+              "type": "input"
+            },
+            {
+              "data": {
+                "hold_ms": 1500,
+                "key": "W",
+                "scan": 17,
+                "vk": 87
+              },
+              "name": "capture.key_hold",
+              "tick": 412574,
+              "type": "event"
+            },
+            {
+              "device": "keyboard",
+              "key": "W",
+              "state": "hold",
+              "tick": 415677,
+              "type": "input"
+            },
+            {
+              "data": {
+                "hold_ms": 2200,
+                "key": "W",
+                "scan": 17,
+                "vk": 87
+              },
+              "name": "capture.key_hold",
+              "tick": 415677,
+              "type": "event"
+            },
+            {
+              "device": "keyboard",
+              "key": "W",
+              "state": "hold",
+              "tick": 418760,
+              "type": "input"
+            },
+            {
+              "data": {
+                "hold_ms": 2200,
+                "key": "W",
+                "scan": 17,
+                "vk": 87
+              },
+              "name": "capture.key_hold",
+              "tick": 418760,
+              "type": "event"
+            },
+            {
+              "device": "keyboard",
+              "key": "E",
+              "state": "press",
+              "tick": 421543,
+              "type": "input"
+            }
+          ],
+          "prev_state": {
+            "from": "title",
+            "phase": "replace",
+            "raw": "bar_explore_round2",
+            "screen": "bar_round",
+            "tick": 313391,
+            "type": "state"
+          },
+          "prev_state_index": 6,
+          "records": [
+            {
+              "from": "bar_round",
+              "phase": "replace",
+              "raw": "talk_dialogue_bottom",
+              "screen": "search",
+              "tick": 433476,
+              "type": "state"
+            },
+            {
+              "height": 540,
+              "id": "search_talk_menu",
+              "screen": "search",
+              "sha256": "4dc7eb8cb4b3a1f8866096e3c416b6ed3d906f2ac8b24ea02f0c855867b8e4a1",
+              "tick": 433476,
+              "type": "screenshot",
+              "width": 960
+            },
+            {
+              "height": 540,
+              "id": "search_talk_options",
+              "screen": "search",
+              "sha256": "98bb78089b080592b28019e575801acaee00fe8c58668eb16d2c09b576127425",
+              "tick": 498685,
+              "type": "screenshot",
+              "width": 960
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 488,
+                "screen_y": 331,
+                "wait_ms": 2000,
+                "x": 480,
+                "y": 300
+              },
+              "name": "capture.mouse",
+              "tick": 531432,
+              "type": "event"
+            },
+            {
+              "height": 540,
+              "id": "search_talk_c1",
+              "screen": "search",
+              "sha256": "e3d78834e6d783715adcd39d223e6640d07d94c677894f6704b486bce81d28b6",
+              "tick": 535340,
+              "type": "screenshot",
+              "width": 960
+            },
+            {
+              "data": {
+                "button": "left",
+                "screen_x": 488,
+                "screen_y": 253,
+                "wait_ms": 2500,
+                "x": 480,
+                "y": 222
+              },
+              "name": "capture.mouse",
+              "tick": 568592,
+              "type": "event"
+            },
+            {
+              "from": "search",
+              "phase": "replace",
+              "raw": "challenge_intro_table",
+              "screen": "bar_round",
+              "tick": 575528,
+              "type": "state"
+            },
+            {
+              "height": 540,
+              "id": "search_challenge",
+              "screen": "bar_round",
+              "sha256": "00c588c72edc34c0917c0594f9ef566fdd0365cd13d14e6dde1bf02ce5638da0",
+              "tick": 575528,
+              "type": "screenshot",
+              "width": 960
+            }
+          ],
+          "summary": {
+            "event_count": 2,
+            "first_tick": 433476,
+            "input_count": 0,
+            "last_tick": 575528,
+            "record_count": 8,
+            "screenshot_count": 4,
+            "state_count": 2
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "p89 goldens are curated WARP screenshot + SendInput trace transcriptions (reference-only, gate=false); they carry no search-rule event log, RNG draws, soul assignments or memory values.",
+    "Rule-level behavior is backed by the recovered p06/p16 exe evidence and the search runtime tests; p89 contributes original UI transition and visible localized-text evidence.",
+    "The full p89 goldens and screenshots live on origin/agent-34/p89 and are not copied here; this fixture stores pinned hashes and normalized search windows only.",
+    "No PS4 hardware or port-runtime parity is claimed by this fixture."
+  ],
+  "localization": {
+    "observations": {
+      "p02_bar_drink_result": {
+        "en": "That's the stuff!",
+        "key": "BATTLE_D-HIGH_PHASE000_030",
+        "observed": [
+          "T",
+          "h",
+          "a",
+          "t",
+          "'",
+          "s",
+          " ",
+          "t",
+          "h",
+          "e",
+          " ",
+          "s",
+          "t",
+          "u",
+          "f",
+          "f",
+          "!"
+        ],
+        "table": "DA_LocalizeTextData_Battle"
+      },
+      "p02_talk_line": {
+        "en": "Hurry, let's do it. Hearts racing, heads floating,\nI'll let you finish happy.",
+        "key": "BAR_F_NEXTBATTLE_PHASE000_080",
+        "observed": [
+          "search_talk_d1 manifest note: 'Hurry, let's do it. Hearts racing, he...'"
+        ],
+        "observed_prefix": "Hurry, let's do it. Hearts racing, he",
+        "table": "DA_LocalizeTextData_Bar_Femme"
+      },
+      "p49_choice_menu": {
+        "en": [
+          "Challenge Femme",
+          "Continue Exploring",
+          "One Drink, One Chat"
+        ],
+        "keys": [
+          "SYS_05BTN_CHO_000",
+          "SYS_05BTN_CHO_010",
+          "SYS_05BTN_CHO_020"
+        ],
+        "observed": [
+          "search_talk_c1 manifest note: choice menu Challenge Femme / Continue Exploring / One Drink, One Chat"
+        ],
+        "table": "DA_LocalizeTextData_UI"
+      },
+      "p49_talk_line": {
+        "en": "Bottoms up.",
+        "key": "BAR_F_NEXTBATTLE_PHASE000_030",
+        "observed": [
+          "search_talk_menu manifest note: talk dialogue with NPC 'Bottom' (typewriter partial before the choice menu)",
+          "search_talk_options manifest note: talk prompt 'Bottoms up.' with continue arrow"
+        ],
+        "observed_prefix": "Bottom",
+        "table": "DA_LocalizeTextData_Bar_Femme"
+      }
+    },
+    "pins": {
+      "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Femme.json": {
+        "bytes": 47418,
+        "sha256": "469c200fcedd5f0d371a8bc90cc3698d6c43f995e9e34443f6226939d529e1eb",
+        "table": "DA_LocalizeTextData_Bar_Femme"
+      },
+      "analysis/gameplay/extracted/text/DA_LocalizeTextData_Battle.json": {
+        "bytes": 146073,
+        "sha256": "43f10e2a6df60a15bb83cb7bfc1cc94a32895b34b4c21937cff5fa08727d8e65",
+        "table": "DA_LocalizeTextData_Battle"
+      },
+      "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json": {
+        "bytes": 98405,
+        "sha256": "8597dcdc42094e83526af9441d7fca476b102d121fb623166719be3cdb636be6",
+        "table": "DA_LocalizeTextData_UI"
+      }
+    }
+  },
+  "observations": [
+    {
+      "capture": "p02.full_flow",
+      "confidence": "confirmed original WARP capture transcription (curated screenshot + raw SendInput); UI transition only, no rule-level state",
+      "id": "p02_search_entry_from_deck",
+      "level": "ui-transition",
+      "recovered_rule_links": [
+        "search enter/explore flow (r15 flow wrappers start_search_from_* / continue_search)"
+      ],
+      "statement": "From the Drunken Deception collection screen (raw 'deception_click_b', canonical screen 'menu'), a left click at client (810,450) [screen (818,481)] plus W holds and an ESC press precede the state transition menu -> search raw 'explore_w3' at tick 3350537; the explore_w3 screenshot shows the bar exploration view with the '[E] Talk' prompt.",
+      "tick": 3350537
+    },
+    {
+      "capture": "p02.full_flow",
+      "confidence": "confirmed original WARP capture transcription; UI transition + visible localized text, rule link verified by C++ runtime test",
+      "id": "p02_fam_talk_one_drink_one_chat",
+      "level": "ui-transition",
+      "recovered_rule_links": [
+        "FamTalkChoice::OneDrinkOneChat -> FlowAction::RunBarDrink -> perform_bar_drink (single use)",
+        "BarTalk case selection for GameLevel 1 normal mode (U21 case 3 / internal index 4)"
+      ],
+      "statement": "In search explore, E press at tick 3379012 is followed by screenshot search_talk_d1 showing Fam talk dialogue 'Hurry, let's do it. Hearts racing, he...' (prefix of BAR_F_NEXTBATTLE_PHASE000_080); four left clicks at client (480,300) lead to search_talk_c4 showing the One Drink, One Chat bar-drink screen (Fam holds a glass, second glass marked ?, Choose button, FEMME 0/6 vs YOU 0/15); subsequent clicks including Choose at client (479,476) lead to search_bar_choose5 showing the result line 'That's the stuff!' (BATTLE_D-HIGH_PHASE000_030) and scoreboard with crossed-out drink icon.",
+      "tick": 3416545
+    },
+    {
+      "capture": "p49.late_flow",
+      "confidence": "confirmed original WARP capture transcription; UI transition + visible localized labels, order/labels cross-checked by C++ test",
+      "id": "p49_talk_dialogue_and_choice_menu",
+      "level": "ui-transition",
+      "recovered_rule_links": [
+        "build_fam_talk_choices normal mode: ChallengeFemme, ContinueExploring, OneDrinkOneChat",
+        "localized labels SYS_05BTN_CHO_000/_010/_020 and help kind BarDrink"
+      ],
+      "statement": "From bar_round exploration (raw 'bar_explore_round2', 'Level 1 Round 2'), E press at tick 421543 precedes state bar_round -> search raw 'talk_dialogue_bottom' at tick 433476; screenshots show talk line 'Bottom' -> 'Bottoms up.' (BAR_F_NEXTBATTLE_PHASE000_030), then search_talk_c1 shows the choice menu with exactly three options in order Challenge Femme / Continue Exploring / One Drink, One Chat (help icon on One Drink, One Chat), matching the recovered normal-mode build_fam_talk_choices order and label tokens SYS_05BTN_CHO_000 / _010 / _020.",
+      "tick": 433476
+    },
+    {
+      "capture": "p49.late_flow",
+      "confidence": "confirmed original WARP capture transcription; UI transition + visible scoreboard/challenge bonus text, rule link verified by C++ runtime test",
+      "id": "p49_challenge_femme_to_bar_round",
+      "level": "ui-transition",
+      "recovered_rule_links": [
+        "FamTalkChoice::ChallengeFemme -> FlowAction::StartMainGame",
+        "runtime clears search_active and emits StartMainGameRequested; entering challenge_mode bar_round is session-owned"
+      ],
+      "statement": "Left click at client (480,222) [screen (488,253)] at tick 568592 follows the choice menu; state search -> bar_round raw 'challenge_intro_table' occurs at tick 575528; search_challenge shows the bar table after selecting Challenge Femme (FEMALE 0 / YOU 0, 12/15 counters, hint card); next click at client (480,470) leads to challenge_start showing Turn 1 drink round with Challenge Bonus Base 11 x1.5 (+16), score 150, Change 0, Lock In, Level 1 Round 2.",
+      "tick": 575528
+    }
+  ],
+  "original_exe": {
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "provenance": "Derived from p89 original-build WARP capture goldens on origin/agent-34/p89 (curated screenshots + SendInput transcription); extracted by tools/gameplay/p16_agent20_p89_search_trace.py",
+  "role": "helper",
+  "schema": "dgps4.p16-agent20-p89-search-trace.v1",
+  "task": "p16"
+}

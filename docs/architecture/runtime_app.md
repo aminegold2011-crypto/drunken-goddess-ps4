@@ -25,7 +25,7 @@ manifests. A native window is available only through `--windowed`.
 | `src/runtime/input_script.{h,cpp}` | Deterministic input script parser (`idle`/`keys`/`hold`/`press`). |
 | `src/runtime/app_assets.{h,cpp}` | AssetRegistry mount + probe + `RegistryBootAssetSource`. |
 | `src/runtime/app_audio.{h,cpp}` | `AppAudio` deterministic offline mixer wrapper + synthetic UI tones. |
-| `src/runtime/app_scene.{h,cpp}` | `AppScene` D04 render sink + embedded-font text renderer, state cards, and clean-room gameplay/pause/settings overlay states. |
+| `src/runtime/app_scene.{h,cpp}` | `AppScene` D04 render sink + `TextRenderer` (renders only from real fonts in its `FontStack`; empty stack draws no text), state cards, and clean-room gameplay/pause/settings overlay states. |
 | `src/runtime/app_window.{h,cpp}` | Optional `dg::platform::Window` wrapper for `--windowed`. |
 | `src/runtime/runtime_app.{h,cpp}` | `run_runtime_session()`, golden compare, `run_runtime_app_self_tests()`, process entry dispatch. |
 | `src/runtime/app_selftest.cpp` | App smoke checks printed by `--self-test` (added to core self-tests). |
@@ -43,7 +43,7 @@ message when built standalone (for example `tests/runtime`).
 | `dg_platform` | Default path resolution, native window creation/polling for `--windowed`. |
 | `dg_input` | `ScriptedInputBackend` + `InputManager` mapping raw keys to logical `Confirm`/`Cancel`/navigation/menu actions. |
 | `dg_render` | `Renderer` software/null backends, window resize, `captureFrame`, screenshot save (`.ppm`/`.png`). |
-| `dg_ui` / `dg_text` | `D04RenderSink` quads, `TextRenderer` with embedded bitmap fallback font (no game font files), scene cards. |
+| `dg_ui` / `dg_text` | `D04RenderSink` quads, `TextRenderer` (real TrueType/OpenType faces only, no embedded fallback font), scene cards. |
 | `dg_audio` | `Mixer` rendered offline at 48 kHz; deterministic synthetic confirm/cancel one-shot clips. |
 | `dg_boot_sequence` | Canonical g06 `BootFlow` installed into the state machine; `BootConfig::game_defaults()`, `BootOptions`, `BootCallbacks`, `BootDependencies`, `MemoryBootSaveStore`, canonical phase/error/trace names. |
 | `dg_loc_ui` / `dg_loc_ui_boot` | `LocUiRuntime::load_repo(data_root)` when data is present; `configure_boot_runtime()` and `make_boot_callbacks()` feed the boot language and localized strings. Absent data falls back to in-memory bindings. |

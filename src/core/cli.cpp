@@ -1,6 +1,10 @@
 #include "core/cli.h"
 
+#include <cstdint>
+#include <limits>
 #include <utility>
+
+#include "core/version.h"
 
 namespace dg::core {
 namespace {
@@ -8,6 +12,29 @@ namespace {
 constexpr std::string_view kLogLevelPrefix = "--log-level=";
 constexpr std::string_view kLogFilePrefix = "--log-file=";
 constexpr std::string_view kTelemetryFilePrefix = "--telemetry-file=";
+constexpr std::string_view kMaxFramesPrefix = "--max-frames=";
+
+bool parse_positive_u64(std::string_view text, std::uint64_t* out) {
+  if (text.empty()) {
+    return false;
+  }
+  std::uint64_t value = 0;
+  for (const char c : text) {
+    if (c < '0' || c > '9') {
+      return false;
+    }
+    const std::uint64_t digit = static_cast<std::uint64_t>(c - '0');
+    if (value > (std::numeric_limits<std::uint64_t>::max() - digit) / 10) {
+      return false;
+    }
+    value = value * 10 + digit;
+  }
+  if (value == 0 || out == nullptr) {
+    return false;
+  }
+  *out = value;
+  return true;
+}
 
 }  // namespace
 
@@ -106,6 +133,31 @@ CliParseResult parse_cli(const std::vector<std::string>& args) {
       options.log_file = value;
       continue;
     }
+    if (arg == "--simulate-fatal") {
+      options.simulate_fatal = true;
+      continue;
+    }
+    if (arg == "--console-commands-check") {
+      options.console_commands_check = true;
+      continue;
+    }
+    if (arg == "--max-frames" || arg.rfind(kMaxFramesPrefix, 0) == 0) {
+      std::string value;
+      if (arg == "--max-frames") {
+        if (i + 1 >= args.size()) {
+          return fail("missing value for --max-frames");
+        }
+        value = args[++i];
+      } else {
+        value = arg.substr(kMaxFramesPrefix.size());
+      }
+      std::uint64_t frames = 0;
+      if (!parse_positive_u64(value, &frames)) {
+        return fail("invalid --max-frames value: " + value);
+      }
+      options.max_frames = frames;
+      continue;
+    }
     if (arg == "--no-telemetry") {
       if (saw_telemetry_file) {
         return fail("conflicting options: --telemetry-file and --no-telemetry");
@@ -142,6 +194,11 @@ CliParseResult parse_cli(const std::vector<std::string>& args) {
     options.passthrough.push_back(arg);
   }
 
+  if (options.console_commands_check && options.simulate_fatal) {
+    return fail(
+        "conflicting options: --console-commands-check and --simulate-fatal");
+  }
+
   result.ok = true;
   result.options = std::move(options);
   return result;
@@ -152,7 +209,9 @@ std::string usage_text(std::string_view program_name) {
   out += "Usage: ";
   out += program_name;
   out += " [options] [--] [args...]\n\n";
-  out += "Drunken Goddess Reflux - clean-room PS4 port runtime skeleton.\n\n";
+  out += "Drunken Goddess Reflux - wave-5 faithful PS4 port runtime (v";
+  out += version_string();
+  out += ").\n\n";
   out += "Options:\n";
   out += "  -h, --help             Show this help and exit\n";
   out += "  -V, --version          Show version and build information and exit\n";
@@ -163,6 +222,11 @@ std::string usage_text(std::string_view program_name) {
   out += "      --log-file PATH    Append logs to PATH instead of stderr\n";
   out += "      --telemetry-file PATH  Append telemetry to PATH (implies telemetry)\n";
   out += "      --no-telemetry     Disable the runtime telemetry log file\n";
+  out += "      --console-commands-check  Run the console command checks and\n";
+  out += "                         print the console_commands RESULT marker\n";
+  out += "      --simulate-fatal   Trigger the installed fatal handler path (use a\n";
+  out += "                         separate --telemetry-file for crash evidence)\n";
+  out += "      --max-frames N     Stop the PS4 runtime frame loop after N frames\n";
   out += "  --                     Treat all remaining arguments as passthrough\n";
   return out;
 }

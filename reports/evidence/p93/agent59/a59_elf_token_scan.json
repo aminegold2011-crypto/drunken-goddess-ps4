@@ -1,0 +1,77 @@
+{
+ "golden_be81.elf": {
+  "path": "ellf_a45\\golden_be81.elf",
+  "bytes": 8424520,
+  "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+  "token_counts": {
+   "C:/": 1,
+   "C:\\": 0,
+   "Program Files": 1,
+   "Users": 0,
+   "dgps4-": 0,
+   "/c/": 0
+  },
+  "token_first_strings": {
+   "C:/": {
+    "offset": 5443632,
+    "text": "C:/Program Files/Git/app0/assets/shaders"
+   },
+   "Program Files": {
+    "offset": 5443635,
+    "text": "Program Files/Git/app0/assets/shaders"
+   }
+  },
+  "good_shader_token_occurrences": [
+   {
+    "offset": 5443652,
+    "nul_wrapped": false
+   }
+  ],
+  "host_shader_path_string": true,
+  "clean": false
+ },
+ "drunken_goddess_f5f288ed.elf": {
+  "path": "ellf_a45\\drunken_goddess_f5f288ed.elf",
+  "bytes": 8424520,
+  "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+  "token_counts": {
+   "C:/": 0,
+   "C:\\": 0,
+   "Program Files": 0,
+   "Users": 0,
+   "dgps4-": 0,
+   "/c/": 0
+  },
+  "token_first_strings": {},
+  "good_shader_token_occurrences": [
+   {
+    "offset": 5454434,
+    "nul_wrapped": true
+   }
+  ],
+  "host_shader_path_string": false,
+  "clean": true
+ },
+ "drunken_goddess.elf": {
+  "path": "local_verify\\drunken_goddess.elf",
+  "bytes": 8561560,
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "token_counts": {
+   "C:/": 0,
+   "C:\\": 0,
+   "Program Files": 0,
+   "Users": 0,
+   "dgps4-": 0,
+   "/c/": 0
+  },
+  "token_first_strings": {},
+  "good_shader_token_occurrences": [
+   {
+    "offset": 5527989,
+    "nul_wrapped": true
+   }
+  ],
+  "host_shader_path_string": false,
+  "clean": true
+ }
+}
