@@ -1870,4 +1870,84 @@ long long wb_coin_tick(long long current, long long goal) {
   return std::max(lo, std::min(hi, goal));
 }
 
+namespace {
+
+// Two's-complement 32-bit wrap without signed overflow UB.
+std::int32_t wrap_i32(std::uint64_t value) {
+  const std::uint32_t u = static_cast<std::uint32_t>(value & 0xFFFFFFFFULL);
+  if (u <= 0x7FFFFFFFU) {
+    return static_cast<std::int32_t>(u);
+  }
+  return static_cast<std::int32_t>(
+      static_cast<std::int64_t>(u) - 0x100000000LL);
+}
+
+// Explicit binary32 ops so no FMA contraction or excess precision can change
+// the recovered SSE rounding points.
+float f32_add_exact(float a, float b) {
+  volatile float r = static_cast<float>(a + b);
+  return r;
+}
+float f32_sub_exact(float a, float b) {
+  volatile float r = static_cast<float>(a - b);
+  return r;
+}
+float f32_mul_exact(float a, float b) {
+  volatile float r = static_cast<float>(a * b);
+  return r;
+}
+float f32_div_exact(float a, float b) {
+  volatile float r = static_cast<float>(a / b);
+  return r;
+}
+double f64_div_exact(double a, double b) {
+  volatile double r = a / b;
+  return r;
+}
+float minss_f32(float a, float b) {
+  // x86 MINSS dst, src: NaN in either operand yields src.
+  return (std::isnan(a) || std::isnan(b)) ? b : (a < b ? a : b);
+}
+float maxss_f32(float a, float b) {
+  // x86 MAXSS dst, src: NaN in either operand yields src.
+  return (std::isnan(a) || std::isnan(b)) ? b : (a > b ? a : b);
+}
+
+}  // namespace
+
+double board_count_up_play_rate(std::int32_t count_up_length, float end_time,
+                                float duration) {
+  // Native WB_MainGame_Board_Score.ExecuteUbergraph (UMG lift L637-L1588):
+  // Greater_DoubleDouble(end_time, 0) && Greater_IntInt(length, 0) &&
+  // Greater_DoubleDouble(duration, 0); false/NaN -> L1588 fallback 1.0.
+  const double end_d = static_cast<double>(end_time);
+  const double duration_d = static_cast<double>(duration);
+  if (!(end_d > 0.0) || count_up_length <= 0 || !(duration_d > 0.0)) {
+    return 1.0;
+  }
+  const double duration_over_length =
+      f64_div_exact(duration_d, static_cast<double>(count_up_length));
+  const double scaled = f64_div_exact(duration_over_length, end_d);
+  return f64_div_exact(1.0, scaled);
+}
+
+float alcohol_update_effect_duration(std::int32_t count_up_length,
+                                     float interval_min, float interval_max,
+                                     std::int32_t min_count,
+                                     std::int32_t max_count) {
+  // Native BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration
+  // 0x144de95d0: every operation mirrors one SSE/GP instruction in order.
+  const std::int32_t diff = wrap_i32(static_cast<std::uint64_t>(
+      static_cast<std::int64_t>(count_up_length) -
+      static_cast<std::int64_t>(min_count)));
+  const std::int32_t range = wrap_i32(static_cast<std::uint64_t>(
+      static_cast<std::int64_t>(max_count) -
+      static_cast<std::int64_t>(min_count)));
+  const float span = f32_sub_exact(interval_max, interval_min);  // subss
+  const float t_raw = f32_div_exact(static_cast<float>(diff),
+                                    static_cast<float>(range));  // divss
+  const float t = maxss_f32(minss_f32(t_raw, 1.0f), 0.0f);
+  return f32_add_exact(f32_mul_exact(t, span), interval_min);  // mulss+addss
+}
+
 }  // namespace dg::gameplay::scoring::recovered

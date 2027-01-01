@@ -764,33 +764,47 @@ DG_TEST(p16_agent29_board_score_play_rate_and_plan_parity)
             DG_CHECK_EQ(res.plan.steps[i].sound_cue, facade.steps[i].sound_cue);
         }
         DG_CHECK(res.plan.play_rate_resolved);
-        DG_CHECK_NEAR(res.plan.play_rate,
-                      rec::board_count_up_play_rate(static_cast<double>(res.plan.length), 1.0, 0.0),
-                      1e-12);
-        DG_CHECK_NEAR(res.plan.play_rate, 1.0, 1e-12);
+        // Untimed binder: no animation handle -> recovered L1588 fallback 1.0.
+        DG_CHECK_EQ(rec::board_count_up_play_rate(res.plan.length, 0.0f, 0.0f), 1.0);
+        DG_CHECK_EQ(res.plan.play_rate, 1.0);
         expect_text(rt, "Overlay_Score/VerticalBox/TextBlock_Name", "FAM");
         expect_text(rt, "Overlay_Score/VerticalBox/TextBlock_Score",
                     std::to_string(c.current));
         expect_text(rt, "Overlay_Score/VerticalBox/TextBlock_MAX", "200");
     }
 
-    // U13 timed rates use CountUpLength * EndTime / Duration (float32).
+    // U13 timed rates use the native double formula
+    // 1.0 / ((double(duration) / double(length)) / double(end_time)).
     const auto timed = sui::bind_board_score_timed(rt, 0, 50, 100, 2.0, 4.0, "GOD");
     DG_CHECK(timed.ok);
     DG_CHECK(timed.plan.play_rate_resolved);
-    DG_CHECK_NEAR(timed.plan.play_rate, rec::board_count_up_play_rate(50.0, 2.0, 4.0), 1e-12);
-    DG_CHECK_NEAR(timed.plan.play_rate, 25.0, 1e-12);
+    DG_CHECK_EQ(timed.plan.play_rate, rec::board_count_up_play_rate(50, 2.0f, 4.0f));
+    DG_CHECK_EQ(timed.plan.play_rate, 25.0);
+
+    // Non-dyadic exact double value (float32 end/duration -> double divide).
+    const auto timed_exact = sui::bind_board_score_timed(rt, 0, 50, 100, 0.2, 0.3, "GOD");
+    DG_CHECK(timed_exact.ok);
+    const double expected_exact = rec::board_count_up_play_rate(50, 0.2f, 0.3f);
+    DG_CHECK_EQ(timed_exact.plan.play_rate, expected_exact);
+    DG_CHECK(expected_exact != 1.0 / ((30.0 / 50.0) / 0.2));
 
     const auto timed_zero = sui::bind_board_score_timed(rt, 0, 50, 100, 2.0, 0.0, "GOD");
     DG_CHECK(timed_zero.ok);
     DG_CHECK(timed_zero.plan.play_rate_resolved);
-    DG_CHECK_NEAR(timed_zero.plan.play_rate, rec::board_count_up_play_rate(50.0, 2.0, 0.0),
-                  1e-12);
-    DG_CHECK_NEAR(timed_zero.plan.play_rate, 1.0, 1e-12);
+    DG_CHECK_EQ(timed_zero.plan.play_rate, rec::board_count_up_play_rate(50, 2.0f, 0.0f));
+    DG_CHECK_EQ(timed_zero.plan.play_rate, 1.0);
 
     const auto timed_negative = sui::bind_board_score_timed(rt, 0, 50, 100, 3.0, -2.0, "GOD");
     DG_CHECK(timed_negative.ok);
-    DG_CHECK_NEAR(timed_negative.plan.play_rate, 1.0, 1e-12);
+    DG_CHECK_EQ(timed_negative.plan.play_rate, 1.0);
+
+    // U13 getter GetAlcoholUpdateEffectDuration 0x144de95d0 CDO defaults.
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(0), 0.5f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(1), 0.5f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(3), 0.75f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(5), 1.0f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(6), 1.0f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(5, 0.5f, 1.0f, 5, 5), 1.0f);
 
     // board_play_rate hook keeps precedence, including on the timed overload.
     bool hook_saw_reference = false;

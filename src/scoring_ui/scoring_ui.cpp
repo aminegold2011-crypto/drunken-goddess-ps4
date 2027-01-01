@@ -578,13 +578,15 @@ BoardScoreUiResult bind_board_score(ui::ScreenRuntime& rt, int previous, int cur
 {
     BoardScoreUiResult result;
     result.plan = scoring::plan_board_score_count(previous, current, hooks);
-    // U13 fallback: CountUpPlayRate = CountUpLength * EndTime / Duration with
-    // 1.0 when Duration is not positive. AlcoholUpdateEffectDuration's value
-    // is unresolved (B_BOARD_DURATION), so Duration is treated as 0 here and
-    // hooks.board_play_rate (or bind_board_score_timed) supplies a real rate.
+    // U13 exact CountUpPlayRate needs the animation end time
+    // (Change->WidgetAnimation.GetEndTime(), float32) and
+    // GetAlcoholUpdateEffectDuration(length) (native 0x144de95d0, float32).
+    // This untimed binder has no animation handle, so it reports the recovered
+    // L1588 fallback 1.0. hooks.board_play_rate or bind_board_score_timed
+    // supply real animation timing.
     if (!result.plan.play_rate_resolved) {
-        result.plan.play_rate = recovered::board_count_up_play_rate(
-            static_cast<double>(result.plan.length), 1.0, 0.0);
+        result.plan.play_rate =
+            recovered::board_count_up_play_rate(result.plan.length, 0.0f, 0.0f);
         result.plan.play_rate_resolved = true;
     }
     result.bind.events = result.plan.events;
@@ -606,8 +608,11 @@ BoardScoreUiResult bind_board_score_timed(ui::ScreenRuntime& rt, int previous, i
     BoardScoreUiResult result =
         bind_board_score(rt, previous, current, current_max, name, hooks);
     if (!hooks.board_play_rate) {
+        // Native operands: Change->WidgetAnimation.GetEndTime() returns
+        // float32 and GetAlcoholUpdateEffectDuration returns float32.
         result.plan.play_rate = recovered::board_count_up_play_rate(
-            static_cast<double>(result.plan.length), end_time_seconds, duration_seconds);
+            result.plan.length, static_cast<float>(end_time_seconds),
+            static_cast<float>(duration_seconds));
         result.plan.play_rate_resolved = true;
     }
     return result;

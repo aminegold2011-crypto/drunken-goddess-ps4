@@ -211,13 +211,13 @@ class ModelAndVectorTests(unittest.TestCase):
         self.assertEqual(u18["blockers"], [])
         self.assertNotIn("B_SIGNED_ASNUMBER", dossier["blocker_catalog"])
         self.assertNotIn("B_SIGNED_ASNUMBER", dossier["global_blockers"])
-        # p87: refreshed after p16 owner commit b6fd9a2 resolved H5/U05
-        # (B_LP_START), which moved summary counts to 18 resolved / 12 partial /
-        # 15 blockers while keeping 30 items and 414 vectors.
-        self.assertEqual(dossier["summary"]["resolved"], 18)
-        self.assertEqual(dossier["summary"]["partial"], 12)
-        self.assertEqual(dossier["summary"]["blockers"], 15)
-        self.assertEqual(dossier["summary"]["vectors"], 414)
+        # fix06 agent-17 resolved U13 (B_BOARD_DURATION) and decoded U16
+        # ShowGrowthScreenLeftOnly (B_SHOW_GROWTH_LEFT), moving summary counts
+        # to 19 resolved / 11 partial / 13 blockers with 30 items and 440 vectors.
+        self.assertEqual(dossier["summary"]["resolved"], 19)
+        self.assertEqual(dossier["summary"]["partial"], 11)
+        self.assertEqual(dossier["summary"]["blockers"], 13)
+        self.assertEqual(dossier["summary"]["vectors"], 440)
         text = u18["recovered"]
         for token in (
             "UseGrouping=1",

@@ -233,16 +233,21 @@ struct BoardScoreUiResult {
 };
 
 // Binds TextBlock_Name / TextBlock_Score (final `current`) / TextBlock_MAX and
-// returns g02 plan_board_score_count for per-step animation. Without
-// hooks.board_play_rate the recovered U13 fallback (1.0) applies and sets
-// play_rate_resolved; the Duration source is unresolved (B_BOARD_DURATION), so
-// callers with known animation timing should use bind_board_score_timed.
+// returns g02 plan_board_score_count for per-step animation. The exact U13
+// CountUpPlayRate needs the Change animation end time (GetEndTime, float32)
+// and GetAlcoholUpdateEffectDuration(length) (0x144de95d0); the untimed binder
+// has no animation handle, so without hooks.board_play_rate it reports the
+// recovered L1588 fallback 1.0. Callers with animation timing should use
+// bind_board_score_timed.
 BoardScoreUiResult bind_board_score(ui::ScreenRuntime& rt, int previous, int current,
                                     int current_max, std::string_view name = "FAM",
                                     const scoring::ScoringHooks& hooks = {});
 
-// U13 CountUpPlayRate overload: CountUpLength * EndTime / Duration with the
-// recovered 1.0 fallback when Duration <= 0. `hooks.board_play_rate` keeps
+// U13 CountUpPlayRate overload: native double formula
+// 1.0 / ((double(duration) / double(length)) / double(end_time)) when
+// end_time > 0 && length > 0 && duration > 0, else the recovered 1.0
+// fallback. end_time/duration are narrowed to float32 like the native
+// GetEndTime() and 0x144de95d0 return values. `hooks.board_play_rate` keeps
 // override precedence.
 BoardScoreUiResult bind_board_score_timed(ui::ScreenRuntime& rt, int previous, int current,
                                           int current_max, double end_time_seconds,

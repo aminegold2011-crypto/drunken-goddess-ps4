@@ -460,12 +460,12 @@ CATALOG = [
      "Evidence table says WB_OverkillBonus widget tree/functions not probed.",
      "p07:U10", "medium", "update_stale_fact",
      "Agent-4/p07 result-UI contract recovered WB_OverkillBonus: SlideIn=0.15f, OffsetX=-120, Fade=0.2, BandPosition [24,200], BandSize [300,40], CDO band [36,290]/[430,34], BandBrush Bacchus_GUI_01_DaialogueBASE-02_Fam_Obi, Font_Heading 20, SYS_05BTN_ING_070, 4 children; update evidence and keep runtime capture blocker only if p07 still partial.", "Cross-check agent-4 audit contract in #p16 thread / agent-4 report."),
-    ("SCOR-EV-PLAYRATE", "scoring", SCORING_CPP, 487,
-     "PlayRate algebra from Change end time, length and un-serialized AlcoholUpdateEffectDuration unresolved (U13).",
+    ("SCOR-EV-PLAYRATE", "scoring", SCORING_CPP, 679,
+     "p07 U13 WB_MainGame_Board_Score.ExecuteUbergraph L637-L1588 + GetAlcoholUpdateEffectDuration 0x144de95d0\", Confidence::High,",
      0, "unresolved_marker", "evidence_table kRuleBoardPlayRate",
-     "Evidence table says Board CountUpPlayRate algebra unresolved.",
-     "p07:U13", "medium", "keep_explicit_blocker",
-     "p07 U13 partial: B_BOARD_DURATION remains (AlcoholUpdateEffectDuration CDO/getter); agent-4 contract formula CountUpPlayRate=CountUpLength*EndTime/Duration fallback 1.0 when Duration<=0; update evidence.", "Decompile AlcoholUpdateEffectDuration getter/CDO interval."),
+     "Evidence table records U13 recovered double PlayRate formula/guard and GetAlcoholUpdateEffectDuration SSE getter.",
+     "p07:U13", "medium", "update_stale_fact",
+     "p07 U13 resolved (fix06 agent-17): static UMG L637-L1588 + getter 0x144de95d0 recovered; markers cleared, evidence updated.", ""),
     ("SCOR-EV-NUMBER", "scoring", SCORING_CPP, 475,
      "MakeSignedNumberText and zero/negative change-label formatting are native (U18).",
      0, "unresolved_marker", "evidence_table kRuleNumberFormat",
@@ -901,12 +901,12 @@ CATALOG = [
      "Difficulty preview evidence source lists unresolved BCS_DifficultySelectDialog at Confidence::Medium.",
      "p07:U06", "high", "update_stale_fact",
      "p07 U06 resolved: difficulty preview arithmetic and invalid raw enum fallback recovered (GetDifficulty 0x144e0aad0 + preview builder); replace Medium/unresolved evidence source.", ""),
-    ("SCOR-EV-RETRY-SRC", "scoring", SCORING_CPP, 423,
-     "\"unresolved.native_methods_without_bytecode BCS_GrowthScreenWidget.ResolveRetryButtonText\", Confidence::Low,",
+    ("SCOR-EV-RETRY-SRC", "scoring", SCORING_CPP, 616,
+     "p07 U16 BCS_GrowthScreenWidget.ResolveRetryButtonText\", Confidence::Confirmed,",
      0, "unresolved_marker", "evidence_table kRuleGrowthRetryText source",
-     "Retry-text evidence source still lists ResolveRetryButtonText as native method without bytecode at Confidence::Low.",
+     "Retry-text evidence source records recovered ResolveRetryButtonText contract at Confidence::Confirmed.",
      "p07:U16", "medium", "update_stale_fact",
-     "p07 U16 partial: ResolveRetryButtonText 0x144e65ec0 contract recovered (hide byte +0x340, nonempty override +0x330, default SYS_05BTN_TTL_000) with blockers B_RETRY_OPTION_BYTES/B_SHOW_GROWTH_LEFT; update evidence row to partial recovered status.", ""),
+     "p07 U16 partial (fix06 agent-17): ResolveRetryButtonText 0x144e65ec0, IsLevelUpOnly +0x328, GetRetryOpenLevelOptions 0x144e65a70, ShowGrowthScreen/LeftOnly slot93 override 0x144d872c0 recovered; remaining blocker B_RETRY_OPTION_BYTES only.", ""),
     ("SCOR-EV-VICTORY-SRC", "scoring", SCORING_CPP, 450,
      "\"unresolved.native_methods_without_bytecode BCS_MainGameSubsystem.CalcVictoryCoinReward + H7\", Confidence::Blocked,",
      0, "unresolved_marker", "evidence_table kRuleCoinVictoryReward source",
@@ -1062,7 +1062,7 @@ CATALOG = [
      0, "unresolved_marker", "SessionPolicies::retry_open_level_options comment",
      "Header says G10 GetRetryOpenLevelOptions native body is unresolved and defaults to empty string.",
      "p07:U16", "medium", "update_stale_fact",
-     "p07 U16 partial: GetRetryOpenLevelOptions 0x144e65a70 recovered with blockers B_RETRY_OPTION_BYTES/B_SHOW_GROWTH_LEFT; update header/policy comment and wire recovered retry options where available.", "Verify option byte layout (B_RETRY_OPTION_BYTES) in p07 dossier."),
+     "p07 U16 partial (fix06 agent-17): GetRetryOpenLevelOptions 0x144e65a70 recovered with only B_RETRY_OPTION_BYTES remaining (ShowGrowthScreenLeftOnly slot93 0x144d872c0 decoded); update header/policy comment.", "Verify option byte layout (B_RETRY_OPTION_BYTES) in p07 dossier."),
     ("FAM-RT-UNK-02", "fam", FAM_RT_H, 34,
      "//   * Blueprint bytecode is not decoded. Animation playback semantics",
      0, "unresolved_marker", "fam_runtime.h unknown entry: bytecode/playback semantics",
@@ -1209,7 +1209,7 @@ GENERIC_ALLOWLIST = [
     ("search_runtime_recent_fallback_note", r"recent-list fallback"),
     ("search_runtime_b02_host_policy_note", r"placement mapping remains host policy"),
     ("scoring_ui_cdo_placeholder_comment", r'"\+28"\s+placeholder'),
-    ("scoring_ui_u13_duration_comment", r"U13 fallback|B_BOARD_DURATION|recovered U13 fallback|recovered 1\.0 fallback"),
+    ("scoring_ui_u13_duration_comment", r"U13 fallback|B_BOARD_DURATION|recovered U13 fallback|recovered 1\.0 fallback|recovered L1588 fallback 1\.0|L1588 fallback 1\.0\.|L1588 fallback 1\.0, else|fallback\. end_time/duration are narrowed to float32"),
     ("session_host_policy_bridge", r"continue/blocked flags are host policy|weighted pick\. This bridge is isolated here and documented as a host policy"),
     # p87 recovered session code comments (transparently classified by the p95 merge):
     ("p87_reroll_baseline_host_policy_note", r"Host policy: like a Blueprint HUD query with count=0, seed the native"),
@@ -1219,6 +1219,21 @@ GENERIC_ALLOWLIST = [
     # LookSettings sensitivity TArrays is genuinely unrecovered and explicitly
     # not assumed; the recovered CDO fallback is 1.0f.
     ("search_u07_tarray_caveat_note", r"not recovered and is not assumed here"),
+    # fix06 search ledger/recovery notes merged by agent-28 (agent-49 U01-U21
+    # reclassification): comments and evidence strings that describe the
+    # cleanroom audit regex, residual C10 blocker, or native "unresolved weak
+    # object" predicate rather than clean-room behavior.
+    ("search_cleanroom_ledger_comment", r"cleanroom audit regex for \{\"Uxx\", \.\.\.\} does not treat this|ledger as a second unresolved table\."),
+    ("search_u19_c10_residual_note", r"C10: ignore flag bits \+0x170 & 4 projection and full collision-channel fallback"),
+    ("search_u16_resolved_placeholder_note", r"ResolvedMechanic\{\"U16\", \"Base FText placeholders resolved\""),
+    ("search_u19_unresolved_weak_object_note", r"skips null object, qword\[obj\+0x80\]==0 and unresolved weak object|lazily refreshes TSet this\+0x370 via 0x144e29da0"),
+    ("search_u05_unresolved_weak_object_comment", r"and unresolved weak object; match dword\[obj\+0x34\] to item_id"),
+    ("search_soul_unresolved_object_comment", r"a missing catalog soul models an unresolved object"),
+    ("search_u19_weak_object_header_comment", r"null object, qword\[obj\+0x80\]==0 or unresolved weak object at obj\+0x78"),
+    # fix06 host-only session scenario comments merged by agent-28 (synthetic
+    # session note + deterministic full-round headless fixture notes).
+    ("session_fix06_synthetic_note", r"running a synthetic session\."),
+    ("session_fix06_host_only_scenario_note", r"Deterministic full-round headless scenario \((?:host-only test/parity fixture|trace tool \+ tests, host only)"),
 ]
 
 MIGRATION_GAPS = [
@@ -1256,7 +1271,7 @@ MIGRATION_GAPS = [
         "status": "open",
         "summary": "Baseline scoring.cpp still carries clean-room defaults (use_money=true, cumulative_hypothesis_=true, reference_level_param_display_key, H1-H10/U01-U20 hypotheses). Recovered scoring_recovered.{h,cpp} exists on agent-36 helper branch c09d52a (408/408 vector matches) but is not merged into baseline.",
         "recovered_rule": "p07:H1",
-        "required_rules": ["p07:H1-H4,H7,H8 resolved", "p07:U01-U09,U15,U18 resolved", "p07 partial items H5,H6,H9,H10,U10-U14,U16,U17,U19,U20"],
+        "required_rules": ["p07:H1-H4,H7,H8 resolved", "p07:U01-U09,U13,U15,U18 resolved", "p07 partial items H5,H6,H9,H10,U05,U10,U11,U12,U14,U16,U17,U19,U20"],
         "action": "Owner agent-60 to merge agent-36 branch c09d52a recovered scoring API; replace clean-room scoring functions and defaults with scoring_recovered; update main_game_session/scoring_ui expectations (use_money=false, retry_text_resolved=true).",
         "handoff": "agent-36 + agent-60 integration",
     },

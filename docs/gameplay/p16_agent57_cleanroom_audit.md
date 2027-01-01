@@ -11,8 +11,8 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `6a6470f966b86a2089ba6dbedd8bacc25a3bf70512fb9af363b25dd4b514a871`,
-271,119 B: merged p95/p87 refresh + agent-52 U07/C01 closure),
+(sha256 `aa9f245231018546f673041c2d3b8bc67386298a32ad381fb28a65a00ea6c760`,
+270,998 B: merged p95/p87 refresh + agent-52 U07/C01 closure + fix06 agent-17 U13 resolution),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -23,7 +23,7 @@ at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 | Findings | 231 (180 curated, 41 `unresolved_mechanics` entries, 10 generated hypotheses) |
 | Mapped to a recovered rule | 169 |
 | Missing anchors / moved lines | 0 / 0 |
-| High severity | 77 |
+| High severity | 78 |
 | Generic marker lines | 192 (167 claimed by findings, 25 allowlisted, **0 unclassified**) |
 | Migration gaps | 4 open (Fam runtime, search rules, scoring rules, result UI) |
 
@@ -62,10 +62,10 @@ committed source files and the three committed recovered JSON dossiers.
     updates and then U07/C01 input-modifier recovery: `SRCH-UNRES-U07` now
     resolves as `recovered_with_caveats` / `update_stale_fact`; 14 oracle pins)
   - `analysis/gameplay/scoring_recovered.json`
-    `4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341` (80,687 B)
-    (refreshed after agent-45 resolved p07 U18 `MakeSignedNumberText` comma
-    grouping and agent-10 resolved H5/U05 base LP; p07 H5/U05 findings now
-    resolve as `resolved`, 16 open blockers)
+    `c88115b82590cc1458ab9f0332a9852b49c17190adc5174d46c3d531d9aac733` (84,438 B)
+    (refreshed after fix06 agent-17 resolved p07 U13 `CountUpPlayRate` +
+    `GetAlcoholUpdateEffectDuration` 0x144de95d0 and decoded `ShowGrowthScreenLeftOnly`;
+    19 resolved / 11 partial / 13 open blockers, 440 vectors)
   - `analysis/gameplay/fam_runtime_recovered.json`
     `cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8` (137,106 B; refreshed with p87 Fam rule/level recovery)
     (refreshed after agent-21 corrected the inverted p08 Femme rule predicate
@@ -74,7 +74,7 @@ committed source files and the three committed recovered JSON dossiers.
     these three recovered-dossier pins track the current merged recovered JSON,
     and recovered statuses/titles are re-joined from the dossier (agent-45:
     p07 U18 resolved; agent-52: p06 U17 recovered; agent-10: p07 H5/U05
-    resolved).
+    resolved; fix06 agent-17: p07 U13 resolved).
 - Every target file's full sha256, byte size and line count is recorded under
   `targets` in the inventory JSON.
 
@@ -142,14 +142,14 @@ python -m pytest tests/gameplay/test_p16_agent57_cleanroom_audit.py -q
 | Module | Findings | `replace_with_recovered` | `update_stale_fact` | `keep_explicit_blocker` | `verify_against_recovered` | `remove_clean_room` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `search` | 70 | 29 | 30 | 0 | 9 | 2 |
-| `scoring` | 74 | 23 | 35 | 11 | 3 | 2 |
+| `scoring` | 74 | 24 | 35 | 11 | 3 | 2 |
 | `result_ui` | 8 | 3 | 1 | 0 | 4 | 0 |
 | `session` | 49 | 1 | 5 | 27 | 14 | 2 |
 | `fam` | 26 | 1 | 6 | 9 | 6 | 4 |
 | `data_model` | 4 | 1 | 0 | 0 | 3 | 0 |
-| **Total** | **231** | **58** | **77** | **47** | **39** | **10** |
+| **Total** | **231** | **59** | **77** | **46** | **39** | **10** |
 
-Severity: high 77, medium 122, low 27, info 5.
+Severity: high 78, medium 121, low 27, info 5.
 
 Categories: unresolved_marker 54, hypothesis 47, unresolved_table 41, host_policy
 26, clean_room_header 23, stale_fact 12, placeholder 8, reference_policy 7,
@@ -157,7 +157,7 @@ fallback_behavior 7, disabled_asset 3, manifest_gap 2, hook_boundary 1.
 
 Mapped rule families: p06 search 69 findings, p07 scoring 75, p08 Fam 25,
 unmapped (session/Fam headers/result UI) 62. Recovered status distribution:
-recovered 44, resolved 48, recovered_with_caveats 22, partial 31, blocker 12,
+recovered 44, resolved 50, recovered_with_caveats 22, partial 29, blocker 12,
 recovered_missing_asset_resolved 3, manifest-gap summary 5, blocked loop default
 2, disabled placeholder 2, unmapped 62.
 
@@ -169,7 +169,7 @@ All recovered dossier items have at least one mapped finding:
   U10, U13, U15, U16, U17, U20; recovered_missing_asset_resolved U14;
   recovered_with_caveats U04, U05, U07, U08, U11, U12, U18, U19, U21.
 - **p07 scoring** - 30/30 (H1-H10 and U01-U20). Resolved H1-H5, H7, H8 and
-  U01-U09, U15, U18; partial H6, H9, H10 and U10-U14, U16, U17, U19, U20.
+  U01-U09, U13, U15, U18; partial H6, H9, H10 and U10-U12, U14, U16, U17, U19, U20.
 - **p08 Fam** — `rule_0010` (resolved disabled placeholder),
   `legacy_placeholders` (0005/0016 disabled; 0018 enabled no-cutin; 0010 omitted
   from rule list and Suggest switch, must not alias 0018), `runtime_model`
@@ -409,6 +409,17 @@ Commands run at baseline `0b1f537`:
   dossiers> --write-inventory`) ->
   refreshes the p08 `fam_runtime_recovered.json` pin to `cd39ced1...`
   (137,106 B) and keeps all 231 baseline anchors resolved.
+- fix06 agent-17 refresh after resolving p07 U13 (UMG L637-L1588 double
+  formula + getter 0x144de95d0) and decoding U16 `ShowGrowthScreenLeftOnly`
+  (surgical update of the pinned baseline inventory):
+  `analysis/gameplay/p16_agent57_cleanroom_inventory.json` sha256
+  `aa9f245231018546f673041c2d3b8bc67386298a32ad381fb28a65a00ea6c760`
+  (270,998 B). `SCOR-UNRES-U13` is now `resolved` / high /
+  `replace_with_recovered`, `SCOR-EV-PLAYRATE` is `resolved`, `by_action`
+  `replace_with_recovered` 58 -> 59 and `keep_explicit_blocker` 47 -> 46,
+  `by_severity` high 77 -> 78 and medium 122 -> 121, `by_recovered_status`
+  resolved 48 -> 50 and partial 31 -> 29; `scoring_recovered.json` pin and
+  U16 retry-policy resolutions updated (remaining blocker `B_RETRY_OPTION_BYTES`).
 - Agent-52 refresh after p06 U07/C01 closure (surgical update of the pinned
   baseline inventory merged with the p95/p87 refresh by fix06 agent-49):
   `analysis/gameplay/p16_agent57_cleanroom_inventory.json` sha256

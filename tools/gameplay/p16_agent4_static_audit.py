@@ -698,10 +698,10 @@ def audit_dossier(audit: Audit) -> None:
         audit.equal("dossier", f"dossier.data_sha256.{rel}", actual, expected)
     summary = d.get("summary", {})
     audit.equal("dossier", "dossier.summary.items", summary.get("items"), 30)
-    audit.equal("dossier", "dossier.summary.resolved", summary.get("resolved"), 18)
-    audit.equal("dossier", "dossier.summary.partial", summary.get("partial"), 12)
-    audit.equal("dossier", "dossier.summary.blockers", summary.get("blockers"), 15)
-    audit.equal("dossier", "dossier.summary.vectors", summary.get("vectors"), 414)
+    audit.equal("dossier", "dossier.summary.resolved", summary.get("resolved"), 19)
+    audit.equal("dossier", "dossier.summary.partial", summary.get("partial"), 11)
+    audit.equal("dossier", "dossier.summary.blockers", summary.get("blockers"), 13)
+    audit.equal("dossier", "dossier.summary.vectors", summary.get("vectors"), 440)
     items = d.get("items", {})
     audit.equal("dossier", "dossier.items.count", len(items), 30)
     expected_items = {
@@ -710,8 +710,8 @@ def audit_dossier(audit: Audit) -> None:
         "U09": ("resolved", "high", []),
         "U10": ("partial", "medium-high", ["B_OVERKILL_RUNTIME"]),
         "U12": ("partial", "medium-high", ["B_COIN_END_SEMANTIC"]),
-        "U13": ("partial", "medium", ["B_BOARD_DURATION"]),
-        "U16": ("partial", "high", ["B_RETRY_OPTION_BYTES", "B_SHOW_GROWTH_LEFT"]),
+        "U13": ("resolved", "high", []),
+        "U16": ("partial", "high", ["B_RETRY_OPTION_BYTES"]),
         "U18": ("resolved", "high", []),
     }
     for item_id, (status, confidence, blockers) in expected_items.items():
@@ -769,9 +769,7 @@ def audit_dossier(audit: Audit) -> None:
     required_blockers = [
         "B_OVERKILL_RUNTIME",
         "B_COIN_END_SEMANTIC",
-        "B_BOARD_DURATION",
         "B_RETRY_OPTION_BYTES",
-        "B_SHOW_GROWTH_LEFT",
     ]
     for bid in required_blockers:
         audit.check("dossier", f"dossier.blocker.{bid}", bid in catalog, f"catalog keys={sorted(catalog)[:30]}")
@@ -785,7 +783,7 @@ def audit_dossier(audit: Audit) -> None:
         audit.check("dossier", "dossier.p07_vectors_present", False, str(P07_VECTORS))
     else:
         vecs = p07.get("vectors", [])
-        audit.equal("dossier", "dossier.p07_vectors_count", len(vecs), 414)
+        audit.equal("dossier", "dossier.p07_vectors_count", len(vecs), 440)
         audit.check(
             "dossier",
             "dossier.p07_vectors_have_ids",

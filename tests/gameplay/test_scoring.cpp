@@ -95,10 +95,11 @@ DG_TEST(evidence_unresolved_and_sources_invariants) {
   }
   DG_CHECK(find_hypothesis("H11") == nullptr);
 
-  // p86: p07 resolved U01-U09, U15 and U18 are implemented in the default
-  // runtime; only the 9 partial items remain in the hook/blocker table.
+  // p86 + fix06 agent-17: p07 resolved U01-U09, U13, U15 and U18 are
+  // implemented in the default runtime; only the remaining partial items
+  // remain in the hook/blocker table.
   const auto& unresolved = unresolved_mechanics();
-  DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(9));
+  DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(8));
   for (const UnresolvedMechanic& mech : unresolved) {
     DG_CHECK(!mech.id.empty());
     DG_CHECK(!mech.title.empty());
@@ -113,6 +114,7 @@ DG_TEST(evidence_unresolved_and_sources_invariants) {
   }
   DG_CHECK(find_unresolved("U01") == nullptr);
   DG_CHECK(find_unresolved("U08") == nullptr);
+  DG_CHECK(find_unresolved("U13") == nullptr);
   DG_CHECK(find_unresolved("U10") != nullptr);
   DG_CHECK(find_unresolved("U20") != nullptr);
   DG_CHECK(find_unresolved("U21") == nullptr);

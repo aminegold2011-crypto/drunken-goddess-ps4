@@ -559,8 +559,8 @@ const std::vector<EvidenceRef>& evidence_table() {
        "p07 U07 GetDefaultDifficultyModifiers 0x144de61c0 + rodata 0x14874f600", Confidence::High,
        "CDO block: 3 empty TArrays + 7 float fields 1.0f; serialized FamAlcoholMaxMultiplier 1.5 and 0006 combo weight 2.0."},
       {kRuleRuleUnserialized, "analysis/gameplay/scoring_recovered.json",
-       "p07 U11 DA_MainGameRule ctor defaults + declared property list", Confidence::Medium,
-       "Recovered core defaults: InitialCoins 300, MaxCoins 999, margin 10, per-alcohol 5, InitialAlcoholMax 14, MaxAlcoholMax 99, 5 levels; remaining fields pending (B_RULE_UNSERIALIZED)."},
+       "p07 U11 DA_MainGameRule ctor defaults + declared property list order", Confidence::Medium,
+       "Recovered core ctor defaults: TrickCancelButtonZOrder(+0xd8)=100, InitialCoins(+0xdc)=100, ChallengeInitialCoins(+0xe0)=300, MaxCoins(+0xe4)=999, HandDiscardCoinPerCard(+0xe8)=20, OverkillAlcoholMargin(+0xec)=10, OverkillCoinPerAlcohol(+0xf0)=5, InitialAlcoholMax(+0xf4) ctor 10 / shipped 14, MaxAlcoholMax(+0xf8)=99, 5 levels; remaining fields pending (B_RULE_UNSERIALIZED)."},
       {kRuleSaveFields, "analysis/gameplay/scoring.json",
        "confirmed.savegame_and_progress.BCS_SaveGame_fields_confirmed", Confidence::Confirmed,
        "Scoring fields listed; save_schema.json omits Difficulty while b20_token_evidence.json has it (U17)."},
@@ -676,8 +676,8 @@ const std::vector<EvidenceRef>& evidence_table() {
        "blueprint_logic.WB_MainGame_Board_Score CountUp (@1766)", Confidence::Confirmed,
        "+/-1 per count, SoundCue Index=CountUpCount, SC_MainGame_Board_Count_Up/_Down, ShakeBoard."},
       {kRuleBoardPlayRate, "analysis/gameplay/scoring_recovered.json",
-       "p07 U13 CountUpPlayRate + WB_MainGame_Board_Score.notes (@1166-@1560)", Confidence::Medium,
-       "Recovered formula: CountUpLength * EndTime / AlcoholUpdateEffectDuration else 1.0; duration value source pending (B_BOARD_DURATION)."},
+       "p07 U13 WB_MainGame_Board_Score.ExecuteUbergraph L637-L1588 + GetAlcoholUpdateEffectDuration 0x144de95d0", Confidence::High,
+       "Recovered double formula 1.0/((duration/length)/end_time) when end_time>0 && length>0 && duration>0 else 1.0; duration = GetAlcoholUpdateEffectDuration(length) SSE lerp [0.5f,1.0f] over count range [1,5]."},
       {kRuleProgressionInitialUnlocked, "analysis/gameplay/extracted/data/main_game_rule.json",
        "assets[0].properties.InitialUnlockedDrinks", Confidence::Confirmed,
        "DA_Drink_0010 (10) and DA_Drink_0020 (20)."},
@@ -713,7 +713,7 @@ const std::vector<EvidenceRef>& evidence_table() {
        "11 endings with scripts, names, headings, fade/layout/zoom/focus values."},
       {kRuleEndingFollowUp, "analysis/gameplay/scoring.json",
        "endings.entries[].growth_command", Confidence::Confirmed,
-       "IDs 2-9 ShowGrowthScreen(RetryText=SYS_05BTN_END_020); IDs 10-11 ShowGrowthScreenLeftOnly; ID1 none."},
+       "IDs 2-9 ShowGrowthScreen(RetryText=SYS_05BTN_END_020); IDs 10-11 ShowGrowthScreenLeftOnly (0x144d86f30 + slot93 0x144d872c0: default RetryText, hide byte +0x340=1); ID1 none."},
       {kRuleEndingAchieve, "analysis/gameplay/scoring.json",
        "blueprint_logic.WB_Ending_Kari + event_scripts BCS_ChobiCommand_AchieveEnding", Confidence::Confirmed,
        "Ending widget runs CS_Battle_GameOver, delays 5 s, then AchieveEnding(EndingID)."},
@@ -762,20 +762,15 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "CoinAnimator implements the recovered clamp and End state; ScoringHooks::coin_tick overrides.",
        "Capture WB_Coin.End in original runtime and verify tick values (B_COIN_END_SEMANTIC).",
        {kRuleCoinTick, kRuleCoinEnd, kRuleCoinStep}},
-      {"U13", "Board score CountUpPlayRate algebra",
-       "PlayRate = CountUpLength * EndTime / AlcoholUpdateEffectDuration recovered with default 1.0; duration value source pending.",
-       "plan_board_score_count applies the recovered play-rate input; callers supply duration or use the timed binder.",
-       "Dump AlcoholUpdateEffectDuration and WB_MainGame_Board_Score @1166-@1560 (B_BOARD_DURATION).",
-       {kRuleBoardPlayRate, kRuleBoardScore, kRuleRuleUnserialized}},
       {"U14", "AddCoinBattleWin_C / HideCoinUI_C and draw/lose coin semantics",
        "AddCoin/SetCoin helper, event scripts and AddCoinBattleWin_C bytecode recovered; BustPlayer K2 branches and live draw/lose capture pending.",
        "plan_battle_coin_flow reports the recovered script commands; remaining branches stay policy-gated.",
        "Decode BustPlayer branches and run draw/lose cases in original build (B_BP_BYTECODE/B_BUST_BRANCH/B_RUNTIME_CAPTURE).",
        {kRuleCoinBattleFlow}},
       {"U16", "ResolveRetryButtonText and IsLevelUpOnly native logic",
-       "Retry text resolver, IsLevelUpOnly byte +0x328, retry options and growth setup recovered; ShowGrowthScreenLeftOnly body and option-byte writers pending.",
+       "Retry text resolver, IsLevelUpOnly byte +0x328, retry options, ShowGrowthScreen/LeftOnly flows and growth setup recovered; option-byte writers pending.",
        "Session policies and scoring_ui binders call the recovered resolver/options; GameOver growth flow uses recovered outputs.",
-       "Trace ShowGrowthScreenLeftOnly and option-byte writers (B_RETRY_OPTION_BYTES/B_SHOW_GROWTH_LEFT).",
+       "Trace GetRetryOpenLevelOptions option-byte writers +0x1b7/+0x1d4/+0x1b5 (B_RETRY_OPTION_BYTES).",
        {kRuleGrowthRetryText, kRuleGrowthIsLevelUpOnly, kRuleGrowthChoice}},
       {"U17", "Difficulty save-field discrepancy",
        "GetDifficulty state +0x254, final-level Hard and demo Normal recovered; save writer field list still needs confirmation.",
@@ -2171,8 +2166,9 @@ BoardScoreCountPlan plan_board_score_count(int previous, int current,
     out.play_rate = hooks.board_play_rate(previous, current, 1.0);
     out.play_rate_resolved = true;
   } else {
-    // Recovered CountUpPlayRate reference: default 1.0 when the un-serialized
-    // AlcoholUpdateEffectDuration is unavailable (p07 U13).
+    // Recovered U13 CountUpPlayRate requires Change animation EndTime and
+    // GetAlcoholUpdateEffectDuration(length); without timing inputs this
+    // reports the recovered L1588 fallback 1.0.
     out.play_rate = 1.0;
     out.play_rate_resolved = true;
   }

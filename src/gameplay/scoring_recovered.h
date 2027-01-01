@@ -8,7 +8,7 @@
 // model the x86 int32/int64 behaviour explicitly.  Nothing here is guessed:
 // items the exe does not settle remain listed in the p07 blocker dossier.
 //
-// The vector adapter for the 414 committed vectors lives in
+// The vector adapter for the 440 committed vectors lives in
 // gameplay/scoring_vector_runner.h and builds on this API.
 #pragma once
 
@@ -450,5 +450,35 @@ struct OverkillWidgetState {
 JsonValue plan_show_overkill_bonus(bool widget_exists, bool fade_active);
 long long wb_coin_step(long long current, long long goal);
 long long wb_coin_tick(long long current, long long goal);
+
+// ---------------------------------------------------------------------------
+// U13: WB_MainGame_Board_Score CountUpPlayRate + GetAlcoholUpdateEffectDuration
+// ---------------------------------------------------------------------------
+
+// Native WB_MainGame_Board_Score.ExecuteUbergraph (UMG lift L637-L1588):
+//   length   = int32 CountUpLength (Abs_Int(AlcoholCurrent - AlcoholPrevious))
+//   end_time = float32 Change->WidgetAnimation.GetEndTime()
+//   duration = float32 GetAlcoholUpdateEffectDuration(length) 0x144de95d0
+// Guard: double(end_time) > 0 && length > 0 && double(duration) > 0; any false
+// or NaN edge takes the L1588 fallback 1.0. True branch is double arithmetic
+// in this exact associativity:
+//   1.0 / ((double(duration) / double(length)) / double(end_time)).
+double board_count_up_play_rate(std::int32_t count_up_length, float end_time,
+                                float duration);
+
+// Native BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration 0x144de95d0.
+// CDO defaults: AlcoholUpdateEffectDuration FloatInterval [0.5f (+0x1b8),
+// 1.0f (+0x1bc)] over AlcoholUpdateEffectChangeAmountRange Int32Interval
+// [1 (+0x1fc), 5 (+0x200)]. Exact SSE order:
+//   diff  = s32(count - min_count); range = s32(max_count - min_count);
+//   span  = subss(max_interval, min_interval);
+//   t     = minss(divss(float(diff), float(range)), 1.0f); // NaN -> 1.0f
+//   t     = maxss(t, 0.0f);
+//   return addss(mulss(t, span), min_interval);
+float alcohol_update_effect_duration(std::int32_t count_up_length,
+                                     float interval_min = 0.5f,
+                                     float interval_max = 1.0f,
+                                     std::int32_t min_count = 1,
+                                     std::int32_t max_count = 5);
 
 }  // namespace dg::gameplay::scoring::recovered

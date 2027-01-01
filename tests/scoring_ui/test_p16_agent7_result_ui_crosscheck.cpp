@@ -4,10 +4,10 @@
 // analysis/gameplay/p16_agent4_result_ui_vectors.json.
 //
 // Agent-4 derived those vectors from the shipping exe disassembly/static
-// contracts (tools/gameplay/p16_agent4_result_ui_oracle.py, 145 vectors).
+// contracts (tools/gameplay/p16_agent4_result_ui_oracle.py, 159 vectors).
 // Agent-48's adapter was pushed after agent-4's audit, so this test drives the
 // real C++ adapter implementation with every agent-4 vector that targets the
-// functions owned by recovered_result_composition (118 executable vectors +
+// functions owned by recovered_result_composition (132 executable vectors +
 // 3 native metadata/contract vectors). Comparison is exact (no epsilon) so
 // NaN/SSE ordering/double-precision/float32-rounding differences are caught.
 #include <cmath>
@@ -579,11 +579,26 @@ DG_TEST(p16_agent7_agent4_result_ui_vectors_crosscheck)
             DG_CHECK_EQ(current == goal, get_bool(*expected, "reached"));
             DG_CHECK_EQ(rec::wb_coin_step(start, goal), get_i32(*expected, "step_from_start"));
         } else if (runner == "board_count_up_play_rate") {
-            const double length = static_cast<double>(get_i32(*inputs, "count_up_length"));
-            const double end_time = get_number_or_special(*inputs, "end_time", 0.0);
-            const double duration = get_number_or_special(*inputs, "duration", 0.0);
+            const std::int32_t length = get_i32(*inputs, "count_up_length");
+            const float end_time = static_cast<float>(
+                get_number_or_special(*inputs, "end_time", 0.0));
+            const float duration = static_cast<float>(
+                get_number_or_special(*inputs, "duration", 0.0));
             const double got = rec::board_count_up_play_rate(length, end_time, duration);
             check_exact_double(id.c_str(), got, expected->as_number());
+        } else if (runner == "alcohol_update_effect_duration") {
+            const float interval_min = static_cast<float>(
+                get_number_or_special(*inputs, "interval_min", 0.5));
+            const float interval_max = static_cast<float>(
+                get_number_or_special(*inputs, "interval_max", 1.0));
+            const std::int32_t min_count =
+                static_cast<std::int32_t>(get_number_or_special(*inputs, "min_count", 1.0));
+            const std::int32_t max_count =
+                static_cast<std::int32_t>(get_number_or_special(*inputs, "max_count", 5.0));
+            const float got = rec::alcohol_update_effect_duration(
+                get_i32(*inputs, "count_up_length"), interval_min, interval_max,
+                min_count, max_count);
+            check_exact_double(id.c_str(), static_cast<double>(got), expected->as_number());
         } else if (runner == "overkill_constructor_contract") {
             check_overkill_constructor_contract(*expected);
         } else if (runner == "wb_coin_runtime_metadata") {
@@ -604,20 +619,21 @@ DG_TEST(p16_agent7_agent4_result_ui_vectors_crosscheck)
         }
     }
 
-    DG_CHECK_EQ(checked, 121);
+    DG_CHECK_EQ(checked, 135);
     DG_CHECK_EQ(skipped, 24);
-    DG_CHECK_EQ(vectors->as_array().size(), 145u);
+    DG_CHECK_EQ(vectors->as_array().size(), 159u);
     DG_CHECK_EQ(counts["calc_drink_deck_bonus"], 19);
     DG_CHECK_EQ(counts["overkill_widget_sequence"], 18);
     DG_CHECK_EQ(counts["is_fam_overkill"], 11);
     DG_CHECK_EQ(counts["get_retry_open_level_options"], 10);
     DG_CHECK_EQ(counts["wb_coin_step"], 8);
     DG_CHECK_EQ(counts["wb_coin_tick_sequence"], 6);
-    DG_CHECK_EQ(counts["board_count_up_play_rate"], 5);
+    DG_CHECK_EQ(counts["board_count_up_play_rate"], 7);
+    DG_CHECK_EQ(counts["alcohol_update_effect_duration"], 12);
     DG_CHECK_EQ(counts["result_flow_contract"], 1);
     std::printf(
         "p16_agent7 agent-4 crosscheck: %d/%d handled vectors matched, %d mismatched "
-        "(118 executable + 3 contract/metadata; %d/145 outside recovered_result_composition)\n",
+        "(132 executable + 3 contract/metadata; %d/159 outside recovered_result_composition)\n",
         checked - mismatched, checked, mismatched, skipped);
 }
 
@@ -707,19 +723,58 @@ DG_TEST(p16_agent7_native_nan_and_double_precision_edges)
                            -40.00000762939453);
     }
 
-    // U13 play rate is float32 algebra: 3 * 0.2f / 0.3f rounds to exactly 2.0
-    // even though the double-precision expression is 2.0000000000000004.
+    // U13: WB_MainGame_Board_Score.ExecuteUbergraph (UMG L1166-L1588) divides
+    // in double: 1.0 / ((double(duration) / double(length)) / double(end_time)).
+    // (3, 0.2f, 0.3f) therefore yields 1.9999999503294648, NOT float32 2.0.
     check_exact_double("board_rate_non_dyadic",
-                       rec::board_count_up_play_rate(3.0, 0.2, 0.3), 2.0);
+                       rec::board_count_up_play_rate(3, 0.2f, 0.3f),
+                       1.9999999503294648);
+    check_exact_double("board_rate_positive",
+                       rec::board_count_up_play_rate(10, 0.5f, 2.5f), 2.0);
+    check_exact_double("board_rate_zero_length_fallback",
+                       rec::board_count_up_play_rate(0, 0.5f, 2.0f), 1.0);
+    check_exact_double("board_rate_zero_end_time_fallback",
+                       rec::board_count_up_play_rate(10, 0.0f, 2.5f), 1.0);
     check_exact_double("board_rate_zero_duration",
-                       rec::board_count_up_play_rate(5.0, 1.0, 0.0), 1.0);
+                       rec::board_count_up_play_rate(5, 1.0f, 0.0f), 1.0);
     check_exact_double("board_rate_negative_duration",
-                       rec::board_count_up_play_rate(5.0, 1.0, -1.0), 1.0);
-    {
-        const double nan_duration = rec::board_count_up_play_rate(
-            10.0, 2.0, std::numeric_limits<double>::quiet_NaN());
-        DG_CHECK(std::isnan(nan_duration));
-    }
+                       rec::board_count_up_play_rate(5, 1.0f, -1.0f), 1.0);
+    check_exact_double("board_rate_negative_length",
+                       rec::board_count_up_play_rate(-3, 0.5f, 1.0f), 1.0);
+    check_exact_double("board_rate_nan_end_time_fallback",
+                       rec::board_count_up_play_rate(
+                           10, std::numeric_limits<float>::quiet_NaN(), 2.5f),
+                       1.0);
+    check_exact_double("board_rate_nan_duration_fallback",
+                       rec::board_count_up_play_rate(
+                           10, 0.5f, std::numeric_limits<float>::quiet_NaN()),
+                       1.0);
+
+    // U13 GetAlcoholUpdateEffectDuration 0x144de95d0 SSE order:
+    // diff/range float divide, minss(.,1.0f) (NaN->1.0f), maxss(.,0.0f),
+    // span=subss(max_interval,min_interval), addss(mulss(t,span),min_interval).
+    check_exact_double("duration_default_0", rec::alcohol_update_effect_duration(0), 0.5);
+    check_exact_double("duration_default_1", rec::alcohol_update_effect_duration(1), 0.5);
+    check_exact_double("duration_default_2", rec::alcohol_update_effect_duration(2), 0.625);
+    check_exact_double("duration_default_3", rec::alcohol_update_effect_duration(3), 0.75);
+    check_exact_double("duration_default_4", rec::alcohol_update_effect_duration(4), 0.875);
+    check_exact_double("duration_default_5", rec::alcohol_update_effect_duration(5), 1.0);
+    check_exact_double("duration_default_6", rec::alcohol_update_effect_duration(6), 1.0);
+    check_exact_double("duration_negative_count",
+                       rec::alcohol_update_effect_duration(-5), 0.5);
+    check_exact_double("duration_non_dyadic_f32_order",
+                       rec::alcohol_update_effect_duration(3, 0.1f, 0.7f),
+                       0.3999999761581421);
+    check_exact_double("duration_custom_interval_range",
+                       rec::alcohol_update_effect_duration(7, 0.2f, 0.6f, 3, 11),
+                       0.40000003576278687);
+    check_exact_double("duration_zero_range_nan_high",
+                       rec::alcohol_update_effect_duration(5, 0.5f, 1.0f, 5, 5), 1.0);
+    check_exact_double("duration_zero_range_neg_low",
+                       rec::alcohol_update_effect_duration(2, 0.5f, 1.0f, 5, 5), 0.5);
+    check_exact_double("duration_negative_range",
+                       rec::alcohol_update_effect_duration(7, 0.5f, 1.0f, 10, 5),
+                       0.800000011920929);
 }
 
 int main()

@@ -17,20 +17,21 @@
 //     HideOverkillBonus 0x144d8a200                      (H9 / U10)
 //   * ResolveRetryButtonText 0x144e65ec0,
 //     IsLevelUpOnly 0x144d23aa0, SetLevelUpOnly 0x144e65f50,
+//     ShowGrowthScreen 0x144d86f30,
+//     ShowGrowthScreenLeftOnly slot93 override 0x144d872c0
+//     (replaces RetryText with the default FText and sets hide byte +0x340=1),
 //     ChallengeCheck 0x144e0c370,
 //     GetRetryOpenLevelOptions 0x144e65a70               (U16)
 //   * WB_Coin On Update Coin / Tick                      (U12)
-//   * WB_MainGame_Board_Score CountUpPlayRate algebra    (U13)
+//   * BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration 0x144de95d0
+//     and WB_MainGame_Board_Score ExecuteUbergraph CountUpPlayRate (UMG
+//     L637-L1588, double arithmetic)                        (U13)
 //   * Result-screen EventScript composition              (H10 / U14 / U16)
 //
 // Open blockers are kept explicit:
-//   B_BOARD_DURATION   - source/CDO value of AlcoholUpdateEffectDuration is
-//                        unresolved; only the algebra and 1.0 fallback are
-//                        modelled.
 //   B_OVERKILL_RUNTIME - live Overkill visibility/timeline on a true overkill
 //                        win has not been captured; the static state machine
 //                        is exact per the H9/U10 vectors.
-//   B_SHOW_GROWTH_LEFT - body of ShowGrowthScreenLeftOnly is not decoded.
 //   B_COIN_END_SEMANTIC- static End() bytecode (In PingPong 2.0) is modelled;
 //                        live visual intent is unverified.
 #pragma once
@@ -309,11 +310,30 @@ struct CoinAnimationConstants {
 const CoinAnimationConstants& coin_animation_constants();
 
 // ---- U13: WB_MainGame_Board_Score CountUpPlayRate -------------------------
-// CountUpPlayRate = CountUpLength * EndTime / Duration in native float32
-// (mulss/divss) with 1.0 fallback when Duration <= 0; NaN Duration is not the
-// fallback (comparison is false) and produces NaN. B_BOARD_DURATION: Duration
-// source unresolved.
-double board_count_up_play_rate(double count_up_length, double end_time, double duration);
+// Native WB_MainGame_Board_Score.ExecuteUbergraph (UMG lift L637-L1588):
+//   length   = int32 CountUpLength (Abs_Int(AlcoholCurrent - AlcoholPrevious))
+//   end_time = float32 Change->WidgetAnimation.GetEndTime()
+//   duration = float32 GetAlcoholUpdateEffectDuration(length) 0x144de95d0
+// Guard: double(end_time) > 0 && length > 0 && double(duration) > 0; any false
+// or NaN edge takes the L1588 fallback 1.0. True branch is double arithmetic
+// in this exact associativity:
+//   1.0 / ((double(duration) / double(length)) / double(end_time)).
+double board_count_up_play_rate(std::int32_t count_up_length, float end_time, float duration);
+
+// BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration 0x144de95d0.
+// CDO defaults: AlcoholUpdateEffectDuration FloatInterval [0.5f (+0x1b8),
+// 1.0f (+0x1bc)] over AlcoholUpdateEffectChangeAmountRange Int32Interval
+// [1 (+0x1fc), 5 (+0x200)]. Exact SSE order:
+//   diff  = s32(count - min_count); range = s32(max_count - min_count);
+//   span  = subss(max_interval, min_interval);
+//   t     = minss(divss(float(diff), float(range)), 1.0f); // NaN -> 1.0f
+//   t     = maxss(t, 0.0f);
+//   return addss(mulss(t, span), min_interval);
+float alcohol_update_effect_duration(std::int32_t count_up_length,
+                                     float interval_min = 0.5f,
+                                     float interval_max = 1.0f,
+                                     std::int32_t min_count = 1,
+                                     std::int32_t max_count = 5);
 
 // ---- Result-screen EventScript composition --------------------------------
 enum class ResultCommandKind {

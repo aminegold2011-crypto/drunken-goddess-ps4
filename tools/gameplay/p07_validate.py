@@ -246,12 +246,18 @@ def check_known_constants() -> Tuple[List[str], int]:
     eq("effective xp hard default mult1", m.effective_total_xp(37, 1, rule), 37)
     eq("effective xp hard mult1.5 floor", m.effective_total_xp(39, 1,
        m.Rule({"modifiers": {"XPMultiplier": 1.5}})), 58)
-    eq("rule InitialCoins default", rule.initial_coins if hasattr(rule, "initial_coins") else rule.i32(0xE0), 300)
+    eq("rule TrickCancelButtonZOrder default", rule.i32(0xD8), 100)
+    eq("rule InitialCoins default", rule.i32(0xDC), 100)
+    eq("rule ChallengeInitialCoins default", rule.i32(0xE0), 300)
     eq("rule MaxCoins default", rule.i32(0xE4), 999)
+    eq("rule HandDiscardCoinPerCard default", rule.i32(0xE8), 20)
     eq("rule OverkillAlcoholMargin default", rule.i32(0xEC), 10)
     eq("rule OverkillCoinPerAlcohol default", rule.i32(0xF0), 5)
     eq("rule InitialAlcoholMax shipped", rule.i32(0xF4), 14)
     eq("rule MaxAlcoholMax default", rule.i32(0xF8), 99)
+    eq("rule AlcoholUpdateEffectDuration CDO interval/range",
+       [rule.f(0x1B8), rule.f(0x1BC), rule.i32(0x1FC), rule.i32(0x200)],
+       [0.5, 1.0, 1, 5])
     eq("rule GameLevelDatas count", rule.i32(0x120), 5)
     eq("rule MaxPlayerLevelOverride default", rule.i32(0x180), 0)
     ra = m.load_rule_asset()
@@ -344,6 +350,41 @@ def check_known_constants() -> Tuple[List[str], int]:
     eq("wb coin tick 10->60", m.wb_coin_tick(10, 60), 12)
     eq("wb coin step diff26", m.wb_coin_step(0, 26), 2)
 
+    # U13 GetAlcoholUpdateEffectDuration 0x144de95d0 SSE lerp (CDO defaults
+    # interval [0.5f,1.0f], count range [1,5]) and CountUpPlayRate UMG.
+    eq("duration defaults len0..6",
+       [m.alcohol_update_effect_duration(n) for n in range(7)],
+       [0.5, 0.5, 0.625, 0.75, 0.875, 1.0, 1.0])
+    eq("duration negative count clamps low", m.alcohol_update_effect_duration(-5), 0.5)
+    eq("duration custom interval/range",
+       m.alcohol_update_effect_duration(7, 0.2, 0.6, 3, 11), 0.40000003576278687)
+    eq("duration non-dyadic float32 order",
+       m.alcohol_update_effect_duration(3, 0.1, 0.7), 0.3999999761581421)
+    eq("duration zero range 0/0 NaN saturates high",
+       m.alcohol_update_effect_duration(5, 0.5, 1.0, 5, 5), 1.0)
+    eq("duration zero range +inf saturates high",
+       m.alcohol_update_effect_duration(9, 0.5, 1.0, 5, 5), 1.0)
+    eq("duration zero range -inf saturates low",
+       m.alcohol_update_effect_duration(2, 0.5, 1.0, 5, 5), 0.5)
+    eq("duration negative range",
+       m.alcohol_update_effect_duration(7, 0.5, 1.0, 10, 5), 0.800000011920929)
+    eq("duration int32 wrap range",
+       m.alcohol_update_effect_duration(0, 0.5, 1.0, -2147483648, 2147483647), 1.0)
+    eq("board rate positive", m.board_count_up_play_rate(10, 0.5, 2.5), 2.0)
+    eq("board rate zero length fallback", m.board_count_up_play_rate(0, 0.5, 2.0), 1.0)
+    eq("board rate zero end time fallback", m.board_count_up_play_rate(10, 0.0, 2.5), 1.0)
+    eq("board rate zero duration fallback", m.board_count_up_play_rate(5, 1.0, 0.0), 1.0)
+    eq("board rate negative duration fallback", m.board_count_up_play_rate(5, 1.0, -1.0), 1.0)
+    eq("board rate negative length fallback", m.board_count_up_play_rate(-3, 0.5, 1.0), 1.0)
+    eq("board rate NaN end_time fallback", m.board_count_up_play_rate(10, float("nan"), 2.5), 1.0)
+    eq("board rate NaN duration fallback", m.board_count_up_play_rate(10, 0.5, float("nan")), 1.0)
+    eq("board rate exact double associativity",
+       m.board_count_up_play_rate(3, 0.2, 0.3), 1.9999999503294648)
+    eq("board rate default getter duration",
+       m.board_count_up_play_rate(3, 0.5, m.alcohol_update_effect_duration(3)), 2.0)
+    eq("board rate int32 max length",
+       m.board_count_up_play_rate(2147483647, 0.5, 1.0), 1073741823.5)
+
     # H4 descriptor table pointers (exe table @0x14793c9e0; LP fallback is
     # 0x14793caf0, not the interior key pointer 0x14793cae0).
     eq("level descriptors fallback VAs",
@@ -421,7 +462,7 @@ def check_known_constants() -> Tuple[List[str], int]:
     eq("CS_Battle_Win exec order", rf["event_scripts"]["CS_Battle_Win"]["exec_order"], [26, 53, 54, 60])
     eq("CS_Battle_Lose commands", rf["event_scripts"]["CS_Battle_Lose"]["commands"], [])
     eq("gauge audio first", rf["gauge_audio_bytecode_order"][0], "ExpGauge_Loop SE @378")
-    eq("blocker count", len(m.BLOCKERS), 15)
+    eq("blocker count", len(m.BLOCKERS), 13)
     eq("signed number 999 ungrouped", m.make_signed_number_text(999, False), "+999")
     eq("signed number 1000 grouped", m.make_signed_number_text(1000, False), "+1,000")
     eq("signed number 1234 grouped", m.make_signed_number_text(1234, False), "+1,234")

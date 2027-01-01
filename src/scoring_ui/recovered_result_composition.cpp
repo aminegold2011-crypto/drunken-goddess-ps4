@@ -138,6 +138,12 @@ double f64_mul(double a, double b)
     return r;
 }
 
+double f64_div(double a, double b)
+{
+    volatile double r = a / b;
+    return r;
+}
+
 // x86 MINSS/MAXSS operand semantics: if either operand is NaN the result is
 // the second operand (src). This is why a NaN dt becomes alpha=1.0 after
 // `minss alpha, 1.0; maxss alpha, 0.0` in native Overkill_Tick.
@@ -537,17 +543,44 @@ const CoinAnimationConstants& coin_animation_constants()
 
 // ---- U13 board score count-up ---------------------------------------------
 
-double board_count_up_play_rate(double count_up_length, double end_time, double duration)
+double board_count_up_play_rate(std::int32_t count_up_length, float end_time, float duration)
 {
-    // Native U13: operands are float32 (mulss/divss). The non-positive
-    // Duration fallback is `duration <= 0.0`; NaN is not <= 0 and propagates.
-    const float d = static_cast<float>(duration);
-    if (d <= 0.0f) {
+    // Native WB_MainGame_Board_Score.ExecuteUbergraph (UMG lift L637-L1588):
+    //   CountUpLength int32; EndTime float32 GetEndTime(); Duration float32
+    //   GetAlcoholUpdateEffectDuration 0x144de95d0.
+    // L826/L864/L1038/L1114: Greater_DoubleDouble(end_time, 0) &&
+    // Greater_IntInt(length, 0) && Greater_DoubleDouble(duration, 0).
+    // Any false/NaN result jumps to L1588 (CountUp PlayRate = 1.0). The true
+    // path is double arithmetic: duration/length, then /end_time, then 1.0/x.
+    const double end_d = static_cast<double>(end_time);
+    const double duration_d = static_cast<double>(duration);
+    if (!(end_d > 0.0) || count_up_length <= 0 || !(duration_d > 0.0)) {
         return 1.0;
     }
-    const float length = static_cast<float>(count_up_length);
-    const float numerator = f32_mul(length, static_cast<float>(end_time));
-    return static_cast<double>(f32_div(numerator, d));
+    const double duration_over_length =
+        f64_div(duration_d, static_cast<double>(count_up_length));
+    const double scaled = f64_div(duration_over_length, end_d);
+    return f64_div(1.0, scaled);
+}
+
+float alcohol_update_effect_duration(std::int32_t count_up_length, float interval_min,
+                                     float interval_max, std::int32_t min_count,
+                                     std::int32_t max_count)
+{
+    // Native BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration
+    // 0x144de95d0. Every operation mirrors one SSE/GP instruction in order.
+    const std::int32_t diff = wrap32(static_cast<std::uint64_t>(
+        static_cast<std::int64_t>(count_up_length) - static_cast<std::int64_t>(min_count)));
+    const std::int32_t range = wrap32(static_cast<std::uint64_t>(
+        static_cast<std::int64_t>(max_count) - static_cast<std::int64_t>(min_count)));
+    const float lo = interval_min;                 // [rcx+0x1b8]
+    const float hi = interval_max;                 // [rcx+0x1bc]
+    const float span = f32_sub(hi, lo);            // subss xmm2, xmm3
+    const float t_raw =
+        f32_div(static_cast<float>(diff), static_cast<float>(range));  // divss
+    // minss xmm0, [0x146926338]=1.0f (NaN -> 1.0f); maxss xmm0, 0.0f.
+    const float t = maxss(minss(t_raw, 1.0f), 0.0f);
+    return f32_add(f32_mul(t, span), lo);          // mulss + addss
 }
 
 // ---- H10 / U14 / U15 / U16 result-screen scripts --------------------------

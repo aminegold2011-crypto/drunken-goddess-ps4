@@ -3,22 +3,21 @@
  "blockers": [
   "B_OVERKILL_RUNTIME",
   "B_COIN_END_SEMANTIC",
-  "B_BOARD_DURATION",
-  "B_RETRY_OPTION_BYTES",
-  "B_SHOW_GROWTH_LEFT"
+  "B_RETRY_OPTION_BYTES"
  ],
  "generated_by": "tools/gameplay/p16_agent4_result_ui_oracle.py --emit-vectors",
  "oracle": "tools/gameplay/p16_agent4_result_ui_oracle.py",
- "oracle_sha256": "12e0bf483c2151c5c61fc8725f4c8d369489109589e7a9e883532a37de57bf5a",
+ "oracle_sha256": "ed738f705acc7188011a733dc7f75d05371710155bf85c589f61d4f1029371a7",
  "recovered_source_sha256": {
-  "analysis/gameplay/scoring_recovered.json": "4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341",
-  "analysis/gameplay/scoring_vectors.json": "2bbea42d1118c1cf201acd3f193462deb74004820a304cc5fba2b7cec9c9b7e7"
+  "analysis/gameplay/scoring_recovered.json": "c88115b82590cc1458ab9f0332a9852b49c17190adc5174d46c3d531d9aac733",
+  "analysis/gameplay/scoring_vectors.json": "9bf8cde20840fb221462f1b03bef86b20693c5ce634e7185a56c39617680d0ef"
  },
  "schema": "dgps4.p16_agent4.result-ui-vectors.v1",
  "summary": {
   "by_runner": {
+   "alcohol_update_effect_duration": 12,
    "apply_game_over_growth": 4,
-   "board_count_up_play_rate": 5,
+   "board_count_up_play_rate": 7,
    "board_play_rate_contract": 1,
    "calc_drink_deck_bonus": 19,
    "challenge_check": 5,
@@ -53,11 +52,11 @@
    "U09": 20,
    "U10": 39,
    "U12": 18,
-   "U13": 6,
+   "U13": 20,
    "U16": 43,
    "U18": 12
   },
-  "total": 145
+  "total": 159
  },
  "task": "p16",
  "vectors": [
@@ -3055,7 +3054,7 @@
    ]
   },
   {
-   "expected": 0.0,
+   "expected": 1.0,
    "id": "P16A4_U13_002_zero_length_board_rate",
    "inputs": {
     "count_up_length": 0,
@@ -3094,7 +3093,7 @@
    ]
   },
   {
-   "expected": 2.0,
+   "expected": 1.9999999503294648,
    "id": "P16A4_U13_005_simple_ratio_board_rate",
    "inputs": {
     "count_up_length": 3,
@@ -3107,11 +3106,190 @@
    ]
   },
   {
+   "expected": 1.0,
+   "id": "P16A4_U13_006_zero_end_time_fallback_board_rate",
+   "inputs": {
+    "count_up_length": 10,
+    "duration": 2.5,
+    "end_time": 0.0
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "P16A4_U13_007_negative_length_fallback_board_rate",
+   "inputs": {
+    "count_up_length": -3,
+    "duration": 1.0,
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.5,
+   "id": "P16A4_U13_2001_len0_duration",
+   "inputs": {
+    "count_up_length": 0
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.5,
+   "id": "P16A4_U13_2002_len1_duration",
+   "inputs": {
+    "count_up_length": 1
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.625,
+   "id": "P16A4_U13_2003_len2_duration",
+   "inputs": {
+    "count_up_length": 2
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.75,
+   "id": "P16A4_U13_2004_len3_duration",
+   "inputs": {
+    "count_up_length": 3
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "P16A4_U13_2005_len5_duration",
+   "inputs": {
+    "count_up_length": 5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "P16A4_U13_2006_len6_duration",
+   "inputs": {
+    "count_up_length": 6
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.5,
+   "id": "P16A4_U13_2007_negative_count_duration",
+   "inputs": {
+    "count_up_length": -5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.40000003576278687,
+   "id": "P16A4_U13_2008_custom_interval_range_duration",
+   "inputs": {
+    "count_up_length": 7,
+    "interval_max": 0.6,
+    "interval_min": 0.2,
+    "max_count": 11,
+    "min_count": 3
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.3999999761581421,
+   "id": "P16A4_U13_2009_non_dyadic_duration",
+   "inputs": {
+    "count_up_length": 3,
+    "interval_max": 0.7,
+    "interval_min": 0.1
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "P16A4_U13_2010_zero_range_nan_high_duration",
+   "inputs": {
+    "count_up_length": 5,
+    "max_count": 5,
+    "min_count": 5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.5,
+   "id": "P16A4_U13_2011_zero_range_neg_low_duration",
+   "inputs": {
+    "count_up_length": 2,
+    "max_count": 5,
+    "min_count": 5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "P16A4_U13_2012_int32_wrap_duration",
+   "inputs": {
+    "count_up_length": 0,
+    "max_count": 2147483647,
+    "min_count": -2147483648
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
    "expected": {
-    "blocker": "B_BOARD_DURATION",
-    "duration_fallback": 1.0,
-    "duration_source": "MainGameRule.AlcoholUpdateEffectDuration (un-serialized)",
-    "formula": "CountUpLength * EndTime / Duration",
+    "count_up_length_source": "Abs_Int(AlcoholCurrent - AlcoholPrevious)",
+    "duration_defaults": {
+     "interval_max": 1.0,
+     "interval_min": 0.5,
+     "max_count": 5,
+     "min_count": 1
+    },
+    "duration_formula": "addss(mulss(maxss(minss(divss(float(diff), float(range)), 1.0f), 0.0f), subss(max_interval, min_interval)), min_interval)",
+    "duration_source": "GetAlcoholUpdateEffectDuration(CountUpLength) 0x144de95d0",
+    "end_time_source": "Change->WidgetAnimation.GetEndTime()",
+    "fallback": 1.0,
+    "formula": "1.0 / ((double(Duration) / double(CountUpLength)) / double(EndTime))",
+    "guard": "double(EndTime) > 0 && CountUpLength > 0 && double(Duration) > 0",
     "layout_animations": [
      "Change_INST",
      "Change_OLD_INST"

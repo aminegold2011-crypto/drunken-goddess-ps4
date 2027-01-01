@@ -45,6 +45,30 @@ double get_double(const JsonValue& obj, std::string_view key, double fallback = 
     return v->as_number();
 }
 
+double get_number_or_special(const JsonValue& obj, std::string_view key, double fallback = 0.0)
+{
+    const JsonValue* v = find(obj, key);
+    if (v == nullptr) {
+        return fallback;
+    }
+    if (v->is_number()) {
+        return v->as_number();
+    }
+    if (v->is_string()) {
+        const std::string text = v->as_string();
+        if (text == "nan" || text == "NaN") {
+            return std::numeric_limits<double>::quiet_NaN();
+        }
+        if (text == "inf" || text == "+inf") {
+            return std::numeric_limits<double>::infinity();
+        }
+        if (text == "-inf") {
+            return -std::numeric_limits<double>::infinity();
+        }
+    }
+    return fallback;
+}
+
 bool get_bool(const JsonValue& obj, std::string_view key, bool fallback = false)
 {
     const JsonValue* v = find(obj, key);
@@ -262,6 +286,8 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
     int overkill_seq = 0;
     int coin_step = 0;
     int coin_tick = 0;
+    int board_duration = 0;
+    int board_rate = 0;
 
     for (const JsonValue& vector : vectors->as_array()) {
         if (!vector.is_object()) {
@@ -416,6 +442,21 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
             DG_CHECK_EQ(current, get_int(*expected, "final"));
             DG_CHECK_EQ(current == goal, get_bool(*expected, "reached"));
             DG_CHECK_EQ(rec::wb_coin_step(start, goal), get_int(*expected, "step_from_start"));
+        } else if (runner == "alcohol_update_effect_duration") {
+            ++board_duration;
+            const float got = rec::alcohol_update_effect_duration(
+                get_int(*inputs, "count_up_length"),
+                static_cast<float>(get_double(*inputs, "interval_min", 0.5)),
+                static_cast<float>(get_double(*inputs, "interval_max", 1.0)),
+                get_int(*inputs, "min_count", 1), get_int(*inputs, "max_count", 5));
+            DG_CHECK_EQ(static_cast<double>(got), expected->as_number());
+        } else if (runner == "board_count_up_play_rate") {
+            ++board_rate;
+            const double got = rec::board_count_up_play_rate(
+                get_int(*inputs, "count_up_length"),
+                static_cast<float>(get_number_or_special(*inputs, "end_time", 0.0)),
+                static_cast<float>(get_number_or_special(*inputs, "duration", 0.0)));
+            DG_CHECK_EQ(got, expected->as_number());
         } else if (runner == "result_flow_snapshot") {
             // Eight snapshot vectors exist overall. Five assert recovered
             // primitives implemented in this module; U18_010 (widget string
@@ -497,10 +538,12 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
                 DG_CHECK_EQ(std::string(children[3].name), std::string("OverkillText"));
             } else if (id == "U13_001_board_play_rate_metadata") {
                 ++snapshots_handled;
-                // CountUpLength * EndTime / Duration, fallback 1.0.
-                DG_CHECK_NEAR(rec::board_count_up_play_rate(10.0, 2.0, 4.0), 5.0, 1e-12);
-                DG_CHECK_NEAR(rec::board_count_up_play_rate(10.0, 2.0, 0.0), 1.0, 1e-12);
-                DG_CHECK_NEAR(rec::board_count_up_play_rate(10.0, 2.0, -1.0), 1.0, 1e-12);
+                // Native double formula 1.0/((duration/length)/end_time), else 1.0.
+                DG_CHECK_EQ(rec::board_count_up_play_rate(10, 2.0f, 4.0f), 5.0);
+                DG_CHECK_EQ(rec::board_count_up_play_rate(10, 2.0f, 0.0f), 1.0);
+                DG_CHECK_EQ(rec::board_count_up_play_rate(10, 2.0f, -1.0f), 1.0);
+                DG_CHECK_EQ(rec::board_count_up_play_rate(3, 0.2f, 0.3f), 1.9999999503294648);
+                DG_CHECK_EQ(rec::alcohol_update_effect_duration(3), 0.75f);
             } else {
                 consumed = false;
             }
@@ -527,16 +570,18 @@ DG_TEST(recovered_result_vectors_h8_h9_u12_u16_u18)
     DG_CHECK_EQ(overkill_seq, 16);
     DG_CHECK_EQ(coin_step, 6);
     DG_CHECK_EQ(coin_tick, 3);
+    DG_CHECK_EQ(board_duration, 15);
+    DG_CHECK_EQ(board_rate, 11);
     DG_CHECK_EQ(snapshots_handled, 5);
-    DG_CHECK_EQ(handled, 94);
+    DG_CHECK_EQ(handled, 120);
     DG_CHECK_EQ(out_of_scope, 320);
     std::printf(
-        "p16_agent48 result-UI slice vectors matched: %d/414 (deck=%d signed=%d excess=%d "
+        "p16_agent48 result-UI slice vectors matched: %d/440 (deck=%d signed=%d excess=%d "
         "overkill=%d retry=%d levelup=%d setlevel=%d challenge=%d options=%d plans=%d seq=%d "
-        "coin_step=%d coin_tick=%d snapshots=%d; %d out-of-slice handled by agent-36 runner)\n",
+        "coin_step=%d coin_tick=%d duration=%d rate=%d snapshots=%d; %d out-of-slice handled by agent-36 runner)\n",
         handled, deck, signed_text, excess, overkill, retry_text, level_up_only, set_level_up,
         challenge, retry_options, overkill_plans, overkill_seq, coin_step, coin_tick,
-        snapshots_handled, out_of_scope);
+        board_duration, board_rate, snapshots_handled, out_of_scope);
 }
 
 DG_TEST(recovered_result_edge_cases_and_visuals)
@@ -596,10 +641,24 @@ DG_TEST(recovered_result_edge_cases_and_visuals)
         DG_CHECK_EQ(rec::calc_drink_deck_bonus(pair, 1.5f, 2.0f).bonus, 27);
     }
 
-    // U13 board CountUpPlayRate algebra and non-positive Duration fallback 1.0.
-    DG_CHECK_NEAR(rec::board_count_up_play_rate(10.0, 2.0, 4.0), 5.0, 1e-12);
-    DG_CHECK_NEAR(rec::board_count_up_play_rate(10.0, 2.0, 0.0), 1.0, 1e-12);
-    DG_CHECK_NEAR(rec::board_count_up_play_rate(10.0, 2.0, -3.0), 1.0, 1e-12);
+    // U13 board CountUpPlayRate exact double algebra and guard fallback 1.0.
+    DG_CHECK_EQ(rec::board_count_up_play_rate(10, 2.0f, 4.0f), 5.0);
+    DG_CHECK_EQ(rec::board_count_up_play_rate(10, 2.0f, 0.0f), 1.0);
+    DG_CHECK_EQ(rec::board_count_up_play_rate(10, 2.0f, -3.0f), 1.0);
+    DG_CHECK_EQ(rec::board_count_up_play_rate(0, 2.0f, 4.0f), 1.0);
+    DG_CHECK_EQ(rec::board_count_up_play_rate(10, 0.0f, 4.0f), 1.0);
+    DG_CHECK_EQ(rec::board_count_up_play_rate(-3, 2.0f, 4.0f), 1.0);
+    DG_CHECK_EQ(rec::board_count_up_play_rate(3, 0.2f, 0.3f), 1.9999999503294648);
+    // GetAlcoholUpdateEffectDuration 0x144de95d0 SSE order.
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(0), 0.5f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(2), 0.625f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(3), 0.75f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(4), 0.875f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(6), 1.0f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(-5), 0.5f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(3, 0.1f, 0.7f), 0.3999999761581421f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(5, 0.5f, 1.0f, 5, 5), 1.0f);
+    DG_CHECK_EQ(rec::alcohol_update_effect_duration(2, 0.5f, 1.0f, 5, 5), 0.5f);
 
     // WB_Coin step/tick extremes (no int32 overflow in the difference).
     DG_CHECK_EQ(rec::wb_coin_step(0, 25), 1);

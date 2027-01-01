@@ -31,8 +31,8 @@
     {
       "path": "analysis/gameplay/scoring_recovered.json",
       "kind": "scoring_recovered",
-      "sha256": "4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341",
-      "bytes": 80687
+      "sha256": "c88115b82590cc1458ab9f0332a9852b49c17190adc5174d46c3d531d9aac733",
+      "bytes": 84438
     },
     {
       "path": "analysis/gameplay/fam_runtime_recovered.json",
@@ -227,15 +227,15 @@
       "unresolved_table": 41
     },
     "by_severity": {
-      "high": 77,
+      "high": 78,
       "info": 5,
       "low": 27,
-      "medium": 122
+      "medium": 121
     },
     "by_action": {
-      "keep_explicit_blocker": 47,
+      "keep_explicit_blocker": 46,
       "remove_clean_room": 10,
-      "replace_with_recovered": 58,
+      "replace_with_recovered": 59,
       "update_stale_fact": 77,
       "verify_against_recovered": 39
     },
@@ -243,11 +243,11 @@
       "20 gaps surveyed (7 resolved, 5 partial, 8 blocked)": 5,
       "blocked_engine_loop_default": 2,
       "blocker": 12,
-      "partial": 31,
+      "partial": 29,
       "recovered": 44,
       "recovered_missing_asset_resolved": 3,
       "recovered_with_caveats": 22,
-      "resolved": 48,
+      "resolved": 50,
       "resolved_disabled_placeholder": 2,
       "unmapped": 62
     },
@@ -2142,7 +2142,7 @@
       "recovered_title": "ResolveRetryButtonText and IsLevelUpOnly native logic",
       "severity": "medium",
       "action": "update_stale_fact",
-      "resolution": "p07 U16 partial: ResolveRetryButtonText 0x144e65ec0 contract recovered (hide byte +0x340, nonempty override +0x330, default SYS_05BTN_TTL_000) with blockers B_RETRY_OPTION_BYTES/B_SHOW_GROWTH_LEFT; update evidence row to partial recovered status.",
+      "resolution": "p07 U16 partial (fix06 agent-17): ResolveRetryButtonText 0x144e65ec0, IsLevelUpOnly +0x328, GetRetryOpenLevelOptions 0x144e65a70, ShowGrowthScreen/LeftOnly slot93 override 0x144d872c0 recovered; remaining blocker B_RETRY_OPTION_BYTES only.",
       "next_probe": ""
     },
     {
@@ -2414,12 +2414,12 @@
       "symbol": "evidence_table kRuleBoardPlayRate",
       "summary": "Evidence table says Board CountUpPlayRate algebra unresolved.",
       "recovered_rule": "p07:U13",
-      "recovered_status": "partial",
+      "recovered_status": "resolved",
       "recovered_title": "Board CountUpPlayRate algebra and AlcoholUpdateEffectDuration",
       "severity": "medium",
-      "action": "keep_explicit_blocker",
-      "resolution": "p07 U13 partial: B_BOARD_DURATION remains (AlcoholUpdateEffectDuration CDO/getter); agent-4 contract formula CountUpPlayRate=CountUpLength*EndTime/Duration fallback 1.0 when Duration<=0; update evidence.",
-      "next_probe": "Decompile AlcoholUpdateEffectDuration getter/CDO interval."
+      "action": "update_stale_fact",
+      "resolution": "p07 U13 resolved (fix06 agent-17): static UMG L637-L1588 + getter 0x144de95d0 recovered; markers cleared, evidence updated.",
+      "next_probe": ""
     },
     {
       "id": "SCOR-EV-KEYGRANT-SRC",
@@ -2805,11 +2805,11 @@
       "symbol": "unresolved_mechanics U13",
       "summary": "U13: Board score CountUpPlayRate algebra",
       "recovered_rule": "p07:U13",
-      "recovered_status": "partial",
+      "recovered_status": "resolved",
       "recovered_title": "Board CountUpPlayRate algebra and AlcoholUpdateEffectDuration",
-      "severity": "medium",
-      "action": "update_stale_fact",
-      "resolution": "p0: U13 is partial: update unresolved text to recovered semantics and keep only the documented caveat (Board CountUpPlayRate algebra and AlcoholUpdateEffectDuration).",
+      "severity": "high",
+      "action": "replace_with_recovered",
+      "resolution": "p07 U13 is resolved: remove entry from clean-room unresolved table and implement recovered behavior (Board CountUpPlayRate algebra and AlcoholUpdateEffectDuration).",
       "next_probe": "See recovered dossier blocker catalog and next_probe."
     },
     {
@@ -4856,7 +4856,7 @@
       "recovered_title": "ResolveRetryButtonText and IsLevelUpOnly native logic",
       "severity": "medium",
       "action": "update_stale_fact",
-      "resolution": "p07 U16 partial: GetRetryOpenLevelOptions 0x144e65a70 recovered with blockers B_RETRY_OPTION_BYTES/B_SHOW_GROWTH_LEFT; update header/policy comment and wire recovered retry options where available.",
+      "resolution": "p07 U16 partial (fix06 agent-17): GetRetryOpenLevelOptions 0x144e65a70 recovered with only B_RETRY_OPTION_BYTES remaining (ShowGrowthScreenLeftOnly slot93 0x144d872c0 decoded); update header/policy comment.",
       "next_probe": "Verify option byte layout (B_RETRY_OPTION_BYTES) in p07 dossier."
     },
     {
@@ -5796,8 +5796,8 @@
       "recovered_rule": "p07:H1",
       "required_rules": [
         "p07:H1-H4,H7,H8 resolved",
-        "p07:U01-U09,U15,U18 resolved",
-        "p07 partial items H5,H6,H9,H10,U10-U14,U16,U17,U19,U20"
+        "p07:U01-U09,U13,U15,U18 resolved",
+        "p07 partial items H5,H6,H9,H10,U05,U10,U11,U12,U14,U16,U17,U19,U20"
       ],
       "action": "Owner agent-60 to merge agent-36 branch c09d52a recovered scoring API; replace clean-room scoring functions and defaults with scoring_recovered; update main_game_session/scoring_ui expectations (use_money=false, retry_text_resolved=true).",
       "handoff": "agent-36 + agent-60 integration"

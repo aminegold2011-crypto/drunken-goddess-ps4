@@ -1,5 +1,5 @@
 // Out-of-tree crosscheck of agent-48's recovered_result_composition module
-// against agent-4's p16 oracle vectors (145 vectors) + extra edge probes.
+// against agent-4's p16 oracle vectors (159 vectors) + extra edge probes.
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -373,6 +373,7 @@ bool is_supported_runner(const std::string& r)
         "overkill_widget_sequence", "plan_show_overkill_bonus", "get_excess_alcohol",
         "is_fam_overkill", "calc_drink_deck_bonus", "make_signed_number_text",
         "wb_coin_step", "wb_coin_tick_sequence", "board_count_up_play_rate",
+        "alcohol_update_effect_duration",
         "resolve_retry_button_text", "is_level_up_only", "set_level_up_only",
         "challenge_check", "get_retry_open_level_options", "overkill_constructor_contract",
         "result_flow_contract", "game_over_choice_contract", "deck_bonus_display_contract",
@@ -511,11 +512,22 @@ void evaluate_vector(const std::string& id, const std::string& runner, const Jso
         if (problems.empty()) report_pass(); else report_fail(id, problems);
     } else if (runner == "board_count_up_play_rate") {
         const double got = rec::board_count_up_play_rate(
-            get_double(inp, "count_up_length"), get_double(inp, "end_time"),
-            get_double(inp, "duration"));
+            get_int(inp, "count_up_length"),
+            get_f32_or_nan(inp, "end_time", 0.0),
+            get_f32_or_nan(inp, "duration", 0.0));
         const double want = exp.as_number();
         if (got == want) report_pass();
         else report_fail(id, "got=" + fmt_double(got) + " expected=" + fmt_double(want));
+    } else if (runner == "alcohol_update_effect_duration") {
+        const float got = rec::alcohol_update_effect_duration(
+            get_int(inp, "count_up_length"),
+            get_f32_or_nan(inp, "interval_min", 0.5),
+            get_f32_or_nan(inp, "interval_max", 1.0),
+            get_int(inp, "min_count", 1), get_int(inp, "max_count", 5));
+        const double want = exp.as_number();
+        if (static_cast<double>(got) == want) report_pass();
+        else report_fail(id, "got=" + fmt_double(static_cast<double>(got)) +
+                                 " expected=" + fmt_double(want));
     } else if (runner == "resolve_retry_button_text") {
         const JsonValue* ov = find(inp, "override_text");
         const std::string override_text = (ov != nullptr && ov->is_string()) ? ov->as_string() : std::string();
@@ -574,11 +586,19 @@ void evaluate_vector(const std::string& id, const std::string& runner, const Jso
         if (tb == nullptr) problems += "type_bonus missing in oracle contract; ";
         if (problems.empty()) report_pass(); else report_fail(id, problems);
     } else if (runner == "board_play_rate_contract") {
-        // Module implements algebra only; verify the two fallback/known points and contract formula string.
+        // Module implements the exact double formula and guard; contract metadata
+        // must match the recovered U13 getter/formula.
         std::string problems;
-        if (rec::board_count_up_play_rate(10.0, 0.5, 2.5) != 2.0) problems += "10*0.5/2.5 != 2.0; ";
-        if (rec::board_count_up_play_rate(5.0, 1.0, 0.0) != 1.0) problems += "duration=0 fallback != 1.0; ";
-        if (rec::board_count_up_play_rate(5.0, 1.0, -1.0) != 1.0) problems += "duration<0 fallback != 1.0; ";
+        if (rec::board_count_up_play_rate(10, 0.5f, 2.5f) != 2.0) problems += "board rate positive != 2.0; ";
+        if (rec::board_count_up_play_rate(10, 0.5f, 0.0f) != 1.0) problems += "duration=0 fallback != 1.0; ";
+        if (rec::board_count_up_play_rate(-3, 0.5f, 1.0f) != 1.0) problems += "length<0 fallback != 1.0; ";
+        if (rec::alcohol_update_effect_duration(3) != 0.75f) problems += "duration getter(3) != 0.75; ";
+        const JsonValue* formula = find(exp, "formula");
+        if (formula == nullptr || !formula->is_string() ||
+            formula->as_string().find("1.0 / ((double(Duration) / double(CountUpLength)) / double(EndTime))") ==
+                std::string::npos) {
+            problems += "contract formula mismatch; ";
+        }
         if (problems.empty()) report_pass(); else report_fail(id, problems);
     } else if (runner == "wb_coin_runtime_metadata") {
         std::string problems;
@@ -597,7 +617,7 @@ void evaluate_vector(const std::string& id, const std::string& runner, const Jso
 
 void run_extra_probes()
 {
-    std::printf("--- EXTRA PROBES (not in committed 145 vectors; oracle SSE/double model) ---\n");
+    std::printf("--- EXTRA PROBES (not in committed 159 vectors; oracle SSE/double model) ---\n");
     // 1. NaN dt during slide-in: oracle: minss(NaN,1.0)=1.0 -> alpha=1, opacity=1, x=0, slide clears.
     {
         rec::OverkillWidgetState st;
@@ -636,11 +656,13 @@ void run_extra_probes()
                     fmt_double(static_cast<double>(s.translation_x)).c_str(),
                     fmt_double(static_cast<double>(s.translation_y)).c_str());
     }
-    // 4. Board play rate non-dyadic f32 vs double.
+    // 4. Board play rate non-dyadic exact double (oracle formula).
     {
-        const double got = rec::board_count_up_play_rate(10.0, 0.1, 0.3);
-        std::printf("PROBE board_rate(10,0.1,0.3): got=%s oracle_f32=3.3333332538604736\n",
-                    fmt_double(got).c_str());
+        const double got3 = rec::board_count_up_play_rate(3, 0.2f, 0.3f);
+        const double got10 = rec::board_count_up_play_rate(10, 0.1f, 0.3f);
+        std::printf("PROBE board_rate(3,0.2,0.3): got=%s oracle_double=1.9999999503294648\n",
+                    fmt_double(got3).c_str());
+        std::printf("PROBE board_rate(10,0.1,0.3): got=%s\n", fmt_double(got10).c_str());
     }
     // 5. Overkill slide x 0.1 non-dyadic exact f32 bit compare.
     {

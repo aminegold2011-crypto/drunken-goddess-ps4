@@ -38,6 +38,10 @@ Helper evidence folded into this deliverable (all on origin, done):
   key-item grant/return, challenge skip, Chobi game-level condition.
 * `origin/agent-56/help-p07` (`306dd40`, `reports/helpers/p07-agent-56.md`) - level-param
   descriptor table, `MakeSignedNumberText`, retry/growth helpers, Overkill widget.
+* `agent-17/help-fix06` (`reports/helpers/fix06-agent-17.md`,
+  `reports/evidence/fix06/agent17/scoring_exe_probe.json`) — U13 getter
+  `0x144de95d0` + UMG L637-L1588 formula, U11 ctor/property offsets, U16
+  `ShowGrowthScreenLeftOnly` slot93 `0x144d872c0` (fix06 scoring U10-U20 work).
 * `agent-45/help-p16` (`reports/helpers/p16-agent-45.md`) - resolved `B_SIGNED_ASNUMBER`:
   traced `MakeSignedNumberText -> FText::AsNumber -> FNumberFormattingOptions::Default ->
   culture formatter -> NumberBuilder` and verified comma grouping for `|N| >= 1000`
@@ -348,12 +352,12 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | U08 | resolved | Victory coin reward + `ApplyCoinGainedMultiplier`; per-level field missing → 2 | 21 | `B_LEVEL_MULT_RUNTIME`, `B_OVERKILL_RUNTIME`, `B_RUNTIME_CAPTURE` |
 | U09 | resolved | `CalcDrinkDeckBonus` formula, tie-break by max multiplicity, multiplier floor | 13 | — |
 | U10 | partial | Overkill predicate (`>= max(1,margin)`, status byte 0), widget state machine (exact SSE/double/NaN Tick semantics); live capture pending | 32 | `B_OVERKILL_RUNTIME` |
-| U11 | partial | Rule ctor core defaults recovered (InitialCoins 300, MaxCoins 999, margin 10, per-alcohol 5, InitialAlcoholMax 14, MaxAlcoholMax 99, GameLevelDatas 5, MaxPlayerLevelOverride 0) | 3 | `B_RULE_UNSERIALIZED` |
+| U11 | partial | Rule ctor core defaults recovered with declaration-order offsets: TrickCancelButtonZOrder(+0xd8)=100, InitialCoins(+0xdc)=100, ChallengeInitialCoins(+0xe0)=300, MaxCoins(+0xe4)=999, HandDiscardCoinPerCard(+0xe8)=20, OverkillAlcoholMargin(+0xec)=10, OverkillCoinPerAlcohol(+0xf0)=5, InitialAlcoholMax(+0xf4) ctor 10 / shipped 14, MaxAlcoholMax(+0xf8)=99, GameLevelDatas 5, MaxPlayerLevelOverride 0 | 3 | `B_RULE_UNSERIALIZED` |
 | U12 | partial | `WB_Coin` Step/Tick clamp algebra + timer/SE; End PingPong 2.0 intent unverified live | 10 | `B_COIN_END_SEMANTIC` |
-| U13 | partial | `CountUpPlayRate = CountUpLength * EndTime / Duration` fallback 1.0; duration source un-serialized | 1 | `B_BOARD_DURATION` |
+| U13 | resolved | `WB_MainGame_Board_Score.ExecuteUbergraph` L637-L1588: `CountUpLength = Abs_Int(AlcoholCurrent-AlcoholPrevious)`; `EndTime = Change->WidgetAnimation.GetEndTime()` float32; `Duration = GetAlcoholUpdateEffectDuration(length)` 0x144de95d0, SSE lerp over CDO `[0.5f,1.0f]` (+0x1b8/+0x1bc) and count range `[1,5]` (+0x1fc/+0x200); guard `EndTime>0 && length>0 && Duration>0` else L1588 fallback 1.0; true path double `1.0/((Duration/length)/EndTime)` | 27 | — |
 | U14 | partial | AddCoin/SetCoin helper, event scripts, `AddCoinBattleWin_C` bytecode; BustPlayer/K2 cross-check pending | 14 | `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RUNTIME_CAPTURE` |
 | U15 | resolved | AdvanceCondition, TryAdvance/SetCurrentGameLevel, key-item loss/return, challenge skip, Chobi ops, round data | 109 | — |
-| U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options, setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body and option-byte writers unresolved | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
+| U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options, `ShowGrowthScreen`/`ShowGrowthScreenLeftOnly` flows (shared exec 0x144d86f30; LeftOnly slot93 0x144d872c0 sets default empty RetryText +0x330 and hide byte +0x340=1), setup/notify/apply growth; option-byte writers +0x1b7/+0x1d4/+0x1b5 unresolved | 39 | `B_RETRY_OPTION_BYTES` |
 | U17 | partial | `GetDifficulty` reads state `+0x254`, final level forces Hard, demo forces Normal; save writer unresolved | 8 | `B_DIFFICULTY_SAVE`, `B_DIFFICULTY_FINAL_LEVEL` |
 | U18 | resolved | `MakeSignedNumberText` format `{0}{1}{2}` + sign/prefix/`AsNumber(abs)`; default `FNumberFormattingOptions::Default` (`UseGrouping=1`) groups with `,` every 3 digits for `|N| >= 1000` (`+1,234`, `-2,147,483,648`) | 10 | - |
 | U19 | partial | Rank thresholds/effective rank/required alcohol/skill-map ops; `RankAdjustmentHelper` soul writer and percent branch unresolved | 70 | `B_RANK_HELPER`, `B_RANK_PERCENT_BRANCH` |
@@ -361,6 +365,31 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 
 Additional recovered detail:
 
+* **U13** — `GetAlcoholUpdateEffectDuration` `0x144de95d0` (BCS_MainGameRuleDataAsset):
+  `diff=s32(count-[rcx+0x1fc])`, `range=s32([rcx+0x200]-min)`,
+  `span=subss([rcx+0x1bc],[rcx+0x1b8])`,
+  `t=divss(cvtdq2ps(diff),cvtdq2ps(range))`, `t=minss(t,1.0f)`
+  (NaN -> 1.0f, constant at `0x146926338`), `t=maxss(t,0.0f)`,
+  `return addss(mulss(t,span),[rcx+0x1b8])`. CDO defaults from ctor
+  `0x144de7ff0`: `+0x1b8=0.5f`, `+0x1bc=1.0f` (AlcoholUpdateEffectDuration
+  FloatInterval index 30), `+0x1fc=1`, `+0x200=5`
+  (AlcoholUpdateEffectChangeAmountRange Int32Interval index 34). Native
+  `WB_MainGame_Board_Score.ExecuteUbergraph` L637-L1588 computes
+  `CountUpLength = Abs_Int(AlcoholCurrent-AlcoholPrevious)` (int32),
+  `EndTime = Change->WidgetAnimation.GetEndTime()` (float32), `Duration =
+  GetAlcoholUpdateEffectDuration(CountUpLength)` (float32); guard
+  `double(EndTime)>0 && CountUpLength>0 && double(Duration)>0`, false/NaN ->
+  L1588 `CountUp PlayRate = 1.0`; true path L1166-L1560 double arithmetic
+  `1.0 / ((double(Duration) / double(CountUpLength)) / double(EndTime))`.
+  Verified by `tools/gameplay/fix06_agent17_scoring_exe_probe.py` (26 Unicorn
+  cases on the real getter body + UMG statement-order checks; evidence
+  `reports/evidence/fix06/agent17/scoring_exe_probe.json`).
+* **U11** — `BCS_MainGameRuleDataAsset` declaration index 8..16 maps 1:1 to
+  ctor `0x144de7ff0` stores at `+0xd8..+0xf8` (`TrickCancelButtonZOrder=100`,
+  `InitialCoins=100`, `ChallengeInitialCoins=300`, `MaxCoins=999`,
+  `HandDiscardCoinPerCard=20`, `OverkillAlcoholMargin=10`,
+  `OverkillCoinPerAlcohol=5`, `InitialAlcoholMax` ctor 10, `MaxAlcoholMax=99`);
+  shipped `main_game_rule.json` serializes `InitialAlcoholMax=14`.
 * **U18** - `MakeSignedNumberText` `0x144e57270` calls `FText::AsNumber` `0x1411f23c0`
   with `Options=nullptr` (`r8d=0` at `0x144e572ae`) and an empty `TargetCulture`.
   AsNumber copies the formatter's default `FNumberFormattingOptions` from `+0x8c`
@@ -390,8 +419,14 @@ Additional recovered detail:
 * **U16** — `ResolveRetryButtonText` `0x144e65ec0`: hide byte `+0x340` → empty; non-empty
   override `+0x330` → override; else default arg. `IsLevelUpOnly` `0x144d23aa0` tests
   only low byte of `+0x328`; setter preserves upper bytes and stores retry text at
-  `+0x330`. `ShowGrowthScreen` `0x144d86f30` sets IsLevelUpOnly=0; `ShowLevelUp`
-  `0x144d890b0` sets =1. `GetRetryOpenLevelOptions` `0x144e65a70`: no GI/subsystem →
+  `+0x330`. `ShowGrowthScreen` `0x144d86f30` sets IsLevelUpOnly=0, stores the
+  command RetryText via `0x144e65f60`, and calls vtable slot93 (+0x2e8); for
+  `ShowGrowthScreen` that override is `0x144479830` (`ret 0`).
+  `ShowGrowthScreenLeftOnly` shares `0x144d86f30` and overrides slot93 with
+  `0x144d872c0`: copies the global default empty FText (`0x1411ffe80` ->
+  static `0x1488121d0`) into RetryText `+0x330` via `0x144e65f60` and sets hide
+  byte `+0x340=1`, so `ResolveRetryButtonText` returns empty for exec 74/105.
+  `ShowLevelUp` `0x144d890b0` sets IsLevelUpOnly=1. `GetRetryOpenLevelOptions` `0x144e65a70`: no GI/subsystem →
   `From=NewGame?`; `ChallengeCheck` (`+0x3f0 != 0 && !demo`, `0x144e0c370`) → `""`;
   byte `+0x1b7` → `From=Continue?`; byte `+0x1d4` or `+0x1b5` → `""`; else `From=NewGame?`.
   `ApplyGameOverGrowth` `0x144e05ce0` returns status `+0x2c=0x80`, `+0x30=-1`, sets `+0x41c=1`.
@@ -426,17 +461,21 @@ Additional recovered detail:
   HideOverkillBonus, HideCoinUI, ShowLevelUp), `CS_EVENT_110_00`
   (ShowOverkillBonus `SYS_05BTN_ING_070`, AddCoinBattleWin), `CS_EVENT_100_00`
   (ShowGrowthScreen `SYS_05BTN_END_020`), challenge/end screens
-  (`ShowGrowthScreenLeftOnly` at exec 74/105 — body blocked).
+  (`ShowGrowthScreenLeftOnly` at exec 74/105 — slot93 override `0x144d872c0`
+  clears RetryText and sets hide byte `+0x340=1`).
 * **WB_Coin** — `Step=max(1,(abs(Goal-Current)+24)/25)`, tick clamps Goal into
   `[Current-Step, Current+Step]`, 0.02 s timer, End `(0,1,1)` PingPong 2.0, gain label
   `+{value}`, SE GainCoins/LoseCoins.
 * **Score widget data** — `WB_MainGame_Board_Score` `CountUpPlayRate =
-  CountUpLength * EndTime / Duration` (fallback 1.0).
+  1.0 / ((double(Duration) / double(CountUpLength)) / double(EndTime))` when
+  `EndTime>0 && CountUpLength>0 && Duration>0`, else 1.0; `Duration =
+  GetAlcoholUpdateEffectDuration(CountUpLength)` `0x144de95d0` (CDO interval
+  `[0.5f,1.0f]`, count range `[1,5]`).
 * **Hand check** — `BCS_StatusCheckButton::HandleClicked` `0x144e88f00`: phase byte
   `+0x338 == 3` → `OpenHandCheck` `0x144e8d6a0`, else `OpenStatusCheck` `0x144e8e1b0`;
   `IsHandCheckAvailable` `0x144e8d380`.
 
-## Open blockers (15) and next probes
+## Open blockers (13) and next probes
 
 The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 `p07_scoring_model.BLOCKERS`. Summary:
@@ -446,10 +485,8 @@ The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 | `B_OVERKILL_RUNTIME` | H9/U10 | Breakpoint `Overkill_ShowStart 0x144e762c0` during `CS_EVENT_110_00`; capture band + Tick timeline |
 | `B_LEVEL_MULT_RUNTIME` | H7/U08 | Breakpoint `0x144ded330` on live win; log `eax` per level |
 | `B_RULE_UNSERIALIZED` | H6/U07/U11 | Dump live `DA_MainGameRule` CDO via reflection/debugger |
-| `B_BOARD_DURATION` | U13 | Locate `AlcoholUpdateEffectDuration` getter/CDO and break `CountUpPlayRate` write |
 | `B_RANK_HELPER` | U19 | Watchpoint `SoulSubsystem+0x2bc` during rank check; find writer |
 | `B_RANK_PERCENT_BRANCH` | U19 | Load synthetic skill with empty array + percent=1 and compare live rank |
-| `B_SHOW_GROWTH_LEFT` | U16 | Resolve slot-84 exec thunk for `ShowGrowthScreenLeftOnly` and decompile |
 | `B_BP_BYTECODE` | H10/U14 | Cross-check K2 bytecode with agent-4 extraction when pushed |
 | `B_RUNTIME_CAPTURE` | cross-cutting | Integrate agent-24 live before/after save + result capture |
 | `B_AUDIO_ORDER` | U20 | Instrument `PlayManagedSE`/`StopManagedSEOfOwner` timestamps on finish/skip |
@@ -463,7 +500,10 @@ The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 Resolved statically since the earlier draft: `B_LP_START` (H5/U05) —
 `StartNewGameWithDifficulty` fresh reset yields level 1, LP = MaxLP = row 1 LP = 0
 (`analysis/gameplay/p16_agent10_lp_start_evidence.json`); the remaining live check is
-folded into `B_RUNTIME_CAPTURE`.
+folded into `B_RUNTIME_CAPTURE`. fix06 agent-17 also resolved `B_BOARD_DURATION`
+(U13: getter `0x144de95d0`, CDO interval/range, UMG L637-L1588 double formula) and
+`B_SHOW_GROWTH_LEFT` (U16: `ShowGrowthScreenLeftOnly` slot93 override
+`0x144d872c0`), leaving the 13 blockers above.
 
 Runtime/console PASS is **not** claimed for any item above; all statements are
 static exe/data evidence plus deterministic model vectors unless explicitly labeled

@@ -8,12 +8,12 @@ Runs with stdlib unittest or pytest:
 
 The suite covers three layers:
 1. the committed agent-4 oracle vectors are exactly reproducible and the
-   crosscheck against p07's 414 vectors agrees exactly (0 diffs, 0 known
+   crosscheck against p07's 440 vectors agrees exactly (0 diffs, 0 known
    deviations; the former Overkill Tick float ULP and LP fallback VA
    0x14793cae0 typo were fixed in p07 by owner/agent-47);
 2. direct behavioural assertions on H8/U09, H9/U10, U12, U13, U16, U18 and the
    BCS_OverkillBonusWidget state machine, including NaN/zero duration edges;
-3. the static exe/layout/dossier audit (366 checks when the original exe is
+3. the static exe/layout/dossier audit (362 checks when the original exe is
    present). Exe-dependent assertions skip with an explicit reason when the exe
    is absent; layout/dossier checks always run.
 """
@@ -52,18 +52,19 @@ class TestOracleVectors(unittest.TestCase):
         self.assertEqual(stored["task"], "p16")
         self.assertEqual(stored["agent"], "agent-4")
         self.assertEqual(stored["oracle_sha256"], sha256_file(TOOLS_DIR / "p16_agent4_result_ui_oracle.py"))
-        self.assertEqual(len(stored["vectors"]), 145)
-        self.assertEqual(stored["summary"]["total"], 145)
+        self.assertEqual(len(stored["vectors"]), 159)
+        self.assertEqual(stored["summary"]["total"], 159)
         self.assertEqual(
             stored["summary"]["by_unit"],
             {"H4": 7, "H8": 20, "H9": 39, "U04": 7, "U09": 20, "U10": 39, "U12": 18,
-             "U13": 6, "U16": 43, "U18": 12},
+             "U13": 20, "U16": 43, "U18": 12},
         )
         self.assertEqual(
             stored["summary"]["by_runner"],
             {
+                "alcohol_update_effect_duration": 12,
                 "apply_game_over_growth": 4,
-                "board_count_up_play_rate": 5,
+                "board_count_up_play_rate": 7,
                 "board_play_rate_contract": 1,
                 "calc_drink_deck_bonus": 19,
                 "challenge_check": 5,
@@ -114,9 +115,7 @@ class TestOracleVectors(unittest.TestCase):
             [
                 "B_OVERKILL_RUNTIME",
                 "B_COIN_END_SEMANTIC",
-                "B_BOARD_DURATION",
                 "B_RETRY_OPTION_BYTES",
-                "B_SHOW_GROWTH_LEFT",
             ],
         )
         dossier = json.loads(SCORING_RECOVERED_PATH.read_text(encoding="utf-8"))
@@ -127,10 +126,11 @@ class TestOracleVectors(unittest.TestCase):
     def test_p07_crosscheck_is_exactly_frozen(self) -> None:
         # Owner agent-60 fixed both p07 defects (Overkill Tick SSE order and
         # LP fallback VA).  The oracle and all overlapping p07 vectors must now
-        # agree exactly; p07 has 414 vectors (6 H9_U10_115..120 edge vectors).
+        # agree exactly; p07 has 440 vectors (including the 26 executable U13
+        # getter/play-rate vectors added by fix06 agent-17).
         report = oracle.crosscheck_p07(REPO_ROOT)
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["checked"], 107)
+        self.assertEqual(report["checked"], 133)
         self.assertEqual(len(report["diffs"]), 0)
         self.assertEqual(len(report["known"]), 0)
         self.assertEqual(report["unexpected"], [])
@@ -446,15 +446,42 @@ class TestOracleBehaviour(unittest.TestCase):
         self.assertFalse(oracle.wb_coin_is_lose(10, 10))
 
         self.assertEqual(oracle.board_count_up_play_rate(10, 0.5, 2.5), 2.0)
-        self.assertEqual(oracle.board_count_up_play_rate(0, 0.5, 2.0), 0.0)
+        # Exact double UMG formula + guard: length 0/end 0/duration<=0 or NaN
+        # all take the L1588 fallback 1.0.
+        self.assertEqual(oracle.board_count_up_play_rate(0, 0.5, 2.0), 1.0)
         self.assertEqual(oracle.board_count_up_play_rate(5, 1.0, 0.0), 1.0)
         self.assertEqual(oracle.board_count_up_play_rate(5, 1.0, -1.0), 1.0)
-        self.assertAlmostEqual(oracle.board_count_up_play_rate(3, 0.2, 0.3), 2.0, places=5)
+        self.assertEqual(oracle.board_count_up_play_rate(10, 0.0, 2.5), 1.0)
+        self.assertEqual(oracle.board_count_up_play_rate(-3, 0.5, 1.0), 1.0)
+        self.assertEqual(oracle.board_count_up_play_rate(10, float("nan"), 2.5), 1.0)
+        self.assertEqual(oracle.board_count_up_play_rate(10, 0.5, float("nan")), 1.0)
+        self.assertEqual(oracle.board_count_up_play_rate(10, "nan", 2.5), 1.0)
+        self.assertEqual(oracle.board_count_up_play_rate(3, 0.2, 0.3), 1.9999999503294648)
+        # GetAlcoholUpdateEffectDuration 0x144de95d0 SSE lerp.
+        self.assertEqual(
+            [oracle.alcohol_update_effect_duration(n) for n in range(7)],
+            [0.5, 0.5, 0.625, 0.75, 0.875, 1.0, 1.0],
+        )
+        self.assertEqual(oracle.alcohol_update_effect_duration(-5), 0.5)
+        self.assertEqual(oracle.alcohol_update_effect_duration(3, 0.1, 0.7),
+                         0.3999999761581421)
+        self.assertEqual(oracle.alcohol_update_effect_duration(5, 0.5, 1.0, 5, 5), 1.0)
+        self.assertEqual(oracle.alcohol_update_effect_duration(2, 0.5, 1.0, 5, 5), 0.5)
+        self.assertEqual(oracle.alcohol_update_effect_duration(7, 0.5, 1.0, 10, 5),
+                         0.800000011920929)
 
         self.assertIn("max(1, (abs(Goal - Current) + 24) / 25)", oracle.WB_COIN_RUNTIME_METADATA["step"])
         self.assertEqual(oracle.WB_COIN_RUNTIME_METADATA["timer_seconds"], 0.02)
         self.assertEqual(oracle.WB_COIN_RUNTIME_METADATA["se"], ["GainCoins", "LoseCoins"])
-        self.assertEqual(oracle.BOARD_PLAY_RATE_CONTRACT["duration_fallback"], 1.0)
+        self.assertEqual(oracle.BOARD_PLAY_RATE_CONTRACT["fallback"], 1.0)
+        self.assertEqual(
+            oracle.BOARD_PLAY_RATE_CONTRACT["formula"],
+            "1.0 / ((double(Duration) / double(CountUpLength)) / double(EndTime))",
+        )
+        self.assertEqual(
+            oracle.BOARD_PLAY_RATE_CONTRACT["duration_source"],
+            "GetAlcoholUpdateEffectDuration(CountUpLength) 0x144de95d0",
+        )
         self.assertEqual(oracle.BOARD_PLAY_RATE_CONTRACT["layout_animations"], ["Change_INST", "Change_OLD_INST"])
 
     def test_growth_helpers(self) -> None:
@@ -608,7 +635,7 @@ class TestStaticAudit(unittest.TestCase):
         self.assertIn("dossier", groups)
         self.assertGreaterEqual(groups["layout"]["ok"], 90)
         self.assertEqual(groups["layout"]["failed"], 0)
-        self.assertGreaterEqual(groups["dossier"]["ok"], 80)
+        self.assertGreaterEqual(groups["dossier"]["ok"], 75)
         self.assertEqual(groups["dossier"]["failed"], 0)
         # Specific high-value checks must exist and pass by id.
         by_id = {c["id"]: c for c in report["checks"]}
@@ -660,7 +687,7 @@ class TestStaticAudit(unittest.TestCase):
             self.assertIn(group, groups)
             self.assertEqual(groups[group]["ok"], count, group)
             self.assertEqual(groups[group]["failed"], 0, group)
-        self.assertEqual(sum(c["ok"] for c in report["checks"]), 366)
+        self.assertEqual(sum(c["ok"] for c in report["checks"]), 362)
         by_id = {c["id"]: c for c in report["checks"]}
         for cid in (
             "exe.sha256",

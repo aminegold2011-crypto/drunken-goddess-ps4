@@ -1033,12 +1033,13 @@ DG_TEST(board_score_bindings_and_count_steps)
     const std::uint64_t down_hash = render_and_log(rt, "WB_MainGame_Board_Score down");
     DG_CHECK(down_hash != up_hash);
 
-    // U13 CountUpPlayRate algebra via explicit timing: length * EndTime / Duration.
+    // U13 CountUpPlayRate via explicit timing: native double formula
+    // 1.0 / ((double(duration)/double(length))/double(end_time)).
     const auto timed = sui::bind_board_score_timed(rt, 0, 50, 100, 2.0, 4.0, "GOD");
     DG_CHECK(timed.ok);
     DG_CHECK(timed.plan.play_rate_resolved);
-    DG_CHECK_NEAR(timed.plan.play_rate, 25.0, 1e-9);
-    // Non-positive Duration falls back to 1.0.
+    DG_CHECK_EQ(timed.plan.play_rate, 25.0);
+    // Guard false (duration <= 0) falls back to 1.0.
     const auto timed_fallback = sui::bind_board_score_timed(rt, 0, 50, 100, 2.0, 0.0, "GOD");
     DG_CHECK(timed_fallback.ok);
     DG_CHECK_NEAR(timed_fallback.plan.play_rate, 1.0, 1e-9);

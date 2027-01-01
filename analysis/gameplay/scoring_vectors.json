@@ -13,7 +13,7 @@
  },
  "generated_by": "tools/gameplay/p07_validate.py --emit-vectors",
  "model": "tools/gameplay/p07_scoring_model.py",
- "model_sha256": "cd6943953b9fbdfd6063a249125385cb94ef0bb43056468e88faec0769249264",
+ "model_sha256": "a26fff886a2d993ec88823449afce95983137e7156a31180223de1172fc056f2",
  "schema": "dgps4.p07.scoring-vectors.v1",
  "summary": {
   "by_unit": {
@@ -39,7 +39,7 @@
    "U10": 32,
    "U11": 3,
    "U12": 10,
-   "U13": 1,
+   "U13": 27,
    "U14": 14,
    "U15": 109,
    "U16": 39,
@@ -48,7 +48,7 @@
    "U19": 70,
    "U20": 1
   },
-  "total": 414
+  "total": 440
  },
  "task": "p07",
  "vectors": [
@@ -8400,7 +8400,8 @@
      "GetGrowthScreen_delegates": "OnFinishUpdate/OnLevelUp on WB_GameOver_Gauge; OnSkipRequested SkipButton -> WB_LevelUpOk (HelpNavKind=Level)",
      "NotifyGrowthFinished_0x144e65e80": "guard +0x390; clear OnGrowthFinished +0x350; invoke dynamic entries +0x380/+0x388; clear array",
      "ResolveRetryButtonText_0x144e65ec0": "hide(+0x340)->empty; nonempty override(+0x330)->override; else default FText arg",
-     "ShowGrowthScreen_0x144d86f30": "sets IsLevelUpOnly (+0x328)=0; setter 0x144e65f60 stores RetryText override (+0x330); builds WB_GameOver",
+     "ShowGrowthScreenLeftOnly_0x144d872c0": "slot93 (+0x2e8) override run after ShowGrowthScreen shared exec: copies default empty FText (0x1411ffe80) into RetryText (+0x330) and sets hide byte +0x340=1; ResolveRetryButtonText 0x144e65ec0 returns empty; RetryText override unreachable",
+     "ShowGrowthScreen_0x144d86f30": "sets IsLevelUpOnly (+0x328)=0 via SetLevelUpOnly 0x144e65f50; setter 0x144e65f60 stores RetryText override (+0x330); builds WB_GameOver; calls slot93 (+0x2e8)",
      "ShowLevelUp_0x144d890b0": "sets IsLevelUpOnly (+0x328)=1; shows WB_LevelUpOk"
     }
    },
@@ -13177,8 +13178,11 @@
   {
    "expected": {
     "widgets.WB_MainGame_Board_Score": {
-     "blocker": "B_BOARD_DURATION",
-     "count_up_play_rate": "CountUpLength * EndTime / Duration (fallback 1.0)"
+     "count_up_length": "int32 Abs_Int(AlcoholCurrent - AlcoholPrevious)",
+     "count_up_play_rate": "1.0/((double(Duration)/double(CountUpLength))/double(EndTime)) when EndTime>0 && CountUpLength>0 && Duration>0 else 1.0",
+     "duration": "float32 GetAlcoholUpdateEffectDuration(CountUpLength) 0x144de95d0",
+     "duration_getter": "lerp(0.5f,1.0f,clamp((length-1)/4,0,1)) SSE; CDO interval [0.5f,1.0f], count range [1,5]",
+     "end_time": "float32 Change->WidgetAnimation.GetEndTime()"
     }
    },
    "id": "U13_001_board_play_rate_metadata",
@@ -13188,6 +13192,330 @@
     ]
    },
    "runner": "result_flow_snapshot",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.5,
+   "id": "U13_002_duration_default_len0",
+   "inputs": {
+    "count_up_length": 0
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.5,
+   "id": "U13_003_duration_default_len1",
+   "inputs": {
+    "count_up_length": 1
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.625,
+   "id": "U13_004_duration_default_len2",
+   "inputs": {
+    "count_up_length": 2
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.75,
+   "id": "U13_005_duration_default_len3",
+   "inputs": {
+    "count_up_length": 3
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.875,
+   "id": "U13_006_duration_default_len4",
+   "inputs": {
+    "count_up_length": 4
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_007_duration_default_len5",
+   "inputs": {
+    "count_up_length": 5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_008_duration_default_len6",
+   "inputs": {
+    "count_up_length": 6
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.5,
+   "id": "U13_009_duration_default_negative_count",
+   "inputs": {
+    "count_up_length": -5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.40000003576278687,
+   "id": "U13_010_duration_custom_interval_range",
+   "inputs": {
+    "count_up_length": 7,
+    "interval_max": 0.6,
+    "interval_min": 0.2,
+    "max_count": 11,
+    "min_count": 3
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.3999999761581421,
+   "id": "U13_011_duration_non_dyadic_interval",
+   "inputs": {
+    "count_up_length": 3,
+    "interval_max": 0.7,
+    "interval_min": 0.1
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_012_duration_zero_range_nan_saturates_high",
+   "inputs": {
+    "count_up_length": 5,
+    "max_count": 5,
+    "min_count": 5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_013_duration_zero_range_inf_saturates_high",
+   "inputs": {
+    "count_up_length": 9,
+    "max_count": 5,
+    "min_count": 5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.5,
+   "id": "U13_014_duration_zero_range_neg_inf_saturates_low",
+   "inputs": {
+    "count_up_length": 2,
+    "max_count": 5,
+    "min_count": 5
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_015_duration_int32_wrap_range",
+   "inputs": {
+    "count_up_length": 0,
+    "max_count": 2147483647,
+    "min_count": -2147483648
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 0.800000011920929,
+   "id": "U13_016_duration_negative_range",
+   "inputs": {
+    "count_up_length": 7,
+    "max_count": 5,
+    "min_count": 10
+   },
+   "runner": "alcohol_update_effect_duration",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 2.0,
+   "id": "U13_020_play_rate_positive",
+   "inputs": {
+    "count_up_length": 10,
+    "duration": 2.5,
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_021_play_rate_zero_length",
+   "inputs": {
+    "count_up_length": 0,
+    "duration": 2.0,
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_022_play_rate_zero_end_time",
+   "inputs": {
+    "count_up_length": 10,
+    "duration": 2.5,
+    "end_time": 0.0
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_023_play_rate_zero_duration",
+   "inputs": {
+    "count_up_length": 5,
+    "duration": 0.0,
+    "end_time": 1.0
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_024_play_rate_negative_duration",
+   "inputs": {
+    "count_up_length": 5,
+    "duration": -1.0,
+    "end_time": 1.0
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_025_play_rate_negative_length",
+   "inputs": {
+    "count_up_length": -3,
+    "duration": 1.0,
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_026_play_rate_nan_end_time",
+   "inputs": {
+    "count_up_length": 10,
+    "duration": 2.5,
+    "end_time": "nan"
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.0,
+   "id": "U13_027_play_rate_nan_duration",
+   "inputs": {
+    "count_up_length": 10,
+    "duration": "nan",
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1.9999999503294648,
+   "id": "U13_028_play_rate_non_dyadic_exact_double",
+   "inputs": {
+    "count_up_length": 3,
+    "duration": 0.3,
+    "end_time": 0.2
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 2.0,
+   "id": "U13_029_play_rate_default_getter_duration",
+   "inputs": {
+    "count_up_length": 3,
+    "duration": 0.75,
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
+   "units": [
+    "U13"
+   ]
+  },
+  {
+   "expected": 1073741823.5,
+   "id": "U13_030_play_rate_int32_max_length",
+   "inputs": {
+    "count_up_length": 2147483647,
+    "duration": 1.0,
+    "end_time": 0.5
+   },
+   "runner": "board_count_up_play_rate",
    "units": [
     "U13"
    ]

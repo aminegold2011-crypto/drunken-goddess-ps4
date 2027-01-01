@@ -55,25 +55,32 @@ RULE_CDO_DEFAULTS: Dict[int, Any] = {
     0x80: 1.0,    # HardModifiers.SoulCostMultiplier
     0x84: 1.0,    # HardModifiers.XPMultiplier (used by GetEffectiveTotalXP when Hard)
     0x88: 1.5,    # HardModifiers.FamAlcoholMaxMultiplier (serialized 1.5; ctor 1.0)
-    0xD8: 100,
-    0xDC: 100,
-    0xE0: 300,    # InitialCoins
+    # Property declaration order (BCS_MainGameRuleDataAsset index 8..16):
+    # TrickCancelButtonZOrder, InitialCoins, ChallengeInitialCoins, MaxCoins,
+    # HandDiscardCoinPerCard, OverkillAlcoholMargin, OverkillCoinPerAlcohol,
+    # InitialAlcoholMax, MaxAlcoholMax. The ctor writes 0xD8..0xF8 in order.
+    0xD8: 100,    # TrickCancelButtonZOrder
+    0xDC: 100,    # InitialCoins
+    0xE0: 300,    # ChallengeInitialCoins
     0xE4: 999,    # MaxCoins
     0xE8: 20,     # HandDiscardCoinPerCard
     0xEC: 10,     # OverkillAlcoholMargin
     0xF0: 5,      # OverkillCoinPerAlcohol
     0xF4: 14,     # InitialAlcoholMax (ctor 10, shipped DA_MainGameRule serializes 14)
     0xF8: 99,     # MaxAlcoholMax
-    0x110: 3,
+    0x110: 3,     # InitialCurrentSkillItemCount (index 18)
     0x120: 5,     # GameLevelDatas.Num() (serialized 5; TArray ptr at +0x118)
     0x180: 0,     # MaxPlayerLevelOverride (values < 1 ignored)
     0x184: 10,
     0x188: 50,
     0x18C: 50,
     0x190: 60,
+    # AlcoholUpdateEffectDuration FloatInterval (index 30) at +0x1b8/+0x1bc.
     0x1B8: 0.5,
     0x1BC: 1.0,
     0x1F8: 3,
+    # AlcoholUpdateEffectChangeAmountRange Int32Interval (index 34) at
+    # +0x1fc/+0x200, read by GetAlcoholUpdateEffectDuration 0x144de95d0.
     0x1FC: 1,
     0x200: 5,
     0x204: 5,
@@ -336,13 +343,6 @@ BLOCKERS: Dict[str, Dict[str, str]] = {
         "next_probe": "Dump the live DA_MainGameRule CDO via UE reflection or debugger to confirm which "
                       "constructor defaults survive the shipped data asset.",
     },
-    "B_BOARD_DURATION": {
-        "title": "AlcoholUpdateEffectDuration FloatInterval is un-serialized and its getter is not mapped",
-        "detail": "WB_MainGame_Board_Score CountUpPlayRate algebra / FloatInterval getter fallback owned by "
-                  "helper agent-27 (pending).",
-        "next_probe": "Find the getter for AlcoholUpdateEffectDuration, dump its CDO FloatInterval and "
-                      "breakpoint WB_MainGame_Board_Score's CountUpPlayRate assignment.",
-    },
     "B_RANK_HELPER": {
         "title": "RankAdjustmentHelper returns soul[+0x2bc]; semantic writer of that field is unresolved",
         "detail": "RankAdjustmentHelper 0x144dce9d0 returns 0 unless this/item non-null, item is not "
@@ -363,13 +363,6 @@ BLOCKERS: Dict[str, Dict[str, str]] = {
                   "OffsetFromAlcoholMax) or have empty arrays with RequiredAlcohol=0 (IDs 0101..0204).",
         "next_probe": "Load a synthetic skill data asset with empty RankRequiredAlcohol and percent=1 and "
                       "compare a live GetEffectiveTrickRank against the synthetic vectors here.",
-    },
-    "B_SHOW_GROWTH_LEFT": {
-        "title": "ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded",
-        "detail": "CS_EVENT_CHALLENGE_100_00 and CS_EVENT_END10_00 execute ShowGrowthScreenLeftOnly; its exec "
-                  "thunk/body and the exact GrowthScreen fields it sets were not recovered in p07.",
-        "next_probe": "Resolve the command class via its slot-84 exec thunk (p06 command table) and decompile "
-                      "the exec body; compare with ShowGrowthScreen 0x144d86f30 (sets +0x328=0).",
     },
     "B_BP_BYTECODE": {
         "title": "Result-screen blueprint bytecode (BP_ChobiCommand_AddCoinBattleWin_C etc.) relies on peer evidence",
@@ -479,6 +472,17 @@ def _divss(a: float, b: float) -> float:
     if math.isinf(b):
         return math.copysign(0.0, a) * math.copysign(1.0, b)
     return f32(a / b)
+
+
+def _f64_div(a: float, b: float) -> float:
+    """IEEE-754 binary64 DIVSD without Python ZeroDivisionError."""
+    a = float(a)
+    b = float(b)
+    if b == 0.0:
+        if a == 0.0 or math.isnan(a):
+            return float("nan")
+        return math.copysign(float("inf"), a) * math.copysign(1.0, b)
+    return a / b
 
 
 def _f32_finite_nonneg_or_one(x: float) -> float:
@@ -2388,6 +2392,65 @@ def wb_coin_tick(current: int, goal: int) -> int:
 
 
 # ---------------------------------------------------------------------------
+# U13: BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration +
+# WB_MainGame_Board_Score CountUpPlayRate
+# ---------------------------------------------------------------------------
+
+def alcohol_update_effect_duration(
+    count_up_length: int,
+    interval_min: float = 0.5,
+    interval_max: float = 1.0,
+    min_count: int = 1,
+    max_count: int = 5,
+) -> float:
+    """BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration 0x144de95d0.
+
+    Native SSE order:
+      r8d = [rcx+0x1fc] (min_count); edx = count - r8d (int32 wrap);
+      eax = [rcx+0x200] (max_count); eax -= r8d (int32 wrap);
+      xmm3 = [rcx+0x1b8] (interval_min); xmm2 = [rcx+0x1bc] (interval_max);
+      xmm2 = subss(xmm2, xmm3) (span);
+      xmm0 = divss(cvtdq2ps(diff), cvtdq2ps(range));
+      xmm0 = minss(xmm0, [0x146926338]=1.0f) (NaN -> 1.0f);
+      xmm0 = maxss(xmm0, 0.0f);
+      return addss(mulss(xmm0, span), interval_min).
+
+    CDO defaults: FloatInterval AlcoholUpdateEffectDuration [0.5f, 1.0f] and
+    Int32Interval AlcoholUpdateEffectChangeAmountRange [1, 5].
+    """
+    diff = s32(int(count_up_length) - int(min_count))
+    rng = s32(int(max_count) - int(min_count))
+    lo = f32(interval_min)
+    hi = f32(interval_max)
+    span = f32(hi - lo)
+    t = _divss(f32(float(diff)), f32(float(rng)))
+    t = _minss(t, 1.0)
+    t = _maxss(t, 0.0)
+    return f32(f32(t * span) + lo)
+
+
+def board_count_up_play_rate(count_up_length: int, end_time: float,
+                             duration: float) -> float:
+    """WB_MainGame_Board_Score.ExecuteUbergraph CountUpPlayRate (UMG L637-L1588).
+
+    CountUpLength is int32 Abs_Int(AlcoholCurrent - AlcoholPrevious);
+    EndTime is float32 Change->WidgetAnimation.GetEndTime(); Duration is
+    float32 GetAlcoholUpdateEffectDuration(CountUpLength) 0x144de95d0.
+
+    L826/L864/L1038/L1114 guard in double after float32->double implicit casts:
+    end_time > 0 && length > 0 && duration > 0. Any false/NaN edge jumps to
+    L1588 (CountUp PlayRate = 1.0). The true branch is exact double arithmetic:
+      (double(duration) / double(length)) / double(end_time), then 1.0 / that.
+    """
+    length = s32(int(count_up_length))
+    end = f32(end_time)
+    dur = f32(duration)
+    if not (float(end) > 0.0) or length <= 0 or not (float(dur) > 0.0):
+        return 1.0
+    return _f64_div(1.0, _f64_div(_f64_div(float(dur), float(length)), float(end)))
+
+
+# ---------------------------------------------------------------------------
 # Result-screen composition flow (peer-verified bytecode, see JSON)
 # ---------------------------------------------------------------------------
 
@@ -2444,8 +2507,14 @@ RESULT_FLOW = {
         "HideOverkillBonus": ["ActiveWidget", "RequiredContextClass", "ActiveInstance"],
     },
     "native_show_flows": {
-        "ShowGrowthScreen_0x144d86f30": "sets IsLevelUpOnly (+0x328)=0; setter "
-            "0x144e65f60 stores RetryText override (+0x330); builds WB_GameOver",
+        "ShowGrowthScreen_0x144d86f30": "sets IsLevelUpOnly (+0x328)=0 via "
+            "SetLevelUpOnly 0x144e65f50; setter 0x144e65f60 stores RetryText "
+            "override (+0x330); builds WB_GameOver; calls slot93 (+0x2e8)",
+        "ShowGrowthScreenLeftOnly_0x144d872c0": "slot93 (+0x2e8) override run "
+            "after ShowGrowthScreen shared exec: copies default empty FText "
+            "(0x1411ffe80) into RetryText (+0x330) and sets hide byte +0x340=1; "
+            "ResolveRetryButtonText 0x144e65ec0 returns empty; RetryText "
+            "override unreachable",
         "ShowLevelUp_0x144d890b0": "sets IsLevelUpOnly (+0x328)=1; shows WB_LevelUpOk",
         "ResolveRetryButtonText_0x144e65ec0": "hide(+0x340)->empty; nonempty override(+0x330)->"
             "override; else default FText arg",
@@ -2500,8 +2569,11 @@ RESULT_FLOW = {
             "se": ["GainCoins", "LoseCoins"],
         },
         "WB_MainGame_Board_Score": {
-            "count_up_play_rate": "CountUpLength * EndTime / Duration (fallback 1.0)",
-            "blocker": "B_BOARD_DURATION",
+            "count_up_play_rate": "1.0/((double(Duration)/double(CountUpLength))/double(EndTime)) when EndTime>0 && CountUpLength>0 && Duration>0 else 1.0",
+            "count_up_length": "int32 Abs_Int(AlcoholCurrent - AlcoholPrevious)",
+            "end_time": "float32 Change->WidgetAnimation.GetEndTime()",
+            "duration": "float32 GetAlcoholUpdateEffectDuration(CountUpLength) 0x144de95d0",
+            "duration_getter": "lerp(0.5f,1.0f,clamp((length-1)/4,0,1)) SSE; CDO interval [0.5f,1.0f], count range [1,5]",
         },
         "WB_MainGame_DrinkDeckBonus": {
             "labels": ["SYS_05BTN_ING_010", "SYS_05BTN_ING_011", "SYS_05BTN_ING_012", "SYS_05BTN_ING_013"],

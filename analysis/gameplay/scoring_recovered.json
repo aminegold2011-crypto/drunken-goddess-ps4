@@ -4,10 +4,6 @@
    "next_probe": "Instrument PlayManagedSE / StopManagedSEOfOwner with timestamps on a live win with and without skip; compare observed order with bytecode.",
    "title": "WB_GameOver_Gauge audio ordering at gauge finish/skip is bytecode-only"
   },
-  "B_BOARD_DURATION": {
-   "next_probe": "Find the getter for AlcoholUpdateEffectDuration, dump its CDO FloatInterval and breakpoint WB_MainGame_Board_Score's CountUpPlayRate assignment.",
-   "title": "AlcoholUpdateEffectDuration FloatInterval is un-serialized and its getter is not mapped"
-  },
   "B_BP_BYTECODE": {
    "next_probe": "Cross-check the decoded K2 bytecode against agent-4's independent extraction when origin/agent-4/help-p07 is pushed.",
    "title": "Result-screen blueprint bytecode (BP_ChobiCommand_AddCoinBattleWin_C etc.) relies on peer evidence"
@@ -55,15 +51,10 @@
   "B_RUNTIME_CAPTURE": {
    "next_probe": "Integrate agent-24's live capture when pushed: read Coins/TotalXP/PlayerLevel/LP/Difficulty/RunAlcoholConsumed from the autosave before/after a round and compare with p07 vectors.",
    "title": "No live before/after save + result screen capture in this owner deliverable"
-  },
-  "B_SHOW_GROWTH_LEFT": {
-   "next_probe": "Resolve the command class via its slot-84 exec thunk (p06 command table) and decompile the exec body; compare with ShowGrowthScreen 0x144d86f30 (sets +0x328=0).",
-   "title": "ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded"
   }
  },
  "global_blockers": [
   "B_AUDIO_ORDER",
-  "B_BOARD_DURATION",
   "B_BP_BYTECODE",
   "B_BUST_BRANCH",
   "B_COIN_END_SEMANTIC",
@@ -75,8 +66,7 @@
   "B_RANK_PERCENT_BRANCH",
   "B_RETRY_OPTION_BYTES",
   "B_RULE_UNSERIALIZED",
-  "B_RUNTIME_CAPTURE",
-  "B_SHOW_GROWTH_LEFT"
+  "B_RUNTIME_CAPTURE"
  ],
  "helper_evidence": {
   "agent-14": {
@@ -84,6 +74,11 @@
    "commit": "6944687",
    "report": "reports/helpers/p07-agent-14.md",
    "summary": "188 exe checks, 15 data checks, 283 vectors; default difficulty modifiers, victory coin reward/multipliers, rank functions, 18 skill assets, 5 game levels."
+  },
+  "agent-17": {
+   "branch": "agent-17/help-fix06",
+   "report": "reports/helpers/fix06-agent-17.md",
+   "summary": "Resolved U13 from the shipping exe + WB_MainGame_Board_Score.ExecuteUbergraph UMG bytecode: GetAlcoholUpdateEffectDuration 0x144de95d0 SSE lerp (CDO interval [0.5f,1.0f], count range [1,5]) and exact double CountUpPlayRate formula/guard; corrected U11 MainGameRule property/offset labels from declaration order + ctor stores; decoded ShowGrowthScreenLeftOnly slot93 override 0x144d872c0; removed B_BOARD_DURATION/B_SHOW_GROWTH_LEFT; added U13 vectors (414->440) and exe probe evidence."
   },
   "agent-36": {
    "branch": "origin/agent-36/help-p07",
@@ -109,7 +104,7 @@
   },
   "pending_helpers": {
    "agent-24": "live runtime capture (represented by B_RUNTIME_CAPTURE)",
-   "agent-27": "U13 PlayRate / ShowGrowthScreenLeftOnly / U20 audio (B_BOARD_DURATION, B_SHOW_GROWTH_LEFT, B_AUDIO_ORDER)",
+   "agent-27": "U20 audio ordering (B_AUDIO_ORDER)",
    "agent-4": "result-screen composition/BP bytecode (B_BP_BYTECODE, B_BUST_BRANCH)",
    "agent-46": "U12 WB_Coin + independent vectors (B_COIN_END_SEMANTIC)",
    "agent-7": "progression lifecycle/save difficulty/LP base/initial coins (B_DIFFICULTY_SAVE, B_LP_START)"
@@ -1000,6 +995,7 @@
    "evidence": [
     "MainGameRule ctor 0x144de7ff0",
     "main_game_rule.json",
+    "analysis/gameplay/asset_probe.json BCS_MainGameRuleDataAsset declaration order",
     "GetDefaultDifficultyModifiers 0x144de61c0",
     "analysis/gameplay/scoring_vectors.json H6/U07"
    ],
@@ -1009,11 +1005,12 @@
     "add_coin"
    ],
    "helper_refs": [
-    "agent-14"
+    "agent-14",
+    "agent-17"
    ],
    "id": "U11",
    "native_functions": {},
-   "recovered": "MainGameRule ctor 0x144de7ff0/CDO defaults recovered for core scoring fields: InitialCoins(+0xe0)=300, MaxCoins(+0xe4)=999, OverkillAlcoholMargin(+0xec)=10, OverkillCoinPerAlcohol(+0xf0)=5, InitialAlcoholMax(+0xf4)=14 (also serialized as 14), MaxAlcoholMax(+0xf8)=99, GameLevelDatas(+0x120).count=5, MaxPlayerLevelOverride(+0x180)=0, HardModifiers.XPMultiplier(+0x84)=1.0. The shipped main_game_rule.json serializes only InitialAlcoholMax=14, HardModifiers (3 arrays/scalars) and 5 GameLevelDatas refs; 30 declared properties remain un-serialized (e.g. AlcoholUpdateEffectDuration, InitialCoins, MaxCoins) and rely on CDO defaults until a live DA dump confirms them.",
+   "recovered": "MainGameRule ctor 0x144de7ff0/CDO defaults recovered for core scoring fields. Property declaration order (BCS_MainGameRuleDataAsset index 8..16: TrickCancelButtonZOrder, InitialCoins, ChallengeInitialCoins, MaxCoins, HandDiscardCoinPerCard, OverkillAlcoholMargin, OverkillCoinPerAlcohol, InitialAlcoholMax, MaxAlcoholMax) maps 1:1 to the ctor stores at +0xd8..+0xf8: TrickCancelButtonZOrder(+0xd8)=100, InitialCoins(+0xdc)=100, ChallengeInitialCoins(+0xe0)=300, MaxCoins(+0xe4)=999, HandDiscardCoinPerCard(+0xe8)=20, OverkillAlcoholMargin(+0xec)=10, OverkillCoinPerAlcohol(+0xf0)=5, InitialAlcoholMax(+0xf4)=10 in the ctor and 14 serialized in shipped DA_MainGameRule, MaxAlcoholMax(+0xf8)=99. Also InitialCurrentSkillItemCount(+0x110)=3 (index 18), GameLevelDatas(+0x120).count=5 (index 19), MaxPlayerLevelOverride(+0x180)=0 (index 23), AlcoholUpdateEffectDuration(+0x1b8/+0x1bc)=[0.5f,1.0f] (FloatInterval index 30), AlcoholUpdateEffectChangeAmountRange(+0x1fc/+0x200)=[1,5] (Int32Interval index 34), HardModifiers.XPMultiplier(+0x84)=1.0. The shipped main_game_rule.json serializes only InitialAlcoholMax=14, HardModifiers (3 arrays/scalars) and 5 GameLevelDatas refs; 30 declared properties remain un-serialized and rely on CDO defaults until a live DA dump confirms them.",
    "status": "partial",
    "title": "30 un-serialized DA_MainGameRule properties and per-level fields",
    "vectors": [
@@ -1057,27 +1054,57 @@
    ]
   },
   "U13": {
-   "blockers": [
-    "B_BOARD_DURATION"
-   ],
-   "confidence": "medium",
+   "blockers": [],
+   "confidence": "high",
    "evidence": [
-    "RESULT_FLOW.widgets.WB_MainGame_Board_Score (count_up_play_rate)",
+    "WB_MainGame_Board_Score.ExecuteUbergraph UMG lift L637-L1588 (CountUpPlayRate guard and double formula)",
+    "BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration 0x144de95d0",
+    "MainGameRule ctor 0x144de7ff0 CDO (+0x1b8=0.5f, +0x1bc=1.0f, +0x1fc=1, +0x200=5)",
+    "analysis/gameplay/asset_probe.json property order (AlcoholUpdateEffectDuration index 30 FloatInterval +0x1b8/+0x1bc; AlcoholUpdateEffectChangeAmountRange index 34 Int32Interval +0x1fc/+0x200)",
     "analysis/gameplay/scoring_vectors.json U13"
    ],
    "functions": [
+    "alcohol_update_effect_duration",
+    "board_count_up_play_rate",
     "result_flow_snapshot"
    ],
    "helper_refs": [
+    "agent-17",
     "agent-27(active)"
    ],
    "id": "U13",
    "native_functions": {},
-   "recovered": "WB_MainGame_Board_Score sets CountUpPlayRate = CountUpLength * EndTime / Duration with fallback 1.0 when Duration is not positive; Duration comes from the un-serialized AlcoholUpdateEffectDuration FloatInterval whose getter/CDO value has not been mapped (blocked).",
-   "status": "partial",
+   "recovered": "WB_MainGame_Board_Score.ExecuteUbergraph (export 2, UMG lift L637-L1588): CountUpLength = Abs_Int(AlcoholCurrent - AlcoholPrevious) int32; EndTime = Change->WidgetAnimation.GetEndTime() float32 (L747/L1203); Duration = GetAlcoholUpdateEffectDuration(CountUpLength) float32 (L928/L1283, native 0x144de95d0). Guard L826/L864/L1038/L1114 compares in double after float32->double casts: EndTime > 0 && CountUpLength > 0 && Duration > 0; the false/NaN branch L1588 sets CountUp PlayRate = 1.0. True branch L1166-L1560 is double arithmetic in this exact order: 1.0 / ((double(Duration) / double(CountUpLength)) / double(EndTime)), stored to double CountUp PlayRate and implicitly narrowed to float32 PlaybackSpeed at L2568. GetAlcoholUpdateEffectDuration 0x144de95d0: diff=s32(count-[rcx+0x1fc]); range=s32([rcx+0x200]-min); span=subss([rcx+0x1bc],[rcx+0x1b8]); t=divss(cvtdq2ps(diff),cvtdq2ps(range)); t=minss(t,1.0f @0x146926338) (NaN -> 1.0f); t=maxss(t,0.0f); return addss(mulss(t,span),[rcx+0x1b8]). CDO defaults from ctor 0x144de7ff0: +0x1b8=0.5f, +0x1bc=1.0f, +0x1fc=1, +0x200=5 (FloatInterval AlcoholUpdateEffectDuration index 30; Int32Interval AlcoholUpdateEffectChangeAmountRange index 34).",
+   "status": "resolved",
    "title": "Board CountUpPlayRate algebra and AlcoholUpdateEffectDuration",
    "vectors": [
-    "U13_001_board_play_rate_metadata"
+    "U13_001_board_play_rate_metadata",
+    "U13_002_duration_default_len0",
+    "U13_003_duration_default_len1",
+    "U13_004_duration_default_len2",
+    "U13_005_duration_default_len3",
+    "U13_006_duration_default_len4",
+    "U13_007_duration_default_len5",
+    "U13_008_duration_default_len6",
+    "U13_009_duration_default_negative_count",
+    "U13_010_duration_custom_interval_range",
+    "U13_011_duration_non_dyadic_interval",
+    "U13_012_duration_zero_range_nan_saturates_high",
+    "U13_013_duration_zero_range_inf_saturates_high",
+    "U13_014_duration_zero_range_neg_inf_saturates_low",
+    "U13_015_duration_int32_wrap_range",
+    "U13_016_duration_negative_range",
+    "U13_020_play_rate_positive",
+    "U13_021_play_rate_zero_length",
+    "U13_022_play_rate_zero_end_time",
+    "U13_023_play_rate_zero_duration",
+    "U13_024_play_rate_negative_duration",
+    "U13_025_play_rate_negative_length",
+    "U13_026_play_rate_nan_end_time",
+    "U13_027_play_rate_nan_duration",
+    "U13_028_play_rate_non_dyadic_exact_double",
+    "U13_029_play_rate_default_getter_duration",
+    "U13_030_play_rate_int32_max_length"
    ]
   },
   "U14": {
@@ -1286,8 +1313,7 @@
   },
   "U16": {
    "blockers": [
-    "B_RETRY_OPTION_BYTES",
-    "B_SHOW_GROWTH_LEFT"
+    "B_RETRY_OPTION_BYTES"
    ],
    "confidence": "high",
    "evidence": [
@@ -1301,7 +1327,9 @@
     "SetupChallengeGameOver 0x144e65fd0",
     "NotifyGrowthFinished 0x144e65e80",
     "ApplyGameOverGrowth 0x144e05ce0",
-    "analysis/gameplay/scoring_vectors.json U16"
+    "analysis/gameplay/scoring_vectors.json U16",
+    "ShowGrowthScreen shared exec 0x144d86f30 (vtable slot84, ShowGrowthScreen vtable 0x14788a288 slot93 0x144479830 = ret 0)",
+    "ShowGrowthScreenLeftOnly slot93 override 0x144d872c0 (vtable 0x14788a5c8 slot84 0x144d86f30)"
    ],
    "functions": [
     "resolve_retry_button_text",
@@ -1315,12 +1343,13 @@
    ],
    "helper_refs": [
     "agent-56",
+    "agent-17",
     "agent-27(active)",
     "agent-4(active)"
    ],
    "id": "U16",
    "native_functions": {},
-   "recovered": "ResolveRetryButtonText 0x144e65ec0: if hide byte (+0x340)!=0 -> empty; else if override FText (+0x330) non-empty -> override; else default FText arg. IsLevelUpOnly 0x144d23aa0 tests low byte of +0x328 only; SetLevelUpOnly 0x144e65f50 (setter 0x144e65f60) preserves upper bytes, writes byte +0x328 and stores RetryText at +0x330. ShowGrowthScreen 0x144d86f30 sets IsLevelUpOnly=0; ShowLevelUp 0x144d890b0 sets =1. GetRetryOpenLevelOptions 0x144e65a70: no GI/subsystem -> 'From=NewGame?'; ChallengeCheck (subsystem byte +0x3f0 !=0 && !demo, 0x144e0c370) -> ''; byte +0x1b7 -> 'From=Continue?'; byte +0x1d4 or +0x1b5 -> ''; else 'From=NewGame?'. SetupChallengeGameOver 0x144e65fd0; NotifyGrowthFinished 0x144e65e80 guards +0x390, clears delegate +0x350, invokes dynamic entries +0x380/+0x388 then clears; ApplyGameOverGrowth 0x144e05ce0 copies/resets 0x100 bytes, sets +0x41c=1 and returns status +0x2c=0x80, +0x30=-1. ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded and controlling bytes +0x1b7/+0x1d4/+0x1b5 writers unresolved.",
+   "recovered": "ResolveRetryButtonText 0x144e65ec0: if hide byte (+0x340)!=0 -> empty; else if override FText (+0x330) non-empty -> override; else default FText arg. IsLevelUpOnly 0x144d23aa0 tests low byte of +0x328 only; SetLevelUpOnly 0x144e65f50 (setter 0x144e65f60) preserves upper bytes, writes byte +0x328 and stores RetryText at +0x330. ShowGrowthScreen 0x144d86f30 sets IsLevelUpOnly=0, stores command RetryText via 0x144e65f60, builds WB_GameOver and calls vtable slot93 (+0x2e8); for ShowGrowthScreen that override is 0x144479830 (ret 0). ShowGrowthScreenLeftOnly shares 0x144d86f30 and overrides slot93 with 0x144d872c0: copies the global default empty FText (0x1411ffe80) into RetryText (+0x330) via 0x144e65f60 and sets hide byte +0x340=1, so ResolveRetryButtonText returns empty for exec 74/105 and the RetryText override is unreachable. ShowLevelUp 0x144d890b0 sets IsLevelUpOnly=1. GetRetryOpenLevelOptions 0x144e65a70: no GI/subsystem -> 'From=NewGame?'; ChallengeCheck (subsystem byte +0x3f0 !=0 && !demo, 0x144e0c370) -> ''; byte +0x1b7 -> 'From=Continue?'; byte +0x1d4 or +0x1b5 -> ''; else 'From=NewGame?'. SetupChallengeGameOver 0x144e65fd0; NotifyGrowthFinished 0x144e65e80 guards +0x390, clears delegate +0x350, invokes dynamic entries +0x380/+0x388 then clears; ApplyGameOverGrowth 0x144e05ce0 copies/resets 0x100 bytes, sets +0x41c=1 and returns status +0x2c=0x80, +0x30=-1. Controlling bytes +0x1b7/+0x1d4/+0x1b5 writers unresolved (B_RETRY_OPTION_BYTES).",
    "status": "partial",
    "title": "ResolveRetryButtonText and IsLevelUpOnly native logic",
    "vectors": [
@@ -1577,7 +1606,7 @@
    ]
   }
  },
- "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-47, agent-56, agent-45) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 414 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
+ "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-47, agent-56, agent-45, agent-17) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 440 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
  "schema": "dgps4.p07.scoring-recovered.v1",
  "source_of_truth": {
   "cooked_data": "analysis/gameplay/extracted/data (extracted from original C:\\dgps4-cache\\original)",
@@ -1595,12 +1624,12 @@
  },
  "summary": {
   "blocked": 0,
-  "blockers": 15,
+  "blockers": 13,
   "items": 30,
-  "partial": 12,
-  "resolved": 18,
-  "vectors": 414,
-  "vectors_referenced": 414
+  "partial": 11,
+  "resolved": 19,
+  "vectors": 440,
+  "vectors_referenced": 440
  },
  "task": "p07",
  "title": "Scoring, difficulty, rank and result-screen logic recovered from the original shipping exe",

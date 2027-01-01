@@ -8,7 +8,8 @@ cross-check ``dg_scoring_ui`` (and its additive recovered composition module):
 * H9/U10 ``GetExcessAlcohol`` / ``IsFamOverkill`` and the native
   ``BCS_OverkillBonusWidget`` composition + slide/fade state machine
 * U12 ``WB_Coin`` step/tick algebra + static metadata
-* U13 ``WB_MainGame_Board_Score`` CountUpPlayRate algebra (B_BOARD_DURATION)
+* U13 ``BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration`` 0x144de95d0
+  and ``WB_MainGame_Board_Score`` CountUpPlayRate double algebra (UMG L637-L1588)
 * U16 ``ResolveRetryButtonText`` / level-up byte / retry options / growth
   helpers and H4 four-descriptor level-param table
 * WB_GameOver -> WB_Choise recovered result-flow contract (UseMoney=false)
@@ -261,10 +262,19 @@ WB_COIN_RUNTIME_METADATA = {
 }
 
 BOARD_PLAY_RATE_CONTRACT = {
-    "formula": "CountUpLength * EndTime / Duration",
-    "duration_fallback": 1.0,
-    "duration_source": "MainGameRule.AlcoholUpdateEffectDuration (un-serialized)",
-    "blocker": "B_BOARD_DURATION",
+    "formula": "1.0 / ((double(Duration) / double(CountUpLength)) / double(EndTime))",
+    "guard": "double(EndTime) > 0 && CountUpLength > 0 && double(Duration) > 0",
+    "fallback": 1.0,
+    "duration_source": "GetAlcoholUpdateEffectDuration(CountUpLength) 0x144de95d0",
+    "duration_defaults": {
+        "interval_min": 0.5,
+        "interval_max": 1.0,
+        "min_count": 1,
+        "max_count": 5,
+    },
+    "duration_formula": "addss(mulss(maxss(minss(divss(float(diff), float(range)), 1.0f), 0.0f), subss(max_interval, min_interval)), min_interval)",
+    "count_up_length_source": "Abs_Int(AlcoholCurrent - AlcoholPrevious)",
+    "end_time_source": "Change->WidgetAnimation.GetEndTime()",
     "layout_animations": ["Change_INST", "Change_OLD_INST"],
     "layout_binding": "TextBlock_Score",
     "layout_playback_range_frames": [0, 30001],
@@ -655,19 +665,70 @@ def wb_coin_is_lose(current: int, goal: int) -> bool:
     return int(current) > int(goal)
 
 
+def _f64_div(a: float, b: float) -> float:
+    """IEEE-754 binary64 DIVSD without Python ZeroDivisionError."""
+    a = float(a)
+    b = float(b)
+    if b == 0.0:
+        if a == 0.0 or math.isnan(a):
+            return float("nan")
+        return math.copysign(float("inf"), a) * math.copysign(1.0, b)
+    return a / b
+
+
+def _number_or_special(value: Any) -> float:
+    if isinstance(value, str):
+        text = value.strip().lower()
+        if text in ("nan", "+nan", "-nan"):
+            return float("nan")
+        if text in ("inf", "+inf", "infinity", "+infinity"):
+            return float("inf")
+        if text in ("-inf", "-infinity"):
+            return float("-inf")
+    return float(value)
+
+
+def alcohol_update_effect_duration(
+    count_up_length: int,
+    interval_min: float = 0.5,
+    interval_max: float = 1.0,
+    min_count: int = 1,
+    max_count: int = 5,
+) -> float:
+    """BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration 0x144de95d0.
+
+    Exact SSE order: diff=s32(count-min); range=s32(max-min);
+    span=subss(max_interval,min_interval);
+    t=minss(divss(float(diff),float(range)),1.0f) (NaN->1.0f);
+    t=maxss(t,0.0f); return addss(mulss(t,span),min_interval).
+    """
+    diff = s32(int(count_up_length) - int(min_count))
+    rng = s32(int(max_count) - int(min_count))
+    lo = f32(interval_min)
+    hi = f32(interval_max)
+    span = f32(hi - lo)
+    t = _divss(f32(float(diff)), f32(float(rng)))
+    t = _minss(t, 1.0)
+    t = _maxss(t, 0.0)
+    return f32(f32(t * span) + lo)
+
+
 def board_count_up_play_rate(
     count_up_length: int, end_time: float, duration: float
 ) -> float:
-    """Recovered U13 algebra; B_BOARD_DURATION leaves Duration source unmapped.
+    """WB_MainGame_Board_Score.ExecuteUbergraph CountUpPlayRate (UMG L637-L1588).
 
-    Modelled with float32 Blueprint arithmetic (UMG PlayRate is float; exact
-    WB_MainGame_Board_Score bytecode precision was not re-disassembled here).
+    Inputs are int32 CountUpLength and float32 EndTime/Duration. Guard in double
+    (EndTime > 0 && CountUpLength > 0 && Duration > 0); any false/NaN edge takes
+    the L1588 fallback 1.0. True branch is exact double arithmetic:
+    1.0 / ((double(duration) / double(length)) / double(end_time)).
     """
-    duration = f32(duration)
-    if duration <= 0.0:
+    length = s32(int(count_up_length))
+    end = f32(_number_or_special(end_time))
+    dur = f32(_number_or_special(duration))
+    if not (float(end) > 0.0) or length <= 0 or not (float(dur) > 0.0):
         return 1.0
-    length = f32(float(count_up_length))
-    return f32(f32(length * f32(end_time)) / duration)
+    return _f64_div(1.0, _f64_div(_f64_div(float(dur), float(length)), float(end)))
 
 
 # ---------------------------------------------------------------------------
@@ -1032,10 +1093,35 @@ def build_cases() -> List[Dict[str, Any]]:
         ("003_zero_duration_fallback", 5, 1.0, 0.0),
         ("004_negative_duration_fallback", 5, 1.0, -1.0),
         ("005_simple_ratio", 3, 0.2, 0.3),
+        ("006_zero_end_time_fallback", 10, 0.0, 2.5),
+        ("007_negative_length_fallback", -3, 0.5, 1.0),
     ]
     for suffix, length, end, dur in board_cases:
         add(_v(f"P16A4_U13_{suffix}_board_rate", ["U13"], "board_count_up_play_rate",
                {"count_up_length": length, "end_time": end, "duration": dur}))
+    duration_cases = [
+        ("001_len0", {"count_up_length": 0}),
+        ("002_len1", {"count_up_length": 1}),
+        ("003_len2", {"count_up_length": 2}),
+        ("004_len3", {"count_up_length": 3}),
+        ("005_len5", {"count_up_length": 5}),
+        ("006_len6", {"count_up_length": 6}),
+        ("007_negative_count", {"count_up_length": -5}),
+        ("008_custom_interval_range", {"count_up_length": 7, "interval_min": 0.2,
+                                       "interval_max": 0.6, "min_count": 3,
+                                       "max_count": 11}),
+        ("009_non_dyadic", {"count_up_length": 3, "interval_min": 0.1,
+                            "interval_max": 0.7}),
+        ("010_zero_range_nan_high", {"count_up_length": 5, "min_count": 5,
+                                     "max_count": 5}),
+        ("011_zero_range_neg_low", {"count_up_length": 2, "min_count": 5,
+                                    "max_count": 5}),
+        ("012_int32_wrap", {"count_up_length": 0, "min_count": -2147483648,
+                            "max_count": 2147483647}),
+    ]
+    for suffix, inputs in duration_cases:
+        add(_v(f"P16A4_U13_2{suffix}_duration", ["U13"],
+               "alcohol_update_effect_duration", inputs))
     add(_v("P16A4_U13_101_board_play_rate_contract", ["U13"], "board_play_rate_contract", {}))
 
     retry_cases = [
@@ -1164,7 +1250,17 @@ def evaluate_case(case: Dict[str, Any]) -> Any:
         return WB_COIN_RUNTIME_METADATA
     if runner == "board_count_up_play_rate":
         return board_count_up_play_rate(
-            int(inp["count_up_length"]), float(inp["end_time"]), float(inp["duration"])
+            int(inp["count_up_length"]),
+            _number_or_special(inp["end_time"]),
+            _number_or_special(inp["duration"]),
+        )
+    if runner == "alcohol_update_effect_duration":
+        return alcohol_update_effect_duration(
+            int(inp["count_up_length"]),
+            _number_or_special(inp.get("interval_min", 0.5)),
+            _number_or_special(inp.get("interval_max", 1.0)),
+            int(inp.get("min_count", 1)),
+            int(inp.get("max_count", 5)),
         )
     if runner == "board_play_rate_contract":
         return BOARD_PLAY_RATE_CONTRACT
@@ -1280,9 +1376,7 @@ def build_vectors_doc(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
         "blockers": [
             "B_OVERKILL_RUNTIME",
             "B_COIN_END_SEMANTIC",
-            "B_BOARD_DURATION",
             "B_RETRY_OPTION_BYTES",
-            "B_SHOW_GROWTH_LEFT",
         ],
         "summary": {
             "total": len(vectors),
@@ -1335,6 +1429,8 @@ P07_CROSSCHECK_RUNNERS = {
     "make_signed_number_text",
     "wb_coin_step",
     "wb_coin_tick_sequence",
+    "board_count_up_play_rate",
+    "alcohol_update_effect_duration",
     "overkill_widget_sequence",
     "plan_show_overkill_bonus",
     "resolve_retry_button_text",

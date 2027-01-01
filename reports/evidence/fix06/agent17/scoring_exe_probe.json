@@ -1,0 +1,1347 @@
+{
+  "schema": "dgps4.fix06.agent17.scoring_exe_probe.v1",
+  "task": "fix06",
+  "agent": "agent-17",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "image_base": "0x140000000"
+  },
+  "all_pass": true,
+  "sections": {
+    "u13_getter": {
+      "function": "BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration",
+      "va": "0x144de95d0",
+      "instructions": [
+        {
+          "va": "0x144de95d0",
+          "bytes": "448b81fc010000",
+          "mnemonic": "mov",
+          "op_str": "r8d, dword ptr [rcx + 0x1fc]"
+        },
+        {
+          "va": "0x144de95d7",
+          "bytes": "412bd0",
+          "mnemonic": "sub",
+          "op_str": "edx, r8d"
+        },
+        {
+          "va": "0x144de95da",
+          "bytes": "8b8100020000",
+          "mnemonic": "mov",
+          "op_str": "eax, dword ptr [rcx + 0x200]"
+        },
+        {
+          "va": "0x144de95e0",
+          "bytes": "f30f1099b8010000",
+          "mnemonic": "movss",
+          "op_str": "xmm3, dword ptr [rcx + 0x1b8]"
+        },
+        {
+          "va": "0x144de95e8",
+          "bytes": "412bc0",
+          "mnemonic": "sub",
+          "op_str": "eax, r8d"
+        },
+        {
+          "va": "0x144de95eb",
+          "bytes": "f30f1091bc010000",
+          "mnemonic": "movss",
+          "op_str": "xmm2, dword ptr [rcx + 0x1bc]"
+        },
+        {
+          "va": "0x144de95f3",
+          "bytes": "660f6ec2",
+          "mnemonic": "movd",
+          "op_str": "xmm0, edx"
+        },
+        {
+          "va": "0x144de95f7",
+          "bytes": "f30f5cd3",
+          "mnemonic": "subss",
+          "op_str": "xmm2, xmm3"
+        },
+        {
+          "va": "0x144de95fb",
+          "bytes": "0f5bc0",
+          "mnemonic": "cvtdq2ps",
+          "op_str": "xmm0, xmm0"
+        },
+        {
+          "va": "0x144de95fe",
+          "bytes": "660f6ec8",
+          "mnemonic": "movd",
+          "op_str": "xmm1, eax"
+        },
+        {
+          "va": "0x144de9602",
+          "bytes": "0f5bc9",
+          "mnemonic": "cvtdq2ps",
+          "op_str": "xmm1, xmm1"
+        },
+        {
+          "va": "0x144de9605",
+          "bytes": "f30f5ec1",
+          "mnemonic": "divss",
+          "op_str": "xmm0, xmm1"
+        },
+        {
+          "va": "0x144de9609",
+          "bytes": "0f57c9",
+          "mnemonic": "xorps",
+          "op_str": "xmm1, xmm1"
+        },
+        {
+          "va": "0x144de960c",
+          "bytes": "f30f5d0524cdb301",
+          "mnemonic": "minss",
+          "op_str": "xmm0, dword ptr [rip + 0x1b3cd24]"
+        },
+        {
+          "va": "0x144de9614",
+          "bytes": "f30f5fc1",
+          "mnemonic": "maxss",
+          "op_str": "xmm0, xmm1"
+        },
+        {
+          "va": "0x144de9618",
+          "bytes": "f30f59c2",
+          "mnemonic": "mulss",
+          "op_str": "xmm0, xmm2"
+        },
+        {
+          "va": "0x144de961c",
+          "bytes": "f30f58c3",
+          "mnemonic": "addss",
+          "op_str": "xmm0, xmm3"
+        },
+        {
+          "va": "0x144de9620",
+          "bytes": "c3",
+          "mnemonic": "ret",
+          "op_str": ""
+        },
+        {
+          "va": "0x144de9621",
+          "bytes": "cc",
+          "mnemonic": "int3",
+          "op_str": ""
+        }
+      ],
+      "expected_instruction_count": 18,
+      "one_constant_va": "0x146926338",
+      "one_constant_bits": "0x3f800000",
+      "one_constant_value": 1.0,
+      "unicorn_compared": 26,
+      "unicorn_all_match": true,
+      "unicorn_cases": [
+        {
+          "label": "default_len_neg5",
+          "count": -5,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 0.5,
+          "emu_bits": "0x3f000000",
+          "model_f32": 0.5,
+          "model_bits": "0x3f000000",
+          "match": true
+        },
+        {
+          "label": "default_len_neg100",
+          "count": -100,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 0.5,
+          "emu_bits": "0x3f000000",
+          "model_f32": 0.5,
+          "model_bits": "0x3f000000",
+          "match": true
+        },
+        {
+          "label": "default_len_0",
+          "count": 0,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 0.5,
+          "emu_bits": "0x3f000000",
+          "model_f32": 0.5,
+          "model_bits": "0x3f000000",
+          "match": true
+        },
+        {
+          "label": "default_len_1",
+          "count": 1,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 0.5,
+          "emu_bits": "0x3f000000",
+          "model_f32": 0.5,
+          "model_bits": "0x3f000000",
+          "match": true
+        },
+        {
+          "label": "default_len_2",
+          "count": 2,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 0.625,
+          "emu_bits": "0x3f200000",
+          "model_f32": 0.625,
+          "model_bits": "0x3f200000",
+          "match": true
+        },
+        {
+          "label": "default_len_3",
+          "count": 3,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 0.75,
+          "emu_bits": "0x3f400000",
+          "model_f32": 0.75,
+          "model_bits": "0x3f400000",
+          "match": true
+        },
+        {
+          "label": "default_len_4",
+          "count": 4,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 0.875,
+          "emu_bits": "0x3f600000",
+          "model_f32": 0.875,
+          "model_bits": "0x3f600000",
+          "match": true
+        },
+        {
+          "label": "default_len_5",
+          "count": 5,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "default_len_6",
+          "count": 6,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "default_len_7",
+          "count": 7,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "default_len_100",
+          "count": 100,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "default_len_int32_min",
+          "count": -2147483648,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "default_len_int32_max",
+          "count": 2147483647,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "custom_interval_range_7",
+          "count": 7,
+          "interval_min": 0.2,
+          "interval_max": 0.6,
+          "min_count": 3,
+          "max_count": 11,
+          "emu_f32": 0.40000003576278687,
+          "emu_bits": "0x3eccccce",
+          "model_f32": 0.40000003576278687,
+          "model_bits": "0x3eccccce",
+          "match": true
+        },
+        {
+          "label": "non_dyadic_f32_order",
+          "count": 3,
+          "interval_min": 0.1,
+          "interval_max": 0.7,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": 0.3999999761581421,
+          "emu_bits": "0x3ecccccc",
+          "model_f32": 0.3999999761581421,
+          "model_bits": "0x3ecccccc",
+          "match": true
+        },
+        {
+          "label": "negative_range",
+          "count": 7,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 10,
+          "max_count": 5,
+          "emu_f32": 0.800000011920929,
+          "emu_bits": "0x3f4ccccd",
+          "model_f32": 0.800000011920929,
+          "model_bits": "0x3f4ccccd",
+          "match": true
+        },
+        {
+          "label": "zero_range_nan_high",
+          "count": 5,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 5,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "zero_range_posinf_high",
+          "count": 9,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 5,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "zero_range_neginf_low",
+          "count": 2,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 5,
+          "max_count": 5,
+          "emu_f32": 0.5,
+          "emu_bits": "0x3f000000",
+          "model_f32": 0.5,
+          "model_bits": "0x3f000000",
+          "match": true
+        },
+        {
+          "label": "zero_range_zero_count_0_0",
+          "count": 5,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 5,
+          "max_count": 5,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "int32_wrap_range",
+          "count": 0,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": -2147483648,
+          "max_count": 2147483647,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        },
+        {
+          "label": "nan_interval_min",
+          "count": 3,
+          "interval_min": "nan",
+          "interval_max": 1.0,
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": "nan",
+          "emu_bits": "0x7fc00000",
+          "model_f32": "nan",
+          "model_bits": "0x7fc00000",
+          "match": true
+        },
+        {
+          "label": "nan_interval_max",
+          "count": 3,
+          "interval_min": 0.5,
+          "interval_max": "nan",
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": "nan",
+          "emu_bits": "0x7fc00000",
+          "model_f32": "nan",
+          "model_bits": "0x7fc00000",
+          "match": true
+        },
+        {
+          "label": "inf_interval_span",
+          "count": 3,
+          "interval_min": "-inf",
+          "interval_max": "inf",
+          "min_count": 1,
+          "max_count": 5,
+          "emu_f32": "nan",
+          "emu_bits": "0xffc00000",
+          "model_f32": "nan",
+          "model_bits": "0xffc00000",
+          "match": true
+        },
+        {
+          "label": "count_below_min_zero_range",
+          "count": 1,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 3,
+          "max_count": 3,
+          "emu_f32": 0.5,
+          "emu_bits": "0x3f000000",
+          "model_f32": 0.5,
+          "model_bits": "0x3f000000",
+          "match": true
+        },
+        {
+          "label": "count_above_max_zero_range",
+          "count": 9,
+          "interval_min": 0.5,
+          "interval_max": 1.0,
+          "min_count": 3,
+          "max_count": 3,
+          "emu_f32": 1.0,
+          "emu_bits": "0x3f800000",
+          "model_f32": 1.0,
+          "model_bits": "0x3f800000",
+          "match": true
+        }
+      ],
+      "mismatches": [],
+      "pass": true
+    },
+    "u13_umg": {
+      "umg_lift_path": "analysis/ui/umg_bytecode_lift.json",
+      "umg_lift_sha256": "24034d0b6b10f59b1dc5c3571c5178451036dae5863787b73d56c9185a06db66",
+      "package": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score",
+      "function": "ExecuteUbergraph_WB_MainGame_Board_Score",
+      "statement_count": 97,
+      "checks": [
+        {
+          "name": "length_abs_present",
+          "ok": true,
+          "detail": "statement=27"
+        },
+        {
+          "name": "length_abs_ordered",
+          "ok": true,
+          "detail": "27 > -1"
+        },
+        {
+          "name": "endtime_get_present",
+          "ok": true,
+          "detail": "statement=28"
+        },
+        {
+          "name": "endtime_get_ordered",
+          "ok": true,
+          "detail": "28 > 27"
+        },
+        {
+          "name": "gt_endtime_present",
+          "ok": true,
+          "detail": "statement=30"
+        },
+        {
+          "name": "gt_endtime_ordered",
+          "ok": true,
+          "detail": "30 > 28"
+        },
+        {
+          "name": "gt_length_present",
+          "ok": true,
+          "detail": "statement=31"
+        },
+        {
+          "name": "gt_length_ordered",
+          "ok": true,
+          "detail": "31 > 30"
+        },
+        {
+          "name": "duration_call_present",
+          "ok": true,
+          "detail": "statement=33"
+        },
+        {
+          "name": "duration_call_ordered",
+          "ok": true,
+          "detail": "33 > 31"
+        },
+        {
+          "name": "gt_duration_present",
+          "ok": true,
+          "detail": "statement=35"
+        },
+        {
+          "name": "gt_duration_ordered",
+          "ok": true,
+          "detail": "35 > 33"
+        },
+        {
+          "name": "and_len_dur_present",
+          "ok": true,
+          "detail": "statement=36"
+        },
+        {
+          "name": "and_len_dur_ordered",
+          "ok": true,
+          "detail": "36 > 35"
+        },
+        {
+          "name": "and_end_present",
+          "ok": true,
+          "detail": "statement=37"
+        },
+        {
+          "name": "and_end_ordered",
+          "ok": true,
+          "detail": "37 > 36"
+        },
+        {
+          "name": "guard_branch_L1588_present",
+          "ok": true,
+          "detail": "statement=38"
+        },
+        {
+          "name": "guard_branch_L1588_ordered",
+          "ok": true,
+          "detail": "38 > 37"
+        },
+        {
+          "name": "conv_len_double_present",
+          "ok": true,
+          "detail": "statement=39"
+        },
+        {
+          "name": "conv_len_double_ordered",
+          "ok": true,
+          "detail": "39 > 38"
+        },
+        {
+          "name": "endtime_get_2_present",
+          "ok": true,
+          "detail": "statement=40"
+        },
+        {
+          "name": "endtime_get_2_ordered",
+          "ok": true,
+          "detail": "40 > 39"
+        },
+        {
+          "name": "duration_call_2_present",
+          "ok": true,
+          "detail": "statement=42"
+        },
+        {
+          "name": "duration_call_2_ordered",
+          "ok": true,
+          "detail": "42 > 40"
+        },
+        {
+          "name": "div_dur_over_len_present",
+          "ok": true,
+          "detail": "statement=44"
+        },
+        {
+          "name": "div_dur_over_len_ordered",
+          "ok": true,
+          "detail": "44 > 42"
+        },
+        {
+          "name": "div_over_end_present",
+          "ok": true,
+          "detail": "statement=46"
+        },
+        {
+          "name": "div_over_end_ordered",
+          "ok": true,
+          "detail": "46 > 44"
+        },
+        {
+          "name": "div_one_over_present",
+          "ok": true,
+          "detail": "statement=47"
+        },
+        {
+          "name": "div_one_over_ordered",
+          "ok": true,
+          "detail": "47 > 46"
+        },
+        {
+          "name": "store_play_rate_present",
+          "ok": true,
+          "detail": "statement=48"
+        },
+        {
+          "name": "store_play_rate_ordered",
+          "ok": true,
+          "detail": "48 > 47"
+        },
+        {
+          "name": "label_L1588_present",
+          "ok": true,
+          "detail": "statement=50"
+        },
+        {
+          "name": "label_L1588_ordered",
+          "ok": true,
+          "detail": "50 > 48"
+        },
+        {
+          "name": "fallback_one_present",
+          "ok": true,
+          "detail": "statement=50"
+        },
+        {
+          "name": "fallback_one_at_L1588",
+          "ok": true,
+          "detail": "fallback=50 >= L1588=50, > store=48"
+        }
+      ],
+      "selected_statements": {
+        "27": "L720: CountUp Length = CallFunc_Abs_Int_ReturnValue",
+        "28": "L747: CallFunc_GetEndTime_ReturnValue = Change->WidgetAnimation.GetEndTime()",
+        "30": "L826: CallFunc_Greater_DoubleDouble_ReturnValue = KismetMathLibrary.Greater_DoubleDouble(CallFunc_Greater_DoubleDouble_A_ImplicitCast, 0)",
+        "31": "L864: CallFunc_Greater_IntInt_ReturnValue_2 = KismetMathLibrary.Greater_IntInt(CountUp Length, 0)",
+        "33": "L928: CallFunc_GetAlcoholUpdateEffectDuration_ReturnValue = CallFunc_GetWorldSubsystem_ReturnValue@9.?->BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration(CountUp Length)",
+        "35": "L1038: CallFunc_Greater_DoubleDouble_ReturnValue_1 = KismetMathLibrary.Greater_DoubleDouble(CallFunc_Greater_DoubleDouble_A_ImplicitCast_1, 0)",
+        "36": "L1076: CallFunc_BooleanAND_ReturnValue = KismetMathLibrary.BooleanAND(CallFunc_Greater_IntInt_ReturnValue_2, CallFunc_Greater_DoubleDouble_ReturnValue_1)",
+        "37": "L1114: CallFunc_BooleanAND_ReturnValue_1 = KismetMathLibrary.BooleanAND(CallFunc_BooleanAND_ReturnValue, CallFunc_Greater_DoubleDouble_ReturnValue)",
+        "38": "L1152: if (!CallFunc_BooleanAND_ReturnValue_1) goto L1588",
+        "39": "L1166: CallFunc_Conv_IntToDouble_ReturnValue = KismetMathLibrary.Conv_IntToDouble(CountUp Length)",
+        "40": "L1203: CallFunc_GetEndTime_ReturnValue = Change->WidgetAnimation.GetEndTime()",
+        "42": "L1283: CallFunc_GetAlcoholUpdateEffectDuration_ReturnValue = CallFunc_GetWorldSubsystem_ReturnValue@9.?->BCS_MainGameRuleDataAsset.GetAlcoholUpdateEffectDuration(CountUp Length)",
+        "44": "L1393: CallFunc_Divide_DoubleDouble_ReturnValue = KismetMathLibrary.Divide_DoubleDouble(CallFunc_Divide_DoubleDouble_A_ImplicitCast, CallFunc_Conv_IntToDouble_ReturnValue)",
+        "46": "L1468: CallFunc_Divide_DoubleDouble_ReturnValue_1 = KismetMathLibrary.Divide_DoubleDouble(CallFunc_Divide_DoubleDouble_ReturnValue, CallFunc_Divide_DoubleDouble_B_ImplicitCast)",
+        "47": "L1514: CallFunc_Divide_DoubleDouble_ReturnValue_2 = KismetMathLibrary.Divide_DoubleDouble(1, CallFunc_Divide_DoubleDouble_ReturnValue_1)",
+        "48": "L1560: CountUp PlayRate = CallFunc_Divide_DoubleDouble_ReturnValue_2",
+        "50": "L1588: CountUp PlayRate = 1",
+        "L1588": "L1588: L1588: CountUp PlayRate = 1"
+      },
+      "formula": "1.0/((double(duration)/double(count_up_length))/double(end_time))",
+      "guard": "double(end_time)>0 && count_up_length>0 && double(duration)>0",
+      "fallback_L1588": 1.0,
+      "mismatches": [],
+      "pass": true
+    },
+    "u11_ctor": {
+      "function": "BCS_MainGameRuleDataAsset ctor",
+      "va": "0x144de7ff0",
+      "stores": [
+        {
+          "va": "0x144de811a",
+          "bytes": "c787d800000064000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xd8], 0x64",
+          "offset": "0xd8",
+          "value": 100
+        },
+        {
+          "va": "0x144de8124",
+          "bytes": "c787dc00000064000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xdc], 0x64",
+          "offset": "0xdc",
+          "value": 100
+        },
+        {
+          "va": "0x144de812e",
+          "bytes": "c787e00000002c010000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xe0], 0x12c",
+          "offset": "0xe0",
+          "value": 300
+        },
+        {
+          "va": "0x144de8138",
+          "bytes": "c787e4000000e7030000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xe4], 0x3e7",
+          "offset": "0xe4",
+          "value": 999
+        },
+        {
+          "va": "0x144de8142",
+          "bytes": "c787e800000014000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xe8], 0x14",
+          "offset": "0xe8",
+          "value": 20
+        },
+        {
+          "va": "0x144de814c",
+          "bytes": "c787ec0000000a000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xec], 0xa",
+          "offset": "0xec",
+          "value": 10
+        },
+        {
+          "va": "0x144de8156",
+          "bytes": "4489b7f0000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xf0], r14d",
+          "offset": "0xf0",
+          "value": 5
+        },
+        {
+          "va": "0x144de815d",
+          "bytes": "c787f40000000a000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xf4], 0xa",
+          "offset": "0xf4",
+          "value": 10
+        },
+        {
+          "va": "0x144de8167",
+          "bytes": "c787f800000063000000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0xf8], 0x63",
+          "offset": "0xf8",
+          "value": 99
+        },
+        {
+          "va": "0x144de822c",
+          "bytes": "c787b80100000000003f",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0x1b8], 0x3f000000",
+          "offset": "0x1b8",
+          "value": 0.5
+        },
+        {
+          "va": "0x144de8236",
+          "bytes": "c787bc0100000000803f",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0x1bc], 0x3f800000",
+          "offset": "0x1bc",
+          "value": 1.0
+        },
+        {
+          "va": "0x144de8278",
+          "bytes": "4489b700020000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0x200], r14d",
+          "offset": "0x200",
+          "value": 5
+        },
+        {
+          "va": "0x144de82ab",
+          "bytes": "899ffc010000",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rdi + 0x1fc], ebx",
+          "offset": "0x1fc",
+          "value": 1
+        }
+      ],
+      "checks": [
+        {
+          "name": "r14d_equals_5",
+          "ok": true,
+          "detail": "0x144de810b mov r14d, 5"
+        },
+        {
+          "name": "ebx_equals_1",
+          "ok": true,
+          "detail": "0x144de828d mov ebx, 1"
+        },
+        {
+          "name": "store_0xd8",
+          "ok": true,
+          "detail": "0x144de811a mov dword ptr [rdi + 0xd8], 0x64 (value 100)"
+        },
+        {
+          "name": "store_0xdc",
+          "ok": true,
+          "detail": "0x144de8124 mov dword ptr [rdi + 0xdc], 0x64 (value 100)"
+        },
+        {
+          "name": "store_0xe0",
+          "ok": true,
+          "detail": "0x144de812e mov dword ptr [rdi + 0xe0], 0x12c (value 300)"
+        },
+        {
+          "name": "store_0xe4",
+          "ok": true,
+          "detail": "0x144de8138 mov dword ptr [rdi + 0xe4], 0x3e7 (value 999)"
+        },
+        {
+          "name": "store_0xe8",
+          "ok": true,
+          "detail": "0x144de8142 mov dword ptr [rdi + 0xe8], 0x14 (value 20)"
+        },
+        {
+          "name": "store_0xec",
+          "ok": true,
+          "detail": "0x144de814c mov dword ptr [rdi + 0xec], 0xa (value 10)"
+        },
+        {
+          "name": "store_0xf0",
+          "ok": true,
+          "detail": "0x144de8156 mov dword ptr [rdi + 0xf0], r14d (value 5)"
+        },
+        {
+          "name": "store_0xf4",
+          "ok": true,
+          "detail": "0x144de815d mov dword ptr [rdi + 0xf4], 0xa (value 10)"
+        },
+        {
+          "name": "store_0xf8",
+          "ok": true,
+          "detail": "0x144de8167 mov dword ptr [rdi + 0xf8], 0x63 (value 99)"
+        },
+        {
+          "name": "store_0x1b8",
+          "ok": true,
+          "detail": "0x144de822c mov dword ptr [rdi + 0x1b8], 0x3f000000 (value 0.5)"
+        },
+        {
+          "name": "store_0x1bc",
+          "ok": true,
+          "detail": "0x144de8236 mov dword ptr [rdi + 0x1bc], 0x3f800000 (value 1.0)"
+        },
+        {
+          "name": "store_0x200",
+          "ok": true,
+          "detail": "0x144de8278 mov dword ptr [rdi + 0x200], r14d (value 5)"
+        },
+        {
+          "name": "store_0x1fc",
+          "ok": true,
+          "detail": "0x144de82ab mov dword ptr [rdi + 0x1fc], ebx (value 1)"
+        },
+        {
+          "name": "d8_f8_store_order",
+          "ok": true,
+          "detail": "0x144de811a -> 0x144de8124 -> 0x144de812e -> 0x144de8138 -> 0x144de8142 -> 0x144de814c -> 0x144de8156 -> 0x144de815d -> 0x144de8167"
+        },
+        {
+          "name": "property_8_TrickCancelButtonZOrder",
+          "ok": true,
+          "detail": "TrickCancelButtonZOrder (IntProperty)"
+        },
+        {
+          "name": "property_9_InitialCoins",
+          "ok": true,
+          "detail": "InitialCoins (IntProperty)"
+        },
+        {
+          "name": "property_10_ChallengeInitialCoins",
+          "ok": true,
+          "detail": "ChallengeInitialCoins (IntProperty)"
+        },
+        {
+          "name": "property_11_MaxCoins",
+          "ok": true,
+          "detail": "MaxCoins (IntProperty)"
+        },
+        {
+          "name": "property_12_HandDiscardCoinPerCard",
+          "ok": true,
+          "detail": "HandDiscardCoinPerCard (IntProperty)"
+        },
+        {
+          "name": "property_13_OverkillAlcoholMargin",
+          "ok": true,
+          "detail": "OverkillAlcoholMargin (IntProperty)"
+        },
+        {
+          "name": "property_14_OverkillCoinPerAlcohol",
+          "ok": true,
+          "detail": "OverkillCoinPerAlcohol (IntProperty)"
+        },
+        {
+          "name": "property_15_InitialAlcoholMax",
+          "ok": true,
+          "detail": "InitialAlcoholMax (IntProperty)"
+        },
+        {
+          "name": "property_16_MaxAlcoholMax",
+          "ok": true,
+          "detail": "MaxAlcoholMax (IntProperty)"
+        },
+        {
+          "name": "property_18_InitialCurrentSkillItemCount",
+          "ok": true,
+          "detail": "InitialCurrentSkillItemCount (IntProperty)"
+        },
+        {
+          "name": "property_19_GameLevelDatas",
+          "ok": true,
+          "detail": "GameLevelDatas (ArrayProperty<SoftObjectProperty>)"
+        },
+        {
+          "name": "property_23_MaxPlayerLevelOverride",
+          "ok": true,
+          "detail": "MaxPlayerLevelOverride (IntProperty)"
+        },
+        {
+          "name": "property_30_AlcoholUpdateEffectDuration",
+          "ok": true,
+          "detail": "AlcoholUpdateEffectDuration (StructProperty<FloatInterval>)"
+        },
+        {
+          "name": "property_34_AlcoholUpdateEffectChangeAmountRange",
+          "ok": true,
+          "detail": "AlcoholUpdateEffectChangeAmountRange (StructProperty<Int32Interval>)"
+        },
+        {
+          "name": "declared_property_count",
+          "ok": true,
+          "detail": "declared=51 own=51"
+        }
+      ],
+      "property_table_source": "analysis/gameplay/asset_probe.json",
+      "property_table_sha256": "695bcd54a6cada80214f9e38a6200a7cc7f76e3beb3f838262d65ee62fed09a8",
+      "properties": {
+        "8": {
+          "name": "TrickCancelButtonZOrder",
+          "type": "IntProperty"
+        },
+        "9": {
+          "name": "InitialCoins",
+          "type": "IntProperty"
+        },
+        "10": {
+          "name": "ChallengeInitialCoins",
+          "type": "IntProperty"
+        },
+        "11": {
+          "name": "MaxCoins",
+          "type": "IntProperty"
+        },
+        "12": {
+          "name": "HandDiscardCoinPerCard",
+          "type": "IntProperty"
+        },
+        "13": {
+          "name": "OverkillAlcoholMargin",
+          "type": "IntProperty"
+        },
+        "14": {
+          "name": "OverkillCoinPerAlcohol",
+          "type": "IntProperty"
+        },
+        "15": {
+          "name": "InitialAlcoholMax",
+          "type": "IntProperty"
+        },
+        "16": {
+          "name": "MaxAlcoholMax",
+          "type": "IntProperty"
+        },
+        "18": {
+          "name": "InitialCurrentSkillItemCount",
+          "type": "IntProperty"
+        },
+        "19": {
+          "name": "GameLevelDatas",
+          "type": "ArrayProperty<SoftObjectProperty>"
+        },
+        "23": {
+          "name": "MaxPlayerLevelOverride",
+          "type": "IntProperty"
+        },
+        "30": {
+          "name": "AlcoholUpdateEffectDuration",
+          "type": "StructProperty<FloatInterval>"
+        },
+        "34": {
+          "name": "AlcoholUpdateEffectChangeAmountRange",
+          "type": "StructProperty<Int32Interval>"
+        }
+      },
+      "offsets": {
+        "TrickCancelButtonZOrder": [
+          216,
+          100
+        ],
+        "InitialCoins": [
+          220,
+          100
+        ],
+        "ChallengeInitialCoins": [
+          224,
+          300
+        ],
+        "MaxCoins": [
+          228,
+          999
+        ],
+        "HandDiscardCoinPerCard": [
+          232,
+          20
+        ],
+        "OverkillAlcoholMargin": [
+          236,
+          10
+        ],
+        "OverkillCoinPerAlcohol": [
+          240,
+          5
+        ],
+        "InitialAlcoholMax_ctor": [
+          244,
+          10
+        ],
+        "InitialAlcoholMax_shipped": [
+          244,
+          14
+        ],
+        "MaxAlcoholMax": [
+          248,
+          99
+        ],
+        "AlcoholUpdateEffectDuration": [
+          440,
+          [
+            0.5,
+            1.0
+          ]
+        ],
+        "AlcoholUpdateEffectChangeAmountRange": [
+          508,
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "mismatches": [],
+      "pass": true
+    },
+    "u16_growth": {
+      "show_growth_screen": {
+        "va": "0x144d86f30",
+        "key_sites": [
+          {
+            "va": "0x144d870eb",
+            "bytes": "33d2",
+            "mnemonic": "xor",
+            "op_str": "edx, edx"
+          },
+          {
+            "va": "0x144d870f7",
+            "bytes": "e854ee0d00",
+            "mnemonic": "call",
+            "op_str": "0x144e65f50"
+          },
+          {
+            "va": "0x144d87106",
+            "bytes": "e855ee0d00",
+            "mnemonic": "call",
+            "op_str": "0x144e65f60"
+          },
+          {
+            "va": "0x144d87114",
+            "bytes": "ff90e8020000",
+            "mnemonic": "call",
+            "op_str": "qword ptr [rax + 0x2e8]"
+          }
+        ],
+        "semantics": "SetLevelUpOnly(0); RetryText (+0x98 arg) -> +0x330; calls vtable slot93 [rax+0x2e8]."
+      },
+      "show_growth_screen_left_only_slot93": {
+        "va": "0x144d872c0",
+        "instructions": [
+          {
+            "va": "0x144d872c0",
+            "bytes": "4053",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "va": "0x144d872c2",
+            "bytes": "4883ec20",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x20"
+          },
+          {
+            "va": "0x144d872c6",
+            "bytes": "488bda",
+            "mnemonic": "mov",
+            "op_str": "rbx, rdx"
+          },
+          {
+            "va": "0x144d872c9",
+            "bytes": "e8b28b47fc",
+            "mnemonic": "call",
+            "op_str": "0x1411ffe80"
+          },
+          {
+            "va": "0x144d872ce",
+            "bytes": "488bd0",
+            "mnemonic": "mov",
+            "op_str": "rdx, rax"
+          },
+          {
+            "va": "0x144d872d1",
+            "bytes": "488bcb",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "va": "0x144d872d4",
+            "bytes": "e887ec0d00",
+            "mnemonic": "call",
+            "op_str": "0x144e65f60"
+          },
+          {
+            "va": "0x144d872d9",
+            "bytes": "c6834003000001",
+            "mnemonic": "mov",
+            "op_str": "byte ptr [rbx + 0x340], 1"
+          },
+          {
+            "va": "0x144d872e0",
+            "bytes": "4883c420",
+            "mnemonic": "add",
+            "op_str": "rsp, 0x20"
+          },
+          {
+            "va": "0x144d872e4",
+            "bytes": "5b",
+            "mnemonic": "pop",
+            "op_str": "rbx"
+          },
+          {
+            "va": "0x144d872e5",
+            "bytes": "c3",
+            "mnemonic": "ret",
+            "op_str": ""
+          },
+          {
+            "va": "0x144d872e6",
+            "bytes": "cc",
+            "mnemonic": "int3",
+            "op_str": ""
+          }
+        ],
+        "semantics": "Copies default empty FText (0x1411ffe80 returns 0x1488121d0) to RetryText +0x330 via 0x144e65f60, then byte[+0x340]=1."
+      },
+      "setters": {
+        "SetLevelUpOnly_va": "0x144e65f50",
+        "SetLevelUpOnly": "byte[rcx+0x328] = dl",
+        "SetRetryText_va": "0x144e65f60",
+        "SetRetryText": "FText +0x330/+0x338 refcount-aware assignment"
+      },
+      "vtables": {
+        "base_slot84_addr": "0x14788a528",
+        "base_slot84": "0x144d86f30",
+        "base_slot93_addr": "0x14788a570",
+        "base_slot93": "0x144479830",
+        "left_slot84_addr": "0x14788a868",
+        "left_slot84": "0x144d86f30",
+        "left_slot93_addr": "0x14788a8b0",
+        "left_slot93": "0x144d872c0",
+        "base_class_name": "BCS_ChobiCommand_ShowGrowthScreen",
+        "left_class_name": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly"
+      },
+      "empty_ftext_getter": {
+        "va": "0x1411ffe80",
+        "returns_static": "0x1488121d0"
+      },
+      "checks": [
+        {
+          "name": "showgrowth_144d870eb",
+          "ok": true,
+          "detail": "0x144d870eb xor edx, edx"
+        },
+        {
+          "name": "showgrowth_144d870f7",
+          "ok": true,
+          "detail": "0x144d870f7 call 0x144e65f50"
+        },
+        {
+          "name": "showgrowth_144d87106",
+          "ok": true,
+          "detail": "0x144d87106 call 0x144e65f60"
+        },
+        {
+          "name": "showgrowth_144d87114",
+          "ok": true,
+          "detail": "0x144d87114 call qword ptr [rax + 0x2e8]"
+        },
+        {
+          "name": "leftonly_0_144d872c0",
+          "ok": true,
+          "detail": "0x144d872c0 push rbx"
+        },
+        {
+          "name": "leftonly_1_144d872c2",
+          "ok": true,
+          "detail": "0x144d872c2 sub rsp, 0x20"
+        },
+        {
+          "name": "leftonly_2_144d872c6",
+          "ok": true,
+          "detail": "0x144d872c6 mov rbx, rdx"
+        },
+        {
+          "name": "leftonly_3_144d872c9",
+          "ok": true,
+          "detail": "0x144d872c9 call 0x1411ffe80"
+        },
+        {
+          "name": "leftonly_4_144d872ce",
+          "ok": true,
+          "detail": "0x144d872ce mov rdx, rax"
+        },
+        {
+          "name": "leftonly_5_144d872d1",
+          "ok": true,
+          "detail": "0x144d872d1 mov rcx, rbx"
+        },
+        {
+          "name": "leftonly_6_144d872d4",
+          "ok": true,
+          "detail": "0x144d872d4 call 0x144e65f60"
+        },
+        {
+          "name": "leftonly_7_144d872d9",
+          "ok": true,
+          "detail": "0x144d872d9 mov byte ptr [rbx + 0x340], 1"
+        },
+        {
+          "name": "leftonly_8_144d872e0",
+          "ok": true,
+          "detail": "0x144d872e0 add rsp, 0x20"
+        },
+        {
+          "name": "leftonly_9_144d872e4",
+          "ok": true,
+          "detail": "0x144d872e4 pop rbx"
+        },
+        {
+          "name": "leftonly_10_144d872e5",
+          "ok": true,
+          "detail": "0x144d872e5 ret "
+        },
+        {
+          "name": "set_levelup_byte_0x328",
+          "ok": true,
+          "detail": "0x144e65f50 mov byte ptr [rcx + 0x328], dl"
+        },
+        {
+          "name": "set_retry_stores_0x330",
+          "ok": true,
+          "detail": "FText ptr at +0x330"
+        },
+        {
+          "name": "set_retry_stores_0x338",
+          "ok": true,
+          "detail": "FText flags at +0x338"
+        },
+        {
+          "name": "base_vtable_slot84_execute",
+          "ok": true,
+          "detail": "0x14788a528 -> 0x144d86f30"
+        },
+        {
+          "name": "base_vtable_slot93_noop",
+          "ok": true,
+          "detail": "0x14788a570 -> 0x144479830"
+        },
+        {
+          "name": "left_vtable_slot84_execute",
+          "ok": true,
+          "detail": "0x14788a868 -> 0x144d86f30"
+        },
+        {
+          "name": "left_vtable_slot93_override",
+          "ok": true,
+          "detail": "0x14788a8b0 -> 0x144d872c0"
+        },
+        {
+          "name": "base_class_name",
+          "ok": true,
+          "detail": "BCS_ChobiCommand_ShowGrowthScreen"
+        },
+        {
+          "name": "left_class_name",
+          "ok": true,
+          "detail": "BCS_ChobiCommand_ShowGrowthScreenLeftOnly"
+        },
+        {
+          "name": "base_slot93_ret0",
+          "ok": true,
+          "detail": "ret 0"
+        },
+        {
+          "name": "empty_ftext_static_return",
+          "ok": true,
+          "detail": "0x1488121d0"
+        }
+      ],
+      "mismatches": [],
+      "pass": true
+    }
+  }
+}

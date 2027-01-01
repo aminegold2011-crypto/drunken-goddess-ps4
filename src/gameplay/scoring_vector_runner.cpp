@@ -1,4 +1,4 @@
-// Vector adapter for the 414 committed p07 scoring vectors
+// Vector adapter for the 440 committed p07 scoring vectors
 // (analysis/gameplay/scoring_vectors.json).  Mirrors tools/gameplay/p07_vectors.py
 // runner semantics on top of the recovered C++ scoring runtime.
 #include "gameplay/scoring_vector_runner.h"
@@ -1081,6 +1081,23 @@ JsonValue r_wb_coin_tick_sequence(const JsonValue& inp) {
   return jobj(std::move(out));
 }
 
+JsonValue r_alcohol_update_effect_duration(const JsonValue& inp) {
+  const auto count = static_cast<std::int32_t>(req_ll(inp, "count_up_length"));
+  const auto interval_min = static_cast<float>(opt_num(inp, "interval_min", 0.5));
+  const auto interval_max = static_cast<float>(opt_num(inp, "interval_max", 1.0));
+  const auto min_count = static_cast<std::int32_t>(opt_ll(inp, "min_count", 1));
+  const auto max_count = static_cast<std::int32_t>(opt_ll(inp, "max_count", 5));
+  return jnum(static_cast<double>(alcohol_update_effect_duration(
+      count, interval_min, interval_max, min_count, max_count)));
+}
+
+JsonValue r_board_count_up_play_rate(const JsonValue& inp) {
+  const auto count = static_cast<std::int32_t>(req_ll(inp, "count_up_length"));
+  const auto end_time = static_cast<float>(req_num(inp, "end_time"));
+  const auto duration = static_cast<float>(req_num(inp, "duration"));
+  return jnum(board_count_up_play_rate(count, end_time, duration));
+}
+
 JsonValue r_rule_metadata(const JsonValue& inp) {
   std::vector<std::string> keys;
   const JsonValue* keys_v = inp.find("keys");
@@ -1301,6 +1318,10 @@ bool run_scoring_vector(const std::string& runner, const JsonValue& inputs,
     else if (runner == "plan_show_overkill_bonus") out = r_plan_show_overkill_bonus(inputs);
     else if (runner == "wb_coin_step") out = r_wb_coin_step(inputs);
     else if (runner == "wb_coin_tick_sequence") out = r_wb_coin_tick_sequence(inputs);
+    else if (runner == "alcohol_update_effect_duration")
+      out = r_alcohol_update_effect_duration(inputs);
+    else if (runner == "board_count_up_play_rate")
+      out = r_board_count_up_play_rate(inputs);
     else if (runner == "rule_metadata") out = r_rule_metadata(inputs);
     else if (runner == "level_descriptors") out = r_level_descriptors(inputs);
     else if (runner == "result_flow_snapshot") out = r_result_flow_snapshot(inputs);
