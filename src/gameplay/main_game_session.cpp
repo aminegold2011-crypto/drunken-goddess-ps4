@@ -2851,6 +2851,11 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
             ctx.navigation->open_level_by_soft_object_ptr(layout.retry_map, true, options);
         }
         ctx.level_exited = true;
+        // OpenLevelBySoftObjectPtr unloads the ending level and destroys the
+        // WB_Ending/WB_GameOver widgets; a queued decoded ending effect from
+        // this run (CS_Battle_GameOver HideEnding after Wait(2.0)+WaitNext)
+        // must not fire later in the next run that reuses this session.
+        ctx.pending_script_effects.clear();
         sm.request_clear();
     } else {
         // WB_GameOver On Title: fade + 0.6s Delay -> OpenLevelBySoftObjectPtr(Boot, "From=Menu?").
@@ -2864,6 +2869,9 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
                                                           layout.title_option);
         }
         ctx.level_exited = true;
+        // OpenLevelBySoftObjectPtr(Boot) unloads the ending level; drop this
+        // run's queued decoded ending effects (HideEnding).
+        ctx.pending_script_effects.clear();
         sm.request_clear();
     }
     return EventResult::Consumed;
@@ -3042,6 +3050,9 @@ protected:
                 ctx.navigation->open_level_by_soft_object_ptr(layout.retry_map, true, options);
             }
             ctx.level_exited = true;
+            // Level change destroys WB_Ending/WB_GameOver: drop this run's
+            // queued decoded ending effects (CS_Battle_GameOver HideEnding).
+            ctx.pending_script_effects.clear();
             sm.request_clear();
         } else {
             // WB_GameOver On Title @4116: FadeOut anim (0.5 s) -> @1710
@@ -3059,6 +3070,7 @@ protected:
                                                               layout.title_option);
             }
             ctx.level_exited = true;
+            ctx.pending_script_effects.clear();
             sm.request_clear();
         }
         return EventResult::Consumed;
