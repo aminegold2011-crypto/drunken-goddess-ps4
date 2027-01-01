@@ -1,0 +1,29 @@
+commit 1cd37630d48b46493ce258a077dc7e6c8223f1ca
+Author:     agent-50 <agent-50@fleet.local>
+AuthorDate: Fri Jan 1 10:04:20 2027 +0000
+Commit:     agent-50 <agent-50@fleet.local>
+CommitDate: Fri Jan 1 10:04:20 2027 +0000
+
+    fix12d helper agent-50: drop queued decoded ending effects on WB_GameOver Retry/Title navigation + F7/F2 polarity assertions
+    
+    - handle_wb_gameover_navigation and GameOverState On Retry/On Title now clear
+      SessionContext::pending_script_effects when OpenLevelBySoftObjectPtr exits
+      the ending level: the decoded CS_Battle_GameOver HideEnding due after
+      Wait(2.0)+WaitNext (~2.1167s) no longer fires in the next run that reuses
+      the MainGameSession context (probe: 1 stale hide before -> 0 after).
+    - new fix12d_f7_retry_title_clears_pending_ending_effects test (Ending_01/
+      Ending_02/GameOver Retry+Title, plus a later ending still hides once).
+    - F7+F2 polarity checks in fix12_f7_ending_wb_gameover_retry_title_navigation:
+      Ending_01 Retry (ResetProgressForNewGame clears bFamWon +0x1b8) -> next
+      T26 first win selects CS_EVENT_010_00; On Title keeps bFamWon -> next win
+      selects CS_Battle_Win; Ending_02 Retry clears fam_won.
+    - verified on candidate c73d1677+dc30afe6+f9bef2c1+5c79c80c: session 52/54
+      (12 inherited stale-pin checks only), ctest 194/201 (same 7 inherited
+      stale-pin tests), r15 597/153/d4693f732f73531a (+seed d0bde3b8aeb579cc),
+      p20 playthrough 769/a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7,
+      a23 probe 61/61, timing probe unchanged.
+
+ src/gameplay/main_game_session.cpp                | 12 +++
+ tests/gameplay/test_main_game_session_results.cpp | 56 ++++++++++++++
+ tests/gameplay/test_story_script_runner.cpp       | 91 +++++++++++++++++++++++
+ 3 files changed, 159 insertions(+)

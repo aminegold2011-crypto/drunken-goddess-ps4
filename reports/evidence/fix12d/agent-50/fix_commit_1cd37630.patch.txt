@@ -1,0 +1,241 @@
+diff --git a/src/gameplay/main_game_session.cpp b/src/gameplay/main_game_session.cpp
+index 2125ec2c..4dd40c9d 100644
+--- a/src/gameplay/main_game_session.cpp
++++ b/src/gameplay/main_game_session.cpp
+@@ -2782,6 +2782,11 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
+             ctx.navigation->open_level_by_soft_object_ptr(layout.retry_map, true, options);
+         }
+         ctx.level_exited = true;
++        // OpenLevelBySoftObjectPtr unloads the ending level and destroys the
++        // WB_Ending/WB_GameOver widgets; a queued decoded ending effect from
++        // this run (CS_Battle_GameOver HideEnding after Wait(2.0)+WaitNext)
++        // must not fire later in the next run that reuses this session.
++        ctx.pending_script_effects.clear();
+         sm.request_clear();
+     } else {
+         // WB_GameOver On Title: fade + 0.6s Delay -> OpenLevelBySoftObjectPtr(Boot, "From=Menu?").
+@@ -2795,6 +2800,9 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
+                                                           layout.title_option);
+         }
+         ctx.level_exited = true;
++        // OpenLevelBySoftObjectPtr(Boot) unloads the ending level; drop this
++        // run's queued decoded ending effects (HideEnding).
++        ctx.pending_script_effects.clear();
+         sm.request_clear();
+     }
+     return EventResult::Consumed;
+@@ -2951,6 +2959,9 @@ protected:
+                 ctx.navigation->open_level_by_soft_object_ptr(layout.retry_map, true, options);
+             }
+             ctx.level_exited = true;
++            // Level change destroys WB_Ending/WB_GameOver: drop this run's
++            // queued decoded ending effects (CS_Battle_GameOver HideEnding).
++            ctx.pending_script_effects.clear();
+             sm.request_clear();
+         } else {
+             // WB_GameOver On Title @4116: FadeOut anim (0.5 s) -> @1710
+@@ -2968,6 +2979,7 @@ protected:
+                                                               layout.title_option);
+             }
+             ctx.level_exited = true;
++            ctx.pending_script_effects.clear();
+             sm.request_clear();
+         }
+         return EventResult::Consumed;
+diff --git a/tests/gameplay/test_main_game_session_results.cpp b/tests/gameplay/test_main_game_session_results.cpp
+index 902d11db..686f629a 100644
+--- a/tests/gameplay/test_main_game_session_results.cpp
++++ b/tests/gameplay/test_main_game_session_results.cpp
+@@ -2397,6 +2397,7 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
+         Rig rig;
+         rig.progress->set_lp(1);
+         rig.progress->set_run_alcohol_consumed(4);
++        DG_CHECK(rig.progress->mark_fam_won());
+         rig.session.enter_ending(rig.machine, 1);
+         rig.step();
+         DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
+@@ -2432,11 +2433,38 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
+             DG_CHECK_EQ(req.options, std::string("From=NewGame?"));
+         }
+         DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
++        // F7 + F2 polarity interaction: Retry's ResetProgressForNewGame clears
++        // bFamWon (+0x1b8, original 0x144e106f0), so the first win of the next
++        // run selects CS_EVENT_010_00 again (MarkFamWon 0->1 returns true,
++        // SwitchValue @4546), not CS_Battle_Win.
++        DG_CHECK(!rig.progress->fam_won());
++        {
++            SessionDependencies next_deps;
++            next_deps.progress = rig.progress;
++            Rig next_rig(std::move(next_deps), false);
++            next_rig.progress->set_coin(5);
++            next_rig.ctx().active_fam_rule_id = 1;
++            next_rig.ctx().has_miser_soul = false;
++            next_rig.ctx().battle_alcohol_score = 120;
++            next_rig.ctx().overkill_excess = 112;
++            next_rig.enter(StateIndex::BustBartender);
++            DG_CHECK_EQ(next_rig.scripts->calls().size(), static_cast<std::size_t>(1));
++            if (!next_rig.scripts->calls().empty()) {
++                DG_CHECK_EQ(next_rig.scripts->calls().front().script,
++                            std::string("CS_EVENT_010_00"));
++                DG_CHECK(next_rig.scripts->calls().front().async);
++            }
++            DG_CHECK(!next_rig.scripts->has_call("CS_Battle_Win"));
++            DG_CHECK(next_rig.progress->fam_won());
++            DG_CHECK(trace_has(next_rig.ctx(), "script_select", "BustBartender",
++                               "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
++        }
+     }
+     {
+         // Ending_01 On Title (G11): fade, navigation to Boot, clear, no reset/save.
+         Rig rig;
+         rig.progress->set_lp(1);
++        DG_CHECK(rig.progress->mark_fam_won());
+         rig.session.enter_ending(rig.machine, 1);
+         rig.step();
+         rig.push(session_events::kGameOverTitle);
+@@ -2462,11 +2490,37 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
+             DG_CHECK_EQ(req.options, std::string("From=Menu?"));
+         }
+         DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
++        // On Title (G11) opens Boot From=Menu? without ResetProgressForNewGame
++        // (original @4116/@1710/@1593), so bFamWon stays true and a later win
++        // keeps the repeat-win polarity (MarkFamWon false -> CS_Battle_Win).
++        DG_CHECK(rig.progress->fam_won());
++        {
++            SessionDependencies next_deps;
++            next_deps.progress = rig.progress;
++            Rig next_rig(std::move(next_deps), false);
++            next_rig.progress->set_coin(5);
++            next_rig.ctx().active_fam_rule_id = 1;
++            next_rig.ctx().has_miser_soul = false;
++            next_rig.ctx().battle_alcohol_score = 120;
++            next_rig.ctx().overkill_excess = 112;
++            next_rig.enter(StateIndex::BustBartender);
++            DG_CHECK_EQ(next_rig.scripts->calls().size(), static_cast<std::size_t>(1));
++            if (!next_rig.scripts->calls().empty()) {
++                DG_CHECK_EQ(next_rig.scripts->calls().front().script,
++                            std::string("CS_Battle_Win"));
++                DG_CHECK(next_rig.scripts->calls().front().async);
++            }
++            DG_CHECK(!next_rig.scripts->has_call("CS_EVENT_010_00"));
++            DG_CHECK(next_rig.progress->fam_won());
++            DG_CHECK(trace_has(next_rig.ctx(), "script_select", "BustBartender",
++                               "MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)"));
++        }
+     }
+     {
+         // Ending_02 inherits the WB_GameOver widget flow (Q2 hypothesis) and
+         // must route the same widget events.
+         Rig rig;
++        DG_CHECK(rig.progress->mark_fam_won());
+         rig.session.enter_ending(rig.machine, 2);
+         rig.step();
+         DG_CHECK_EQ(top_name(rig), std::string("Ending_02"));
+@@ -2475,6 +2529,8 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
+         const SessionContext& ctx = rig.ctx();
+         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+         DG_CHECK(ctx.level_exited);
++        DG_CHECK(!rig.progress->fam_won());
++        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+         DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_02",
+                            "On Retry WB_Choise right button fade_out_delay=0.600000"));
+         DG_CHECK(trace_has(ctx, "transition", "Ending_02",
+diff --git a/tests/gameplay/test_story_script_runner.cpp b/tests/gameplay/test_story_script_runner.cpp
+index 12793ab8..cb01fd92 100644
+--- a/tests/gameplay/test_story_script_runner.cpp
++++ b/tests/gameplay/test_story_script_runner.cpp
+@@ -1299,3 +1299,94 @@ DG_TEST(fix12_f7_gameover_state_decoded_ending_effects_use_clock) {
+     DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
+     DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+ }
++
++// fix12d helper agent-50: WB_GameOver On Retry/On Title navigation unloads the
++// ending level (OpenLevelBySoftObjectPtr LV_Sandbox_MainGame / Boot) and
++// destroys WB_Ending/WB_GameOver. The decoded CS_Battle_GameOver HideEnding is
++// queued behind Wait(2.0)+WaitNext (~2.1167 s on the state-machine clock); it
++// must be dropped by the navigation instead of firing later in the next run
++// that reuses the same MainGameSession/SessionContext.
++DG_TEST(fix12d_f7_retry_title_clears_pending_ending_effects) {
++    const auto library = bundle_library();
++    DG_CHECK(library != nullptr);
++    if (library == nullptr) {
++        return;
++    }
++    auto presentation_count = [](const MemoryPresentationService& service,
++                                 std::string_view kind,
++                                 std::string_view detail) {
++        int count = 0;
++        for (const MemoryPresentationService::Event& event : service.events()) {
++            if (event.kind == kind && event.detail == detail) {
++                ++count;
++            }
++        }
++        return count;
++    };
++    struct Case {
++        const char* name;
++        int ending_id;
++        dg::core::EventType nav;
++        bool retry;
++    };
++    const Case cases[] = {
++        {"Ending_01 Retry", 1, session_events::kGameOverRetry, true},
++        {"Ending_01 Title", 1, session_events::kGameOverTitle, false},
++        {"Ending_02 Retry", 2, session_events::kGameOverRetry, true},
++        {"GameOver Retry", -1, session_events::kGameOverRetry, true},
++        {"GameOver Title", -1, session_events::kGameOverTitle, false},
++    };
++    for (const Case& c : cases) {
++        auto runner = std::make_shared<StoryScriptRunner>(library);
++        SessionRig rig(runner);
++        rig.progress->set_lp(1);
++        if (c.ending_id >= 0) {
++            rig.session.enter_ending(rig.machine, c.ending_id);
++        } else {
++            rig.session.enter_state(rig.machine, StateIndex::GameOver);
++        }
++        rig.step();
++        // Showing WB_Ending + the pending decoded HideEnding exist only for
++        // Ending_01 and GameOverState (Ending_02 suppresses Ending_01's
++        // decoded commands; see fix12_f7_ending_02_story_runner_matches_memory_runner).
++        const int shown_ending =
++            presentation_count(*rig.presentation, "show_widget", "WB_Ending");
++        DG_CHECK_EQ(shown_ending, c.ending_id == 2 ? 0 : 1);
++        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
++        rig.push(c.nav);
++        rig.step();
++        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
++        DG_CHECK(rig.ctx().level_exited);
++        DG_CHECK_EQ(rig.progress->reset_count(), c.retry ? 1 : 0);
++        DG_CHECK_EQ(rig.progress->get_lp(), c.retry ? 3 : 1);
++        // Next run reuses the same MainGameSession/SessionContext after the
++        // navigation request; no stale HideEnding may fire in the new run.
++        rig.session.enter_state(rig.machine, StateIndex::Start);
++        rig.step(140);
++        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
++        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"),
++                    shown_ending);
++        DG_CHECK(rig.machine.depth() >= static_cast<std::size_t>(1));
++    }
++    {
++        // After Retry clears the old timeline, a later ending still schedules
++        // and executes its own HideEnding on the state-machine clock.
++        auto runner = std::make_shared<StoryScriptRunner>(library);
++        SessionRig rig(runner);
++        rig.progress->set_lp(1);
++        rig.session.enter_ending(rig.machine, 1);
++        rig.step();
++        rig.push(session_events::kGameOverRetry);
++        rig.step();
++        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
++        rig.session.enter_state(rig.machine, StateIndex::Start);
++        rig.step(140);
++        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
++        rig.session.enter_ending(rig.machine, 1);
++        rig.step();
++        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 2);
++        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
++        rig.step(130);
++        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
++    }
++}
