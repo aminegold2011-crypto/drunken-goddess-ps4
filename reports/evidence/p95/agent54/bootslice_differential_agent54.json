@@ -1,0 +1,189 @@
+{
+ "schema": "dgps4.p95.agent54.bootslice-differential/1",
+ "generated_utc": "2027-01-01T02:03:00Z",
+ "pkg": {
+  "path_outside_git": "C:\\dgps4-a54\\work\\p95_agent54\\gofile_dl\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "source_url": "https://gofile.io/d/mIkbc6ge",
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "md5": "2ff15c6578807a96f54cb398f18ca41a",
+  "bytes": 2784952320,
+  "magic": "7f434e54"
+ },
+ "delivery_verify": {
+  "verdict": "DELIVERY_DOWNLOAD_PASS",
+  "summary": {
+   "total": 52,
+   "passed": 52,
+   "failed": 0
+  },
+  "elapsed_seconds": 75.66
+ },
+ "uroot": {
+  "files": 422,
+  "bytes": 2762823233,
+  "top_level_counts": {
+   "(root)": 1,
+   "analysis": 184,
+   "assets": 104,
+   "data": 43,
+   "movies": 86,
+   "sce_module": 2,
+   "sce_sys": 2
+  },
+  "pins": {
+   "analysis/gameplay/blueprint_probe.json": {
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    "bytes": 119926
+   },
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+    "bytes": 8457
+   },
+   "analysis/video/video_inventory.json": {
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    "bytes": 491557
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "bytes": 292017
+   },
+   "assets/prepared_movies_manifest.json": {
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "bytes": 292017
+   },
+   "movies/prepared_movies_manifest.json": {
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "bytes": 292017
+   },
+   "eboot.bin": {
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "bytes": 6904240
+   }
+  }
+ },
+ "binary": {
+  "name": "dg_boot_slice_cli.exe",
+  "built_from_commit": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+  "build": "clean Ninja Release C++20 build4bf; host build rc=0 steps=658"
+ },
+ "command_template": "dg_boot_slice_cli.exe --repo-root <uroot> --no-write-outputs --max-ticks 12000",
+ "runs": {
+  "full_canonical_uroot": {
+   "rc": 0,
+   "ok": "true",
+   "reached_title": "true",
+   "final_phase": "title",
+   "ticks": "2482",
+   "trace_lines": "35",
+   "trace_hash": "f476557f2ade1144",
+   "assets_loaded": "12/12",
+   "logo_played": "true",
+   "save_writes": "2",
+   "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title"
+  },
+  "minus_all_three_pins": {
+   "rc": 1,
+   "ok": "false",
+   "reached_title": "false",
+   "final_phase": "error",
+   "ticks": "1",
+   "trace_lines": "9",
+   "trace_hash": "8aa089cfd8f274bd",
+   "assets_loaded": "0/12",
+   "error_code": "AssetMissing",
+   "error": "AssetMissing: missing asset: Boot.umap"
+  },
+  "minus_single_pin": {
+   "analysis/gameplay/blueprint_probe.json": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "error",
+    "ticks": "1",
+    "trace_hash": "8aa089cfd8f274bd",
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: Boot.umap"
+   },
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "error",
+    "ticks": "1",
+    "trace_hash": "7a16c07247bdba74",
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: CS_Title_NewGame"
+   },
+   "analysis/video/video_inventory.json": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "error",
+    "ticks": "48",
+    "trace_hash": "884c53a13e1a8c62",
+    "error_code": "MediaPlaybackFailed",
+    "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a54/work/p95_agent54/uroot_tmp_3/analysis/video/video_inventory.json"
+   }
+  }
+ },
+ "per_file_notes": "Removing video_inventory.json fails during logo media load before title; trace_hash includes the absolute temp root path in the error text (observed 884c53a13e1a8c62 at uroot_tmp_3 and 81ad93ab66ff5fff at an earlier temp path), so its trace_hash is path-dependent. minus-all-three fails at boot_checks on Boot.umap with stable trace_hash 8aa089cfd8f274bd (error text carries no path).",
+ "original_game_linkage": {
+  "blueprint_probe": {
+   "tool": "tools/ue5/blueprint_probe",
+   "paks_dir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks",
+   "packages_scanned": 4201,
+   "packages_ok": 4201,
+   "entries": 275,
+   "boot_entries": [
+    {
+     "asset": "Bacchus/Gameplay/System/BP_GameMode_Boot.uasset",
+     "package": "/Game/Bacchus/Gameplay/System/BP_GameMode_Boot",
+     "generated_class": "BP_GameMode_Boot_C",
+     "parent": "BCS_GameModeBase"
+    },
+    {
+     "asset": "Bacchus/Maps/Boot.umap",
+     "package": "/Game/Bacchus/Maps/Boot",
+     "generated_class": "Boot_C",
+     "parent": "LevelScriptActor"
+    }
+   ]
+  },
+  "title_scripts": {
+   "assets": [
+    "/Game/Bacchus/EventScript/Title/CS_Title_Continue",
+    "/Game/Bacchus/EventScript/Title/CS_Title_Exit",
+    "/Game/Bacchus/EventScript/Title/CS_Title_NewGame",
+    "/Game/Bacchus/EventScript/Title/CS_Title_Settings"
+   ],
+   "extracted_index_source": {
+    "game": "Drunken Goddess Reflux (PUKEY_GODDESS_SHOT_TRICK) original Windows UE5 build",
+    "originalDir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+    "paksDir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks",
+    "exe": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "mountedFiles": 9998,
+    "bacchusUassets": 3651
+   },
+   "extracted_index_title_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+  },
+  "video_inventory": {
+   "source_pak_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+   "extracted_manifest_logo": [
+    {
+     "filename": "T_PRERENDER_OP_EN.mp4",
+     "bytes": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "pak_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4"
+    }
+   ],
+   "original_game_compare": {
+    "verdict": null,
+    "summary": {
+     "passed": 26,
+     "failed": 0,
+     "verdict": "PASS"
+    }
+   }
+  }
+ }
+}
