@@ -163,8 +163,8 @@ Confirmed by execution on the integrated candidate:
   (`p20_agent9_host_integration_final.json`, 35916 B, sha `6789d543...`),
   `p20_agent31_full_run_acceptance_a9.json` (10048 B,
   sha `5120422a...`), `p20_agent35_acceptance_audit_a9.json` (38684 B, sha
-  `53dbc20b...`), `ctest_candidate_a9.log`, `pytest_p20_a9.log`,
-  `pytest_agent9_unit_a9.log`, `pytest_gameplay_parity_full_a9.log`,
+  `53dbc20b...`), `ctest_candidate_a9.txt`, `pytest_p20_a9.txt`,
+  `pytest_agent9_unit_a9.txt`, `pytest_gameplay_parity_full_a9.txt`,
   `cli_and_seed_contract_a9.txt`, `validators_a9.txt`,
   `path_free_determinism_a9.txt`, `verification_summary_a9.json`.
 
