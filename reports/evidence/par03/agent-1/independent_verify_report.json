@@ -1,0 +1,40 @@
+{
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "expected_size": 151393064,
+    "sha_size_ok": true,
+    "image_base": "0x140000000",
+    "image_base_ok": true,
+    "fingerprints_total": 88,
+    "fingerprints_ok": 88,
+    "fingerprint_mismatches": [],
+    "data_checks_total": 14,
+    "data_checks_ok": 14,
+    "data_check_mismatches": []
+  },
+  "data_extracts": {
+    "total": 5,
+    "ok": 5,
+    "mismatches": []
+  },
+  "independent_table_vector_checks": {
+    "by_runner": {
+      "get_level_row": 5,
+      "cumulative_xp_table": 8,
+      "calc_level_for_xp": 14,
+      "get_difficulty_preview": 10,
+      "calc_victory_coin_reward": 12,
+      "apply_coin_gained_multiplier": 9,
+      "evaluate_advance_condition": 14,
+      "make_level_params_from_row": 2,
+      "make_level_up_param_diff": 4
+    },
+    "total": 78,
+    "matched": 78,
+    "mismatches": []
+  },
+  "verdict": "PASS"
+}

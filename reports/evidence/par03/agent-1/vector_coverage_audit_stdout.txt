@@ -1,0 +1,19 @@
+[coverage] vectors=414 unique_ids=414 runners=60 units=30
+[dedup] exact_dups=0 duplicate_runner_inputs=0 conflicting=0
+[dossier] items=30 referenced_unique=414 missing=0 unreferenced=0
+[triviality] falsy/empty_expected=82/414 runners_all_trivial=0 units_no_non_trivial=[]
+  kind empty_list: 3 -> {'cumulative_xp_table': 1, 'get_returnable_key_items_on_current_win': 2}
+  kind null: 3 -> {'get_level_row': 3}
+  kind zero: 30 -> {'effective_total_xp': 1, 'get_excess_alcohol': 3, 'apply_coin_gained_multiplier': 1, 'is_pct_or_offset_mode': 2, 'rank_req_value': 1, 'rank_adjustment_helper': 8, 'get_effective_trick_rank': 9, 'get_effective_trick_required_alcohol': 1, 'get_difficulty': 4}
+  kind false: 40 -> {'is_fam_overkill': 5, 'is_level_up_only': 2, 'challenge_check': 4, 'evaluate_advance_condition': 10, 'is_final_level_cleared': 2, 'chobi_game_level_condition': 8, 'can_advance_challenge_rounds': 9}
+  kind empty_string: 6 -> {'resolve_retry_button_text': 2, 'get_retry_open_level_options': 4}
+[boolean polarity]
+  can_advance_challenge_rounds: true=1 false=9
+  challenge_check: true=1 false=4
+  chobi_game_level_condition: true=6 false=8
+  evaluate_advance_condition: true=9 false=10
+  is_fam_overkill: true=3 false=5
+  is_final_level_cleared: true=1 false=2
+  is_level_up_only: true=2 false=2
+[boolean skew] {"challenge_check": {"true": 1, "false": 4}, "is_final_level_cleared": {"true": 1, "false": 2}, "can_advance_challenge_rounds": {"true": 1, "false": 9}}
+[report] C:\dgps4-a1\work\par03_a1\par03_a1_evidence\vector_coverage_audit.json

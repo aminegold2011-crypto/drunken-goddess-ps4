@@ -1,0 +1,239 @@
+{
+  "vectors": 414,
+  "unique_ids": 414,
+  "runners": 60,
+  "runner_counts": {
+    "get_effective_trick_rank": 26,
+    "add_battle_xp": 20,
+    "evaluate_advance_condition": 19,
+    "overkill_widget_sequence": 16,
+    "build_rank_thresholds": 14,
+    "calc_level_for_xp": 14,
+    "chobi_game_level_condition": 14,
+    "calc_drink_deck_bonus": 13,
+    "calc_victory_coin_reward": 12,
+    "can_advance_challenge_rounds": 10,
+    "get_difficulty_preview": 10,
+    "get_retry_open_level_options": 10,
+    "rank_req_value": 10,
+    "add_coin": 9,
+    "apply_coin_gained_multiplier": 9,
+    "fam_table_queries": 9,
+    "make_signed_number_text": 9,
+    "rank_adjustment_helper": 9,
+    "cumulative_xp_table": 8,
+    "effective_total_xp": 8,
+    "get_difficulty": 8,
+    "is_fam_overkill": 8,
+    "result_flow_snapshot": 8,
+    "get_round_data": 7,
+    "max_player_level": 7,
+    "get_effective_trick_required_alcohol": 6,
+    "return_key_item_on_current_win": 6,
+    "try_advance_game_level_on_round_start": 6,
+    "wb_coin_step": 6,
+    "apply_level_row": 5,
+    "challenge_check": 5,
+    "get_level_row": 5,
+    "resolve_retry_button_text": 5,
+    "set_current_game_level": 5,
+    "setup_challenge_game_over": 5,
+    "try_advance_challenge_rounds": 5,
+    "advance_challenge_rounds": 4,
+    "apply_game_over_growth": 4,
+    "challenge_skip_lookup": 4,
+    "get_excess_alcohol": 4,
+    "get_returnable_key_items_on_current_win": 4,
+    "grant_key_item": 4,
+    "is_level_up_only": 4,
+    "is_pct_or_offset_mode": 4,
+    "make_level_up_param_diff": 4,
+    "set_coin": 4,
+    "advance_cleared_round_index": 3,
+    "is_final_level_cleared": 3,
+    "plan_show_overkill_bonus": 3,
+    "set_level_up_only": 3,
+    "wb_coin_tick_sequence": 3,
+    "make_level_params_from_row": 2,
+    "notify_growth_finished": 2,
+    "remove_key_item": 2,
+    "rule_metadata": 2,
+    "approve_level_advance": 1,
+    "data_audit": 1,
+    "level_descriptors": 1,
+    "reset_cleared_round_index": 1,
+    "skill_rank_ops": 1
+  },
+  "units": 30,
+  "unit_counts": {
+    "H1": 8,
+    "H10": 14,
+    "H2": 26,
+    "H3": 28,
+    "H4": 7,
+    "H5": 5,
+    "H6": 13,
+    "H7": 21,
+    "H8": 14,
+    "H9": 32,
+    "U01": 8,
+    "U02": 26,
+    "U03": 28,
+    "U04": 8,
+    "U05": 5,
+    "U06": 18,
+    "U07": 2,
+    "U08": 21,
+    "U09": 13,
+    "U10": 32,
+    "U11": 3,
+    "U12": 10,
+    "U13": 1,
+    "U14": 14,
+    "U15": 109,
+    "U16": 39,
+    "U17": 8,
+    "U18": 10,
+    "U19": 70,
+    "U20": 1
+  },
+  "unit_runner_counts": {
+    "H1": 1,
+    "H10": 3,
+    "H2": 3,
+    "H3": 2,
+    "H4": 3,
+    "H5": 1,
+    "H6": 3,
+    "H7": 2,
+    "H8": 2,
+    "H9": 5,
+    "U01": 1,
+    "U02": 3,
+    "U03": 2,
+    "U04": 4,
+    "U05": 1,
+    "U06": 2,
+    "U07": 1,
+    "U08": 2,
+    "U09": 1,
+    "U10": 5,
+    "U11": 2,
+    "U12": 3,
+    "U13": 1,
+    "U14": 3,
+    "U15": 20,
+    "U16": 9,
+    "U17": 1,
+    "U18": 2,
+    "U19": 7,
+    "U20": 1
+  },
+  "duplicate_exact_full_vectors": 0,
+  "duplicate_runner_input_groups": 0,
+  "conflicting_same_runner_input_diff_expected": 0,
+  "dossier": {
+    "items": 30,
+    "referenced_unique_vectors": 414,
+    "missing_from_corpus": [],
+    "unreferenced_corpus_vectors": 0,
+    "referenced_total_refs": 594
+  },
+  "triviality": {
+    "total_falsy_or_empty_expected": 82,
+    "by_kind": {
+      "empty_list": {
+        "total": 3,
+        "runners": {
+          "cumulative_xp_table": 1,
+          "get_returnable_key_items_on_current_win": 2
+        }
+      },
+      "null": {
+        "total": 3,
+        "runners": {
+          "get_level_row": 3
+        }
+      },
+      "zero": {
+        "total": 30,
+        "runners": {
+          "effective_total_xp": 1,
+          "get_excess_alcohol": 3,
+          "apply_coin_gained_multiplier": 1,
+          "is_pct_or_offset_mode": 2,
+          "rank_req_value": 1,
+          "rank_adjustment_helper": 8,
+          "get_effective_trick_rank": 9,
+          "get_effective_trick_required_alcohol": 1,
+          "get_difficulty": 4
+        }
+      },
+      "false": {
+        "total": 40,
+        "runners": {
+          "is_fam_overkill": 5,
+          "is_level_up_only": 2,
+          "challenge_check": 4,
+          "evaluate_advance_condition": 10,
+          "is_final_level_cleared": 2,
+          "chobi_game_level_condition": 8,
+          "can_advance_challenge_rounds": 9
+        }
+      },
+      "empty_string": {
+        "total": 6,
+        "runners": {
+          "resolve_retry_button_text": 2,
+          "get_retry_open_level_options": 4
+        }
+      }
+    },
+    "runners_all_trivial": [],
+    "units_without_non_trivial_vector": []
+  },
+  "boolean_polarity": {
+    "is_fam_overkill": {
+      "true": 3,
+      "false": 5
+    },
+    "is_level_up_only": {
+      "true": 2,
+      "false": 2
+    },
+    "challenge_check": {
+      "true": 1,
+      "false": 4
+    },
+    "evaluate_advance_condition": {
+      "true": 9,
+      "false": 10
+    },
+    "is_final_level_cleared": {
+      "true": 1,
+      "false": 2
+    },
+    "chobi_game_level_condition": {
+      "true": 6,
+      "false": 8
+    },
+    "can_advance_challenge_rounds": {
+      "true": 1,
+      "false": 9
+    }
+  },
+  "boolean_polarity_skewed": {
+    "challenge_check": {
+      "true": 1,
+      "false": 4
+    },
+    "is_final_level_cleared": {
+      "true": 1,
+      "false": 2
+    },
+    "can_advance_challenge_rounds": {
+      "true": 1,
+      "false": 9
+    }
+  }
+}

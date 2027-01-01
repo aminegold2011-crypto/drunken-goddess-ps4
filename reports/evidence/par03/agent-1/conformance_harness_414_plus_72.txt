@@ -1,0 +1,7 @@
+[harness] exec: build\bin\dg_p16_agent5_scoring_conformance.exe --vectors C:\dgps4-a1\work\par03_a1\analysis\gameplay\scoring_vectors.json --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json
+[harness] exit=0 records=486 parse_errors=0
+[compare:p07_414] total=414 passed=414 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:p07_414] PASS 414/414 exact expected conformance
+[compare:extra] total=72 passed=72 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:extra] PASS 72/72 exact expected conformance
+[result] PASS

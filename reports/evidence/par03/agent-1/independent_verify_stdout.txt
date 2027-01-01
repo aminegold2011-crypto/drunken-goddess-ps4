@@ -1,0 +1,15 @@
+[exe] sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 sha_size_ok=True image_base=0x140000000 ok=True
+[exe] fingerprints 88/88 data_checks 14/14
+[data] extracts 5/5 hashes match
+[vectors] get_level_row: 5 checked
+[vectors] cumulative_xp_table: 8 checked
+[vectors] calc_level_for_xp: 14 checked
+[vectors] get_difficulty_preview: 10 checked
+[vectors] calc_victory_coin_reward: 12 checked
+[vectors] apply_coin_gained_multiplier: 9 checked
+[vectors] evaluate_advance_condition: 14 checked
+[vectors] make_level_params_from_row: 2 checked
+[vectors] make_level_up_param_diff: 4 checked
+[vectors] independent table/anchor recompute: 78/78 matched, 0 mismatches
+[report] C:\dgps4-a1\work\par03_a1\par03_a1_evidence\independent_verify_report.json
+VERDICT PASS

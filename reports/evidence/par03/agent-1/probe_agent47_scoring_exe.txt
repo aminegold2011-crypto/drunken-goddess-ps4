@@ -1,0 +1,4 @@
+[static] descriptor table + 9 fingerprints + 46 tick byte anchors: PASS
+[capstone] 84 insns, anchors 37/37, ret@0x144e762ba=True
+[unicorn] 11 scenarios / 33 ops, failed_ops=0: PASS
+PROBE PASS

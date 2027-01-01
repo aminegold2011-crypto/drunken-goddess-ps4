@@ -1,0 +1,16 @@
+[static] fingerprints 7/7 + byte anchors 54/54 + literals 5/5 + call targets 7/7: PASS
+[unicorn] options_default + formatter_ctor + 13 builder scenarios / 15 ops, failed_ops=0: PASS
+  0 -> '0' (grouping=1)
+  1 -> '1' (grouping=1)
+  28 -> '28' (grouping=1)
+  999 -> '999' (grouping=1)
+  1000 -> '1,000' (grouping=1)
+  1234 -> '1,234' (grouping=1)
+  9999 -> '9,999' (grouping=1)
+  10000 -> '10,000' (grouping=1)
+  1234567 -> '1,234,567' (grouping=1)
+  2147483647 -> '2,147,483,647' (grouping=1)
+  2147483648 -> '2,147,483,648' (grouping=1)
+  9223372036854775807 -> '9,223,372,036,854,775,807' (grouping=1)
+  1234 -> '1234' (grouping=0)
+PROBE PASS
