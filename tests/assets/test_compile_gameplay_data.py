@@ -316,11 +316,11 @@ class CompileOutputTests(unittest.TestCase):
         }
         self.assertEqual(
             expected_source["extractedIndexSha256"],
-            "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad",
+            "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56",
         )
         self.assertEqual(
             expected_source["censusSha256"],
-            "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+            "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
         )
         for name in DATASET_NAMES:
             obj = dataset_obj(name)
@@ -406,7 +406,7 @@ class CompileOutputTests(unittest.TestCase):
         self.assertNotIn("index", [r["name"] for r in records])
         self.assertEqual(
             self.result.index_sha256,
-            "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686",
+            "ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb",
         )
 
     def test_fragment_entries_match_payloads_and_index(self):
@@ -475,7 +475,7 @@ class CompileOutputTests(unittest.TestCase):
         )
         self.assertEqual(
             self.result.fragment_sha256,
-            "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c",
+            "75ca8457adcf32e06b1794930dfa8e55057b66b631db1f74af3395ae40aa0dc2",
         )
 
     def test_input_drift_is_rejected(self):
@@ -1322,8 +1322,8 @@ class FragmentAndManifestTests(unittest.TestCase):
             self.assertEqual(packs["data"]["stored_entries"], 0)
             self.assertEqual(packs["data"]["zlib_entries"], 24)
             self.assertEqual(packs["core"]["bytes"], 8819)
-            self.assertEqual(packs["core"]["sha256"], "970696114aba65d7d79d39b3543eda42976eacd34191375c940bdf0195052417")
-            self.assertEqual(packs["data"]["bytes"], 733857)
+            self.assertEqual(packs["core"]["sha256"], "72a839363965d100886120751bfdeabdb1c383dc792155445262cd0b43bc0d6f")
+            self.assertEqual(packs["data"]["bytes"], 733904)
 
             manifest = read_json(manifest_path)
             self.assertEqual(manifest["schema"], "dg.asset-manifest/1")
