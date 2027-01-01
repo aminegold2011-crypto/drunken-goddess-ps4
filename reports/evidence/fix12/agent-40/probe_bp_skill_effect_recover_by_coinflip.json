@@ -1,0 +1,172 @@
+{
+  "schema": "dgps4.state_probe/1",
+  "tool": "tools/gameplay/state_probe",
+  "cue4parse_version": "1.2.2.202612",
+  "engine": {
+    "egame": "GAME_UE5_8"
+  },
+  "mappings": {
+    "source": "generated_from_shipping_executable",
+    "usmap_bytes": 1651197,
+    "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+    "committed": false
+  },
+  "requested_count": 1,
+  "loaded_count": 1,
+  "failed_count": 0,
+  "assets": [
+    {
+      "file": "Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.uasset",
+      "asset_path": "/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.uasset",
+      "package": "/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip",
+      "flags": "PKG_Cooked, PKG_UnversionedProperties, PKG_LoadUncooked, PKG_FilterEditorOnly",
+      "name_count": 18,
+      "import_count": 24,
+      "export_count": 4,
+      "names": [
+        "AbilitySystem",
+        "Activate",
+        "BlueprintType",
+        "CallFunc_GetWorldSubsystem_ReturnValue",
+        "CallFunc_K2_GiveAbilityAndActivateOnce_ReturnValue",
+        "Engine",
+        "EntryPoint",
+        "ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip",
+        "IntProperty",
+        "MainGameDirector",
+        "None",
+        "ObjectProperty",
+        "OnEnd",
+        "StructProperty",
+        "UberGraphFrame",
+        "BP_SkillEffect_RecoverByCoinFlip_C",
+        "Default__BP_SkillEffect_RecoverByCoinFlip_C",
+        "/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip"
+      ],
+      "imports": [],
+      "function_count": 2,
+      "widget_count": 0,
+      "exports": [
+        {
+          "export_index": 0,
+          "name": "BP_SkillEffect_RecoverByCoinFlip_C",
+          "export_type": "BlueprintGeneratedClass",
+          "class": "BlueprintGeneratedClass",
+          "is_top_level": true,
+          "outer_index": null,
+          "properties": [
+            {
+              "name": "UberGraphFunction",
+              "type": "ObjectProperty",
+              "value": "Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'"
+            }
+          ]
+        },
+        {
+          "export_index": 1,
+          "name": "Default__BP_SkillEffect_RecoverByCoinFlip_C",
+          "export_type": "BP_SkillEffect_RecoverByCoinFlip_C",
+          "class": "BP_SkillEffect_RecoverByCoinFlip_C",
+          "is_top_level": true,
+          "outer_index": null,
+          "properties": [
+            {
+              "name": "UberGraphFrame",
+              "type": "StructProperty",
+              "value": {}
+            }
+          ]
+        },
+        {
+          "export_index": 2,
+          "name": "Activate",
+          "export_type": "Function",
+          "class": "Function",
+          "is_top_level": false,
+          "outer_index": 0,
+          "kind": "function",
+          "function_flags": "FUNC_Event, FUNC_Public, FUNC_BlueprintCallable, FUNC_BlueprintEvent",
+          "parameter_count": 0,
+          "parameters": [],
+          "script_expression_count": 3,
+          "summary": {
+            "calls": [
+              "Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'"
+            ],
+            "virtual_calls": [],
+            "strings": [],
+            "name_consts": [],
+            "object_consts": [],
+            "bound_functions": [],
+            "variables": []
+          },
+          "kismet": [
+            "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=29)] StackNode=Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'",
+            "EX_Return<EX_Return>@15 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@17"
+          ]
+        },
+        {
+          "export_index": 3,
+          "name": "ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip",
+          "export_type": "Function",
+          "class": "Function",
+          "is_top_level": false,
+          "outer_index": 0,
+          "kind": "function",
+          "function_flags": "FUNC_Final, FUNC_UbergraphFunction, FUNC_HasDefaults",
+          "parameter_count": 3,
+          "parameters": [
+            {
+              "name": "EntryPoint",
+              "type": "FIntProperty"
+            },
+            {
+              "name": "CallFunc_GetWorldSubsystem_ReturnValue",
+              "type": "FObjectProperty"
+            },
+            {
+              "name": "CallFunc_K2_GiveAbilityAndActivateOnce_ReturnValue",
+              "type": "FStructProperty"
+            }
+          ],
+          "script_expression_count": 9,
+          "summary": {
+            "calls": [
+              "Class'/Script/Bacchus.BCS_InstancedObject:Activate'",
+              "Class'/Script/GameplayAbilities.AbilitySystemComponent:K2_GiveAbilityAndActivateOnce'"
+            ],
+            "virtual_calls": [
+              "OnEnd"
+            ],
+            "strings": [],
+            "name_consts": [],
+            "object_consts": [
+              "Class'/Script/Bacchus.BCS_MainGameSubsystem'",
+              "BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.GA_SkillEffect_RecoverByCoinFlip_C'"
+            ],
+            "bound_functions": [],
+            "variables": [
+              "EntryPoint",
+              "CallFunc_GetWorldSubsystem_ReturnValue",
+              "AbilitySystem",
+              "MainGameDirector",
+              "CallFunc_K2_GiveAbilityAndActivateOnce_ReturnValue"
+            ]
+          },
+          "kismet": [
+            "EX_ComputedJump<EX_ComputedJump>@0 CodeOffsetExpression=EX_LocalVariable(Variable={New:{Path:[EntryPoint] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'}})",
+            "EX_VirtualFunction<EX_VirtualFunction>@10 Parameters=[] VirtualFunctionName=OnEnd",
+            "EX_Jump<EX_Jump>@24 CodeOffset=187 ObjectName=\"ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip\"",
+            "EX_FinalFunction<EX_FinalFunction>@29 Parameters=[] StackNode=Class'/Script/Bacchus.BCS_InstancedObject:Activate'",
+            "EX_LetObj<EX_LetObj>@39 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_MainGameSubsystem')] StackNode=Class'/Script/Engine.SubsystemBlueprintLibrary:GetWorldSubsystem') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetWorldSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'}})",
+            "EX_Let<EX_Let>@69 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_ObjectConst(Value=BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.GA_SkillEffect_RecoverByCoinFlip_C'), EX_IntConst(Value=0), EX_IntConst(Value=-1)] StackNode=Class'/Script/GameplayAbilities.AbilitySystemComponent:K2_GiveAbilityAndActivateOnce') ObjectExpression=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[AbilitySystem] ResolvedOwner:Class'/Script/Bacchus.BCS_MainGameDirector'}}) ObjectExpression=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[MainGameDirector] ResolvedOwner:Class'/Script/Bacchus.BCS_MainGameSubsystem'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetWorldSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'}}) Offset=9 RValuePointer={New:{Path:[MainGameDirector] ResolvedOwner:Class'/Script/Bacchus.BCS_MainGameSubsystem'}}) Offset=9 RValuePointer={New:{Path:[AbilitySystem] ResolvedOwner:Class'/Script/Bacchus.BCS_MainGameDirector'}}) Offset=29 RValuePointer={New:{Path:[CallFunc_K2_GiveAbilityAndActivateOnce_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'}}) Property={New:{Path:[CallFunc_K2_GiveAbilityAndActivateOnce_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'}} Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_K2_GiveAbilityAndActivateOnce_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.BP_SkillEffect_RecoverByCoinFlip_C:ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip'}})",
+            "EX_Jump<EX_Jump>@182 CodeOffset=10 ObjectName=\"ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip\"",
+            "EX_Return<EX_Return>@187 ReturnExpression=EX_Nothing()",
+            "EX_EndOfScript<EX_EndOfScript>@189"
+          ]
+        }
+      ]
+    }
+  ]
+}

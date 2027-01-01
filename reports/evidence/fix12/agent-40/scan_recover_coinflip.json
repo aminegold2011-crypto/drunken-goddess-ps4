@@ -1,0 +1,26 @@
+{
+  "schema": "dgps4.scan_refs/1",
+  "pattern": "bIsRecoverCoinFlip",
+  "packages_scanned": 3672,
+  "packages_failed": 0,
+  "matching_packages": 2,
+  "errors": [],
+  "matches": [
+    {
+      "file": "Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.uasset",
+      "matched_names": [
+        "bIsRecoverCoinFlip"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "matched_names": [
+        "bIsRecoverCoinFlip"
+      ],
+      "matched_imports": [],
+      "matched_exports": []
+    }
+  ]
+}
