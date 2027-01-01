@@ -3254,28 +3254,16 @@ public class ArinRequest : MonoBehaviour
 	{
 		get
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F7C]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
-			if (trackedPose == null || !(trackedPose != "3"))
+			if (trackedPose == null || trackedPose == "3")
 			{
 				return false;
 			}
 			MassageStateManager massageStateManager = MassageStateManager.Instance;
-			if ((object)MassageStateManager.Instance != null)
+			if (massageStateManager != null && massageStateManager.State != null)
 			{
-				MassageState massageState = massageStateManager.State;
-				if (massageStateManager.State != null)
-				{
-					float num = poseEnterTime - massageState.time;
-					float num2 = poseBudget * 60f;
-					float num3 = num * 60f;
-					float num4 = num2 - 0.5f;
-					bool flag = num3 < num4;
-					return !flag;
-				}
+				float num = poseEnterTime - massageStateManager.State.time;
+				float num2 = poseBudget * 60f;
+				return !(num * 60f < num2 - 0.5f);
 			}
 			return false;
 		}
@@ -3371,89 +3359,23 @@ public class ArinRequest : MonoBehaviour
 	private void Awake()
 	{
 		Instance = this;
-		Action b = HandleSelectionChanged;
-		Delegate obj = ActionOrderManager.SelectionChanged;
-		Delegate obj5 = default;
-		while (true)
-		{
-			Delegate obj2 = Delegate.Combine(obj, b);
-			bool flag = (object)obj2 == null;
-			Delegate obj3 = null;
-			if (!flag)
-			{
-				bool flag2 = (object)obj2.GetType() != typeof(Action);
-				obj3 = null;
-				if (!flag2)
-				{
-					obj3 = obj2;
-				}
-				if ((object)obj3 == null)
-				{
-					break;
-				}
-			}
-			nint num = (nint)typeof(ActionOrderManager);
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v170 @ rax_v11 (Il2CppClass<ActionOrderManager>)+B8]");
-			object obj4 = (nint)0 + (nint)8;
-			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803320F0");
-			bool flag3 = (object)obj5 != obj;
-			obj = obj5;
-			if (!flag3)
-			{
-				Action value = RefreshMemo;
-				LanguageManager.OnLanguageChanged += value;
-				return;
-			}
-		}
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+		ActionOrderManager.SelectionChanged += HandleSelectionChanged;
+		LanguageManager.OnLanguageChanged += RefreshMemo;
 	}
 
 	private void OnDestroy()
 	{
-		Action value = HandleSelectionChanged;
-		Delegate obj = ActionOrderManager.SelectionChanged;
-		Delegate obj5 = default;
-		while (true)
+		ActionOrderManager.SelectionChanged -= HandleSelectionChanged;
+		LanguageManager.OnLanguageChanged -= RefreshMemo;
+		if (Instance == this)
 		{
-			Delegate obj2 = Delegate.Remove(obj, value);
-			bool flag = (object)obj2 == null;
-			Delegate obj3 = null;
-			if (!flag)
-			{
-				bool flag2 = (object)obj2.GetType() != typeof(Action);
-				obj3 = null;
-				if (!flag2)
-				{
-					obj3 = obj2;
-				}
-				if ((object)obj3 == null)
-				{
-					break;
-				}
-			}
-			nint num = (nint)typeof(ActionOrderManager);
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v152 @ rax_v8 (Il2CppClass<ActionOrderManager>)+B8]");
-			object obj4 = (nint)0 + (nint)8;
-			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803320F0");
-			bool flag3 = (object)obj5 != obj;
-			obj = obj5;
-			if (!flag3)
-			{
-				Action value2 = RefreshMemo;
-				LanguageManager.OnLanguageChanged -= value2;
-				if (Instance == this)
-				{
-					Instance = null;
-				}
-				if (!(pausedTimeScale < 0f))
-				{
-					Time.timeScale = pausedTimeScale;
-					pausedTimeScale = -1f;
-				}
-				return;
-			}
+			Instance = null;
 		}
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
+		if (pausedTimeScale >= 0f)
+		{
+			Time.timeScale = pausedTimeScale;
+			pausedTimeScale = -1f;
+		}
 	}
 
 	private void Start()
@@ -3780,37 +3702,17 @@ public class ArinRequest : MonoBehaviour
 
 	private void Update()
 	{
-		bool flag;
-		if (!(ActionOrderManager.Instance != null))
-		{
-			flag = false;
-		}
-		else
-		{
-			ActionOrderManager actionOrderManager = ActionOrderManager.Instance;
-			flag = actionOrderManager.IsConfirming;
-		}
+		bool flag = ActionOrderManager.Instance != null && ActionOrderManager.Instance.IsConfirming;
 		if (wasAsleep)
 		{
 			MassageStateManager massageStateManager = MassageStateManager.Instance;
-			MassageState massageState = massageStateManager.State;
-			bool flag2 = massageState.relaxation < 100f;
-			bool flag3 = !flag;
-			bool flag4 = false;
-			if (!flag3)
-			{
-				flag4 = flag2;
-			}
-			if (flag4)
+			if (massageStateManager != null && massageStateManager.State != null && massageStateManager.State.relaxation < 100f && flag)
 			{
 				wokeFromSleep = true;
 			}
 		}
 		MassageStateManager massageStateManager2 = MassageStateManager.Instance;
-		MassageState massageState2 = massageStateManager2.State;
-		bool flag5 = massageState2.relaxation < 100f;
-		bool flag6 = !flag5;
-		wasAsleep = flag6;
+		wasAsleep = massageStateManager2 != null && massageStateManager2.State != null && !(massageStateManager2.State.relaxation < 100f);
 		TrackPose();
 		UpdateIdleTalkButton();
 		FadeTalkButton();
@@ -3818,38 +3720,20 @@ public class ArinRequest : MonoBehaviour
 		{
 			return;
 		}
-		bool isShowing = TipToast.IsShowing;
-		if (isShowing != hiddenForTip)
+		if (TipToast.IsShowing != hiddenForTip)
 		{
-			float target = ((!(hiddenForTip = TipToast.IsShowing)) ? 1f : 0f);
-			FadeMemo(target);
+			hiddenForTip = TipToast.IsShowing;
+			FadeMemo(hiddenForTip ? 0f : 1f);
 		}
 		BodyPoseController bodyPoseController = BodyPose;
-		if (bodyPoseController != null)
+		if (bodyPoseController != null && PoseGroup(bodyPoseController.CurrentPosePath) != requestPose)
 		{
-			string currentPosePath = bodyPoseController.CurrentPosePath;
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F9A]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
-			bool flag7 = currentPosePath.StartsWith("2-");
-			bool flag8 = !flag7;
-			string text = currentPosePath;
-			if (!flag8)
-			{
-				text = "2";
-			}
-			if (text != requestPose)
-			{
-				Cancel();
-				string line = RandomLine("request_pose_change");
-				_003CSayThenIssue_003Ed__118 obj = new _003CSayThenIssue_003Ed__118(0);
-				obj._003C_003E4__this = this;
-				obj.line = line;
-				obj.delay = poseChangeDelay;
-				Restart(obj);
-			}
+			Cancel();
+			_003CSayThenIssue_003Ed__118 obj = new _003CSayThenIssue_003Ed__118(0);
+			obj._003C_003E4__this = this;
+			obj.line = RandomLine("request_pose_change");
+			obj.delay = poseChangeDelay;
+			Restart(obj);
 		}
 	}
 
@@ -3898,7 +3782,7 @@ public class ArinRequest : MonoBehaviour
 		}
 	}
 
-	public unsafe void BeginCombo()
+	public void BeginCombo()
 	{
 		talkedThisTurn = false;
 		if (!active)
@@ -3907,30 +3791,15 @@ public class ArinRequest : MonoBehaviour
 		}
 		inCombo = true;
 		comboRejected = false;
-		MassageStateManager massageStateManager = MassageStateManager.Instance;
-		MassageState massageState = massageStateManager.State;
-		rageAtComboStart = massageState.rageCount;
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-		List<object>.Enumerator enumerator = default;
-		object obj = default;
-		while (true)
+		rageAtComboStart = MassageStateManager.Instance.State.rageCount;
+		foreach (Entry entry in entries)
 		{
-			if (enumerator.MoveNext())
+			if (entry != null)
 			{
-				bool flag = obj == null;
-				List<object>.Enumerator enumerator2 = (List<object>.Enumerator)(&enumerator);
-				if (flag)
-				{
-					break;
-				}
-				_ = 0;
-				continue;
+				entry.played = 0;
 			}
-			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803F2F90");
-			FadeMemo(playingAlpha);
-			return;
 		}
-		throw new NullReferenceException();
+		FadeMemo(playingAlpha);
 	}
 
 	public void OnActionPlayed(string part, bool rejected)
@@ -3980,45 +3849,29 @@ public class ArinRequest : MonoBehaviour
 
 	public bool WillJudge()
 	{
-		if (active && inCombo && !poseOrder)
+		if (!(active && inCombo && !poseOrder && !IsAsleep && !comboRejected))
 		{
-			bool isAsleep = IsAsleep;
-			if (!isAsleep && comboRejected == isAsleep)
-			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180512670");
-				MassageState massageState = default;
-				if (massageState != null)
-				{
-					if (massageState.IsSessionOver)
-					{
-						goto IL_015a;
-					}
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180512670");
-					object obj = default;
-					if (obj != null)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v52 @ rax_v9+4C]");
-						if ((nint)0 > (nint)rageAtComboStart)
-						{
-							goto IL_015a;
-						}
-						DataManager instance = DataManager.instance;
-						if ((object)DataManager.instance != null)
-						{
-							PlayerData nowPlayer = instance.nowPlayer;
-							if (instance.nowPlayer != null)
-							{
-								return nowPlayer.smChoice == 0;
-							}
-						}
-					}
-				}
-				return false;
-			}
+			return false;
 		}
-		goto IL_015a;
-		IL_015a:
-		return false;
+		MassageStateManager massageStateManager = MassageStateManager.Instance;
+		if (massageStateManager == null || massageStateManager.State == null)
+		{
+			return false;
+		}
+		MassageState session = massageStateManager.State;
+		if (session.IsSessionOver)
+		{
+			return false;
+		}
+		if (session.rageCount > rageAtComboStart)
+		{
+			return false;
+		}
+		if (DataManager.instance == null || DataManager.instance.nowPlayer == null)
+		{
+			return false;
+		}
+		return DataManager.instance.nowPlayer.smChoice == 0;
 	}
 
 	public void OnControlsRestored()
@@ -4090,77 +3943,31 @@ public class ArinRequest : MonoBehaviour
 		}
 	}
 
-	public unsafe void Judge()
+	public void Judge()
 	{
-		Predicate<Entry> match = _003C_003Ec._003C_003E9__109_0;
-		if (_003C_003Ec._003C_003E9__109_0 == null)
-		{
-			match = (_003C_003Ec._003C_003E9__109_0 = (Predicate<object>)((Entry e) =>
-			{
-				if (e == null)
-				{
-					return false;
-				}
-				object obj = e.played - e.wanted;
-				return obj == null;
-			}));
-		}
-		bool flag = entries.TrueForAll(match);
-		MassageStateManager massageStateManager = MassageStateManager.Instance;
-		MassageState massageState = massageStateManager.State;
-		int requestsGiven = massageState.requestsGiven + 1;
-		massageState.requestsGiven = requestsGiven;
+		bool flag = entries.TrueForAll((Entry e) => e != null && e.played == e.wanted);
+		MassageStateManager.Instance.State.requestsGiven++;
 		if (flag)
 		{
-			MassageStateManager massageStateManager2 = MassageStateManager.Instance;
-			MassageState massageState2 = massageStateManager2.State;
-			int requestsObeyed = massageState2.requestsObeyed + 1;
-			massageState2.requestsObeyed = requestsObeyed;
-			DataManager instance = DataManager.instance;
-			PlayerData nowPlayer = instance.nowPlayer;
-			if (nowPlayer.smChoice != 2)
+			MassageStateManager.Instance.State.requestsObeyed++;
+			if (DataManager.instance.nowPlayer.smChoice != 2)
 			{
-				DataManager instance2 = DataManager.instance;
-				instance2.nowPlayer.AddS(sGain);
-				UnityEngine.Object.FindFirstObjectByType<UIManager>()?.UpdateSM();
+				DataManager.instance.nowPlayer.AddS(sGain);
+				UIManager uIManager = UnityEngine.Object.FindFirstObjectByType<UIManager>();
+				if (uIManager != null)
+				{
+					uIManager.UpdateSM();
+				}
 			}
 		}
 		active = false;
 		IsShowingResult = flag;
-		IEnumerator routine = MemoResultRoutine(flag);
-		Coroutine coroutine = StartCoroutine(routine);
+		StartCoroutine(MemoResultRoutine(flag));
 		if (!flag)
 		{
-			int num = ignoreStreak + 1;
-			ignoreStreak = num;
-			Converter<object, (object, int)> converter = (Converter<object, (object, int)>)(object)_003C_003Ec._003C_003E9__109_1;
-			if (_003C_003Ec._003C_003E9__109_1 == null)
-			{
-				converter = (Converter<object, (object, int)>)(object)(_003C_003Ec._003C_003E9__109_1 = (Entry e) =>
-				{
-					IntPtr intPtr = default;
-					if (intPtr == (IntPtr)0)
-					{
-						NullReferenceException ex = new NullReferenceException();
-						return ((string, int))ex;
-					}
-					_003C_003Ec obj = (_003C_003Ec)0;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [methodInfo @ r8 (Il2CppMethodInfo)+10]");
-					nint num2 = 0;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [methodInfo @ r8 (Il2CppMethodInfo)+18]");
-					System.Runtime.CompilerServices.Unsafe.Write((void*)(nint)_003C_003Ec._003C_003E9, ((string)num2, 0));
-					return ((string, int))_003C_003Ec._003C_003E9;
-				});
-			}
-			List<(object, int)> list = ((List<object>)(object)entries).ConvertAll(converter);
-			repeatOrder = (List<(string part, int count)>)(object)list;
-			bool flag2 = ignoreStreak < 2;
-			string text = "ignore";
-			if (!flag2)
-			{
-				text = "ignore_again";
-			}
-			nextOrderKind = text;
+			ignoreStreak++;
+			repeatOrder = entries.ConvertAll((Entry e) => (e.part, e.wanted));
+			nextOrderKind = ((ignoreStreak < 2) ? "ignore" : "ignore_again");
 		}
 		else
 		{
@@ -4168,17 +3975,11 @@ public class ArinRequest : MonoBehaviour
 			repeatOrder = null;
 			nextOrderKind = "obey";
 		}
-		IEnumerator routine2 = IssueRoutine(nextDelay);
-		Restart(routine2);
+		Restart(IssueRoutine(nextDelay));
 	}
 
 	private void ResetOrderLine()
 	{
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F83]");
-		if ((nint)0 == 0)
-		{
-			_ = 1;
-		}
 		nextOrderKind = "first";
 		ignoreStreak = 0;
 		repeatOrder = null;
@@ -4348,13 +4149,7 @@ public class ArinRequest : MonoBehaviour
 
 	private string OrderKey()
 	{
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F8A]");
-		if ((nint)0 == 0)
-		{
-			_ = 1;
-		}
-		string prefix = "arin_request_" + nextOrderKind;
-		string text = RouteKey(prefix);
+		string text = RouteKey("arin_request_" + nextOrderKind);
 		if (text == null)
 		{
 			return RouteKey("arin_request_first");
@@ -5463,39 +5258,22 @@ public class ArinRequest : MonoBehaviour
 	{
 		active = false;
 		poseOrder = false;
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F83]");
-		if ((nint)0 == 0)
-		{
-			_ = 1;
-		}
 		nextOrderKind = "first";
 		ignoreStreak = 0;
 		repeatOrder = null;
 		_003CMemoOutRoutine_003Ed__176 obj = new _003CMemoOutRoutine_003Ed__176(0);
 		obj._003C_003E4__this = this;
 		obj.obeyed = false;
-		Coroutine coroutine = StartCoroutine(obj);
+		StartCoroutine(obj);
 	}
 
 	private static string PoseGroup(string posePath)
 	{
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F9A]");
-		if ((nint)0 == 0)
+		if (posePath != null && posePath.StartsWith("2-"))
 		{
-			_ = 1;
+			return "2";
 		}
-		if (posePath != null)
-		{
-			bool flag = posePath.StartsWith("2-");
-			bool flag2 = !flag;
-			string result = posePath;
-			if (!flag2)
-			{
-				result = "2";
-			}
-			return result;
-		}
-		return (string)(object)new NullReferenceException();
+		return posePath;
 	}
 
 	private unsafe bool Generate()
@@ -6176,90 +5954,54 @@ public class ArinRequest : MonoBehaviour
 		throw new NullReferenceException();
 	}
 
-	private unsafe static MassageActionInfo MildestUnlocked(string pose, string part)
+	private static MassageActionInfo MildestUnlocked(string pose, string part)
 	{
 		MassageStateManager massageStateManager = MassageStateManager.Instance;
-		if ((object)MassageStateManager.Instance != null && massageStateManager.State != null)
+		if (massageStateManager == null || massageStateManager.State == null)
 		{
-			int unlockedLevel = massageStateManager.State.GetUnlockedLevel(part);
-			List<MassageActionInfo> actions = MassageActionTable.GetActions(pose, part);
-			if (actions != null)
+			return null;
+		}
+		int unlockedLevel = massageStateManager.State.GetUnlockedLevel(part);
+		List<MassageActionInfo> actions = MassageActionTable.GetActions(pose, part);
+		if (actions == null)
+		{
+			return null;
+		}
+		MassageActionInfo massageActionInfo = null;
+		foreach (MassageActionInfo item in actions)
+		{
+			if (item == null || item.number > unlockedLevel || item.DemoLocked)
 			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-				MassageActionInfo massageActionInfo = null;
-				List<object>.Enumerator enumerator = default;
-				MassageActionInfo massageActionInfo2 = default;
-				while (true)
-				{
-					if (enumerator.MoveNext())
-					{
-						bool flag = massageActionInfo2 == null;
-						List<object>.Enumerator enumerator2 = (List<object>.Enumerator)(&enumerator);
-						if (!flag)
-						{
-							if (massageActionInfo2.number > unlockedLevel || massageActionInfo2.DemoLocked)
-							{
-								continue;
-							}
-							if (massageActionInfo != null)
-							{
-								if (massageActionInfo2 == null)
-								{
-									break;
-								}
-								if (massageActionInfo2.level >= massageActionInfo.level)
-								{
-									continue;
-								}
-							}
-							massageActionInfo = massageActionInfo2;
-							continue;
-						}
-						throw new NullReferenceException();
-					}
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803F2F90");
-					return massageActionInfo;
-				}
-				throw new NullReferenceException();
+				continue;
+			}
+			if (massageActionInfo == null || item.level < massageActionInfo.level)
+			{
+				massageActionInfo = item;
 			}
 		}
-		throw new NullReferenceException();
+		return massageActionInfo;
 	}
 
 	private static bool HasUnlockedAction(string pose, string part)
 	{
 		MassageStateManager massageStateManager = MassageStateManager.Instance;
-		if ((object)MassageStateManager.Instance != null && massageStateManager.State != null)
+		if (massageStateManager == null || massageStateManager.State == null)
 		{
-			int unlockedLevel = massageStateManager.State.GetUnlockedLevel(part);
-			List<MassageActionInfo> actions = MassageActionTable.GetActions(pose, part);
-			if (actions != null)
+			return false;
+		}
+		int unlockedLevel = massageStateManager.State.GetUnlockedLevel(part);
+		List<MassageActionInfo> actions = MassageActionTable.GetActions(pose, part);
+		if (actions != null)
+		{
+			foreach (MassageActionInfo item in actions)
 			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-				List<object>.Enumerator enumerator = default;
-				MassageActionInfo massageActionInfo = default;
-				while (true)
+				if (item != null && item.number <= unlockedLevel && !item.DemoLocked)
 				{
-					if (enumerator.MoveNext())
-					{
-						if (massageActionInfo == null)
-						{
-							break;
-						}
-						if (massageActionInfo.number <= unlockedLevel && !massageActionInfo.DemoLocked)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803F2F90");
-							return true;
-						}
-						continue;
-					}
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803F2F90");
-					return false;
+					return true;
 				}
-				throw new NullReferenceException();
 			}
 		}
-		throw new NullReferenceException();
+		return false;
 	}
 
 	private string RequestList()
@@ -6367,34 +6109,13 @@ public class ArinRequest : MonoBehaviour
 
 	private static string RandomKey(string prefix)
 	{
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6FA4]");
-		if ((nint)0 == 0)
+		int num = 1;
+		while (LanguageManager.GetText(prefix + "_" + num) != prefix + "_" + num)
 		{
-			_ = 1;
+			num++;
 		}
-		object obj = 0;
-		object arg = default;
-		while (true)
-		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-			string text = $"{prefix}_{arg}";
-			string text2 = LanguageManager.GetText(text);
-			if (!(text2 != text))
-			{
-				break;
-			}
-			obj++;
-			object obj2 = 1;
-		}
-		if (obj == null)
-		{
-			return null;
-		}
-		int maxExclusive = obj + 1;
-		int num = UnityEngine.Random.Range(1, maxExclusive);
-		Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-		object arg2 = default;
-		return $"{prefix}_{arg2}";
+		int num2 = UnityEngine.Random.Range(1, num + 1);
+		return prefix + "_" + num2;
 	}
 
 	private static bool HasText(string key)
@@ -6403,57 +6124,25 @@ public class ArinRequest : MonoBehaviour
 		return text != key;
 	}
 
-	private unsafe void HandleSelectionChanged()
+	private void HandleSelectionChanged()
 	{
-		if (!active || inCombo || !(ActionOrderManager.Instance != null))
+		if (!active || inCombo || ActionOrderManager.Instance == null)
 		{
 			return;
 		}
 		List<string> selectedParts = ActionOrderManager.Instance.GetSelectedParts();
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-		List<object>.Enumerator enumerator = default;
-		Entry entry = default;
-		while (true)
+		if (selectedParts == null)
 		{
-			if (enumerator.MoveNext())
-			{
-				_003C_003Ec__DisplayClass165_0 CS_0024_003C_003E8__locals6 = new _003C_003Ec__DisplayClass165_0();
-				if (CS_0024_003C_003E8__locals6 != null)
-				{
-					CS_0024_003C_003E8__locals6.entry = entry;
-					Entry entry2 = CS_0024_003C_003E8__locals6.entry;
-					Predicate<string> match = (Predicate<object>)((string p) =>
-					{
-						Entry entry3 = CS_0024_003C_003E8__locals6.entry;
-						if (CS_0024_003C_003E8__locals6.entry == null)
-						{
-							return false;
-						}
-						return p == entry3.part;
-					});
-					if (selectedParts != null)
-					{
-						List<object> list = ((List<object>)(object)selectedParts).FindAll((Predicate<object>)match);
-						if (list != null)
-						{
-							if (CS_0024_003C_003E8__locals6.entry == null)
-							{
-								break;
-							}
-							entry2.shown = list._size;
-							continue;
-						}
-						throw new NullReferenceException();
-					}
-					throw new NullReferenceException();
-				}
-				throw new NullReferenceException();
-			}
-			((List<Entry>.Enumerator*)(&enumerator))->Dispose();
-			RefreshMemo();
 			return;
 		}
-		throw new NullReferenceException();
+		foreach (Entry entry in entries)
+		{
+			if (entry != null)
+			{
+				entry.shown = selectedParts.FindAll((string p) => p == entry.part).Count;
+			}
+		}
+		RefreshMemo();
 	}
 
 	private void BuildMemo()
