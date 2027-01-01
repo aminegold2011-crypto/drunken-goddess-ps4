@@ -1,0 +1,86 @@
+{
+ "tool": "owner a51 tools/ps4/release_gate/verify_p30_release.py (checked out from origin/agent-51/p93; run on a4)",
+ "staging": "both release dirs built on a4 with owner reports/evidence/p93/tools/make_release_stage_single.py from the respective out dir (PKG hardlinked/copied + package-report.json + build-info.txt + reproduce.sh + generated release-manifest.json + SHA256SUMS.txt)",
+ "reference_dir": "work/p93_a4/src_merged/analysis/bundle_v2 (7fbce423 worktree)",
+ "expected": {
+  "label": null,
+  "bundle_packs": 10,
+  "bundle_entries": 2681,
+  "bundle_loose": null,
+  "bundle_pack_bytes": 2444803422,
+  "bundle_loose_bytes": 118386369,
+  "bundle_total_bytes": 2563189791
+ },
+ "canonical_c1d9a22a_stage": {
+  "ok": true,
+  "mode": "release",
+  "release_layout": "single-file",
+  "schema": "dg.ps4-p30-verification-result/1",
+  "checks_total": 160,
+  "checks_passed": 160,
+  "failed_checks": [],
+  "counts": {
+   "failed": 0,
+   "passed": 160,
+   "total": 160
+  },
+  "errors": [],
+  "full_pkg": "work\\p93_a4\\canon_release_stage\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "reproduce": {
+   "bytes": 96268,
+   "chunk": 1992294400,
+   "repo_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+   "single_file": true
+  },
+  "package": {
+   "bytes": 2784952320,
+   "magic": "7f434e54",
+   "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+   "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "single_file": true,
+  "manifest_sha256": "ac1a2ecd4f483dbac671df2ea43f606c91f158a81bca4bc8775fe6e3328ce2c8",
+  "sums_entries": 5
+ },
+ "candidate_961a4c82_stage": {
+  "ok": false,
+  "mode": "release",
+  "release_layout": "single-file",
+  "schema": "dg.ps4-p30-verification-result/1",
+  "checks_total": 160,
+  "checks_passed": 159,
+  "failed_checks": [
+   {
+    "name": "reproduce.repo_commit_recorded",
+    "detail": "single-file reproduce.sh must record 40-hex repo_commit_at_build"
+   }
+  ],
+  "counts": {
+   "failed": 1,
+   "passed": 159,
+   "total": 160
+  },
+  "errors": [
+   {
+    "check": "reproduce.repo_commit_recorded",
+    "detail": "single-file reproduce.sh must record 40-hex repo_commit_at_build"
+   }
+  ],
+  "full_pkg": "work\\p93_a4\\cand961_release_stage\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "reproduce": {
+   "bytes": 114456,
+   "chunk": 1992294400,
+   "repo_commit": null,
+   "single_file": true
+  },
+  "package": {
+   "bytes": 2785411072,
+   "magic": "7f434e54",
+   "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+   "sha256": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb"
+  },
+  "single_file": true,
+  "manifest_sha256": "9163daecf3d1c417a4810d09cc294b3b3bc69db274f65b4664f6436081f70c15",
+  "sums_entries": 5
+ }
+}

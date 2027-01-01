@@ -1,0 +1,55 @@
+{
+ "candidate_pkg": {
+  "sha256": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+  "bytes": 2785411072
+ },
+ "candidate_elf": {
+  "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+  "bytes": 9092056,
+  "note": "combined p16 + OpenH264=ON ELF; p16/OpenH264 provenance audited by a19/a5/a33/a55"
+ },
+ "elf_build_source_on_a45": {
+  "build_dir": "C:/dgps4-a45/work/p93_a19_canon/build-oh264",
+  "cmake_home_directory": "C:/dgps4-a45/work/p93_a19_canon/src",
+  "cmake_cache": {
+   "DG_VIDEO_ENABLE_OPENH264": "ON",
+   "DG_OPENH264_INCLUDE_DIR": "C:/dgps4-a45/work/p93_a19_oh264/wels",
+   "DG_OPENH264_LIBRARY": "C:/dgps4-a45/work/p93_a19_oh264/libdg_openh264.a",
+   "DG_PS4_SHADER_DIR": "/app0/assets/shaders"
+  },
+  "built_binary_sha256": "881542F990D92E116D967C2E5BACB7685650D7226CB15099AC53BF41280DC11D",
+  "source_files_sha256": {
+   "src/gameplay/search_native_rules.cpp": "14114924B5405CA7480DE605EF5AE9FB66D0BF137592A719EB75CDDFDB8BDB75",
+   "src/gameplay/search_collection.cpp": "6A7EE7E519246397FC9C621699907027F8D41E0D8C12BE6FA448D0E7FD430B9A",
+   "src/gameplay/CMakeLists.txt": "E4CFDDD5BA880DB58DFBB4DAE3D43E4B645B62EAC7C96D32948F7D65E58AE8E3"
+  },
+  "matches_merged_commit_7fbce423": true,
+  "git_metadata_present": false
+ },
+ "packaging_tree_on_a45": {
+  "repo_root_at_build": "C:/dgps4-a45/work/p93_a19_oh264_pkg/tree",
+  "dot_git_is_file": true,
+  "dot_git_content": "gitdir: C:/dgps4-a30/repo/.git/worktrees/pkgtree",
+  "dangling_on_a45": true,
+  "consequence": "git -C \"$REPO_ROOT\" rev-parse HEAD fails on a45 -> --repo-commit unknown in reproduce.sh -> verify_p30_release.py single-file reproduce.repo_commit_recorded FAIL",
+  "p16_source_files_in_packaging_tree": false,
+  "note": "packaging tree is a copied a30 pkgtree worktree; ELF was overridden with the p16+OpenH264 build above"
+ },
+ "merged_commit": {
+  "commit": "7fbce423ac8fcf804cc7fcaa832cff859052bac0",
+  "parents": [
+   "525822495dbf3dfd8df1c592bace589232f43139",
+   "b713d4efb9eb3b3c185477444c264138dae6fd9a"
+  ],
+  "branch_on_origin": "origin/agent-19/help-p93",
+  "ancestor_of_5ad3c14a": false,
+  "descendant_of_5ad3c14a": true,
+  "local_worktree_files_match_a45_elf_source": true
+ },
+ "reproduce_sh_external_paths": [
+  "C:/dgps4-a45/work/p93_agent45/pkg_inputs/extracted/bundle_v2",
+  "C:/dgps4-a45/work/p93_agent45/out/shaders_sb",
+  "C:/dgps4-a45/work/p93_agent45/pkg_inputs/extracted/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json"
+ ],
+ "remediation": "Rebuild candidate in a clean git worktree at 7fbce423ac8fcf804cc7fcaa832cff859052bac0 (pushed on origin/agent-19/help-p93) with DG_VIDEO_ENABLE_OPENH264=ON and DG_PS4_SHADER_DIR=/app0/assets/shaders; do not copy a tree with a dangling .git gitfile; confirm reproduce.sh records repo_commit_at_build='7fbce423...' (40-hex); then re-run owner verify_p30_release.py single-file staged gate 160/160, re-pin SHA256SUMS/build-info/package-report/release assets and PS4 console test before adoption."
+}

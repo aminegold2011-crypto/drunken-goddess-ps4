@@ -1,0 +1,93 @@
+===== candidate 961a4c82: pkg_validate (a4, PkgTool.Core.exe) =====
+[OK]    (Limit) PKG Size @ 0x418
+[OK]    (Hash) Content Digest @ 0x2920
+[OK]    (Hash) Game Digest @ 0x2940
+[OK]    (Hash) Header Digest @ 0x2960
+[OK]    (Hash) Major Param Digest @ 0x29A0
+[OK]    (Hash) Param Digest @ 0x29C0
+[OK]    (Hash) ENTRY_KEYS digest @ 0x2C60
+[OK]    (Hash) IMAGE_KEY digest @ 0x2C80
+[OK]    (Hash) GENERAL_DIGESTS digest @ 0x2CA0
+[OK]    (Hash) METAS digest @ 0x2CC0
+[OK]    (Hash) ENTRY_NAMES digest @ 0x2CE0
+[OK]    (Hash) LICENSE_DAT digest @ 0x2D00
+[OK]    (Hash) LICENSE_INFO digest @ 0x2D20
+[OK]    (Hash) PSRESERVED_DAT digest @ 0x2D40
+[OK]    (Hash) PARAM_SFO digest @ 0x2D60
+[OK]    (Hash) PLAYGO_CHUNK_DAT digest @ 0x2D80
+[OK]    (Hash) PLAYGO_CHUNK_SHA digest @ 0x2DA0
+[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0
+[OK]    (Hash) ICON0_PNG digest @ 0x2DE0
+[OK]    (Hash) PFS Signed Digest @ 0x460
+[OK]    (Hash) PFS Image Digest @ 0x440
+[OK]    (Hash) Body Digest @ 0x160
+[OK]    (Hash) Digest Table Hash @ 0x140
+[OK]    (Hash) SC Entries Hash 1 @ 0x100
+[OK]    (Hash) SC Entries Hash 2 @ 0x120
+[OK]    (Hash) PKG Header Digest @ 0xFE0
+[OK]    (Signature) PKG Header Signature @ 0x1000
+[OK]    (Signature) Debug RIF Signature @ 0x2CC80
+
+===== candidate 961a4c82: pkg_listentries (a4) =====
+Offset      Size      Flags      Index Enc? Name
+0x2C40      0x1C0     40000000   0          DIGESTS
+0x2000      0x800     60000000   1          ENTRY_KEYS
+0x2800      0x100     E0000000   2     3    IMAGE_KEY
+0x2900      0x180     60000000   3          GENERAL_DIGESTS
+0x2A80      0x1C0     60000000   4          METAS
+0x2E00      0x4B      40000000   5          ENTRY_NAMES
+0x2C980     0x400     80000000   6     3    LICENSE_DAT
+0x2CD80     0x200     80000000   7     2    LICENSE_INFO
+0x2D3C0     0x2000    00000000   8          PSRESERVED_DAT
+0x2CF80     0x434     00000000   9          PARAM_SFO
+0x2E50      0x1A0     00000000   10         PLAYGO_CHUNK_DAT
+0x2FF0      0x29818   00000000   11         PLAYGO_CHUNK_SHA
+0x2C810     0x170     00000000   12         PLAYGO_MANIFEST_XML
+0x2F3C0     0x954D    00000000   13         ICON0_PNG
+
+===== canonical c1d9a22a: pkg_validate (a4, PkgTool.Core.exe) =====
+[OK]    (Limit) PKG Size @ 0x418
+[OK]    (Hash) Content Digest @ 0x2920
+[OK]    (Hash) Game Digest @ 0x2940
+[OK]    (Hash) Header Digest @ 0x2960
+[OK]    (Hash) Major Param Digest @ 0x29A0
+[OK]    (Hash) Param Digest @ 0x29C0
+[OK]    (Hash) ENTRY_KEYS digest @ 0x2C60
+[OK]    (Hash) IMAGE_KEY digest @ 0x2C80
+[OK]    (Hash) GENERAL_DIGESTS digest @ 0x2CA0
+[OK]    (Hash) METAS digest @ 0x2CC0
+[OK]    (Hash) ENTRY_NAMES digest @ 0x2CE0
+[OK]    (Hash) LICENSE_DAT digest @ 0x2D00
+[OK]    (Hash) LICENSE_INFO digest @ 0x2D20
+[OK]    (Hash) PSRESERVED_DAT digest @ 0x2D40
+[OK]    (Hash) PARAM_SFO digest @ 0x2D60
+[OK]    (Hash) PLAYGO_CHUNK_DAT digest @ 0x2D80
+[OK]    (Hash) PLAYGO_CHUNK_SHA digest @ 0x2DA0
+[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0
+[OK]    (Hash) ICON0_PNG digest @ 0x2DE0
+[OK]    (Hash) PFS Signed Digest @ 0x460
+[OK]    (Hash) PFS Image Digest @ 0x440
+[OK]    (Hash) Body Digest @ 0x160
+[OK]    (Hash) Digest Table Hash @ 0x140
+[OK]    (Hash) SC Entries Hash 1 @ 0x100
+[OK]    (Hash) SC Entries Hash 2 @ 0x120
+[OK]    (Hash) PKG Header Digest @ 0xFE0
+[OK]    (Signature) PKG Header Signature @ 0x1000
+[OK]    (Signature) Debug RIF Signature @ 0x2CC70
+
+===== canonical c1d9a22a: pkg_listentries (a4) =====
+Offset      Size      Flags      Index Enc? Name
+0x2C40      0x1C0     40000000   0          DIGESTS
+0x2000      0x800     60000000   1          ENTRY_KEYS
+0x2800      0x100     E0000000   2     3    IMAGE_KEY
+0x2900      0x180     60000000   3          GENERAL_DIGESTS
+0x2A80      0x1C0     60000000   4          METAS
+0x2E00      0x4B      40000000   5          ENTRY_NAMES
+0x2C970     0x400     80000000   6     3    LICENSE_DAT
+0x2CD70     0x200     80000000   7     2    LICENSE_INFO
+0x2D3B0     0x2000    00000000   8          PSRESERVED_DAT
+0x2CF70     0x434     00000000   9          PARAM_SFO
+0x2E50      0x1A0     00000000   10         PLAYGO_CHUNK_DAT
+0x2FF0      0x297FC   00000000   11         PLAYGO_CHUNK_SHA
+0x2C800     0x170     00000000   12         PLAYGO_MANIFEST_XML
+0x2F3B0     0x954D    00000000   13         ICON0_PNG

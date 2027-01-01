@@ -1,0 +1,1009 @@
+{
+ "verifier": "tools/ps4/p93/agent4/verify_successor_961a4c82_agent4.py",
+ "verdict": "BLOCKED",
+ "checks_total": 31,
+ "passed": 30,
+ "failed": 1,
+ "failures": [
+  {
+   "name": "reproduce.repo_commit_recorded",
+   "ok": false,
+   "detail": {
+    "raw_value": "'unknown'",
+    "parsed_commit": null,
+    "required": "40-hex repo_commit_at_build (verify_p30_release.py single-file gate)",
+    "canonical_value": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "artifacts.sha256sums_17_of_17",
+   "ok": true,
+   "detail": {
+    "entries": 17,
+    "ok": 17,
+    "fail": [],
+    "bad_lines": [],
+    "sha256sums_file_sha": "04151bc19c6bc67136f2a043bf2840277b9a37acea675371d39e256c1933984d"
+   }
+  },
+  {
+   "name": "artifacts.candidate_pins",
+   "ok": true,
+   "detail": {
+    "mismatch": []
+   }
+  },
+  {
+   "name": "artifacts.canonical_pins",
+   "ok": true,
+   "detail": {
+    "mismatch": []
+   }
+  },
+  {
+   "name": "report.candidate_self_consistent",
+   "ok": true,
+   "detail": {
+    "status": "ok",
+    "mode": "full",
+    "dry_run": false,
+    "pkg": {
+     "bytes": 2785411072,
+     "sha256": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+     "magic": "7f434e54"
+    },
+    "elf": {
+     "bytes": 9092056,
+     "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+    },
+    "eboot": {
+     "bytes": 7382464,
+     "sha256": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+    },
+    "app_oelf_in_package_report": null,
+    "app_oelf_in_canonical_package_report": null
+   }
+  },
+  {
+   "name": "build_info.consistency",
+   "ok": true,
+   "detail": {
+    "mismatch": {},
+    "keys": 70,
+    "note": {
+     "pkg_report_sha256_field": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+     "equals_pkg_sha": true
+    }
+   }
+  },
+  {
+   "name": "pkgtool.validate_28_0_listentries_14",
+   "ok": true,
+   "detail": {
+    "cand_recorded": {
+     "ok": 28,
+     "fail": 0
+    },
+    "cand_local": {
+     "ok": 28,
+     "fail": 0
+    },
+    "canon_local": {
+     "ok": 28,
+     "fail": 0
+    },
+    "cand_recorded_entries": 14,
+    "cand_local_entries": 14,
+    "canon_local_entries": 14
+   }
+  },
+  {
+   "name": "payload.uroot_counts",
+   "ok": true,
+   "detail": {
+    "candidate": {
+     "files": 422,
+     "bytes": 2763301457
+    },
+    "canonical": {
+     "files": 422,
+     "bytes": 2762823233
+    }
+   }
+  },
+  {
+   "name": "payload.candidate_staging_vs_uroot",
+   "ok": true,
+   "detail": {
+    "label": "candidate",
+    "staged": 423,
+    "direct": 421,
+    "mismatch": [],
+    "only_staged": [
+     "sce_sys/icon0.png",
+     "sce_sys/param.sfo"
+    ],
+    "only_extracted": [
+     "sce_sys/keystone"
+    ]
+   }
+  },
+  {
+   "name": "payload.canonical_staging_vs_uroot",
+   "ok": true,
+   "detail": {
+    "label": "canonical",
+    "staged": 423,
+    "direct": 421,
+    "mismatch": [],
+    "only_staged": [
+     "sce_sys/icon0.png",
+     "sce_sys/param.sfo"
+    ],
+    "only_extracted": [
+     "sce_sys/keystone"
+    ]
+   }
+  },
+  {
+   "name": "payload.staging_only_eboot_differs",
+   "ok": true,
+   "detail": {
+    "canonical_entries": 423,
+    "candidate_entries": 423,
+    "only_canonical": [],
+    "only_candidate": [],
+    "diff": {
+     "eboot.bin": {
+      "canonical": [
+       6904240,
+       "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      ],
+      "candidate": [
+       7382464,
+       "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "payload.uroot_only_eboot_differs",
+   "ok": true,
+   "detail": {
+    "only_canonical": [],
+    "only_candidate": [],
+    "diff": {
+     "eboot.bin": {
+      "canonical": [
+       6904240,
+       "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      ],
+      "candidate": [
+       7382464,
+       "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "payload.boot_pins_3",
+   "ok": true,
+   "detail": {
+    "analysis/gameplay/blueprint_probe.json": [
+     119926,
+     "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    ],
+    "analysis/gameplay/extracted/event_scripts/title.json": [
+     8457,
+     "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    ],
+    "analysis/video/video_inventory.json": [
+     491557,
+     "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    ]
+   }
+  },
+  {
+   "name": "payload.uniform720_manifest_x3_370f53cf",
+   "ok": true,
+   "detail": {
+    "assets/prepared_movies_manifest.json": [
+     292017,
+     "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    ],
+    "movies/prepared_movies_manifest.json": [
+     292017,
+     "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    ],
+    "analysis/video/prepared_movies_manifest.json": [
+     292017,
+     "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    ]
+   }
+  },
+  {
+   "name": "payload.shaders_7",
+   "ok": true,
+   "detail": {
+    "shaders": {
+     "assets/shaders/clear.frag.sb": [
+      240,
+      "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+     ],
+     "assets/shaders/dg_2d.frag.sb": [
+      340,
+      "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+     ],
+     "assets/shaders/dg_2d.vert.sb": [
+      228,
+      "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+     ],
+     "assets/shaders/dg_scene3d.frag.sb": [
+      384,
+      "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+     ],
+     "assets/shaders/dg_scene3d.vert.sb": [
+      308,
+      "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+     ],
+     "assets/shaders/tri_static.frag.sb": [
+      248,
+      "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+     ],
+     "assets/shaders/tri_static.vert.sb": [
+      304,
+      "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+     ]
+    },
+    "unexpected": []
+   }
+  },
+  {
+   "name": "payload.movies_85_118386369",
+   "ok": true,
+   "detail": {
+    "count": 85,
+    "bytes": 118386369,
+    "set_sha256": "6137241d92667f961d3fb75d5c8ee1b9d7e36dd58dde1f80ce3b231008372ed6",
+    "canonical_set_sha256": "6137241d92667f961d3fb75d5c8ee1b9d7e36dd58dde1f80ce3b231008372ed6"
+   }
+  },
+  {
+   "name": "elf.header_and_needed",
+   "ok": true,
+   "detail": {
+    "candidate": {
+     "e_type": 3,
+     "e_machine": 62,
+     "e_entry": 760728,
+     "e_phoff": 64,
+     "e_shoff": 9056024,
+     "e_phentsize": 56,
+     "e_phnum": 9,
+     "e_shnum": 563
+    },
+    "canonical": {
+     "e_type": 3,
+     "e_machine": 62,
+     "e_entry": 760728,
+     "e_phoff": 64,
+     "e_shoff": 8525592,
+     "e_phentsize": 56,
+     "e_phnum": 9,
+     "e_shnum": 562
+    },
+    "loads": [
+     [
+      "0x4000",
+      5395984,
+      "0x529610"
+     ],
+     [
+      "0x529610",
+      1567504,
+      "0x6a8120"
+     ],
+     [
+      "0x6ac000",
+      116360,
+      "0x6c8688"
+     ],
+     [
+      "0x6cc000",
+      17496,
+      "0x6d0458"
+     ]
+    ],
+    "needed_candidate": [
+     "libkernel.so",
+     "libScePad.so",
+     "libSceAudioOut.so",
+     "libSceUserService.so",
+     "libSceGnmDriver.so",
+     "libSceVideoOut.so"
+    ],
+    "needed_canonical": [
+     "libkernel.so",
+     "libScePad.so",
+     "libSceAudioOut.so",
+     "libSceUserService.so",
+     "libSceGnmDriver.so",
+     "libSceVideoOut.so"
+    ]
+   }
+  },
+  {
+   "name": "elf.clean_tokens",
+   "ok": true,
+   "detail": {
+    "candidate_clean": true,
+    "canonical_clean": true
+   }
+  },
+  {
+   "name": "elf.openh264_symbols_present",
+   "ok": true,
+   "detail": {
+    "candidate": {
+     "WelsCreateDecoder": 2,
+     "WelsDestroyDecoder": 1,
+     "ISVCDecoder": 1,
+     "ps4-openh264-software-decode": 1
+    },
+    "canonical": {
+     "WelsCreateDecoder": 0,
+     "WelsDestroyDecoder": 0,
+     "ISVCDecoder": 0,
+     "ps4-openh264-software-decode": 0
+    }
+   }
+  },
+  {
+   "name": "self.header_and_entries",
+   "ok": true,
+   "detail": {
+    "magic": "4f153d1d",
+    "version": 0,
+    "mode": 1,
+    "endian": 1,
+    "attribs": "0x12",
+    "key_type": "0x101",
+    "header_size": "0x3d0",
+    "meta_size": "0x3d0",
+    "file_size": 7382464,
+    "num_entries": 8,
+    "flags": "0x22",
+    "expected_entries": [
+     [
+      1114116,
+      1952,
+      13632,
+      13632
+     ],
+     [
+      10244,
+      15584,
+      6979584,
+      6979584
+     ],
+     [
+      3211268,
+      6995168,
+      288,
+      288
+     ],
+     [
+      1058820,
+      6995456,
+      147456,
+      147456
+     ],
+     [
+      5308420,
+      7142912,
+      32,
+      32
+     ],
+     [
+      2107396,
+      7142944,
+      1112,
+      1112
+     ],
+     [
+      7405572,
+      7144064,
+      480,
+      480
+     ],
+     [
+      8398852,
+      7144544,
+      237920,
+      237920
+     ]
+    ],
+    "entries": [
+     [
+      1114116,
+      1952,
+      13632,
+      13632
+     ],
+     [
+      10244,
+      15584,
+      6979584,
+      6979584
+     ],
+     [
+      3211268,
+      6995168,
+      288,
+      288
+     ],
+     [
+      1058820,
+      6995456,
+      147456,
+      147456
+     ],
+     [
+      5308420,
+      7142912,
+      32,
+      32
+     ],
+     [
+      2107396,
+      7142944,
+      1112,
+      1112
+     ],
+     [
+      7405572,
+      7144064,
+      480,
+      480
+     ],
+     [
+      8398852,
+      7144544,
+      237920,
+      237920
+     ]
+    ]
+   }
+  },
+  {
+   "name": "self.digest_pairs_and_exinfo",
+   "ok": true,
+   "detail": {
+    "pairs_ok": true,
+    "paid": "0x3800000000000011",
+    "ptype": 1,
+    "app_version": 0,
+    "fw_version": 0,
+    "digest": "3806aac89cf18eab51f2e271b55339f5b1e2740d9d238225f2673eed569e3010",
+    "oelf_sha256": "3806aac89cf18eab51f2e271b55339f5b1e2740d9d238225f2673eed569e3010"
+   }
+  },
+  {
+   "name": "self.embedded_oelf_header",
+   "ok": true,
+   "detail": {
+    "hdr_len": 568
+   }
+  },
+  {
+   "name": "self.embedded_segments_cover_pt_loads",
+   "ok": true,
+   "detail": {
+    "e1_eq_elf_4000_6ac000": true,
+    "e3_eq_elf_6ac000_6d0000": true,
+    "e5_eq_oelf_6d0000_6d0458": true,
+    "concat_eq_oelf_4000_6d0458": true,
+    "all_pt_load_covered": true,
+    "e7_eq_oelf_tail": true,
+    "oelf_tail_len_237920": true,
+    "tail_magic_OPENORBIS": true
+   }
+  },
+  {
+   "name": "self.param_patch_4bytes",
+   "ok": true,
+   "detail": {
+    "diff_offsets": [
+     "0x10",
+     "0x11",
+     "0x12",
+     "0x13"
+    ],
+    "elf": "01815004",
+    "oelf": "51000001"
+   }
+  },
+  {
+   "name": "self.oelf_is_create_fself_of_elf",
+   "ok": true,
+   "detail": {
+    "diff_count": 123,
+    "unexpected": []
+   }
+  },
+  {
+   "name": "eboot.benign_input_path_and_clean_shader_default",
+   "ok": true,
+   "detail": {
+    "benign_ok": true,
+    "shader_ok": true,
+    "C:/": 1,
+    "Program Files": 0,
+    "/c/": 0,
+    "\\Users\\": 0,
+    "/app0/assets/shaders": 1,
+    "shader_token_offset": "0x5a8ee5",
+    "benign_input_path": true
+   }
+  },
+  {
+   "name": "reproduce.single_file_full_mode",
+   "ok": true,
+   "detail": {
+    "mode": "full",
+    "dry_run": "0",
+    "split_release": "0"
+   }
+  },
+  {
+   "name": "reproduce.repo_commit_recorded",
+   "ok": false,
+   "detail": {
+    "raw_value": "'unknown'",
+    "parsed_commit": null,
+    "required": "40-hex repo_commit_at_build (verify_p30_release.py single-file gate)",
+    "canonical_value": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+   }
+  },
+  {
+   "name": "reproduce.canonical_commit_pin",
+   "ok": true,
+   "detail": {
+    "raw_value": "'5ad3c14af19980e608cbaf7f840f82773c52d967'",
+    "expected": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+   }
+  },
+  {
+   "name": "release_gate.canonical_single_file_pass",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "checks": 160,
+    "failed": []
+   }
+  },
+  {
+   "name": "release_gate.candidate_single_file_exactly_one_reproduce_failure",
+   "ok": true,
+   "detail": {
+    "ok": false,
+    "checks": 160,
+    "failed": [
+     "reproduce.repo_commit_recorded"
+    ]
+   }
+  },
+  {
+   "name": "bootslice.candidate_and_canonical_title_identical",
+   "ok": true,
+   "detail": {
+    "candidate": {
+     "ok": true,
+     "reached_title": true,
+     "ticks": 2482,
+     "final_phase": "title",
+     "error": "",
+     "trace_hash": "f476557f2ade1144",
+     "trace_lines": 35,
+     "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb"
+    },
+    "canonical": {
+     "ok": true,
+     "reached_title": true,
+     "ticks": 2482,
+     "final_phase": "title",
+     "error": "",
+     "trace_hash": "f476557f2ade1144",
+     "trace_lines": 35,
+     "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb"
+    }
+   }
+  }
+ ],
+ "facts": {
+  "candidate_pins": {
+   "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+    "bytes": 2785411072,
+    "sha256": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb"
+   },
+   "drunken_goddess.elf": {
+    "bytes": 9092056,
+    "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+   },
+   "drunken_goddess.eboot.bin": {
+    "bytes": 7382464,
+    "sha256": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+   },
+   "drunken_goddess.oelf": {
+    "bytes": 9329976,
+    "sha256": "3806aac89cf18eab51f2e271b55339f5b1e2740d9d238225f2673eed569e3010"
+   },
+   "build-info.txt": {
+    "bytes": 2944,
+    "sha256": "07c4d3360e72584fb4dc00ff578c3d9f2ce71c38f4731518b884292616fb2026"
+   },
+   "package-report.json": {
+    "bytes": 285060,
+    "sha256": "09a81fa7364c6f71c321fa8a33b9f98b2cc92e62a81b9669b8a819b04194c79d"
+   },
+   "reproduce.sh": {
+    "bytes": 114456,
+    "sha256": "6d9d7477c3ca31033fec83cc56ae85108e39dbce0b0a9b713f319ba1c2faee88"
+   }
+  },
+  "uroot_counts": {
+   "candidate": {
+    "files": 422,
+    "bytes": 2763301457
+   },
+   "canonical": {
+    "files": 422,
+    "bytes": 2762823233
+   }
+  },
+  "staging_vs_uroot": {
+   "candidate": {
+    "label": "candidate",
+    "staged": 423,
+    "direct": 421,
+    "mismatch": [],
+    "only_staged": [
+     "sce_sys/icon0.png",
+     "sce_sys/param.sfo"
+    ],
+    "only_extracted": [
+     "sce_sys/keystone"
+    ]
+   },
+   "canonical": {
+    "label": "canonical",
+    "staged": 423,
+    "direct": 421,
+    "mismatch": [],
+    "only_staged": [
+     "sce_sys/icon0.png",
+     "sce_sys/param.sfo"
+    ],
+    "only_extracted": [
+     "sce_sys/keystone"
+    ]
+   }
+  },
+  "staging_compare": {
+   "canonical_entries": 423,
+   "candidate_entries": 423,
+   "only_canonical": [],
+   "only_candidate": [],
+   "diff": {
+    "eboot.bin": {
+     "canonical": [
+      6904240,
+      "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+     ],
+     "candidate": [
+      7382464,
+      "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+     ]
+    }
+   }
+  },
+  "uroot_compare": {
+   "only_canonical": [],
+   "only_candidate": [],
+   "diff": {
+    "eboot.bin": {
+     "canonical": [
+      6904240,
+      "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+     ],
+     "candidate": [
+      7382464,
+      "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+     ]
+    }
+   }
+  },
+  "elf_header": {
+   "candidate": {
+    "e_type": 3,
+    "e_machine": 62,
+    "e_entry": 760728,
+    "e_phoff": 64,
+    "e_shoff": 9056024,
+    "e_phentsize": 56,
+    "e_phnum": 9,
+    "e_shnum": 563
+   },
+   "canonical": {
+    "e_type": 3,
+    "e_machine": 62,
+    "e_entry": 760728,
+    "e_phoff": 64,
+    "e_shoff": 8525592,
+    "e_phentsize": 56,
+    "e_phnum": 9,
+    "e_shnum": 562
+   },
+   "loads": [
+    [
+     "0x4000",
+     5395984,
+     "0x529610"
+    ],
+    [
+     "0x529610",
+     1567504,
+     "0x6a8120"
+    ],
+    [
+     "0x6ac000",
+     116360,
+     "0x6c8688"
+    ],
+    [
+     "0x6cc000",
+     17496,
+     "0x6d0458"
+    ]
+   ],
+   "needed_candidate": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceGnmDriver.so",
+    "libSceVideoOut.so"
+   ],
+   "needed_canonical": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceGnmDriver.so",
+    "libSceVideoOut.so"
+   ]
+  },
+  "elf_tokens": {
+   "candidate": {
+    "C:/": 0,
+    "C:\\": 0,
+    "Program Files": 0,
+    "/Git/": 0,
+    "/Users/": 0,
+    "dgps4-a": 0,
+    "\\app0\\assets\\shaders": 0,
+    "/app0/assets/shaders(raw)": 1,
+    "NUL-wrapped /app0/assets/shaders": 1
+   },
+   "canonical": {
+    "C:/": 0,
+    "C:\\": 0,
+    "Program Files": 0,
+    "/Git/": 0,
+    "/Users/": 0,
+    "dgps4-a": 0,
+    "\\app0\\assets\\shaders": 0,
+    "/app0/assets/shaders(raw)": 1,
+    "NUL-wrapped /app0/assets/shaders": 1
+   }
+  },
+  "openh264_symbols": {
+   "candidate": {
+    "WelsCreateDecoder": 2,
+    "WelsDestroyDecoder": 1,
+    "ISVCDecoder": 1,
+    "ps4-openh264-software-decode": 1
+   },
+   "canonical": {
+    "WelsCreateDecoder": 0,
+    "WelsDestroyDecoder": 0,
+    "ISVCDecoder": 0,
+    "ps4-openh264-software-decode": 0
+   }
+  },
+  "self_header": {
+   "magic": "4f153d1d",
+   "version": 0,
+   "mode": 1,
+   "endian": 1,
+   "attribs": "0x12",
+   "key_type": "0x101",
+   "header_size": "0x3d0",
+   "meta_size": "0x3d0",
+   "file_size": 7382464,
+   "num_entries": 8,
+   "flags": "0x22",
+   "expected_entries": [
+    [
+     1114116,
+     1952,
+     13632,
+     13632
+    ],
+    [
+     10244,
+     15584,
+     6979584,
+     6979584
+    ],
+    [
+     3211268,
+     6995168,
+     288,
+     288
+    ],
+    [
+     1058820,
+     6995456,
+     147456,
+     147456
+    ],
+    [
+     5308420,
+     7142912,
+     32,
+     32
+    ],
+    [
+     2107396,
+     7142944,
+     1112,
+     1112
+    ],
+    [
+     7405572,
+     7144064,
+     480,
+     480
+    ],
+    [
+     8398852,
+     7144544,
+     237920,
+     237920
+    ]
+   ],
+   "entries": [
+    [
+     1114116,
+     1952,
+     13632,
+     13632
+    ],
+    [
+     10244,
+     15584,
+     6979584,
+     6979584
+    ],
+    [
+     3211268,
+     6995168,
+     288,
+     288
+    ],
+    [
+     1058820,
+     6995456,
+     147456,
+     147456
+    ],
+    [
+     5308420,
+     7142912,
+     32,
+     32
+    ],
+    [
+     2107396,
+     7142944,
+     1112,
+     1112
+    ],
+    [
+     7405572,
+     7144064,
+     480,
+     480
+    ],
+    [
+     8398852,
+     7144544,
+     237920,
+     237920
+    ]
+   ]
+  },
+  "self_exinfo": {
+   "paid": "0x3800000000000011",
+   "ptype": 1,
+   "app_version": 0,
+   "fw_version": 0,
+   "digest": "3806aac89cf18eab51f2e271b55339f5b1e2740d9d238225f2673eed569e3010",
+   "oelf_sha256": "3806aac89cf18eab51f2e271b55339f5b1e2740d9d238225f2673eed569e3010"
+  },
+  "eboot_tokens": {
+   "C:/": 1,
+   "Program Files": 0,
+   "/c/": 0,
+   "\\Users\\": 0,
+   "/app0/assets/shaders": 1,
+   "shader_token_offset": "0x5a8ee5",
+   "benign_input_path": true
+  },
+  "p30_release_gate": {
+   "canonical": {
+    "ok": true,
+    "checks": 160,
+    "failed": []
+   },
+   "candidate": {
+    "ok": false,
+    "checks": 160,
+    "failed": [
+     "reproduce.repo_commit_recorded"
+    ]
+   }
+  },
+  "bootslice": {
+   "candidate": {
+    "ok": true,
+    "reached_title": true,
+    "ticks": 2482,
+    "final_phase": "title",
+    "error": "",
+    "trace_hash": "f476557f2ade1144",
+    "trace_lines": 35,
+    "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb"
+   },
+   "canonical": {
+    "ok": true,
+    "reached_title": true,
+    "ticks": 2482,
+    "final_phase": "title",
+    "error": "",
+    "trace_hash": "f476557f2ade1144",
+    "trace_lines": 35,
+    "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb"
+   }
+  }
+ },
+ "inputs": {
+  "cand_dir": "work\\p93_a4\\cand961",
+  "cand_uroot": "work\\p93_a4\\cand961_extract\\uroot",
+  "canon_dir": "work\\p93_a4\\canon",
+  "canon_uroot": "work\\p93_a4\\canon_extract\\uroot",
+  "cand_validate_log": "work\\p93_a4\\cand961_validate.txt",
+  "cand_listentries_log": "work\\p93_a4\\cand961_listentries.txt",
+  "canon_validate_log": "work\\p93_a4\\canon_validate.txt",
+  "canon_listentries_log": "work\\p93_a4\\canon_listentries.txt",
+  "bootslice_cand_dir": "work\\p93_a4\\bootslice_cand961",
+  "bootslice_canon_dir": "work\\p93_a4\\bootslice_canon",
+  "p30_cand_json": "work\\p93_a4\\p30_cand_stage.json",
+  "p30_canon_json": "work\\p93_a4\\p30_canon_stage.json"
+ }
+}
