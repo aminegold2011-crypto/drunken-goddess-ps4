@@ -53,7 +53,7 @@ Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93
 | P93-27 | a14 | **Full-file download + staging verification.** Verify final link fresh against declared sha256/bytes and single-file constraint; verify 321 extras/3 boot pins/staging/launch audit; reject stale artifact. |
 | P93-28 | a25 | **Cross-artifact/claim truth audit.** Audit claims, reports/tasks/p93.md, hash ledger, release notes and draft assets vs real outputs; flag stale hashes/false passes; verify final single-file metadata. |
 | P93-29 | a50 | **Original-game exe/data debug + reviewer.** Use Ghidra/objdump/original cache to inspect boot/entry/data expectations; cross-review agent-51/p93 code+patch claims vs original; report concrete bugs/mismatches/fixes. |
-| P93-30 | a20 | **Reserved — minimal/fresh agent-20 test RDP** (REA MCP + skills, empty workspace, prompt `test`, no restore/checkpoint; user policy). Not relied on for p93 deliverables; no board work. |
+| P93-30 | a20 | **Active board helper (reservation lifted 2027-01-01 by user directive).** Was the minimal/fresh agent-20 test RDP during p93; now takes board tasks/helpers like every other agent. |
 
 ### p93 follow-up rows (helpers who finished earlier p95 rows and rotated to p93)
 | Row | Agent | Concrete subtask + required evidence |
