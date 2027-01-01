@@ -985,12 +985,17 @@ LOGO_MOVIES = {
 
 
 def _logo_variant_for_language(code: str) -> str:
-    # b18 WB_Title_Logo.Update Image: exact case-insensitive switch on
-    # en/ja/zh-Hans only; every other culture (zh-Hant, zh, jp, ...) -> EN.
+    # Original BCS_BootNoticeWidget::GetLocalizedLogoMovie (exe VA
+    # 0x144e488c0): case-insensitive prefix "ja" -> JP, case-insensitive
+    # prefix "zh-Hans" or exact case-insensitive "zh-CN"/"zh-SG" -> SC,
+    # otherwise EN. For the 15 supported table codes this maps ja -> JP,
+    # zh-Hans -> SC and every other code (zh-Hant, ...) -> EN. The exact
+    # en/ja/zh-Hans switch in WB_Title_Logo.Update Image selects the title
+    # screen texture, a different function/asset set.
     lowered = code.lower()
-    if lowered == "ja":
+    if lowered.startswith("ja"):
         return "JP"
-    if lowered == "zh-hans":
+    if lowered.startswith("zh-hans") or lowered in ("zh-cn", "zh-sg"):
         return "SC"
     return "EN"
 
@@ -1042,8 +1047,9 @@ def build_boot_config(repo_root: Path) -> dict[str, Any]:
         'option == "nosplash" || option == "no-splash" || option == "skip-splash"',
         'option == "replay-boot-flow" || option == "replaybootflow"',
         'option == "noeos" || option == "no-eos"',
-        'if (iequals(language_code, "ja")) {',
-        'if (iequals(language_code, "zh-Hans")) {',
+        'if (istarts_with(language_code, "ja")) {',
+        'if (istarts_with(language_code, "zh-Hans") || iequals(language_code, "zh-CN") ||',
+        'iequals(language_code, "zh-SG")) {',
         'table=" + ctx.config.notice_text_table + " heading=" +',
         'case TitleAction::NewGame:',
         'return "NewGame";',

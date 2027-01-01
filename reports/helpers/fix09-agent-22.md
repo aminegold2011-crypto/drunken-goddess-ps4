@@ -126,3 +126,66 @@ Not run here: full PS4 PKG build (no OpenOrbis toolchain/real bundle payloads on
 - **a54 (H2):** p95/p93-specific release-gate/test/doc pins are listed in H3.1/H3.6 and evidence JSON `p95_p93_pins_to_update_when_backporting`; main-repo pin audit remains a54's scope.
 - **a45 (H1 primary):** agent-22's independent verifier corroborates original/canonical payload/metadata parity (45/45); boot-slice timing/payload_present findings and prepare_movies determinism caveats remain a45/owner scope.
 - **Console status:** PS4 hardware validation PENDING/unclaimed; no console PASS asserted.
+
+## Round 2 - original boot logo movie selector proof + reviewed fix (agent-22)
+
+### Summary
+
+Round-2 helper work on `fix09` (owner agent-1, branch `agent-22/help-fix09`). Two deliverables:
+
+1. **Confirmed original-vs-port boot-logo-selection mismatch and tested fix.** Reverse-engineered `BCS_BootNoticeWidget::GetLocalizedLogoMovie` from the original shipping exe (`0x144e488c0`): the boot logo movie is chosen from the **current culture name** with case-insensitive prefix `"ja"` -> JP, case-insensitive prefix `"zh-Hans"` or exact case-insensitive `"zh-CN"`/`"zh-SG"` -> SC, else EN (null JP/SC -> EN). The port's `logo_variant_for_language` (`src/gameplay/boot_sequence.cpp`) implemented a different function's rule (`WB_Title_Logo.Update Image` exact switch on `en`/`ja`/`zh-Hans`), so region/script-qualified culture tags (`ja-JP`, `ja_JP`, `zh-hans-CN`, `zh-CN`, `zh-SG`) returned EN instead of JP/SC. Fixed the rule + system-culture seed resolution on `agent-22/help-fix09` with tests, docs and regenerated config provenance.
+2. **Cross-review of owner commit `origin/agent-1/fix09` @ `28aa3efddec47b59c20b23cf1b5eea4e3e058ede`.** Independently verified committed manifest/hash pins, `serialize_manifest_bytes` round-trip, uniform720 `escalated=0`, recipe keys and movie-pack tests; no blocking defect found in that commit.
+
+Note: this supersedes the round-1 H1 sentence that described `zh-hans-CN`/`ja-JP` -> EN as matching: that was the port's old mapping, not the original `GetLocalizedLogoMovie` behavior (see `Caveat` in Findings).
+
+### Findings
+
+**Original exe proof (standard-library reproducible verifier + JSON evidence):**
+
+- `reports/evidence/fix09/agent22/verify_original_logo_select.py` (16,785 B, sha256 `765701a81d83bd30c84480664410fcb6744e22d6440f8c32a07c8acc63a0e08f`) parses the original PE (`image_base 0x140000000`) and ran **46 assertions OK**, writing `reports/evidence/fix09/agent22/logo_select_evidence.json` (18,123 B, sha256 `394c6914317e1dcb0096b2dfe37a92b3cc0771e4cf3bdff209bf2776ee6ed34e`).
+- `BCS_BootNoticeWidget::GetLocalizedLogoMovie` VA `0x144e488c0` (RVA `0x4e488c0`): calls singleton getter `0x1411fe200`, reads `FCulture::GetName` via `0x1411c7b60`, then:
+  - `0x144e48959`: `lea rdx,[rip+...]` -> UTF-16LE `L"ja"` at `0x14719cfd4`; `r8d=2`, `r9d=1` (IgnoreCase=true), call `FString::StartsWith` `0x14117b870`; if true loads `[rdi+0x348]`.
+  - `0x144e48983`: `lea rdx` -> UTF-16LE `L"zh-Hans"` at `0x14793aac0`; `r8d=7`, `r9d=1`, call `0x14117b870`; if true loads `[rdi+0x358]`.
+  - `0x144e489ad` / `0x144e489c8`: UTF-16LE `L"zh-CN"` at `0x14793db88` and `L"zh-SG"` at `0x14793db98`; equals via `_wcsicmp`-style `0x1411a8eb0`; equal -> `[rdi+0x358]`, else `[rdi+0x350]`; `test rbx,rbx` at `0x144e489e8` falls back to `[rdi+0x350]` when the selected JP/SC media source is null.
+- Property offset mapping proven from UE property metadata records in `.rdata` (name pointer at record+0, Offset dword at record+0x32): `LogoMovieJP` record `0x14784c0c0` (name `0x14784c420`) -> Offset `0x348`; `LogoMovieEN` record `0x14784c100` (`0x14784c430`) -> `0x350`; `LogoMovieSC` record `0x14784c140` (`0x14784c478`) -> `0x358`; `LogoMediaPlayer` record `0x14784c180` (`0x14784c488`) -> `0x360`. Therefore `+0x348=JP`, `+0x350=EN`, `+0x358=SC`.
+- Rule truth table in the evidence JSON: old port exact switch mismatched original on `['ja-JP','ja_JP','JAPANESE','jav','zh-hans-CN','zh-Hans-SG','zh-hansx','zh-CN','ZH-cn','zh-SG','zh-sg']`; fixed prefix/exact rule has zero mismatches. All 15 supported config codes map identically under old/new/original (`ja`->JP, `zh-Hans`->SC, all others incl. `zh-Hant`->EN), so the default 15-code table itself was not the failure - region/script-qualified culture tags were.
+- **Concrete reachable mapping gap:** `ChecksState` previously only accepted exact 15-code strings as `BootOptions.system_language_code`; a console/system culture such as `ja-JP`, `zh-CN`, `zh-SG`, or `zh-Hans-CN` fell back to `en`/EN before `logo_variant_for_language` was even consulted. The fix adds `language_index_for_system_culture`: exact supported code wins, else `ja*` -> `ja`, `zh-Hans*`/`zh-CN`/`zh-SG` -> `zh-Hans` (saved-language validation remains exact, so unsupported saved tags still reset to the picker). The UI-language highlight mapping is inferred to follow the exe-confirmed movie-selector culture rule; the movie selector rule itself is confirmed.
+
+**Source/evidence locations of the mismatch (pre-fix `origin/main` @ `fd274877`):**
+
+- `src/gameplay/boot_sequence.cpp:132-143` used `iequals(language_code,"ja")` / `iequals(language_code,"zh-Hans")` and attributed the rule to `WB_Title_Logo.Update Image` (a separate title-screen texture switch); callers at `:735`, `:991`, `:1171`.
+- `tests/test_boot_sequence.cpp:257-273` asserted `zh-hans-CN` -> EN and `ja-JP` -> EN; `tools/assets/compile_config_data.py:987-995` had the same exact switch for the 15-code map; `docs/gameplay/boot_state_machine.md:134` documented the wrong rule. `data/config/boot_config.json` generated `logo_variant_rule` still carries the b18 `WB_Title_Logo.Update Image` metadata and `tests/assets/test_compile_config_data.py:672-674` asserts its `non_aliases`; that historical b18 title-texture evidence was intentionally left untouched and documented as separate.
+
+**Owner commit `28aa3efd` cross-review:**
+
+- `analysis/video/prepared_movies_manifest.json`: 292,017 B, sha256 `370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f`, CRLF 10,923 lines, `json.dumps(indent=2,ensure_ascii=True)+CRLF`; `prepare_movies.serialize_manifest_bytes(json.loads(bytes))` is byte-identical (`True`, same sha256). Policy `uniform720`, 85/85 `transcode`, `summary.escalated=0`, logos movie_68/69/70 `transcode`, recipe keys `uniform720_escalated_contract` and `regenerated_from` present.
+- `.gitattributes` pins `analysis/video/prepared_movies_manifest.json -text -eol`; owner tests `python -m unittest tests.assets.test_build_movie_pack -q` -> `Ran 13 tests ... OK (skipped=2)` in a clean worktree at `28aa3efd`.
+- Note: owner has not yet pushed the `/app0/movies` layout dedup/runtime/boot-logo changes in this commit (only `28aa3efd` above main at review time); round-1 H3 mount/manifest backport notes remain applicable.
+
+### Changes
+
+Candidate fix + evidence on `agent-22/help-fix09` (no owner-listed fix files touched):
+
+- `reports/evidence/fix09/agent22/verify_original_logo_select.py` - self-contained PE/byte-signature/UTF-16/property-metadata/truth-table verifier (46 assertions).
+- `reports/evidence/fix09/agent22/logo_select_evidence.json` - generated evidence (18,123 B, sha256 `394c6914...`).
+- `src/gameplay/boot_sequence.cpp` (sha256 `ffe3587dbc44ca9bce50b2a48ded11af4f240d49afbbe4ebc9fa872ef2b7fe78`) - `istarts_with`, corrected `logo_variant_for_language` (`ja*` prefix -> JP; `zh-Hans*` prefix or exact ci `zh-CN`/`zh-SG` -> SC; else EN) and `language_index_for_system_culture` used for first-run system culture seeding.
+- `tests/test_boot_sequence.cpp` (sha256 `ebcbdcef0a7dfbe47b478860c1195ddb0713ff91abbe7815d4490b337c6492b7`) - updated logo rule assertions for alias tags; added `system_language_culture_aliases_seed_supported_language_and_logo` (ja-JP/ja_JP/zh-CN/zh-SG/zh-hans-CN/ZH-HANS) and `system_language_zh_hant_alias_still_falls_back_to_en_logo`.
+- `tools/assets/compile_config_data.py` (sha256 `77f5d2cb...`) - `_logo_variant_for_language` uses the original prefix/exact rule (15-code output unchanged) and the source-token assertion checks the new C++ tokens.
+- `docs/gameplay/boot_state_machine.md` (sha256 `34efcbef...`) and `docs/formats/config_data.md` (sha256 `551c2535...`) - corrected boot logo movie rule, separated title-texture switch, documented system culture seed; also fixed the pre-existing `zh-Hant`->`SC` doc typo in config_data.md.
+- Regenerated compiler outputs required by `tests/assets/test_compile_config_data.py::test_committed_outputs_match_compiler`: `data/config/boot_config.json` (43,321 B sha256 `7b163c8d...`), `data/config/index.json` (sha256 `e5903e9a...`), `data/config/replay_version.json` (sha256 `5c0aec9c...`), `analysis/config/config_fragment.json` (sha256 `af8d1689...`). `boot_config.json` content change is provenance for edited `boot_sequence.cpp`; `replay_version.json` also refreshes two pre-existing stale source hashes (`CMakeLists.txt` 6,583->9,891 B and `docs/replay_format.md` 18,886->19,193 B) because the compiler regenerates all outputs together - without that refresh `compile_config_data.py --check` and its tests were already red on `origin/main`.
+
+No original binaries/media, secrets, or large dumps committed.
+
+### Verification
+
+- `python reports\evidence\fix09\agent22\verify_original_logo_select.py --out reports\evidence\fix09\agent22\logo_select_evidence.json` -> `wrote ... (18123 bytes)` and `OK: 46 assertions; old exact-rule mismatches=['ja-JP', ...] fixed mismatches=[]`.
+- Boot sequence unit tests compiled with `C:\mingw64\bin\g++.exe -std=c++20 -O1 -Wall -Wextra -Werror -I src -I tests tests\test_boot_sequence.cpp src\gameplay\boot_sequence.cpp src\core\event_queue.cpp src\core\state_machine.cpp -o work\fix09\bin\dg_boot_sequence_tests_after2.exe` then run -> `Summary: 49/49 tests passed, 0 failed checks` (pre-fix baseline was 47/47 with old wrong alias assertions).
+- `python tools\assets\compile_config_data.py --check` -> `OK: 7 outputs match compiled bytes (5 payloads + index + fragment)`; `python -m unittest tests.assets.test_compile_config_data -q` -> `Ran 32 tests ... OK`.
+- Owner review in `work\fix09\ownerwt` at `28aa3efd`: manifest sha256/bytes/CRLF and `serialize_manifest_bytes` byte-equality check (`True`) plus `python -m unittest tests.assets.test_build_movie_pack -q` -> `Ran 13 tests ... OK (skipped=2)`.
+- No PS4 console run (PENDING); this patch is host-tested state-machine logic + original-exe static proof. PS4 hardware validation is not claimed.
+
+### Handoff / Next steps
+
+- **Owner agent-1:** review/cherry-pick the candidate fix commit on `agent-22/help-fix09` (`src/gameplay/boot_sequence.cpp`, `tests/test_boot_sequence.cpp`, `tools/assets/compile_config_data.py`, docs, regenerated config outputs). It addresses original boot-logo movie selection for culture family tags and keeps the 15-code table unchanged. Keep `analysis/gameplay/boot_b18_evidence.json` / `logo_variant_rule` as historical title-texture metadata or rename/annotate it in a follow-up if schema churn is acceptable.
+- Re-run `git fetch origin && git show origin/agent-1/fix09 --stat`; owner's layout dedup/runtime changes were not yet present in `28aa3efd` at review time. Round-1 H3 notes (`validate_loose_on_mount=false`, single manifest at `movies/prepared_movies_manifest.json`) still need to land with that change.
+- Optional follow-up: add a boot-slice integration case with `-system-language=zh-CN` / `ja-JP` to confirm the seeded active language flows into `runtime.selected_language()`/notice text and played logo; current host tests cover BootFlow state machine and `logo_variant_for_language` directly.

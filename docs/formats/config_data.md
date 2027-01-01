@@ -113,8 +113,11 @@ branch/report artifact available at compile time).
   th`, with inferred `SYS_05BTN_LNG_000..140` display keys.
 - `logo_variants`: `EN`, `JP`, `SC`; `logo_movies` maps each variant to its
   external movie path; `logo_variant_for_language` maps all 15 codes
-  (`ja`->`JP`, `zh-Hans`/`zh-Hant`->`SC`, all others->`EN`) and
-  `logo_variant_rules` records the same rule.
+  (`ja`->`JP`, `zh-Hans`->`SC`, all others including `zh-Hant`->`EN`) and
+  `logo_variant_rules` records the same rule. The original boot movie selector
+  `BCS_BootNoticeWidget::GetLocalizedLogoMovie` (`0x144e488c0`) uses
+  case-insensitive prefix `ja`/`zh-Hans` plus exact `zh-CN`/`zh-SG`; see
+  `docs/gameplay/boot_state_machine.md`.
 - `notice_text_table` (`DA_LocalizeTextData_UI`), `notice_heading_key`
   (`SYS_ATTENTION_010`) and `notice_body_key` (`SYS_ATTENTION_020`) from the
   b18 WB_Boot binding, `show_splash` (`false`), `splash_skippable` (`true`),

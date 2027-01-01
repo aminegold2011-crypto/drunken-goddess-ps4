@@ -1,0 +1,652 @@
+{
+  "schema": "dg.fix09.a22.logo_select_evidence/1",
+  "task": "fix09",
+  "helper": "agent-22",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "machine": "0x8664",
+    "image_base": "0x140000000",
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": "0x1000",
+        "virtual_size": "0x68efbac",
+        "raw_offset": "0x600",
+        "raw_size": 110033920
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": "0x68f1000",
+        "virtual_size": "0x1d3adec",
+        "raw_offset": "0x68f0200",
+        "raw_size": 30649856
+      },
+      {
+        "name": ".data",
+        "virtual_address": "0x862c000",
+        "virtual_size": "0x5478e8",
+        "raw_offset": "0x862b000",
+        "raw_size": 1881600
+      },
+      {
+        "name": ".pdata",
+        "virtual_address": "0x8b74000",
+        "virtual_size": "0x53fa0c",
+        "raw_offset": "0x87f6600",
+        "raw_size": 5504000
+      },
+      {
+        "name": ".msvcjmc",
+        "virtual_address": "0x90b4000",
+        "virtual_size": "0x8",
+        "raw_offset": "0x8d36200",
+        "raw_size": 512
+      },
+      {
+        "name": "_RDATA",
+        "virtual_address": "0x90b5000",
+        "virtual_size": "0x5d410",
+        "raw_offset": "0x8d36400",
+        "raw_size": 382464
+      },
+      {
+        "name": ".rsrc",
+        "virtual_address": "0x9113000",
+        "virtual_size": "0x8c6ec",
+        "raw_offset": "0x8d93a00",
+        "raw_size": 575488
+      },
+      {
+        "name": ".reloc",
+        "virtual_address": "0x91a0000",
+        "virtual_size": "0x23d218",
+        "raw_offset": "0x8e20200",
+        "raw_size": 2348032
+      }
+    ]
+  },
+  "function": {
+    "name": "BCS_BootNoticeWidget::GetLocalizedLogoMovie",
+    "va": "0x144e488c0",
+    "rva": "0x4e488c0",
+    "rule": [
+      "culture = FCulture::GetName() (current culture, UTF-16)",
+      "if FString::StartsWith(culture, L\"ja\", 2, IgnoreCase=true) -> LogoMovieJP (offset +0x348)",
+      "else if FString::StartsWith(culture, L\"zh-Hans\", 7, IgnoreCase=true) -> LogoMovieSC (offset +0x358)",
+      "else if _wcsicmp(culture, L\"zh-CN\") == 0 -> LogoMovieSC (offset +0x358)",
+      "else if _wcsicmp(culture, L\"zh-SG\") == 0 -> LogoMovieSC (offset +0x358)",
+      "else -> LogoMovieEN (offset +0x350)",
+      "if selected JP/SC pointer is null -> fallback LogoMovieEN (offset +0x350)"
+    ],
+    "literals": {
+      "ja_prefix": {
+        "va": "0x14719cfd4",
+        "section": ".rdata",
+        "value": "ja",
+        "utf16le_hex": "6a0061000000",
+        "terminated": true
+      },
+      "zh_hans_prefix": {
+        "va": "0x14793aac0",
+        "section": ".rdata",
+        "value": "zh-Hans",
+        "utf16le_hex": "7a0068002d00480061006e0073000000",
+        "terminated": true
+      },
+      "empty_fstring_buffer": {
+        "va": "0x146922a20",
+        "section": ".rdata",
+        "value": "",
+        "utf16le_hex": "0000",
+        "terminated": true
+      },
+      "zh_cn_exact": {
+        "va": "0x14793db88",
+        "section": ".rdata",
+        "value": "zh-CN",
+        "utf16le_hex": "7a0068002d0043004e000000",
+        "terminated": true
+      },
+      "zh_sg_exact": {
+        "va": "0x14793db98",
+        "section": ".rdata",
+        "value": "zh-SG",
+        "utf16le_hex": "7a0068002d00530047000000",
+        "terminated": true
+      }
+    },
+    "properties": {
+      "LogoMovieJP": {
+        "record_va": "0x14784c0c0",
+        "section": ".rdata",
+        "name_va": "0x14784c420",
+        "name_ptr": "0x14784c420",
+        "offset": "0x348",
+        "offset_field_record_plus": "0x32",
+        "record_first_64_hex": "20c4844701000000000000000000000015000100000824015200000000000000000000000000000000000000000000000100480300000000a0d6c14301000000"
+      },
+      "LogoMovieEN": {
+        "record_va": "0x14784c100",
+        "section": ".rdata",
+        "name_va": "0x14784c430",
+        "name_ptr": "0x14784c430",
+        "offset": "0x350",
+        "offset_field_record_plus": "0x32",
+        "record_first_64_hex": "30c4844701000000000000000000000015000100000824015200000000000000000000000000000000000000000000000100500300000000a0d6c14301000000"
+      },
+      "LogoMovieSC": {
+        "record_va": "0x14784c140",
+        "section": ".rdata",
+        "name_va": "0x14784c478",
+        "name_ptr": "0x14784c478",
+        "offset": "0x358",
+        "offset_field_record_plus": "0x32",
+        "record_first_64_hex": "78c4844701000000000000000000000015000100000824015200000000000000000000000000000000000000000000000100580300000000a0d6c14301000000"
+      },
+      "LogoMediaPlayer": {
+        "record_va": "0x14784c180",
+        "section": ".rdata",
+        "name_va": "0x14784c488",
+        "name_ptr": "0x14784c488",
+        "offset": "0x360",
+        "offset_field_record_plus": "0x32",
+        "record_first_64_hex": "88c484470100000000000000000000000020000000004401520000000000000000000000000000000000000000000000010060030000000040ddc14301000000"
+      }
+    },
+    "byte_signatures": [
+      {
+        "va": "0x144e48953",
+        "bytes": "41b901000000",
+        "note": "mov r9d,1 (StartsWith IgnoreCase=1 for ja)"
+      },
+      {
+        "va": "0x144e48960",
+        "bytes": "41b802000000",
+        "note": "mov r8d,2 (StartsWith Count=2 for ja)"
+      },
+      {
+        "va": "0x144e48972",
+        "bytes": "7409",
+        "note": "je 0x144e4897d (ja not matched -> test zh-Hans)"
+      },
+      {
+        "va": "0x144e48974",
+        "bytes": "488b9f48030000",
+        "note": "mov rbx,[rdi+0x348] (LogoMovieJP)"
+      },
+      {
+        "va": "0x144e4897d",
+        "bytes": "41b901000000",
+        "note": "mov r9d,1 (StartsWith IgnoreCase=1 for zh-Hans)"
+      },
+      {
+        "va": "0x144e4898a",
+        "bytes": "41b807000000",
+        "note": "mov r8d,7 (StartsWith Count=7 for zh-Hans)"
+      },
+      {
+        "va": "0x144e489a3",
+        "bytes": "488d1d76a0ad01",
+        "note": "lea rbx,[rip+disp] (empty FString buffer)"
+      },
+      {
+        "va": "0x144e489aa",
+        "bytes": "488bcb",
+        "note": "mov rcx,rbx (culture or empty buffer for _wcsicmp)"
+      },
+      {
+        "va": "0x144e489c1",
+        "bytes": "741e",
+        "note": "je 0x144e489e1 (zh-CN equal -> LogoMovieSC)"
+      },
+      {
+        "va": "0x144e489df",
+        "bytes": "750c",
+        "note": "jne 0x144e489ed (zh-SG not equal -> fallback EN)"
+      },
+      {
+        "va": "0x144e489e1",
+        "bytes": "488b9f58030000",
+        "note": "mov rbx,[rdi+0x358] (LogoMovieSC)"
+      },
+      {
+        "va": "0x144e489e8",
+        "bytes": "4885db",
+        "note": "test rbx,rbx (null JP/SC falls through to EN)"
+      },
+      {
+        "va": "0x144e489eb",
+        "bytes": "7507",
+        "note": "jne 0x144e489f4 (non-null JP/SC returned)"
+      },
+      {
+        "va": "0x144e489ed",
+        "bytes": "488b9f50030000",
+        "note": "mov rbx,[rdi+0x350] (LogoMovieEN)"
+      }
+    ],
+    "lea_references": [
+      {
+        "va": "0x144e48959",
+        "bytes": "488d1574463502",
+        "target": "0x14719cfd4",
+        "target_literal": "ja",
+        "literal_key": "ja_prefix"
+      },
+      {
+        "va": "0x144e48983",
+        "bytes": "488d153621af02",
+        "target": "0x14793aac0",
+        "target_literal": "zh-Hans",
+        "literal_key": "zh_hans_prefix"
+      },
+      {
+        "va": "0x144e489a3",
+        "bytes": "488d1d76a0ad01",
+        "target": "0x146922a20",
+        "target_literal": "",
+        "literal_key": "empty_fstring_buffer"
+      },
+      {
+        "va": "0x144e489ad",
+        "bytes": "488d15d451af02",
+        "target": "0x14793db88",
+        "target_literal": "zh-CN",
+        "literal_key": "zh_cn_exact"
+      },
+      {
+        "va": "0x144e489c8",
+        "bytes": "488d15c951af02",
+        "target": "0x14793db98",
+        "target_literal": "zh-SG",
+        "literal_key": "zh_sg_exact"
+      }
+    ],
+    "call_references": [
+      {
+        "va": "0x144e488d7",
+        "bytes": "e824593bfc",
+        "target": "0x1411fe200",
+        "note": "FInternationalization singleton getter"
+      },
+      {
+        "va": "0x144e488ed",
+        "bytes": "e86ef237fc",
+        "target": "0x1411c7b60",
+        "note": "FCulture::GetName (returns culture name FString)"
+      },
+      {
+        "va": "0x144e4896b",
+        "bytes": "e8002f33fc",
+        "target": "0x14117b870",
+        "note": "FString::StartsWith for \"ja\" (Count=2, IgnoreCase=1)"
+      },
+      {
+        "va": "0x144e48995",
+        "bytes": "e8d62e33fc",
+        "target": "0x14117b870",
+        "note": "FString::StartsWith for \"zh-Hans\" (Count=7, IgnoreCase=1)"
+      },
+      {
+        "va": "0x144e489ba",
+        "bytes": "e8f10436fc",
+        "target": "0x1411a8eb0",
+        "note": "case-insensitive wide compare for \"zh-CN\""
+      },
+      {
+        "va": "0x144e489d8",
+        "bytes": "e8d30436fc",
+        "target": "0x1411a8eb0",
+        "note": "case-insensitive wide compare for \"zh-SG\""
+      }
+    ],
+    "calls": {
+      "get_internationalization_singleton": "0x1411fe200",
+      "get_culture_name": "0x1411c7b60",
+      "fstring_starts_with": "0x14117b870",
+      "wcsicmp_style_exact_equal": "0x1411a8eb0"
+    }
+  },
+  "truth_table": [
+    {
+      "culture": "ja",
+      "original_GetLocalizedLogoMovie": "JP",
+      "port_before_exact_switch": "JP",
+      "port_fixed_prefix_rule": "JP",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "JA",
+      "original_GetLocalizedLogoMovie": "JP",
+      "port_before_exact_switch": "JP",
+      "port_fixed_prefix_rule": "JP",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "Ja",
+      "original_GetLocalizedLogoMovie": "JP",
+      "port_before_exact_switch": "JP",
+      "port_fixed_prefix_rule": "JP",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "ja-JP",
+      "original_GetLocalizedLogoMovie": "JP",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "JP",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "ja_JP",
+      "original_GetLocalizedLogoMovie": "JP",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "JP",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "JAPANESE",
+      "original_GetLocalizedLogoMovie": "JP",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "JP",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "jav",
+      "original_GetLocalizedLogoMovie": "JP",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "JP",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-Hans",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "SC",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "ZH-HANS",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "SC",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-hans-CN",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-Hans-SG",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-hansx",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-CN",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "ZH-cn",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-SG",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-sg",
+      "original_GetLocalizedLogoMovie": "SC",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "SC",
+      "old_matches_original": false,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-Hant",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-Hant-TW",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "jp",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "zh-CN-x",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "en",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "en-US",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "fr",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "es-ES",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "unknown",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    },
+    {
+      "culture": "",
+      "original_GetLocalizedLogoMovie": "EN",
+      "port_before_exact_switch": "EN",
+      "port_fixed_prefix_rule": "EN",
+      "old_matches_original": true,
+      "fixed_matches_original": true
+    }
+  ],
+  "old_rule_mismatches": [
+    "ja-JP",
+    "ja_JP",
+    "JAPANESE",
+    "jav",
+    "zh-hans-CN",
+    "zh-Hans-SG",
+    "zh-hansx",
+    "zh-CN",
+    "ZH-cn",
+    "zh-SG",
+    "zh-sg"
+  ],
+  "fixed_rule_mismatches": [],
+  "canonical_15_mapping": [
+    {
+      "code": "en",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "ja",
+      "original": "JP",
+      "port_before": "JP",
+      "port_fixed": "JP",
+      "all_equal": true
+    },
+    {
+      "code": "zh-Hans",
+      "original": "SC",
+      "port_before": "SC",
+      "port_fixed": "SC",
+      "all_equal": true
+    },
+    {
+      "code": "zh-Hant",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "ko",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "ru",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "fr",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "de",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "es-ES",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "es-419",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "it",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "pt-BR",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "pl",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "tr",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    },
+    {
+      "code": "th",
+      "original": "EN",
+      "port_before": "EN",
+      "port_fixed": "EN",
+      "all_equal": true
+    }
+  ],
+  "assertions_passed": 46
+}
