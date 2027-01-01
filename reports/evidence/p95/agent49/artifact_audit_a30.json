@@ -1,0 +1,596 @@
+{
+  "schema": "dgps4.p95.agent49.final-artifact-audit.v1",
+  "generated_utc": "2027-01-01T00:45:00Z",
+  "pkgs": {
+    "canonical_pkg": {
+      "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    "rejected_upload_pkg": {
+      "path": "C:\\dgps4-a30\\work\\p93_a13_final\\build\\package-work\\pkg-out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2784821248,
+      "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82"
+    }
+  },
+  "elfs": {
+    "clean_expected_a1b86d9f": {
+      "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "count_C_colon_slash": 0,
+      "count_Program_Files": 0,
+      "count_bad_git_shader_token": 0,
+      "count_shader_token": 1,
+      "count_nul_delimited_clean_shader_token": 1,
+      "first_bad_offset": -1,
+      "first_clean_shader_offsets": [
+        5527989
+      ]
+    },
+    "bad_expected_be81fbd2": {
+      "path": "C:\\dgps4-a30\\work\\p93_a13_final\\out\\drunken_goddess.elf",
+      "bytes": 8424520,
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "count_C_colon_slash": 1,
+      "count_Program_Files": 1,
+      "count_bad_git_shader_token": 1,
+      "count_shader_token": 1,
+      "count_nul_delimited_clean_shader_token": 0,
+      "first_bad_offset": 5443632,
+      "first_clean_shader_offsets": [
+        5443652
+      ]
+    }
+  },
+  "uroot": {
+    "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+    "stats": {
+      "files": 422,
+      "bytes": 2762823233
+    },
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "path": "analysis/gameplay/blueprint_probe.json",
+        "exists": true,
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "expected_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "expected_bytes": 119926,
+        "match": true
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "path": "analysis/gameplay/extracted/event_scripts/title.json",
+        "exists": true,
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "expected_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "expected_bytes": 8457,
+        "match": true
+      },
+      "analysis/video/video_inventory.json": {
+        "path": "analysis/video/video_inventory.json",
+        "exists": true,
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "expected_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "expected_bytes": 491557,
+        "match": true
+      }
+    },
+    "manifests": [
+      {
+        "path": "analysis/video/prepared_movies_manifest.json",
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected_bytes": 292017,
+        "match": true
+      },
+      {
+        "path": "assets/prepared_movies_manifest.json",
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected_bytes": 292017,
+        "match": true
+      },
+      {
+        "path": "movies/prepared_movies_manifest.json",
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected_bytes": 292017,
+        "match": true
+      }
+    ],
+    "shaders": {
+      "clear.frag.sb": {
+        "bytes": 240,
+        "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+      },
+      "dg_2d.frag.sb": {
+        "bytes": 340,
+        "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+      },
+      "dg_2d.vert.sb": {
+        "bytes": 228,
+        "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+      },
+      "dg_scene3d.frag.sb": {
+        "bytes": 384,
+        "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+      },
+      "dg_scene3d.vert.sb": {
+        "bytes": 308,
+        "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+      },
+      "tri_static.frag.sb": {
+        "bytes": 248,
+        "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+      },
+      "tri_static.vert.sb": {
+        "bytes": 304,
+        "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+      }
+    }
+  },
+  "boot_slice": {
+    "clone_seconds": 0.36,
+    "S0_full": {
+      "cmd": [
+        "C:\\dgps4-a30\\work\\p93_a50_proof\\dg_boot_slice_cli.exe",
+        "--repo-root",
+        "C:\\dgps4-a30\\work\\p95_agent49\\clone_a44",
+        "--output-dir",
+        "C:\\dgps4-a30\\work\\p95_agent49\\out_a44\\boot_S0_full",
+        "--fresh",
+        "--memory-save",
+        "--max-ticks",
+        "12000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.479,
+      "stdout_tail": "ok=true\nreached_title=true\nfinal_phase=title\nentered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title\nticks=2482\ntrace_lines=35\ntrace_hash=f476557f2ade1144\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=2\nerror_code=\nerror=\n",
+      "stderr_tail": "",
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "error_code": "",
+      "error": "",
+      "trace_hash": "f476557f2ade1144",
+      "trace_lines": 35,
+      "assets": [
+        {
+          "asset_id": "Boot.umap",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "BP_GameMode_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "BP_PlayerController_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_LanguageSelect",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Title",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Title_Logo",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Setting",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_NewGame",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Continue",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Settings",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Exit",
+          "present": true,
+          "loaded": true
+        }
+      ],
+      "trace_file_bytes": 1323,
+      "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+      "summary_json_present": true
+    },
+    "S1_minus_3_boot_pins": {
+      "cmd": [
+        "C:\\dgps4-a30\\work\\p93_a50_proof\\dg_boot_slice_cli.exe",
+        "--repo-root",
+        "C:\\dgps4-a30\\work\\p95_agent49\\clone_a44",
+        "--output-dir",
+        "C:\\dgps4-a30\\work\\p95_agent49\\out_a44\\boot_S1_minus3",
+        "--fresh",
+        "--memory-save",
+        "--max-ticks",
+        "12000"
+      ],
+      "returncode": 1,
+      "duration_s": 0.386,
+      "stdout_tail": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=8aa089cfd8f274bd\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: Boot.umap\n",
+      "stderr_tail": "",
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "trace_hash": "8aa089cfd8f274bd",
+      "trace_lines": 9,
+      "assets": [
+        {
+          "asset_id": "Boot.umap",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "BP_GameMode_Boot",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "BP_PlayerController_Boot",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_Boot",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_LanguageSelect",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_Title",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_Title_Logo",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_Setting",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "CS_Title_NewGame",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "CS_Title_Continue",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "CS_Title_Settings",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "CS_Title_Exit",
+          "present": false,
+          "loaded": false
+        }
+      ],
+      "trace_file_bytes": 314,
+      "trace_file_sha256": "2d19630483d0700adc43689d5e7ee6f3a7e31b086e713eb62c7e99bcbbb2f3dd",
+      "summary_json_present": true
+    },
+    "removed": [
+      "analysis/gameplay/blueprint_probe.json",
+      "analysis/gameplay/extracted/event_scripts/title.json",
+      "analysis/video/video_inventory.json"
+    ],
+    "S2_plus_blueprint_probe": {
+      "cmd": [
+        "C:\\dgps4-a30\\work\\p93_a50_proof\\dg_boot_slice_cli.exe",
+        "--repo-root",
+        "C:\\dgps4-a30\\work\\p95_agent49\\clone_a44",
+        "--output-dir",
+        "C:\\dgps4-a30\\work\\p95_agent49\\out_a44\\boot_S2_plus_blueprint",
+        "--fresh",
+        "--memory-save",
+        "--max-ticks",
+        "12000"
+      ],
+      "returncode": 1,
+      "duration_s": 0.388,
+      "stdout_tail": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=7a16c07247bdba74\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: CS_Title_NewGame\n",
+      "stderr_tail": "",
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: CS_Title_NewGame",
+      "trace_hash": "7a16c07247bdba74",
+      "trace_lines": 9,
+      "assets": [
+        {
+          "asset_id": "Boot.umap",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "BP_GameMode_Boot",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "BP_PlayerController_Boot",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_Boot",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_LanguageSelect",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_Title",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_Title_Logo",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "WB_Setting",
+          "present": true,
+          "loaded": false
+        },
+        {
+          "asset_id": "CS_Title_NewGame",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "CS_Title_Continue",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "CS_Title_Settings",
+          "present": false,
+          "loaded": false
+        },
+        {
+          "asset_id": "CS_Title_Exit",
+          "present": false,
+          "loaded": false
+        }
+      ],
+      "trace_file_bytes": 321,
+      "trace_file_sha256": "ca531ebf58d8708f4dbdcd459c6b49cc5a41e9b90d46ed1f8192038065714bfb",
+      "summary_json_present": true
+    },
+    "S3_plus_title": {
+      "cmd": [
+        "C:\\dgps4-a30\\work\\p93_a50_proof\\dg_boot_slice_cli.exe",
+        "--repo-root",
+        "C:\\dgps4-a30\\work\\p95_agent49\\clone_a44",
+        "--output-dir",
+        "C:\\dgps4-a30\\work\\p95_agent49\\out_a44\\boot_S3_plus_title",
+        "--fresh",
+        "--memory-save",
+        "--max-ticks",
+        "12000"
+      ],
+      "returncode": 1,
+      "duration_s": 0.403,
+      "stdout_tail": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,boot_notice,boot_logo,error\nticks=48\ntrace_lines=26\ntrace_hash=45cea8ba06e49ccc\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=MediaPlaybackFailed\nerror=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a30/work/p95_agent49/clone_a44/analysis/video/video_inventory.json\n",
+      "stderr_tail": "",
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 48,
+      "error_code": "MediaPlaybackFailed",
+      "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a30/work/p95_agent49/clone_a44/analysis/video/video_inventory.json",
+      "trace_hash": "45cea8ba06e49ccc",
+      "trace_lines": 26,
+      "assets": [
+        {
+          "asset_id": "Boot.umap",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "BP_GameMode_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "BP_PlayerController_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_LanguageSelect",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Title",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Title_Logo",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Setting",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_NewGame",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Continue",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Settings",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Exit",
+          "present": true,
+          "loaded": true
+        }
+      ],
+      "trace_file_bytes": 1077,
+      "trace_file_sha256": "4fa309f5858aa5c44aa14269ea2deaa3fcca5ae9298c0ec13e29b7095deb0c7c",
+      "summary_json_present": true
+    },
+    "S4_restored_all_3": {
+      "cmd": [
+        "C:\\dgps4-a30\\work\\p93_a50_proof\\dg_boot_slice_cli.exe",
+        "--repo-root",
+        "C:\\dgps4-a30\\work\\p95_agent49\\clone_a44",
+        "--output-dir",
+        "C:\\dgps4-a30\\work\\p95_agent49\\out_a44\\boot_S4_restored",
+        "--fresh",
+        "--memory-save",
+        "--max-ticks",
+        "12000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.464,
+      "stdout_tail": "ok=true\nreached_title=true\nfinal_phase=title\nentered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title\nticks=2482\ntrace_lines=35\ntrace_hash=f476557f2ade1144\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=2\nerror_code=\nerror=\n",
+      "stderr_tail": "",
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "error_code": "",
+      "error": "",
+      "trace_hash": "f476557f2ade1144",
+      "trace_lines": 35,
+      "assets": [
+        {
+          "asset_id": "Boot.umap",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "BP_GameMode_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "BP_PlayerController_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Boot",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_LanguageSelect",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Title",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Title_Logo",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "WB_Setting",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_NewGame",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Continue",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Settings",
+          "present": true,
+          "loaded": true
+        },
+        {
+          "asset_id": "CS_Title_Exit",
+          "present": true,
+          "loaded": true
+        }
+      ],
+      "trace_file_bytes": 1323,
+      "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+      "summary_json_present": true
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "dgps4.p95.agent49.manifest-audit.v1",
+  "generated_utc": "2027-01-01T00:50:00Z",
+  "source_tree": "agent-49 p95 helper worktree at 5ad3c14af19980e608cbaf7f840f82773c52d967 (origin/agent-1/help-p95 = p95+p87)",
+  "tree_manifest": {
+    "path": "analysis/video/prepared_movies_manifest.json",
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "policy": "action",
+    "videos": 85,
+    "output_bytes": 376766973,
+    "output_resolutions": {"1280x720": 66, "1320x600": 1, "1920x1080": 18},
+    "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+  },
+  "canonical_uniform720_manifest": {
+    "path_in_a44_uroot": "analysis/video/prepared_movies_manifest.json (also assets/ and movies/ copies)",
+    "host_source_in_build_info": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "policy": "uniform720",
+    "videos": 85,
+    "output_bytes": 118386369,
+    "output_resolutions": {"1280x720": 85},
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  "diff_indices": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 51, 68, 69, 70, 83, 84],
+  "diff_count": 19,
+  "a44_build_override": "a44 PKG c1d9a22a was built WITH the external uniform720 override (build-info prepared_movies_manifest_sha256=370f53cf...); the repo tree still carries 1df0c144 and tools/ps4/build_movie_pack.py DEFAULT_PREPARED_MANIFEST resolves to it, while scripts/ps4/ci/build-ps4-full-package.sh treats PS4_PREPARED_MOVIES_MANIFEST as optional",
+  "finding": "Source tree 5ad3c14a is not self-contained for the crash-fix manifest: a default rebuild from repo inputs re-embeds stale 1df0c144 instead of canonical 370f53cf. Reproduce script cites external /c/dgps4-a30 paths. Commit 370f53cf to the tree and pin it in build script/verifier before the final package."
+}
