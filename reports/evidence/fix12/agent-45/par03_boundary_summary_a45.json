@@ -1,0 +1,48 @@
+{
+  "schema": "dgps4.a45.par03_boundary_summary/1",
+  "reviewed_commit": "7931638136b2a78ff3e2d57497e641703511739b",
+  "tool_source": "origin/agent-15/help-fix12:tools/parity/par03_boundary_audit.py",
+  "vectors_source": "origin/agent-60/par03:analysis/parity/par03_boundary_vectors.json (sha256 c960b677c6358d666e32e2ea9999e8d999313c67b7762f3b2965c5dee790de14)",
+  "vectors_sha256": "c960b677c6358d666e32e2ea9999e8d999313c67b7762f3b2965c5dee790de14",
+  "vector_count": 171,
+  "actual_source": "harness:..\\a45_build_a13\\bin\\dg_p16_agent5_scoring_conformance.exe rc:0 stdout_sha256:8cf2019aa32c540588f6c5a419486a2ad2a31e0e43d2fcfae84a1b39130ae106",
+  "summary": {
+    "boundary_total": 171,
+    "boundary_passed": 171,
+    "boundary_failed": 0,
+    "defect_probes_total": 7,
+    "defect_probes_fixed": 0,
+    "defect_probes_open": 7,
+    "defect_by_class": {
+      "M1": {
+        "total": 1,
+        "pass": 0,
+        "open": 1
+      },
+      "M5": {
+        "total": 3,
+        "pass": 0,
+        "open": 3
+      },
+      "M6": {
+        "total": 1,
+        "pass": 0,
+        "open": 1
+      },
+      "M2": {
+        "total": 1,
+        "pass": 0,
+        "open": 1
+      },
+      "M3": {
+        "total": 1,
+        "pass": 0,
+        "open": 1
+      }
+    },
+    "checks_total": 178,
+    "mismatch_count": 7,
+    "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+  },
+  "note": "a13 evidence references uncommitted work/a13_par03/par03_boundary_vectors.json (sha cd6d2366...); our independent run used the committed canonical vectors and reproduced the identical harness stdout sha256 8cf2019a..."
+}

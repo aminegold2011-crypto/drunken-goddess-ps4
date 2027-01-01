@@ -1,0 +1,20 @@
+branches_matched 63 headers_read 63
+within_branch_duplicate_ids []
+ids_1010_to_1023:
+  1010 {'kSkillItemHovered': 63}
+  1011 {'kSkillItemUnHovered': 63}
+  1012 {'kSkillItemSelected': 63}
+  1013 {'kInputNext': 63}
+  1014 {'kInputDown': 63}
+  1015 {'kInputUp': 63}
+  1016 {'kInputRight': 63}
+  1017 {'kInputLeft': 63}
+  1018 {'kInputInteract': 63}
+  1019 {'kGameOverRetry': 63}
+  1020 {'kGameOverTitle': 63}
+  1021 {'kReroll': 63}
+  1022 {'kGameOverSkipGrowth': 1}
+  1023 {'kCoinFlipPressed': 1}
+branches_with_1022_1023:
+  origin/agent-13/help-fix12 [('kCoinFlipPressed', '1023')]
+  origin/agent-18/help-fix12 [('kGameOverSkipGrowth', '1022')]
