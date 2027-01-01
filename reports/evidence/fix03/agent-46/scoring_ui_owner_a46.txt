@@ -1,0 +1,10 @@
+== dg_scoring_ui_tests
+Summary: 11/11 tests passed, 0 failed checks
+== dg_scoring_ui_recovered_tests
+p16_agent48 result-UI slice vectors matched: 96/476 (deck=15 signed=9 excess=4 overkill=8 retry=5 levelup=4 setlevel=3 challenge=5 options=10 plans=3 seq=16 coin_step=6 coin_tick=3 snapshots=5; 380 out-of-slice handled by agent-36 runner)
+Summary: 2/2 tests passed, 0 failed checks
+== dg_scoring_ui_p16_agent7_crosscheck
+p16_agent7 agent-4 crosscheck: 121/121 handled vectors matched, 0 mismatched (118 executable + 3 contract/metadata; 24/145 outside recovered_result_composition)
+Summary: 2/2 tests passed, 0 failed checks
+== dg_scoring_ui_p16_agent29_tests
+Summary: 10/10 tests passed, 0 failed checks

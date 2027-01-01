@@ -1,0 +1,214 @@
+{
+ "agent": 46,
+ "cpp_probe": {
+  "committed_output_sha256": "3d9de655a5e7a7d8c99f3aaf8a4b64cbb7ebd4cc88dc4f3f600dbdcfdcde01ec",
+  "m1_lines": [
+   "M1_inf_37=37",
+   "M1_inf_0=0",
+   "M1_inf_neg5=0",
+   "M1_nan_37=37",
+   "M1_neginf_37=37",
+   "M1_negzero_37=0",
+   "M1_rule_null_37=37",
+   "M1_diff0x101_37=55",
+   "M1_diff0x201_37=55",
+   "M1_diff0x100_37=37",
+   "M1_diff0x1ff_37=37"
+  ],
+  "m5_lines": [
+   "M5_add_50_to_0_flag1: coin=0 flag=1 events=[[\"coin_changed_0x40\",[50,0]],[\"COIN_ZERO\",{\"fname_va\":5495835608,\"value\":1}]]",
+   "M5_add_100_to_0_gain_false_flag0: coin=0 flag=1 events=[[\"coin_changed_0x40\",[100,0]],[\"COIN_ZERO\",{\"fname_va\":5495835608,\"value\":1}],[\"one_shot_flag_broadcast\",true]]",
+   "M5_set_300_to_0_flag1: coin=0 events=[[\"coin_changed_0x40\",[300,0]],[\"COIN_ZERO\",{\"fname_va\":5495835608,\"value\":1}]]"
+  ],
+  "m6_lines": [
+   "M6_deck_raw0: sum=30 special=0 same=1 bonus=30",
+   "M6_deck_raw1: sum=30 special=1 same=1 bonus=35",
+   "M6_deck_raw256_byte0: sum=30 special=0 same=1 bonus=30",
+   "M6_deck_raw257_byte1: sum=30 special=1 same=1 bonus=35",
+   "M6_deck_raw512_byte0: sum=30 special=0 same=1 bonus=30",
+   "M6_deck_rawneg1_byte255: sum=30 special=1 same=1 bonus=35",
+   "M6_deck_raw65537_byte1: sum=30 special=1 same=1 bonus=35"
+  ],
+  "matches_committed_after_lf_normalization": true,
+  "output_lf_normalized_sha256": "3d9de655a5e7a7d8c99f3aaf8a4b64cbb7ebd4cc88dc4f3f600dbdcfdcde01ec"
+ },
+ "ctest_tests_gameplay": {
+  "exit": 0,
+  "tail": [
+   "22/22 Test #21: gameplay.p16_agent45_signed_number ...................   Passed    0.57 sec",
+   "100% tests passed, 0 tests failed out of 22",
+   "Total Test time (real) =   0.81 sec"
+  ]
+ },
+ "direct_model_checks_summary": [
+  "has _f32_keep_nonneg_or_one: False",
+  "XPMultiplier=inf totals(37,0,-5,999) -> [37, 0, 0, 999]",
+  "XPMultiplier=nan totals(37,0,-5,999) -> [37, 0, 0, 999]",
+  "XPMultiplier=-inf totals(37,0,-5,999) -> [37, 0, 0, 999]",
+  "XPMultiplier=-0.0 total37 -> 0",
+  "XPMultiplier=-1.0 total37 -> 37",
+  "XPMultiplier=1.5 total39 -> 58",
+  "add_coin old10 delta-10 events: [('coin_changed_0x40', (10, 0)), ('COIN_ZERO', {'fname_va': 5495835608, 'value': 1})]",
+  "set_coin old50 value0 events: [('coin_changed_0x40', (50, 0)), ('COIN_ZERO', {'fname_va': 5495835608, 'value': 1}), ('one_shot_flag_broadcast', True)]",
+  "is_special=0 -> special=0 bonus=30 sum=30 same=1",
+  "is_special=1 -> special=1 bonus=35 sum=30 same=1",
+  "is_special=256 -> special=0 bonus=30 sum=30 same=1",
+  "is_special=257 -> special=1 bonus=35 sum=30 same=1",
+  "is_special=512 -> special=0 bonus=30 sum=30 same=1",
+  "is_special=-1 -> special=1 bonus=35 sum=30 same=1",
+  "is_special=65537 -> special=1 bonus=35 sum=30 same=1",
+  "vectors total=476 len=476"
+ ],
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "extra_m5_m6_probe": {
+  "committed_sha256": "1b5207ead82fece5129f26355ae609890540af3be6f6c6a2229898736c872de7",
+  "json_equal_to_committed": true,
+  "match": 6,
+  "rerun_lf_normalized_sha256": "1b5207ead82fece5129f26355ae609890540af3be6f6c6a2229898736c872de7",
+  "total": 6
+ },
+ "file_sha256_checks_against_report": {
+  "analysis/gameplay/p16_agent4_result_ui_vectors.json": "8b633cc903d3cc3d63f5eef483a18cd0b886fd29926b6b8368b7aac7548330de",
+  "analysis/gameplay/p16_agent57_cleanroom_inventory.json": "c2499be8ebaa06b175e5e26e6cb02df799311428ec4e4147b1da4c57c9289d2d",
+  "analysis/gameplay/p16_agent5_extra_vectors.json": "52181bb535811b7c4fcd9fa4289ac9935889884efbaca85d8a4bc04696fad11e",
+  "analysis/gameplay/scoring_recovered.json": "ec10a4565a6d22267780ffcec65f9408b363c069bd485a8a93df285ab912c4e5",
+  "analysis/gameplay/scoring_vectors.json": "fca682672d049ac408e2218db10a9cef68993b454fdc0169532e336b074d9c51",
+  "reports/evidence/fix03/emu_lib.py": "d5f6eebb8177f2372670aa197796e8c5fec7aa3c80299fa0e2f4b8bc6c5894d2",
+  "reports/evidence/fix03/fix03_probe.py": "dd85bd5d0e75de1d885a380227bfa4b62461ce38e70699acccc705d6d9b23a47",
+  "src/gameplay/scoring_recovered.cpp": "154c0faa431c2246bdb672353e9d826f64b556e747e99de6af15c5ae242e0a77",
+  "tools/gameplay/p07_scoring_model.py": "6cd5664296fea3a5d3b5a02ba162217d958420434b0ce9bb03c3df6607160081",
+  "tools/gameplay/p07_vectors.py": "c43ea11a7cc7116d538eeecf7880bf8283cbf605ab78179ae1a44695667463d4"
+ },
+ "independent_197_case_differential": {
+  "baseline_fa616d3c_prior_run": {
+   "evidence": "reports/evidence/fix03/agent-46/probe_runs_a46.json",
+   "match": 186,
+   "mismatch": 11
+  },
+  "caveat": "owner-archived par03_probe43_fix03b.py hardcodes CAND=Path(r'C:\\dgps4-a37\\repo'); this rerun used adapted copy probe_a46.py (env-indirected CAND/OUT/LABEL, 197 cases unchanged)",
+  "emu_sha256": "355d95e0217a253d32a3b4c8f49bb0e22f80f0295032e0180ed2d5754744d794",
+  "groups": {
+   "add_battle_xp": {
+    "MATCH": 19
+   },
+   "add_coin_helper": {
+    "MATCH": 19
+   },
+   "apply_coin_gained_multiplier": {
+    "MATCH": 16
+   },
+   "apply_level_row": {
+    "MATCH": 11
+   },
+   "calc_drink_deck_bonus": {
+    "MATCH": 21
+   },
+   "calc_level_for_xp": {
+    "MATCH": 26
+   },
+   "calc_victory_coin_reward": {
+    "MATCH": 18
+   },
+   "effective_total_xp": {
+    "MATCH": 19
+   },
+   "effective_total_xp_thunk_0x144e0ad70": {
+    "MATCH": 5
+   },
+   "get_cumulative_xp_table": {
+    "MATCH": 6
+   },
+   "get_difficulty": {
+    "MATCH": 8
+   },
+   "get_difficulty_preview": {
+    "MATCH": 6
+   },
+   "get_excess_alcohol": {
+    "MATCH": 6
+   },
+   "is_fam_overkill": {
+    "MATCH": 9
+   },
+   "set_coin_wrapper": {
+    "MATCH": 4
+   },
+   "static": {
+    "MATCH": 4
+   }
+  },
+  "non_match": [],
+  "owner_archived_probe_results_sha256": "3c13b38ce56a3ba279166fe640acd5a9fa029b1602262213a5ad3ff9d2d96b3e",
+  "probe_sha256": "ad5697163d40fea2f1cacf34463fa1ed4b498ed6e63e783db3f387c1e5a4a0d3",
+  "results_entries_identical_to_owner_archived_8a4bf131": true,
+  "results_sha256": "a64dec540bebdc5e0e1e5b4627e41cc0ce46d2952baefa910f5d279ca70f0751",
+  "return_value_mismatches_count": 5,
+  "summary": {
+   "MATCH": 197
+  }
+ },
+ "notes": [
+  "owner branch carries 476 vectors (agent-55 ad053605 carried 477: the extra one was a single-component is_special=-1 vector); M6 raw 256/257 vectors are H8_U09_014/015, -1 lowbyte 0xff covered by extra_m5_m6 6/6 MATCH",
+  "owner p07_validate constants 111/111 vs agent-55 120/120: owner branch keeps constant table as fa616d3c + no additions; the +inf/NaN/-inf/M5/M6 behavior is covered by the 476 vectors and probes",
+  "3 agent52 literal-audit failures are pre-existing on fa616d3c and unrelated (7 src/gameplay/*_data.inc vs expected 6)",
+  "full top-level 198-test ctest not rerun on this RDP; independently rerun tests/gameplay 22/22 and all 4 scoring_ui executables (11/11, 2/2, 2/2, 10/10)"
+ ],
+ "owner_201_case_probe": {
+  "committed_sha256": "f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125",
+  "json_equal_to_committed_fix03_probe_results": true,
+  "non_match": [
+   {
+    "group": "get_difficulty",
+    "name": "demo_build_model_only",
+    "status": "MODEL_ONLY_PARAM"
+   }
+  ],
+  "summary": {
+   "match": 200,
+   "mismatch": 0,
+   "other": 1,
+   "total": 201
+  }
+ },
+ "p07_validate_exe": {
+  "exit": 0,
+  "overall_pass": true,
+  "tail": [
+   "[vectors]  476/476 PASS units=30",
+   "[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS",
+   "[constants] 111/111 PASS",
+   "[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS",
+   "           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000",
+   "OVERALL PASS"
+  ]
+ },
+ "parent": "f8a5d2362da7d66c30323d3606b5bae429c91606",
+ "python_checks": {
+  "gen_scoring_recovered_data_check": "ok src/gameplay/scoring_recovered_data.inc sha256=0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c",
+  "p07_validate_exe": "OVERALL PASS",
+  "p16_agent4_static_audit": "total: 366 checks, 0 failed",
+  "p16_agent5_conformance_harness": "p07_476 476/476; extra 72/72; [result] PASS",
+  "p16_agent5_scoring_conformance_audit_corpus": "PASS schema/counts/coverage/canonical-hash/model-sha (476 vectors, 61 runners, 30 units, canonical_bytes 194301 sha 20fbaaa6...)",
+  "unittest_agent10_lp_start_probe": "11 tests OK",
+  "unittest_agent52_generated_data_literals": "20 tests, 3 failures pre-existing (7 files vs 6) and identical on baseline fa616d3c",
+  "unittest_cleanroom_signed_result_ui": "45 tests OK (skipped=1)"
+ },
+ "role": "helper",
+ "round": 2,
+ "scoring_ui_tests": [
+  "== dg_scoring_ui_tests",
+  "Summary: 11/11 tests passed, 0 failed checks",
+  "== dg_scoring_ui_recovered_tests",
+  "p16_agent48 result-UI slice vectors matched: 96/476 (deck=15 signed=9 excess=4 overkill=8 retry=5 levelup=4 setlevel=3 challenge=5 options=10 plans=3 seq=16 coin_step=6 coin_tick=3 snapshots=5; 380 out-of-slice handled by agent-36 runner)",
+  "Summary: 2/2 tests passed, 0 failed checks",
+  "== dg_scoring_ui_p16_agent7_crosscheck",
+  "p16_agent7 agent-4 crosscheck: 121/121 handled vectors matched, 0 mismatched (118 executable + 3 contract/metadata; 24/145 outside recovered_result_composition)",
+  "Summary: 2/2 tests passed, 0 failed checks",
+  "== dg_scoring_ui_p16_agent29_tests",
+  "Summary: 10/10 tests passed, 0 failed checks"
+ ],
+ "task": "fix03",
+ "verified_commit": "8a4bf1317a0d870c5e085b37bda5af19b97a8685",
+ "verified_ref": "origin/agent-37/fix03",
+ "verified_tree": "d8ced507252c15d4bae663bb6f95cab4bddfc76e"
+}

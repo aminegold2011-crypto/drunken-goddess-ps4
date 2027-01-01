@@ -1,0 +1,28 @@
+has _f32_keep_nonneg_or_one: False
+XPMultiplier=inf totals(37,0,-5,999) -> [37, 0, 0, 999]
+XPMultiplier=nan totals(37,0,-5,999) -> [37, 0, 0, 999]
+XPMultiplier=-inf totals(37,0,-5,999) -> [37, 0, 0, 999]
+XPMultiplier=-0.0 total37 -> 0
+XPMultiplier=-1.0 total37 -> 37
+XPMultiplier=1.5 total39 -> 58
+add_coin old10 delta-10 events: [('coin_changed_0x40', (10, 0)), ('COIN_ZERO', {'fname_va': 5495835608, 'value': 1})]
+set_coin old50 value0 events: [('coin_changed_0x40', (50, 0)), ('COIN_ZERO', {'fname_va': 5495835608, 'value': 1}), ('one_shot_flag_broadcast', True)]
+is_special=0 -> special=0 bonus=30 sum=30 same=1
+is_special=1 -> special=1 bonus=35 sum=30 same=1
+is_special=256 -> special=0 bonus=30 sum=30 same=1
+is_special=257 -> special=1 bonus=35 sum=30 same=1
+is_special=512 -> special=0 bonus=30 sum=30 same=1
+is_special=-1 -> special=1 bonus=35 sum=30 same=1
+is_special=65537 -> special=1 bonus=35 sum=30 same=1
+vectors total=476 len=476
+H3_U03_029_effective_xp_hard_posinf_total37 expected= 37
+H3_U03_030_effective_xp_hard_posinf_total0 expected= 0
+H3_U03_031_effective_xp_hard_posinf_neg5 expected= 0
+H3_U03_032_effective_xp_hard_nan_fallback expected= 37
+H3_U03_033_effective_xp_hard_neginf_fallback expected= 37
+H3_U03_034_effective_xp_hard_negzero_kept expected= 0
+H8_U09_014_deck_special_raw_256_lowbyte0 expected= {"bonus": 30, "same_alcohol_count": 1, "special_count": 0, "sum_alcohol": 30}
+H8_U09_015_deck_special_raw_257_lowbyte1 expected= {"bonus": 35, "same_alcohol_count": 1, "special_count": 1, "sum_alcohol": 30}
+H10_U14_003_add_coin_clamp_zero expected= {"events": [["coin_changed_0x40", [5, 0]], ["COIN_ZERO", {"fname_va": 5495835608, "value": 1}], ["one_shot_flag_broadcast", true]], "return": 0, "state": {"alcohol_max": 0, "alcohol_max_base": 0, "broadcast_flag": 1, "cached_alcohol": 0, "cached_alcohol_flag": 0, "coin": 0, "current_game_level": 1, "difficulty": 0, "hand_limit": 0, "level": 1, "lp": 0, "max_lp": 0, "run_alcohol_consumed": 0, "soul_capacity": 0, "soul_variety": 0, "total_xp": 0, "trick_count": 0}}
+H10_U14_004_add_coin_zero_event expected= {"events": [["coin_changed_0x40", [10, 0]], ["COIN_ZERO", {"fname_va": 5495835608, "value": 1}], ["one_shot_flag_broadcast", true]], "return": 0, "state": {"alcohol_max": 0, "alcohol_max_base": 0, "broadcast_flag": 1, "cached_alcohol": 0, "cached_alcohol_flag": 0, "coin": 0, "current_game_level": 1, "difficulty": 0, "hand_limit": 0, "level": 1, "lp": 0, "max_lp": 0, "run_alcohol_consumed": 0, "soul_capacity": 0, "soul_variety": 0, "total_xp": 0, "trick_count": 0}}
+H10_U14_011_set_coin_negative_clamp0_event expected= {"events": [["coin_changed_0x40", [300, 0]], ["COIN_ZERO", {"fname_va": 5495835608, "value": 1}], ["one_shot_flag_broadcast", true]], "return": 0, "state": {"alcohol_max": 0, "alcohol_max_base": 0, "broadcast_flag": 1, "cached_alcohol": 0, "cached_alcohol_flag": 0, "coin": 0, "current_game_level": 1, "difficulty": 0, "hand_limit": 0, "level": 1, "lp": 0, "max_lp": 0, "run_alcohol_consumed": 0, "soul_capacity": 0, "soul_variety": 0, "total_xp": 0, "trick_count": 0}}
