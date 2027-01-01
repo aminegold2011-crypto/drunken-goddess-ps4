@@ -447,6 +447,17 @@ TEST_CASE("event_router.runtime_gameplay_apply_battle_overkill") {
   CHECK(gameplay.apply_battle_overkill(51, 50, accept));
   CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
 
+  // Original IsFamOverkill 0x144df26b0 requires playerStatus.byte[+0x120] == 0
+  // (0x144df273c cmp byte ptr [rdx+0x120], 0; 0x144df2763 test dl,dl; jne
+  // false): Fam 60/50 (excess 10 >= margin 10) is false when the Player is
+  // busted and true when alive.
+  CHECK(!gameplay.apply_battle_overkill(60, 50, {}, true));
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  CHECK(gameplay.apply_battle_overkill(60, 50, {}, false));
+  CHECK(state.battle.fam_overkill);
+  CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
+
   // apply_battle_start_bonus (decoded typed gameplay event) resets fam_overkill.
   // The service method itself is not a routed VM event: applied() only holds
   // the dispatched apply_battle_start_bonus entry, never the overkill updates.
