@@ -99,7 +99,12 @@ struct SessionRig {
     }
 
     SessionContext& ctx() { return *session.context(); }
-    void step() { machine.step(1.0 / 60.0); }
+    void step(int count = 1) {
+        for (int i = 0; i < count; ++i) {
+            machine.step(1.0 / 60.0);
+        }
+    }
+    void push(dg::core::EventType type) { (void)machine.events().push(type); }
 };
 
 }  // namespace
@@ -341,6 +346,16 @@ DG_TEST(fix12_bust_player_story_runner_args_and_t25) {
     rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
     rig.step();
 
+    // Start CoinFlip shows WB_CoinFlip and waits for OnPressed (the asset has
+    // no local caller of Start CoinFlip @3275).
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+    DG_CHECK(trace_has(rig.ctx(), "coin_flip_start", "BustPlayer", "StartCoinFlip@3275"));
+    DG_CHECK(trace_has(rig.ctx(), "end_ability", "BustPlayer", "K2_EndAbility@368"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
+    rig.machine.events().push(session_events::kCoinFlipPressed);
+    rig.step(); // OnPressed_Event -> Result (RandomBool -> IsFront + WaitDelay 2.0)
+    rig.step(120); // WaitDelay(2.0) @3466 -> OnFinish_37D1 -> T25
+
     const SessionContext& ctx = rig.ctx();
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("ChoiseSkillItem"));
     DG_CHECK_EQ(ctx.last_bust_transition, std::string("T25"));
@@ -350,9 +365,13 @@ DG_TEST(fix12_bust_player_story_runner_args_and_t25) {
     DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustPlayer",
                        "WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed"));
     DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer", "WaitDelay=2.000000 IsFront=true"));
+    DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer",
+                       "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
+    DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@3260"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlipResult"));
 
     DG_CHECK(runner->has_call("CS_Battle_Lose"));
     DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
@@ -464,12 +483,18 @@ DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
         MainGameSession session(std::move(deps));
         session.enter_state(machine, StateIndex::BustPlayer);
         machine.step(1.0 / 60.0);
+        machine.events().push(session_events::kCoinFlipPressed);
+        machine.step(1.0 / 60.0); // OnPressed -> Result draws RandomBool @3285
+        for (int i = 0; i < 120; ++i) {
+            machine.step(1.0 / 60.0); // WaitDelay(2.0) -> OnFinish_37D1
+        }
         const SessionContext& ctx = *session.context();
         t24 = has_transition(ctx, "T24");
         t25 = has_transition(ctx, "T25");
         DG_CHECK(!ctx.bust_coin_flip_fix_result);
         DG_CHECK(ctx.bust_coin_flip_result == t25);
         DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer", "WaitDelay=2.000000"));
+        DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer", "OnFinish_37D1@4114"));
     };
     bool t24a = false, t25a = false, t24b = false, t25b = false;
     run_once(7, t24a, t25a);
@@ -490,15 +515,22 @@ DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
     rig.step();
     rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
     rig.step();
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+    rig.machine.events().push(session_events::kCoinFlipPressed);
+    rig.step(); // OnPressed -> Result IsFront=false
+    rig.step(120); // WaitDelay(2.0) -> OnFinish -> Bust @3906 -> T24
     const SessionContext& ctx = rig.ctx();
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("PlayDrinkToBoard"));
     DG_CHECK(has_transition(ctx, "T24"));
     DG_CHECK(trace_has(ctx, "bust_coin_flip_result", "BustPlayer",
                        "CoinFlipResult=false"));
     DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustPlayer", "source=fixed"));
+    DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
+                       "Bust@3734 GetLP=2 EqualEqual_IntInt(0)=false"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlipResult"));
 }
 
 DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
@@ -510,9 +542,12 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
-    DG_CHECK_EQ(with_runner.ticks, 32ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(568));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("aa251774ca587d40"));
+    // a13 fix12 BustPlayer F3/F4 async coin flip: +121 ticks (WaitDelay 2.0)
+    // and +8 rows (EndAbility@368/@3260/@290, coin_flip_start/finish,
+    // 3x restart_glass) vs the pre-a13 568-entry / 32-tick trace.
+    DG_CHECK_EQ(with_runner.ticks, 153ULL);
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(576));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("59cf0e5d7ee1cf6e"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 57 dispatched session scripts really execute through ScriptVm.

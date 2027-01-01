@@ -120,7 +120,9 @@ DG_TEST(agent20_start_search_mode_events_match_native_model) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
-    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(32));
+    // a13 fix12 BustPlayer F3/F4 async coin flip: 32 -> 153 ticks (WaitDelay
+    // 2.0 s = 120 ticks at 60 Hz after the coin press).
+    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
     const std::vector<StartSearchEvent> events =
         collect_start_search_events(*runner);
     // Current merged tree: CS_EVENT_000_00 exp 29, CS_EVENT_010_00 exp 28,
@@ -304,7 +306,9 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // script-wiring fixes (F1/F2/F5/F7/fix03) that legitimately change the trace /
 // command / event totals do not need to edit this review test; the exact
 // merged-tree snapshot observed at delivery was: trace 568 entries
-// aa251774ca587d40, 57 executions, 1096 commands, 721 events / 369 routed /
+// aa251774ca587d40 (a13 fix12 BustPlayer F3/F4 async coin flip moves this to
+// 576 entries / 153 ticks / 59cf0e5d7ee1cf6e without changing script totals),
+// 57 executions, 1096 commands, 721 events / 369 routed /
 // 0 unrouted (W1 adds 2 ShowOverkillBonus + 4 TiltBoard over base a49's
 // 715/364), 85 dialogue, 13 wait, 19 play_se, 7 play_bgm, 3 stop_bgm,
 // 1 achieve_ending/show_ending/hide_ending, 4 StartSearchMode -> 1 started
@@ -319,7 +323,7 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
     DG_CHECK_EQ(round.trace_hash.size(), static_cast<std::size_t>(16));
-    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(32));
+    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
     DG_CHECK(!runner->executions().empty());
     int execution_events = 0;
     std::uint64_t commands = 0;

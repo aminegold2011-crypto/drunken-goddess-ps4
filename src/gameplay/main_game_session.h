@@ -87,6 +87,12 @@ inline constexpr dg::core::EventType kGameOverTitle = 1020;
 // Bottle reroll action (PlayDrinkToBoard RerollCost=10; CustomDeck RerollCost=10).
 inline constexpr dg::core::EventType kReroll = 1021;
 
+// BustPlayer WB_CoinFlip OnPressed (GA_MainGameState_BustPlayer OnPressed_Event
+// @2078 -> Result @3628). The Kismet asset has no local caller of Start
+// CoinFlip (@3275), so the host delivers the widget press as an explicit
+// session event; the 2.0 s WaitDelay is driven by StateMachine ticks/elapsed.
+inline constexpr dg::core::EventType kCoinFlipPressed = 1022;
+
 // Core menu events reused so d07/r01 keep one mapping (d08 event.h).
 inline constexpr dg::core::EventType kConfirm = dg::core::event_type::kMenuConfirm;
 inline constexpr dg::core::EventType kCancel = dg::core::event_type::kMenuCancel;
@@ -756,13 +762,15 @@ struct SessionContext {
     // T18/T19: CoinFlip RandResult 1..6; FixResult.Front forces 6.
     int coin_flip_rand_result = 6;
     bool coin_flip_fix_result_front = false;
-    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> WB_CoinFlip Result
-    // (OnFinish_37D1): RandomBool() -> CoinFlipResult; true -> T25
-    // Turn.End/ChoiseSkillItem, false -> T24
-    // SearchModeSubsystem::Start(false,false). By default the host draws from
-    // ctx.rng (deterministic SplitMix64) and stores the outcome here; set
-    // bust_coin_flip_fix_result=true with bust_coin_flip_result=<value> to
-    // inject a recovered/deterministic input (host tests).
+    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> Start CoinFlip
+    // (WB_CoinFlip) -> kCoinFlipPressed -> Result (RandomBool + WaitDelay
+    // 2.0 s) -> OnFinish_37D1. By default the host draws from ctx.rng
+    // (deterministic SplitMix64) at Result time and stores the outcome here;
+    // set bust_coin_flip_fix_result=true with bust_coin_flip_result=<value>
+    // to inject a recovered/deterministic input (host tests). OnFinish true
+    // -> Shuffle(false)/glass Restart/Turn.End/ChoiseSkillItem (T25); false
+    // -> Bust() re-reads GetLP: 0 -> GameOver (T23, DoOnce), else
+    // SearchModeSubsystem::Start(false,false) (T24).
     bool bust_coin_flip_result = false;
     bool bust_coin_flip_fix_result = false;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.

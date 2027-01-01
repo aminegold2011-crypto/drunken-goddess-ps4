@@ -233,6 +233,27 @@ DG_TEST(r15_cheer_bust_routing_player) {
     rig.ctx().bust_coin_flip_result = true;
     rig.enter(StateIndex::Cheer);
 
+    // a54 handoff fix: Start CoinFlip shows WB_CoinFlip and waits for
+    // OnPressed -> Result (RandomBool/WB_CoinFlipResult/WaitDelay 2.0).
+    DG_CHECK_EQ(top_name(rig), std::string("BustPlayer"));
+    DG_CHECK(trace_has(rig.ctx(), "coin_flip_start", "BustPlayer", "StartCoinFlip@3275"));
+    DG_CHECK(trace_has(rig.ctx(), "end_ability", "BustPlayer", "K2_EndAbility@368"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
+    DG_CHECK(!trace_has(rig.ctx(), "wait_delay", "BustPlayer"));
+    DG_CHECK(!has_transition(rig.ctx(), "T25"));
+    rig.push(session_events::kCoinFlipPressed);
+    rig.step(); // OnPressed_Event -> Result
+    DG_CHECK_EQ(top_name(rig), std::string("BustPlayer"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    // A second press is not delivered to OnPressed anymore (widget removed).
+    rig.push(session_events::kCoinFlipPressed);
+    rig.step();
+    DG_CHECK_EQ(trace_count(rig.ctx(), "wait_delay", "BustPlayer"), 1);
+    rig.step(118); // 1 + 118 = 119 ticks after the press: still < 2.0 s
+    DG_CHECK_EQ(top_name(rig), std::string("BustPlayer"));
+    DG_CHECK(!has_transition(rig.ctx(), "T25"));
+    rig.step(); // tick 120 at/after 2.0 s -> OnFinish_37D1 -> T25
     const SessionContext& ctx = rig.ctx();
     DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
     DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
@@ -272,11 +293,15 @@ DG_TEST(r15_cheer_bust_routing_player) {
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlipResult"));
+    DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer",
+                       "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
     DG_CHECK(trace_has(ctx, "shuffle", "BustPlayer", "Shuffle(false)@3965"));
     DG_CHECK(trace_has(ctx, "restart_glasses", "BustPlayer", "RestartGlassLoop@2504"));
     DG_CHECK(trace_has(ctx, "send_event", "BustPlayer", "Turn.End"));
     DG_CHECK(trace_has(ctx, "transition", "BustPlayer",
                        "to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End"));
+    DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@3260"));
     DG_CHECK(trace_has(ctx, "enter", "ChoiseSkillItem"));
     DG_CHECK(!rig.scripts->has_call("CS_EVENT_020_00"));
     DG_CHECK(rig.scripts->has_call("CS_Battle_Lose"));
@@ -406,22 +431,32 @@ DG_TEST(r15_bust_player_decision_branches) {
         rig.ctx().bust_coin_flip_fix_result = true;
         rig.ctx().bust_coin_flip_result = true;
         rig.enter(StateIndex::BustPlayer);
+        DG_CHECK_EQ(top_name(rig), std::string("BustPlayer"));
+        DG_CHECK(trace_has(rig.ctx(), "script", "BustPlayer",
+                           "CS_Battle_Lose async RemainLife=2"));
+        DG_CHECK(trace_has(rig.ctx(), "end_ability", "BustPlayer", "K2_EndAbility@368"));
+        DG_CHECK(trace_has(rig.ctx(), "coin_flip_start", "BustPlayer", "StartCoinFlip@3275"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
+        rig.push(session_events::kCoinFlipPressed);
+        rig.step(); // OnPressed -> Result
+        rig.step(120); // WaitDelay(2.0) -> OnFinish_37D1
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
         DG_CHECK_EQ(ctx.last_bust_transition, std::string("T25"));
         DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
                            "GetLP=2 EqualEqual_IntInt(0)=false"));
-        DG_CHECK(trace_has(ctx, "script", "BustPlayer",
-                           "CS_Battle_Lose async RemainLife=2"));
         DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer",
                            "WaitDelay=2.000000 IsFront=true"));
         DG_CHECK(trace_has(ctx, "bust_coin_flip_result", "BustPlayer",
                            "CoinFlipResult=true"));
+        DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer",
+                           "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
         DG_CHECK(trace_has(ctx, "shuffle", "BustPlayer", "Shuffle(false)@3965"));
         DG_CHECK(trace_has(ctx, "send_event", "BustPlayer", "Turn.End"));
         DG_CHECK(trace_has(ctx, "transition", "BustPlayer",
                            "to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End"));
+        DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@3260"));
         DG_CHECK(!has_transition(ctx, "T23"));
         DG_CHECK(!has_transition(ctx, "T24"));
         DG_CHECK(rig.scripts->has_call("CS_Battle_Lose"));
@@ -432,13 +467,18 @@ DG_TEST(r15_bust_player_decision_branches) {
         }
     }
     {
-        // LP remaining + CoinFlipResult false -> T24 Start(false,false) -> pop.
+        // LP remaining + CoinFlipResult false -> Bust() re-reads GetLP -> T24
+        // SearchMode Start(false,false)@3867 + K2_EndAbility@1988 -> pop.
         Rig rig;
         rig.enter(StateIndex::PlayDrinkToBoard);
         rig.progress->set_lp(1);
         rig.ctx().bust_coin_flip_fix_result = true;
         rig.ctx().bust_coin_flip_result = false;
         rig.enter(StateIndex::BustPlayer);
+        DG_CHECK_EQ(top_name(rig), std::string("BustPlayer"));
+        rig.push(session_events::kCoinFlipPressed);
+        rig.step(); // OnPressed -> Result (IsFront=false)
+        rig.step(120); // WaitDelay(2.0) -> OnFinish -> Bust @3906
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
@@ -447,11 +487,15 @@ DG_TEST(r15_bust_player_decision_branches) {
                            "CS_Battle_Lose async RemainLife=1"));
         DG_CHECK(trace_has(ctx, "bust_coin_flip_result", "BustPlayer",
                            "CoinFlipResult=false"));
+        DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer",
+                           "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
+        DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
+                           "Bust@3734 GetLP=1 EqualEqual_IntInt(0)=false"));
         DG_CHECK(trace_has(ctx, "transition", "BustPlayer",
                            "to=SearchMode T24 (subsystem sub-loop)"));
         DG_CHECK(trace_has(ctx, "search_mode_start", "BustPlayer",
                            "SearchModeService::start(false, false)@3867"));
-        DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K[78] K2_EndAbility"));
+        DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@1988"));
         DG_CHECK(!has_transition(ctx, "T23"));
         DG_CHECK(!has_transition(ctx, "T25"));
         DG_CHECK_EQ(rig.search_mode->calls().size(), static_cast<std::size_t>(1));
@@ -459,6 +503,32 @@ DG_TEST(r15_bust_player_decision_branches) {
             DG_CHECK(!rig.search_mode->calls()[0].arg_a);
             DG_CHECK(!rig.search_mode->calls()[0].arg_b);
         }
+    }
+    {
+        // Bust() re-reads GetLP after the 2 s wait: if LP reaches 0 while the
+        // coin flip is displayed, OnFinish(false) -> Bust -> DoOnce -> T23
+        // GameOver@633 + K2_EndAbility@823 instead of T24.
+        Rig rig;
+        rig.enter(StateIndex::PlayDrinkToBoard);
+        rig.progress->set_lp(1);
+        rig.ctx().bust_coin_flip_fix_result = true;
+        rig.ctx().bust_coin_flip_result = false;
+        rig.enter(StateIndex::BustPlayer);
+        DG_CHECK_EQ(top_name(rig), std::string("BustPlayer"));
+        rig.push(session_events::kCoinFlipPressed);
+        rig.step();
+        rig.progress->set_lp(0); // LP changes during the 2.0 s WaitDelay
+        rig.step(120);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK_EQ(ctx.last_bust_transition, std::string("T23"));
+        DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
+                           "Bust@3734 GetLP=0 EqualEqual_IntInt(0)=true"));
+        DG_CHECK(trace_has(ctx, "transition", "BustPlayer",
+                           "to=GameOver T23 Bust@3734 LP==0 -> GameOver_C@633 (DoOnce)"));
+        DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@823"));
+        DG_CHECK(!has_transition(ctx, "T24"));
+        DG_CHECK(rig.search_mode->calls().empty());
     }
     {
         // LP==0 takes precedence over the CoinFlipResult branch -> T23 GameOver.

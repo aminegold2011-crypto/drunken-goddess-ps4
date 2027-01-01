@@ -81,22 +81,28 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(568));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(568));
-    DG_CHECK_EQ(first.ticks, 32ULL);
-    DG_CHECK_EQ(second.ticks, 32ULL);
-    // Combined fix12 golden (p20 recovered bar rules/state machine + p86
-    // scoring + p87 level runtime + a16 F3/F4/F8 decoded scripts + a25 P03-C
-    // overkill wiring + a49 R2-1/R2-2 condition defaults): 568 entries, 32
-    // ticks, hash aa251774ca587d40. p87 adds the Start-state level_runtime
-    // line (+1 vs 559). a16 adds the BustPlayer CS_Battle_Lose RemainLife=1
-    // script argument line and the T25 WB_CoinFlip -> WB_CoinFlipResult
-    // (IsFront=true, WaitDelay=2.0) lines (+2 -> 562, hash
-    // 0518e3a233655d38). a25 P03-C adds six overkill Cheer lines (ticks
-    // 5,10,15,20,26,31) and wires overkill_excess / battle_alcohol_score into
-    // the recovered p07 U08 CalcVictoryCoinReward (4 x 200 base -> coins x2
-    // = 1600): +6 = 568 entries, hash aa251774ca587d40.
-    DG_CHECK_EQ(first.trace_hash, std::string("aa251774ca587d40"));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(576));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(576));
+    DG_CHECK_EQ(first.ticks, 153ULL);
+    DG_CHECK_EQ(second.ticks, 153ULL);
+    // Combined golden on the a57 tree (p20 recovered bar rules/state machine +
+    // p86 scoring + p87 level runtime + a16 F3/F4/F8 decoded scripts + a25
+    // P03-C overkill wiring + a49 R2-1/R2-2 condition defaults + a13 fix12
+    // BustPlayer F3/F4 async coin flip): 576 entries, 153 ticks, hash
+    // 59cf0e5d7ee1cf6e. Pre-a13 merged golden was 568 entries / 32 ticks /
+    // aa251774ca587d40. a13's BustPlayer slice splits the synchronous coin
+    // flip per the recovered Kismet bytecode (agent-54 CFG 791a876c...):
+    // Start CoinFlip @3275 shows WB_CoinFlip, kCoinFlipPressed -> OnPressed
+    // @2078/Result @3628 (RandomBool + WB_CoinFlipResult IsFront + WaitDelay
+    // 2.0 @3466), OnFinish_37D1 @4114 after 120 ticks (ticks 26 -> 147), true
+    // branch Shuffle(false)@3965 + per-glass Restart@2504 (3 restart_glass
+    // rows) + Turn.End@2857 + ChoiseSkillItem@3070 + K2_EndAbility@3260; false
+    // branch Bust @3906 re-reads GetLP @3734 (DoOnce -> GameOver@633 +
+    // EndAbility@823, else SearchMode Start@3867 + EndAbility@1988); 6F6C
+    // OnCompleted/OnFailed -> EndAbility@368. Delta vs 568: +8 trace rows
+    // (end_ability@368, coin_flip_start, coin_flip_finish, end_ability@3260,
+    // 3x restart_glass, end_ability@290 at T23), +121 ticks for WaitDelay 2.0.
+    DG_CHECK_EQ(first.trace_hash, std::string("59cf0e5d7ee1cf6e"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -107,7 +113,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "568|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "576|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -123,7 +129,7 @@ DG_TEST(r15_full_round_scenario_golden) {
         DG_CHECK(!entry.state.empty());
         previous_tick = entry.tick;
     }
-    DG_CHECK_EQ(first.trace.back().tick, 32ULL);
+    DG_CHECK_EQ(first.trace.back().tick, 153ULL);
 
     // Confirmed / hypothesized transition counts observed in the round.
     const auto& counts = expected_transition_counts();
@@ -173,10 +179,23 @@ DG_TEST(r15_full_round_scenario_golden) {
                           "amount=1600 coin=0->1600"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
+    // a13 fix12: async BustPlayer coin-flip sequence + explicit end-ability rows.
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+    DG_CHECK(scenario_has(first, "coin_flip_start", "BustPlayer", "StartCoinFlip@3275"));
+    DG_CHECK(scenario_has(first, "coin_flip_ui", "BustPlayer",
+                          "OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed"));
+    DG_CHECK(scenario_has(first, "wait_delay", "BustPlayer", "WaitDelay=2.000000"));
+    DG_CHECK(scenario_has(first, "coin_flip_finish", "BustPlayer",
+                          "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
+    DG_CHECK(scenario_has(first, "shuffle", "BustPlayer", "Shuffle(false)@3965"));
+    DG_CHECK(scenario_has(first, "restart_glass", "BustPlayer", "index=0"));
+    DG_CHECK(scenario_has(first, "restart_glass", "BustPlayer", "index=2 slot=2 final_drink=10 Restart@2504"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
                           "to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End"));
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@3260"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
                           "to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100"));
+    DG_CHECK(scenario_has(first, "end_ability", "BustPlayer", "K2_EndAbility@290"));
     DG_CHECK(scenario_has(first, "growth_transition", "GameOver",
                           "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 "
                           "finished=true"));
@@ -193,12 +212,12 @@ DG_TEST(r15_full_round_scenario_golden) {
 
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
-    DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(568));
-    // Combined fix12 golden seed 12345 (pre-p87 p20 golden 9e84f08d4bc2958c;
-    // refreshed after p87 level_runtime/FamAlcoholMax + a16 BustPlayer lines +
-    // a25 P03-C overkill wiring: 568 entries, hash 11582cb9482299e1).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("11582cb9482299e1"));
+    DG_CHECK_EQ(other_seed.ticks, 153ULL);
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(576));
+    // Combined golden seed 12345 refreshed by a13 fix12 BustPlayer F3/F4
+    // (pre-a13: 568 entries, hash 11582cb9482299e1): 576 entries, 153 ticks,
+    // hash 703b4651f574a8a0.
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("703b4651f574a8a0"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);
