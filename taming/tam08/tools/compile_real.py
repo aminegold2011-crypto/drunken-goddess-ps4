@@ -4,7 +4,15 @@ reference assemblies (unityrefs/refs2) + real System.Runtime.CompilerServices.Un
 import argparse, collections, json, os, re, subprocess, sys
 from pathlib import Path
 
-CSC = r"C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll"
+def _find_csc() -> str:
+    import glob
+    cands = sorted(glob.glob(r"C:\Program Files\dotnet\sdk\*\Roslyn\bincore\csc.dll"), reverse=True)
+    if not cands:
+        cands = sorted(glob.glob(r"C:\Program Files\dotnet\sdk\*\Roslyn\bincore\csc.exe"), reverse=True)
+    return cands[0] if cands else "csc.dll"
+
+
+CSC = _find_csc()
 REFS_DIR = Path(r"C:\taming\unityrefs\refs2")
 REAL_UNSAFE = Path(r"C:\taming\System.Runtime.CompilerServices.Unsafe.dll")
 FLAGS = ("-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ "
@@ -21,6 +29,7 @@ def main():
     ap.add_argument("--out-dll", default="")
     ap.add_argument("--refs", default=str(REFS_DIR))
     ap.add_argument("--real-unsafe", default=str(REAL_UNSAFE))
+    ap.add_argument("--csc", default=CSC)
     args = ap.parse_args()
     src = Path(args.src).resolve()
     files = sorted(str(p) for p in src.rglob("*.cs"))
@@ -36,7 +45,8 @@ def main():
     rsp_path = Path(args.log).with_suffix(".rsp")
     rsp_path.write_text("\n".join(rsp), encoding="utf-8")
     with open(args.log, "w", encoding="utf-8", errors="replace") as lf:
-        proc = subprocess.run(["dotnet", CSC, "@" + str(rsp_path)], stdout=lf, stderr=subprocess.STDOUT)
+        csc_cmd = ["dotnet", args.csc] if args.csc.lower().endswith(".dll") else [args.csc]
+        proc = subprocess.run(csc_cmd + ["@" + str(rsp_path)], stdout=lf, stderr=subprocess.STDOUT)
     lines = Path(args.log).read_text(encoding="utf-8", errors="replace").splitlines()
     errs = [l for l in lines if ": error CS" in l]
     per_file = collections.Counter()
