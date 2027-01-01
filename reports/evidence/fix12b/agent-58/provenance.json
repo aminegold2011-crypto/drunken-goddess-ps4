@@ -37,12 +37,30 @@
     "pinned_statements": 142,
     "function_entries_verified": 23,
     "original_asset_hashes_on_agent32": {
-      "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {"size": 151393064, "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"},
-      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {"size": 592471391, "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"},
-      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {"size": 390163568, "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"},
-      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {"size": 849459, "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"},
-      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas": {"size": 3485872, "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"},
-      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc": {"size": 842, "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"}
+      "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+        "size": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+        "size": 592471391,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+      },
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+        "size": 390163568,
+        "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+      },
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+        "size": 849459,
+        "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+      },
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas": {
+        "size": 3485872,
+        "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+      },
+      "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc": {
+        "size": 842,
+        "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+      }
     }
   },
   "probe_v2": {
@@ -54,7 +72,11 @@
       "tools/gameplay/fix12_lifecycle_probe/README.md": "a92d3066789f"
     },
     "probe_version": 2,
-    "summary": {"checks": 61, "passed": 61, "failed": 0},
+    "summary": {
+      "checks": 61,
+      "passed": 61,
+      "failed": 0
+    },
     "scenarios": {
       "f5_gameover": "8/8",
       "f7_ending_01": "6/6",
@@ -81,20 +103,341 @@
     "output_sha256": "5c9f4ab232f96a21f0b9a6352469266c062215b38f115ac3e993c168bc8bd311"
   },
   "build_outputs_on_c73d1677": {
-    "session_tests": {"summary": "48/50 tests passed, 12 failed checks", "f5_checks_passed": "6/6 present fix12_f5_* tests"},
-    "ctest": {"passed": 195, "total": 201, "failed": ["137 gameplay.session_controller", "185 dg_ps4_runtime_real_flow_tests", "186 dg_ps4_runtime_engine_tests", "190 dg_fix12_agent51_overkill_bridge_tests", "199 dg_playthrough_tests", "200 dg_playthrough_cli"], "cause": "stale a20-r2 pins on c73d1677 (all 19 unique failing checks reference 576/32/3a80607ffc002bcb/4e4b5d9d06901372 or 748/746)"},
-    "trace_full_round": {"rows": 597, "ticks": 153, "hash": "d4693f732f73531a"},
-    "trace_seed12345": {"rows": 597, "ticks": 153, "hash": "d0bde3b8aeb579cc"},
-    "playthrough": {"records": 769, "body_records": 767, "final_tick": 2795, "final_screen": "load", "trace_bytes": 106311, "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"}
+    "session_tests": {
+      "summary": "48/50 tests passed, 12 failed checks",
+      "f5_checks_passed": "6/6 present fix12_f5_* tests"
+    },
+    "ctest": {
+      "passed": 195,
+      "total": 201,
+      "failed": [
+        "137 gameplay.session_controller",
+        "185 dg_ps4_runtime_real_flow_tests",
+        "186 dg_ps4_runtime_engine_tests",
+        "190 dg_fix12_agent51_overkill_bridge_tests",
+        "199 dg_playthrough_tests",
+        "200 dg_playthrough_cli"
+      ],
+      "cause": "stale a20-r2 pins on c73d1677 (all 19 unique failing checks reference 576/32/3a80607ffc002bcb/4e4b5d9d06901372 or 748/746)"
+    },
+    "trace_full_round": {
+      "rows": 597,
+      "ticks": 153,
+      "hash": "d4693f732f73531a"
+    },
+    "trace_seed12345": {
+      "rows": 597,
+      "ticks": 153,
+      "hash": "d0bde3b8aeb579cc"
+    },
+    "playthrough": {
+      "records": 769,
+      "body_records": 767,
+      "final_tick": 2795,
+      "final_screen": "load",
+      "trace_bytes": 106311,
+      "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"
+    }
   },
   "a21_delta_analysis": {
     "branch": "origin/agent-21/help-fix12b",
     "sha": "029976d660ed26b52f997bfbe8d8476f62eaa48f",
-    "source_hunks": ["run_script(..., on_done, on_done) distinct on_failed", "flow->started_tick = sm.tick_index() at completion"],
-    "tests_added": ["fix12_f5_gameover_missing_script_runs_on_failed_shared_completion", "fix12_f5_gameover_script_failure_runs_shared_completion_once", "fix12_f5_gameover_deferred_completion_pause_window"],
+    "source_hunks": [
+      "run_script(..., on_done, on_done) distinct on_failed",
+      "flow->started_tick = sm.tick_index() at completion"
+    ],
+    "tests_added": [
+      "fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+      "fix12_f5_gameover_script_failure_runs_shared_completion_once",
+      "fix12_f5_gameover_deferred_completion_pause_window"
+    ],
     "applies_cleanly_on_c73d1677": true,
-    "test_only_on_c73d1677": {"summary": "49/53 tests passed, 16 failed checks", "result": "missing_script_* and script_failure_* fail (script_aborted instead of script_failed); deferred_completion_pause_window passes"},
-    "full_delta_on_c73d1677": {"summary": "51/53 tests passed, 12 failed checks", "result": "all 9 fix12_f5_gameover_* tests pass; full_round hash unchanged d4693f732f73531a"},
-    "pause_fix_only_vs_no_fix": {"summary": "50/52 in both runs", "output_diff_lines": 0}
+    "test_only_on_c73d1677": {
+      "summary": "49/53 tests passed, 16 failed checks",
+      "result": "missing_script_* and script_failure_* fail (script_aborted instead of script_failed); deferred_completion_pause_window passes"
+    },
+    "full_delta_on_c73d1677": {
+      "summary": "51/53 tests passed, 12 failed checks",
+      "result": "all 9 fix12_f5_gameover_* tests pass; full_round hash unchanged d4693f732f73531a"
+    },
+    "pause_fix_only_vs_no_fix": {
+      "summary": "50/52 in both runs",
+      "output_diff_lines": 0
+    }
+  },
+  "rounds_covered": [
+    1,
+    2
+  ],
+  "round_2_exact_head": {
+    "verified_at_utc": "2027-01-01T11:20:00Z",
+    "verified_owner_head": {
+      "branch": "origin/agent-13/fix12b",
+      "sha": "2d999c83975e515d1347e8ab9c3c07e83e239575",
+      "commit_chain": [
+        "c73d1677 (base)",
+        "15b513af",
+        "40c8da8b",
+        "1ea063f7",
+        "e3bfee98",
+        "2d999c83"
+      ],
+      "first_pushed_head_40c8da8b": "BLOCKED: duplicate DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) in tests/gameplay/test_story_script_runner.cpp lines 559-602 and 604-647; raw g++ redefinition log compile_error_duplicate_dg_test_exact_head.txt (2788 B, rc=1)",
+      "duplicate_removed_by_owner": "1ea063f7",
+      "docs_bar_round_row_refreshed_by_owner": "e3bfee98",
+      "duplicate_guard_and_report_by_owner": "2d999c83"
+    },
+    "helper_branch": {
+      "name": "agent-58/help-fix12b",
+      "merge_commit": "aab05d07",
+      "helper_duplicate_removal_commit": "d888daf5",
+      "diff_vs_owner_non_helper_scope": "EMPTY (git diff --stat 2d999c83 HEAD -- src tests tools analysis docs CMakeLists.txt CMakePresets.json)",
+      "note": "All differences vs owner head are reports/helpers/fix12b-agent-58.md and reports/evidence/fix12b/agent-58/** (round-1 + round-2 helper evidence). Binaries were built from the 40c8da8b + duplicate-deleted tree (C++/data identical to 2d999c83); after merging 2d999c83, cmake --build reported ninja: no work to do (rc=0), and ctest/probe/audit/guard were re-run on the merged tree."
+    },
+    "toolchain": {
+      "compiler": "g++.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0",
+      "cmake": "4.5.0",
+      "ninja": "1.13.2",
+      "python": "3.12.10",
+      "build_type": "Release",
+      "build_dir": "C:\\dgps4-a58\\work\\build_a58_exact",
+      "configure_rc": 0
+    },
+    "build": {
+      "commands": [
+        "cmake -S repo -B work\\build_a58_exact -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe",
+        "cmake --build work\\build_a58_exact -j 4"
+      ],
+      "log_lines": 730,
+      "progress_lines": 667,
+      "progress_range": "[0/2] glob recheck, [1/667]..[666/667]",
+      "error_lines": 0,
+      "warning_lines": 6,
+      "last_step": "[666/667] Linking CXX executable bin\\dg_runtime_app_tests.exe",
+      "post_merge_noop": "ninja: no work to do. rc=0",
+      "test_story_script_runner_compile": "[471/667] Building CXX object .../test_story_script_runner.cpp.obj (clean)"
+    },
+    "ctest": {
+      "rc": 0,
+      "passed": 201,
+      "total": 201,
+      "seconds": 26.26,
+      "log": "exact_head_2d999c83/ctest_exact_head.txt"
+    },
+    "targeted_tests": {
+      "dg_gameplay_session_tests": "53/53 rc=0 (9 fix12_f5_gameover_* RUN+OK, 4 fix12_bust_player_* RUN+OK)",
+      "dg_scoring_tests": "18/18 rc=0",
+      "dg_playthrough_tests": "2 test(s) run, 0 failed rc=0",
+      "dg_ps4_runtime_engine_tests": "PASS rc=0",
+      "dg_ps4_runtime_real_flow_tests": "all checks passed, round_hash=d4693f732f73531a rc=0",
+      "dg_fix12_agent51_overkill_bridge_tests": "PASS rc=0"
+    },
+    "probe_v2": {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\gameplay\\fix12_lifecycle_probe\\run_probe.ps1 -BuildDir C:\\dgps4-a58\\work\\build_a58_exact -CandidateRoot C:\\dgps4-a58\\repo -OutJson work\\probe_exact_head_final.json -WorkDir C:\\dgps4-a58\\work\\probe-fix12b",
+      "checks": 61,
+      "passed": 61,
+      "failed": 0,
+      "json": "exact_head_2d999c83/probe_exact_head.json",
+      "json_sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711",
+      "identical_to_owner_evidence": "reports/evidence/fix12b/lifecycle_probe_v2_fix12b.json (31950 B, sha256 69ce2103...)"
+    },
+    "f5_audit": {
+      "command": "python tools\\gameplay\\fix12_f5_evidence_audit.py --repo-root . --json work\\f5_audit_final.json",
+      "verdict": "PASS",
+      "total": "154/154",
+      "sections": {
+        "wb_gameover_bytecode_lift": "66/66",
+        "gameover_kismet_agent23": "49/49",
+        "candidate_implementation": "33/33",
+        "candidate_tests": "6/6"
+      },
+      "json": "exact_head_2d999c83/f5_evidence_audit_exact_head.json",
+      "json_sha256": "01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537",
+      "identical_to_owner_evidence": "reports/evidence/fix12b/f5_evidence_audit_fix12b.json (1982 B, sha256 01952e64...)"
+    },
+    "traces": {
+      "full_round": {
+        "rows": 597,
+        "ticks": 153,
+        "hash": "d4693f732f73531a",
+        "lf_bytes": 37533,
+        "lf_sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+        "identical_to_committed_r15_trace": true
+      },
+      "seed12345": {
+        "rows": 597,
+        "ticks": 153,
+        "hash": "d0bde3b8aeb579cc",
+        "lf_bytes": 37533,
+        "lf_sha256": "31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf"
+      }
+    },
+    "p20": {
+      "playthrough": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load trace 106311 B sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "p20_trace_tool_validate": "PASS (769 records, 106311 B, a419bbc5...)",
+      "p20_trace_tool_check_golden": "PASS",
+      "p20_trace_tool_golden_regen": "2624 B sha256=034fd86cfe0b787e9b0e70973603829a97e8aa2c48cdfe4fd4a8f688d5d41228 = committed analysis/parity/p20_trace_golden.json",
+      "p20_agent47_scoring_flow_audit": "PASS 79/79",
+      "p20_agent21_reference_flow": "records=817 bytes=146282 sha256=6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125 runs=2 deterministic=true checks=63 passed; evidence JSON 7960 B sha256=c9d81fa4cdad0d2b12f5431c5f0f39c646b576d87170d2d63241d6b37ec83768 = committed analysis/parity/p20_agent21_reference_flow_evidence.json",
+      "p20_agent9_host_integration_check": "PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a419bbc5... records=769",
+      "p20_agent31_acceptance": "PASS (2 runs) runs_completed/determinism/acceptance_all_runs ok; traces identical=True sha256=a419bbc5... bytes=106311; baseline/checks/determinism/golden_check/pass/schema/tool_version equal committed analysis/parity/p20_agent31_full_run_acceptance.json (only run tmp dir paths differ)",
+      "bar_round_row_numbers_reverified": "committed p20 trace ticks 2570-2723: 614 records (event 540, state 58, audio 13, score 1, ui 2); script 56, script_completed 56, 16 distinct scripts"
+    },
+    "python_tests": {
+      "env": "DG_P20_21_BUILD_DIR=C:\\dgps4-a58\\work\\build_a58_exact",
+      "test_p20*.py": "Ran 150 tests, OK (skipped=1: live harness check requires DG_P20_RUN_ACCEPTANCE_LIVE=1)",
+      "test_fix12*.py": "Ran 28 tests, OK, 0 skipped (two original-exe tests ran against local C:\\dgps4-cache\\original; owner RDP reported skipped=2)",
+      "test_fix12_agent54*.py": "Ran 9 tests, OK"
+    },
+    "a54_bust_player_cfg": {
+      "witnesses": "27/27",
+      "invariants": "20/20",
+      "dead": [
+        851,
+        862,
+        3661,
+        3672
+      ],
+      "digest": "791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c",
+      "output_json_sha256": "13541e091ff4e42e1f68ca0094dcfa889d954a5476984890ada04b52e8e723fb",
+      "identical_to_committed": "reports/evidence/fix12/agent-54/fix12_agent54_bust_player_cfg.json (100606 B)"
+    },
+    "fresh_original_evidence_regen": {
+      "host": "agent-58 RDP, local original cache C:\\dgps4-cache\\original via python bin\\ps4-fetch.py ensure",
+      "original_exe": {
+        "bytes": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "state_probe_9_assets": {
+        "chars": 668806,
+        "sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed"
+      },
+      "gauge_probe": {
+        "sha256": "d696a9418054827ff7844ea1a79e3f49df556eaca726d8600661dcc5bb719550"
+      },
+      "agent23_compact_kismet_regenerated": {
+        "bytes": 114635,
+        "sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae",
+        "identical_to_committed": true,
+        "pinned_statements": 142,
+        "function_entries_verified": 23
+      },
+      "build_f3_f4_evidence": {
+        "checks": "41/41",
+        "parsed_identical_to_committed": true,
+        "canonical_digest": "f7fa071bdea4bb13a4bcbd7ede19c161513f37effc41a11d7acc5517c370a1b0",
+        "note": "on-disk regen CRLF 25380 B sha f54e103b... vs committed LF 24934 B sha 2ac0389f..."
+      },
+      "build_f5_evidence": {
+        "checks": "67/67",
+        "only_field_difference": "a23_compact_evidence_reproduction.compact_evidence_sha256: committed a21 d9a1151981725f5197cda3d3aedb7393ea752540bf42e96a447b994fcca1ca78 vs fresh b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae (= sha256 of committed/regen agent-23 compact evidence)",
+        "note": "on-disk regen CRLF 43354 B vs committed LF 42620 B"
+      }
+    },
+    "duplicate_guard": {
+      "tool": "tools/gameplay/check_duplicate_dg_tests.py (owner a42/a13, added 2d999c83)",
+      "result": "files_scanned=140 total_tests=435 distinct_names=435 duplicates=0 RESULT PASS (exit 0)",
+      "json": "exact_head_2d999c83/duplicate_guard_final.json"
+    },
+    "original_exe_review_disasm": {
+      "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "tools": "pefile + capstone 5.0.7; ImageBase 0x140000000",
+      "a44_scoring_old_equals_new": {
+        "MakeLevelParamsFromRow_0x144e03bd0": "xor r9d,r9d; mov r8,rdx; call 0x144e03c10 (flag 0, old==new same row ptr)",
+        "raw_builder_0x144e03c10": "test r9b,r9b; je 0x144e03c9a; cmp r15d,r12d; je 0x144e03df3; writes [rsi+0x20]=old, [rsi+0x24]=new",
+        "MakeLevelUpParamDiff_0x144e03bf0": "mov r9b,1; call 0x144e03c10 (flag 1 changed-only)",
+        "verdict": "confirms scoring.cpp add_or_update(category, row.value, row.value) and growth_transition_initial_level_params_old_equals_new"
+      },
+      "a45_fresh_widget": {
+        "SetLevelUpOnly_0x144e65f50": "mov byte ptr [rcx+0x328], dl; ret (per-widget byte)",
+        "ShowGrowthScreen_0x144d86f30": "helper 0x144d61c90 -> rdi stored [cmd+0xa8]; 0x144d870eb xor edx,edx; mov rcx,rdi; call 0x144e65f50 => dl=0",
+        "ShowLevelUp_0x144d890b0": "helper 0x144d61c90 -> rsi stored [cmd+0xa0]; 0x144d89288 mov dl,1; mov rcx,rsi; call 0x144e65f50 => dl=1",
+        "helper_0x144d61c90_calls": "0x1428848a0, 0x1425796e0, 0x143dc77f0",
+        "unresolved": "semantics of 0x143dc77f0/0x144cffb60 not independently resolved (a45: CreateWidget fresh; a42: lookup existing named widget); either way GameOver @508 creates its own WB_GameOver_C and never calls SetLevelUpOnly, SetupChallengeGameOver @561 writes only +0x341",
+        "verdict": "ctx.growth_is_level_up_only default false matches original; do NOT wire ShowLevelUp -> ctx flag; owner final report (2d999c83) records this as NOT a wiring gap"
+      }
+    },
+    "review_findings": {
+      "blocker_40c8da8b_duplicate_dg_test": "FIXED by owner 1ea063f7 (helper independently removed same block in d888daf5)",
+      "docs_parity_playthrough_bar_round_row_stale_on_40c8da8b": "FIXED by owner e3bfee98; refreshed numbers re-derived and match (16 scripts, 56 pairs, 614 records, event 540/state 58/audio 13/score 1/ui 2, r15 597/153/d4693f732f73531a, seed12345 d0bde3b8aeb579cc)",
+      "a21_original_f5_kismet_evidence_compact_hash_provenance": "non-blocking nit: committed a21 field says d9a11519... vs actual committed/regen agent-23 compact evidence sha b6fbd56c...; all checks/fields match",
+      "growth_is_level_up_only_interpretation": "round-1 report section 5 and the 40c8da8b owner report framed this as an upstream wiring gap; corrected: NOT a wiring gap, do not wire ShowLevelUp into ctx; owner final report (2d999c83 lines 191-220) agrees"
+    },
+    "evidence_dir": "reports/evidence/fix12b/agent-58/exact_head_2d999c83",
+    "evidence_files": {
+      "build_noop_exact_head.txt": {
+        "bytes": 63,
+        "sha256": "c2ed93ffd93c840755c0e91392ae593b1b52de9b7aaf6c208123feaceb1dde2e"
+      },
+      "build_summary_exact_head.txt": {
+        "bytes": 4213,
+        "sha256": "622a47765ab1d198f05ecbd5ba1f8c59f4be836b5562921957bd7f94af99df75"
+      },
+      "cmake_configure_exact_head.txt": {
+        "bytes": 674,
+        "sha256": "33c61e0b243d00f6e43797741f1be3922e8d0c3b93a4592b2d35a81156d54dd2"
+      },
+      "compile_error_duplicate_dg_test_exact_head.txt": {
+        "bytes": 2756,
+        "sha256": "c86967e7dc628977a1033e781b39303b9048246be57099bd3a35945d4b8f2588"
+      },
+      "ctest_exact_head.txt": {
+        "bytes": 31060,
+        "sha256": "7d77c7a82b06c33ad941ffa36e759cc773c3b0fa9f5901a661a93de9bf503985"
+      },
+      "duplicate_guard_final.json": {
+        "bytes": 181,
+        "sha256": "1e6522e9fa4f1953f123261af1fed5a18e54f6edfc50191ad852cf773fe063a1"
+      },
+      "f5_evidence_audit_exact_head.json": {
+        "bytes": 1982,
+        "sha256": "01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537"
+      },
+      "fresh_original_evidence_regen.txt": {
+        "bytes": 2680,
+        "sha256": "16dfb186ab7c1614c4a96de03a142cab1fb80dbf83692f6b4e5b8833340a37eb"
+      },
+      "original_exe_review_disasm.txt": {
+        "bytes": 4007,
+        "sha256": "95f49f7f127c6e63f64df58b6d3e22e826b1fdd85a567cec4c0a6f73d0bd7f81"
+      },
+      "p20_checks_exact_head.txt": {
+        "bytes": 3190,
+        "sha256": "b8cf5a5466c3a8f323c491d5565e165c723105cdf958f4c1b001f1b541a844c8"
+      },
+      "pins_and_review_notes.md": {
+        "bytes": 10210,
+        "sha256": "047b6448535f1d90bdde8d3ce197dfa39f7c7d21487f604e96b9a49e35a111cc"
+      },
+      "playthrough_exact_head.txt": {
+        "bytes": 188,
+        "sha256": "80b914cb021d4ffd63774d8bb1bb8ddc1cb7698cbad154c6003f2a975d7e6ffc"
+      },
+      "probe_exact_head.json": {
+        "bytes": 31950,
+        "sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711"
+      },
+      "probe_exact_head_stdout.txt": {
+        "bytes": 11998,
+        "sha256": "969607c3626ce1398fe4f9b271a673503b4f3bc55830bd8d8e0842c3076a3918"
+      },
+      "python_parity_unittests_exact_head.txt": {
+        "bytes": 771,
+        "sha256": "04a53a9f26446426c105ae2ed244ea28a96ed9ef6e7832622ae59251b682b2ed"
+      },
+      "targeted_tests_exact_head.txt": {
+        "bytes": 8239,
+        "sha256": "ea77d84902de390a2c9325560c8bae76d21f05a0afff529e84d27da86bbf4501"
+      },
+      "trace_full_round_exact_head.txt": {
+        "bytes": 37533,
+        "sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c"
+      },
+      "trace_seed12345_exact_head.txt": {
+        "bytes": 37533,
+        "sha256": "31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf"
+      }
+    }
   }
 }

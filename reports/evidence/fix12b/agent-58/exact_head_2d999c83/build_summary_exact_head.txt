@@ -1,0 +1,73 @@
+fix12b helper agent-58 (round 2/3) - fresh Release build on owner exact head
+================================================================================
+
+Verified tree
+-------------
+owner final head: origin/agent-13/fix12b @ 2d999c83975e515d1347e8ab9c3c07e83e239575
+  commit chain: c73d1677 (base) -> 15b513af -> 40c8da8b -> 1ea063f7 -> e3bfee98 -> 2d999c83
+helper branch: agent-58/help-fix12b @ aab05d07 (merge of origin/agent-13/fix12b 2d999c83
+  into round-1 helper 5f2596be + helper duplicate-removal commit d888daf5)
+git diff --stat 2d999c83 HEAD -- src tests tools analysis docs CMakeLists.txt CMakePresets.json
+  => EMPTY (C++ sources, tests, tools, analysis data, docs identical to owner 2d999c83)
+
+Toolchain
+---------
+cmake version 4.5.0
+g++.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0
+ninja 1.13.2
+Python 3.12.10
+
+Configure (rc=0)
+----------------
+C:\Program Files\CMake\bin\cmake.exe -S repo -B C:\dgps4-a58\work\build_a58_exact -G Ninja
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+  -- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
+  -- Configuring done (1.5s)
+  -- Generating done (0.7s)
+  -- Build files have been written to: C:/dgps4-a58/work/build_a58_exact
+  (log: cmake_configure_exact_head.txt)
+
+BLOCKER: exact head 40c8da8b does NOT compile as pushed
+-------------------------------------------------------
+On unmodified origin/agent-13/fix12b @ 40c8da8b, tests/gameplay/test_story_script_runner.cpp
+defines DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) twice
+(lines 559-602 from 15b513af and byte-identical lines 604-647 re-added in 40c8da8b).
+Manual g++ compile of that TU with the fresh build.ninja flags fails rc=1:
+  error: redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion'
+  error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'
+Raw log: compile_error_duplicate_dg_test_exact_head.txt (2756 B LF-normalized; 2788 B CRLF raw capture).
+Owner removed the duplicate in 1ea063f7 (ff on 40c8da8b); helper also removed the same
+lines in helper commit d888daf5 on this branch before merging owner's fix (merge conflict
+free: both deletions identical).
+
+Fresh full build (on 40c8da8b + duplicate removed; same C++ tree as 1ea063f7/2d999c83)
+---------------------------------------------------------------------------------------
+C:\Program Files\CMake\bin\cmake.exe --build C:\dgps4-a58\work\build_a58_exact -j 4
+  work/build_a58_exact.log: 91584 B, 730 lines, 667 progress lines ([0/2] glob recheck +
+  [1/667]..[666/667]), 0 error lines, 6 pre-existing warning lines (save/json variant
+  maybe-uninitialized, fam_asset_catalog dangling-ref x2, glb unused csize,
+  p87_agent43 multi-line comment).
+  includes [471/667] Building CXX object .../test_story_script_runner.cpp.obj  (compiles clean)
+           [623/667] Linking CXX executable bin\dg_gameplay_session_tests.exe
+           [666/667] Linking CXX executable bin\dg_runtime_app_tests.exe
+  all 122 test/tool exes present; dg_runtime_app_tests.exe runs 26/26 rc=0.
+
+After merging owner final head 2d999c83 (docs/report/tools-py only):
+C:\Program Files\CMake\bin\cmake.exe --build C:\dgps4-a58\work\build_a58_exact -j 4
+  [0/2] Re-checking globbed directories...
+  ninja: no work to do.
+  rc=0  (log: build_noop_exact_head.txt)
+
+Full ctest on the merged final tree (log: ctest_exact_head.txt)
+---------------------------------------------------------------
+ctest --test-dir C:\dgps4-a58\work\build_a58_exact --output-on-failure -j 4
+  rc=0; 100% tests passed out of 201; Total Test time (real) = 26.26 sec
+
+Targeted test executables (log: targeted_tests_exact_head.txt)
+---------------------------------------------------------------
+dg_gameplay_session_tests.exe     53/53 (9 fix12_f5_gameover_* RUN+OK, 4 fix12_bust_player_* RUN+OK) rc=0
+dg_scoring_tests.exe              18/18 rc=0
+dg_playthrough_tests.exe          2 test(s) run, 0 failed rc=0
+dg_ps4_runtime_engine_tests.exe   PASS rc=0
+dg_ps4_runtime_real_flow_tests    all checks passed, round_hash=d4693f732f73531a rc=0
+dg_fix12_agent51_overkill_bridge_tests PASS rc=0

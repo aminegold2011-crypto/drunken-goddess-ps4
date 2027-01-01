@@ -1,0 +1,10 @@
+===== python -X utf8 -m unittest discover -s tests/parity -p "test_p20*.py" (DG_P20_21_BUILD_DIR=C:/dgps4-a58/work/build_a58_exact) =====
+test_boot_harness_replay_is_deterministic_but_not_full_p20 (test_p20_agent31_acceptance.RealHarnessIntegrationTests.test_boot_harness_replay_is_deterministic_but_not_full_p20) ... skipped 'set DG_P20_RUN_ACCEPTANCE_LIVE=1 to run the live harness check'
+Ran 150 tests in 14.552s
+OK (skipped=1)
+===== python -X utf8 -m unittest discover -s tests/parity -p "test_fix12*.py" (DG_P20_21_BUILD_DIR=C:/dgps4-a58/work/build_a58_exact) =====
+Ran 28 tests in 12.178s
+OK
+===== python -X utf8 -m unittest discover -s tests/parity -p "test_fix12_agent54*.py" (DG_P20_21_BUILD_DIR=C:/dgps4-a58/work/build_a58_exact) =====
+Ran 9 tests in 0.387s
+OK

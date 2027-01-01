@@ -1,0 +1,31 @@
+===== p20_validate_exact_head.txt =====
+PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 bytes=106311 records=769 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+===== p20_check_golden_exact_head.txt =====
+PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 bytes=106311 records=769
+===== p20_golden_exact_head.txt =====
+GOLDEN label=analysis/parity/p20_full_playthrough.trace.jsonl sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 bytes=106311 records=769 path=p20_golden_regen.json
+===== p20_agent47_exact_head.txt =====
+p20-agent47-scoring-flow-v1: trace=analysis\parity\p20_full_playthrough.trace.jsonl bytes=106311 sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 records=769
+checks passed: 79/79
+RESULT: PASS (p86 scoring/result transitions conform)
+===== p20_agent21_exact_head.txt =====
+reference_flow scenario=p20_agent21_full_playthrough records=817 bytes=146282 sha256=6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125 runs=2 deterministic=true checks=63 passed
+===== p20_agent9_exact_head.txt =====
+PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 records=769
+===== p20_agent31_exact_head.txt =====
+PASS (p20 acceptance run, 2 runs)
+  ok: runs_completed
+  ok: determinism
+  ok: acceptance_all_runs
+  traces: identical=True sha256=['a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7', 'a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7'] bytes=[106311, 106311]
+===== p20_trace_tool.py golden regen hash vs committed =====
+regen C:/dgps4-a58/work/p20_golden_regen.json sha256=034fd86cfe0b787e9b0e70973603829a97e8aa2c48cdfe4fd4a8f688d5d41228 (2624 B)
+committed analysis/parity/p20_trace_golden.json sha256=034fd86cfe0b787e9b0e70973603829a97e8aa2c48cdfe4fd4a8f688d5d41228 (2624 B)
+===== fresh reference-flow evidence hash vs committed =====
+fresh work/a58_ref_flow_evidence.json sha256=c9d81fa4cdad0d2b12f5431c5f0f39c646b576d87170d2d63241d6b37ec83768 (7960 B)
+committed analysis/parity/p20_agent21_reference_flow_evidence.json sha256=c9d81fa4cdad0d2b12f5431c5f0f39c646b576d87170d2d63241d6b37ec83768 (7960 B)
+===== r15 committed trace equals LF-normalized fresh full_round output =====
+fresh LF-normalized sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c (37533 B); committed analysis/gameplay/r15_full_round_trace.txt sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c (37533 B); identical=True
+seed12345 LF-normalized sha256=31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf (37533 B)
+===== fresh playthrough trace vs committed p20 trace =====
+fresh work/p20_out_a58/trace.jsonl sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 (106311 B); committed analysis/parity/p20_full_playthrough.trace.jsonl sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 (106311 B); identical=True

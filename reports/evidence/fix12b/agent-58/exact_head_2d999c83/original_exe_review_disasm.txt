@@ -1,0 +1,105 @@
+=== MakeLevelParamsFromRow (flag=0 -> r9d=0, r8=rdx same row ptr) @ 0x144e03bd0
+  144e03bd0: push     rbx
+  144e03bd2: sub      rsp, 0x20
+  144e03bd6: xor      r9d, r9d
+  144e03bd9: mov      r8, rdx
+  144e03bdc: mov      rbx, rcx
+  144e03bdf: call     0x144e03c10
+  144e03be4: mov      rax, rbx
+  144e03be7: add      rsp, 0x20
+  144e03beb: pop      rbx
+  144e03bec: ret      
+  144e03bed: int3     
+=== MakeLevelUpParamDiff (flag=1 -> r9b=1) @ 0x144e03bf0
+  144e03bf0: push     rbx
+  144e03bf2: sub      rsp, 0x20
+  144e03bf6: mov      r9b, 1
+  144e03bf9: mov      rbx, rcx
+  144e03bfc: call     0x144e03c10
+  144e03c01: mov      rax, rbx
+  144e03c04: add      rsp, 0x20
+  144e03c08: pop      rbx
+  144e03c09: ret      
+  144e03c0a: int3     
+=== MakeLevelUpParamDiff raw builder 0x144e03c10 (selected lines: r9b test, cmp old/new, src ptr, stores)
+  144e03c10: mov      r11, rsp
+  144e03c13: mov      byte ptr [r11 + 0x20], r9b
+  144e03c17: mov      qword ptr [r11 + 0x18], r8
+  144e03c1b: mov      qword ptr [r11 + 0x10], rdx
+  144e03c1f: push     r14
+  144e03c21: sub      rsp, 0xa0
+  144e03c46: mov      qword ptr [r11 - 0x28], rdi
+  144e03c6c: mov      qword ptr [rsp + 0x28], rdi
+  144e03c75: mov      qword ptr [r11 - 0x20], rsi
+  144e03c80: movsxd   rax, dword ptr [rbx + 0x10]
+  144e03c84: mov      r15d, dword ptr [rax + r10]
+  144e03c88: mov      r12d, dword ptr [rax + r8]
+  144e03c8c: test     r9b, r9b
+  144e03c8f: je       0x144e03c9a
+  144e03c91: cmp      r15d, r12d
+  144e03c94: je       0x144e03df3
+  144e03c9a: mov      eax, dword ptr [r14 + 8]
+  144e03c9e: cmp      eax, dword ptr [r14 + 0xc]
+  144e03ca2: jne      0x144e03cb5
+  144e03ca4: mov      ecx, 0x828
+  144e03ca9: lea      r8, [r14 + 0xc]
+  144e03cad: mov      rdx, r14
+  144e03cb0: call     0x14113f360
+  144e03cb5: lea      ecx, [rax + 1]
+  144e03cb8: mov      edx, 1
+  144e03cbd: cdqe     
+  144e03cbf: mov      dword ptr [r14 + 8], ecx
+  144e03cc3: lea      rcx, [rax + rax*4]
+  144e03cc7: mov      rax, qword ptr [r14]
+  144e03cca: lea      rsi, [rax + rcx*8]
+  144e03cce: mov      rcx, rsi
+  144e03cd1: call     0x144e03b80
+  144e03cd6: mov      rdx, qword ptr [rbx]
+  144e03cd9: mov      rcx, rsi
+  144e03cdc: call     0x14115f9e0
+  144e03ce1: mov      rax, qword ptr [rdi]
+  144e03ce4: mov      ecx, 0x132c
+  144e03ce9: mov      eax, dword ptr [rcx + rax]
+  144e03cec: cmp      dword ptr [rip + 0x3cfd1ee], eax
+  144e03d16: test     rdi, rdi
+  144e03d19: je       0x144e03d4f
+  144e03d44: cmp      qword ptr [rax], 0
+  144e03d48: je       0x144e03d4f
+  144e03d52: test     bpl, 1
+  144e03d56: je       0x144e03d65
+  144e03d65: test     dil, dil
+  144e03d68: je       0x144e03d93
+  144e03d6e: lea      rcx, [rsp + 0x20]
+  144e03d7f: lea      r8, [rsp + 0x20]
+  144e03dbd: test     rcx, rcx
+  144e03dc0: je       0x144e03dcd
+  144e03dc5: lea      rdx, [rsp + 0x24]
+  144e03de6: mov      rdi, qword ptr [rsp + 0x28]
+  144e03deb: mov      dword ptr [rsi + 0x20], r15d
+  144e03def: mov      dword ptr [rsi + 0x24], r12d
+  144e03dfe: cmp      rbx, rax
+  144e03e01: jne      0x144e03c80
+  144e03e8a: mov      qword ptr [rsp + 0x20], rsi
+  144e03ed6: mov      qword ptr [rsp + 0x20], rdx
+=== SetLevelUpOnly 0x144e65f50 @ 0x144e65f50
+  144e65f50: mov      byte ptr [rcx + 0x328], dl
+  144e65f56: ret      
+  144e65f57: int3     
+=== ShowGrowthScreen call site (xor edx,edx -> dl=0) @ 0x144d870d8
+  144d870da: cmp      byte ptr [rip + 0x3b918df], bpl
+  144d870e1: je       0x144d870eb
+  144d870e3: mov      rcx, rdi
+  144d870e6: call     0x14141a2a0
+  144d870eb: xor      edx, edx
+  144d870ed: mov      qword ptr [rbx + 0xa8], rdi
+  144d870f4: mov      rcx, rdi
+  144d870f7: call     0x144e65f50
+=== ShowLevelUp call site (mov dl,1) @ 0x144d8927e
+  144d8927e: je       0x144d89288
+  144d89280: mov      rcx, rsi
+  144d89283: call     0x14141a2a0
+  144d89288: mov      dl, 1
+  144d8928a: mov      qword ptr [rbx + 0xa0], rsi
+  144d89291: mov      rcx, rsi
+  144d89294: call     0x144e65f50
+  144d89299: lea      rcx, [rsi + 0x350]

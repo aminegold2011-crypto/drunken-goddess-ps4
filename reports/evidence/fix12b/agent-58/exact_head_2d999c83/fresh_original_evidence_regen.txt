@@ -1,0 +1,21 @@
+===== fresh original-cache probe on this RDP (C:/dgps4-cache/original, exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082, 151393064 B) =====
+dotnet work/probe/StateProbe.dll --paks C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks --out work/fresh_state_probe.json --assets <9 assets>
+  loaded=9 failed=0 wrote 668806 chars sha256=c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed (identical to a21 provenance)
+dotnet work/probe/StateProbe.dll ... --out work/fresh_gauge_probe.json --assets WB_GameOver_Gauge.uasset
+  loaded=1 failed=0 wrote 171259 chars sha256=d696a9418054827ff7844ea1a79e3f49df556eaca726d8600661dcc5bb719550 (identical to a21 provenance)
+
+===== agent-23 compact Kismet evidence regenerated directly (extract_original_kismet_evidence.py --out, runs state_probe itself) =====
+  running state_probe over 9 original assets ... wrote 114635 bytes: 142 pinned statements, 23 function entries verified
+  sha256=b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae (byte-identical to committed reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json)
+
+===== a21 builders on fresh probes =====
+  build_f3_f4_evidence.py: checks 41 passed 41 failed 0; parsed JSON identical to committed original_f3_f4_bustplayer_kismet_evidence.json (canonical digest f7fa071bdea4bb13a4bcbd7ede19c161513f37effc41a11d7acc5517c370a1b0); on-disk difference is only CRLF (regen 25380 B sha f54e103b...) vs LF (committed 24934 B sha 2ac0389f...)
+  build_f5_evidence.py: checks 67 passed 67 failed 0; all fields equal committed original_f5_kismet_evidence.json except a23_compact_evidence_reproduction.compact_evidence_sha256: committed a21 says d9a1151981725f5197cda3d3aedb7393ea752540bf42e96a447b994fcca1ca78, fresh builder (reading regenerated a23 compact evidence) writes b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae = sha256 of committed agent-23 compact evidence
+
+===== a54 BustPlayer CFG =====
+  python tools/parity/fix12_agent54_bust_player_cfg.py --probe reports/evidence/fix12/agent-54/a54_bustplayer_stateprobe.json --out work/a54_cfg_40c8.json --md work/a54_cfg_40c8.md
+  witnesses=27/27 invariants=20/20 dead=[851, 862, 3661, 3672] digest=791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c
+  output json sha256=13541e091ff4e42e1f68ca0094dcfa889d954a5476984890ada04b52e8e723fb = committed reports/evidence/fix12/agent-54/fix12_agent54_bust_player_cfg.json
+
+===== duplicate DG_TEST guard (owner tool added in 2d999c83) =====
+  python tools/gameplay/check_duplicate_dg_tests.py -> files_scanned=140 total_tests=435 distinct_names=435 duplicates=0 RESULT PASS (exit 0)

@@ -1,4 +1,10 @@
-# fix12b — independent F5 GameOver lifecycle verification (agent-58, helper round 1)
+# fix12b — independent F5 GameOver lifecycle verification (agent-58, helper rounds 1–2)
+
+> **Round 2 (exact-head re-verification of owner `origin/agent-13/fix12b`) is at the end of
+> this report.** It verified final owner head `2d999c83` (the initially pushed `40c8da8b`
+> was compile-blocked by a duplicate `DG_TEST`, fixed in `1ea063f7`), corrected §5 below
+> (`growth_is_level_up_only` is NOT a wiring gap — do not wire `ShowLevelUp`), and confirmed
+> the stale `docs/parity_playthrough.md` bar_round row was fixed in `e3bfee98`.
 
 ## Summary
 
@@ -159,7 +165,23 @@ OnFailed hunk is a genuine **trace-fidelity** fix for the missing/faulted case (
 the same one-shot `on_done`. Recommended for a13 to merge (no conflict with c73d1677); the pause
 anchor is harmless hardening and can be merged or dropped.
 
-### 5. Residual gap (real, upstream writer): `growth_is_level_up_only` has no production writer
+### 5. `growth_is_level_up_only` has no production writer — CORRECTED in round 2: NOT a wiring gap
+
+> **Round-2 correction (supersedes this section's "Suggested fix"):** original-exe
+> disassembly in round 2 shows `SetLevelUpOnly 0x144e65f50` writes a per-widget byte
+> `[widget+0x328]`; `ShowGrowthScreen` (`dl=0`) and `ShowLevelUp` (`dl=1`) call it on
+> widget pointers obtained via helper `0x144d61c90` (`[cmd+0xa8]`/`[cmd+0xa0]`).
+> `GA_MainGameState_GameOver @508` creates its own `WB_GameOver_C` (its own `CreateWidget`
+> node in F5 Kismet evidence) and never calls `SetLevelUpOnly`;
+> `SetupChallengeGameOver @561` writes only `+0x341`, and `CS_Battle_GameOver`'s decoded
+> commands contain no `ShowLevelUp`/`ShowGrowthScreen`. Therefore
+> `ctx.growth_is_level_up_only = false` in the GameOver state matches the original GA-owned
+> widget, and wiring `ShowLevelUp` → `ctx.growth_is_level_up_only = true` (suggested below)
+> would be WRONG and would break the pinned r15/p20 flow. The flag is a test-only context
+> override for the IsLevelUpOnly branch; owner final report `2d999c83` (lines 191-220)
+> records the same conclusion (with the a45/a42 disagreement about helper `0x143dc77f0`
+> noted, both readings leaving the decision unchanged). See
+> `reports/evidence/fix12b/agent-58/exact_head_2d999c83/pins_and_review_notes.md` §5.
 
 `SessionContext::growth_is_level_up_only` (`main_game_session.h:817`) is read at
 `main_game_session.cpp:2982` (`finish_growth`: true → `notify_growth_finished` without
@@ -289,11 +311,283 @@ not pushed at verification time.
   pause anchor is optional hardening. Refresh the six stale-pin tests/goldens/docs as planned
   (597/153/`d4693f732f73531a`, seed12345 `d0bde3b8aeb579cc`, playthrough 769/767/106311 B/
   `a419bbc5...`).
-- **a13/a20 + a42**: decide the `growth_is_level_up_only` writer (ShowLevelUp → set true;
-  ShowGrowthScreen → false when added) and `challenge_choice_only` production wiring; coordinate
-  with a42 who listed the same IsLevelUpOnly writer item. Until wired, document both as pending
-  upstream wiring rather than claiming the IsLevelUpOnly=true/challenge branches are reachable.
+- **a13/a20 + a42**: ~~decide the `growth_is_level_up_only` writer (ShowLevelUp → set true;
+  ShowGrowthScreen → false when added)~~ — **superseded by round 2: NOT a wiring gap; do NOT
+  wire `ShowLevelUp` into `ctx.growth_is_level_up_only`** (per-widget original flag; GameOver
+  @508's own widget stays false). `challenge_choice_only` production wiring remains a
+  documented pending item (owner final report lists it as a pre-existing residual).
 - **Docs**: correct legacy `bPlayFadeIn=true`/`UseMoney=true` statements in
   `analysis/gameplay/scoring.json` and `docs/gameplay/scoring.md` during pin refresh.
 - Truthful status: F5 on c73d1677 independently verified PASS (static + probe + trace + original
-  evidence regeneration); console/live-original capture BLOCKED; owner-head re-run pending push.
+  evidence regeneration); console/live-original capture BLOCKED; owner-head re-run pending push
+  (completed in round 2 below).
+
+---
+
+## Round 2 — exact-head re-verification of `origin/agent-13/fix12b` (final head `2d999c83`)
+
+### Summary
+
+Owner agent-13 pushed `origin/agent-13/fix12b` and asked agent-58 to re-run the F5 audit,
+lifecycle probe v2 and ctest on the exact head and post counts. While this round ran the
+owner pushed four commits on top of the first pushed head `40c8da8b`:
+
+- `40c8da8b` — initial owner head (F3/F4/F5 lifecycle fixes, a44 scoring old==new, refreshed
+  r15/p20 pins, report). **Compile-blocked** (duplicate `DG_TEST`, see Finding 1).
+- `1ea063f7` — removes the duplicate test block (caught independently on exact head by
+  a39/a44/a54/a58); records the a45 `IsLevelUpOnly` correction in the report.
+- `e3bfee98` — refreshes the stale `bar_round` row in `docs/parity_playthrough.md` line 26
+  (caught by a44).
+- `2d999c83` — adds `tools/gameplay/check_duplicate_dg_tests.py` (a42), final report
+  corrections (IsLevelUpOnly NOT a wiring gap with the a45/a42 helper disagreement noted,
+  F5 audit static-list limitation, pre-existing ShowLevelUp/ShowGrowthScreen/generated-data
+  residuals), final exact-head verification table.
+
+Verified tree: **final owner head `2d999c83975e515d1347e8ab9c3c07e83e239575`**, merged into
+`agent-58/help-fix12b` at merge commit `aab05d07` (parents: helper commit `d888daf5`
+removing the duplicate block + owner `2d999c83`). `git diff --stat 2d999c83 HEAD -- src
+tests tools analysis docs CMakeLists.txt CMakePresets.json` is **empty** — the only
+differences vs owner head are agent-58's helper report/evidence files. Binaries were built
+from the `40c8da8b` + duplicate-deleted tree (C++ sources/tests/data identical to
+`2d999c83`); after the merge `cmake --build` reported `ninja: no work to do.` (rc 0) and
+ctest/probe/audit/guard were re-run on the merged tree.
+
+**Verdict: final head `2d999c83` PASSES independent exact-head verification (build, ctest,
+targeted tests, F5 audit, probe v2, r15/p20 traces, parity tools, Python parity tests,
+original-cache regeneration, original-exe disassembly). The initially pushed `40c8da8b` was
+compile-blocked; that blocker is fixed in `1ea063f7` and confirmed clean here.**
+
+| Check (final head `2d999c83`) | Result |
+| --- | --- |
+| Fresh compile of unmodified `40c8da8b` TU `test_story_script_runner.cpp` | **FAIL rc=1** — `redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'` (lines 559 & 604) and registrar redefinition; raw log 2756 B (`compile_error_duplicate_dg_test_exact_head.txt`) |
+| Fresh Release configure (`work\build_a58_exact`, g++ 15.2.0 / CMake 4.5.0 / Ninja 1.13.2) | rc=0 |
+| Full build on `40c8da8b` + duplicate removed (= C++ tree of `2d999c83`) | 730-line log, 667 progress lines `[0/2]`..`[666/667]`, **0 error lines** (6 pre-existing warnings), clean `[471/667] test_story_script_runner.cpp.obj`, `[623/667]` linked `dg_gameplay_session_tests.exe`, last `[666/667] dg_runtime_app_tests.exe`; all exes run |
+| Post-merge `cmake --build` on `2d999c83` tree | `ninja: no work to do.` rc=0 |
+| `ctest -j 4` | **201/201 passed**, rc=0, 26.26 s |
+| `dg_gameplay_session_tests.exe` | **53/53** rc=0 — 9 `fix12_f5_gameover_*` RUN+OK (incl. the de-duplicated `missing_script_runs_on_failed_shared_completion`, plus `script_failure_runs_shared_completion_once`, `deferred_completion_pause_window`), 4 `fix12_bust_player_*` RUN+OK |
+| `dg_scoring_tests.exe` | **18/18** rc=0 (incl. `growth_transition_initial_level_params_old_equals_new`) |
+| `dg_playthrough_tests`, `dg_ps4_runtime_engine_tests`, `dg_ps4_runtime_real_flow_tests`, `dg_fix12_agent51_overkill_bridge_tests` | 2/2, PASS, PASS (`round_hash=d4693f732f73531a`), PASS — all rc=0 |
+| `tools/gameplay/fix12_f5_evidence_audit.py` | **154/154 PASS** (66/66 + 49/49 + 33/33 + 6/6); JSON 1982 B sha256 `01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537` = owner's `f5_evidence_audit_fix12b.json` |
+| Lifecycle probe v2 (`run_probe.ps1` on fresh build) | **61/61 PASS**, `f5_gameover` 8/8; JSON 31950 B sha256 `69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711` = owner's `lifecycle_probe_v2_fix12b.json` and round-1 JSON |
+| `tools/gameplay/check_duplicate_dg_tests.py` (owner 2d999c83) | `files_scanned=140 total_tests=435 distinct_names=435 duplicates=0`, `RESULT PASS` exit 0 |
+| `dg_gameplay_session_trace full_round` | 597 rows, 153 ticks, hash `d4693f732f73531a`; LF-normalized 37533 B sha256 `162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c` **byte-identical** to committed `analysis/gameplay/r15_full_round_trace.txt` |
+| `... full_round --seed 12345` | 597 rows, 153 ticks, hash `d0bde3b8aeb579cc`; LF 37533 B sha256 `31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf` |
+| `dg_playthrough.exe` | ok=1 records=769 body_records=767 final_tick=2795 final_screen=load; `trace.jsonl` 106311 B sha256 `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7` = committed |
+| `p20_trace_tool.py validate` / `check-golden` / `golden` | PASS / PASS / regen 2624 B sha256 `034fd86cfe0b787e9b0e70973603829a97e8aa2c48cdfe4fd4a8f688d5d41228` = committed golden |
+| `p20_agent47_scoring_flow_audit.py` | PASS **79/79** |
+| `run_reference_flow.py` | records=817 bytes=146282 sha256 `6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125` runs=2 deterministic=true checks **63 passed**; evidence JSON 7960 B sha256 `c9d81fa4cdad0d2b12f5431c5f0f39c646b576d87170d2d63241d6b37ec83768` = committed |
+| `p20_agent9_host_integration_check.py` | PASS checks **10/10**, trace_sha256 `a419bbc5...`, records 769 |
+| `p20_agent31_acceptance.py run --runs 2` | PASS — runs_completed/determinism/acceptance_all_runs ok, identical traces `a419bbc5...` 106311 B (first invocation failed only because the runner template needs `{repo}`/`{out}` placeholders; corrected invocation PASS) |
+| Python parity tests (`DG_P20_21_BUILD_DIR=work\build_a58_exact`) | `test_p20*.py` **150 OK** (skipped=1 live-harness gate `DG_P20_RUN_ACCEPTANCE_LIVE=1`); `test_fix12*.py` **28 OK, 0 skipped** (the two `DG_ORIGINAL_EXE` tests ran against local `C:\dgps4-cache\original`; owner's RDP reported skipped=2); `test_fix12_agent54*.py` **9 OK** |
+| Local original-cache regeneration (`C:\dgps4-cache\original`, exe sha256 `9c657b78...`) | state_probe 9 assets sha256 `c264f49a...`, gauge `d696a941...`; agent-23 compact Kismet 114635 B sha256 `b6fbd56c...` byte-identical; a21 F3/F4 builder 41/41 parsed identical; a21 F5 builder 67/67 (one provenance field differs, Finding 4); a54 CFG 27/27 + 20/20 digest `791a876c...`, JSON 100606 B sha256 `13541e09...` identical to committed |
+| Original-exe disassembly (pefile + capstone 5.0.7, ImageBase `0x140000000`) | confirmed a44 `MakeLevelParamsFromRow 0x144e03bd0` / builder `0x144e03c10` / `MakeLevelUpParamDiff 0x144e03bf0` (old==new flag 0); confirmed a45 `SetLevelUpOnly 0x144e65f50` per-widget, `ShowGrowthScreen 0x144d86f30` dl=0 @`0x144d870eb`, `ShowLevelUp 0x144d890b0` dl=1 @`0x144d89288` |
+
+### Findings
+
+#### 1. BLOCKER on initially pushed head `40c8da8b` — duplicate `DG_TEST` (fixed in `1ea063f7`)
+
+On `origin/agent-13/fix12b @ 40c8da8b`, `tests/gameplay/test_story_script_runner.cpp`
+defined `DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion)` twice:
+lines 559-602 (from `15b513af`, cherry-pick of a21 `029976d6`) and byte-identical lines
+604-647 re-added by `40c8da8b`. `DG_TEST` expands to a static function plus a static
+`Registrar` at global scope (`tests/test_harness.h:58-61`; the file's anonymous namespace
+closes at line 111), so a fresh compile fails with two redefinition errors (raw g++ 15.2.0
+log `compile_error_duplicate_dg_test_exact_head.txt`, 2756 B, rc=1). A repository-wide scan
+of `tests/**/*.{cpp,h}` found no other duplicate `DG_TEST` name. The owner's clean build
+counts in the original report cannot come from `40c8da8b`; the owner's updated report
+(`2d999c83` lines 25-39) now records the replay-edit cause, the a39 catch and attributes
+the clean build to the fixed tree. Owner removed the block in `1ea063f7`; I independently
+removed the same 45 lines (blank + second block) in helper commit `d888daf5` before merging
+(clean, conflict-free). The fresh build above compiles that TU clean and produces 53 unique
+session tests. Owner's new `tools/gameplay/check_duplicate_dg_tests.py` passes on the final
+tree (435/435 distinct). **FIXED.**
+
+#### 2. Correction to round-1 §5: `growth_is_level_up_only` is NOT a wiring gap — do NOT wire `ShowLevelUp`
+
+Original-exe disassembly in round 2 (`original_exe_review_disasm.txt`):
+
+- `SetLevelUpOnly 0x144e65f50` = `mov byte ptr [rcx+0x328], dl; ret` — a per-widget byte on
+  the `BCS_GrowthScreenWidget` (not a global/session flag).
+- `BCS_ChobiCommand_ShowGrowthScreen 0x144d86f30`: after helper `0x144d61c90` returns a
+  widget (`rdi`, stored `[cmd+0xa8]`), `0x144d870eb: xor edx,edx; mov rcx,rdi; call
+  0x144e65f50` → `dl=0`.
+- `BCS_ChobiCommand_ShowLevelUp 0x144d890b0`: after its widget (`rsi`, stored `[cmd+0xa0]`),
+  `0x144d89288: mov dl,1; mov rcx,rsi; call 0x144e65f50` → `dl=1`.
+- `GA_MainGameState_GameOver @508` creates its own `WB_GameOver_C` (Kismet `EX_FinalFunction`
+  with `WB_GameOver.WB_GameOver_C`, F5 evidence `ga_gameover_and_wb_gameover` check 10) and
+  never calls `SetLevelUpOnly`; `SetupChallengeGameOver @561` writes only widget byte
+  `+0x341`; `CS_Battle_GameOver`'s decoded commands contain no `ShowLevelUp`/`ShowGrowthScreen`.
+- `0x144d61c90` calls `0x1428848a0`, `0x1425796e0`, `0x143dc77f0`. a45 and a42 disagree on
+  `0x143dc77f0` (a45: `CreateWidget` → fresh widget; a42: lookup/registry of an existing
+  named widget, class-checked via `0x144cffb60`). I did not independently resolve that
+  callee; both readings leave the port decision unchanged.
+
+Therefore `ctx.growth_is_level_up_only` defaulting to `false` in the GameOver state matches
+the original GA-created widget; wiring `ShowLevelUp` into the session context flag would be
+incorrect and would change the pinned r15/p20 flow. The flag stays a test-only context
+override for the IsLevelUpOnly branch. The owner's final report (`2d999c83` lines 191-220)
+now records this as NOT a wiring gap, with the a45/a42 discrepancy noted and
+"do-not-wire" standing. My round-1 §5 and handoff are corrected above.
+
+#### 3. Docs `bar_round` row stale on `40c8da8b` — fixed in `e3bfee98`; refreshed numbers verified
+
+On `40c8da8b`, `docs/parity_playthrough.md` line 26 still claimed r15 hash
+`571eb369dfbe3c52` / 589 entries / 607 records / 17 scripts / 57 pairs, contradicting the
+same doc's lower sections and the committed 597/`d4693f732f73531a` trace (also caught by
+a44). Owner `e3bfee98` refreshed the row. On final head `2d999c83` the row states 16
+distinct EventScripts, 56 `script`/`script_completed` pairs, 614 records (event 540, state
+58, audio 13, score 1, ui 2), r15 597 entries / 153 ticks / `d4693f732f73531a`, seed12345
+`d0bde3b8aeb579cc`. I re-derived every number from the committed trace: records with tick
+2570-2723 = 614 (540/58/13/1/2), `script` 56, `script_completed` 56, 16 distinct scripts,
+r15 rows 597/ticks 153/hash `d4693f732f73531a` — all match. The only remaining
+`571eb369...` mention is the historical evolution note (`a18 589/571eb369dfbe3c52`), which
+is accurate history. **FIXED.**
+
+#### 4. a21 `original_f5_kismet_evidence.json`: one stale provenance hash field (non-blocking)
+
+Fresh regeneration on this RDP from local `C:\dgps4-cache\original` (state_probe CUE4Parse,
+.NET 10) reproduced the raw 9-asset probe sha256 `c264f49a...` and gauge probe `d696a941...`
+(identical to a21 provenance), and `extract_original_kismet_evidence.py` regenerated the
+agent-23 compact evidence byte-identically (114635 B, sha256
+`b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae`, 142 pinned statements,
+23 function entries). `build_f3_f4_evidence.py`: 41/41 checks, parsed JSON identical to the
+committed evidence (canonical digest `f7fa071b...`; on-disk difference only CRLF 25380 B vs
+LF 24934 B). `build_f5_evidence.py`: 67/67 checks; every field equals the committed
+`reports/evidence/fix12b/agent-21/original_f5_kismet_evidence.json` **except**
+`a23_compact_evidence_reproduction.compact_evidence_sha256`, where committed a21 says
+`d9a1151981725f5197cda3d3aedb7393ea752540bf42e96a447b994fcca1ca78` while the fresh builder
+writes `b6fbd56c...` = SHA-256 of the committed/regen agent-23 compact evidence. No check
+fails and no behavioral content differs; it is a stale provenance value in a helper
+artifact. Suggested cleanup: point the field at `b6fbd56c...` on the next regeneration.
+
+#### 5. Code review of the owner delta `c73d1677..2d999c83`
+
+Reviewed `src/gameplay/main_game_session.cpp` (distinct `on_failed` callback passed to
+`run_script(..., on_done, ScriptRunArgs{}, on_done, on_done)`; `flow->started_tick =
+sm.tick_index()` in `run_completion`), `src/gameplay/scoring.cpp`
+(`add_or_update(category, row.value, row.value)` for the initial status-up rows, matching
+the original `MakeLevelParamsFromRow` old==new behavior confirmed above), the new tests
+(a21 `FailingScriptRunner` + `fix12_f5_gameover_script_failure_runs_shared_completion_once`
++ `fix12_f5_gameover_deferred_completion_pause_window` in
+`test_main_game_session_results.cpp`; the de-duplicated
+`fix12_f5_gameover_missing_script_runs_on_failed_shared_completion` in
+`test_story_script_runner.cpp`; a44 `growth_transition_initial_level_params_old_equals_new`
+in `test_scoring.cpp`), the refreshed pins/goldens/evidence and the owner report. The
+report is now truthful about the duplicate-test incident, the IsLevelUpOnly correction and
+the residual limitations (F5 audit static-list limitation; pre-existing
+ShowLevelUp/ShowGrowthScreen/generated-data residuals). No new behavioral defect found on
+the final head.
+
+### Changes
+
+- Helper commit `d888daf5`: deleted the duplicate 45-line `DG_TEST` block (lines 603-647) in
+  `tests/gameplay/test_story_script_runner.cpp` on `agent-58/help-fix12b`; merge commit
+  `aab05d07` merged owner `2d999c83` (owner's `1ea063f7` deleted the same block; the merge
+  is a no-op for `src/tests/tools/analysis/docs`).
+- New evidence directory `reports/evidence/fix12b/agent-58/exact_head_2d999c83/` (18 files):
+  build/configure logs summary, raw `40c8da8b` compile error, ctest, targeted tests, probe
+  v2 JSON/stdout, F5 audit JSON, duplicate guard JSON, fresh original-evidence regeneration
+  summary, original-exe disassembly excerpt, review notes, r15 traces (LF), playthrough
+  log, p20 checks summary, Python parity test summary.
+- Updated `reports/evidence/fix12b/agent-58/provenance.json` (adds `round_2_exact_head` with
+  per-file sizes/sha256) and `README.md` (round-2 index and commands).
+- Updated this report: title/pointer, §5 correction banner, handoff pointer, round-2 section.
+- No changes to `src/`, `tests/`, `tools/`, `analysis/` or `docs/` relative to owner
+  `2d999c83`.
+
+### Verification
+
+All commands run on agent-58 (`C:\dgps4-a58\repo`); evidence files are in
+`reports/evidence/fix12b/agent-58/exact_head_2d999c83/`. Key outputs:
+
+```text
+# unmodified 40c8da8b TU compile (rc=1, 2756 B)
+C:/dgps4-a58/repo/tests/test_harness.h:60:34: error: redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion'
+C:\dgps4-a58\repo\tests\gameplay\test_story_script_runner.cpp:604:9: error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'
+
+# fresh Release configure/build (40c8da8b + duplicate removed = C++ tree of 2d999c83)
+cmake -S repo -B work\build_a58_exact -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe   # rc=0
+cmake --build work\build_a58_exact -j 4   # log 730 lines, 667 progress lines [0/2]..[666/667], 0 error lines, 6 warnings
+   [471/667] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj
+   [623/667] Linking CXX executable bin\dg_gameplay_session_tests.exe
+   [666/667] Linking CXX executable bin\dg_runtime_app_tests.exe
+cmake --build work\build_a58_exact -j 4   # after merging 2d999c83: "ninja: no work to do." rc=0
+
+# ctest on merged final tree (rc=0, 26.26 s)
+100% tests passed out of 201
+
+# targeted tests
+dg_gameplay_session_tests.exe: Summary: 53/53 tests passed, 0 failed checks (rc=0)
+  9 fix12_f5_gameover_* RUN+OK, 4 fix12_bust_player_* RUN+OK
+dg_scoring_tests.exe: Summary: 18/18 tests passed, 0 failed checks (rc=0)
+dg_playthrough_tests.exe: [==========] 2 test(s) run, 0 failed (rc=0)
+dg_ps4_runtime_engine_tests: PASS (rc=0)
+dg_ps4_runtime_real_flow_tests: all checks passed ... round_hash=d4693f732f73531a (rc=0)
+dg_fix12_agent51_overkill_bridge_tests: PASS (rc=0)
+
+# probe v2
+fix12_lifecycle_probe checks=61 passed=61 failed=0
+probe json sha256=69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711 (31950 B)
+
+# F5 audit
+wb_gameover_bytecode_lift: passed 66/66
+gameover_kismet_agent23: passed 49/49
+candidate_implementation: passed 33/33
+candidate_tests: passed 6/6
+TOTAL 154/154 passed, 0 failed, skipped=[]  VERDICT PASS
+json sha256=01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537 (1982 B)
+
+# duplicate guard
+files_scanned=140 total_tests=435 distinct_names=435 duplicates=0
+RESULT PASS (rc=0)
+
+# r15 traces
+full_round: ticks=153 hash=d4693f732f73531a; 597 rows; LF sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c = committed
+--seed 12345: ticks=153 hash=d0bde3b8aeb579cc; 597 rows; LF sha256=31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf
+
+# playthrough + p20 checks
+ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 (106311 B)
+p20_trace_tool.py validate: PASS; check-golden: PASS; golden regen sha256=034fd86c... = committed
+p20_agent47_scoring_flow_audit.py: 79/79 PASS
+run_reference_flow.py: records=817 bytes=146282 sha256=6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125 runs=2 deterministic=true checks=63 passed
+p20_agent9_host_integration_check.py: PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a419bbc5... records=769
+p20_agent31_acceptance.py run --runs 2: PASS; traces identical=True sha256=['a419bbc5...', 'a419bbc5...'] bytes=[106311, 106311]
+
+# python parity tests
+test_p20*.py: Ran 150 tests ... OK (skipped=1)
+test_fix12*.py: Ran 28 tests ... OK (0 skipped locally)
+test_fix12_agent54*.py: Ran 9 tests ... OK
+
+# original-evidence regeneration
+state_probe 9 assets sha256=c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed
+gauge probe sha256=d696a9418054827ff7844ea1a79e3f49df556eaca726d8600661dcc5bb719550
+agent-23 compact Kismet: 114635 B sha256=b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae (byte-identical)
+build_f3_f4_evidence.py: 41/41; parsed identical to committed (canonical f7fa071b...)
+build_f5_evidence.py: 67/67; only field diff a23_compact_evidence_reproduction.compact_evidence_sha256 d9a11519... vs b6fbd56c...
+fix12_agent54_bust_player_cfg.py: witnesses=27/27 invariants=20/20 dead=[851, 862, 3661, 3672] digest=791a876c...
+```
+
+Limitations: PS4 console execution and live-original runtime capture remain **BLOCKED** (no
+console and no capture harness on this RDP). Original-exe disassembly was run locally on
+this RDP against `C:\dgps4-cache\original` (exe sha256 `9c657b78...`); the full original
+probe regeneration also ran locally from the same cache.
+
+### Handoff / Next steps
+
+- **a20 (integrator)**: integrate `origin/agent-13/fix12b @ 2d999c83` (or cherry-pick
+  `15b513af..2d999c83`; do **not** use `40c8da8b`). Expected post-merge results on this
+  tree: build clean, ctest 201/201, session 53/53, scoring 18/18, probe v2 61/61 (JSON
+  sha256 `69ce2103...`), F5 audit 154/154 (JSON sha256 `01952e64...`), r15 trace sha256
+  `162868c6...`, p20 trace `a419bbc5...` / golden `034fd86c...`, reference flow
+  `6c347350...`, Python tests 150/28/9 OK.
+- **a13 (owner)**: duplicate-test removal (`1ea063f7`), docs bar_round row (`e3bfee98`) and
+  guard tool (`2d999c83`) all verified on exact head; no blocking action left from this
+  review. Non-blocking suggestions: update a21's stale
+  `a23_compact_evidence_reproduction.compact_evidence_sha256` (`d9a11519...` →
+  `b6fbd56c...`) next time that evidence is regenerated; the
+  `ShowLevelUp`/`ShowGrowthScreen` handling and `challenge_choice_only` production wiring
+  remain honestly documented as pre-existing residuals, and `0x143dc77f0` helper semantics
+  (a45 vs a42) can be resolved separately without changing the do-not-wire decision.
+- **Truthful status**: final head `2d999c83` independently verified PASS for build/tests/
+  audit/probe/traces/parity tools/original evidence/original-exe review; PS4 console and
+  live-original capture remain BLOCKED.
