@@ -1,0 +1,146 @@
+fix12a helper agent-52 - a9 saved-progress bridge + a17 round write-back on fix12a tree
+========================================================================================
+Date: 2027-01-01 (host agent-52, Windows, g++ C:/mingw64/bin/g++.exe, Release, Ninja)
+Branch: agent-52/help-fix12a
+Base: origin/agent-20/fix12 f6a226f7 (a20 WIP: a6 retry-save state machine)
+Commits on top:
+  577c79b6  cherry-pick -x of a9 f8db4ee9 (saved-progress -> session bridge F2/F7)
+  0c580047  cherry-pick -x of a17 75c2f4aa (post-round fam_won/endings write-back)
+  ee6133ae  pin adaptation on this tree + regenerated a9 audit json + a53 evidence
+            + independent exe/Kismet/port audit tool + json
+  (report commit follows)
+
+1. Build
+--------
+cmake --build build --parallel 8
+-> 675/675 [exit=0] (build dir configured for C:/dgps4-a52/repo, Release/Ninja/g++)
+
+2. saved-progress bridge + a17 write-back regression test
+---------------------------------------------------------
+build\bin\dg_fix12_agent9_saved_progress_bridge_tests.exe
+-> dg_fix12_agent9_saved_progress_bridge_tests: all passed (exit 0)
+
+A/B regression probe (agent-52 on f6a226f7 lineage):
+Temporarily replaced search_runtime->apply_round_progress_to_saved_profile(round_fam_won,
+round_achieved) in launch_gameplay with a no-op, rebuilt target, ran test; restored file,
+rebuilt, reran. Outputs:
+  [write-back disabled] exit=1
+    FAIL tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp:533:
+         !status.gameplay_persisted_has_won_against_fam
+    FAIL ...:539: !persisted.has_won_against_fam
+    FAIL ...:553: !rstatus.gameplay_saved_has_won_against_fam
+    FAIL ...:554: rstatus.gameplay_trace_hash == std::string("c187ff5fc44a2794")
+      actual:   1d486cb5e46d0a75
+      expected: c187ff5fc44a2794
+    dg_fix12_agent9_saved_progress_bridge_tests: 4 failure(s)
+  [write-back restored] exit=0
+    dg_fix12_agent9_saved_progress_bridge_tests: all passed
+This reproduces the a17 gap on the fix12a lineage: without write-back a seeded won profile
+keeps has_won_against_fam=true after the round's GameOver Retry reset, and the reloaded
+Continue launch runs the repeat-win trace (1d486cb5e46d0a75) instead of the Reset-cleared
+first-win trace (c187ff5fc44a2794).
+
+3. a9 audit tool (static + executable)
+--------------------------------------
+python tools\parity\fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir build
+  --work-dir <temp>\a9audit_work
+  --out reports\evidence\fix12\agent-9\fix12_agent9_save_load_f2_f7_audit.json
+-> dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26 skipped=0 errors=0 (exit 0)
+
+Pins adapted on f6a226f7 lineage (measured from freshly built binaries, see 4):
+  FRESH_TRACE_HASH    = c187ff5fc44a2794
+  ALT_TRACE_HASH      = 607f895985e17c6e
+  PLAYTHROUGH_SHA     = bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2
+  playthrough records = 770 / body_records = 768
+
+python -m unittest discover -s tests\parity -p "test_fix12_agent9_save_load_f2_f7_audit.py" -v
+-> Ran 19 tests in 0.216s, OK
+
+4. Fresh measured pins on this tree
+-----------------------------------
+build\bin\dg_gameplay_session_trace.exe full_round --seed 20261229
+-> 598|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+   ticks=153
+   hash=c187ff5fc44a2794
+build\bin\dg_gameplay_session_trace.exe full_round --seed 12345
+-> ticks=153 hash=607f895985e17c6e
+build\bin\dg_playthrough.exe --seed 20261229
+-> ok=1 records=770 body_records=768 final_tick=2795 final_screen=load
+   sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2
+(These values match the base f6a226f7 trace drift reported independently by a6/a56;
+ a9+a17 do not change the fresh-profile trace.)
+
+5. Independent original-exe + Kismet + port audit (agent-52)
+------------------------------------------------------------
+python tools\parity\fix12a_agent52_polarity_bridge_audit.py --repo-root . ^
+  --original-root C:\dgps4-cache\original ^
+  --out reports\evidence\fix12a\agent-52\fix12a_agent52_polarity_bridge_audit.json
+-> fix12a-agent52-polarity-bridge: checked=42 passed=42 failed=0 -> PASS (exit 0)
+
+Original exe re-read on this RDP:
+  C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\
+    PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  bytes=151393064
+  sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  PE base 0x140000000; exec table file offset 0x7918510 entry 101 (0x7918b60)
+  = MarkFamWon -> thunk 0x144d248f0; callq @0x144d2490e rel32 resolves to
+  impl 0x144e0d530; movb %al,(%rbx) @0x144d24913.
+  impl bytes verified: 0x144e0d53a movq 0x3d8(%rcx),%rbx; 0x144e0d5d2
+  cmpb $0,0x1b8(%rbx); 0x144e0d5d9 je 0x144e0d5e8; 0x144e0d5db xor al,al;
+  0x144e0d5e7 ret (already set -> false); 0x144e0d5e8 movb $1,0x1b8(%rbx);
+  0x144e0d5f6 jne 0x144e0d615; 0x144e0d61a movb $1,%al; 0x144e0d621 ret
+  (newly set -> true); reset 0x144e106f0: 0x144e10700 xor esi,esi;
+  0x144e1075a movb %sil,0x1b8(%rdi) (clears bFamWon).
+Kismet excerpt (reports/evidence/fix12/agent-53/bustbartender_markfamwon_kismet_excerpt.json,
+source blob sha256 6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334):
+  @4349 MarkFamWon -> CallFunc_MarkFamWon_ReturnValue; @4391 Temp_bool_Variable;
+  @4410 Temp_object_Variable_1=CS_EVENT_010_00; @4429 Temp_object_Variable_2=
+  CS_Battle_Win; @4546 SwitchValue(Temp_bool_Variable) true->CS_EVENT_010_00,
+  false->CS_Battle_Win, CBS_AsyncAction_RunScript:RunScriptAsync;
+  @6117 JumpIfNot bIsRecoverCoinFlip -> @6168 Bust (Start CoinFlip @6153 opt-in).
+Port source checks (42/42): BustBartenderState::on_enter samples mark_fam_won()
+once into mark_fam_won_result and selects mark_fam_won_result ? CS_EVENT_010_00 :
+CS_Battle_Win; no inverted selector; recover-coin-flip gate precedes MarkFamWon;
+HideCoinUI -> out_coin_ui("WB_MainGame"); restore_saved_progress sets fam_won and
+dedup-appends endings; ResetProgressForNewGame/StartNewGameWithDifficulty clear
+fam_won only; SearchRuntime::apply_round_progress_to_saved_profile writes both
+directions + appends endings; begin_new_game resets before save; launch_gameplay
+seeds before round and writes back + persists after round; RuntimeEngineStatus
+bridge fields; test pins bridge + write-back.
+
+a53's own audit script (tools/parity/fix12_agent53_f2_markfamwon_polarity_audit.py
+from commit c0a1ebed) run from temp against this tree:
+  checked=36 passed=32 failed=4 -> 4 failures are style/naming only:
+  port.newly_won_sampled_before_mark (expects !fam_won() before mark_fam_won()),
+  port.selector_newly_won_true_cs_event_010_00 / port.trace_uses_markfamwon_return
+  / port.mapping_matches_original_kismet (expect variable name newly_fam_won).
+  The fix12a tree uses mark_fam_won_result with identical semantics; all exe (17)
+  and Kismet (11) checks pass. Integrator: if cherry-picking a53's tool, adapt the
+  variable name, or use tools/parity/fix12a_agent52_polarity_bridge_audit.py.
+
+A53 evidence carried (from commit c0a1ebed, verbatim):
+  sha256 c5a1cfbfffd00efce2ad7e7daff9ab5c55e4de0ac4c25d2584362d76c7822734
+    reports/evidence/fix12/agent-53/f2_markfamwon_polarity_audit.json
+  sha256 842061bcab216e5e6953c21b39e004a45130ad2257c3246c9af10bea657ea8a8
+    reports/evidence/fix12/agent-53/bustbartender_markfamwon_kismet_excerpt.json
+
+6. Full ctest
+-------------
+cd build; ctest --output-on-failure -j8
+-> 97% tests passed, 6 tests failed out of 205 (exit 8)
+   dg_fix12_agent9_saved_progress_bridge_tests (new, #194) Passed 5.11 s
+Inherited stale-pin failures present on base f6a226f7 (all are 597/a6ce/581e vs
+actual 598/c187ff5fc44a2794/607f895985e17c6e or playthrough 769/767 vs 770/768):
+  139 gameplay.session_controller
+  188 dg_ps4_runtime_real_flow_tests
+  189 dg_ps4_runtime_engine_tests
+  193 dg_fix12_agent51_overkill_bridge_tests
+  203 dg_playthrough_tests
+  204 dg_playthrough_cli
+Pin consistency audit (read-only):
+  python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir build
+-> pins: 39 checked, 22 stale/missing (same count as base f6a226f7 reported by a6);
+   committed p20 trace/golden still 769/767 f1d10cba vs actual 770/768 bedc572f.
+   This helper slice adapted only its own pins (bridge test + a9 audit tool/json);
+   final pins must be refreshed ONCE by the integrator on the merged final head
+   (a6's decoded-order fix also changes r15 hash to 4ad6ae2c8637439e per a6 report).
