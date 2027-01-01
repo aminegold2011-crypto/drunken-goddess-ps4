@@ -1,0 +1,1531 @@
+{
+ "schema": "a54-tam23-independent-verify/2",
+ "baseline": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "markers_total": 23496,
+  "zero_error": 277,
+  "zero_error_zero_markers": 271,
+  "zero_error_nonzero_markers": [
+   [
+    "Cpp2ILInjected/Cpp2ILHelpers.cs",
+    1
+   ],
+   [
+    "PCManager.cs",
+    2
+   ],
+   [
+    "Reception/Data/TouchEffectTable.cs",
+    8
+   ],
+   [
+    "Reception/Data/TouchPermissionTable.cs",
+    5
+   ],
+   [
+    "Reception/Data/TouchPoseTable.cs",
+    17
+   ],
+   [
+    "TMPro/TMP_PhoneNumberValidator.cs",
+    3
+   ]
+  ],
+  "compile_real_summary_zero_zero": 271
+ },
+ "final": {
+  "errors": 12138,
+  "files_with_errors": 78,
+  "files_zero_error": 310,
+  "markers_total": 21901,
+  "zero_error": 310,
+  "zero_error_zero_markers": 304,
+  "compile_real_summary_zero_zero": 304
+ },
+ "owner_final_summary": {
+  "after": {
+   "errors": 12138,
+   "files_with_errors": 78,
+   "files_zero_error": 310,
+   "files_zero_error_zero_markers": 304,
+   "markers_total": 21901,
+   "hard_markers_total": 0
+  },
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "total_delta": {
+   "errors": -711,
+   "markers": -1595
+  }
+ },
+ "summary_matches_owner": {
+  "errors": true,
+  "files_with_errors": true,
+  "files_zero_error": true,
+  "markers_total": true
+ },
+ "targets": {
+  "ActionOrderManager.cs": {
+   "before_errors": 15,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "delta_errors": -15,
+   "delta_markers": 0,
+   "sha256_override": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+   "sha256_owner_verify": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+    "bytes": 52651,
+    "lines": 2059,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 14,
+    "artifacts": {
+     "throw new NullReferenceException": 1
+    },
+    "artifacts_code_lines": {
+     "throw new NullReferenceException": 1
+    }
+   }
+  },
+  "BraPeekSlider.cs": {
+   "before_errors": 16,
+   "after_errors": 0,
+   "before_markers": 57,
+   "after_markers": 0,
+   "delta_errors": -16,
+   "delta_markers": -57,
+   "sha256_override": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+   "sha256_owner_verify": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+    "bytes": 14569,
+    "lines": 557,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 10,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "BubbleLine.cs": {
+   "before_errors": 20,
+   "after_errors": 0,
+   "before_markers": 49,
+   "after_markers": 0,
+   "delta_errors": -20,
+   "delta_markers": -49,
+   "sha256_override": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+   "sha256_owner_verify": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+   "sha256_match": false,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+    "bytes": 5310,
+    "lines": 248,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 4,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "ButtonHoverScale.cs": {
+   "before_errors": 18,
+   "after_errors": 0,
+   "before_markers": 23,
+   "after_markers": 0,
+   "delta_errors": -18,
+   "delta_markers": -23,
+   "sha256_override": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+   "sha256_owner_verify": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+    "bytes": 3656,
+    "lines": 124,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 1,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "CharacterInteractionMenu.cs": {
+   "before_errors": 11,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "delta_errors": -11,
+   "delta_markers": 0,
+   "sha256_override": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+   "sha256_owner_verify": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+   "sha256_match": false,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+    "bytes": 13511,
+    "lines": 504,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 10,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "CustomerManager.cs": {
+   "before_errors": 29,
+   "after_errors": 0,
+   "before_markers": 69,
+   "after_markers": 0,
+   "delta_errors": -29,
+   "delta_markers": -69,
+   "sha256_override": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+   "sha256_owner_verify": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+   "sha256_match": false,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+    "bytes": 5694,
+    "lines": 200,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 5,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "FaceZoom.cs": {
+   "before_errors": 22,
+   "after_errors": 0,
+   "before_markers": 46,
+   "after_markers": 0,
+   "delta_errors": -22,
+   "delta_markers": -46,
+   "sha256_override": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+   "sha256_owner_verify": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+   "sha256_match": false,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+    "bytes": 7513,
+    "lines": 306,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 6,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "FadeInOut.cs": {
+   "before_errors": 29,
+   "after_errors": 0,
+   "before_markers": 82,
+   "after_markers": 0,
+   "delta_errors": -29,
+   "delta_markers": -82,
+   "sha256_override": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+   "sha256_owner_verify": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+    "bytes": 6949,
+    "lines": 238,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 7,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "Hstatus1Manager.cs": {
+   "before_errors": 4,
+   "after_errors": 0,
+   "before_markers": 29,
+   "after_markers": 0,
+   "delta_errors": -4,
+   "delta_markers": -29,
+   "sha256_override": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+   "sha256_owner_verify": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+    "bytes": 12377,
+    "lines": 389,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 4,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "before_errors": 33,
+   "after_errors": 0,
+   "before_markers": 30,
+   "after_markers": 0,
+   "delta_errors": -33,
+   "delta_markers": -30,
+   "sha256_override": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+   "sha256_owner_verify": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+    "bytes": 7150,
+    "lines": 286,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 4,
+    "artifacts": {
+     "throw new NullReferenceException": 2
+    },
+    "artifacts_code_lines": {
+     "throw new NullReferenceException": 1
+    }
+   }
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "before_errors": 12,
+   "after_errors": 0,
+   "before_markers": 32,
+   "after_markers": 0,
+   "delta_errors": -12,
+   "delta_markers": -32,
+   "sha256_override": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+   "sha256_owner_verify": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+    "bytes": 6398,
+    "lines": 244,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 6,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "LockerMiniGame/LobbyLockerDoors.cs": {
+   "before_errors": 35,
+   "after_errors": 0,
+   "before_markers": 49,
+   "after_markers": 0,
+   "delta_errors": -35,
+   "delta_markers": -49,
+   "sha256_override": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+   "sha256_owner_verify": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+    "bytes": 8455,
+    "lines": 325,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 4,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "LockerMiniGame/LockerEntryDoor.cs": {
+   "before_errors": 11,
+   "after_errors": 0,
+   "before_markers": 32,
+   "after_markers": 0,
+   "delta_errors": -11,
+   "delta_markers": -32,
+   "sha256_override": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+   "sha256_owner_verify": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+    "bytes": 5573,
+    "lines": 248,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 0,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "before_errors": 10,
+   "after_errors": 0,
+   "before_markers": 37,
+   "after_markers": 0,
+   "delta_errors": -10,
+   "delta_markers": -37,
+   "sha256_override": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+   "sha256_owner_verify": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+    "bytes": 16020,
+    "lines": 587,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 3,
+    "artifacts": {
+     "throw new NullReferenceException": 5
+    },
+    "artifacts_code_lines": {
+     "throw new NullReferenceException": 4
+    }
+   }
+  },
+  "MassageGaugeUI.cs": {
+   "before_errors": 34,
+   "after_errors": 0,
+   "before_markers": 102,
+   "after_markers": 0,
+   "delta_errors": -34,
+   "delta_markers": -102,
+   "sha256_override": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+   "sha256_owner_verify": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+    "bytes": 19726,
+    "lines": 692,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 14,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "MassageRejection.cs": {
+   "before_errors": 22,
+   "after_errors": 0,
+   "before_markers": 85,
+   "after_markers": 0,
+   "delta_errors": -22,
+   "delta_markers": -85,
+   "sha256_override": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+   "sha256_owner_verify": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+   "sha256_match": false,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+    "bytes": 5793,
+    "lines": 209,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 8,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "PainFlash.cs": {
+   "before_errors": 37,
+   "after_errors": 0,
+   "before_markers": 48,
+   "after_markers": 0,
+   "delta_errors": -37,
+   "delta_markers": -48,
+   "sha256_override": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+   "sha256_owner_verify": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+    "bytes": 11410,
+    "lines": 347,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 9,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "PoseChangeTalk.cs": {
+   "before_errors": 15,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "delta_errors": -15,
+   "delta_markers": 0,
+   "sha256_override": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+   "sha256_owner_verify": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+    "bytes": 10474,
+    "lines": 328,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 5,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "Reception/Controllers/DanaAssShakeVisual.cs": {
+   "before_errors": 12,
+   "after_errors": 0,
+   "before_markers": 25,
+   "after_markers": 0,
+   "delta_errors": -12,
+   "delta_markers": -25,
+   "sha256_override": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+   "sha256_owner_verify": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+   "sha256_match": false,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+    "bytes": 5174,
+    "lines": 185,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 5,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "Reception/Controllers/DanaExpressionRotator.cs": {
+   "before_errors": 28,
+   "after_errors": 0,
+   "before_markers": 55,
+   "after_markers": 0,
+   "delta_errors": -28,
+   "delta_markers": -55,
+   "sha256_override": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+   "sha256_owner_verify": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+    "bytes": 4885,
+    "lines": 128,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 4,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "Reception/Controllers/GameStateManager.cs": {
+   "before_errors": 24,
+   "after_errors": 0,
+   "before_markers": 56,
+   "after_markers": 0,
+   "delta_errors": -24,
+   "delta_markers": -56,
+   "sha256_override": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+   "sha256_owner_verify": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+    "bytes": 21239,
+    "lines": 635,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 14,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "Reception/Controllers/GuestRoutineController.cs": {
+   "before_errors": 19,
+   "after_errors": 0,
+   "before_markers": 87,
+   "after_markers": 0,
+   "delta_errors": -19,
+   "delta_markers": -87,
+   "sha256_override": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+   "sha256_owner_verify": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+    "bytes": 25092,
+    "lines": 867,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 27,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "Reception/Controllers/TouchRefuseCoverRules.cs": {
+   "before_errors": 2,
+   "after_errors": 0,
+   "before_markers": 48,
+   "after_markers": 0,
+   "delta_errors": -2,
+   "delta_markers": -48,
+   "sha256_override": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+   "sha256_owner_verify": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+    "bytes": 5566,
+    "lines": 195,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 7,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "Reception/Data/GameState.cs": {
+   "before_errors": 17,
+   "after_errors": 0,
+   "before_markers": 55,
+   "after_markers": 0,
+   "delta_errors": -17,
+   "delta_markers": -55,
+   "sha256_override": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+   "sha256_owner_verify": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+    "bytes": 11917,
+    "lines": 616,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 4,
+    "artifacts": {
+     "(nint)0 == 0": 2
+    },
+    "artifacts_code_lines": {}
+   }
+  },
+  "SaveLoadPanel.cs": {
+   "before_errors": 30,
+   "after_errors": 0,
+   "before_markers": 36,
+   "after_markers": 0,
+   "delta_errors": -30,
+   "delta_markers": -36,
+   "sha256_override": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+   "sha256_owner_verify": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+    "bytes": 5011,
+    "lines": 259,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 0,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "SaveSlot.cs": {
+   "before_errors": 24,
+   "after_errors": 0,
+   "before_markers": 47,
+   "after_markers": 0,
+   "delta_errors": -24,
+   "delta_markers": -47,
+   "sha256_override": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+   "sha256_owner_verify": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+   "sha256_match": false,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+    "bytes": 14682,
+    "lines": 429,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 18,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "TMPro/Examples/Benchmark01_UGUI.cs": {
+   "before_errors": 19,
+   "after_errors": 0,
+   "before_markers": 79,
+   "after_markers": 0,
+   "delta_errors": -19,
+   "delta_markers": -79,
+   "sha256_override": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+   "sha256_owner_verify": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+    "bytes": 4440,
+    "lines": 170,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 2,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "TMPro/Examples/TMP_TextSelector_A.cs": {
+   "before_errors": 25,
+   "after_errors": 0,
+   "before_markers": 84,
+   "after_markers": 0,
+   "delta_errors": -25,
+   "delta_markers": -84,
+   "sha256_override": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+   "sha256_owner_verify": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+    "bytes": 4067,
+    "lines": 114,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 1,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "TipToast.cs": {
+   "before_errors": 19,
+   "after_errors": 0,
+   "before_markers": 57,
+   "after_markers": 0,
+   "delta_errors": -19,
+   "delta_markers": -57,
+   "sha256_override": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+   "sha256_owner_verify": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+    "bytes": 3588,
+    "lines": 156,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 3,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "WRMY/Legal/LicenseMenu.cs": {
+   "before_errors": 19,
+   "after_errors": 0,
+   "before_markers": 33,
+   "after_markers": 0,
+   "delta_errors": -19,
+   "delta_markers": -33,
+   "sha256_override": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+   "sha256_owner_verify": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+    "bytes": 7077,
+    "lines": 303,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 5,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "WRMY/Lobby/FertilityPulse.cs": {
+   "before_errors": 31,
+   "after_errors": 0,
+   "before_markers": 128,
+   "after_markers": 0,
+   "delta_errors": -31,
+   "delta_markers": -128,
+   "sha256_override": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+   "sha256_owner_verify": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+    "bytes": 6549,
+    "lines": 220,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 5,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "WRMY/Lobby/LobbyEasterEggs.cs": {
+   "before_errors": 1,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "delta_errors": -1,
+   "delta_markers": 0,
+   "sha256_override": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+   "sha256_owner_verify": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+    "bytes": 17888,
+    "lines": 641,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 2,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  },
+  "WRMY/Lobby/MapClickGuard.cs": {
+   "before_errors": 13,
+   "after_errors": 0,
+   "before_markers": 35,
+   "after_markers": 0,
+   "delta_errors": -13,
+   "delta_markers": -35,
+   "sha256_override": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+   "sha256_owner_verify": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+   "sha256_match": true,
+   "clean_0e_0mk": true,
+   "scan": {
+    "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+    "bytes": 4093,
+    "lines": 124,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 7,
+    "artifacts": {},
+    "artifacts_code_lines": {}
+   }
+  }
+ },
+ "targets_count": 33,
+ "bad_targets": [
+  "BubbleLine.cs",
+  "CharacterInteractionMenu.cs",
+  "CustomerManager.cs",
+  "FaceZoom.cs",
+  "MassageRejection.cs",
+  "Reception/Controllers/DanaAssShakeVisual.cs",
+  "SaveSlot.cs"
+ ],
+ "overrides_on_disk": [
+  "ActionOrderManager.cs",
+  "BraPeekSlider.cs",
+  "BubbleLine.cs",
+  "ButtonHoverScale.cs",
+  "CharacterInteractionMenu.cs",
+  "CustomerManager.cs",
+  "FaceZoom.cs",
+  "FadeInOut.cs",
+  "Hstatus1Manager.cs",
+  "LockerMiniGame/ArinFaceScript.cs",
+  "LockerMiniGame/ArinStandingLook.cs",
+  "LockerMiniGame/LobbyLockerDoors.cs",
+  "LockerMiniGame/LockerEntryDoor.cs",
+  "LockerMiniGame/LockerLobbyReturn.cs",
+  "MassageGaugeUI.cs",
+  "MassageRejection.cs",
+  "PainFlash.cs",
+  "PoseChangeTalk.cs",
+  "Reception/Controllers/DanaAssShakeVisual.cs",
+  "Reception/Controllers/DanaExpressionRotator.cs",
+  "Reception/Controllers/GameStateManager.cs",
+  "Reception/Controllers/GuestRoutineController.cs",
+  "Reception/Controllers/TouchRefuseCoverRules.cs",
+  "Reception/Data/GameState.cs",
+  "SaveLoadPanel.cs",
+  "SaveSlot.cs",
+  "TMPro/Examples/Benchmark01_UGUI.cs",
+  "TMPro/Examples/TMP_TextSelector_A.cs",
+  "TipToast.cs",
+  "WRMY/Legal/LicenseMenu.cs",
+  "WRMY/Lobby/FertilityPulse.cs",
+  "WRMY/Lobby/LobbyEasterEggs.cs",
+  "WRMY/Lobby/MapClickGuard.cs"
+ ],
+ "non_target_changes": {
+  "ArinRequest.cs": {
+   "before_errors": 387,
+   "after_errors": 385,
+   "delta_errors": -2,
+   "before_markers": 873,
+   "after_markers": 873,
+   "delta_markers": 0
+  },
+  "FaceController.cs": {
+   "before_errors": 147,
+   "after_errors": 145,
+   "delta_errors": -2,
+   "before_markers": 185,
+   "after_markers": 185,
+   "delta_markers": 0
+  },
+  "LockerMiniGame/ArinLobbyFlow.cs": {
+   "before_errors": 84,
+   "after_errors": 74,
+   "delta_errors": -10,
+   "before_markers": 146,
+   "after_markers": 146,
+   "delta_markers": 0
+  },
+  "MassageTutorial.cs": {
+   "before_errors": 420,
+   "after_errors": 402,
+   "delta_errors": -18,
+   "before_markers": 639,
+   "after_markers": 639,
+   "delta_markers": 0
+  },
+  "PartCondition.cs": {
+   "before_errors": 118,
+   "after_errors": 106,
+   "delta_errors": -12,
+   "before_markers": 194,
+   "after_markers": 194,
+   "delta_markers": 0
+  },
+  "RageReaction.cs": {
+   "before_errors": 159,
+   "after_errors": 150,
+   "delta_errors": -9,
+   "before_markers": 278,
+   "after_markers": 278,
+   "delta_markers": 0
+  },
+  "SleepCutController.cs": {
+   "before_errors": 248,
+   "after_errors": 246,
+   "delta_errors": -2,
+   "before_markers": 391,
+   "after_markers": 391,
+   "delta_markers": 0
+  }
+ },
+ "regressions": {},
+ "marker_regressions": {},
+ "total_delta_errors": -711,
+ "total_delta_markers": -1595,
+ "conservation": {
+  "target_delta_errors": -656,
+  "non_target_delta_errors": -55,
+  "total_delta_errors": -711,
+  "conserved_errors": true,
+  "target_delta_markers": -1595,
+  "non_target_delta_markers": 0,
+  "total_delta_markers": -1595,
+  "conserved_markers": true,
+  "owner_target_delta_errors": -656,
+  "owner_target_delta_markers": -1595
+ },
+ "blocked": {
+  "WRMY/Lobby/MeasureBody.cs": {
+   "status": "BLOCKED_IL_LOSS",
+   "in_overrides": false,
+   "before_errors": 4,
+   "after_errors": 4,
+   "before_markers": 72,
+   "after_markers": 72,
+   "unchanged_from_baseline": true
+  },
+  "Reception/Controllers/DanaArmSelector.cs": {
+   "status": "BLOCKED_IL_LOSS",
+   "in_overrides": false,
+   "before_errors": 4,
+   "after_errors": 4,
+   "before_markers": 59,
+   "after_markers": 59,
+   "unchanged_from_baseline": true
+  },
+  "Reception/Utils/GuestDebugUI.cs": {
+   "status": "BLOCKED_IL_LOSS",
+   "in_overrides": false,
+   "before_errors": 5,
+   "after_errors": 5,
+   "before_markers": 20,
+   "after_markers": 20,
+   "unchanged_from_baseline": true
+  }
+ },
+ "hard_markers": {
+  "total": 0,
+  "files": {}
+ },
+ "override_artifacts": {
+  "ActionOrderManager.cs": {
+   "throw new NullReferenceException": 1
+  },
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "throw new NullReferenceException": 2
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "throw new NullReferenceException": 5
+  },
+  "Reception/Data/GameState.cs": {
+   "(nint)0 == 0": 2
+  }
+ },
+ "override_artifacts_code_lines": {
+  "ActionOrderManager.cs": {
+   "throw new NullReferenceException": 1
+  },
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "throw new NullReferenceException": 1
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "throw new NullReferenceException": 4
+  }
+ },
+ "override_markers_nonzero": {},
+ "override_hypothesis_zero": [
+  "LockerMiniGame/LockerEntryDoor.cs",
+  "SaveLoadPanel.cs"
+ ],
+ "override_hypothesis_counts": {
+  "ActionOrderManager.cs": 14,
+  "BraPeekSlider.cs": 10,
+  "BubbleLine.cs": 4,
+  "ButtonHoverScale.cs": 1,
+  "CharacterInteractionMenu.cs": 10,
+  "CustomerManager.cs": 5,
+  "FaceZoom.cs": 6,
+  "FadeInOut.cs": 7,
+  "Hstatus1Manager.cs": 4,
+  "LockerMiniGame/ArinFaceScript.cs": 4,
+  "LockerMiniGame/ArinStandingLook.cs": 6,
+  "LockerMiniGame/LobbyLockerDoors.cs": 4,
+  "LockerMiniGame/LockerEntryDoor.cs": 0,
+  "LockerMiniGame/LockerLobbyReturn.cs": 3,
+  "MassageGaugeUI.cs": 14,
+  "MassageRejection.cs": 8,
+  "PainFlash.cs": 9,
+  "PoseChangeTalk.cs": 5,
+  "Reception/Controllers/DanaAssShakeVisual.cs": 5,
+  "Reception/Controllers/DanaExpressionRotator.cs": 4,
+  "Reception/Controllers/GameStateManager.cs": 14,
+  "Reception/Controllers/GuestRoutineController.cs": 27,
+  "Reception/Controllers/TouchRefuseCoverRules.cs": 7,
+  "Reception/Data/GameState.cs": 4,
+  "SaveLoadPanel.cs": 0,
+  "SaveSlot.cs": 18,
+  "TMPro/Examples/Benchmark01_UGUI.cs": 2,
+  "TMPro/Examples/TMP_TextSelector_A.cs": 1,
+  "TipToast.cs": 3,
+  "WRMY/Legal/LicenseMenu.cs": 5,
+  "WRMY/Lobby/FertilityPulse.cs": 5,
+  "WRMY/Lobby/LobbyEasterEggs.cs": 2,
+  "WRMY/Lobby/MapClickGuard.cs": 7
+ },
+ "a54_attribution": {
+  "ActionOrderManager.cs": {
+   "owner_sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+   "a54_branch_sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+   "byte_identical": true
+  },
+  "CharacterInteractionMenu.cs": {
+   "owner_sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+   "a54_branch_sha256": "1dbf2916d1f2ac76eaa54cce379a05aaed05ba9157406012a722740a7457c1c6",
+   "byte_identical": false,
+   "diff_lines": [
+    "--- ",
+    "+++ ",
+    "@@ -0,0 +1,8 @@",
+    "+// tam23 audit annotation (HYPOTHESIS): a53 independent uninit-read-local scan of lifted",
+    "+// CharacterInteractionMenu.il found 8 methods / 20 locals read without stores:",
+    "+// <OnSecretCode_Dana>b__53_0 local 16 (object); Update local 24 (Vector2); IsPointerOver local 9",
+    "+// (Vector2); OpenArinMenu local 9 (Vector2); BuildMenu locals 7/12/16/26/39/42/53/54;",
+    "+// BuildArinOptions local 22 (int); BuildDanaOptions locals 30/32 (int); ShowReceptionTimeChoice",
+    "+// locals 40/46 (object), 56 (Action<int>), 57 (string), 58 (IList<bool>).",
+    "+// The candidate restores the lost Input.mousePosition Vector2, boxed String.Format args,",
+    "+// font/ChoiceOverlay arguments and menu option/action operands; these are HYPOTHESIS (IL loss).",
+    "@@ -161,0 +170 @@",
+    "+\t// HYPOTHESIS (tam23 annotation): lifted IL local 24 (Vector2) read uninitialised; restored as Input.mousePosition for RectangleContainsScreenPoint.",
+    "@@ -200,0 +210 @@",
+    "+\t// HYPOTHESIS (tam23 annotation): lifted IL local 9 (Vector2) read uninitialised; restored as Input.mousePosition.",
+    "@@ -223,0 +234 @@",
+    "+\t// HYPOTHESIS (tam23 annotation): lifted IL local 9 (Vector2) read uninitialised; restored as arinBase.anchoredPosition + arinMenuOffset.",
+    "@@ -286,0 +298 @@",
+    "+\t// HYPOTHESIS (tam23 annotation): lifted IL locals 7/12/16/26/39/42/53/54 (object/Transform/enumerator/Action) read uninitialised; restored from option.action, option.label/icon, Instantiate(optionButtonPrefab, container) and Setup callback.",
+    "@@ -306,0 +319 @@",
+    "+\t// HYPOTHESIS (tam23 annotation): lifted IL local 22 (int) read uninitialised; restored from the menu option list count/condition.",
+    "@@ -317,0 +331 @@",
+    "+\t// HYPOTHESIS (tam23 annotation): lifted IL locals 30/32 (int) read uninitialised; restored from DataManager.instance.nowPlayer._shopState comparisons.",
+    "@@ -395,0 +410 @@",
+    "+\t// HYPOTHESIS (tam23 annotation): lifted lambda <OnSecretCode_Dana>b__53_0 local 16 (object) read uninitialised; restored from the boxed String.Format(UIText.Get(\"ui.secret.success\"), maxObedienceLevel) argument.",
+    "@@ -430,0 +446 @@",
+    "+\t// HYPOTHESIS (tam23 annotation): lifted IL locals 40/46 (object), 56 (Action<int>), 57 (string), 58 (IList<bool>) read uninitialised; restored as ChoiceOverlay.Show(transform, choiceRowSprite, font, list, callback, UIText.Get(\"ui.reception.time.title\"), list2)."
+   ],
+   "diff_added": 16,
+   "diff_removed": 0,
+   "code_lines_identical": true
+  },
+  "PoseChangeTalk.cs": {
+   "owner_sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+   "a54_branch_sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+   "byte_identical": true
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "owner_sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+   "a54_branch_sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+   "byte_identical": true
+  },
+  "Reception/Controllers/TouchRefuseCoverRules.cs": {
+   "owner_sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+   "a54_branch_sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+   "byte_identical": true
+  },
+  "WRMY/Lobby/LobbyEasterEggs.cs": {
+   "owner_sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+   "a54_branch_sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+   "byte_identical": true
+  },
+  "WRMY/Lobby/MapClickGuard.cs": {
+   "owner_sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+   "a54_branch_sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+   "byte_identical": true
+  }
+ },
+ "a54_rejected_absent_from_owner_overrides": {
+  "WRMY/Lobby/MeasureBody.cs": true,
+  "Reception/Controllers/DanaArmSelector.cs": true,
+  "Reception/Utils/GuestDebugUI.cs": true
+ },
+ "baseline_map_compare_with_owner": {
+  "per_file_errors_equal": true,
+  "per_file_markers_equal": true,
+  "owner_summary_files_zero_error_zero_markers": 275,
+  "fresh_compile_real_summary_files_zero_error_zero_markers": 271,
+  "computed_from_maps": 271,
+  "committed_baseline_summary": 275,
+  "explanation": "Owner summary/committed baseline says 275 zero-error+0-marker; per-file maps give 271 (277 zero-error files minus 6 zero-error files with 1/2/8/5/17/3 active markers: Cpp2ILInjected/Cpp2ILHelpers.cs, PCManager.cs, Reception/Data/TouchEffectTable.cs, TouchPermissionTable.cs, TouchPoseTable.cs, TMPro/TMP_PhoneNumberValidator.cs). Matches agent-42 17:48Z finding (tam13 compile_after.json relative-src path quirk). Errors/markers and final after-state 304 are unaffected."
+ },
+ "owner_final_verify_map_compare": {
+  "target_metric_diffs": [],
+  "owner_non_target_changes": {
+   "ArinRequest.cs": {
+    "before_errors": 387,
+    "after_errors": 385,
+    "delta_errors": -2
+   },
+   "FaceController.cs": {
+    "before_errors": 147,
+    "after_errors": 145,
+    "delta_errors": -2
+   },
+   "LockerMiniGame/ArinLobbyFlow.cs": {
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta_errors": -10
+   },
+   "MassageTutorial.cs": {
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta_errors": -18
+   },
+   "PartCondition.cs": {
+    "before_errors": 118,
+    "after_errors": 106,
+    "delta_errors": -12
+   },
+   "RageReaction.cs": {
+    "before_errors": 159,
+    "after_errors": 150,
+    "delta_errors": -9
+   },
+   "SleepCutController.cs": {
+    "before_errors": 248,
+    "after_errors": 246,
+    "delta_errors": -2
+   }
+  },
+  "mine_non_target_changes": {
+   "ArinRequest.cs": [
+    -2,
+    0
+   ],
+   "FaceController.cs": [
+    -2,
+    0
+   ],
+   "LockerMiniGame/ArinLobbyFlow.cs": [
+    -10,
+    0
+   ],
+   "MassageTutorial.cs": [
+    -18,
+    0
+   ],
+   "PartCondition.cs": [
+    -12,
+    0
+   ],
+   "RageReaction.cs": [
+    -9,
+    0
+   ],
+   "SleepCutController.cs": [
+    -2,
+    0
+   ]
+  },
+  "owner_flags": {
+   "all_targets_clean": true,
+   "zero_regressions": true,
+   "regressions": [],
+   "marker_regressions": [],
+   "hard_regressions": [],
+   "conservation": {
+    "target_delta_errors": -656,
+    "non_target_delta_errors": -55,
+    "total_delta_errors": -711,
+    "conserved": true
+   }
+  },
+  "note": "Per-file error/marker maps of my fresh after-tree equal owner final_overrides_verify targets; baseline maps equal owner baseline."
+ },
+ "owner_stale_sha256_files": {
+  "count": 7,
+  "files": {
+   "BubbleLine.cs": {
+    "delivered_sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+    "delivered_bytes": 5310,
+    "delivered_lines": 247,
+    "owner_evidence_sha256": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+    "owner_evidence_bytes": 5557,
+    "owner_evidence_lines": 248,
+    "owner_manifest_sha256": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+    "owner_report_sha256": "ba93357e3ddfaabf86ead223d8c37c0607d4763669db4c271c6151183ad9dbfb",
+    "after_errors": 0,
+    "after_markers": 0,
+    "active_markers_in_delivered": 0,
+    "hard_markers_in_delivered": 0
+   },
+   "CharacterInteractionMenu.cs": {
+    "delivered_sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+    "delivered_bytes": 13511,
+    "delivered_lines": 503,
+    "owner_evidence_sha256": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+    "owner_evidence_bytes": 14014,
+    "owner_evidence_lines": 504,
+    "owner_manifest_sha256": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+    "owner_report_sha256": "856dc8051960b1f8852c7e7d4686d978cc4c99e8ba4ed362ed98af94c25a9111",
+    "after_errors": 0,
+    "after_markers": 0,
+    "active_markers_in_delivered": 0,
+    "hard_markers_in_delivered": 0
+   },
+   "CustomerManager.cs": {
+    "delivered_sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+    "delivered_bytes": 5694,
+    "delivered_lines": 199,
+    "owner_evidence_sha256": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+    "owner_evidence_bytes": 5893,
+    "owner_evidence_lines": 200,
+    "owner_manifest_sha256": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+    "owner_report_sha256": "ac3b179674ef62b3c0420041272943ff016a14201cd1964745879564bde21a1d",
+    "after_errors": 0,
+    "after_markers": 0,
+    "active_markers_in_delivered": 0,
+    "hard_markers_in_delivered": 0
+   },
+   "FaceZoom.cs": {
+    "delivered_sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+    "delivered_bytes": 7513,
+    "delivered_lines": 305,
+    "owner_evidence_sha256": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+    "owner_evidence_bytes": 7818,
+    "owner_evidence_lines": 306,
+    "owner_manifest_sha256": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+    "owner_report_sha256": "839eb411c5eeef37726b7dad3943f391ae499e02595b3069287420332cecb81d",
+    "after_errors": 0,
+    "after_markers": 0,
+    "active_markers_in_delivered": 0,
+    "hard_markers_in_delivered": 0
+   },
+   "MassageRejection.cs": {
+    "delivered_sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+    "delivered_bytes": 5793,
+    "delivered_lines": 208,
+    "owner_evidence_sha256": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+    "owner_evidence_bytes": 6001,
+    "owner_evidence_lines": 209,
+    "owner_manifest_sha256": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+    "owner_report_sha256": "e67a865715f7c56b3252826f5064dab5d2756a093bbb1e1a879127bd8a640abb",
+    "after_errors": 0,
+    "after_markers": 0,
+    "active_markers_in_delivered": 0,
+    "hard_markers_in_delivered": 0
+   },
+   "Reception/Controllers/DanaAssShakeVisual.cs": {
+    "delivered_sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+    "delivered_bytes": 5174,
+    "delivered_lines": 184,
+    "owner_evidence_sha256": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+    "owner_evidence_bytes": 5358,
+    "owner_evidence_lines": 185,
+    "owner_manifest_sha256": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+    "owner_report_sha256": "e51c85de4051e8ab8c49e3751878e09098e04521e1947389e5f37ee6b49cc93f",
+    "after_errors": 0,
+    "after_markers": 0,
+    "active_markers_in_delivered": 0,
+    "hard_markers_in_delivered": 0
+   },
+   "SaveSlot.cs": {
+    "delivered_sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+    "delivered_bytes": 14682,
+    "delivered_lines": 428,
+    "owner_evidence_sha256": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+    "owner_evidence_bytes": 15110,
+    "owner_evidence_lines": 429,
+    "owner_manifest_sha256": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+    "owner_report_sha256": "b9ef4808ec866008bffa66af70bd08318118960f865c5f7472b954986b822b69",
+    "after_errors": 0,
+    "after_markers": 0,
+    "active_markers_in_delivered": 0,
+    "hard_markers_in_delivered": 0
+   }
+  },
+  "finding": "final_overrides_verify.json, manifest.json and report table record pre-final-annotation hashes/byte counts for 7 owner-annotated files; delivered files differ only by comment/annotation edits (verified: 6 files add comment lines only vs 42177b84 cand_pool, SaveSlot.cs adds comments + two private->internal visibility changes). All 7 delivered files compile 0e/0m and are clean; the owner evidence hashes are stale, not the code."
+ },
+ "a46_round3_independent_verify": {
+  "source_branch": "origin/agent-46/help-tam23 @ 8a9ca5df",
+  "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/",
+  "tree": "C:\\Temp\\a54_r3_src = baseline_wave3 + owner final 33 overrides with the 3 round-3 files substituted",
+  "compile": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12138,
+   "files_with_errors": 78,
+   "files_zero_error": 310,
+   "files_zero_error_zero_markers": 304
+  },
+  "markers_total": 21901,
+  "per_file_maps_equal_to_owner_final": true,
+  "files": {
+   "LockerMiniGame/LockerLobbyReturn.cs": {
+    "a46_override_sha256": "6bb49e99147a3b17ac380872fcebafae038cb4f90b88c4807063f0d52531160f",
+    "bytes": 18049,
+    "lines": 620,
+    "owner_final_sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+    "diff_vs_owner_final": {
+     "added_lines": 52,
+     "removed_lines": 18,
+     "non_comment_changed_lines": 20
+    },
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 8,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "LockerMiniGame/ArinStandingLook.cs": {
+    "a46_override_sha256": "8a0e78f39242c913012d6121e4a3ba58ae274e5602f10ba1a1de0794b05ebec1",
+    "bytes": 7444,
+    "lines": 261,
+    "owner_final_sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+    "diff_vs_owner_final": {
+     "added_lines": 28,
+     "removed_lines": 10,
+     "non_comment_changed_lines": 10
+    },
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 7,
+    "after_errors": 0,
+    "after_markers": 0
+   },
+   "BraPeekSlider.cs": {
+    "a46_override_sha256": "11c08c65ac88f194aca766f0992afe6d1b7cde3f5ba2906f06942a1685966b76",
+    "bytes": 15522,
+    "lines": 570,
+    "owner_final_sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+    "diff_vs_owner_final": {
+     "added_lines": 14,
+     "removed_lines": 0,
+     "non_comment_changed_lines": 0
+    },
+    "active_markers": 0,
+    "hard_markers": 0,
+    "hypothesis_tags": 13,
+    "after_errors": 0,
+    "after_markers": 0
+   }
+  },
+  "raw_il_checks_by_a54": [
+   "LockerLobbyReturn.Start RVA 0x1388fc IL_0000 br IL_04be; IL_04be checks Pending==0 -> ret; IL_0005 stsfld Pending=None; later IL_003c/005a/04e1/0318/039e/040f ldsfld Pending -- literal lifted IL clears Pending before branch tests, confirming Cpp2IL saved-local loss; a46's saved 'LockerReturn pending' restoration is consistent.",
+   "Start IL_0255-IL_0295 zeroes PlayerManager.fadeDuration then re-loads the already-zeroed field at IL_0290/0295; same zero/re-read in SnapMap (RVA 0x139150 IL_0018 -> IL_0043) and SnapPlayer (RVA 0x139378 IL_000e -> IL_0039). Confirms saved-local fadeDuration/moveDuration fixes.",
+   "LockerLobbyReturn Talk d__14.MoveNext has local [4] GameObject ldloc 4 at IL_0126 with 0 stloc 4 in body (uninit read); neither owner final nor a46 round3 annotates this. a54 branch adds a HYPOTHESIS comment (comment-only, sha a0ca899a49579b933105b69b1947fc7aaa81a2870dd7f920408e47440629a235)."
+  ],
+  "a46_report_hash_discrepancy": {
+   "file": "LockerLobbyReturn.cs",
+   "a46_report_sha256": "68815e1bdf3a544f790a436059afbbaeccede20a9ffce4d1b896616f85397fb9",
+   "a46_branch_sha256": "6bb49e99147a3b17ac380872fcebafae038cb4f90b88c4807063f0d52531160f",
+   "a46_report_bytes": 18669,
+   "a46_branch_bytes": 18049,
+   "note": "Stale hash/bytes in a46 round3 report; branch file compiles 0e/0mk and was verified. Mentioned for evidence hygiene."
+  },
+  "owner_final_includes_round3": false,
+  "recommendation": "Owner/integrator should cherry-pick the 3 agent-46 round3 overrides (LockerLobbyReturn, ArinStandingLook, BraPeekSlider) onto tam23 integration/follow-up; owner final 6e3d23c6 still carries the earlier LockerLobbyReturn (e4cdf3ea) with 4 saved-local defects."
+ },
+ "a54_branch_sync": {
+  "clean_overrides": {
+   "ActionOrderManager.cs": {
+    "branch_sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+    "owner_final_sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+    "same_as_owner_final": true
+   },
+   "CharacterInteractionMenu.cs": {
+    "branch_sha256": "1dbf2916d1f2ac76eaa54cce379a05aaed05ba9157406012a722740a7457c1c6",
+    "owner_final_sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+    "same_as_owner_final": false
+   },
+   "PoseChangeTalk.cs": {
+    "branch_sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+    "owner_final_sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+    "same_as_owner_final": true
+   },
+   "LockerMiniGame/LockerLobbyReturn.cs": {
+    "branch_sha256": "a0ca899a49579b933105b69b1947fc7aaa81a2870dd7f920408e47440629a235",
+    "owner_final_sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+    "same_as_owner_final": false
+   },
+   "Reception/Controllers/TouchRefuseCoverRules.cs": {
+    "branch_sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+    "owner_final_sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+    "same_as_owner_final": true
+   },
+   "WRMY/Lobby/LobbyEasterEggs.cs": {
+    "branch_sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+    "owner_final_sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+    "same_as_owner_final": true
+   },
+   "WRMY/Lobby/MapClickGuard.cs": {
+    "branch_sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+    "owner_final_sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+    "same_as_owner_final": true
+   }
+  },
+  "rejected_moved_to": "taming/tam23/helpers/agent-54/rejected/Assets/Scripts/Assembly-CSharp/",
+  "rejected_paths": [
+   "WRMY/Lobby/MeasureBody.cs",
+   "Reception/Controllers/DanaArmSelector.cs",
+   "Reception/Utils/GuestDebugUI.cs"
+  ],
+  "slice_compile": "evidence/slice_compile.json"
+ }
+}

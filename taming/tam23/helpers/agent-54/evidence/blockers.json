@@ -1,0 +1,49 @@
+{
+ "schema": "tam23-agent54-blockers/1",
+ "note": "Three round-1 a54 candidates were rejected as fake-clean by agent-53 round2 audit and owner a56; a54 independently confirmed the lifted IL loss in C:\\taming\\ilspy_all and ilspycmd -il output and agrees. They are archived under rejected/ and are NOT part of the clean override slice.",
+ "rejected": [
+  {
+   "rel": "WRMY/Lobby/MeasureBody.cs",
+   "baseline_errors": 4,
+   "baseline_markers": 72,
+   "rejected_candidate_sha256": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+   "defects": [
+    "Player getter returns (PlayerData)(object)new NullReferenceException()",
+    "Cap reads uninitialised float local 2 (raw IL IL_0000 ldloc 2, no store) and always returns max",
+    "boxed int/float unbox casts ((nint)obj / (float)obj2) throw InvalidCastException",
+    "inverted !(nipples > 0f) zeroes positive amounts",
+    "corrupt Depth*/AddSex zero-clamping",
+    "passes boobsS for both boobs and nipples arguments",
+    "dead throw new NullReferenceException()",
+    "0 HYPOTHESIS tags; 7 dropped lost-call marker strings"
+   ]
+  },
+  {
+   "rel": "Reception/Controllers/DanaArmSelector.cs",
+   "baseline_errors": 4,
+   "baseline_markers": 59,
+   "rejected_candidate_sha256": "dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb",
+   "defects": [
+    "6x 6442450944L lost jump-table placeholders (ChooseArmName RVA 0xf9844, GetIdleArmForPose RVA 0xf99a0)",
+    "20x (nint)0 == 0 tautology guards",
+    "11x return (string)(object)new NullReferenceException()",
+    "13 eq-null sites / boxed-bool compare at L87-90 makes ChooseArmForA always return BoobCover_AssCover",
+    "0 HYPOTHESIS tags"
+   ]
+  },
+  {
+   "rel": "Reception/Utils/GuestDebugUI.cs",
+   "baseline_errors": 5,
+   "baseline_markers": 20,
+   "rejected_candidate_sha256": "0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf",
+   "defects": [
+    "12 uninit-read lifted locals defaulted (OnGUI locals 8 Vector2, 10 object, 12 object; DrawUI local 8 GUILayoutOption[]; DrawSlotSection locals 44/82/85/88/93/134/135; BeginArea default Rect zero-size; scrollPosition/options default; slot label arg default)",
+    "GuestGender/GuestStep default instead of reading slot fields",
+    "2 inline throw new NullReferenceException paths and default destination labels",
+    "0 HYPOTHESIS tags"
+   ]
+  }
+ ],
+ "unblock": "Only Cpp2IL-reconstructed Assembly-CSharp.dll (sha256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9) and lossy lifted IL are available here; no original IL2CPP GameAssembly.dll. agent-59 is reconstructing the 3 files from raw ilspycmd -il on agent-59/help-tam23 (not pushed as of this verification).",
+ "cross_ref": "taming/tam23/evidence/blockers.json (owner final), agent-53 round2 audit_summary.json"
+}

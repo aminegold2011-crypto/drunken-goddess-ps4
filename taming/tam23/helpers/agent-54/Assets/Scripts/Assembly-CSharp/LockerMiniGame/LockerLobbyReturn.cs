@@ -257,6 +257,9 @@ namespace LockerMiniGame
 							if ((object)_003C_003E4__this != null)
 							{
 								DialogueManager dialogueManager = lockerLobbyReturn.dialogueManager;
+								// HYPOTHESIS (Cpp2IL uninit-read local): Talk d__14.MoveNext local 4
+								// (GameObject) is read at IL_0126 with no store in the lifted IL; the
+								// fifth OpeningStageScript.Events argument is restored as null.
 								GameObject arinSD = default;
 								Action<int> onDialogueLineStart = ((!(trigger != null) || !(cgRoot != null)) ? null : OpeningStageScript.Events(file, trigger, cgRoot, null, arinSD));
 								if ((object)lockerLobbyReturn.dialogueManager != null)
@@ -361,10 +364,20 @@ namespace LockerMiniGame
 			{
 				return;
 			}
+			// HYPOTHESIS (Cpp2IL saved-local loss): the lifted IL clears
+			// LockerFlow.Pending to None at IL_0005 (RVA 0x1388fc) and then
+			// re-reads the static at IL_003c / IL_005a / IL_04e1 / IL_0318 /
+			// IL_039e / IL_040f. Taken literally every return branch below is
+			// dead, so the game would never record the locker result, run the
+			// cleared cutscene, show the room-done monologue or offer the
+			// maker's skill boost. Cpp2IL re-materialises the pre-clear
+			// register value as a fresh ldsfld at each use; the original
+			// capture of Pending before the clear is restored here.
+			LockerReturn pending = LockerFlow.Pending;
 			LockerFlow.Pending = LockerReturn.None;
 			if (DataManager.instance != null)
 			{
-				if (LockerFlow.Pending != LockerReturn.Failed && LockerFlow.Pending != LockerReturn.Cleared)
+				if (pending != LockerReturn.Failed && pending != LockerReturn.Cleared)
 				{
 					goto IL_0158;
 				}
@@ -373,7 +386,7 @@ namespace LockerMiniGame
 				nowPlayer.lockerResult = (int)LockerGameManager.LastResult;
 				nowPlayer.lockerClearStage = LockerGameManager.LastClearStage;
 			}
-			if (LockerFlow.Pending == LockerReturn.Failed && DataManager.instance != null)
+			if (pending == LockerReturn.Failed && DataManager.instance != null)
 			{
 				DataManager instance2 = DataManager.instance;
 				PlayerData nowPlayer2 = instance2.nowPlayer;
@@ -404,10 +417,16 @@ namespace LockerMiniGame
 			if (this.playerManager != null)
 			{
 				PlayerManager playerManager2 = this.playerManager;
+				// HYPOTHESIS (Cpp2IL saved-local loss): IL_0255-IL_0295 zeroes
+				// fadeDuration for the snap, then restores it by re-loading the
+				// already-zeroed field (ldloc 20; ldfld fadeDuration). The
+				// original saved the duration before zeroing it; otherwise every
+				// later fade in the game would have duration 0.
+				float fadeDuration = playerManager2.fadeDuration;
 				playerManager2.fadeDuration = 0f;
 				this.playerManager.ShowPlayer(playerKey);
 				PlayerManager playerManager3 = this.playerManager;
-				playerManager3.fadeDuration = playerManager2.fadeDuration;
+				playerManager3.fadeDuration = fadeDuration;
 				SoundManager soundManager = UnityEngine.Object.FindAnyObjectByType<SoundManager>();
 				if (soundManager != null && soundManager.SE != null)
 				{
@@ -416,11 +435,14 @@ namespace LockerMiniGame
 			}
 			// tam23 helper agent-54: RVA 0x1390a4 IL_0318-05ba. Cpp2IL lost the routine
 			// construction call @1803F2F90 (ldtoken + InterfaceDispatcher) and emitted
-			// (LockerLobbyReturn)(object)cutscene. Each branch starts the state machine
-			// whose type token the IL carries: Cleared -> LockerCutscene.PlayClearedSequence
-			// (same SetActive/StopAllCoroutines/StartCoroutine(ClearedRoutine) sequence,
-			// LockerCutscene.cs:925), Done -> RoomDoneMonologue(), Failed -> SkillOfferTalk().
-			if (LockerFlow.Pending == LockerReturn.Cleared)
+			// (LockerLobbyReturn)(object)cutscene. HYPOTHESIS: each branch starts the
+			// state machine whose type token the IL carries: Cleared ->
+			// LockerCutscene.PlayClearedSequence (same SetActive/StopAllCoroutines/
+			// StartCoroutine(ClearedRoutine) sequence as the IL inline copy,
+			// LockerCutscene.cs:925), Done -> RoomDoneMonologue(), Failed ->
+			// SkillOfferTalk(). loc49 is cutscene for Cleared and `this` otherwise,
+			// and IL_04a8 calls MonoBehaviour::StartCoroutine on loc49.
+			if (pending == LockerReturn.Cleared)
 			{
 				if (!(cutscene != null))
 				{
@@ -428,7 +450,7 @@ namespace LockerMiniGame
 				}
 				cutscene.PlayClearedSequence();
 			}
-			else if (LockerFlow.Pending == LockerReturn.Done)
+			else if (pending == LockerReturn.Done)
 			{
 				if (!(dialogueManager != null) || string.IsNullOrEmpty(roomDoneDialogue))
 				{
@@ -438,7 +460,7 @@ namespace LockerMiniGame
 			}
 			else
 			{
-				if (LockerFlow.Pending != LockerReturn.Failed || !LockerSkill.OfferPending)
+				if (pending != LockerReturn.Failed || !LockerSkill.OfferPending)
 				{
 					return;
 				}
@@ -472,12 +494,19 @@ namespace LockerMiniGame
 
 		private Sprite RowSprite()
 		{
-			// tam23 helper agent-54: RVA 0x138f88 IL. Cpp2IL doubled the Type.GetTypeFromHandle
-			// call and lost the call @1812BF240 at IL_00a9 (object loc9 null-check before
-			// GetValue); the reflection read of the private choiceRowSprite field is kept as
-			// in IL_00e8-0152.
-			// HYPOTHESIS: the null/lost check @1812BF240 guards field != null; IL_0160 is
-			// `newobj NullReferenceException; ret`, recovered as throw new NullReferenceException().
+			// tam23 helper agent-54: RVA 0x138f88 IL. Verified against raw IL:
+			// IL_003b-004a emits Type.GetTypeFromHandle twice; IL_006b calls
+			// Type.GetField("choiceRowSprite", BindingFlags 52); IL_00a9 is the
+			// unresolved call @1812BF240 whose object result (loc9) is null-checked
+			// at IL_00b3-00c6 (return null when null). IL_00d0-00e3 throws
+			// NullReferenceException when field == null (IL_0160 newobj NRE; ret);
+			// IL_00ed-0177 reads field.GetValue(menu), returns null unless the
+			// value is a Sprite, and otherwise returns it. If menu/field yield
+			// nothing the IL returns null (IL_0157), which is also the fall-through
+			// value of choiceRowSprite here because choiceRowSprite was null.
+			// HYPOTHESIS: @1812BF240 itself cannot be resolved from the recovered
+			// IL; the override keeps the observable reflection contract and its
+			// null/type guards without inventing that call.
 			if (choiceRowSprite == null)
 			{
 				CharacterInteractionMenu characterInteractionMenu = UnityEngine.Object.FindAnyObjectByType<CharacterInteractionMenu>(FindObjectsInactive.Include);
@@ -514,10 +543,15 @@ namespace LockerMiniGame
 		private void SnapMap()
 		{
 			MapManager mapManager = this.mapManager;
+			// HYPOTHESIS (Cpp2IL saved-local loss): raw IL RVA 0x139150 zeroes
+			// moveDuration (IL_0018), calls MoveTo, then restores it from the
+			// zeroed field (ldloc 0; ldfld moveDuration at IL_0043). The
+			// original saved the configured duration before the snap.
+			float moveDuration = mapManager.moveDuration;
 			mapManager.moveDuration = 0f;
 			mapManager.MoveTo(mapName);
 			MapManager mapManager2 = this.mapManager;
-			mapManager2.moveDuration = mapManager.moveDuration;
+			mapManager2.moveDuration = moveDuration;
 			if (mapManager2.lobbyCanvasGroup != null)
 			{
 				mapManager2.lobbyCanvasGroup.alpha = 0f;
@@ -550,10 +584,13 @@ namespace LockerMiniGame
 		private void SnapPlayer()
 		{
 			PlayerManager playerManager = this.playerManager;
+			// HYPOTHESIS (Cpp2IL saved-local loss): same pattern as Start/SnapMap
+			// (raw IL RVA 0x139378 IL_000e-IL_003e).
+			float fadeDuration = playerManager.fadeDuration;
 			playerManager.fadeDuration = 0f;
 			playerManager.ShowPlayer(playerKey);
 			PlayerManager playerManager2 = this.playerManager;
-			playerManager2.fadeDuration = playerManager.fadeDuration;
+			playerManager2.fadeDuration = fadeDuration;
 			SoundManager soundManager = UnityEngine.Object.FindAnyObjectByType<SoundManager>();
 			if (soundManager != null && soundManager.SE != null)
 			{
