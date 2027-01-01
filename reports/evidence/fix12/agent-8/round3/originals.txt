@@ -1,0 +1,13 @@
+Original Windows UE 5.8 shipping build artifacts verified on this RDP (round 3):
+
+PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  151,393,064 bytes
+  sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  verified by tools/gameplay/verify_av_cues_exe.py: matches_generator=True,
+  commands 42/42 passed, checks 386 total / 0 failed, ctor fields 130, RESULT PASS.
+  (av_cue_exe_verify.txt)
+
+PUKEY_GODDESS_SHOT_TRICK-Windows.pak
+  592,471,391 bytes
+  sha256 5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb
+  verified by tools/qa/fix12_agent8_round3_verify.py (original_pak_ok=true).

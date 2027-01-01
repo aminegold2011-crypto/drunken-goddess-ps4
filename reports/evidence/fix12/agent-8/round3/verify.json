@@ -1,0 +1,552 @@
+{
+  "schema": "dgps4.fix12.agent8-round3-parity/1",
+  "tool": "tools/qa/fix12_agent8_round3_verify.py",
+  "repo_root": "C:/dgps4-a8/work/a8_fix12_final",
+  "verdict": "FAIL",
+  "counts": {
+    "PASS": 13,
+    "FAIL": 1,
+    "PENDING": 1
+  },
+  "known_defects": [
+    {
+      "id": "FIX12-A8-R3-01",
+      "title": "compile_story --check fails on clean tree: event_command_schema.json committed LF vs CRLF-pinned bundle/index/C++ constant"
+    }
+  ],
+  "checks": [
+    {
+      "id": "pinned_artifacts",
+      "status": "PASS",
+      "detail": "8 pinned story/parity/video artifacts mismatches=0",
+      "facts": {
+        "artifacts": {
+          "analysis/gameplay/story_bundle.json": {
+            "bytes": 3475630,
+            "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+          },
+          "analysis/gameplay/story_index.json": {
+            "bytes": 262850,
+            "sha256": "b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8"
+          },
+          "analysis/gameplay/story_fragment.json": {
+            "bytes": 629,
+            "sha256": "fff14f14cae0b33b1b7161e15e5513f711909276b171a288a414fa7bb0afd3ce"
+          },
+          "analysis/parity/p20_full_playthrough.trace.jsonl": {
+            "bytes": 106429,
+            "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+          },
+          "analysis/parity/p20_trace_golden.json": {
+            "bytes": 2624,
+            "sha256": "7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107"
+          },
+          "analysis/parity/p20_av_cue_table.json": {
+            "bytes": 25213,
+            "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+          },
+          "analysis/video/prepared_movies_manifest.json": {
+            "bytes": 165744,
+            "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          "analysis/video/video_fragment_uniform720.json": {
+            "bytes": 58122,
+            "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972"
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "id": "fresh_trace_determinism",
+      "status": "PASS",
+      "detail": "trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 equals_committed=True trace2_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace2_identical=True",
+      "facts": {
+        "trace_bytes": 106429,
+        "trace_records": 770,
+        "committed_bytes": 106429
+      }
+    },
+    {
+      "id": "story_bundle_integrity",
+      "status": "PASS",
+      "detail": "assets=126 index_bundle_pin_ok=True required_dispatched_missing=[] decoded_pin_ok=True",
+      "facts": {
+        "bundle": {
+          "bytes": 3475630,
+          "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+        },
+        "index": {
+          "bytes": 262850,
+          "sha256": "b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8"
+        },
+        "counts": {
+          "scripts": 126,
+          "nodes": 6547,
+          "roots": 126,
+          "commands": 6054,
+          "conditions": 367,
+          "entry_nodes": 3057,
+          "properties": 6541,
+          "command_classes": 173,
+          "specialized_command_classes": 41,
+          "silent_command_classes": 4,
+          "typed_event_command_classes": 37,
+          "generic_command_classes": 132,
+          "generic_command_exports": 741,
+          "condition_classes": 41,
+          "reference_count": 6421,
+          "run_script_targets": 153,
+          "run_script_targets_resolved": 152,
+          "missing_run_script_targets": 1,
+          "jump_targets": 65,
+          "jump_targets_resolved": 65,
+          "localization_refs": 1108,
+          "localization_keys": 774,
+          "localization_tables": 9,
+          "localization_base_refs": 1
+        }
+      }
+    },
+    {
+      "id": "compile_story_check",
+      "status": "FAIL",
+      "detail": "rc=1 ok=False regenerated_bundle_sha256=1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257 regenerated_index_sha256=b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a mismatches=2",
+      "facts": {
+        "defect_id": "FIX12-A8-R3-01",
+        "rc": 1,
+        "parsed": {
+          "ok": false,
+          "checked": true,
+          "scripts": 126,
+          "bundle_sha256": "1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257",
+          "index_sha256": "b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a",
+          "mismatches": [
+            "mismatch: C:\\dgps4-a8\\work\\a8_fix12_final\\analysis\\gameplay\\story_bundle.json (expected 3475630 bytes 1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257, got 3475630 bytes 07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70)",
+            "mismatch: C:\\dgps4-a8\\work\\a8_fix12_final\\analysis\\gameplay\\story_index.json (expected 262850 bytes b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a, got 262850 bytes b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8)"
+          ]
+        },
+        "stderr_tail": "",
+        "expected_committed": {
+          "bundle_sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+          "index_sha256": "b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8"
+        }
+      }
+    },
+    {
+      "id": "story_schema_eol_root_cause",
+      "status": "PASS",
+      "detail": "checked-in schema LF sha256=d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2 (689679 B, crlf=0) != recorded pin 553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad; CRLF-normalized (719355 B) sha256=553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad; compile_story --check --schema <crlf> rc=0 ok=True reproduces committed bundle/index; cpp_const_pin=True",
+      "facts": {
+        "defect_id": "FIX12-A8-R3-01",
+        "schema_file": {
+          "bytes": 689679,
+          "sha256_lf": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+          "sha256_crlf": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+          "crlf_bytes": 719355,
+          "crlf_count_in_file": 0
+        },
+        "recorded": {
+          "bundle": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+          "index": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+          "source_schema": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad"
+        },
+        "cpp_pin": true,
+        "crlf_proof": {
+          "rc": 0,
+          "ok": true,
+          "bundle_sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+          "index_sha256": "b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8",
+          "mismatches": []
+        }
+      }
+    },
+    {
+      "id": "story_av_direct_projection",
+      "status": "PASS",
+      "detail": "direct story_bundle -> PlaySE/PlayBGM projection: scripts=50 entries=109 table_scripts=50 table_entries=109 mismatches=0 skipped=0 unresolved_cues=0",
+      "facts": {
+        "table_counts": {
+          "entries": 109,
+          "play_bgm": 27,
+          "play_se": 82,
+          "scripts": 50
+        },
+        "mismatches": [],
+        "skipped": [],
+        "unresolved": []
+      }
+    },
+    {
+      "id": "trace_audio_projection",
+      "status": "PASS",
+      "detail": "trace=trace.jsonl audio_records=13 projected=13 dispatched_av_scripts=['CS_EVENT_000_00', 'CS_EVENT_010_00', 'CS_Battle_Lose', 'CS_EVENT_020_00'] per_script={'CS_EVENT_000_00': 6, 'CS_EVENT_010_00': 2, 'CS_Battle_Lose': 2, 'CS_EVENT_020_00': 3} diffs=0 unresolved_trace_cues=[]",
+      "facts": {
+        "dispatch_order": [
+          "CS_EVENT_000_00",
+          "CS_EVENT_010_00",
+          "CS_Battle_Lose",
+          "CS_EVENT_020_00"
+        ],
+        "per_script": {
+          "CS_EVENT_000_00": 6,
+          "CS_EVENT_010_00": 2,
+          "CS_Battle_Lose": 2,
+          "CS_EVENT_020_00": 3
+        },
+        "trace_audio": [
+          {
+            "action": "play",
+            "channel": "bgm",
+            "cue": "bgm/bgm010",
+            "loop": true,
+            "tick": 2571,
+            "type": "audio"
+          },
+          {
+            "action": "one_shot",
+            "channel": "se",
+            "cue": "se/ArtNext",
+            "loop": false,
+            "tick": 2571,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "play",
+            "channel": "bgm",
+            "cue": "bgm/bgm070",
+            "loop": true,
+            "tick": 2571,
+            "type": "audio"
+          },
+          {
+            "action": "one_shot",
+            "channel": "se",
+            "cue": "se/CloseBarDoor",
+            "loop": false,
+            "tick": 2571,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "one_shot",
+            "channel": "se",
+            "cue": "se/ArtNext",
+            "loop": false,
+            "tick": 2571,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "one_shot",
+            "channel": "se",
+            "cue": "se/JustLocked",
+            "loop": false,
+            "tick": 2571,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "one_shot",
+            "channel": "me",
+            "cue": "me/me002",
+            "loop": false,
+            "tick": 2590,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "play",
+            "channel": "bgm",
+            "cue": "bgm/bgm130",
+            "loop": true,
+            "tick": 2590,
+            "type": "audio"
+          },
+          {
+            "action": "one_shot",
+            "channel": "me",
+            "cue": "me/me004",
+            "loop": false,
+            "tick": 2596,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "one_shot",
+            "channel": "se",
+            "cue": "se/Blackout",
+            "loop": false,
+            "tick": 2596,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "one_shot",
+            "channel": "me",
+            "cue": "me/me004",
+            "loop": false,
+            "tick": 2722,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "one_shot",
+            "channel": "se",
+            "cue": "se/Playerlimit",
+            "loop": false,
+            "tick": 2722,
+            "type": "audio",
+            "volume": 1
+          },
+          {
+            "action": "play",
+            "channel": "bgm",
+            "cue": "bgm/bgm200",
+            "loop": true,
+            "tick": 2722,
+            "type": "audio"
+          }
+        ],
+        "diffs": [],
+        "distinct_cues": [
+          "bgm/bgm010",
+          "bgm/bgm070",
+          "bgm/bgm130",
+          "bgm/bgm200",
+          "me/me002",
+          "me/me004",
+          "se/ArtNext",
+          "se/Blackout",
+          "se/CloseBarDoor",
+          "se/JustLocked",
+          "se/Playerlimit"
+        ]
+      }
+    },
+    {
+      "id": "trace_video_projection",
+      "status": "PASS",
+      "detail": "video_records=2 play_tick=56 end_tick=2489 duration_ticks=2433 asset=T_PRERENDER_OP_EN inventory_duration_s=40.541667 expected_60hz_ticks=2433",
+      "facts": {
+        "records": [
+          {
+            "action": "play",
+            "asset": "T_PRERENDER_OP_EN",
+            "duration_ticks": 2433,
+            "loop": false,
+            "tick": 56,
+            "type": "video"
+          },
+          {
+            "action": "end",
+            "asset": "T_PRERENDER_OP_EN",
+            "duration_ticks": 2433,
+            "tick": 2489,
+            "type": "video"
+          }
+        ],
+        "asset": "T_PRERENDER_OP_EN",
+        "inventory_duration_seconds": 40.541667,
+        "expected_ticks_60hz": 2433,
+        "inventory_source_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+        "inventory_bytes": 83715183
+      }
+    },
+    {
+      "id": "prepared_manifest_consistency",
+      "status": "PASS",
+      "detail": "videos=85 input_bytes=484012981 output_bytes=376766973 actions={'copy': 18, 'remux_faststart': 1, 'transcode': 66} pack_digest=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d pinned=True",
+      "facts": {
+        "pack_digest": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+        "actions": {
+          "copy": 18,
+          "transcode": 66,
+          "remux_faststart": 1
+        },
+        "manifest_summary": {
+          "copy": 18,
+          "remux_faststart": 1,
+          "transcode": 66
+        }
+      }
+    },
+    {
+      "id": "original_movies_vs_manifest",
+      "status": "PASS",
+      "detail": "extracted_original_mp4=85 matched_prepared_inputs=85/85 total_bytes=484012981 inventory_bad=0 pak_sha_ok=True",
+      "facts": {
+        "mismatches": [],
+        "inventory_mismatches": [],
+        "original_pak": {
+          "bytes": 592471391,
+          "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "bundle_v2_video_entries",
+      "status": "PASS",
+      "detail": "bundle_v2 video entries=85 loose_bytes=118386369 uniform720_mismatches=0 lock_loose_mismatches=0 reference_pin_bad=[] fragment_pin_ok=True",
+      "facts": {
+        "reference_files": {
+          "manifest.json": {
+            "bytes": 1131680,
+            "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+          },
+          "SHA256SUMS": {
+            "bytes": 8165,
+            "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+          },
+          "sha256_index.json": {
+            "bytes": 15061,
+            "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+          },
+          "bundle_lock.json": {
+            "bytes": 21630,
+            "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+          }
+        },
+        "bundle_lock_fragment": {
+          "bytes": 58122,
+          "entries_in_fragment": 85,
+          "entries_included": 85,
+          "fragment": "analysis/video/video_fragment_uniform720.json",
+          "id": "x10",
+          "kind": "registry",
+          "name": "video",
+          "producer": "x10-video/1.0",
+          "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972"
+        },
+        "reference_totals": {
+          "loose_bytes": 118386369,
+          "pack_bytes": 2444803422,
+          "total_bytes": 2563189791
+        }
+      }
+    },
+    {
+      "id": "uniform720_payload_cache",
+      "status": "PENDING",
+      "detail": "external payload cache C:\\dgps4-cache\\analysis\\video_prepared_720 absent on this host; bundle video entries checked structurally against uniform720 fragment and original source movies verified byte-exact"
+    },
+    {
+      "id": "save_roundtrip_trace_and_files",
+      "status": "PASS",
+      "detail": "save_records=8 files_bad=0 slot_save_load_pairs_ok=True system_save_load_ok=True",
+      "facts": {
+        "save_records": [
+          {
+            "action": "load",
+            "result": "ok",
+            "slot": "system",
+            "tick": 0,
+            "type": "save"
+          },
+          {
+            "action": "save",
+            "result": "ok",
+            "slot": "system",
+            "tick": 2489,
+            "type": "save"
+          },
+          {
+            "action": "save",
+            "result": "ok",
+            "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+            "size": 4623,
+            "slot": "GameData",
+            "tick": 2772,
+            "type": "save"
+          },
+          {
+            "action": "save",
+            "result": "ok",
+            "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+            "size": 1869,
+            "slot": "SystemData",
+            "tick": 2773,
+            "type": "save"
+          },
+          {
+            "action": "save",
+            "result": "ok",
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+            "size": 464,
+            "slot": "settings",
+            "tick": 2774,
+            "type": "save"
+          },
+          {
+            "action": "load",
+            "result": "ok",
+            "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+            "size": 4623,
+            "slot": "GameData",
+            "tick": 2792,
+            "type": "save"
+          },
+          {
+            "action": "load",
+            "result": "ok",
+            "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+            "size": 1869,
+            "slot": "SystemData",
+            "tick": 2793,
+            "type": "save"
+          },
+          {
+            "action": "load",
+            "result": "ok",
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+            "size": 464,
+            "slot": "settings",
+            "tick": 2794,
+            "type": "save"
+          }
+        ],
+        "fresh_save_files": {
+          "GameData": {
+            "file": "GameData.sav",
+            "bytes": 4623,
+            "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+            "magic": "GVAS"
+          },
+          "SystemData": {
+            "file": "SystemData.sav",
+            "bytes": 1869,
+            "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+            "magic": "GVAS"
+          },
+          "settings": {
+            "file": "GameUserSettings.ini",
+            "bytes": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+            "magic": "[/Sc"
+          }
+        },
+        "file_mismatches": []
+      }
+    },
+    {
+      "id": "save_format_validator",
+      "status": "PASS",
+      "detail": "rc=0 output=OK analysis/gameplay/save_format_recovered.json matches schema + builder; 20 vectors checked (32193 bytes), pinned spec hashes 11/11 match; analysis sha256 e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210",
+      "facts": {
+        "stderr_tail": "",
+        "stdout_head": "OK analysis/gameplay/save_format_recovered.json matches schema + builder; 20 vectors checked (32193 bytes), pinned spec hashes 11/11 match; analysis sha256 e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210"
+      }
+    },
+    {
+      "id": "av_cues_original_exe_verify",
+      "status": "PASS",
+      "detail": "rc=0 lines=['exe: C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe', 'sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 matches_generator=True', 'commands: 42/42 passed; checks: 386 total, 0 failed; ctor fields verified: 130', 'RESULT: PASS']",
+      "facts": {
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "stdout_tail": "exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\nsha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 matches_generator=True\ncommands: 42/42 passed; checks: 386 total, 0 failed; ctor fields verified: 130\nRESULT: PASS\n"
+      }
+    }
+  ]
+}

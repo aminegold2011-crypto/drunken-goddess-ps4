@@ -1,0 +1,17 @@
+Round-2 F5 finding (GameOver script OnFailed path) re-check on final tree af2ddd78:
+
+- src/gameplay/main_game_session.cpp:3090-3096
+    // Distinct OnCompleted @279 / OnAborted @343 / OnFailed @407 handlers
+    // all converge on @508; pass on_done for both OnAborted and OnFailed ...
+    ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done,
+                   on_done);
+  -> OnFailed now runs the shared completion (one-shot guard) instead of dropping it.
+- Fresh dg_gameplay_session_tests.exe on the fresh build: 69/69 tests passed, including
+    [ RUN  ] fix12_agent6_gameover_retry_applies_reset_progress_state
+    [  OK  ] fix12_agent6_gameover_retry_applies_reset_progress_state
+    [ RUN  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion
+    [  OK  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion
+  (full log session_tests.txt)
+- Regression test source exists: tests/gameplay/test_main_game_session_results.cpp:2935
+  DG_TEST(fix12_f5_gameover_script_failure_runs_shared_completion_once).
+- Round-2 F5 is CLOSED on af2ddd78.

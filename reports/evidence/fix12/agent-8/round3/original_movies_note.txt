@@ -1,0 +1,21 @@
+Original-pak movie extraction (round 3, on RDP C:\dgps4-a8)
+
+Original input:
+  C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Content\Paks\PUKEY_GODDESS_SHOT_TRICK-Windows.pak
+  592,471,391 bytes, sha256 5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb
+
+Command:
+  python tools\video\extract_videos.py --out-dir C:\dgps4-a8\work\a8_orig_movies_r3
+      --manifest C:\dgps4-a8\work\a8_orig_extracted_manifest.json --no-ffprobe --no-decode-check
+
+Result:
+  Extraction parsed the original pak and wrote 85 .mp4 files (484,012,981 bytes total)
+  under C:\dgps4-a8\work\a8_orig_movies_r3\PUKEY_GODDESS_SHOT_TRICK\Content\...
+  The command then exited rc=1 while building the *manifest summary* because ffprobe is
+  not installed on this RDP (probe result None -> extract_videos.py:736 TypeError
+  'NoneType' object is not subscriptable). The movie files themselves were fully written
+  and are hash-verified independently by tools/qa/fix12_agent8_round3_verify.py:
+    original_movies_vs_manifest: 85/85 extracted original files match
+    analysis/video/prepared_movies_manifest.json input sha256/bytes (484,012,981 B total),
+    0 inventory sha256/bytes mismatches against analysis/video/video_inventory.json,
+    original pak sha256/size pinned OK.

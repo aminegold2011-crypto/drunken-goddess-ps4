@@ -1,0 +1,213 @@
+{
+  "task": "fix12",
+  "helper": "agent-8",
+  "round": 3,
+  "date_utc": "2027-01-01",
+  "verified_head": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+  "head_source": "origin/agent-20/fix12",
+  "worktree": "C:/dgps4-a8/work/a8_fix12_final",
+  "build_dir": "C:/dgps4-a8/work/build_a8_final",
+  "build": {
+    "generator": "Ninja",
+    "config": "Release",
+    "toolchain": "MinGW g++ 14.2.0 / CMake 3.31.6",
+    "configure_rc": 0,
+    "build_rc": 0,
+    "log": "build_tail.txt"
+  },
+  "ctest": {
+    "total": 205,
+    "passed": 205,
+    "failed": 0,
+    "rc": 0,
+    "seconds": 27.78,
+    "log": "ctest.txt"
+  },
+  "other_tests": {
+    "parity_unittest": {
+      "ran": 407,
+      "result": "OK (skipped=4)",
+      "rc": 0,
+      "seconds": 141.359,
+      "log": "unittest_parity.txt"
+    },
+    "gameplay_session_tests": {
+      "passed": "69/69",
+      "rc": 0,
+      "f5_gameover_tests_ok": true,
+      "log": "session_tests.txt"
+    },
+    "pin_consistency_audit": {
+      "verdict": "PASS",
+      "pins_checked": 40,
+      "stale_or_missing": 0,
+      "artifacts_ok": 3,
+      "advisory_legacy_literals": 10,
+      "r15_seed_20261229": {
+        "entries": 598,
+        "ticks": 153,
+        "hash": "84d8b725fc947348",
+        "bytes": 37580,
+        "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+      },
+      "r15_seed_12345": {
+        "entries": 598,
+        "ticks": 153,
+        "hash": "e8295db5d337a882",
+        "bytes": 37580,
+        "sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b"
+      },
+      "p20": {
+        "records": 770,
+        "body_records": 768,
+        "bytes": 106429,
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+        "final_tick": 2795,
+        "deterministic": true
+      },
+      "logs": ["pin_audit.txt", "pin_audit.json"]
+    },
+    "par03_boundary_audit": {
+      "vectors": 171,
+      "checks": 178,
+      "boundary": "171/171 pass",
+      "defect_probes_fixed": "7/7",
+      "open": 0,
+      "verdict": "BOUNDARY_PASS",
+      "log": "par03_boundary.txt"
+    },
+    "par03_independent_exe_audit": {
+      "checks": "216/216 PASS",
+      "rc": 0,
+      "log": "par03_exe_audit.txt"
+    }
+  },
+  "p20_checks": {
+    "fresh_playthrough_runs": 2,
+    "fresh_trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "fresh_trace_bytes": 106429,
+    "fresh_trace_records": 770,
+    "equals_committed_trace": true,
+    "determinism_tool": "PASS runs=3 identical=true",
+    "trace_validate": "PASS",
+    "check_golden": "PASS",
+    "run_parity_validate": "VALID 770 records, 12 screens",
+    "agent47_scoring_flow": "79/79 PASS",
+    "av_cue_table_check": "OK sha256=5c38fa85... bytes=25213",
+    "agent31_acceptance": "PASS runs_completed/determinism/acceptance_all_runs, identical traces a079ce1b",
+    "agent9_host_integration": "PASS checks=10 failed=[] skipped=[] gaps=[]",
+    "agent21_reference_flow": {
+      "records": 818,
+      "bytes": 146463,
+      "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+      "runs": 2,
+      "deterministic": true,
+      "checks": "63/63 passed"
+    },
+    "agent35_acceptance_audit": "verdict PASS (agent35_summary.json)"
+  },
+  "round3_verifier": {
+    "tool": "tools/qa/fix12_agent8_round3_verify.py",
+    "run": "PASS=13 FAIL=1 PENDING=1, verdict=FAIL (rc=1) because of confirmed defect FIX12-A8-R3-01",
+    "logs": ["verify.txt", "verify.json"],
+    "story_av_direct_projection": {
+      "scripts": 50,
+      "entries": 109,
+      "mismatches": 0,
+      "skipped": 0,
+      "unresolved_cues": 0
+    },
+    "trace_audio_projection": {
+      "trace_audio_records": 13,
+      "projected": 13,
+      "diffs": 0,
+      "dispatched_av_scripts": {
+        "CS_EVENT_000_00": {"tick": 2571, "entries": 6},
+        "CS_EVENT_010_00": {"tick": 2590, "entries": 2},
+        "CS_Battle_Lose": {"tick": 2596, "entries": 2},
+        "CS_EVENT_020_00": {"tick": 2722, "entries": 3}
+      },
+      "scripts_dispatched_total": 16,
+      "scripts_dispatched_not_in_av_table": 12,
+      "distinct_cues": 9
+    },
+    "trace_video_projection": {
+      "asset": "T_PRERENDER_OP_EN",
+      "play_tick": 56,
+      "end_tick": 2489,
+      "duration_ticks": 2433,
+      "inventory_duration_seconds": 40.541667,
+      "expected_ticks_60hz": 2433,
+      "inventory_source_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "inventory_source_bytes": 83715183
+    },
+    "original_movies_vs_manifest": {
+      "extracted_original_mp4": 85,
+      "matched_prepared_inputs": "85/85",
+      "total_bytes": 484012981,
+      "inventory_mismatches": 0,
+      "original_pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "original_pak_bytes": 592471391
+    },
+    "prepared_manifest_consistency": {
+      "videos": 85,
+      "input_bytes": 484012981,
+      "output_bytes": 376766973,
+      "actions": {"copy": 18, "remux_faststart": 1, "transcode": 66},
+      "recomputed_pack_digest": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+    },
+    "bundle_v2_video_entries": {
+      "entries": 85,
+      "loose_bytes": 118386369,
+      "uniform720_fragment_sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+      "mismatches": 0,
+      "reference_files_pinned_ok": 4
+    },
+    "save_roundtrip_trace_and_files": {
+      "save_records": 8,
+      "GameData": {"bytes": 4623, "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851", "magic": "GVAS"},
+      "SystemData": {"bytes": 1869, "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071", "magic": "GVAS"},
+      "settings": {"bytes": 464, "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83", "magic": "[/Sc"},
+      "slot_save_then_load_pairs_ok": true,
+      "system_load_tick0_save_tick2489_ok": true
+    },
+    "save_format_validator": "OK 20 vectors, pinned spec hashes 11/11, analysis sha256 e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210",
+    "av_cues_original_exe_verify": {
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "exe_bytes": 151393064,
+      "matches_generator": true,
+      "commands": "42/42 passed",
+      "checks": "386 total, 0 failed",
+      "ctor_fields_verified": 130,
+      "result": "PASS"
+    },
+    "pending": [
+      "uniform720_payload_cache: C:/dgps4-cache/analysis/video_prepared_720 absent on this RDP; bundle video entries structurally verified against uniform720 fragment and original source bytes 85/85"
+    ]
+  },
+  "confirmed_defects": [
+    {
+      "id": "FIX12-A8-R3-01",
+      "severity": "medium (tooling/metadata reproducibility; runtime bundle unaffected because bundle JSON carries the CRLF pin and C++ checks that field)",
+      "title": "tools/assets/compile_story.py --check fails rc=1 on a clean checkout of af2ddd78 (EOL-only drift)",
+      "root_cause": "analysis/gameplay/event_command_schema.json is committed LF (689,679 B sha256 d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2; git ls-files --eol i/lf w/lf; .gitattributes analysis/**/*.json text eol=lf), while story_bundle.json/story_index.json source.command_schema_sha256/source_schema_sha256 and src/story/src/bundle.cpp:37-38 kCommandSchemaSha256 all pin the CRLF generation bytes 553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad (719,355 B).",
+      "proof": "compile_story.py --check --json -> rc=1 ok=false, regenerated bundle 1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257 / index b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a vs committed 07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70 / b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8 (2 mismatches). Passing a CRLF copy of the same schema (719,355 B sha 553d6405...) via --schema reproduces the committed bundle/index byte-exact: rc=0 ok=true mismatches=[].",
+      "tests_invoked": "none: git grep compile_story -- tests is empty; ctest 205/205 does not cover compile_story --check",
+      "fix_pointers": [
+        "existing fix on branch agent-8/help-p93 commit 4dbe1b6f (EOL-tolerant compile_story --check + tests/assets/test_compile_story_eol_check.py; not merged into fix12/main)",
+        "alternative: mark analysis/gameplay/event_command_schema.json -text in .gitattributes and commit the CRLF bytes pinned by 553d6405... (or regenerate bundle/index + update src/story/src/bundle.cpp kCommandSchemaSha256 consistently)"
+      ],
+      "owner_report_gap": "reports/tasks/fix12.md verification table does not list compile_story.py --check"
+    }
+  ],
+  "round2_findings_status": {
+    "F5_gameover_on_failed": "CLOSED on af2ddd78: main_game_session.cpp:3095 passes on_done for OnFailed; session test fix12_f5_gameover_missing_script_runs_on_failed_shared_completion OK (f5_fix_note.txt)",
+    "stale_pins_golden_docs": "CLOSED: pin audit PASS 40 pins 0 stale/missing; r15 84d8b725fc947348 / e8295db5d337a882; p20 a079ce1b...; golden 7e396fa5...; fresh build reproduces all"
+  },
+  "blocked": [
+    "PS4 console/hardware verification (no console available; 0/12 console gates remain PENDING)",
+    "External uniform720 720p payload cache absent on this RDP (byte-level payload check PENDING; original sources verified instead)",
+    "Live original-game runtime capture / playthrough trace comparison not performed on this RDP (static exe+pak+manifest evidence only)",
+    "Original data gaps tracked by owner (B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES) remain open"
+  ]
+}
