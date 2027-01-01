@@ -92,7 +92,9 @@ remain truthfully BLOCKED (see Findings). No fake passes are claimed.
   execution/capture remains PENDING, host-only PASS statements above.
 - Additional non-blocking residuals documented in slice reports:
   `B_SHOW_GROWTH_LEFT` (slot-84 thunk undecoded), `growth_is_level_up_only`
-  has no production writer and `ShowGrowthScreen` is unhandled, WB_Ending_Kari
+  has no production writer (a45/a42 exe review: do NOT wire `ShowLevelUp` into
+  it; see `reports/tasks/fix12b.md`), and `ShowGrowthScreen` is unhandled
+  (its host widget effect is not applied), WB_Ending_Kari
   `Delay(5.0)` is collapsed to tick 1 and `WaitNext` uses the host 0.1 s step,
   Ending_02 suppression vs original `CS_EVENT_100_00` (optional a17 slice),
   HideEnding/SetBGMVolume durations not modeled.
@@ -206,7 +208,9 @@ parity suite was run with `unittest` (407 tests OK).
   live original-game capture and PS4 console run for B_RUNTIME_CAPTURE,
   B_RETRY_OPTION_BYTES, B_SHOW_GROWTH_LEFT, and PS4 hardware 0/12; finish
   B_BP_BYTECODE cross-checks; optional a17 Ending_02 `CS_EVENT_100_00` slice;
-  wire `ShowGrowthScreen` / `growth_is_level_up_only`; model ending
+  wire `ShowGrowthScreen`/`ShowGrowthScreenLeftOnly` host widget effects
+  (do NOT wire `ShowLevelUp` into `growth_is_level_up_only`; see
+  `reports/tasks/fix12b.md` for the exe evidence); model ending
   `Delay(5.0)` and `WaitNext` durations.
 - **Board closure:** `fleet-board.py validate fix12 --agent 20` then
   `fleet-board.py done fix12 --agent 20` after independent helper
