@@ -225,6 +225,28 @@ int main() {
   CHECK(status.gameplay_se_plays >= 1);
   CHECK(status.gameplay_dialogue_events >= 1);
   CHECK(status.gameplay_wait_events >= 1);
+  // fix12 helper agent-55: decoded CS_Battle_Win result UI commands mutate
+  // story_state.presentation through the R2-3 routing instead of being
+  // record-only. The single T26 CS_Battle_Win (overkill Then branch) runs
+  // ShowOverkillBonus -> AddCoinBattleWin (PopCoinUI + latent resume) ->
+  // HideCoinUI (OutCoinUI) -> HideOverkillBonus -> ShowLevelUp. The BP host
+  // context supplies the WB_MainGame_C widget (count=1) that exists in the
+  // main-game states, so no widget action is skipped.
+  CHECK_EQ(status.gameplay_overkill_bonus_shows, 1);
+  CHECK_EQ(status.gameplay_overkill_bonus_hides, 1);
+  CHECK(!status.gameplay_overkill_bonus_visible);
+  CHECK_EQ(status.gameplay_level_up_shows, 1);
+  CHECK(status.gameplay_level_up_visible);
+  CHECK_EQ(status.gameplay_coin_ui_pops, 1);
+  CHECK_EQ(status.gameplay_coin_ui_hides, 1);
+  CHECK(!status.gameplay_coin_ui_visible);
+  CHECK_EQ(status.gameplay_add_coin_battle_win_commands, 1);
+  CHECK_EQ(status.gameplay_add_coin_battle_win_latent_resumes, 1);
+  CHECK_EQ(status.gameplay_widget_actions_skipped, 0);
+  // VM BP host reward is 0 here (the session F1/F2 owns CalcVictoryCoinReward
+  // / AddCoin), so the routed BP AddCoin delta is 0: coins are not
+  // double-awarded through the event route.
+  CHECK_EQ(status.gameplay_coin_reward_total, 0);
   // P03-C: each Cheer forwarded its recovered overkill evaluation into the
   // event-runtime RuntimeState via RuntimeGameplayService::apply_battle_overkill.
   // The full-round scenario turns 1-3/5-6 are not overkill; turn 4 (Fam 118/6,

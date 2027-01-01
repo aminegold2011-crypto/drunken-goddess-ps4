@@ -295,6 +295,13 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
     dg::story::VmConfig config;
     config.random_seed = options_.random_seed;
     config.strict_unknown_commands = options_.strict_unknown_commands;
+    config.bp_main_game_widget_count = options_.bp_main_game_widget_count;
+    config.bp_select_glass_guide_valid = options_.bp_select_glass_guide_valid;
+    config.bp_world_subsystem_available =
+        options_.bp_world_subsystem_available;
+    config.bp_game_instance_subsystem_available =
+        options_.bp_game_instance_subsystem_available;
+    config.bp_victory_coin_reward = options_.bp_victory_coin_reward;
     dg::story::ScriptVm vm(*library_, config);
 
     // CBS_ScriptArgs.Ints are the values read by CBS_Condition_ArgInt (Key)
