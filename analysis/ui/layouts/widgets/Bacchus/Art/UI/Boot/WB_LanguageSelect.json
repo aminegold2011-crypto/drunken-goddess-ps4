@@ -1,0 +1,488 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Boot/WB_LanguageSelect",
+  "file": "Bacchus/Art/UI/Boot/WB_LanguageSelect.uasset",
+  "asset_name": "WB_LanguageSelect",
+  "counts": {
+    "exports": 16,
+    "widgets": 7,
+    "widgets_reachable": 7,
+    "slot_exports": 6,
+    "widget_slots": 6,
+    "texts": 1,
+    "animations": 0,
+    "asset_refs": 4,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_LanguageSelect_C",
+    "BCS_LanguageSelectWidget",
+    "BCS_MenuRootWidget",
+    "UINavWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_LanguageSelect_C",
+    "class_export_index": 14,
+    "parent_class": "BCS_LanguageSelectWidget",
+    "class_hierarchy": [
+      "WB_LanguageSelect_C",
+      "BCS_LanguageSelectWidget",
+      "BCS_MenuRootWidget",
+      "UINavWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 15,
+    "root_widget_export": "Root",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_LanguageSelect_C",
+    "default_class_object_export_index": 12,
+    "defaults": {
+      "LanguageButtonClass": {
+        "name": "WB_Setting_ChoiceButtonLang_C",
+        "class": "WidgetBlueprintGeneratedClass",
+        "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.WB_Setting_ChoiceButtonLang_C",
+        "kind": "import"
+      },
+      "FamMediaPlayer": {
+        "name": "MP_Boot_Fam",
+        "class": "MediaPlayer",
+        "path": "/Game/Bacchus/Art/UI/Boot/MP_Boot_Fam.MP_Boot_Fam",
+        "kind": "import"
+      },
+      "FamMediaSource": {
+        "name": "T_FAM_STANDBY_A_TYPEC_07",
+        "class": "FileMediaSource",
+        "path": "/Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.T_FAM_STANDBY_A_TYPEC_07",
+        "kind": "import"
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "Root",
+  "widgets": [
+    {
+      "path": "Root",
+      "name": "Root",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/black",
+        "Root/Content",
+        "Root/Fam"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Root/black",
+      "name": "black",
+      "export_index": 4,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0,
+          "hex": "000000"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/Content",
+      "name": "Content",
+      "export_index": 9,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/Content/LanguageSizeBox",
+        "Root/Content/DecideButton"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/Content/LanguageSizeBox",
+      "name": "LanguageSizeBox",
+      "export_index": 6,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/Content",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_0",
+        "export_index": 10,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 1500.0,
+        "HeightOverride": 350.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "Root/Content/LanguageSizeBox/LanguageButtonBox"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox",
+      "name": "LanguageButtonBox",
+      "export_index": 8,
+      "class": "UniformGridPanel",
+      "class_hierarchy": [
+        "UniformGridPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/Content/LanguageSizeBox",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 7,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "SlotPadding": {
+          "Left": 10.0,
+          "Top": 10.0,
+          "Right": 10.0,
+          "Bottom": 10.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/Content/DecideButton",
+      "name": "DecideButton",
+      "export_index": 13,
+      "class": "WB_UINavButton_Text_C",
+      "class_hierarchy": [
+        "WB_UINavButton_Text_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/Content",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 11,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 40.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "In Width Override": 450.0,
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_051",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/Fam",
+      "name": "Fam",
+      "export_index": 5,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_2",
+        "export_index": 3,
+        "class": "CanvasPanelSlot",
+        "order": 2,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": -644.0,
+            "top": -548.0,
+            "right": 960.0,
+            "bottom": 540.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 1920.0,
+            "y": 1080.0
+          },
+          "ResourceObject": {
+            "name": "MI_Boot_Fam_ChromaKey",
+            "class": "MaterialInstanceConstant",
+            "path": "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Root/Content/DecideButton.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_051",
+      "source_string": "",
+      "localized_string": ""
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "MI_Boot_Fam_ChromaKey",
+      "class": "MaterialInstanceConstant",
+      "path": "/Game/Bacchus/Art/UI/Boot/MI_Boot_Fam_ChromaKey.MI_Boot_Fam_ChromaKey",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/Fam.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "MP_Boot_Fam",
+      "class": "MediaPlayer",
+      "path": "/Game/Bacchus/Art/UI/Boot/MP_Boot_Fam.MP_Boot_Fam",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_LanguageSelect_C.FamMediaPlayer"
+      ]
+    },
+    {
+      "name": "WB_Setting_ChoiceButtonLang_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.WB_Setting_ChoiceButtonLang_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_LanguageSelect_C.LanguageButtonClass"
+      ]
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_07",
+      "class": "FileMediaSource",
+      "path": "/Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.T_FAM_STANDBY_A_TYPEC_07",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_LanguageSelect_C.FamMediaSource"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "boot",
+    "groups": [
+      "boot"
+    ]
+  }
+}
