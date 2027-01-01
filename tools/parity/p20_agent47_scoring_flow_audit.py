@@ -68,11 +68,11 @@ AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
 #  * tests/gameplay/test_main_game_session_scenario.cpp (576 entries, 153 ticks,
 #    trace_hash 59cf0e5d7ee1cf6e; seed 12345 -> 576 / 703b4651f574a8a0)
-P86_SESSION_TRACE_HASH = "59cf0e5d7ee1cf6e"
-P86_SESSION_ENTRIES = 576
+P86_SESSION_TRACE_HASH = "571eb369dfbe3c52"
+P86_SESSION_ENTRIES = 589
 P86_SESSION_TICKS = 153
-P86_SEED12345_HASH = "703b4651f574a8a0"
-P86_SEED12345_ENTRIES = 576
+P86_SEED12345_HASH = "0d71289b94f44938"
+P86_SEED12345_ENTRIES = 589
 
 DIFFICULTY_SELECTED = {
     "difficulty": "normal",
@@ -493,7 +493,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
         help="expected r15 session trace hash (default: current merged "
-             "fix12 golden 59cf0e5d7ee1cf6e; pass an older golden "
+             "fix12 golden 571eb369dfbe3c52; pass an older golden "
              "such as 1f78bbcd77032a08 or f142f4eacaa64e57 only when "
              "auditing that older trace)")
     args = parser.parse_args(argv)

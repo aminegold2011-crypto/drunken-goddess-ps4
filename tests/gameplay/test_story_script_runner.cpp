@@ -638,8 +638,8 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     // and +8 rows (EndAbility@368/@3260/@290, coin_flip_start/finish,
     // 3x restart_glass) vs the pre-a13 568-entry / 32-tick trace.
     DG_CHECK_EQ(with_runner.ticks, 153ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(576));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("59cf0e5d7ee1cf6e"));
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(589));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("571eb369dfbe3c52"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 57 dispatched session scripts really execute through ScriptVm.

@@ -380,7 +380,7 @@ int main() {
   // 59cf0e5d7ee1cf6e (pre-a13 568 / 32 ticks / aa251774ca587d40; a13 adds
   // end_ability@368, coin_flip_start, coin_flip_finish, 3x restart_glass,
   // end_ability@3260 and end_ability@290 rows).
-  CHECK(round.trace.size() == 576);
+  CHECK(round.trace.size() == 589);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));
