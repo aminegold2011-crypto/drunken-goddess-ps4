@@ -28,10 +28,10 @@
     "binary": {
       "bytes": 6731930,
       "path": "dg_playthrough.exe",
-      "sha256": "547cf6ce52c595919adb29ee3483c8d37d752441e623dc3cd6809b0eb934296a"
+      "sha256": "f50b9464d8bbe4797939db5e2033441cc0f9f1603111c56552e4f242f101b6b2"
     },
     "docs_keywords": {
-      "docs_bytes": 25977,
+      "docs_bytes": 25861,
       "keywords": {
         "audio_cues": {
           "found": [
@@ -125,14 +125,16 @@
     },
     "git": {
       "branch": "a20-merge-tmp",
-      "head": "183a064619fb27dc333ba391fdc75b7403c2d3a2",
+      "head": "7e1e29a8057f14bf63f2df046b074f54c45f0cb0",
       "status_porcelain": [
-        "M analysis/parity/p20_agent21_reference_flow_evidence.json",
-        " M analysis/parity/p20_agent31_full_run_acceptance.json",
-        " M docs/gameplay/session_controller.md",
-        " M docs/parity_playthrough.md",
-        " M tools/parity/p20_agent47_scoring_flow_audit.py",
-        "?? reports/evidence/fix12/agent-20/"
+        "M analysis/parity/p20_agent31_full_run_acceptance.json",
+        " M analysis/parity/p20_agent9_host_integration.json",
+        " D reports/evidence/fix12/agent-20/pytest_parity.txt",
+        "?? reports/evidence/fix12/agent-20/ctest.txt",
+        "?? reports/evidence/fix12/agent-20/head_sha.txt",
+        "?? reports/evidence/fix12/agent-20/p20_av_cue_table_check.txt",
+        "?? reports/evidence/fix12/agent-20/p20_determinism.txt",
+        "?? reports/evidence/fix12/agent-20/session_tests.txt"
       ]
     },
     "golden_manifest": {
@@ -183,9 +185,9 @@
         "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
       },
       "docs": {
-        "bytes": 25977,
+        "bytes": 25861,
         "path": "docs/parity_playthrough.md",
-        "sha256": "156405471cc1191ef55284b2dd1a8c13bd2dc40d066eca397b14ff0debdc10ca"
+        "sha256": "4a8023f19adf640f09bdeb8e2953f719d0db78b8ad20be0f30aa8c3bad904719"
       },
       "golden_manifest": {
         "bytes": 10278,
@@ -245,7 +247,7 @@
       "ok": true
     },
     "docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=25977 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=25861 (min 900)",
       "ok": true
     },
     "runner_source": {
@@ -461,7 +463,7 @@
       "ok": true
     },
     "deliverables.docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=25977 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=25861 (min 900)",
       "ok": true
     },
     "deliverables.reference_trace_and_golden": {

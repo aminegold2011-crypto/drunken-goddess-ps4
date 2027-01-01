@@ -3,7 +3,7 @@
     "boot_harness_cli": "C:\\dgps4-a20\\work\\build-a20-final\\bin\\dg_boot_harness_cli.exe",
     "boot_harness_cli_sha256": "aa04804594a39ef64abde6ecf869792a2f143461a09d6c125f859af95e7ac934",
     "playthrough": "C:\\dgps4-a20\\work\\build-a20-final\\bin\\dg_playthrough.exe",
-    "playthrough_sha256": "547cf6ce52c595919adb29ee3483c8d37d752441e623dc3cd6809b0eb934296a"
+    "playthrough_sha256": "f50b9464d8bbe4797939db5e2033441cc0f9f1603111c56552e4f242f101b6b2"
   },
   "checks": {
     "audio_provenance": {
@@ -800,12 +800,12 @@
   "schema": "dgps4.p20-agent9-host-integration/1",
   "source_state": {
     "dirty": [
-      " M analysis/parity/p20_agent21_reference_flow_evidence.json",
       " M analysis/parity/p20_agent31_full_run_acceptance.json",
-      " M docs/gameplay/session_controller.md",
-      " M docs/parity_playthrough.md",
-      " M tools/parity/p20_agent47_scoring_flow_audit.py",
-      "?? reports/evidence/fix12/agent-20/"
+      " D reports/evidence/fix12/agent-20/pytest_parity.txt",
+      " M reports/evidence/fix12/agent-20/unittest_parity.txt",
+      "?? reports/evidence/fix12/agent-20/ctest.txt",
+      "?? reports/evidence/fix12/agent-20/head_sha.txt",
+      "?? reports/evidence/fix12/agent-20/session_tests.txt"
     ],
     "file_sha256": {
       "CMakeLists.txt": "53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327",
@@ -816,7 +816,7 @@
       "src/playthrough/playthrough_main.cpp": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f",
       "tools/parity/p20_trace_tool.py": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
-    "head": "183a064619fb27dc333ba391fdc75b7403c2d3a2"
+    "head": "7e1e29a8057f14bf63f2df046b074f54c45f0cb0"
   },
   "tool": "tools/parity/p20_agent9_host_integration_check.py",
   "warnings": [
