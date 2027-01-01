@@ -87,8 +87,8 @@ const std::array<StateSpec, kStateCount>& state_specs() {
         {StateIndex::BustBoth, "BustBoth", "GA_MainGameState_BustBoth.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C", "嘔吐 両者:", "", StateIndex::Count, 18, GamePhase::MainGameResult, StatusCheckPhase::None, false, false, true, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO terminal tag Camera.Mode.Near; K[4] @127 RunScriptAsync(CS_Battle_Draw), K[1] @10 K2_EndAbility (T27)"},
         {StateIndex::GameOver, "GameOver", "GA_MainGameState_GameOver.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C", "ゲームオーバー:", "", StateIndex::Count, 19, GamePhase::GameOver, StatusCheckPhase::None, false, false, true, "", 0, {}, -99, "CDO terminal; K[2] @108 RunScriptAsync(CS_Battle_GameOver), creates WB_GameOver_C; WB_GameOver K[9]-K[32] growth/AddBattleXP/AsyncSaveData, K[40]-K[47] Retry (G10), K[49] Title Boot From=Menu? (G11)"},
         {StateIndex::Ending, "Ending", "GA_MainGameState_Ending.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C", "", "", StateIndex::Count, 20, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, -1, "CDO Ending ID=-1; GetDisplayText formats Name/ID; no transition calls observed (abstract template, Q2)"},
-        {StateIndex::Ending_01, "Ending_01", "GA_MainGameState_Ending_01.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C", "敗北", "", StateIndex::Count, 21, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 1, "CDO Ending ID=1 Ending Name=Defeat; WB_Ending_Kari creates WB_GameOver, runs CS_Battle_GameOver, formats message, AchieveEnding, To GameOver (T28)"},
-        {StateIndex::Ending_02, "Ending_02", "GA_MainGameState_Ending_02.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.GA_MainGameState_Ending_02_C", "通常勝利", "", StateIndex::Count, 22, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 2, "CDO Ending ID=2 Ending Name=Normal victory; package data/CDO-only (2 exports); inherits ending family behavior (hypothesized, Q2)"},
+        {StateIndex::Ending_01, "Ending_01", "GA_MainGameState_Ending_01.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C", "敗北", "", StateIndex::Count, 21, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 1, "CDO Ending ID=1 Ending Name=Defeat; WB_Ending_Kari runs CS_Battle_GameOver sync once, formats 'Ending ID 1', Delay(5.0), AchieveEnding(1), creates WB_GameOver directly, RemoveFromParent; no GameOver state transition (T28 is a UI/widget hook, not a state change)"},
+        {StateIndex::Ending_02, "Ending_02", "GA_MainGameState_Ending_02.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.GA_MainGameState_Ending_02_C", "通常勝利", "", StateIndex::Count, 22, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 2, "CDO Ending ID=2 Ending Name=Normal victory; package data/CDO-only (2 exports, no functions); Q2 hypothesis keeps the ending-family widget flow (localized message falls back to formatted ID; no GameOver state transition)"},
     }};
     return table;
 }
@@ -642,6 +642,91 @@ void SessionContext::record_active(std::string_view action, std::uint64_t tick,
     record(action, active_trace_name(*this), tick, std::move(detail));
 }
 
+void SessionContext::apply_script_execution_effects() {
+    auto* story_runner = dynamic_cast<StoryScriptRunner*>(scripts.get());
+    if (story_runner == nullptr) {
+        // MemoryScriptRunner / RecordingRunner doubles record calls only and
+        // expose no decoded event stream.
+        applied_script_runner = nullptr;
+        applied_script_executions = 0;
+        return;
+    }
+    if (applied_script_runner != scripts.get()) {
+        applied_script_runner = scripts.get();
+        applied_script_executions = 0;
+    }
+    if (applying_script_effects) {
+        return;
+    }
+    applying_script_effects = true;
+    auto payload_string = [](const dg::story::OutputEvent& event,
+                             std::string_view key) -> std::string {
+        const dg::story::Json* value = event.payload.find(key);
+        return value != nullptr && value->is_string() ? value->as_string()
+                                                      : std::string{};
+    };
+    auto payload_number = [](const dg::story::OutputEvent& event,
+                             std::string_view key, double fallback) -> double {
+        const dg::story::Json* value = event.payload.find(key);
+        return value != nullptr && value->is_number() ? value->as_double()
+                                                      : fallback;
+    };
+    // Re-read executions().size() each pass and copy the event list: a
+    // presentation adapter may re-enter run_script and grow the runner's
+    // execution vector while effects are applied (the nested call returns
+    // early through the reentrancy guard and this outer loop consumes it).
+    while (applied_script_executions < story_runner->executions().size()) {
+        const std::size_t index = applied_script_executions++;
+        const std::vector<dg::story::OutputEvent> events =
+            story_runner->executions()[index].events;
+        for (const dg::story::OutputEvent& event : events) {
+            if (event.kind == "achieve_ending") {
+                const int ending_id =
+                    static_cast<int>(payload_number(event, "ending_id", 0.0));
+                if (ending_id > 0 && progress) {
+                    progress->achieve_ending(ending_id);
+                }
+            } else if (event.kind == "show_ending") {
+                // BCS_ChobiCommand_ShowEnding (0x144d86610) applies the
+                // decoded Heading/Name/Voice text keys to the ending widget.
+                // ShowEnding x11 all carry T_ENDING_*, END_HEADING_*,
+                // END_*_VOICE and END_* (docs/gameplay/av_cues_recovered.md).
+                if (presentation) {
+                    presentation->show_widget("WB_Ending");
+                    const std::string heading_key =
+                        payload_string(event, "heading_key");
+                    if (!heading_key.empty()) {
+                        presentation->set_text("WB_Ending.Heading", heading_key);
+                    }
+                    const std::string name_key =
+                        payload_string(event, "name_key");
+                    if (!name_key.empty()) {
+                        presentation->set_text("WB_Ending.Name", name_key);
+                    }
+                    // Voice cue by key name convention (END_000_VOICE ->
+                    // /Game/Bacchus/Audio/Voice/END_000_VOICE); the exe-level
+                    // lookup is a documented hypothesis (av_cues_recovered.md).
+                    const std::string voice_key =
+                        payload_string(event, "voice_key");
+                    if (!voice_key.empty()) {
+                        presentation->play_audio(voice_key);
+                    }
+                }
+            } else if (event.kind == "hide_ending") {
+                if (presentation) {
+                    presentation->hide_widget("WB_Ending");
+                }
+            } else if (event.kind == "fade_in" || event.kind == "fade_out") {
+                if (presentation) {
+                    presentation->start_camera_fade(
+                        payload_number(event, "duration", 0.0));
+                }
+            }
+        }
+    }
+    applying_script_effects = false;
+}
+
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
                                 const ScriptRunArgs& args, ScriptDone on_aborted,
                                 ScriptDone on_failed) {
@@ -660,6 +745,8 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
         }
         last_script_completed = script_copy;
         record("script_completed", active_trace_name(*this), current_tick, script_copy);
+        // Apply decoded script effects before the continuation observes them.
+        apply_script_execution_effects();
         if (cb) {
             cb();
         }
@@ -670,6 +757,7 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
         }
         last_script_completed = script_copy;
         record("script_aborted", active_trace_name(*this), current_tick, script_copy);
+        apply_script_execution_effects();
         if (cb) {
             cb();
         }
@@ -685,6 +773,9 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
             }
             last_script_completed = script_copy;
             record("script_failed", active_trace_name(*this), current_tick, script_copy);
+            // Same contract as finish/abort: a faulted execution's decoded
+            // events (if any) are applied before the OnFailed continuation.
+            apply_script_execution_effects();
             if (cb) {
                 cb();
             }
@@ -699,6 +790,10 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
     request.async = async;
     request.args = args;
     scripts->run_script(request, std::move(finish), std::move(abort), std::move(fail));
+    // StoryScriptRunner records its execution before returning (even when an
+    // async completion callback is deferred); consume it now so script
+    // effects are visible to the caller before any pump().
+    apply_script_execution_effects();
 }
 
 // ---------------------------------------------------------------------------
@@ -715,6 +810,23 @@ using dg::core::StateMachine;
 using dg::core::TickContext;
 
 std::string bool_text(bool value) { return value ? "true" : "false"; }
+
+// Trace rows are line-oriented (seq|tick|action|state|detail); keep embedded
+// CR/LF in recovered localized ending text escaped.
+std::string escape_trace_detail(std::string_view text) {
+    std::string out;
+    out.reserve(text.size());
+    for (const char ch : text) {
+        if (ch == '\r') {
+            out += "\\r";
+        } else if (ch == '\n') {
+            out += "\\n";
+        } else {
+            out.push_back(ch);
+        }
+    }
+    return out;
+}
 
 // SendGameplayEventToAll broadcasts carry a marker payload so the session's
 // own input handlers never mistake a re-broadcast tag (for example
@@ -2375,14 +2487,35 @@ void run_ending_family(StateMachine& sm, const std::shared_ptr<SessionContext>& 
     SessionContext& ctx = *ctx_ptr;
     const std::string_view trace_state = state_id(index);
     ctx.last_ending_id = ending_id;
+    // GA_MainGameState_Ending_01 @10 Create WB_Ending_Kari_C -> @63 set Ending
+    // ID -> @104/@235 Message text -> @276 AddToPlayerScreen(0).
+    // Evidence: analysis/gameplay/p15_agent34_ending_closure.json
+    // (blueprint_ending_assets.Ending_01.ubergraph).
     if (ctx.presentation) {
         ctx.presentation->show_widget("WB_Ending_Kari");
+        ctx.presentation->set_text("WB_Ending_Kari.EndingID",
+                                   std::to_string(ending_id));
     }
-    ctx.ending_message = "Ending ID " + std::to_string(ending_id);
+    if (ending_id == 1) {
+        // Formatted localized text key D7C4F3C04187C6B2839848BE2A35306E:
+        // source string from the original game's text table (CRLF matches
+        // WB_Ending_Kari TextBlock_EndingMessage layout key
+        // FC3AE0394E9E2485770CACB7705C3FAB source_string).
+        ctx.ending_message_key = "D7C4F3C04187C6B2839848BE2A35306E";
+        ctx.ending_message =
+            "アハハハハ！　死は救い！　死は救い！\r\n"
+            "まったくもって、死は救いだねえ！";
+    } else {
+        // Ending_02 is a CDO-only package (2 exports, no functions, Q2); no
+        // localized message asset exists. Keep the formatted ID as fallback.
+        ctx.ending_message_key.clear();
+        ctx.ending_message = "Ending ID " + std::to_string(ending_id);
+    }
     if (ctx.presentation) {
         ctx.presentation->set_text("WB_Ending_Kari.Message", ctx.ending_message);
     }
-    ctx.record("ending_message", trace_state, sm.tick_index(), ctx.ending_message);
+    ctx.record("ending_message", trace_state, sm.tick_index(),
+               escape_trace_detail(ctx.ending_message));
     const scoring::EndingPresentation presentation =
         scoring::resolve_ending_presentation(ctx.scoring_catalog(), ending_id);
     ctx.record("ending_presentation", trace_state, sm.tick_index(),
@@ -2391,22 +2524,46 @@ void run_ending_family(StateMachine& sm, const std::shared_ptr<SessionContext>& 
                    " growth_left_only=" + bool_text(presentation.growth_left_only) +
                    " growth_retry_key=" + std::string(presentation.growth_retry_text_key) +
                    " command_none=" + bool_text(presentation.growth_command_none));
-    // WB_Ending_Kari: Create WB_GameOver_C + AddToPlayerScreen; RunScript(CS_Battle_GameOver);
-    // Format message; Delay; AchieveEnding; vcall To GameOver.
+    // WB_Ending_Kari Construct @244: RunScript(CS_Battle_GameOver) synchronous,
+    // exactly once. The decoded script itself runs AchieveEnding(1),
+    // ShowEnding(T_ENDING_000/END_HEADING_BAD/END_000_VOICE/END_000), FadeIn
+    // and HideEnding (story_bundle.json cs_battle_gameover; agent-23 Kismet).
     ctx.run_script("CS_Battle_GameOver", false);
+    // @563 Format 'Ending ID {ID}' (key A277EB524F4944BE08AEC28EB59328A1)
+    // -> @654/@699 SetText.
+    ctx.ending_id_text = "Ending ID " + std::to_string(ending_id);
     if (ctx.presentation) {
-        ctx.presentation->show_widget("WB_GameOver");
+        ctx.presentation->set_text("WB_Ending_Kari.TextBlock_EndingID",
+                                   ctx.ending_id_text);
     }
-    ctx.record("delay", trace_state, sm.tick_index(), "WB_Ending_Kari Delay before AchieveEnding");
+    ctx.record("ending_id_text", trace_state, sm.tick_index(), ctx.ending_id_text);
+    // @744 Delay(5.0) SkipOffset=30 -> @829 AchieveEnding -> @45 Create
+    // WB_GameOver_C -> @98 AddToPlayerScreen(0) -> @15 RemoveFromParent.
+    // The WB_GameOver widget is created directly: the original Ending_01 path
+    // has no GA_MainGameState_GameOver state transition and never runs
+    // CS_Battle_GameOver a second time (agent-23 F7 correction).
+    ctx.record("delay", trace_state, sm.tick_index(),
+               "WB_Ending_Kari Delay(5.0) before AchieveEnding");
     ctx.progress->achieve_ending(ending_id);
     ctx.record("achieve_ending", trace_state, sm.tick_index(),
                "ending_id=" + std::to_string(ending_id));
-    std::string detail = "to=GameOver T28";
+    if (ctx.presentation) {
+        ctx.presentation->show_widget("WB_GameOver");
+    }
+    std::string detail = "WB_GameOver direct create (@45/@98; no GameOver state)";
     if (!note.empty()) {
         detail += " " + std::string(note);
     }
-    ctx.record("transition", trace_state, sm.tick_index(), std::move(detail));
-    sm.request_replace(make_state_impl(StateIndex::GameOver, ctx_ptr));
+    ctx.record("ending_gameover_widget", trace_state, sm.tick_index(),
+               std::move(detail));
+    if (ctx.presentation) {
+        ctx.presentation->hide_widget("WB_Ending_Kari");
+    }
+    ctx.record("ending_remove_from_parent", trace_state, sm.tick_index(),
+               "WB_Ending_Kari RemoveFromParent @15");
+    // Deliberately no sm.request_replace(GameOverState): Ending_01 stays the
+    // active state (top=Ending_01, depth unchanged), matching the shipped
+    // WB_Ending_Kari -> WB_GameOver widget path.
 }
 
 class Ending01State final : public SessionStateBase {
@@ -2417,7 +2574,7 @@ public:
     void on_enter(StateMachine& sm) override {
         ctx_->current_tick = sm.tick_index();
         begin_gameplay_state(*ctx_, StateIndex::Ending_01, sm);
-        run_ending_family(sm, ctx_, StateIndex::Ending_01, 1, "WB_Ending_Kari To GameOver");
+        run_ending_family(sm, ctx_, StateIndex::Ending_01, 1, "no state transition; direct WB_GameOver widget");
     }
 };
 
@@ -2432,7 +2589,7 @@ public:
         // Ending_02 is a CDO-only package (2 exports); inherited ending-family
         // behavior is hypothesized in b05 (Q2).
         run_ending_family(sm, ctx_, StateIndex::Ending_02, 2,
-                          "hypothesized inherited ending family behavior (Q2)");
+                          "inherited ending family hypothesis (Q2; no state transition)");
     }
 };
 
@@ -2641,6 +2798,7 @@ void MainGameSession::pump(dg::core::StateMachine& machine) {
     context_->current_tick = machine.tick_index();
     if (context_->scripts) {
         context_->scripts->pump();
+        context_->apply_script_execution_effects();
     }
     maybe_start_game_phase(*context_, machine, context_);
 }
