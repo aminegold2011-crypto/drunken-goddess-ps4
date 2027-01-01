@@ -1,0 +1,1017 @@
+{
+  "anomalies": {
+    "all_values_nfc": true,
+    "control_chars": {
+      "U+000A": 7078
+    },
+    "leading_whitespace_values": 0,
+    "nfc_violations": 0,
+    "non_bmp_char_occurrences": 0,
+    "replacement_char_occurrences": 0,
+    "trailing_whitespace": [
+      {
+        "first_codepoint": "U+30C7",
+        "key": "DEMO_LAST.DEMO_LAST_EXPLANATION",
+        "language": "ja",
+        "last_codepoint": "U+000A",
+        "leading": false,
+        "trailing": true
+      },
+      {
+        "first_codepoint": "U+30B9",
+        "key": "SYS_SELECT.SYS_SELECT_DIFFICULTY_01_TEXT",
+        "language": "ja",
+        "last_codepoint": "U+000A",
+        "leading": false,
+        "trailing": true
+      },
+      {
+        "first_codepoint": "U+6FC3",
+        "key": "SYS_SELECT.SYS_SELECT_DIFFICULTY_02_TEXT",
+        "language": "ja",
+        "last_codepoint": "U+000A",
+        "leading": false,
+        "trailing": true
+      },
+      {
+        "first_codepoint": "U+0044",
+        "key": "SYS_VERSION.SYS_VERSION_DEMO_000",
+        "language": "ja",
+        "last_codepoint": "U+0020",
+        "leading": false,
+        "trailing": true
+      }
+    ],
+    "trailing_whitespace_values": 4
+  },
+  "artifact": {
+    "bytes": 1489004,
+    "characters": 863185,
+    "fallback_entries": 14,
+    "keys": 1447,
+    "languages": 15,
+    "path": "data/localization/localization.json",
+    "sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854",
+    "values": 21705
+  },
+  "coverage": {
+    "complete": true,
+    "duplicate_value_occurrences": 3041,
+    "empty": 0,
+    "empty_by_language": {
+      "de": 0,
+      "en": 0,
+      "es": 0,
+      "es-419": 0,
+      "fr": 0,
+      "it": 0,
+      "ja": 0,
+      "ko": 0,
+      "pl": 0,
+      "pt-BR": 0,
+      "ru": 0,
+      "th": 0,
+      "tr": 0,
+      "zh-Hans": 0,
+      "zh-Hant": 0
+    },
+    "keys": 1447,
+    "languages": 15,
+    "missing": 0,
+    "missing_by_language": {
+      "de": 0,
+      "en": 0,
+      "es": 0,
+      "es-419": 0,
+      "fr": 0,
+      "it": 0,
+      "ja": 0,
+      "ko": 0,
+      "pl": 0,
+      "pt-BR": 0,
+      "ru": 0,
+      "th": 0,
+      "tr": 0,
+      "zh-Hans": 0,
+      "zh-Hant": 0
+    },
+    "present": 21705,
+    "slots": 21705,
+    "unique_values": 18664
+  },
+  "default_language": "en",
+  "fallback": {
+    "default": "en",
+    "lookup_chains": {
+      "de": [
+        "de",
+        "en"
+      ],
+      "en": [
+        "en"
+      ],
+      "es": [
+        "es",
+        "en"
+      ],
+      "es-419": [
+        "es-419",
+        "es",
+        "en"
+      ],
+      "fr": [
+        "fr",
+        "en"
+      ],
+      "it": [
+        "it",
+        "en"
+      ],
+      "ja": [
+        "ja",
+        "en"
+      ],
+      "ko": [
+        "ko",
+        "en"
+      ],
+      "pl": [
+        "pl",
+        "en"
+      ],
+      "pt-BR": [
+        "pt-BR",
+        "en",
+        "pt"
+      ],
+      "ru": [
+        "ru",
+        "en"
+      ],
+      "th": [
+        "th",
+        "en"
+      ],
+      "tr": [
+        "tr",
+        "en"
+      ],
+      "zh-Hans": [
+        "zh-Hans",
+        "en",
+        "zh"
+      ],
+      "zh-Hant": [
+        "zh-Hant",
+        "en",
+        "zh"
+      ]
+    },
+    "map": {
+      "de": [
+        "en"
+      ],
+      "es": [
+        "en"
+      ],
+      "es-419": [
+        "es",
+        "en"
+      ],
+      "fr": [
+        "en"
+      ],
+      "it": [
+        "en"
+      ],
+      "ja": [
+        "en"
+      ],
+      "ko": [
+        "en"
+      ],
+      "pl": [
+        "en"
+      ],
+      "pt-BR": [
+        "en"
+      ],
+      "ru": [
+        "en"
+      ],
+      "th": [
+        "en"
+      ],
+      "tr": [
+        "en"
+      ],
+      "zh-Hans": [
+        "en"
+      ],
+      "zh-Hant": [
+        "en"
+      ]
+    }
+  },
+  "format": {
+    "encoding": "utf-8",
+    "name": "dg-loc",
+    "runtime_parser": "src/text/loc_table.cpp",
+    "serialization": "compact-fixed-order-json",
+    "top_level_order": [
+      "format",
+      "version",
+      "default_language",
+      "languages",
+      "fallback",
+      "entries"
+    ],
+    "version": 1
+  },
+  "language_aliases": {
+    "es-ES": "es"
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "es-419",
+    "fr",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "pt-BR",
+    "ru",
+    "th",
+    "tr",
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "languages_stats": {
+    "de": {
+      "ascii_chars": 75721,
+      "characters": 77582,
+      "distinct_glyph_codepoints": 122,
+      "leading_whitespace_values": 0,
+      "max_chars": 367,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 466,
+      "newline_values": 409,
+      "nfc_violations": 0,
+      "non_ascii_chars": 1861,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "en": {
+      "ascii_chars": 68367,
+      "characters": 68506,
+      "distinct_glyph_codepoints": 115,
+      "leading_whitespace_values": 0,
+      "max_chars": 343,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 480,
+      "newline_values": 423,
+      "nfc_violations": 0,
+      "non_ascii_chars": 139,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "es": {
+      "ascii_chars": 68413,
+      "characters": 70571,
+      "distinct_glyph_codepoints": 128,
+      "leading_whitespace_values": 0,
+      "max_chars": 341,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 479,
+      "newline_values": 422,
+      "nfc_violations": 0,
+      "non_ascii_chars": 2158,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "es-419": {
+      "ascii_chars": 68581,
+      "characters": 70762,
+      "distinct_glyph_codepoints": 132,
+      "leading_whitespace_values": 0,
+      "max_chars": 352,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 481,
+      "newline_values": 423,
+      "nfc_violations": 0,
+      "non_ascii_chars": 2181,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "fr": {
+      "ascii_chars": 72460,
+      "characters": 74892,
+      "distinct_glyph_codepoints": 132,
+      "leading_whitespace_values": 0,
+      "max_chars": 402,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 485,
+      "newline_values": 428,
+      "nfc_violations": 0,
+      "non_ascii_chars": 2432,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "it": {
+      "ascii_chars": 69949,
+      "characters": 71017,
+      "distinct_glyph_codepoints": 124,
+      "leading_whitespace_values": 0,
+      "max_chars": 330,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 481,
+      "newline_values": 423,
+      "nfc_violations": 0,
+      "non_ascii_chars": 1068,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "ja": {
+      "ascii_chars": 1695,
+      "characters": 29349,
+      "distinct_glyph_codepoints": 944,
+      "leading_whitespace_values": 0,
+      "max_chars": 135,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 483,
+      "newline_values": 425,
+      "nfc_violations": 0,
+      "non_ascii_chars": 27654,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 4,
+      "values": 1447
+    },
+    "ko": {
+      "ascii_chars": 11331,
+      "characters": 31966,
+      "distinct_glyph_codepoints": 792,
+      "leading_whitespace_values": 0,
+      "max_chars": 152,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 479,
+      "newline_values": 422,
+      "nfc_violations": 0,
+      "non_ascii_chars": 20635,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "pl": {
+      "ascii_chars": 64597,
+      "characters": 68844,
+      "distinct_glyph_codepoints": 130,
+      "leading_whitespace_values": 0,
+      "max_chars": 329,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 415,
+      "newline_values": 359,
+      "nfc_violations": 0,
+      "non_ascii_chars": 4247,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "pt-BR": {
+      "ascii_chars": 66080,
+      "characters": 68373,
+      "distinct_glyph_codepoints": 135,
+      "leading_whitespace_values": 0,
+      "max_chars": 343,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 479,
+      "newline_values": 422,
+      "nfc_violations": 0,
+      "non_ascii_chars": 2293,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "ru": {
+      "ascii_chars": 12631,
+      "characters": 61433,
+      "distinct_glyph_codepoints": 167,
+      "leading_whitespace_values": 0,
+      "max_chars": 283,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 435,
+      "newline_values": 378,
+      "nfc_violations": 0,
+      "non_ascii_chars": 48802,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "th": {
+      "ascii_chars": 5208,
+      "characters": 59665,
+      "distinct_glyph_codepoints": 165,
+      "leading_whitespace_values": 0,
+      "max_chars": 292,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 479,
+      "newline_values": 421,
+      "nfc_violations": 0,
+      "non_ascii_chars": 54457,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "tr": {
+      "ascii_chars": 58233,
+      "characters": 63855,
+      "distinct_glyph_codepoints": 126,
+      "leading_whitespace_values": 0,
+      "max_chars": 339,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 480,
+      "newline_values": 422,
+      "nfc_violations": 0,
+      "non_ascii_chars": 5622,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "zh-Hans": {
+      "ascii_chars": 1315,
+      "characters": 23687,
+      "distinct_glyph_codepoints": 1313,
+      "leading_whitespace_values": 0,
+      "max_chars": 98,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 478,
+      "newline_values": 421,
+      "nfc_violations": 0,
+      "non_ascii_chars": 22372,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    },
+    "zh-Hant": {
+      "ascii_chars": 1367,
+      "characters": 22683,
+      "distinct_glyph_codepoints": 1244,
+      "leading_whitespace_values": 0,
+      "max_chars": 101,
+      "max_value_key": "SYS_ATTENTION.SYS_ATTENTION_020",
+      "newline_occurrences": 478,
+      "newline_values": 421,
+      "nfc_violations": 0,
+      "non_ascii_chars": 21316,
+      "non_bmp_char_occurrences": 0,
+      "replacement_char_occurrences": 0,
+      "trailing_whitespace_values": 0,
+      "values": 1447
+    }
+  },
+  "locres_excluded": {
+    "locres_entry_count": 863621,
+    "locres_file_count": 49,
+    "locres_total_characters": 30827650,
+    "missing_game_languages_in_locres": [
+      "th",
+      "zh-Hant"
+    ],
+    "overlap_key_count": 0,
+    "overlap_namespace_count": 0,
+    "reason": "Engine/plugin .locres resources are excluded from the runtime bundle: 49 files / 863621 entries are separate boilerplate with 0 overlapping keys and 0 overlapping namespaces with the 17 game text tables.",
+    "values_committed": false
+  },
+  "namespaces": {
+    "raw_reused_across_tables": [
+      {
+        "namespace": "SOULS_COMMON",
+        "tables": [
+          "Bar_Souls",
+          "SoulsSkill"
+        ]
+      },
+      {
+        "namespace": "SOULS_SPECIAL",
+        "tables": [
+          "Bar_Souls",
+          "SoulsSkill"
+        ]
+      },
+      {
+        "namespace": "SOULS_UNIQUE",
+        "tables": [
+          "Bar_Souls",
+          "SoulsSkill"
+        ]
+      },
+      {
+        "namespace": "SYS_CONTINUE",
+        "tables": [
+          "System",
+          "UI"
+        ]
+      }
+    ],
+    "table_qualified": 105,
+    "unique_raw": 101
+  },
+  "placeholders": {
+    "html_xml_tag_like_values": 0,
+    "keys": [
+      "SYS_05BTN_MNU.SYS_05BTN_MNU_051",
+      "SYS_05BTN_TURN.SYS_05BTN_TURN_000",
+      "SYS_05BTN_TURN.SYS_05BTN_TURN_010"
+    ],
+    "percent_sign_values": 225,
+    "printf_style_format_values": 0,
+    "tokens": [
+      "{0}"
+    ],
+    "value_count": 45
+  },
+  "producer": "x04-localization/1.0",
+  "schema": "dg.localization.index/1",
+  "source_note": "e07 localization extracts are committed under analysis/text/extracted/ (the brief's analysis/localization/ path referred to this output set); this index and the fragment under analysis/localization/ describe the compiled runtime payload. Engine/plugin .locres resources are excluded: they are separate boilerplate with zero overlap with game text.",
+  "sources": [
+    {
+      "bytes": 3227363,
+      "path": "analysis/text/extracted/localization_long.json",
+      "role": "primary_records",
+      "sha256": "e09b9e916dd294f51f03bacc1e77b2ab91aab87b4ef6708b16b8a659d73a846a"
+    },
+    {
+      "bytes": 1678460,
+      "path": "analysis/text/extracted/localization_dgloc.json",
+      "role": "canonical_dg_loc_json",
+      "sha256": "6f021642a4112498f7b469788dfa0106f42f7c690ac3ae0def1fa56ef7b92b4d"
+    },
+    {
+      "bytes": 1317033,
+      "path": "analysis/text/extracted/localization_wide.csv",
+      "role": "canonical_wide_csv",
+      "sha256": "1744aa6879c73af51da9ffc600f72a9b74a1459add8127c333c5fc0fa6fdaf0f"
+    },
+    {
+      "bytes": 73282,
+      "path": "analysis/text/extracted/aggregates.json",
+      "role": "aggregates",
+      "sha256": "050e76be33f61e8aa98e9f5d359ad8d8ad352ba1f331023360123d559935670c"
+    },
+    {
+      "bytes": 139452,
+      "path": "analysis/text/extracted/unicode_audit.json",
+      "role": "unicode_audit",
+      "sha256": "ed3c069025797a5d088cf19de3bb22c9098df24b8640e1ab074cda96ec48be9c"
+    },
+    {
+      "bytes": 80649,
+      "path": "analysis/text/extracted/locres_comparison.json",
+      "role": "locres_comparison",
+      "sha256": "7bd7f6e0fbb271651d6ed25f672e7b945eac6302f4e7203ba3cc3cd92b4b8920"
+    },
+    {
+      "bytes": 10122,
+      "path": "analysis/text/extracted/manifest.json",
+      "role": "e07_manifest",
+      "sha256": "66e55d00885fea1fc89ec235609a04c016a75727309cfaecf6ebd1fa95d7f92e"
+    },
+    {
+      "bytes": 937486,
+      "path": "analysis/text/localization_map.json",
+      "role": "language_map",
+      "sha256": "dd8b441cf019c900e478a63c702e0d80e757e2d041b15323a996356225d90429"
+    }
+  ],
+  "tables": [
+    {
+      "characters": 153219,
+      "keys": 200,
+      "namespace_count": 1,
+      "namespaces": [
+        "BAR_TALK"
+      ],
+      "table": "BarTalk",
+      "values": 3000
+    },
+    {
+      "characters": 28202,
+      "keys": 36,
+      "namespace_count": 2,
+      "namespaces": [
+        "BAR_F_NEXTBATTLE",
+        "BAR_F_START"
+      ],
+      "table": "Bar_Femme",
+      "values": 540
+    },
+    {
+      "characters": 127649,
+      "keys": 162,
+      "namespace_count": 3,
+      "namespaces": [
+        "SOULS_COMMON",
+        "SOULS_SPECIAL",
+        "SOULS_UNIQUE"
+      ],
+      "table": "Bar_Souls",
+      "values": 2430
+    },
+    {
+      "characters": 71396,
+      "keys": 235,
+      "namespace_count": 12,
+      "namespaces": [
+        "BATTLE_B-CANCEL",
+        "BATTLE_B-CHOICE",
+        "BATTLE_B-CONFIRM",
+        "BATTLE_BOTTLE",
+        "BATTLE_CHEERS",
+        "BATTLE_D-HIGH",
+        "BATTLE_D-LOW",
+        "BATTLE_D-TRICK",
+        "BATTLE_DRAW",
+        "BATTLE_F-TRICK",
+        "BATTLE_TRICK",
+        "BATTLE_WIN"
+      ],
+      "table": "Battle",
+      "values": 3525
+    },
+    {
+      "characters": 2376,
+      "keys": 5,
+      "namespace_count": 1,
+      "namespaces": [
+        "DEMO_LAST"
+      ],
+      "table": "DEMO",
+      "values": 75
+    },
+    {
+      "characters": 1614,
+      "keys": 12,
+      "namespace_count": 1,
+      "namespaces": [
+        "SYS_02BOT"
+      ],
+      "table": "Drink",
+      "values": 180
+    },
+    {
+      "characters": 7508,
+      "keys": 26,
+      "namespace_count": 12,
+      "namespaces": [
+        "END_000",
+        "END_010",
+        "END_020",
+        "END_030",
+        "END_040",
+        "END_050",
+        "END_060",
+        "END_070",
+        "END_080",
+        "END_090",
+        "END_100",
+        "END_HEADING"
+      ],
+      "table": "EndingCall",
+      "values": 390
+    },
+    {
+      "characters": 134675,
+      "keys": 200,
+      "namespace_count": 31,
+      "namespaces": [
+        "EVE_000",
+        "EVE_010",
+        "EVE_021",
+        "EVE_022",
+        "EVE_023",
+        "EVE_030",
+        "EVE_040",
+        "EVE_050",
+        "EVE_060",
+        "EVE_070",
+        "EVE_080",
+        "EVE_090",
+        "EVE_100",
+        "EVE_110",
+        "EVE_120",
+        "EVE_200",
+        "EVE_220",
+        "EVE_230",
+        "EVE_240",
+        "EVE_CHALLENGE",
+        "EVE_DEMO",
+        "EVE_END01",
+        "EVE_END02",
+        "EVE_END03",
+        "EVE_END04",
+        "EVE_END05",
+        "EVE_END06",
+        "EVE_END07",
+        "EVE_END08",
+        "EVE_END09",
+        "EVE_END10"
+      ],
+      "table": "Event",
+      "values": 3000
+    },
+    {
+      "characters": 24296,
+      "keys": 38,
+      "namespace_count": 1,
+      "namespaces": [
+        "SYS_01RUL"
+      ],
+      "table": "FamRule",
+      "values": 570
+    },
+    {
+      "characters": 16243,
+      "keys": 14,
+      "namespace_count": 1,
+      "namespaces": [
+        "HELP"
+      ],
+      "table": "Help",
+      "values": 210
+    },
+    {
+      "characters": 38766,
+      "keys": 38,
+      "namespace_count": 2,
+      "namespaces": [
+        "SYS_00KEY",
+        "SYS_MEMO"
+      ],
+      "table": "Item",
+      "values": 570
+    },
+    {
+      "characters": 25158,
+      "keys": 26,
+      "namespace_count": 3,
+      "namespaces": [
+        "PAST_000",
+        "PAST_010",
+        "PAST_020"
+      ],
+      "table": "Past",
+      "values": 390
+    },
+    {
+      "characters": 79074,
+      "keys": 108,
+      "namespace_count": 3,
+      "namespaces": [
+        "SOULS_COMMON",
+        "SOULS_SPECIAL",
+        "SOULS_UNIQUE"
+      ],
+      "table": "SoulsSkill",
+      "values": 1620
+    },
+    {
+      "characters": 11884,
+      "keys": 33,
+      "namespace_count": 10,
+      "namespaces": [
+        "EPILOGUE",
+        "SYS_CONTINUE",
+        "SYS_COPYRIGHT",
+        "SYS_EXIT",
+        "SYS_NEWGAME",
+        "SYS_POSE",
+        "SYS_SETTINGS",
+        "SYS_STARTUP",
+        "SYS_VERSION",
+        "SYS_WINDOW_TITLE"
+      ],
+      "table": "System",
+      "values": 495
+    },
+    {
+      "characters": 70254,
+      "keys": 72,
+      "namespace_count": 1,
+      "namespaces": [
+        "SYS_00TRK"
+      ],
+      "table": "Trick",
+      "values": 1080
+    },
+    {
+      "characters": 23123,
+      "keys": 70,
+      "namespace_count": 1,
+      "namespaces": [
+        "TROPHY"
+      ],
+      "table": "Trophy",
+      "values": 1050
+    },
+    {
+      "characters": 47748,
+      "keys": 172,
+      "namespace_count": 20,
+      "namespaces": [
+        "SYS_05BTN_BOARD",
+        "SYS_05BTN_CHO",
+        "SYS_05BTN_DRK",
+        "SYS_05BTN_END",
+        "SYS_05BTN_EVT",
+        "SYS_05BTN_ING",
+        "SYS_05BTN_INT",
+        "SYS_05BTN_LNG",
+        "SYS_05BTN_MNU",
+        "SYS_05BTN_MOV",
+        "SYS_05BTN_SET",
+        "SYS_05BTN_TTL",
+        "SYS_05BTN_TURN",
+        "SYS_ATTENTION",
+        "SYS_AUTOSAVE",
+        "SYS_BAR",
+        "SYS_BATTLE",
+        "SYS_CONTINUE",
+        "SYS_DIALOGUE",
+        "SYS_SELECT"
+      ],
+      "table": "UI",
+      "values": 2580
+    }
+  ],
+  "task": "x04",
+  "totals": {
+    "characters": 863185,
+    "empty_values": 0,
+    "keys": 1447,
+    "languages": 15,
+    "namespaces": 105,
+    "newline_occurrences": 7078,
+    "newline_values": 6219,
+    "non_empty_values": 21705,
+    "tables": 17,
+    "unique_glyph_codepoints": 3023,
+    "values": 21705
+  },
+  "ui_languages": [
+    {
+      "analysis_id": "en",
+      "id": "en",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_000",
+      "order": 0,
+      "supported_language_culture": "en",
+      "ui_label": "English"
+    },
+    {
+      "analysis_id": "ja",
+      "id": "ja",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_010",
+      "order": 1,
+      "supported_language_culture": "ja",
+      "ui_label": "日本語"
+    },
+    {
+      "analysis_id": "zh-hans",
+      "id": "zh-Hans",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_020",
+      "order": 2,
+      "supported_language_culture": "zh-Hans",
+      "ui_label": "简体中文"
+    },
+    {
+      "analysis_id": "zh-hant",
+      "id": "zh-Hant",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_030",
+      "order": 3,
+      "supported_language_culture": "zh-Hant",
+      "ui_label": "繁體中文"
+    },
+    {
+      "analysis_id": "ko",
+      "id": "ko",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_040",
+      "order": 4,
+      "supported_language_culture": "ko",
+      "ui_label": "한국어"
+    },
+    {
+      "analysis_id": "ru",
+      "id": "ru",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_050",
+      "order": 5,
+      "supported_language_culture": "ru",
+      "ui_label": "Русский"
+    },
+    {
+      "analysis_id": "fr",
+      "id": "fr",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_060",
+      "order": 6,
+      "supported_language_culture": "fr",
+      "ui_label": "Français"
+    },
+    {
+      "analysis_id": "de",
+      "id": "de",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_070",
+      "order": 7,
+      "supported_language_culture": "de",
+      "ui_label": "Deutsch"
+    },
+    {
+      "analysis_id": "es",
+      "id": "es",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_080",
+      "order": 8,
+      "supported_language_culture": "es-ES",
+      "ui_label": "Español (España)"
+    },
+    {
+      "analysis_id": "es-419",
+      "id": "es-419",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_090",
+      "order": 9,
+      "supported_language_culture": "es-419",
+      "ui_label": "Español (Latinoamérica)"
+    },
+    {
+      "analysis_id": "it",
+      "id": "it",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_100",
+      "order": 10,
+      "supported_language_culture": "it",
+      "ui_label": "Italiano"
+    },
+    {
+      "analysis_id": "pt-br",
+      "id": "pt-BR",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_110",
+      "order": 11,
+      "supported_language_culture": "pt-BR",
+      "ui_label": "Português (Brasil)"
+    },
+    {
+      "analysis_id": "pl",
+      "id": "pl",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_120",
+      "order": 12,
+      "supported_language_culture": "pl",
+      "ui_label": "Polski"
+    },
+    {
+      "analysis_id": "tr",
+      "id": "tr",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_130",
+      "order": 13,
+      "supported_language_culture": "tr",
+      "ui_label": "Türkçe"
+    },
+    {
+      "analysis_id": "th",
+      "id": "th",
+      "key": "SYS_05BTN_LNG.SYS_05BTN_LNG_140",
+      "order": 14,
+      "supported_language_culture": "th",
+      "ui_label": "ไทย"
+    }
+  ],
+  "validation": {
+    "crosscheck_dgloc_json": true,
+    "crosscheck_wide_csv": true,
+    "entries_in_canonical_key_order": true,
+    "fallback_valid": true,
+    "languages_per_entry": 15,
+    "match_e07_aggregates": true,
+    "match_unicode_audit": true,
+    "no_empty_entries": true,
+    "no_missing_entries": true,
+    "roundtrip_long_json": true,
+    "schema_path": "schemas/localization/dg_loc_runtime.schema.json",
+    "schema_valid": true
+  }
+}
