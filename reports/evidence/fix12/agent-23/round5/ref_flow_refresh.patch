@@ -1,0 +1,181 @@
+diff --git a/analysis/parity/p20_agent21_reference_flow_evidence.json b/analysis/parity/p20_agent21_reference_flow_evidence.json
+index 1a0cb628..3b03028a 100644
+--- a/analysis/parity/p20_agent21_reference_flow_evidence.json
++++ b/analysis/parity/p20_agent21_reference_flow_evidence.json
+@@ -96,9 +96,9 @@
+   "schema": "dg-p20-agent21-reference-flow-evidence-v1",
+   "stages": {
+     "bar_round": {
+-      "entries": 597,
++      "entries": 598,
+       "ticks": 153,
+-      "trace_hash": "a6ce4727d645f155",
++      "trace_hash": "c187ff5fc44a2794",
+       "visited_states": 15
+     },
+     "boot": {
+@@ -112,12 +112,12 @@
+     },
+     "driver": {
+       "first_global_tick": 2556,
+-      "last_global_tick": 3186,
+-      "local_ticks": 631,
+-      "records": 700
++      "last_global_tick": 3187,
++      "local_ticks": 632,
++      "records": 701
+     },
+     "driver_stage_events": {
+-      "bar_round_steps": 597,
++      "bar_round_steps": 598,
+       "menu_actions": 13,
+       "search_events": 14
+     },
+@@ -146,7 +146,7 @@
+   "trace": {
+     "body_type_counts": {
+       "audio": 1,
+-      "event": 699,
++      "event": 700,
+       "input": 59,
+       "save": 4,
+       "score": 5,
+@@ -154,12 +154,12 @@
+       "ui": 22,
+       "video": 2
+     },
+-    "bytes": 146282,
++    "bytes": 146463,
+     "deterministic": true,
+     "final_screen": "title",
+     "record_counts": {
+       "audio": 1,
+-      "event": 699,
++      "event": 700,
+       "header": 1,
+       "input": 59,
+       "save": 4,
+@@ -169,20 +169,20 @@
+       "ui": 22,
+       "video": 2
+     },
+-    "records": 817,
++    "records": 818,
+     "runs": [
+       {
+         "boot_raw_bytes": 17553,
+         "boot_records": 117,
+         "boot_summary_result": "quit",
+         "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+-        "bytes": 146282,
+-        "driver_records": 700,
++        "bytes": 146463,
++        "driver_records": 701,
+         "index": 1,
+-        "records": 817,
++        "records": 818,
+         "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
+         "save_size": 3464,
+-        "sha256": "f0c5b60007553506c10d9625bdb341284e18518f20c3feade9fabca0cb0fdcb5",
++        "sha256": "7e9af0ac7739a3572678d94f9b617b2a7453c82ea1f481add8e622d52bd55fef",
+         "tick_offset": 2556
+       },
+       {
+@@ -190,13 +190,13 @@
+         "boot_records": 117,
+         "boot_summary_result": "quit",
+         "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+-        "bytes": 146282,
+-        "driver_records": 700,
++        "bytes": 146463,
++        "driver_records": 701,
+         "index": 2,
+-        "records": 817,
++        "records": 818,
+         "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
+         "save_size": 3464,
+-        "sha256": "f0c5b60007553506c10d9625bdb341284e18518f20c3feade9fabca0cb0fdcb5",
++        "sha256": "7e9af0ac7739a3572678d94f9b617b2a7453c82ea1f481add8e622d52bd55fef",
+         "tick_offset": 2556
+       }
+     ],
+@@ -216,7 +216,7 @@
+       "pause",
+       "video"
+     ],
+-    "sha256": "f0c5b60007553506c10d9625bdb341284e18518f20c3feade9fabca0cb0fdcb5",
++    "sha256": "7e9af0ac7739a3572678d94f9b617b2a7453c82ea1f481add8e622d52bd55fef",
+     "source": "port",
+     "summary_result": "ok",
+     "tick_rate": 60
+diff --git a/tests/parity/test_p20_agent21_reference_flow.py b/tests/parity/test_p20_agent21_reference_flow.py
+index b249f490..9db98432 100644
+--- a/tests/parity/test_p20_agent21_reference_flow.py
++++ b/tests/parity/test_p20_agent21_reference_flow.py
+@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
+         self.assertEqual(
+             metrics["bar_round"],
+             {
+-                "entries": 597,
++                "entries": 598,
+                 "ticks": 153,
+                 "visited_states": 15,
+-                "trace_hash": "a6ce4727d645f155",
++                "trace_hash": "c187ff5fc44a2794",
+             },
+         )
+-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 597)
++        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 598)
+         self.assertEqual(
+             metrics["search"],
+             {
+@@ -320,10 +320,11 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
+             self.assertEqual(record["size"], size)
+         # Local ticks +8 vs the previous 618/620 pins: the fix12 F1/F2 union
+         # adds 8 bar_round step rows over the a57+a13+a60+a18 tree (589 -> 597
+-        # entries, 153 ticks; fix12c LP residual keeps the same row count and
+-        # refreshes the trace hash to a6ce4727d645f155).
+-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 626)
+-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 628)
++        # entries, 153 ticks); fix12c LP residual keeps the same row count
++        # (hash a6ce4727d645f155) and the merged a6 retry-save state machine
++        # adds one retry_reset_state row (598 entries, hash c187ff5fc44a2794).
++        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 627)
++        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 629)
+         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
+         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
+         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)
+diff --git a/tools/parity/p20_agent21_reference_flow/run_reference_flow.py b/tools/parity/p20_agent21_reference_flow/run_reference_flow.py
+index 7bc3987d..6ad6418c 100644
+--- a/tools/parity/p20_agent21_reference_flow/run_reference_flow.py
++++ b/tools/parity/p20_agent21_reference_flow/run_reference_flow.py
+@@ -591,8 +591,8 @@ def compose_trace(
+         "Deterministic p20 helper agent-21 host full-playthrough reference trace: "
+         "boot notice + EN logo video T_PRERENDER_OP_EN (2433 ticks) -> title; "
+         "WB_GameMenu confirm/quit/back flow; cue manifest resolve + SoundCue "
+-        "dispatch; bar_round full round seed 20261229 (597 structured entries, "
+-        "trace_hash a6ce4727d645f155); search win start -> Gramophone/BookPile -> "
++        "dispatch; bar_round full round seed 20261229 (598 structured entries, "
++        "trace_hash c187ff5fc44a2794); search win start -> Gramophone/BookPile -> "
+         "WallMirror SOULS_SPECIAL_SILVER01 -> KEY_SILVER -> RabbitBarTable +50 "
+         "-> bar drink -> level win/advance 1->2; result victory reward +90 / "
+         "deck bonus +43; PersistenceService slot 2 DGRS save + fresh-instance "
+@@ -941,15 +941,15 @@ def verify_oracle(
+         and len(bar_state_exit) == 1
+         and bar_state_enter[0].get("from") == "menu"
+         and len(bar_done) == 1
+-        and bar_done[0]["data"].get("entries") == 597
++        and bar_done[0]["data"].get("entries") == 598
+         and bar_done[0]["data"].get("ticks") == 153
+         and bar_done[0]["data"].get("visited_states") == 15
+-        and bar_done[0]["data"].get("trace_hash") == "a6ce4727d645f155"
++        and bar_done[0]["data"].get("trace_hash") == "c187ff5fc44a2794"
+         and bar_done[0]["data"].get("name") == "full_round",
+         f"bar_done={bar_done[0]['data'] if bar_done else None}",
+     )
+     bar_steps = [r for r in body if r.get("type") == "event" and str(r.get("name", "")).startswith("bar_round.step.")]
+-    o.check("bar_round.step_events", len(bar_steps) == 597, f"steps={len(bar_steps)}")
++    o.check("bar_round.step_events", len(bar_steps) == 598, f"steps={len(bar_steps)}")
+     o.check(
+         "bar_round.seed_input",
+         bool(_events(body, "bar_round.started", seed=SEED))

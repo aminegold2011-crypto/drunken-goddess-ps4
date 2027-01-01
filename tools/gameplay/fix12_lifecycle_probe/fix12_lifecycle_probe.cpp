@@ -345,7 +345,12 @@ ProgressSnapshot make_snapshot(int coin, int lp, int total_xp, int player_level,
     ProgressSnapshot snap;
     snap.coin = coin;
     snap.lp = lp;
+#if !(defined(FIX12_PROBE_NO_INITIAL_LP) && FIX12_PROBE_NO_INITIAL_LP)
+    // ProgressSnapshot::initial_lp was removed when fix12c/a48 wired the
+    // recovered ResetProgressForNewGame LP recompute (f6a226f7+); the runner
+    // detects its absence and defines FIX12_PROBE_NO_INITIAL_LP.
     snap.initial_lp = lp;
+#endif
     snap.total_xp = total_xp;
     snap.player_level = player_level;
     snap.run_alcohol_consumed = run_alcohol_consumed;

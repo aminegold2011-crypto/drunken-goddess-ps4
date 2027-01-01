@@ -1,0 +1,209 @@
+{
+  "schema": "dg-fix12-agent23-round5-verification-v1",
+  "date": "2027-01-01",
+  "agent": "agent-23",
+  "helper_task": "fix12 round 5 (independent verification of owner head + pin refresh + exe-dependent audits)",
+  "owner_branch": "agent-20/fix12",
+  "owner_head": "f6a226f79b36752053781daa6dfc04982862a1cf",
+  "owner_head_subject": "owner a20 WIP: merge a6 retry-save state machine (6b9596ee: RetryFrom*OnRetry -> ResetProgressForNewGame 0x144e106f0, probe/tests/evidence)",
+  "owner_head_note": "re-fetched at delivery time; still f6a226f7 (no newer fix12a/fix12b/fix12d integration yet)",
+  "candidate_worktree": "C:\\dgps4-a23\\work\\wt-a23-r5",
+  "build_dir": "C:\\dgps4-a23\\work\\build-a23-r5",
+  "toolchain": {
+    "generator": "Ninja",
+    "build_type": "Release",
+    "cxx": "C:/mingw64/bin/g++.exe (x86_64-posix-seh-rev2, MinGW-Builds 14.2.0)",
+    "tests": true,
+    "original_cache": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "original_exe_size": 151393064
+  },
+  "probe": {
+    "tool": "tools/gameplay/fix12_lifecycle_probe (probe v2 + FIX12_PROBE_NO_INITIAL_LP shim added in this round)",
+    "shim_fix": "ProgressSnapshot::initial_lp was removed on f6a226f7 (fix12c/a48 LP residual recompute); run_probe.ps1 now detects absence of the `int initial_lp` declaration and compiles without snap.initial_lp = lp;",
+    "initial_lp_member": "absent",
+    "mark_fam_won_signature": "bool",
+    "out_coin_ui_sink": "yes",
+    "checks": 61,
+    "passed": 61,
+    "failed": 0,
+    "rc": 0,
+    "evidence": ["probe_v2_run.log", "probe_v2_on_f6a226f7.json"]
+  },
+  "ctest_baseline_on_f6a226f7": {
+    "total": 204,
+    "passed": 198,
+    "failed": 6,
+    "failed_tests": [
+      "gameplay.session_controller (test_story_script_runner.cpp:639/642; test_main_game_session_scenario.cpp:84/85/106/119/217/220; 597/581e1b878bc2cfbb/a6ce4727d645f155 vs actual 598/607f895985e17c6e/c187ff5fc44a2794)",
+      "dg_ps4_runtime_real_flow_tests (stale r15 pins)",
+      "dg_ps4_runtime_engine_tests (stale r15 pins)",
+      "dg_fix12_agent51_overkill_bridge_tests (3 checks: 597 vs 598, a6ce4727d645f155 vs c187ff5fc44a2794)",
+      "dg_playthrough_cli (PASS_REGULAR_EXPRESSION records=769 body_records=767 vs actual 770/768)",
+      "dg_playthrough_tests (session_entries 597 vs 598, session_trace_hash a6ce4727d645f155 vs c187ff5fc44a2794)"
+    ],
+    "failure_class": "all stale pins only; no functional failure observed",
+    "evidence": "ctest_baseline_before_refresh.txt"
+  },
+  "fresh_runs_on_f6a226f7": {
+    "r15_seed20261229": {
+      "entries": 598,
+      "ticks": 153,
+      "visited_states": 15,
+      "hash": "c187ff5fc44a2794",
+      "bytes": 37580,
+      "lf_sha256": "2791dec3a3edcf854ee04bccd9aeecc5eaca9dc3e6d97d5486ee05b2df0a3766"
+    },
+    "r15_seed12345": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "607f895985e17c6e",
+      "bytes": 37580,
+      "lf_sha256": "04fa197db80f2e0dddeb8dded07db9689999c49b26a2e278d05b30f8cc4dd5d0"
+    },
+    "p20_playthrough_seed20261229": {
+      "records": 770,
+      "body_records": 768,
+      "bytes": 106429,
+      "sha256": "bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2",
+      "final_tick": 2795,
+      "final_screen": "load",
+      "two_runs_byte_identical": true,
+      "counters": {
+        "session_entries": 598,
+        "session_ticks": 153,
+        "session_trace_hash": "c187ff5fc44a2794",
+        "script_executions": 56,
+        "script_commands_executed": 974,
+        "script_faults": 0,
+        "result_status_rows": 4,
+        "result_bound": 37,
+        "menu_bound": 27,
+        "search_coins": 50,
+        "script_endings_recorded": 1,
+        "script_ending_shows": 1,
+        "script_ending_hides": 1
+      }
+    }
+  },
+  "pin_audit_before_refresh": {
+    "tool": "tools/parity/fix12_pin_consistency_audit.py",
+    "verdict": "FAIL",
+    "pins_checked": 39,
+    "pins_stale_or_missing": 22,
+    "artifacts_stale": [
+      "analysis/gameplay/r15_full_round_trace.txt",
+      "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "analysis/parity/p20_trace_golden.json"
+    ],
+    "advisory_reference_flow_pins_stale": 5,
+    "evidence": "pin_audit_before.json"
+  },
+  "pin_refresh_verified": {
+    "commands": [
+      "python tools/parity/fix12_pin_consistency_audit.py --refresh --build-dir C:/dgps4-a23/work/build-a23-r5 --repo-root C:/dgps4-a23/work/wt-a23-r5",
+      "manual: tests/playthrough/test_playthrough.cpp:153 session_trace_hash a6ce4727d645f155 -> c187ff5fc44a2794 (MISSED by --refresh)",
+      "manual: tests/parity/test_p20_agent21_reference_flow.py lines 239-246 (entries 597->598, hash c187ff5fc44a2794, bar_round_steps 598, save/load local ticks +626/+628 -> +627/+629)",
+      "manual: tools/parity/p20_agent21_reference_flow/run_reference_flow.py lines 944/945/947/952 (entries 598, hash c187ff5fc44a2794, step_events 598)",
+      "regenerate: run_reference_flow.py -> analysis/parity/p20_agent21_reference_flow_evidence.json (records=818 bytes=146463 sha256=7e9af0ac7739a3572678d94f9b617b2a7453c82ea1f481add8e622d52bd55fef runs=2 deterministic=true checks=63 passed)"
+    ],
+    "tool_refresh_updated_files": [
+      "analysis/gameplay/r15_full_round_trace.txt",
+      "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "analysis/parity/p20_trace_golden.json",
+      "tests/gameplay/test_main_game_session_scenario.cpp",
+      "tests/gameplay/test_story_script_runner.cpp",
+      "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+      "tests/playthrough/CMakeLists.txt",
+      "tests/playthrough/test_playthrough.cpp",
+      "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
+      "tests/ps4_app/test_runtime_engine.cpp",
+      "tests/ps4_app/test_runtime_real_flow.cpp",
+      "tools/parity/p20_agent47_scoring_flow_audit.py"
+    ],
+    "a14_tool_gaps_found": [
+      "D-a14-1: --refresh has no pin for tests/playthrough/test_playthrough.cpp:152-153 session_trace_hash; after --refresh alone ctest is 203/204 (dg_playthrough_tests still fails a6ce4727d645f155 vs c187ff5fc44a2794).",
+      "D-a14-2: --refresh deliberately leaves the 5 reference-flow literals as advisory (tests/parity/test_p20_agent21_reference_flow.py:240/243, tools/parity/p20_agent21_reference_flow/run_reference_flow.py:944/947/952); agent-45 D2 confirmed. Also the reference-flow oracle fails at runtime until the literals and regenerated evidence are updated (setUpClass ReferenceFlowError: oracle assertions failed (2): bar_round.completed / bar_round.step_events).",
+      "D-a14-3 (cosmetic): --refresh does not update the stale prose comment in tools/parity/p20_agent47_scoring_flow_audit.py:77-86 ('597 entries ... a6ce4727d645f155', seed12345 581e1b878bc2cfbb) nor similar comments in tests; legacy_pin_scan reports 10 advisory legacy literals."
+    ],
+    "patches_against_f6a226f7": {
+      "pins_refresh_a14_tool.patch": "12 files from --refresh + manual test_playthrough.cpp:153 hash fix (includes regenerated r15/p20 artifacts + golden)",
+      "ref_flow_refresh.patch": "3 files: test_p20_agent21_reference_flow.py, run_reference_flow.py, analysis/parity/p20_agent21_reference_flow_evidence.json"
+    },
+    "ref_flow_flow_sha256": "7e9af0ac7739a3572678d94f9b617b2a7453c82ea1f481add8e622d52bd55fef",
+    "ref_flow_evidence_sha256": "90adeb7001124092439cde1af3be4a5a8f3f66aba6bd08f7ab73ec0fd2bf3dec",
+    "ref_flow_unittest_before": "ERROR setUpClass: ReferenceFlowError oracle assertions failed (2); 0 tests ran",
+    "ref_flow_unittest_after": "Ran 16 tests in 6.230s - OK (DG_P20_21_BUILD_DIR=C:/dgps4-a23/work/build-a23-r5)",
+    "evidence": ["pin_refresh_log.txt", "pin_audit_after.json", "pin_audit_after.txt", "ref_flow_unittest_before.txt", "ref_flow_unittest_after.txt"]
+  },
+  "post_refresh_verification": {
+    "ctest": {"total": 204, "passed": 204, "failed": 0, "seconds": 26.23, "evidence": "ctest_after_refresh_204of204.txt"},
+    "pin_audit": {"verdict": "PASS", "pins_checked": 39, "stale_or_missing": 0, "artifacts": "3/3 OK", "evidence": "pin_audit_after.json"},
+    "p20_trace_validate": "PASS (records=770 bytes=106429 sha256=bedc572f...)",
+    "p20_check_golden_after_refresh": "PASS (golden analysis/parity/p20_full_playthrough.trace.jsonl sha256=bedc572f...)",
+    "p20_agent47_audit_before_refresh": "FAIL 78/79 (session.entries expected 597 got 598); evidence p20_agent47_before_refresh_fail_1.json",
+    "p20_agent47_audit_after_refresh": "PASS 79/79; evidence p20_agent47_after_refresh_pass.json",
+    "p20_agent9_host_integration_before": "PASS checks=10 failed=[] (evidence p20_agent9_before.json)",
+    "p20_agent9_host_integration_after": "PASS checks=10 failed=[] (evidence p20_agent9_after.json)"
+  },
+  "independent_exe_and_original_audits": {
+    "p07_validate_with_original_exe": {
+      "command": "python tools/gameplay/p07_validate.py --exe C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (from work/wt-a23-r5)",
+      "data": "5/5 PASS",
+      "vectors": "476/476 PASS units=30",
+      "dossier": "30/30 resolved=18 partial=12 blocked=0",
+      "constants": "111/111 PASS",
+      "exe": "sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS",
+      "verdict": "OVERALL PASS",
+      "evidence": "p07_exe_overall_pass.txt"
+    },
+    "par03_independent_exe_audit": {
+      "command": "python tools/parity/par03_independent_exe_audit.py --exe <original exe> --candidate-root work/wt-a23-r5 --data-dir work/wt-a23-r5/analysis/gameplay/extracted/data --out work/a23_r5_p03e_exe_audit.json",
+      "checks": 216,
+      "passed": 216,
+      "failed": 0,
+      "verdict": "PASS",
+      "groups": {"candidate_metadata": 17, "cooked_data": 93, "defect_anchor": 4, "exe_identity": 5, "fresh_data_hash": 24, "instruction_anchor": 32, "rodata": 31, "source_of_truth": 10},
+      "evidence": "par03_independent_exe_audit_216.json"
+    },
+    "par03_boundary_audit": {
+      "command": "python tools/parity/par03_boundary_audit.py --harness work/build-a23-r5/bin/dg_p16_agent5_scoring_conformance.exe --vectors work/wt-a23-r5/analysis/parity/par03_boundary_vectors.json --out work/a23_r5_boundary.json",
+      "boundary": "171/171 pass (0 fail)",
+      "defect_probes": "7/7 fixed open=0",
+      "verdict": "BOUNDARY_PASS",
+      "evidence": "boundary_audit_171.json"
+    },
+    "original_kismet_reextraction": {
+      "command": "python reports/evidence/fix12/agent-23/extract_original_kismet_evidence.py --out work/a23_r5_kismet_recheck.json",
+      "output_bytes": 114635,
+      "output_sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae",
+      "committed_evidence_sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae",
+      "byte_identical": true,
+      "content": "142 pinned statements, 23 function entries verified"
+    }
+  },
+  "source_review_notes_on_f6a226f7": {
+    "merged_since_40da1a69": "944774aa fix12c merge, 04cb1fcf fix12c, dae73282 fix12e merge, bab0a457 a44 duplicate HideCoinUI (src/gameplay/main_game_session.cpp:2404-2410 hide_coin_ui_count; plan.hide_coin_ui_count > 0), d63be065 a14 pin audit tool, 6b9596ee a6 retry-save state machine",
+    "open_defect_confirmed": "D1 (agent-45): src/gameplay/main_game_session.cpp:2694 still calls ctx.run_script(\"CS_Battle_GameOver\", true, on_done, ScriptRunArgs{}, on_done) with the same handler for OnFailed; a missing/faulted script would route to script_failed not script_aborted. a21 029976d6 (distinct OnFailed 6th arg) is not merged on f6a226f7.",
+    "not_re_reviewed_this_round": [
+      "a28 abort routing (main_game_session.cpp:2503-2507/2569-2573)",
+      "a11 Ending_02/ending-effects timeline",
+      "game_level_index never advances",
+      "a56 T27 RestartMainGame/Start round advance (reported on #fix12a; not merged on f6a226f7)",
+      "fix12a/fix12b/fix12d branch integration status"
+    ]
+  },
+  "residual_blockers_unchanged": [
+    "PS4 hardware/console execution not available on Windows RDP",
+    "live original PC runtime capture B_RUNTIME_CAPTURE / B_RETRY_OPTION_BYTES / B_SHOW_GROWTH_LEFT remain BLOCKED (no guessed bytes)",
+    "D1 OnFailed 6th arg (agent-21 029976d6) still unmerged on f6a226f7",
+    "fix12a/fix12b/fix12d slices not yet merged into agent-20/fix12 at f6a226f7"
+  ],
+  "helper_artifacts_changed": [
+    "tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp (FIX12_PROBE_NO_INITIAL_LP guard)",
+    "tools/gameplay/fix12_lifecycle_probe/run_probe.ps1 (initial_lp member detection shim + output)",
+    "tools/gameplay/fix12_lifecycle_probe/README.md (shim documented)",
+    "reports/helpers/fix12-agent-23.md (Round 5 section)",
+    "reports/evidence/fix12/agent-23/round5/*"
+  ]
+}

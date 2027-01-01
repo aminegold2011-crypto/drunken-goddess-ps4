@@ -95,9 +95,20 @@ if (Test-Path $sessionHeader) {
         $hasOutCoinUi = 1
     }
 }
-Write-Output "mark_fam_won_signature=$(if ($markFamWonBool -eq 1) { 'bool' } else { 'void' }) out_coin_ui_sink=$(if ($hasOutCoinUi -eq 1) { 'yes' } else { 'no' })"
+# ProgressSnapshot::initial_lp was removed on f6a226f7 (fix12c/a48 LP
+# recompute); detect that so the same probe source builds on both trees.
+$noInitialLp = 0
+if (Test-Path $sessionHeader) {
+    $hdrText = Get-Content $sessionHeader -Raw
+    # Match the actual member declaration (`int initial_lp = ...`), not the
+    # explanatory comments on f6a226f7 that still mention the removed field.
+    if ($hdrText -notmatch '\bint\s+initial_lp\b') {
+        $noInitialLp = 1
+    }
+}
+Write-Output "mark_fam_won_signature=$(if ($markFamWonBool -eq 1) { 'bool' } else { 'void' }) out_coin_ui_sink=$(if ($hasOutCoinUi -eq 1) { 'yes' } else { 'no' }) initial_lp_member=$(if ($noInitialLp -eq 1) { 'absent' } else { 'present' })"
 
-& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" -c $probe -o $obj
+& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" "-DFIX12_PROBE_NO_INITIAL_LP=$noInitialLp" -c $probe -o $obj
 if ($LASTEXITCODE -ne 0) { throw "probe compile failed rc=$LASTEXITCODE" }
 & $cxx @linkFlags $obj -o $exe @libArgs
 if ($LASTEXITCODE -ne 0) { throw "probe link failed rc=$LASTEXITCODE" }

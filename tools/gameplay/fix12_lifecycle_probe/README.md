@@ -42,6 +42,12 @@ helper candidates:
 - `FIX12_PROBE_HAS_OUT_COIN_UI` — candidates that expose the decoded HideCoinUI
   sink `PresentationService::out_coin_ui()` (original
   `WB_MainGame.Out Coin UI` → `WB_Coin.End`).
+- `FIX12_PROBE_NO_INITIAL_LP` — `ProgressSnapshot::initial_lp` was removed on
+  owner head `f6a226f7` (fix12c/a48 LP residual recompute); `run_probe.ps1`
+  detects the absence of the `int initial_lp` member declaration and compiles
+  the probe without `snap.initial_lp = lp;` (prints
+  `initial_lp_member=present|absent`). The header still mentions `initial_lp`
+  in explanatory comments, so the check matches the declaration.
 
 ## Scenarios (61 checks)
 
