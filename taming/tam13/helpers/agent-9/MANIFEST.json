@@ -1,0 +1,212 @@
+{
+  "task": "tam13",
+  "helper": "agent-9",
+  "helper_branch": "agent-9/help-tam13",
+  "date": "2027-01-01",
+  "target": "Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+  "override_paths": [
+    "taming/overrides/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+    "taming/tam13/helpers/agent-9/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs"
+  ],
+  "override": {
+    "sha256": "ed6c926b3ebf9187bc040155902ebe96a978b046f30338701ed2c2a6a30074cb",
+    "bytes": 29683,
+    "lines": 1282,
+    "markers": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "total": 0
+    },
+    "repo_copy_sha256": "ed6c926b3ebf9187bc040155902ebe96a978b046f30338701ed2c2a6a30074cb",
+    "helper_copy_sha256": "ed6c926b3ebf9187bc040155902ebe96a978b046f30338701ed2c2a6a30074cb"
+  },
+  "raw": {
+    "bytes": 109458,
+    "lines": 3458,
+    "sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+    "markers": {
+      "//IL_": 267,
+      "NoteDecompilerIssue": 160,
+      "Method not found @": 19,
+      "total": 446
+    }
+  },
+  "target_compile": {
+    "before": {
+      "errors": 423,
+      "markers": 446,
+      "log_stats": {
+        "error_lines": 423,
+        "per_code": {
+          "CS0030": 169,
+          "CS0019": 10,
+          "CS0266": 25,
+          "CS1061": 168,
+          "CS0023": 2,
+          "CS0029": 13,
+          "CS0037": 34,
+          "CS1661": 1,
+          "CS1678": 1
+        },
+        "samples": [
+          "C:\\taming\\merged\\FacePartTransitions.cs(123,13): error CS0030: Cannot convert type 'int' to 'string'",
+          "C:\\taming\\merged\\FacePartTransitions.cs(187,44): error CS0019: Operator '+' cannot be applied to operands of type 'string[]' and 'int'",
+          "C:\\taming\\merged\\FacePartTransitions.cs(197,20): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(201,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(203,59): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(217,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(218,55): error CS1061: 'SlotData' does not contain a definition for 'index' and no accessible extension method 'index' accepting a first argument of type 'SlotData' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(219,37): error CS1061: 'SlotData' does not contain a definition for 'index' and no accessible extension method 'index' accepting a first argument of type 'SlotData' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(225,28): error CS1061: 'List<FacePartTransitions.Part>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<FacePartTransitions.Part>' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(240,71): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(243,10): error CS0023: Operator '++' cannot be applied to operand of type 'object'",
+          "C:\\taming\\merged\\FacePartTransitions.cs(252,19): error CS1061: 'List<FacePartTransitions.Part>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<FacePartTransitions.Part>' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(256,43): error CS0019: Operator '+' cannot be applied to operands of type 'FacePartTransitions' and 'int'",
+          "C:\\taming\\merged\\FacePartTransitions.cs(274,45): error CS1061: 'SkeletonData' does not contain a definition for 'slots' and no accessible extension method 'slots' accepting a first argument of type 'SkeletonData' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(275,29): error CS1061: 'SkeletonData' does not contain a definition for 'slots' and no accessible extension method 'slots' accepting a first argument of type 'SkeletonData' could be found (are you missing a using directive or an assembly reference?)"
+        ]
+      }
+    },
+    "after": {
+      "errors": 0,
+      "markers": 0,
+      "markers_in_file": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0,
+        "total": 0
+      },
+      "log_stats": {
+        "error_lines": 0,
+        "per_code": {},
+        "samples": []
+      }
+    }
+  },
+  "full_tree": {
+    "before": {
+      "errors": 12214,
+      "files_with_errors": 118,
+      "files_zero_error": 270,
+      "files_zero_error_zero_markers": 249,
+      "markers": 24381,
+      "sources": 388,
+      "refs": 271
+    },
+    "after": {
+      "errors": 11791,
+      "files_with_errors": 117,
+      "files_zero_error": 271,
+      "files_zero_error_zero_markers": 250,
+      "markers": 23935,
+      "sources": 388,
+      "refs": 271
+    },
+    "delta_errors": -423,
+    "delta_markers": -446,
+    "regressions": [],
+    "improvements": [
+      {
+        "file": "FacePartTransitions.cs",
+        "errors_before": 423,
+        "errors_after": 0,
+        "markers_before": 446,
+        "markers_after": 0
+      }
+    ],
+    "conservation_errors": true,
+    "conservation_markers": true
+  },
+  "string_literals": {
+    "raw_nonmarker_count": 105,
+    "raw_only_nonmarker": [],
+    "new_only": []
+  },
+  "method_counts": {
+    "raw_class_level": 34,
+    "override_class_level": 35,
+    "note": "34 raw class-level methods (33 methods + ctor) + nested _003CIsCut_003Eb__0 lambda preserved; override adds one private helper GetSlot(int)."
+  },
+  "hypotheses": [
+    {
+      "line": 105,
+      "text": "// HYPOTHESIS: returns the name of the active over-track animation."
+    },
+    {
+      "line": 170,
+      "text": "// HYPOTHESIS: eye detail slots are the other slots sharing the eye slot's bone."
+    },
+    {
+      "line": 193,
+      "text": "// HYPOTHESIS: `shown` is seeded from the slot's current attachment"
+    },
+    {
+      "line": 281,
+      "text": "// HYPOTHESIS: cut transitions skip blending and fade handling."
+    },
+    {
+      "line": 392,
+      "text": "// HYPOTHESIS: when the animation has no attachment key for this slot"
+    },
+    {
+      "line": 638,
+      "text": "// HYPOTHESIS: rotate the in-progress ghost slot into the tail slot."
+    },
+    {
+      "line": 723,
+      "text": "// HYPOTHESIS: matches the damaged `index < Data.Slots.Count` IL test"
+    },
+    {
+      "line": 752,
+      "text": "// HYPOTHESIS: restore the attachment the active animation set"
+    },
+    {
+      "line": 778,
+      "text": "// HYPOTHESIS: restore the real slot alpha before each animation apply."
+    },
+    {
+      "line": 891,
+      "text": "// HYPOTHESIS: replay the transition animation at its current time after restoring the attachment."
+    },
+    {
+      "line": 925,
+      "text": "// HYPOTHESIS: `owned` mirrors the damaged raw flag47 computation. The"
+    },
+    {
+      "line": 946,
+      "text": "// HYPOTHESIS: the animation changed this eye-detail slot while it"
+    },
+    {
+      "line": 1001,
+      "text": "// HYPOTHESIS: remember the unmodified deform so it can be restored."
+    }
+  ],
+  "hypothesis_ledger": "taming/tam13/helpers/agent-9/HYPOTHESES.md",
+  "harness": {
+    "sources": 388,
+    "refs": 271,
+    "csc": "dotnet C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "tree": "C:\\taming\\merged (raw388 + tam02/tam09/tam10/tam11 overrides)",
+    "compile_tool": "taming/tam13/tools/compile_real.py (agent-59/tam13) same flags",
+    "command_before": "python compile_real.py --src C:\\taming\\merged --log C:\\taming\\logs\\merged.log --json C:\\taming\\logs\\merged.json --refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll --csc <csc.dll>",
+    "command_after": "python compile_real.py --src C:\\taming\\merged --log C:\\taming\\logs\\merged_after.log --json C:\\taming\\logs\\merged_after.json --refs C:\\taming\\unityrefs\\refs2 --real-unsafe C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll --csc <csc.dll>",
+    "notes": "a59 calibrated baseline on 167 refs = 12245/118/270/249; agent-9 local harness has 271 refs (adds Spine/TextMeshPro/other Unity module refs) giving 12214/118/270/249 and the same target baseline 423 err / 446 markers. Delta after override is exact and independent of ref count."
+  },
+  "evidence_files": {
+    "compile_after_merged_after.json": {
+      "sha256": "346c26b7e1ce40cad701b01c0e7bf256592257af1d73f37801afc732ec77da90",
+      "bytes": 20189
+    },
+    "compile_before_merged.json": {
+      "sha256": "439286c6a176fb78ef62d1df411a86f88b3ba9ce207f66ecd6b2010e3bd864a8",
+      "bytes": 19164
+    },
+    "verify.json": {
+      "sha256": "41568b8ab125db427f135571f179cbda60b44416181c75fcf16dda93cca54c6a",
+      "bytes": 24122
+    }
+  },
+  "verification_script": "taming/tam13/helpers/agent-9/tools/verify_reconstruction.py",
+  "verdict": "PASS: target 423 err / 446 markers -> 0 err / 0 markers; full-tree 12214 -> 11791 errors (-423); markers 24381 -> 23935 (-446); 0 regressions; conservation true for errors and markers; 0 new/missing non-marker string literals."
+}

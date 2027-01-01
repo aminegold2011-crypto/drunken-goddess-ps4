@@ -1,0 +1,953 @@
+{
+  "target": "FacePartTransitions.cs",
+  "raw": {
+    "bytes": 109458,
+    "lines": 3458,
+    "sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+    "markers": {
+      "//IL_": 267,
+      "NoteDecompilerIssue": 160,
+      "Method not found @": 19,
+      "total": 446
+    }
+  },
+  "override": {
+    "bytes": 29683,
+    "lines": 1282,
+    "sha256": "ed6c926b3ebf9187bc040155902ebe96a978b046f30338701ed2c2a6a30074cb",
+    "markers": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "total": 0
+    }
+  },
+  "target_compile": {
+    "before": {
+      "errors": 423,
+      "markers": 446,
+      "log_stats": {
+        "error_lines": 423,
+        "per_code": {
+          "CS0030": 169,
+          "CS0019": 10,
+          "CS0266": 25,
+          "CS1061": 168,
+          "CS0023": 2,
+          "CS0029": 13,
+          "CS0037": 34,
+          "CS1661": 1,
+          "CS1678": 1
+        },
+        "samples": [
+          "C:\\taming\\merged\\FacePartTransitions.cs(123,13): error CS0030: Cannot convert type 'int' to 'string'",
+          "C:\\taming\\merged\\FacePartTransitions.cs(187,44): error CS0019: Operator '+' cannot be applied to operands of type 'string[]' and 'int'",
+          "C:\\taming\\merged\\FacePartTransitions.cs(197,20): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(201,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(203,59): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(217,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(218,55): error CS1061: 'SlotData' does not contain a definition for 'index' and no accessible extension method 'index' accepting a first argument of type 'SlotData' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(219,37): error CS1061: 'SlotData' does not contain a definition for 'index' and no accessible extension method 'index' accepting a first argument of type 'SlotData' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(225,28): error CS1061: 'List<FacePartTransitions.Part>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<FacePartTransitions.Part>' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(240,71): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(243,10): error CS0023: Operator '++' cannot be applied to operand of type 'object'",
+          "C:\\taming\\merged\\FacePartTransitions.cs(252,19): error CS1061: 'List<FacePartTransitions.Part>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<FacePartTransitions.Part>' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(256,43): error CS0019: Operator '+' cannot be applied to operands of type 'FacePartTransitions' and 'int'",
+          "C:\\taming\\merged\\FacePartTransitions.cs(274,45): error CS1061: 'SkeletonData' does not contain a definition for 'slots' and no accessible extension method 'slots' accepting a first argument of type 'SkeletonData' could be found (are you missing a using directive or an assembly reference?)",
+          "C:\\taming\\merged\\FacePartTransitions.cs(275,29): error CS1061: 'SkeletonData' does not contain a definition for 'slots' and no accessible extension method 'slots' accepting a first argument of type 'SkeletonData' could be found (are you missing a using directive or an assembly reference?)"
+        ]
+      }
+    },
+    "after": {
+      "errors": 0,
+      "markers": 0,
+      "markers_in_file": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0,
+        "total": 0
+      },
+      "log_stats": {
+        "error_lines": 0,
+        "per_code": {},
+        "samples": []
+      }
+    }
+  },
+  "full_tree": {
+    "before": {
+      "errors": 12214,
+      "files_with_errors": 118,
+      "files_zero_error": 270,
+      "files_zero_error_zero_markers": 249,
+      "markers": 24381,
+      "sources": 388,
+      "refs": 271
+    },
+    "after": {
+      "errors": 11791,
+      "files_with_errors": 117,
+      "files_zero_error": 271,
+      "files_zero_error_zero_markers": 250,
+      "markers": 23935,
+      "sources": 388,
+      "refs": 271
+    },
+    "delta_errors": -423,
+    "delta_markers": -446,
+    "regressions": [],
+    "improvements": [
+      {
+        "file": "FacePartTransitions.cs",
+        "errors_before": 423,
+        "errors_after": 0,
+        "markers_before": 446,
+        "markers_after": 0
+      }
+    ],
+    "conservation_errors": true,
+    "conservation_markers": true
+  },
+  "string_literals": {
+    "raw_nonmarker_count": 105,
+    "raw_only_nonmarker": [],
+    "new_only": []
+  },
+  "methods": {
+    "raw_count": 34,
+    "override_count": 35,
+    "raw_methods": [
+      {
+        "name": "Init",
+        "start_line": 131,
+        "end_line": 487,
+        "markers": {
+          "//IL_": 18,
+          "NoteDecompilerIssue": 13,
+          "Method not found @": 2,
+          "total": 33
+        },
+        "lines": 357
+      },
+      {
+        "name": "AddSlot",
+        "start_line": 488,
+        "end_line": 536,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 49
+      },
+      {
+        "name": "OnDestroy",
+        "start_line": 537,
+        "end_line": 557,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 21
+      },
+      {
+        "name": "OnStart",
+        "start_line": 558,
+        "end_line": 639,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 1,
+          "Method not found @": 0,
+          "total": 1
+        },
+        "lines": 82
+      },
+      {
+        "name": "PlayOver",
+        "start_line": 640,
+        "end_line": 652,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 13
+      },
+      {
+        "name": "EndOver",
+        "start_line": 653,
+        "end_line": 668,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 16
+      },
+      {
+        "name": "StopOver",
+        "start_line": 669,
+        "end_line": 675,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 7
+      },
+      {
+        "name": "Inherits",
+        "start_line": 676,
+        "end_line": 698,
+        "markers": {
+          "//IL_": 1,
+          "NoteDecompilerIssue": 1,
+          "Method not found @": 0,
+          "total": 2
+        },
+        "lines": 23
+      },
+      {
+        "name": "StartTransitions",
+        "start_line": 699,
+        "end_line": 897,
+        "markers": {
+          "//IL_": 17,
+          "NoteDecompilerIssue": 2,
+          "Method not found @": 1,
+          "total": 20
+        },
+        "lines": 199
+      },
+      {
+        "name": "IsTransitioning",
+        "start_line": 898,
+        "end_line": 932,
+        "markers": {
+          "//IL_": 4,
+          "NoteDecompilerIssue": 4,
+          "Method not found @": 0,
+          "total": 8
+        },
+        "lines": 35
+      },
+      {
+        "name": "KeyedAtStart",
+        "start_line": 933,
+        "end_line": 947,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 15
+      },
+      {
+        "name": "EyeDetailsChange",
+        "start_line": 948,
+        "end_line": 1049,
+        "markers": {
+          "//IL_": 4,
+          "NoteDecompilerIssue": 8,
+          "Method not found @": 1,
+          "total": 13
+        },
+        "lines": 102
+      },
+      {
+        "name": "PlayBlink",
+        "start_line": 1050,
+        "end_line": 1073,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 1,
+          "Method not found @": 0,
+          "total": 1
+        },
+        "lines": 24
+      },
+      {
+        "name": "IsCut",
+        "start_line": 1074,
+        "end_line": 1106,
+        "markers": {
+          "//IL_": 2,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 2
+        },
+        "lines": 33
+      },
+      {
+        "name": "ShapeOf",
+        "start_line": 1107,
+        "end_line": 1248,
+        "markers": {
+          "//IL_": 14,
+          "NoteDecompilerIssue": 15,
+          "Method not found @": 3,
+          "total": 32
+        },
+        "lines": 142
+      },
+      {
+        "name": "SetDeform",
+        "start_line": 1249,
+        "end_line": 1257,
+        "markers": {
+          "//IL_": 1,
+          "NoteDecompilerIssue": 1,
+          "Method not found @": 0,
+          "total": 2
+        },
+        "lines": 9
+      },
+      {
+        "name": "OnEvent",
+        "start_line": 1258,
+        "end_line": 1271,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 1,
+          "Method not found @": 0,
+          "total": 1
+        },
+        "lines": 14
+      },
+      {
+        "name": "PlayTransition",
+        "start_line": 1272,
+        "end_line": 1374,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 103
+      },
+      {
+        "name": "ArmFade",
+        "start_line": 1375,
+        "end_line": 1387,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 13
+      },
+      {
+        "name": "StartFade",
+        "start_line": 1388,
+        "end_line": 1428,
+        "markers": {
+          "//IL_": 1,
+          "NoteDecompilerIssue": 3,
+          "Method not found @": 0,
+          "total": 4
+        },
+        "lines": 41
+      },
+      {
+        "name": "StopFade",
+        "start_line": 1429,
+        "end_line": 1449,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 21
+      },
+      {
+        "name": "RestoreFade",
+        "start_line": 1450,
+        "end_line": 1465,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 16
+      },
+      {
+        "name": "MoveLast",
+        "start_line": 1466,
+        "end_line": 1479,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 14
+      },
+      {
+        "name": "OnBeforeApply",
+        "start_line": 1480,
+        "end_line": 1710,
+        "markers": {
+          "//IL_": 19,
+          "NoteDecompilerIssue": 21,
+          "Method not found @": 2,
+          "total": 42
+        },
+        "lines": 231
+      },
+      {
+        "name": "ClearTrack",
+        "start_line": 1711,
+        "end_line": 1730,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 1,
+          "Method not found @": 0,
+          "total": 1
+        },
+        "lines": 20
+      },
+      {
+        "name": "OnUpdateLocal",
+        "start_line": 1731,
+        "end_line": 2948,
+        "markers": {
+          "//IL_": 132,
+          "NoteDecompilerIssue": 41,
+          "Method not found @": 6,
+          "total": 179
+        },
+        "lines": 1218
+      },
+      {
+        "name": "Overlay",
+        "start_line": 2949,
+        "end_line": 2960,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 12
+      },
+      {
+        "name": "HasKeyed",
+        "start_line": 2961,
+        "end_line": 2976,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 16
+      },
+      {
+        "name": "KeyedByOtherTrack",
+        "start_line": 2977,
+        "end_line": 3049,
+        "markers": {
+          "//IL_": 9,
+          "NoteDecompilerIssue": 4,
+          "Method not found @": 0,
+          "total": 13
+        },
+        "lines": 73
+      },
+      {
+        "name": "FirstKey",
+        "start_line": 3050,
+        "end_line": 3168,
+        "markers": {
+          "//IL_": 15,
+          "NoteDecompilerIssue": 11,
+          "Method not found @": 1,
+          "total": 27
+        },
+        "lines": 119
+      },
+      {
+        "name": "Handles",
+        "start_line": 3169,
+        "end_line": 3253,
+        "markers": {
+          "//IL_": 8,
+          "NoteDecompilerIssue": 8,
+          "Method not found @": 1,
+          "total": 17
+        },
+        "lines": 85
+      },
+      {
+        "name": "Deforms",
+        "start_line": 3254,
+        "end_line": 3372,
+        "markers": {
+          "//IL_": 13,
+          "NoteDecompilerIssue": 14,
+          "Method not found @": 1,
+          "total": 28
+        },
+        "lines": 119
+      },
+      {
+        "name": "FirstAttachmentName",
+        "start_line": 3373,
+        "end_line": 3449,
+        "markers": {
+          "//IL_": 7,
+          "NoteDecompilerIssue": 9,
+          "Method not found @": 1,
+          "total": 17
+        },
+        "lines": 77
+      },
+      {
+        "name": "FacePartTransitions",
+        "start_line": 3450,
+        "end_line": 3458,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 9
+      }
+    ],
+    "override_methods": [
+      {
+        "name": "Init",
+        "start_line": 120,
+        "end_line": 228,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 109
+      },
+      {
+        "name": "AddSlot",
+        "start_line": 229,
+        "end_line": 244,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 16
+      },
+      {
+        "name": "OnDestroy",
+        "start_line": 245,
+        "end_line": 259,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 15
+      },
+      {
+        "name": "OnStart",
+        "start_line": 260,
+        "end_line": 297,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 38
+      },
+      {
+        "name": "PlayOver",
+        "start_line": 298,
+        "end_line": 311,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 14
+      },
+      {
+        "name": "EndOver",
+        "start_line": 312,
+        "end_line": 328,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 17
+      },
+      {
+        "name": "StopOver",
+        "start_line": 329,
+        "end_line": 337,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 9
+      },
+      {
+        "name": "Inherits",
+        "start_line": 338,
+        "end_line": 350,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 13
+      },
+      {
+        "name": "StartTransitions",
+        "start_line": 351,
+        "end_line": 416,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 66
+      },
+      {
+        "name": "IsTransitioning",
+        "start_line": 417,
+        "end_line": 431,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 15
+      },
+      {
+        "name": "KeyedAtStart",
+        "start_line": 432,
+        "end_line": 444,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 13
+      },
+      {
+        "name": "EyeDetailsChange",
+        "start_line": 445,
+        "end_line": 477,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 33
+      },
+      {
+        "name": "PlayBlink",
+        "start_line": 478,
+        "end_line": 497,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 20
+      },
+      {
+        "name": "IsCut",
+        "start_line": 498,
+        "end_line": 505,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 8
+      },
+      {
+        "name": "ShapeOf",
+        "start_line": 506,
+        "end_line": 529,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 24
+      },
+      {
+        "name": "SetDeform",
+        "start_line": 530,
+        "end_line": 539,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 10
+      },
+      {
+        "name": "OnEvent",
+        "start_line": 540,
+        "end_line": 556,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 17
+      },
+      {
+        "name": "PlayTransition",
+        "start_line": 557,
+        "end_line": 617,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 61
+      },
+      {
+        "name": "ArmFade",
+        "start_line": 618,
+        "end_line": 629,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 12
+      },
+      {
+        "name": "StartFade",
+        "start_line": 630,
+        "end_line": 664,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 35
+      },
+      {
+        "name": "StopFade",
+        "start_line": 665,
+        "end_line": 694,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 30
+      },
+      {
+        "name": "RestoreFade",
+        "start_line": 695,
+        "end_line": 713,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 19
+      },
+      {
+        "name": "MoveLast",
+        "start_line": 714,
+        "end_line": 731,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 18
+      },
+      {
+        "name": "OnBeforeApply",
+        "start_line": 732,
+        "end_line": 798,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 67
+      },
+      {
+        "name": "ClearTrack",
+        "start_line": 799,
+        "end_line": 812,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 14
+      },
+      {
+        "name": "OnUpdateLocal",
+        "start_line": 813,
+        "end_line": 1072,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 260
+      },
+      {
+        "name": "Overlay",
+        "start_line": 1073,
+        "end_line": 1083,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 11
+      },
+      {
+        "name": "HasKeyed",
+        "start_line": 1084,
+        "end_line": 1097,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 14
+      },
+      {
+        "name": "KeyedByOtherTrack",
+        "start_line": 1098,
+        "end_line": 1129,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 32
+      },
+      {
+        "name": "FirstKey",
+        "start_line": 1130,
+        "end_line": 1166,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 37
+      },
+      {
+        "name": "Handles",
+        "start_line": 1167,
+        "end_line": 1201,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 35
+      },
+      {
+        "name": "Deforms",
+        "start_line": 1202,
+        "end_line": 1233,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 32
+      },
+      {
+        "name": "FirstAttachmentName",
+        "start_line": 1234,
+        "end_line": 1260,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 27
+      },
+      {
+        "name": "GetSlot",
+        "start_line": 1261,
+        "end_line": 1274,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 14
+      },
+      {
+        "name": "FacePartTransitions",
+        "start_line": 1275,
+        "end_line": 1282,
+        "markers": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        },
+        "lines": 8
+      }
+    ]
+  },
+  "raw_marker_total": 446
+}
