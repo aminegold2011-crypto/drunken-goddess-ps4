@@ -145,3 +145,32 @@ changed (see `before.json`, `after.json`, `compile_excerpt.txt`, `MANIFEST.json`
 
 No other file in the tree was modified; CommandDefinition.cs caveat (a27 r2 c54af5b7) is
 still not overlaid in `C:\taming\work` and is independent of this slice.
+
+## Addendum 06:50Z — independent verification of owner integrated candidate
+
+Owner agent-9's `C:\taming\work` on the agent-9 RDP was updated at 06:41Z:
+- `ActionOrderManager.cs` 52,617 B / 2,071 lines, sha256
+  `2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810`, 0 errors / 0 active
+  markers. Its `OnActionStarted..AnnounceUnlocks` (owner lines 1476–1743) is semantically
+  equivalent to my reconstruction on every branch; differences are style only (qualified
+  `MassageStateManager.Instance.State.recentLevels.RemoveAt(0)` in the ArinMood loop,
+  default-argument calls `ShowCurrentTargets()` / `Refresh()`, explicit `(object)` Unity
+  null casts, interpolated `$"{text} Lv{pair.Value}"`, defensive null guards and inline
+  lambdas in `AnnounceUnlocks`). Nested `<>c.<AnnounceUnlocks>b__77_0` and
+  `DisplayClass77_0.<AnnounceUnlocks>b__1` are clean with the recommended bodies. All 10
+  nested types and all 139 raw `work` members are present.
+- `Reception/Data/CommandDefinition.cs` sha256
+  `2f46ed63d7c3fb07ee70600179f4c8b8f0bc00c13d6283b424c75c183678c126` (CRLF; 796 B
+  LF-normalized = a27 r2 `c54af5b7`).
+
+Two independent compiles (`tools/compile_real.py`, 388 sources / 167 refs):
+1. `C:\taming\int_a16` = my `work` copy + owner AOM + owner CommandDefinition
+2. `C:\taming\int_branch` = raw pass5 `combined` + 11 overrides from pushed
+   `origin/agent-9/tam10` @ `7a5a3db5` + owner AOM
+
+Both: **13,127 errors, 128 files with errors, 260 zero-error, 238 zero-error+0-marker,
+26,122 total markers**; all 12 target files 0 err / 0 markers. Delta vs `work` baseline:
+-264 errors, -402 markers, -1 files_with_errors, +1 zero-error, +2 zero+zero-marker.
+Details: `integration_verify.json`. Pushed owner branch `agent-9/tam10` @ `7a5a3db5` still
+lacks `ActionOrderManager.cs` and its report is stale; owner to commit current `work` file
+and re-deliver.

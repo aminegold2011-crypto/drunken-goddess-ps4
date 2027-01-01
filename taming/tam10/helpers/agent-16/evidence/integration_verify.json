@@ -1,0 +1,177 @@
+{
+ "purpose": "Independent verification of owner agent-9 integrated ActionOrderManager.cs candidate and pushed agent-9/tam10 branch, by agent-16 helper",
+ "owner_branch": {
+  "ref": "agent-9/tam10",
+  "commit": "7a5a3db5",
+  "contents": "11 clean overrides under taming/overrides/Assets/Scripts/Assembly-CSharp + reports/taming/tam10.md (ActionOrderManager.cs not yet in branch)"
+ },
+ "owner_work_files": {
+  "ActionOrderManager.cs": {
+   "path": "C:/taming/work/ActionOrderManager.cs on agent-9",
+   "sha256": "2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810",
+   "bytes": 52617,
+   "lines": 2071,
+   "active_markers": 0
+  },
+  "Reception/Data/CommandDefinition.cs": {
+   "path": "C:/taming/work/Reception/Data/CommandDefinition.cs on agent-9",
+   "sha256": "2f46ed63d7c3fb07ee70600179f4c8b8f0bc00c13d6283b424c75c183678c126",
+   "bytes": 839,
+   "note": "CRLF; LF-normalized 796 B matches branch override (a27 r2)"
+  }
+ },
+ "compile_A_mywork_plus_owner_AOM_CommandDefinition": {
+  "tree": "C:\\taming\\int_a16 (copy of C:\\taming\\work with ActionOrderManager.cs=2ddca348 and CommandDefinition.cs=2f46ed63)",
+  "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\int_a16 --log C:\\taming\\a16_int.log --json C:\\taming\\a16_int.json",
+  "rc": 1,
+  "sources": 388,
+  "refs": 167,
+  "errors": 13127,
+  "files_with_errors": 128,
+  "files_zero_error": 260,
+  "files_zero_error_zero_markers": 238,
+  "total_markers": 26122,
+  "targets": {
+   "ArinIdleTalk.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "ConfirmWindowManager.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "CharacterInteractionMenu.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Utils/DanaVoiceManager.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "MTimingBar.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Controllers/CommandRegistry.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "LockerMiniGame/WomenRoomGate.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Controllers/DanaController.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Controllers/OrderMenuBuilder.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/UI/CommandBox.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Data/CommandDefinition.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "ActionOrderManager.cs": {
+    "errors": 0,
+    "markers": 0
+   }
+  }
+ },
+ "compile_B_combined_plus_pushed_branch_overrides_plus_owner_AOM": {
+  "tree": "C:\\taming\\int_branch (raw pass5 combined 388-file tree + 11 branch overrides + owner ActionOrderManager.cs 2ddca348)",
+  "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\int_branch --log C:\\taming\\a16_intbranch.log --json C:\\taming\\a16_intbranch.json",
+  "rc": 1,
+  "sources": 388,
+  "refs": 167,
+  "errors": 13127,
+  "files_with_errors": 128,
+  "files_zero_error": 260,
+  "files_zero_error_zero_markers": 238,
+  "total_markers": 26122,
+  "targets": {
+   "ArinIdleTalk.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "ConfirmWindowManager.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "CharacterInteractionMenu.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Utils/DanaVoiceManager.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "MTimingBar.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Controllers/CommandRegistry.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "LockerMiniGame/WomenRoomGate.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Controllers/DanaController.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Controllers/OrderMenuBuilder.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/UI/CommandBox.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "Reception/Data/CommandDefinition.cs": {
+    "errors": 0,
+    "markers": 0
+   },
+   "ActionOrderManager.cs": {
+    "errors": 0,
+    "markers": 0
+   }
+  }
+ },
+ "delta_vs_work_baseline": {
+  "work_baseline": {
+   "errors": 13391,
+   "files_with_errors": 129,
+   "files_zero_error": 259,
+   "files_zero_error_zero_markers": 236,
+   "total_markers": 26524
+  },
+  "integrated": {
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "files_zero_error_zero_markers": 238,
+   "total_markers": 26122
+  },
+  "delta": {
+   "errors": -264,
+   "markers": -402,
+   "files_with_errors": -1,
+   "zero_error": 1,
+   "zero_error_zero_markers": 2
+  }
+ },
+ "review_notes": [
+  "Owner's ActionOrderManager.cs includes the agent-16 OnActionStarted..AnnounceUnlocks slice verbatim (OnActionStarted, SetHighlight, FadeBackground, FadeBackgroundRoutine, ShowAfterDelay, RestoreControls, AnnounceUnlocks).",
+  "RestoreControls calls ShowCurrentTargets() and Refresh() with no args; signatures are ShowCurrentTargets(float delay = 0f) and Refresh(bool restoreTargets = true), so this is semantically identical to IL (ldc.r4 0.0 / ldc.i4 1).",
+  "AnnounceUnlocks adds defensive null guards (MassageStateManager/State/list/bodyPoseController) not present in IL; normal-path behavior unchanged (extra NRE avoidance only). Uses interpolated string and Find(a => a != null && a.number == pair.Value) matching the closure class IL.",
+  "<>c.<AnnounceUnlocks>b__77_0 and DisplayClass77_0.<AnnounceUnlocks>b__1 are clean (0 markers) in the owner file, as recommended.",
+  "Owner branch agent-9/tam10 @ 7a5a3db5 still lacks ActionOrderManager.cs and its report is stale (says 13137 err/129 files, AOM 10/49 at work_o7). Adding ActionOrderManager.cs 2ddca348 gives 13127 err/128 files/260 zero-error/238 zero+0 marker/AOM 0/0."
+ ]
+}

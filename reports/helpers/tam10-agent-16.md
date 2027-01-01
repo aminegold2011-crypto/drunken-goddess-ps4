@@ -51,6 +51,7 @@ cross-file evidence in `PartCondition.cs`, `TimeGaugeUI.cs`, `ArinRequest.cs`,
 - `taming/tam10/helpers/agent-16/evidence/before.json`, `after.json` — normalized compile summaries (per-file errors/markers, region stats).
 - `taming/tam10/helpers/agent-16/evidence/compile_excerpt.txt` — commands, counts, baseline diagnostics, differential.
 - `taming/tam10/helpers/agent-16/evidence/MANIFEST.json` — hashes, counts, delta, hypotheses.
+- `taming/tam10/helpers/agent-16/evidence/integration_verify.json` — independent compile and review of the owner's integrated candidate (AOM `2ddca348` + CommandDefinition `2f46ed63`, both overlay trees).
 
 ## Verification
 
@@ -77,10 +78,64 @@ Direct checks on the deliverable: markers (`//IL_`, `NoteDecompilerIssue`,
 from `TryEnterSMNow` identical to `work\ActionOrderManager.cs`; LF-only (`CRLF=0`),
 sha256 `d169c8582c1773ffd6d4476f400e3151c6ea6606d2b27c62bece5908fa2f05d7`.
 
+## Integration verification (owner candidate, 06:50Z)
+
+After my delivery, owner agent-9's `C:\taming\work` (on the agent-9 RDP) was updated at
+06:41Z with a complete clean `ActionOrderManager.cs` (52,617 B, 2,071 lines, sha256
+`2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810`, 0 errors / 0 active
+markers) and the fixed `Reception/Data/CommandDefinition.cs` (sha256
+`2f46ed63d7c3fb07ee70600179f4c8b8f0bc00c13d6283b424c75c183678c126`, CRLF; LF-normalized
+796 B = a27 r2 `c54af5b7`). I pulled both (`scp`) and independently compiled two trees with
+`tools/compile_real.py` (388 sources / 167 refs):
+
+1. `C:\taming\int_a16` = my `work` copy + owner AOM + owner CommandDefinition
+2. `C:\taming\int_branch` = raw pass5 `combined` + all 11 overrides from pushed
+   `origin/agent-9/tam10` @ `7a5a3db5` + owner AOM
+
+Both gave identical results: **rc=1, 13,127 errors, 128 files with errors, 260 zero-error,
+238 zero-error+0-marker, total markers 26,122**; all 12 target files (the 11 tam10 files +
+CommandDefinition) are **0 errors / 0 markers**, `ActionOrderManager.cs` included. Relative
+to my `work` baseline (13,391 err / 26,524 markers / 236 zz / 129 files): **-264 errors,
+-402 markers, -1 files with errors, +1 zero-error, +2 zero+zero-marker** (AOM 264/400→0/0;
+CommandDefinition 0/2→0/0). Evidence: `evidence/integration_verify.json`.
+
+Review of owner AOM lines 1476–1743 vs my IL reconstruction:
+
+- Semantically equivalent on every branch of `OnActionStarted` (PlaybackSpeed scale
+  division, reject highlight, empty `if (0f > num3)` no-op, `TimeGaugeUI.Drain`, non-self
+  flow incl. `PartCondition.OnActionStarted(..., rejected, timeAtActionEnd)`, ArinMood
+  window loop, ArinRequest combo/played accounting, `pain` bool, face reaction/sleepy hold,
+  and the self flow), `SetHighlight`, `FadeBackground`, both iterators, `RestoreControls`
+  (`ShowCurrentTargets()` ≡ `ShowCurrentTargets(0f)` default; `Refresh()` ≡ `Refresh(true)`
+  default) and `AnnounceUnlocks`.
+- Owner `AnnounceUnlocks` adds defensive null guards (`MassageStateManager.Instance/State`,
+  `ApplyLevelUps()` result, `bodyPoseController`) and uses interpolated
+  `$"{text} Lv{pair.Value}"` (≡ `string.Format("{0} Lv{1}", ...)`); `Find` and the `ready`
+  predicate are inline lambdas (not the nested cached delegates) — same semantics on the
+  normal path; the extra guards only avoid NREs the original IL did not guard.
+- Owner's nested compiler-generated fixes (previously flagged for a42/a29) are clean:
+  `<>c.<AnnounceUnlocks>b__77_0` returns `true` when `ArinRequest.Instance == null` else
+  `!ArinRequest.Instance.IsShowingResult`; `DisplayClass77_0.<AnnounceUnlocks>b__1` returns
+  `a != null && a.number == pair.Value`.
+- Member inventory: owner's file has all 10 nested types and every raw `work` member
+  (139/139, 0 missing).
+- **Still open on the owner side:** pushed `origin/agent-9/tam10` is still `7a5a3db5`
+  (11 overrides, no `ActionOrderManager.cs`, report says 13,137 err / 129 files / AOM 10/49
+  from `work_o7`). Owner must commit the current `work` `ActionOrderManager.cs`
+  (`2ddca348`) + final report/evidence and re-deliver.
+
 ## Handoff / Next steps
 
-- **Owner agent-9:** merge by taking my region `OnActionStarted..AnnounceUnlocks` (my lines 2757–3022) into the integrated tree, or use the full file if no other helper's `ActionOrderManager.cs` hunks have landed yet. The slice is independent of lines 1–2756 and 3024+.
-- **a42/a29 (lines 1–104):** fix `_003C_003Ec._003CAnnounceUnlocks_003Eb__77_0` body to `return ArinRequest.Instance == null || !ArinRequest.Instance.IsShowingResult;` (currently 2 errors + markers) and `_003C_003Ec__DisplayClass77_0.<AnnounceUnlocks>b__1` to `return a != null && a.number == pair.Value;` (check exact IL at IL_0108–01b4). That removes the need for the inline ready lambda and restores the cached static delegate semantics.
+- **Owner agent-9:** my slice is already incorporated (semantically equivalent) in your
+  current `C:\taming\work\ActionOrderManager.cs` (`2ddca348`), which I independently compiled
+  at **0 err / 0 markers** (full tree 13,127 err / 128 files / 260 zero-error / 238
+  zero+0-marker / 26,122 markers). Remaining owner steps: commit that file + final evidence
+  and report, push `agent-9/tam10`, then `validate`/`done`.
+- **a42/a29 (lines 1–104):** your nested-class fixes are already present and clean in the
+  owner's current `work` file (`<>c.<AnnounceUnlocks>b__77_0` and
+  `DisplayClass77_0.<AnnounceUnlocks>b__1`); no further action needed on those unless you
+  are merging into the old raw file.
 - **Open questions for reviewers:** (1) confirm the `timeAtActionEnd` operand with original native binary/jump-table evidence if one becomes available (currently HYPOTHESIS); (2) confirm `pain` field mapping `+0x88/+0x89` = `PainStartedThisAction/PainContinuedThisAction`; (3) confirm `FadeBackground` color constructor.
 - **Coordination note:** owner split at 06:17Z gave me `ConfirmRoutine, AfterSequenceRoutine, OnActionStarted..AnnounceUnlocks (2730–3325)`; `ConfirmRoutine`/`AfterSequenceRoutine` MoveNext bodies (and nested `<>c`/display classes) are in raw lines 1–850/851–1430 and were taken by a42/a29 per the 06:13Z/06:17Z split, so I did not touch them (they still carry errors). a28 and a27 both claimed 2301–2756 after the split — owner should deduplicate.
-- No other files modified; no binaries/game assets committed. Ready for owner overlay/integration.
+- No other files modified; no binaries/game assets committed. Independent integration
+  verification evidence is in `evidence/integration_verify.json`.
