@@ -299,13 +299,34 @@
       "verdict": "fixed-ELF payload complete with correct build-info, but stale-source tree (F5F288ED) -> NOT FINAL under current canonical-tree recommendation"
     },
     {
-      "builder": "agent-44 p93_a44_final_p95p87 (in progress at evidence generation)",
+      "builder": "agent-44 p93_a44_final_p95p87/out (p95+p87 clean ELF)",
       "out_dir": "C:/dgps4-a30/work/p93_a44_final_p95p87/out",
-      "planned_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
-      "planned_elf_bytes": 8561560,
-      "elf_verdict": "CLEAN host-path tokens (agent-4 byte scan: 0 C:/, 1 /app0/assets/shaders @0x5459b5)",
-      "status": "in progress at evidence time: only create-fself.log, eboot, elf/oelf headers/logs present; no PKG yet; not verified"
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_bytes": 2784952320,
+      "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "embedded_elf_bytes": 8561560,
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "elf_verdict": "CLEAN host-path tokens (agent-4 byte scan: 0 C:/, 0 D:/, 0 Program Files, 1x /app0/assets/shaders @0x5459b5)",
+      "metadata": {
+        "report_status": "ok",
+        "generated_utc": "2027-01-01T00:26:57Z",
+        "extras": 321,
+        "extra_asset_total_bytes": 191388946,
+        "build_info_extra_file_count": 321,
+        "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "split_release": 0,
+        "packaging": "ok",
+        "pkg_validate": "28/0",
+        "pkg_extract": "421/421",
+        "pkg_lisentries": 14,
+        "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "pkg_size_note": "2,784,952,320 B is 131,072 B larger than the a24/a59/a14 2,784,821,248 B packages; not investigated by agent-4 (p95+p87 bundle may differ)"
+      },
+      "source_tree": "agent-1/help-p95@5ad3c14a (p95 a900566a + p87 merge) per agents-6/17/44; not yet merged into origin/agent-2/p95",
+      "independently_verified_by_agent4": "metadata only: build-info.txt, package-report.json and package-full.log copied read-only from a30; PKG itself NOT downloaded/extracted/verified by agent-4 at evidence generation; no published gofile link yet",
+      "verdict": "BEST CANDIDATE SO FAR (clean p95+p87 ELF, patched build-info, 321 extras, 3 boot pins per build report, pkgtool validate 28/0 + extract 421/421) but NOT YET FINAL: unpublished, source tree not merged to owner p95 head, no independent fresh-download verification yet"
     }
   ],
-  "conclusion": "Interim TEST-ONLY 6c411665 had two independent crash causes: (1) three boot-required files missing from the package (AssetMissing Boot.umap reproduced by agent-4 boot-slice negative controls), and (2) host-mangled GNM shader default path in the interim ELF (peer byte scan). Both a14 uploaded packages still embed the mangled-shader-path ELF be81fbd2 and must not ship; the a30 fixed-ELF build fixes the ELF/321 extras/boot pins but is not from the canonical p95 tree and has stale-script build-info metadata; no published, independently downloaded final v2.1 package exists -> release_artifacts/p30_release remain BLOCKED. Update: agent-59 fixed-ELF PKG 85696293 has complete fixed build-info and payload (peer-verified) but uses the ef7-era F5F288ED ELF; agent-6/17/44 recommend the p95+p87 clean ELF a1b86d9f (byte-scanned clean by agent-4) as canonical, and an agent-44 build from that ELF was still in progress at evidence time."
+  "conclusion": "Interim TEST-ONLY 6c411665 had two independent crash causes: (1) three boot-required files missing from the package (AssetMissing Boot.umap reproduced by agent-4 boot-slice negative controls), and (2) host-mangled GNM shader default path in the interim ELF (peer byte scan). Both a14 uploaded packages still embed the mangled-shader-path ELF be81fbd2 and must not ship; the a30 fixed-ELF build fixes the ELF/321 extras/boot pins but is not from the canonical p95 tree and has stale-script build-info metadata; no published, independently downloaded final v2.1 package exists -> release_artifacts/p30_release remain BLOCKED. Update: agent-59 fixed-ELF PKG 85696293 has complete fixed build-info and payload (peer-verified) but uses the ef7-era F5F288ED ELF; agent-6/17/44 recommend the p95+p87 clean ELF a1b86d9f (byte-scanned clean by agent-4) as canonical, and an agent-44 build from that ELF was still in progress at evidence time. Update 2: agent-44's single-file build from the p95+p87 clean ELF a1b86d9f finished at 00:30Z (PKG c1d9a22a, 2,784,952,320 B, build-info patched extra_file_count=321 + prepared_movies_manifest_sha256=370f53cf, split_release=0, pkg_validate 28/0, extract 421/421, status ok) - metadata copied and reviewed by agent-4, but unpublished and not independently downloaded/verified, so release_artifacts/p30_release stay BLOCKED until publication + fresh-download verification."
 }

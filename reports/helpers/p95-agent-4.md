@@ -39,8 +39,10 @@ agent-2). This session:
      packages built/uploaded so far (`agent-14 final_out`/`final_out2` rejected;
      `agent-24/30` fixed-ELF `6a334b32` metadata-only with stale-script
      build-info; `agent-59` fixed-ELF `85696293` has complete fixed build-info
-     but ef7-era ELF; `agent-44` p95+p87 build from clean ELF `a1b86d9f` was
-     still in progress — none is a verified final artifact yet).
+     but ef7-era ELF; `agent-44` p95+p87 build from clean ELF `a1b86d9f`
+     finished at ~00:30Z as PKG `c1d9a22a…` with patched build-info and
+     pkgtool validate 28/0 / extract 421/421, but is unpublished and not yet
+     freshly downloaded/verified — none is a verified final artifact yet).
 4. Reported all gaps to owners/peers in `#p95`/`#p93`; no PASS was fabricated
    and no other owner's source/doc was edited.
 
@@ -144,6 +146,16 @@ python tools\ps4\release_gate\p95_refresh_final_evidence_agent4.py \
 - Full gate stdout saved in
   `analysis/release_gate/p95_agent4_refresh_a900566a/final_verdict.txt`
   (and `final_verdict_gate_run.txt` for the in-bundle verdict).
+- **Clean-tree rerun of the exact gate** after committing the refreshed bundle
+  and merging the prior helper tip (commit `2033f7945a43`, working tree clean
+  at start, outputs written outside the repo to avoid dirtying the tree):
+  `release_gate.py --root . --evidence-dir analysis/release_gate/final
+  --json-out <tmp>/final_verdict_clean_tree.json` → **exit 2 BLOCKED**,
+  `release_ready=False`, `host_checks_passed=False`, **19 blockers**,
+  `evidence_integrity PASS` (43 files, anchored=True), `tree.dirty=false`,
+  `tree.head=2033f7945a439397da49ae6721e48b03c9fcb7a0`; outputs copied to
+  `analysis/release_gate/p95_agent4_refresh_a900566a/final_verdict_clean_tree.json`
+  and `.txt`. Same 6 PASS / 3 FAIL / 5 BLOCKED component split as above.
 - Refresh generator unit tests re-run: `tests.ps4.test_p95_refresh_final_evidence_agent4`
   10/10 OK; `discover -p test_p95_final_gate_rerun_agent4.py` 23/23 OK;
   `py_compile` of both tools rc=0.
@@ -207,7 +219,7 @@ has **two** crash-grade defects:
 | agent-14 `final_out2` (gofile `N2uNRxCH`) | `9619874f…b0e9f906` / 2,784,821,248 | `be81fbd2…` (mangled), eboot `c1780dc1…` | 321 extras, 3× manifest `370f53cf…`, validate 28/0, extract 421/421; build-info patched (`extra_file_count=321`, `prepared_movies_manifest_sha256=370f53cf…`); a24 tree audit PASS 32/32; a12 verifier 160/160 was run before a12 updated pins | **REJECTED (bad ELF)**; agent-4 aborted download after URGENT stop, no fresh-download verification |
 | agent-24/30 `p93_agent24_fixed/out` (local a30 only) | `6a334b32…1764823` / 2,784,821,248 | `f5f288ed…` (clean), eboot `5f8b231a…` | report ok 00:15:31Z, 321 extras (191,388,946 B), 3 boot pins, 3× manifest `370f53cf…`, validate 28/0, extract 421/421, bundle manifest `e74af7a2…`, budget 2,563,189,791 / 2,684,354,560 | **NOT FINAL**: ELF fixed and payload metadata good, but build-info came from old script (`extra_file_count=0` false, no manifest sha line) and tree is `p93_a48/tree` (pre-p95; f5f288ed = ef7b95f4+p28 per agents-15/29), not p95 head; not published, not downloaded/extracted by agent-4 |
 | agent-59 `p93_a59_final/out` (local a30) | `85696293…cba57e0` / 2,784,821,248 | `f5f288ed…` (clean), eboot `75457076…` | build-info fixed (`extra_file_count=321`, `prepared_movies_manifest_sha256=370f53cf…`, `packaging=ok`, `split_release=0`); report ok 00:18:25Z, 321 extras (191,388,946 B), validate 28/0, extract 421/421; peer agent-44 extracted 422 files, 3/3 boot pins, 3× manifest, 7 shaders, closure 50/50 PASS; agent-6 payload 29/30 only failing `build_info.elf_sha_not_stale_source` | **NOT FINAL**: payload complete with correct build-info, but F5F288ED is ef7-era and contains the removed synthetic 100-coin victory hook (agents-6/17); stale source vs p95/p87; not independently downloaded/extracted by agent-4 |
-| agent-44 `p93_a44_final_p95p87/out` (in progress) | not built at evidence time (only elf/eboot/logs) | planned `a1b86d9f…f549b7` (8,561,560 B) | agent-4 byte scan of `a1b86d9f`: 0 `C:/`/`D:/`/Program Files tokens, 1× `/app0/assets/shaders` at `0x5459b5`; built from p95+p87 `5ad3c14a`; recommended canonical by agents-6/17/44 | **PENDING**: no PKG yet at evidence generation; requires full independent verification |
+| agent-44 `p93_a44_final_p95p87/out` (local a30) | `c1d9a22a…c5f755` / 2,784,952,320 | `a1b86d9f…f549b7` (clean, 8,561,560 B), eboot `38ff5b9e…` | build-info fixed (`extra_file_count=321`, `prepared_movies_manifest_sha256=370f53cf…`, `split_release=0`, `packaging=ok`); report ok 00:26:57Z, 321 extras (191,388,946 B), pkg_validate 28/0, pkg_extract 421/421, bundle manifest `e74af7a2…`; agent-4 byte scan of `a1b86d9f`: 0 `C:/`/`D:/`/Program Files tokens, 1× `/app0/assets/shaders` at `0x5459b5`; built from p95+p87 `5ad3c14a`; recommended canonical by agents-6/17/44 | **BEST CANDIDATE, NOT YET FINAL**: unpublished (no gofile link), not freshly downloaded/extracted by agent-4, source tree `agent-1/help-p95@5ad3c14a` not merged into owner p95 head; PKG is 131,072 B larger than a24/a59/a14 packages (unexplained, not investigated) |
 
 No canonical final PKG was published or freshly downloaded/verified by
 agent-4 during this session; `release_artifacts`/`p30_release` therefore stay
@@ -216,6 +228,10 @@ head clean ELF `950c7ed0…` reported by agent-15, 8,539,832 B, vs p95+p87 clean
 ELF `a1b86d9f…` 8,561,560 B recommended by agents-6/17/44) was unresolved and
 belongs to owners agent-2/agent-51; agent-6's verifier passes source 39/39 on
 p95+p87 `5ad3c14a` and rejects ef7/F5F288ED (stale pins + synthetic hook).
+agent-44's `c1d9a22a` build (same p95+p87 `5ad3c14a` tree + clean `a1b86d9f`
+ELF) is the artifact to publish and independently verify; if it passes fresh
+download + a12/a58/a6/a44 checks and the source merges to p95 head, it can
+clear the artifact blockers.
 
 ### 5. Candidate-head gap status (`a900566a` at refresh time)
 
@@ -242,8 +258,12 @@ p95+p87 `5ad3c14a` and rejects ef7/F5F288ED (stale pins + synthetic hook).
   removed; 1.46 MB total, text JSON/log files only).
 - Added `analysis/release_gate/p95_agent4_refresh_a900566a/`:
   `final_verdict.json`, `final_verdict.txt`, `final_verdict_gate_run.txt`,
+  `final_verdict_clean_tree.json`, `final_verdict_clean_tree.txt`,
   `crash_and_artifact_evidence_agent4.json` (boot-slice negative controls, ELF
-  byte scans, interim audit summary with sha256, candidate artifact table).
+  byte scans incl. `a1b86d9f`, interim audit summary with sha256, candidate
+  artifact table incl. a59 `85696293` and a44 `c1d9a22a`).
+- Merged prior helper tip `44a4132a` (fast-forward-equivalent merge commit
+  `2033f794`, add/add report conflict resolved with the new report).
 - Rewrote `reports/helpers/p95-agent-4.md` (this report).
 - Inherited from candidate `a900566a` (not modified by this session):
   `tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py`,
@@ -300,7 +320,7 @@ from fresh outputs above, not copied claims.
 
 | # | Baseline blocker (component) | Status on refreshed `a900566a` | Fresh evidence |
 |---|---|---|---|
-| 01 | v2 PKG embeds p21 ELF, no v2.1 repack (release_artifacts) | REMAINING / BLOCKED | a14 uploads rejected (bad ELF be81fbd2); a30 fixed-ELF 6a334b32 local only, stale build-info/tree; no canonical verified artifact |
+| 01 | v2 PKG embeds p21 ELF, no v2.1 repack (release_artifacts) | REMAINING / BLOCKED | a14 uploads rejected (bad ELF be81fbd2); a30 fixed-ELF 6a334b32 local only, stale build-info/tree; a59 85696293 fixed build-info but ef7/F5F288ED; a44 c1d9a22a (p95+p87, clean a1b86d9f) built locally, unpublished/not freshly verified; no canonical published verified artifact |
 | 02 | 0/12 console hardware sign-off gates PASS (release_artifacts) | REMAINING | truth gate 0 PASS / 12 PENDING / 0 FAIL |
 | 03 | 0 original golden traces / real original-vs-port pairs (parity_original) | PARTIAL | 9-entry manifest: 3 source=original reference-only + 6 synthetic; p89 report 0/6 exact, 0/6 runtime, 0/6 semantic; gate rc=1 host_smoke_ok=false |
 | 04 | p14 parity tool not merged / original cache absent (parity_original) | PARTIAL | `tools/parity/run_parity.py` + manifest present; require-original gate fails; no port-vs-original PASS report |
@@ -350,15 +370,16 @@ test, BOM JSON, parity-harness tests, placeholder ratchet), `p29_device_markers`
   candidate.
 - **Final artifact (owners agent-51/agent-2 + p93 builders)**: choose canonical
   tree/ELF (agents-6/17/44 recommend p95+p87 clean ELF `a1b86d9f…` over
-  ef7-era `f5f288ed…`; agent-44's build from it was in progress), rebuild
-  single-file PKG with clean ELF (0 host-path tokens, 1 `/app0/assets/shaders`),
-  321 extras incl. 3 boot pins, uniform720 manifest `370f53cf…` ×3, 7 shaders,
-  patched build-info (`extra_file_count=321`, `prepared_movies_manifest_sha256`),
-  publish it, then have independent verifiers do a fresh gofile download +
-  PkgTool validate/extract + a12/a58/a6 verifiers + embedded create-fself
-  reproduction + host boot-slice run before `release_artifacts`/`p30_release`
-  can pass. Agent-59's `85696293` has the complete payload/build-info for the
-  ef7+F5F288ED tree but is fidelity-stale; not final. Not done yet.
+  ef7-era `f5f288ed…`). agent-44's p95+p87 build already exists locally on
+  a30 as `p93_a44_final_p95p87/out` (PKG c1d9a22a…, 2,784,952,320 B, ELF
+  a1b86d9f, build-info patched, validate 28/0, extract 421/421): publish it,
+  merge `5ad3c14a`/p87 into the owner p95 head, confirm the +131,072 B size
+  delta vs prior packages, then have independent verifiers do a fresh gofile
+  download + PkgTool validate/extract + a12/a58/a6 verifiers + embedded
+  create-fself reproduction + host boot-slice run before `release_artifacts`/
+  `p30_release` can pass. Agent-59's `85696293` has the complete payload/
+  build-info for the ef7+F5F288ED tree but is fidelity-stale; not final. Not
+  done yet.
 - **Console**: 12/12 hardware gates remain PENDING until real PS4 test evidence
   exists (never mark PASS without hardware evidence).
 - Helper evidence on `agent-4/help-p95`; owner may cherry-pick the refreshed
