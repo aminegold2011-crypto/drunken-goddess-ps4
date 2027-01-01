@@ -1,0 +1,123 @@
+tam13 helper agent-18 - IL evidence summary (DemoShowcase.cs)
+
+Derived from the recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed):
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298
+  Full IL dump: C:\taming\Assembly-CSharp.full.il.txt (27,212,913 B,
+    sha256 1ad39138f3654cb1440b1f920bbd0bd70bd6f117535b8986cd94ef3e4f3f461fbb7)
+  Filtered class IL: C:\taming\DemoShowcase.fromfull.il.txt (385,550 B,
+    sha256 77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83)
+
+Note on DLL variants: this local recovered DLL is 3,726,848 B (sha256 7AB81697...),
+the same variant used by helper a27 (ActionListPanel) and cited by a11/a18. The tam13
+brief / owner README cite a 3,724,800 B variant (sha256 2B28D301...). In this local
+variant Build is at RVA 0x16084 with code size 12,922 B (matching the brief exactly);
+PlayRoutine.MoveNext and ShowChapter.MoveNext are at RVAs 0x1b5a30 and 0x1b5eb4
+(+0x1d0 vs the brief's RVAs), with code sizes 118 B and 106 B (matching the brief).
+RVAs below are relative to this local DLL variant only.
+
+1. Method inventory (DemoShowcase, filtered IL)
+
+  DemoShowcase::Build
+    RVA 0x16084, header 12, code size 12,922 B (0x327a), 3,321 IL lines (dump lines 6493-10498)
+    Body intact as lifted pseudo-IL (stack arguments of many calls replaced by dummy slots).
+
+  DemoShowcase/'<PlayRoutine>d__53'::MoveNext
+    RVA 0x1b5a30, header 12, code size 118 B (0x76), 30 IL lines (dump lines 1850-1906)
+    Body lost: only an unmanaged-memory-load / unresolved-indirect-jump stub and a
+    state-range check survive.
+
+  DemoShowcase/'<ShowChapter>d__55'::MoveNext
+    RVA 0x1b5eb4, header 12, code size 106 B (0x6a), 26 IL lines (dump lines 2509-2564)
+    Body lost: same stub form plus a state-range check.
+
+2. Surviving stub instructions (verbatim from filtered IL)
+
+  <PlayRoutine>d__53::MoveNext:
+    IL_003b: ldstr "Unmanaged memory load: [v47 @ stack_8_v2+10]"
+    IL_0040: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+    IL_0057: ldc.i4 11
+    IL_005c: cgt                      ; state > 11 -> default: return false
+    IL_0005..IL_0036:
+      ldstr "Unmanaged memory load: [v68 @ r8_v1+41C600+v50 @ rax_v4*4]"
+      ldstr "Indirect jump: v70 @ rcx_v3 (should have been resolved before IL gen)"
+    Only evidence: states 0..11 exist (12 switch targets, 11 yield sites); return false.
+    State machine fields (from nested class): <>1__state, <>2__current, <>4__this,
+    isS, showChapter, pages = List<(List<Slide> route, Color accent)>, <>7__wrap2
+    (List<(List<Slide>, Color)>.Enumerator), shots = List<Sprite>; Dispose() and
+    <>m__Finally1() confirm a foreach with try/finally over the pages enumerator and
+    dispose it in states -3, -7..-5.
+
+  <ShowChapter>d__55::MoveNext:
+    IL_0036: ldarg.0 / ldfld <>1__state
+    IL_0046: ldc.i4 8
+    IL_004b: cgt                      ; state > 8 -> default: return false
+    IL_0005..IL_0031:
+      ldstr "Unmanaged memory load: [v52 @ rdx_v1+41D08C+v31 @ rax_v2 (System.Int32)*4]"
+      ldstr "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)"
+    Only evidence: states 0..8 exist (9 targets, 8 yield sites); Dispose() is bare ret.
+    Nested class fields: line (RectTransform), draw (Coroutine), shrink (Coroutine).
+
+3. Build() IL facts used by the reconstruction
+
+  Non-stub ldstr strings in Build body (object/GameObject names, in IL order):
+    DemoShowcase, Card, Content, Sub, Links, Chapter, Label, ChapterLine, Title,
+    Slide, CaptureArea, View, Zoom, Accent, Caption, Dots, ClickHint, Frame,
+    Capture, CaptureNext
+
+  Helper / framework calls (counts in Build body):
+    Type::GetTypeFromHandle 73, Cpp2ILHelpers::NoteDecompilerIssue 34,
+    Transform::SetParent 8, DemoShowcase::Stretch 8, DemoShowcase::NewText 7,
+    DemoShowcase::NewImage 5, DemoShowcase::NewRow 2, RoundedSprite::Apply 1,
+    Canvas::get_isRootCanvas 1, Canvas::set_overrideSorting 1,
+    Canvas::set_sortingOrder 1, Canvas::set_renderMode 1,
+    CanvasScaler::set_referenceResolution 1, AspectRatioFitter::set_aspectMode 1,
+    AspectRatioFitter::set_aspectRatio 1, RectTransform::set_pivot 1,
+    Text::set_fontStyle 1, RectTransform::set_offsetMin 1, RectTransform::set_offsetMax 1,
+    RectTransform::set_sizeDelta 2, GameObject::SetActive 3,
+    CanvasGroup::set_blocksRaycasts 3, CanvasGroup::set_interactable 3,
+    Graphic::set_color 2, newobj GameObject 8
+
+  DemoShowcase fields stored/assigned by Build:
+    rootGroup, cardGroup, cardTitle, cardSub, linkRow, cardContent, chapterGroup,
+    chapterLabel, chapterLine, chapterName, slideGroup, zoomRoot, slideImage,
+    slideImageNext, slideAccent, slideTitle, slideCaption, dotRow, clickHint
+
+  Recovered constants/branches in Build:
+    FindObjectsByType<Canvas>(FindObjectsSortMode.None); isRootCanvas check;
+    scene equality check (candidate GameObject scene != base.gameObject.scene -> skip);
+    parent search for
+    a Canvas with GetComponent<CanvasScaler>() != null; overrideSorting = true;
+    sortingOrder = 500; fallback ScreenSpaceOverlay + CanvasScaler
+    (ScaleWithScreenSize, referenceResolution (1080, 1080), Expand) + GraphicRaycaster;
+    AspectRatioFitter FitInParent (3), aspectRatio 1.7777778f;
+    RoundedSprite.Apply(..., 8f); View image color == backgroundColor and offsetMax -4f;
+    chapterLine sizeDelta uses 0.585f and 3f; FontStyle.Bold on the slide title;
+    additional surviving float constants: 0.245, 0.165, 0.33, 0.42.
+
+4. Build() call sites
+
+  Searching the full recovered class IL for "::Build" finds only the method definition
+  and "} // end of method DemoShowcase::Build" (dump line 10498). Awake (12 B),
+  Start (409 B), Play (129 B) and the PlayRoutine iterator constructor do not call
+  Build. PlayRoutine.MoveNext and ShowChapter.MoveNext are the only lost bodies, so
+  the reconstructed PlayRoutine state 0 invokes Build() when rootGroup == null
+  (labelled HYPOTHESIS). Without it, state 0 dereferences slideGroup null.
+
+5. Static data keys observed in recovered IL (DemoShowcase::.ctor)
+
+  Slides list literals from .ctor IL: ui.demo.s_normal.title/.caption,
+  ui.demo.m_normal.title/.caption, ui.demo.s1.title/.caption, ui.demo.m1.title/.caption.
+  Run-time keys used by reconstructed PlayRoutine (HYPOTHESIS text keys, see report):
+  ui.demo.end.title, ui.demo.end.sub, ui.demo.outro.title, ui.demo.outro.sub,
+  ui.demo.click, ui.demo.click_title; ShowChapter uses ui.chapter.label, ui.chapter.1.
+
+6. Safety scans of committed candidate (taming/.../DemoShowcase.cs)
+
+  "//IL_" occurrences: 0
+  "NoteDecompilerIssue" occurrences: 0
+  "Method not found @" occurrences: 0
+  "unsafe" occurrences: 0
+  "Cpp2IL" occurrences: 0
+  "HYPOTHESIS" comment lines: 8

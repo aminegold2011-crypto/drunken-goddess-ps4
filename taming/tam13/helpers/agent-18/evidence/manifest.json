@@ -1,0 +1,128 @@
+{
+  "task": "tam13",
+  "helper": "agent-18",
+  "role": "helper",
+  "branch": "agent-18/help-tam13",
+  "date_utc": "2027-01-01",
+  "slice": "DemoShowcase.cs (full-file override; reconstructed Build, PlayRoutine.MoveNext, ShowChapter.MoveNext)",
+  "il_source": {
+    "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+    "bytes": 3726848,
+    "sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+    "variant_note": "Local DLL is the 3,726,848 B variant (same as a27 and cited by a11/a18). The brief/owner README cite a 3,724,800 B variant (sha256 2B28D301...). In the local variant Build RVA 0x16084 + size 12,922 B match the brief exactly; PlayRoutine.MoveNext (0x1b5a30) and ShowChapter.MoveNext (0x1b5eb4) are +0x1d0 vs the brief RVAs with matching sizes 118 B / 106 B. RVAs in this evidence are relative to the local variant only.",
+    "tools": [
+      "ilspycmd 11.3.0.10298",
+      "Full IL dump C:\\taming\\Assembly-CSharp.full.il.txt (27,212,913 B, sha256 1ad39138f3654cb1440b1f920bbd0bd70bd6f117535b8986cd94ef3e4f3f461fbb7)",
+      "Filtered class IL C:\\taming\\DemoShowcase.fromfull.il.txt (385,550 B, sha256 77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83)",
+      "Build event trace C:\\taming\\Build.events.txt (53,072 B, sha256 8701061165a3f02eb5bff68373856162ccf372b30cb0e5aef1f2a5f21d1ac80c)",
+      "WIP skeleton reference C:\\taming\\DemoShowcase.tam08.cs (89,056 B, sha256 351ac731f164f8d683c2dc5f37038914e06b662a2e28b3fe3f156e421f6523ed)",
+      "Splice tool C:\\taming\\tools\\a18_splice.py (sha256 9d8115c8357c871c045b691e9fc19f2fcb8919f7916969eb6bd7548906e0b10d); parts build.txt (ea7b88a2...), play_routine.txt (1dbe627d...), show_chapter.txt (181024ad...) - host-only, not committed"
+    ]
+  },
+  "compiler": {
+    "harness": "C:\\taming\\tools\\compile_real.py (calibrated copy of taming/tam13/tools/compile_real.py)",
+    "csc": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "sources": 388,
+    "refs": 167,
+    "refs_dir": "C:\\taming\\unityrefs\\refs2 (166 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+  },
+  "baseline_command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\merged --log C:\\taming\\logs\\merged_base.log --json C:\\taming\\logs\\merged_base.json --out-dll C:\\taming\\logs\\merged_base.dll",
+  "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_a18 --log C:\\taming\\logs\\a18_after.log --json C:\\taming\\logs\\a18_after.json --out-dll C:\\taming\\logs\\a18_after.dll",
+  "tree_construction": "C:\\taming\\work_a18 = copy of C:\\taming\\merged (388 .cs sources) with only DemoShowcase.cs replaced by the spliced candidate (C:\\taming\\tools\\a18_splice.py from build.txt + play_routine.txt + show_chapter.txt); all other 387 sources byte-identical (verified by tree byte diff).",
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 12245,
+    "files_with_errors": 118,
+    "files_zero_error": 270,
+    "files_zero_error_zero_markers": 249,
+    "demoshowcase_errors": 575,
+    "demoshowcase_markers": 679,
+    "markers_total": 24381
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 11670,
+    "files_with_errors": 117,
+    "files_zero_error": 271,
+    "files_zero_error_zero_markers": 250,
+    "demoshowcase_errors": 0,
+    "demoshowcase_markers": 0,
+    "markers_total": 23702
+  },
+  "delta": {
+    "errors": -575,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1,
+    "markers": -679
+  },
+  "files": [
+    {
+      "file": "DemoShowcase.cs",
+      "repo_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+      "helper_copy": "taming/tam13/helpers/agent-18/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+      "bytes": 53265,
+      "lines": 1915,
+      "sha256": "bdfe1ff8ecebfd5fdf65ef8cbcd6659cc7719b358d037d2962f77516a6ead262",
+      "baseline_file_sha256": "3022949768f85b1254a34f128c7e95bc1161a4c99f053120e380a65ee31d871a",
+      "baseline_file_bytes": 138139,
+      "baseline_errors": 575,
+      "baseline_markers": 679,
+      "after_errors": 0,
+      "after_markers": 0,
+      "active_marker_scan": 0,
+      "compiler_diagnostic_lines_for_file": 0,
+      "hypotheses_count": 8,
+      "no_cpp2il_markers": true,
+      "no_unsafe": true,
+      "public_api_diff": "Only difference vs merged public surface: Slide.GetImages() is no longer declared unsafe (same signature/return type)."
+    }
+  ],
+  "regressions": {
+    "per_file_errors": [],
+    "per_file_markers": [],
+    "only_changed_file_in_per_file_maps": "DemoShowcase.cs",
+    "tree_byte_diff_vs_merged": ["DemoShowcase.cs"],
+    "tam12_marker_files_touched": []
+  },
+  "evidence_files": {
+    "baseline_merged.json": "Full 388-file baseline per_file_errors / per_file_markers maps from C:\\taming\\logs\\merged_base.json (sha256 8dd00edb518cbec96580ded9189a969e3e4aad0541586dd1f0ff3219922928d1; content-identical to merged_recheck.json)",
+    "after_demoshowcase.json": "Full 388-file after per_file_errors / per_file_markers maps from C:\\taming\\logs\\a18_after.json (sha256 533efba9e17227f8000d4da8deacfebfba530fc50199b542a5d5353f0182f8ab)",
+    "compile_run.txt": "Exact commands, harness output, per-file conservation diff and marker/API scans",
+    "il_evidence.txt": "Method RVAs/sizes, surviving MoveNext stub instructions, Build ldstr names/call counts/fields/constants, Build call-site search, static slide keys, safety scans"
+  },
+  "il_recovered": [
+    "Class structure, nested types (Slide, Shot, Link, ButtonFx, iterator state machines <PlayRoutine>d__53, <ShowChapter>d__55, etc.), all serialized/private fields, attributes and property IsPlaying preserved from the merged source / recovered IL",
+    "Build(): method body intact at RVA 0x16084, 12,922 B; object names in IL order: DemoShowcase, Card, Content, Sub, Links, Chapter, Label, ChapterLine, Title, Slide, CaptureArea, View, Zoom, Accent, Caption, Dots, ClickHint, Frame, Capture, CaptureNext",
+    "Build(): component types and creation order per GameObject (RectTransform + Image + CanvasGroup on root, RectTransform + CanvasGroup on Card/Chapter/Slide, RectTransform + RectMask2D + Image on View, RectTransform on Content/CaptureArea/Zoom); parent/child links and sibling order",
+    "Build(): helper call counts - NewText x7, NewImage x5, NewRow x2, Stretch x8, SetParent x8, RoundedSprite.Apply(..., 8f) x1, GameObject..ctor x8, SetActive x3, blocksRaycasts/interactable x3 each",
+    "Build(): field bindings rootGroup, cardGroup, cardTitle, cardSub, linkRow, cardContent, chapterGroup, chapterLabel, chapterLine, chapterName, slideGroup, zoomRoot, slideImage, slideImageNext, slideAccent, slideTitle, slideCaption, dotRow, clickHint",
+    "Build(): recovered canvas logic - FindObjectsByType<Canvas>(FindObjectsSortMode.None), isRootCanvas, same-scene check, GetComponent<CanvasScaler>() != null parent search; overrideSorting=true, sortingOrder=500; fallback ScreenSpaceOverlay + CanvasScaler(ScaleWithScreenSize, referenceResolution 1080x1080, Expand) + GraphicRaycaster",
+    "Build(): recovered constants - AspectRatioFitter FitInParent (3), aspectRatio 1.7777778f, View color == backgroundColor, View offsetMax -4f, chapterLine sizeDelta 0.585f/3f, slide title FontStyle.Bold, radius 8f, floats 0.245, 0.165, 0.33, 0.42",
+    "Build() has no surviving call site in the recovered class IL (only method definition/end); Awake (12 B), Start (409 B), Play (129 B), PlayRoutine iterator method checked",
+    "PlayRoutine.MoveNext: RVA 0x1b5a30, 118 B stub; only state range 0..11 (11 yield sites) and stub strings survive; nested class fields pages/<>7__wrap2/shots, Dispose/<>m__Finally1 confirm foreach over pages with finally",
+    "ShowChapter.MoveNext: RVA 0x1b5eb4, 106 B stub; only state range 0..8 (8 yield sites) and stub strings survive; nested class fields line/draw/shrink; Dispose is bare ret",
+    "DemoShowcase::.ctor IL static slide keys: ui.demo.s_normal.title/.caption, ui.demo.m_normal.title/.caption, ui.demo.s1.title/.caption, ui.demo.m1.title/.caption",
+    "Awake sets Instance=this; Start conditionally starts PlayRoutine when showOnLoadAfterChoice && DataManager.IsDemo && nowPlayer != null && smChoice != 0 && !IsPlaying; Play starts PlayRoutine when !IsPlaying; underlying helper coroutines HoldOrClick/ScaleLine/Fade/ShowShots/ClickedOutside/WaitClick/ShowCard/ShowSlide/GoToTitle and helpers Breathing/SetDots/NewTextButton/NewText/NewImage/NewRow/SetFont/Stretch/WithAlpha are preserved from merged IL-derived code"
+  ],
+  "hypotheses": [
+    "PlayRoutine.MoveNext body entirely lost (118 B stub): 11-state flow, page order (isS ? [sSlides, mSlides] : [mSlides, sSlides]), showChapter branch, fade/click sequence, lock seconds 0.8 s, end/outro card keys and order are inferred HYPOTHESIS",
+    "PlayRoutine state 0 lazily calls Build() when rootGroup == null: Build has no surviving call site, so one of the lost MoveNext bodies must call it; without it state 0 throws NullReferenceException on slideGroup",
+    "ShowChapter.MoveNext body entirely lost (106 B stub): 9-state flow, 0.5 s line draw, 0.35 s line shrink, chapter number 1, text keys ui.chapter.label (format) + ui.chapter.1, colors chapterColor/textColor and activation toggles are inferred HYPOTHESIS",
+    "Build() layout arguments: lifted pseudo-IL erased stack arguments of NewText/NewImage/NewRow/Stretch calls (uninitialized dummy slots), so all anchorMin/anchorMax, font sizes, alignments, spacing values (link spacing 33f, dot spacing 12f), card/slide/chapter/dot/clickHint rects and accent bar geometry are inferred HYPOTHESIS values chosen to fit recovered consumers (ShowCard offsetY 52, SetDots 36x36 size 22, ShowCard link buttons size 32, 16:9 captures, 1080x1080 reference canvas) - not byte-exact, pending device screenshot comparison",
+    "Build() constructor color arguments for Capture/CaptureNext lost: Color.white inferred (ShowSlide resets slideImage.color); other recovered colors use serialized/field colors (backgroundColor, frameColor, textColor, subTextColor, chapterColor, sColor, mColor)",
+    "Build() chapterLine geometry: pivot/sizeDelta assignments proven, but anchor values (0.08,0.515)-(0.92,0.515) and pivot (0.5,0.5) inferred HYPOTHESIS; recovered sizeDelta (0.585,3) kept",
+    "Build() Slide layout anchors and font sizes (Title 40 Bold, Caption 26, Accent bar) are inferred HYPOTHESIS except recovered Bold style and Accent pivot/sizeDelta assignment evidence",
+    "PlayRoutine/ShowChapter yield timing + WaitClick lockSeconds 0.8f and Fade/ScaleLine durations (0.5f draw, 0.35f shrink) are inferred HYPOTHESIS",
+    "UIText keys used by the lost bodies (ui.demo.end.title, ui.demo.end.sub, ui.demo.outro.title, ui.demo.outro.sub, ui.demo.click, ui.demo.click_title, ui.chapter.label, ui.chapter.1) were observed in the Taming UITexts export on agent-38 in a previous session; that file no longer exists on agent-38 at handoff time and could not be re-verified locally - treated as prior-session evidence only"
+  ],
+  "not_verified": [
+    "No Unity runtime / device / screenshot test was run in this harness (host-only Roslyn compile + IL analysis); visual layout, coroutine timing and text keys remain pending device/scene verification by owner a59.",
+    "RVA parity with the 3,724,800 B DLL variant cited by the owner was not checked; local RVAs are only for the 3,726,848 B variant.",
+    "UIText keys could not be re-verified on agent-38 at handoff time (C:\\taming\\a18_assets\\UITexts.txt missing there)."
+  ]
+}

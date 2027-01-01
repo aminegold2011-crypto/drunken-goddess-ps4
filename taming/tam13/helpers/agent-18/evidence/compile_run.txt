@@ -1,0 +1,74 @@
+tam13 helper agent-18 - full-tree compile evidence (DemoShowcase.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 -> C:\taming\Assembly-CSharp.full.il.txt (27,212,913 B,
+    sha256 1ad39138f3654cb1440b1f920bbd0bd70bd6f117535b8986cd94ef3e4f3f461fbb7)
+  DemoShowcase filtered IL -> C:\taming\DemoShowcase.fromfull.il.txt (385,550 B,
+    sha256 77eb0560fc4740c70707983769db6035c339e93c5f4fa2c15b8c40b36bc91c83)
+  See evidence/il_evidence.txt for RVAs, stub instructions, Build names/calls/constants.
+
+Candidate file:
+  C:\taming\work_a18\DemoShowcase.cs
+  53,265 bytes, 1,915 lines (LF, no CR, trailing newline)
+  SHA-256 bdfe1ff8ecebfd5fdf65ef8cbcd6659cc7719b358d037d2962f77516a6ead262
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  unsafe: 0, Cpp2IL: 0
+  HYPOTHESIS comment labels: 8
+  Public API diff vs merged DemoShowcase.cs: only Slide.GetImages() no longer declared unsafe.
+  Baseline merged DemoShowcase.cs: 138,139 bytes, sha256 3022949768f85b1254a34f128c7e95bc1161a4c99f053120e380a65ee31d871a
+
+Tree construction:
+  C:\taming\merged = C:\taming\combined (raw388 + tam02 overrides + tam02 wip_partial)
+    + agent-38/tam09 (2 files) + agent-9/tam10 (12 files) + agent-18/tam11 (10 files)  [tam13 owner harness]
+  Baseline calibration (--src C:\taming\merged):
+    {"rc": 1, "sources": 388, "refs": 167, "errors": 12245, "files_with_errors": 118,
+     "files_zero_error": 270, "files_zero_error_zero_markers": 249}
+    DemoShowcase.cs: 575 errors / 679 markers
+    actual logs: C:\taming\logs\merged_base.log / merged_base.json / merged_base.dll
+    (re-run recheck: C:\taming\logs\merged_recheck.log / merged_recheck.json, JSON equal)
+  C:\taming\work_a18 = copy of C:\taming\merged with only DemoShowcase.cs replaced by the
+    spliced candidate from C:\taming\tools\a18_splice.py (parts build.txt + play_routine.txt
+    + show_chapter.txt); all other 387 sources byte-identical to merged.
+
+Commands run:
+  python C:\taming\tools\a18_splice.py
+    -> written C:\taming\work_a18\DemoShowcase.cs ... markers: 0 0 0, Cpp2IL mentions: 0
+  python C:\taming\tools\compile_real.py --src C:\taming\work_a18 --log C:\taming\logs\a18_after.log --json C:\taming\logs\a18_after.json --out-dll C:\taming\logs\a18_after.dll
+  python C:\dgps4-a18\work\compare_a18.py
+
+Harness output (after):
+{"rc": 1, "sources": 388, "refs": 167, "errors": 11670, "files_with_errors": 117, "files_zero_error": 271, "files_zero_error_zero_markers": 250}
+top codes: [('CS0030', 6563), ('CS0019', 1275), ('CS1061', 1226), ('CS0266', 786), ('CS0037', 675), ('CS0029', 302), ('CS1503', 273), ('CS0023', 215), ('CS1510', 71), ('CS1950', 43), ('CS1678', 28), ('CS0165', 27)]
+
+Per-file conservation check output (baseline vs after, all 388 files):
+DemoShowcase base err/mk: 575 679
+DemoShowcase after err/mk: 0 0
+changed errors: [('DemoShowcase.cs', 575, 0)]
+changed markers: [('DemoShowcase.cs', 679, 0)]
+regressions: []
+totals base: 12245 118 270 249 24381
+totals after: 11670 117 271 250 23702
+delta errors: -575 delta markers: -679
+tree diffs: ['DemoShowcase.cs']
+
+| Scenario | rc | Sources | Refs | Errors | Files w/ errors | Zero-error | Zero-error + 0 marker | DemoShowcase err/mk |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| baseline merged | 1 | 388 | 167 | 12,245 | 118 | 270 | 249 | 575 / 679 |
+| after work_a18 | 1 | 388 | 167 | 11,670 | 117 | 271 | 250 | 0 / 0 |
+| delta | - | - | - | -575 | -1 | +1 | +1 | -575 / -679 |
+
+- Compiler diagnostics mentioning DemoShowcase.cs in C:\taming\logs\a18_after.log: 0 lines
+  (the file is absent from per_file_errors in a18_after.json).
+- Only per-file decrease: DemoShowcase.cs errors 575 -> 0, markers 679 -> 0; marker total
+  24,381 -> 23,702; error total 12,245 -> 11,670.
+- Compile rc remains 1 because unrelated files in the 388-source tree still contain 11,670
+  errors (expected, same as peer helper evidence).
+- Full csc log stayed host-local (C:\taming\logs\a18_after.log, 1,816,090 B,
+  sha256 ae5265bf8aa8f4a81bf18f0952807806ad257cfe361f2296eec59a2dfb135e48, not committed);
+  full per-file JSON maps committed as evidence/baseline_merged.json and
+  evidence/after_demoshowcase.json.
+- Independent marker scan of both committed copies (taming/overrides/... and
+  taming/tam13/helpers/agent-18/...): 0 occurrences of //IL_, NoteDecompilerIssue,
+  Method not found @; 0 unsafe; 0 Cpp2IL; 8 HYPOTHESIS; sha256 identical both copies.
