@@ -488,6 +488,10 @@ void MemoryPresentationService::hide_widget(std::string_view widget) {
     push("hide_widget", std::string(widget));
 }
 
+void MemoryPresentationService::out_coin_ui(std::string_view widget) {
+    push("out_coin_ui", std::string(widget));
+}
+
 void MemoryPresentationService::set_text(std::string_view target, std::string_view value) {
     push("set_text", std::string(target) + "=" + std::string(value));
 }
@@ -2025,7 +2029,12 @@ int award_victory_coin(SessionContext& ctx, std::string_view state, std::uint64_
                    std::to_string(before_coin) + "->" + std::to_string(after_coin));
     if (ctx.presentation) {
         ctx.presentation->update_coin_display(before_coin, after_coin);
-        ctx.presentation->play_sequence("CurveFloat_WinItemDrop");
+        // fix12 agent-4: no CurveFloat_WinItemDrop here. The original timeline
+        // (TimelineFloat @3758 in GA_MainGameState_BustBartender, a46 CFG
+        // digest) runs inside "Start Select Reward Item" @7302 to drop the
+        // spawned BP_SkillItem reward actors, not in CalcVictoryCoinReward
+        // @1596 / AddCoin @1646 nor in BP_ChobiCommand_AddCoinBattleWin_C
+        // (Pop Coin UI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin).
     }
     return reward.coins;
 }
@@ -2039,7 +2048,10 @@ int award_victory_coin(SessionContext& ctx, std::string_view state, std::uint64_
 //     shows when ctx.overkill_excess > 0; HideOverkillBonus is unconditional).
 //   * AddCoinBattleWin -> Pop Coin UI -> Delay(0.5) -> CalcVictoryCoinReward
 //     -> AddCoin(reward) (awarded once, see award_victory_coin).
-//   * HideCoinUI -> hide WB_MainGame (the command enumerates WB_MainGame_C).
+//   * HideCoinUI -> WB_MainGame_C Out Coin UI() (decoded
+//     BP_ChobiCommand_HideCoinUI_C: GetAllWidgetsOfClass(WB_MainGame_C) ->
+//     Array_IsNotEmpty -> Array_Get[0] -> local virtual Out Coin UI(); NOT a
+//     hide_widget(WB_MainGame)).
 //   * ShowLevelUp -> WB_LevelUpOk result dialog.
 //   * StartSearchMode(win) -> SearchModeService::start(win, false).
 void apply_battle_result_script_commands(SessionContext& ctx, std::string_view state,
@@ -2059,7 +2071,7 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
     if (plan.runs_hide_coin_ui) {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
-            ctx.presentation->hide_widget("WB_MainGame");
+            ctx.presentation->out_coin_ui("WB_MainGame");
         }
     }
     if (plan.runs_show_overkill_bonus) {
