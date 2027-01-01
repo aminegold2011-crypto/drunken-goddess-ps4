@@ -1,0 +1,740 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "group": "inputs",
+   "name": "fragment_schema",
+   "ok": true,
+   "detail": "dg.asset-fragment/1"
+  },
+  {
+   "group": "inputs",
+   "name": "fragment_sha_pinned",
+   "ok": true,
+   "detail": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+  },
+  {
+   "group": "inputs",
+   "name": "cues_json_sha_pinned",
+   "ok": true,
+   "detail": "33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa"
+  },
+  {
+   "group": "inputs",
+   "name": "cue_manifest_sha_pinned",
+   "ok": true,
+   "detail": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+  },
+  {
+   "group": "inputs",
+   "name": "catalog_sha_pinned",
+   "ok": true,
+   "detail": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+  },
+  {
+   "group": "fragment",
+   "name": "count_890",
+   "ok": true,
+   "detail": 890
+  },
+  {
+   "group": "fragment",
+   "name": "unique_audio_entries",
+   "ok": true,
+   "detail": "890 vs 890"
+  },
+  {
+   "group": "fragment",
+   "name": "raw_bytes_total",
+   "ok": true,
+   "detail": 988820236
+  },
+  {
+   "group": "fragment",
+   "name": "residency_stream_73",
+   "ok": true,
+   "detail": 73
+  },
+  {
+   "group": "fragment",
+   "name": "residency_ondemand_817",
+   "ok": true,
+   "detail": 817
+  },
+  {
+   "group": "fragment",
+   "name": "prefixes_890",
+   "ok": true,
+   "detail": {
+    "bgm": 31,
+    "me": 6,
+    "se": 144,
+    "voice": 709
+   }
+  },
+  {
+   "group": "fragment",
+   "name": "pcm_s16le_codec_none",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "fragment",
+   "name": "paths_audio_prefix",
+   "ok": true,
+   "detail": "bad prefix"
+  },
+  {
+   "group": "extracted",
+   "name": "schema",
+   "ok": true,
+   "detail": "dgps4.audio-extraction.v1"
+  },
+  {
+   "group": "extracted",
+   "name": "total_898",
+   "ok": true,
+   "detail": 898
+  },
+  {
+   "group": "extracted",
+   "name": "game_890",
+   "ok": true,
+   "detail": 890
+  },
+  {
+   "group": "extracted",
+   "name": "editor_8",
+   "ok": true,
+   "detail": [
+    8,
+    1521924
+   ]
+  },
+  {
+   "group": "extracted",
+   "name": "raw_bytes_minus_44headers",
+   "ok": true,
+   "detail": 988820236
+  },
+  {
+   "group": "extracted",
+   "name": "frames_ch_size_consistent_890",
+   "ok": true,
+   "detail": 890
+  },
+  {
+   "group": "extracted",
+   "name": "category_counts",
+   "ok": true,
+   "detail": {
+    "bgm": 31,
+    "me": 6,
+    "se": 144,
+    "voice": 709
+   }
+  },
+  {
+   "group": "extracted",
+   "name": "source_capture_present",
+   "ok": true,
+   "detail": "missing source"
+  },
+  {
+   "group": "mapping",
+   "name": "extracted_to_fragment_890",
+   "ok": true,
+   "detail": [
+    890,
+    []
+   ]
+  },
+  {
+   "group": "mapping",
+   "name": "raw_size_equals_wav_minus_44",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "mapping",
+   "name": "sample_rate_channels_match",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "mapping",
+   "name": "duration_ms_match_round_0.5",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "mapping",
+   "name": "wav_sha_format",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "cues",
+   "name": "cue_source_sha_matches_cues_json",
+   "ok": true,
+   "detail": "33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa"
+  },
+  {
+   "group": "cues",
+   "name": "cue_asset_count_890",
+   "ok": true,
+   "detail": 890
+  },
+  {
+   "group": "cues",
+   "name": "cue_summary_playable_890",
+   "ok": true,
+   "detail": 890
+  },
+  {
+   "group": "cues",
+   "name": "cue_summary_total_100",
+   "ok": true,
+   "detail": 100
+  },
+  {
+   "group": "cues",
+   "name": "cues_json_asset_count_906",
+   "ok": true,
+   "detail": [
+    null,
+    906
+   ]
+  },
+  {
+   "group": "cues",
+   "name": "every_cue_asset_resolves_to_fragment",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "cues",
+   "name": "cue_categories_consistent",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "cues",
+   "name": "cue_loop_flags_match_fragment",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "catalog",
+   "name": "entries_890",
+   "ok": true,
+   "detail": 890
+  },
+  {
+   "group": "catalog",
+   "name": "raw_bytes_total",
+   "ok": true,
+   "detail": 988820236
+  },
+  {
+   "group": "catalog",
+   "name": "source_fragment_sha",
+   "ok": true,
+   "detail": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+  },
+  {
+   "group": "catalog",
+   "name": "source_cue_manifest_sha",
+   "ok": true,
+   "detail": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+  },
+  {
+   "group": "catalog",
+   "name": "summary_by_category",
+   "ok": true,
+   "detail": {
+    "bgm": 31,
+    "me": 6,
+    "se": 144,
+    "voice": 709
+   }
+  },
+  {
+   "group": "catalog",
+   "name": "covers_all_cue_assets",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "catalog",
+   "name": "raw_size_sha_match_fragment",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "root",
+   "name": "root_cue_manifest_byte_identical",
+   "ok": true,
+   "detail": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\data\\audio\\audio_cue_manifest.json"
+  },
+  {
+   "group": "root",
+   "name": "root_catalog_byte_identical",
+   "ok": true,
+   "detail": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\data\\audio\\audio_catalog.json"
+  },
+  {
+   "group": "asset_manifest",
+   "name": "audio_entries_890",
+   "ok": true,
+   "detail": 890
+  },
+  {
+   "group": "asset_manifest",
+   "name": "audio_paths_match_fragment",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "asset_manifest",
+   "name": "audio_raw_bytes",
+   "ok": true,
+   "detail": 988820236
+  },
+  {
+   "group": "asset_manifest",
+   "name": "audio_sha_match_fragment",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "asset_manifest",
+   "name": "audio_pack_names",
+   "ok": true,
+   "detail": [
+    "audio",
+    "audio_bgm",
+    "audio_se",
+    "audio_voice"
+   ]
+  },
+  {
+   "group": "packs",
+   "name": "audio:listed_in_manifest",
+   "ok": true,
+   "detail": "packs/audio.dgpack"
+  },
+  {
+   "group": "packs",
+   "name": "audio:file_exists",
+   "ok": true,
+   "detail": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\assets\\packs\\audio.dgpack"
+  },
+  {
+   "group": "packs",
+   "name": "audio:bytes_match_manifest",
+   "ok": true,
+   "detail": [
+    5059540,
+    5059540
+   ]
+  },
+  {
+   "group": "packs",
+   "name": "audio:sha256_match_manifest",
+   "ok": true,
+   "detail": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6"
+  },
+  {
+   "group": "packs",
+   "name": "audio:entry_count_matches_header",
+   "ok": true,
+   "detail": 6
+  },
+  {
+   "group": "packs",
+   "name": "audio_bgm:listed_in_manifest",
+   "ok": true,
+   "detail": "packs/audio_bgm.dgpack"
+  },
+  {
+   "group": "packs",
+   "name": "audio_bgm:file_exists",
+   "ok": true,
+   "detail": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\assets\\packs\\audio_bgm.dgpack"
+  },
+  {
+   "group": "packs",
+   "name": "audio_bgm:bytes_match_manifest",
+   "ok": true,
+   "detail": [
+    566989288,
+    566989288
+   ]
+  },
+  {
+   "group": "packs",
+   "name": "audio_bgm:sha256_match_manifest",
+   "ok": true,
+   "detail": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378"
+  },
+  {
+   "group": "packs",
+   "name": "audio_bgm:entry_count_matches_header",
+   "ok": true,
+   "detail": 31
+  },
+  {
+   "group": "packs",
+   "name": "audio_se:listed_in_manifest",
+   "ok": true,
+   "detail": "packs/audio_se.dgpack"
+  },
+  {
+   "group": "packs",
+   "name": "audio_se:file_exists",
+   "ok": true,
+   "detail": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\assets\\packs\\audio_se.dgpack"
+  },
+  {
+   "group": "packs",
+   "name": "audio_se:bytes_match_manifest",
+   "ok": true,
+   "detail": [
+    59436256,
+    59436256
+   ]
+  },
+  {
+   "group": "packs",
+   "name": "audio_se:sha256_match_manifest",
+   "ok": true,
+   "detail": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48"
+  },
+  {
+   "group": "packs",
+   "name": "audio_se:entry_count_matches_header",
+   "ok": true,
+   "detail": 144
+  },
+  {
+   "group": "packs",
+   "name": "audio_voice:listed_in_manifest",
+   "ok": true,
+   "detail": "packs/audio_voice.dgpack"
+  },
+  {
+   "group": "packs",
+   "name": "audio_voice:file_exists",
+   "ok": true,
+   "detail": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\assets\\packs\\audio_voice.dgpack"
+  },
+  {
+   "group": "packs",
+   "name": "audio_voice:bytes_match_manifest",
+   "ok": true,
+   "detail": [
+    358782048,
+    358782048
+   ]
+  },
+  {
+   "group": "packs",
+   "name": "audio_voice:sha256_match_manifest",
+   "ok": true,
+   "detail": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db"
+  },
+  {
+   "group": "packs",
+   "name": "audio_voice:entry_count_matches_header",
+   "ok": true,
+   "detail": 709
+  },
+  {
+   "group": "packs",
+   "name": "total_audio_entries_890",
+   "ok": true,
+   "detail": 890
+  },
+  {
+   "group": "packs",
+   "name": "audio_paths_equal_fragment",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "packs",
+   "name": "pack_raw_bytes_total",
+   "ok": true,
+   "detail": 988820236
+  },
+  {
+   "group": "packs",
+   "name": "pack_categories",
+   "ok": true,
+   "detail": {
+    "audio": [
+     "me"
+    ],
+    "audio_bgm": [
+     "bgm"
+    ],
+    "audio_se": [
+     "se"
+    ],
+    "audio_voice": [
+     "voice"
+    ]
+   }
+  }
+ ],
+ "evidence": {
+  "root": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+  "repo": "C:\\dgps4-a30\\work\\p95_a11_verify\\repo",
+  "inputs": {
+   "fragment": {
+    "path": "C:\\dgps4-a30\\work\\p95_a11_verify\\repo\\analysis\\audio\\audio_fragment.json",
+    "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+   },
+   "extracted_audio": {
+    "path": "C:\\dgps4-a30\\work\\p95_a11_verify\\repo\\analysis\\audio\\extracted_manifest.json",
+    "sha256": "3405774243b7f710d3a3422bc79e74a9ed5ad9f09a00537a8181a75a3eb905ab"
+   },
+   "cues_json": {
+    "path": "C:\\dgps4-a30\\work\\p95_a11_verify\\repo\\analysis\\audio\\audio_cues.json",
+    "sha256": "33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa",
+    "bytes": 1830326
+   },
+   "cue_manifest": {
+    "path": "C:\\dgps4-a30\\work\\p95_a11_verify\\repo\\data\\audio\\audio_cue_manifest.json",
+    "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+    "bytes": 125487
+   },
+   "catalog": {
+    "path": "C:\\dgps4-a30\\work\\p95_a11_verify\\repo\\data\\audio\\audio_catalog.json",
+    "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92",
+    "bytes": 532255
+   }
+  },
+  "fragment": {
+   "audio_entries": 890,
+   "unique_paths": 890,
+   "raw_bytes": 988820236,
+   "stream": 73,
+   "ondemand": 817,
+   "by_prefix": {
+    "bgm": 31,
+    "me": 6,
+    "se": 144,
+    "voice": 709
+   }
+  },
+  "extracted_audio": {
+   "schema": "dgps4.audio-extraction.v1",
+   "records": 898,
+   "in_game": 890,
+   "editor": 8,
+   "editor_bytes": 1521924,
+   "raw_bytes_after_header": 988820236,
+   "frames_size_consistent": 890,
+   "by_category": {
+    "bgm": 31,
+    "me": 6,
+    "se": 144,
+    "voice": 709
+   },
+   "source": {
+    "utoc": {
+     "file": "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+     "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+     "bytes": 849459,
+     "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    "ucas": {
+     "file": "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+     "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+     "bytes": 390163568,
+     "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "toc_version": 8,
+    "container_flags": 9,
+    "encrypted": false,
+    "compression_methods": [
+     "stored",
+     "Oodle"
+    ],
+    "directory_file_entries": 5365,
+    "audio_roots": [
+     "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Audio/ (/Game/Bacchus/Audio/)",
+     "Engine/Content/VREditor/Sounds/ (/Engine/VREditor/Sounds/, editor-only)"
+    ]
+   }
+  },
+  "fragment_vs_extracted": {
+   "mapped": 890,
+   "missing": [],
+   "bad_size": [],
+   "bad_meta": [],
+   "bad_duration": [],
+   "bad_wav_sha_format": []
+  },
+  "catalog": {
+   "schema": "dgps4.audio_catalog/v1",
+   "entries": 890,
+   "raw_bytes_total": 988820236,
+   "by_category": {
+    "bgm": 31,
+    "me": 6,
+    "se": 144,
+    "voice": 709
+   },
+   "sources": {
+    "audio_fragment": {
+     "path": "analysis/audio/audio_fragment.json",
+     "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+     "entries": 890
+    },
+    "cue_manifest": {
+     "path": "data/audio/audio_cue_manifest.json",
+     "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+     "assets": 890
+    }
+   }
+  },
+  "asset_manifest": {
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\assets\\manifest.json",
+   "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+   "packs": 10,
+   "entries": 2681,
+   "audio_entries": 890
+  },
+  "dgpack_reader": {
+   "path": "C:\\dgps4-a30\\work\\p95_a11_verify\\repo\\tools\\assets\\dgpack.py",
+   "sha256": "d4c72f1632222a19c38741c1c089e6b13257c2dbb78775f1e1fea6a320d0cf4d"
+  },
+  "audio_packs": [
+   {
+    "pack": "audio",
+    "rel": "packs/audio.dgpack",
+    "exists": true,
+    "bytes": 5059540,
+    "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+    "header": {
+     "magic": "DGPACK\\r\\n",
+     "version": "1.0",
+     "version_major": 1,
+     "version_minor": 0,
+     "header_size": 64,
+     "flags": 1,
+     "sorted": true,
+     "entry_count": 6,
+     "index_offset": 64,
+     "index_size": 388,
+     "total_size": 5059540,
+     "index_crc32": 13994780,
+     "alignment": 256,
+     "header_crc32": 66908245
+    },
+    "entry_count": 6,
+    "audio_entries": 6,
+    "audio_raw_bytes": 5059028
+   },
+   {
+    "pack": "audio_bgm",
+    "rel": "packs/audio_bgm.dgpack",
+    "exists": true,
+    "bytes": 566989288,
+    "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+    "header": {
+     "magic": "DGPACK\\r\\n",
+     "version": "1.0",
+     "version_major": 1,
+     "version_minor": 0,
+     "header_size": 64,
+     "flags": 1,
+     "sorted": true,
+     "entry_count": 31,
+     "index_offset": 64,
+     "index_size": 2032,
+     "total_size": 566989288,
+     "index_crc32": 136187906,
+     "alignment": 4096,
+     "header_crc32": 3576904091
+    },
+    "entry_count": 31,
+    "audio_entries": 31,
+    "audio_raw_bytes": 566938200
+   },
+   {
+    "pack": "audio_se",
+    "rel": "packs/audio_se.dgpack",
+    "exists": true,
+    "bytes": 59436256,
+    "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+    "header": {
+     "magic": "DGPACK\\r\\n",
+     "version": "1.0",
+     "version_major": 1,
+     "version_minor": 0,
+     "header_size": 64,
+     "flags": 1,
+     "sorted": true,
+     "entry_count": 144,
+     "index_offset": 64,
+     "index_size": 10285,
+     "total_size": 59436256,
+     "index_crc32": 3735964034,
+     "alignment": 256,
+     "header_crc32": 2737068358
+    },
+    "entry_count": 144,
+    "audio_entries": 144,
+    "audio_raw_bytes": 59413116
+   },
+   {
+    "pack": "audio_voice",
+    "rel": "packs/audio_voice.dgpack",
+    "exists": true,
+    "bytes": 358782048,
+    "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+    "header": {
+     "magic": "DGPACK\\r\\n",
+     "version": "1.0",
+     "version_major": 1,
+     "version_minor": 0,
+     "header_size": 64,
+     "flags": 1,
+     "sorted": true,
+     "entry_count": 709,
+     "index_offset": 64,
+     "index_size": 57527,
+     "total_size": 358782048,
+     "index_crc32": 3146799198,
+     "alignment": 4096,
+     "header_crc32": 2193305397
+    },
+    "entry_count": 709,
+    "audio_entries": 709,
+    "audio_raw_bytes": 357409892
+   }
+  ],
+  "pack_audio_verified": 890,
+  "pack_categories": {
+   "audio": [
+    "me"
+   ],
+   "audio_bgm": [
+    "bgm"
+   ],
+   "audio_se": [
+    "se"
+   ],
+   "audio_voice": [
+    "voice"
+   ]
+  },
+  "total_checks": 72,
+  "failed_checks": 0,
+  "failed": []
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "schema": "dg.p95.agent11.crashfix-artifact-a44/1",
+ "artifact": {
+  "label": "p93_a44_final_p95p87 (local a30 fixed-ELF p95+p87 candidate; NOT published, NOT console-tested)",
+  "pkg_path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "pkg_bytes": 2784952320,
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_sha256_verified_independently_on_a30": true,
+  "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+  "sha256sums_sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023",
+  "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+  "elf": {
+   "file": "drunken_goddess.elf",
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "eboot": {
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "oelf": {
+   "bytes": 8797320,
+   "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+  },
+  "extracted_uroot_files": 422,
+  "uroot_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "build_info_pkg_extract_checked_files": 421,
+  "build_info_pkg_extract_matched_files": 421,
+  "build_info_pkg_validate_ok_checks": 28,
+  "build_info_pkg_validate_fail_checks": 0,
+  "build_info_extra_file_count": 321,
+  "build_info_extra_asset_total_bytes": 191388946
+ },
+ "provenance": {
+  "build_info_git_commit_or_tree_fields": null,
+  "tree_git_status": "C:/dgps4-a30/work/p93_a44_final_p95p87/tree/.git is a gitfile -> C:/dgps4-a30/repo/.git/worktrees/pkgtree; git rev-parse fails (gitfile does not point to a valid repository)",
+  "agent44_evidence_claim": "p95+p87 merged tip (origin/agent-1/help-p95@5ad3c14a) clean shader default; agent44 evidence summary 139/139",
+  "independent_provenance_verdict": "UNVERIFIED: package metadata does not record build commit/tree, worktree link is broken"
+ },
+ "boot_pins": {
+  "analysis/gameplay/blueprint_probe.json": {
+   "expected": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+   "actual": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+   "bytes": 119926,
+   "ok": true
+  },
+  "analysis/gameplay/extracted/event_scripts/title.json": {
+   "expected": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+   "actual": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+   "bytes": 8457,
+   "ok": true
+  },
+  "analysis/video/video_inventory.json": {
+   "expected": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+   "actual": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+   "bytes": 491557,
+   "ok": true
+  }
+ },
+ "manifests": {
+  "assets/manifest.json": {
+   "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+   "bytes": 1131680,
+   "packs": 10,
+   "entries": 2681
+  },
+  "prepared_movies_manifest_3copies_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "prepared_movies_manifest_copies": [
+   "assets/prepared_movies_manifest.json",
+   "movies/prepared_movies_manifest.json",
+   "analysis/video/prepared_movies_manifest.json"
+  ],
+  "data/audio/audio_cue_manifest.json": {
+   "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+   "bytes": 125487
+  },
+  "data/audio/audio_catalog.json": {
+   "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92",
+   "bytes": 532255
+  }
+ },
+ "shaders": {
+  "count": 7,
+  "all_match_p92_manifest": true,
+  "files": [
+   {
+    "file": "clear.frag.sb",
+    "bytes": 240,
+    "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+    "matches_p92_manifest": true
+   },
+   {
+    "file": "dg_2d.frag.sb",
+    "bytes": 340,
+    "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+    "matches_p92_manifest": true
+   },
+   {
+    "file": "dg_2d.vert.sb",
+    "bytes": 228,
+    "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+    "matches_p92_manifest": true
+   },
+   {
+    "file": "dg_scene3d.frag.sb",
+    "bytes": 384,
+    "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+    "matches_p92_manifest": true
+   },
+   {
+    "file": "dg_scene3d.vert.sb",
+    "bytes": 308,
+    "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+    "matches_p92_manifest": true
+   },
+   {
+    "file": "tri_static.frag.sb",
+    "bytes": 248,
+    "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+    "matches_p92_manifest": true
+   },
+   {
+    "file": "tri_static.vert.sb",
+    "bytes": 304,
+    "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+    "matches_p92_manifest": true
+   }
+  ]
+ },
+ "elf_static_scan_a1b86d9f": {
+  "bytes": 8561560,
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "token_counts": {
+   "host_c_slash": 0,
+   "host_c_backslash": 0,
+   "program_files": 0,
+   "app0_shader_dir": 1,
+   "audio_pack_dir": 0,
+   "bgm_asset_id": 0,
+   "cue_manifest_path": 1,
+   "asset_manifest": 0,
+   "prepared_movies_manifest": 6,
+   "blueprint_probe": 1,
+   "title_json": 1,
+   "video_inventory": 2
+  },
+  "symbol_lines": 18185,
+  "symbol_counts": {
+   "Ps4AudioRuntime": 27,
+   "dg::audio::Mixer": 36,
+   "CueController": 88,
+   "MemoryCueAssetProvider": 13,
+   "AssetRegistryCueAssetProvider": 0,
+   "WavCueAssetProvider": 0,
+   "dg::app::AppAudio": 0,
+   "dg::audio::AudioService": 0,
+   "MemoryCueAssetProvider::putClip": 1,
+   "RuntimeEngine": 87
+  }
+ },
+ "media_parity": {
+  "audio_checks": 72,
+  "audio_checks_failed": 0,
+  "audio_entries_verified": 890,
+  "audio_raw_bytes": 988820236,
+  "movies_checks": 2252,
+  "movies_checks_failed": 0,
+  "movie_payloads_verified": 85,
+  "movies_pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+ }
+}

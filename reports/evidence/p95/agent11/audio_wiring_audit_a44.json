@@ -1,0 +1,294 @@
+{
+  "schema": "dg.p95.agent11.audio-wiring-audit/1",
+  "verdict": "AUDIO_WIRING_GAP",
+  "wired": false,
+  "checks_total": 16,
+  "checks_passed": 6,
+  "checks_failed": 10,
+  "wiring_gap_checks": 10,
+  "artifact_sanity_checks": 0,
+  "failures": [
+    {
+      "group": "source",
+      "name": "ps4_app_supplies_clips_or_uses_real_provider",
+      "ok": false,
+      "detail": "no putClip/putStreamClip/putStreamFactory/AssetRegistryCueAssetProvider/WavCueAssetProvider use in src/ps4_app"
+    },
+    {
+      "group": "source",
+      "name": "ps4_app_renders_cue_controller",
+      "ok": false,
+      "detail": "CueController::renderFloat/renderInt16 never called in src/ps4_app"
+    },
+    {
+      "group": "source",
+      "name": "ps4_app_consumes_cue_events",
+      "ok": false,
+      "detail": {
+        "takeEvents": [
+          {
+            "file": "src/ps4_app/runtime_engine.cpp",
+            "line": 284,
+            "text": "const std::vector<dg::audio::CueEvent> cue_events = owner.cue_controller.takeEvents();"
+          }
+        ],
+        "discarded": [
+          {
+            "file": "src/ps4_app/runtime_engine.cpp",
+            "line": 285,
+            "text": "(void)cue_events;"
+          }
+        ]
+      }
+    },
+    {
+      "group": "source",
+      "name": "ps4_mixer_receives_voices",
+      "ok": false,
+      "detail": "no addOneShot/addStreaming in src/ps4_app"
+    },
+    {
+      "group": "elf",
+      "name": "elf_links_real_audio_service",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_links_asset_registry_audio_provider",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_links_wav_provider",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_links_app_audio",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_references_audio_pack_dir",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_references_bgm_asset_ids",
+      "ok": false,
+      "detail": 0
+    }
+  ],
+  "checks": [
+    {
+      "group": "source",
+      "name": "ps4_app_supplies_clips_or_uses_real_provider",
+      "ok": false,
+      "detail": "no putClip/putStreamClip/putStreamFactory/AssetRegistryCueAssetProvider/WavCueAssetProvider use in src/ps4_app"
+    },
+    {
+      "group": "source",
+      "name": "ps4_app_renders_cue_controller",
+      "ok": false,
+      "detail": "CueController::renderFloat/renderInt16 never called in src/ps4_app"
+    },
+    {
+      "group": "source",
+      "name": "ps4_app_consumes_cue_events",
+      "ok": false,
+      "detail": {
+        "takeEvents": [
+          {
+            "file": "src/ps4_app/runtime_engine.cpp",
+            "line": 284,
+            "text": "const std::vector<dg::audio::CueEvent> cue_events = owner.cue_controller.takeEvents();"
+          }
+        ],
+        "discarded": [
+          {
+            "file": "src/ps4_app/runtime_engine.cpp",
+            "line": 285,
+            "text": "(void)cue_events;"
+          }
+        ]
+      }
+    },
+    {
+      "group": "source",
+      "name": "ps4_mixer_receives_voices",
+      "ok": false,
+      "detail": "no addOneShot/addStreaming in src/ps4_app"
+    },
+    {
+      "group": "source",
+      "name": "cue_controller_initialized_with_empty_memory_provider",
+      "ok": true,
+      "detail": {
+        "init": [
+          {
+            "file": "src/ps4_app/runtime_engine.cpp",
+            "line": 499,
+            "text": "} else if (!cue_controller.init(cue_manifest, &cue_provider, &audio_error)) {"
+          }
+        ],
+        "provider": [
+          {
+            "file": "src/ps4_app/runtime_engine.cpp",
+            "line": 139,
+            "text": "dg::audio::MemoryCueAssetProvider cue_provider;"
+          }
+        ]
+      }
+    },
+    {
+      "group": "source",
+      "name": "cue_manifest_path_present",
+      "ok": true,
+      "detail": [
+        {
+          "file": "src/ps4_app/runtime_engine.cpp",
+          "line": 491,
+          "text": "join_path(config.repo_root, \"data/audio/audio_cue_manifest.json\");"
+        }
+      ]
+    },
+    {
+      "group": "elf",
+      "name": "elf_no_host_c_paths",
+      "ok": true,
+      "detail": {
+        "c_slash": 0,
+        "c_backslash": 0
+      }
+    },
+    {
+      "group": "elf",
+      "name": "elf_no_program_files_token",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_single_app0_shader_dir",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "group": "elf",
+      "name": "elf_cue_manifest_path_present",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "group": "elf",
+      "name": "elf_links_real_audio_service",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_links_asset_registry_audio_provider",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_links_wav_provider",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_links_app_audio",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_references_audio_pack_dir",
+      "ok": false,
+      "detail": 0
+    },
+    {
+      "group": "elf",
+      "name": "elf_references_bgm_asset_ids",
+      "ok": false,
+      "detail": 0
+    }
+  ],
+  "evidence": {
+    "repo": "C:\\dgps4-a11\\work\\cand",
+    "elf": {
+      "path": "C:\\dgps4-a11\\work\\artifacts\\a44\\out__drunken_goddess.elf",
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "strings": {
+        "host_c_slash": 0,
+        "host_c_backslash": 0,
+        "program_files": 0,
+        "app0_shader_dir": 1,
+        "audio_pack_dir": 0,
+        "bgm_asset_id": 0,
+        "cue_manifest_path": 1,
+        "asset_manifest": 0
+      },
+      "symbols": {
+        "dg_audio_AudioService": 0,
+        "AssetRegistryCueAssetProvider": 0,
+        "WavCueAssetProvider": 0,
+        "dg_app_AppAudio": 0,
+        "MemoryCueAssetProvider_putClip": 1,
+        "Ps4AudioRuntime": 27,
+        "CueController": 88,
+        "RuntimeEngine": 87
+      },
+      "symbol_lines": 18185
+    },
+    "source_files_scanned": 15,
+    "source": {
+      "provider_supply_hits": [],
+      "cue_render_hits": [],
+      "take_events_hits": [
+        {
+          "file": "src/ps4_app/runtime_engine.cpp",
+          "line": 284,
+          "text": "const std::vector<dg::audio::CueEvent> cue_events = owner.cue_controller.takeEvents();"
+        }
+      ],
+      "discarded_cue_events_hits": [
+        {
+          "file": "src/ps4_app/runtime_engine.cpp",
+          "line": 285,
+          "text": "(void)cue_events;"
+        }
+      ],
+      "ps4_mixer_voice_hits": [],
+      "memory_provider_hits": [
+        {
+          "file": "src/ps4_app/runtime_engine.cpp",
+          "line": 139,
+          "text": "dg::audio::MemoryCueAssetProvider cue_provider;"
+        }
+      ],
+      "cue_manifest_path_hits": [
+        {
+          "file": "src/ps4_app/runtime_engine.cpp",
+          "line": 491,
+          "text": "join_path(config.repo_root, \"data/audio/audio_cue_manifest.json\");"
+        }
+      ],
+      "cue_controller_init_hits": [
+        {
+          "file": "src/ps4_app/runtime_engine.cpp",
+          "line": 499,
+          "text": "} else if (!cue_controller.init(cue_manifest, &cue_provider, &audio_error)) {"
+        }
+      ]
+    }
+  }
+}
