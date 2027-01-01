@@ -1,0 +1,506 @@
+diff --git a/tests/ps4/test_p95_refresh_final_evidence_agent4.py b/tests/ps4/test_p95_refresh_final_evidence_agent4.py
+index efc3ca9..23f6c0d 100644
+--- a/tests/ps4/test_p95_refresh_final_evidence_agent4.py
++++ b/tests/ps4/test_p95_refresh_final_evidence_agent4.py
+@@ -179,5 +179,162 @@ class BuildComponentsTests(unittest.TestCase):
+             self.assertIn("parity_audit_agent4.json", comps["parity_original"]["evidence"])
+ 
+ 
++class FinalArtifactEvidenceTests(unittest.TestCase):
++    """Fail-closed behaviour of the verified final-artifact evidence hook."""
++
++    def setUp(self) -> None:
++        self.tool = _load_tool()
++        self._tmp = tempfile.TemporaryDirectory()
++        self.root = Path(self._tmp.name)
++        (self.root / "reports/evidence/p93").mkdir(parents=True)
++        (self.root / "tools/ps4/p95/agent40").mkdir(parents=True)
++        self.audit_tool = self.root / "tools/ps4/p95/agent40/verify_published_v21_evidence_a40.py"
++        self.audit_tool.write_text("# stub audit tool for tests\n", encoding="utf-8")
++        self.tree_files = {}
++        for name in ("final_delivery.json", "verify_p30_release_v21_artifact.json",
++                     "live_release_verification_v21.json"):
++            p = self.root / "reports/evidence/p93" / name
++            p.write_text(json.dumps({"name": name}), encoding="utf-8")
++            self.tree_files[name] = {"bytes": p.stat().st_size,
++                                     "sha256": self.tool.sha256_file(p)}
++        self.head = "f" * 40
++        self.doc = {
++            "schema": self.tool.CANONICAL_FINAL_ARTIFACT_SCHEMA,
++            "tool_sha256": self.tool.sha256_file(self.audit_tool),
++            "candidate_tree": {"head": self.head, "branch": "test",
++                               "tracked_dirty_at_audit": False},
++            "canonical_artifact": {
++                "sha256": self.tool.CANONICAL_FINAL_ARTIFACT_SHA256,
++                "bytes": self.tool.CANONICAL_FINAL_ARTIFACT_BYTES,
++                "md5": self.tool.CANONICAL_FINAL_ARTIFACT_MD5,
++                "magic": "7f434e54",
++            },
++            "tree_evidence_files_sha256": self.tree_files,
++            "fresh_verify": {
++                "ran": True, "rc": 0, "ok": True, "verdict": "PASS",
++                "mode": "release", "release_layout": "single-file",
++                "counts": {"passed": 148, "failed": 0, "total": 148},
++                "expected_sha256": self.tool.CANONICAL_FINAL_ARTIFACT_SHA256,
++                "expected_bytes": self.tool.CANONICAL_FINAL_ARTIFACT_BYTES,
++            },
++            "summary": {"passed": 60, "failed": 0, "total": 60},
++            "verdict": "PASS",
++        }
++        self.ev_path = self.root / "evidence.json"
++
++    def tearDown(self) -> None:
++        self._tmp.cleanup()
++
++    def _write_evidence(self, doc=None) -> Path:
++        self.ev_path.write_text(json.dumps(doc or self.doc), encoding="utf-8")
++        return self.ev_path
++
++    def _heads(self, head=None):
++        return {"head": head or self.head, "branch": "test", "dirty": False, "refs": {}}
++
++    def _p30_ref(self):
++        return {"rc": 0, "ok": True, "checks_passed": 37, "checks_total": 37}
++
++    def _truth(self):
++        return {"gates_pass": 0, "gates_pending": 12, "gates_fail": 0}
++
++    def _components(self, stage: Path, rel_art: dict):
++        data = BuildComponentsTests._base_data(None)
++        data["release_artifacts"] = rel_art
++        data["truth"].update(self._truth())
++        return self.tool.build_components(self.root, self._args(stage), data)
++
++    def _args(self, stage: Path):
++        return argparse.Namespace(skip_host_build=False, _stage=str(stage))
++
++    def test_verified_evidence_passes_release_artifacts_and_p30(self) -> None:
++        self._write_evidence()
++        stage = self.root / "stage"
++        stage.mkdir()
++        rel = self.tool.step_release_artifacts(
++            None, self.root, stage, self._p30_ref(), self._heads(), self._truth(), self.ev_path)
++        self.assertEqual(rel["status"], "PASS")
++        self.assertEqual(rel["blockers"], [])
++        self.assertTrue(rel["final_artifact_evidence"]["verified"])
++        self.assertTrue((stage / "final_artifact_evidence_agent40.json").is_file())
++        self.assertEqual(rel["console_gates"]["pass"], 0)
++        self.assertEqual(rel["console_gates"]["pending"], 12)
++        comps = self._components(stage, rel)
++        self.assertEqual(comps["release_artifacts"]["status"], "PASS")
++        self.assertEqual(comps["p30_release"]["status"], "PASS")
++        self.assertTrue(comps["release_artifacts"]["details"]["final_runtime_artifact_verified"])
++        self.assertTrue(comps["p30_release"]["details"]["final_runtime_artifact_verified"])
++        self.assertIn("final_artifact_evidence_agent40.json",
++                      comps["release_artifacts"]["evidence"])
++        # Console gating stays separate: 0/12 pending never turns into a PASS claim.
++        self.assertEqual(comps["release_artifacts"]["details"]["console_gates_pass"], 0)
++
++    def test_head_mismatch_is_blocked(self) -> None:
++        self._write_evidence()
++        stage = self.root / "stage"
++        stage.mkdir()
++        rel = self.tool.step_release_artifacts(
++            None, self.root, stage, self._p30_ref(), self._heads("e" * 40),
++            self._truth(), self.ev_path)
++        self.assertEqual(rel["status"], "BLOCKED")
++        self.assertFalse(rel["final_artifact_evidence"]["verified"])
++        self.assertTrue(any("stale evidence rejected" in b for b in rel["blockers"]))
++        comps = self._components(stage, rel)
++        self.assertEqual(comps["release_artifacts"]["status"], "BLOCKED")
++        self.assertEqual(comps["p30_release"]["status"], "BLOCKED")
++        self.assertFalse(comps["p30_release"]["details"]["final_runtime_artifact_verified"])
++
++    def test_non_pass_or_incomplete_evidence_is_blocked(self) -> None:
++        self.doc["verdict"] = "FAIL"
++        self.doc["summary"]["failed"] = 1
++        self._write_evidence()
++        ev = self.tool.evaluate_final_artifact_evidence(self.root, self.ev_path, self.head)
++        self.assertFalse(ev["verified"])
++        self.assertTrue(any("not PASS" in b for b in ev["blockers"]))
++
++    def test_tree_record_drift_is_blocked(self) -> None:
++        self._write_evidence()
++        p = self.root / "reports/evidence/p93/final_delivery.json"
++        p.write_text(json.dumps({"name": "final_delivery.json", "changed": True}),
++                     encoding="utf-8")
++        ev = self.tool.evaluate_final_artifact_evidence(self.root, self.ev_path, self.head)
++        self.assertFalse(ev["verified"])
++        self.assertTrue(any("stale" in b for b in ev["blockers"]))
++
++    def test_missing_evidence_is_blocked_fail_closed(self) -> None:
++        stage = self.root / "stage"
++        stage.mkdir()
++        rel = self.tool.step_release_artifacts(
++            None, self.root, stage, self._p30_ref(), self._heads(), self._truth(),
++            self.root / "absent.json")
++        self.assertEqual(rel["status"], "BLOCKED")
++        self.assertFalse(rel["final_artifact_evidence"]["verified"])
++        self.assertFalse((stage / "final_artifact_evidence_agent40.json").exists())
++        comps = self._components(stage, rel)
++        self.assertEqual(comps["release_artifacts"]["status"], "BLOCKED")
++        self.assertEqual(comps["p30_release"]["status"], "BLOCKED")
++
++    def test_canonical_identity_mismatch_is_blocked(self) -> None:
++        self.doc["canonical_artifact"]["sha256"] = "0" * 64
++        self._write_evidence()
++        ev = self.tool.evaluate_final_artifact_evidence(self.root, self.ev_path, self.head)
++        self.assertFalse(ev["verified"])
++        self.assertTrue(any("identity mismatch" in b for b in ev["blockers"]))
++
++    def test_audit_tool_hash_mismatch_is_blocked(self) -> None:
++        self._write_evidence()
++        self.audit_tool.write_text("# changed audit tool\n", encoding="utf-8")
++        ev = self.tool.evaluate_final_artifact_evidence(self.root, self.ev_path, self.head)
++        self.assertFalse(ev["verified"])
++        self.assertTrue(any("tool_sha256 mismatch" in b for b in ev["blockers"]))
++
++    def test_audit_tool_absent_is_blocked(self) -> None:
++        self._write_evidence()
++        self.audit_tool.unlink()
++        ev = self.tool.evaluate_final_artifact_evidence(self.root, self.ev_path, self.head)
++        self.assertFalse(ev["verified"])
++        self.assertTrue(any("audit tool" in b and "missing" in b for b in ev["blockers"]))
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py b/tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py
+index f4c87f5..873b8fb 100644
+--- a/tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py
++++ b/tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py
+@@ -12,12 +12,16 @@ Design rules:
+     PASS is claimed from a skipped command.
+   * No stale reuse: the output directory is rebuilt from scratch (staged next to
+     the target and swapped in only after every step has run).
+-  * External artifacts (published GitHub PKG/bundle re-download) and physical
+-    PS4 console runs cannot be re-created on this host; ``release_artifacts`` and
+-    ``p30_release`` stay BLOCKED unless real externally verified final-runtime
+-    artifact evidence exists (not fabricated here). ``parity_original`` is
+-    derived from the parity harness + port-vs-original comparison reports
+-    actually present on the candidate tree.
++  * External artifacts (published PKG/bundle re-download) and physical PS4
++    console runs cannot be re-created on this host. ``release_artifacts`` and
++    ``p30_release`` are evaluated fail-closed from an independently verified
++    final-artifact evidence JSON (``--final-artifact-evidence``, recorded for
++    the exact candidate tree HEAD and hash-bound to the tree's p93 records);
++    absent, stale, tampered or non-PASS evidence keeps both BLOCKED. Physical
++    console gates are never claimed by this tool: they remain in the sign-off
++    table and are evaluated separately by ``release_gate.py``.
++    ``parity_original`` is derived from the parity harness + port-vs-original
++    comparison reports actually present on the candidate tree.
+   * Intentional failures of diagnostic tools that encode expected pending
+     hardware state (release_truth_gate exit 3, strict placeholder scan exit 1,
+     first-person device evaluator negative baselines) are interpreted from
+@@ -52,6 +56,13 @@ COMPONENTS_SCHEMA = "dgps4.p85.release-gate-components.v1"
+ MANIFEST_SCHEMA = "dgps4.p85.evidence-manifest.v1"
+ KNOWN_HYGIENE_FAILURES = {"repo-hygiene-tests", "repo-hygiene-audit"}
+ PY = sys.executable or "python"
++CANONICAL_FINAL_ARTIFACT_SHA256 = "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
++CANONICAL_FINAL_ARTIFACT_BYTES = 2784952320
++CANONICAL_FINAL_ARTIFACT_MD5 = "2ff15c6578807a96f54cb398f18ca41a"
++CANONICAL_FINAL_ARTIFACT_SCHEMA = "dgps4.p95.agent40.published-artifact-closure.v1"
++DEFAULT_FINAL_ARTIFACT_EVIDENCE = (
++    "reports/evidence/p95/agent40/published_v21_artifact_closure_agent40.json")
++FINAL_ARTIFACT_AUDIT_TOOL = "tools/ps4/p95/agent40/verify_published_v21_evidence_a40.py"
+ 
+ ALL_IDS = [
+     "host_build_tests",
+@@ -987,41 +998,161 @@ def step_release_pipeline(runner: Runner, root: Path, stage: Path,
+     return data
+ 
+ 
++def evaluate_final_artifact_evidence(root: Path, path: Path, tree_head: str) -> dict:
++    """Fail-closed evaluation of independently verified final-artifact evidence.
++
++    The evidence JSON is produced by
++    ``tools/ps4/p95/agent40/verify_published_v21_evidence_a40.py`` after a fresh
++    verification of the published single-file v2.1 release directory against
++    the exact candidate tree.  Every identity, freshness and tree-binding check
++    below must pass; any mismatch keeps the caller BLOCKED.
++    """
++    out = {
++        "evidence_path": str(path),
++        "evidence_present": path.is_file(),
++        "evidence_sha256": None,
++        "verified": False,
++        "blockers": [],
++        "recorded_head": None,
++        "canonical_artifact": None,
++        "fresh_verify": None,
++        "console_claimed": False,
++    }
++    blockers = out["blockers"]
++    if not path.is_file():
++        blockers.append(f"final-artifact evidence missing: {path} (fail-closed)")
++        return out
++    out["evidence_sha256"] = sha256_file(path)
++    doc = load_json(path)
++    if not isinstance(doc, dict):
++        blockers.append("final-artifact evidence is not a valid JSON object")
++        return out
++    if doc.get("schema") != CANONICAL_FINAL_ARTIFACT_SCHEMA:
++        blockers.append(f"final-artifact evidence schema mismatch: {doc.get('schema')!r}")
++    if doc.get("verdict") != "PASS":
++        blockers.append(f"final-artifact evidence verdict is {doc.get('verdict')!r}, not PASS")
++    summary = doc.get("summary") if isinstance(doc.get("summary"), dict) else {}
++    if not (isinstance(summary.get("total"), int) and summary.get("total", 0) >= 60
++            and summary.get("failed") == 0 and summary.get("passed") == summary.get("total")):
++        blockers.append(f"final-artifact evidence checks incomplete or failed: {summary}")
++    cand = doc.get("candidate_tree") if isinstance(doc.get("candidate_tree"), dict) else {}
++    rec_head = str(cand.get("head") or "")
++    out["recorded_head"] = rec_head or None
++    if not tree_head or rec_head != tree_head:
++        blockers.append(
++            f"final-artifact evidence recorded for tree head {rec_head[:12] or '?'} "
++            f"!= current HEAD {tree_head[:12] or '?'}; stale evidence rejected")
++    if cand.get("tracked_dirty_at_audit") is not False:
++        blockers.append("final-artifact evidence candidate tree was tracked-dirty at audit time")
++    ca = doc.get("canonical_artifact") if isinstance(doc.get("canonical_artifact"), dict) else {}
++    out["canonical_artifact"] = ca or None
++    if (ca.get("sha256") != CANONICAL_FINAL_ARTIFACT_SHA256
++            or ca.get("bytes") != CANONICAL_FINAL_ARTIFACT_BYTES
++            or ca.get("md5") != CANONICAL_FINAL_ARTIFACT_MD5
++            or ca.get("magic") != "7f434e54"):
++        blockers.append(
++            "final-artifact evidence canonical artifact identity mismatch "
++            f"(expected sha256 {CANONICAL_FINAL_ARTIFACT_SHA256[:12]}... "
++            f"{CANONICAL_FINAL_ARTIFACT_BYTES} B md5 {CANONICAL_FINAL_ARTIFACT_MD5[:8]}...)")
++    fv = doc.get("fresh_verify") if isinstance(doc.get("fresh_verify"), dict) else {}
++    out["fresh_verify"] = fv or None
++    fc = fv.get("counts") if isinstance(fv.get("counts"), dict) else {}
++    if not (fv.get("ran") is True and fv.get("rc") == 0 and fv.get("ok") is True
++            and fv.get("verdict") == "PASS" and fv.get("mode") == "release"
++            and str(fv.get("release_layout", "")).lower() == "single-file"
++            and fc.get("failed") == 0 and isinstance(fc.get("passed"), int)
++            and fc.get("passed", 0) >= 148 and fc.get("passed") == fc.get("total")
++            and fv.get("expected_sha256") == CANONICAL_FINAL_ARTIFACT_SHA256
++            and fv.get("expected_bytes") == CANONICAL_FINAL_ARTIFACT_BYTES):
++        blockers.append(
++            "final-artifact fresh verify_p30_release.py result not PASS 148+/148 "
++            f"single-file: {json.dumps(fv, sort_keys=True)[:240]}")
++    # Bind the evidence to the candidate tree's own committed p93 records.
++    tree_ev = doc.get("tree_evidence_files_sha256") if isinstance(
++        doc.get("tree_evidence_files_sha256"), dict) else {}
++    for rel, key in (
++        ("reports/evidence/p93/final_delivery.json", "final_delivery.json"),
++        ("reports/evidence/p93/verify_p30_release_v21_artifact.json",
++         "verify_p30_release_v21_artifact.json"),
++        ("reports/evidence/p93/live_release_verification_v21.json",
++         "live_release_verification_v21.json"),
++    ):
++        rec = tree_ev.get(key)
++        p = root / rel
++        if not isinstance(rec, dict) or not p.is_file():
++            blockers.append(f"final-artifact evidence missing tree record binding for {rel}")
++            continue
++        if p.stat().st_size != rec.get("bytes") or sha256_file(p) != rec.get("sha256"):
++            blockers.append(
++                f"final-artifact evidence stale: {rel} differs from recorded audit input")
++    tool_rec = doc.get("tool_sha256")
++    tool_path = root / FINAL_ARTIFACT_AUDIT_TOOL
++    if not tool_path.is_file():
++        blockers.append(
++            f"final-artifact audit tool {FINAL_ARTIFACT_AUDIT_TOOL} missing from candidate "
++            "tree; tool_sha256 cannot be verified")
++    elif not tool_rec or sha256_file(tool_path) != tool_rec:
++        blockers.append(
++            f"final-artifact evidence tool_sha256 mismatch vs {FINAL_ARTIFACT_AUDIT_TOOL}")
++    out["verified"] = not blockers
++    return out
++
++
+ def step_release_artifacts(runner: Runner, root: Path, stage: Path,
+-                           p30_ref: dict, branch_heads: dict, truth_summary: dict) -> dict:
++                           p30_ref: dict, branch_heads: dict, truth_summary: dict,
++                           final_evidence_path: Path | None = None) -> dict:
++    tree_head = str(branch_heads.get("head") or "")
++    ev_path = final_evidence_path or (root / DEFAULT_FINAL_ARTIFACT_EVIDENCE)
++    if not ev_path.is_absolute():
++        ev_path = root / ev_path
++    final_ev = evaluate_final_artifact_evidence(root, ev_path, tree_head)
+     console_pass = int(truth_summary.get("gates_pass") or 0)
+-    blockers = []
+-    if console_pass < 12:
++    console_pending = int(truth_summary.get("gates_pending") or 0)
++    console_fail = int(truth_summary.get("gates_fail") or 0)
++    blockers = list(final_ev["blockers"])
++    if not p30_ref.get("ok"):
+         blockers.append(
+-            f"0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)"
+-            if console_pass == 0 else
+-            f"{console_pass}/12 console hardware sign-off gates PASS "
+-            f"({truth_summary.get('gates_pending')} PENDING)")
+-    blockers.append(
+-        "no published v2.1 PKG/bundle with final candidate runtime was independently "
+-        "re-verified in this refresh (live GitHub asset re-download not performed; "
+-        "release_artifacts cannot PASS without verified final-runtime artifact evidence)")
+-    status = "BLOCKED"
++            f"p30 reference verify not PASS rc={p30_ref.get('rc')} "
++            f"{p30_ref.get('checks_passed')}/{p30_ref.get('checks_total')}")
++    status = "PASS" if not blockers else "BLOCKED"
++    staged_ev_name = "final_artifact_evidence_agent40.json"
++    if final_ev["evidence_present"]:
++        shutil.copyfile(ev_path, stage / staged_ev_name)
++    try:
++        ev_display = str(ev_path.resolve().relative_to(root.resolve())).replace("\\", "/")
++    except ValueError:
++        ev_display = str(ev_path)
+     data = {
+-        "schema": "dgps4.p95.release-artifacts-status-refresh.v1",
++        "schema": "dgps4.p95.release-artifacts-status-refresh.v2",
+         "generated_utc": utc_now(),
+-        "scope": "host-local p30 reference verification + branch head snapshot; "
+-                 "published release assets were NOT re-downloaded by this refresh",
++        "scope": "host-local p30 reference verification + independently verified published "
++                 "v2.1 final-artifact evidence; physical PS4 console gates remain PENDING "
++                 "and are evaluated by release_gate.py (not claimed here)",
+         "tree_head": branch_heads.get("head"),
+         "branch": branch_heads.get("branch"),
+         "tree_dirty_at_start": branch_heads.get("dirty"),
+         "p30_reference_verify": p30_ref,
+         "current_tree_label": (branch_heads.get("refs") or {}).get("origin/agent-2/p95")
+         if branch_heads.get("refs") else None,
++        "final_artifact_evidence": {
++            "path": ev_display,
++            "sha256": final_ev["evidence_sha256"],
++            "verified": final_ev["verified"],
++            "blockers": final_ev["blockers"],
++            "recorded_head": final_ev.get("recorded_head"),
++            "canonical_artifact": final_ev.get("canonical_artifact"),
++            "fresh_verify": final_ev.get("fresh_verify"),
++            "staged_copy": staged_ev_name if final_ev["evidence_present"] else None,
++        },
++        "console_gates": {
++            "pass": console_pass, "pending": console_pending, "fail": console_fail,
++            "note": "console gate status is evaluated separately by release_gate.py "
++                    "and is not part of the host-side release_artifacts status",
++        },
+         "status": status,
+         "blockers": blockers,
+     }
+-    write_json(stage / "release_artifacts_status_agent4.json", {
+-        "schema": data["schema"], "generated_utc": data["generated_utc"],
+-        "scope": data["scope"], "tree_head": data["tree_head"],
+-        "branch": data["branch"], "tree_dirty_at_start": data["tree_dirty_at_start"],
+-        "p30_reference_verify": p30_ref, "status": status, "blockers": blockers,
+-    })
++    write_json(stage / "release_artifacts_status_agent4.json", data)
+     return data
+ 
+ 
+@@ -1134,18 +1265,38 @@ def build_components(root: Path, args, data: dict) -> dict[str, dict]:
+          "host_build_skipped": bool(args.skip_host_build)})
+ 
+     # --- release_artifacts
++    rel_ev = rel_art.get("final_artifact_evidence") or {}
++    rel_verified = rel_art["status"] == "PASS" and bool(rel_ev.get("verified"))
++    rel_evidence = ["release_artifacts_status_agent4.json", "p30_reference_verify.json",
++                    "p30_reference_verify.txt", "branch_heads.json"]
++    if (Path(args._stage) / "final_artifact_evidence_agent40.json").is_file():
++        rel_evidence.append("final_artifact_evidence_agent40.json")
++    if rel_verified:
++        fv_counts = ((rel_ev.get("fresh_verify") or {}).get("counts") or {})
++        rel_summary = (
++            "Independently verified published final v2.1 single-file artifact evidence on "
++            f"tree head {str(rel_art.get('tree_head') or '')[:12]}: canonical PKG sha256 "
++            f"{CANONICAL_FINAL_ARTIFACT_SHA256[:12]}... ({CANONICAL_FINAL_ARTIFACT_BYTES} B), "
++            f"fresh verify_p30_release.py PASS {fv_counts.get('passed')}/{fv_counts.get('total')}; "
++            f"host-local p30 reference verify ok={p30.get('ok')} "
++            f"{p30.get('checks_passed')}/{p30.get('checks_total')}. Console gates "
++            f"{truth.get('gates_pass')}/12 PASS, {truth.get('gates_pending')} PENDING "
++            "(evaluated separately by release_gate.py; not claimed here).")
++    else:
++        rel_summary = (
++            "Published final-runtime artifact evidence not independently verified for this "
++            f"candidate tree; host-local p30 reference metadata verify rc={p30.get('rc')} "
++            f"ok={p30.get('ok')} {p30.get('checks_passed')}/{p30.get('checks_total')}. "
++            "Console gates "
++            f"{truth.get('gates_pass')}/12 PASS, {truth.get('gates_pending')} PENDING. "
++            "BLOCKED (fail-closed).")
+     out["release_artifacts"] = comp(
+-        "release_artifacts", rel_art["status"],
+-        "Released artifacts were NOT re-downloaded/verified by this refresh; "
+-        f"host-local p30 reference metadata verify rc={p30.get('rc')} "
+-        f"ok={p30.get('ok')} {p30.get('checks_passed')}/{p30.get('checks_total')}. "
+-        "Published final-runtime PKG v2.1 evidence absent -> BLOCKED (fail-closed).",
+-        rel_art["blockers"],
+-        ["release_artifacts_status_agent4.json", "p30_reference_verify.json",
+-         "p30_reference_verify.txt", "branch_heads.json"],
++        "release_artifacts", rel_art["status"], rel_summary, rel_art["blockers"],
++        rel_evidence,
+         {"p30_reference": p30, "console_gates_pass": truth.get("gates_pass"),
+          "console_gates_pending": truth.get("gates_pending"),
+-         "final_runtime_artifact_verified": False})
++         "final_runtime_artifact_verified": rel_verified,
++         "final_artifact_evidence": rel_ev})
+ 
+     # --- parity_original
+     out["parity_original"] = comp(
+@@ -1351,19 +1502,30 @@ def build_components(root: Path, args, data: dict) -> dict[str, dict]:
+          "summary": p29.get("summary")})
+ 
+     # --- p30_release
+-    p30_blockers = list(rel_art["blockers"])
+-    p30_blockers.append(
+-        "v2.1 repack with final candidate runtime not verified/published in this refresh "
+-        "(p30 release artifact gate remains BLOCKED; fail-closed)")
++    if rel_verified:
++        p30_status = "PASS"
++        p30_blockers = []
++        p30_summary = (
++            "Published final v2.1 artifact evidence verified on candidate tree head "
++            f"{str(rel_art.get('tree_head') or '')[:12]} (PKG sha256 "
++            f"{CANONICAL_FINAL_ARTIFACT_SHA256[:12]}... {CANONICAL_FINAL_ARTIFACT_BYTES} B; fresh "
++            "verify_p30_release.py PASS, single-file; local reference verify "
++            f"{p30.get('checks_passed')}/{p30.get('checks_total')}).")
++    else:
++        p30_status = "BLOCKED"
++        p30_blockers = list(rel_art["blockers"])
++        p30_summary = (
++            f"Local reference verification rc={p30.get('rc')} ok={p30.get('ok')} "
++            f"{p30.get('checks_passed')}/{p30.get('checks_total')}; published final-runtime "
++            "artifact evidence not verified for this candidate tree -> BLOCKED (fail-closed).")
++    p30_evidence = ["release_artifacts_status_agent4.json", "p30_reference_verify.json",
++                    "p30_reference_verify.txt", "branch_heads.json"]
++    if (Path(args._stage) / "final_artifact_evidence_agent40.json").is_file():
++        p30_evidence.append("final_artifact_evidence_agent40.json")
+     out["p30_release"] = comp(
+-        "p30_release", "BLOCKED",
+-        f"Local reference verification rc={p30.get('rc')} ok={p30.get('ok')} "
+-        f"{p30.get('checks_passed')}/{p30.get('checks_total')}; published final-runtime "
+-        "artifact evidence not re-verified by this refresh -> BLOCKED.",
+-        p30_blockers,
+-        ["release_artifacts_status_agent4.json", "p30_reference_verify.json",
+-         "p30_reference_verify.txt", "branch_heads.json"],
+-        {"p30_reference": p30})
++        "p30_release", p30_status, p30_summary, p30_blockers, p30_evidence,
++        {"p30_reference": p30, "final_runtime_artifact_verified": rel_verified,
++         "final_artifact_evidence_verified": bool(rel_ev.get("verified"))})
+ 
+     # --- p31_hardware_attempt
+     p31_ok = p31.get("rc") == 0 and p31.get("verdict") == "VERIFIED_TRUTHFUL"
+@@ -1467,6 +1629,10 @@ def parse_args(argv=None):
+                     help="run verify_p31 with its unit tests instead of --skip-tests")
+     ap.add_argument("--allow-dirty", action="store_true",
+                     help="allow refresh from a dirty tree (not valid for final evidence)")
++    ap.add_argument("--final-artifact-evidence", default=DEFAULT_FINAL_ARTIFACT_EVIDENCE,
++                    help="independently verified published final-artifact evidence JSON "
++                         "(default: %(default)s; any missing/stale/non-PASS evidence keeps "
++                         "release_artifacts and p30_release BLOCKED fail-closed)")
+     ap.add_argument("--run-gate", action="store_true",
+                     help="after writing bundle, run release_gate.py against it")
+     ap.add_argument("--verdict-out", default="",
+@@ -1543,7 +1709,11 @@ def main(argv=None) -> int:
+         "dirty": snap["dirty"], "refs": snap["refs"],
+     }
+     write_json(stage / "branch_heads.json", heads)
+-    release_artifacts = step_release_artifacts(runner, root, stage, p30_ref, snap, truth)
++    final_ev_path = Path(args.final_artifact_evidence)
++    if not final_ev_path.is_absolute():
++        final_ev_path = root / final_ev_path
++    release_artifacts = step_release_artifacts(
++        runner, root, stage, p30_ref, snap, truth, final_ev_path)
+ 
+     data = {
+         "host_build": host_build, "p34_compare": p34_compare, "truth": truth,

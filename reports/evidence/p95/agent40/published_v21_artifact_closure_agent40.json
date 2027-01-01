@@ -1,0 +1,418 @@
+{
+  "schema": "dgps4.p95.agent40.published-artifact-closure.v1",
+  "tool": "tools/ps4/p95/agent40/verify_published_v21_evidence_a40.py",
+  "tool_sha256": "e3a1823098be2c3e538c09d225daa37ec45d2b9306468940d4212ff2501330ce",
+  "generated_utc": "2027-01-01T01:36:37Z",
+  "candidate_tree": {
+    "head": "f7c9ad3c091686907ea53846464dbbd29bb34eda",
+    "branch": "a40/p95-merge-candidate",
+    "tracked_dirty_at_audit": false,
+    "untracked_at_audit": [
+      "analysis/release_gate/final.refresh_staging/"
+    ],
+    "tag": "ps4-fake-pkg-v2.1",
+    "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+  },
+  "canonical_artifact": {
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic": "7f434e54",
+    "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "embedded_elf_bytes": 8561560,
+    "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "official_download_page": "https://gofile.io/d/mIkbc6ge",
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  "tree_evidence_files_sha256": {
+    "final_delivery.json": {
+      "bytes": 2331,
+      "sha256": "4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a"
+    },
+    "verify_p30_release_v21_artifact.json": {
+      "bytes": 37201,
+      "sha256": "624cb67f8d2cc18f709be38f7043052cff53f7e5a6d89d4c8426c00b20f28605"
+    },
+    "live_release_verification_v21.json": {
+      "bytes": 14358,
+      "sha256": "aa60cfe684a5641ae753a4416bd04710c7b9d939dbfc6657b052ab834a44251c"
+    },
+    "reports/tasks/p93.md": {
+      "bytes": 15995,
+      "sha256": "81b0ab33610e1fd1d8ee0a7193a5e1153fc4339a0ce7375af6d999371efc82be"
+    }
+  },
+  "recorded_verify_summary": {
+    "counts": {
+      "failed": 0,
+      "passed": 160,
+      "total": 160
+    },
+    "ok": true,
+    "verdict": "PASS",
+    "release_layout": "single-file"
+  },
+  "fresh_verify": {
+    "ran": true,
+    "rc": 0,
+    "ok": true,
+    "verdict": "PASS",
+    "mode": "release",
+    "release_layout": "single-file",
+    "counts": {
+      "failed": 0,
+      "passed": 148,
+      "total": 148
+    },
+    "expected_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "expected_bytes": 2784952320,
+    "reference_dir": "analysis/bundle_v2",
+    "reference_dir_exists": true,
+    "errors": [],
+    "tail": "[p30-verify] PASS mode=release checks=148/148 failed=0 errors=0 warnings=0\n"
+  },
+  "elf_scan": {
+    "provided": true,
+    "files": {
+      "elf": {
+        "bytes": 8561560,
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "tokens": {
+          "program_files_git": 0,
+          "drive_c": 0,
+          "app0_shaders": 1
+        }
+      },
+      "eboot": {
+        "bytes": 6904240,
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "tokens": {
+          "program_files_git": 0,
+          "drive_c": 1,
+          "app0_shaders": 1
+        }
+      },
+      "oelf": {
+        "bytes": 8797320,
+        "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+        "tokens": {
+          "program_files_git": 0,
+          "drive_c": 1,
+          "app0_shaders": 1
+        }
+      }
+    }
+  },
+  "console_gates_note": "unchanged: 0/12 PS4 console gates PASS (12 PENDING); this audit covers host artifact evidence only",
+  "checks": [
+    {
+      "id": "candidate.head_present",
+      "ok": true,
+      "detail": "head=f7c9ad3c091686907ea53846464dbbd29bb34eda branch=a40/p95-merge-candidate"
+    },
+    {
+      "id": "candidate.no_tracked_modifications",
+      "ok": true,
+      "detail": "no tracked source modifications"
+    },
+    {
+      "id": "candidate.untracked_only_evidence_bundle",
+      "ok": true,
+      "detail": "untracked=['analysis/release_gate/final.refresh_staging/']"
+    },
+    {
+      "id": "tag.ps4_fake_pkg_v2_1_present",
+      "ok": true,
+      "detail": "tag_commit=35e15deebadc136b9ad76ed51be3d407c6d2afa2 expected=35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+    },
+    {
+      "id": "tag.is_ancestor_of_candidate_head",
+      "ok": true,
+      "detail": "merge-base --is-ancestor 35e15deebadc136b9ad76ed51be3d407c6d2afa2 HEAD rc=0"
+    },
+    {
+      "id": "source_commit_present_in_repo",
+      "ok": true,
+      "detail": "source_commit=5ad3c14af19980e608cbaf7f840f82773c52d967 rc=0"
+    },
+    {
+      "id": "tree.file.final_delivery.json",
+      "ok": true,
+      "detail": "exists=True bytes=2331"
+    },
+    {
+      "id": "tree.file.verify_p30_release_v21_artifact.json",
+      "ok": true,
+      "detail": "exists=True bytes=37201"
+    },
+    {
+      "id": "tree.file.live_release_verification_v21.json",
+      "ok": true,
+      "detail": "exists=True bytes=14358"
+    },
+    {
+      "id": "tree.file.reports/tasks/p93.md",
+      "ok": true,
+      "detail": "exists=True bytes=15995"
+    },
+    {
+      "id": "delivery.schema",
+      "ok": true,
+      "detail": "schema=dgps4.p93.final-delivery/1"
+    },
+    {
+      "id": "delivery.sha256_canonical",
+      "ok": true,
+      "detail": "sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "id": "delivery.bytes_canonical",
+      "ok": true,
+      "detail": "bytes=2784952320"
+    },
+    {
+      "id": "delivery.md5_canonical",
+      "ok": true,
+      "detail": "md5=2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "id": "delivery.magic",
+      "ok": true,
+      "detail": "magic=7f434e54"
+    },
+    {
+      "id": "delivery.single_file_release_tag",
+      "ok": true,
+      "detail": "single_file=True release_tag=ps4-fake-pkg-v2.1"
+    },
+    {
+      "id": "delivery.embedded_elf",
+      "ok": true,
+      "detail": "elf=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 bytes=8561560"
+    },
+    {
+      "id": "delivery.embedded_eboot",
+      "ok": true,
+      "detail": "eboot=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    {
+      "id": "delivery.prepared_movies_manifest",
+      "ok": true,
+      "detail": "manifest=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "id": "delivery.source_commit",
+      "ok": true,
+      "detail": "source_commit=5ad3c14af19980e608cbaf7f840f82773c52d967"
+    },
+    {
+      "id": "delivery.official_link",
+      "ok": true,
+      "detail": "downloadPage=https://gofile.io/d/mIkbc6ge"
+    },
+    {
+      "id": "manifest.schema_single",
+      "ok": true,
+      "detail": "schema=dg.ps4-release-single/1"
+    },
+    {
+      "id": "manifest.package_canonical",
+      "ok": true,
+      "detail": "package={\"bytes\": 2784952320, \"magic\": \"7f434e54\", \"name\": \"IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg\", \"sha256\": \"c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\"}"
+    },
+    {
+      "id": "manifest.agrees_with_final_delivery",
+      "ok": true,
+      "detail": "package sha256/bytes equal final_delivery.json"
+    },
+    {
+      "id": "manifest.files_cover_metadata",
+      "ok": true,
+      "detail": "manifest.files=['build-info.txt', 'package-report.json', 'reproduce.sh']"
+    },
+    {
+      "id": "manifest.file_hash.package-report.json",
+      "ok": true,
+      "detail": "bytes=272190 sha256=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 exists=True"
+    },
+    {
+      "id": "manifest.file_hash.build-info.txt",
+      "ok": true,
+      "detail": "bytes=2776 sha256=2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc exists=True"
+    },
+    {
+      "id": "manifest.file_hash.reproduce.sh",
+      "ok": true,
+      "detail": "bytes=96268 sha256=7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c exists=True"
+    },
+    {
+      "id": "sha256sums.entries_verified",
+      "ok": true,
+      "detail": "verified=5/5 names=['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg', 'build-info.txt', 'package-report.json', 'release-manifest.json', 'reproduce.sh'] errors=[]"
+    },
+    {
+      "id": "sha256sums.lists_package_sha",
+      "ok": true,
+      "detail": "canonical package sha256 line present"
+    },
+    {
+      "id": "package_report.mode_full_status_ok",
+      "ok": true,
+      "detail": "schema=dg.ps4-package-report/1 mode=full status=ok dry_run=False"
+    },
+    {
+      "id": "package_report.package_canonical",
+      "ok": true,
+      "detail": "sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 bytes=2784952320"
+    },
+    {
+      "id": "package_report.budget_compliant",
+      "ok": true,
+      "detail": "budget={\"budget_bytes\": 2684354560, \"compliant\": true, \"headroom_bytes\": 121164769, \"total_bytes\": 2563189791}"
+    },
+    {
+      "id": "tree_verify.recorded_pass",
+      "ok": true,
+      "detail": "ok=True verdict=PASS counts={'failed': 0, 'passed': 160, 'total': 160} layout=single-file"
+    },
+    {
+      "id": "tree_verify.expected_matches_canonical",
+      "ok": true,
+      "detail": "expected.sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 expected.bytes=2784952320"
+    },
+    {
+      "id": "release_dir.metadata_identical.release-manifest.json",
+      "ok": true,
+      "detail": "tree_exists=True release_exists=True"
+    },
+    {
+      "id": "release_dir.metadata_identical.SHA256SUMS.txt",
+      "ok": true,
+      "detail": "tree_exists=True release_exists=True"
+    },
+    {
+      "id": "release_dir.metadata_identical.package-report.json",
+      "ok": true,
+      "detail": "tree_exists=True release_exists=True"
+    },
+    {
+      "id": "release_dir.metadata_identical.build-info.txt",
+      "ok": true,
+      "detail": "tree_exists=True release_exists=True"
+    },
+    {
+      "id": "release_dir.metadata_identical.reproduce.sh",
+      "ok": true,
+      "detail": "tree_exists=True release_exists=True"
+    },
+    {
+      "id": "release_dir.pkg_present",
+      "ok": true,
+      "detail": "path_name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=2784952320"
+    },
+    {
+      "id": "release_dir.pkg_bytes_canonical",
+      "ok": true,
+      "detail": "bytes=2784952320"
+    },
+    {
+      "id": "release_dir.pkg_magic",
+      "ok": true,
+      "detail": "magic=7f434e54"
+    },
+    {
+      "id": "release_dir.pkg_sha256_canonical",
+      "ok": true,
+      "detail": "sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "id": "release_dir.pkg_md5_canonical",
+      "ok": true,
+      "detail": "md5=2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "id": "fresh_verify.rc0",
+      "ok": true,
+      "detail": "rc=0 tail=[p30-verify] PASS mode=release checks=148/148 failed=0 errors=0 warnings=0\n"
+    },
+    {
+      "id": "fresh_verify.ok_pass",
+      "ok": true,
+      "detail": "ok=True verdict=PASS counts={'failed': 0, 'passed': 148, 'total': 148} layout=single-file mode=release"
+    },
+    {
+      "id": "fresh_verify.expected_matches_canonical",
+      "ok": true,
+      "detail": "expected={\"bundle_entries\": null, \"bundle_loose_bytes\": null, \"bundle_loose_entries\": null, \"bundle_pack_bytes\": null, \"bundle_packs\": null, \"bundle_total_bytes\": null, \"bytes\": 2784952320, \"pkg_validate_ok_mi"
+    },
+    {
+      "id": "elf.elf.sha256",
+      "ok": true,
+      "detail": "sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    {
+      "id": "elf.elf.bytes",
+      "ok": true,
+      "detail": "bytes=8561560"
+    },
+    {
+      "id": "elf.elf.no_program_files_git",
+      "ok": true,
+      "detail": "C:/Program Files/Git occurrences=0"
+    },
+    {
+      "id": "elf.elf.app0_shaders_literal",
+      "ok": true,
+      "detail": "/app0/assets/shaders occurrences=1"
+    },
+    {
+      "id": "elf.elf.no_drive_c_tokens",
+      "ok": true,
+      "detail": "C:/ occurrences=0"
+    },
+    {
+      "id": "elf.eboot.sha256",
+      "ok": true,
+      "detail": "sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    {
+      "id": "elf.eboot.bytes",
+      "ok": true,
+      "detail": "bytes=6904240"
+    },
+    {
+      "id": "elf.eboot.no_program_files_git",
+      "ok": true,
+      "detail": "C:/Program Files/Git occurrences=0"
+    },
+    {
+      "id": "elf.eboot.app0_shaders_literal",
+      "ok": true,
+      "detail": "/app0/assets/shaders occurrences=1"
+    },
+    {
+      "id": "elf.oelf.sha256",
+      "ok": true,
+      "detail": "sha256=8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+    },
+    {
+      "id": "elf.oelf.no_program_files_git",
+      "ok": true,
+      "detail": "C:/Program Files/Git occurrences=0"
+    },
+    {
+      "id": "elf.oelf.app0_shaders_literal",
+      "ok": true,
+      "detail": "/app0/assets/shaders occurrences=1"
+    }
+  ],
+  "summary": {
+    "passed": 60,
+    "failed": 0,
+    "total": 60
+  },
+  "verdict": "PASS",
+  "failures": []
+}

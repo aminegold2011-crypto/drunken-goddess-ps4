@@ -1,0 +1,62 @@
+{
+  "schema": "dgps4.p95.agent40.refresh-patch-verification.v1",
+  "patch": "refresh_tool_final_artifact_evidence_agent40.patch",
+  "candidate_wt": "C:\\dgps4-a40\\work\\p95\\wt-a40",
+  "checks": [
+    {
+      "id": "patch.applies_cleanly",
+      "ok": true,
+      "detail": "git apply rc=0"
+    },
+    {
+      "id": "tests.patched_suite_ok",
+      "ok": true,
+      "detail": [
+        "Ran 18 tests in 0.777s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "id": "patch.new_cli_flag",
+      "ok": true,
+      "detail": "--final-artifact-evidence default=reports/evidence/p95/agent40/published_v21_artifact_closure_agent40.json"
+    },
+    {
+      "id": "probe.candidate_head_matches_evidence",
+      "ok": true,
+      "detail": {
+        "candidate_head": "f7c9ad3c091686907ea53846464dbbd29bb34eda",
+        "recorded_head": "f7c9ad3c091686907ea53846464dbbd29bb34eda"
+      }
+    },
+    {
+      "id": "probe.valid_evidence_verified",
+      "ok": true,
+      "detail": {
+        "verified": true,
+        "blockers": []
+      }
+    },
+    {
+      "id": "probe.head_mismatch_blocked",
+      "ok": true,
+      "detail": [
+        "final-artifact evidence recorded for tree head f7c9ad3c0916 != current HEAD 000000000000; stale evidence rejected"
+      ]
+    },
+    {
+      "id": "probe.missing_evidence_blocked",
+      "ok": true,
+      "detail": [
+        "final-artifact evidence missing: C:\\Users\\RDP\\AppData\\Local\\Temp\\a40_patch_verify_6k9nse1g\\absent_evidence.json (fail-closed)"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7
+  },
+  "verdict": "PASS"
+}
