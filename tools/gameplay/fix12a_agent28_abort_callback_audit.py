@@ -17,11 +17,18 @@ the decoded event_scripts data:
         OnFailed @508 -> @527 jump @10: store Instance + K2_EndAbility @10.
       - GA_MainGameState_BustBartender OnAborted @4259 -> @4278 and
         OnFailed @4239 -> @4258: store Instance + EX_PopExecutionFlow.
-  * The 5-argument call leaves `on_failed` empty: SessionContext::run_script
-    keeps the runner fallback so a missing/faulted script reaches OnAborted
-    (the original BustBoth/BustBartender OnFailed bodies are also no-op stubs).
-  * "No recorded-only no-ops": the completion handlers of these result
-    scripts must perform real state mutations through real services
+  * Integrated fix12a owner tree (agent-25/fix12a @ 6ed3fe0f: a6 + a56 +
+    a28 + a34): both states use the 7-argument
+    `ctx.run_script(script, true, on_script_completed, ScriptRunArgs{},
+    on_script_aborted, {}, execute_script_body)` form: decoded result-script
+    commands execute in `execute_script_body` before `script_completed`
+    (a34 ordering / a46 finding C), the `on_script_completed` continuation
+    does the post-script Turn.End/T26 or T27 transition, and `on_script_aborted`
+    stays the Kismet no-op. `on_failed` (arg 5) is `{}` so a missing/faulted
+    script reaches OnAborted (the original BustBoth/BustBartender OnFailed
+    bodies are also no-op stubs); the abort lambda never calls the body.
+  * "No recorded-only no-ops": the script body/completion handlers of these
+    result scripts must perform real state mutations through real services
     (progress coin, presentation out_coin_ui/hide/show, state transition),
     not just append trace rows; every other result-script callback call site
     (BustPlayer CS_EVENT_020_00 / CS_Battle_Lose, GameOver
@@ -30,7 +37,10 @@ the decoded event_scripts data:
   * Decoded `analysis/gameplay/event_scripts_decoded.json` execution orders
     for CS_Battle_Draw / CS_Battle_Win / CS_EVENT_010_00 carry the expected
     top-level commands used by scoring::plan_battle_coin_flow (CS_EVENT_010_00
-    executes HideCoinUI twice, at export order 20 and 41, per a44).
+    executes HideCoinUI twice, at export order 20 and 41, with
+    HideOverkillBonus at 21 BETWEEN them; the plan field
+    hide_coin_ui_after_overkill_count=1 and apply_battle_result_script_commands
+    split the two emissions around HideOverkillBonus).
 
 Usage:
   python tools/gameplay/fix12a_agent28_abort_callback_audit.py [--json OUT]
@@ -46,6 +56,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "src/gameplay/main_game_session.cpp"
+SCORING_SRC = REPO / "src/gameplay/scoring.cpp"
+SCORING_H = REPO / "src/gameplay/scoring.h"
 DECODED = REPO / "analysis/gameplay/event_scripts_decoded.json"
 
 # script -> list of (name prefix, expected occurrence count, expected indices)
@@ -341,11 +353,20 @@ def main() -> int:
         a = row["args"]
         check(f"{cls}_async_true", len(a) > 1 and a[1] == "true",
               f"async arg={a[1] if len(a) > 1 else ''}")
+        split_form = len(a) == 7
+        check(f"{cls}_split_7arg_call",
+              split_form and a[2] == "on_script_completed" and
+              a[3] == "ScriptRunArgs{}" and a[4] == "on_script_aborted" and
+              a[5] == "{}" and a[6] == "execute_script_body",
+              f"argc={len(a)} args={[shorten(x, 24) for x in a[2:]]}")
         check(f"{cls}_abort_handler_distinct",
-              len(a) > 4 and a[4] == "on_script_aborted" and a[2] == "on_script_finished",
+              len(a) > 4 and a[4] == "on_script_aborted" and
+              a[2] in ("on_script_finished", "on_script_completed") and a[2] != a[4],
               f"complete={a[2] if len(a) > 2 else ''} aborted={a[4] if len(a) > 4 else ''}")
-        check(f"{cls}_no_on_failed_fallback_to_abort", len(a) == 5,
-              f"argc={len(a)} (no distinct OnFailed: runner falls back to on_aborted)")
+        no_failed = (len(a) == 5) or (len(a) == 7 and a[5] == "{}")
+        check(f"{cls}_no_on_failed_fallback_to_abort", no_failed,
+              f"argc={len(a)} on_failed={a[5] if len(a) > 5 else '<absent>'} "
+              "(runner falls back to on_aborted)")
         call_off = offset_of_line(row["line"])
         pos, abort_body = find_lambda_body(text, "on_script_aborted", call_off)
         check(f"{cls}_abort_lambda_present", pos >= 0, f"offset={pos}")
@@ -358,31 +379,114 @@ def main() -> int:
                   f"record() calls in abort lambda={records}")
             check(f"{cls}_abort_lambda_evidence_detail", expected_detail in abort_body,
                   f"detail mentions {expected_detail!r}")
-        # Completion must be real work, not a recorded-only no-op.
-        cpos, comp_body = find_lambda_body(text, "on_script_finished", call_off)
+        # Script body (decoded commands, executed before script_completed) and
+        # completion continuation (post-script rows / transition) are both real
+        # work, not recorded-only no-ops.
+        cpos, comp_body = find_lambda_body(text, "on_script_completed", call_off)
+        if cpos < 0:
+            cpos, comp_body = find_lambda_body(text, "on_script_finished", call_off)
         check(f"{cls}_completion_lambda_present", cpos >= 0, f"offset={cpos}")
+        body_off, body_body = find_lambda_body(text, "execute_script_body", call_off)
+        check(f"{cls}_script_body_lambda_present", body_off >= 0, f"offset={body_off}")
+        if body_body:
+            body_ok = ("apply_battle_result_script_commands" in body_body and
+                       f"StateIndex::{cls[:-5]}" in body_body)
+            check(f"{cls}_script_body_runs_decoded_commands", body_ok,
+                  "execute_script_body guards active_state and applies decoded commands")
         if comp_body:
-            required = ["apply_battle_result_script_commands", "replace_with"]
-            if cls == "BustBothState":
-                required += ["restart_main_game", "start_game_phase"]
+            if split_form:
+                required = ["replace_with"]
+                if cls == "BustBothState":
+                    required += ["StateIndex::Start", "\"T27\"", "runs_restart_main_game"]
+                else:
+                    required += ["broadcast", "kTurnEnd", "wait_delay", "coin_ui",
+                                 "StateIndex::ChoiseSkillItem", "\"T26\""]
             else:
-                required += ["broadcast", "kTurnEnd"]
+                required = ["apply_battle_result_script_commands", "replace_with"]
+                if cls == "BustBothState":
+                    required += ["restart_main_game", "start_game_phase"]
+                else:
+                    required += ["broadcast", "kTurnEnd"]
             missing = [r for r in required if r not in comp_body]
             check(f"{cls}_completion_lambda_real_work", not missing,
                   f"required tokens missing={missing}")
             check(f"{cls}_completion_lambda_not_same_as_abort",
                   comp_body != abort_body, "completion and abort bodies differ")
 
-    # --- 2. run_script failure fallback semantics --------------------------
+    # --- 2. run_script ordering + failure fallback semantics ---------------
     check("run_script_has_on_failed_arg",
           re.search(r"ScriptDone on_aborted,\s*\n\s*ScriptDone on_failed", text) is not None,
           "SessionContext::run_script signature carries on_failed")
+    check("run_script_has_on_executed_arg",
+          re.search(r"ScriptDone on_failed, ScriptDone on_executed", text) is not None,
+          "SessionContext::run_script signature carries trailing on_executed body hook")
     check("run_script_fail_only_when_callback_supplied",
           re.search(r"ScriptDone fail;\s*\n\s*if \(on_failed\)", text) is not None,
           "empty on_failed leaves runner fallback to on_aborted/on_complete")
+    run_body = find_function_body(clean, r"void SessionContext::run_script\s*\(")
+    if run_body:
+        b_pos = run_body.find("if (body) {")
+        b_call = run_body.find("body();", b_pos) if b_pos >= 0 else -1
+        comp_rec = run_body.find('record("script_completed"')
+        check("run_script_body_before_script_completed",
+              0 <= b_call < comp_rec,
+              f"body() offset={b_call} script_completed offset={comp_rec}")
+        # The abort lambda must not invoke the decoded-command body.
+        ab_m = re.search(r"auto abort = \[[^\]]*\]\(\)\s*\{", run_body)
+        ab_text = ""
+        if ab_m:
+            depth = 0
+            for i in range(ab_m.end() - 1, len(run_body)):
+                if run_body[i] == "{":
+                    depth += 1
+                elif run_body[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        ab_text = run_body[ab_m.end() - 1:i + 1]
+                        break
+        abort_forbidden = [t for t in ("body()", "on_executed", "execute_script_body",
+                                       "apply_battle_result_script_commands",
+                                       "finish(") if t in ab_text]
+        check("run_script_abort_lambda_skips_body",
+              bool(ab_text) and not abort_forbidden and 'record("script_aborted"' in ab_text,
+              f"abort lambda forbidden hits={abort_forbidden}")
+    else:
+        check("run_script_body_before_script_completed", False, "run_script body not found")
+        check("run_script_abort_lambda_skips_body", False, "run_script body not found")
+
+    # --- 2b. decoded HideCoinUI/HideOverkillBonus interleaving --------------
+    apply_body = find_function_body(clean, r"void apply_battle_result_script_commands\s*\(")
+    check("apply_has_hide_coin_ui_emit_helper",
+          bool(apply_body) and "emit_hide_coin_ui" in apply_body and
+          apply_body.count("emit_hide_coin_ui()") >= 2,
+          "apply_battle_result_script_commands splits HideCoinUI around HideOverkillBonus")
+    if apply_body:
+        order_ok = False
+        if "emit_hide_coin_ui" in apply_body:
+            m_first = re.search(r"for \(int i = 0; i < hide_coin_ui_before; \+\+i\)\s*\{\s*emit_hide_coin_ui\(\);", apply_body)
+            m_hide_ok = apply_body.find('record("script_command", state, tick, "HideOverkillBonus")')
+            m_after = re.search(r"for \(int i = 0; i < hide_coin_ui_after; \+\+i\)\s*\{\s*emit_hide_coin_ui\(\);", apply_body)
+            m_level = apply_body.find("if (plan.runs_show_level_up)")
+            order_ok = bool(m_first and m_after) and \
+                m_first.start() < m_hide_ok < m_after.start() < m_level
+        check("apply_hide_coin_ui_split_around_hide_overkill",
+              order_ok,
+              "HideCoinUI(before) -> HideOverkillBonus -> HideCoinUI(after) -> ShowLevelUp")
+    scoring_text = SCORING_SRC.read_text(encoding="utf-8")
+    scoring_h_text = SCORING_H.read_text(encoding="utf-8")
+    check("plan_declares_hide_coin_ui_after_overkill_count",
+          "hide_coin_ui_after_overkill_count" in scoring_h_text,
+          "BattleCoinFlowPlan.hide_coin_ui_after_overkill_count")
+    ev010_pos = scoring_text.find("CS_EVENT_010_00")
+    ev_pos = scoring_text.find("out.hide_coin_ui_after_overkill_count = 1;")
+    check("plan_event010_hide_coin_ui_after_overkill_is_1",
+          ev_pos >= 0 and 0 <= ev010_pos < ev_pos,
+          f"CS_EVENT_010_00 offset={ev010_pos} assign offset={ev_pos}")
+    check("plan_hide_coin_ui_after_overkill_default_zero",
+          re.search(r"int hide_coin_ui_after_overkill_count = 0;", scoring_h_text) is not None,
+          "default 0 (Win/Draw/search key scripts keep all HideCoinUI before)")
 
     # --- 3. Decoded commands route through real services -------------------
-    apply_body = find_function_body(clean, r"void apply_battle_result_script_commands\s*\(")
     service_tokens = [
         "award_victory_coin(ctx",
         "presentation->out_coin_ui(\"WB_MainGame\")",
@@ -482,6 +586,22 @@ def main() -> int:
         check(f"decoded_{script}_commands_match_plan", rows_ok, f"rows={detail_rows}")
         decoded_rows.append({"script": script, "rows": detail_rows,
                              "export_count": len(order or [])})
+    # HideCoinUI @20 -> HideOverkillBonus @21 -> HideCoinUI @41 for
+    # CS_EVENT_010_00; HideCoinUI @53 -> HideOverkillBonus @54 for Win.
+    a010 = assets.get("CS_EVENT_010_00")
+    o010 = (a010 or {}).get("execution_order_names") or []
+    h010 = [i for i, n in enumerate(o010) if n.startswith("BP_ChobiCommand_HideCoinUI_C_")]
+    k010 = [i for i, n in enumerate(o010) if n.startswith("BCS_ChobiCommand_HideOverkillBonus_")]
+    check("decoded_CS_EVENT_010_00_hide_overkill_between_coin_ui",
+          h010 == [20, 41] and k010 == [21] and h010[0] < k010[0] < h010[1],
+          f"HideCoinUI={h010} HideOverkillBonus={k010}")
+    awin = assets.get("CS_Battle_Win")
+    owin = (awin or {}).get("execution_order_names") or []
+    hwin = [i for i, n in enumerate(owin) if n.startswith("BP_ChobiCommand_HideCoinUI_C_")]
+    kwin = [i for i, n in enumerate(owin) if n.startswith("BCS_ChobiCommand_HideOverkillBonus_")]
+    check("decoded_CS_Battle_Win_hide_coin_ui_before_hide_overkill",
+          hwin == [53] and kwin == [54] and hwin[0] < kwin[0],
+          f"HideCoinUI={hwin} HideOverkillBonus={kwin}")
 
     passed = sum(1 for _, ok, _ in checks if ok)
     print(f"fix12a agent-28 abort callback audit: {passed}/{len(checks)} checks passed")
@@ -516,9 +636,11 @@ def describe_callbacks(call: dict, row: dict, text: str) -> str:
     cls = row["class"]
     script = a[0].strip('"')
     if cls == "BustBothState" and script == "CS_Battle_Draw":
-        return "abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart"
+        return ("abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); "
+                "body=decoded commands+restart(before script_completed); complete=T27 transition")
     if cls == "BustBartenderState" and script == "script_id":
-        return "abort=Kismet-noop-stub(store Instance + PopExecutionFlow); complete=decoded commands+Turn.End+T26"
+        return ("abort=Kismet-noop-stub(store Instance + PopExecutionFlow); "
+                "body=decoded commands(before script_completed); complete=coin UI+Turn.End+T26")
     if cls == "BustPlayerState" and script == "CS_EVENT_020_00":
         return "abort/complete=GameOver T23; failed=Kismet no-op @41"
     if cls == "BustPlayerState" and script == "CS_Battle_Lose":
