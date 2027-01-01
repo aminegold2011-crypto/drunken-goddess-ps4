@@ -1,0 +1,16 @@
+--- tam22/M1Massage.cs
++++ tam24-fixed/M1Massage.cs
+@@ -123,5 +123,5 @@
+ 	private float actionSeconds = 1.6f;
+ 
+-	private readonly List<M1Action> actions;
++	private readonly List<M1Action> actions = new List<M1Action>(); // tam24 a49: restore .ctor 0x66758 field init (raw388 lines 1949-1951)
+ 
+ 	private bool active;
+@@ -135,5 +135,5 @@
+ 	private float savedLimit;
+ 
+-	private readonly bool[] undressPushed;
++	private readonly bool[] undressPushed = new bool[2]; // tam24 a49: restore .ctor 0x66758 field init
+ 
+ 	private string exitKey;

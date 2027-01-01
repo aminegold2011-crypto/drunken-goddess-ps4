@@ -1,0 +1,83 @@
+{
+ "schema": "tam24-a49-tam19-audit/1",
+ "source": "origin/agent-47/tam19",
+ "head": "e7681a66a2649b9a41298272bbf26e55b429f764",
+ "head_commit": "e7681a66a2649b9a41298272bbf26e55b429f764 2027-01-01 14:11:26 +0000 tam19 checkpoint: owner takeover, rebuilt wave-3 baseline + Roslyn/IL harness tools, initial notes",
+ "files_on_branch": [
+  "reports/taming/tam19.md",
+  "taming/tam19/evidence/compile_baseline.json",
+  "taming/tam19/notes/owner-notes.md",
+  "taming/tam19/tools/build_manifest.py",
+  "taming/tam19/tools/compile_real.py",
+  "taming/tam19/tools/extract_baseline.py",
+  "taming/tam19/tools/ilsplit.py",
+  "taming/tam19/tools/map.py",
+  "taming/tam19/tools/method_map.py",
+  "taming/tam19/tools/norm_ilspy.py",
+  "taming/tam19/tools/split_il.py",
+  "taming/tam19/tools/tryfile.py",
+  "taming/tam19/tools/verify_compile.py",
+  "taming/tam19/tools/verify_tam19.py"
+ ],
+ "overrides_delivered": 0,
+ "override_cs_on_branch": [],
+ "blockers_json_present": false,
+ "report_has_pending_placeholders": true,
+ "report_lines": 25,
+ "report_chars": 902,
+ "helper_branches": {
+  "helpers/tam19/agent-43": "f9a50c63 FLEET claim only",
+  "helpers/tam19/agent-53": "40c608ec FLEET claim only"
+ },
+ "targets": {
+  "ResultPanel.cs": {
+   "baseline_errors": 216,
+   "baseline_markers": 338,
+   "owned_baseline_errors_claim": 0,
+   "after_all71_errors": 216,
+   "after_all71_markers": 338,
+   "override_delivered": false
+  },
+  "WRMY/Lobby/HStatusPage.cs": {
+   "baseline_errors": 212,
+   "baseline_markers": 412,
+   "owned_baseline_errors_claim": 0,
+   "after_all71_errors": 212,
+   "after_all71_markers": 412,
+   "override_delivered": false
+  },
+  "WRMY/Lobby/TimeSlotCard.cs": {
+   "baseline_errors": 203,
+   "baseline_markers": 311,
+   "owned_baseline_errors_claim": 0,
+   "after_all71_errors": 203,
+   "after_all71_markers": 311,
+   "override_delivered": false
+  },
+  "ArinMood.cs": {
+   "baseline_errors": 184,
+   "baseline_markers": 361,
+   "owned_baseline_errors_claim": 0,
+   "after_all71_errors": 184,
+   "after_all71_markers": 361,
+   "override_delivered": false
+  },
+  "WRMY/Lobby/ProfileArinLook.cs": {
+   "baseline_errors": 182,
+   "baseline_markers": 302,
+   "owned_baseline_errors_claim": 0,
+   "after_all71_errors": 182,
+   "after_all71_markers": 302,
+   "override_delivered": false
+  },
+  "S1Massage.cs": {
+   "baseline_errors": 181,
+   "baseline_markers": 202,
+   "owned_baseline_errors_claim": 0,
+   "after_all71_errors": 181,
+   "after_all71_markers": 202,
+   "override_delivered": false
+  }
+ },
+ "finding": "tam19 delivered 0/6 overrides and 0 blocker records: only tools, baseline note and a stub report whose Findings/Changes/Verification/Handoff sections read '(pending ...)'. No taming/tam19/evidence/blockers.json exists despite its own protocol step 4. Helper branches contain only FLEET claim commits. Board shows tam19 done via 'auto: validated idle delivery' (2027-01-01T14:18:05Z), which is not supported by content. Treat tam19 as incomplete/open work, not as 6 blocked files."
+}

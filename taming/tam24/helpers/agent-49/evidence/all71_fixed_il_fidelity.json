@@ -1,0 +1,1959 @@
+{
+ "ActionOrderManager.cs": {
+  "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+  "bytes": 52651,
+  "baseline_file": "C:\\taming\\raw388\\ActionOrderManager.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\ActionOrderManager.cs",
+  "methods_baseline": 53,
+  "methods_override": 53,
+  "methods_ilspy": 53,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 58,
+  "fields_override": 56,
+  "missing_fields": [
+   "IsFull",
+   "SelectedCount"
+  ],
+  "hypothesis_lines": 14
+ },
+ "ArinNextPanel.cs": {
+  "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+  "bytes": 16007,
+  "baseline_file": "C:\\taming\\raw388\\ArinNextPanel.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\ArinNextPanel.cs",
+  "methods_baseline": 12,
+  "methods_override": 11,
+  "methods_ilspy": 12,
+  "missing_methods_vs_raw388": [
+   "ArinNextPanel"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "ArinNextPanel"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "ArinNextPanel"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 21,
+  "fields_override": 21,
+  "missing_fields": [],
+  "hypothesis_lines": 35
+ },
+ "BraPeekSlider.cs": {
+  "sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+  "bytes": 14569,
+  "baseline_file": "C:\\taming\\raw388\\BraPeekSlider.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\BraPeekSlider.cs",
+  "methods_baseline": 14,
+  "methods_override": 14,
+  "methods_ilspy": 14,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 38,
+  "fields_override": 38,
+  "missing_fields": [],
+  "hypothesis_lines": 10
+ },
+ "BubbleLine.cs": {
+  "sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+  "bytes": 5310,
+  "baseline_file": "C:\\taming\\raw388\\BubbleLine.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\BubbleLine.cs",
+  "methods_baseline": 3,
+  "methods_override": 3,
+  "methods_ilspy": 3,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 12,
+  "fields_override": 9,
+  "missing_fields": [
+   "Length",
+   "PauseCount",
+   "Plain"
+  ],
+  "hypothesis_lines": 4
+ },
+ "ButtonHoverScale.cs": {
+  "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+  "bytes": 3656,
+  "baseline_file": "C:\\taming\\raw388\\ButtonHoverScale.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\ButtonHoverScale.cs",
+  "methods_baseline": 11,
+  "methods_override": 9,
+  "methods_ilspy": 11,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CScaleTo_003Ed__14"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 13,
+  "fields_override": 7,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003Cstart_003E5__2",
+   "_003Ctimer_003E5__3",
+   "target"
+  ],
+  "hypothesis_lines": 1
+ },
+ "CharacterInteractionMenu.cs": {
+  "sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+  "bytes": 13511,
+  "baseline_file": "C:\\taming\\raw388\\CharacterInteractionMenu.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\CharacterInteractionMenu.cs",
+  "methods_baseline": 29,
+  "methods_override": 24,
+  "methods_ilspy": 29,
+  "missing_methods_vs_raw388": [
+   "CharacterInteractionMenu",
+   "_003CBuildArinOptions_003Eb__41_0",
+   "_003CBuildMenu_003Eb__0",
+   "_003COnSecretCode_Dana_003Eb__53_0",
+   "_003C_003Ec"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "CharacterInteractionMenu"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "CharacterInteractionMenu"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 42,
+  "fields_override": 37,
+  "missing_fields": [
+   "_003C_003E4__this",
+   "_003C_003E9",
+   "_003C_003E9__41_0",
+   "_003C_003E9__53_0",
+   "capturedAction"
+  ],
+  "hypothesis_lines": 10
+ },
+ "CustomerManager.cs": {
+  "sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+  "bytes": 5694,
+  "baseline_file": "C:\\taming\\raw388\\CustomerManager.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\CustomerManager.cs",
+  "methods_baseline": 7,
+  "methods_override": 7,
+  "methods_ilspy": 8,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [
+   "CustomerManager"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 2,
+  "fields_override": 2,
+  "missing_fields": [],
+  "hypothesis_lines": 5
+ },
+ "DemoShowcase.cs": {
+  "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+  "bytes": 54429,
+  "baseline_file": "C:\\taming\\raw388\\DemoShowcase.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\DemoShowcase.cs",
+  "methods_baseline": 47,
+  "methods_override": 47,
+  "methods_ilspy": 47,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 81,
+  "fields_override": 81,
+  "missing_fields": [],
+  "hypothesis_lines": 17
+ },
+ "DialogueManager.cs": {
+  "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+  "bytes": 14259,
+  "baseline_file": "C:\\taming\\raw388\\DialogueManager.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\DialogueManager.cs",
+  "methods_baseline": 19,
+  "methods_override": 14,
+  "methods_ilspy": 19,
+  "missing_methods_vs_raw388": [
+   "DialogueManager",
+   "MoveNext",
+   "_003CAutoNextAfterSkip_003Ed__47",
+   "_003CTypeDialogue_003Ed__46",
+   "_003C_003Em__Finally1"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "DialogueManager",
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "DialogueManager",
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 42,
+  "fields_override": 26,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003C_003E7__wrap7",
+   "_003Cboxes_003E5__6",
+   "_003Ccut_003E5__3",
+   "_003Cmarkup_003E5__2",
+   "_003Cshown_003E5__4",
+   "_003Cvisible_003E5__5",
+   "_003CwasOn_003E5__7",
+   "dialogue",
+   "hold",
+   "line",
+   "m_LineTyped",
+   "m_PauseMarkReached",
+   "m_SpeakerChanged"
+  ],
+  "hypothesis_lines": 12
+ },
+ "FacePartTransitions.cs": {
+  "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+  "bytes": 28396,
+  "baseline_file": "C:\\taming\\raw388\\FacePartTransitions.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\FacePartTransitions.cs",
+  "methods_baseline": 35,
+  "methods_override": 34,
+  "methods_ilspy": 35,
+  "missing_methods_vs_raw388": [
+   "_003CIsCut_003Eb__0"
+  ],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [
+   {
+    "method": "FacePartTransitions",
+    "line": 1048,
+    "body_head": "",
+    "raw388_nonempty": 6,
+    "ilspy_nonempty": 9
+   }
+  ],
+  "fields_baseline": 34,
+  "fields_override": 32,
+  "missing_fields": [
+   "_003C_003E4__this",
+   "animation"
+  ],
+  "hypothesis_lines": 15
+ },
+ "FaceZoom.cs": {
+  "sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+  "bytes": 7513,
+  "baseline_file": "C:\\taming\\raw388\\FaceZoom.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\FaceZoom.cs",
+  "methods_baseline": 9,
+  "methods_override": 9,
+  "methods_ilspy": 10,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [
+   "FaceZoom"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 23,
+  "fields_override": 23,
+  "missing_fields": [],
+  "hypothesis_lines": 6
+ },
+ "FadeInOut.cs": {
+  "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+  "bytes": 6949,
+  "baseline_file": "C:\\taming\\raw388\\FadeInOut.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\FadeInOut.cs",
+  "methods_baseline": 17,
+  "methods_override": 10,
+  "methods_ilspy": 17,
+  "missing_methods_vs_raw388": [
+   "FadeInOut",
+   "MoveNext",
+   "_003CFadeInAndOut_003Ed__14",
+   "_003CFadeIn_003Ed__15",
+   "_003CFadeOutAndLoad_003Ed__26",
+   "_003CFadeOut_003Ed__16",
+   "_003CFadeThroughRoutine_003Ed__25"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "FadeInOut",
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "FadeInOut",
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 17,
+  "fields_override": 12,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003CelapsedTime_003E5__2",
+   "get",
+   "onBlack",
+   "sceneName"
+  ],
+  "hypothesis_lines": 7
+ },
+ "Hstatus1Manager.cs": {
+  "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+  "bytes": 12377,
+  "baseline_file": "C:\\taming\\raw388\\Hstatus1Manager.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Hstatus1Manager.cs",
+  "methods_baseline": 4,
+  "methods_override": 6,
+  "methods_ilspy": 4,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [
+   "Add",
+   "Count"
+  ],
+  "suspicious_stubs": [],
+  "fields_baseline": 31,
+  "fields_override": 31,
+  "missing_fields": [],
+  "hypothesis_lines": 4
+ },
+ "LanguageManager.cs": {
+  "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+  "bytes": 8197,
+  "baseline_file": "C:\\taming\\raw388\\LanguageManager.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\LanguageManager.cs",
+  "methods_baseline": 10,
+  "methods_override": 10,
+  "methods_ilspy": 10,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 7,
+  "fields_override": 7,
+  "missing_fields": [
+   "m_OnLanguageChanged"
+  ],
+  "hypothesis_lines": 1
+ },
+ "Lobby/DateSkip/DateSkipController.cs": {
+  "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+  "bytes": 27528,
+  "baseline_file": "C:\\taming\\raw388\\Lobby\\DateSkip\\DateSkipController.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Lobby.DateSkip\\DateSkipController.cs",
+  "methods_baseline": 20,
+  "methods_override": 20,
+  "methods_ilspy": 20,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 58,
+  "fields_override": 58,
+  "missing_fields": [],
+  "hypothesis_lines": 8
+ },
+ "Lobby/DateSkip/DateSkipSidePanel.cs": {
+  "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+  "bytes": 19707,
+  "baseline_file": "C:\\taming\\raw388\\Lobby\\DateSkip\\DateSkipSidePanel.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Lobby.DateSkip\\DateSkipSidePanel.cs",
+  "methods_baseline": 36,
+  "methods_override": 27,
+  "methods_ilspy": 36,
+  "missing_methods_vs_raw388": [
+   "DateSkipSidePanel",
+   "MoveNext",
+   "_003CAddStatusRow_003Eb__0",
+   "_003CBuildMemo_003Eb__25_0",
+   "_003CCreatePrimaryButton_003Eb__0",
+   "_003CLossPopRoutine_003Ed__35",
+   "_003CSavedRoutine_003Ed__39",
+   "_003CThoughtRoutine_003Ed__37",
+   "_003C_003Ec"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "DateSkipSidePanel",
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "DateSkipSidePanel",
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 45,
+  "fields_override": 41,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003C_003E9",
+   "_003C_003E9__25_0",
+   "_003Corigin_003E5__4",
+   "_003Cpop_003E5__2",
+   "_003Cstart_003E5__2",
+   "_003Cstart_003E5__3",
+   "_003Ct_003E5__3",
+   "_003Ct_003E5__5",
+   "amount",
+   "labelKey",
+   "line"
+  ],
+  "hypothesis_lines": 38
+ },
+ "LockerMiniGame/ArinFaceScript.cs": {
+  "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+  "bytes": 7150,
+  "baseline_file": "C:\\taming\\raw388\\LockerMiniGame\\ArinFaceScript.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\LockerMiniGame\\ArinFaceScript.cs",
+  "methods_baseline": 6,
+  "methods_override": 8,
+  "methods_ilspy": 6,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [
+   "Child",
+   "Show"
+  ],
+  "suspicious_stubs": [],
+  "fields_baseline": 4,
+  "fields_override": 4,
+  "missing_fields": [],
+  "hypothesis_lines": 4
+ },
+ "LockerMiniGame/ArinStandingLook.cs": {
+  "sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+  "bytes": 6398,
+  "baseline_file": "C:\\taming\\raw388\\LockerMiniGame\\ArinStandingLook.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\LockerMiniGame\\ArinStandingLook.cs",
+  "methods_baseline": 12,
+  "methods_override": 12,
+  "methods_ilspy": 13,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [
+   "ArinStandingLook"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 17,
+  "fields_override": 17,
+  "missing_fields": [],
+  "hypothesis_lines": 6
+ },
+ "LockerMiniGame/ChangingRoomManager.cs": {
+  "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+  "bytes": 45617,
+  "baseline_file": "C:\\taming\\raw388\\LockerMiniGame\\ChangingRoomManager.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\LockerMiniGame\\ChangingRoomManager.cs",
+  "methods_baseline": 79,
+  "methods_override": 62,
+  "methods_ilspy": 79,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CClosedTurn_003Ed__143",
+   "_003CEndGame_003Ed__172",
+   "_003CExtraNakedAction_003Ed__150",
+   "_003CFadeInText_003Ed__190",
+   "_003CFadeTo_003Ed__196",
+   "_003CFirstTurn_003Ed__133",
+   "_003CHoldPeek_003Ed__155",
+   "_003CNormalPeek_003Ed__145",
+   "_003COpenTurn_003Ed__144",
+   "_003CPeekLogs_003Ed__148",
+   "_003CPeekRoutine_003Ed__137",
+   "_003CPunch_003Ed__198",
+   "_003CRestInTurn_003Ed__142",
+   "_003CSitHintLog_003Ed__154",
+   "_003CSitOnChair_003Ed__153",
+   "_003CWarningRoutine_003Ed__141"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 162,
+  "fields_override": 141,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003Cc_003E5__2",
+   "_003Cfrom_003E5__3",
+   "_003Ck_003E5__3",
+   "_003Clogs_003E5__2",
+   "_003CmusicStart_003E5__2",
+   "_003Csize_003E5__2",
+   "_003Cstart_003E5__2",
+   "_003Cstep_003E5__2",
+   "_003Ct_003E5__2",
+   "_003Ct_003E5__3",
+   "_003Ct_003E5__5",
+   "_003Cto_003E5__4",
+   "seconds",
+   "size",
+   "t",
+   "target",
+   "time",
+   "tr",
+   "turn"
+  ],
+  "hypothesis_lines": 10
+ },
+ "LockerMiniGame/LobbyLockerDoors.cs": {
+  "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+  "bytes": 8455,
+  "baseline_file": "C:\\taming\\raw388\\LockerMiniGame\\LobbyLockerDoors.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\LockerMiniGame\\LobbyLockerDoors.cs",
+  "methods_baseline": 14,
+  "methods_override": 11,
+  "methods_ilspy": 14,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CClickRoutine_003Ed__24",
+   "_003CIsInUse_003Eb__0"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 26,
+  "fields_override": 22,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "i"
+  ],
+  "hypothesis_lines": 4
+ },
+ "LockerMiniGame/LockerEntryDoor.cs": {
+  "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+  "bytes": 5573,
+  "baseline_file": "C:\\taming\\raw388\\LockerMiniGame\\LockerEntryDoor.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\LockerMiniGame\\LockerEntryDoor.cs",
+  "methods_baseline": 8,
+  "methods_override": 8,
+  "methods_ilspy": 8,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 15,
+  "fields_override": 15,
+  "missing_fields": [],
+  "hypothesis_lines": 0
+ },
+ "LockerMiniGame/LockerLobbyReturn.cs": {
+  "sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+  "bytes": 16020,
+  "baseline_file": "C:\\taming\\raw388\\LockerMiniGame\\LockerLobbyReturn.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\LockerMiniGame\\LockerLobbyReturn.cs",
+  "methods_baseline": 15,
+  "methods_override": 15,
+  "methods_ilspy": 15,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 24,
+  "fields_override": 24,
+  "missing_fields": [],
+  "hypothesis_lines": 3
+ },
+ "LockerMiniGame/TimerGauge.cs": {
+  "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+  "bytes": 5849,
+  "baseline_file": "C:\\taming\\raw388\\LockerMiniGame\\TimerGauge.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\LockerMiniGame\\TimerGauge.cs",
+  "methods_baseline": 3,
+  "methods_override": 3,
+  "methods_ilspy": 3,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 8,
+  "fields_override": 8,
+  "missing_fields": [],
+  "hypothesis_lines": 1
+ },
+ "M1Massage.cs": {
+  "sha256": "629edad9cf9c9252551da72b758a187cf25dd8688f890bfacef0e9d428855f59",
+  "bytes": 18195,
+  "baseline_file": "C:\\taming\\raw388\\M1Massage.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\M1Massage.cs",
+  "methods_baseline": 32,
+  "methods_override": 21,
+  "methods_ilspy": 32,
+  "missing_methods_vs_raw388": [
+   "M1Massage",
+   "MoveNext",
+   "_003CClimaxRoutine_003Eb__43_0",
+   "_003CClimaxRoutine_003Ed__43",
+   "_003CEnd_003Ed__44",
+   "_003CFindTolerance_003Eb__0",
+   "_003CLimitRoutine_003Ed__42",
+   "_003CPlayRoutine_003Ed__40",
+   "_003CRefresh_003Eb__0",
+   "_003CUndress_003Ed__45",
+   "_003C_003Ec"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "M1Massage",
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "M1Massage",
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 40,
+  "fields_override": 30,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003C_003E9",
+   "_003C_003E9__43_0",
+   "_003Csuccess_003E5__2",
+   "action",
+   "done",
+   "neededM",
+   "top"
+  ],
+  "hypothesis_lines": 9
+ },
+ "MapManager.cs": {
+  "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+  "bytes": 23393,
+  "baseline_file": "C:\\taming\\raw388\\MapManager.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\MapManager.cs",
+  "methods_baseline": 19,
+  "methods_override": 19,
+  "methods_ilspy": 19,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 84,
+  "fields_override": 83,
+  "missing_fields": [
+   "m_Arrived"
+  ],
+  "hypothesis_lines": 22
+ },
+ "MassageGaugeUI.cs": {
+  "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+  "bytes": 19726,
+  "baseline_file": "C:\\taming\\raw388\\MassageGaugeUI.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\MassageGaugeUI.cs",
+  "methods_baseline": 29,
+  "methods_override": 23,
+  "methods_ilspy": 29,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CAnimateSleepFill_003Ed__59",
+   "_003CFadeText_003Ed__58",
+   "_003CLevelGaugeRoutine_003Ed__52",
+   "_003CRelaxationCrossRoutine_003Ed__47",
+   "_003CSwapRelaxationLabel_003Ed__56"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 53,
+  "fields_override": 33,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003Ccrossed_003E5__3",
+   "_003Cgauge_003E5__2",
+   "_003Chalf_003E5__2",
+   "_003CsecondDuration_003E5__2",
+   "_003Cstart_003E5__2",
+   "_003Ct_003E5__4",
+   "_003Ctimer_003E5__3",
+   "amount",
+   "duration",
+   "from",
+   "isM",
+   "key",
+   "onLevelUp",
+   "target",
+   "targetAlpha",
+   "text",
+   "to"
+  ],
+  "hypothesis_lines": 14
+ },
+ "MassageModeUI.cs": {
+  "sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+  "bytes": 8349,
+  "baseline_file": "C:\\taming\\raw388\\MassageModeUI.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\MassageModeUI.cs",
+  "methods_baseline": 11,
+  "methods_override": 9,
+  "methods_ilspy": 11,
+  "missing_methods_vs_raw388": [
+   "MassageModeUI",
+   "_003CFind_003Eb__0"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MassageModeUI"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MassageModeUI"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 15,
+  "fields_override": 15,
+  "missing_fields": [],
+  "hypothesis_lines": 1
+ },
+ "MassageRejection.cs": {
+  "sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+  "bytes": 5793,
+  "baseline_file": "C:\\taming\\raw388\\MassageRejection.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\MassageRejection.cs",
+  "methods_baseline": 8,
+  "methods_override": 8,
+  "methods_ilspy": 8,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 1,
+  "fields_override": 1,
+  "missing_fields": [],
+  "hypothesis_lines": 8
+ },
+ "ModeRuleHint.cs": {
+  "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+  "bytes": 10306,
+  "baseline_file": "C:\\taming\\raw388\\ModeRuleHint.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\ModeRuleHint.cs",
+  "methods_baseline": 11,
+  "methods_override": 10,
+  "methods_ilspy": 11,
+  "missing_methods_vs_raw388": [
+   "ModeRuleHint"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "ModeRuleHint"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "ModeRuleHint"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 16,
+  "fields_override": 16,
+  "missing_fields": [],
+  "hypothesis_lines": 10
+ },
+ "MRouteMassage.cs": {
+  "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+  "bytes": 18128,
+  "baseline_file": "C:\\taming\\raw388\\MRouteMassage.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\MRouteMassage.cs",
+  "methods_baseline": 15,
+  "methods_override": 9,
+  "methods_ilspy": 15,
+  "missing_methods_vs_raw388": [
+   "MRouteMassage",
+   "MoveNext",
+   "_003CPlaySequence_003Eb__0",
+   "_003CPlaySequence_003Eb__1",
+   "_003CPlaySequence_003Ed__47",
+   "_003CRebelRoutine_003Ed__51"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MRouteMassage",
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MRouteMassage",
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 55,
+  "fields_override": 38,
+  "missing_fields": [
+   "CS_0024_003C_003E8__locals1",
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003C_003E8__1",
+   "_003C_003E8__2",
+   "_003Ci_003E5__2",
+   "_003Ckind_003E5__4",
+   "_003Crage_003E5__2",
+   "_003Cresult_003E5__3",
+   "done",
+   "hit",
+   "index",
+   "info",
+   "keys",
+   "onActionStarted",
+   "part"
+  ],
+  "hypothesis_lines": 6
+ },
+ "OrderSlotDrag.cs": {
+  "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+  "bytes": 5730,
+  "baseline_file": "C:\\taming\\raw388\\OrderSlotDrag.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\OrderSlotDrag.cs",
+  "methods_baseline": 7,
+  "methods_override": 6,
+  "methods_ilspy": 7,
+  "missing_methods_vs_raw388": [
+   "OrderSlotDrag"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "OrderSlotDrag"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "OrderSlotDrag"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 5,
+  "fields_override": 5,
+  "missing_fields": [],
+  "hypothesis_lines": 1
+ },
+ "PainFlash.cs": {
+  "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+  "bytes": 11410,
+  "baseline_file": "C:\\taming\\raw388\\PainFlash.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\PainFlash.cs",
+  "methods_baseline": 11,
+  "methods_override": 11,
+  "methods_ilspy": 11,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 14,
+  "fields_override": 14,
+  "missing_fields": [],
+  "hypothesis_lines": 9
+ },
+ "PlaybackSpeedButton.cs": {
+  "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+  "bytes": 14364,
+  "baseline_file": "C:\\taming\\raw388\\PlaybackSpeedButton.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\PlaybackSpeedButton.cs",
+  "methods_baseline": 15,
+  "methods_override": 15,
+  "methods_ilspy": 15,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 19,
+  "fields_override": 19,
+  "missing_fields": [],
+  "hypothesis_lines": 15
+ },
+ "PoseChangeTalk.cs": {
+  "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+  "bytes": 10474,
+  "baseline_file": "C:\\taming\\raw388\\PoseChangeTalk.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\PoseChangeTalk.cs",
+  "methods_baseline": 14,
+  "methods_override": 10,
+  "methods_ilspy": 14,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CSay_003Ed__14",
+   "_003CTalkRoutine_003Ed__8",
+   "_003CTowelOffer_003Ed__9"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 16,
+  "fields_override": 2,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003Cbody_003E5__2",
+   "_003ChadOrder_003E5__3",
+   "_003CobeyedPoseOrder_003E5__4",
+   "_003Cplayer_003E5__4",
+   "_003Cstate_003E5__2",
+   "_003Cui_003E5__3",
+   "arin",
+   "key",
+   "nextPose",
+   "proceed",
+   "rage"
+  ],
+  "hypothesis_lines": 5
+ },
+ "Reception/Controllers/DanaAssShakeVisual.cs": {
+  "sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+  "bytes": 5174,
+  "baseline_file": "C:\\taming\\raw388\\Reception\\Controllers\\DanaAssShakeVisual.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Reception.Controllers\\DanaAssShakeVisual.cs",
+  "methods_baseline": 9,
+  "methods_override": 7,
+  "methods_ilspy": 9,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CAlternateLoop_003Ed__9"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 11,
+  "fields_override": 4,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003Cdana_003E5__3",
+   "_003Csr_003E5__5",
+   "_003CtargetName_003E5__4",
+   "_003Ctoggle_003E5__2"
+  ],
+  "hypothesis_lines": 5
+ },
+ "Reception/Controllers/DanaExpressionRotator.cs": {
+  "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+  "bytes": 4885,
+  "baseline_file": "C:\\taming\\raw388\\Reception\\Controllers\\DanaExpressionRotator.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Reception.Controllers\\DanaExpressionRotator.cs",
+  "methods_baseline": 2,
+  "methods_override": 2,
+  "methods_ilspy": 2,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 5,
+  "fields_override": 5,
+  "missing_fields": [],
+  "hypothesis_lines": 4
+ },
+ "Reception/Controllers/GameStateManager.cs": {
+  "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+  "bytes": 21239,
+  "baseline_file": "C:\\taming\\raw388\\Reception\\Controllers\\GameStateManager.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Reception.Controllers\\GameStateManager.cs",
+  "methods_baseline": 19,
+  "methods_override": 19,
+  "methods_ilspy": 19,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 6,
+  "fields_override": 6,
+  "missing_fields": [],
+  "hypothesis_lines": 14
+ },
+ "Reception/Controllers/GuestRoutineController.cs": {
+  "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+  "bytes": 25092,
+  "baseline_file": "C:\\taming\\raw388\\Reception\\Controllers\\GuestRoutineController.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Reception.Controllers\\GuestRoutineController.cs",
+  "methods_baseline": 25,
+  "methods_override": 21,
+  "methods_ilspy": 25,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CDanaResponseSequenceCoroutine_003Ed__25",
+   "_003CShowMyDickChoiceDelayedCoroutine_003Eb__0",
+   "_003CShowMyDickChoiceDelayedCoroutine_003Ed__20"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 11,
+  "fields_override": 4,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003C_003E8__1",
+   "_003Cplayer_003E5__2",
+   "_003CposeCOffset_003E5__3",
+   "get",
+   "slot",
+   "state"
+  ],
+  "hypothesis_lines": 27
+ },
+ "Reception/Controllers/PlayerController.cs": {
+  "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+  "bytes": 13654,
+  "baseline_file": "C:\\taming\\raw388\\Reception\\Controllers\\PlayerController.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Reception.Controllers\\PlayerController.cs",
+  "methods_baseline": 18,
+  "methods_override": 18,
+  "methods_ilspy": 18,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 8,
+  "fields_override": 9,
+  "missing_fields": [],
+  "hypothesis_lines": 2
+ },
+ "Reception/Controllers/TouchRefuseCoverRules.cs": {
+  "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+  "bytes": 5566,
+  "baseline_file": "C:\\taming\\raw388\\Reception\\Controllers\\TouchRefuseCoverRules.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Reception.Controllers\\TouchRefuseCoverRules.cs",
+  "methods_baseline": 4,
+  "methods_override": 6,
+  "methods_ilspy": 4,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [
+   "BoobPlayCover",
+   "MankoPlayCover"
+  ],
+  "suspicious_stubs": [],
+  "fields_baseline": 0,
+  "fields_override": 0,
+  "missing_fields": [],
+  "hypothesis_lines": 7
+ },
+ "Reception/Data/GameState.cs": {
+  "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+  "bytes": 11917,
+  "baseline_file": "C:\\taming\\raw388\\Reception\\Data\\GameState.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Reception.Data\\GameState.cs",
+  "methods_baseline": 18,
+  "methods_override": 18,
+  "methods_ilspy": 18,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 85,
+  "fields_override": 85,
+  "missing_fields": [],
+  "hypothesis_lines": 4
+ },
+ "Reception/UI/ObedienceLevelHint.cs": {
+  "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+  "bytes": 9197,
+  "baseline_file": "C:\\taming\\raw388\\Reception\\UI\\ObedienceLevelHint.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\Reception.UI\\ObedienceLevelHint.cs",
+  "methods_baseline": 12,
+  "methods_override": 13,
+  "methods_ilspy": 12,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [
+   "SnapTier"
+  ],
+  "suspicious_stubs": [],
+  "fields_baseline": 8,
+  "fields_override": 8,
+  "missing_fields": [],
+  "hypothesis_lines": 1
+ },
+ "SaveLoadPanel.cs": {
+  "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+  "bytes": 5011,
+  "baseline_file": "C:\\taming\\raw388\\SaveLoadPanel.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\SaveLoadPanel.cs",
+  "methods_baseline": 13,
+  "methods_override": 12,
+  "methods_ilspy": 13,
+  "missing_methods_vs_raw388": [
+   "SaveLoadPanel"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "SaveLoadPanel"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "SaveLoadPanel"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 22,
+  "fields_override": 21,
+  "missing_fields": [
+   "m_Saved"
+  ],
+  "hypothesis_lines": 0
+ },
+ "SaveSlot.cs": {
+  "sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+  "bytes": 14682,
+  "baseline_file": "C:\\taming\\raw388\\SaveSlot.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\SaveSlot.cs",
+  "methods_baseline": 13,
+  "methods_override": 13,
+  "methods_ilspy": 13,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 27,
+  "fields_override": 27,
+  "missing_fields": [],
+  "hypothesis_lines": 18
+ },
+ "StatusPageBuilder.cs": {
+  "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+  "bytes": 21278,
+  "baseline_file": "C:\\taming\\raw388\\StatusPageBuilder.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\StatusPageBuilder.cs",
+  "methods_baseline": 8,
+  "methods_override": 7,
+  "methods_ilspy": 8,
+  "missing_methods_vs_raw388": [
+   "StatusPageBuilder"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "StatusPageBuilder"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "StatusPageBuilder"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 10,
+  "fields_override": 10,
+  "missing_fields": [],
+  "hypothesis_lines": 11
+ },
+ "SubPoseTogglePill.cs": {
+  "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+  "bytes": 14410,
+  "baseline_file": "C:\\taming\\raw388\\SubPoseTogglePill.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\SubPoseTogglePill.cs",
+  "methods_baseline": 11,
+  "methods_override": 11,
+  "methods_ilspy": 11,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 18,
+  "fields_override": 18,
+  "missing_fields": [],
+  "hypothesis_lines": 18
+ },
+ "TipToast.cs": {
+  "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+  "bytes": 3588,
+  "baseline_file": "C:\\taming\\raw388\\TipToast.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\TipToast.cs",
+  "methods_baseline": 8,
+  "methods_override": 5,
+  "methods_ilspy": 8,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CShowRoutine_003Ed__15",
+   "_003CWaitThenShow_003Ed__14"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 16,
+  "fields_override": 9,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003Cstart_003E5__2",
+   "_003Ct_003E5__3",
+   "message",
+   "ready"
+  ],
+  "hypothesis_lines": 3
+ },
+ "TMPro/Examples/Benchmark01_UGUI.cs": {
+  "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+  "bytes": 4440,
+  "baseline_file": "C:\\taming\\raw388\\TMPro\\Examples\\Benchmark01_UGUI.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\TMPro.Examples\\Benchmark01_UGUI.cs",
+  "methods_baseline": 3,
+  "methods_override": 3,
+  "methods_ilspy": 3,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 14,
+  "fields_override": 14,
+  "missing_fields": [],
+  "hypothesis_lines": 2
+ },
+ "TMPro/Examples/TMP_TextSelector_A.cs": {
+  "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+  "bytes": 4067,
+  "baseline_file": "C:\\taming\\raw388\\TMPro\\Examples\\TMP_TextSelector_A.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\TMPro.Examples\\TMP_TextSelector_A.cs",
+  "methods_baseline": 5,
+  "methods_override": 5,
+  "methods_ilspy": 5,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 6,
+  "fields_override": 6,
+  "missing_fields": [],
+  "hypothesis_lines": 1
+ },
+ "WRMY/Legal/CreditsMenu.cs": {
+  "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+  "bytes": 21898,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Legal\\CreditsMenu.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Legal\\CreditsMenu.cs",
+  "methods_baseline": 24,
+  "methods_override": 22,
+  "methods_ilspy": 24,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CParseCsv_003Ed__43"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 30,
+  "fields_override": 22,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E3__text",
+   "_003C_003El__initialThreadId",
+   "_003Ccell_003E5__2",
+   "_003Ci_003E5__4",
+   "_003Cquoted_003E5__3",
+   "text"
+  ],
+  "hypothesis_lines": 18
+ },
+ "WRMY/Legal/LicenseMenu.cs": {
+  "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+  "bytes": 7077,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Legal\\LicenseMenu.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Legal\\LicenseMenu.cs",
+  "methods_baseline": 9,
+  "methods_override": 9,
+  "methods_ilspy": 9,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 19,
+  "fields_override": 19,
+  "missing_fields": [],
+  "hypothesis_lines": 5
+ },
+ "WRMY/Lobby/AnalPulse.cs": {
+  "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+  "bytes": 9245,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\AnalPulse.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\AnalPulse.cs",
+  "methods_baseline": 9,
+  "methods_override": 9,
+  "methods_ilspy": 9,
+  "missing_methods_vs_raw388": [
+   "AnalPulse"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "AnalPulse"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "AnalPulse"
+  ],
+  "added_methods": [
+   "BilinearVector2"
+  ],
+  "suspicious_stubs": [],
+  "fields_baseline": 25,
+  "fields_override": 25,
+  "missing_fields": [],
+  "hypothesis_lines": 4
+ },
+ "WRMY/Lobby/ChatTable.cs": {
+  "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+  "bytes": 6266,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\ChatTable.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\ChatTable.cs",
+  "methods_baseline": 8,
+  "methods_override": 4,
+  "methods_ilspy": 8,
+  "missing_methods_vs_raw388": [
+   "_003CNext_003Eb__0",
+   "_003C_002Ecctor_003Eb__9_0",
+   "_003C_002Ecctor_003Eb__9_1",
+   "_003C_003Ec"
+  ],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 10,
+  "fields_override": 8,
+  "missing_fields": [
+   "_003C_003E9",
+   "state"
+  ],
+  "hypothesis_lines": 2
+ },
+ "WRMY/Lobby/ChoiceOverlay.cs": {
+  "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+  "bytes": 10972,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\ChoiceOverlay.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\ChoiceOverlay.cs",
+  "methods_baseline": 8,
+  "methods_override": 4,
+  "methods_ilspy": 8,
+  "missing_methods_vs_raw388": [
+   "ChoiceOverlay",
+   "MoveNext",
+   "_003CFade_003Ed__14",
+   "_003CShow_003Eb__0"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "ChoiceOverlay",
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "ChoiceOverlay",
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 22,
+  "fields_override": 12,
+  "missing_fields": [
+   "CS_0024_003C_003E8__locals1",
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003Cfrom_003E5__2",
+   "_003Ct_003E5__3",
+   "done",
+   "index",
+   "overlay",
+   "target"
+  ],
+  "hypothesis_lines": 14
+ },
+ "WRMY/Lobby/DanaLaundryDay.cs": {
+  "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+  "bytes": 12208,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\DanaLaundryDay.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\DanaLaundryDay.cs",
+  "methods_baseline": 23,
+  "methods_override": 21,
+  "methods_ilspy": 23,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CTalkRoutine_003Ed__39"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 24,
+  "fields_override": 21,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this"
+  ],
+  "hypothesis_lines": 1
+ },
+ "WRMY/Lobby/EroUnlocks.cs": {
+  "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+  "bytes": 10720,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\EroUnlocks.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\EroUnlocks.cs",
+  "methods_baseline": 18,
+  "methods_override": 16,
+  "methods_ilspy": 18,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CLobbyArrived_003Ed__34"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 19,
+  "fields_override": 16,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "m_Changed"
+  ],
+  "hypothesis_lines": 1
+ },
+ "WRMY/Lobby/FertilityIcon.cs": {
+  "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+  "bytes": 6094,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\FertilityIcon.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\FertilityIcon.cs",
+  "methods_baseline": 11,
+  "methods_override": 8,
+  "methods_ilspy": 11,
+  "missing_methods_vs_raw388": [
+   "FertilityIcon",
+   "MoveNext",
+   "_003CShake_003Ed__21"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "FertilityIcon",
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "FertilityIcon",
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 20,
+  "fields_override": 16,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003Ct_003E5__2"
+  ],
+  "hypothesis_lines": 7
+ },
+ "WRMY/Lobby/FertilityPulse.cs": {
+  "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+  "bytes": 6549,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\FertilityPulse.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\FertilityPulse.cs",
+  "methods_baseline": 7,
+  "methods_override": 7,
+  "methods_ilspy": 7,
+  "missing_methods_vs_raw388": [
+   "FertilityPulse"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "FertilityPulse"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "FertilityPulse"
+  ],
+  "added_methods": [
+   "BilinearVector2"
+  ],
+  "suspicious_stubs": [],
+  "fields_baseline": 11,
+  "fields_override": 11,
+  "missing_fields": [],
+  "hypothesis_lines": 5
+ },
+ "WRMY/Lobby/HStatus.cs": {
+  "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+  "bytes": 17213,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\HStatus.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\HStatus.cs",
+  "methods_baseline": 17,
+  "methods_override": 14,
+  "methods_ilspy": 17,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CReadCsv_003Ed__38",
+   "_003CSplitList_003Ed__39"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 39,
+  "fields_override": 28,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E3__list",
+   "_003C_003E3__resource",
+   "_003C_003E7__wrap1",
+   "_003C_003E7__wrap2",
+   "_003C_003E7__wrap3",
+   "_003C_003El__initialThreadId",
+   "_003Cheader_003E5__2",
+   "list",
+   "resource"
+  ],
+  "hypothesis_lines": 5
+ },
+ "WRMY/Lobby/LobbyEasterEggs.cs": {
+  "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+  "bytes": 17888,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\LobbyEasterEggs.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\LobbyEasterEggs.cs",
+  "methods_baseline": 26,
+  "methods_override": 21,
+  "methods_ilspy": 26,
+  "missing_methods_vs_raw388": [
+   "LobbyEasterEggs",
+   "MoveNext",
+   "_003CBreak_003Ed__62",
+   "_003CFlicker_003Ed__52",
+   "_003CWobbleRoutine_003Ed__61"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "LobbyEasterEggs",
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "LobbyEasterEggs",
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 53,
+  "fields_override": 44,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003C_003E7__wrap2",
+   "_003C_003E7__wrap3",
+   "_003Cstate_003E5__2",
+   "_003Ct_003E5__2",
+   "p",
+   "scold"
+  ],
+  "hypothesis_lines": 2
+ },
+ "WRMY/Lobby/MapClickGuard.cs": {
+  "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+  "bytes": 4093,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\MapClickGuard.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\MapClickGuard.cs",
+  "methods_baseline": 4,
+  "methods_override": 4,
+  "methods_ilspy": 4,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 4,
+  "fields_override": 4,
+  "missing_fields": [],
+  "hypothesis_lines": 7
+ },
+ "WRMY/Lobby/MeasureDatabasePage.cs": {
+  "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+  "bytes": 25015,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\MeasureDatabasePage.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\MeasureDatabasePage.cs",
+  "methods_baseline": 24,
+  "methods_override": 24,
+  "methods_ilspy": 24,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 50,
+  "fields_override": 50,
+  "missing_fields": [],
+  "hypothesis_lines": 20
+ },
+ "WRMY/Lobby/MeasureDetailPage.cs": {
+  "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+  "bytes": 45738,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\MeasureDetailPage.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\MeasureDetailPage.cs",
+  "methods_baseline": 38,
+  "methods_override": 38,
+  "methods_ilspy": 38,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 55,
+  "fields_override": 55,
+  "missing_fields": [],
+  "hypothesis_lines": 33
+ },
+ "WRMY/Lobby/OpeningStageScript.cs": {
+  "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+  "bytes": 76762,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\OpeningStageScript.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\OpeningStageScript.cs",
+  "methods_baseline": 60,
+  "methods_override": 60,
+  "methods_ilspy": 60,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 84,
+  "fields_override": 84,
+  "missing_fields": [],
+  "hypothesis_lines": 35
+ },
+ "WRMY/Lobby/SecretCodeWindow.cs": {
+  "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+  "bytes": 13175,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\SecretCodeWindow.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\SecretCodeWindow.cs",
+  "methods_baseline": 21,
+  "methods_override": 16,
+  "methods_ilspy": 21,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "SecretCodeWindow",
+   "_003CFade_003Ed__34",
+   "_003CShakeThenClose_003Ed__32",
+   "_003CShowMessageThenClose_003Ed__31"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext",
+   "SecretCodeWindow"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext",
+   "SecretCodeWindow"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 33,
+  "fields_override": 23,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003Cfrom_003E5__2",
+   "_003Cstart_003E5__2",
+   "_003Ct_003E5__2",
+   "_003Ct_003E5__3",
+   "done",
+   "message",
+   "target"
+  ],
+  "hypothesis_lines": 11
+ },
+ "WRMY/Lobby/SensitivityPage.cs": {
+  "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+  "bytes": 18730,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\SensitivityPage.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\SensitivityPage.cs",
+  "methods_baseline": 15,
+  "methods_override": 15,
+  "methods_ilspy": 15,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 35,
+  "fields_override": 35,
+  "missing_fields": [],
+  "hypothesis_lines": 10
+ },
+ "WRMY/Lobby/SpeakerFocus.cs": {
+  "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+  "bytes": 12506,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\SpeakerFocus.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\SpeakerFocus.cs",
+  "methods_baseline": 17,
+  "methods_override": 16,
+  "methods_ilspy": 17,
+  "missing_methods_vs_raw388": [
+   "SpeakerFocus"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "SpeakerFocus"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "SpeakerFocus"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 24,
+  "fields_override": 24,
+  "missing_fields": [],
+  "hypothesis_lines": 2
+ },
+ "WRMY/Lobby/StandingFace.cs": {
+  "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+  "bytes": 9012,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\StandingFace.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\StandingFace.cs",
+  "methods_baseline": 12,
+  "methods_override": 9,
+  "methods_ilspy": 12,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "_003CBlinkLoop_003Ed__14",
+   "_003CPop_003Ed__25"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 27,
+  "fields_override": 17,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003CbasePos_003E5__3",
+   "_003CbaseScale_003E5__2",
+   "_003Cbottom_003E5__4",
+   "_003Ccount_003E5__2",
+   "_003Ci_003E5__3",
+   "_003Ct_003E5__5",
+   "rt"
+  ],
+  "hypothesis_lines": 2
+ },
+ "WRMY/Lobby/StartButtonGlow.cs": {
+  "sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+  "bytes": 8964,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Lobby\\StartButtonGlow.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Lobby\\StartButtonGlow.cs",
+  "methods_baseline": 7,
+  "methods_override": 7,
+  "methods_ilspy": 7,
+  "missing_methods_vs_raw388": [],
+  "missing_methods_vs_raw388_user": [],
+  "missing_methods_vs_ilspy_user": [],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 12,
+  "fields_override": 12,
+  "missing_fields": [],
+  "hypothesis_lines": 11
+ },
+ "WRMY/Opening/OpeningCuts.cs": {
+  "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+  "bytes": 19507,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Opening\\OpeningCuts.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Opening\\OpeningCuts.cs",
+  "methods_baseline": 36,
+  "methods_override": 25,
+  "methods_ilspy": 36,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "OpeningCuts",
+   "_003CArinIn_003Ed__42",
+   "_003CCanHit_003Ed__39",
+   "_003CFadeBgm_003Ed__50",
+   "_003CFadeGroup_003Ed__48",
+   "_003CFadeImage_003Ed__49",
+   "_003COffInOrder_003Ed__41",
+   "_003CPopIn_003Ed__47",
+   "_003CShake_003Ed__40",
+   "_003C_003Em__Finally1"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext",
+   "OpeningCuts"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext",
+   "OpeningCuts"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 70,
+  "fields_override": 43,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E4__this",
+   "_003C_003E7__wrap1",
+   "_003C_003E7__wrap2",
+   "_003Ccan_003E5__3",
+   "_003Ccrt_003E5__5",
+   "_003Cend_003E5__8",
+   "_003Cfrom_003E5__2",
+   "_003Cfrom_003E5__3",
+   "_003Cgroup_003E5__2",
+   "_003Cimpact_003E5__7",
+   "_003Cpanel_003E5__2",
+   "_003Crt_003E5__2",
+   "_003Cstart_003E5__6",
+   "_003Ct_003E5__2",
+   "_003Ct_003E5__3",
+   "_003Ct_003E5__4",
+   "_003Ct_003E5__9",
+   "_003Ctrail_003E5__4",
+   "deactivate",
+   "img",
+   "names",
+   "rt",
+   "sound",
+   "time",
+   "to"
+  ],
+  "hypothesis_lines": 10
+ },
+ "WRMY/Opening/PlayerNameEntry.cs": {
+  "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+  "bytes": 21112,
+  "baseline_file": "C:\\taming\\raw388\\WRMY\\Opening\\PlayerNameEntry.cs",
+  "ilspy_file": "C:\\taming\\ilspy_all\\WRMY.Opening\\PlayerNameEntry.cs",
+  "methods_baseline": 19,
+  "methods_override": 13,
+  "methods_ilspy": 19,
+  "missing_methods_vs_raw388": [
+   "MoveNext",
+   "PlayerNameEntry",
+   "_003CRun_003Eb__2",
+   "_003CRun_003Eb__3",
+   "_003CRun_003Eb__4",
+   "_003CRun_003Ed__13"
+  ],
+  "missing_methods_vs_raw388_user": [
+   "MoveNext",
+   "PlayerNameEntry"
+  ],
+  "missing_methods_vs_ilspy_user": [
+   "MoveNext",
+   "PlayerNameEntry"
+  ],
+  "added_methods": [],
+  "suspicious_stubs": [],
+  "fields_baseline": 25,
+  "fields_override": 21,
+  "missing_fields": [
+   "_003C_003E1__state",
+   "_003C_003E2__current",
+   "_003C_003E8__1",
+   "_003Croot_003E5__2",
+   "check",
+   "checkText",
+   "done",
+   "error",
+   "font",
+   "input",
+   "language",
+   "maxLength",
+   "ok",
+   "parent",
+   "pending"
+  ],
+  "hypothesis_lines": 15
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "schema": "tam24-a49-tam18-audit/1",
+ "source": "origin/agent-6/tam18",
+ "head": "471004daa6168befd85c33e2344f0e4f20a58ced",
+ "overrides_delivered": 0,
+ "files": {
+  "WRMY/Legal/BuyFullVersionMenu.cs": {
+   "sha256_baseline_claim": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce",
+   "sha256_baseline_actual": "bdf4e2adf7ae4a743015278981b39dfa6386709fd6da8d0e09b122b86b520bce",
+   "sha_match": true,
+   "bytes_match": true,
+   "baseline_errors_claim": 269,
+   "baseline_markers_claim": 395,
+   "baseline_markers_actual": 395,
+   "markers_match": true,
+   "hard_notes_claimed": 37,
+   "hard_notes_verified_in_baseline": 37,
+   "hard_note_lines_all_verified": true,
+   "status": "blocked_documented"
+  },
+  "SleepCutController.cs": {
+   "sha256_baseline_claim": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259",
+   "sha256_baseline_actual": "369b55d52be3bc8377acbe76a93b31802797f4817f83b662f4ba3275f6f36259",
+   "sha_match": true,
+   "bytes_match": true,
+   "baseline_errors_claim": 248,
+   "baseline_markers_claim": 391,
+   "baseline_markers_actual": 391,
+   "markers_match": true,
+   "hard_notes_claimed": 27,
+   "hard_notes_verified_in_baseline": 27,
+   "hard_note_lines_all_verified": true,
+   "status": "blocked_documented"
+  },
+  "TooltipPanel.cs": {
+   "sha256_baseline_claim": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+   "sha256_baseline_actual": "b8f910219777fe2112fb97e68e0ac8f86ff208594b5287407c6acd5010bfda77",
+   "sha_match": true,
+   "bytes_match": true,
+   "baseline_errors_claim": 248,
+   "baseline_markers_claim": 440,
+   "baseline_markers_actual": 440,
+   "markers_match": true,
+   "hard_notes_claimed": 50,
+   "hard_notes_verified_in_baseline": 50,
+   "hard_note_lines_all_verified": true,
+   "status": "blocked_documented"
+  },
+  "VoiceReferenceReel.cs": {
+   "sha256_baseline_claim": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+   "sha256_baseline_actual": "32817c7251bedd6107664131cb33b01138381e766c5be027cb2e119545847205",
+   "sha_match": true,
+   "bytes_match": true,
+   "baseline_errors_claim": 230,
+   "baseline_markers_claim": 310,
+   "baseline_markers_actual": 310,
+   "markers_match": true,
+   "hard_notes_claimed": 23,
+   "hard_notes_verified_in_baseline": 23,
+   "hard_note_lines_all_verified": true,
+   "status": "blocked_documented"
+  },
+  "LockerMiniGame/LockerGameManager.cs": {
+   "sha256_baseline_claim": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f",
+   "sha256_baseline_actual": "925f367623a6bb445888a4f38496c54e8c4715333b4bd7f8a0b26bc4a1a4ca8f",
+   "sha_match": true,
+   "bytes_match": true,
+   "baseline_errors_claim": 217,
+   "baseline_markers_claim": 536,
+   "baseline_markers_actual": 536,
+   "markers_match": true,
+   "hard_notes_claimed": 79,
+   "hard_notes_verified_in_baseline": 79,
+   "hard_note_lines_all_verified": true,
+   "status": "blocked_documented"
+  }
+ },
+ "override_cs_on_branch": [],
+ "overrides_readme_present": true,
+ "baseline_target_errors_total": 1212,
+ "baseline_target_markers_total": 2072,
+ "finding": "5/5 cluster-D files truthfully blocked: baseline sha256/bytes/marker counts match; all 216 hard NoteDecompilerIssue lines cited in blockers.json exist at the cited lines in the wave-3 baseline; no .cs override promoted (only overrides/README.md); trial3 normalization still 1328 target errors. 0/5 overrides delivered, 1212 errors / 2072 markers remain."
+}

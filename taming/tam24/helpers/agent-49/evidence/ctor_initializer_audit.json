@@ -1,0 +1,102 @@
+{
+ "schema": "tam24-a49-ctor-audit/1",
+ "method": "For each of the 71 merged overrides: parsed baseline raw388 ctors and fresh ILSpy ctors, collected fields assigned in ctors (raw388 + ILSpy), and checked every such field present in the override has an initializer or assignment anywhere in the override (script: work/tam24 ctor checks, see README).",
+ "raw388_ctor_initialized_fields_missing_in_override": {
+  "WRMY/Opening/OpeningCuts.cs": [
+   "background"
+  ],
+  "ArinNextPanel.cs": [
+   "badgeColor",
+   "pickColor",
+   "rowColor",
+   "rowTextColor",
+   "titleColor"
+  ],
+  "ModeRuleHint.cs": [
+   "borderColor",
+   "bulletColor",
+   "panelColor",
+   "textColor"
+  ],
+  "M1Massage.cs": [
+   "actions",
+   "undressPushed"
+  ]
+ },
+ "ilspy_ctor_initialized_fields_missing_in_override": {
+  "WRMY/Opening/OpeningCuts.cs": [
+   "background"
+  ],
+  "ArinNextPanel.cs": [
+   "badgeColor",
+   "pickColor",
+   "rowColor",
+   "rowTextColor",
+   "titleColor"
+  ],
+  "ModeRuleHint.cs": [
+   "borderColor",
+   "bulletColor",
+   "panelColor",
+   "textColor"
+  ],
+  "CharacterInteractionMenu.cs": [
+   "action",
+   "label"
+  ]
+ },
+ "classification": {
+  "M1Massage.cs": {
+   "verdict": "RUNTIME_BREAKING_BUG_FIXED_BY_TAM24_A49",
+   "evidence": "raw388 M1Massage.cs lines 1947-1953 and ILSpy ctor: actions = new List<M1Action>(); undressPushed = new bool[2](); override at agent-57/tam22@f2b69142 dropped explicit .ctor and declared both as readonly without initializer. LoadTable() calls actions.Add -> NRE; Begin() writes undressPushed[1]/[0] -> NRE. Fix: inline field initializers in fixes/M1Massage.cs."
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "verdict": "BENIGN",
+   "evidence": "public Color background is assigned default(Color) by the lifted .ctor (raw388 L2545-2546, ILSpy 'Color val = default; background = val;'); C# default(Color) field is identical. SetBackground/other methods assign it at runtime."
+  },
+  "ArinNextPanel.cs": {
+   "verdict": "DOCUMENTED_HYPOTHESIS",
+   "evidence": "5 Color fields are [SerializeField] private Color with inline // HYPOTHESIS comments; raw388/ILSpy ctor assigns a dropped/default Color local ((Color)0 / default), so left default(Color); Unity serialization populates them on the prefab. No collection/null bug."
+  },
+  "ModeRuleHint.cs": {
+   "verdict": "DOCUMENTED_HYPOTHESIS",
+   "evidence": "4 Color fields are [SerializeField] private Color; lifted ctor default Color; override leaves default and marks HYPOTHESIS on bulletColor loads (lines 275,288) plus header ledger."
+  },
+  "CharacterInteractionMenu.cs": {
+   "verdict": "FALSE_POSITIVE",
+   "evidence": "Nested MenuOption(label, icon, action) ctor assigns this.label/this.action in override lines 28-33; the audit regex excluded 'this.' prefixes."
+  },
+  "ActionOrderManager.cs": {
+   "verdict": "FALSE_POSITIVE_PREVIOUS_CHECK",
+   "evidence": "Explicit ctor at override line 2035 initializes orderTexts, confirmDelay, actionCostSeconds, rejectWaitSecondsPerAction, thresholds, slotLevelOffset, selectedKeys, backgroundFadeRoutines, highlightedIndex (verified lines 2037-2055)."
+  }
+ },
+ "positive_controls_reinitialized_in_override": {
+  "LockerMiniGame/ChangingRoomManager.cs": [
+   "_turns",
+   "EditorTimeline",
+   "_sessionFound"
+  ],
+  "WRMY/Lobby/OpeningStageScript.cs": [
+   "_trigger"
+  ],
+  "WRMY/Legal/CreditsMenu.cs": [
+   "_pieces"
+  ],
+  "WRMY/Lobby/SensitivityPage.cs": [
+   "_labels",
+   "_values"
+  ],
+  "ActionOrderManager.cs": [
+   "selectedKeys",
+   "backgroundFadeRoutines"
+  ],
+  "BubbleLine.cs": [
+   "chars",
+   "styles",
+   "pauses",
+   "cues",
+   "faces"
+  ]
+ }
+}
