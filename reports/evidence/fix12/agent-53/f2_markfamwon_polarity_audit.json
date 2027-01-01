@@ -252,14 +252,14 @@
   {
    "id": "port.newly_won_sampled_before_mark",
    "pass": true,
-   "detail": "sampling !fam_won() immediately before the single mark_fam_won() call",
-   "expected": "sample_index < mark_index",
-   "actual": "sample=2074 mark=2135"
+   "detail": "single mark_fam_won() call whose bool return (newly won 0->1) is used",
+   "expected": "one call to ctx.progress->mark_fam_won()",
+   "actual": "mark=5115 calls=1"
   },
   {
    "id": "port.selector_newly_won_true_cs_event_010_00",
    "pass": true,
-   "detail": "script_id = newly_fam_won ? \"CS_EVENT_010_00\" : \"CS_Battle_Win\""
+   "detail": "script_id = mark_fam_won_result ? \"CS_EVENT_010_00\" : \"CS_Battle_Win\""
   },
   {
    "id": "port.no_inverted_was_fam_won_selector",
@@ -271,7 +271,7 @@
   {
    "id": "port.trace_uses_markfamwon_return",
    "pass": true,
-   "detail": "script_select trace records MarkFamWon=<newly won> -> <script>"
+   "detail": "mark_fam_won / script_select traces record MarkFamWon=<newly won> -> <script>"
   },
   {
    "id": "port.mapping_matches_original_kismet",
