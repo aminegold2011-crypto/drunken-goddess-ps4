@@ -233,15 +233,16 @@ int main() {
   //    bridge mirrors the original live-subsystem condition read, so turn 4
   //    (the single overkill Cheer) drives the Then branches. Script totals are
   //    unchanged (57 scripts / 1096 commands); a13 fix12 BustPlayer F3/F4 moves
-  //    the session trace 568/32 -> 576/153 / 59cf0e5d7ee1cf6e.
+  //    the session trace 568/32 -> 576/153 / 59cf0e5d7ee1cf6e, and a18 F5
+  //    GameOver adds 13 lifecycle rows -> 589/153 / 571eb369dfbe3c52.
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
     CHECK_EQ(round.ticks, std::uint64_t(153));
-    CHECK_EQ(round.trace.size(), std::size_t(576));
-    CHECK_STR(round.trace_hash, std::string("59cf0e5d7ee1cf6e"));
+    CHECK_EQ(round.trace.size(), std::size_t(589));
+    CHECK_STR(round.trace_hash, std::string("571eb369dfbe3c52"));
     CHECK_EQ(runner->executions().size(), std::size_t(57));
     CHECK_EQ(runner->completed().size(), std::size_t(57));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -328,7 +329,7 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("59cf0e5d7ee1cf6e"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("571eb369dfbe3c52"));
       CHECK_EQ(status.gameplay_script_executions, 57);
       CHECK_EQ(status.gameplay_script_commands, 1096LL);
       CHECK_EQ(status.gameplay_script_faults, 0);

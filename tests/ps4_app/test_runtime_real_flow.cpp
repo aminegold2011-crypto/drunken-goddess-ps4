@@ -376,11 +376,11 @@ int main() {
   // Combined fix12 golden (p20 recovered bar rules/state machine + p86
   // scoring + p87 level runtime + a16 F3/F4/F8 decoded scripts + a25 P03-C
   // overkill wiring + a49 R2-1/R2-2 condition defaults + a13 BustPlayer async
-  // coin flip / explicit K2_EndAbility): 576 trace entries, 153 ticks, hash
-  // 59cf0e5d7ee1cf6e (pre-a13 568 / 32 ticks / aa251774ca587d40; a13 adds
-  // end_ability@368, coin_flip_start, coin_flip_finish, 3x restart_glass,
-  // end_ability@3260 and end_ability@290 rows).
-  CHECK(round.trace.size() == 576);
+  // coin flip / explicit K2_EndAbility + a60 F7 Ending_01 + a18 F5 GameOver):
+  // 589 trace entries, 153 ticks, hash 571eb369dfbe3c52 (a13: 576 / 153 /
+  // 59cf0e5d7ee1cf6e; pre-a13 568 / 32 ticks / aa251774ca587d40; a18 F5 adds
+  // 13 GameOver lifecycle rows).
+  CHECK(round.trace.size() == 589);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

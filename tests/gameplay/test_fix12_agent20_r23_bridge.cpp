@@ -307,7 +307,8 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // command / event totals do not need to edit this review test; the exact
 // merged-tree snapshot observed at delivery was: trace 568 entries
 // aa251774ca587d40 (a13 fix12 BustPlayer F3/F4 async coin flip moves this to
-// 576 entries / 153 ticks / 59cf0e5d7ee1cf6e without changing script totals),
+// 576 entries / 153 ticks / 59cf0e5d7ee1cf6e; a18 F5 GameOver moves it to
+// 589 entries / 153 ticks / 571eb369dfbe3c52, script totals unchanged),
 // 57 executions, 1096 commands, 721 events / 369 routed /
 // 0 unrouted (W1 adds 2 ShowOverkillBonus + 4 TiltBoard over base a49's
 // 715/364), 85 dialogue, 13 wait, 19 play_se, 7 play_bgm, 3 stop_bgm,

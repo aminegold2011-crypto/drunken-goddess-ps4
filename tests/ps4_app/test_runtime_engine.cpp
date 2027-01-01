@@ -197,9 +197,10 @@ int main() {
   // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
   // a25 P03-C added the 6 overkill trace rows and turn-4 coin reward (a22
   // AddBattleXP) on top of the a16/a49 562-entry round; a13 adds the BustPlayer
-  // end-ability, coin flip and restart rows: 576 entries /
-  // 59cf0e5d7ee1cf6e (seed 20261229).
-  CHECK_STR(status.gameplay_trace_hash, std::string("59cf0e5d7ee1cf6e"));
+  // end-ability, coin flip and restart rows (576 / 59cf0e5d7ee1cf6e); a18 F5
+  // adds the 13 GameOver lifecycle rows: 589 entries / 571eb369dfbe3c52
+  // (seed 20261229).
+  CHECK_STR(status.gameplay_trace_hash, std::string("571eb369dfbe3c52"));
   CHECK_EQ(status.gameplay_script_executions, 57);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,

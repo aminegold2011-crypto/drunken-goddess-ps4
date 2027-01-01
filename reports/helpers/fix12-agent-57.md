@@ -1,4 +1,4 @@
-# fix12-agent-57 — W1 P03-C FamOverkill bridge: a51 cross-review/merge, ShowOverkillBonus counter, independent verification
+# fix12-agent-57 — W1 P03-C FamOverkill bridge, R2 merges, R3 combined integration (a13 r2 + a60 F7 + a18 F5 + golden refresh)
 
 ## Summary
 
@@ -33,6 +33,46 @@ hash unchanged `aa251774ca587d40` (568 entries), full `ctest` **199/199**
 passed, and all probes/P07/par03/branch/exe audits PASS. PS4 console/hardware
 and live-original runtime capture remain **BLOCKED** (host/static evidence
 only).
+
+### R2/R3 combined integration (current branch head)
+
+After the W1 work below, the same helper branch was continued through two
+reviewed integration rounds so the owner gets one verified combined tree:
+
+- **R2** (`7602f502`): merged `origin/agent-49/help-fix12` R2-3 decoded
+  EventScript event bridge (W1 ShowOverkillBonus + R2-3 route counters combined,
+  `d00ad530`), `origin/agent-52/help-fix12` p20 pin refresh (`024a36fa`),
+  `origin/agent-54/help-fix12` BustPlayer Kismet CFG + 27 branch witnesses
+  (`56e4c9e4`), and `origin/agent-20/help-fix12` R2-3 bridge review +
+  StartSearchMode Win/EventScene guard fix (`bf31797d`, merge `7602f502`),
+  plus a byte-exact CRLF fixture pin for the a54 state-probe JSON (`c378932c`).
+  Verification: `ctest` **201/201**, a54 CFG test **9/9**, a23 lifecycle probe
+  **14/36**.
+- **R3** (commits `8e1a2d13`, `3746690b`, `89131db1`, `921f2625` + golden
+  pin-refresh commit): fixed a **cross-branch event-ID collision** in the
+  session header (`kCoinFlipPressed` 1022 -> **1023**, F5 `kGameOverSkipGrowth`
+  stays **1022**) with a deterministic stdlib audit tool + 8 tests
+  (`tools/parity/fix12_agent57_event_id_audit.py`,
+  `tests/parity/test_fix12_agent57_event_ids.py`), then merged and
+  cross-reviewed `origin/agent-13/help-fix12` r2 (`79316381`, OnFailed routing
+  + same 1023 fix), `origin/agent-60/help-fix12` F7 Ending_01 (`1f013c9d`),
+  and `origin/agent-18/help-fix12` F5 GameOver lifecycle (`8898db4e`), and
+  refreshed every affected golden/pin (r15, p20 playthrough trace/golden,
+  agent-21 reference-flow evidence + tool pins, agent-47 audit pins, docs,
+  C++/playthrough test pins).
+
+Combined R3 tree verification: `ctest` **201/201**, session target
+**48/48**, event-ID audit **7/7 PASS**, r15 full round **589 entries / 153
+ticks / `571eb369dfbe3c52`** (seed 12345 **589 / `0d71289b94f44938`**),
+playthrough **`ok=1 records=762 body_records=760 final_tick=2795
+final_screen=load sha256=1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6`**
+(105,076 B), p20 trace tool validate/check-golden PASS, run_parity validate
+VALID, agent-21 reference flow **63/63 checks / 809 records deterministic**
+(sha `ead743e4...`), agent-47 audit **79/79 PASS**, parity python tests
+**134 OK (2 skipped)**, `p07_validate.py --exe` **OVERALL PASS**, and the a23
+lifecycle probe **20/36** (F5 **8/8**, F7 **6/6**; all 16 remaining failures
+are F1/F2 slices not merged here). PS4 console/hardware and live-original
+runtime capture remain **BLOCKED**.
 
 ## Findings
 
@@ -130,6 +170,61 @@ only).
   conflicting with the pin-refresh owner/helper (agent-32/a31); exact new
   values are in Handoff below.
 
+### R3 cross-branch event-ID collision and merge review
+
+- **Collision:** `origin/agent-13/help-fix12` (BustPlayer F3/F4) and
+  `origin/agent-18/help-fix12` (F5 GameOver) both added a numeric session
+  event constant with ID **1022** (`kCoinFlipPressed` =
+  BustPlayer.CoinFlip.Pressed and `kGameOverSkipGrowth` =
+  GameOver.SkipGrowth). Merged naively, both events would dispatch the same
+  numeric ID and `event_type_name()` could only name one. On my branch
+  (`8e1a2d13`) I reassigned `kCoinFlipPressed` to **1023** (the event was
+  newly introduced by a13 and not yet wired to a fixed external source
+  constant; `kGameOverSkipGrowth=1022` stays per a18's F5 tests); a13 r2
+  independently made the same 1023 change, so the merge (`3746690b`) kept both
+  constants, both `event_type_name` cases and all tests.
+- **Guard added:** `tools/parity/fix12_agent57_event_id_audit.py` parses
+  `src/gameplay/main_game_session.h/.cpp` and checks all 24 numeric IDs are
+  unique, every constant has a `session_events::` / `event_type_name()` case
+  and vice versa, all 28 trace tags are unique, pinned IDs hold
+  (`kShuffleStart=1000`, `kShuffleEnd=1001`, `kReroll=1021`,
+  `kCoinFlipPressed=1023`), and `kCoinFlipPressed` does not alias 1022.
+  `tests/parity/test_fix12_agent57_event_ids.py` verifies the clean header,
+  the duplicate-ID failure, the missing-case failure and the alias failure
+  (**8 tests OK**). Audit result: **7/7 PASS**
+  (`reports/evidence/fix12/agent-57/event_id_audit_a57.json`).
+- **a13 r2 OnFailed routing review vs a54 CFG:** consistent with
+  `reports/evidence/fix12/agent-54/fix12_agent54_bust_player_cfg.md`:
+  `StoryScriptRunner` missing/faulted scripts route to `on_failed` (8DE
+  OnFailed@41 is a no-op; 6F6C OnFailed@349 -> `K2_EndAbility@368`);
+  unfinished non-faulted scripts route to `on_aborted` (matches F8 test
+  expectations), with fallback `on_failed -> on_aborted -> done`; pending
+  async execution deferral stores only successful `done`/`on_aborted`
+  callbacks. **Nit (not edited, a13's branch):** a new a13 test comment says
+  "missing, faulted or unfinished script must reach OnFailed only" while the
+  implementation intentionally routes unfinished scripts to `OnAborted`.
+- **a60 F7 merge review:** `run_ending_family` executes the localized
+  `Ending_01` message key `D7C4F3C04187C6B2839848BE2A35306E`, single sync
+  `CS_Battle_GameOver`, Delay 5.0, `AchieveEnding(1)`, direct `WB_GameOver`
+  once, hides `WB_Ending_Kari`, and emits no GameOver transition.
+  `apply_script_execution_effects()` runs once via `run_script`
+  finish/abort/fail + pump + post-call; on merge I kept both the 4-callback
+  `run_script` declaration and the effects hook, and added the effects call
+  in a13's new `fail` lambda for finish/abort parity.
+- **a18 F5 merge review:** F5 gates `WB_GameOver`/growth on
+  `RunScriptAsync(CS_Battle_GameOver)` completion and adds **13** lifecycle
+  rows (WB_GameOver, gauge, delay, GetLevelParams, AddBattleXP, skip reset,
+  StartUpdate, AsyncSaveData), ticks unchanged 153; all 6 new F5 tests pass.
+  The merge kept both F5/F6 fields in `SessionContext` and both event cases.
+  a18's branch did not include the golden refresh, so only stale golden pins
+  failed (5 ctest failures) and were refreshed in the pin-refresh commit.
+- **a23 lifecycle probe on combined tree:** **20/36** (`f5_gameover 8/8`,
+  `f7_ending_01 6/6`, `f1_f7_bustboth_t27 2/6`, `f2_bustbartender_t26 2/8`,
+  `f2_bustbartender_t26_fam_already_won 2/8`). All 16 remaining failures are
+  F1 (BustBoth T27 draw coin/restart after script) and F2 (BustBartender T26
+  script choice/polarity) — slices not merged here. History: R2 `14/36`,
+  a13 r2 `14/36`, +a60 F7 `18/36`, +a18 F5 `20/36`.
+
 ## Changes
 
 - Branch merges:
@@ -175,6 +270,54 @@ only).
     `1dcf4b1c054d82cfb709a77008821789d56a3812c700c633dbc111f6e420a4bd`
   - probe/spec/trace-bridge/runtime-test logs and `runtime_real_flow` log
     (see `verification_summary_a57.json`).
+
+### R2 changes (commit range through `7602f502`)
+
+- Merged a49 R2-3 decoded EventScript event bridge (`d00ad530`), a52 p20
+  pin refresh (`024a36fa`), a54 BustPlayer CFG + 27 branch witnesses
+  (`56e4c9e4`), and the a20 R2-3 bridge review + StartSearchMode
+  Win/EventScene guard fix (`bf31797d`, merge `7602f502`).
+- Pinned `reports/evidence/fix12/agent-54/a54_bustplayer_stateprobe.json` as
+  a byte-exact CRLF fixture (`-text` rule in `.gitattributes`, `c378932c`) so
+  the a54 CFG test passes on a clean LF checkout (was 2/9 failing).
+
+### R3 changes
+
+- `src/gameplay/main_game_session.h`: `kCoinFlipPressed` **1022 -> 1023**
+  (`BustPlayer.CoinFlip.Pressed`); `kGameOverSkipGrowth` stays **1022**.
+- New `tools/parity/fix12_agent57_event_id_audit.py` and
+  `tests/parity/test_fix12_agent57_event_ids.py` (8 tests).
+- Merged a13 r2 (`79316381`, merge `3746690b`), a60 F7 (`1f013c9d`, merge
+  `89131db1`), a18 F5 (`8898db4e`, merge `921f2625`), resolving conflicts in
+  `main_game_session.h/.cpp`, tests and docs.
+- Refreshed combined goldens/pins:
+  - `analysis/gameplay/r15_full_round_trace.txt` (589 entries, 36,773 B,
+    sha256 `3bc04f8a...`) and `analysis/parity/p20_full_playthrough.trace.jsonl`
+    (762 records, 105,076 B, sha256 `1f0bf01b...`) +
+    `analysis/parity/p20_trace_golden.json` (2,596 B, sha256
+    `35958d2f...`).
+  - `analysis/parity/p20_agent21_reference_flow_evidence.json` (809 records,
+    144,453 B, sha256 `ead743e4...`, 63/63 oracle checks, bar_round 589 /
+    `571eb369dfbe3c52`) and `tools/parity/p20_agent21_reference_flow/
+    run_reference_flow.py` pins.
+  - `tools/parity/p20_agent47_scoring_flow_audit.py` and
+    `tests/parity/test_p20_agent47_scoring_flow_audit.py` (589 / 153 /
+    `571eb369dfbe3c52`; seed 12345 589 / `0d71289b94f44938`).
+  - C++/CLI pins: `tests/gameplay/test_main_game_session_scenario.cpp`,
+    `tests/gameplay/test_story_script_runner.cpp`,
+    `tests/gameplay/test_fix12_agent20_r23_bridge.cpp` (comment),
+    `tests/ps4_app/test_runtime_real_flow.cpp`,
+    `tests/ps4_app/test_runtime_engine.cpp`,
+    `tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`,
+    `tests/playthrough/CMakeLists.txt`.
+  - Docs: `docs/gameplay/session_controller.md`,
+    `docs/parity_playthrough.md`.
+- Evidence added under `reports/evidence/fix12/agent-57/`:
+  `r3_verification_summary_a57.json`, `event_id_audit_a57.json`,
+  `ctest_a57_r3.txt`, `fix12_lifecycle_probe_a57_r2.json`,
+  `fix12_lifecycle_probe_a57_a13r2.json`,
+  `fix12_lifecycle_probe_a57_a13r2_a60.json`,
+  `fix12_lifecycle_probe_a57_a13_a60_a18.json`.
 
 ## Verification
 
@@ -243,7 +386,111 @@ merge `85aba7c6` (`cmake --build C:\dgps4-a57\work\a57_build -j 8`).
   worktree clean before adding report/tools/evidence; no original game files
   committed.
 
+### R3 verification (combined tree a57 R2 + a13 r2 + a60 F7 + a18 F5 + pin refresh)
+
+All commands run from `C:\dgps4-a57\repo` (or the build dir noted), build
+`C:\dgps4-a57\work\a57_build` (Release Ninja MinGW), original exe sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`:
+
+- `cmake --build C:\dgps4-a57\work\a57_build -j 8` -> clean; ctest:
+  **`100% tests passed, 0 tests failed out of 201`** (18.52 s,
+  `ctest_a57_r3.txt`).
+- `dg_gameplay_session_tests.exe` -> **`Summary: 48/48 tests passed, 0 failed
+  checks`**.
+- `dg_gameplay_session_trace.exe full_round` -> **`hash=571eb369dfbe3c52`**
+  (589 entries, 153 ticks); `--seed 12345` -> **`hash=0d71289b94f44938`**
+  (589 entries, 153 ticks). Committed `analysis/gameplay/r15_full_round_trace.txt`
+  matches the CLI output byte-for-byte: 36,773 bytes, sha256
+  `3bc04f8a811676f9653ed9a57244f4aee46f5ec88af384b786862986a5e5818e`.
+  Script totals unchanged: 57 executions, 1096 commands, 0 faults.
+- `dg_playthrough.exe --repo-root C:\dgps4-a57\repo --out
+  C:\dgps4-a57\work\a57_play1 --trace ... --summary ...` ->
+  **`ok=1 records=762 body_records=760 final_tick=2795 final_screen=load
+  sha256=1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6`**
+  (trace 105,076 bytes; body record counts: event 587, state 74, input 39, ui
+  32, audio 14, save 8, score 4, video 2, header 1, summary 1; bar_round 607
+  records / 532 events, ticks 2570-2723).
+- `python tools/parity/p20_trace_tool.py validate --trace
+  analysis/parity/p20_full_playthrough.trace.jsonl` -> **PASS** (sha256
+  `1f0bf01b...` bytes=105076 records=762); `check-golden` -> **PASS**;
+  `python tools/parity/run_parity.py validate --trace ...` -> **VALID**.
+  Golden JSON: 2,596 bytes, sha256
+  `35958d2fdbd807754f7b78e4d763648b2273438145124ae4ad661305b2a84852`.
+- `python tools/parity/p20_agent21_reference_flow/run_reference_flow.py
+  --repo-root C:\dgps4-a57\repo --build-dir C:\dgps4-a57\work\a57_build
+  --output ... --evidence ...` -> **`records=809 bytes=144453
+  sha256=ead743e4a8991f67e4e6796df5e48c7768afee540620d615dfbbe38cde712d3c
+  runs=2 deterministic=true checks=63 passed`**; evidence refreshed (bar_round
+  589 / 153 / `571eb369dfbe3c52`, driver local_ticks 623, last_global_tick
+  3178). `DG_P20_21_BUILD_DIR=... python -X utf8 -m unittest
+  tests.parity.test_p20_agent21_reference_flow` -> **16 tests OK**.
+- `python tools/parity/p20_agent47_scoring_flow_audit.py --trace
+  analysis/parity/p20_full_playthrough.trace.jsonl` -> **`checks passed:
+  79/79`, RESULT: PASS**; `python -m unittest
+  tests.parity.test_p20_agent47_scoring_flow_audit` -> **9 tests OK**.
+- `python -X utf8 -m unittest discover -s tests/parity -p "test_p20*.py"` ->
+  **134 tests OK (skipped=2)**.
+- `python tools/parity/fix12_agent57_event_id_audit.py` -> **PASS** (7/7
+  checks; 24 numeric IDs unique, 28 trace tags unique, `kCoinFlipPressed=1023`,
+  `kGameOverSkipGrowth=1022`); `python -X utf8 -m unittest
+  tests.parity.test_fix12_agent57_event_ids` -> **8 tests OK**.
+- `python tools/gameplay/p07_validate.py --exe` -> **OVERALL PASS** (data
+  hashes 5/5, vectors 414/414 units=30, dossier 30/30, constants 111/111,
+  exe fingerprints 88/88 + data_checks 14/14).
+- a23 lifecycle probe (`tools/gameplay/fix12_lifecycle_probe/run_probe.ps1`,
+  used from a23's branch copy; build dir `work\a57_build`, candidate repo
+  `C:\dgps4-a57\repo`) -> **`checks=36 passed=20 failed=16`**: `f5_gameover`
+  8/8 PASS, `f7_ending_01` 6/6 PASS, `f1_f7_bustboth_t27` 2/6,
+  `f2_bustbartender_t26` 2/8, `f2_bustbartender_t26_fam_already_won` 2/8.
+  All remaining failures belong to F1/F2.
+- Intermediate rounds: R2 (`7602f502`) ctest 201/201, a54 9/9, probe 14/36;
+  a13 r2 merge ctest 201/201, session 41/41, probe 14/36, r15
+  576/153/`59cf0e5d7ee1cf6e`, p20 749/747/`2e91704b...`; a60 F7 merge ctest
+  201/201, session 42/42, probe 18/36 (F7 6/6), r15/p20 unchanged.
+- Not rerun in R3: `par03_boundary_audit` / `par03_independent_exe_audit`
+  (their generated scripts lived in the temp `par03_tools` directory, which
+  was lost with the RDP replacement; R2 evidence files remain under
+  `reports/evidence/fix12/agent-57/`). R3 changes do not touch scoring
+  formulas and `p07_validate.py --exe` passes.
+
 ## Handoff / Next steps
+
+### R3 handoff (current)
+
+- **Owner agent-31 / integrator agent-2:** merge
+  `agent-57/help-fix12` at the R3 pin-refresh commit (on top of `921f2625`).
+  It is owner WIP `e2019bb3` + a33/a22/a51/a49/a52/a54/a20 R2 merges + a13 r2
+  `79316381` + a60 F7 `1f013c9d` + a18 F5 `8898db4e` + agent-57 event-ID fix,
+  audit tool and refreshed goldens, verified together at ctest 201/201.
+- **Exact combined pins for downstream tools/docs:**
+  - r15 full round: 589 entries, 153 ticks, hash `571eb369dfbe3c52`; seed
+    12345: 589 entries, 153 ticks, hash `0d71289b94f44938`;
+    `analysis/gameplay/r15_full_round_trace.txt` 36,773 B sha256
+    `3bc04f8a811676f9653ed9a57244f4aee46f5ec88af384b786862986a5e5818e`.
+  - playthrough: `ok=1 records=762 body_records=760 final_tick=2795
+    final_screen=load`, trace 105,076 B sha256
+    `1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6`;
+    golden 2,596 B sha256
+    `35958d2fdbd807754f7b78e4d763648b2273438145124ae4ad661305b2a84852`;
+    cues audio 14, event 587, input 39, save 8, ui 32, video 2.
+  - agent-21 reference flow: 809 records, 144,453 B, sha256
+    `ead743e4a8991f67e4e6796df5e48c7768afee540620d615dfbbe38cde712d3c`,
+    63/63 oracle checks, 2 runs deterministic, bar_round 589 /
+    `571eb369dfbe3c52`; agent-47 audit 79/79 PASS.
+  - a23 lifecycle probe: 20/36 (F5 8/8, F7 6/6); remaining 16 failures are
+    F1/F2 only.
+- **Remaining parallel slices:** F1/F2 are being integrated by a20 on a50
+  `e3669f6b` + a30 `29e276e0` (beware a30/a55 still carry inverted
+  `MarkFamWon` polarity; a50/a53/a10 fixed it) and a17 delivered F2 static
+  proof `84745560`. When F1/F2 land, expect additional r15/p20 pin deltas;
+  rerun the probe and refresh using the same tools listed above.
+- **Nit for a13:** fix the test comment claiming unfinished scripts reach
+  `OnFailed` only (implementation routes unfinished non-faulted scripts to
+  `OnAborted`; behavior and tests are correct).
+- **BLOCKED (honest status):** PS4 console/hardware verification and
+  live-original runtime capture remain **BLOCKED** on this host; all R3
+  evidence is host build/test + static original exe/cooked data. Console
+  parity stays PENDING and is never claimed PASS.
 
 - **Owner agent-31 (integration):** merge or cherry-pick
   `agent-57/help-fix12` @ `85aba7c6`. It is owner `e2019bb3` + a33 `30310232`

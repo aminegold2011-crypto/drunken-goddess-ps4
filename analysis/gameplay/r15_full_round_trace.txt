@@ -565,16 +565,29 @@ scenario=full_round
 564|152|enter|GameOver
 565|152|script|GameOver|CS_Battle_GameOver async
 566|152|script_completed|GameOver|CS_Battle_GameOver
-567|152|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
-568|152|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
-569|152|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
-570|152|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
-571|152|async_save_data|GameOver|K[32] AsyncSaveData
-572|153|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000
-573|153|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
-574|153|async_save_data|GameOver|K[42] @1324 AsyncSaveData
-575|153|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
-576|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+567|152|wb_gameover_create|GameOver|K@508 Create WB_GameOver_C SetupChallengeGameOver@561 changed=false widget_byte_0x341=0 bPlayFadeIn=false K@603 EX_False AddToPlayerScreen(0) @636
+568|152|skip_button|GameOver|SetSkipAvailable(false) K@2338 skip_available=false
+569|152|gauge_init|GameOver|WB_GameOver_Gauge.Init(GetTotalXP()=0, GetPlayerLevel()=1) L2466-2471 bPlayFadeIn=false @603
+570|152|delay|GameOver|K@2660 Delay(self,0.2) -> main flow entry 85
+571|152|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_020 param=AlcoholMax old=15 new=15 arrow=false new_visible=false
+572|152|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_022 param=TrickCount old=0 new=0 arrow=false new_visible=false
+573|152|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_023 param=HandLimit old=2 new=2 arrow=false new_visible=false
+574|152|status_up_item|GameOver|phase=GetLevelParams@131 AddStatusUpItem@611 category=SYS_05BTN_MNU_021 param=LP old=0 new=0 arrow=false new_visible=false
+575|152|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
+576|152|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
+577|152|gauge_update|GameOver|Start Update() @846 BindDelegate OnFinishUpdate @882/905 BindDelegate OnLevelUp @946/969
+578|152|async_save_data|GameOver|K[32] AsyncSaveData
+579|152|skip_button|GameOver|ResetSkip @1082 SetSkipAvailable(true) @1114 skip_available=true
+580|152|finish_update|GameOver|OnFinishUpdate @4367 SkipButton.SetSkipAvailable(false) @4367
+581|152|delay|GameOver|OnFinishUpdate Delay(self,0.2) @4400 -> entry 1650 IsLevelUpOnly
+582|152|choice_ui|GameOver|K@1695 ShowChoiseUI @2771 Create WB_Choise_C Text_Left=SYS_05BTN_END_000 Text_Right=ResolveRetryButtonText("SYS_05BTN_TTL_000")=SYS_05BTN_TTL_000 UseMoney=false K@3095 AddToPlayerScreen(0) @3275
+583|152|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+584|152|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000 fade_out_choice=0.500000 init_delay=0.200000 b_play_fade_in=false bPlayFadeIn_source=K@603_EX_False growth_controls_hidden=false skip_button_available=true challenge_choice_only=false
+585|153|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000 fade_out_choice=0.500000 K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay
+586|153|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+587|153|async_save_data|GameOver|K[42] @1324 AsyncSaveData
+588|153|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
+589|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
 ticks=153
 states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
-hash=59cf0e5d7ee1cf6e
+hash=571eb369dfbe3c52
