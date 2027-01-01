@@ -4,8 +4,8 @@
 - Title: PS4 crash in DG recompile
 - Directory: `C:/dgps4-a55`
 - Session updated: 2027-01-01T19:27:02Z
-- Exported: 2027-01-01T19:28:11Z
-- Reason: task_complete:tam22
+- Exported: 2027-01-01T19:31:06Z
+- Reason: no_assignable_work
 - Run: 53182211312
 - Messages: 178 (assistant=169, compaction=4, idle=1, synthetic=3, user=1)
 - Repo archive: `seasons/agent-55/latest.md` + `seasons/agent-55/history/` (previous seasons; branch `agent-55/session-log`)
