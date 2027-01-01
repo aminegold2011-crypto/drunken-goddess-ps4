@@ -6456,502 +6456,114 @@ public class ArinRequest : MonoBehaviour
 		throw new NullReferenceException();
 	}
 
-	private unsafe void BuildMemo()
+	private void BuildMemo()
 	{
-		UnityEngine.Object obj3;
-		UnityEngine.Object obj2;
-		UnityEngine.Object obj;
-		Type[] array;
+		Canvas canvas = null;
 		if (ActionOrderManager.Instance != null)
 		{
-			bool flag = (object)ActionOrderManager.Instance == null;
-			obj = null;
-			array = null;
-			obj2 = ActionOrderManager.Instance;
-			if (flag)
-			{
-				goto IL_0f80;
-			}
-			Canvas componentInParent = ActionOrderManager.Instance.GetComponentInParent<Canvas>(includeInactive: true);
-			obj3 = componentInParent;
+			canvas = ActionOrderManager.Instance.GetComponentInParent<Canvas>(includeInactive: true);
 		}
-		else
+		if (canvas == null)
 		{
-			obj3 = null;
+			canvas = Letterbox16x9.MainCanvas();
 		}
-		bool flag2 = obj3 == null;
-		bool flag3 = !flag2;
-		Canvas canvas = (Canvas)obj3;
-		if (!flag3)
-		{
-			Canvas canvas2 = Letterbox16x9.MainCanvas();
-			canvas = canvas2;
-		}
-		if (!(canvas != null))
+		if (canvas == null)
 		{
 			return;
 		}
-		bool flag4 = (object)canvas == null;
-		obj = null;
-		array = null;
-		obj2 = canvas;
-		Transform transform;
-		Type[] array2;
-		GameObject gameObject;
-		int num6;
-		if (!flag4)
+		Canvas rootCanvas = canvas.rootCanvas;
+		if (rootCanvas == null)
 		{
-			Canvas rootCanvas = canvas.rootCanvas;
-			bool flag5 = (object)rootCanvas == null;
-			obj = null;
-			array = null;
-			obj2 = canvas;
-			if (!flag5)
-			{
-				Transform canvasRoot = rootCanvas.transform;
-				transform = Letterbox16x9.ContentRoot(canvasRoot);
-				array2 = new Type[5];
-				Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
-				bool flag6 = array2 == null;
-				obj = null;
-				array = null;
-				obj2 = (UnityEngine.Object)(object)typeof(RectTransform);
-				if (!flag6)
-				{
-					if ((object)typeFromHandle != null)
-					{
-						nint num = (nint)array2;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1057 @ rdx_v117 (Il2CppClass<System.Type[]>)+40]");
-						obj = (UnityEngine.Object)0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-						object obj4 = default;
-						bool flag7 = obj4 == null;
-						array = null;
-						obj2 = (UnityEngine.Object)(object)typeFromHandle;
-						if (flag7)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-							Type type = default;
-							throw type;
-						}
-					}
-					array2[0] = typeFromHandle;
-					Type typeFromHandle2 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(Image));
-					if ((object)typeFromHandle2 != null)
-					{
-						nint num2 = (nint)array2;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1279 @ rdx_v115 (Il2CppClass<System.Type[]>)+40]");
-						object obj5 = 0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-						object obj6 = default;
-						bool flag8 = obj6 == null;
-						array = null;
-						Type type2 = typeFromHandle2;
-						if (flag8)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-							Type type3 = default;
-							throw type3;
-						}
-					}
-					array2[1] = typeFromHandle2;
-					Type typeFromHandle3 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(CanvasGroup));
-					if ((object)typeFromHandle3 != null)
-					{
-						nint num3 = (nint)array2;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1406 @ rdx_v113 (Il2CppClass<System.Type[]>)+40]");
-						object obj7 = 0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-						object obj8 = default;
-						bool flag9 = obj8 == null;
-						array = null;
-						Type type4 = typeFromHandle3;
-						if (flag9)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-							Type type5 = default;
-							throw type5;
-						}
-					}
-					array2[2] = typeFromHandle3;
-					Type typeFromHandle4 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(HorizontalLayoutGroup));
-					if ((object)typeFromHandle4 != null)
-					{
-						nint num4 = (nint)array2;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1488 @ rdx_v111 (Il2CppClass<System.Type[]>)+40]");
-						object obj9 = 0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-						object obj10 = default;
-						bool flag10 = obj10 == null;
-						array = null;
-						Type type6 = typeFromHandle4;
-						if (flag10)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-							Type type7 = default;
-							throw type7;
-						}
-					}
-					array2[3] = typeFromHandle4;
-					Type typeFromHandle5 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(ContentSizeFitter));
-					if ((object)typeFromHandle5 != null)
-					{
-						nint num5 = (nint)array2;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1531 @ rdx_v109 (Il2CppClass<System.Type[]>)+40]");
-						object obj11 = 0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-						object obj12 = default;
-						bool flag11 = obj12 == null;
-						array = null;
-						Type type8 = typeFromHandle5;
-						if (flag11)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-							Type type9 = default;
-							throw type9;
-						}
-					}
-					array2[4] = typeFromHandle5;
-					gameObject = new GameObject("ArinRequestMemo", array2);
-					bool flag12 = (object)gameObject == null;
-					num6 = 0;
-					obj = (UnityEngine.Object)(object)"ArinRequestMemo";
-					array = array2;
-					obj2 = gameObject;
-					if (!flag12)
-					{
-						Transform transform2 = gameObject.transform;
-						if ((object)transform2 == null)
-						{
-							memo = (RectTransform)transform2;
-							obj = null;
-							goto IL_0583;
-						}
-						bool flag13 = (object)transform2.GetType() != typeof(RectTransform);
-						Transform transform3 = null;
-						if (!flag13)
-						{
-							transform3 = transform2;
-						}
-						bool flag14 = (object)transform3 == null;
-						num6 = 0;
-						nint num7 = (nint)typeof(RectTransform);
-						array = array2;
-						if (!flag14)
-						{
-							memo = (RectTransform)transform3;
-							bool flag15 = (object)transform2.GetType() != typeof(RectTransform);
-							obj = null;
-							if (!flag15)
-							{
-								obj = transform2;
-							}
-							bool flag16 = (object)obj == null;
-							num6 = 0;
-							array = array2;
-							nint num8 = (nint)typeof(RectTransform);
-							if (!flag16)
-							{
-								goto IL_0583;
-							}
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
-							num7 = num8;
-						}
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
-						throw new IndexOutOfRangeException();
-					}
-				}
-			}
+			return;
 		}
-		goto IL_0f80;
-		IL_06f6:
-		bool flag17 = (object)memo == null;
-		num6 = 0;
-		obj2 = memo;
-		if (!flag17)
+		Transform parent = Letterbox16x9.ContentRoot(rootCanvas.transform);
+		GameObject gameObject = new GameObject("ArinRequestMemo", typeof(RectTransform), typeof(Image), typeof(CanvasGroup), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
+		if (gameObject == null)
 		{
-			Vector2 vector = default;
-			memo.anchorMax = vector;
-			memo.anchorMin = vector;
-			bool flag18 = (object)memo == null;
-			num6 = 0;
-			obj = (UnityEngine.Object)vector;
-			array = null;
-			obj2 = memo;
-			if (!flag18)
-			{
-				memo.pivot = vector;
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [this @ rcx (ArinRequest)+54]");
-				float num9 = 0f;
-				bool flag19 = (object)memo == null;
-				Vector2 vector2 = vector;
-				num6 = 0;
-				obj = (UnityEngine.Object)vector;
-				array = null;
-				obj2 = memo;
-				if (!flag19)
-				{
-					memo.anchoredPosition = vector;
-					Image component = gameObject.GetComponent<Image>();
-					RoundedSprite.Apply(component, 32f);
-					bool flag20 = (object)component == null;
-					num9 = 32f;
-					vector2 = vector;
-					num6 = 0;
-					obj = (UnityEngine.Object)0;
-					array = null;
-					obj2 = component;
-					if (!flag20)
-					{
-						vector2 = (Vector2)memoColor;
-						object obj13 = default;
-						component.color = (Color)(&obj13);
-						component.raycastTarget = false;
-						HorizontalLayoutGroup component2 = gameObject.GetComponent<HorizontalLayoutGroup>();
-						int num10 = default;
-						RectOffset rectOffset = new RectOffset(24, 26, 12, num10);
-						bool flag21 = (object)component2 == null;
-						num9 = 32f;
-						num6 = 12;
-						obj = (UnityEngine.Object)24;
-						array = (Type[])26;
-						obj2 = (UnityEngine.Object)(object)rectOffset;
-						if (!flag21)
-						{
-							component2.padding = rectOffset;
-							component2.spacing = 22f;
-							component2.childAlignment = TextAnchor.MiddleCenter;
-							component2.childControlHeight = true;
-							component2.childControlWidth = true;
-							component2.childForceExpandHeight = false;
-							component2.childForceExpandWidth = false;
-							ContentSizeFitter component3 = gameObject.GetComponent<ContentSizeFitter>();
-							bool flag22 = (object)component3 == null;
-							num9 = 22f;
-							num6 = 12;
-							obj = (UnityEngine.Object)0;
-							array = null;
-							obj2 = gameObject;
-							if (!flag22)
-							{
-								component3.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-								component3.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-								CanvasGroup canvasGroup = (memoGroup = gameObject.GetComponent<CanvasGroup>());
-								bool flag23 = (object)memoGroup == null;
-								num9 = 22f;
-								num6 = 12;
-								obj = canvasGroup;
-								array = null;
-								obj2 = memoGroup;
-								if (!flag23)
-								{
-									memoGroup.alpha = 0f;
-									bool flag24 = (object)memoGroup == null;
-									num9 = 0f;
-									num6 = 12;
-									obj = canvasGroup;
-									array = null;
-									obj2 = memoGroup;
-									if (!flag24)
-									{
-										memoGroup.blocksRaycasts = false;
-										bool flag25 = (object)memoGroup == null;
-										num9 = 0f;
-										num6 = 12;
-										obj = null;
-										array = null;
-										obj2 = memoGroup;
-										if (!flag25)
-										{
-											memoGroup.interactable = false;
-											float num11 = (float)memoFontSize * 0.85f;
-											Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803EDE40");
-											vector2 = (Vector2)titleColor;
-											int num12 = default;
-											Text text = CreateText(memo, "Title", num12, (Color)num10);
-											memoTitle = text;
-											Type[] array3 = new Type[3];
-											Type typeFromHandle6 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
-											bool flag26 = array3 == null;
-											num9 = 0f;
-											num6 = num12;
-											obj = null;
-											array = (Type[])(object)"Title";
-											obj2 = (UnityEngine.Object)(object)typeof(RectTransform);
-											if (!flag26)
-											{
-												if ((object)typeFromHandle6 != null)
-												{
-													nint num13 = (nint)array3;
-													Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1748 @ rdx_v101 (Il2CppClass<System.Type[]>)+40]");
-													object obj14 = 0;
-													Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-													object obj15 = default;
-													bool flag27 = obj15 == null;
-													num9 = 0f;
-													num6 = num12;
-													array = (Type[])(object)"Title";
-													Type type10 = typeFromHandle6;
-													if (flag27)
-													{
-														Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-														Type type11 = default;
-														throw type11;
-													}
-												}
-												array3[0] = typeFromHandle6;
-												Type typeFromHandle7 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(Image));
-												if ((object)typeFromHandle7 != null)
-												{
-													nint num14 = (nint)array3;
-													Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1776 @ rdx_v99 (Il2CppClass<System.Type[]>)+40]");
-													object obj16 = 0;
-													Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-													object obj17 = default;
-													bool flag28 = obj17 == null;
-													num9 = 0f;
-													num6 = num12;
-													array = (Type[])(object)"Title";
-													Type type12 = typeFromHandle7;
-													if (flag28)
-													{
-														Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-														Type type13 = default;
-														throw type13;
-													}
-												}
-												array3[1] = typeFromHandle7;
-												Type typeFromHandle8 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(LayoutElement));
-												if ((object)typeFromHandle8 != null)
-												{
-													nint num15 = (nint)array3;
-													Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1804 @ rdx_v97 (Il2CppClass<System.Type[]>)+40]");
-													object obj18 = 0;
-													Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-													object obj19 = default;
-													bool flag29 = obj19 == null;
-													num9 = 0f;
-													num6 = num12;
-													array = (Type[])(object)"Title";
-													Type type14 = typeFromHandle8;
-													if (flag29)
-													{
-														Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-														IntPtr intPtr = default;
-														throw intPtr;
-													}
-												}
-												array3[2] = typeFromHandle8;
-												GameObject gameObject2 = new GameObject("Divider", array3);
-												bool flag30 = (object)gameObject2 == null;
-												num9 = 0f;
-												num6 = 0;
-												obj = (UnityEngine.Object)(object)"Divider";
-												array = array3;
-												obj2 = gameObject2;
-												if (!flag30)
-												{
-													Transform transform4 = gameObject2.transform;
-													bool flag31 = (object)transform4 == null;
-													num9 = 0f;
-													num6 = 0;
-													obj = null;
-													array = array3;
-													obj2 = gameObject2;
-													if (!flag31)
-													{
-														transform4.SetParent(memo, worldPositionStays: false);
-														LayoutElement component4 = gameObject2.GetComponent<LayoutElement>();
-														bool flag32 = (object)component4 == null;
-														num9 = 0f;
-														num6 = 0;
-														obj = (UnityEngine.Object)0;
-														array = null;
-														obj2 = gameObject2;
-														if (!flag32)
-														{
-															component4.preferredWidth = 2f;
-															nint num16 = (nint)component4;
-															Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1829 @ r8_v49 (Il2CppClass<UnityEngine.UI.LayoutElement>)+3A0]");
-															array = (Type[])0;
-															component4.preferredHeight = memoFontSize;
-															Image component5 = gameObject2.GetComponent<Image>();
-															num9 = (float)entryColor;
-															bool flag33 = (object)component5 == null;
-															num6 = 0;
-															obj = (UnityEngine.Object)0;
-															obj2 = gameObject2;
-															if (!flag33)
-															{
-																component5.color = (Color)(&obj13);
-																component5.raycastTarget = false;
-																gameObject.SetActive(value: false);
-																return;
-															}
-														}
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
+			return;
 		}
-		goto IL_0f80;
-		IL_0583:
-		bool flag34 = (object)memo == null;
-		num6 = 0;
-		array = array2;
-		obj2 = memo;
-		if (!flag34)
+		memo = (RectTransform)gameObject.transform;
+		if (memo == null)
 		{
-			memo.SetParent(transform, worldPositionStays: false);
-			bool flag35 = (object)transform == null;
-			num6 = 0;
-			obj = transform;
-			array = null;
-			obj2 = memo;
-			if (!flag35)
-			{
-				Transform transform5 = transform.Find("Dialogue");
-				bool flag36 = transform5 != null;
-				bool flag37 = !flag36;
-				obj = null;
-				array = null;
-				if (flag37)
-				{
-					goto IL_06f6;
-				}
-				bool flag38 = (object)transform5 == null;
-				num6 = 0;
-				obj = null;
-				array = null;
-				obj2 = transform5;
-				if (!flag38)
-				{
-					int siblingIndex = transform5.GetSiblingIndex();
-					bool flag39 = (object)memo == null;
-					num6 = 0;
-					obj = null;
-					array = null;
-					obj2 = transform5;
-					if (!flag39)
-					{
-						memo.SetSiblingIndex(siblingIndex);
-						obj = (UnityEngine.Object)siblingIndex;
-						array = null;
-						goto IL_06f6;
-					}
-				}
-			}
+			throw new IndexOutOfRangeException();
 		}
-		goto IL_0f80;
-		IL_0f80:
-		throw new NullReferenceException();
+		memo.SetParent(parent, false);
+		if (parent == null)
+		{
+			return;
+		}
+		Transform dialogue = parent.Find("Dialogue");
+		if (dialogue != null)
+		{
+			int siblingIndex = dialogue.GetSiblingIndex();
+			memo.SetSiblingIndex(siblingIndex);
+		}
+		if (memo == null)
+		{
+			return;
+		}
+		Vector2 anchor = new Vector2(0.5f, 1f);
+		memo.anchorMax = anchor;
+		memo.anchorMin = anchor;
+		memo.pivot = anchor;
+		memo.anchoredPosition = memoPosition;
+		Image image = gameObject.GetComponent<Image>();
+		if (image != null)
+		{
+			RoundedSprite.Apply(image, 32f);
+			image.color = memoColor;
+			image.raycastTarget = false;
+		}
+		HorizontalLayoutGroup layout = gameObject.GetComponent<HorizontalLayoutGroup>();
+		if (layout != null)
+		{
+			layout.padding = new RectOffset(24, 26, 12, 12);
+			layout.spacing = 22f;
+			layout.childAlignment = TextAnchor.MiddleCenter;
+			layout.childControlHeight = true;
+			layout.childControlWidth = true;
+			layout.childForceExpandHeight = false;
+			layout.childForceExpandWidth = false;
+		}
+		ContentSizeFitter fitter = gameObject.GetComponent<ContentSizeFitter>();
+		if (fitter != null)
+		{
+			fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+			fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+		}
+		memoGroup = gameObject.GetComponent<CanvasGroup>();
+		if (memoGroup != null)
+		{
+			memoGroup.alpha = 0f;
+			memoGroup.blocksRaycasts = false;
+			memoGroup.interactable = false;
+		}
+		int titleSize = Mathf.RoundToInt((float)memoFontSize * 0.85f);
+		memoTitle = CreateText(memo, "Title", titleSize, titleColor);
+		GameObject divider = new GameObject("Divider", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+		if (divider == null)
+		{
+			return;
+		}
+		Transform dividerTransform = divider.transform;
+		if (dividerTransform == null)
+		{
+			return;
+		}
+		dividerTransform.SetParent(memo, false);
+		LayoutElement layoutElement = divider.GetComponent<LayoutElement>();
+		if (layoutElement != null)
+		{
+			layoutElement.preferredWidth = 2f;
+			layoutElement.preferredHeight = memoFontSize;
+		}
+		Image dividerImage = divider.GetComponent<Image>();
+		if (dividerImage != null)
+		{
+			dividerImage.color = entryColor;
+			dividerImage.raycastTarget = false;
+		}
+		divider.SetActive(false);
 	}
 
 	private Text CreateText(Transform parent, string name, int size, Color color)
@@ -6998,7 +6610,7 @@ public class ArinRequest : MonoBehaviour
 		RefreshMemo();
 	}
 
-	private unsafe void RefreshMemo()
+	private void RefreshMemo()
 	{
 		if (!(memo != null))
 		{
@@ -7006,135 +6618,43 @@ public class ArinRequest : MonoBehaviour
 		}
 		Font currentFont = LanguageManager.GetCurrentFont();
 		Text[] componentsInChildren = memo.GetComponentsInChildren<Text>(includeInactive: true);
-		List<object>.Enumerator enumerator = (List<object>.Enumerator)0;
-		for (List<object>.Enumerator enumerator2 = (List<object>.Enumerator)0; enumerator2 < (object)componentsInChildren.Length; enumerator2 = enumerator)
+		for (int i = 0; i < componentsInChildren.Length; i++)
 		{
 			if (currentFont != null)
 			{
-				componentsInChildren[enumerator].font = currentFont;
+				componentsInChildren[i].font = currentFont;
 			}
-			enumerator = (List<object>.Enumerator)(enumerator + 1);
 		}
-		Text text = memoTitle;
-		string text2 = LanguageManager.GetText("request_title");
-		nint num = (nint)text;
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v565 @ r8_v12 (Il2CppClass<UnityEngine.UI.Text>)+5E8]");
-		object obj = 0;
-		text.text = text2;
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-		List<object>.Enumerator enumerator4 = default;
-		List<object>.Enumerator enumerator3 = enumerator4;
-		List<object>.Enumerator enumerator5 = default;
-		object obj2 = default;
-		object arg = default;
-		object arg2 = default;
-		while (true)
+		memoTitle.text = LanguageManager.GetText("request_title");
+		foreach (Entry entry in entries)
 		{
-			if (enumerator5.MoveNext())
+			if (entry.text == null)
 			{
-				bool flag = obj2 == null;
-				List<object>.Enumerator enumerator6 = (List<object>.Enumerator)(&enumerator5);
-				if (!flag)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-					if (!((UnityEngine.Object)0 != null))
-					{
-						continue;
-					}
-					bool flag2 = obj2 == null;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-					enumerator6 = (List<object>.Enumerator)0;
-					if (!flag2)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+10]");
-						bool flag3 = (string)0 != "pose";
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-						object obj3 = 0;
-						if (flag3)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+10]");
-							string key = "part_" + (string)0;
-							string text3 = LanguageManager.GetText(key);
-							Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-							Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-							string text4 = $"{text3} {arg}/{arg2}";
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-							bool flag4 = (nint)0 == 0;
-							enumerator6 = (List<object>.Enumerator)"{0} {1}/{2}";
-							if (flag4)
-							{
-								throw new NullReferenceException();
-							}
-							object obj4 = obj3;
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v841 @ r8_v24+5E8]");
-							obj = 0;
-							Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v841 @ r8_v24+5E8] (should have been resolved before IL gen)");
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+1C]");
-							nint num2 = 0;
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+18]");
-							if (num2 == 0)
-							{
-								enumerator3 = (List<object>.Enumerator)doneColor;
-							}
-							else
-							{
-								Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+1C]");
-								nint num3 = 0;
-								Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+18]");
-								if (num3 > 0)
-								{
-									enumerator3 = (List<object>.Enumerator)overColor;
-								}
-								else
-								{
-									enumerator3 = (List<object>.Enumerator)entryColor;
-								}
-							}
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-							enumerator6 = (List<object>.Enumerator)0;
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-							if ((nint)0 == 0)
-							{
-								break;
-							}
-							List<object> list = enumerator6._list;
-							Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v861 @ r8_v26 (System.Collections.Generic.List`1<System.Object>)+2A8] (should have been resolved before IL gen)");
-						}
-						else
-						{
-							string text5 = LanguageManager.GetText("request_pose_memo");
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-							bool flag5 = (nint)0 == 0;
-							enumerator6 = (List<object>.Enumerator)"request_pose_memo";
-							if (flag5)
-							{
-								throw new NullReferenceException();
-							}
-							object obj5 = obj3;
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v833 @ r8_v18+5E8]");
-							obj = 0;
-							Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v833 @ r8_v18+5E8] (should have been resolved before IL gen)");
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-							enumerator6 = (List<object>.Enumerator)0;
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v671 @ stack_-58+28]");
-							if ((nint)0 == 0)
-							{
-								throw new NullReferenceException();
-							}
-							List<object> list2 = enumerator6._list;
-							enumerator3 = (List<object>.Enumerator)entryColor;
-							Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v839 @ r8_v20 (System.Collections.Generic.List`1<System.Object>)+2A8] (should have been resolved before IL gen)");
-						}
-						continue;
-					}
-					throw new NullReferenceException();
-				}
-				throw new NullReferenceException();
+				continue;
 			}
-			((List<Entry>.Enumerator*)(&enumerator5))->Dispose();
-			return;
+			if (entry.part != "pose")
+			{
+				string text = LanguageManager.GetText("part_" + entry.part);
+				entry.text.text = string.Format("{0} {1}/{2}", text, entry.shown, entry.wanted);
+				if (entry.shown == entry.wanted)
+				{
+					entry.text.color = doneColor;
+				}
+				else if (entry.shown > entry.wanted)
+				{
+					entry.text.color = overColor;
+				}
+				else
+				{
+					entry.text.color = entryColor;
+				}
+			}
+			else
+			{
+				entry.text.text = LanguageManager.GetText("request_pose_memo");
+				entry.text.color = entryColor;
+			}
 		}
-		throw new NullReferenceException();
 	}
 
 	private void FadeMemo(float target)
