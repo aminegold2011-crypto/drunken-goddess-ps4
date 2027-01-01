@@ -1,0 +1,223 @@
+{
+  "boundaries": [
+    "Static cooked-Blueprint control-flow evidence (CUE4Parse state_probe JSON); not a live runtime trace.",
+    "bIsRecoverCoinFlip native CDO default is not read here; it is true only while GA_SkillEffect_RecoverByCoinFlip is active (writer 69/137).",
+    "No external package references BP_SkillEffect_RecoverByCoinFlip/GA_SkillEffect_RecoverByCoinFlip by name in the 3,672-package scan; the runtime grant path for the RecoverByCoinFlip skill stays B_RUNTIME_CAPTURE / unproven.",
+    "BustBartender @6117 gate / Start CoinFlip @6153 / WB_CoinFlip @4963 witness comes from agent-46 digest of GA_MainGameState_BustBartender (probe+dump in reports/evidence/fix12/agent-46 on agent-46/help-fix12)."
+  ],
+  "checks": [
+    {
+      "detail": "5d657060d70efadf9b8d4848710da2c10eb356609154bbc48edeccdff7c29316",
+      "id": "pin_ga_probe",
+      "ok": true
+    },
+    {
+      "detail": "03fb5daae676bf663606eaee9ec950564d89299beeeac093c251c67822a4c31c",
+      "id": "pin_bp_probe",
+      "ok": true
+    },
+    {
+      "detail": "49710105d5bf2d2cc83e0aca6a4049f99db11dbd31f87dc9e0051009623c5ef5",
+      "id": "pin_scan",
+      "ok": true
+    },
+    {
+      "detail": "scanned=3672 failed=0",
+      "id": "scan_3672_packages_zero_failed",
+      "ok": true
+    },
+    {
+      "detail": "Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.uasset;Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "id": "scan_exactly_two_packages",
+      "ok": true
+    },
+    {
+      "detail": "no other package name/import/export mentions bIsRecoverCoinFlip",
+      "id": "scan_mentions_bustbartender_reader_and_ga_writer_only",
+      "ok": true
+    },
+    {
+      "detail": "27",
+      "id": "ga_activate_entry_27",
+      "ok": true
+    },
+    {
+      "detail": "107",
+      "id": "ga_end_entry_107",
+      "ok": true
+    },
+    {
+      "detail": "EX_CallMath<EX_CallMath>@27 Parameters=[EX_Self(), EX_Self()] StackNode=Class'/Script/Bacchus.BCS_CoinFlipAssetLibrary:P",
+      "id": "ga_preload_coinflip_assets_at_27",
+      "ok": true
+    },
+    {
+      "detail": "offset=69",
+      "id": "ga_sets_flag_true_at_69",
+      "ok": true
+    },
+    {
+      "detail": "offset=137",
+      "id": "ga_sets_flag_false_at_137",
+      "ok": true
+    },
+    {
+      "detail": "39,107",
+      "id": "ga_get_subsystem_offsets_39_107",
+      "ok": true
+    },
+    {
+      "detail": "writes=[69, 137]",
+      "id": "ga_only_two_flag_writes_true_then_false",
+      "ok": true
+    },
+    {
+      "detail": "jumps@22,@102 -> 175",
+      "id": "ga_activate_path_jumps_to_return_175",
+      "ok": true
+    },
+    {
+      "detail": "jump@170 -> 10 ReleaseCoinFlipAssets",
+      "id": "ga_end_path_jumps_to_release_10",
+      "ok": true
+    },
+    {
+      "detail": "175/177",
+      "id": "ga_return_175_endofscript_177",
+      "ok": true
+    },
+    {
+      "detail": "29",
+      "id": "bp_activate_entry_29",
+      "ok": true
+    },
+    {
+      "detail": "offset=29",
+      "id": "bp_calls_super_activate_at_29",
+      "ok": true
+    },
+    {
+      "detail": "offset=39",
+      "id": "bp_reads_main_game_subsystem_at_39",
+      "ok": true
+    },
+    {
+      "detail": "offset=69",
+      "id": "bp_grants_and_activates_recover_ga_once_at_69",
+      "ok": true
+    },
+    {
+      "detail": "jump@182 -> 10 OnEnd",
+      "id": "bp_calls_on_end_at_10",
+      "ok": true
+    },
+    {
+      "detail": "24/187",
+      "id": "bp_returns_187",
+      "ok": true
+    }
+  ],
+  "derived_only": true,
+  "facts": {
+    "bp": {
+      "activate_entry": 29,
+      "calls_on_end_offset": 10,
+      "calls_super_activate_offset": 29,
+      "exports": 4,
+      "file": "Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.uasset",
+      "functions": {
+        "Activate": {
+          "entry_point": 29,
+          "statement_count": 3
+        },
+        "ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip": {
+          "entry_point": null,
+          "statement_count": 9
+        }
+      },
+      "get_subsystem_offset": 39,
+      "grant_ability": "GA_SkillEffect_RecoverByCoinFlip_C",
+      "grant_ability_system_owner": true,
+      "grant_function": "K2_GiveAbilityAndActivateOnce",
+      "grant_offset": 69
+    },
+    "ga": {
+      "exports": 5,
+      "file": "Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.uasset",
+      "flag_false": {
+        "object_is_getworldsubsystem": true,
+        "offset": 137,
+        "raw_kind": "EX_LetBool",
+        "sets_false": true,
+        "targets_flag": true
+      },
+      "flag_true": {
+        "object_is_getworldsubsystem_1": true,
+        "offset": 69,
+        "raw_kind": "EX_LetBool",
+        "sets_true": true,
+        "targets_flag": true
+      },
+      "flag_write_offsets": [
+        69,
+        137
+      ],
+      "functions": {
+        "ExecuteUbergraph_GA_SkillEffect_RecoverByCoinFlip": {
+          "entry_point": null,
+          "statement_count": 12
+        },
+        "K2_ActivateAbility": {
+          "entry_point": 27,
+          "statement_count": 3
+        },
+        "K2_OnEndAbility": {
+          "entry_point": 107,
+          "statement_count": 4
+        }
+      },
+      "get_subsystem_offsets": [
+        39,
+        107
+      ],
+      "preload_assets_offset": 27,
+      "release_assets_offset": 10
+    },
+    "scan": {
+      "files": [
+        "Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+      ],
+      "matching_packages": 2,
+      "packages_failed": 0,
+      "packages_scanned": 3672
+    }
+  },
+  "files": {
+    "bp_probe": {
+      "bytes": 9448,
+      "name": "probe_bp_skill_effect_recover_by_coinflip.json",
+      "pin_ok": true,
+      "sha256": "03fb5daae676bf663606eaee9ec950564d89299beeeac093c251c67822a4c31c"
+    },
+    "ga_probe": {
+      "bytes": 11368,
+      "name": "probe_ga_skill_effect_recover_by_coinflip.json",
+      "pin_ok": true,
+      "sha256": "5d657060d70efadf9b8d4848710da2c10eb356609154bbc48edeccdff7c29316"
+    },
+    "scan": {
+      "bytes": 643,
+      "name": "scan_recover_coinflip.json",
+      "pin_ok": true,
+      "sha256": "49710105d5bf2d2cc83e0aca6a4049f99db11dbd31f87dc9e0051009623c5ef5"
+    }
+  },
+  "schema": "dgps4.fix12_agent40.recover_coinflip_probe/1",
+  "summary": {
+    "checks": 22,
+    "failed": 0,
+    "passed": 22
+  },
+  "tool": "tools/parity/fix12_agent40_recover_coinflip_probe.py"
+}

@@ -309,7 +309,7 @@ gate; the fifth is an observer.
 | --- | --- | --- | --- |
 | `suggest_rules_fast_path(const SessionContext&)` | T12 vs T13 branch | `false` (T13 host path) | **Advisory seam.** Kismet predicate `BooleanOR(IsFamRuleGaugeFull(), ForceSuggest)` decoded (agent-36); native helper bodies / `ForceSuggest` writer and exact host branch mapping remain open. |
 | `accept_fam_rule_suggestion(const SessionContext&, int rule_id)` | T13 accept/reject | `rule_id > 0` | **Advisory seam.** `PayFamRuleChangeCost` / coin/cost predicate unresolved beyond recovered Kismet call sites. |
-| `retry_open_level_options(const SessionContext&)` | G10 options | F6 recovered precedence (`rec_scoring::get_retry_open_level_options` over `SessionContext::retry_*`) | **Recovered default** (still overridable). `GetRetryOpenLevelOptions` `0x144e65a70` + thunk `0x144d208e0` byte-pinned by `tools/parity/fix12_agent22_retry_open_level_options.py`: no GI/subsystem -> `From=NewGame?`; challenge (`challenge_choice_only` or subsystem `+0x3f0 == 1`) -> `""`; `+0x1b7` -> `From=Continue?`; `+0x1d4`/`+0x1b5` -> `""`; else `From=NewGame?`. Live writer timing remains `B_RETRY_OPTION_BYTES`. |
+| `retry_open_level_options(const SessionContext&)` | G10 options | F6 recovered precedence (`rec_scoring::get_retry_open_level_options` over `SessionContext::retry_*`) | **Recovered default** (still overridable). `GetRetryOpenLevelOptions` `0x144e65a70` + thunk `0x144d208e0` byte-pinned by `tools/parity/fix12_agent22_retry_open_level_options.py`: no GI/subsystem -> `From=NewGame?`; challenge (`challenge_choice_only` or subsystem `+0x3f0 == 1`) -> `""`; `+0x1b7` -> `From=Continue?`; `+0x1d4`/`+0x1b5` -> `""`; else `From=NewGame?`. Writers statically pinned by `tools/parity/fix12_agent40_retry_writers_probe.py` (`+0x3f0` only writer `0x144e134b7`; reset/prepare/delete writers + 16-case post-reset outcome table); live writer timing remains `B_RETRY_OPTION_BYTES`. |
 | `retry_text_override_key(const SessionContext&)` | WB_GameOver retry label (Q6/U16) | `""` -> scoring reference key | **Advisory seam.** `ResolveRetryButtonText` override key U16 unresolved; `SYS_05BTN_END_000` is GameOver left/title text (`WB_GameOver K[97]`); `WB_GameMenu` confirms use `SYS_05BTN_MNU_040/041` and TitleButton `SYS_05BTN_MNU_012`. |
 | `on_state_entered(SessionContext&, StateIndex)` | observer for UI/r14 | none | Host observer seam (not a blocker). |
 
@@ -479,8 +479,15 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
    are byte-pinned by `tools/parity/fix12_agent22_retry_open_level_options.py`
    (evidence `reports/evidence/fix12/agent22/retry_open_level_options_probe.json`
    + disasm); default policy delegates to `rec_scoring::get_retry_open_level_options`.
-   Remaining live check: subsystem `+0x1b7/+0x1d4/+0x1b5` writer timing
-   (`B_RETRY_OPTION_BYTES`).
+   Producer writers are statically pinned by
+   `tools/parity/fix12_agent40_retry_writers_probe.py` (evidence
+   `reports/evidence/fix12/agent-40/retry_writers_probe.json` + disasm):
+   only `+0x3f0` writer `0x144e134b7` (callers `0x144e0dfe8`/`0x144e0e049`
+   `dl=1`, `0x144e0e3c5` tail-jmp `dl=0`), `ResetProgressForNewGame`
+   `0x144e106f0` never writes `+0x3f0`, and the 16-case post-reset outcome
+   table (`""` 8, `From=NewGame?` 6, `From=Continue?` 2). Remaining live
+   check: writer hit timing at each result (`B_RETRY_OPTION_BYTES` /
+   `B_RUNTIME_CAPTURE`).
 4. `retry_text_override_key` / U16: resolve `ResolveRetryButtonText` override
    behavior (p04 U16 blocker) plus CS_Menu_Exit direct trigger (Q6 residual).
 

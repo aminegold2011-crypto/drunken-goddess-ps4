@@ -1,0 +1,40 @@
+{
+  "schema": "dgps4.scan_refs/1",
+  "pattern": "BP_SkillEffect_RecoverByCoinFlip|GA_SkillEffect_RecoverByCoinFlip",
+  "packages_scanned": 3672,
+  "packages_failed": 0,
+  "matching_packages": 2,
+  "errors": [],
+  "matches": [
+    {
+      "file": "Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip.uasset",
+      "matched_names": [
+        "ExecuteUbergraph_GA_SkillEffect_RecoverByCoinFlip",
+        "GA_SkillEffect_RecoverByCoinFlip_C",
+        "Default__GA_SkillEffect_RecoverByCoinFlip_C",
+        "/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/Ability/GA_SkillEffect_RecoverByCoinFlip"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "GA_SkillEffect_RecoverByCoinFlip_C",
+        "ExecuteUbergraph_GA_SkillEffect_RecoverByCoinFlip",
+        "Default__GA_SkillEffect_RecoverByCoinFlip_C"
+      ]
+    },
+    {
+      "file": "Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip.uasset",
+      "matched_names": [
+        "ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip",
+        "BP_SkillEffect_RecoverByCoinFlip_C",
+        "Default__BP_SkillEffect_RecoverByCoinFlip_C",
+        "/Game/Bacchus/Gameplay/MainGame/SkillItem/Skill/BP_SkillEffect_RecoverByCoinFlip"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "BP_SkillEffect_RecoverByCoinFlip_C",
+        "Default__BP_SkillEffect_RecoverByCoinFlip_C",
+        "ExecuteUbergraph_BP_SkillEffect_RecoverByCoinFlip"
+      ]
+    }
+  ]
+}
