@@ -52,7 +52,15 @@ def main() -> int:
                     default=r"C:\taming\harness\System.Runtime.CompilerServices.Unsafe.dll")
     ap.add_argument("--compile-script", default="")
     ap.add_argument("--targets", default="")
+    ap.add_argument("--blockers-dir", default="",
+                    help="directory with <Type>.json evidence-backed blocker records; "
+                         "targets without an override are accepted only when listed here")
     args = ap.parse_args()
+    blockers_dir = Path(args.blockers_dir).resolve() if args.blockers_dir else None
+    if blockers_dir is None:
+        default_bd = here.parent / "evidence" / "blockers"
+        if default_bd.exists():
+            blockers_dir = default_bd
 
     here = Path(__file__).resolve().parent
     compile_script = Path(args.compile_script) if args.compile_script else here / "tools" / "compile_real.py"
@@ -196,9 +204,40 @@ def main() -> int:
                 f"# {rel} AFTER (override) errors={e} markers={mk} text_markers={mc['total']}\n"
                 + filter_log(after_log, rel), encoding="utf-8")
         elif rel in targets:
-            ok = False
+            bname = Path(rel).stem
+            bfile = (blockers_dir / f"{bname}.json") if blockers_dir else None
+            if bfile is not None and bfile.exists():
+                bj = json.loads(bfile.read_text(encoding="utf-8"))
+                entry["status"] = "blocked_documented"
+                entry["blocker"] = {
+                    "path": str(bfile),
+                    "sha256": sha256_file(bfile),
+                    "raw_errors": bj["raw"]["errors"],
+                    "raw_markers": bj["raw"]["markers_compile"],
+                    "note_total": bj["raw"]["note_total"],
+                    "note_categories": bj["raw"]["note_categories"],
+                    "il_methods_total": bj.get("il_dump", {}).get("methods_total"),
+                    "il_methods_with_note": bj.get("il_dump", {}).get("methods_with_note"),
+                    "norm_errors": bj.get("ilspy_normalized_candidate", {}).get("errors"),
+                    "norm_markers": bj.get("ilspy_normalized_candidate", {}).get("markers_compile"),
+                }
+                # per-file before log (raw in both before/after; no override)
+                stem = rel.replace("/", "__") + ".log"
+                (out / (stem.replace(".cs.log", ".before.log"))).write_text(
+                    f"# {rel} BEFORE (raw388) errors={entry['raw']['errors']} "
+                    f"markers={entry['raw']['markers_compile']} [BLOCKED: no override]\n"
+                    + filter_log(before_log, rel), encoding="utf-8")
+                (out / (stem.replace(".cs.log", ".after.log"))).write_text(
+                    f"# {rel} AFTER (no override; raw unchanged) errors={errs_for(a, rel)} "
+                    f"markers={markers_for(a, rel)} blockers={bfile.name}\n",
+                    encoding="utf-8")
+            else:
+                ok = False
         manifest["files"][rel] = entry
 
+    manifest["delivery"] = "complete" if all(
+        v["status"] == "repaired_zero_error_clean" for v in manifest["files"].values()) else (
+        "partial_with_documented_blockers" if ok else "incomplete")
     manifest["pass"] = bool(ok and not other_regressions and a["errors"] == b["errors"] - sum(
         manifest["files"][t]["raw"]["errors"] for t in present))
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

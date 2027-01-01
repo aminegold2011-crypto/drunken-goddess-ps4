@@ -1,0 +1,1564 @@
+{
+  "file": "MassageTutorial.cs",
+  "type": "MassageTutorial",
+  "status": "blocked_il_loss",
+  "raw": {
+    "path": "C:\\taming\\harness\\combined\\MassageTutorial.cs",
+    "sha256": "dde64cd67ac3ce85d0b3a97ea6ef03bf50c4d7fc817dd43229bc98148e34e845",
+    "bytes": 166577,
+    "lines": 5940,
+    "errors": 329,
+    "markers_compile": 639,
+    "marker_text_counts": {
+      "//IL_": 361,
+      "NoteDecompilerIssue": 194,
+      "Method not found @": 84
+    },
+    "note_categories": {
+      "Method not found @address": 84,
+      "Unmanaged memory load (IL-lost load)": 80,
+      "Indirect call (unresolved target)": 17,
+      "Unknown call target": 6,
+      "Indirect jump (unresolved switch/target)": 4,
+      "Not implemented instruction": 2,
+      "Invalid instruction": 1
+    },
+    "note_total": 194
+  },
+  "il_dump": {
+    "path": "C:\\taming\\tam09\\il\\MassageTutorial.il.txt",
+    "sha256": "958a5b0f91211be9e7b8a290e7b9e059cc099be7ae9c2aa42c9dcb572a0a629c",
+    "bytes": 577671,
+    "methods_total": 158,
+    "methods_with_note": 55,
+    "methods_without_note": 103,
+    "note_calls": 233,
+    "il_loss_occurrences": {
+      "Not implemented instruction": 2,
+      "Indirect jump": 4,
+      "Indirect call": 17,
+      "Unknown call target": 6,
+      "Invalid instruction": 1,
+      "Unmanaged memory load": 78,
+      "Method not found @": 83
+    },
+    "worst_methods": [
+      {
+        "name": "MassageTutorial::BuildUI",
+        "note_calls": 48,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 29,
+          "Method not found @address": 16,
+          "Indirect call (unresolved target)": 1,
+          "Warning: Method ends with non empty stack (-98), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)",
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]",
+          "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::ApplyTexts",
+        "note_calls": 23,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 10,
+          "Method not found @address": 10,
+          "Indirect call (unresolved target)": 2,
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v1052 @ r8_v24+2A8] (should have been resolved before IL gen)",
+          "Indirect call: [v871 @ r8_v11+5E8] (should have been resolved before IL gen)",
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v1009 @ r8_v22 (Il2CppClass<UnityEngine.UI.Text>)+5F0]",
+          "Unmanaged memory load: [v384 @ rdx_v55+40]"
+        ]
+      },
+      {
+        "name": "'<GuideTip>d__82'::MoveNext",
+        "note_calls": 16,
+        "note_categories": {
+          "Method not found @address": 8,
+          "Unmanaged memory load (IL-lost load)": 4,
+          "Indirect call (unresolved target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18] (should have been resolved before IL gen)",
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v507 @ rdx_v35 (Il2CppClass<System.Object[]>)+40]",
+          "Unmanaged memory load: [v702 @ rdx_v33 (Il2CppClass<System.Object[]>)+40]",
+          "Unmanaged memory load: [v794 @ rdx_v31 (Il2CppClass<System.Object[]>)+40]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::IsCalm",
+        "note_calls": 14,
+        "note_categories": {
+          "Method not found @address": 9,
+          "Unmanaged memory load (IL-lost load)": 5
+        },
+        "lost_messages": [
+          "Method not found @180502690",
+          "Method not found @180502790",
+          "Method not found @1805027D0",
+          "Method not found @180502850",
+          "Unmanaged memory load: [v111 @ rax_v47+20]",
+          "Unmanaged memory load: [v112 @ rax_v48+D9]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::VisibleRect",
+        "note_calls": 11,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 5,
+          "Indirect call (unresolved target)": 3,
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+5D8] (should have been resolved before IL gen)",
+          "Indirect call: [v252 @ rdx_v10 (Il2CppClass<UnityEngine.UI.Graphic>)+628] (should have been resolved before IL gen)",
+          "Indirect call: [v282 @ rdx_v12 (Il2CppClass<UnityEngine.UI.Graphic>)+658] (should have been resolved before IL gen)",
+          "Method not found @1811B2C80",
+          "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+130]",
+          "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+C8]"
+        ]
+      },
+      {
+        "name": "'<DoStep>d__86'::MoveNext",
+        "note_calls": 7,
+        "note_categories": {
+          "Indirect call (unresolved target)": 6,
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)",
+          "Indirect call: [v154 @ rcx_v13 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)",
+          "Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)",
+          "Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)",
+          "Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+          "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+        ]
+      },
+      {
+        "name": "MassageTutorial::Update",
+        "note_calls": 6,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [v225 @ rbx_v26 (UnityEngine.Object)+20]",
+          "Unmanaged memory load: [v396 @ rax_v40+54]",
+          "Unmanaged memory load: [v397 @ rax_v36+1C]",
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::CreateImage",
+        "note_calls": 6,
+        "note_categories": {
+          "Method not found @address": 4,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::CreateText",
+        "note_calls": 6,
+        "note_categories": {
+          "Method not found @address": 4,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::ApplyHole",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 4,
+          "Warning: Method ends with non empty stack (-A8), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v191 @ rcx_v6 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+          "Unmanaged memory load: [v192 @ rax_v6 (Il2CppStaticFields<UnityEngine.Vector2>)+C]",
+          "Unmanaged memory load: [v347 @ rax_v31 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+          "Unmanaged memory load: [v349 @ rcx_v26 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+          "Warning: Method ends with non empty stack (-A8), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::ScreenBounds",
+        "note_calls": 5,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Indirect call (unresolved target)": 1,
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-180), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v869 @ r8_v14 (Il2CppClass<UnityEngine.Behaviour>)+298] (should have been resolved before IL gen)",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v852 @ rax_v41+C]",
+          "Warning: Method ends with non empty stack (-180), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<CardInRoutine>d__120'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      }
+    ],
+    "methods": [
+      {
+        "name": "TipDef::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::.cctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::'<Start>b__79_0'",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A72C2]"
+        ]
+      },
+      {
+        "name": "'<>c'::'<Replay>b__80_0'",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A72C3]"
+        ]
+      },
+      {
+        "name": "'<>c'::'<GuideRoutine>b__81_11'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::'<ArousalRects>b__98_0'",
+        "note_calls": 1,
+        "note_categories": {
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9E0"
+        ]
+      },
+      {
+        "name": "'<>c'::'<BondRects>b__99_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::'<PainRects>b__113_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::'<StiffRects>b__114_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__10'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__12'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__13'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__1'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__2'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__14'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__3'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__15'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__16'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__4'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__5'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__6'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__7'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__17'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__18'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__8'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass81_0'::'<GuideRoutine>b__9'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CardInRoutine>d__120'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CardInRoutine>d__120'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CardInRoutine>d__120'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CardInRoutine>d__120'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CardInRoutine>d__120'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<CardInRoutine>d__120'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<ClickStep>d__85'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<ClickStep>d__85'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<ClickStep>d__85'::MoveNext",
+        "note_calls": 1,
+        "note_categories": {
+          "Indirect call (unresolved target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: v220.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+        ]
+      },
+      {
+        "name": "'<ClickStep>d__85'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<ClickStep>d__85'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<ClickStep>d__85'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CloseRoutine>d__132'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CloseRoutine>d__132'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CloseRoutine>d__132'::MoveNext",
+        "note_calls": 1,
+        "note_categories": {
+          "Indirect call (unresolved target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: v97.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+        ]
+      },
+      {
+        "name": "'<CloseRoutine>d__132'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CloseRoutine>d__132'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<CloseRoutine>d__132'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<DoStep>d__86'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<DoStep>d__86'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<DoStep>d__86'::MoveNext",
+        "note_calls": 7,
+        "note_categories": {
+          "Indirect call (unresolved target)": 6,
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)",
+          "Indirect call: [v154 @ rcx_v13 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)",
+          "Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)",
+          "Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)",
+          "Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+          "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+        ]
+      },
+      {
+        "name": "'<DoStep>d__86'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<DoStep>d__86'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<DoStep>d__86'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeRoot>d__131'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeRoot>d__131'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeRoot>d__131'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeRoot>d__131'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeRoot>d__131'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<FadeRoot>d__131'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FollowSceneFade>d__130'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FollowSceneFade>d__130'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FollowSceneFade>d__130'::MoveNext",
+        "note_calls": 1,
+        "note_categories": {
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Method not found @1803EDD20"
+        ]
+      },
+      {
+        "name": "'<FollowSceneFade>d__130'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FollowSceneFade>d__130'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<FollowSceneFade>d__130'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GuideRoutine>d__81'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GuideRoutine>d__81'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GuideRoutine>d__81'::MoveNext",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v64 @ rcx_v3 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v62 @ rdx_v1+59235C+v31 @ rax_v2 (System.Int32)*4]"
+        ]
+      },
+      {
+        "name": "'<GuideRoutine>d__81'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GuideRoutine>d__81'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<GuideRoutine>d__81'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GuideTip>d__82'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GuideTip>d__82'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GuideTip>d__82'::MoveNext",
+        "note_calls": 16,
+        "note_categories": {
+          "Method not found @address": 8,
+          "Unmanaged memory load (IL-lost load)": 4,
+          "Indirect call (unresolved target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18] (should have been resolved before IL gen)",
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v507 @ rdx_v35 (Il2CppClass<System.Object[]>)+40]",
+          "Unmanaged memory load: [v702 @ rdx_v33 (Il2CppClass<System.Object[]>)+40]",
+          "Unmanaged memory load: [v794 @ rdx_v31 (Il2CppClass<System.Object[]>)+40]"
+        ]
+      },
+      {
+        "name": "'<GuideTip>d__82'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GuideTip>d__82'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<GuideTip>d__82'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<TipRoutine>d__91'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<TipRoutine>d__91'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<TipRoutine>d__91'::MoveNext",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v50 @ rdx_v1+59415C+v31 @ rax_v2 (System.Int32)*4]"
+        ]
+      },
+      {
+        "name": "'<TipRoutine>d__91'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<TipRoutine>d__91'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<TipRoutine>d__91'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<WaitMassage>d__83'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<WaitMassage>d__83'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<WaitMassage>d__83'::MoveNext",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v56 @ rdx_v2 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v53 @ rcx_v2+595AC0+v31 @ rax_v2 (System.Int32)*4]"
+        ]
+      },
+      {
+        "name": "'<WaitMassage>d__83'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<WaitMassage>d__83'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<WaitMassage>d__83'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::get_Instance",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::set_Instance",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::get_IsRunning",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::get_BlocksOrders",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::get_IsGuiding",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::get_SuppressRejection",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::get_Session",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::Awake",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::OnDestroy",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::Start",
+        "note_calls": 2,
+        "note_categories": {
+          "Method not found @address": 2
+        },
+        "lost_messages": [
+          "Method not found @1807F5DA0"
+        ]
+      },
+      {
+        "name": "MassageTutorial::Replay",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::GuideRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::GuideTip",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::WaitMassage",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::EndGuide",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::ClickStep",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::DoStep",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::Update",
+        "note_calls": 6,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [v225 @ rbx_v26 (UnityEngine.Object)+20]",
+          "Unmanaged memory load: [v396 @ rax_v40+54]",
+          "Unmanaged memory load: [v397 @ rax_v36+1C]",
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::HandlePartChanged",
+        "note_calls": 2,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @180502750",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::QueueTip",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::TipRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::IsCalm",
+        "note_calls": 14,
+        "note_categories": {
+          "Method not found @address": 9,
+          "Unmanaged memory load (IL-lost load)": 5
+        },
+        "lost_messages": [
+          "Method not found @180502690",
+          "Method not found @180502790",
+          "Method not found @1805027D0",
+          "Method not found @180502850",
+          "Unmanaged memory load: [v111 @ rax_v47+20]",
+          "Unmanaged memory load: [v112 @ rax_v48+D9]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::Seen",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::MarkSeen",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::Area",
+        "note_calls": 1,
+        "note_categories": {
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)"
+        ]
+      },
+      {
+        "name": "MassageTutorial::GaugeRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::AutoGaugeRects",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::ArousalRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::BondRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::SMRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::AutoSMRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::PickPart",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::ListRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::AutoListRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::SlotRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::AutoSlotRects",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::ConfirmRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::AutoConfirmRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::ClothesRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::AutoClothesRects",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::NextRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::AutoNextRects",
+        "note_calls": 2,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9E0",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::PainRects",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v44 @ rcx_v3 (Il2CppClass<MassageTutorial+<>c>)+B8]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::StiffRects",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::PartRects",
+        "note_calls": 1,
+        "note_categories": {
+          "Indirect call (unresolved target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: [match @ rcx (System.Func`2<System.String, System.Boolean>)+18] (should have been resolved before IL gen)"
+        ]
+      },
+      {
+        "name": "MassageTutorial::BuildUI",
+        "note_calls": 48,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 29,
+          "Method not found @address": 16,
+          "Indirect call (unresolved target)": 1,
+          "Warning: Method ends with non empty stack (-98), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v2499 @ r8_v68 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)",
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [this @ rcx (MassageTutorial)+B4]",
+          "Unmanaged memory load: [this @ rcx (MassageTutorial)+B8]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::ShowCard",
+        "note_calls": 2,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::ApplyTexts",
+        "note_calls": 23,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 10,
+          "Method not found @address": 10,
+          "Indirect call (unresolved target)": 2,
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v1052 @ r8_v24+2A8] (should have been resolved before IL gen)",
+          "Indirect call: [v871 @ r8_v11+5E8] (should have been resolved before IL gen)",
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v1009 @ r8_v22 (Il2CppClass<UnityEngine.UI.Text>)+5F0]",
+          "Unmanaged memory load: [v384 @ rdx_v55+40]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::Localized",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::CardInRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::CardPosition",
+        "note_calls": 3,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+20+v206 @ rdx_v7*8]",
+          "Unmanaged memory load: [v91 @ rax_v12 (UnityEngine.Vector2[])+24+v206 @ rdx_v7*8]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::SetHole",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::ApplyHole",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 4,
+          "Warning: Method ends with non empty stack (-A8), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v191 @ rcx_v6 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+          "Unmanaged memory load: [v192 @ rax_v6 (Il2CppStaticFields<UnityEngine.Vector2>)+C]",
+          "Unmanaged memory load: [v347 @ rax_v31 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+          "Unmanaged memory load: [v349 @ rcx_v26 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+          "Warning: Method ends with non empty stack (-A8), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::SetRect",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::ScreenBounds",
+        "note_calls": 5,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Indirect call (unresolved target)": 1,
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-180), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v869 @ r8_v14 (Il2CppClass<UnityEngine.Behaviour>)+298] (should have been resolved before IL gen)",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v852 @ rax_v41+C]",
+          "Warning: Method ends with non empty stack (-180), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::VisibleRect",
+        "note_calls": 11,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 5,
+          "Indirect call (unresolved target)": 3,
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+5D8] (should have been resolved before IL gen)",
+          "Indirect call: [v252 @ rdx_v10 (Il2CppClass<UnityEngine.UI.Graphic>)+628] (should have been resolved before IL gen)",
+          "Indirect call: [v282 @ rdx_v12 (Il2CppClass<UnityEngine.UI.Graphic>)+658] (should have been resolved before IL gen)",
+          "Method not found @1811B2C80",
+          "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+130]",
+          "Unmanaged memory load: [v119 @ r9_v1 (Il2CppClass<UnityEngine.UI.Graphic>)+C8]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::LateUpdate",
+        "note_calls": 2,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @1803B1560",
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "MassageTutorial::FollowSceneFade",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::FadeRoot",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::CloseRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::Stretch",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::CreateImage",
+        "note_calls": 6,
+        "note_categories": {
+          "Method not found @address": 4,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::CreateText",
+        "note_calls": 6,
+        "note_categories": {
+          "Method not found @address": 4,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::.ctor",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [181F45A80]"
+        ]
+      },
+      {
+        "name": "MassageTutorial::'<EndGuide>b__84_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::'<BuildUI>b__116_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::'<BuildUI>b__116_1'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::'<BuildUI>b__116_2'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "MassageTutorial::'<ScreenBounds>g__Add|126_0'",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+10]",
+          "Unmanaged memory load: [ @ r9 (<>c__DisplayClass126_0&)+18]"
+        ]
+      }
+    ]
+  },
+  "ilspy_normalized_candidate": {
+    "path": "taming/tam09/wip_partial/norm/MassageTutorial.norm.cs",
+    "sha256": "f616cddb908bb722f42ebd9c31a73b7fb39f85e050f02abe8e2bb4dcbdc827fc",
+    "bytes": 161228,
+    "lines": 5598,
+    "errors": 400,
+    "markers_compile": 278,
+    "error_codes": {
+      "CS0030": 181,
+      "CS0122": 78,
+      "CS1061": 50,
+      "CS0019": 24,
+      "CS0266": 22,
+      "CS0029": 14,
+      "CS1503": 6,
+      "CS1661": 3,
+      "CS1678": 3,
+      "CS0023": 3,
+      "CS1510": 3,
+      "CS0037": 3,
+      "CS0246": 2,
+      "CS0117": 2,
+      "CS0103": 2,
+      "CS0165": 1,
+      "CS1620": 1,
+      "CS0201": 1,
+      "CS0104": 1
+    },
+    "note_categories": {
+      "Method not found @address": 84,
+      "Unmanaged memory load (IL-lost load)": 80,
+      "Indirect call (unresolved target)": 17,
+      "Unknown call target": 6,
+      "Indirect jump (unresolved switch/target)": 4,
+      "Not implemented instruction": 2,
+      "Invalid instruction": 1
+    }
+  }
+}

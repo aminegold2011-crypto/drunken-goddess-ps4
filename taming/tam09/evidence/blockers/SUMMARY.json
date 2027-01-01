@@ -1,0 +1,73 @@
+{
+  "ArinRequest": {
+    "raw_errors": 374,
+    "raw_markers": 873,
+    "note_total": 271,
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 135,
+      "Method not found @address": 116,
+      "Indirect call (unresolved target)": 9,
+      "Unknown call target": 8,
+      "Not implemented instruction": 2,
+      "Indirect jump (unresolved switch/target)": 1
+    },
+    "norm_errors": 420,
+    "norm_markers": 387,
+    "il_methods_total": 229,
+    "il_methods_with_note": 64,
+    "il_note_calls": 327
+  },
+  "ActionListPanel": {
+    "raw_errors": 329,
+    "raw_markers": 534,
+    "note_total": 154,
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 84,
+      "Method not found @address": 60,
+      "Not implemented instruction": 3,
+      "Indirect jump (unresolved switch/target)": 3,
+      "Unknown call target": 2,
+      "Indirect call (unresolved target)": 2
+    },
+    "norm_errors": 334,
+    "norm_markers": 214,
+    "il_methods_total": 26,
+    "il_methods_with_note": 18,
+    "il_note_calls": 165
+  },
+  "MassageTutorial": {
+    "raw_errors": 329,
+    "raw_markers": 639,
+    "note_total": 194,
+    "note_categories": {
+      "Method not found @address": 84,
+      "Unmanaged memory load (IL-lost load)": 80,
+      "Indirect call (unresolved target)": 17,
+      "Unknown call target": 6,
+      "Indirect jump (unresolved switch/target)": 4,
+      "Not implemented instruction": 2,
+      "Invalid instruction": 1
+    },
+    "norm_errors": 400,
+    "norm_markers": 278,
+    "il_methods_total": 158,
+    "il_methods_with_note": 55,
+    "il_note_calls": 233
+  },
+  "ExpressionResolver": {
+    "raw_errors": 288,
+    "raw_markers": 543,
+    "note_total": 159,
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 149,
+      "Not implemented instruction": 5,
+      "Indirect jump (unresolved switch/target)": 3,
+      "Method not found @address": 2
+    },
+    "norm_errors": 288,
+    "norm_markers": 161,
+    "il_methods_total": 43,
+    "il_methods_with_note": 31,
+    "il_note_calls": 166
+  }
+}

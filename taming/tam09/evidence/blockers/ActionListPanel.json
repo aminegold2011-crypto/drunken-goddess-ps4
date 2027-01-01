@@ -1,0 +1,512 @@
+{
+  "file": "ActionListPanel.cs",
+  "type": "ActionListPanel",
+  "status": "blocked_il_loss",
+  "raw": {
+    "path": "C:\\taming\\harness\\combined\\ActionListPanel.cs",
+    "sha256": "20b7094c1eb774d0a5dee790ed9f0e8c6e343e44c1b3189c9a4ebc2a92390e2b",
+    "bytes": 100492,
+    "lines": 2724,
+    "errors": 329,
+    "markers_compile": 534,
+    "marker_text_counts": {
+      "//IL_": 320,
+      "NoteDecompilerIssue": 154,
+      "Method not found @": 60
+    },
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 84,
+      "Method not found @address": 60,
+      "Not implemented instruction": 3,
+      "Indirect jump (unresolved switch/target)": 3,
+      "Unknown call target": 2,
+      "Indirect call (unresolved target)": 2
+    },
+    "note_total": 154
+  },
+  "il_dump": {
+    "path": "C:\\taming\\tam09\\il\\ActionListPanel.il.txt",
+    "sha256": "483a0b1b769269778c7fdc5939c4a50b2fa940b89696f10462bca69370e68279",
+    "bytes": 236364,
+    "methods_total": 26,
+    "methods_with_note": 18,
+    "methods_without_note": 8,
+    "note_calls": 165,
+    "il_loss_occurrences": {
+      "Not implemented instruction": 3,
+      "Indirect jump": 3,
+      "Indirect call": 2,
+      "Unknown call target": 2,
+      "Invalid instruction": 0,
+      "Unmanaged memory load": 84,
+      "Method not found @": 60
+    },
+    "worst_methods": [
+      {
+        "name": "ActionListPanel::BuildHeader",
+        "note_calls": 54,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 29,
+          "Method not found @address": 22,
+          "Indirect call (unresolved target)": 2,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v1840 @ r8_v47 (System.IntPtr)+2A8] (should have been resolved before IL gen)",
+          "Indirect call: [v1842 @ r8_v49 (System.IntPtr)+2C8] (should have been resolved before IL gen)",
+          "Indirect jump: v973 @ rax_v169 (should have been resolved before IL gen)",
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [this @ rcx (ActionListPanel)+74]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::BuildHeaderTools",
+        "note_calls": 38,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 21,
+          "Method not found @address": 16,
+          "Warning: Method ends with non empty stack (-F0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [181F44D70]",
+          "Unmanaged memory load: [181F45020]",
+          "Unmanaged memory load: [this @ rcx (ActionListPanel)+B4]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::BuildFooterButton",
+        "note_calls": 24,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 14,
+          "Method not found @address": 9,
+          "Warning: Method ends with non empty stack (-F8), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [181F45760]",
+          "Unmanaged memory load: [this @ rcx (ActionListPanel)+E0]",
+          "Unmanaged memory load: [v1066 @ rdx_v66 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::AddEntrySpacer",
+        "note_calls": 13,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 8,
+          "Method not found @address": 5
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v236 @ rdx_v5 (Il2CppClass<UnityEngine.RectTransform>)+18]",
+          "Unmanaged memory load: [v510 @ rdx_v32 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v538 @ rdx_v30 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::CreateLabel",
+        "note_calls": 6,
+        "note_categories": {
+          "Method not found @address": 4,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v156 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v316 @ rdx_v25 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::ShowCustomEntries",
+        "note_calls": 5,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-130), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18105E850",
+          "Warning: Method ends with non empty stack (-130), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::ClearEntries",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-60), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v217 @ rcx_v4 (UnityEngine.Component)+18]",
+          "Unmanaged memory load: [v217 @ rcx_v4 (UnityEngine.Component)+1C]",
+          "Warning: Method ends with non empty stack (-60), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::.ctor",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 5
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [181F44CC0]",
+          "Unmanaged memory load: [181F45020]",
+          "Unmanaged memory load: [181F45730]",
+          "Unmanaged memory load: [181F45770]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::ShowPart",
+        "note_calls": 4,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-E8), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v1057 @ rax_v75 (System.Collections.Generic.List`1<MassageActionInfo>+Enumerator<MassageActionInfo>)+20]",
+          "Warning: Method ends with non empty stack (-E8), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::get_ContentRect",
+        "note_calls": 2,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9E0",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::RefreshLevel",
+        "note_calls": 2,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::SetFooterButton",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      }
+    ],
+    "methods": [
+      {
+        "name": "ActionListPanel::get_Instance",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::set_Instance",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::get_IsOpen",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::get_ContentRect",
+        "note_calls": 2,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9E0",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::get_CurrentPart",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::Awake",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::OnDestroy",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::ShowPart",
+        "note_calls": 4,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-E8), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v1057 @ rax_v75 (System.Collections.Generic.List`1<MassageActionInfo>+Enumerator<MassageActionInfo>)+20]",
+          "Warning: Method ends with non empty stack (-E8), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::ShowCustomEntries",
+        "note_calls": 5,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-130), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18105E850",
+          "Warning: Method ends with non empty stack (-130), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::SetFooterButton",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::SetFooterInteractable",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::BuildFooterButton",
+        "note_calls": 24,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 14,
+          "Method not found @address": 9,
+          "Warning: Method ends with non empty stack (-F8), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [181F45760]",
+          "Unmanaged memory load: [this @ rcx (ActionListPanel)+E0]",
+          "Unmanaged memory load: [v1066 @ rdx_v66 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::SetResetInteractable",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::SetHeaderTools",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::SetTitleColor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::SetLevelVisible",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::Hide",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::RefreshLevel",
+        "note_calls": 2,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ActionListPanel::ClearEntries",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-60), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v217 @ rcx_v4 (UnityEngine.Component)+18]",
+          "Unmanaged memory load: [v217 @ rcx_v4 (UnityEngine.Component)+1C]",
+          "Warning: Method ends with non empty stack (-60), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ActionListPanel::AddEntrySpacer",
+        "note_calls": 13,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 8,
+          "Method not found @address": 5
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v236 @ rdx_v5 (Il2CppClass<UnityEngine.RectTransform>)+18]",
+          "Unmanaged memory load: [v510 @ rdx_v32 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v538 @ rdx_v30 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::BuildHeader",
+        "note_calls": 54,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 29,
+          "Method not found @address": 22,
+          "Indirect call (unresolved target)": 2,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v1840 @ r8_v47 (System.IntPtr)+2A8] (should have been resolved before IL gen)",
+          "Indirect call: [v1842 @ r8_v49 (System.IntPtr)+2C8] (should have been resolved before IL gen)",
+          "Indirect jump: v973 @ rax_v169 (should have been resolved before IL gen)",
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [this @ rcx (ActionListPanel)+74]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::BuildHeaderTools",
+        "note_calls": 38,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 21,
+          "Method not found @address": 16,
+          "Warning: Method ends with non empty stack (-F0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [181F44D70]",
+          "Unmanaged memory load: [181F45020]",
+          "Unmanaged memory load: [this @ rcx (ActionListPanel)+B4]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::CreateLabel",
+        "note_calls": 6,
+        "note_categories": {
+          "Method not found @address": 4,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v156 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v316 @ rdx_v25 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::.ctor",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 5
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [181F44CC0]",
+          "Unmanaged memory load: [181F45020]",
+          "Unmanaged memory load: [181F45730]",
+          "Unmanaged memory load: [181F45770]"
+        ]
+      },
+      {
+        "name": "ActionListPanel::'<BuildFooterButton>b__54_0'",
+        "note_calls": 1,
+        "note_categories": {
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v12 @ rax_v1 (System.IntPtr) (should have been resolved before IL gen)"
+        ]
+      },
+      {
+        "name": "ActionListPanel::'<BuildHeaderTools>b__64_0'",
+        "note_calls": 1,
+        "note_categories": {
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v12 @ rax_v1 (System.IntPtr) (should have been resolved before IL gen)"
+        ]
+      }
+    ]
+  },
+  "ilspy_normalized_candidate": {
+    "path": "taming/tam09/wip_partial/norm/ActionListPanel.norm.cs",
+    "sha256": "638c0708240a926edd320fd96ca57b52b2bd75dc4da505f7c281b4cdac423afc",
+    "bytes": 90066,
+    "lines": 2422,
+    "errors": 334,
+    "markers_compile": 214,
+    "error_codes": {
+      "CS0030": 235,
+      "CS1061": 26,
+      "CS0037": 26,
+      "CS0029": 25,
+      "CS0266": 12,
+      "CS0019": 7,
+      "CS0023": 1,
+      "CS0103": 1,
+      "CS0201": 1
+    },
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 84,
+      "Method not found @address": 60,
+      "Not implemented instruction": 3,
+      "Indirect jump (unresolved switch/target)": 3,
+      "Unknown call target": 2,
+      "Indirect call (unresolved target)": 2
+    }
+  }
+}

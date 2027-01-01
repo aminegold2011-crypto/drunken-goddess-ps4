@@ -1,0 +1,2112 @@
+{
+  "file": "ArinRequest.cs",
+  "type": "ArinRequest",
+  "status": "blocked_il_loss",
+  "raw": {
+    "path": "C:\\taming\\harness\\combined\\ArinRequest.cs",
+    "sha256": "91cba3690f3b795517b585271ccef117206deee9d33b7a5b2802d12b2f3346d8",
+    "bytes": 224039,
+    "lines": 8049,
+    "errors": 374,
+    "markers_compile": 873,
+    "marker_text_counts": {
+      "//IL_": 486,
+      "NoteDecompilerIssue": 271,
+      "Method not found @": 116
+    },
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 135,
+      "Method not found @address": 116,
+      "Indirect call (unresolved target)": 9,
+      "Unknown call target": 8,
+      "Not implemented instruction": 2,
+      "Indirect jump (unresolved switch/target)": 1
+    },
+    "note_total": 271
+  },
+  "il_dump": {
+    "path": "C:\\taming\\tam09\\il\\ArinRequest.il.txt",
+    "sha256": "d8717aa11b5913ab4c4709f44a6a8826524e553e4b8dabcd140f2d2e7290a4ce",
+    "bytes": 744547,
+    "methods_total": 229,
+    "methods_with_note": 64,
+    "methods_without_note": 165,
+    "note_calls": 327,
+    "il_loss_occurrences": {
+      "Not implemented instruction": 2,
+      "Indirect jump": 1,
+      "Indirect call": 9,
+      "Unknown call target": 8,
+      "Invalid instruction": 0,
+      "Unmanaged memory load": 133,
+      "Method not found @": 116
+    },
+    "worst_methods": [
+      {
+        "name": "ArinRequest::BuildMemo",
+        "note_calls": 30,
+        "note_categories": {
+          "Method not found @address": 19,
+          "Unmanaged memory load (IL-lost load)": 10,
+          "Warning: Method ends with non empty stack (-68), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Method not found @1803EDE40",
+          "Unmanaged memory load: [this @ rcx (ArinRequest)+54]",
+          "Unmanaged memory load: [v1057 @ rdx_v117 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ArinRequest::BuildTalkButton",
+        "note_calls": 27,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 20,
+          "Method not found @address": 4,
+          "Indirect call (unresolved target)": 2,
+          "Warning: Method ends with non empty stack (-58), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v1601 @ r8_v38 (Il2CppClass<UnityEngine.Object>)+2A8] (should have been resolved before IL gen)",
+          "Indirect call: [v1634 @ r8_v41 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v1410 @ rdx_v79 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v1438 @ rdx_v77 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ArinRequest::RefreshMemo",
+        "note_calls": 26,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 18,
+          "Indirect call (unresolved target)": 4,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-B8), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v833 @ r8_v18+5E8] (should have been resolved before IL gen)",
+          "Indirect call: [v839 @ r8_v20 (System.Collections.Generic.List`1<System.Object>)+2A8] (should have been resolved before IL gen)",
+          "Indirect call: [v841 @ r8_v24+5E8] (should have been resolved before IL gen)",
+          "Indirect call: [v861 @ r8_v26 (System.Collections.Generic.List`1<System.Object>)+2A8] (should have been resolved before IL gen)",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v565 @ r8_v12 (Il2CppClass<UnityEngine.UI.Text>)+5E8]"
+        ]
+      },
+      {
+        "name": "'<MemoOutRoutine>d__176'::MoveNext",
+        "note_calls": 21,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 20,
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Method not found @1803B1560",
+          "Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]",
+          "Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+178]",
+          "Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+D8]",
+          "Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+E8]",
+          "Unmanaged memory load: [v598 @ rax_v16 (Il2CppClass<UnityEngine.Vector3>)+B8]"
+        ]
+      },
+      {
+        "name": "ArinRequest::Generate",
+        "note_calls": 15,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 10,
+          "Method not found @address": 4,
+          "Warning: Method ends with non empty stack (-110), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v1056 @ stack_8 (System.Object)+20]",
+          "Unmanaged memory load: [v1056 @ stack_8 (System.Object)+24]",
+          "Unmanaged memory load: [v1056 @ stack_8 (System.Object)+28]",
+          "Unmanaged memory load: [v1056 @ stack_8 (System.Object)+B0]"
+        ]
+      },
+      {
+        "name": "ArinRequest::CanIssue",
+        "note_calls": 12,
+        "note_categories": {
+          "Method not found @address": 8,
+          "Unmanaged memory load (IL-lost load)": 4
+        },
+        "lost_messages": [
+          "Method not found @180502790",
+          "Method not found @1805027D0",
+          "Method not found @180502850",
+          "Method not found @180512670",
+          "Unmanaged memory load: [v108 @ rax_v40+B0]",
+          "Unmanaged memory load: [v109 @ rax_v37+20]"
+        ]
+      },
+      {
+        "name": "ArinRequest::UpdateIdleTalkButton",
+        "note_calls": 9,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 7,
+          "Indirect call (unresolved target)": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v499 @ rdx_v18+5D8] (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v175 @ rax_v36 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]",
+          "Unmanaged memory load: [v62 @ rdi_v1 (UnityEngine.Object)+38]",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::Generate",
+        "note_calls": 9,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 3,
+          "Warning: Method ends with non empty stack (-B0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @181004BF0",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [1829A6F7C]",
+          "Unmanaged memory load: [1829A6F9A]",
+          "Unmanaged memory load: [v844 @ rax_v95 (Il2CppClass<MassageStateManager>)+B8]",
+          "Warning: Method ends with non empty stack (-B0), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::TrackPose",
+        "note_calls": 6,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [1829A6F9A]",
+          "Unmanaged memory load: [v224 @ rax_v17+18]",
+          "Unmanaged memory load: [v98 @ rax_v21+18]",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::CreateText",
+        "note_calls": 6,
+        "note_categories": {
+          "Method not found @address": 4,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v159 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v326 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ArinRequest::ClearEntries",
+        "note_calls": 6,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 4,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-60), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v108 @ stack_-30+28]",
+          "Unmanaged memory load: [v81 @ rcx_v5 (ArinRequest)+1C]",
+          "Warning: Method ends with non empty stack (-60), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<TalkRoutine>d__142'::MoveNext",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Method not found @address": 2,
+          "Indirect call (unresolved target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: v89._size (System.Int32) (should have been resolved before IL gen)",
+          "Method not found @181004BF0",
+          "Method not found @181007A10",
+          "Unmanaged memory load: [v130 @ rax_v47 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]",
+          "Unmanaged memory load: [v132 @ rax_v18 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]"
+        ]
+      }
+    ],
+    "methods": [
+      {
+        "name": "Entry::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::.cctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::'<Judge>b__109_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c'::'<Judge>b__109_1'",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [methodInfo @ r8 (Il2CppMethodInfo)+10]",
+          "Unmanaged memory load: [methodInfo @ r8 (Il2CppMethodInfo)+18]"
+        ]
+      },
+      {
+        "name": "'<>c'::'<RequestList>b__156_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass102_0'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass102_0'::'<OnActionPlayed>b__0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass140_0'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass140_0'::'<BuildTalkOptions>b__0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass151_0'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass151_0'::'<Generate>b__0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass152_0'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass152_0'::'<Generate>b__0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass153_0'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass153_0'::'<CanRepeat>b__0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass165_0'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<>c__DisplayClass165_0'::'<HandleSelectionChanged>b__0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CutRoutine>d__135'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CutRoutine>d__135'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CutRoutine>d__135'::MoveNext",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [v121 @ rax_v39+20]"
+        ]
+      },
+      {
+        "name": "'<CutRoutine>d__135'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<CutRoutine>d__135'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<CutRoutine>d__135'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<DozeChoice>d__129'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<DozeChoice>d__129'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<DozeChoice>d__129'::MoveNext",
+        "note_calls": 3,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [v200 @ rax_v46+1C]"
+        ]
+      },
+      {
+        "name": "'<DozeChoice>d__129'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<DozeChoice>d__129'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<DozeChoice>d__129'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeMemoRoutine>d__172'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeMemoRoutine>d__172'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeMemoRoutine>d__172'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeMemoRoutine>d__172'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<FadeMemoRoutine>d__172'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<FadeMemoRoutine>d__172'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GreetingRoutine>d__95'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GreetingRoutine>d__95'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GreetingRoutine>d__95'::MoveNext",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v106 @ rsi_v15 (UnityEngine.Object)+20]"
+        ]
+      },
+      {
+        "name": "'<GreetingRoutine>d__95'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<GreetingRoutine>d__95'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<GreetingRoutine>d__95'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Hush>d__139'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Hush>d__139'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Hush>d__139'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Hush>d__139'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Hush>d__139'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<Hush>d__139'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<IssueRoutine>d__122'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<IssueRoutine>d__122'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<IssueRoutine>d__122'::MoveNext",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v54 @ rcx_v3 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v52 @ rdx_v1+562A60+v31 @ rax_v2 (System.Int32)*4]"
+        ]
+      },
+      {
+        "name": "'<IssueRoutine>d__122'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<IssueRoutine>d__122'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<IssueRoutine>d__122'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInAfterTip>d__173'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInAfterTip>d__173'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInAfterTip>d__173'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInAfterTip>d__173'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInAfterTip>d__173'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<MemoInAfterTip>d__173'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInRoutine>d__174'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInRoutine>d__174'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInRoutine>d__174'::MoveNext",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-48), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-48), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<MemoInRoutine>d__174'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoInRoutine>d__174'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<MemoInRoutine>d__174'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoOutRoutine>d__176'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoOutRoutine>d__176'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoOutRoutine>d__176'::MoveNext",
+        "note_calls": 21,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 20,
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Method not found @1803B1560",
+          "Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+170]",
+          "Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+178]",
+          "Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+D8]",
+          "Unmanaged memory load: [v35 @ rbx_v1 (UnityEngine.MonoBehaviour)+E8]",
+          "Unmanaged memory load: [v598 @ rax_v16 (Il2CppClass<UnityEngine.Vector3>)+B8]"
+        ]
+      },
+      {
+        "name": "'<MemoOutRoutine>d__176'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoOutRoutine>d__176'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<MemoOutRoutine>d__176'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoResultRoutine>d__175'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoResultRoutine>d__175'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoResultRoutine>d__175'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoResultRoutine>d__175'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<MemoResultRoutine>d__175'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<MemoResultRoutine>d__175'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<NagBeforeCombo>d__103'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<NagBeforeCombo>d__103'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<NagBeforeCombo>d__103'::MoveNext",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A710C]"
+        ]
+      },
+      {
+        "name": "'<NagBeforeCombo>d__103'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<NagBeforeCombo>d__103'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<NagBeforeCombo>d__103'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<PoseResumeRoutine>d__143'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<PoseResumeRoutine>d__143'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<PoseResumeRoutine>d__143'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<PoseResumeRoutine>d__143'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<PoseResumeRoutine>d__143'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<PoseResumeRoutine>d__143'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<ResumeRoutine>d__144'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<ResumeRoutine>d__144'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<ResumeRoutine>d__144'::MoveNext",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v100 @ rsi_v5 (UnityEngine.Object)+20]"
+        ]
+      },
+      {
+        "name": "'<ResumeRoutine>d__144'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<ResumeRoutine>d__144'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<ResumeRoutine>d__144'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Say>d__133'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Say>d__133'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Say>d__133'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Say>d__133'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<Say>d__133'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<Say>d__133'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayOrder>d__134'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayOrder>d__134'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayOrder>d__134'::MoveNext",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-48), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @180502650",
+          "Unmanaged memory load: [v254 @ rax_v32+20]",
+          "Warning: Method ends with non empty stack (-48), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<SayOrder>d__134'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayOrder>d__134'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<SayOrder>d__134'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayParts>d__136'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayParts>d__136'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayParts>d__136'::MoveNext",
+        "note_calls": 1,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayParts>d__136'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayParts>d__136'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<SayParts>d__136'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayThenIssue>d__118'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayThenIssue>d__118'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayThenIssue>d__118'::MoveNext",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayThenIssue>d__118'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<SayThenIssue>d__118'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<SayThenIssue>d__118'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<StartFace>d__93'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<StartFace>d__93'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<StartFace>d__93'::MoveNext",
+        "note_calls": 1,
+        "note_categories": {
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670"
+        ]
+      },
+      {
+        "name": "'<StartFace>d__93'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<StartFace>d__93'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<StartFace>d__93'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<TalkRoutine>d__142'::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<TalkRoutine>d__142'::System.IDisposable.Dispose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<TalkRoutine>d__142'::MoveNext",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Method not found @address": 2,
+          "Indirect call (unresolved target)": 1
+        },
+        "lost_messages": [
+          "Indirect call: v89._size (System.Int32) (should have been resolved before IL gen)",
+          "Method not found @181004BF0",
+          "Method not found @181007A10",
+          "Unmanaged memory load: [v130 @ rax_v47 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]",
+          "Unmanaged memory load: [v132 @ rax_v18 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]"
+        ]
+      },
+      {
+        "name": "'<TalkRoutine>d__142'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "'<TalkRoutine>d__142'::System.Collections.IEnumerator.Reset",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1,
+          "Warning: 'this' local not found (operand: rcx)": 1
+        },
+        "lost_messages": [
+          "Method not found @18032C750",
+          "Warning: 'this' local not found (operand: rcx)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "'<TalkRoutine>d__142'::System.Collections.IEnumerator.get_Current",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_Instance",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::set_Instance",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_IsShowingResult",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::set_IsShowingResult",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_HasOrder",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_HasPoseOrder",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_PoseOrderObeyed",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::set_PoseOrderObeyed",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_VisibleMemo",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_IsBusy",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_IsSaying",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::set_IsSaying",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::SetFixedOrder",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_Session",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_IsAsleep",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::Awake",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9E0",
+          "Method not found @1803320F0",
+          "Unmanaged memory load: [v170 @ rax_v11 (Il2CppClass<ActionOrderManager>)+B8]",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::OnDestroy",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9E0",
+          "Method not found @1803320F0",
+          "Unmanaged memory load: [v152 @ rax_v8 (Il2CppClass<ActionOrderManager>)+B8]",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::Start",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::StartFace",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::GreetingFace",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::GreetingRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::LateUpdate",
+        "note_calls": 5,
+        "note_categories": {
+          "Method not found @address": 3,
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-208), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9E0",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [this @ rcx (ArinRequest)+54]",
+          "Warning: Method ends with non empty stack (-208), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::Update",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6F9A]"
+        ]
+      },
+      {
+        "name": "ArinRequest::TrackPose",
+        "note_calls": 6,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [1829A6F9A]",
+          "Unmanaged memory load: [v224 @ rax_v17+18]",
+          "Unmanaged memory load: [v98 @ rax_v21+18]",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::get_PoseOrderDue",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6F7C]"
+        ]
+      },
+      {
+        "name": "ArinRequest::BeginCombo",
+        "note_calls": 3,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Warning: Method ends with non empty stack (-68), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @1803F2F90",
+          "Method not found @18101C140",
+          "Warning: Method ends with non empty stack (-68), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::OnActionPlayed",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::NagBeforeCombo",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_WillReactAfterCombo",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::WillJudge",
+        "note_calls": 3,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [v52 @ rax_v9+4C]"
+        ]
+      },
+      {
+        "name": "ArinRequest::OnControlsRestored",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [v54 @ rax_v16+4C]",
+          "Unmanaged memory load: [v55 @ rax_v17+64]"
+        ]
+      },
+      {
+        "name": "ArinRequest::OnComboFinished",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::Judge",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::ResetOrderLine",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6F83]"
+        ]
+      },
+      {
+        "name": "ArinRequest::CancelForNext",
+        "note_calls": 4,
+        "note_categories": {
+          "Method not found @address": 2,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Unmanaged memory load: [v127 @ rax_v4+64]",
+          "Unmanaged memory load: [v141 @ rax_v7+68]"
+        ]
+      },
+      {
+        "name": "ArinRequest::get_CancelledOrderParts",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::set_CancelledOrderParts",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::IssueAfterPoseChange",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::Restart",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::SayThenIssue",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::GreetingPrefix",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::IssueRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_HoldsTargets",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::ReleaseTargets",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_IsDozing",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::DozeChoice",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::OrderKey",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6F8A]"
+        ]
+      },
+      {
+        "name": "ArinRequest::OrderFace",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::CanIssue",
+        "note_calls": 12,
+        "note_categories": {
+          "Method not found @address": 8,
+          "Unmanaged memory load (IL-lost load)": 4
+        },
+        "lost_messages": [
+          "Method not found @180502790",
+          "Method not found @1805027D0",
+          "Method not found @180502850",
+          "Method not found @180512670",
+          "Unmanaged memory load: [v108 @ rax_v40+B0]",
+          "Unmanaged memory load: [v109 @ rax_v37+20]"
+        ]
+      },
+      {
+        "name": "ArinRequest::Say",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::SayOrder",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::CutRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::SayParts",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::PauseForChoice",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::Hush",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::BuildTalkOptions",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::UpdateIdleTalkButton",
+        "note_calls": 9,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 7,
+          "Indirect call (unresolved target)": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v499 @ rdx_v18+5D8] (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v175 @ rax_v36 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]",
+          "Unmanaged memory load: [v62 @ rdi_v1 (UnityEngine.Object)+38]",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::TalkRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::PoseResumeRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::ResumeRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::ShowTalkButton",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::HideTalkButton",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::FadeTalkButton",
+        "note_calls": 3,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Warning: Method ends with non empty stack (-58), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [181F44CD0]",
+          "Warning: Method ends with non empty stack (-58), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::BuildTalkButton",
+        "note_calls": 27,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 20,
+          "Method not found @address": 4,
+          "Indirect call (unresolved target)": 2,
+          "Warning: Method ends with non empty stack (-58), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v1601 @ r8_v38 (Il2CppClass<UnityEngine.Object>)+2A8] (should have been resolved before IL gen)",
+          "Indirect call: [v1634 @ r8_v41 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v1410 @ rdx_v79 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v1438 @ rdx_v77 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ArinRequest::Cancel",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6F83]"
+        ]
+      },
+      {
+        "name": "ArinRequest::PoseGroup",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6F9A]"
+        ]
+      },
+      {
+        "name": "ArinRequest::Generate",
+        "note_calls": 9,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 3,
+          "Warning: Method ends with non empty stack (-B0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @181004BF0",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [1829A6F7C]",
+          "Unmanaged memory load: [1829A6F9A]",
+          "Unmanaged memory load: [v844 @ rax_v95 (Il2CppClass<MassageStateManager>)+B8]",
+          "Warning: Method ends with non empty stack (-B0), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::Generate",
+        "note_calls": 15,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 10,
+          "Method not found @address": 4,
+          "Warning: Method ends with non empty stack (-110), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @180512670",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v1056 @ stack_8 (System.Object)+20]",
+          "Unmanaged memory load: [v1056 @ stack_8 (System.Object)+24]",
+          "Unmanaged memory load: [v1056 @ stack_8 (System.Object)+28]",
+          "Unmanaged memory load: [v1056 @ stack_8 (System.Object)+B0]"
+        ]
+      },
+      {
+        "name": "ArinRequest::CanRepeat",
+        "note_calls": 5,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-70), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v142 @ rax_v13 (Il2CppClass<MassageStateManager>)+B8]",
+          "Unmanaged memory load: [v55 @ rax_v3 (Il2CppClass<ActionOrderManager>)+B8]",
+          "Unmanaged memory load: [v90 @ rcx_v6 (Il2CppStaticFields<ActionOrderManager>)+18]",
+          "Warning: Method ends with non empty stack (-70), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::MildestUnlocked",
+        "note_calls": 2,
+        "note_categories": {
+          "Method not found @address": 2
+        },
+        "lost_messages": [
+          "Method not found @1803F2F90",
+          "Method not found @18101C140"
+        ]
+      },
+      {
+        "name": "ArinRequest::HasUnlockedAction",
+        "note_calls": 3,
+        "note_categories": {
+          "Method not found @address": 3
+        },
+        "lost_messages": [
+          "Method not found @1803F2F90",
+          "Method not found @18101C140"
+        ]
+      },
+      {
+        "name": "ArinRequest::RequestList",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::RouteLine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::RouteKey",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::RandomLine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::RandomKey",
+        "note_calls": 3,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6FA4]"
+        ]
+      },
+      {
+        "name": "ArinRequest::HasText",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::get_BodyPose",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::HandleSelectionChanged",
+        "note_calls": 2,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-78), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Warning: Method ends with non empty stack (-78), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::BuildMemo",
+        "note_calls": 30,
+        "note_categories": {
+          "Method not found @address": 19,
+          "Unmanaged memory load (IL-lost load)": 10,
+          "Warning: Method ends with non empty stack (-68), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032B9E0",
+          "Method not found @18032C370",
+          "Method not found @1803EDE40",
+          "Unmanaged memory load: [this @ rcx (ArinRequest)+54]",
+          "Unmanaged memory load: [v1057 @ rdx_v117 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ArinRequest::CreateText",
+        "note_calls": 6,
+        "note_categories": {
+          "Method not found @address": 4,
+          "Unmanaged memory load (IL-lost load)": 2
+        },
+        "lost_messages": [
+          "Method not found @18032B9C0",
+          "Method not found @18032C370",
+          "Unmanaged memory load: [v159 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]",
+          "Unmanaged memory load: [v326 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]"
+        ]
+      },
+      {
+        "name": "ArinRequest::ClearEntries",
+        "note_calls": 6,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 4,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-60), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v108 @ stack_-30+28]",
+          "Unmanaged memory load: [v81 @ rcx_v5 (ArinRequest)+1C]",
+          "Warning: Method ends with non empty stack (-60), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::BuildEntries",
+        "note_calls": 3,
+        "note_categories": {
+          "Method not found @address": 1,
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-98), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v216 @ stack_-38+10]",
+          "Warning: Method ends with non empty stack (-98), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::RefreshMemo",
+        "note_calls": 26,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 18,
+          "Indirect call (unresolved target)": 4,
+          "Method not found @address": 1,
+          "Warning: Method ends with non empty stack (-B8), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: [v833 @ r8_v18+5E8] (should have been resolved before IL gen)",
+          "Indirect call: [v839 @ r8_v20 (System.Collections.Generic.List`1<System.Object>)+2A8] (should have been resolved before IL gen)",
+          "Indirect call: [v841 @ r8_v24+5E8] (should have been resolved before IL gen)",
+          "Indirect call: [v861 @ r8_v26 (System.Collections.Generic.List`1<System.Object>)+2A8] (should have been resolved before IL gen)",
+          "Method not found @18101C140",
+          "Unmanaged memory load: [v565 @ r8_v12 (Il2CppClass<UnityEngine.UI.Text>)+5E8]"
+        ]
+      },
+      {
+        "name": "ArinRequest::FadeMemo",
+        "note_calls": 1,
+        "note_categories": {
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Warning: Method ends with non empty stack (-38), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::FadeMemoRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::MemoInAfterTip",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::MemoInRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::MemoResultRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::MemoOutRoutine",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::.ctor",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::'<SayOrder>b__134_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::'<UpdateIdleTalkButton>b__141_0'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::'<BuildTalkButton>b__148_0'",
+        "note_calls": 2,
+        "note_categories": {
+          "Indirect call (unresolved target)": 1,
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Indirect call: v16.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+          "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ArinRequest::'<BuildTalkButton>b__148_1'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::'<BuildTalkButton>b__148_2'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ArinRequest::'<Generate>b__152_1'",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      }
+    ]
+  },
+  "ilspy_normalized_candidate": {
+    "path": "taming/tam09/wip_partial/norm/ArinRequest.norm.cs",
+    "sha256": "48b98c8cecbf03d1026686c393e792c967cf712cfbb61b720c3dfae4675dd001",
+    "bytes": 215361,
+    "lines": 7624,
+    "errors": 420,
+    "markers_compile": 387,
+    "error_codes": {
+      "CS0030": 185,
+      "CS1061": 107,
+      "CS0037": 39,
+      "CS0019": 21,
+      "CS0029": 16,
+      "CS0122": 7,
+      "CS0266": 7,
+      "CS1678": 6,
+      "CS1510": 5,
+      "CS1661": 5,
+      "CS0104": 5,
+      "CS1503": 4,
+      "CS0246": 3,
+      "CS0079": 2,
+      "CS0165": 2,
+      "CS0023": 2,
+      "CS0103": 2,
+      "CS0201": 2
+    },
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 135,
+      "Method not found @address": 116,
+      "Indirect call (unresolved target)": 9,
+      "Unknown call target": 8,
+      "Not implemented instruction": 2,
+      "Indirect jump (unresolved switch/target)": 1
+    }
+  }
+}

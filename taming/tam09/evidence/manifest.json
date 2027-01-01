@@ -16,10 +16,10 @@
     "refs": 167
   },
   "after": {
-    "errors": 13582,
-    "files_with_errors": 138,
-    "files_zero_error": 250,
-    "files_zero_error_zero_markers": 227,
+    "errors": 13292,
+    "files_with_errors": 137,
+    "files_zero_error": 251,
+    "files_zero_error_zero_markers": 228,
     "sources": 388,
     "refs": 167
   },
@@ -54,7 +54,7 @@
       }
     },
     "ArinRequest.cs": {
-      "status": "not_in_targets",
+      "status": "blocked_documented",
       "raw": {
         "path": "C:\\taming\\harness\\combined\\ArinRequest.cs",
         "exists": true,
@@ -68,10 +68,29 @@
         "errors": 374,
         "markers_compile": 873
       },
-      "override": null
+      "override": null,
+      "blocker": {
+        "path": "C:\\dgps4-a38\\repo\\taming\\tam09\\evidence\\blockers\\ArinRequest.json",
+        "sha256": "70db18f8ce5eb13de948de6b55ecb81f3bdc031f2f481776a87fb305a56f158a",
+        "raw_errors": 374,
+        "raw_markers": 873,
+        "note_total": 271,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 135,
+          "Method not found @address": 116,
+          "Indirect call (unresolved target)": 9,
+          "Unknown call target": 8,
+          "Not implemented instruction": 2,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "il_methods_total": 229,
+        "il_methods_with_note": 64,
+        "norm_errors": 420,
+        "norm_markers": 387
+      }
     },
     "ActionListPanel.cs": {
-      "status": "not_in_targets",
+      "status": "blocked_documented",
       "raw": {
         "path": "C:\\taming\\harness\\combined\\ActionListPanel.cs",
         "exists": true,
@@ -85,10 +104,29 @@
         "errors": 329,
         "markers_compile": 534
       },
-      "override": null
+      "override": null,
+      "blocker": {
+        "path": "C:\\dgps4-a38\\repo\\taming\\tam09\\evidence\\blockers\\ActionListPanel.json",
+        "sha256": "cd586981c37a43bb73d8a208f33e7a30d53e6d3cd46c0cce48ba93e9167ba5c8",
+        "raw_errors": 329,
+        "raw_markers": 534,
+        "note_total": 154,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 84,
+          "Method not found @address": 60,
+          "Not implemented instruction": 3,
+          "Indirect jump (unresolved switch/target)": 3,
+          "Unknown call target": 2,
+          "Indirect call (unresolved target)": 2
+        },
+        "il_methods_total": 26,
+        "il_methods_with_note": 18,
+        "norm_errors": 334,
+        "norm_markers": 214
+      }
     },
     "MassageTutorial.cs": {
-      "status": "not_in_targets",
+      "status": "blocked_documented",
       "raw": {
         "path": "C:\\taming\\harness\\combined\\MassageTutorial.cs",
         "exists": true,
@@ -102,10 +140,30 @@
         "errors": 329,
         "markers_compile": 639
       },
-      "override": null
+      "override": null,
+      "blocker": {
+        "path": "C:\\dgps4-a38\\repo\\taming\\tam09\\evidence\\blockers\\MassageTutorial.json",
+        "sha256": "856c8cb7c4051e01cde2312c89a6edb39bfc4ff15e2cee9311ca0c6cd24eadcc",
+        "raw_errors": 329,
+        "raw_markers": 639,
+        "note_total": 194,
+        "note_categories": {
+          "Method not found @address": 84,
+          "Unmanaged memory load (IL-lost load)": 80,
+          "Indirect call (unresolved target)": 17,
+          "Unknown call target": 6,
+          "Indirect jump (unresolved switch/target)": 4,
+          "Not implemented instruction": 2,
+          "Invalid instruction": 1
+        },
+        "il_methods_total": 158,
+        "il_methods_with_note": 55,
+        "norm_errors": 400,
+        "norm_markers": 278
+      }
     },
     "Reception/Controllers/ExpressionResolver.cs": {
-      "status": "not_in_targets",
+      "status": "blocked_documented",
       "raw": {
         "path": "C:\\taming\\harness\\combined\\Reception\\Controllers\\ExpressionResolver.cs",
         "exists": true,
@@ -119,10 +177,27 @@
         "errors": 288,
         "markers_compile": 543
       },
-      "override": null
+      "override": null,
+      "blocker": {
+        "path": "C:\\dgps4-a38\\repo\\taming\\tam09\\evidence\\blockers\\ExpressionResolver.json",
+        "sha256": "f8408673e8afcc43762edf6045f6424d094e4dae892207e74de6eb49d2a7877b",
+        "raw_errors": 288,
+        "raw_markers": 543,
+        "note_total": 159,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 149,
+          "Not implemented instruction": 5,
+          "Indirect jump (unresolved switch/target)": 3,
+          "Method not found @address": 2
+        },
+        "il_methods_total": 43,
+        "il_methods_with_note": 31,
+        "norm_errors": 288,
+        "norm_markers": 161
+      }
     },
     "Lobby/DateSkip/CalendarGridUI.cs": {
-      "status": "not_in_targets",
+      "status": "repaired_zero_error_clean",
       "raw": {
         "path": "C:\\taming\\harness\\combined\\Lobby\\DateSkip\\CalendarGridUI.cs",
         "exists": true,
@@ -136,9 +211,22 @@
         "errors": 290,
         "markers_compile": 476
       },
-      "override": null
+      "override": {
+        "path": "C:\\dgps4-a38\\repo\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp\\Lobby\\DateSkip\\CalendarGridUI.cs",
+        "sha256": "5d6c785ab2a5dc0fde1311ae101da6c7a1054895e526bd614fea3e0a35f8e220",
+        "bytes": 14992,
+        "errors": 0,
+        "markers_compile": 0,
+        "markers_text": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        }
+      }
     }
   },
   "other_file_error_regressions": {},
+  "delivery": "partial_with_documented_blockers",
   "pass": true
 }

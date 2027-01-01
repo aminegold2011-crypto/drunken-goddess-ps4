@@ -1,0 +1,642 @@
+{
+  "file": "Reception/Controllers/ExpressionResolver.cs",
+  "type": "ExpressionResolver",
+  "status": "blocked_il_loss",
+  "raw": {
+    "path": "C:\\taming\\harness\\combined\\Reception\\Controllers\\ExpressionResolver.cs",
+    "sha256": "2a76dd7865d305beb496acbb25510aefe6a1780aa3159dc00fc627658cc94306",
+    "bytes": 118751,
+    "lines": 3514,
+    "errors": 288,
+    "markers_compile": 543,
+    "marker_text_counts": {
+      "//IL_": 382,
+      "NoteDecompilerIssue": 159,
+      "Method not found @": 2
+    },
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 149,
+      "Not implemented instruction": 5,
+      "Indirect jump (unresolved switch/target)": 3,
+      "Method not found @address": 2
+    },
+    "note_total": 159
+  },
+  "il_dump": {
+    "path": "C:\\taming\\tam09\\il\\ExpressionResolver.il.txt",
+    "sha256": "4021b1e1763b34511b44fad78e36172767c46548b05e82228727ad5f1b71f4e8",
+    "bytes": 227425,
+    "methods_total": 43,
+    "methods_with_note": 31,
+    "methods_without_note": 12,
+    "note_calls": 166,
+    "il_loss_occurrences": {
+      "Not implemented instruction": 5,
+      "Indirect jump": 3,
+      "Indirect call": 0,
+      "Unknown call target": 0,
+      "Invalid instruction": 0,
+      "Unmanaged memory load": 149,
+      "Method not found @": 2
+    },
+    "worst_methods": [
+      {
+        "name": "ExpressionResolver::ResolveCurrent",
+        "note_calls": 79,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 78,
+          "Warning: Method ends with non empty stack (-198), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AD5]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+28]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+54]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+55]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::.cctor",
+        "note_calls": 27,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 26,
+          "Warning: Method ends with non empty stack (-250), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+100]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+110]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+120]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+130]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+140]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+30]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_TouchRefusal",
+        "note_calls": 9,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 8,
+          "Warning: Method ends with non empty stack (-E0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v8 @ rbp_v1+F]",
+          "Unmanaged memory load: [v8 @ rbp_v1-11]",
+          "Unmanaged memory load: [v8 @ rbp_v1-19]",
+          "Unmanaged memory load: [v8 @ rbp_v1-1]",
+          "Unmanaged memory load: [v8 @ rbp_v1-29]",
+          "Unmanaged memory load: [v8 @ rbp_v1-39]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_Refusal",
+        "note_calls": 9,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 8,
+          "Warning: Method ends with non empty stack (-E0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v8 @ rbp_v1+F]",
+          "Unmanaged memory load: [v8 @ rbp_v1-11]",
+          "Unmanaged memory load: [v8 @ rbp_v1-19]",
+          "Unmanaged memory load: [v8 @ rbp_v1-1]",
+          "Unmanaged memory load: [v8 @ rbp_v1-29]",
+          "Unmanaged memory load: [v8 @ rbp_v1-39]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetMasturbationRotationToken",
+        "note_calls": 7,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 4,
+          "Warning: Method ends with non empty stack (-58), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AE3]",
+          "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+20+v133 @ rax_v21*8]",
+          "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+30+v133 @ rax_v21*8]",
+          "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+40+v133 @ rax_v21*8]",
+          "Warning: Method ends with non empty stack (-58), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_Detected",
+        "note_calls": 4,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Warning: Method ends with non empty stack (-A0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v6 @ rbp_v1+17]",
+          "Unmanaged memory load: [v6 @ rbp_v1+7]",
+          "Unmanaged memory load: [v6 @ rbp_v1-9]",
+          "Warning: Method ends with non empty stack (-A0), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_OutfitExposed",
+        "note_calls": 3,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v68 @ rcx_v3 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v65 @ r8_v1+46FA68+v48 @ rax_v3*4]",
+          "Unmanaged memory load: [v7 @ rbp_v1-11]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_GuestService",
+        "note_calls": 3,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v107 @ rcx_v5 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [1829A6AD5]",
+          "Unmanaged memory load: [v105 @ rdx_v3+46EEE4+context @ rdx (Reception.Data.GuestServiceContext)*4]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_EroZoneTormented",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-70), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6ACC]",
+          "Warning: Method ends with non empty stack (-70), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_B2",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v55 @ rcx_v5 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v53 @ rdx_v2+46DF30+ctx @ rdx (Reception.Data.B2Context)*4]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetSubmissionLevel",
+        "note_calls": 1,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_WorkFocus",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AC5]"
+        ]
+      }
+    ],
+    "methods": [
+      {
+        "name": "ExpressionResolver::GetSubmissionLevel",
+        "note_calls": 1,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::ConvertCategory",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetSubmissionLevelForGuestTouching",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetArousalLevel",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetOrgasmStage",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetBlushLevel",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_WorkFocus",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AC5]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_OrderReceived",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AC6]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_ShamefulOrder",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AC7]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_ShamefulOrderStop",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AC8]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_ShamefulPose",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AC9]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_BodyTouched",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6ACA]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_EroZoneTouched",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6ACB]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_EroZoneTormented",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Warning: Method ends with non empty stack (-70), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6ACC]",
+          "Warning: Method ends with non empty stack (-70), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_Inserted",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6ACD]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_Removed",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6ACE]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_TouchRefusal",
+        "note_calls": 9,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 8,
+          "Warning: Method ends with non empty stack (-E0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v8 @ rbp_v1+F]",
+          "Unmanaged memory load: [v8 @ rbp_v1-11]",
+          "Unmanaged memory load: [v8 @ rbp_v1-19]",
+          "Unmanaged memory load: [v8 @ rbp_v1-1]",
+          "Unmanaged memory load: [v8 @ rbp_v1-29]",
+          "Unmanaged memory load: [v8 @ rbp_v1-39]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_UndressedHidden",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AD0]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_UndressedVisible",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AD1]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetOutfitExpressionCategory",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_OutfitExposed",
+        "note_calls": 3,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v68 @ rcx_v3 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v65 @ r8_v1+46FA68+v48 @ rax_v3*4]",
+          "Unmanaged memory load: [v7 @ rbp_v1-11]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_WorkDisturbed",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AD4]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_GuestService",
+        "note_calls": 3,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 2,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v107 @ rcx_v5 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [1829A6AD5]",
+          "Unmanaged memory load: [v105 @ rdx_v3+46EEE4+context @ rdx (Reception.Data.GuestServiceContext)*4]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_GuestServiceMasturbation",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_Detected",
+        "note_calls": 4,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 3,
+          "Warning: Method ends with non empty stack (-A0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v6 @ rbp_v1+17]",
+          "Unmanaged memory load: [v6 @ rbp_v1+7]",
+          "Unmanaged memory load: [v6 @ rbp_v1-9]",
+          "Warning: Method ends with non empty stack (-A0), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_PlayerMasturbatingBehind",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AD8]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_SpermSplashed",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AD9]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_SpermSplashed_B2",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AD9]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTouchExpressionCategory",
+        "note_calls": 1,
+        "note_categories": {
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Method not found @180552BE0"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetB2ContextForTouch",
+        "note_calls": 1,
+        "note_categories": {
+          "Method not found @address": 1
+        },
+        "lost_messages": [
+          "Method not found @180552BE0"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_B2",
+        "note_calls": 2,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1,
+          "Indirect jump (unresolved switch/target)": 1
+        },
+        "lost_messages": [
+          "Indirect jump: v55 @ rcx_v5 (should have been resolved before IL gen)",
+          "Unmanaged memory load: [v53 @ rdx_v2+46DF30+ctx @ rdx (Reception.Data.B2Context)*4]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_B2_Default",
+        "note_calls": 1,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6ADE]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::DetermineB2ContextFromState",
+        "note_calls": 1,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::ResolveCurrent",
+        "note_calls": 79,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 78,
+          "Warning: Method ends with non empty stack (-198), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AD5]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+28]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+54]",
+          "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+55]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::HasAnyDetectedGuest",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::HasAnyGuestInStep3",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::ResolveGuestServiceContextFromState",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetTokens_Refusal",
+        "note_calls": 9,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 8,
+          "Warning: Method ends with non empty stack (-E0), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v8 @ rbp_v1+F]",
+          "Unmanaged memory load: [v8 @ rbp_v1-11]",
+          "Unmanaged memory load: [v8 @ rbp_v1-19]",
+          "Unmanaged memory load: [v8 @ rbp_v1-1]",
+          "Unmanaged memory load: [v8 @ rbp_v1-29]",
+          "Unmanaged memory load: [v8 @ rbp_v1-39]"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::IsShamefulPoseState",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetRotationMode",
+        "note_calls": 1,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetSexRotationToken",
+        "note_calls": 0,
+        "note_categories": {},
+        "lost_messages": []
+      },
+      {
+        "name": "ExpressionResolver::GetMasturbationRotationToken",
+        "note_calls": 7,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 4,
+          "Warning: Method ends with non empty stack (-58), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [1829A6AE3]",
+          "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+20+v133 @ rax_v21*8]",
+          "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+30+v133 @ rax_v21*8]",
+          "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+40+v133 @ rax_v21*8]",
+          "Warning: Method ends with non empty stack (-58), the output could be wrong!"
+        ]
+      },
+      {
+        "name": "ExpressionResolver::.cctor",
+        "note_calls": 27,
+        "note_categories": {
+          "Unmanaged memory load (IL-lost load)": 26,
+          "Warning: Method ends with non empty stack (-250), the output could be wrong!": 1
+        },
+        "lost_messages": [
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+100]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+110]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+120]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+130]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+140]",
+          "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+30]"
+        ]
+      }
+    ]
+  },
+  "ilspy_normalized_candidate": {
+    "path": "taming/tam09/wip_partial/norm/ExpressionResolver.norm.cs",
+    "sha256": "df9c624d6b8b7e8aac253c8508059be00c45a158895bfddca9ae6a71f7794109",
+    "bytes": 99507,
+    "lines": 3132,
+    "errors": 288,
+    "markers_compile": 161,
+    "error_codes": {
+      "CS0030": 195,
+      "CS0019": 41,
+      "CS1503": 25,
+      "CS0266": 10,
+      "CS1061": 8,
+      "CS0023": 5,
+      "CS1510": 4
+    },
+    "note_categories": {
+      "Unmanaged memory load (IL-lost load)": 149,
+      "Not implemented instruction": 5,
+      "Indirect jump (unresolved switch/target)": 3,
+      "Method not found @address": 2
+    }
+  }
+}
