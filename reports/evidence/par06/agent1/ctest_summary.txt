@@ -1,0 +1,15 @@
+command: ctest --test-dir C:/dgps4-a1/work/par06b_a1/build -j 4 --output-on-failure
+        Start 196: dg_playthrough_tests
+193/198 Test #195: dg_perf_tests ....................................................   Passed    0.14 sec
+        Start 197: dg_playthrough_cli
+194/198 Test #197: dg_playthrough_cli ...............................................   Passed    0.83 sec
+        Start 198: dg_p20_edge_flows_tests
+195/198 Test #196: dg_playthrough_tests .............................................   Passed    1.31 sec
+196/198 Test #173: dg_boot_slice_tests ..............................................   Passed    9.48 sec
+197/198 Test #198: dg_p20_edge_flows_tests ..........................................   Passed    1.99 sec
+198/198 Test #188: dg_runtime_app_tests .............................................   Passed   15.42 sec
+100% tests passed, 0 tests failed out of 198
+Label Time Summary:
+platform    =   0.51 sec*proc (7 tests)
+unit        =   0.51 sec*proc (7 tests)
+Total Test time (real) =  41.60 sec
