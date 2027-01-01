@@ -128,20 +128,23 @@ PINS_SOURCE = {
 
 # Owner wiring baseline pins (agent-50 @ 168298e0): session wiring files.
 PINS_WIRING = {
+    # Refreshed on agent-10/help-p95 on top of the agent-1 p95+p87 merge
+    # (534cdf28): the 14 semantic wiring checks and all contract oracles are
+    # unchanged; only the post-merge file hashes are re-pinned.
     "src/gameplay/main_game_session.cpp":
-        "fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c",
+        "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f",
     "src/gameplay/main_game_session.h":
-        "e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca",
+        "cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024",
     "src/gameplay/CMakeLists.txt":
-        "e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6",
+        "6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018",
     "tests/gameplay/CMakeLists.txt":
-        "11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b",
+        "f02f84501dd1a61dd65a553563ab99c544a5b33771ca3707ecb9c03ef2c97f71",
     "src/gameplay/p87_agent43_fam_level_state.cpp":
         "e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7",
     "src/gameplay/p87_agent43_fam_level_state.h":
         "19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f",
     "CMakeLists.txt":
-        "a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6",
+        "53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327",
 }
 
 INT32_MAX = 0x7FFFFFFF

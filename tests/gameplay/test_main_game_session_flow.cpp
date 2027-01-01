@@ -470,6 +470,36 @@ DG_TEST(r15_select_glass_bartender_branches) {
         DG_CHECK(rig.presentation->has("sequence", "GlassToCenter"));
     }
     {
+        // p87: drink 40 (alcohol 9) busts the Fam at recovered L1R1 max 6 and
+        // routes Cheer -> BustBartender T21 -> ChoiseSkillItem T26.
+        Rig rig;
+        rig.enter(StateIndex::SelectGlassBartender);
+        rig.push_payload(session_events::kGlassSelectedFam, GlassSelection{2, 40});
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        DG_CHECK(ctx.active_state == StateIndex::ChoiseSkillItem);
+        DG_CHECK_EQ(ctx.fam_glass_slot, 2);
+        DG_CHECK_EQ(ctx.fam_drink_id, 40);
+        DG_CHECK(ctx.fam_glass_selected);
+        DG_CHECK_EQ(ctx.both_glass_slot, 2);
+        DG_CHECK_EQ(ctx.fam_alcohol_max, 6);
+        DG_CHECK_EQ(ctx.fam_intoxication, 9);
+        DG_CHECK(ctx.last_fam_busted);
+        DG_CHECK(!ctx.last_player_busted);
+        DG_CHECK(!ctx.cheer_safe);
+        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBartender"));
+        DG_CHECK(trace_has(ctx, "drink", "Cheer",
+                           "actor=Fam drink=40 delta=9 outcome=Busted intoxication=9/6"));
+        DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
+                           "isBustedPlayer=false isBustedBartender=true"));
+        DG_CHECK(trace_has(ctx, "transition", "Cheer",
+                           "to=BustBartender T21 (K2Node_Select Busted)"));
+        DG_CHECK(trace_has(ctx, "enter", "BustBartender"));
+        DG_CHECK(trace_has(ctx, "transition", "BustBartender",
+                           "to=ChoiseSkillItem T26"));
+    }
+    {
         Rig rig;
         rig.ctx().glass_is_selected_by_player_and_bartender = false;
         rig.enter(StateIndex::SelectGlassBartender);

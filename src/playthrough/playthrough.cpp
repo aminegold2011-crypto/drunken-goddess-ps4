@@ -1446,7 +1446,8 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
             "p48/p02); menu from WB_DifficultySelect (analysis/ui/layouts) + "
             "scoring_ui::bind_difficulty_select; bar_round from r15 "
             "run_full_round_scenario seed=" + std::to_string(options.session_seed) +
-            " (559-entry reference trace hash " + session_trace_hash +
+            " (" + std::to_string(round.trace.size()) +
+            "-entry reference trace hash " + session_trace_hash +
             ") + WB_MainGame/WB_MainGame_Board; search from r18 SearchRuntime default "
             "catalog (event log hash " + search_log_hash +
             ") + WB_SearchMode; result from WB_GameOver/WB_Choise + "
