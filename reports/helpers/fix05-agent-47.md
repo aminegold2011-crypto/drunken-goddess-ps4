@@ -1,4 +1,4 @@
-# fix05 - Original media decode probe + PS4 OpenH264 hook / FDK-AAC wrapper / MP4 demuxer / A/V wiring review (agent-47 helper, rounds 1-2)
+# fix05 - Original media decode probe + PS4 OpenH264 hook / FDK-AAC wrapper / MP4 demuxer / A/V wiring review (agent-47 helper, rounds 1-3)
 
 ## Summary
 
@@ -41,6 +41,47 @@ wrapper edge cases and build scripts.
   this snapshot. Full evidence: `reports/evidence/fix05/agent47_round2/evidence.json`.
 - **Console limits:** no OpenOrbis toolchain or physical PS4 on agent-47; Orbis FDK
   build/link, ELF closure, GNM present and sceAudioOut playback remain console-PENDING.
+
+**Round 3 update (2027-01-01, owner snapshot `agent-44/fix05` @ `58eb89f8`, plus
+`agent-43/help-fix05` @ `a676018f`, `agent-33/help-fix05` @ `d78ed761`):**
+
+- **Part A - production AAC build closure delivered (D6 fix, commit `cf3b8af0`):**
+  a50 never pushed a Part A branch, so I implemented it on `agent-47/help-fix05`.
+  `build-ps4-runtime.sh` and `build-ps4-full-package.sh` now require `AAC_SRC`
+  (pinned FDK-AAC v2.0.3), build/reuse `libdg_aac_orbis.a` via
+  `scripts/ps4/ci/build_aac.py --variant orbis`, configure
+  `-DDG_VIDEO_ENABLE_AAC=ON -DDG_AAC_INCLUDE_DIR=... -DDG_AAC_LIBRARY=...`, and fail
+  closed unless the ELF carries the `ps4-fdk-aac-software-decode` marker (new
+  `aacDecoderBackend()`), defines `aacDecoder_Open`/`aacDecoder_DecodeFrame`, and has
+  none of the `AAC: decoder is not compiled in this build` stub text; evidence goes to
+  `aac-closure.txt` and `build-info.txt` (`audio_decoder_backend`,
+  `libdg_aac_orbis_{bytes,sha256}`). The workflow pins `AAC_VERSION=v2.0.3`
+  / `AAC_SHA256=e25671cd...` / `AAC_URL` / `AAC_SRC` and runs `fetch-aac-ci.sh` in
+  both jobs; `validate-workflow.py` validates all of it (0 errors, 57 steps; five
+  negative-mutation tests fire the new guards). `bash -n`, `py_compile`, synthetic-ELF
+  pass/fail guard tests and host rebuilds (`dg_video_ps4_tests` PASS 3497 with
+  originals / 1786 without; `dg_movie_audio_source_tests` PASS 64;
+  `dg_movie_audio_tests` PASS 2623) all pass. Orbis link of the FDK subset and the
+  Linux CI jobs remain PENDING (no OpenOrbis toolchain here).
+- **Part B - trial integration of owner a44 + a43 + a33 on host (all pass):** merged
+  the three pushed branches in a local scratch worktree (`b853c001` a44 into a43,
+  `ed08ddd3` + a33). Conflicts: add/add `src/video/mp4_movie_audio_source.{h,cpp}` and
+  `dg_movie_audio_source_tests` target (kept a43's path-based source/test, dropped
+  a44's duplicate adapter/test; a44's `aac_decoder` rewrite kept and a43 compiles
+  against it unchanged), plus `ps4_runtime_ports.cpp` (combined a43's audio callback
+  with a33's `tickBootVideo()`). Merged root build tests: `dg_video_ps4_tests` PASS
+  4837; `dg_movie_audio_source_tests` 13,316 checks/0 fail (85 originals, 333 seek
+  comparisons, logo sha `ca3949c3...`); `dg_movie_audio_playback_tests` 9,721/0;
+  `dg_movie_audio_runtime_tests` PASS 35 with independently FFmpeg-9.0.2-decoded
+  `logo_en.s16le` sha `4a828b2f...` (reproduces a10 golden; `pcm_mismatches=0`,
+  blocks=7602, frames=1,946,112); `dg_movie_audio_tests` PASS 2623; boot-logo tests
+  PASS 126 (real original logo 973 frames) and PASS 168 (real logo decode, frame0
+  rgba sha `32731f4b...`), `dg_ps4_app_tests` and `dg_ps4_runtime_engine_tests` PASS.
+  Full conflict map/resolution in
+  `reports/evidence/fix05/agent47_round3/integration_merge_tests.log`.
+- **Console PENDING unchanged:** Orbis FDK-AAC compile/link, full CI jobs and physical
+  PS4 audio/GNM playback are not verified here. a42 `75ef9698` is superseded by a44
+  `58eb89f8` for aac_decoder fixes (its evidence logs remain useful).
 
 Round-1 delivered evidence (all committed on `agent-47/help-fix05`, no game binaries):
 
@@ -516,10 +557,33 @@ snapshot `973c6bec`, no production source modified):
 | `reports/evidence/fix05/agent47_round2/owner_movie_audio_tests.log` | 382 B | `50d7b579097b5a06c4852902d841c924044b695ab30f3b0d32c50ec0e6ba5e24` |
 | `reports/evidence/fix05/agent47_round2/fdk_build_aac_host_info.txt` | 856 B | `d0eb57ed4666f23aaa1a42ad644bf352f62e3cdc1031d60ff8281a16ffa03ccf` |
 
-No production source files were modified in either round. No original MP4s, PCM dumps,
-archives, binaries, or other game assets are committed; the probes read originals/FDK
-from the cache/work directory and write only small derived JSON/logs (the 210 KB
-`movie_audio_verify.jsonl` is hashes/metadata only).
+Round 3 (part A production AAC build closure + part B trial integration evidence;
+Part A commit `cf3b8af0` on top of merge `0908fa8a` = owner a44 `58eb89f8` + round-2
+main line):
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `.github/workflows/build-ps4.yml` | 31,805 B | `58f4d3ed92c6403e5fb1e7acc77b74e609087a00f1b11e3670fca37f9b617af9` |
+| `scripts/ps4/ci/build-ps4-runtime.sh` | 32,206 B | `2e586ad547b5702f4f8693665b714d48a97222b1461b8c989eec66951475d24c` |
+| `scripts/ps4/ci/build-ps4-full-package.sh` | 41,222 B | `9caafdd27f08ce675a8f21c3bff59e79713057953246f2be73993078e4aa12e6` |
+| `scripts/ps4/ci/validate-workflow.py` | 28,261 B | `7555142402d530a2fcd5734f60656b559b412c0fc7c2ecf3f37e1599658f7444` |
+| `src/video/aac_decoder.h` | 4,199 B | `54a9938a041db898a7d313acace3f4b7f6d351a40000bcc193d4a9aa705f7ce2` |
+| `src/video/aac_decoder.cpp` | 19,046 B | `e6d7d06b74db5a5b93ed7279d7cc91f7a57f8ca9a368e09371cc5374652f24f3` |
+| `tests/video/aac_decode_tests.cpp` | 24,892 B | `899d7813d2edbf777d3ae0c51e2b6e21adc6612b98ad76312050c952a713480e` |
+| `docs/ps4/video_backend_v2.md` | 23,689 B | `1430b6505a62e6cad623162f0274add659abb307f47b2fcc269e5bcb679fd3c4` |
+| `reports/evidence/fix05/agent47_round3/partA_host_tests.log` | 4,656 B | `0ada5f2a0b980e4300fe45f225297e761357d3e49bb8f6c58aa8671156ea7511` |
+| `reports/evidence/fix05/agent47_round3/partA_validate_workflow.log` | 142 B | `5798d41894f265a34330d13c0bfab8baf0f1aea1a95bf29e86e7c0c9e588c721` |
+| `reports/evidence/fix05/agent47_round3/partA_validate_workflow_negative_tests.log` | 2,112 B | `f3d4b6ade4b1a5a96fa60d4011f6d4907d7ba73c182035643d76928fee53aac0` |
+| `reports/evidence/fix05/agent47_round3/partA_synthetic_elf_closure.log` | 477 B | `e14bf818bd30d6acc86e3f1397b45810c6d9e25e503e332fb415df9604acc05c` |
+| `reports/evidence/fix05/agent47_round3/integration_merge_tests.log` | 7,602 B | `6521a7a783c1cfa2f90eee5b53f331404cb497fc598193aee90a70e20cc2a7bb` |
+| `reports/helpers/fix05-agent-47.md` | this report | - |
+
+Rounds 1-2 did not modify production source files; round 3 modifies the 8 files
+listed above. No original MP4s, PCM dumps, archives, binaries, or other game assets are
+committed; the probes read originals/FDK/FFmpeg from the cache/work directory and write
+only small derived JSON/logs (the 210 KB `movie_audio_verify.jsonl` is hashes/metadata
+only). The trial-merge conflict resolution (a44+a43+a33) was done on a local scratch
+branch only; it was not pushed (see Round 3 handoff).
 
 ## Verification
 
@@ -612,6 +676,74 @@ all run 2027-01-01 UTC; artifacts under `C:\dgps4-a47\work\fix05`):
     PS4 ELF link/symbol audit), no physical console audio/GNM run; production AAC
     closure/wiring absent on owner snapshot (D6) so end-to-end playback not attempted.
 
+### Round 3 verification (2027-01-01, on `wt-a47-r3` = `0908fa8a` + `cf3b8af0`)
+
+1. Worktree/branch: `C:\dgps4-a47\work\wt-a47-r3` on local `agent-47/help-fix05`
+   @ `0908fa8a` = merge of my round-2 line and owner `agent-44/fix05` `58eb89f8`
+   (clean merge) + Part A commit `cf3b8af0` (8 files, +316/-5).
+2. Part A static validation:
+   - `python -X utf8 -m py_compile scripts\ps4\ci\validate-workflow.py scripts\ps4\ci\build_aac.py`
+     -> rc=0.
+   - `python -X utf8 scripts\ps4\ci\validate-workflow.py` ->
+     `validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned
+     actions, toolchain v0.5.4, 0 error(s))` / `validate-workflow: OK` (rc=0).
+   - `bash -n` on `build-ps4-runtime.sh`, `build-ps4-full-package.sh`,
+     `fetch-aac-ci.sh` -> rc=0 each.
+   - Negative mutation tests of `validate-workflow.py` on an isolated copy of
+     `scripts` + `.github` (`C:\dgps4-a47\work\fix05\r3\neg_test.py`): wrong
+     `AAC_SHA256`, dropped `fetch-aac-ci.sh` step in ps4-runtime, dropped
+     `-DDG_VIDEO_ENABLE_AAC=ON`, replaced closure grep in full-package builder, wrong
+     `AAC_VERSION` -> all rc=1 with the expected guard message; baseline copy rc=0.
+     Log: `reports/evidence/fix05/agent47_round3/partA_validate_workflow_negative_tests.log`.
+   - Synthetic ELF closure test (clang x86_64-linux + ld.lld; good.elf defines
+     `aacDecoder_Open`/`aacDecoder_DecodeFrame` + marker; stub.elf carries
+     `AAC: decoder is not compiled in this build`): good.elf passes marker/stub/symbol
+     checks, stub.elf fails marker/stub/symbol checks. Log:
+     `partA_synthetic_elf_closure.log`.
+3. Part A host rebuild/retest in `C:\dgps4-a47\work\a47-host` (MinGW g++ 14.2, FDK-AAC
+   v2.0.3 host archive): `dg_video_ps4_tests` PASS 3497 checks with originals /
+   PASS 1786 without env (was 3496/1785; +1 for `aacDecoderBackend()` check);
+   `dg_movie_audio_source_tests` PASS 64 checks (logo sha `ca3949c3...`, T_EVENT
+   52,000 frames `6c723ebf...`, no-audio movie); `dg_movie_audio_tests` PASS 2623.
+   Host binaries contain marker `ps4-fdk-aac-software-decode` and `aacDecoder_Open`,
+   not the stub text.
+4. Part B trial integration (`C:\dgps4-a47\work\wt-a47-merge`, local scratch
+   `a47/scratch-merge`; NOT pushed): merged `origin/agent-43/help-fix05` `a676018f`,
+   `origin/agent-44/fix05` `58eb89f8` (`b853c001`), `origin/agent-33/help-fix05`
+   `d78ed761` (`ed08ddd3`). Configured root build `C:\dgps4-a47\work\a47-root-merge`
+   with host FDK-AAC + host OpenH264 (built via `build_openh264.py --variant host`,
+   586,634 B, `a3fe5980...`) and `-DDG_VIDEO_ENABLE_FFMPEG=OFF`; build OK.
+   Test results (logs summarised in
+   `reports/evidence/fix05/agent47_round3/integration_merge_tests.log`):
+   - `dg_video_ps4_tests` PASS 4837; `dg_movie_audio_source_tests` checks=13316
+     failures=0; `dg_movie_audio_playback_tests` checks=9721 failures=0;
+     `dg_movie_audio_tests` PASS 2623; `dg_ps4_app_tests` all checks passed;
+     `dg_ps4_runtime_engine_tests` PASS.
+   - Independent FFmpeg golden reproduction: `pip install imageio-ffmpeg` (FFmpeg
+     9.0.2) decoded `T_PRERENDER_OP_EN.mp4 -map 0:a:0 -f s16le -acodec pcm_s16le
+     -ac 2 -ar 48000` -> 7,784,000 B / 1,946,000 frames / sha256
+     `4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc` (matches
+     a10's FFmpeg N-131233 golden). `dg_movie_audio_runtime_tests` with
+     `DG_MOVIE_AUDIO_PCM_DIR` pointing at it: PASS 35 checks, 0 failures,
+     `runtime pipeline: blocks=7602 frames=1946112 pcm_frames=1946000
+     clock_s=40.544000 telemetry.callbacks=7607 pcm_mismatches=0`.
+   - Boot logo (a33 F1 fix) with `DG_FIX05_LOGO_MP4` = original
+     `T_PRERENDER_OP_EN.mp4`: `dg_ps4_boot_logo_present_tests` PASS checks=126
+     (backend `ps4-openh264-software-decode`, 1920x1080 24fps 973 frames, 2482 ticks,
+     service_frames=962 service_dropped=11 service_last_frame=972, end hold white),
+     `dg_ps4_boot_logo_video_tests` PASS checks=168 (presented=973, uploads=973,
+     frame0_rgba_sha256 `32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df`,
+     last_rgba_sha256 `d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99`).
+   - Fixture conventions: a44 tests take `DG_VIDEO_MOVIE_DIR` = originals root; a43
+     tests take it = prepared uniform720 pack (not present on a47 RDP; pointing it at
+     raw originals yields 252 expected edit-list assertion failures, not a defect).
+     a33 real-logo test takes `DG_FIX05_LOGO_MP4` or a `Logo/` dir under
+     `DG_VIDEO_ORIGINAL_DIR`.
+5. Not run / PENDING (truthful): `build_aac.py --variant orbis` (needs OpenOrbis
+   sysroot + Orbis clang; not installed on this RDP), end-to-end GitHub Actions
+   `ps4-runtime` / `ps4-full-package` jobs (first real Orbis link), prepared uniform720
+   pack test sections (fixture absent), and all PS4 console audio/video/GNM playback.
+
 ## Handoff / Next steps
 
 1. **Replace the canonical ELF with a real decoder build (fix05 acceptance blocker).**
@@ -676,3 +808,30 @@ all run 2027-01-01 UTC; artifacts under `C:\dgps4-a47\work\fix05`):
    stub factory and missing audio. Use `reports/evidence/fix05/original_media_probe.json`
    hashes as the ffmpeg reference for original files. Console GNM/present/hardware
    playback remains PENDING until a physical PS4 run (no console in the fleet).
+
+### Round 3 handoff (fix05 owner a44 + a43 + a33 + integrator)
+
+1. **Pick up Part A from `agent-47/help-fix05` (`cf3b8af0`).** It is on top of a merge
+   of owner `58eb89f8` with my round-2 line; `git cherry-pick cf3b8af0` or merge the
+   branch into `agent-44/fix05` (or have CI/a50 confirm) and run the real Linux
+   `ps4-runtime` + `ps4-full-package` jobs once so `build_aac.py --variant orbis`
+   + the ELF closure checks are exercised end-to-end for the first time.
+2. **Resolve the a44/a43 `Mp4MovieAudioPcmSource` overlap before merge.** Recommendation
+   from the verified trial merge: keep a43's path-based
+   `src/video/mp4_movie_audio_source.{h,cpp}` + `tests/video/mp4_movie_audio_source_tests.cpp`
+   (it already plugs into `MovieAudioPlayback`, `VideoService`, `ps4_runtime_ports`,
+   and passes 13,316 checks on all 85 originals + 333 seek comparisons), keep a44's
+   `aac_decoder.{h,cpp}` rewrite + `aac_decode_tests.cpp` (a43 compiles and passes
+   unchanged against it), and drop a44's duplicate adapter + `movie_audio_source_tests.cpp`
+   (or rename/adapt its 64 assertions if its `open(const Mp4Demuxer&)` API is wanted).
+   For a33: combine in `ps4_runtime_ports.cpp` - a43's `openWithCallback` /
+   `audioRenderCallback` / atomic movie-callback publish plus a33's `tickBootVideo()`;
+   took a33 for `runtime_engine.*`, `ps4_entry.cpp`, `boot_logo_video_backend.*`,
+   `tests/ps4_app/CMakeLists.txt`. Exercise `DG_VIDEO_MOVIE_DIR` prepared-pack test
+   sections on a host that has the uniform720 pack, and set
+   `DG_FIX05_LOGO_MP4`/`DG_MOVIE_AUDIO_PCM_DIR` as above to reproduce the round-3
+   real-media results.
+3. **Still PENDING for fix05 acceptance:** real Orbis link + PS4 console decode/audio
+   verification (no toolchain/console on agent-47 RDP); no claims of console PASS are
+   made here. a42 `75ef9698` is redundant with a44 `58eb89f8` for wrapper fixes (only
+   its evidence logs are unique).
