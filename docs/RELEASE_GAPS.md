@@ -1,0 +1,782 @@
+# Release readiness gap register and final PS4 acceptance checklist
+
+> **Task:** `q08` (agent-32) · **Audit date:** 2026-12-29 · **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`
+> **Machine-readable register:** [`analysis/release_gaps.json`](../analysis/release_gaps.json)
+> **Release gates:** [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md) · [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md) · [`docs/ps4/device_run_checklist.md`](../docs/ps4/device_run_checklist.md) · [`scripts/ps4/device/README.md`](../scripts/ps4/device/README.md)
+
+## 1. Readiness at a glance
+
+This is the final feature-by-feature gap audit of the clean-room PS4 port of *Drunken Goddess Reflux* against the original Windows UE5.8 build evidence and all committed reports and analysis on `origin/main` at `c8edad6d8d31fed35eca24fefcb8597af090f761`. It is a readiness register, **not** a release approval: no physical PS4 console, OpenOrbis/OpenGNM runtime, PSBC shader build or real ~2.5 GiB reference payload was available in this Windows audit workspace.
+
+**Bottom line:** none of the 15 subsystems is release-ready on PS4 today. `0` are `implemented+host-tested`, `4` are `implemented+pending hardware`, `11` are `partial`, and `0` are `missing`. The zero `implemented+host-tested` count is deliberate: every subsystem still has either an open functional gap/placeholder or an on-console acceptance check. All 12 hardware release gates are `PENDING`; none has ever passed on hardware.
+
+### 1.1 Subsystem status counts
+
+| Status | Count | Definition | Subsystems |
+| --- | ---: | --- | --- |
+| `implemented+host-tested` | 0 | Implemented and verified on host only; no known functional gap, but not release-ready without hardware validation. | (none) |
+| `implemented+pending hardware` | 4 | Module implementation and host tests are complete; remaining work is PS4 integration and console validation, with no open functional logic or asset gap. | `localization_fonts`, `audio`, `input`, `telemetry` |
+| `partial` | 11 | Implemented with passing host tests but with open functional gaps, placeholders, unresolved mechanics, missing assets or unverified external components/unwired core flows. | `boot_title`, `video`, `ui_screens`, `gameplay_rules`, `search`, `scoring_result`, `fam_tricks`, `eventscript_flows`, `saves_settings`, `renderer`, `packaging` |
+| `missing` | 0 | Not implemented. | (none) |
+| **Total** | **15** | | |
+
+### 1.2 Gate and evidence counts
+
+| Measure | Total | Pass / done | Pending / open |
+| --- | ---: | ---: | ---: |
+| Hardware release sign-off gates (`docs/ps4/release_signoff.md`) | 12 | 0 | 12 |
+| Device-evaluator subsystems (`device_run.py`) | 10 | 0 | 10 |
+| Hardware preconditions in this register | 4 | 0 | 4 |
+| Explicit placeholders / unknowns in this register | 66 | — | 66 |
+
+Placeholders/unknowns by kind: `placeholder` 13, `unknown` 26, `assumption` 5, `unwired` 9, `limitation` 5, `missing` 4, `drift` 4.
+
+### 1.3 Board and repository snapshot
+
+| Snapshot item | Value |
+| --- | --- |
+| Board tasks | 140 total · 138 done · 2 claimed (`b16`, `q08`) · 0 open |
+| Committed task reports on `origin/main` | 137 `.md` reports (plus `repo/reports/tasks/d11-timing-report.txt`) |
+| Task reports in the tree after adding `q08` | 138 `.md` reports |
+| Committed `dg.asset-fragment/1` documents | 13 (`x01`–`x11`, `x10` uniform720 variant, and extra `x13` font atlas fragment) |
+| `b16` state | Still claimed on the board with no pushed report; its gameplay state-machine questions remain open in `gameplay_rules`. |
+| Evidence baseline | Audit basis is the c8edad6 tree plus committed reports, docs and analysis. q07 branch origin/agent-52/q07 (not merged into main) carries an updated project status; this register cites only paths present at c8edad6. |
+| Workspace limitation | No physical PS4 console, OpenOrbis/OpenGNM runtime toolchain, PSBC build or real reference bundle payloads exist in this Windows workspace; all hardware and real-payload checks are PENDING. |
+
+The original build was inspected only from `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK` and committed derived analysis; no iOS-port repository, code, report, asset or memory was used. Original game binaries/media are not committed.
+
+### 1.4 Reference bundle snapshot (`uniform720`)
+
+| Bundle field | Value |
+| --- | --- |
+| Build ID / video variant | `game-bundle-v1` / `uniform720` |
+| Registry fragments | 11/11 present (0 gaps) |
+| Entries | 2,633 |
+| Payload / budget / headroom | 2,543,275,823 B / 2,684,354,560 B / 141,078,737 B |
+| Packs / loose videos | 10 packs (2,424,889,454 B) + 85 loose videos (118,386,369 B) |
+| Largest pack | `textures.dgpack` (1,064,824,576 B) |
+| Action video variant | raw video 376,766,973 B; projected total 2,801,656,427 B, over budget by 117,301,867 B |
+
+Reference metadata: [`analysis/bundle/manifest.json`](../analysis/bundle/manifest.json), [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json), [`reports/tasks/x12.md`](../reports/tasks/x12.md), [`docs/ps4/bundle_build.md`](../docs/ps4/bundle_build.md).
+The bundle lock and budget report have known drift (section 6.2); no real reference payload has been packaged in full mode.
+
+## 2. Scope, method and status vocabulary
+
+**Method.** Every board-done task report on `origin/main`, the subsystem documentation, the generated analysis/manifests, the PS4 entry/ports sources, the release sign-off table and the device helper runbook were cross-checked. Two offline verification suites were run during this audit and are recorded in `reports/tasks/q08.md`: `python tools\ci\validate_repo.py --quick` (25 passed, 0 failed, 10 skipped; 35 checks, `RESULT: PASS`) and `python scripts\ps4\device\selftest.py` (90/90 checks passed). Offline tests prove only the host/offline tooling; they are **not** console evidence.
+
+**Evidence rules.** Confirmed facts cite committed reports or files. Hypotheses and assumptions are listed explicitly in section 5 with a `kind` label. A feature is only `implemented+pending hardware` when its module implementation and host tests are complete and the remaining work is PS4 integration/console validation; open mechanics, placeholders, missing assets or unwired core gameplay flows make a subsystem `partial`.
+
+**Status vocabulary:**
+
+| Status | Meaning |
+| --- | --- |
+| `implemented+host-tested` | Implemented and verified on host only; no known functional gap, but not release-ready without hardware validation. |
+| `implemented+pending hardware` | Module implementation and host tests are complete; remaining work is PS4 integration and console validation, with no open functional logic or asset gap. |
+| `partial` | Implemented with passing host tests but with open functional gaps, placeholders, unresolved mechanics, missing assets or unverified external components/unwired core flows. |
+| `missing` | Not implemented. |
+
+## 3. Top blockers
+
+### 1. `BLK-HW-01` — No physical PS4 console is available in the fleet; no on-console run has ever been executed.
+
+- **Impact:** All 12 hardware release sign-off gates and all 10 device-evaluator subsystems are PENDING. Nothing may be signed off from offline selftests.
+- **Unblock:** Execute the hardware acceptance checklist in docs/RELEASE_GAPS.md section 8 on a test kit (GoldHEN + FTP/payload/Klog capture) and archive the run evidence outside git.
+- **Evidence:** [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md), [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md), [`reports/tasks/s15.md`](../reports/tasks/s15.md)
+
+### 2. `BLK-ARCH-02` — The PS4 ELF is a service shell, not the game: Ps4RuntimePorts initializes platform/assets/persistence/renderer/audio/input/video and steps a black frame without driving boot/title/UI/gameplay/search/scoring/Fam/EventScript.
+
+- **Impact:** Every gameplay-facing subsystem is only exercised by host builds (dg_runtime and module tests); the PS4 path has no UI/game content, and the r11 binding seam remains future work.
+- **Unblock:** Wire the host runtime flow (boot slice, ScreenManager, gameplay session, EventScript router, fam runtime, video/audio cue controllers) into the PS4 entry and add the device harness markers required by q06.
+- **Evidence:** [`src/ps4_app/ps4_runtime_ports.cpp`](../src/ps4_app/ps4_runtime_ports.cpp), [`reports/tasks/s12.md`](../reports/tasks/s12.md), [`docs/ps4/runtime_entry.md`](../docs/ps4/runtime_entry.md), [`reports/tasks/r11.md`](../reports/tasks/r11.md)
+
+### 3. `BLK-REND-03` — PSBC shader binaries (.sb) are absent, DG_RENDER_PS4_GNM is OFF by default, no console frame has been presented, 3D rendering features and compressed texture GPU upload are missing.
+
+- **Impact:** The gnm_firstlight and ui_2d gates cannot pass; 3D characters/models and GPU texture paths (including font atlas upload) have no implemented PS4 pipeline.
+- **Unblock:** Build PSBC .sb via the s08 CI pipeline, stage under /app0/assets/shaders, enable DG_RENDER_PS4_GNM=ON, and run dg_ps4_firstlight on console; scope or implement 3D/compressed-texture work.
+- **Evidence:** [`reports/tasks/s06.md`](../reports/tasks/s06.md), [`reports/tasks/s08.md`](../reports/tasks/s08.md), [`docs/rendering/features.md`](../docs/rendering/features.md), [`scripts/ps4/ci/build-ps4-runtime.sh`](../scripts/ps4/ci/build-ps4-runtime.sh)
+
+### 4. `BLK-VID-04` — Real Orbis FFmpeg decode and VideoOut presentation are unproven; the host decode hook is a stub by default and s10 dg_ps4_video_smoke (DGOD00004) was never cross-compiled, packaged or run.
+
+- **Impact:** The video gate is PENDING; the PS4 app video service stays idle without a packaged prepared-movie manifest, and color range, triple buffering and A/V sync remain assumptions.
+- **Unblock:** Build with DG_VIDEO_ENABLE_FFMPEG=ON and DG_VIDEO_PS4_ORBIS=ON, wire uploader into the app entry, then run the video smoke and section 7 checks on console.
+- **Evidence:** [`reports/tasks/s05.md`](../reports/tasks/s05.md), [`reports/tasks/s10.md`](../reports/tasks/s10.md), [`docs/ps4/video_backend.md`](../docs/ps4/video_backend.md), [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md)
+
+### 5. `BLK-PKG-05` — Full packaging with the real ~2.5 GiB payload has never run, hosted build-ps4.yml jobs were never observed, and reference bundle metadata has lock drift (x10/x11 plus stale overlay resolution).
+
+- **Impact:** There is no verified real release PKG artifact or SHA-256; the action video variant is over budget by 117,301,867 B and only the uniform720 variant fits.
+- **Unblock:** Reconcile bundle_lock/budget_report, build the real bundle, run full-mode packaging in CI, publish artifacts and SHA256SUMS, then install/launch the PKG on console.
+- **Evidence:** [`reports/tasks/x12.md`](../reports/tasks/x12.md), [`reports/tasks/s14.md`](../reports/tasks/s14.md), [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json), [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json)
+
+### 6. `BLK-GAME-06` — Gameplay, search, scoring, Fam and EventScript logic still carry unresolved mechanics and unknown command classes isolated behind hooks/diagnostics.
+
+- **Impact:** g01 U01-U24, g02 H1-H10 + U01-U20, g03 U01-U21, 20 Fam manifest gaps, 4 generic-unknown EventScript commands (17 exports), missing CS_EVENT_060_00 and b16 open state-machine questions leave native behavior unconfirmed.
+- **Unblock:** Work the per-report next-investigation tables (native disassembly / typed cooked payload probes) or explicitly accept documented reference fallbacks; complete b16.
+- **Evidence:** [`reports/tasks/g01.md`](../reports/tasks/g01.md), [`reports/tasks/g02.md`](../reports/tasks/g02.md), [`reports/tasks/g03.md`](../reports/tasks/g03.md), [`reports/tasks/g04.md`](../reports/tasks/g04.md), [`reports/tasks/r27.md`](../reports/tasks/r27.md), [`reports/tasks/r02.md`](../reports/tasks/r02.md)
+
+### 7. `BLK-UI-07` — UI and data layers rely on placeholders and unknown items: placeholder image blocks, 5x7 fallback glyphs, placeholder/empty widgets, 19 r13 unknown items and missing x07 navigation rules.
+
+- **Impact:** Screens can run headlessly on host but do not represent final visuals/flow; UI and localization visual acceptance cannot be claimed.
+- **Unblock:** Replace placeholder brushes/glyphs/widgets with decoded assets and atlas/GNM draws, resolve r13/r17 items, and wire the UI harness on PS4 for the ui_2d gate.
+- **Evidence:** [`reports/tasks/r06.md`](../reports/tasks/r06.md), [`reports/tasks/r13.md`](../reports/tasks/r13.md), [`reports/tasks/r17.md`](../reports/tasks/r17.md)
+
+### 8. `BLK-DEV-08` — Device harness markers are not emitted by the PS4 ELF, device_testing.md status text is stale, and telemetry budgets/memory caps and save paths are [ASSUMED] unvalidated values.
+
+- **Impact:** Even with hardware, the automated evaluator would stay PENDING for ui_2d/audio/video/pad/saves/console_commands/cleanup until markers are wired; doc drift can mislead the console operator.
+- **Unblock:** Wire the markers, reconcile device_testing.md with s12 runtime_facade/Ps4RuntimePorts, and validate telemetry budgets and PS4 paths during the console run.
+- **Evidence:** [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md), [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md), [`docs/architecture/telemetry.md`](../docs/architecture/telemetry.md), [`reports/tasks/s12.md`](../reports/tasks/s12.md)
+
+## 4. Subsystem gap register
+
+The 15 subsystems below are the full audit scope named in the `q08` brief. Each entry states the honest status, evidence, verified host/offline results, exact remaining acceptance checks and links to its placeholder/unknown records (detailed in section 5).
+
+### 4.1 `boot_title` — Boot / title — **partial**
+
+Boot state machine (g06/b18) and host boot-to-title slices (r01/r12/r11) are implemented and host-tested; the PS4 ELF runs a RuntimeFacade service shell that emits startup milestones and a black frame but does not drive the boot notice/logo/title flow or install the r11 host shell.
+
+**Evidence:** [`reports/tasks/g06.md`](../reports/tasks/g06.md), [`reports/tasks/b18.md`](../reports/tasks/b18.md), [`reports/tasks/r01.md`](../reports/tasks/r01.md), [`reports/tasks/r12.md`](../reports/tasks/r12.md), [`reports/tasks/r11.md`](../reports/tasks/r11.md), [`reports/tasks/s12.md`](../reports/tasks/s12.md), [`docs/gameplay/boot_state_machine.md`](../docs/gameplay/boot_state_machine.md), [`docs/ps4/runtime_entry.md`](../docs/ps4/runtime_entry.md), [`src/ps4_app/ps4_runtime_ports.cpp`](../src/ps4_app/ps4_runtime_ports.cpp), [`src/ps4_app/runtime_facade.cpp`](../src/ps4_app/runtime_facade.cpp)
+
+**Host / offline verified:**
+
+- g06 boot state machine: 46/46 host tests (boot_checks, optional splash, loading, first-run language select, notice, logo movie, title).
+- b18 resolved u1/u3 (notice keys SYS_ATTENTION_010/020, WB_Boot 0.5/4.5/0.5 s timeline, logo culture en/ja/zh-Hans, 40.541667 s fallback) and narrowed u2/u4-u7.
+- r12 real-data boot-to-title slice: 12/12 tests, 2,482 ticks, 12/12 assets loaded, beta golden 319 keys verified.
+- r11 host shell dg_runtime: 17/17 app tests and 132/132 CTest at delivery; r01 vertical slice 39/39 CTest.
+- s12 PS4 ELF (4,033,832 B, 118 named imports / 0 unresolved, 28/28 pkg_validate) drives RuntimeFacade through all six milestones (inside s12's locally built ELF).
+
+**Remaining acceptance checks:**
+
+1. Wire the boot notice/logo/title flow (r12 boot slice or r11 dg_runtime session) into the PS4 entry and replace the black-frame RuntimePorts shell.
+2. On a test kit run the boot gate with --full-startup: telemetry_check.py <run-dir>/logs/telemetry.log --full-startup --json must confirm process_start -> platform_ready -> package_ready -> title_ready -> interactive_ready -> startup_complete in order within hard caps 400/250/1500/700/3000 ms.
+3. Capture the boot notice and title screen on console and tie the title capture to the ui_2d gate evidence.
+4. Confirm boot CDO timing defaults (u2) and system-slot storage keys (u4) on hardware or explicitly accept the documented clean-room defaults.
+
+**Placeholder/unknown records:** `BOOT-01`, `BOOT-02`, `BOOT-03`, `BOOT-04`, `BOOT-05` (5 items; see section 5).
+
+### 4.2 `localization_fonts` — Localization / fonts — **implemented+pending hardware**
+
+The 15-language localization dataset, formatter/Localizer, 75 font stack plans and the x13 pre-baked glyph atlas are implemented and host-tested; on-console atlas upload and glyph rendering are unverified and the PS4 ELF does not instantiate the text/UI path.
+
+**Evidence:** [`reports/tasks/x04.md`](../reports/tasks/x04.md), [`reports/tasks/x13.md`](../reports/tasks/x13.md), [`reports/tasks/r05.md`](../reports/tasks/r05.md), [`reports/tasks/r22.md`](../reports/tasks/r22.md), [`docs/text/localization.md`](../docs/text/localization.md), [`docs/text/loc_ui_runtime.md`](../docs/text/loc_ui_runtime.md), [`docs/ui/font_atlas.md`](../docs/ui/font_atlas.md), [`docs/ui/fonts.md`](../docs/ui/fonts.md), [`analysis/text/loc_ui_integration_report.json`](../analysis/text/loc_ui_integration_report.json), [`analysis/fonts/font_atlas_manifest.json`](../analysis/fonts/font_atlas_manifest.json)
+
+**Host / offline verified:**
+
+- r22 loc_ui integration: 8,456 checks / 0 failures; r22 report records report all_ok=true with 9/9 checks (committed report 233,367 B, sha256 5214ea5c...).
+- 1,447 keys / 21,705 values; 3 keys carry 45 positional placeholders, 0 syntax errors, 0 mismatches; 0 missing/fallback lookups across compiled data.
+- 75 font stack plans (5 roles x 15 languages); whole-dataset glyph audit 0 missing across 11,538 codepoint checks.
+- x13 atlas: 47 pages, 49,283,072 B, 92,157 glyph records, 16,064/16,064 required glyphs baked, 30 unbaked codepoints, 16 faces baked / 2 unbaked.
+
+**Remaining acceptance checks:**
+
+1. Package and stage the 47 x13 atlas pages for the PS4 text renderer and verify texture upload and glyph rendering on console through the ui_2d gate.
+2. Render representative en/ja/zh-Hans and Thai/fallback samples (e.g. U+0E3F) on console and confirm replacement/missing-box behavior.
+3. Verify first-run language selection, saved-language seeding and runtime language switching on console.
+
+**Placeholder/unknown records:** `LOC-01`, `LOC-02`, `LOC-03`, `LOC-04` (4 items; see section 5).
+
+### 4.3 `audio` — Audio cues / mix — **implemented+pending hardware**
+
+Audio conversion (890 entries), cue manifest (100 cues), offline mixer/AudioService/CueController and the PS4 sceAudioOut runtime/thread/clock pump are implemented and host-tested; the PS4 ELF opens Ps4AudioRuntime, but no console audio check has run and the device audio marker is not wired.
+
+**Evidence:** [`reports/tasks/x02.md`](../reports/tasks/x02.md), [`reports/tasks/g05.md`](../reports/tasks/g05.md), [`reports/tasks/r20.md`](../reports/tasks/r20.md), [`reports/tasks/s02.md`](../reports/tasks/s02.md), [`reports/tasks/s11.md`](../reports/tasks/s11.md), [`reports/tasks/s12.md`](../reports/tasks/s12.md), [`docs/audio/audio_service.md`](../docs/audio/audio_service.md), [`docs/audio/ps4_audio_runtime.md`](../docs/audio/ps4_audio_runtime.md), [`docs/ps4/audio_backend.md`](../docs/ps4/audio_backend.md), [`docs/audio/PS4_AUDIO_BACKEND.md`](../docs/audio/PS4_AUDIO_BACKEND.md), [`data/audio/audio_cue_manifest.json`](../data/audio/audio_cue_manifest.json), [`data/audio/audio_catalog.json`](../data/audio/audio_catalog.json), [`analysis/audio/audio_fragment.json`](../analysis/audio/audio_fragment.json)
+
+**Host / offline verified:**
+
+- x02 converted 890/890 audio entries (audio_fragment.json); catalog: 890 entries, 73 stream, 817 on-demand, 988,820,236 raw bytes.
+- g05 cue controller: 100 cues (5 SC + 95 CS), 17/17 tests / 6,351 checks.
+- r20 AudioService: 12 suites / 3,265 checks, 0 unexplained missing IDs.
+- s02 sceAudioOut backend 10/10 tests / 26,867 checks; s11 PS4 audio runtime 10 suites / 5,730 checks; s12 opens Ps4AudioRuntime (48 kHz stereo, 64 voices) in the PS4 ELF.
+
+**Remaining acceptance checks:**
+
+1. Complete the 9 console audio checks in docs/ps4/device_testing.md section 5.3 (48 kHz stereo tone, open/start keys, pause/resume/seek, mute/gain, hardware volume, stop/drain/restart x10, cue queue, A/V clock observer, 10 min stress).
+2. Emit and capture the audio gate evidence: open=true running=true sampleRate=48000 channels=2 deviceErrors=0.
+3. Drive BGM/SE/Voice cues through the wired PS4 game loop and confirm ducking, voice limits and missing-asset counters.
+
+**Placeholder/unknown records:** `AUD-01`, `AUD-02`, `AUD-03`, `AUD-04` (4 items; see section 5).
+
+### 4.4 `video` — Video — **partial**
+
+Host video runtime, A/V sync runtime, PS4 presenter/bridge/GNM flip queue and the 85-movie prepared pack exist and are host-tested with synthetic clips; the host decode hook is a stub by default, real Orbis FFmpeg decode/VideoOut playback is unproven, and the s10 video smoke was never built or run on console.
+
+**Evidence:** [`reports/tasks/r21.md`](../reports/tasks/r21.md), [`reports/tasks/r25.md`](../reports/tasks/r25.md), [`reports/tasks/s05.md`](../reports/tasks/s05.md), [`reports/tasks/s10.md`](../reports/tasks/s10.md), [`reports/tasks/x10.md`](../reports/tasks/x10.md), [`reports/tasks/e10.md`](../reports/tasks/e10.md), [`docs/ps4/video_backend.md`](../docs/ps4/video_backend.md), [`docs/ps4/video_presenter.md`](../docs/ps4/video_presenter.md), [`docs/ps4/movie_preparation.md`](../docs/ps4/movie_preparation.md), [`docs/architecture/video_runtime.md`](../docs/architecture/video_runtime.md), [`docs/architecture/avsync.md`](../docs/architecture/avsync.md), [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json), [`analysis/video/extracted_manifest.json`](../analysis/video/extracted_manifest.json)
+
+**Host / offline verified:**
+
+- r21 video runtime: 4,238 checks / 0 failures against the 85-movie prepared manifest; 94/94 CTest at delivery.
+- r25 A/V sync and presentation scheduler runtime integration tests pass on host.
+- s10 PS4 presenter, bridge and 3-target GNM flip queue plus RGBA8/YUV420p/NV12 conversion host-tested; report records 4 targeted binaries green and host CTest 133/133.
+- x10 prepared 85 movies: uniform720 variant 118,386,369 B fits the budget; action variant 376,766,973 B is over budget.
+
+**Remaining acceptance checks:**
+
+1. Build the real Orbis FFmpeg decode path with DG_VIDEO_ENABLE_FFMPEG=ON and DG_VIDEO_PS4_ORBIS=ON, wire Ps4VideoOutUploader/Ps4VideoDecodeSource into the app entry, and complete docs/ps4/video_backend.md section 7.
+2. Cross-compile, package and run dg_ps4_video_smoke (DGOD00004) on console; capture the video marker and valid video* captures for the video gate.
+3. Verify 720p H.264 baseline/high decode, color range (A8B8G8R8_SRGB / 0x80000000), triple-buffer flip timing at 24/30/60 fps, audio clock sync, pause/seek/end hold and fail-closed paths on console.
+4. Freeze all 85 prepared movies in the uniform720 variant and confirm packaged playback with audio sync on console.
+
+**Placeholder/unknown records:** `VID-01`, `VID-02`, `VID-03`, `VID-04`, `VID-05` (5 items; see section 5).
+
+### 4.5 `ui_screens` — UI screens — **partial**
+
+The data-driven UI layout/screen runtime, extracted layouts, navigation and settings/pause menus are implemented and host-tested; image/text/widget placeholders remain, 19 r13 unknown items and missing x07 navigation rules are open, and PS4 UI rendering/marker wiring does not exist.
+
+**Evidence:** [`reports/tasks/r06.md`](../reports/tasks/r06.md), [`reports/tasks/r13.md`](../reports/tasks/r13.md), [`reports/tasks/r17.md`](../reports/tasks/r17.md), [`reports/tasks/r23.md`](../reports/tasks/r23.md), [`reports/tasks/x07.md`](../reports/tasks/x07.md), [`reports/tasks/b06.md`](../reports/tasks/b06.md), [`docs/architecture/ui_runtime.md`](../docs/architecture/ui_runtime.md), [`docs/architecture/ui_screens.md`](../docs/architecture/ui_screens.md), [`docs/ui/settings_pause_ui.md`](../docs/ui/settings_pause_ui.md), [`docs/formats/ui_runtime_bundle.md`](../docs/formats/ui_runtime_bundle.md), [`analysis/ui/ui_fragment.json`](../analysis/ui/ui_fragment.json)
+
+**Host / offline verified:**
+
+- r06 layout/screen runtime: 14 new tests (dg_ui_tests 45/45 at delivery), extracted catalog screens and 960x540 title golden; sample render visited 54 nodes, 12 text blocks, 14 placeholders.
+- r13 screen manager/navigation: 58/58 dg_ui_tests after r13 (11 r13 tests), 19 documented unknown items, 326 resolved bindings and 2 missing_text_key.
+- r23 settings/pause UI: 15/15 tests; 15 PS4-editable settings options and pause-menu flow.
+- x07 compiled 1 UI layouts fragment; r06/r13 consume extracted layouts and localized labels.
+
+**Remaining acceptance checks:**
+
+1. Wire ScreenManager and ScreenRenderer/dg_ui rendering into the PS4 ELF and capture ui_2d: RESULT PASS plus a valid captures/ui_2d.png for the ui_2d gate.
+2. Replace placeholder image blocks, 5x7 fallback glyphs and flat Slider/ProgressBar/BackgroundBlur approximations with decoded textures/atlas/GNM draws, or record accepted visual gaps.
+3. Resolve the r13 19 unknown items and missing x07 navigation rules; resolve r17 placeholder widgets/UI conventions and choose the result-screen composition flow.
+4. Verify settings/pause menus and language selection navigation on console.
+
+**Placeholder/unknown records:** `UI-01`, `UI-02`, `UI-03`, `UI-04`, `UI-05` (5 items; see section 5).
+
+### 4.6 `gameplay_rules` — Gameplay rules — **partial**
+
+Bar/drink/skill-item rules, loader, runtime adapter and session controller are implemented and host-tested; 24 unresolved mechanics (U01-U24) are isolated behind RuleHooks, session hypotheses Q1-Q8 and Q7/G13 remain unwired, b16 is still claimed on the board, and gameplay is not wired into the PS4 ELF.
+
+**Evidence:** [`reports/tasks/g01.md`](../reports/tasks/g01.md), [`reports/tasks/r03.md`](../reports/tasks/r03.md), [`reports/tasks/r16.md`](../reports/tasks/r16.md), [`reports/tasks/r15.md`](../reports/tasks/r15.md), [`reports/tasks/b05.md`](../reports/tasks/b05.md), [`docs/gameplay/bar_runtime.md`](../docs/gameplay/bar_runtime.md), [`docs/gameplay/state_machine.md`](../docs/gameplay/state_machine.md), [`docs/gameplay/session_controller.md`](../docs/gameplay/session_controller.md), [`docs/formats/gameplay_data.md`](../docs/formats/gameplay_data.md), [`analysis/gameplay/state_machine.json`](../analysis/gameplay/state_machine.json), [`data/gameplay/r03_bundle.json`](../data/gameplay/r03_bundle.json), [`data/gameplay/bar_rules.json`](../data/gameplay/bar_rules.json)
+
+**Host / offline verified:**
+
+- g01 bar/drink/skill rules: 15/15 tests, 14 event rule IDs, unresolved U01-U24 + T01-T27 evidence tables; host CTest 62/62 at delivery.
+- r03 data loader/rules: 22 test functions across 3 executables (json 6/6, loader 7/7, rules 9/9), CTest 65/65 at delivery.
+- r16 runtime adapter: 7/7 tests; preserves g01 RuleHooks and unresolved propagation.
+- r15 session controller: 28/28 tests; Q1-Q8 policies isolated.
+
+**Remaining acceptance checks:**
+
+1. Resolve or explicitly accept g01 U01-U24 using the next-investigation steps in reports/tasks/g01.md (strong/weak classification U01, rank parameter U15/U22, deck pattern, skill outcome rolls, etc.).
+2. Complete b16 main state-machine questions and wire Q7/G13; confirm hypothesized transitions T06/T08/T19/T29/G09/G13 and mixed T10/T23/T24/T25/T27.
+3. Wire gameplay rules/session controller into the PS4 ELF and complete a full bar round and state-machine flow on console with telemetry.
+4. Confirm Fam rule 0010 localization/abilities handling and legacy disabled skill placeholder policy.
+
+**Placeholder/unknown records:** `GAME-01`, `GAME-02`, `GAME-03`, `GAME-04` (4 items; see section 5).
+
+### 4.7 `search` — Search — **partial**
+
+Search/collection rules and runtime integration are implemented and host-tested; 21 unresolved mechanics (U01-U21), unresolved Base FText placeholders, missing CS_EVENT_060_00 and T_SRS_G_NoGradient and unconfirmed native policies remain, with no PS4 wiring.
+
+**Evidence:** [`reports/tasks/g03.md`](../reports/tasks/g03.md), [`reports/tasks/r18.md`](../reports/tasks/r18.md), [`reports/tasks/b10.md`](../reports/tasks/b10.md), [`docs/gameplay/search_runtime.md`](../docs/gameplay/search_runtime.md), [`docs/gameplay/search_mode.md`](../docs/gameplay/search_mode.md), [`analysis/gameplay/search_mode.json`](../analysis/gameplay/search_mode.json)
+
+**Host / offline verified:**
+
+- g03 search/collection rules: 22/22 tests, 33 evidence rule IDs and U01-U21 unresolved table.
+- r18 search runtime: 11/11 tests; AwardSoul/profile persistence and stool/bar flow adapters host-tested.
+- g03/r18 default hooks and documented policy defaults are deterministic on host.
+
+**Remaining acceptance checks:**
+
+1. Resolve or explicitly accept g03 U01-U21 and the r18 host policies for assignment generation/validation and persistence.
+2. Resolve missing CS_EVENT_060_00 and T_SRS_G_NoGradient, or document the fallback/EventScriptMissing behavior.
+3. Confirm native assignment RNG/fields and soul/owned persistence on console.
+4. Wire search runtime into the PS4 ELF and exercise a search flow on console.
+
+**Placeholder/unknown records:** `SEARCH-01`, `SEARCH-02`, `SEARCH-03`, `SEARCH-04` (4 items; see section 5).
+
+### 4.8 `scoring_result` — Scoring / result — **partial**
+
+Scoring, difficulty and result-screen logic plus the UI adapter are implemented and host-tested; hypotheses H1-H10 and unresolved mechanics U01-U20 remain hook-isolated, result UI uses placeholder widgets/unconfirmed conventions, and there is no PS4 wiring.
+
+**Evidence:** [`reports/tasks/g02.md`](../reports/tasks/g02.md), [`reports/tasks/r17.md`](../reports/tasks/r17.md), [`reports/tasks/b14.md`](../reports/tasks/b14.md), [`docs/gameplay/scoring.md`](../docs/gameplay/scoring.md), [`analysis/gameplay/scoring.json`](../analysis/gameplay/scoring.json), [`data/gameplay/scoring.json`](../data/gameplay/scoring.json), [`src/gameplay/scoring_data.inc`](../src/gameplay/scoring_data.inc)
+
+**Host / offline verified:**
+
+- g02 scoring: 17/17 tests, 60 evidence rule IDs, H1-H10 hypotheses and U01-U20 unresolved table; generated scoring_data.inc verified.
+- r17 scoring UI adapter: 11/11 tests with 20 locked FNV-1a hashes; CTest 116/116 at delivery.
+
+**Remaining acceptance checks:**
+
+1. Resolve or explicitly accept g02 hypotheses H1-H10 and unresolved mechanics U01-U20 via the next-investigation steps.
+2. Resolve WB_OverkillBonus empty/placeholder widgets, WB_Choise/HandCheckButton placeholder and U09/H8 deck bonus presentation.
+3. Decide result-screen composition (WB_GameOver + WB_Choise vs WB_Ending) and confirm adapter UI conventions on console.
+4. Wire scoring/result UI adapter into the PS4 ELF and verify a full game-over/ending result flow on console.
+
+**Placeholder/unknown records:** `SCORE-01`, `SCORE-02`, `SCORE-03`, `SCORE-04` (4 items; see section 5).
+
+### 4.9 `fam_tricks` — Fam / tricks — **partial**
+
+Fam data, runtime, sequence player and integration are implemented and host-tested; 20 manifest gaps remain, the FamTrickCutIn Value condition is missing, media loop defaults are unresolved, 3D rendering is absent, and Fam is not wired into the PS4 ELF.
+
+**Evidence:** [`reports/tasks/g04.md`](../reports/tasks/g04.md), [`reports/tasks/r19.md`](../reports/tasks/r19.md), [`reports/tasks/b11.md`](../reports/tasks/b11.md), [`reports/tasks/b17.md`](../reports/tasks/b17.md), [`reports/tasks/x08.md`](../reports/tasks/x08.md), [`docs/gameplay/fam_runtime.md`](../docs/gameplay/fam_runtime.md), [`analysis/gameplay/fam_runtime_manifest.json`](../analysis/gameplay/fam_runtime_manifest.json), [`analysis/gameplay/fam_animations.json`](../analysis/gameplay/fam_animations.json)
+
+**Host / offline verified:**
+
+- g04 Fam runtime: 15/15 tests; CTest 83/83 at delivery.
+- r19 Fam integration: CTest 127/127 at delivery; manifest union 786 packages, 29 trick assets, 72 animation DAs (62 media-backed, 10 flipbook-backed), 126 scripts.
+- x08 model/materials metadata fragment (354 entries) exists for data reference only; no 3D renderer path consumes it on PS4.
+
+**Remaining acceptance checks:**
+
+1. Resolve or explicitly accept the 20 fam_runtime_manifest gaps and the missing FamTrickCutIn.Value condition.
+2. Implement 3D model/cut-in rendering or formally scope Fam visuals to flipbook/media-based 2D presentation.
+3. Wire Fam runtime/sequences into the PS4 ELF and verify animations, tricks and cut-ins on console.
+
+**Placeholder/unknown records:** `FAM-01`, `FAM-02`, `FAM-03`, `FAM-04` (4 items; see section 5).
+
+### 4.10 `eventscript_flows` — EventScript flows — **partial**
+
+The EventScript decoder/VM, condition providers, event router and typed command handlers are implemented and host-tested; 4 Blueprint command classes remain generic unknown (17 exports), one RunScript target CS_EVENT_060_00 is missing, and flows are not wired into the PS4 ELF.
+
+**Evidence:** [`reports/tasks/r02.md`](../reports/tasks/r02.md), [`reports/tasks/r27.md`](../reports/tasks/r27.md), [`reports/tasks/r14.md`](../reports/tasks/r14.md), [`reports/tasks/b04.md`](../reports/tasks/b04.md), [`reports/tasks/x06.md`](../reports/tasks/x06.md), [`docs/gameplay/story_bundle.md`](../docs/gameplay/story_bundle.md), [`analysis/gameplay/story_bundle.json`](../analysis/gameplay/story_bundle.json), [`analysis/gameplay/story_index.json`](../analysis/gameplay/story_index.json), [`analysis/gameplay/event_command_handlers.json`](../analysis/gameplay/event_command_handlers.json)
+
+**Host / offline verified:**
+
+- r02 decoder/VM: 126/126 scripts decoded, 215/215 classes in schema, 0 unknown payloads/classes, 45/45 CTest with MinGW C++17/C++20 and Clang C++20.
+- r14 event runtime/router: 17 tests; 158 event kinds mapped, generic commands classified unknown/unrouted.
+- r27 typed handlers: 132/173 command classes specialized (128 typed + 4 explicit generic unknown), 165 typed-event + 4 silent-control classes, 285 field descriptors; CTest 86/86.
+
+**Remaining acceptance checks:**
+
+1. Resolve or explicitly accept the 4 generic-unknown Blueprint command classes (17 exports: AddCoinBattleWin, HideCoinUI, HideSelectGlassGuide, ShowSelectGlassGuide).
+2. Resolve the missing RunScript target CS_EVENT_060_00 referenced by CS_Serach_ConfirmFinishSearch export 44.
+3. Wire the EventScript VM/router into the PS4 ELF and execute representative story/title/menu flows on console.
+
+**Placeholder/unknown records:** `EVT-01`, `EVT-02`, `EVT-03`, `EVT-04` (4 items; see section 5).
+
+### 4.11 `saves_settings` — Saves / settings — **partial**
+
+Save schema/model, settings/pause UI, persistence service and boot migrations are implemented and host-tested; native save layout still has documented hypotheses/unknown files, legacy untyped slot JSON migration is intentionally absent, and PS4 save-root behavior is unvalidated.
+
+**Evidence:** [`reports/tasks/r04.md`](../reports/tasks/r04.md), [`reports/tasks/r23.md`](../reports/tasks/r23.md), [`reports/tasks/r28.md`](../reports/tasks/r28.md), [`reports/tasks/b08.md`](../reports/tasks/b08.md), [`reports/tasks/b20.md`](../reports/tasks/b20.md), [`docs/architecture/persistence.md`](../docs/architecture/persistence.md), [`docs/architecture/persistence_service.md`](../docs/architecture/persistence_service.md), [`docs/architecture/save_schema_evidence.md`](../docs/architecture/save_schema_evidence.md), [`docs/gameplay/save_schema.md`](../docs/gameplay/save_schema.md), [`docs/ui/settings_pause_ui.md`](../docs/ui/settings_pause_ui.md), [`analysis/gameplay/save_schema.json`](../analysis/gameplay/save_schema.json), [`analysis/gameplay/b20_token_evidence.json`](../analysis/gameplay/b20_token_evidence.json)
+
+**Host / offline verified:**
+
+- r04 save/settings schema/model: 30 tests / 1,106 checks in both normal and PS4-sim binaries.
+- r23 settings/pause UI: 15/15 tests, 15 PS4-editable settings options.
+- r28 persistence/settings service: 25/25 dg_persistence tests; full CTest 88/88 at delivery; tool suite 30 tests / 1,106 checks.
+- b20 token evidence: 17 required / 22 not required / 0 unknown save tokens; 39 b08 transient tokens analyzed.
+
+**Remaining acceptance checks:**
+
+1. On console confirm the PS4 save root/path composition, save/load round-trip, first-run defaults and corrupt-save quarantine/backup recovery; emit saves: RESULT PASS for the saves gate.
+2. Resolve or explicitly accept native schema unknowns (AchievementPending_EOS.sav, BCS_SystemSaveGame layout, BCS_SearchSaveState/SearchSavedRabbitAssignment fields, keyMappings/keySwaps, settings bounds/defaults).
+3. Implement legacy untyped slot JSON migration or formally drop it with a clean version cutover.
+4. Verify settings/pause UI edits persist and reload on console.
+
+**Placeholder/unknown records:** `SAVE-01`, `SAVE-02`, `SAVE-03`, `SAVE-04`, `SAVE-05` (5 items; see section 5).
+
+### 4.12 `input` — Input — **implemented+pending hardware**
+
+The input abstraction, replay/regression harness, PS4 scePad backend and runtime input integration are implemented and host-tested, and the PS4 ELF creates and polls make_ps4_runtime_input; physical DS4 mapping/deadzone checks and the pad marker await console, and the replay corpus only has a built-in placeholder scenario.
+
+**Evidence:** [`reports/tasks/s04.md`](../reports/tasks/s04.md), [`reports/tasks/r26.md`](../reports/tasks/r26.md), [`reports/tasks/r07.md`](../reports/tasks/r07.md), [`reports/tasks/r24.md`](../reports/tasks/r24.md), [`reports/tasks/s03.md`](../reports/tasks/s03.md), [`reports/tasks/s12.md`](../reports/tasks/s12.md), [`docs/input_architecture.md`](../docs/input_architecture.md), [`docs/input_ps4_hookup.md`](../docs/input_ps4_hookup.md), [`docs/input_runtime_hook.md`](../docs/input_runtime_hook.md), [`docs/ps4/input_ps4.md`](../docs/ps4/input_ps4.md), [`analysis/input/input_map.json`](../analysis/input/input_map.json), [`analysis/input/ps4_mapping.json`](../analysis/input/ps4_mapping.json), [`src/platform/window_ps4.cpp`](../src/platform/window_ps4.cpp)
+
+**Host / offline verified:**
+
+- s04 PS4 input backend: 52 tests / 2,230 checks with host fakes.
+- r26 PS4 input integration: 72 tests / 2,698 checks with host fake/stub.
+- r07/r24 replay harness: deterministic placeholder_demo (33 frames, 54 events, trace hash 9effc228...); codec/validation tests pass.
+- s12 PS4 ELF calls make_ps4_runtime_input and polls input each frame.
+
+**Remaining acceptance checks:**
+
+1. On console confirm physical DualShock 4 mapping, deadzones, hold/repeat behavior and reconnect flow; emit pad: RESULT PASS for the pad gate.
+2. Confirm user-service selection/login behavior on console; vibration/light-bar remain optional and outside required acceptance.
+3. Expand the replay corpus beyond placeholder_demo and wire window_ps4.cpp pad/system events if a windowed PS4 backend is used.
+
+**Placeholder/unknown records:** `INPUT-01`, `INPUT-02`, `INPUT-03`, `INPUT-04` (4 items; see section 5).
+
+### 4.13 `renderer` — Renderer — **partial**
+
+Software/null renderers, GNM backend/device code, PSBC shader build pipeline and presenter integration exist and pass host/build tests; PSBC .sb binaries are absent locally, GNM is OFF by default, 3D features and compressed texture upload are missing, window_ps4 remains a stub and no frame has rendered on console.
+
+**Evidence:** [`reports/tasks/s06.md`](../reports/tasks/s06.md), [`reports/tasks/s08.md`](../reports/tasks/s08.md), [`reports/tasks/s10.md`](../reports/tasks/s10.md), [`reports/tasks/d04.md`](../reports/tasks/d04.md), [`reports/tasks/e09.md`](../reports/tasks/e09.md), [`reports/tasks/x01.md`](../reports/tasks/x01.md), [`docs/architecture/renderer.md`](../docs/architecture/renderer.md), [`docs/ps4/renderer_plan.md`](../docs/ps4/renderer_plan.md), [`docs/rendering/features.md`](../docs/rendering/features.md), [`docs/rendering/texture_pipeline.md`](../docs/rendering/texture_pipeline.md), [`docs/ps4/shaders.md`](../docs/ps4/shaders.md), [`src/render/CMakeLists.txt`](../src/render/CMakeLists.txt), [`src/ps4_app/ps4_runtime_ports.cpp`](../src/ps4_app/ps4_runtime_ports.cpp)
+
+**Host / offline verified:**
+
+- s06 GNM backend: 408 checks / 0 failures (dg_ps4_gnm_tests) and 468 checks / 0 failures (dg_render_tests); CTest 32/32; dg_ps4_firstlight.elf (2,005,616 B) built host-side, never executed.
+- s08 GNM integration/PSBC pipeline (per report): host tests 468/408 checks and dg_ui_tests 33/33; hosted CI artifact 15,319,247 B, opengnm-psbc 48,018,040 B, 5 validated .sb shaders.
+- s10 presenter/uploader host tests green; s12 runtime ELF builds with DG_RENDER_PS4_GNM=OFF and Software renderer default.
+
+**Remaining acceptance checks:**
+
+1. Generate and stage PSBC .sb shaders under /app0/assets/shaders, enable DG_RENDER_PS4_GNM=ON, and pass the gnm_firstlight gate on console (first-light: RESULT PASS, rejected=0, valid captures/gnm_firstlight.png).
+2. Scope and implement missing 3D features (mesh/depth/postprocess/materials/particles) and compressed texture upload, or formally declare a 2D-only renderer.
+3. Wire the 2D UI renderer/dg_ps4_ui2d harness into the app ELF and pass the ui_2d gate.
+4. Replace the window_ps4.cpp boundary stub with real present/pacing integration and validate GPU memory against the 2496 MiB cap on console.
+
+**Placeholder/unknown records:** `REND-01`, `REND-02`, `REND-03`, `REND-04` (4 items; see section 5).
+
+### 4.14 `packaging` — Packaging — **partial**
+
+OpenOrbis cross-build scripts, fixture/dry-run/full-package pipeline, fake PKG and the s12 runtime ELF packaging are implemented and locally exercised with fixtures; real ~2.5 GiB payload packaging, hosted CI runs, PSBC shaders, bundle lock reconciliation and console install/launch are unexecuted.
+
+**Evidence:** [`reports/tasks/c04.md`](../reports/tasks/c04.md), [`reports/tasks/i02.md`](../reports/tasks/i02.md), [`reports/tasks/s12.md`](../reports/tasks/s12.md), [`reports/tasks/s14.md`](../reports/tasks/s14.md), [`reports/tasks/x12.md`](../reports/tasks/x12.md), [`reports/tasks/s10.md`](../reports/tasks/s10.md), [`reports/tasks/s15.md`](../reports/tasks/s15.md), [`docs/ps4/packaging.md`](../docs/ps4/packaging.md), [`docs/ps4/bundle_build.md`](../docs/ps4/bundle_build.md), [`docs/ps4/video_presenter.md`](../docs/ps4/video_presenter.md), [`scripts/ps4/package_full.py`](../scripts/ps4/package_full.py), [`scripts/ps4/ci/build-ps4-full-package.sh`](../scripts/ps4/ci/build-ps4-full-package.sh), [`scripts/ps4/ci/build-ps4-runtime.sh`](../scripts/ps4/ci/build-ps4-runtime.sh), [`analysis/bundle/manifest.json`](../analysis/bundle/manifest.json), [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json), [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json)
+
+**Host / offline verified:**
+
+- s12 runtime ELF/OELF/eboot/fake PKG built locally: ELF 4,033,832 B sha256 34ada541..., OELF 4,149,464 B, eboot 2,991,728 B, fake PKG 6,619,136 B with 28/28 pkg_validate checks OK.
+- s14 fixture full-chain run: 9 packs / 18 entries fixture, 15/15 inner-PFS extract hashes verified, 28 pkg_validate checks OK; dry-run, non-reference full-mode smoke and reference-rejection negative test passed.
+- x12 reference metadata: 11/11 fragments, 2,633 entries, 2,543,275,823 B payload / 2,684,354,560 B budget, headroom 141,078,737 B, 10 packs + 85 loose videos.
+- q08 host verification: validate_repo.py --quick 25 passed / 0 failed / 10 skipped (35 checks); device selftest 90/90.
+
+**Remaining acceptance checks:**
+
+1. Reconcile x10/x11 bundle lock drift and regenerate budget_report.json; build the real bundle with payloads and package in full mode, verifying pkg_validate and pkg_extract hashes.
+2. Observe hosted build-ps4.yml jobs (ps4-runtime, ps4-full-package, cross-compile matrix, ps4-gnm) complete green and publish artifact SHA256SUMS.
+3. Cross-compile/package dg_ps4_video_smoke (DGOD00004) and dg_ps4_probe, then install and launch the fake PKG on console through the release gates.
+4. Freeze the final video variant (uniform720 fits; action is over budget by 117,301,867 B) and decide whether to keep the clean-room procedural icon0 or supply custom art.
+
+**Placeholder/unknown records:** `PKG-01`, `PKG-02`, `PKG-03`, `PKG-04`, `PKG-05` (5 items; see section 5).
+
+### 4.15 `telemetry` — Telemetry — **implemented+pending hardware**
+
+The telemetry module, AppTelemetry hooks, six-milestone PS4 RuntimeFacade, fatal path and offline device workflow (device_run, telemetry_check, evidence_manifest, probe_run, selftest 90/90) are implemented and host/offline-verified; no console evidence exists, all 12 release gates and 10 evaluator subsystems are PENDING, harness markers are not wired and budgets/paths remain assumptions.
+
+**Evidence:** [`reports/tasks/s07.md`](../reports/tasks/s07.md), [`reports/tasks/s13.md`](../reports/tasks/s13.md), [`reports/tasks/s12.md`](../reports/tasks/s12.md), [`reports/tasks/c12.md`](../reports/tasks/c12.md), [`reports/tasks/q06.md`](../reports/tasks/q06.md), [`reports/tasks/s15.md`](../reports/tasks/s15.md), [`docs/architecture/telemetry.md`](../docs/architecture/telemetry.md), [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md), [`docs/ps4/device_run_checklist.md`](../docs/ps4/device_run_checklist.md), [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md), [`scripts/ps4/device/README.md`](../scripts/ps4/device/README.md), [`scripts/ps4/device/device_run.py`](../scripts/ps4/device/device_run.py), [`src/ps4_app/runtime_facade.cpp`](../src/ps4_app/runtime_facade.cpp)
+
+**Host / offline verified:**
+
+- s07/s13 telemetry + AppTelemetry + fatal hooks: host unit/CTests pass (s13 CTest 115/115 at delivery; PS4 compile-only stub checks pass).
+- s12 PS4 entry forwards all six milestones (process_start, platform_ready, package_ready, title_ready, interactive_ready, startup_complete) to AppTelemetry via RuntimeFacade.
+- q06 device helpers: offline selftest 90/90 (q08 rerun), synthetic evidence run passes telemetry_check/evaluate/signoff, dry-run coverage all helpers.
+- s15 dg_ps4_probe host tests pass and probe_run offline/parse/ingest selftest passes; q08 validate_repo.py --quick 25 passed / 0 failed / 10 skipped (35 checks).
+
+**Remaining acceptance checks:**
+
+1. Execute all 12 gates in the hardware checklist on a physical PS4; device_run.py evaluate <run-dir> --require-manifest --json must exit 0 (10/10 subsystems PASS) and signoff --strict must exit 0.
+2. Validate or update [ASSUMED] milestone budgets and the 2496 MiB memory hard cap from console telemetry (telemetry_check.py).
+3. Run the fatal-injection path (logs/fatal_injection.log containing [FATAL] crash: FATAL message=), console CLI command checks and cleanup checks on device.
+4. Reconcile stale device_testing.md status text and confirm PS4 log/save paths, telemetry capture and evidence manifest integrity.
+
+**Placeholder/unknown records:** `TELE-01`, `TELE-02`, `TELE-03`, `TELE-04`, `TELE-05` (5 items; see section 5).
+
+## 5. Consolidated placeholder and unknown register
+
+All **66** explicit placeholders, unknowns, assumptions, unwired paths, limitations, missing items and documentation drift items found in the audit are listed below. None is silently treated as complete; each cites the report or file where it is documented.
+
+| Kind | Count |
+| --- | ---: |
+| `placeholder` | 13 |
+| `unknown` | 26 |
+| `assumption` | 5 |
+| `unwired` | 9 |
+| `limitation` | 5 |
+| `missing` | 4 |
+| `drift` | 4 |
+| **Total** | **66** |
+
+| ID | Subsystem | Kind | Item | Evidence |
+| --- | --- | --- | --- | --- |
+| `BOOT-01` | `boot_title` | `unwired` | PS4 ELF runs Ps4RuntimePorts/RuntimeFacade service shell with a black frame; boot notice/logo/title flow is not wired on PS4. | [`reports/tasks/s12.md`](../reports/tasks/s12.md) |
+| `BOOT-02` | `boot_title` | `unknown` | u2: cooked CDO floats for BootNoticeWidget HoldTime/FadeInEndTime/MinInputTime/TimeoutSeconds and BCS_GameUserSettings values are unconfirmed; host BootTiming uses synthetic defaults. | [`reports/tasks/b18.md`](../reports/tasks/b18.md) |
+| `BOOT-03` | `boot_title` | `unknown` | u4: exact MySaveModule system slot filename and native persisted keys for boot-flow-played/language/NoLanguageSelect are unresolved; BCS_SystemSaveGame reflects only SaveDataVersion and CultureName. | [`reports/tasks/b18.md`](../reports/tasks/b18.md) |
+| `BOOT-04` | `boot_title` | `assumption` | BootNoticeAutoAdvance=true default is inferred; u5-u7 (culture switch/second-run skip edge cases, boot window title override, per-movie Windows/PS4 playback class) are narrowed only. | [`reports/tasks/g06.md`](../reports/tasks/g06.md) |
+| `BOOT-05` | `boot_title` | `drift` | docs/ps4/device_testing.md sections 2.4 and 5.1 still describe a 3-milestone src/main.cpp skeleton and pending audio/input ELF wiring, while src/ps4_app/runtime_facade.cpp emits all six milestones and s12 wires audio/input. | [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md) |
+| `LOC-01` | `localization_fonts` | `limitation` | Named placeholders are not supported; shipped data uses only positional {0}-style placeholders (3 keys / 45 occurrences). | [`reports/tasks/r22.md`](../reports/tasks/r22.md) |
+| `LOC-02` | `localization_fonts` | `limitation` | 30 of 16,064 required codepoints are unbaked and use replacement/missing-box policy; 2 faces are unbaked (noto_emoji, noto_serif_tibetan). | [`reports/tasks/x13.md`](../reports/tasks/x13.md) |
+| `LOC-03` | `localization_fonts` | `unwired` | PS4 GPU/atlas upload and glyph rendering are unverified; the PS4 ELF does not instantiate UI/text runtime, and atlas pages are not staged for a console run. | [`docs/ui/font_atlas.md`](../docs/ui/font_atlas.md) |
+| `LOC-04` | `localization_fonts` | `placeholder` | Host ScreenRenderer uses 5x7 fallback glyphs and placeholder image blocks until real atlas/sfnt rendering is verified on target. | [`reports/tasks/r06.md`](../reports/tasks/r06.md) |
+| `AUD-01` | `audio` | `unknown` | sceAudioOutOutput blocking cadence for 256..2048-frame blocks, drain semantics and underrun observability are hardware assumptions. | [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md) |
+| `AUD-02` | `audio` | `drift` | data/audio/audio_cue_manifest.json pending_conversion still reports converted=0 / pending=890 from g05 even though x02 converted all 890 entries. | [`data/audio/audio_cue_manifest.json`](../data/audio/audio_cue_manifest.json) |
+| `AUD-03` | `audio` | `unknown` | Cue manifest unresolved mapping notes list 100 unmapped waves (19 bgm / 53 se / 28 voice), 14 unreferenced assets and 4 waves without an embedded SoundClass (SC fallback). | [`reports/tasks/g05.md`](../reports/tasks/g05.md) |
+| `AUD-04` | `audio` | `unwired` | Device audio harness/marker (open=true running=true sampleRate=48000 channels=2 deviceErrors=0) is not emitted by the PS4 ELF. | [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md) |
+| `VID-01` | `video` | `placeholder` | Host default video decode hook is ps4-decode-hook-stub; DG_VIDEO_ENABLE_FFMPEG is OFF by default; AvPlayer/Videodec2 Orbis headers contain only empty void stubs. | [`reports/tasks/s05.md`](../reports/tasks/s05.md) |
+| `VID-02` | `video` | `unknown` | Real Orbis FFmpeg decode, VideoOut presentation, color range, triple buffering and H.264 baseline/high playback are unverified on console. | [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md) |
+| `VID-03` | `video` | `unwired` | s10 dg_ps4_video_smoke (DGOD00004) was not locally cross-compiled, packaged or run; the video marker harness is not wired in the app ELF. | [`reports/tasks/s10.md`](../reports/tasks/s10.md) |
+| `VID-04` | `video` | `unknown` | PS4 app video service stays idle unless a prepared movie manifest is packaged under /app0; the s12 ELF does not prove the DG_VIDEO_PS4_ORBIS uploader path. | [`reports/tasks/s12.md`](../reports/tasks/s12.md) |
+| `VID-05` | `video` | `placeholder` | Host video tests use synthetic DGFV clips; real decoded media playback on host and console remains follow-up work. | [`reports/tasks/r21.md`](../reports/tasks/r21.md) |
+| `UI-01` | `ui_screens` | `placeholder` | ScreenRenderer draws FNV-1a-hashed placeholder image blocks and 5x7 fallback glyphs; ProgressBar/Slider/BackgroundBlur are flat clean-room approximations. | [`reports/tasks/r06.md`](../reports/tasks/r06.md) |
+| `UI-02` | `ui_screens` | `unknown` | One Unknown widget class/instance (NiagaraUIWidget in WB_CardBurnFX); 19 r13 unknown items; all x07 navigation rules are missing so runtime uses geometric scoring fallback. | [`reports/tasks/r13.md`](../reports/tasks/r13.md) |
+| `UI-03` | `ui_screens` | `placeholder` | r17 reports WB_OverkillBonus extracted with empty/placeholder widgets, WB_Choise/HandCheckButton as a placeholder with no child nodes, and the extracted deck bonus '+28' placeholder cleared until resolved. | [`reports/tasks/r17.md`](../reports/tasks/r17.md) |
+| `UI-04` | `ui_screens` | `unknown` | r17 adapter UI conventions (forcing HeadingRoot visible, placing the ending voice line in HeadingSerifTextBlock) are unconfirmed; result-screen composition owner remains open. | [`reports/tasks/r17.md`](../reports/tasks/r17.md) |
+| `UI-05` | `ui_screens` | `unwired` | PS4 UI harness/marker ui_2d: RESULT PASS is not wired in the PS4 ELF; screens are not instantiated by Ps4RuntimePorts. | [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md) |
+| `GAME-01` | `gameplay_rules` | `unknown` | g01 U01-U24 unresolved mechanics are isolated behind RuleHooks; no missing formula was invented (e.g. U01 strong/weak classification, U15 ClearCards raw vs localized, U22 zero payload defaults). | [`reports/tasks/g01.md`](../reports/tasks/g01.md) |
+| `GAME-02` | `gameplay_rules` | `unknown` | r15 session controller carries b05 hypotheses Q1-Q8 (6 hypothesized transitions T06/T08/T19/T29/G09/G13; 5 mixed T10/T23/T24/T25/T27); Q7/G13 spec present but not wired. | [`reports/tasks/r15.md`](../reports/tasks/r15.md) |
+| `GAME-03` | `gameplay_rules` | `placeholder` | Fam rule 0010 is blocked (missing localization keys SYS_01RUL_10_00/01 and no abilities); legacy disabled skill placeholders DA_SkillItem_0006..0008 reuse IDs 6-8 alongside V2 skills. | [`reports/tasks/g01.md`](../reports/tasks/g01.md) |
+| `GAME-04` | `gameplay_rules` | `unwired` | Gameplay rules/session are not driven by the PS4 ELF; b16 state-machine follow-up is still claimed on the board with no pushed report. | [`src/ps4_app/ps4_runtime_ports.cpp`](../src/ps4_app/ps4_runtime_ports.cpp) |
+| `SEARCH-01` | `search` | `unknown` | g03 U01-U21 unresolved mechanics are isolated behind RuleHooks; unresolved Base FText placeholders are preserved verbatim as @text:Base:<hash> (e.g. bar glass label). | [`reports/tasks/g03.md`](../reports/tasks/g03.md) |
+| `SEARCH-02` | `search` | `missing` | Missing CS_EVENT_060_00 and T_SRS_G_NoGradient: the stool branch flags missing_asset=true + EventScriptMissing and the texture is not modeled. | [`reports/tasks/g03.md`](../reports/tasks/g03.md) |
+| `SEARCH-03` | `search` | `unknown` | Native assignment generation RNG/fields (SpotName/bFound/LockDrink/bResetGlassLocation) and host policies are unconfirmed. | [`reports/tasks/r18.md`](../reports/tasks/r18.md) |
+| `SEARCH-04` | `search` | `unwired` | Search runtime is not wired into Ps4RuntimePorts or the PS4 ELF. | [`src/ps4_app/ps4_runtime_ports.cpp`](../src/ps4_app/ps4_runtime_ports.cpp) |
+| `SCORE-01` | `scoring_result` | `unknown` | g02 H1-H10 hypotheses and U01-U20 unresolved mechanics are exposed through ScoringHooks (e.g. U08 victory coin reward, U09 CalcDrinkDeckBonus OutBonusResult, U14 AddCoinBattleWin/HideCoinUI graphs). | [`reports/tasks/g02.md`](../reports/tasks/g02.md) |
+| `SCORE-02` | `scoring_result` | `placeholder` | U09/H8: extracted deck bonus '+28' placeholder is cleared and bind_deck_bonus collapses HorizontalBox_59 until a hook resolves; WB_OverkillBonus has empty/placeholder widgets. | [`reports/tasks/r17.md`](../reports/tasks/r17.md) |
+| `SCORE-03` | `scoring_result` | `placeholder` | WB_Choise/HandCheckButton is an embedded WB_MainGame_HandCheckButton_C placeholder with no child nodes; adapter UI conventions are unconfirmed. | [`reports/tasks/r17.md`](../reports/tasks/r17.md) |
+| `SCORE-04` | `scoring_result` | `unknown` | Result-screen composition owner is open (game-over/choice vs ending screens) and awaits integration and console verification. | [`reports/tasks/r17.md`](../reports/tasks/r17.md) |
+| `FAM-01` | `fam_tricks` | `unknown` | 20 fam_runtime_manifest gaps: BP function bodies not decompiled (BP_BT0000, GA_MainGame_*, animation BPs, widgets), engine/plugin runtime behavior inferred, chooser evaluator only host-selftested. | [`reports/tasks/g04.md`](../reports/tasks/g04.md) |
+| `FAM-02` | `fam_tricks` | `unknown` | Missing Value on the FamTrickCutIn entry condition leaves cut-in condition polarity unresolved. | [`reports/tasks/g04.md`](../reports/tasks/g04.md) |
+| `FAM-03` | `fam_tricks` | `assumption` | MediaPlayer DataAssets serialize no Loop property; runtime defaults loop=false with loop_source=media_player_setting_unresolved while 10 flipbook DAs use bLooping. | [`reports/tasks/g04.md`](../reports/tasks/g04.md) |
+| `FAM-04` | `fam_tricks` | `missing` | No 3D character/model/cut-in rendering pipeline exists in the runtime (x08 is metadata only). | [`reports/tasks/r19.md`](../reports/tasks/r19.md) |
+| `EVT-01` | `eventscript_flows` | `unknown` | 4 generic unknown command classes with no schema mapping: BP_ChobiCommand_AddCoinBattleWin_C (4 exports), HideCoinUI_C (6), HideSelectGlassGuide_C (4), ShowSelectGlassGuide_C (3); 17 exports total. | [`analysis/gameplay/event_command_handlers.json`](../analysis/gameplay/event_command_handlers.json) |
+| `EVT-02` | `eventscript_flows` | `missing` | Single missing RunScript target CS_EVENT_060_00 (referenced by CS_Serach_ConfirmFinishSearch export 44); current VM default is diagnostic + continue. | [`reports/tasks/r02.md`](../reports/tasks/r02.md) |
+| `EVT-03` | `eventscript_flows` | `assumption` | Jump TargetPath[].Index is interpreted as top-level execution_order position (65 Jump exports); generic/unknown commands are routed as category unknown/unrouted. | [`reports/tasks/r14.md`](../reports/tasks/r14.md) |
+| `EVT-04` | `eventscript_flows` | `unwired` | EventScript VM/router is not wired into the PS4 ELF entry. | [`reports/tasks/s12.md`](../reports/tasks/s12.md) |
+| `SAVE-01` | `saves_settings` | `assumption` | Clean-room choices for settings bounds/defaults/migration (LookSensitivity 0.1-5.0 default 1.0, FOV 60-120 default 90, MoveSpeed 10-200 default 100, text-speed thresholds) and string-token save types are unverified guesses. | [`reports/tasks/r04.md`](../reports/tasks/r04.md) |
+| `SAVE-02` | `saves_settings` | `unknown` | BCS_SystemSaveGame layout is unknown and AchievementPending_EOS.sav format is unknown/not emulated; keyMappings/keySwaps struct semantics remain unresolved. | [`reports/tasks/r04.md`](../reports/tasks/r04.md) |
+| `SAVE-03` | `saves_settings` | `limitation` | Legacy untyped slot JSON migration is intentionally not implemented. | [`reports/tasks/r28.md`](../reports/tasks/r28.md) |
+| `SAVE-04` | `saves_settings` | `unknown` | PS4 persistence path composition is unvalidated: s12 notes PersistencePaths joins save/... and config/... beneath the default root, yielding /data/DrunkenGoddessReflux/save/save/... and .../save/config/... (save_root_override exists); the saves device marker/harness is not wired in the PS4 ELF. | [`reports/tasks/s12.md`](../reports/tasks/s12.md) |
+| `SAVE-05` | `saves_settings` | `unknown` | r04 vs b20 save-schema discrepancies remain follow-ups: r04 lacks native BCS_SearchSaveState LockDrink/bResetGlassLocation, uses SpotID/bFaceDown instead of SpotName/bFound, and stores alcohol fields as JSON double instead of int; native UPROPERTY offsets/runtime defaults remain unresolved. | [`reports/tasks/b20.md`](../reports/tasks/b20.md) |
+| `INPUT-01` | `input` | `placeholder` | Replay/regression corpus contains only the built-in placeholder_demo (33 frames, 54 events) and synthetic scheduler; no captured game-input corpus exists. | [`reports/tasks/r24.md`](../reports/tasks/r24.md) |
+| `INPUT-02` | `input` | `unknown` | Physical DS4 mapping, deadzone and repeat thresholds (0.20/0.95, stick-as-D-pad 0.50, repeat 12/4) are unverified on hardware; pad marker not wired. | [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md) |
+| `INPUT-03` | `input` | `placeholder` | src/platform/window_ps4.cpp remains an intentional boundary stub and does not feed pad/system events. | [`reports/tasks/s03.md`](../reports/tasks/s03.md) |
+| `INPUT-04` | `input` | `limitation` | Vibration, light bar, multi-pad, touchpad gestures, gyro and PS button are outside scope; screen output is scancode-only. | [`docs/input_ps4_hookup.md`](../docs/input_ps4_hookup.md) |
+| `REND-01` | `renderer` | `missing` | No 3D mesh/depth/postprocess/material/particle rendering and no compressed texture GPU upload; Vulkan/RADV M3 path is a nullptr hook stub. | [`docs/rendering/features.md`](../docs/rendering/features.md) |
+| `REND-02` | `renderer` | `placeholder` | PSBC .sb shader binaries are absent and not generated locally (psbc missing); build-ps4-runtime and build-ps4-full-package scripts default DG_RENDER_PS4_GNM=OFF. | [`scripts/ps4/ci/build-ps4-runtime.sh`](../scripts/ps4/ci/build-ps4-runtime.sh) |
+| `REND-03` | `renderer` | `placeholder` | window_ps4.cpp remains a boundary stub (present/pacing/pad TODOs); no on-console frame has been presented. | [`reports/tasks/s03.md`](../reports/tasks/s03.md) |
+| `REND-04` | `renderer` | `unknown` | The s06 firstlight ELF was built but never executed; s08 .sb artifacts were produced only by hosted Linux CI, which was not observed locally. | [`reports/tasks/s06.md`](../reports/tasks/s06.md) |
+| `PKG-01` | `packaging` | `unknown` | Real ~2.5 GiB reference payload full-mode packaging has never executed; only fixture, dry-run, non-reference full-mode smoke and reference-rejection were tested. | [`reports/tasks/s14.md`](../reports/tasks/s14.md) |
+| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x05. | [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json) |
+| `PKG-03` | `packaging` | `limitation` | Action video variant is projected at 2,801,656,427 B, over the 2,684,354,560 B budget by 117,301,867 B; only the uniform720 variant fits. | [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json) |
+| `PKG-04` | `packaging` | `unknown` | Hosted build-ps4.yml jobs were never observed; s10 video smoke (DGOD00004) was not locally cross-compiled/packaged/run; s15 dg_ps4_probe PS4 ELF was not locally compiled. | [`reports/tasks/s10.md`](../reports/tasks/s10.md) |
+| `PKG-05` | `packaging` | `placeholder` | Runtime/full package scripts set DG_RENDER_PS4_GNM=OFF because PSBC .sb shaders are absent; icon0.png is a clean-room procedural goblet mark (custom --icon supported). | [`scripts/ps4/ci/build-ps4-full-package.sh`](../scripts/ps4/ci/build-ps4-full-package.sh) |
+| `TELE-01` | `telemetry` | `assumption` | Startup milestone target/hard-cap budgets (400/250/1500/700/3000 ms) and 2496 MiB video-active memory hard cap are [ASSUMED] planning values, not hardware-validated. | [`docs/architecture/telemetry.md`](../docs/architecture/telemetry.md) |
+| `TELE-02` | `telemetry` | `unwired` | Device evaluator markers for ui_2d, audio, video, pad, saves, console_commands and cleanup are not wired/emitted by the PS4 ELF; gnm_firstlight also needs PSBC .sb shaders. | [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md) |
+| `TELE-03` | `telemetry` | `unknown` | No physical PS4 console is available in the fleet; all 12 release_signoff gates and s15 D1-D5 hardware rows remain PENDING with no console evidence. | [`reports/tasks/s15.md`](../reports/tasks/s15.md) |
+| `TELE-04` | `telemetry` | `drift` | device_testing.md sections 2.4 and 5.1 still describe a 3-milestone src/main.cpp skeleton and pending audio/input wiring; the s12 PS4 ELF emits all six milestones and wires audio/input. | [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md) |
+| `TELE-05` | `telemetry` | `unknown` | PS4 save/log path composition and the single-writer telemetry append assumption are unvalidated on hardware; telemetry file flushes but does not fsync. | [`docs/architecture/telemetry.md`](../docs/architecture/telemetry.md) |
+
+## 6. Reference artifacts and known metadata drift
+
+### 6.1 Verified artifact fingerprints
+
+These committed metadata/derived files were hashed during the audit. The same rows are machine-checkable in `analysis/release_gaps.json` (`artifacts[]`).
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [`analysis/bundle/manifest.json`](../analysis/bundle/manifest.json) | 1,111,625 | `2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8` |
+| [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json) | 21,241 | `21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5` |
+| [`analysis/bundle/sha256_index.json`](../analysis/bundle/sha256_index.json) | 15,061 | `7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a` |
+| [`analysis/bundle/SHA256SUMS`](../analysis/bundle/SHA256SUMS) | 8,165 | `25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e` |
+| [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json) | 22,408 | `b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701` |
+| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,122 | `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972` |
+| [`analysis/config/config_fragment.json`](../analysis/config/config_fragment.json) | 2,993 | `b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8` |
+| [`analysis/fonts/font_atlas_manifest.json`](../analysis/fonts/font_atlas_manifest.json) | 4,096,679 | `85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f` |
+| [`analysis/fonts/font_atlas_fragment.json`](../analysis/fonts/font_atlas_fragment.json) | 32,509 | `6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8` |
+| [`data/audio/audio_cue_manifest.json`](../data/audio/audio_cue_manifest.json) | 125,487 | `2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3` |
+| [`data/audio/audio_catalog.json`](../data/audio/audio_catalog.json) | 532,255 | `847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92` |
+| [`analysis/audio/audio_fragment.json`](../analysis/audio/audio_fragment.json) | 509,104 | `aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85` |
+| [`analysis/text/loc_ui_integration_report.json`](../analysis/text/loc_ui_integration_report.json) | 233,367 | `5214ea5c0c2ace28b0381d26abf076066f7b44e043cfde2e00e149f563f43db9` |
+| [`analysis/gameplay/fam_runtime_manifest.json`](../analysis/gameplay/fam_runtime_manifest.json) | 159,754 | `6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d` |
+| [`analysis/gameplay/event_command_handlers.json`](../analysis/gameplay/event_command_handlers.json) | 159,818 | `f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691` |
+
+### 6.2 Known drift that must be reconciled before real packaging
+
+- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/video/video_fragment_uniform720.json` is 58,122 B / `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972`. Same entries, line-ending mismatch.
+- **`x11` config fragment lock drift:** `bundle_lock.json` records SHA-256 `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b` (pre-`b18` form), while the current `analysis/config/config_fragment.json` is 2,993 B / `b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8`.
+- **`budget_report.json` stale resolution:** it still records `resolution: overlay` for `x01`, `x04` and `x05`, whose branches are now merged into `main`.
+- **Action vs uniform720 video variant:** only `uniform720` fits the 2,684,354,560 B budget; `action` is projected at 2,801,656,427 B (over by 117,301,867 B).
+- **Audio cue manifest stale counter:** `pending_conversion` still claims 0 converted / 890 pending, stale against `x02` (890/890 converted).
+- **Device runbook drift:** `docs/ps4/device_testing.md` sections 2.4/5.1 still describe a 3-milestone `src/main.cpp` skeleton and pending audio/input wiring; the s12 PS4 ELF via `src/ps4_app/runtime_facade.cpp` emits all six milestones and initializes audio/input. Operators should follow `docs/ps4/release_signoff.md` and `docs/ps4/runtime_entry.md` for the six-milestone profile.
+
+## 7. Sign-off rules
+
+The release gate is [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md); all 12 rows are `PENDING`. These rules are binding:
+
+1. A gate is **PASS** only when `device_run.py evaluate` verifies on-console evidence and `evidence_manifest.py --verify --json` exits 0 on the final evidence tree. `PENDING` is not a pass.
+2. `device_run.py evaluate <run-dir> --require-manifest --json` must exit 0 with all 10 device subsystems PASS and no failures. `device_run.py signoff <run-dir> --out <run-dir>/signoff.md --strict` must exit 0; it exits 3 on pending and 2 on fail or manifest mismatch.
+3. Run the full `--full-startup` profile for release sign-off; the six milestones must appear in order within the documented budgets (section 8, gate 1).
+4. Offline selftests and synthetic evaluator runs are tooling checks only and never count as hardware evidence.
+5. Raw logs, captures, PKGs and evidence manifests stay outside git. Never commit console serials, credentials, tokens or original game binaries/media.
+6. Do not sign off a release while any placeholder/unknown in section 5 remains unresolved unless it is explicitly accepted in the sign-off record with rationale.
+
+## 8. Final hardware acceptance checklist
+
+Every item below is **PENDING**. Execute on a physical PS4 test kit with the required harnesses wired. References: [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md) (gate contract), [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md) (runbook and marker details), [`docs/ps4/device_run_checklist.md`](../docs/ps4/device_run_checklist.md) (per-run checklist), and [`scripts/ps4/device/README.md`](../scripts/ps4/device/README.md) (helper CLI/exit codes). Archive the run directory and raw evidence outside the repository.
+
+### 8.1 Preconditions (must be completed before gates 1–12)
+
+#### `PRE-01` — Wire the game flow and device harness markers into the PS4 ELF (boot/title/UI/gameplay/search/scoring/Fam/EventScript plus ui_2d, audio, video, pad, saves, console_commands, cleanup markers). — **PENDING**
+
+- **Command / action:** implementation work: docs/ps4/runtime_entry.md section 6; docs/ps4/release_signoff.md rules
+- **Pass criteria:** PS4 ELF drives real screens/gameplay rather than only the RuntimePorts black-frame shell, and emits every marker required by device_run.py.
+
+#### `PRE-02` — Build PSBC .sb shaders and PS4 artifacts with GNM and Orbis FFmpeg enabled; stage shaders under /app0/assets/shaders. — **PENDING**
+
+- **Command / action:** bash scripts/ps4/ci/build-ps4-gnm.sh (Linux CI) and DG_RENDER_PS4_GNM=ON; DG_VIDEO_ENABLE_FFMPEG=ON DG_VIDEO_PS4_ORBIS=ON
+- **Pass criteria:** 5 validated .sb shaders; dg_ps4_firstlight, dg_ps4_ui2d, drunken_goddess, dg_ps4_video_smoke and dg_ps4_probe build and published artifact SHA-256 matches SHA256SUMS.
+
+#### `PRE-03` — Reconcile bundle lock drift, build the real payload bundle (uniform720) and package it in full mode. — **PENDING**
+
+- **Command / action:** python tools\assets\build_game_bundle.py --video-variant uniform720 --out build\assets\bundle_uniform720 --clean --check-determinism --json; PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=build\assets\bundle_uniform720 bash scripts/ps4/ci/build-ps4-full-package.sh
+- **Pass criteria:** Full-mode package report shows pkg_validate OK, pkg_extract hashes verified, bundle within 2,684,354,560 B and PKG/ELF SHA-256 recorded.
+
+#### `PRE-04` — Confirm the 22 CONFIRM console/environment items with the console owner (model, firmware, exploit entry, GoldHEN build, ports/auth, loader protocol, capture route) and prepare an evidence directory outside git. — **PENDING**
+
+- **Command / action:** python scripts\ps4\device\selftest.py; python scripts\ps4\device\ps4_probe.py <ps4-host> --ports 2121,9090,3232,744 --json
+- **Pass criteria:** Offline selftest 90/90 passes; CONFIRM items recorded without secrets; expected ports reachable; evidence directory prepared outside git.
+
+### 8.2 Ordered release gates
+
+The 12 gates match [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md) and are evaluated by [`scripts/ps4/device/device_run.py`](../scripts/ps4/device/device_run.py).
+
+### Gate 1 — `boot` — Boot / startup milestones — **PENDING**
+
+- **Device evaluator subsystem:** `boot`
+- **Required evidence:** logs/telemetry.log (or Klog fallback) passes telemetry_check.py --full-startup; the skeleton profile is acceptable only for early bring-up, not release sign-off.
+- **Commands / actions:**
+
+```text
+python scripts\ps4\device\device_run.py init-run <run-dir> --run-id <run-id> --host <ps4-host> --full-startup
+python scripts\ps4\device\telemetry_check.py <run-dir>\logs\telemetry.log --full-startup --json
+```
+
+- **Pass criteria:** Milestones process_start, platform_ready, package_ready, title_ready, interactive_ready, startup_complete present in order with consistent seq/delta_ms/t_ms, no FATAL and no over_budget or hard-cap violation (400/250/1500/700/3000 ms).
+
+### Gate 2 — `gnm_firstlight` — GNM first-light — **PENDING**
+
+- **Device evaluator subsystem:** `gnm_firstlight`
+- **Required evidence:** logs/firstlight.log with first-light: RESULT PASS + rejected=0; valid captures/gnm_firstlight.png; PSBC shaders staged.
+- **Commands / actions:**
+
+```text
+launch packaged dg_ps4_firstlight on console with PSBC .sb shaders staged under /app0/assets/shaders
+python scripts\ps4\device\ps4_ftp.py pull-latest <ps4-host> --kind photo --dest <run-dir>\captures --anonymous
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** first-light: frame N presented (... rejected=0) lines match --frames, final first-light: RESULT PASS, and the capture is valid PNG/JPG showing dark blue #102040 clear plus RGB triangle.
+
+### Gate 3 — `ui_2d` — 2D UI first render — **PENDING**
+
+- **Device evaluator subsystem:** `ui_2d`
+- **Required evidence:** ui_2d: RESULT PASS marker + valid captures/ui_2d.png; device UI harness wired.
+- **Commands / actions:**
+
+```text
+run the wired UI harness on console and capture logs/ui_2d.log plus captures/ui_2d.png
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** logs contain ui_2d: RESULT PASS and a non-empty valid ui_2d.png capture showing rendered UI/text.
+
+### Gate 4 — `audio` — Audio output — **PENDING**
+
+- **Device evaluator subsystem:** `audio`
+- **Required evidence:** open=true running=true sampleRate=48000 channels=2 deviceErrors=0; 9 audio checks in runbook section 5.3.
+- **Commands / actions:**
+
+```text
+run the 9 audio checks in docs/ps4/device_testing.md section 5.3 on console and archive the log
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** Audio telemetry keys open=true running=true sampleRate=48000 channels=2 deviceErrors=0 are observed and all 9 audio checks in section 5.3 pass.
+
+### Gate 5 — `video` — Video playback — **PENDING**
+
+- **Device evaluator subsystem:** `video`
+- **Required evidence:** video: RESULT PASS + valid captures/video*; docs/ps4/video_backend.md section 7 checks complete.
+- **Commands / actions:**
+
+```text
+run the packaged video smoke (DGOD00004) and movie playback on console; capture logs/video.log and captures/video*
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** logs contain video: RESULT PASS, valid video* captures exist, and section 7 checks (FFmpeg decode, VideoOut, color range, triple buffering, A/V sync, seek/pause/end, fail-closed) pass.
+
+### Gate 6 — `pad` — DualShock 4 input — **PENDING**
+
+- **Device evaluator subsystem:** `pad`
+- **Required evidence:** pad: RESULT PASS after physical mapping and deadzone checks.
+- **Commands / actions:**
+
+```text
+run the physical DS4 mapping/deadzone scripted session on console and capture logs/pad.log
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** logs contain pad: RESULT PASS covering buttons, sticks, triggers, deadzones, hold/repeat and reconnect behavior.
+
+### Gate 7 — `saves` — Saves — **PENDING**
+
+- **Device evaluator subsystem:** `saves`
+- **Required evidence:** saves: RESULT PASS after save/load round-trip and corrupt-save recovery on a confirmed PS4 save root.
+- **Commands / actions:**
+
+```text
+run the save/load round-trip and corrupt-save recovery session on console and capture logs/saves.log
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** logs contain saves: RESULT PASS; save root confirmed on console; round-trip and corruption recovery verified.
+
+### Gate 8 — `telemetry_fatal` — Telemetry and fatal path — **PENDING**
+
+- **Device evaluator subsystem:** `telemetry_fatal`
+- **Required evidence:** Clean telemetry (0 FATAL, budgets/memory within caps) + logs/fatal_injection.log containing [FATAL] crash: FATAL message=.
+- **Commands / actions:**
+
+```text
+run a clean telemetry session and a fatal injection session on console; archive logs/fatal_injection.log
+python scripts\ps4\device\telemetry_check.py <run-dir>\logs\telemetry.log --json
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** Telemetry parses with 0 FATAL records, MEMORY_TOTAL peak <= 2496 MiB and category caps, no milestone/frame budget violations, and fatal_injection.log contains [FATAL] crash: FATAL message=.
+
+### Gate 9 — `console_commands` — On-console CLI commands — **PENDING**
+
+- **Device evaluator subsystem:** `console_commands`
+- **Required evidence:** console_commands: RESULT PASS in logs/console_commands.log.
+- **Commands / actions:**
+
+```text
+run drunken_goddess --version --help --self-test --telemetry-file ... --no-telemetry --log-file ... on console and capture logs/console_commands.log
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** logs/console_commands.log records console_commands: RESULT PASS with all expected CLI behaviors observed on device.
+
+### Gate 10 — `cleanup` — Console and workstation cleanup — **PENDING**
+
+- **Device evaluator subsystem:** `cleanup`
+- **Required evidence:** cleanup: RESULT PASS in logs/cleanup.log; /data/pkg staging removed; XMB restored.
+- **Commands / actions:**
+
+```text
+clean /data/pkg staging, restore XMB, and record logs/cleanup.log on the workstation
+python scripts\ps4\device\device_run.py evaluate <run-dir> --json
+```
+
+- **Pass criteria:** logs/cleanup.log records cleanup: RESULT PASS; /data/pkg staging is removed and the console returns to the XMB.
+
+### Gate 11 — `evidence_manifest` — Evidence manifest — **PENDING**
+
+- **Device evaluator subsystem:** n/a (workflow gate, not a device subsystem)
+- **Required evidence:** evidence_manifest.py <run-dir> --verify --json exits 0 on the final evidence tree.
+- **Commands / actions:**
+
+```text
+python scripts\ps4\device\evidence_manifest.py <run-dir> --run-id <run-id> --note "<run note>"
+python scripts\ps4\device\evidence_manifest.py <run-dir> --verify --json
+```
+
+- **Pass criteria:** Manifest creation succeeds and --verify exits 0 with no missing, extra or mismatched evidence files; raw evidence stays outside git.
+
+### Gate 12 — `workflow_evaluation` — Workflow evaluation — **PENDING**
+
+- **Device evaluator subsystem:** n/a (workflow gate, not a device subsystem)
+- **Required evidence:** device_run.py evaluate <run-dir> --json exits 0 (10/10 subsystems PASS, no failures, manifest OK).
+- **Commands / actions:**
+
+```text
+python scripts\ps4\device\device_run.py evaluate <run-dir> --require-manifest --json
+python scripts\ps4\device\device_run.py signoff <run-dir> --out <run-dir>\signoff.md --strict
+```
+
+- **Pass criteria:** evaluate exits 0 with all 10 device subsystems PASS and manifest OK; signoff --strict exits 0 and fills the release sign-off record without pending gates.
+
+### 8.3 Completion record
+
+After all 12 gates pass and preconditions are closed, fill the sign-off record in [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md) with the run ID, UTC date, console model/firmware, GoldHEN build/exploit entry, artifact SHA-256s, evidence manifest SHA-256, startup profile, evaluate/signoff exit codes and accepting operator. Do not commit raw evidence.
+
+## 9. Maintaining and verifying this register
+
+Run the deterministic repository validator from the repo root:
+
+```powershell
+python tools\ci\check_release_gaps.py
+python -m json.tool analysis\release_gaps.json > $null
+git diff --check
+```
+
+`tools/ci/check_release_gaps.py` validates the JSON schema marker and key structure, the exact 15 subsystem IDs and statuses, count consistency, placeholder/unknown inventory accounting, artifact byte sizes and SHA-256 hashes, evidence-file existence, the 12 PENDING gates, Markdown links and coverage of every subsystem/placeholder ID, and the required headings/byte gate/no-unchecked-box rule for `reports/tasks/q08.md`. Update both `analysis/release_gaps.json` and this document when a gap closes, and keep statuses honest: only hardware evidence can move a gate to PASS.
