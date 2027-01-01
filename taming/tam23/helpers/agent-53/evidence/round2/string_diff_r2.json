@@ -1,0 +1,246 @@
+{
+ "ActionOrderManager.cs": {
+  "real_dropped": [
+   "[ActionOrder] Caught at {arg3}, {arg4} skipped",
+   "[ActionOrder] Rejected at {arg} (chance was {arg2:0.0}%), {obj3} skipped",
+   "{text} : {arg}%",
+   "{text} Lv{arg}"
+  ],
+  "noise_dropped_count": 47,
+  "added": [
+   "[ActionOrder] Caught at {0}, {1} skipped",
+   "[ActionOrder] Rejected at {0} (chance was {1:0.0}%), {2} skipped",
+   "{0} : {1}%",
+   "{text} Lv{pair.Value}"
+  ]
+ },
+ "BubbleLine.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 16,
+  "added": []
+ },
+ "ButtonHoverScale.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 3,
+  "added": []
+ },
+ "CharacterInteractionMenu.cs": {
+  "real_dropped": [
+   "Approach/Dana/arin_waiting"
+  ],
+  "noise_dropped_count": 35,
+  "added": []
+ },
+ "CustomerManager.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 14,
+  "added": []
+ },
+ "FaceZoom.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 6,
+  "added": []
+ },
+ "FadeInOut.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 14,
+  "added": [
+   "Black Image is not assigned in the\n\t// inspector!"
+  ]
+ },
+ "Hstatus1Manager.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 12,
+  "added": [
+   "hstatus1.label.anal_creampie_count",
+   "hstatus1.label.anal_sex_count",
+   "hstatus1.label.creampie_count",
+   "hstatus1.label.cum_swallowing_count",
+   "hstatus1.label.first_experience",
+   "hstatus1.label.last_masturbation",
+   "hstatus1.label.libido",
+   "hstatus1.label.masturbation_count",
+   "hstatus1.label.oral_cum_count",
+   "hstatus1.label.oral_sex_count",
+   "hstatus1.label.orgasm_count",
+   "hstatus1.label.sex_count",
+   "hstatus1.label.thoughts_on_sex",
+   "status.times"
+  ]
+ },
+ "LockerMiniGame/ArinFaceScript.cs": {
+  "real_dropped": [
+   "')\n\t\t\t\t\t{\n\t\t\t\t\t\tStringBuilder stringBuilder2 = stringBuilder.Append('",
+   "')\n\t\t\t\t{\n\t\t\t\t\tnum2++;\n\t\t\t\t\tnum++;\n\t\t\t\t\tobj = 1;\n\t\t\t\t\tnum3 = num2;\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\tif (c == ',')\n\t\t\t\t{\n\t\t\t\t\tstring item = stringBuilder.ToString();\n\t\t\t\t\tlist.Add(item);\n\t\t\t\t\tstringBuilder.Length = 0;\n\t\t\t\t\tnum2++;\n\t\t\t\t\tnum++;\n\t\t\t\t\tnum3 = num2;\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\tif (c != '\\r')\n\t\t\t\t{\n\t\t\t\t\tgoto IL_00c4;\n\t\t\t\t}\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tif (c != '"
+  ],
+  "noise_dropped_count": 3,
+  "added": [
+   "')\n\t\t\t\t\t{\n\t\t\t\t\t\tinQuotes = true;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tif (c == ',')\n\t\t\t\t\t{\n\t\t\t\t\t\tfields.Add(sb.ToString());\n\t\t\t\t\t\tsb.Length = 0;\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tif (c == '\\r')\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;\n\t\t\t\t\t}\n\t\t\t\t\tsb.Append(c);\n\t\t\t\t}\n\t\t\t\telse\n\t\t\t\t{\n\t\t\t\t\tif (c != '",
+   "')\n\t\t\t\t\t{\n\t\t\t\t\t\tsb.Append('"
+  ]
+ },
+ "LockerMiniGame/LobbyLockerDoors.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 9,
+  "added": []
+ },
+ "LockerMiniGame/LockerEntryDoor.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 12,
+  "added": []
+ },
+ "MassageGaugeUI.cs": {
+  "real_dropped": [
+   "Lv.{arg3}",
+   "{arg}/{arg2}"
+  ],
+  "noise_dropped_count": 10,
+  "added": [
+   "Lv.{0}",
+   "{0}/{1}",
+   "{Mathf.Min(massageState.rageCount, 3)}/3"
+  ]
+ },
+ "MassageRejection.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 15,
+  "added": []
+ },
+ "PainFlash.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 7,
+  "added": [
+   "Unmanaged memory load ... Behaviour+40/+48"
+  ]
+ },
+ "PoseChangeTalk.cs": {
+  "real_dropped": [
+   "pose_change_ask_{arg}",
+   "{prefix}_{arg2}",
+   "{prefix}_{arg3}",
+   "{prefix}_{arg}"
+  ],
+  "noise_dropped_count": 7,
+  "added": [
+   "+20",
+   "Indirect jump: v52 @ rcx_v3",
+   "Unknown call target operand: il2cpp_value_box",
+   "Unmanaged memory load: [v50 @ rdx_v1+5A9668+...*4]",
+   "[PoseChangeTalk] TowelOffer body is unrecovered (IL lost its jump table); skipping towel offer.",
+   "pose_change_ask_{0}",
+   "pose_change_ask_{nextPose}",
+   "{0}_{1}",
+   "{prefix}_{count + 1}",
+   "{prefix}_{pick}"
+  ]
+ },
+ "Reception/Controllers/DanaArmSelector.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 20,
+  "added": []
+ },
+ "Reception/Controllers/DanaAssShakeVisual.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 4,
+  "added": []
+ },
+ "Reception/Controllers/DanaExpressionRotator.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 15,
+  "added": [
+   "Unmanaged memory load",
+   "if (flag)"
+  ]
+ },
+ "Reception/Controllers/GameStateManager.cs": {
+  "real_dropped": [
+   "ObdLv: {arg2}",
+   "[GameState] Initialized. Time: {arg:F0}s, ",
+   "[TurnEffect] Outfit exposure arousal +{arg} ({arg2}\u2192{arg3})",
+   "[WorkFocus] +{arg} ({arg2}\u2192{arg3})"
+  ],
+  "noise_dropped_count": 3,
+  "added": [
+   "ObdLv: {0}",
+   "[GameState] Initialized. Time: {0:F0}s, ",
+   "[TurnEffect] Outfit exposure arousal +{0} ({1}\u2192{2})",
+   "[WorkFocus] +{0} ({1}\u2192{2})"
+  ]
+ },
+ "Reception/Data/GameState.cs": {
+  "real_dropped": [
+   "{arg:F1}%"
+  ],
+  "noise_dropped_count": 9,
+  "added": [
+   "{orgasm:F1}%"
+  ]
+ },
+ "Reception/Utils/GuestDebugUI.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 3,
+  "added": []
+ },
+ "SaveLoadPanel.cs": {
+  "real_dropped": [
+   "Invalid instruction: 216 Invalid \\\"Jump target not found in method: 0x1805E0000\\\"",
+   "Invalid instruction: 258 Invalid \\\"Jump target not found in method: 0x1805E0260\\\""
+  ],
+  "noise_dropped_count": 6,
+  "added": []
+ },
+ "SaveSlot.cs": {
+  "real_dropped": [
+   "Lv.{arg2}",
+   "Save Data{arg}",
+   "{arg:0.#}/{arg2}"
+  ],
+  "noise_dropped_count": 8,
+  "added": [
+   "Lv.{0}",
+   "Save Data{0}",
+   "Unknown call target operand: il2cpp_value_box",
+   "Unmanaged memory load",
+   "{0:0.#}/{1}"
+  ]
+ },
+ "TipToast.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 6,
+  "added": [
+   "Method not found\n\t// @18032C750",
+   "Unmanaged memory load"
+  ]
+ },
+ "TMPro/Examples/Benchmark01_UGUI.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 16,
+  "added": []
+ },
+ "TMPro/Examples/TMP_TextSelector_A.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 19,
+  "added": []
+ },
+ "WRMY/Lobby/FertilityPulse.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 41,
+  "added": []
+ },
+ "WRMY/Lobby/LobbyEasterEggs.cs": {
+  "real_dropped": [
+   "Invalid instruction: 207 Invalid \\\"Jump target not found in method: 0x1804DC870\\\""
+  ],
+  "noise_dropped_count": 21,
+  "added": [
+   "LobbyProps/lamp_outline",
+   "PotOutline",
+   "ldloc 0; ret"
+  ]
+ },
+ "WRMY/Lobby/MeasureBody.cs": {
+  "real_dropped": [],
+  "noise_dropped_count": 7,
+  "added": []
+ }
+}

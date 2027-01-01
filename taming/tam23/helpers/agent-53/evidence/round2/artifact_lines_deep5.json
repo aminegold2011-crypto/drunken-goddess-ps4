@@ -1,0 +1,630 @@
+{
+ "WRMY/Lobby/MeasureBody.cs": {
+  "default": [
+   [
+    75,
+    "float num = default;"
+   ]
+  ],
+  "nint0_guard": [
+   [
+    242,
+    "if ((nint)0 == 0)"
+   ]
+  ],
+  "nint_cast": [
+   [
+    105,
+    "if ((nint)obj != 1)"
+   ],
+   [
+    175,
+    "bool flag = 0 >= (nint)obj;"
+   ],
+   [
+    216,
+    "bool flag2 = 0 >= (nint)obj;"
+   ]
+  ],
+  "float_obj_cast": [
+   [
+    181,
+    "float num2 = (float)obj2 / 10f;"
+   ],
+   [
+    222,
+    "float num2 = (float)obj2 / 10f;"
+   ]
+  ],
+  "object_decl": [
+   [
+    102,
+    "object obj = row - 1;"
+   ],
+   [
+    174,
+    "object obj = p.analMasturbationCount + p.analExperience;"
+   ],
+   [
+    176,
+    "object obj2 = 0;"
+   ],
+   [
+    215,
+    "object obj = p.insertMasturbationCount + p.sexCount;"
+   ],
+   [
+    217,
+    "object obj2 = 0;"
+   ]
+  ],
+  "NRE": [
+   [
+    69,
+    "return (PlayerData)(object)new NullReferenceException();"
+   ],
+   [
+    576,
+    "throw new NullReferenceException();"
+   ]
+  ],
+  "cast_new_exc": [
+   [
+    69,
+    "return (PlayerData)(object)new NullReferenceException();"
+   ]
+  ]
+ },
+ "Reception/Controllers/DanaArmSelector.cs": {
+  "default": [
+   [
+    181,
+    "default:"
+   ],
+   [
+    341,
+    "default:"
+   ],
+   [
+    557,
+    "default:"
+   ]
+  ],
+  "nint0_guard": [
+   [
+    46,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    64,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    79,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    126,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    159,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    175,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    237,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    286,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    335,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    368,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    407,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    426,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    435,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    451,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    519,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    539,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    588,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    615,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    661,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    680,
+    "if ((nint)0 == 0)"
+   ]
+  ],
+  "object_decl": [
+   [
+    43,
+    "object obj = 6442450944L;"
+   ],
+   [
+    44,
+    "object obj2 = 0 + 6442450944L;"
+   ],
+   [
+    52,
+    "object obj3 = 6442450944L;"
+   ],
+   [
+    53,
+    "object obj4 = 0 + 6442450944L;"
+   ],
+   [
+    67,
+    "object obj = \"Arm\";"
+   ],
+   [
+    71,
+    "object obj2 = 6442450944L;"
+   ],
+   [
+    72,
+    "object obj3 = 0 + 6442450944L;"
+   ],
+   [
+    87,
+    "object obj = state.isCoveringBoobs & state.isCoveringAss;"
+   ],
+   [
+    89,
+    "object obj2 = !flag;"
+   ],
+   [
+    205,
+    "object obj4 = state.isCoveringBoobs & state.isCoveringAss;"
+   ],
+   [
+    207,
+    "object obj5 = !flag4;"
+   ],
+   [
+    245,
+    "object obj6 = top - 1;"
+   ],
+   [
+    247,
+    "object obj7 = bot - 2;"
+   ],
+   [
+    249,
+    "object obj8 = flag7 & flag6;"
+   ],
+   [
+    251,
+    "object obj9 = !flag8;"
+   ],
+   [
+    296,
+    "object obj = top - 1;"
+   ],
+   [
+    298,
+    "object obj2 = bot - 2;"
+   ],
+   [
+    300,
+    "object obj3 = flag2 & flag;"
+   ],
+   [
+    302,
+    "object obj4 = !flag3;"
+   ],
+   [
+    374,
+    "object obj = state.isCoveringBoobs & state.isCoveringAss;"
+   ],
+   [
+    376,
+    "object obj2 = !flag;"
+   ],
+   [
+    474,
+    "object obj4 = top - -1;"
+   ],
+   [
+    478,
+    "object obj5 = state.isCoveringBoobs & state.isCoveringManko;"
+   ],
+   [
+    480,
+    "object obj6 = !flag5;"
+   ]
+  ],
+  "jump_placeholder": [
+   [
+    43,
+    "object obj = 6442450944L;"
+   ],
+   [
+    44,
+    "object obj2 = 0 + 6442450944L;"
+   ],
+   [
+    52,
+    "object obj3 = 6442450944L;"
+   ],
+   [
+    53,
+    "object obj4 = 0 + 6442450944L;"
+   ],
+   [
+    71,
+    "object obj2 = 6442450944L;"
+   ],
+   [
+    72,
+    "object obj3 = 0 + 6442450944L;"
+   ]
+  ],
+  "NRE": [
+   [
+    57,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    121,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    154,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    281,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    330,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    402,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    421,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    583,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    610,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    656,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    698,
+    "return (string)(object)new NullReferenceException();"
+   ]
+  ],
+  "cast_new_exc": [
+   [
+    57,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    121,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    154,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    281,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    330,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    402,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    421,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    583,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    610,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    656,
+    "return (string)(object)new NullReferenceException();"
+   ],
+   [
+    698,
+    "return (string)(object)new NullReferenceException();"
+   ]
+  ],
+  "eq_null": [
+   [
+    88,
+    "bool flag = obj == null;"
+   ],
+   [
+    163,
+    "bool flag = state == null;"
+   ],
+   [
+    206,
+    "bool flag4 = obj4 == null;"
+   ],
+   [
+    246,
+    "bool flag6 = obj6 == null;"
+   ],
+   [
+    248,
+    "bool flag7 = obj7 == null;"
+   ],
+   [
+    250,
+    "bool flag8 = obj8 == null;"
+   ],
+   [
+    297,
+    "bool flag = obj == null;"
+   ],
+   [
+    299,
+    "bool flag2 = obj2 == null;"
+   ],
+   [
+    301,
+    "bool flag3 = obj3 == null;"
+   ],
+   [
+    375,
+    "bool flag = obj == null;"
+   ],
+   [
+    439,
+    "bool flag = state == null;"
+   ],
+   [
+    475,
+    "bool flag4 = obj4 == null;"
+   ],
+   [
+    479,
+    "bool flag5 = obj5 == null;"
+   ]
+  ]
+ },
+ "Reception/Utils/GuestDebugUI.cs": {
+  "default": [
+   [
+    23,
+    "GUILayout.BeginArea(default(Rect), box);"
+   ],
+   [
+    25,
+    "Vector2 scrollPosition = default;"
+   ],
+   [
+    42,
+    "GUILayoutOption[] options = default;"
+   ],
+   [
+    64,
+    "object arg = default;"
+   ],
+   [
+    68,
+    "GuestGender guestGender = default;"
+   ],
+   [
+    70,
+    "GuestStep guestStep = default;"
+   ],
+   [
+    196,
+    "object arg4 = default;"
+   ],
+   [
+    201,
+    "object arg5 = default;"
+   ]
+  ],
+  "object_decl": [
+   [
+    64,
+    "object arg = default;"
+   ],
+   [
+    69,
+    "object arg2 = guestGender;"
+   ],
+   [
+    71,
+    "object arg3 = guestStep;"
+   ],
+   [
+    104,
+    "object obj = 0;"
+   ],
+   [
+    196,
+    "object arg4 = default;"
+   ],
+   [
+    201,
+    "object arg5 = default;"
+   ]
+  ],
+  "NRE": [
+   [
+    166,
+    "throw new NullReferenceException();"
+   ],
+   [
+    190,
+    "throw new NullReferenceException();"
+   ]
+  ]
+ },
+ "Hstatus1Manager.cs": {
+  "default": [
+   [
+    186,
+    "Vector2 anchoredPosition = default;"
+   ]
+  ],
+  "object_decl": [
+   [
+    174,
+    "object obj = num - 1;"
+   ],
+   [
+    177,
+    "object obj2 = num - 2;"
+   ],
+   [
+    180,
+    "object obj3 = num - 3;"
+   ],
+   [
+    183,
+    "object obj4 = num - 4;"
+   ]
+  ],
+  "IOORE": [
+   [
+    72,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    87,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    102,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    117,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ]
+  ],
+  "cast_new_exc": [
+   [
+    72,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    87,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    102,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ],
+   [
+    117,
+    "return (string[][])(object)new IndexOutOfRangeException();"
+   ]
+  ],
+  "eq_null": [
+   [
+    175,
+    "bool active2 = obj == null;"
+   ],
+   [
+    178,
+    "bool active3 = obj2 == null;"
+   ],
+   [
+    181,
+    "bool active4 = obj3 == null;"
+   ],
+   [
+    184,
+    "bool active5 = obj4 == null;"
+   ]
+  ]
+ },
+ "Reception/Data/GameState.cs": {
+  "nint0_guard": [
+   [
+    460,
+    "if ((nint)0 == 0)"
+   ],
+   [
+    580,
+    "if ((nint)0 == 0)"
+   ]
+  ],
+  "object_decl": [
+   [
+    214,
+    "object obj = currentMasturbation - 5;"
+   ],
+   [
+    227,
+    "object obj = currentMasturbation - 5;"
+   ]
+  ],
+  "eq_null": [
+   [
+    215,
+    "return obj == null;"
+   ],
+   [
+    228,
+    "return obj == null;"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1093 @@
+{
+ "schema": 1,
+ "task": "tam23",
+ "helper": "agent-53",
+ "round": 2,
+ "date": "2027-01-01",
+ "branch": "agent-53/help-tam23",
+ "base_commit": "385fc4a6",
+ "reference": {
+  "reconstructed_dll": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+  "dll_sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "il_tool": "ilspycmd -il -t <type> (29/29 types dumped)"
+ },
+ "owner_pool_v5_reviewed": {
+  "source": "origin/agent-56/tam23:taming/tam23/wip/cand_pool",
+  "files": 29,
+  "evidence_file": "evidence/round2/independent_pool_v5_repro.json"
+ },
+ "independent_pool_v5_repro": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 12216,
+   "files_with_errors": 82,
+   "files_zero_error": 306,
+   "files_zero_error_zero_markers": 300,
+   "markers_total": 22079,
+   "hard_markers_total": 0
+  },
+  "total_delta": {
+   "errors": -633,
+   "markers": -1417
+  },
+  "non_target_changes": [
+   {
+    "path": "ArinRequest.cs",
+    "before_errors": 387,
+    "after_errors": 385,
+    "delta": -2
+   },
+   {
+    "path": "FaceController.cs",
+    "before_errors": 147,
+    "after_errors": 145,
+    "delta": -2
+   },
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta": -10
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta": -18
+   },
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 106,
+    "delta": -12
+   },
+   {
+    "path": "RageReaction.cs",
+    "before_errors": 159,
+    "after_errors": 150,
+    "delta": -9
+   },
+   {
+    "path": "SleepCutController.cs",
+    "before_errors": 248,
+    "after_errors": 246,
+    "delta": -2
+   }
+  ],
+  "non_target_marker_changes": [],
+  "regressions": [],
+  "all_targets_clean": true,
+  "zero_regressions": true
+ },
+ "combined_pool_v5_plus_a53_fixes": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 12216,
+   "files_with_errors": 82,
+   "files_zero_error": 306,
+   "files_zero_error_zero_markers": 300,
+   "markers_total": 22079,
+   "hard_markers_total": 0
+  },
+  "total_delta": {
+   "errors": -633,
+   "markers": -1417
+  },
+  "non_target_changes": [
+   {
+    "path": "ArinRequest.cs",
+    "before_errors": 387,
+    "after_errors": 385,
+    "delta": -2
+   },
+   {
+    "path": "FaceController.cs",
+    "before_errors": 147,
+    "after_errors": 145,
+    "delta": -2
+   },
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta": -10
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta": -18
+   },
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 106,
+    "delta": -12
+   },
+   {
+    "path": "RageReaction.cs",
+    "before_errors": 159,
+    "after_errors": 150,
+    "delta": -9
+   },
+   {
+    "path": "SleepCutController.cs",
+    "before_errors": 248,
+    "after_errors": 246,
+    "delta": -2
+   }
+  ],
+  "non_target_marker_changes": [],
+  "regressions": [],
+  "all_targets_clean": true,
+  "zero_regressions": true
+ },
+ "helper_5files_verify": {
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "after": {
+   "errors": 12684,
+   "files_with_errors": 106,
+   "files_zero_error": 282,
+   "files_zero_error_zero_markers": 280,
+   "markers_total": 23232,
+   "hard_markers_total": 0
+  },
+  "total_delta": {
+   "errors": -165,
+   "markers": -264
+  },
+  "regressions": [],
+  "all_targets_clean": true,
+  "zero_regressions": true,
+  "non_target_changes": [
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before_errors": 84,
+    "after_errors": 74,
+    "delta": -10
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 420,
+    "after_errors": 402,
+    "delta": -18
+   },
+   {
+    "path": "PartCondition.cs",
+    "before_errors": 118,
+    "after_errors": 106,
+    "delta": -12
+   }
+  ],
+  "evidence_file": "evidence/round2/helper_5files_verify.json"
+ },
+ "verdict_counts": {
+  "BLOCKED_FAKE_CLEAN": 3,
+  "FIXED_DELIVERED": 2,
+  "KEEP_ROUND1_OVER_OWNER_VARIANT": 2,
+  "PASS_SCAN_ONLY": 2,
+  "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY": 13,
+  "ROUND1_IDENTICAL": 1,
+  "SPOT_CHECKED_ANNOTATION_GAP": 6
+ },
+ "per_file": [
+  {
+   "file": "ActionOrderManager.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 14 HYPOTHESIS tags including 4 Color defaults in ctor explicitly HYPOTHESIS(agent-29) and dropped calls. Raw IL string literals use {0}/{1}/{2}, so owner /{arg}->/{0}/ rewrites are correct (IL L7578/7678/8537/10242). Heavy corruption remains (27 methods/69 uninit-read locals) - scan-only, not line-audited.",
+   "before_errors": 15,
+   "before_markers": 0,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 2059,
+   "bytes": 52651,
+   "pool_sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+   "pool_hypothesis_tags": 14,
+   "uninit_read_methods": 27,
+   "uninit_read_locals": 69,
+   "artifacts": {
+    "exception_new": [
+     [
+      290,
+      "throw new NotSupportedException();"
+     ],
+     [
+      431,
+      "throw new NotSupportedException();"
+     ],
+     [
+      517,
+      "throw new NotSupportedException();"
+     ],
+     [
+      598,
+      "throw new NotSupportedException();"
+     ],
+     [
+      699,
+      "throw new NotSupportedException();"
+     ],
+     [
+      818,
+      "throw new NotSupportedException();"
+     ],
+     [
+      1982,
+      "throw new NullReferenceException();"
+     ]
+    ],
+    "nint_zero": [],
+    "default_decl": [
+     [
+      2045,
+      "rejectHighlightColor = default;"
+     ],
+     [
+      2046,
+      "rejectChanceSafeColor = default;"
+     ],
+     [
+      2049,
+      "rejectChanceWarningColor = default;"
+     ],
+     [
+      2053,
+      "defaultHighlightColor = default;"
+     ]
+    ],
+    "hypothesis": 14
+   }
+  },
+  {
+   "file": "BubbleLine.cs",
+   "verdict": "SPOT_CHECKED_ANNOTATION_GAP",
+   "note": "Spot-checked Build: rich-text output matches recovered IL/ref; 2 methods/4 uninit-read locals (lost StringBuilder/format args) restored without HYPOTHESIS tags.",
+   "before_errors": 20,
+   "before_markers": 49,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 241,
+   "bytes": 4513,
+   "pool_sha256": "220bcf4bd1798756da30bc9bbfd20f2eb56643ac75eee9a5ba4f096c84e5e120",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 2,
+   "uninit_read_locals": 4,
+   "artifacts": {}
+  },
+  {
+   "file": "ButtonHoverScale.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 1 HYPOTHESIS tag; 3 methods/4 uninit-read locals; scan-only.",
+   "before_errors": 18,
+   "before_markers": 23,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 124,
+   "bytes": 3656,
+   "pool_sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+   "pool_hypothesis_tags": 1,
+   "uninit_read_methods": 3,
+   "uninit_read_locals": 4,
+   "artifacts": {}
+  },
+  {
+   "file": "CharacterInteractionMenu.cs",
+   "verdict": "SPOT_CHECKED_ANNOTATION_GAP",
+   "note": "Spot-checked methods vs raw IL/ref: structure/strings/conditions match; 8 methods/20 uninit-read locals (8 from Cpp2IL lost values e.g. Input.mousePosition Vector2, boxed String.Format args, font/ChoiceOverlay args) are reconstructed without HYPOTHESIS tags. No proven behavior defect found in spot-check; label inferences or deep-audit before calling verified.",
+   "before_errors": 11,
+   "before_markers": 0,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 488,
+   "bytes": 11387,
+   "pool_sha256": "1dbf2916d1f2ac76eaa54cce379a05aaed05ba9157406012a722740a7457c1c6",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 8,
+   "uninit_read_locals": 20,
+   "artifacts": {}
+  },
+  {
+   "file": "CustomerManager.cs",
+   "verdict": "SPOT_CHECKED_ANNOTATION_GAP",
+   "note": "Spot-checked SpawnCustomers/CreateArinInSlot/CreateCustomerInSlot: slot activation/position/color logic matches ref; 3 methods/3 uninit-read locals (lost Vector3/Color values) restored from slot fields without HYPOTHESIS tags.",
+   "before_errors": 29,
+   "before_markers": 69,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 192,
+   "bytes": 4817,
+   "pool_sha256": "d0d1670ebc6da96ea11111a4199893a969ba1771eccd765168cd70532fe96781",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 3,
+   "uninit_read_locals": 3,
+   "artifacts": {}
+  },
+  {
+   "file": "FaceZoom.cs",
+   "verdict": "SPOT_CHECKED_ANNOTATION_GAP",
+   "note": "Spot-checked MoveNext/ZoomIn/Move: SmoothStep/Lerp/pose zoom logic matches IL; 4 methods/8 uninit-read locals (lost Vector2/Vector3/value args and popped locals) restored without HYPOTHESIS tags.",
+   "before_errors": 22,
+   "before_markers": 46,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 295,
+   "bytes": 6175,
+   "pool_sha256": "d8e8e409baf1f73df711aa7ca39c548c1a466ea5bf773e7ceea536f68e7ec62d",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 4,
+   "uninit_read_locals": 8,
+   "artifacts": {
+    "exception_new": [
+     [
+      119,
+      "throw new NotSupportedException();"
+     ],
+     [
+      193,
+      "throw new NotSupportedException();"
+     ]
+    ],
+    "nint_zero": [],
+    "default_decl": [],
+    "hypothesis": 0
+   }
+  },
+  {
+   "file": "FadeInOut.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 7 HYPOTHESIS tags; 4 methods/8 uninit-read locals; scan-only. FadeOutAndLoadScene wrapper exists in candidate FadeInOut.",
+   "before_errors": 29,
+   "before_markers": 82,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 238,
+   "bytes": 6949,
+   "pool_sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+   "pool_hypothesis_tags": 7,
+   "uninit_read_methods": 4,
+   "uninit_read_locals": 8,
+   "artifacts": {}
+  },
+  {
+   "file": "Hstatus1Manager.cs",
+   "verdict": "FIXED_DELIVERED",
+   "note": "Owner pool_v5 candidate replaced by verified helper fix: UpdateHstatus1 RVA 0x1fbb4 language toggle num==1..4 fixed (was boxed obj==null always false), removed 4 dead IndexOutOfRangeException cast returns, added HYPOTHESIS for lost Vector2 local 14 and for owner CollectRows/Add/LastMasturbation rewrite (raw locals 58/45/0-4/10 uninit reads); 4 HYPOTHESIS tags.",
+   "before_errors": 4,
+   "before_markers": 29,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 381,
+   "bytes": 10563,
+   "pool_sha256": "541d089133f2d7e735cb96ec3b5df996ba8bb726abeb97dacaefe90dfe622d0e",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 5,
+   "uninit_read_locals": 12,
+   "artifacts": {
+    "exception_new": [
+     [
+      72,
+      "return (string[][])(object)new IndexOutOfRangeException();"
+     ],
+     [
+      87,
+      "return (string[][])(object)new IndexOutOfRangeException();"
+     ],
+     [
+      102,
+      "return (string[][])(object)new IndexOutOfRangeException();"
+     ],
+     [
+      117,
+      "return (string[][])(object)new IndexOutOfRangeException();"
+     ]
+    ],
+    "nint_zero": [],
+    "default_decl": [
+     [
+      186,
+      "Vector2 anchoredPosition = default;"
+     ]
+    ],
+    "hypothesis": 0
+   }
+  },
+  {
+   "file": "LockerMiniGame/ArinFaceScript.cs",
+   "verdict": "ROUND1_IDENTICAL",
+   "note": "Byte-identical to verified round-1 file (sha cdc61f23). Already deep-audited round 1; 0 errors/0 markers.",
+   "before_errors": 33,
+   "before_markers": 30,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 286,
+   "bytes": 7150,
+   "pool_sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+   "pool_hypothesis_tags": 4,
+   "uninit_read_methods": 3,
+   "uninit_read_locals": 5,
+   "artifacts": {
+    "exception_new": [
+     [
+      183,
+      "throw new NullReferenceException();"
+     ]
+    ],
+    "nint_zero": [],
+    "default_decl": [],
+    "hypothesis": 4
+   }
+  },
+  {
+   "file": "LockerMiniGame/LobbyLockerDoors.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 4 HYPOTHESIS tags; 2 methods/2 uninit-read locals; scan-only.",
+   "before_errors": 35,
+   "before_markers": 49,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 325,
+   "bytes": 8455,
+   "pool_sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+   "pool_hypothesis_tags": 4,
+   "uninit_read_methods": 2,
+   "uninit_read_locals": 2,
+   "artifacts": {}
+  },
+  {
+   "file": "LockerMiniGame/LockerEntryDoor.cs",
+   "verdict": "PASS_SCAN_ONLY",
+   "note": "Compiles 0/0; 0 uninit-read locals in dumped type; sole exception is standard IEnumerator.Reset NotSupportedException; no full line audit.",
+   "before_errors": 11,
+   "before_markers": 32,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 248,
+   "bytes": 5573,
+   "pool_sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 0,
+   "uninit_read_locals": 0,
+   "artifacts": {
+    "exception_new": [
+     [
+      140,
+      "throw new NotSupportedException();"
+     ]
+    ],
+    "nint_zero": [],
+    "default_decl": [],
+    "hypothesis": 0
+   }
+  },
+  {
+   "file": "MassageGaugeUI.cs",
+   "verdict": "KEEP_ROUND1_OVER_OWNER_VARIANT",
+   "note": "Owner pool_v5 copy sha 1634654d (636 lines, 14946 B) differs from verified round-1 file only by an added if (relaxationSleepFill != null) guard in Update; raw Update IL RVA 0x6ec44 loads relaxationSleepFill and calls Graphic::set_color with no null test (MassageGaugeUI.il L3456-3459), while SetSleepDanger RVA 0x6eb90 does test op_Inequality (L3303-3305). Keep round-1 file sha c2ce8e85 which matches raw IL.",
+   "before_errors": 34,
+   "before_markers": 102,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 636,
+   "bytes": 14946,
+   "pool_sha256": "1634654db84cabe1c32a494c51f3f9ea6f0f966fbaecc6f68ff2f30c1f341522",
+   "pool_hypothesis_tags": 6,
+   "uninit_read_methods": 14,
+   "uninit_read_locals": 27,
+   "artifacts": {}
+  },
+  {
+   "file": "MassageRejection.cs",
+   "verdict": "SPOT_CHECKED_ANNOTATION_GAP",
+   "note": "Spot-checked: formulas/constants/ref structure match (FlowMultiplier exact); 6 methods/18 uninit-read locals, dropped calls @180003CD0 restored as MassageLevelEffects.Get(action.level)/ModifyEffect(action.part,...) without HYPOTHESIS tags. No proven behavior defect in spot-check; annotate/audit remaining methods.",
+   "before_errors": 22,
+   "before_markers": 85,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 196,
+   "bytes": 4140,
+   "pool_sha256": "c0cf00ecac533239a58a76955e17e82cdd8c760903bca6db3603c38114e6bf1e",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 6,
+   "uninit_read_locals": 18,
+   "artifacts": {}
+  },
+  {
+   "file": "PainFlash.cs",
+   "verdict": "KEEP_ROUND1_OVER_OWNER_VARIANT",
+   "note": "Owner pool_v5 copy sha 8859f9d0 (329 lines, 9873 B) differs from verified round-1 file only in MoveNext null test: owner uses painFlash == null (Unity op_Equality call) vs raw IL direct ceq (ldfld <>4__this; ldc.i4 0; ceq, PainFlash.il L144-149); move-next has zero op_Equality calls. Keep round-1 file sha 4e0b7989.",
+   "before_errors": 37,
+   "before_markers": 48,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 329,
+   "bytes": 9873,
+   "pool_sha256": "8859f9d0a807497e6f47b7f68634e58037bf568c992182b544a0d8cc6b4ed7d4",
+   "pool_hypothesis_tags": 7,
+   "uninit_read_methods": 2,
+   "uninit_read_locals": 6,
+   "artifacts": {
+    "exception_new": [
+     [
+      144,
+      "throw new NotSupportedException();"
+     ]
+    ],
+    "nint_zero": [],
+    "default_decl": [],
+    "hypothesis": 7
+   }
+  },
+  {
+   "file": "PoseChangeTalk.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 5 HYPOTHESIS tags explicitly noting TowelOffer jump-table loss; 3 methods/6 uninit-read locals; scan-only.",
+   "before_errors": 15,
+   "before_markers": 0,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 328,
+   "bytes": 10474,
+   "pool_sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+   "pool_hypothesis_tags": 5,
+   "uninit_read_methods": 3,
+   "uninit_read_locals": 6,
+   "artifacts": {}
+  },
+  {
+   "file": "Reception/Controllers/DanaArmSelector.cs",
+   "verdict": "BLOCKED_FAKE_CLEAN",
+   "note": "Verbatim ILSpy artifact copy minus notes: 6x 6442450944L jump-table placeholder (ChooseArmName RVA 0xf9844 / GetIdleArmForPose RVA 0xf99a0), 20x (nint)0==0, 11x cast-NRE returns, 13 boxed comparison sites (ChooseArmForA always returns BoobCover_AssCover), 0 HYPOTHESIS. Do not merge as done; requires native jump-table recovery.",
+   "before_errors": 4,
+   "before_markers": 59,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 702,
+   "bytes": 14641,
+   "pool_sha256": "dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 0,
+   "uninit_read_locals": 0,
+   "artifacts": {
+    "exception_new": [
+     [
+      57,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      121,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      154,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      281,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      330,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      402,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      421,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      583,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      610,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      656,
+      "return (string)(object)new NullReferenceException();"
+     ],
+     [
+      698,
+      "return (string)(object)new NullReferenceException();"
+     ]
+    ],
+    "nint_zero": [
+     46,
+     64,
+     79,
+     126,
+     159,
+     175,
+     237,
+     286,
+     335,
+     368,
+     407,
+     426,
+     435,
+     451,
+     519,
+     539,
+     588,
+     615,
+     661,
+     680
+    ],
+    "default_decl": [],
+    "hypothesis": 0
+   }
+  },
+  {
+   "file": "Reception/Controllers/DanaAssShakeVisual.cs",
+   "verdict": "SPOT_CHECKED_ANNOTATION_GAP",
+   "note": "Spot-checked SetSpriteAlpha/ClearShakeAttachments: new Color(r,g,b,alpha), ShakeAss prefix (raw IL ldstr ShakeAss at DanaAssShakeVisual.il L1401), Set(index,false) plausible; 3 methods/5 uninit-read locals restored without HYPOTHESIS tags.",
+   "before_errors": 12,
+   "before_markers": 25,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 176,
+   "bytes": 4134,
+   "pool_sha256": "4b8a35c0e93bbe7d6060555afeb5e5b76fea0960308107550f861ed96e660585",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 3,
+   "uninit_read_locals": 5,
+   "artifacts": {}
+  },
+  {
+   "file": "Reception/Controllers/DanaExpressionRotator.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 3 HYPOTHESIS tags; 1 method/1 uninit-read local; scan-only. Only (nint) occurrence is inside a comment.",
+   "before_errors": 28,
+   "before_markers": 55,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 121,
+   "bytes": 4466,
+   "pool_sha256": "ba6ea334ac2ea4110c79a9bb8190019b4ba9ae3e1a2a1eafb334fd3414d215a5",
+   "pool_hypothesis_tags": 3,
+   "uninit_read_methods": 1,
+   "uninit_read_locals": 1,
+   "artifacts": {}
+  },
+  {
+   "file": "Reception/Controllers/GameStateManager.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 12 HYPOTHESIS tags; 5 methods/14 uninit-read locals; scan-only. /{arg}/ format string rewrites match raw IL {0} form.",
+   "before_errors": 24,
+   "before_markers": 56,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 508,
+   "bytes": 14624,
+   "pool_sha256": "bc2648b4c88ee08e0c6f207dfe07344fa8a5ac47b1682604d4fcb5a8e6edf6ee",
+   "pool_hypothesis_tags": 12,
+   "uninit_read_methods": 5,
+   "uninit_read_locals": 14,
+   "artifacts": {}
+  },
+  {
+   "file": "Reception/Data/GameState.cs",
+   "verdict": "FIXED_DELIVERED",
+   "note": "Owner pool_v5 candidate replaced by verified helper fix: fixed boxed-enum IsBoobOrNippleMasturbating/IsPussyMasturbating (RVA 0xe0128/0xe01bc raw int sub/ceq), removed 2 tautological (nint)0==0 guards, added HYPOTHESIS for FormatOrgasm lost boxed arg and ChangeArousal lost clamp compare; 4 HYPOTHESIS tags total.",
+   "before_errors": 17,
+   "before_markers": 55,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 609,
+   "bytes": 10604,
+   "pool_sha256": "f14e16f5ea8676092b918549cdea0e2edec43924e16dabceb95ccca6544f3796",
+   "pool_hypothesis_tags": 2,
+   "uninit_read_methods": 4,
+   "uninit_read_locals": 5,
+   "artifacts": {
+    "exception_new": [],
+    "nint_zero": [
+     460,
+     580
+    ],
+    "default_decl": [],
+    "hypothesis": 2
+   }
+  },
+  {
+   "file": "Reception/Utils/GuestDebugUI.cs",
+   "verdict": "BLOCKED_FAKE_CLEAN",
+   "note": "Owner candidate still contains ILSpy defaults for uninit-read locals: BeginArea(default Rect) zero-size, scrollPosition/options default, slot label arg default, GuestGender/GuestStep default (never reads slot fields), Step2 label arg default, 2 throw NRE paths; 12 uninit-read locals across OnGUI/DrawUI/DrawSlotSection; 0 HYPOTHESIS. Do not merge as done.",
+   "before_errors": 5,
+   "before_markers": 20,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 334,
+   "bytes": 9115,
+   "pool_sha256": "0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 3,
+   "uninit_read_locals": 12,
+   "artifacts": {
+    "exception_new": [
+     [
+      166,
+      "throw new NullReferenceException();"
+     ],
+     [
+      190,
+      "throw new NullReferenceException();"
+     ]
+    ],
+    "nint_zero": [],
+    "default_decl": [
+     [
+      25,
+      "Vector2 scrollPosition = default;"
+     ],
+     [
+      42,
+      "GUILayoutOption[] options = default;"
+     ],
+     [
+      64,
+      "object arg = default;"
+     ],
+     [
+      68,
+      "GuestGender guestGender = default;"
+     ],
+     [
+      70,
+      "GuestStep guestStep = default;"
+     ],
+     [
+      196,
+      "object arg4 = default;"
+     ],
+     [
+      201,
+      "object arg5 = default;"
+     ]
+    ],
+    "hypothesis": 0
+   }
+  },
+  {
+   "file": "SaveLoadPanel.cs",
+   "verdict": "PASS_SCAN_ONLY",
+   "note": "Compiles 0/0; 2 event accessor methods with 2 uninit-read locals (Cpp2IL accessor artifacts); no full line audit.",
+   "before_errors": 30,
+   "before_markers": 36,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 259,
+   "bytes": 5011,
+   "pool_sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 2,
+   "uninit_read_locals": 2,
+   "artifacts": {}
+  },
+  {
+   "file": "SaveSlot.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 7 HYPOTHESIS tags; 6 methods/13 uninit-read locals; scan-only; /{arg}/ string rewrites are standard format placeholders.",
+   "before_errors": 24,
+   "before_markers": 47,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 348,
+   "bytes": 10478,
+   "pool_sha256": "4cd9b3b030252d60eb817056a7b2ab924d0d5b74347a89d17ecccf45b7a63618",
+   "pool_hypothesis_tags": 7,
+   "uninit_read_methods": 6,
+   "uninit_read_locals": 13,
+   "artifacts": {}
+  },
+  {
+   "file": "TMPro/Examples/Benchmark01_UGUI.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 2 HYPOTHESIS tags; 1 method/2 uninit-read locals; sole exception is standard IEnumerator.Reset NotSupportedException; scan-only.",
+   "before_errors": 19,
+   "before_markers": 79,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 170,
+   "bytes": 4440,
+   "pool_sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+   "pool_hypothesis_tags": 2,
+   "uninit_read_methods": 1,
+   "uninit_read_locals": 2,
+   "artifacts": {
+    "exception_new": [
+     [
+      136,
+      "throw new NotSupportedException();"
+     ]
+    ],
+    "nint_zero": [],
+    "default_decl": [],
+    "hypothesis": 2
+   }
+  },
+  {
+   "file": "TMPro/Examples/TMP_TextSelector_A.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 1 HYPOTHESIS tag; 1 method/2 uninit-read locals; scan-only.",
+   "before_errors": 25,
+   "before_markers": 84,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 114,
+   "bytes": 4067,
+   "pool_sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+   "pool_hypothesis_tags": 1,
+   "uninit_read_methods": 1,
+   "uninit_read_locals": 2,
+   "artifacts": {}
+  },
+  {
+   "file": "TipToast.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 3 HYPOTHESIS tags; 1 method/1 uninit-read local; scan-only.",
+   "before_errors": 19,
+   "before_markers": 57,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 156,
+   "bytes": 3588,
+   "pool_sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+   "pool_hypothesis_tags": 3,
+   "uninit_read_methods": 1,
+   "uninit_read_locals": 1,
+   "artifacts": {}
+  },
+  {
+   "file": "WRMY/Lobby/FertilityPulse.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 5 HYPOTHESIS tags; 2 methods/7 uninit-read locals; scan-only.",
+   "before_errors": 31,
+   "before_markers": 128,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 220,
+   "bytes": 6549,
+   "pool_sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+   "pool_hypothesis_tags": 5,
+   "uninit_read_methods": 2,
+   "uninit_read_locals": 7,
+   "artifacts": {}
+  },
+  {
+   "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "verdict": "PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY",
+   "note": "Compiles 0/0; 2 HYPOTHESIS tags; 8 methods/18 uninit-read locals; scan-only.",
+   "before_errors": 1,
+   "before_markers": 0,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 641,
+   "bytes": 17888,
+   "pool_sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+   "pool_hypothesis_tags": 2,
+   "uninit_read_methods": 8,
+   "uninit_read_locals": 18,
+   "artifacts": {}
+  },
+  {
+   "file": "WRMY/Lobby/MeasureBody.cs",
+   "verdict": "BLOCKED_FAKE_CLEAN",
+   "note": "Raw IL corruption compiled silently: Cap uninit float local 2 (IL L111, always returns max), boxed int unbox (nint)/(float) InvalidCastException in BreastGain/AnalDiameter/VaginaDiameter, inverted nipple/flag zeroing in BreastGain, corrupt Depth*/AddSex zeroing, dead NRE-cast returns, 0 HYPOTHESIS. Do not merge as done; requires native GameAssembly/jump-table recovery.",
+   "before_errors": 4,
+   "before_markers": 72,
+   "after_errors": 0,
+   "after_markers": 0,
+   "lines": 583,
+   "bytes": 10845,
+   "pool_sha256": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+   "pool_hypothesis_tags": 0,
+   "uninit_read_methods": 1,
+   "uninit_read_locals": 1,
+   "artifacts": {
+    "exception_new": [
+     [
+      69,
+      "return (PlayerData)(object)new NullReferenceException();"
+     ],
+     [
+      576,
+      "throw new NullReferenceException();"
+     ]
+    ],
+    "nint_zero": [
+     242
+    ],
+    "default_decl": [
+     [
+      75,
+      "float num = default;"
+     ]
+    ],
+    "hypothesis": 0
+   }
+  }
+ ],
+ "deep_findings": {
+  "blocked_fake_clean": [
+   {
+    "file": "WRMY/Lobby/MeasureBody.cs",
+    "pool_sha256": "faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5",
+    "lines": 583,
+    "bytes": 10845,
+    "hypothesis_tags": 0,
+    "defects": [
+     "L69 Player getter returns (PlayerData)(object)new NullReferenceException()",
+     "L73-80 Cap: uninitialized float32 local 2 (raw IL L111 IL_0000: ldloc 2, read once, no store) -> num=default(0), branch empty, always returns max",
+     "L102-105 BreastGain: object obj = row - 1; if ((nint)obj != 1) boxes int then unboxes to native int -> InvalidCastException whenever row != 0 (C# boxing semantics verified with Add-Type)",
+     "L112-117/L124-129/L136-141 BreastGain: bool flag = !(nipples > 0f); if (!flag) amount = 0f; zeroes nipples/boobs whenever > 0 (inverted guard)",
+     "L174-181 AnalDiameter and L215-222 VaginaDiameter: (nint)obj / (float)obj2 on boxed int throws InvalidCastException; raw IL is integer add/stloc/clt/conv.r4",
+     "L242 SizeLabel tautological (nint)0 == 0 guard",
+     "L291-338 DepthNormal, L343-395 DepthAroused, L397-452 Depth: lifted ref control flow copied uncorrected (zeroing when >0, double clamp, num4 zeroing)",
+     "L461-479 AddSex: if (num3 > 0f) num2 = 0f; / if (num6 > 0f) num5 = 0f; zeroes depth gains",
+     "L538 BreastGain(num, p.boobsS, p.boobsS, ...) passes boobs for both boob params (matches corrupt ref; lost second field load)",
+     "L576 AllMaxed throws NullReferenceException() (dead-path inline throw)",
+     "Dropped 7 lost-call marker strings; 0 HYPOTHESIS tags"
+    ]
+   },
+   {
+    "file": "Reception/Controllers/DanaArmSelector.cs",
+    "pool_sha256": "dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb",
+    "lines": 702,
+    "bytes": 14641,
+    "hypothesis_tags": 0,
+    "defects": [
+     "L43,44,52,53,71,72: object objN = 6442450944L (and 0 + 6442450944L) jump-table placeholder constants; raw ChooseArmName RVA 0xf9844 and GetIdleArmForPose RVA 0xf99a0 contain ldstr Unmanaged memory load + Indirect jump; IL local types 9-18 are object while stack values are bool/int/nint",
+     "L57,121,154,281,330,402,421,583,610,656,698: return (string)(object)new NullReferenceException()",
+     "20x (nint)0 == 0 guards with _ = 1 (L46,64,79,126,159,175,237,286,335,368,407,426,435,451,519,539,588,615,661,680)",
+     "L87-90: object obj = state.isCoveringBoobs & state.isCoveringAss; bool flag = obj == null (boxed bool always false); L89-90 object obj2 = !flag; if (obj2 == null) always false -> always reaches L117 return BoobCover_AssCover",
+     "Additional boxed-compare defects at L205-208, L245-251 (top-1/bot-2/flag&flag), L296-308, L374-377, L475-481; 13 eq_null sites, 24 object locals",
+     "Observable effect: ChooseArmName returns null or cast-NRE, ApplyArm never reaches armSlot.Set; GetIdleArmForPose same corruption; 0 HYPOTHESIS tags"
+    ]
+   },
+   {
+    "file": "Reception/Utils/GuestDebugUI.cs",
+    "pool_sha256": "0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf",
+    "lines": 334,
+    "bytes": 9115,
+    "hypothesis_tags": 0,
+    "defects": [
+     "ILSpy reference copied verbatim minus notes; raw uninit-read locals: OnGUI local 8 Vector2 (IL L63), local 10 object (IL L72), 3 total in OnGUI; DrawUI local 8 GUILayoutOption[] (IL L149); DrawSlotSection locals 44 object L348, 82 object L757, 85 List<object>.Enumerator L626, 88 string L673 (2 reads), 93 object L782, 134 GuestGender L361, 135 GuestStep L365 (8 locals/12 reads total in file)",
+     "L23 GUILayout.BeginArea(default(Rect), box) -> zero-size area (Rect default)",
+     "L25 scrollPosition default; L42 GUILayoutOption[] options = default",
+     "L64 object arg = default -> L65 \"--- Slot {arg} ---\" prints empty/default",
+     "L68-72 GuestGender/GuestStep local defaults never read slot.gender/slot.step -> label always shows enum 0 values",
+     "L166 and L190 throw new NullReferenceException() artifact paths",
+     "L196/L201 arg4/arg5 default -> L197/L202 \"1-{arg4}\" / variant \"1-{arg5}\" lose intended destination",
+     "0 HYPOTHESIS tags"
+    ]
+   }
+  ],
+  "fixed_delivered": [
+   {
+    "file": "Reception/Data/GameState.cs",
+    "source_pool_sha256": "f14e16f5ea8676092b918549cdea0e2edec43924e16dabceb95ccca6544f3796",
+    "delivered_sha256": "1524c97435f2aa026db1894700a582abc0fc9533edcbea96bd6132762933c3e7",
+    "delivered_bytes": 12532,
+    "delivered_lines": 616,
+    "hypothesis_tags": 4,
+    "before": {
+     "errors": 17,
+     "markers": 55
+    },
+    "after": {
+     "errors": 0,
+     "markers": 0
+    },
+    "fixes": [
+     "IsBoobOrNippleMasturbating (RVA 0xe0128) and IsPussyMasturbating (RVA 0xe01bc): raw IL integer sub 5 / ceq 0; owner emitted object obj = currentMasturbation - 5; return obj == null (boxed int, always false) so NipplePussy(5) returned false. Fixed to return currentMasturbation == MasturbationType.NipplePussy in the else branch; true for 1/3/4/5 and 2/4/5 respectively.",
+     "Removed two tautological (nint)0 == 0 { _ = 1; } guards (owner L460/L580; raw lost Unmanaged memory load [1829A699A])",
+     "Annotated FormatOrgasm lost boxed argument (raw ldstr \"{0:F1}%\" + uninit local 8; restored $\"{orgasm:F1}%\") and ChangeArousal lost clamp compare (raw local 1 uninit gates num>100->100 branch and else num=0 branch; restored clamp [0,100]) as HYPOTHESIS",
+     "Kept owner HYPOTHESIS L273 (route1Status == GuestRoute1Status.AtCounter) and L559 (ApplyWaitDecay @180405B020 -> Mathf.RoundToInt)",
+     "Note: raw ChangeArousal inlines threshold logic (private CheckArousalThreshold has 0 call sites in lifted GameState.il); owner call CheckArousalThreshold(prev, num) kept"
+    ]
+   },
+   {
+    "file": "Hstatus1Manager.cs",
+    "source_pool_sha256": "541d089133f2d7e735cb96ec3b5df996ba8bb726abeb97dacaefe90dfe622d0e",
+    "delivered_sha256": "54302792b918b7b56673e732317d0bf758ec1e09d808be672e53306eec343570",
+    "delivered_bytes": 12765,
+    "delivered_lines": 389,
+    "hypothesis_tags": 4,
+    "before": {
+     "errors": 4,
+     "markers": 29
+    },
+    "after": {
+     "errors": 0,
+     "markers": 0
+    },
+    "fixes": [
+     "UpdateHstatus1 RVA 0x1fbb4: textJP num==0; textEN/KR/TW/CN raw IL locals 5/7/9/11 compare num-1..4 == 0. Owner emitted object obj = num-k; obj == null (boxed int always false) -> EN/KR/TW/CN never active. Fixed to bool activeN = num == 1..4.",
+     "Removed 4 dead return (string[][])(object)new IndexOutOfRangeException() fallbacks (owner L72/87/102/117; array length always 1 so bounds check always true)",
+     "Annotated as HYPOTHESIS: UpdateHstatus1 local 14 Vector2 uninit read 3x (IL L619; owner default(0,0) anchors); CollectRows RVA 0x1fe34 3694 B local 58 ref DisplayClass uninit read 13x (IL L1048), ILSpy failed, rewrite relies on 14 ldstr keys present in raw IL (all hstatus1.label.* + status.times); LastMasturbation RVA 0x20cb0 1465 B local 45 object uninit (IL L2450); g__Add|42_0 locals 0-4,10 uninit (IL L2735-2763). Row composition/order/topGap remain unverified."
+    ]
+   }
+  ],
+  "minor_owner_vs_round1": [
+   {
+    "file": "PainFlash.cs",
+    "owner_pool_sha256": "8859f9d0a807497e6f47b7f68634e58037bf568c992182b544a0d8cc6b4ed7d4",
+    "round1_sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+    "diff": "single code line: owner if (painFlash == null) vs round1 if ((object)painFlash == null) in <Run>d__12.MoveNext",
+    "il_evidence": "PainFlash.il MoveNext L144-149 ldfld <>4__this; ldc.i4 0; ceq (no op_Equality); the 3 Unity.Object op_Equality calls are in Flash (L475), Create/EdgeSprite? (L1534) and OnDestroy (L1855), none in MoveNext",
+    "recommendation": "keep round-1 file"
+   },
+   {
+    "file": "MassageGaugeUI.cs",
+    "owner_pool_sha256": "1634654db84cabe1c32a494c51f3f9ea6f0f966fbaecc6f68ff2f30c1f341522",
+    "round1_sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+    "diff": "owner adds if (relaxationSleepFill != null) around relaxationSleepFill.color = Color.Lerp(...) in Update",
+    "il_evidence": "MassageGaugeUI.il Update RVA 0x6ec44 L3456-3459 IL_00ca ldarg.0; ldfld relaxationSleepFill; ldloca 18; call Graphic::set_color (no null test); SetSleepDanger RVA 0x6eb90 L3303-3305 does call Object::op_Inequality",
+    "recommendation": "keep round-1 file (matches raw IL)"
+   }
+  ],
+  "annotation_gap_spot_checked": [
+   "CharacterInteractionMenu.cs",
+   "MassageRejection.cs",
+   "BubbleLine.cs",
+   "FaceZoom.cs",
+   "Reception/Controllers/DanaAssShakeVisual.cs",
+   "CustomerManager.cs"
+  ],
+  "caveats": [
+   "Uninit-local scan is static on reconstructed Cpp2IL IL (no native GameAssembly.dll locally); uninit reads indicate lost stores, not all are necessarily semantic bugs.",
+   "27/29 files have >=1 uninit-read local in dumped type methods (only LockerEntryDoor and DanaArmSelector have 0; DanaArmSelector corruption is type-mismatch/jump-table).",
+   "15 files (13 PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY + 2 PASS_SCAN_ONLY) are compile+artifact+string+uninit scan only (not line-by-line IL audited), and 6 files are only spot-checked; none of those scan/spot statuses is full semantic proof."
+  ]
+ },
+ "repro_commands": [
+  "python work\\tam23\\verify_slice.py --label a53_pool_v5_fixed --override-root work\\tam23\\pool_v5_cand --out work\\tam23\\verify\\pool_v5_a53.json --also-before",
+  "python work\\tam23\\verify_slice.py --label a53_pool_v5_plus_fixes --override-root work\\tam23\\pool_v5_plus_a53fixes --out work\\tam23\\verify\\pool_v5_plus_fixes.json --also-before",
+  "python work\\tam23\\verify_slice.py --label a53_helper_v2 --override-root C:\\dgps4-a53\\repo\\taming\\tam23\\helpers\\agent-53 --out work\\tam23\\verify\\helper_v2.json --also-before"
+ ]
+}

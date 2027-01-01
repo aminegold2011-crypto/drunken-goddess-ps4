@@ -228,3 +228,262 @@ Commands run from `C:\dgps4-a53` with Python 3.12 and Roslyn
   the `MassageRoom.unity` serialized value `(1, 0.25, 0.25, 1)`.
 - Nothing is blocked in slice A; all three targets compile clean with 0 markers and
   zero regressions.
+---
+
+# Round 2 - independent pool_v5 reproduction, IL fidelity audit, and two fixed full-file overrides (helper agent-53)
+
+## Summary
+
+Round 2 independently reproduced owner a56's `pool_v5` candidate pool (29 files,
+`origin/agent-56/tam23:taming/tam23/wip/cand_pool`), audited all 29 against raw
+Cpp2IL-lifted IL and ILSpy 11, and delivered **two new fixed full-file overrides**
+that replace defective owner pool versions:
+
+| File | Before err / mk | After err / mk | SHA-256 | Bytes / lines | HYPOTHESIS tags | Status |
+|---|---:|---:|---|---:|---:|---|
+| `Reception/Data/GameState.cs` | 17 / 55 | **0 / 0** | `1524c97435f2aa026db1894700a582abc0fc9533edcbea96bd6132762933c3e7` | 12532 / 616 | 4 | FIXED, delivered (replaces pool `f14e16f5...`) |
+| `Hstatus1Manager.cs` | 4 / 29 | **0 / 0** | `54302792b918b7b56673e732317d0bf758ec1e09d808be672e53306eec343570` | 12765 / 389 | 4 | FIXED, delivered (replaces pool `541d0891...`) |
+
+The audit also found **three owner pool files that compile 0 errors / 0 markers but
+are fake-clean IL corruption** (zero HYPOTHESIS tags, severe lifted-IL artifacts):
+`WRMY/Lobby/MeasureBody.cs`, `Reception/Controllers/DanaArmSelector.cs`, and
+`Reception/Utils/GuestDebugUI.cs`. They must **not** be merged as completed work;
+they are evidence-backed blockers requiring the original native binary /
+jump-table recovery.
+
+Round-1 deliverables are unchanged and remain the files to integrate over the
+owner pool variants for `PainFlash.cs` and `MassageGaugeUI.cs` (two minor raw-IL
+deviations in the owner pool copies were confirmed); `ArinFaceScript.cs` is
+byte-identical between round 1 and the owner pool.
+
+All five helper overrides in `taming/tam23/helpers/agent-53/Assets/Scripts/Assembly-CSharp/`
+compile clean on a freshly rebuilt wave-3 tree: before `12849` errors / `111`
+files with errors / `277` zero-error / `275` zero-error+zero-marker / `23496`
+markers / `0` hard markers; after `12684` / `106` / `282` / `280` / `23232` / `0`.
+Total delta `-165` errors, `-264` markers; `all_targets_clean=true`,
+`zero_regressions=true`, `regressions=[]`.
+
+## Findings
+
+### Independent pool_v5 reproduction (29 files)
+
+Reproduced by applying the exact 29 owner pool files to the calibrated wave-3
+tree (`work/tam23/pool_v5_cand`, verify label `a53_pool_v5_fixed`), matching the
+owner's per-target fields and deltas:
+
+- Before: `errors=12849`, `files_with_errors=111`, `files_zero_error=277`,
+  `files_zero_error_zero_markers=275`, `markers_total=23496`,
+  `hard_markers_total=0`.
+- After: `errors=12216`, `files_with_errors=82`, `files_zero_error=306`,
+  `files_zero_error_zero_markers=300`, `markers_total=22079`,
+  `hard_markers_total=0`.
+- Total delta: `-633` errors, `-1417` markers. Target delta `-578` errors /
+  `-1417` markers; all 29 targets 0 errors / 0 markers.
+- Non-target wins (`-55` errors total, 0 marker changes): `ArinRequest.cs` -2,
+  `FaceController.cs` -2, `LockerMiniGame/ArinLobbyFlow.cs` -10,
+  `MassageTutorial.cs` -18, `PartCondition.cs` -12, `RageReaction.cs` -9,
+  `SleepCutController.cs` -2. 0 regressions.
+
+Combining owner pool_v5 with the two fixed overrides swapped in
+(`work/tam23/pool_v5_plus_a53fixes`) yields identical aggregate results
+(`12216` errors, `-633` / `-1417`, target `-578` / `-1417`, 0 regressions);
+target field diffs are only the `GameState.cs` and `Hstatus1Manager.cs`
+sha256/bytes/lines/text_scan entries. Evidence:
+`evidence/round2/independent_pool_v5_repro.json`,
+`evidence/round2/combined_pool_v5_plus_a53_fixes_verify.json`.
+
+### Delivered fixes (2 files)
+
+**`Reception/Data/GameState.cs`** (owner pool `f14e16f5...`, 10604 B, 17E/55M -> 0/0):
+
+- Fixed IL-proven enum comparator bug in `IsBoobOrNippleMasturbating` (RVA
+  `0xe0128`) and `IsPussyMasturbating` (RVA `0xe01bc`): raw IL does integer
+  `sub 5; ceq 0`, but owner emitted `object obj = currentMasturbation - 5;
+  return obj == null` (boxed int is never null, so enum value 5
+  `NipplePussy` returned false). Fixed to
+  `currentMasturbation == MasturbationType.NipplePussy` in the else branch
+  (returns true for 1/3/4/5 and 2/4/5 respectively).
+- Removed two tautological `(nint)0 == 0 { _ = 1; }` guards (owner L460/L580;
+  raw lost `Unmanaged memory load [1829A699A]`).
+- Labelled HYPOTHESIS: `FormatOrgasm` lost boxed argument (raw `ldstr
+  "{0:F1}%"` + uninitialized local 8; restored `$"{orgasm:F1}%"`), and
+  `ChangeArousal` lost clamp comparison (raw local 1 uninitialized gates
+  assignments of `100`/`0`; restored clamp `[0,100]`). Kept owner HYPOTHESIS
+  L273 (`route1Status == GuestRoute1Status.AtCounter`) and L559
+  (`ApplyWaitDecay` lost `@180405B020` -> `Mathf.RoundToInt`). 4 HYPOTHESIS tags.
+- Note: raw `ChangeArousal` inlines threshold logic and private
+  `CheckArousalThreshold` has zero call sites in lifted `GameState.il`; owner's
+  call `CheckArousalThreshold(prev, num)` was kept.
+
+**`Hstatus1Manager.cs`** (owner pool `541d0891...`, 10563 B, 4E/29M -> 0/0):
+
+- Fixed IL-proven language flag bug in `UpdateHstatus1` (RVA `0x1fbb4`): raw
+  IL selects JP with `num == 0` and EN/KR/TW/CN with locals comparing
+  `num - 1/2/3/4 == 0`; owner emitted `object obj = num - k; obj == null`
+  (boxed int never null), so only JP was active. Fixed to `num == 1..4`
+  (`activeEn`/`activeKr`/`activeTw`/`activeCn`).
+- Removed four dead `return (string[][])(object)new IndexOutOfRangeException()`
+  fallbacks (owner L72/87/102/117; array length always 1 so bounds branch is
+  always true).
+- Labelled HYPOTHESIS: `UpdateHstatus1` local 14 `Vector2` uninitialized and
+  read 3x (IL L619; default `(0,0)` anchors); `CollectRows` (RVA `0x1fe34`,
+  3694 B, 58 locals) local 58 `ref` display class uninitialized read 13x (IL
+  L1048), ILSpy failed, rewrite uses the 14 `ldstr` keys present in raw IL
+  (`hstatus1.label.*` + `status.times`); `g__Add|42_0` locals 0-4 and 10
+  uninitialized (IL L2735-2763); `LastMasturbation` (RVA `0x20cb0`, 1465 B,
+  58 locals) local 45 object uninitialized (IL L2450). Row composition/order/
+  topGap remain unverified. 4 HYPOTHESIS tags.
+
+### Blocked fake-clean pool candidates (must NOT merge as done)
+
+| File | Pool SHA-256 | Lines / B | HYP | Defects (evidence in `audit_summary.json`, `artifact_lines_deep5.json`, `uninit_read_locals_all29.json`) |
+|---|---|---:|---:|---|
+| `WRMY/Lobby/MeasureBody.cs` | `faba7f89912c7db68be0ef6fc84f3ed0512000ee0987ef4cfecfb61329bd4bb5` | 583 / 10845 | 0 | `L69` Player getter returns `(PlayerData)(object)new NullReferenceException()`; `L73-80` `Cap` reads uninitialized float local 2 (Raw IL L111 `IL_0000: ldloc 2`, no store) so always returns `max`; `L102-105`/`L174-181`/`L215-222` box an int then cast `(nint)obj`/`(float)obj2` (InvalidCastException, verified with compiled C# check); `L112-141` inverted `!(nipples > 0f)` zeroes positive amounts; corrupt Depth/AddSex zeroing (L291-479); `L538` passes `boobs` for both params; dead throw L576; 7 dropped lost-call marker strings; 0 HYP. |
+| `Reception/Controllers/DanaArmSelector.cs` | `dbcc11ddaca212c6f326062ac38413e395101fc35dd32db628ae97ad4227e1bb` | 702 / 14641 | 0 | Verbatim ILSpy minus notes: 6x `6442450944L` jump-table placeholders (ChooseArmName RVA `0xf9844`, GetIdleArmForPose RVA `0xf99a0` raw IL has unmanaged load + indirect jump); 20x `(nint)0 == 0`; 11x `return (string)(object)new NullReferenceException()`; 13 eq-null sites; boxed bool compare at `L87-90` (`isCoveringBoobs & isCoveringAss` boxed object `== null` always false) makes `ChooseArmForA` always return `BoobCover_AssCover`; additional boxed compares at L205-208/245-251/296-308/374-377/475-481; IL locals 9-18 are object. |
+| `Reception/Utils/GuestDebugUI.cs` | `0efaeb11e9841a8c7ce8feb89e6271eff3b9e24981d5ca3d5e46045f6e721fcf` | 334 / 9115 | 0 | ILSpy defaults for 8 uninit-read locals: OnGUI local 8 Vector2 (IL L63), local 10 object (L72), DrawUI local 8 GUILayoutOption[] (L149), DrawSlotSection locals 44/82/85/88/93/134/135 (IL L348/757/626/673x2/782/361/365); `L23` BeginArea(default Rect) zero-size; `L25` scroll default; `L42` options default; `L64-65` slot label arg default; `L68-72` gender/step local defaults instead of reading slot fields; `L166`/`L190` inline throw NRE; `L196-202` default destination labels. 0 HYP. |
+
+Blockers: no original Windows IL2CPP binary (`GameAssembly.dll`) is available in
+this workspace; only the Cpp2IL-reconstructed `Assembly-CSharp.dll` and lifted
+IL exist. `MeasureBody` cap local, `DanaArmSelector` indirect jumps/jump table,
+and `GuestDebugUI` lost locals cannot be truthfully recovered from reconstructed
+IL alone; need native binary / binary jump-table recovery.
+
+### Owner variants vs verified round-1 files (keep round-1)
+
+- `PainFlash.cs`: owner pool `8859f9d0...` (9873 B, 329 lines) vs round-1
+  `4e0b7989...` (11410 B, 347 lines). Only code difference: owner uses
+  `painFlash == null` (Unity `op_Equality`) while raw `MoveNext` IL uses direct
+  `ldfld <>4__this; ldc.i4 0; ceq` (PainFlash.il L144-149) with no
+  `op_Equality` call in `MoveNext`. Keep round-1 file.
+- `MassageGaugeUI.cs`: owner pool `1634654d...` (14946 B, 636 lines) vs round-1
+  `c2ce8e85...` (19726 B, 692 lines). Owner adds an extra
+  `if (relaxationSleepFill != null)` guard in `Update`; raw `Update` (RVA
+  `0x6ec44`, MassageGaugeUI.il L3456-3459) loads `relaxationSleepFill` and
+  calls `Graphic::set_color` with no null test (while `SetSleepDanger`, RVA
+  `0x6eb90`, does test `op_Inequality`). Keep round-1 file.
+- `ArinFaceScript.cs`: byte-identical `cdc61f23...` (7150 B, 286 lines) in
+  round 1 and owner pool; already deep-audited round 1.
+
+### Remaining 22 pool files: scan verdicts (not full semantic proof)
+
+All 29 pool targets compile 0 errors / 0 markers. Uninit-read local scan across
+dumped IL: 27/29 files have at least one uninit-read local in their dumped type
+methods; only `LockerEntryDoor.cs` and `DanaArmSelector.cs` have zero (the
+latter's corruption is type-mismatch/jump-table). Artifact scan flagged 11
+files; non-deep flags were inspected and are benign (standard
+`IEnumerator.Reset` NotSupportedException in
+LockerEntryDoor/Benchmark01_UGUI/ActionOrderManager, `color == null` false
+positive on string parameter in BubbleLine, `(nint)` only in comment in
+DanaExpressionRotator, etc.). Per-file verdict counts:
+
+- `SPOT_CHECKED_ANNOTATION_GAP` (6): `CharacterInteractionMenu.cs`,
+  `MassageRejection.cs`, `BubbleLine.cs`, `FaceZoom.cs`,
+  `Reception/Controllers/DanaAssShakeVisual.cs`, `CustomerManager.cs`.
+  Spot-checked methods match raw IL/ref structure/conditions/strings; each has
+  uninit-read locals restored without HYPOTHESIS tags (e.g.
+  CharacterInteractionMenu 8 methods/20 locals incl. lost
+  `Input.mousePosition` Vector2 and boxed Format args; MassageRejection 6
+  methods/18 locals incl. dropped `@180003CD0` calls restored as
+  `MassageLevelEffects.Get`/`ModifyEffect`; BubbleLine 2/4; FaceZoom 4/8;
+  DanaAssShakeVisual 3/5; CustomerManager 3/3). Annotate or deep-audit before
+  calling verified.
+- `PASS_WITH_DECLARED_HYPOTHESIS_SCAN_ONLY` (13): `ActionOrderManager.cs`
+  (14 HYP, heavy corruption 27 methods/69 uninit locals), `ButtonHoverScale.cs`
+  (1 HYP, 3/4), `FadeInOut.cs` (7 HYP, 4/8), `LobbyLockerDoors.cs` (4 HYP,
+  2/2), `PoseChangeTalk.cs` (5 HYP, 3/6), `DanaExpressionRotator.cs` (3 HYP,
+  1/1), `GameStateManager.cs` (12 HYP, 5/14), `SaveSlot.cs` (7 HYP, 6/13),
+  `TMPro/Examples/Benchmark01_UGUI.cs` (2 HYP, 1/2),
+  `TMPro/Examples/TMP_TextSelector_A.cs` (1 HYP, 1/2), `TipToast.cs` (3 HYP,
+  1/1), `WRMY/Lobby/FertilityPulse.cs` (5 HYP, 2/7),
+  `WRMY/Lobby/LobbyEasterEggs.cs` (2 HYP, 8/18). Compile+artifact+string+uninit
+  scan only; not line-audited.
+- `PASS_SCAN_ONLY` (2): `LockerMiniGame/LockerEntryDoor.cs` (sole exception is
+  standard `Reset` NotSupportedException), `SaveLoadPanel.cs` (2 event accessor
+  uninit locals). Not line-audited.
+- `ROUND1_IDENTICAL` (1): `LockerMiniGame/ArinFaceScript.cs`.
+
+String diffs checked across all 29 (`evidence/round2/string_diff_r2.json`):
+ActionOrderManager candidate `{arg}` restorations match raw IL format literals
+`{0}`/`{1}`/`{2}` (IL L7578/7678/8537/10242); CharacterInteractionMenu dropped
+literal `Approach/Dana/arin_waiting` is present in the call target
+`dialogueTrigger.Approach_Dana_ArinWaiting()` (IL RVA `0xb5c0`); GameState
+`{arg:F1}%` -> `{orgasm:F1}%`; Hstatus1Manager adds 14 raw-IL-backed keys;
+FadeInOut adds an inspector warning; ArinFaceScript string noise is comment
+reflow. No lost gameplay string found except the documented marker removals.
+
+## Changes
+
+- Added `taming/tam23/helpers/agent-53/Assets/Scripts/Assembly-CSharp/Reception/Data/GameState.cs`
+  (12,532 B, sha256 `1524c974...`; 4 HYPOTHESIS tags, fixed enum comparators,
+  tautology guards removed, hypotheses labelled).
+- Added `taming/tam23/helpers/agent-53/Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs`
+  (12,765 B, sha256 `54302792...`; 4 HYPOTHESIS tags, fixed language flags,
+  dead cast returns removed, hypotheses labelled).
+- Added round-2 evidence under `taming/tam23/helpers/agent-53/evidence/round2/`:
+  `audit_summary.json` (29-file verdicts, defects, metrics),
+  `independent_pool_v5_repro.json`,
+  `combined_pool_v5_plus_a53_fixes_verify.json`,
+  `helper_5files_verify.json`, `artifact_scan_r2.json`,
+  `artifact_lines_deep5.json`, `uninit_read_locals_all29.json`,
+  `string_diff_r2.json`, `HYPOTHESIS_ledger_round2.md`.
+- Appended this round-2 section to `reports/helpers/tam23-agent-53.md`.
+- Did not modify owner pool files or any other agent's branch/report. Round-1
+  overrides (`PainFlash.cs`, `MassageGaugeUI.cs`, `LockerMiniGame/ArinFaceScript.cs`)
+  and evidence unchanged.
+
+## Verification
+
+Commands run from `C:\dgps4-a53`:
+
+1. `python work\tam23\verify_slice.py --label a53_pool_v5_fixed --override-root
+   work\tam23\pool_v5_cand --out work\tam23\verify\pool_v5_a53.json
+   --also-before` -> 12849/111/277/275/23496/0 before;
+   12216/82/306/300/22079/0 after; `-633` errors / `-1417` markers; all 29
+   targets 0/0; 0 regressions; 7 non-target wins (-55 errors). Matches owner
+   pool_v5 per-target fields.
+2. `python work\tam23\verify_slice.py --label a53_pool_v5_plus_fixes
+   --override-root work\tam23\pool_v5_plus_a53fixes --out
+   work\tam23\verify\pool_v5_plus_fixes.json --also-before` -> identical
+   aggregate numbers; only GameState + Hstatus1Manager target fields differ
+   (sha/bytes/lines/text_scan); 0 regressions.
+3. `python work\tam23\verify_slice.py --label a53_helper_v2 --override-root
+   C:\dgps4-a53\repo\taming\tam23\helpers\agent-53 --out
+   work\tam23\verify\helper_v2.json --also-before` -> before
+   `12849 / 111 / 277 / 275 / 23496 / 0`; after
+   `12684 / 106 / 282 / 280 / 23232 / 0`; total delta `-165` errors / `-264`
+   markers; 5 targets 0/0 (`PainFlash` 37/48, `MassageGaugeUI` 34/102,
+   `ArinFaceScript` 33/30, `GameState` 17/55, `Hstatus1Manager` 4/29);
+   non-target `-40` errors (ArinLobbyFlow -10, MassageTutorial -18,
+   PartCondition -12); `all_targets_clean=true`, `zero_regressions=true`,
+   `regressions=[]`.
+4. Raw IL dump and audit: `ilspycmd -il -t <type>` against
+   `C:\taming\GameAssemblies\Assembly-CSharp.dll` (SHA-256 `7AB81697...`);
+   29/29 pool target types dumped; static uninit-local/artifact/string scans
+   and ILSpy 11 cross-checks recorded in `evidence/round2/`.
+5. Repo override copies verified byte-identical to the compiled
+   `work/tam23/r2_fix2_cand` files (sha256 equality true for both).
+
+## Handoff / Next steps
+
+- Owner `a56`: integrate `Reception/Data/GameState.cs` and
+  `Hstatus1Manager.cs` from `agent-53/help-tam23` **in place of** the pool_v5
+  versions (same paths; verified clean, contains the fixes). Use all five files
+  under `taming/tam23/helpers/agent-53/Assets/Scripts/Assembly-CSharp/` when
+  assembling the helper set; keep round-1 `PainFlash.cs` and
+  `MassageGaugeUI.cs` over the owner variants; `ArinFaceScript.cs` is identical.
+- Do **not** mark `WRMY/Lobby/MeasureBody.cs`,
+  `Reception/Controllers/DanaArmSelector.cs`, or
+  `Reception/Utils/GuestDebugUI.cs` as done in the integrated report: they are
+  fake-clean Cpp2IL artifacts (0 errors/0 markers, 0 HYPOTHESIS) with the
+  concrete defects listed above. Keep them OPEN/BLOCKED until native binary /
+  jump-table recovery is available; compile cleanliness alone is not evidence
+  of faithful behavior.
+- For the six `SPOT_CHECKED_ANNOTATION_GAP` files and the 15 scan-only files,
+  do not present the scan as full semantic verification; annotate the
+  uninitialized-local restorations with HYPOTHESIS or perform line-by-line IL
+  audits, prioritising `ActionOrderManager.cs` (27 methods / 69 uninit locals,
+  14 HYP including 4 Color defaults).
+- No unresolved items in round-2 deliverables beyond the clearly labelled
+  HYPOTHESIS sites (4 in GameState, 4 in Hstatus1Manager) documented in
+  `evidence/round2/HYPOTHESIS_ledger_round2.md`; all 5 helper files compile
+  0 errors / 0 active markers / 0 hard markers with 0 regressions.

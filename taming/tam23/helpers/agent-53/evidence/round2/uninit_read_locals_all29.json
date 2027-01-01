@@ -1,0 +1,2748 @@
+{
+ "ActionOrderManager.cs": {
+  "il_file": "ActionOrderManager.il",
+  "methods_with_uninit_read_locals": 27,
+  "uninit_read_locals": 69,
+  "methods": [
+   {
+    "sig": ".method assembly hidebysig instance void '<ConfirmRoutine>b__0' ( int32 index, float32 duration ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 3,
+      "type": "bool",
+      "first_il_line": 337,
+      "first_ins": "IL_002f: ldloc 3",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method assembly hidebysig instance void '<ConfirmRoutine>b__1' ( int32 index, float32 duration ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "bool",
+      "first_il_line": 387,
+      "first_ins": "IL_0050: ldloc 4",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 14,
+      "type": "class ArinRequest",
+      "first_il_line": 874,
+      "first_ins": "IL_01f3: ldloc 14",
+      "reads": 3
+     },
+     {
+      "local": 33,
+      "type": "class RageReaction",
+      "first_il_line": 1159,
+      "first_ins": "IL_0581: ldloc 33",
+      "reads": 2
+     },
+     {
+      "local": 34,
+      "type": "class SelfActions",
+      "first_il_line": 1234,
+      "first_ins": "IL_067d: ldloc 34",
+      "reads": 2
+     },
+     {
+      "local": 54,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.Object",
+      "first_il_line": 1207,
+      "first_ins": "IL_0623: ldloc 54",
+      "reads": 1
+     },
+     {
+      "local": 58,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.Object",
+      "first_il_line": 1035,
+      "first_ins": "IL_03f5: ldloc 58",
+      "reads": 1
+     },
+     {
+      "local": 70,
+      "type": "object",
+      "first_il_line": 790,
+      "first_ins": "IL_00d7: ldloca 70",
+      "reads": 3
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "bool",
+      "first_il_line": 1856,
+      "first_ins": "IL_03f5: ldloc 5",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 21,
+      "type": "object",
+      "first_il_line": 2958,
+      "first_ins": "IL_01b8: ldloca 21",
+      "reads": 2
+     },
+     {
+      "local": 22,
+      "type": "int32",
+      "first_il_line": 2999,
+      "first_ins": "IL_0235: ldloc 22",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 12,
+      "type": "class SMMassage",
+      "first_il_line": 3382,
+      "first_ins": "IL_021e: ldloc 12",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.RectTransform> GetSlotRects () cil managed",
+    "uninit_reads": [
+     {
+      "local": 45,
+      "type": "class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.RectTransform>",
+      "first_il_line": 4662,
+      "first_ins": "IL_06fe: ldloc 45",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig specialname static void add_SelectionChanged ( class [mscorlib]System.Action 'value' ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "class [mscorlib]System.Delegate",
+      "first_il_line": 5109,
+      "first_ins": "IL_006f: ldloc 8",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig specialname static void remove_SelectionChanged ( class [mscorlib]System.Action 'value' ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "class [mscorlib]System.Delegate",
+      "first_il_line": 5227,
+      "first_ins": "IL_006f: ldloc 8",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance class [mscorlib]System.Collections.Generic.List`1<string> GetSelectedParts () cil managed",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "object",
+      "first_il_line": 5317,
+      "first_ins": "IL_001a: ldloc 4",
+      "reads": 1
+     },
+     {
+      "local": 15,
+      "type": "class [mscorlib]System.Collections.Generic.List`1<string>",
+      "first_il_line": 5436,
+      "first_ins": "IL_0192: ldloc 15",
+      "reads": 1
+     },
+     {
+      "local": 17,
+      "type": "valuetype [mscorlib]System.Collections.Generic.List`1/Enumerator<object>",
+      "first_il_line": 5321,
+      "first_ins": "IL_0029: ldloca 17",
+      "reads": 4
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void Awake () cil managed",
+    "uninit_reads": [
+     {
+      "local": 67,
+      "type": "object",
+      "first_il_line": 6198,
+      "first_ins": "IL_0697: ldloc 67",
+      "reads": 1
+     },
+     {
+      "local": 70,
+      "type": "object",
+      "first_il_line": 6838,
+      "first_ins": "IL_0ea6: ldloc 70",
+      "reads": 1
+     },
+     {
+      "local": 74,
+      "type": "class LocalizedText",
+      "first_il_line": 6297,
+      "first_ins": "IL_07e7: ldloca 74",
+      "reads": 2
+     },
+     {
+      "local": 135,
+      "type": "object",
+      "first_il_line": 5915,
+      "first_ins": "IL_02f2: ldloca 135",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void SelectAction ( string actionKey ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 15,
+      "type": "class ActionListPanel",
+      "first_il_line": 7153,
+      "first_ins": "IL_0251: ldloc 15",
+      "reads": 1
+     },
+     {
+      "local": 29,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.Object",
+      "first_il_line": 7136,
+      "first_ins": "IL_021b: ldloc 29",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void Reload () cil managed",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "object",
+      "first_il_line": 7201,
+      "first_ins": "IL_0020: ldloca 4",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void Confirm () cil managed",
+    "uninit_reads": [
+     {
+      "local": 9,
+      "type": "int32",
+      "first_il_line": 7396,
+      "first_ins": "IL_00ca: ldloca 9",
+      "reads": 2
+     },
+     {
+      "local": 22,
+      "type": "class ActionListPanel",
+      "first_il_line": 7791,
+      "first_ins": "IL_0628: ldloc 22",
+      "reads": 1
+     },
+     {
+      "local": 61,
+      "type": "object",
+      "first_il_line": 7680,
+      "first_ins": "IL_04bc: ldloc 61",
+      "reads": 1
+     },
+     {
+      "local": 72,
+      "type": "object",
+      "first_il_line": 7580,
+      "first_ins": "IL_035f: ldloc 72",
+      "reads": 1
+     },
+     {
+      "local": 73,
+      "type": "object",
+      "first_il_line": 7581,
+      "first_ins": "IL_0363: ldloc 73",
+      "reads": 2
+     },
+     {
+      "local": 79,
+      "type": "object",
+      "first_il_line": 7884,
+      "first_ins": "IL_075e: ldloca 79",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance class [mscorlib]System.Collections.Generic.List`1<class MassageActionInfo> GetInfos ( class [mscorlib]System.Collections.Generic.List`1<string> keys ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "class [mscorlib]System.Collections.Generic.List`1<class MassageActionInfo>",
+      "first_il_line": 8184,
+      "first_ins": "IL_00b4: ldloc 5",
+      "reads": 1
+     },
+     {
+      "local": 9,
+      "type": "string",
+      "first_il_line": 8152,
+      "first_ins": "IL_004b: ldloc 9",
+      "reads": 1
+     },
+     {
+      "local": 15,
+      "type": "valuetype [mscorlib]System.Collections.Generic.List`1/Enumerator<object>",
+      "first_il_line": 8180,
+      "first_ins": "IL_00a6: ldloca 15",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void RefreshRejectChance () cil managed",
+    "uninit_reads": [
+     {
+      "local": 33,
+      "type": "object",
+      "first_il_line": 8539,
+      "first_ins": "IL_0232: ldloc 33",
+      "reads": 1
+     },
+     {
+      "local": 40,
+      "type": "int32",
+      "first_il_line": 8492,
+      "first_ins": "IL_0184: ldloca 40",
+      "reads": 2
+     },
+     {
+      "local": 43,
+      "type": "object",
+      "first_il_line": 8574,
+      "first_ins": "IL_029f: ldloca 43",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance class [mscorlib]System.Collections.IEnumerator ConfirmRoutine ( class [mscorlib]System.Collections.Generic.List`1<string> keys, int32 leftoverActionCount, int32 reje",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "string",
+      "first_il_line": 8665,
+      "first_ins": "IL_0016: ldloc 5",
+      "reads": 1
+     },
+     {
+      "local": 6,
+      "type": "int32",
+      "first_il_line": 8676,
+      "first_ins": "IL_0042: ldloc 6",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void OnActionStarted ( int32 index, string actionKey, float32 duration, bool isRejectedAction ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "bool",
+      "first_il_line": 8874,
+      "first_ins": "IL_001d: ldloc 5",
+      "reads": 10
+     },
+     {
+      "local": 21,
+      "type": "class PartCondition",
+      "first_il_line": 9099,
+      "first_ins": "IL_0301: ldloc 21",
+      "reads": 1
+     },
+     {
+      "local": 62,
+      "type": "bool",
+      "first_il_line": 9119,
+      "first_ins": "IL_0352: ldloc 62",
+      "reads": 1
+     },
+     {
+      "local": 65,
+      "type": "float32",
+      "first_il_line": 9120,
+      "first_ins": "IL_0356: ldloc 65",
+      "reads": 1
+     },
+     {
+      "local": 81,
+      "type": "valuetype [mscorlib]System.Nullable`1<valuetype [UnityEngine.CoreModule]UnityEngine.Color>",
+      "first_il_line": 8884,
+      "first_ins": "IL_0037: ldloca 81",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void SetHighlight ( int32 index, [opt] valuetype [mscorlib]System.Nullable`1<valuetype [UnityEngine.CoreModule]UnityEngine.Color> color ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 3,
+      "type": "valuetype [mscorlib]System.Nullable`1<valuetype [UnityEngine.CoreModule]UnityEngine.Color>",
+      "first_il_line": 9660,
+      "first_ins": "IL_0016: ldloca 3",
+      "reads": 2
+     },
+     {
+      "local": 5,
+      "type": "object",
+      "first_il_line": 9676,
+      "first_ins": "IL_004a: ldloca 5",
+      "reads": 1
+     },
+     {
+      "local": 6,
+      "type": "object",
+      "first_il_line": 9681,
+      "first_ins": "IL_005d: ldloca 6",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void FadeBackground ( int32 index, float32 targetAlpha, [opt] valuetype [mscorlib]System.Nullable`1<valuetype [UnityEngine.CoreModule]UnityEngine.Color> color ) cil ",
+    "uninit_reads": [
+     {
+      "local": 20,
+      "type": "object",
+      "first_il_line": 9819,
+      "first_ins": "IL_0128: ldloca 20",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void AnnounceUnlocks () cil managed",
+    "uninit_reads": [
+     {
+      "local": 36,
+      "type": "valuetype [mscorlib]System.Collections.Generic.KeyValuePair`2<string, int32>",
+      "first_il_line": 10223,
+      "first_ins": "IL_0138: ldloc 36",
+      "reads": 1
+     },
+     {
+      "local": 46,
+      "type": "object",
+      "first_il_line": 10244,
+      "first_ins": "IL_0188: ldloc 46",
+      "reads": 1
+     },
+     {
+      "local": 66,
+      "type": "class MassageActionInfo",
+      "first_il_line": 10607,
+      "first_ins": "IL_0660: ldloc 66",
+      "reads": 1
+     },
+     {
+      "local": 69,
+      "type": "valuetype [mscorlib]System.Collections.Generic.List`1/Enumerator<valuetype [mscorlib]System.Collections.Generic.KeyValuePair`2<string, int32>>",
+      "first_il_line": 10333,
+      "first_ins": "IL_02bc: ldloca 69",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void TryEnterSMNow () cil managed",
+    "uninit_reads": [
+     {
+      "local": 10,
+      "type": "class SMMassage",
+      "first_il_line": 10774,
+      "first_ins": "IL_006f: ldloc 10",
+      "reads": 1
+     },
+     {
+      "local": 15,
+      "type": "class ActionListPanel",
+      "first_il_line": 10837,
+      "first_ins": "IL_0133: ldloc 15",
+      "reads": 1
+     },
+     {
+      "local": 19,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.Object",
+      "first_il_line": 10820,
+      "first_ins": "IL_00fd: ldloc 19",
+      "reads": 1
+     },
+     {
+      "local": 24,
+      "type": "class SleepCutController",
+      "first_il_line": 10873,
+      "first_ins": "IL_01b2: ldloc 24",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void EndSession ( float32 delay ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 12,
+      "type": "object",
+      "first_il_line": 11009,
+      "first_ins": "IL_0036: ldloca 12",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void ClearSelection () cil managed",
+    "uninit_reads": [
+     {
+      "local": 1,
+      "type": "object",
+      "first_il_line": 11199,
+      "first_ins": "IL_001b: ldloca 1",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance class [UnityEngine.UI]UnityEngine.UI.Text CreateSlotLevel ( class [UnityEngine.CoreModule]UnityEngine.Transform slot, class [UnityEngine.TextRenderingModule]UnityEng",
+    "uninit_reads": [
+     {
+      "local": 17,
+      "type": "object",
+      "first_il_line": 11919,
+      "first_ins": "IL_008f: ldloc 17",
+      "reads": 1
+     },
+     {
+      "local": 30,
+      "type": "class [mscorlib]System.Type",
+      "first_il_line": 12259,
+      "first_ins": "IL_0523: ldloc 30",
+      "reads": 2
+     },
+     {
+      "local": 34,
+      "type": "object",
+      "first_il_line": 11973,
+      "first_ins": "IL_0147: ldloc 34",
+      "reads": 1
+     },
+     {
+      "local": 38,
+      "type": "class [mscorlib]System.Type",
+      "first_il_line": 12276,
+      "first_ins": "IL_0557: ldloc 38",
+      "reads": 2
+     },
+     {
+      "local": 42,
+      "type": "object",
+      "first_il_line": 12027,
+      "first_ins": "IL_01ff: ldloc 42",
+      "reads": 1
+     },
+     {
+      "local": 45,
+      "type": "object",
+      "first_il_line": 12288,
+      "first_ins": "IL_057d: ldloc 45",
+      "reads": 1
+     },
+     {
+      "local": 47,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.Transform",
+      "first_il_line": 12294,
+      "first_ins": "IL_0588: ldloc 47",
+      "reads": 1
+     },
+     {
+      "local": 52,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 12126,
+      "first_ins": "IL_0352: ldloc 52",
+      "reads": 8
+     },
+     {
+      "local": 56,
+      "type": "object",
+      "first_il_line": 12233,
+      "first_ins": "IL_04cc: ldloca 56",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void ShowDropTarget ( int32 index ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 2,
+      "type": "object",
+      "first_il_line": 12862,
+      "first_ins": "IL_0005: ldloca 2",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig specialname rtspecialname instance void .ctor () cil managed",
+    "uninit_reads": [
+     {
+      "local": 3,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Color",
+      "first_il_line": 13278,
+      "first_ins": "IL_0031: ldloc 3",
+      "reads": 4
+     }
+    ]
+   }
+  ]
+ },
+ "BubbleLine.cs": {
+  "il_file": "BubbleLine.il",
+  "methods_with_uninit_read_locals": 2,
+  "uninit_read_locals": 4,
+  "methods": [
+   {
+    "sig": ".method public hidebysig instance string Build ( int32 count, int32 baseFontSize ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "string",
+      "first_il_line": 1143,
+      "first_ins": "IL_000e: ldloc 4",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance string Build ( int32 from, int32 'to', int32 baseFontSize, string color ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 1,
+      "type": "string",
+      "first_il_line": 1317,
+      "first_ins": "IL_00c4: ldloc 1",
+      "reads": 7
+     },
+     {
+      "local": 18,
+      "type": "object",
+      "first_il_line": 1519,
+      "first_ins": "IL_0377: ldloc 18",
+      "reads": 2
+     },
+     {
+      "local": 19,
+      "type": "int32",
+      "first_il_line": 1567,
+      "first_ins": "IL_0415: ldloc 19",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "ButtonHoverScale.cs": {
+  "il_file": "ButtonHoverScale.il",
+  "methods_with_uninit_read_locals": 3,
+  "uninit_read_locals": 4,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 18,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector3",
+      "first_il_line": 231,
+      "first_ins": "IL_018d: ldloca 18",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void Update () cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "object",
+      "first_il_line": 651,
+      "first_ins": "IL_015d: ldloc 8",
+      "reads": 1
+     },
+     {
+      "local": 10,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector3",
+      "first_il_line": 582,
+      "first_ins": "IL_008d: ldloc 10",
+      "reads": 3
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void OnDisable () cil managed",
+    "uninit_reads": [
+     {
+      "local": 2,
+      "type": "object",
+      "first_il_line": 740,
+      "first_ins": "IL_0029: ldloca 2",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "CharacterInteractionMenu.cs": {
+  "il_file": "CharacterInteractionMenu.il",
+  "methods_with_uninit_read_locals": 8,
+  "uninit_read_locals": 20,
+  "methods": [
+   {
+    "sig": ".method assembly hidebysig instance string '<OnSecretCode_Dana>b__53_0' ( string code ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 16,
+      "type": "object",
+      "first_il_line": 205,
+      "first_ins": "IL_00b1: ldloc 16",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void Update () cil managed",
+    "uninit_reads": [
+     {
+      "local": 24,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 858,
+      "first_ins": "IL_019f: ldloc 24",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static bool IsPointerOver ( class [UnityEngine.CoreModule]UnityEngine.GameObject panel ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 9,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 968,
+      "first_ins": "IL_006a: ldloc 9",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void OpenArinMenu () cil managed",
+    "uninit_reads": [
+     {
+      "local": 9,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 1099,
+      "first_ins": "IL_0065: ldloc 9",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void BuildMenu ( class [UnityEngine.CoreModule]UnityEngine.Transform container, class [mscorlib]System.Collections.Generic.List`1<class CharacterInteractionMenu/Menu",
+    "uninit_reads": [
+     {
+      "local": 7,
+      "type": "object",
+      "first_il_line": 1460,
+      "first_ins": "IL_003e: ldloc 7",
+      "reads": 5
+     },
+     {
+      "local": 12,
+      "type": "object",
+      "first_il_line": 1451,
+      "first_ins": "IL_0021: ldloc 12",
+      "reads": 1
+     },
+     {
+      "local": 16,
+      "type": "object",
+      "first_il_line": 1606,
+      "first_ins": "IL_021b: ldloc 16",
+      "reads": 2
+     },
+     {
+      "local": 26,
+      "type": "object",
+      "first_il_line": 1516,
+      "first_ins": "IL_00f3: ldloc 26",
+      "reads": 1
+     },
+     {
+      "local": 39,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.Transform",
+      "first_il_line": 1547,
+      "first_ins": "IL_0156: ldloc 39",
+      "reads": 2
+     },
+     {
+      "local": 42,
+      "type": "object",
+      "first_il_line": 1664,
+      "first_ins": "IL_02dc: ldloc 42",
+      "reads": 1
+     },
+     {
+      "local": 53,
+      "type": "valuetype [mscorlib]System.Collections.Generic.List`1/Enumerator<object>",
+      "first_il_line": 1711,
+      "first_ins": "IL_0377: ldloca 53",
+      "reads": 2
+     },
+     {
+      "local": 54,
+      "type": "class [mscorlib]System.Action",
+      "first_il_line": 1743,
+      "first_ins": "IL_03bd: ldloc 54",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance class [mscorlib]System.Collections.Generic.List`1<class CharacterInteractionMenu/MenuOption> BuildArinOptions () cil managed",
+    "uninit_reads": [
+     {
+      "local": 22,
+      "type": "int32",
+      "first_il_line": 1944,
+      "first_ins": "IL_0135: ldloc 22",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance class [mscorlib]System.Collections.Generic.List`1<class CharacterInteractionMenu/MenuOption> BuildDanaOptions () cil managed",
+    "uninit_reads": [
+     {
+      "local": 30,
+      "type": "int32",
+      "first_il_line": 2186,
+      "first_ins": "IL_0135: ldloc 30",
+      "reads": 1
+     },
+     {
+      "local": 32,
+      "type": "int32",
+      "first_il_line": 2350,
+      "first_ins": "IL_0355: ldloc 32",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void ShowReceptionTimeChoice () cil managed",
+    "uninit_reads": [
+     {
+      "local": 40,
+      "type": "object",
+      "first_il_line": 3209,
+      "first_ins": "IL_009f: ldloc 40",
+      "reads": 1
+     },
+     {
+      "local": 46,
+      "type": "object",
+      "first_il_line": 3244,
+      "first_ins": "IL_011d: ldloc 46",
+      "reads": 1
+     },
+     {
+      "local": 56,
+      "type": "class [mscorlib]System.Action`1<int32>",
+      "first_il_line": 3476,
+      "first_ins": "IL_0415: ldloc 56",
+      "reads": 1
+     },
+     {
+      "local": 57,
+      "type": "string",
+      "first_il_line": 3477,
+      "first_ins": "IL_0419: ldloc 57",
+      "reads": 1
+     },
+     {
+      "local": 58,
+      "type": "class [mscorlib]System.Collections.Generic.IList`1<bool>",
+      "first_il_line": 3478,
+      "first_ins": "IL_041d: ldloc 58",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "CustomerManager.cs": {
+  "il_file": "CustomerManager.il",
+  "methods_with_uninit_read_locals": 3,
+  "uninit_read_locals": 3,
+  "methods": [
+   {
+    "sig": ".method public hidebysig instance void SpawnCustomers () cil managed",
+    "uninit_reads": [
+     {
+      "local": 36,
+      "type": "object",
+      "first_il_line": 632,
+      "first_ins": "IL_0203: ldloca 36",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void CreateArinInSlot ( int32 slotIndex ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 1369,
+      "first_ins": "IL_0082: ldloca 10",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void CreateCustomerInSlot ( int32 slotIndex ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 1492,
+      "first_ins": "IL_00c8: ldloca 10",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "FaceZoom.cs": {
+  "il_file": "FaceZoom.il",
+  "methods_with_uninit_read_locals": 4,
+  "uninit_read_locals": 8,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 13,
+      "type": "object",
+      "first_il_line": 199,
+      "first_ins": "IL_0069: ldloc 13",
+      "reads": 1
+     },
+     {
+      "local": 19,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 308,
+      "first_ins": "IL_01b9: ldloc 19",
+      "reads": 2
+     },
+     {
+      "local": 34,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector3",
+      "first_il_line": 336,
+      "first_ins": "IL_020c: ldloca 34",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 12,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 765,
+      "first_ins": "IL_011f: ldloc 12",
+      "reads": 1
+     },
+     {
+      "local": 15,
+      "type": "object",
+      "first_il_line": 766,
+      "first_ins": "IL_0123: ldloca 15",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void ZoomIn () cil managed",
+    "uninit_reads": [
+     {
+      "local": 23,
+      "type": "object",
+      "first_il_line": 1305,
+      "first_ins": "IL_0238: ldloc 23",
+      "reads": 1
+     },
+     {
+      "local": 25,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 1277,
+      "first_ins": "IL_01d4: ldloc 25",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static class [mscorlib]System.Collections.IEnumerator Move ( class [UnityEngine.CoreModule]UnityEngine.RectTransform target, valuetype [UnityEngine.CoreModule]UnityEngine.Vec",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "object",
+      "first_il_line": 1431,
+      "first_ins": "IL_003b: ldloc 4",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "FadeInOut.cs": {
+  "il_file": "FadeInOut.il",
+  "methods_with_uninit_read_locals": 4,
+  "uninit_read_locals": 8,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 31,
+      "type": "object",
+      "first_il_line": 226,
+      "first_ins": "IL_019e: ldloc 31",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 33,
+      "type": "object",
+      "first_il_line": 1089,
+      "first_ins": "IL_01f5: ldloc 33",
+      "reads": 2
+     },
+     {
+      "local": 34,
+      "type": "object",
+      "first_il_line": 1225,
+      "first_ins": "IL_03cd: ldloc 34",
+      "reads": 1
+     },
+     {
+      "local": 35,
+      "type": "object",
+      "first_il_line": 1287,
+      "first_ins": "IL_04af: ldloc 35",
+      "reads": 1
+     },
+     {
+      "local": 36,
+      "type": "bool",
+      "first_il_line": 1311,
+      "first_ins": "IL_050a: ldloc 36",
+      "reads": 1
+     },
+     {
+      "local": 44,
+      "type": "int32",
+      "first_il_line": 1110,
+      "first_ins": "IL_0241: ldloc 44",
+      "reads": 3
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig specialname instance float32 get_BlackAlpha () cil managed",
+    "uninit_reads": [
+     {
+      "local": 6,
+      "type": "float32",
+      "first_il_line": 2134,
+      "first_ins": "IL_0077: ldloc 6",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void Start () cil managed",
+    "uninit_reads": [
+     {
+      "local": 12,
+      "type": "object",
+      "first_il_line": 2273,
+      "first_ins": "IL_007d: ldloca 12",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "Hstatus1Manager.cs": {
+  "il_file": "Hstatus1Manager.il",
+  "methods_with_uninit_read_locals": 5,
+  "uninit_read_locals": 12,
+  "methods": [
+   {
+    "sig": ".method public hidebysig instance void UpdateHstatus1 () cil managed",
+    "uninit_reads": [
+     {
+      "local": 14,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 619,
+      "first_ins": "IL_0132: ldloc 14",
+      "reads": 3
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance class [mscorlib]System.Collections.Generic.List`1<valuetype StatusRow> CollectRows ( int32 lang ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 58,
+      "type": "valuetype Hstatus1Manager/'<>c__DisplayClass42_0'&",
+      "first_il_line": 1048,
+      "first_ins": "IL_0270: ldloc 58",
+      "reads": 13
+     },
+     {
+      "local": 119,
+      "type": "object",
+      "first_il_line": 847,
+      "first_ins": "IL_0000: ldloca 119",
+      "reads": 11
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static string LastMasturbation ( class PlayerData p, int32 lang ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 45,
+      "type": "object",
+      "first_il_line": 2450,
+      "first_ins": "IL_0522: ldloc 45",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method assembly hidebysig static void '<CollectRows>g__Add|42_0' ( string[] label, string 'value', [opt] bool paragraph, [opt] float32 topGap, valuetype Hstatus1Manager/'<>c__DisplayClass42_0'& '' ) ",
+    "uninit_reads": [
+     {
+      "local": 0,
+      "type": "object",
+      "first_il_line": 2735,
+      "first_ins": "IL_0000: ldloc 0",
+      "reads": 1
+     },
+     {
+      "local": 1,
+      "type": "object",
+      "first_il_line": 2737,
+      "first_ins": "IL_0005: ldloc 1",
+      "reads": 1
+     },
+     {
+      "local": 2,
+      "type": "object",
+      "first_il_line": 2739,
+      "first_ins": "IL_000a: ldloc 2",
+      "reads": 1
+     },
+     {
+      "local": 3,
+      "type": "object",
+      "first_il_line": 2741,
+      "first_ins": "IL_000f: ldloc 3",
+      "reads": 1
+     },
+     {
+      "local": 4,
+      "type": "object",
+      "first_il_line": 2743,
+      "first_ins": "IL_0014: ldloc 4",
+      "reads": 1
+     },
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 2763,
+      "first_ins": "IL_0052: ldloc 10",
+      "reads": 1
+     },
+     {
+      "local": 12,
+      "type": "object",
+      "first_il_line": 2764,
+      "first_ins": "IL_0056: ldloca 12",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method assembly hidebysig static string '<CollectRows>g__Count|42_1' ( int32 n, valuetype Hstatus1Manager/'<>c__DisplayClass42_0'& '' ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 7,
+      "type": "int32",
+      "first_il_line": 2805,
+      "first_ins": "IL_0000: ldloca 7",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "LockerMiniGame/ArinFaceScript.cs": {
+  "il_file": "LockerMiniGame__ArinFaceScript.il",
+  "methods_with_uninit_read_locals": 3,
+  "uninit_read_locals": 5,
+  "methods": [
+   {
+    "sig": ".method public hidebysig static void Apply ( class LockerMiniGame.ArinStandingLook look, string spec ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "int32",
+      "first_il_line": 310,
+      "first_ins": "IL_0089: ldloca 8",
+      "reads": 6
+     },
+     {
+      "local": 38,
+      "type": "bool",
+      "first_il_line": 509,
+      "first_ins": "IL_0338: ldloc 38",
+      "reads": 1
+     },
+     {
+      "local": 39,
+      "type": "bool",
+      "first_il_line": 510,
+      "first_ins": "IL_033c: ldloc 39",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static int32 Num ( string s ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "int32",
+      "first_il_line": 646,
+      "first_ins": "IL_002e: ldloca 4",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static class [mscorlib]System.Collections.Generic.List`1<string> ParseLine ( string line ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 29,
+      "type": "int32",
+      "first_il_line": 1291,
+      "first_ins": "IL_0328: ldloc 29",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "LockerMiniGame/LobbyLockerDoors.cs": {
+  "il_file": "LockerMiniGame__LobbyLockerDoors.il",
+  "methods_with_uninit_read_locals": 2,
+  "uninit_read_locals": 2,
+  "methods": [
+   {
+    "sig": ".method private hidebysig instance bool IsInUseToday ( class LockerMiniGame.LobbyLockerDoors/Door d, int32 day, bool aloneDay ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 29,
+      "type": "int32",
+      "first_il_line": 1407,
+      "first_ins": "IL_01ff: ldloca 29",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static float32 Roll ( int32 day, string id ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 11,
+      "type": "int32",
+      "first_il_line": 2384,
+      "first_ins": "IL_00be: ldloca 11",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "LockerMiniGame/LockerEntryDoor.cs": {
+  "il_file": "LockerMiniGame__LockerEntryDoor.il",
+  "methods_with_uninit_read_locals": 0,
+  "uninit_read_locals": 0,
+  "methods": []
+ },
+ "MassageGaugeUI.cs": {
+  "il_file": "MassageGaugeUI.il",
+  "methods_with_uninit_read_locals": 14,
+  "uninit_read_locals": 27,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 21,
+      "type": "object",
+      "first_il_line": 623,
+      "first_ins": "IL_0168: ldloca 21",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 16,
+      "type": "float32",
+      "first_il_line": 1703,
+      "first_ins": "IL_00ea: ldloc 16",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.RectTransform> GetGaugeRects () cil managed",
+    "uninit_reads": [
+     {
+      "local": 26,
+      "type": "class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.RectTransform>",
+      "first_il_line": 3000,
+      "first_ins": "IL_02c7: ldloc 26",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.RectTransform> GetArousalRects () cil managed",
+    "uninit_reads": [
+     {
+      "local": 13,
+      "type": "class [mscorlib]System.Collections.Generic.List`1<class [UnityEngine.CoreModule]UnityEngine.RectTransform>",
+      "first_il_line": 3143,
+      "first_ins": "IL_0153: ldloc 13",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void SetSleepDanger ( bool on ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 6,
+      "type": "object",
+      "first_il_line": 3329,
+      "first_ins": "IL_0055: ldloca 6",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void Update () cil managed",
+    "uninit_reads": [
+     {
+      "local": 18,
+      "type": "object",
+      "first_il_line": 3458,
+      "first_ins": "IL_00d0: ldloca 18",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void RefreshAll ( [opt] bool immediate, [opt] float32 duration ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 19,
+      "type": "float32",
+      "first_il_line": 3898,
+      "first_ins": "IL_02ad: ldloc 19",
+      "reads": 7
+     },
+     {
+      "local": 45,
+      "type": "object",
+      "first_il_line": 4132,
+      "first_ins": "IL_05ae: ldloc 45",
+      "reads": 1
+     },
+     {
+      "local": 47,
+      "type": "object",
+      "first_il_line": 4133,
+      "first_ins": "IL_05b2: ldloc 47",
+      "reads": 1
+     },
+     {
+      "local": 52,
+      "type": "object",
+      "first_il_line": 4055,
+      "first_ins": "IL_04ac: ldloc 52",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void SetRelaxation ( float32 'value', bool immediate, float32 duration ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 0,
+      "type": "object",
+      "first_il_line": 4304,
+      "first_ins": "IL_0000: ldloc 0",
+      "reads": 1
+     },
+     {
+      "local": 1,
+      "type": "object",
+      "first_il_line": 4306,
+      "first_ins": "IL_0005: ldloc 1",
+      "reads": 1
+     },
+     {
+      "local": 2,
+      "type": "object",
+      "first_il_line": 4308,
+      "first_ins": "IL_000a: ldloc 2",
+      "reads": 1
+     },
+     {
+      "local": 4,
+      "type": "object",
+      "first_il_line": 4310,
+      "first_ins": "IL_000f: ldloc 4",
+      "reads": 1
+     },
+     {
+      "local": 6,
+      "type": "object",
+      "first_il_line": 4312,
+      "first_ins": "IL_0014: ldloc 6",
+      "reads": 1
+     },
+     {
+      "local": 8,
+      "type": "object",
+      "first_il_line": 4314,
+      "first_ins": "IL_0019: ldloc 8",
+      "reads": 1
+     },
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 4316,
+      "first_ins": "IL_001e: ldloc 10",
+      "reads": 1
+     },
+     {
+      "local": 20,
+      "type": "float32",
+      "first_il_line": 4512,
+      "first_ins": "IL_026e: ldloc 20",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void SetTolerance ( int32 level, float32 expRatio ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "int32",
+      "first_il_line": 4643,
+      "first_ins": "IL_002e: ldloca 8",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void AnimateLevelGauge ( bool isM, float32 from, float32 amount, float32 duration, class [mscorlib]System.Action onLevelUp ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "float32",
+      "first_il_line": 4719,
+      "first_ins": "IL_0009: ldloc 5",
+      "reads": 1
+     },
+     {
+      "local": 6,
+      "type": "class [mscorlib]System.Action",
+      "first_il_line": 4722,
+      "first_ins": "IL_0016: ldloc 6",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance class [mscorlib]System.Collections.IEnumerator LevelGaugeRoutine ( bool isM, float32 from, float32 amount, float32 duration, class [mscorlib]System.Action onLevelUp ",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "float32",
+      "first_il_line": 4786,
+      "first_ins": "IL_0009: ldloc 5",
+      "reads": 1
+     },
+     {
+      "local": 6,
+      "type": "class [mscorlib]System.Action",
+      "first_il_line": 4789,
+      "first_ins": "IL_0016: ldloc 6",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void SetGauge ( class GaugeBar gauge, float32 'value', bool immediate, float32 duration ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 3,
+      "type": "float32",
+      "first_il_line": 4854,
+      "first_ins": "IL_002f: ldloc 3",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void UpdateRelaxationLabel ( bool asleep ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 19,
+      "type": "valuetype [mscorlib]System.Nullable`1<bool>",
+      "first_il_line": 5129,
+      "first_ins": "IL_0086: ldloca 19",
+      "reads": 1
+     },
+     {
+      "local": 20,
+      "type": "object",
+      "first_il_line": 5211,
+      "first_ins": "IL_0187: ldloca 20",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void SetLabelAlpha ( float32 alpha ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "object",
+      "first_il_line": 5329,
+      "first_ins": "IL_003d: ldloca 4",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "MassageRejection.cs": {
+  "il_file": "MassageRejection.il",
+  "methods_with_uninit_read_locals": 6,
+  "uninit_read_locals": 18,
+  "methods": [
+   {
+    "sig": ".method public hidebysig static int32 GetAwakeIndex ( class [mscorlib]System.Collections.Generic.IReadOnlyList`1<class MassageActionInfo> actions, class MassageState state ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 81,
+      "first_ins": "IL_006d: ldloc 10",
+      "reads": 1
+     },
+     {
+      "local": 11,
+      "type": "object",
+      "first_il_line": 116,
+      "first_ins": "IL_00ea: ldloc 11",
+      "reads": 1
+     },
+     {
+      "local": 20,
+      "type": "object",
+      "first_il_line": 219,
+      "first_ins": "IL_0232: ldloc 20",
+      "reads": 1
+     },
+     {
+      "local": 24,
+      "type": "class PartCondition",
+      "first_il_line": 100,
+      "first_ins": "IL_00ae: ldloc 24",
+      "reads": 2
+     },
+     {
+      "local": 27,
+      "type": "float32",
+      "first_il_line": 131,
+      "first_ins": "IL_011b: ldloca 27",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig static class [mscorlib]System.Collections.Generic.List`1<class MassageActionInfo> GetAwakeActions ( class [mscorlib]System.Collections.Generic.IReadOnlyList`1<class MassageAct",
+    "uninit_reads": [
+     {
+      "local": 13,
+      "type": "object",
+      "first_il_line": 526,
+      "first_ins": "IL_0334: ldloc 13",
+      "reads": 1
+     },
+     {
+      "local": 19,
+      "type": "float32",
+      "first_il_line": 399,
+      "first_ins": "IL_0182: ldloc 19",
+      "reads": 1
+     },
+     {
+      "local": 28,
+      "type": "class PartCondition",
+      "first_il_line": 320,
+      "first_ins": "IL_007e: ldloc 28",
+      "reads": 2
+     },
+     {
+      "local": 35,
+      "type": "float32",
+      "first_il_line": 344,
+      "first_ins": "IL_00d3: ldloca 35",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig static bool IsJump ( class [mscorlib]System.Collections.Generic.IReadOnlyList`1<class MassageActionInfo> actions, int32 i ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 7,
+      "type": "object",
+      "first_il_line": 688,
+      "first_ins": "IL_000f: ldloc 7",
+      "reads": 1
+     },
+     {
+      "local": 9,
+      "type": "object",
+      "first_il_line": 719,
+      "first_ins": "IL_0074: ldloc 9",
+      "reads": 1
+     },
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 736,
+      "first_ins": "IL_00ae: ldloc 10",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static int32 PrevLevel ( class [mscorlib]System.Collections.Generic.IReadOnlyList`1<class MassageActionInfo> actions, int32 i ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 9,
+      "type": "object",
+      "first_il_line": 1021,
+      "first_ins": "IL_003a: ldloc 9",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static float32 Refusal ( class [mscorlib]System.Collections.Generic.IReadOnlyList`1<class MassageActionInfo> actions, int32 i ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 6,
+      "type": "object",
+      "first_il_line": 1099,
+      "first_ins": "IL_000f: ldloc 6",
+      "reads": 1
+     },
+     {
+      "local": 9,
+      "type": "object",
+      "first_il_line": 1129,
+      "first_ins": "IL_0071: ldloc 9",
+      "reads": 1
+     },
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 1148,
+      "first_ins": "IL_00b4: ldloc 10",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig static int32 GetRejectionIndex ( class [mscorlib]System.Collections.Generic.IReadOnlyList`1<class MassageActionInfo> actions ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 1519,
+      "first_ins": "IL_000f: ldloc 10",
+      "reads": 1
+     },
+     {
+      "local": 19,
+      "type": "object",
+      "first_il_line": 1710,
+      "first_ins": "IL_0290: ldloc 19",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "PainFlash.cs": {
+  "il_file": "PainFlash.il",
+  "methods_with_uninit_read_locals": 2,
+  "uninit_read_locals": 6,
+  "methods": [
+   {
+    "sig": ".method private hidebysig instance void SetAlpha ( float32 a ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 2,
+      "type": "object",
+      "first_il_line": 769,
+      "first_ins": "IL_0006: ldloca 2",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static class [UnityEngine.CoreModule]UnityEngine.Sprite EdgeSprite () cil managed",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "bool",
+      "first_il_line": 1544,
+      "first_ins": "IL_0031: ldloc 4",
+      "reads": 2
+     },
+     {
+      "local": 5,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.SpriteMeshType",
+      "first_il_line": 1637,
+      "first_ins": "IL_0177: ldloc 5",
+      "reads": 1
+     },
+     {
+      "local": 30,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 1634,
+      "first_ins": "IL_016a: ldloc 30",
+      "reads": 1
+     },
+     {
+      "local": 32,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector4",
+      "first_il_line": 1638,
+      "first_ins": "IL_017b: ldloc 32",
+      "reads": 1
+     },
+     {
+      "local": 35,
+      "type": "object",
+      "first_il_line": 1633,
+      "first_ins": "IL_0166: ldloca 35",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "PoseChangeTalk.cs": {
+  "il_file": "PoseChangeTalk.il",
+  "methods_with_uninit_read_locals": 3,
+  "uninit_read_locals": 6,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 20,
+      "type": "object",
+      "first_il_line": 744,
+      "first_ins": "IL_0367: ldloc 20",
+      "reads": 1
+     },
+     {
+      "local": 71,
+      "type": "object",
+      "first_il_line": 1140,
+      "first_ins": "IL_088d: ldloc 71",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance bool TryPlay ( int32 nextPose, class [mscorlib]System.Action proceed ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 16,
+      "type": "class SleepCutController",
+      "first_il_line": 1678,
+      "first_ins": "IL_00a3: ldloc 16",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static string Pick ( string prefix ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 11,
+      "type": "object",
+      "first_il_line": 2441,
+      "first_ins": "IL_0126: ldloc 11",
+      "reads": 1
+     },
+     {
+      "local": 14,
+      "type": "object",
+      "first_il_line": 2367,
+      "first_ins": "IL_002a: ldloc 14",
+      "reads": 1
+     },
+     {
+      "local": 20,
+      "type": "object",
+      "first_il_line": 2427,
+      "first_ins": "IL_00f3: ldloc 20",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "Reception/Controllers/DanaArmSelector.cs": {
+  "il_file": "DanaArmSelector.il",
+  "methods_with_uninit_read_locals": 0,
+  "uninit_read_locals": 0,
+  "methods": []
+ },
+ "Reception/Controllers/DanaAssShakeVisual.cs": {
+  "il_file": "Reception__Controllers__DanaAssShakeVisual.il",
+  "methods_with_uninit_read_locals": 3,
+  "uninit_read_locals": 5,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 57,
+      "type": "object",
+      "first_il_line": 216,
+      "first_ins": "IL_010b: ldloca 57",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void SetSpriteAlpha ( class [UnityEngine.CoreModule]UnityEngine.SpriteRenderer sr, float32 alpha ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 2,
+      "type": "object",
+      "first_il_line": 1293,
+      "first_ins": "IL_0011: ldloca 2",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void ClearShakeAttachments () cil managed",
+    "uninit_reads": [
+     {
+      "local": 10,
+      "type": "string",
+      "first_il_line": 1389,
+      "first_ins": "IL_00b6: ldloc 10",
+      "reads": 4
+     },
+     {
+      "local": 23,
+      "type": "valuetype [mscorlib]System.Collections.Generic.List`1/Enumerator<object>",
+      "first_il_line": 1393,
+      "first_ins": "IL_00c5: ldloca 23",
+      "reads": 3
+     },
+     {
+      "local": 25,
+      "type": "string",
+      "first_il_line": 1439,
+      "first_ins": "IL_0157: ldloca 25",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "Reception/Controllers/DanaExpressionRotator.cs": {
+  "il_file": "Reception__Controllers__DanaExpressionRotator.il",
+  "methods_with_uninit_read_locals": 1,
+  "uninit_read_locals": 1,
+  "methods": [
+   {
+    "sig": ".method private hidebysig instance void Update () cil managed",
+    "uninit_reads": [
+     {
+      "local": 69,
+      "type": "object",
+      "first_il_line": 146,
+      "first_ins": "IL_0000: ldloca 69",
+      "reads": 6
+     }
+    ]
+   }
+  ]
+ },
+ "Reception/Controllers/GameStateManager.cs": {
+  "il_file": "Reception__Controllers__GameStateManager.il",
+  "methods_with_uninit_read_locals": 5,
+  "uninit_read_locals": 14,
+  "methods": [
+   {
+    "sig": ".method assembly hidebysig instance string '<InitializeMiniGame>b__27_0' ( class Reception.Data.GuestGameState g ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "object",
+      "first_il_line": 88,
+      "first_ins": "IL_0027: ldloca 5",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void OnTurnEnded ( float32 secondsConsumed ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 16,
+      "type": "float32",
+      "first_il_line": 584,
+      "first_ins": "IL_0031: ldloc 16",
+      "reads": 7
+     },
+     {
+      "local": 60,
+      "type": "object",
+      "first_il_line": 1079,
+      "first_ins": "IL_068a: ldloc 60",
+      "reads": 1
+     },
+     {
+      "local": 100,
+      "type": "object",
+      "first_il_line": 1078,
+      "first_ins": "IL_0686: ldloc 100",
+      "reads": 1
+     },
+     {
+      "local": 114,
+      "type": "object",
+      "first_il_line": 1080,
+      "first_ins": "IL_068e: ldloc 114",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void ApplyWorkFocusTurnEffect () cil managed",
+    "uninit_reads": [
+     {
+      "local": 33,
+      "type": "object",
+      "first_il_line": 3307,
+      "first_ins": "IL_032c: ldloc 33",
+      "reads": 1
+     },
+     {
+      "local": 34,
+      "type": "object",
+      "first_il_line": 3308,
+      "first_ins": "IL_0330: ldloc 34",
+      "reads": 1
+     },
+     {
+      "local": 35,
+      "type": "object",
+      "first_il_line": 3309,
+      "first_ins": "IL_0334: ldloc 35",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void ApplyOutfitTurnEffects () cil managed",
+    "uninit_reads": [
+     {
+      "local": 11,
+      "type": "object",
+      "first_il_line": 3670,
+      "first_ins": "IL_00bd: ldloc 11",
+      "reads": 1
+     },
+     {
+      "local": 12,
+      "type": "object",
+      "first_il_line": 3669,
+      "first_ins": "IL_00b9: ldloc 12",
+      "reads": 1
+     },
+     {
+      "local": 13,
+      "type": "object",
+      "first_il_line": 3671,
+      "first_ins": "IL_00c1: ldloc 13",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void InitializeMiniGame ( float32 totalMinutes, class Reception.Controllers.GuestSpawnInfo[] guestInfos, int32 initialObedienceLevel ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 44,
+      "type": "int32",
+      "first_il_line": 3818,
+      "first_ins": "IL_0065: ldloc 44",
+      "reads": 1
+     },
+     {
+      "local": 60,
+      "type": "object",
+      "first_il_line": 4135,
+      "first_ins": "IL_04be: ldloc 60",
+      "reads": 1
+     },
+     {
+      "local": 66,
+      "type": "object",
+      "first_il_line": 4185,
+      "first_ins": "IL_057e: ldloc 66",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "Reception/Data/GameState.cs": {
+  "il_file": "GameState.il",
+  "methods_with_uninit_read_locals": 4,
+  "uninit_read_locals": 5,
+  "methods": [
+   {
+    "sig": ".method public hidebysig specialname rtspecialname instance void .ctor () cil managed",
+    "uninit_reads": [
+     {
+      "local": 15,
+      "type": "object",
+      "first_il_line": 501,
+      "first_ins": "IL_0076: ldloc 15",
+      "reads": 1
+     },
+     {
+      "local": 21,
+      "type": "object",
+      "first_il_line": 562,
+      "first_ins": "IL_0140: ldloc 21",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance string FormatOrgasm () cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "object",
+      "first_il_line": 1301,
+      "first_ins": "IL_0064: ldloc 8",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void ApplyWaitDecay () cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "object",
+      "first_il_line": 1688,
+      "first_ins": "IL_0092: ldloc 8",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void ChangeArousal ( int32 delta ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 1,
+      "type": "object",
+      "first_il_line": 1749,
+      "first_ins": "IL_000f: ldloc 1",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "Reception/Utils/GuestDebugUI.cs": {
+  "il_file": "GuestDebugUI.il",
+  "methods_with_uninit_read_locals": 3,
+  "uninit_read_locals": 12,
+  "methods": [
+   {
+    "sig": ".method private hidebysig instance void OnGUI () cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 63,
+      "first_ins": "IL_0067: ldloc 8",
+      "reads": 1
+     },
+     {
+      "local": 10,
+      "type": "object",
+      "first_il_line": 72,
+      "first_ins": "IL_0087: ldloc 10",
+      "reads": 1
+     },
+     {
+      "local": 12,
+      "type": "object",
+      "first_il_line": 56,
+      "first_ins": "IL_004c: ldloca 12",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void DrawUI () cil managed",
+    "uninit_reads": [
+     {
+      "local": 8,
+      "type": "class [UnityEngine.IMGUIModule]UnityEngine.GUILayoutOption[]",
+      "first_il_line": 149,
+      "first_ins": "IL_0015: ldloc 8",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void DrawSlotSection ( int32 slotIndex ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 44,
+      "type": "object",
+      "first_il_line": 348,
+      "first_ins": "IL_0044: ldloc 44",
+      "reads": 1
+     },
+     {
+      "local": 82,
+      "type": "object",
+      "first_il_line": 757,
+      "first_ins": "IL_05c3: ldloc 82",
+      "reads": 1
+     },
+     {
+      "local": 85,
+      "type": "valuetype [mscorlib]System.Collections.Generic.List`1/Enumerator<object>",
+      "first_il_line": 626,
+      "first_ins": "IL_03fa: ldloc 85",
+      "reads": 1
+     },
+     {
+      "local": 88,
+      "type": "string",
+      "first_il_line": 673,
+      "first_ins": "IL_049b: ldloc 88",
+      "reads": 2
+     },
+     {
+      "local": 93,
+      "type": "object",
+      "first_il_line": 782,
+      "first_ins": "IL_061c: ldloc 93",
+      "reads": 1
+     },
+     {
+      "local": 134,
+      "type": "valuetype Reception.Data.GuestGender",
+      "first_il_line": 361,
+      "first_ins": "IL_0072: ldloc 134",
+      "reads": 1
+     },
+     {
+      "local": 135,
+      "type": "valuetype Reception.Data.GuestStep",
+      "first_il_line": 365,
+      "first_ins": "IL_0080: ldloc 135",
+      "reads": 1
+     },
+     {
+      "local": 138,
+      "type": "valuetype [mscorlib]System.Collections.Generic.List`1/Enumerator<object>",
+      "first_il_line": 737,
+      "first_ins": "IL_0573: ldloca 138",
+      "reads": 2
+     }
+    ]
+   }
+  ]
+ },
+ "SaveLoadPanel.cs": {
+  "il_file": "SaveLoadPanel.il",
+  "methods_with_uninit_read_locals": 2,
+  "uninit_read_locals": 2,
+  "methods": [
+   {
+    "sig": ".method public hidebysig specialname instance void add_Saved ( class [mscorlib]System.Action 'value' ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 10,
+      "type": "class [mscorlib]System.Delegate",
+      "first_il_line": 190,
+      "first_ins": "IL_004b: ldloc 10",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig specialname instance void remove_Saved ( class [mscorlib]System.Action 'value' ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 10,
+      "type": "class [mscorlib]System.Delegate",
+      "first_il_line": 302,
+      "first_ins": "IL_004b: ldloc 10",
+      "reads": 2
+     }
+    ]
+   }
+  ]
+ },
+ "SaveSlot.cs": {
+  "il_file": "SaveSlot.il",
+  "methods_with_uninit_read_locals": 6,
+  "uninit_read_locals": 13,
+  "methods": [
+   {
+    "sig": ".method public hidebysig instance void Show ( bool visible, float32 stat, float32 max ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 12,
+      "type": "object",
+      "first_il_line": 133,
+      "first_ins": "IL_010c: ldloc 12",
+      "reads": 1
+     },
+     {
+      "local": 13,
+      "type": "object",
+      "first_il_line": 134,
+      "first_ins": "IL_0110: ldloc 13",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 20,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector3",
+      "first_il_line": 458,
+      "first_ins": "IL_0185: ldloca 20",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void Init ( class SaveLoadPanel panel, int32 index ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 13,
+      "type": "object",
+      "first_il_line": 908,
+      "first_ins": "IL_0084: ldloc 13",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void OnDisable () cil managed",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "object",
+      "first_il_line": 1020,
+      "first_ins": "IL_0058: ldloca 5",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method public hidebysig instance void Show ( class PlayerData data, class [UnityEngine.TextRenderingModule]UnityEngine.Font font ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 21,
+      "type": "object",
+      "first_il_line": 1434,
+      "first_ins": "IL_0437: ldloc 21",
+      "reads": 1
+     },
+     {
+      "local": 23,
+      "type": "object",
+      "first_il_line": 1625,
+      "first_ins": "IL_06d1: ldloc 23",
+      "reads": 1
+     },
+     {
+      "local": 37,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.GameObject",
+      "first_il_line": 1416,
+      "first_ins": "IL_03f8: ldloc 37",
+      "reads": 3
+     },
+     {
+      "local": 47,
+      "type": "object",
+      "first_il_line": 1598,
+      "first_ins": "IL_0670: ldloc 47",
+      "reads": 1
+     },
+     {
+      "local": 62,
+      "type": "object",
+      "first_il_line": 1401,
+      "first_ins": "IL_03bf: ldloc 62",
+      "reads": 2
+     },
+     {
+      "local": 71,
+      "type": "object",
+      "first_il_line": 1480,
+      "first_ins": "IL_04e8: ldloc 71",
+      "reads": 1
+     },
+     {
+      "local": 76,
+      "type": "valuetype [mscorlib]System.DateTime",
+      "first_il_line": 1181,
+      "first_ins": "IL_00c8: ldloca 76",
+      "reads": 3
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void UpdateLook () cil managed",
+    "uninit_reads": [
+     {
+      "local": 23,
+      "type": "float32",
+      "first_il_line": 1896,
+      "first_ins": "IL_0082: ldloca 23",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "TMPro/Examples/Benchmark01_UGUI.cs": {
+  "il_file": "TMPro__Examples__Benchmark01_UGUI.il",
+  "methods_with_uninit_read_locals": 1,
+  "uninit_read_locals": 2,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 64,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.Object",
+      "first_il_line": 662,
+      "first_ins": "IL_066d: ldloc 64",
+      "reads": 1
+     },
+     {
+      "local": 71,
+      "type": "int32",
+      "first_il_line": 541,
+      "first_ins": "IL_04d7: ldloca 71",
+      "reads": 2
+     }
+    ]
+   }
+  ]
+ },
+ "TMPro/Examples/TMP_TextSelector_A.cs": {
+  "il_file": "TMPro__Examples__TMP_TextSelector_A.il",
+  "methods_with_uninit_read_locals": 1,
+  "uninit_read_locals": 2,
+  "methods": [
+   {
+    "sig": ".method private hidebysig instance void LateUpdate () cil managed",
+    "uninit_reads": [
+     {
+      "local": 82,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 617,
+      "first_ins": "IL_0554: ldloc 82",
+      "reads": 1
+     },
+     {
+      "local": 97,
+      "type": "object",
+      "first_il_line": 194,
+      "first_ins": "IL_0000: ldloca 97",
+      "reads": 9
+     }
+    ]
+   }
+  ]
+ },
+ "TipToast.cs": {
+  "il_file": "TipToast.il",
+  "methods_with_uninit_read_locals": 1,
+  "uninit_read_locals": 1,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 13,
+      "type": "object",
+      "first_il_line": 845,
+      "first_ins": "IL_0085: ldloc 13",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "WRMY/Lobby/FertilityPulse.cs": {
+  "il_file": "WRMY__Lobby__FertilityPulse.il",
+  "methods_with_uninit_read_locals": 2,
+  "uninit_read_locals": 7,
+  "methods": [
+   {
+    "sig": ".method public hidebysig virtual instance void ModifyMesh ( class [UnityEngine.UI]UnityEngine.UI.VertexHelper vh ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 44,
+      "type": "object",
+      "first_il_line": 1048,
+      "first_ins": "IL_064a: ldloc 44",
+      "reads": 1
+     },
+     {
+      "local": 63,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 904,
+      "first_ins": "IL_04a0: ldloc 63",
+      "reads": 11
+     },
+     {
+      "local": 121,
+      "type": "object",
+      "first_il_line": 1439,
+      "first_ins": "IL_0a6b: ldloc 121",
+      "reads": 1
+     },
+     {
+      "local": 133,
+      "type": "object",
+      "first_il_line": 532,
+      "first_ins": "IL_0000: ldloca 133",
+      "reads": 5
+     },
+     {
+      "local": 134,
+      "type": "valuetype [UnityEngine.TextRenderingModule]UnityEngine.UIVertex",
+      "first_il_line": 609,
+      "first_ins": "IL_00ef: ldloca 134",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static float32 Weight ( valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 d ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 5,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 1844,
+      "first_ins": "IL_0186: ldloc 5",
+      "reads": 2
+     },
+     {
+      "local": 8,
+      "type": "object",
+      "first_il_line": 1848,
+      "first_ins": "IL_0194: ldloc 8",
+      "reads": 2
+     }
+    ]
+   }
+  ]
+ },
+ "WRMY/Lobby/LobbyEasterEggs.cs": {
+  "il_file": "WRMY__Lobby__LobbyEasterEggs.il",
+  "methods_with_uninit_read_locals": 8,
+  "uninit_read_locals": 18,
+  "methods": [
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 26,
+      "type": "object",
+      "first_il_line": 233,
+      "first_ins": "IL_0184: ldloca 26",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private final hidebysig newslot virtual instance bool MoveNext () cil managed",
+    "uninit_reads": [
+     {
+      "local": 25,
+      "type": "object",
+      "first_il_line": 1012,
+      "first_ins": "IL_011a: ldloca 25",
+      "reads": 3
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void Init ( class [UnityEngine.CoreModule]UnityEngine.GameObject lampOn, class [UnityEngine.CoreModule]UnityEngine.GameObject danaSD ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 22,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 1931,
+      "first_ins": "IL_02e7: ldloc 22",
+      "reads": 2
+     },
+     {
+      "local": 24,
+      "type": "string",
+      "first_il_line": 1932,
+      "first_ins": "IL_02eb: ldloc 24",
+      "reads": 2
+     },
+     {
+      "local": 25,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.GameObject",
+      "first_il_line": 1933,
+      "first_ins": "IL_02ef: ldloc 25",
+      "reads": 1
+     },
+     {
+      "local": 40,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Rect",
+      "first_il_line": 1930,
+      "first_ins": "IL_02e3: ldloca 40",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void SetUpPot ( class [UnityEngine.CoreModule]UnityEngine.Transform pot ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 15,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 2050,
+      "first_ins": "IL_00b3: ldloc 15",
+      "reads": 5
+     },
+     {
+      "local": 18,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.Events.UnityAction",
+      "first_il_line": 2082,
+      "first_ins": "IL_0126: ldloc 18",
+      "reads": 1
+     },
+     {
+      "local": 19,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.GameObject",
+      "first_il_line": 2083,
+      "first_ins": "IL_012a: ldloc 19",
+      "reads": 1
+     },
+     {
+      "local": 26,
+      "type": "object",
+      "first_il_line": 2080,
+      "first_ins": "IL_011e: ldloca 26",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig instance void Update () cil managed",
+    "uninit_reads": [
+     {
+      "local": 15,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector3",
+      "first_il_line": 2473,
+      "first_ins": "IL_00a8: ldloca 15",
+      "reads": 2
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 ToLocal ( valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 pixel ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 0,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 3792,
+      "first_ins": "IL_0000: ldloc 0",
+      "reads": 1
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static class [UnityEngine.CoreModule]UnityEngine.RectTransform NewRect ( string name, class [UnityEngine.CoreModule]UnityEngine.Transform parent ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 15,
+      "type": "object",
+      "first_il_line": 3879,
+      "first_ins": "IL_008c: ldloc 15",
+      "reads": 1
+     },
+     {
+      "local": 19,
+      "type": "object",
+      "first_il_line": 4009,
+      "first_ins": "IL_0248: ldloc 19",
+      "reads": 1
+     },
+     {
+      "local": 28,
+      "type": "class [UnityEngine.CoreModule]UnityEngine.RectTransform",
+      "first_il_line": 4042,
+      "first_ins": "IL_02b5: ldloc 28",
+      "reads": 1
+     },
+     {
+      "local": 29,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 3981,
+      "first_ins": "IL_01ed: ldloc 29",
+      "reads": 3
+     }
+    ]
+   },
+   {
+    "sig": ".method private hidebysig static class [UnityEngine.CoreModule]UnityEngine.GameObject CreateOutline ( string name, class [UnityEngine.CoreModule]UnityEngine.Transform parent, valuetype [UnityEngine.Co",
+    "uninit_reads": [
+     {
+      "local": 4,
+      "type": "valuetype [UnityEngine.CoreModule]UnityEngine.Vector2",
+      "first_il_line": 4094,
+      "first_ins": "IL_0037: ldloc 4",
+      "reads": 2
+     },
+     {
+      "local": 14,
+      "type": "string",
+      "first_il_line": 4116,
+      "first_ins": "IL_0089: ldloc 14",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ },
+ "WRMY/Lobby/MeasureBody.cs": {
+  "il_file": "MeasureBody.il",
+  "methods_with_uninit_read_locals": 1,
+  "uninit_read_locals": 1,
+  "methods": [
+   {
+    "sig": ".method public hidebysig static float32 Cap ( float32 'value', float32 max ) cil managed",
+    "uninit_reads": [
+     {
+      "local": 2,
+      "type": "float32",
+      "first_il_line": 111,
+      "first_ins": "IL_0000: ldloc 2",
+      "reads": 1
+     }
+    ]
+   }
+  ]
+ }
+}
