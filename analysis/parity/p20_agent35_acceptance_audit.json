@@ -26,12 +26,12 @@
   },
   "candidate": {
     "binary": {
-      "bytes": 7299691,
+      "bytes": 7300199,
       "path": "dg_playthrough.exe",
-      "sha256": "ad0128198ba7f36153257bcf7739aa09d74dd86b7af5ec6e3cc63b0564ab87a7"
+      "sha256": "38f0ca110fe1129b303183ab4302179b5e9340ec3e780238ddc9b69bc7cc70d4"
     },
     "docs_keywords": {
-      "docs_bytes": 25282,
+      "docs_bytes": 24919,
       "keywords": {
         "audio_cues": {
           "found": [
@@ -124,33 +124,9 @@
       }
     },
     "git": {
-      "branch": "agent-55/help-fix12",
-      "head": "b7433a8306abb5ca7ad7429fb2c25a8dac161b45",
-      "status_porcelain": [
-        "M analysis/gameplay/r15_full_round_trace.txt",
-        " M analysis/parity/p20_agent21_reference_flow_evidence.json",
-        " M analysis/parity/p20_agent31_full_run_acceptance.json",
-        " M analysis/parity/p20_full_playthrough.trace.jsonl",
-        " M analysis/parity/p20_trace_golden.json",
-        " M docs/gameplay/session_controller.md",
-        " M docs/parity_playthrough.md",
-        "M  src/gameplay/main_game_session.cpp",
-        "M  src/gameplay/main_game_session.h",
-        "M  src/gameplay/scoring.cpp",
-        "M  src/gameplay/scoring.h",
-        " M tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
-        " M tests/gameplay/test_main_game_session_results.cpp",
-        " M tests/gameplay/test_main_game_session_scenario.cpp",
-        " M tests/gameplay/test_story_script_runner.cpp",
-        " M tests/parity/test_p20_agent21_reference_flow.py",
-        " M tests/parity/test_p20_agent47_scoring_flow_audit.py",
-        " M tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
-        " M tests/ps4_app/test_runtime_engine.cpp",
-        " M tests/ps4_app/test_runtime_real_flow.cpp",
-        " M tools/parity/fix12_agent53_f2_markfamwon_polarity_audit.py",
-        " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
-        " M tools/parity/p20_agent47_scoring_flow_audit.py"
-      ]
+      "branch": "agent-55/fix12-r4",
+      "head": "3662bd867db3257bb8666705d9c9494e73b1c7fa",
+      "status_porcelain": []
     },
     "golden_manifest": {
       "entries_total": 9,
@@ -200,9 +176,9 @@
         "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
       },
       "docs": {
-        "bytes": 25282,
+        "bytes": 24919,
         "path": "docs/parity_playthrough.md",
-        "sha256": "29a346f3fe1f0f2973d5f8aa10c6080c797191724c9adc09b04a77e04e80417a"
+        "sha256": "4f53badb4bc10ab3641a0a3981d003d2d51fc308914886ae8543696c66fc7c42"
       },
       "golden_manifest": {
         "bytes": 10278,
@@ -262,7 +238,7 @@
       "ok": true
     },
     "docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=25282 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=24919 (min 900)",
       "ok": true
     },
     "runner_source": {
@@ -478,7 +454,7 @@
       "ok": true
     },
     "deliverables.docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=25282 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=24919 (min 900)",
       "ok": true
     },
     "deliverables.reference_trace_and_golden": {
