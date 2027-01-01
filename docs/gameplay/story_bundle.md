@@ -135,11 +135,25 @@ from different inputs:
 - `oracle_checked_exports` (`6547`), `oracle_checked_properties` (`6541`),
   `oracle_mismatch_count` (`0`): r02's byte-level oracle verification summary.
 
-Exact file bytes are hashed without newline translation. `event_command_schema.json`
-is committed with CRLF on Windows checkouts, so the LF SHA-256
-`d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2` is recorded
-in r02's decoded JSON header, while this bundle pins the raw committed-byte hash
-`553d6405...` to stay stable across OS checkouts.
+Exact file bytes are hashed without newline translation. The bundle pins the
+raw-byte SHA-256 (`553d6405...`) of the schema as originally authored with CRLF
+line endings; the C++ story verifier
+(`src/story/src/bundle.cpp`, `kCommandSchemaSha256`) enforces the same pin. The
+repository stores `analysis/gameplay/event_command_schema.json` as an
+LF-normalized blob (SHA-256
+`d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2`, recorded in
+r02's decoded JSON header) because of the repository-wide `text=auto eol=lf`
+policy (r02's original CRLF bytes were normalized by `0e1ae717`), so a fresh
+checkout materializes LF bytes and a raw recompile would hash to `d53eb1ef...`.
+`python tools/assets/compile_story.py --check` therefore retries the compile
+with the schema re-encoded to the alternate EOL (`lf->crlf`, or `crlf->lf` for
+Windows CRLF worktrees) and accepts the run only when the regenerated
+`story_bundle.json` (`07185bc0...`), `story_index.json` (`b587603b...`) and
+fragment match the committed files byte-for-byte; the JSON result reports
+`schema_eol_equivalent: true` and `schema_eol_variant`. Any real metadata drift
+still fails. Do not regenerate the bundle from the LF schema for shipping: the
+resulting `command_schema_sha256` (`d53eb1ef...`) is rejected by the C++
+runtime; convert a schema copy to CRLF and pass it via `--schema` instead.
 
 ### `counts`
 

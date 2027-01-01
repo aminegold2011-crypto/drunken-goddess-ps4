@@ -1,0 +1,18 @@
+{
+ "host": "agent-30",
+ "method": "PowerShell [IO.File]::Open(path,Open,Read,ReadWrite,Delete) + [Security.Cryptography.SHA256]::Create().ComputeHash(fs); also matched [Diagnostics.Stopwatch]-timed scan of 2,784,952,320 B",
+ "note": "first Get-FileHash attempt hit a sharing violation while a peer read/upload held the file; shared-read FileStream succeeded and matched SHA256SUMS.txt and build-info.txt",
+ "observed_utc": "2027-01-01T00:48:23.6639998Z",
+ "pkg_bytes": 2784952320,
+ "pkg_path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+ "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+ "reproduce_bytes": 96268,
+ "reproduce_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+ "reproduce_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+ "schema": "dgps4.p93.agent8-pkg-observation/1",
+ "sha256sums_checked_utc": "2027-01-01T00:48:23.6639998Z",
+ "sha256sums_entries": 17,
+ "sha256sums_entries_bad": 0,
+ "sha256sums_entries_verified": 17,
+ "sha256sums_file_sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023"
+}

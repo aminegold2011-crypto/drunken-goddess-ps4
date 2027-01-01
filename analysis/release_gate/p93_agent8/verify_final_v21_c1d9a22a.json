@@ -1,0 +1,851 @@
+{
+ "checks": [
+  {
+   "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+   "detail": "pkg=c1d9a22a29b881b2 bytes=2784952320 sums_entries=17 build_info_pk=ok split=0 extra=321 validate=28/0 extract=421/421 problems=0",
+   "id": "pkg_identity_and_sums",
+   "observed": {
+    "host": "agent-30",
+    "method": "PowerShell [IO.File]::Open(path,Open,Read,ReadWrite,Delete) + [Security.Cryptography.SHA256]::Create().ComputeHash(fs); also matched [Diagnostics.Stopwatch]-timed scan of 2,784,952,320 B",
+    "note": "first Get-FileHash attempt hit a sharing violation while a peer read/upload held the file; shared-read FileStream succeeded and matched SHA256SUMS.txt and build-info.txt",
+    "observed_utc": "2027-01-01T00:48:23.6639998Z",
+    "pkg_bytes": 2784952320,
+    "pkg_path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "reproduce_bytes": 96268,
+    "reproduce_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "reproduce_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+    "schema": "dgps4.p93.agent8-pkg-observation/1",
+    "sha256sums_checked_utc": "2027-01-01T00:48:23.6639998Z",
+    "sha256sums_entries": 17,
+    "sha256sums_entries_bad": 0,
+    "sha256sums_entries_verified": 17,
+    "sha256sums_file_sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023"
+   },
+   "pkg_bytes": 2784952320,
+   "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "problems": [],
+   "reproduce_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+   "status": "PASS",
+   "sums_entries": 17,
+   "sums_file_sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023"
+  },
+  {
+   "detail": "elf=a1b86d9f9535428e 8561560B eboot=38ff5b9ef7352b13 6904240B elf_nul_shader=1 eboot_nul_shader=1 elf_c_drive_strings=0 eboot_c_drive_strings=1 problems=0",
+   "eboot_bytes": 6904240,
+   "eboot_c_drive_strings": 1,
+   "eboot_nul_shader": 1,
+   "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "elf_bad_path": [],
+   "elf_bytes": 8561560,
+   "elf_c_drive_strings": 0,
+   "elf_nul_shader": 1,
+   "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "id": "elf_eboot_identity_shader",
+   "problems": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "pins=6 problems=0 uroot_assets_manifest=e74af7a2dbd5a71e entries=2681",
+   "entries": 2681,
+   "id": "boot_pins_uroot",
+   "pins": {
+    "tree:analysis/gameplay/blueprint_probe.json": {
+     "bytes": 119926,
+     "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "tree:analysis/gameplay/extracted/event_scripts/title.json": {
+     "bytes": 8457,
+     "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "tree:analysis/video/video_inventory.json": {
+     "bytes": 491557,
+     "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    "uroot:analysis/gameplay/blueprint_probe.json": {
+     "bytes": 119926,
+     "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "uroot:analysis/gameplay/extracted/event_scripts/title.json": {
+     "bytes": 8457,
+     "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "uroot:analysis/video/video_inventory.json": {
+     "bytes": 491557,
+     "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+   },
+   "problems": [],
+   "status": "PASS",
+   "uroot_bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+  },
+  {
+   "asset_count": 126,
+   "audio_cues_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+   "bundle_bytes": 3475630,
+   "bundle_sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+   "bundle_source": {
+    "command_schema": "dgps4.event_command_schema/1",
+    "command_schema_sha256": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+    "decoded_schema": "dgps4.event_script_decoded/1",
+    "decoded_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "decoder": "tools/gameplay/event_script_decoder.py",
+    "oracle_checked_exports": 6547,
+    "oracle_checked_properties": 6541,
+    "oracle_mismatch_count": 0,
+    "source_inventory_sha256": "8ddfa40b39a76dd3b8d1e843cb7d64b1ec053c4fae9b189fd402b48ad3fbe69c",
+    "source_schema_sha256": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad"
+   },
+   "data_pack_bytes": 3393121,
+   "data_pack_entries": 371,
+   "data_pack_sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+   "detail": "uroot_bundle=07185bc0632f4bce 3475630B assets=126 packed_scripts=07185bc0632f4bce packed_index=b587603b503f92cd audio_cues=ae35f9d0b7a079b9 data_pack=504df306c3503dcd schema_pin=553d6405eecd18e0 problems=0",
+   "id": "uroot_story_payload",
+   "index_bundle": {
+    "bytes": 3475630,
+    "path": "story_bundle.json",
+    "schema": "dgps4.story_bundle/1",
+    "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+   },
+   "packed_story_index_sha256": "b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8",
+   "packed_story_scripts_sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+   "problems": [],
+   "runtime_schema_pin": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+   "status": "PASS"
+  },
+  {
+   "bundle_sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+   "detail": "rc=0 ok=True schema_worktree_sha=d53eb1efd5288e85 schema_used=553d6405eecd18e0 eol_equivalent=True variant=lf->crlf bundle_sha=07185bc0632f4bce index_sha=b587603b503f92cd",
+   "id": "compile_story_check",
+   "index_sha256": "b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8",
+   "mismatches": [],
+   "rc": 0,
+   "schema_eol_equivalent": true,
+   "schema_eol_variant": "lf->crlf",
+   "schema_used": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad",
+   "schema_worktree_sha256": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
+   "status": "PASS",
+   "stderr": ""
+  },
+  {
+   "detail": "table_sha=5c38fa85d3e4673a 25213B direct_counts={'scripts': 50, 'entries': 109, 'play_bgm': 27, 'play_se': 82} table_counts={'entries': 109, 'play_bgm': 27, 'play_se': 82, 'scripts': 50} direct_skipped=0 mismatches=0 regen_check_rc=0",
+   "direct_counts": {
+    "entries": 109,
+    "play_bgm": 27,
+    "play_se": 82,
+    "scripts": 50
+   },
+   "direct_skipped": [],
+   "id": "story_av_cue_table",
+   "mismatches": [],
+   "regen_check_out": "OK C:\\dgps4-a8\\work\\a8_p93_final\\tree\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213",
+   "regen_check_rc": 0,
+   "status": "PASS",
+   "table_counts": {
+    "entries": 109,
+    "play_bgm": 27,
+    "play_se": 82,
+    "scripts": 50
+   },
+   "table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+  },
+  {
+   "detail": "table_cues_distinct=67 trace_cues_distinct=11 missing_in_audio_manifest=0 missing_in_uroot_manifest=0 loop_mismatch=0",
+   "id": "av_cue_resolution",
+   "loop_mismatch": [],
+   "missing_in_audio_manifest": [],
+   "missing_in_bundle_v2": [],
+   "status": "PASS",
+   "table_cues_distinct": 67,
+   "trace_cue_bundle_entries": {
+    "bgm/bgm010": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 120000,
+      "loop": true,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/bgm/bgm010",
+     "sha256": "0080e422e130bf2fd0c516f878ba4f75faa77f2e414422226f98e226150371cc",
+     "size": 23040000
+    },
+    "bgm/bgm070": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 104727,
+      "loop": true,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/bgm/bgm070",
+     "sha256": "399dc2060bd14c8ba6cf75fcc14d0029bc4e3d01abd61dbbb7655a1187504692",
+     "size": 20107640
+    },
+    "bgm/bgm130": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 108632,
+      "loop": true,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/bgm/bgm130",
+     "sha256": "e045e5032e8ca1dc33e6e11b41089163a08a9aefa5383c617dd4174d873ca986",
+     "size": 20857264
+    },
+    "bgm/bgm200": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 96000,
+      "loop": true,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/bgm/bgm200",
+     "sha256": "f7728633b65c7c86ad54da213c848e90d5baee79649c988a539555bef0b55ee3",
+     "size": 18432000
+    },
+    "me/me002": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 3840,
+      "loop": false,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/me/me002",
+     "sha256": "e847e44959c67acdea7e2363c2407b2f559124a80e2916e7020247198e3664ce",
+     "size": 737280
+    },
+    "me/me004": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 4800,
+      "loop": false,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/me/me004",
+     "sha256": "180287633989bb8adfbcafcf96af5c3c1df156bc017d06044c8bc375f4e0fcd3",
+     "size": 921600
+    },
+    "se/ArtNext": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 527,
+      "loop": false,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/se/artnext",
+     "sha256": "e07032f2b4f43c3a1d74caced35ec6c3df59e39222cdb4cc25f41bc0f418001a",
+     "size": 101204
+    },
+    "se/Blackout": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 1793,
+      "loop": false,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/se/blackout",
+     "sha256": "48b9a7f1c7042699190a9e0f75acb7383e4206c5e0127a68390660ed4af74357",
+     "size": 344188
+    },
+    "se/CloseBarDoor": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 3063,
+      "loop": false,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/se/closebardoor",
+     "sha256": "5ffcdf27812f524d9c9204d463f0129cc7c8e9e1318e8e049205724927a2502d",
+     "size": 588000
+    },
+    "se/JustLocked": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 1240,
+      "loop": false,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/se/justlocked",
+     "sha256": "45635ae54750632e36ad6dbbad82d90628c9bcb1b0a3e9a19b84e2ce7a73258d",
+     "size": 238140
+    },
+    "se/Playerlimit": {
+     "manifest_kind": "asset",
+     "meta": {
+      "channels": 2,
+      "duration_ms": 1688,
+      "loop": false,
+      "sample_format": "s16le",
+      "sample_rate": 48000
+     },
+     "path": "audio/se/playerlimit",
+     "sha256": "0659275a6cd834e92cce042a6e8533b069d80e061ac397afebc283a856deb53a",
+     "size": 324000
+    }
+   },
+   "trace_cues": [
+    "bgm/bgm010",
+    "bgm/bgm070",
+    "bgm/bgm130",
+    "bgm/bgm200",
+    "me/me002",
+    "me/me004",
+    "se/ArtNext",
+    "se/Blackout",
+    "se/CloseBarDoor",
+    "se/JustLocked",
+    "se/Playerlimit"
+   ]
+  },
+  {
+   "audio_cue_records": 14,
+   "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+   "count_records": 733,
+   "detail": "records=733 types={'header': 1, 'state': 74, 'save': 8, 'event': 558, 'video': 2, 'input': 39, 'ui': 32, 'audio': 14, 'score': 4, 'summary': 1} final_screen=load tick=2674 trace_sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 trace2_sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 deterministic=True",
+   "final_screen": "load",
+   "final_tick": 2674,
+   "id": "fresh_trace_format_and_determinism",
+   "session_entries": 560,
+   "session_trace_hash": "be9a6e1aeb039f74",
+   "status": "PASS",
+   "trace2_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "types": {
+    "audio": 14,
+    "event": 558,
+    "header": 1,
+    "input": 39,
+    "save": 8,
+    "score": 4,
+    "state": 74,
+    "summary": 1,
+    "ui": 32,
+    "video": 2
+   }
+  },
+  {
+   "actual_count": 14,
+   "audio_records": [
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm010",
+     "loop": true,
+     "tick": 2571,
+     "volume": null
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/ArtNext",
+     "loop": false,
+     "tick": 2571,
+     "volume": 1
+    },
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm070",
+     "loop": true,
+     "tick": 2571,
+     "volume": null
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/CloseBarDoor",
+     "loop": false,
+     "tick": 2571,
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/ArtNext",
+     "loop": false,
+     "tick": 2571,
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/JustLocked",
+     "loop": false,
+     "tick": 2571,
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "me",
+     "cue": "me/me002",
+     "loop": false,
+     "tick": 2590,
+     "volume": 1
+    },
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm130",
+     "loop": true,
+     "tick": 2590,
+     "volume": null
+    },
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm130",
+     "loop": true,
+     "tick": 2590,
+     "volume": null
+    },
+    {
+     "action": "one_shot",
+     "channel": "me",
+     "cue": "me/me004",
+     "loop": false,
+     "tick": 2596,
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/Blackout",
+     "loop": false,
+     "tick": 2596,
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "me",
+     "cue": "me/me004",
+     "loop": false,
+     "tick": 2601,
+     "volume": 1
+    },
+    {
+     "action": "one_shot",
+     "channel": "se",
+     "cue": "se/Playerlimit",
+     "loop": false,
+     "tick": 2601,
+     "volume": 1
+    },
+    {
+     "action": "play",
+     "channel": "bgm",
+     "cue": "bgm/bgm200",
+     "loop": true,
+     "tick": 2601,
+     "volume": null
+    }
+   ],
+   "detail": "actual_audio_records=14 projected=14 matched_scripts=[('CS_EVENT_000_00', 2571, 6), ('CS_EVENT_010_00', 2590, 2), ('CS_Battle_Win', 2590, 1), ('CS_Battle_Lose', 2596, 2), ('CS_EVENT_020_00', 2601, 3)] diffs=0",
+   "diffs": [],
+   "id": "trace_audio_projection_14_cues",
+   "matched_scripts": [
+    {
+     "cues": 6,
+     "script": "CS_EVENT_000_00",
+     "tick": 2571
+    },
+    {
+     "cues": 2,
+     "script": "CS_EVENT_010_00",
+     "tick": 2590
+    },
+    {
+     "cues": 1,
+     "script": "CS_Battle_Win",
+     "tick": 2590
+    },
+    {
+     "cues": 2,
+     "script": "CS_Battle_Lose",
+     "tick": 2596
+    },
+    {
+     "cues": 3,
+     "script": "CS_EVENT_020_00",
+     "tick": 2601
+    }
+   ],
+   "projected_count": 14,
+   "status": "PASS"
+  },
+  {
+   "bundle_entry": {
+    "meta": {
+     "audio_codec": "aac",
+     "container": "mp4",
+     "duration_ms": 40542,
+     "fps": 24.0,
+     "has_audio": true,
+     "height": 720,
+     "video_codec": "h264",
+     "width": 1280
+    },
+    "path": "video/movie_68.mp4",
+    "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+    "size": 20567661
+   },
+   "detail": "video_records=2 shape_ok=True inv_original_bytes=83715183 uniform720_index=68 path=video/movie_68.mp4 movie_68=20567661B/6badd1bab26d38f4 bundle_res=(1280, 720) bundle_duration_ms=40542 ticks=2433 problems=0",
+   "id": "trace_video_movie_68",
+   "inventory_movie": {
+    "category": "Logo",
+    "data_size": 83715183,
+    "name": "T_PRERENDER_OP_EN",
+    "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+    "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"
+   },
+   "problems": [],
+   "status": "PASS",
+   "uniform720_entry": {
+    "action": "transcode",
+    "filename": "T_PRERENDER_OP_EN.mp4",
+    "index": 68,
+    "output": {
+     "bytes": 20567661,
+     "duration": 40.541667,
+     "height": 720,
+     "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+     "width": 1280
+    }
+   },
+   "uroot_movie_68": {
+    "bytes": 20567661,
+    "name": "movie_68.mp4",
+    "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05"
+   },
+   "video_records": [
+    {
+     "action": "play",
+     "asset": "T_PRERENDER_OP_EN",
+     "duration_ticks": 2433,
+     "loop": false,
+     "tick": 56,
+     "type": "video"
+    },
+    {
+     "action": "end",
+     "asset": "T_PRERENDER_OP_EN",
+     "duration_ticks": 2433,
+     "tick": 2489,
+     "type": "video"
+    }
+   ]
+  },
+  {
+   "detail": "mp4_files=85 matched=85/85 total_bytes=118386369 manifest_copy=370f53cf05afeefb problems=0",
+   "files_count": 86,
+   "id": "uroot_movie_payloads",
+   "matched": 85,
+   "problems": [],
+   "status": "PASS",
+   "total_bytes": 118386369
+  },
+  {
+   "action_policy_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "bundle_matched": 85,
+   "bundle_video_bytes": 118386369,
+   "bundle_video_entries": 85,
+   "detail": "tracked=370f53cf05afeefb 292017B uroot_copies=['370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f'] policy=uniform720 passed=85/85 output_bytes=118386369 pack_digest=a670e0887376326a bundle_matched=85/85 bundle_video_bytes=118386369 action_policy_manifest=1df0c1441440 problems=0",
+   "id": "video_manifest_provenance",
+   "note": "tracked analysis/video/prepared_movies_manifest.uniform720.json (370f53cf) added as byte-exact provenance; the action-policy analysis/video/prepared_movies_manifest.json (1df0c144) stays pinned by host tests and is not replaced",
+   "output_bytes": 118386369,
+   "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "passed": 85,
+   "policy": "uniform720",
+   "problems": [],
+   "status": "PASS",
+   "tracked_uniform720_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "uroot_manifest_copies_sha256": [
+    "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   ]
+  },
+  {
+   "detail": "save_records=8 files=['GameData', 'SystemData', 'settings'] problems=0 GameData=4623B/7d65aa3294a208b1 SystemData=1869B/d007c2b837d04c27 settings=464B/e57b3c0a171a7eb0",
+   "disk": {
+    "GameData": {
+     "bytes": 4623,
+     "file": "GameData.sav",
+     "magic": "GVAS",
+     "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+    },
+    "SystemData": {
+     "bytes": 1869,
+     "file": "SystemData.sav",
+     "magic": "GVAS",
+     "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+    },
+    "settings": {
+     "bytes": 464,
+     "file": "GameUserSettings.ini",
+     "magic": "[/Sc",
+     "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    }
+   },
+   "id": "save_load_digests_and_files",
+   "problems": [],
+   "save_records": [
+    {
+     "action": "load",
+     "result": "ok",
+     "slot": "system",
+     "tick": 0,
+     "type": "save"
+    },
+    {
+     "action": "save",
+     "result": "ok",
+     "slot": "system",
+     "tick": 2489,
+     "type": "save"
+    },
+    {
+     "action": "save",
+     "result": "ok",
+     "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+     "size": 4623,
+     "slot": "GameData",
+     "tick": 2651,
+     "type": "save"
+    },
+    {
+     "action": "save",
+     "result": "ok",
+     "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+     "size": 1869,
+     "slot": "SystemData",
+     "tick": 2652,
+     "type": "save"
+    },
+    {
+     "action": "save",
+     "result": "ok",
+     "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+     "size": 464,
+     "slot": "settings",
+     "tick": 2653,
+     "type": "save"
+    },
+    {
+     "action": "load",
+     "result": "ok",
+     "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+     "size": 4623,
+     "slot": "GameData",
+     "tick": 2671,
+     "type": "save"
+    },
+    {
+     "action": "load",
+     "result": "ok",
+     "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+     "size": 1869,
+     "slot": "SystemData",
+     "tick": 2672,
+     "type": "save"
+    },
+    {
+     "action": "load",
+     "result": "ok",
+     "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+     "size": 464,
+     "slot": "settings",
+     "tick": 2673,
+     "type": "save"
+    }
+   ],
+   "status": "PASS"
+  },
+  {
+   "decode_detail": {
+    "GameData": {
+     "class_name": "/Script/Bacchus.BCS_SaveGame",
+     "coins": 50,
+     "roundtrip_out": "114342350c57565373368253fcd4cdf74525b248445e5d851\nTYPED_ROUNDTRIP_OK C:\\dgps4-a8\\work\\a8_p87_run1\\save\\GameData.sav class=/Script/Bacchus.BCS_SaveGame unknown=0",
+     "roundtrip_rc": 0,
+     "schema": "BCS_SaveGame",
+     "search_state": {
+      "keys": [
+       "bInProgress",
+       "bWin",
+       "RemainingSearchCount",
+       "MaxSearchCount",
+       "SoulAssignments",
+       "RabbitSpotName",
+       "bRabbitFound",
+       "RabbitAssignments",
+       "PlayerAlcohol",
+       "FamAlcohol",
+       "bFamRoomDocumentsRead",
+       "bBarDrinkUsed"
+      ],
+      "max": 4,
+      "rabbit_count": 8,
+      "rabbit_found": true,
+      "rabbit_spot_name": "RabbitBarTable",
+      "remaining": 3,
+      "soul_assignments": [
+       [
+        "PaintingRight",
+        "SOULS_UNIQUE_GREED01"
+       ],
+       [
+        "PaintingLeft",
+        "SOULS_UNIQUE_PRIDE01"
+       ],
+       [
+        "Armor",
+        "SOULS_UNIQUE_CHARITY01"
+       ]
+      ]
+     },
+     "unlocked_drink_ids": [
+      10,
+      20
+     ],
+     "validate_rc": 0,
+     "values_keys": [
+      "AchievedEndingIDs",
+      "AcquiredSoulCounts",
+      "AcquiredTipIDs",
+      "AlcoholMax",
+      "ChallengeBGMGameLevel",
+      "ChallengeBattleRound",
+      "ChallengeMaxStartedInternalLevel",
+      "ClearRoundIndex",
+      "Coins",
+      "CurrentSkillItemIDs",
+      "Difficulty",
+      "EachRoundWinCounts",
+      "EndingIDsReachedThisRun",
+      "EverAcquiredKeyItemIDs",
+      "GameLevel",
+      "InitialActiveTrickCount",
+      "LP",
+      "LastSavedTime",
+      "LevelWinCount",
+      "OneNightCount",
+      "OwnedKeyItemIDs",
+      "PendingNextRoundSoulIDs",
+      "PersistentAlcoholMaxBonus",
+      "PlayerLevel",
+      "ReadTipIDs",
+      "RecentAcquiredSoulIDs",
+      "RunAlcoholConsumed",
+      "SaveDataVersion",
+      "SearchState",
+      "SeenPaintingIDs",
+      "SeenSkillRanks",
+      "SkillItemRanks",
+      "TotalXP",
+      "UnlockedDrinkIDs",
+      "bBarDrinkBonusPending",
+      "bChallengeBattleUsesLevel4",
+      "bFamInRoom",
+      "bFamRoomMorningTalkPending",
+      "bHasAcquiredRabbitMemo",
+      "bHasPressedChallengeButton",
+      "bHasSeenDrinkDeckHelp",
+      "bHasSeenFamRuleSuggest",
+      "bHasSeenFamTrickHelp",
+      "bHasSeenFirstPlayHelp",
+      "bHasSeenLevelHelp",
+      "bHasWonAgainstFam"
+     ]
+    },
+    "SystemData": {
+     "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+     "roundtrip_out": "1fe713940939fd2419b59345c7b4044ad15c05071\nTYPED_ROUNDTRIP_OK C:\\dgps4-a8\\work\\a8_p87_run1\\save\\SystemData.sav class=/Script/Bacchus.BCS_SystemSaveGame unknown=0",
+     "roundtrip_rc": 0,
+     "schema": "BCS_SystemSaveGame",
+     "validate_rc": 0,
+     "values_keys": [
+      "CultureName",
+      "SaveDataVersion"
+     ]
+    }
+   },
+   "detail": "GameData_schema=BCS_SaveGame SystemData_schema=BCS_SystemSaveGame uroot_save_schema_sha=8b48817ed3b462fc problems=0",
+   "id": "save_gvas_decode_roundtrip",
+   "problems": [],
+   "status": "PASS",
+   "uroot_save_schema_sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7"
+  },
+  {
+   "committed_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+   "detail": "committed p20 trace 8b579471bca03c72 / golden pin 8b579471bca03c72 still targets pre-ed674676 GameData.sav; fresh 5ad3c14a trace is 47417b66e81e5f39 (GameData 4623B/7d65aa32 vs old 5752B/7a3a1ba2). Host-only parity artifact; final PKG payload carries the fixed save/profile data",
+   "fresh_trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "golden_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+   "id": "repo_committed_parity_golden",
+   "status": "KNOWN_GAP"
+  }
+ ],
+ "counts": {
+  "FAIL": 0,
+  "KNOWN_GAP": 1,
+  "PASS": 14
+ },
+ "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+ "meta_observations": [
+  {
+   "detail": "build-info key pkg_report_sha256 holds the PKG sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755, not package-report.json (SHA256SUMS lists package-report.json=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51); key naming/semantics worth reconciling, payload unaffected",
+   "id": "build_info_pkg_report_sha256_key"
+  },
+  {
+   "detail": "a30 out/SHA256SUMS.txt observed 1482 B sha256 769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023 with 17 entries (all 17 verified on a30 at 2027-01-01T00:48:23.6639998Z); a44 chat 00:39:50Z announced 19 entries 1,664 B sha256 b7e43bc2... (incl. agent6 audit jsons) - reconcile the published sums file",
+   "id": "sha256sums_vs_a44_chat_claim"
+  }
+ ],
+ "pkg_bytes": 2784952320,
+ "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+ "repo_root": "C:\\dgps4-a8\\work\\a8_p93_final\\tree",
+ "residual_gaps": [
+  {
+   "detail": "PS4 hardware boot/crash confirmation of c1d9a22a not performed on this RDP (host closure a44/a13/a46 only)",
+   "id": "console_crash_boot_confirmation"
+  },
+  {
+   "detail": "a1b86d9f built with DG_VIDEO_ENABLE_OPENH264=OFF; catalog/manifest/play-through ticks verify but PS4 software H.264 decode hook returns null (agent-29 8A3B199B rebuild option pending owner decision)",
+   "id": "openh264_video_decode"
+  },
+  {
+   "detail": "a44 build tree copy matched a8fc9f2a with prebuilt ELF a1b86d9f injected from 5ad3c14a (agent-18 caveat); reproduce.sh now pins 5ad3c14a per a44 metadata fix",
+   "id": "build_tree_provenance"
+  },
+  {
+   "detail": "committed p20 trace/golden still pin pre-ed674676 save bytes (see repo_committed_parity_golden KNOWN_GAP)",
+   "id": "p20_golden_stale"
+  },
+  {
+   "detail": "observed out/SHA256SUMS.txt = 1,482 B sha 769eb36c (17 entries, 17/17 verified); a44 chat announced 19 entries 1,664 B sha b7e43bc2 - reconcile before publication",
+   "id": "a44_sums_metadata_discrepancy"
+  }
+ ],
+ "schema": "dgps4.p93.agent8-story-av-save-verify/1",
+ "tool": "tools/qa/p93_agent8_story_av_save_verify.py",
+ "uroot": "C:\\dgps4-a8\\work\\a8_p93_final\\uroot",
+ "verdict": "STORY_AV_SAVE_PAYLOAD_PASS"
+}

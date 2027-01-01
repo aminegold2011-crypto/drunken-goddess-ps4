@@ -16,3 +16,9 @@ data/**/*.json text eol=lf
 # Raw/binary golden images and documentation artifacts are pinned by SHA-256
 # and must stay byte-identical across checkouts.
 *.ppm -text
+
+# p93 agent-8: canonical uniform720 prepared-movies manifest used by the PS4
+# v2.1 staging (85/85 1280x720, output_bytes 118,386,369, pack_digest a670e088,
+# 292,017 B SHA-256 370f53cf...).  It was generated on Windows with CRLF line
+# endings and is pinned byte-for-byte; keep it out of the LF normalization.
+analysis/video/prepared_movies_manifest.uniform720.json -text
