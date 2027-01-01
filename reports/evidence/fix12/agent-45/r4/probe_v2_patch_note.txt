@@ -1,0 +1,6 @@
+probe v2 from origin/agent-23/help-fix12 @ b1dd7501 fails to compile on owner head f6a226f7:
+  fix12_lifecycle_probe.cpp:348: error: 'struct dg::progress::session::ProgressSnapshot' has no member named 'initial_lp'
+Because fix12c (a22/a48) removed ProgressSnapshot::initial_lp (LP ctor default is now 0).
+Local patch used only for re-running the probe: delete the single line snap.initial_lp = lp; at line 348.
+Patched probe result: 61/61 checks PASS (probe_v2_f6a.json).
+

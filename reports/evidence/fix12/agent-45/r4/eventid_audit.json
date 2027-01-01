@@ -1,0 +1,312 @@
+{
+  "schema": "fix12_agent57_event_id_audit/v1",
+  "constants": [
+    {
+      "name": "kShuffleStart",
+      "value": 1000,
+      "line": 62
+    },
+    {
+      "name": "kShuffleEnd",
+      "value": 1001,
+      "line": 63
+    },
+    {
+      "name": "kSkillMovieEnd",
+      "value": 1002,
+      "line": 64
+    },
+    {
+      "name": "kGlassSelected",
+      "value": 1003,
+      "line": 65
+    },
+    {
+      "name": "kGlassSelectedFam",
+      "value": 1004,
+      "line": 66
+    },
+    {
+      "name": "kGlassReturnToDeck",
+      "value": 1005,
+      "line": 67
+    },
+    {
+      "name": "kTurnEnd",
+      "value": 1006,
+      "line": 68
+    },
+    {
+      "name": "kDrank",
+      "value": 1007,
+      "line": 69
+    },
+    {
+      "name": "kCoinFlipFinish",
+      "value": 1008,
+      "line": 70
+    },
+    {
+      "name": "kCoolOffFinish",
+      "value": 1009,
+      "line": 71
+    },
+    {
+      "name": "kSkillItemHovered",
+      "value": 1010,
+      "line": 72
+    },
+    {
+      "name": "kSkillItemUnHovered",
+      "value": 1011,
+      "line": 73
+    },
+    {
+      "name": "kSkillItemSelected",
+      "value": 1012,
+      "line": 74
+    },
+    {
+      "name": "kInputNext",
+      "value": 1013,
+      "line": 77
+    },
+    {
+      "name": "kInputDown",
+      "value": 1014,
+      "line": 78
+    },
+    {
+      "name": "kInputUp",
+      "value": 1015,
+      "line": 79
+    },
+    {
+      "name": "kInputRight",
+      "value": 1016,
+      "line": 80
+    },
+    {
+      "name": "kInputLeft",
+      "value": 1017,
+      "line": 81
+    },
+    {
+      "name": "kInputInteract",
+      "value": 1018,
+      "line": 82
+    },
+    {
+      "name": "kGameOverRetry",
+      "value": 1019,
+      "line": 85
+    },
+    {
+      "name": "kGameOverTitle",
+      "value": 1020,
+      "line": 86
+    },
+    {
+      "name": "kReroll",
+      "value": 1021,
+      "line": 89
+    },
+    {
+      "name": "kCoinFlipPressed",
+      "value": 1023,
+      "line": 98
+    },
+    {
+      "name": "kGameOverSkipGrowth",
+      "value": 1022,
+      "line": 101
+    }
+  ],
+  "cases": [
+    {
+      "name": "kShuffleStart",
+      "tag": "Shuffle.Start",
+      "line": 37
+    },
+    {
+      "name": "kShuffleEnd",
+      "tag": "Shuffle.End",
+      "line": 38
+    },
+    {
+      "name": "kSkillMovieEnd",
+      "tag": "Skill.Movie.End",
+      "line": 39
+    },
+    {
+      "name": "kGlassSelected",
+      "tag": "Glass.Selected",
+      "line": 40
+    },
+    {
+      "name": "kGlassSelectedFam",
+      "tag": "Glass.Selected.Fam",
+      "line": 41
+    },
+    {
+      "name": "kGlassReturnToDeck",
+      "tag": "Glass.ReturnToDeck",
+      "line": 42
+    },
+    {
+      "name": "kTurnEnd",
+      "tag": "Turn.End",
+      "line": 43
+    },
+    {
+      "name": "kDrank",
+      "tag": "Drank",
+      "line": 44
+    },
+    {
+      "name": "kCoinFlipFinish",
+      "tag": "CoinFlip.Finish",
+      "line": 45
+    },
+    {
+      "name": "kCoolOffFinish",
+      "tag": "CoolOff.Finish",
+      "line": 46
+    },
+    {
+      "name": "kSkillItemHovered",
+      "tag": "SkillItem.Hovered",
+      "line": 47
+    },
+    {
+      "name": "kSkillItemUnHovered",
+      "tag": "SkillItem.UnHovered",
+      "line": 48
+    },
+    {
+      "name": "kSkillItemSelected",
+      "tag": "SkillItem.Selected",
+      "line": 49
+    },
+    {
+      "name": "kInputNext",
+      "tag": "Input.Next",
+      "line": 50
+    },
+    {
+      "name": "kInputDown",
+      "tag": "Input.Down",
+      "line": 51
+    },
+    {
+      "name": "kInputUp",
+      "tag": "Input.Up",
+      "line": 52
+    },
+    {
+      "name": "kInputRight",
+      "tag": "Input.Right",
+      "line": 53
+    },
+    {
+      "name": "kInputLeft",
+      "tag": "Input.Left",
+      "line": 54
+    },
+    {
+      "name": "kInputInteract",
+      "tag": "Input.Interact",
+      "line": 55
+    },
+    {
+      "name": "kGameOverRetry",
+      "tag": "GameOver.Retry",
+      "line": 56
+    },
+    {
+      "name": "kGameOverTitle",
+      "tag": "GameOver.Title",
+      "line": 57
+    },
+    {
+      "name": "kReroll",
+      "tag": "Reroll",
+      "line": 58
+    },
+    {
+      "name": "kCoinFlipPressed",
+      "tag": "BustPlayer.CoinFlip.Pressed",
+      "line": 59
+    },
+    {
+      "name": "kGameOverSkipGrowth",
+      "tag": "GameOver.SkipGrowth",
+      "line": 60
+    },
+    {
+      "name": "kAppQuit",
+      "tag": "App.Quit",
+      "line": 61
+    },
+    {
+      "name": "kMenuConfirm",
+      "tag": "Menu.Confirm",
+      "line": 62
+    },
+    {
+      "name": "kMenuCancel",
+      "tag": "Menu.Cancel",
+      "line": 63
+    },
+    {
+      "name": "kMenuPause",
+      "tag": "Menu.Pause",
+      "line": 64
+    }
+  ],
+  "checks": [
+    {
+      "name": "event_ids_unique",
+      "ok": true,
+      "detail": "all 24 numeric session event IDs distinct"
+    },
+    {
+      "name": "every_constant_named",
+      "ok": true,
+      "detail": "all 24 constants have event_type_name() cases"
+    },
+    {
+      "name": "every_case_declared",
+      "ok": true,
+      "detail": "every session_events:: case is declared in the header"
+    },
+    {
+      "name": "trace_tags_unique",
+      "ok": true,
+      "detail": "all 28 event_type_name() tags distinct"
+    },
+    {
+      "name": "pinned_ids",
+      "ok": true,
+      "detail": "pinned IDs hold: kShuffleStart=1000, kShuffleEnd=1001, kReroll=1021, kCoinFlipPressed=1023"
+    },
+    {
+      "name": "coin_flip_not_aliasing_1022",
+      "ok": true,
+      "detail": "kCoinFlipPressed=1023 (1022 reserved for F5 kGameOverSkipGrowth)"
+    },
+    {
+      "name": "f5_kGameOverSkipGrowth_distinct",
+      "ok": true,
+      "detail": "kGameOverSkipGrowth=1022 distinct from kCoinFlipPressed=1023"
+    }
+  ],
+  "summary": {
+    "checks": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "verdict": "PASS",
+  "header": "C:\\dgps4-a45\\work\\wt_a45_e831\\src\\gameplay\\main_game_session.h",
+  "cpp": "C:\\dgps4-a45\\work\\wt_a45_e831\\src\\gameplay\\main_game_session.cpp"
+}

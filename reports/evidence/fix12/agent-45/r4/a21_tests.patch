@@ -1,0 +1,169 @@
+diff --git a/tests/gameplay/test_main_game_session_results.cpp b/tests/gameplay/test_main_game_session_results.cpp
+index 57ba40ad..05b9f5fb 100644
+--- a/tests/gameplay/test_main_game_session_results.cpp
++++ b/tests/gameplay/test_main_game_session_results.cpp
+@@ -2387,3 +2387,164 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
+         DG_CHECK(rig.scripts->completed().empty());
+     }
+ }
++
++namespace {
++// ScriptRunner double that reports a missing/faulted script through OnFailed.
++// Original GA_MainGameState_GameOver routes OnCompleted @256/279, OnAborted
++// @320/343 and OnFailed @384/407 to the shared @508 completion block
++// (OnFailed_8AC13 @384 -> handler entry @489 -> fall-through @508).
++// MemoryScriptRunner never fails, so this exercises a synchronous runner
++// failure at GameOver entry via the distinct OnFailed continuation.
++class FailingScriptRunner final : public ScriptRunner {
++public:
++    void run_script(std::string_view script_id, bool async, ScriptDone done) override {
++        (void)script_id;
++        (void)async;
++        ++calls;
++        if (done) {
++            done();
++        }
++    }
++    void run_script(const ScriptRequest& request, ScriptDone done,
++                    ScriptDone on_aborted) override {
++        (void)done;
++        ++calls;
++        last_script = request.script_id;
++        last_async = request.async;
++        if (on_aborted) {
++            on_aborted();
++        }
++    }
++    void run_script(const ScriptRequest& request, ScriptDone done,
++                    ScriptDone on_aborted, ScriptDone on_failed) override {
++        (void)done;
++        ++calls;
++        last_script = request.script_id;
++        last_async = request.async;
++        if (on_failed) {
++            on_failed();
++        } else if (on_aborted) {
++            on_aborted();
++        }
++    }
++    int calls = 0;
++    std::string last_script;
++    bool last_async = false;
++};
++}  // namespace
++
++DG_TEST(fix12_f5_gameover_script_failure_runs_shared_completion_once) {
++    // OnFailed @384 -> @489 -> @508: even a missing/faulted CS_Battle_GameOver
++    // runs the WB_GameOver completion block exactly once through the distinct
++    // OnFailed continuation (not OnCompleted/OnAborted).
++    auto progress = std::make_shared<MemoryProgressService>();
++    progress->set_lp(0);
++    progress->set_run_alcohol_consumed(10);
++    progress->set_total_xp_and_level(0, 1);
++    auto presentation = std::make_shared<MemoryPresentationService>();
++    auto runner = std::make_shared<FailingScriptRunner>();
++    SessionDependencies deps;
++    deps.scripts = runner;
++    deps.progress = progress;
++    deps.presentation = presentation;
++    MainGameSession session(deps);
++    dg::core::StateMachine machine;
++    session.enter_state(machine, StateIndex::GameOver);
++    machine.step(1.0 / 60.0);
++    const SessionContext& ctx = *session.context();
++    DG_CHECK_EQ(runner->calls, 1);
++    DG_CHECK_EQ(runner->last_script, std::string("CS_Battle_GameOver"));
++    DG_CHECK(runner->last_async);
++    DG_CHECK(trace_has(ctx, "script_failed", "GameOver", "CS_Battle_GameOver"));
++    DG_CHECK(!trace_has(ctx, "script_completed", "GameOver", "CS_Battle_GameOver"));
++    DG_CHECK(!trace_has(ctx, "script_aborted", "GameOver", "CS_Battle_GameOver"));
++    DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver", "K@508 Create WB_GameOver_C"));
++    DG_CHECK(trace_has(ctx, "growth_transition", "GameOver", "xp_granted=10"));
++    DG_CHECK(trace_has(ctx, "add_battle_xp", "GameOver", "xp=10 total_xp=10 level=1"));
++    DG_CHECK(trace_has(ctx, "choice_dialog", "GameOver", "left=SYS_05BTN_END_000"));
++    DG_CHECK_EQ(presentation->count("show_widget"), 1);
++    DG_CHECK_EQ(presentation->count("choice_dialog"), 1);
++    DG_CHECK_EQ(progress->save_count(), 1);
++    DG_CHECK_EQ(progress->total_xp(), 10);
++    DG_CHECK_EQ(progress->get_run_alcohol_consumed(), 0);
++    DG_CHECK_EQ(trace_count(ctx, "wb_gameover_create", "GameOver"), 1);
++    DG_CHECK_EQ(trace_count(ctx, "async_save_data", "GameOver"), 1);
++    // WB_Choise exists after the completion, so Retry is live.
++    machine.events().push(session_events::kGameOverRetry);
++    machine.step(1.0 / 60.0);
++    DG_CHECK_EQ(machine.depth(), static_cast<std::size_t>(0));
++    DG_CHECK(trace_has(ctx, "transition", "GameOver",
++                       "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
++    DG_CHECK_EQ(progress->save_count(), 2);
++}
++
++DG_TEST(fix12_f5_gameover_deferred_completion_pause_window) {
++    auto trace_tick = [](const SessionContext& ctx,
++                         std::string_view action) -> std::uint64_t {
++        for (const SessionTraceEntry& entry : ctx.trace) {
++            if (entry.action == action) {
++                return entry.tick;
++            }
++        }
++        return 0;
++    };
++    {
++        // Script completes on a later tick; the pause seam opens at completion
++        // (ResetSkip @1082/SetSkipAvailable(true) @1114) and the next event
++        // phase can still consume SkipGrowth before OnFinishUpdate @4367.
++        Rig rig(SessionDependencies{}, false);
++        rig.ctx().growth_pause_after_start = true;
++        rig.progress->set_lp(0);
++        rig.progress->set_run_alcohol_consumed(30);
++        rig.progress->set_total_xp_and_level(0, 1);
++        rig.enter(StateIndex::GameOver);  // tick 1
++        rig.step(2);                      // ticks 2,3: script still pending
++        const SessionContext& ctx = rig.ctx();
++        DG_CHECK_EQ(rig.scripts->pending_count(), static_cast<std::size_t>(1));
++        DG_CHECK(!trace_has(ctx, "wb_gameover_create", "GameOver"));
++        DG_CHECK(!trace_has(ctx, "finish_update", "GameOver"));
++        rig.session.pump(rig.machine);  // OnCompleted at tick 3
++        DG_CHECK_EQ(rig.scripts->pending_count(), static_cast<std::size_t>(0));
++        DG_CHECK(trace_has(ctx, "wb_gameover_create", "GameOver", "K@508"));
++        DG_CHECK(trace_has(ctx, "skip_button", "GameOver",
++                           "ResetSkip @1082 SetSkipAvailable(true) @1114 "
++                           "skip_available=true"));
++        DG_CHECK(trace_has(ctx, "async_save_data", "GameOver", "K[32] AsyncSaveData"));
++        DG_CHECK(!trace_has(ctx, "finish_update", "GameOver"));
++        DG_CHECK_EQ(trace_tick(ctx, "wb_gameover_create"), 3ULL);
++        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 0);
++        DG_CHECK_EQ(rig.progress->total_xp(), 30);
++        DG_CHECK_EQ(rig.progress->player_level(), 2);
++        // SkipGrowth in the tick-4 event phase wins over the paused finish.
++        rig.push(session_events::kGameOverSkipGrowth);
++        rig.step();  // tick 4
++        DG_CHECK_EQ(trace_tick(ctx, "finish_update"), 4ULL);
++        DG_CHECK(trace_has(ctx, "growth_skip", "GameOver", "OnSkipRequested @4460"));
++        DG_CHECK(trace_has(ctx, "gauge_skip_to_end", "GameOver",
++                           "level=2 leveled_up=true"));
++        DG_CHECK(trace_has(ctx, "finish_update", "GameOver", "OnFinishUpdate @4367"));
++        DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 1);
++        DG_CHECK_EQ(rig.presentation->count("choice_dialog"), 1);
++        DG_CHECK_EQ(rig.progress->save_count(), 1);
++    }
++    {
++        // Same deferred completion without skip: OnFinishUpdate runs on the
++        // first update tick after completion (the seam is not dropped because
++        // the script completed several ticks after GameOver entry).
++        Rig rig(SessionDependencies{}, false);
++        rig.ctx().growth_pause_after_start = true;
++        rig.progress->set_lp(0);
++        rig.progress->set_run_alcohol_consumed(10);
++        rig.enter(StateIndex::GameOver);
++        rig.step(2);
++        rig.session.pump(rig.machine);  // completion at tick 3
++        const SessionContext& ctx = rig.ctx();
++        DG_CHECK_EQ(trace_tick(ctx, "wb_gameover_create"), 3ULL);
++        DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 0);
++        rig.step();  // tick 4
++        DG_CHECK_EQ(trace_tick(ctx, "finish_update"), 4ULL);
++        DG_CHECK_EQ(trace_count(ctx, "finish_update", "GameOver"), 1);
++        DG_CHECK_EQ(trace_count(ctx, "choice_dialog", "GameOver"), 1);
++        DG_CHECK_EQ(rig.progress->save_count(), 1);
++    }
++}

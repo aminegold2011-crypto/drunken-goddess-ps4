@@ -1,0 +1,189 @@
+{
+  "schema": "dgps4.fix12.agent45.r4-verification/1",
+  "helper": "agent-45",
+  "task": "fix12",
+  "round": 4,
+  "date": "2027-01-01",
+  "head_tested": {
+    "owner_branch": "origin/agent-20/fix12",
+    "commit": "f6a226f79b36752053781daa6dfc04982862a1cf",
+    "parents": [
+      "944774aafb052ecdc76db3520ec1f8e6021c8bef",
+      "6b9596ee8d1a145c2b3f450a0b3bb2a741d87fa7"
+    ],
+    "subject": "owner a20 WIP: merge a6 retry-save state machine (6b9596ee)",
+    "prior_round4_heads": [
+      "e831f24e",
+      "bab0a457"
+    ],
+    "merged_slices": [
+      "fix12e final bd369576 (dae73282)",
+      "fix12c 04cb1fcf LP residual + F6 witness ledger (944774aa)",
+      "a6 retry-save state machine 6b9596ee (f6a226f7)",
+      "a44 HideCoinUI x2 count (bab0a457)",
+      "a14 pin audit tool d63be065"
+    ]
+  },
+  "original_exe": {
+    "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "bytes": 151393064
+  },
+  "fresh_extraction": {
+    "out": "C:/dgps4-a45/work/a45_r4/ge_out",
+    "packages": 3651,
+    "load_failures": 0,
+    "root_unavailable": 0,
+    "data_files": 59,
+    "files": 60,
+    "bytes": 4656493
+  },
+  "build": {
+    "type": "Release Ninja mingw64 g++/gcc -DDG_BUILD_TESTS=ON -j 5",
+    "build_dir": "C:/dgps4-a45/work/a45_build_e831",
+    "worktree": "C:/dgps4-a45/work/wt_a45_e831",
+    "incremental_steps_from_bab0a457": 47,
+    "rc": 0,
+    "bin_exes": 123
+  },
+  "r15": {
+    "full_round": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "c187ff5fc44a2794",
+      "bytes": 37580,
+      "sha256": "2791dec3a3edcf854ee04bccd9aeecc5eaca9dc3e6d97d5486ee05b2df0a3766"
+    },
+    "seed12345": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "607f895985e17c6e",
+      "bytes": 37580,
+      "sha256": "04fa197db80f2e0dddeb8dded07db9689999c49b26a2e278d05b30f8cc4dd5d0"
+    },
+    "diff_vs_bab0a457": "only row 595 reset_progress_for_new_game lp=3 -> lp=0 and hash lines"
+  },
+  "p20_playthrough": {
+    "records": 770,
+    "body_records": 768,
+    "final_tick": 2795,
+    "final_screen": "load",
+    "ok": true,
+    "bytes": 106429,
+    "sha256": "bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2",
+    "deterministic_two_runs": true,
+    "validate_rc": 0,
+    "determinism_rc": 0,
+    "agent9_host_integration": {
+      "pass": true,
+      "result_line": "PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2 records=770"
+    },
+    "agent31_check_pass": true,
+    "agent47_audit": {
+      "pass_checks": "77/79",
+      "fails": [
+        "session.entries expected 597 got 598 (stale literal)",
+        "session.trace_hash expected a6ce4727d645f155 got c187ff5fc44a2794 (stale literal)"
+      ]
+    },
+    "committed_golden_stale": true
+  },
+  "ctest": {
+    "total": 204,
+    "passed": 198,
+    "failed": 6,
+    "failures": [
+      "gameplay.session_controller",
+      "dg_ps4_runtime_real_flow_tests",
+      "dg_ps4_runtime_engine_tests",
+      "dg_fix12_agent51_overkill_bridge_tests",
+      "dg_playthrough_tests",
+      "dg_playthrough_cli"
+    ],
+    "classification": "all 6 failures are stale r15/p20 pin literals expecting 597/153/a6ce4727d645f155 and p20 769/767/f1d10cba; actual merged 598/153/c187ff5fc44a2794 and p20 770/768/bedc572f"
+  },
+  "pin_audit": {
+    "verdict": "FAIL",
+    "tracked_pins_total": 39,
+    "tracked_pins_stale": 22,
+    "artifacts_stale": [
+      "analysis/gameplay/r15_full_round_trace.txt",
+      "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "analysis/parity/p20_trace_golden.json"
+    ],
+    "reference_flow_pins_stale": 5,
+    "reference_flow_pins_note": "NOT rewritten by fix12_pin_consistency_audit.py --refresh; must be hand-updated and reference flow evidence regenerated",
+    "reference_flow_run": "FAILS 2 oracle assertions (bar_round.completed entries/trace_hash, bar_round.step_events len) due to stale 597/a6ce literals at run_reference_flow.py:944/947/952 and test_p20_agent21_reference_flow.py:240/243",
+    "legacy_scan_entries": 10
+  },
+  "original_exe_audits": {
+    "p07_validate_exe": "OVERALL PASS (data 5/5, vectors 476/476, dossier 30/30, constants 111/111, exe fingerprints 88/88, data 14/14)",
+    "par03_boundary": {
+      "result_line": "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS\ndefect_by_class={\"M1\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M2\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M3\": {\"open\": 0, \"pass\": 1, \"total\": 1}, \"M5\": {\"open\": 0, \"pass\": 3, \"total\": 3}, \"M6\": {\"open\": 0, \"pass\": 1, \"total\": 1}}",
+      "rc": 0
+    },
+    "a43_conformance": {
+      "probe_summary": {
+        "MATCH": 197
+      },
+      "summary": {
+        "MATCH": 193
+      },
+      "vectors": 198,
+      "register_residuals": 5,
+      "mismatches": 0
+    },
+    "par03_independent_exe_audit": {
+      "result_line": "checks=216 passed=216 failed=0 verdict=PASS",
+      "schema": "dgps4.par03.independent-exe-audit.v1",
+      "verdict": null,
+      "checks": 216,
+      "passed": 216,
+      "failed": 0
+    }
+  },
+  "helper_probes": {
+    "probe_v2_a23": {
+      "original_compile": "FAILED on f6a226f7: fix12_lifecycle_probe.cpp:348 has no member initial_lp (removed by fix12c)",
+      "patched_only_initial_lp_line": true,
+      "summary": {
+        "checks": 61,
+        "passed": 61,
+        "failed": 0
+      }
+    },
+    "eventid_audit": "PASS",
+    "overkill_branch_audit": "17/17 PASS",
+    "script_command_spec": "PASS 81 script checks + 7 exe checks",
+    "condition_default_probe": "rc0 (see condition_probe.json)",
+    "f6_retry_open_level_options": "VERDICT PASS (see f6_retry/)"
+  },
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "real (F5 semantics/trace)",
+      "title": "GameOver CS_Battle_GameOver does not wire distinct OnFailed continuation",
+      "file": "src/gameplay/main_game_session.cpp:2694",
+      "evidence": "ctx.run_script(\"CS_Battle_GameOver\", true, on_done, ScriptRunArgs{}, on_done) passes 5 args (on_failed empty). StoryScriptRunner (story_script_runner.cpp:272) routes missing/faulted script to on_aborted when on_failed empty; SessionContext abort lambda records script_aborted instead of script_failed. Applying a21 test patch (029976d6 tests hunk) to f6a226f7 and rebuilding dg_gameplay_session_tests: 56/59 tests passed; fix12_f5_gameover_script_failure_runs_shared_completion_once FAIL 2 checks (trace_has script_failed false, !trace_has script_aborted false); see session_tests_with_a21_tests.txt.",
+      "fix": "a21 029976d6: pass on_done as 6th arg (on_failed) so failure records script_failed and runs shared @508 completion once; 029976d6 also adds pause-seam anchor flow->started_tick = sm.tick_index() in run_completion (latent; committed deferred test passes on f6a because pump is between ticks)."
+    },
+    {
+      "id": "D2",
+      "severity": "integration (final regen required)",
+      "title": "Pins stale on merged owner tree + ref-flow pins not covered by a14 --refresh",
+      "evidence": "22 tracked pin literals + 3 artifacts stale; 5 reference-flow literals stale and not rewritten by --refresh; run_reference_flow.py fails 2 oracle assertions.",
+      "fix": "run fix12_pin_consistency_audit.py --refresh on final tree, then update tests/parity/test_p20_agent21_reference_flow.py:240/243 and tools/parity/p20_agent21_reference_flow/run_reference_flow.py:944/947/952 to final entries/hash and regenerate analysis/parity/p20_agent21_reference_flow_evidence.json; update docs/evidence quoting 597/a6ce."
+    },
+    {
+      "id": "D3",
+      "severity": "helper-probe compile break",
+      "title": "a23 probe v2 uses removed ProgressSnapshot::initial_lp",
+      "evidence": "fix12c removed initial_lp (LP default 0); probe compile fails at fix12_lifecycle_probe.cpp:348; removing that line gives 61/61 PASS.",
+      "fix": "drop snap.initial_lp = lp; in source probe (agent-23/help-fix12) so final tree can rerun it."
+    }
+  ],
+  "blocked": [
+    "Live original runtime capture / PS4 console hardware evidence remains BLOCKED fleet-wide (no console capture possible); never marked PASS.",
+    "fix12a (a25), fix12b (a13), fix12d (a60 78cc11b1) owner branches not yet merged into origin/agent-20/fix12 at verification time; final pin regen must happen only after all are merged."
+  ]
+}
