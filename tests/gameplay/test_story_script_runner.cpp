@@ -1299,3 +1299,94 @@ DG_TEST(fix12_f7_gameover_state_decoded_ending_effects_use_clock) {
     DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
     DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
 }
+
+// fix12d helper agent-50: WB_GameOver On Retry/On Title navigation unloads the
+// ending level (OpenLevelBySoftObjectPtr LV_Sandbox_MainGame / Boot) and
+// destroys WB_Ending/WB_GameOver. The decoded CS_Battle_GameOver HideEnding is
+// queued behind Wait(2.0)+WaitNext (~2.1167 s on the state-machine clock); it
+// must be dropped by the navigation instead of firing later in the next run
+// that reuses the same MainGameSession/SessionContext.
+DG_TEST(fix12d_f7_retry_title_clears_pending_ending_effects) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    struct Case {
+        const char* name;
+        int ending_id;
+        dg::core::EventType nav;
+        bool retry;
+    };
+    const Case cases[] = {
+        {"Ending_01 Retry", 1, session_events::kGameOverRetry, true},
+        {"Ending_01 Title", 1, session_events::kGameOverTitle, false},
+        {"Ending_02 Retry", 2, session_events::kGameOverRetry, true},
+        {"GameOver Retry", -1, session_events::kGameOverRetry, true},
+        {"GameOver Title", -1, session_events::kGameOverTitle, false},
+    };
+    for (const Case& c : cases) {
+        auto runner = std::make_shared<StoryScriptRunner>(library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(1);
+        if (c.ending_id >= 0) {
+            rig.session.enter_ending(rig.machine, c.ending_id);
+        } else {
+            rig.session.enter_state(rig.machine, StateIndex::GameOver);
+        }
+        rig.step();
+        // Showing WB_Ending + the pending decoded HideEnding exist only for
+        // Ending_01 and GameOverState (Ending_02 suppresses Ending_01's
+        // decoded commands; see fix12_f7_ending_02_story_runner_matches_memory_runner).
+        const int shown_ending =
+            presentation_count(*rig.presentation, "show_widget", "WB_Ending");
+        DG_CHECK_EQ(shown_ending, c.ending_id == 2 ? 0 : 1);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+        rig.push(c.nav);
+        rig.step();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(rig.ctx().level_exited);
+        DG_CHECK_EQ(rig.progress->reset_count(), c.retry ? 1 : 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), c.retry ? 3 : 1);
+        // Next run reuses the same MainGameSession/SessionContext after the
+        // navigation request; no stale HideEnding may fire in the new run.
+        rig.session.enter_state(rig.machine, StateIndex::Start);
+        rig.step(140);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"),
+                    shown_ending);
+        DG_CHECK(rig.machine.depth() >= static_cast<std::size_t>(1));
+    }
+    {
+        // After Retry clears the old timeline, a later ending still schedules
+        // and executes its own HideEnding on the state-machine clock.
+        auto runner = std::make_shared<StoryScriptRunner>(library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(1);
+        rig.session.enter_ending(rig.machine, 1);
+        rig.step();
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        rig.session.enter_state(rig.machine, StateIndex::Start);
+        rig.step(140);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+        rig.session.enter_ending(rig.machine, 1);
+        rig.step();
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 2);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+        rig.step(130);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    }
+}
