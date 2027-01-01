@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-49",
   "branch": "agent-49/session-log",
-  "latest": "20270101T100849Z-sesd2f67",
-  "updated_at": "2027-01-01T10:08:52Z",
+  "latest": "20270101T103300Z-sesd2f42",
+  "updated_at": "2027-01-01T10:33:02Z",
   "seasons": [
     {
       "id": "20261231T134254Z-sesd33a9",
@@ -228,6 +228,20 @@
       "json": "history/20270101T100849Z-sesd2f67.json",
       "md_bytes": 645742,
       "json_bytes": 694397
+    },
+    {
+      "id": "20270101T103300Z-sesd2f42",
+      "archived_at": "2027-01-01T10:33:00Z",
+      "session_id": "ses_d2f42ae22ffeb1P0wSBU0hAH2p",
+      "title": "fix12b PS4 crash and lifecycle",
+      "reason": "free_limit_replace",
+      "run_id": "53117902067",
+      "session_updated": "2027-01-01T10:32:12Z",
+      "message_count": 60,
+      "md": "history/20270101T103300Z-sesd2f42.md",
+      "json": "history/20270101T103300Z-sesd2f42.json",
+      "md_bytes": 398475,
+      "json_bytes": 423575
     }
   ]
 }
