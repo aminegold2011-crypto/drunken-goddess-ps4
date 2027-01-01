@@ -1,0 +1,32 @@
+PASS event_ids_unique | all 24 numeric session event IDs distinct
+PASS every_constant_named | all 24 constants have event_type_name() cases
+PASS every_case_declared | every session_events:: case is declared in the header
+PASS trace_tags_unique | all 28 event_type_name() tags distinct
+PASS pinned_ids | pinned IDs hold: kShuffleStart=1000, kShuffleEnd=1001, kReroll=1021, kCoinFlipPressed=1023
+PASS coin_flip_not_aliasing_1022 | kCoinFlipPressed=1023 (1022 reserved for F5 kGameOverSkipGrowth)
+PASS f5_kGameOverSkipGrowth_distinct | kGameOverSkipGrowth=1022 distinct from kCoinFlipPressed=1023
+checks=7 passed=7 failed=0 verdict=PASS
+  id 1000 kShuffleStart            line 61
+  id 1001 kShuffleEnd              line 62
+  id 1002 kSkillMovieEnd           line 63
+  id 1003 kGlassSelected           line 64
+  id 1004 kGlassSelectedFam        line 65
+  id 1005 kGlassReturnToDeck       line 66
+  id 1006 kTurnEnd                 line 67
+  id 1007 kDrank                   line 68
+  id 1008 kCoinFlipFinish          line 69
+  id 1009 kCoolOffFinish           line 70
+  id 1010 kSkillItemHovered        line 71
+  id 1011 kSkillItemUnHovered      line 72
+  id 1012 kSkillItemSelected       line 73
+  id 1013 kInputNext               line 76
+  id 1014 kInputDown               line 77
+  id 1015 kInputUp                 line 78
+  id 1016 kInputRight              line 79
+  id 1017 kInputLeft               line 80
+  id 1018 kInputInteract           line 81
+  id 1019 kGameOverRetry           line 84
+  id 1020 kGameOverTitle           line 85
+  id 1021 kReroll                  line 88
+  id 1023 kCoinFlipPressed         line 97
+  id 1022 kGameOverSkipGrowth      line 100

@@ -523,6 +523,12 @@ void MemoryPresentationService::start_camera_fade(double seconds) {
     push("camera_fade", oss.str());
 }
 
+void MemoryPresentationService::set_bgm_volume(double volume) {
+    std::ostringstream oss;
+    oss << std::fixed << std::setprecision(2) << volume;
+    push("bgm_volume", oss.str());
+}
+
 void MemoryPresentationService::show_choice_dialog(const scoring::ChoiceDialogModel& dialog) {
     push("choice_dialog", choice_dialog_detail(dialog));
 }
@@ -647,6 +653,84 @@ void SessionContext::record_active(std::string_view action, std::uint64_t tick,
     record(action, active_trace_name(*this), tick, std::move(detail));
 }
 
+namespace {
+
+// The host harness auto-advances player-input waits (WaitNext/WaitConfirm/
+// WaitChoice/WaitEvent/external waits and non-auto dialogue) by one
+// StoryScriptRunner::Options::step_seconds step (default 0.1 s). The original
+// game waits for real player input there; the replay timeline mirrors the
+// runner's deterministic step so effects after a UI wait stay ordered after it
+// instead of collapsing onto the same tick.
+void apply_script_effect(SessionContext& ctx, const PendingScriptEffect& effect) {
+    if (effect.kind == "achieve_ending") {
+        // BCS_ChobiCommand_AchieveEnding.
+        if (effect.ending_id > 0 && ctx.progress) {
+            ctx.progress->achieve_ending(effect.ending_id);
+        }
+        return;
+    }
+    if (!ctx.presentation) {
+        return;
+    }
+    if (effect.kind == "show_ending") {
+        // BCS_ChobiCommand_ShowEnding (0x144d86610) applies the decoded
+        // Heading/Name/Voice text keys to the ending widget. ShowEnding x11 all
+        // carry T_ENDING_*, END_HEADING_*, END_*_VOICE and END_*
+        // (docs/gameplay/av_cues_recovered.md).
+        ctx.presentation->show_widget("WB_Ending");
+        if (!effect.heading_key.empty()) {
+            ctx.presentation->set_text("WB_Ending.Heading", effect.heading_key);
+        }
+        if (!effect.name_key.empty()) {
+            ctx.presentation->set_text("WB_Ending.Name", effect.name_key);
+        }
+        // Voice cue by key name convention (END_000_VOICE ->
+        // /Game/Bacchus/Audio/Voice/END_000_VOICE); the exe-level lookup is a
+        // documented hypothesis (av_cues_recovered.md).
+        if (!effect.voice_key.empty()) {
+            ctx.presentation->play_audio(effect.voice_key);
+        }
+    } else if (effect.kind == "hide_ending") {
+        ctx.presentation->hide_widget("WB_Ending");
+    } else if (effect.kind == "fade_in" || effect.kind == "fade_out") {
+        ctx.presentation->start_camera_fade(effect.duration);
+    } else if (effect.kind == "set_bgm_volume") {
+        if (effect.has_volume) {
+            ctx.presentation->set_bgm_volume(effect.volume);
+        }
+    }
+}
+
+}  // namespace
+
+void SessionContext::apply_script_effects_due() {
+    if (pending_script_effects.empty()) {
+        return;
+    }
+    // Order queued effects by their due time so effects from an earlier
+    // execution that waits longer do not jump ahead of a later short wait.
+    std::stable_sort(pending_script_effects.begin(), pending_script_effects.end(),
+                     [](const PendingScriptEffect& a, const PendingScriptEffect& b) {
+                         return a.due_seconds < b.due_seconds;
+                     });
+    const double now = current_seconds + 1e-9;
+    std::vector<PendingScriptEffect> due;
+    std::vector<PendingScriptEffect> remaining;
+    due.reserve(pending_script_effects.size());
+    remaining.reserve(pending_script_effects.size());
+    for (PendingScriptEffect& effect : pending_script_effects) {
+        if (effect.due_seconds <= now) {
+            due.push_back(std::move(effect));
+        } else {
+            remaining.push_back(std::move(effect));
+        }
+    }
+    pending_script_effects = std::move(remaining);
+    for (const PendingScriptEffect& effect : due) {
+        apply_script_effect(*this, effect);
+    }
+}
+
 void SessionContext::apply_script_execution_effects() {
     auto* story_runner = dynamic_cast<StoryScriptRunner*>(scripts.get());
     if (story_runner == nullptr) {
@@ -654,11 +738,13 @@ void SessionContext::apply_script_execution_effects() {
         // expose no decoded event stream.
         applied_script_runner = nullptr;
         applied_script_executions = 0;
+        pending_script_effects.clear();
         return;
     }
     if (applied_script_runner != scripts.get()) {
         applied_script_runner = scripts.get();
         applied_script_executions = 0;
+        pending_script_effects.clear();
     }
     if (applying_script_effects) {
         return;
@@ -676,60 +762,111 @@ void SessionContext::apply_script_execution_effects() {
         return value != nullptr && value->is_number() ? value->as_double()
                                                       : fallback;
     };
+    auto payload_bool = [](const dg::story::OutputEvent& event,
+                           std::string_view key, bool fallback) -> bool {
+        const dg::story::Json* value = event.payload.find(key);
+        return value != nullptr && value->is_bool() ? value->as_bool() : fallback;
+    };
+    // Host deterministic step for player-gated UI waits; read from the active
+    // runner so a custom step_seconds keeps the replay timeline consistent.
+    const double auto_advance_seconds = story_runner->options().step_seconds;
     // Re-read executions().size() each pass and copy the event list: a
     // presentation adapter may re-enter run_script and grow the runner's
     // execution vector while effects are applied (the nested call returns
     // early through the reentrancy guard and this outer loop consumes it).
     while (applied_script_executions < story_runner->executions().size()) {
         const std::size_t index = applied_script_executions++;
-        const std::vector<dg::story::OutputEvent> events =
-            story_runner->executions()[index].events;
+        const ScriptExecution& execution = story_runner->executions()[index];
+        if (suppress_decoded_ending_script_effects &&
+            execution.script == "CS_Battle_GameOver") {
+            // Ending_02 (CDO-only, Q2): retain the recorded sync call but do
+            // not apply Ending_01's decoded ending commands (AchieveEnding(1),
+            // WB_Ending END_HEADING_BAD, END_000_VOICE, FadeIn(0.5),
+            // SetBGMVolume(0.3), HideEnding) to ending id 2.
+            continue;
+        }
+        const std::vector<dg::story::OutputEvent> events = execution.events;
+        double cumulative_delay = 0.0;
+        bool blocked_by_wait = false;
+        auto queue_effect = [&](PendingScriptEffect effect) {
+            effect.due_seconds = current_seconds + cumulative_delay;
+            if (blocked_by_wait) {
+                pending_script_effects.push_back(std::move(effect));
+            } else {
+                apply_script_effect(*this, effect);
+            }
+        };
         for (const dg::story::OutputEvent& event : events) {
+            // Decoded wait barriers: CBS_Command_Wait / WaitScriptTime /
+            // WaitMovieTime carry Seconds (0 s returns Flow::Continue in
+            // ScriptVm::enter_timer_wait and is not a barrier); WaitNext /
+            // WaitConfirm / WaitChoice / WaitEvent / external waits and
+            // non-auto dialogue require a host advance. StoryScriptRunner
+            // auto-advances them synchronously; replay keeps ShowEnding and
+            // HideEnding ordered on the state-machine clock instead of
+            // firing them in the same call.
+            if (event.kind == "wait" || event.kind == "wait_script_time" ||
+                event.kind == "wait_movie_time") {
+                const double seconds = payload_number(
+                    event, "seconds", payload_number(event, "duration", 0.0));
+                if (seconds > 0.0) {
+                    cumulative_delay += seconds;
+                    blocked_by_wait = true;
+                }
+                continue;
+            }
+            if (event.kind == "wait_next" || event.kind == "wait_confirm" ||
+                event.kind == "wait_choice" || event.kind == "wait_event" ||
+                event.kind == "wait_pick_key_items" ||
+                event.kind == "wait_select_glass" ||
+                event.kind == "wait_camera_fade" ||
+                event.kind == "wait_fullscreen_movie") {
+                cumulative_delay += auto_advance_seconds;
+                blocked_by_wait = true;
+                continue;
+            }
+            if (event.kind == "dialogue" && !payload_bool(event, "auto", false)) {
+                cumulative_delay += auto_advance_seconds;
+                blocked_by_wait = true;
+                continue;
+            }
             if (event.kind == "achieve_ending") {
-                const int ending_id =
+                PendingScriptEffect effect;
+                effect.kind = event.kind;
+                effect.ending_id =
                     static_cast<int>(payload_number(event, "ending_id", 0.0));
-                if (ending_id > 0 && progress) {
-                    progress->achieve_ending(ending_id);
-                }
+                queue_effect(std::move(effect));
             } else if (event.kind == "show_ending") {
-                // BCS_ChobiCommand_ShowEnding (0x144d86610) applies the
-                // decoded Heading/Name/Voice text keys to the ending widget.
-                // ShowEnding x11 all carry T_ENDING_*, END_HEADING_*,
-                // END_*_VOICE and END_* (docs/gameplay/av_cues_recovered.md).
-                if (presentation) {
-                    presentation->show_widget("WB_Ending");
-                    const std::string heading_key =
-                        payload_string(event, "heading_key");
-                    if (!heading_key.empty()) {
-                        presentation->set_text("WB_Ending.Heading", heading_key);
-                    }
-                    const std::string name_key =
-                        payload_string(event, "name_key");
-                    if (!name_key.empty()) {
-                        presentation->set_text("WB_Ending.Name", name_key);
-                    }
-                    // Voice cue by key name convention (END_000_VOICE ->
-                    // /Game/Bacchus/Audio/Voice/END_000_VOICE); the exe-level
-                    // lookup is a documented hypothesis (av_cues_recovered.md).
-                    const std::string voice_key =
-                        payload_string(event, "voice_key");
-                    if (!voice_key.empty()) {
-                        presentation->play_audio(voice_key);
-                    }
-                }
+                PendingScriptEffect effect;
+                effect.kind = event.kind;
+                effect.heading_key = payload_string(event, "heading_key");
+                effect.name_key = payload_string(event, "name_key");
+                effect.voice_key = payload_string(event, "voice_key");
+                queue_effect(std::move(effect));
             } else if (event.kind == "hide_ending") {
-                if (presentation) {
-                    presentation->hide_widget("WB_Ending");
-                }
+                PendingScriptEffect effect;
+                effect.kind = event.kind;
+                queue_effect(std::move(effect));
             } else if (event.kind == "fade_in" || event.kind == "fade_out") {
-                if (presentation) {
-                    presentation->start_camera_fade(
-                        payload_number(event, "duration", 0.0));
+                PendingScriptEffect effect;
+                effect.kind = event.kind;
+                effect.duration = payload_number(event, "duration", 0.0);
+                queue_effect(std::move(effect));
+            } else if (event.kind == "set_bgm_volume") {
+                PendingScriptEffect effect;
+                effect.kind = event.kind;
+                effect.duration = payload_number(event, "duration", 0.0);
+                const dg::story::Json* volume = event.payload.find("volume");
+                if (volume != nullptr && volume->is_number()) {
+                    effect.has_volume = true;
+                    effect.volume = volume->as_double();
                 }
+                queue_effect(std::move(effect));
             }
         }
     }
     applying_script_effects = false;
+    apply_script_effects_due();
 }
 
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
@@ -858,6 +995,8 @@ public:
     EventResult handle_event(StateMachine& sm, const Event& event) final {
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
+        ctx.current_seconds = sm.elapsed();
+        ctx.apply_script_execution_effects();
         if (is_broadcast_echo(event)) {
             return EventResult::Consumed; // own SendGameplayEventToAll tag
         }
@@ -880,10 +1019,22 @@ public:
     // overlay becomes active again (for example SelectedGlassBoth after Cheer).
     void on_resume(StateMachine& sm) override { restore_active_context(sm); }
 
+    // Advance the decoded-script effect timeline (timed Wait / WaitNext
+    // barriers) on the state-machine clock. BustPlayerState and GameOverState
+    // override update() and call this base implementation first.
+    void update(StateMachine& sm, const TickContext& tick) override {
+        (void)tick;
+        SessionContext& ctx = *ctx_;
+        ctx.current_seconds = sm.elapsed();
+        ctx.apply_script_execution_effects();
+    }
+
 protected:
     void restore_active_context(StateMachine& sm) {
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
+        ctx.current_seconds = sm.elapsed();
+        ctx.apply_script_execution_effects();
         const StateSpec& spec = state_spec(index_);
         ctx.active_state = index_;
         ctx.current_phase = spec.phase;
@@ -905,6 +1056,8 @@ void begin_gameplay_state(SessionContext& ctx, StateIndex index, StateMachine& s
     ctx.active_state = index;
     ctx.current_phase = spec.phase;
     ctx.menu_blocked = spec.blocks_game_menu;
+    ctx.current_seconds = sm.elapsed();
+    ctx.apply_script_execution_effects();
     ctx.last_achievement_stat.clear();
     ctx.record("enter", spec.id, sm.tick_index());
     if (spec.blocks_game_menu) {
@@ -2130,6 +2283,7 @@ public:
     }
 
     void update(StateMachine& sm, const TickContext& tick) override {
+        SessionStateBase::update(sm, tick);
         if (phase_ != Phase::WaitingDelay) {
             return;
         }
@@ -2626,7 +2780,7 @@ public:
     }
 
     void update(StateMachine& sm, const dg::core::TickContext& tick) override {
-        (void)tick;
+        SessionStateBase::update(sm, tick);
         auto flow = flow_;
         if (!flow || !flow->paused_after_start || flow->finished) {
             return;
@@ -3078,7 +3232,15 @@ void run_ending_family(StateMachine& sm, const std::shared_ptr<SessionContext>& 
     // exactly once. The decoded script itself runs AchieveEnding(1),
     // ShowEnding(T_ENDING_000/END_HEADING_BAD/END_000_VOICE/END_000), FadeIn
     // and HideEnding (story_bundle.json cs_battle_gameover; agent-23 Kismet).
+    // Ending_02 is CDO-only (2 exports, no functions, Q2): it keeps the
+    // inherited-family sync call record, but CS_Battle_GameOver's decoded
+    // effects describe Ending_01 (id 1 / END_HEADING_BAD) and must not be
+    // applied to ending id 2. This keeps StoryScriptRunner consistent with
+    // MemoryScriptRunner (achieved=[2], no defeat WB_Ending overlay).
+    const bool previous_suppress = ctx.suppress_decoded_ending_script_effects;
+    ctx.suppress_decoded_ending_script_effects = ending_id != 1;
     ctx.run_script("CS_Battle_GameOver", false);
+    ctx.suppress_decoded_ending_script_effects = previous_suppress;
     // @563 Format 'Ending ID {ID}' (key A277EB524F4944BE08AEC28EB59328A1)
     // -> @654/@699 SetText.
     ctx.ending_id_text = "Ending ID " + std::to_string(ending_id);
@@ -3346,6 +3508,7 @@ void MainGameSession::enter_state(dg::core::StateMachine& machine, StateIndex in
 
 void MainGameSession::pump(dg::core::StateMachine& machine) {
     context_->current_tick = machine.tick_index();
+    context_->current_seconds = machine.elapsed();
     if (context_->scripts) {
         context_->scripts->pump();
         context_->apply_script_execution_effects();
