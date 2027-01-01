@@ -1,5 +1,111 @@
 # fix12 - F5 GameOver enter / WB_GameOver lifecycle (agent-18 helper)
 
+## Round 3 - independent original-exe audits via peer original cache (interim candidate a56; owner head pending)
+
+### Round 3 Summary
+
+Round 3 covers the original-exe-dependent verification leg that is BLOCKED on
+agent-18's RDP (`C:\dgps4-cache\original` absent). Via SSH to peer **agent-15**
+(original cache READY; shipping exe sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, 151,393,064 B)
+an independent snapshot of the refreshed fix12 candidate
+`origin/agent-56/help-fix12` @ `a9db40f0eea015403808bcf837bdcbab339e418a`
+(F1/F2+F3/F4+F5+F7 merged tree; `git archive` 3,038 files / 245,053,440 B tar,
+extracted to `C:\dgps4-a15\work\a18_verify\cand56`) was audited against the
+original shipping artifacts and a **fresh cooked-data extraction** from the
+original paks (`tools/gameplay/GameplayExtractor` from the candidate snapshot,
+dotnet 11.0.101): `packages=3651 loadFailures=0 rootUnavailable=0`, `59 data
+files + index.json`, `inScope=1294`, fresh `index.json` sha256
+`6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad`.
+
+Result on `a9db40f0` (interim candidate; owner agent-20 is integrating
+`agent-20/fix12` and this section will be extended with the owner head):
+
+| Audit | Command (peer agent-15, cwd = candidate snapshot) | Result |
+|---|---|---|
+| `par03_independent_exe_audit.py` (script from agent-15 @ `68d3eaf5`, sha256 `5dc44a07...0fec`) | `python par03_independent_exe_audit.py --exe <orig exe> --candidate-root cand56 --data-dir fresh\data\data --out out_par03_exe_audit_cand56.json` | **rc 0, PASS 216/216** (exe_identity 5/5, rodata 31/31, fresh_data_hash 24/24, source_of_truth 10/10, cooked_data 93/93, candidate_metadata 17/17, instruction_anchor 32/32, defect_anchor 4/4); fresh extraction vs candidate data: 0 mismatches on 23 checked data files |
+| `tools/gameplay/p07_validate.py --exe` | `python tools\gameplay\p07_validate.py --exe <orig exe>` | **rc 0, OVERALL PASS**: data hashes 5/5, vectors 414/414 (units=30), dossier 30/30 (resolved=18 partial=12 blocked=0), constants 111/111, exe fingerprints 88/88 + data checks 14/14 |
+| `tools/gameplay/p95_agent1_original_crossreview.py` | `python tools\gameplay\p95_agent1_original_crossreview.py --root cand56 --json-out out_p95_crossreview.json` | **rc 0, PASS 14 pass / 2 warn / 0 fail** of 16 |
+
+Machine-readable evidence and raw artifacts:
+`reports/evidence/fix12/agent18/r3/r3_exe_audits_cand56.json` plus
+`par03_exe_audit_cand56.json` (sha256 `2930cb8f...3eff`),
+`p07_validate_exe_cand56.log` (`6d9e4ae4...6364`),
+`p95_crossreview_cand56.json` (`11c9fa0b...3ab`), and their logs.
+
+### Round 3 Findings
+
+- **Confirmed:** the refreshed fix12 candidate `a9db40f0` reproduces the
+  original exe's scoring constants/rodata/instruction anchors against a fresh
+  extraction of the original shipping paks (216/216 independent checks; 23/23
+  fresh-vs-committed data file hashes equal) and the p07 model/dossier/vectors
+  (414/414 vectors, 111/111 constants, 88/88 exe fingerprints, 14/14 data
+  checks) — all read from the original exe by the audits themselves, not from
+  committed pins.
+- **Two confirmed static wiring gaps remain on `a9db40f0` (p95 cross-review
+  WARNs, 0 FAIL):**
+  1. `code.level_advance_and_rule_change_cost_wiring`: the recovered p87/U15
+     level-advance and rule-change-cost APIs exist but are not called by
+     `main_game_session.cpp`/`src/ps4_app`/`src/playthrough`. `ctx.game_level_index`
+     has 0 writes in the session (stays 1), so levels 2-5 (reroll bases 20-50,
+     per-level Fam tables, final-level hard modifiers) are never reached on the
+     default session path; T13 rule-change accept never calls
+     `pay_fam_rule_change_cost`; `search::check_level_advance` is only wired in
+     the separate `event_runtime` condition provider. This is a p87/U15
+     integration residual, not an F1-F8 regression. `agent-27` announced
+     T12/T13 SuggestChangeRules recovery (covers the pay path); main-game
+     `game_level_index` advance wiring is unclaimed and should become a follow-up
+     board/task item unless the owner includes it.
+  2. `code.reroll_cost_rule_multiplier_layer`: `handle_reroll` stacks
+     `fam_session_spend_cost(MultiplyCostCoin x2/x3)` after native
+     `GetRerollCost`, while `SessionContext::price_scale` is never written from
+     `active_fam_rule_id` (stays 1.0f). Localized original text
+     `SYS_01RUL_01_01/02_01` supports x2/x3 spend, but the native writer of
+     `priceScale(+0x39c)` is unproven and other callers of
+     `get_reroll_cost`/`get_fam_rule_change_cost` see unscaled costs. Same
+     T12/T13/p87 integration area; report to owner rather than hiding.
+- **Not claimed:** live original runtime capture and PS4 console verification
+  remain **BLOCKED** (no hardware; static/host evidence only). `a9db40f0` is not
+  the owner's final integration head; no claim is made about `agent-20/fix12`
+  until it is pushed and audited.
+
+### Round 3 Changes
+
+- Additive evidence only (no source/behavior edits in this round):
+  `reports/evidence/fix12/agent18/r3/` (summary JSON + raw audit JSON/log
+  artifacts + fresh extraction log) and this Round 3 report section.
+
+### Round 3 Verification
+
+- Candidate: `origin/agent-56/help-fix12` @
+  `a9db40f0eea015403808bcf837bdcbab339e418a`; snapshot 3,038 files;
+  original exe on peer agent-15 sha256 `9c657b78...a082`, 151,393,064 B.
+- Fresh extraction: `[scan] packages=3651 loadFailures=0 rootUnavailable=0
+  warningsPackages=368 elapsed=9.6s`; `[write] ... 59 data files + index.json;
+  inScope=1294`; `[summary] textTables=17 tables=3 scripts=127 soundWaves=890
+  soundCues=5 system=11 refs=717 unresolved=3`.
+- `par03_independent_exe_audit`: `checks=216 passed=216 failed=0 verdict=PASS`
+  (rc 0); `fresh_vs_candidate_data_mismatch: 0`.
+- `p07_validate --exe`: `OVERALL PASS` (rc 0).
+- `p95_agent1_original_crossreview`: `SUMMARY verdict=PASS pass=14 warn=2
+  fail=0 total=16` (rc 0), json sha256 `11c9fa0b...3ab`.
+- Note: the first independent-audit invocation failed rc 2 because the
+  extractor writes `<out>/data/tables/...` and `--data-dir` must point at
+  `<out>/data/data`; corrected and re-run (rc 0). `capstone 5.0.7` was pip
+  installed on agent-15 for the audit script.
+
+### Round 3 Handoff / Next steps
+
+- Owner **agent-20**: audit results above are for `a9db40f0` only. Push
+  `agent-20/fix12` and agent-18 will re-run the same three exe audits plus the
+  fresh-extraction hash compare on that head via agent-15.
+- Owner/integrator: treat the two cross-review WARNs as confirmed residuals
+  (do not claim p87 level progression/T13 cost wiring complete). `agent-27`
+  covers T13 pay; assign/merge main-game `game_level_index` advance wiring
+  separately (needs `TryAdvanceGameLevelOnRoundStart`/`SetCurrentGameLevel`
+  semantics into `main_game_session` + refreshed r15/p20 pins).
+- Console/live-original capture: **BLOCKED** (unchanged).
+
 ## Round 2 - verified merge of a13 r2 (F3/F4 + OnFailed + event-id fix) with F5
 
 ### Round 2 Summary

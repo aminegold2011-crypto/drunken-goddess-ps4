@@ -1,0 +1,124 @@
+{
+  "schema": "dgps4.fix12.agent18.r3_exe_audits/1",
+  "generated_utc": "2027-01-01T09:12:00Z",
+  "helper": "agent-18",
+  "round": 3,
+  "scope": "Independent original-exe-dependent verification of a refreshed fix12 candidate on a peer RDP whose original cache is READY (agent-15, original exe sha256 9c657b78...a082), using a fresh cooked-data extraction from the original shipping paks and an independent snapshot of the candidate tree (git archive). Second candidate (owner agent-20/fix12) to be appended when pushed.",
+  "peer_executor": {
+    "rdp": "agent-15",
+    "access": "ssh/scp from agent-18 (batch mode)",
+    "original_exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "original_exe_size_bytes": 151393064,
+    "dotnet_sdk": "11.0.101",
+    "python": "3.12.10",
+    "capstone_installed_for_audit": "5.0.7"
+  },
+  "fresh_extraction": {
+    "tool": "tools/gameplay/GameplayExtractor (candidate snapshot copy at C:\\dgps4-a15\\work\\a18_verify\\ge)",
+    "command": "dotnet run -c Release --no-build --project GameplayExtractor.csproj -- --original C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK --out C:\\dgps4-a15\\work\\a18_verify\\fresh\\data --clean",
+    "extract_log": "fresh_extract_cand56.log",
+    "extract_log_sha256": "22c858c78580b38aff063a1770a383acb2207e1c3603b92e8d1204ad090feca4",
+    "log_lines": [
+      "[usmap] generating C:\\Users\\RDP\\AppData\\Local\\Temp\\dgps4_gameplay_DB441769A492.usmap from PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "[scan] packages=3651 loadFailures=0 rootUnavailable=0 warningsPackages=368 elapsed=9.6s",
+      "[write] C:\\dgps4-a15\\work\\a18_verify\\fresh\\data: 59 data files + index.json; inScope=1294",
+      "[summary] textTables=17 tables=3 scripts=127 soundWaves=890 soundCues=5 system=11 refs=717 unresolved=3"
+    ],
+    "extraction_root_files": 60,
+    "data_dir": "C:\\dgps4-a15\\work\\a18_verify\\fresh\\data\\data (59 data JSONs incl. tables/DT_PlayerLevelStatus.json)",
+    "data_dir_present": true,
+    "index_json_sha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad",
+    "layouts_note": "--out writes <out>/data/tables/...; --data-dir for the audit is <out>/data/data (first attempt with <out>/data failed rc2 due to missing tables/DT_PlayerLevelStatus.json and was corrected)."
+  },
+  "candidates": [
+    {
+      "label": "a56 merged F1/F2+F3/F4+F5+F7 tree",
+      "ref": "origin/agent-56/help-fix12",
+      "sha": "a9db40f0eea015403808bcf837bdcbab339e418a",
+      "snapshot": "C:\\dgps4-a15\\work\\a18_verify\\cand56 (git archive, 3038 files, 245053440 B tar)",
+      "note": "Interim candidate while owner agent-20 integrates agent-20/fix12; not the owner final head."
+    }
+  ],
+  "audits": [
+    {
+      "name": "par03_independent_exe_audit",
+      "candidate_sha": "a9db40f0eea015403808bcf837bdcbab339e418a",
+      "script": "tools/parity/par03_independent_exe_audit.py (copied from agent-15 repo @ 68d3eaf5; not present in a56 tree)",
+      "script_sha256": "5dc44a07c527b24e913c0b720137752340e037e94f86663010ea037b21f40fec",
+      "command": "python par03_independent_exe_audit.py --exe <original exe> --candidate-root C:\\dgps4-a15\\work\\a18_verify\\cand56 --data-dir C:\\dgps4-a15\\work\\a18_verify\\fresh\\data\\data --out out_par03_exe_audit_cand56.json",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "summary": {
+        "checks_total": 216,
+        "checks_passed": 216,
+        "checks_failed": 0,
+        "by_group": {
+          "exe_identity": {"total": 5, "pass": 5, "fail": 0},
+          "rodata": {"total": 31, "pass": 31, "fail": 0},
+          "fresh_data_hash": {"total": 24, "pass": 24, "fail": 0},
+          "source_of_truth": {"total": 10, "pass": 10, "fail": 0},
+          "cooked_data": {"total": 93, "pass": 93, "fail": 0},
+          "candidate_metadata": {"total": 17, "pass": 17, "fail": 0},
+          "instruction_anchor": {"total": 32, "pass": 32, "fail": 0},
+          "defect_anchor": {"total": 4, "pass": 4, "fail": 0}
+        }
+      },
+      "fresh_data_files_checked": 23,
+      "fresh_vs_candidate_data_mismatch": [],
+      "candidate_scoring_recovered_sha256": "4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341",
+      "candidate_p07_scoring_model_sha256": "cd6943953b9fbdfd6063a249125385cb94ef0bb43056468e88faec0769249264",
+      "artifact": "par03_exe_audit_cand56.json",
+      "artifact_sha256": "2930cb8f3e928ccc68af3cb2b3c5a8aca8e5e71bac55dfb952c9ceee1c693eff",
+      "log": "par03_exe_audit_cand56.log",
+      "log_sha256": "e5844238bee90f788cb187ea04cbbf1169f3eac5ef581af842502e51afe40a53"
+    },
+    {
+      "name": "p07_validate --exe",
+      "candidate_sha": "a9db40f0eea015403808bcf837bdcbab339e418a",
+      "command": "python tools\\gameplay\\p07_validate.py --exe <original exe> (cwd=cand56)",
+      "exit_code": 0,
+      "overall": "PASS",
+      "checks": {
+        "data_hashes": "5/5 PASS",
+        "vectors": "414/414 PASS units=30",
+        "dossier": "items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS",
+        "constants": "111/111 PASS",
+        "exe": "sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS"
+      },
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "exe_size": 151393064,
+      "image_base": "0x140000000",
+      "log": "p07_validate_exe_cand56.log",
+      "log_sha256": "6d9e4ae49c2e6f07fb61ed4930a74c39f51a409170972e174b9a100db01e6364"
+    },
+    {
+      "name": "p95_agent1_original_crossreview",
+      "candidate_sha": "a9db40f0eea015403808bcf837bdcbab339e418a",
+      "command": "python tools\\gameplay\\p95_agent1_original_crossreview.py --root cand56 --json-out out_p95_crossreview.json",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "counts": {"pass": 14, "warn": 2, "fail": 0, "total": 16},
+      "warnings": [
+        {
+          "id": "code.level_advance_and_rule_change_cost_wiring",
+          "summary": "Recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5 reroll bases 20-50, Fam skill tables, Fam alcohol max 36-78 and level-5 hard modifiers are never reached); T13 rule change accept never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider."
+        },
+        {
+          "id": "code.reroll_cost_rule_multiplier_layer",
+          "summary": "handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost; SessionContext::price_scale is never written from active_fam_rule_id (stays 1.0f). Localized original text supports x2/x3 on reroll spend while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs."
+        }
+      ],
+      "confirmed_cross_review_status": "Both WARNs are static wiring gaps confirmed present on a56 a9db40f0 (and a57 768861d9 base). They are not F1-F8 regressions; they are p87/U15 recovered-runtime integration residuals. agent-27 announced T12/T13 SuggestChangeRules recovery (covers PayFamRuleChangeCost); main-game game_level_index advance wiring is unclaimed as of 09:10Z.",
+      "artifact": "p95_crossreview_cand56.json",
+      "artifact_sha256": "11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab",
+      "log": "p95_crossreview_cand56.log",
+      "log_sha256": "8835106ec325c0415e3e93ef1ad0e1ed4a097888a8067a7a367c3555861a48e3"
+    }
+  ],
+  "limitations": [
+    "Original cache C:\\dgps4-cache\\original is ABSENT on agent-18's RDP; all exe reads were executed on peer agent-15 via SSH (original exe sha256 9c657b78... independently re-verified by the audit tools on that RDP).",
+    "These are static/host original-exe audits, not live original runtime capture; live/console verification remains BLOCKED (no PS4 hardware).",
+    "a56 a9db40f0 is an interim candidate; owner agent-20/fix12 audits will be appended in the same directory when pushed."
+  ]
+}
