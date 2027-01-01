@@ -1,0 +1,105 @@
+{
+  "task": "tam13",
+  "helper": "agent-27",
+  "role": "helper",
+  "branch": "agent-27/help-tam13",
+  "date_utc": "2027-01-01",
+  "slice": "ActionListPanel.cs (first slice; ArinRequest.cs not started this session)",
+  "il_source": {
+    "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+    "bytes": 3726848,
+    "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+    "note": "Same 3,726,848 B IL variant used by tam13 helpers a11/a18; owner README cites the 3,724,800 B variant 2B28D301...; IL examined here matches the recovered method bodies used by prior tam12/tam13 notes.",
+    "tools": [
+      "ilspycmd 11.3.0.10298 (IL dump C:\\taming\\il\\out\\ActionListPanel.il, C# decompile C:\\taming\\out\\alp_ilspy.cs)",
+      "scene MassageRoom.unity serialized ActionListPanel fields (host-only)"
+    ]
+  },
+  "compiler": {
+    "harness": "C:\\taming\\tools\\compile_real.py (calibrated copy of taming/tam13/tools/compile_real.py)",
+    "csc": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "sources": 388,
+    "refs": 167,
+    "refs_dir": "C:\\taming\\unityrefs\\refs2 (166 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+  },
+  "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\cand --log C:\\taming\\out\\cand.log --json C:\\taming\\out\\cand.json --out-dll C:\\taming\\out\\cand.dll",
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 12245,
+    "files_with_errors": 118,
+    "files_zero_error": 270,
+    "files_zero_error_zero_markers": 249
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 11916,
+    "files_with_errors": 117,
+    "files_zero_error": 271,
+    "files_zero_error_zero_markers": 250
+  },
+  "delta": {
+    "errors": -329,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1
+  },
+  "files": [
+    {
+      "file": "ActionListPanel.cs",
+      "repo_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs",
+      "helper_copy": "taming/tam13/helpers/agent-27/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs",
+      "bytes": 17869,
+      "lines": 537,
+      "sha256": "8f6b3b53ae480f663c70c3f808db5a64736769b129337157f6ed50cf2eea2a49",
+      "baseline_errors": 329,
+      "baseline_markers": 534,
+      "after_errors": 0,
+      "after_markers": 0,
+      "active_marker_scan": 0,
+      "compiler_diagnostic_lines_for_file": 0,
+      "hypotheses_count": 16,
+      "no_cpp2il_markers": true
+    }
+  ],
+  "regressions": {
+    "per_file_errors": [],
+    "per_file_markers": []
+  },
+  "il_recovered": [
+    "CustomEntry struct layout and all 26 serialized/private fields preserved (names, types, attributes, [Header]/[Tooltip] text)",
+    "Constructor field initializers from IL .ctor: headerFontSize=30, levelFontSize=18, headerWidth=370f, headerSpacing=14f, gaugeSize=(140,16), headerBottomSpacing=10f, dividerThickness=2f, resetButtonSize=(86,34), resetFontSize=18, footerButtonSize=(140,46), footerMargin=(16,16), footerFontSize=24, entrySpacers=new List<GameObject>()",
+    "Awake: Instance=this; BuildHeader(); Hide(). OnDestroy: if (Instance==this) Instance=null",
+    "IsOpen/ContentRect/CurrentPart property logic",
+    "ShowPart: early Hide() when currentPart==partKey; content.SetActive(true); ClearEntries(); pose=bodyPoseController.CurrentPosePath; MassageActionTable.GetActions(pose,partKey); exact warning string; isSelf=partKey==\"self\"; unlockedLevel via MassageStateManager.Instance.State.GetUnlockedLevel; canUnlock self=(nowPlayer.m>=unlockM) else (number<=unlockedLevel); unlocked=canUnlock&&!DemoLocked; isNew=!isSelf&&unlocked&&IsNewAction(partKey,number); merged Instantiate+Setup call (key,unlocked,level,newPart,number,demoLocked); tail SetKey(\"part_\"+partKey), color, SetLevelVisible(!isSelf), SetHeaderTools(null), footer hide + onFooter=null, RefreshLevel(!isSelf), currentPart=partKey",
+    "ShowCustomEntries: Activate+ClearEntries; items loop with AddEntrySpacer when spaceBefore; Instantiate+SetupCustom(entry.key,onClick,interactable,suffix,onPress,onRelease); null-guarded partName.SetKey(titleKey)+color, levelLabel/expGauge hide, SetHeaderTools(onReset), footer hide+onFooter=null, currentPart=null",
+    "SetFooterButton/SetFooterInteractable/SetResetInteractable/SetHeaderTools/SetTitleColor/SetLevelVisible/Hide exact control flow and null guards",
+    "RefreshLevel: GetLevel/IsMaxLevel format \"Lv.{0} MAX\"/\"Lv.{0}\", LanguageManager.GetCurrentFont()!=null -> levelLabel.font, GetExpToNext>0 gate, fallback 1f, anchorMax update, enabled = (!(fill<0) && !(fill==0))",
+    "ClearEntries: GetComponentsInChildren<ActionEntryButton>(true), deactivate+Destroy each, deactivate+Destroy non-null spacers, entrySpacers.Clear()",
+    "AddEntrySpacer: entryPrefab.transform as RectTransform -> rect; new GameObject(\"EntrySpacer\", RectTransform, LayoutElement); SetParent(entryContainer,false); sizeDelta; preferredHeight/minHeight=size.y; flexibleHeight=0f; entrySpacers.Add",
+    "BuildHeader: new GameObject(\"PartHeader\", RectTransform, HorizontalLayoutGroup, LayoutElement); SetParent(entryContainer,false); SetAsFirstSibling; childAlignment=MiddleLeft; spacing=headerSpacing; childControlWidth/Height=true; childForceExpandWidth/Height=false; headerHeight=headerFontSize*1.6f; explicit preferredWidth=headerWidth & preferredHeight; PartName label + LocalizedText; Level label; ExpGauge Image+LayoutElement (color gaugeBackColor, raycastTarget=false, preferredWidth/Height=gaugeSize); FillArea; Fill Image (gaugeFillColor, raycastTarget=false); BuildHeaderTools(header.transform, headerHeight); HeaderSpacer at sibling index 1 with preferredHeight/minHeight=headerBottomSpacing",
+    "BuildHeaderTools: Divider GameObject Image+LayoutElement ignoreLayout=true, parented to row, raycastTarget=false, color dividerColor; ResetButton GameObject Image+Button+LayoutElement ignoreLayout=true, RoundedSprite.Apply(radius=resetButtonSize.y*0.5f), resetButtonColor, colors=ColorBlock.defaultColorBlock, onClick invoke onReset, ButtonHoverScale.selectable, ButtonLabelDim.AddTo, label CreateLabel(resetFontSize, resetTextColor) alignment MiddleCenter, stretch anchors/offsets, AddComponent<LocalizedText>().SetKey(\"sm_reset\"), SetHeaderTools(null)",
+    "BuildFooterButton: content==null guard; FooterButton GameObject Image+Button+LayoutElement ignoreLayout=true parented to content; RoundedSprite.Apply(footerButtonSize.y*0.5f); footerButtonColor; onClick invoke onFooter; ButtonHoverScale+ButtonLabelDim; Label CreateLabel(footerFontSize, footerTextColor) alignment MiddleCenter, fontStyle Bold, stretch anchors/offsets, footerLabel=AddComponent<LocalizedText>()",
+    "CreateLabel: new GameObject(objectName, RectTransform, Text); SetParent(parent,false); font=Resources.GetBuiltinResource<Font>(\"LegacyRuntime.ttf\"); fontSize; color; alignment MiddleLeft; horizontalOverflow Overflow; raycastTarget=false"
+  ],
+  "hypotheses": [
+    "Color field initializers (ctor colors lost to static-address loads in recovered IL): values taken from serialized ActionListPanel fields in MassageRoom.unity YAML",
+    "ShowPart Setup(newPart,number,demoLocked) locals clobbered in IL; reconstructed as isNew ? partKey : null, isNew ? info.number : 0, isNew && info.DemoLocked; gating order confirmed by IL branch at IL_049a -> IL_0776",
+    "ShowCustomEntries titleColor fallback to partNameColor when titleColor is null (Color? handling damaged in IL)",
+    "RefreshLevel fill fraction: IL shows int32-typed div stored to a float slot; reconstructed as float division (float)exp/(float)expToNext. anchorMax Vector2 constant lost; inferred new Vector2(fill, 1f)",
+    "AddEntrySpacer size vector lost except 0f constants; inferred new Vector2(0f, rect.height) and sizeDelta=size (preferredHeight/minHeight confirmed by IL)",
+    "BuildHeader sizeDelta vector lost; inferred new Vector2(headerWidth, headerHeight); FillArea and Fill stretch anchors/offsets lost; inferred full stretch",
+    "HeaderSpacer sizeDelta and flexibleHeight constant lost; inferred sizeDelta=(0,headerBottomSpacing), flexibleHeight=0f (preferredHeight/minHeight confirmed)",
+    "BuildHeaderTools divider anchors/pivot/sizeDelta lost; only vertical offset formula (-headerBottomSpacing*0.5f + dividerThickness*0.5f) recovered from IL",
+    "BuildHeaderTools reset button anchors/pivot/anchoredPosition lost; inferred top-right anchor/pivot (1,1) with (0,0) offset; resize fields resetButtonSize and resetFontSize parameter order preserved",
+    "BuildHeaderTools headerHeight parameter kept for signature fidelity though never loaded in recovered IL",
+    "ColorBlock.defaultColorBlock inferred for static pointers 181F45020/181F45760 loaded before resetButton.colors/footerButton.colors assignments",
+    "BuildFooterButton anchors/pivot/anchoredPosition lost; inferred bottom-right pinned layout using footerMargin (-x,+y) per [Tooltip(\"Distance from the bottom-right corner of the list box\")]"
+  ],
+  "not_done": [
+    "ArinRequest.cs (374/873 baseline) was not reconstructed in this session: effort went into delivering a clean full-file ActionListPanel.cs override; no partial ArinRequest candidate exists."
+  ]
+}
