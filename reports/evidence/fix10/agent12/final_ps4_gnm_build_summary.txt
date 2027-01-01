@@ -1,0 +1,17 @@
+agent-12 fix10 helper: PS4 Orbis GNM ON build of helper branch head (d4901f48 + bcs_save.cpp link fix + ps4_runtime_ports.cpp legacy-root isolation)
+host: Windows RDP a12; clang 20.1.8 (C:/Program Files/LLVM/bin/clang*.exe); OpenOrbis PS4Toolchain C:/dgps4-a12/work/openorbis/OpenOrbis/PS4Toolchain; OpenGNM pinned deps C:/dgps4-a12/work/gnm_deps (libopengnm.a + psbc headers); cmake 3.31.6; ninja 1.13.2
+command: bash tools/ps4/fix10/agent12/build_ps4_gnm_on.sh C:/dgps4-a12/repo C:/dgps4-a12/work/fix10_agent12/ps4_build_agent12_final_gnm /c/dgps4-a12/work/fix10_agent12/ps4_build_agent12_final_gnm.log
+config: DG_RENDER_PS4_GNM=ON, DG_BUILD_TESTS=OFF, CMAKE_BUILD_TYPE=Release, DG_VIDEO_ENABLE_OPENH264=OFF (default; movie/audio codec is fix05 scope)
+--- build log highlights ---
+configure=0
+[132/244] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_save.cpp.obj
+[233/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/bcs_persistence.cpp.obj
+[240/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj
+[243/244] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj
+[244/244] Linking CXX executable bin\drunken_goddess
+build=0
+--- artifact ---
+ELF: work/fix10_agent12/ps4_build_agent12_final_gnm/bin/drunken_goddess
+size: 8903424 bytes
+sha256: c8567d6e8dba4b2299a876f22ba0c0098f00125e73171ce55e7be776da2d0ba6
+verifier: reports/evidence/fix10/agent12/final_gnm_elf_verify.json (verdict FIXED_TREE_BCS_LINKED, passed 15, failed 0; groups bcs_gvas_codec=72 bcs_runtime=21 legacy_dgrs_persistence=181 runtime_engine=87 ps4_entry=1)

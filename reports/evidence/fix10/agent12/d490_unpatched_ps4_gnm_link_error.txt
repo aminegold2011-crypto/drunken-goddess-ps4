@@ -1,0 +1,16 @@
+[236/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/replay_runtime_input.cpp.obj
+[237/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_state_telemetry.cpp.obj
+[238/244] Linking CXX static library lib\libdg_boot_slice.a
+[239/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj
+[240/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/device_markers.cpp.obj
+[241/244] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj
+[242/244] Linking CXX static library lib\libdg_video_runtime.a
+[243/244] Linking CXX static library lib\libdg_ps4_app.a
+[244/244] Linking CXX executable bin\drunken_goddess
+FAILED: [code=1] bin/drunken_goddess 
+C:\Windows\system32\cmd.exe /C "cd . && C:\PROGRA~1\LLVM\bin\LDLLD~1.EXE src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj -o bin\drunken_goddess -m elf_x86_64 -pie --script=C:/dgps4-a12/work/openorbis/OpenOrbis/PS4Toolchain/link.x --eh-frame-hdr -LC:/dgps4-a12/work/openorbis/OpenOrbis/PS4Toolchain/lib -lc -lkernel -lc++ C:/dgps4-a12/work/openorbis/OpenOrbis/PS4Toolchain/lib/crt1.o  lib/libdg_ps4_app.a  lib/libdg_core.a  lib/libdg_replay.a  lib/libdg_input.a  -lScePad  lib/libdg_boot_slice.a  lib/libdg_loc_ui_boot.a  lib/libdg_loc_ui.a  lib/libdg_ui.a  lib/libdg_gameplay_session.a  lib/libdg_search_runtime.a  lib/libdg_search_native_placement.a  lib/libdg_search_p16_agent39.a  lib/libdg_event_runtime.a  lib/libdg_bar_rules.a  lib/libdg_scoring.a  lib/libdg_fam_runtime.a  lib/libdg_search_collection.a  lib/libdg_gameplay_rules.a  lib/libdg_gameplay_data.a  lib/libdg_story.a  lib/libdg_persistence.a  lib/libdg_boot_sequence.a  lib/libdg_save.a  lib/libdg_video_runtime.a  lib/libdg_text.a  lib/libdg_avsync.a  lib/libdg_audio.a  -lSceAudioOut  -lSceUserService  lib/libdg_render.a  C:/dgps4-a12/work/gnm_deps/opengnm-ps4/libopengnm.a  lib/libdg_core_state.a  lib/libdgpack.a  lib/libdg_platform.a  lib/libdg_video.a  -lSceGnmDriver  -lSceVideoOut && cd ."
+ld.lld: error: undefined symbol: __cxa_thread_atexit_impl
+>>> referenced by cxa_thread_atexit.cpp
+>>>               cxa_thread_atexit.cpp.o:(__cxa_thread_atexit) in archive C:/dgps4-a12/work/openorbis/OpenOrbis/PS4Toolchain/lib\libc++.a
+ninja: build stopped: subcommand failed.
+build=1

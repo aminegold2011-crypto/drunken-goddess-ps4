@@ -1,0 +1,226 @@
+{
+ "tool": "tools/rev/fix10_agent43_runtime_bcs_acceptance.py",
+ "label": "d4901f48",
+ "captures": [
+  {
+   "name": "GameData_live.sav",
+   "size": 2190,
+   "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72"
+  },
+  {
+   "name": "GameData_live_run2.sav",
+   "size": 2190,
+   "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a"
+  },
+  {
+   "name": "SystemData.sav",
+   "size": 1866,
+   "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+  },
+  {
+   "name": "GameUserSettings.ini",
+   "size": 2232,
+   "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+  }
+ ],
+ "summary": {
+  "rows": 26,
+  "pass": 26,
+  "mismatch": 0,
+  "mismatched_ids": []
+ },
+ "rows": [
+  {
+   "id": "LIVE-INPUT-GameData_live.sav",
+   "verdict": "PASS",
+   "detail": "bytes=2190 expected=2190 sha256=29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72 expected_sha=29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72"
+  },
+  {
+   "id": "LIVE-INPUT-GameData_live_run2.sav",
+   "verdict": "PASS",
+   "detail": "bytes=2190 expected=2190 sha256=67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a expected_sha=67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a"
+  },
+  {
+   "id": "LIVE-INPUT-SystemData.sav",
+   "verdict": "PASS",
+   "detail": "bytes=1866 expected=1866 sha256=7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0 expected_sha=7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+  },
+  {
+   "id": "LIVE-INPUT-GameUserSettings.ini",
+   "verdict": "PASS",
+   "detail": "bytes=2232 expected=2232 sha256=270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d expected_sha=270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+  },
+  {
+   "id": "RT-FRESH-GAMEDATA",
+   "verdict": "PASS",
+   "detail": "exists=1 bytes=4179 sha256=dde0585dade7914dd008c0397ec51c1e3ea1ea13ae84df95c0152521b3ac114e gvas=1 parsed=1 class=/Script/Bacchus.BCS_SaveGame parse_err="
+  },
+  {
+   "id": "RT-FRESH-SYSTEMDATA",
+   "verdict": "PASS",
+   "detail": "exists=1 bytes=1866 sha256=7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0 class=/Script/Bacchus.BCS_SystemSaveGame has_sdv=1 sdv=1 culture=en parse_err="
+  },
+  {
+   "id": "RT-FRESH-SYSTEM-SDV",
+   "verdict": "PASS",
+   "detail": "has_SaveDataVersion=1 value=1 expected=1 (live original SystemData: first launch, run1 and run2 all 1866 B v1)"
+  },
+  {
+   "id": "RT-FRESH-INI",
+   "verdict": "PASS",
+   "detail": "exists=1 bytes=2232 sha256=270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d sections=ScalabilityGroups|/Script/Bacchus.BCS_GameUserSettings|/Script/Engine.GameUserSettings|/Script/Bacchus.BCS_UserSettingsSubsystem bcs_section=1 bcs_keys=58 total_keys=72 crlf=81 bare_lf=0"
+  },
+  {
+   "id": "RT-FRESH-NO-DGRS",
+   "verdict": "PASS",
+   "detail": "dgrs_files=0 legacy_layout=0"
+  },
+  {
+   "id": "RT-FRESH-GAMEDATA-SDV",
+   "verdict": "PASS",
+   "detail": "has_SaveDataVersion=1 value=19 expected=19 (live original writer value: run1/run2 captures)"
+  },
+  {
+   "id": "RT-FRESH-SYSTEM-CULTURE",
+   "verdict": "PASS",
+   "detail": "has_CultureName=1 value='en' expected='en' (live original SystemData)"
+  },
+  {
+   "id": "RT-FRESH-RELOAD",
+   "verdict": "PASS",
+   "detail": "init=1 start=1 saveload=1 has_game_save=1 loads=2 saves=1 boot_lang=en"
+  },
+  {
+   "id": "RT-LIVE-ACCEPT",
+   "verdict": "PASS",
+   "detail": "init=1 start=1 ready=1 has_game_save=1 boot_lang=en boot_phase=title"
+  },
+  {
+   "id": "RT-LIVE-GAMEDATA-PRESERVED",
+   "verdict": "PASS",
+   "detail": "loaded=1 bytes=4284 sha256=cd8781f75e9eb1eb9a158484cfff8c283374ea4fa3537922d55ddb038740cf20 class=/Script/Bacchus.BCS_SaveGame sdv=19 parse_err="
+  },
+  {
+   "id": "RT-LIVE-SYSTEM-EN",
+   "verdict": "PASS",
+   "detail": "loaded=1 bytes=1866 sha256=7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0 class=/Script/Bacchus.BCS_SystemSaveGame sdv=1 culture='en'"
+  },
+  {
+   "id": "RT-LIVE-INI-PRESERVED",
+   "verdict": "PASS",
+   "detail": "loaded=1 bytes=2232 sha256=270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d expected_sha=270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d crlf=81 bare_lf=0 sections=ScalabilityGroups|/Script/Bacchus.BCS_GameUserSettings|/Script/Engine.GameUserSettings|/Script/Bacchus.BCS_UserSettingsSubsystem keys=72"
+  },
+  {
+   "id": "RT-LIVE-NO-DGRS",
+   "verdict": "PASS",
+   "detail": "dgrs_files=0"
+  },
+  {
+   "id": "RT-LIVE-FLOW-NO-DGRS",
+   "verdict": "PASS",
+   "detail": "dgrs_files=0"
+  },
+  {
+   "id": "RT-LIVE-FLOW-GAMEDATA",
+   "verdict": "PASS",
+   "detail": "loaded=1 exists=1 bytes=4477 sha256=ccd826603962ef560af5002b916bf3baef4a5aa120cd2f241a27a36466dd726d class=/Script/Bacchus.BCS_SaveGame sdv=19 parse_err="
+  },
+  {
+   "id": "RT-LIVE-FLOW-SYSTEM-EN",
+   "verdict": "PASS",
+   "detail": "loaded=1 bytes=1866 sha256=7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0 class=/Script/Bacchus.BCS_SystemSaveGame sdv=1 culture='en'"
+  },
+  {
+   "id": "RT-LIVE-FLOW-INI-SHAPE",
+   "verdict": "PASS",
+   "detail": "loaded=1 bytes=2232 sha256=270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d sections=ScalabilityGroups|/Script/Bacchus.BCS_GameUserSettings|/Script/Engine.GameUserSettings|/Script/Bacchus.BCS_UserSettingsSubsystem total_keys=72 bcs_keys=58 crlf=81 bare_lf=0 metadata_comment=1 seed_keys=72"
+  },
+  {
+   "id": "RT-LIVE-FLOW-RELOAD",
+   "verdict": "PASS",
+   "detail": "init=1 start=1 saveload=1 has_game_save=1 loads=2 boot_lang=en"
+  },
+  {
+   "id": "RT-V4-LOAD",
+   "verdict": "PASS",
+   "detail": "fixture=bcs_savegame_file_version4.sav init=1 start=1 has_game_save=1"
+  },
+  {
+   "id": "RT-V4-NO-DGRS",
+   "verdict": "PASS",
+   "detail": "dgrs_files=0"
+  },
+  {
+   "id": "RT-CORRUPT-SAFE",
+   "verdict": "PASS",
+   "detail": "init=1 start=1 ready=1 has_game_save=0"
+  },
+  {
+   "id": "RT-DGRS-SEEDED-POLICY",
+   "verdict": "PASS",
+   "detail": "seeded=1 init=1 start=1 has_game_save=0 bcs_GameData.sav=1"
+  }
+ ],
+ "observations": [
+  {
+   "id": "fresh_status",
+   "detail": "init=1 start=1 flow=1 saveload=1 saves=4 loads=3 has_game_save_init=0 has_game_save_final=1 boot_lang=en boot_phase=title save_root=<work>\\fresh_root init_err= start_err= flow_err="
+  },
+  {
+   "id": "fresh_tree",
+   "detail": "GameData.sav:4179:dde0585dade7,GameUserSettings.ini:2232:270902abe92e,SystemData.sav:1866:7f28e2308ec9"
+  },
+  {
+   "id": "live_seeded_status",
+   "detail": "init=1 start=1 saveload=1 ready=1 has_game_save_init=1 has_game_save_final=1 loads=2 saves=1 boot_lang=en boot_phase=title init_err= start_err="
+  },
+  {
+   "id": "live_seeded_tree",
+   "detail": "GameData.sav:4284:cd8781f75e9e,GameUserSettings.ini:2232:270902abe92e,SystemData.sav:1866:7f28e2308ec9"
+  },
+  {
+   "id": "live_roundtrip_status",
+   "detail": "init=1 start=1 flow=1 saveload=1 saves=4 loads=3 has_game_save_init=1 has_game_save_final=1 flow_err="
+  },
+  {
+   "id": "live_roundtrip_tree",
+   "detail": "GameData.sav:4477:ccd826603962,GameUserSettings.ini:2232:270902abe92e,SystemData.sav:1866:7f28e2308ec9"
+  },
+  {
+   "id": "live_roundtrip_ini_seed",
+   "detail": "bytes=2232 keys=72 sections=ScalabilityGroups|/Script/Bacchus.BCS_GameUserSettings|/Script/Engine.GameUserSettings|/Script/Bacchus.BCS_UserSettingsSubsystem"
+  },
+  {
+   "id": "v4_status",
+   "detail": "fixture_copied=1 init=1 start=1 has_game_save_init=1 has_game_save_final=1 ready=1 init_err= start_err="
+  },
+  {
+   "id": "v4_tree",
+   "detail": "GameData.sav:1763:37655aea99ac,GameUserSettings.ini:2232:270902abe92e,SystemData.sav:1866:7f28e2308ec9"
+  },
+  {
+   "id": "v4_gamedata_after",
+   "detail": "bytes=1763 sha256=37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de head=47564153"
+  },
+  {
+   "id": "corrupt_status",
+   "detail": "init=1 start=1 ready=1 has_game_save=0 init_err= start_err="
+  },
+  {
+   "id": "corrupt_tree",
+   "detail": "GameData.sav:44:abe665ec205d,GameUserSettings.ini:2232:270902abe92e,SystemData.sav:1866:7f28e2308ec9"
+  },
+  {
+   "id": "dgrs_seeded_before",
+   "detail": "save/profile.sav:1431:ebc338eb323a(DGRS)"
+  },
+  {
+   "id": "dgrs_seeded_status",
+   "detail": "seeded=1 init=1 start=1 has_game_save_init=0 has_game_save_final=1 loads=2 saves=1"
+  },
+  {
+   "id": "dgrs_seeded_after",
+   "detail": "GameData.sav:4021:d6e85e38ae6d,GameUserSettings.ini:2232:270902abe92e,SystemData.sav:1866:7f28e2308ec9,save/profile.sav:1431:ebc338eb323a(DGRS)"
+  }
+ ]
+}

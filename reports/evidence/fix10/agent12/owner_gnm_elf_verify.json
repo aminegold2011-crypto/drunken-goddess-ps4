@@ -1,0 +1,297 @@
+{
+  "baseline": {
+    "classification": {
+      "groups": {
+        "bcs_gvas_codec": {
+          "count": 0,
+          "sample": []
+        },
+        "bcs_runtime": {
+          "count": 0,
+          "sample": []
+        },
+        "legacy_dgrs_persistence": {
+          "count": 182,
+          "sample": [
+            "_ZGVZN2dg11persistence12_GLOBAL__N_119effective_supportedERKNS0_16LanguageDefaultsEE7builtin",
+            "_ZN2dg11persistence12_GLOBAL__N_113sanitize_textERNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEm",
+            "_ZN2dg11persistence12_GLOBAL__N_113store_presentERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg11persistence12_GLOBAL__N_114lock_resourcesERKNSt3__16vectorINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS7_IS9_EEEERKNS0_18PersistenceOptionsE",
+            "_ZN2dg11persistence12_GLOBAL__N_114slot_codec_forEi",
+            "_ZN2dg11persistence12_GLOBAL__N_115list_slots_implERKNS0_16PersistencePathsERKNS0_18PersistenceOptionsE",
+            "_ZN2dg11persistence12_GLOBAL__N_115try_create_lockERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEERNS1_10LockHandleERS8_",
+            "_ZN2dg11persistence12_GLOBAL__N_117builtin_supportedEv",
+            "_ZN2dg11persistence12_GLOBAL__N_117load_failure_textERKNS0_17ServiceLoadResultINS_4save10SystemSaveEEE",
+            "_ZN2dg11persistence12_GLOBAL__N_117read_optional_intERKNSt3__13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS_4save4JsonENS2_4lessIvEENS7_INS2_4pairIKS9_SB_EEEEEEPKcRiiiRSF_RS9_",
+            "_ZN2dg11persistence12_GLOBAL__N_117snapshot_unlockedERKNS0_16PersistencePathsERKNS0_18PersistenceOptionsE",
+            "_ZN2dg11persistence12_GLOBAL__N_118has_game_save_implERKNS0_16PersistencePathsE"
+          ]
+        },
+        "ps4_entry": {
+          "count": 1,
+          "sample": [
+            "ps4_entry.cpp"
+          ]
+        },
+        "runtime_engine": {
+          "count": 87,
+          "sample": [
+            "_ZN2dg6ps4app13RuntimeEngine10initializeEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine10openSearchEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine11runFullFlowEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine12beginNewGameEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine12openSaveLoadEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine12openSettingsEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine13renderOverlayERNS_2ui10RenderSinkEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine14completeSearchEbPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine14launchGameplayEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine14runBootToTitleEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine14runStoryScriptENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE",
+            "_ZN2dg6ps4app13RuntimeEngine14stateTelemetryEv"
+          ]
+        }
+      },
+      "required_substrings": {
+        "/Script/Bacchus.BCS_SaveGame": false,
+        "/Script/Bacchus.BCS_SystemSaveGame": false,
+        "GVAS": false,
+        "GameData": false,
+        "GameUserSettings.ini": false,
+        "SaveDataVersion": false,
+        "SystemData": false,
+        "[/Script/Bacchus.BCS_GameUserSettings]": false
+      },
+      "sav_strings": [
+        ".sav",
+        "created default settings.sav"
+      ],
+      "strings": {
+        "/Script/Bacchus.BCS_SaveGame": false,
+        "/Script/Bacchus.BCS_SystemSaveGame": false,
+        "/data/DrunkenGoddessReflux": false,
+        "DGRS": true,
+        "DrunkenGoddessReflux": true,
+        "GVAS": false,
+        "GameData": false,
+        "GameUserSettings.ini": false,
+        "SaveDataVersion": false,
+        "SystemData": false,
+        "[/Script/Bacchus.BCS_GameUserSettings]": false,
+        "challenge.sav": false,
+        "profile.sav": false,
+        "slots": true,
+        "system.sav": false
+      }
+    },
+    "path": "work\\fix10_agent12\\ps4_build_base_gnm\\bin\\drunken_goddess",
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "size": 8561560,
+    "symbol_count": 18794
+  },
+  "checks": [
+    {
+      "check": "elf64-x86_64-pie",
+      "detail": "machine=62 type=3",
+      "ok": true
+    },
+    {
+      "check": "has_symtab",
+      "detail": "symbols=18800 defined=18655",
+      "ok": true
+    },
+    {
+      "check": "bcs_gvas_codec_linked",
+      "detail": "count=0",
+      "ok": false
+    },
+    {
+      "check": "bcs_runtime_linked",
+      "detail": "count=0",
+      "ok": false
+    },
+    {
+      "check": "string[GVAS]",
+      "detail": "",
+      "ok": false
+    },
+    {
+      "check": "string[GameData]",
+      "detail": "",
+      "ok": false
+    },
+    {
+      "check": "string[SystemData]",
+      "detail": "",
+      "ok": false
+    },
+    {
+      "check": "string[GameUserSettings.ini]",
+      "detail": "",
+      "ok": false
+    },
+    {
+      "check": "string[[/Script/Bacchus.BCS_GameUserSettings]]",
+      "detail": "",
+      "ok": false
+    },
+    {
+      "check": "string[SaveDataVersion]",
+      "detail": "",
+      "ok": false
+    },
+    {
+      "check": "string[/Script/Bacchus.BCS_SaveGame]",
+      "detail": "",
+      "ok": false
+    },
+    {
+      "check": "string[/Script/Bacchus.BCS_SystemSaveGame]",
+      "detail": "",
+      "ok": false
+    },
+    {
+      "check": "bcs_persistence_wired",
+      "detail": "bcs_runtime_symbols=0",
+      "ok": false
+    },
+    {
+      "check": "runtime_engine_linked",
+      "detail": "count=87",
+      "ok": true
+    },
+    {
+      "check": "legacy_dgrs_symbols",
+      "detail": "count=182 (informational: bootslice/device_markers still link dg_persistence)",
+      "ok": true
+    }
+  ],
+  "classification": {
+    "groups": {
+      "bcs_gvas_codec": {
+        "count": 0,
+        "sample": []
+      },
+      "bcs_runtime": {
+        "count": 0,
+        "sample": []
+      },
+      "legacy_dgrs_persistence": {
+        "count": 182,
+        "sample": [
+          "_ZGVZN2dg11persistence12_GLOBAL__N_119effective_supportedERKNS0_16LanguageDefaultsEE7builtin",
+          "_ZN2dg11persistence12_GLOBAL__N_113sanitize_textERNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEm",
+          "_ZN2dg11persistence12_GLOBAL__N_113store_presentERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg11persistence12_GLOBAL__N_114lock_resourcesERKNSt3__16vectorINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS7_IS9_EEEERKNS0_18PersistenceOptionsE",
+          "_ZN2dg11persistence12_GLOBAL__N_114slot_codec_forEi",
+          "_ZN2dg11persistence12_GLOBAL__N_115list_slots_implERKNS0_16PersistencePathsERKNS0_18PersistenceOptionsE",
+          "_ZN2dg11persistence12_GLOBAL__N_115try_create_lockERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEERNS1_10LockHandleERS8_",
+          "_ZN2dg11persistence12_GLOBAL__N_117builtin_supportedEv",
+          "_ZN2dg11persistence12_GLOBAL__N_117load_failure_textERKNS0_17ServiceLoadResultINS_4save10SystemSaveEEE",
+          "_ZN2dg11persistence12_GLOBAL__N_117read_optional_intERKNSt3__13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS_4save4JsonENS2_4lessIvEENS7_INS2_4pairIKS9_SB_EEEEEEPKcRiiiRSF_RS9_",
+          "_ZN2dg11persistence12_GLOBAL__N_117snapshot_unlockedERKNS0_16PersistencePathsERKNS0_18PersistenceOptionsE",
+          "_ZN2dg11persistence12_GLOBAL__N_118has_game_save_implERKNS0_16PersistencePathsE"
+        ]
+      },
+      "ps4_entry": {
+        "count": 1,
+        "sample": [
+          "ps4_entry.cpp"
+        ]
+      },
+      "runtime_engine": {
+        "count": 87,
+        "sample": [
+          "_ZN2dg6ps4app13RuntimeEngine10initializeEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine10openSearchEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine11runFullFlowEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine12beginNewGameEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine12openSaveLoadEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine12openSettingsEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine13renderOverlayERNS_2ui10RenderSinkEPNSt3__112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine14completeSearchEbPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine14launchGameplayEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine14runBootToTitleEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine14runStoryScriptENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE",
+          "_ZN2dg6ps4app13RuntimeEngine14stateTelemetryEv"
+        ]
+      }
+    },
+    "required_substrings": {
+      "/Script/Bacchus.BCS_SaveGame": false,
+      "/Script/Bacchus.BCS_SystemSaveGame": false,
+      "GVAS": false,
+      "GameData": false,
+      "GameUserSettings.ini": false,
+      "SaveDataVersion": false,
+      "SystemData": false,
+      "[/Script/Bacchus.BCS_GameUserSettings]": false
+    },
+    "sav_strings": [
+      ".sav",
+      "created default settings.sav"
+    ],
+    "strings": {
+      "/Script/Bacchus.BCS_SaveGame": false,
+      "/Script/Bacchus.BCS_SystemSaveGame": false,
+      "/data/DrunkenGoddessReflux": false,
+      "DGRS": true,
+      "DrunkenGoddessReflux": true,
+      "GVAS": false,
+      "GameData": false,
+      "GameUserSettings.ini": false,
+      "SaveDataVersion": false,
+      "SystemData": false,
+      "[/Script/Bacchus.BCS_GameUserSettings]": false,
+      "challenge.sav": false,
+      "profile.sav": false,
+      "slots": true,
+      "system.sav": false
+    }
+  },
+  "delta": {
+    "added_by_group": {
+      "other": {
+        "count": 4,
+        "sample": [
+          "_ZN2dg4save14list_directoryERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+          "_ZN2dg4save16directory_existsERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+          "_ZN2dg4save16remove_directoryERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+          "_ZN2dg4save19DirectoryListResultD2Ev"
+        ]
+      }
+    },
+    "bcs_related_strings_added": [],
+    "bcs_related_strings_removed": [],
+    "removed_by_group": {},
+    "strings_added": 774,
+    "strings_removed": 795,
+    "symbols_added": 4,
+    "symbols_removed": 0
+  },
+  "elf": {
+    "defined_symbol_count": 18655,
+    "e_entry": 760728,
+    "e_machine": 62,
+    "e_type": 3,
+    "path": "work\\fix10_agent12\\ps4_build_owner_gnm\\bin\\drunken_goddess",
+    "section_count": 562,
+    "sections": {
+      ".bss": 30400,
+      ".data": 144,
+      ".data.rel.ro": 98312,
+      ".eh_frame": 477096,
+      ".rodata": 478829,
+      ".strtab": 1310297,
+      ".symtab": 451224,
+      ".text": 5000767
+    },
+    "sha256": "f209060b646507c39f35b98267e22dac49ac0f3d9859e2a12093592578e121e2",
+    "size": 8562072,
+    "symbol_count": 18800
+  },
+  "expect": "bcs",
+  "failed": 11,
+  "passed": 4,
+  "tool": "verify_ps4_elf_save_path.py",
+  "verdict": "NOT_YET_BCS"
+}

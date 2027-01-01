@@ -167,9 +167,16 @@ bool Ps4RuntimePorts::preparePackage(std::string* error) {
   if (impl_->config.enable_persistence) {
     dg::persistence::PersistencePathOptions path_options;
     path_options.app_name = kAppName;
-    if (!impl_->config.save_root_override.empty()) {
-      path_options.root_override = impl_->config.save_root_override;
-    }
+    // fix10 (agent-12 review): the real PS4 saves are persisted by
+    // RuntimeEngine's BcsPersistence (GameData.sav / SystemData.sav GVAS +
+    // GameUserSettings.ini) in the user save root.  The legacy clean-room DGRS
+    // service here is retained only to feed the p29 saves marker self-check;
+    // keep its root under the platform temp mount so it never creates
+    // save/slots, config/ or config/settings.sav inside the user save root
+    // (/data/DrunkenGoddessReflux), matching the original shipping game.
+    path_options.root_override = dg::platform::pathJoin(
+        dg::platform::pathJoin(dg::platform::tempDirectory(), kAppName),
+        "p29_legacy_bootstrap");
     impl_->persistence =
         std::make_unique<dg::persistence::PersistenceService>(
             dg::persistence::PersistenceService::for_platform(path_options));
@@ -196,13 +203,14 @@ bool Ps4RuntimePorts::preparePackage(std::string* error) {
     }
     dg::core::log_info(
         "persistence",
-        "save root=" + impl_->persistence->paths().root +
+        "legacy marker self-check root=" + impl_->persistence->paths().root +
             " legacy=" +
             (impl_->persistence->paths().legacy_root.empty()
                  ? std::string("<none>")
                  : impl_->persistence->paths().legacy_root) +
             " settings_created=" +
-            (boot.settings_created ? "1" : "0"));
+            (boot.settings_created ? "1" : "0") +
+            " (user saves: BcsPersistence GVAS/INI)");
   }
 
   if (impl_->config.enable_assets) {
@@ -494,10 +502,10 @@ bool Ps4RuntimePorts::prepareTitle(std::string* error) {
 bool Ps4RuntimePorts::enterInteractive(std::string* error) {
   (void)error;
   if (impl_->persistence) {
-    const bool has_save = impl_->persistence->has_game_save();
     dg::core::log_info("persistence",
-                       std::string("interactive ready has_game_save=") +
-                           (has_save ? "1" : "0"));
+                       "legacy saves marker self-check (scratch root); user "
+                       "saves and GameUserSettings.ini are owned by "
+                       "RuntimeEngine BcsPersistence");
 
     // Gate 7: real PersistenceService slot 0 round-trip + corrupt-primary
     // backup recovery in an isolated scratch root under the platform temp

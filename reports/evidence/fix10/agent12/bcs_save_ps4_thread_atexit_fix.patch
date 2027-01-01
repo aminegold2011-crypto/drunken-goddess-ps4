@@ -1,0 +1,127 @@
+diff --git a/src/save/src/bcs_save.cpp b/src/save/src/bcs_save.cpp
+index 61245b38..433ebb82 100644
+--- a/src/save/src/bcs_save.cpp
++++ b/src/save/src/bcs_save.cpp
+@@ -33,13 +33,6 @@ const EnumMember kTextSpeedMembers[] = {
+     {3, "Maximum"},
+ };
+ 
+-const char* member_name(const EnumMember* table, size_t count, int32_t value) {
+-    for (size_t i = 0; i < count; ++i) {
+-        if (table[i].value == value) return table[i].member;
+-    }
+-    return nullptr;
+-}
+-
+ bool parse_member(const EnumMember* table, size_t count, std::string_view text,
+                   int32_t& out) {
+     for (size_t i = 0; i < count; ++i) {
+@@ -51,14 +44,6 @@ bool parse_member(const EnumMember* table, size_t count, std::string_view text,
+     return false;
+ }
+ 
+-std::string gvas_enum(const char* enum_name, const char* member) {
+-    return std::string(enum_name) + "::" + member;
+-}
+-
+-std::string ini_enum(const char* enum_name, const char* member) {
+-    return std::string(enum_name) + "_" + member;
+-}
+-
+ bool parse_ini_enum(const EnumMember* table, size_t count, const char* enum_name,
+                     std::string_view text, int32_t& out) {
+     const std::string prefix_underscore = std::string(enum_name) + "_";
+@@ -730,13 +715,15 @@ bool search_state_is_default(const BcsSearchSaveState& state) {
+ // ---------------------------------------------------------------------------
+ 
+ const char* bcs_difficulty_gvas_value(BcsDifficulty value) {
+-    const char* member = member_name(kDifficultyMembers,
+-                                     sizeof(kDifficultyMembers) / sizeof(kDifficultyMembers[0]),
+-                                     static_cast<int32_t>(value));
+-    if (member == nullptr) return nullptr;
+-    static thread_local std::string text;
+-    text = gvas_enum("EBCS_Difficulty", member);
+-    return text.c_str();
++    // String literals (no thread_local std::string) so the PS4/OpenOrbis link
++    // never needs __cxa_thread_atexit_impl (fix10 agent-12).
++    switch (value) {
++        case BcsDifficulty::Normal:
++            return "EBCS_Difficulty::Normal";
++        case BcsDifficulty::Hard:
++            return "EBCS_Difficulty::Hard";
++    }
++    return nullptr;
+ }
+ 
+ bool parse_bcs_difficulty_gvas(std::string_view text, BcsDifficulty& out) {
+@@ -755,13 +742,17 @@ bool parse_bcs_difficulty_gvas(std::string_view text, BcsDifficulty& out) {
+ }
+ 
+ const char* bcs_text_speed_gvas_value(BcsTextSpeedType value) {
+-    const char* member = member_name(kTextSpeedMembers,
+-                                     sizeof(kTextSpeedMembers) / sizeof(kTextSpeedMembers[0]),
+-                                     static_cast<int32_t>(value));
+-    if (member == nullptr) return nullptr;
+-    static thread_local std::string text;
+-    text = gvas_enum("EBCS_TextSpeedType", member);
+-    return text.c_str();
++    switch (value) {
++        case BcsTextSpeedType::Slow:
++            return "EBCS_TextSpeedType::Slow";
++        case BcsTextSpeedType::Normal:
++            return "EBCS_TextSpeedType::Normal";
++        case BcsTextSpeedType::Fast:
++            return "EBCS_TextSpeedType::Fast";
++        case BcsTextSpeedType::Maximum:
++            return "EBCS_TextSpeedType::Maximum";
++    }
++    return nullptr;
+ }
+ 
+ bool parse_bcs_text_speed_gvas(std::string_view text, BcsTextSpeedType& out) {
+@@ -780,13 +771,17 @@ bool parse_bcs_text_speed_gvas(std::string_view text, BcsTextSpeedType& out) {
+ }
+ 
+ const char* bcs_text_speed_ini_value(BcsTextSpeedType value) {
+-    const char* member = member_name(kTextSpeedMembers,
+-                                     sizeof(kTextSpeedMembers) / sizeof(kTextSpeedMembers[0]),
+-                                     static_cast<int32_t>(value));
+-    if (member == nullptr) return nullptr;
+-    static thread_local std::string text;
+-    text = ini_enum("EBCS_TextSpeedType", member);
+-    return text.c_str();
++    switch (value) {
++        case BcsTextSpeedType::Slow:
++            return "EBCS_TextSpeedType_Slow";
++        case BcsTextSpeedType::Normal:
++            return "EBCS_TextSpeedType_Normal";
++        case BcsTextSpeedType::Fast:
++            return "EBCS_TextSpeedType_Fast";
++        case BcsTextSpeedType::Maximum:
++            return "EBCS_TextSpeedType_Maximum";
++    }
++    return nullptr;
+ }
+ 
+ bool parse_bcs_text_speed_ini(std::string_view text, BcsTextSpeedType& out) {
+@@ -801,13 +796,13 @@ bool parse_bcs_text_speed_ini(std::string_view text, BcsTextSpeedType& out) {
+ }
+ 
+ const char* bcs_difficulty_ini_value(BcsDifficulty value) {
+-    const char* member = member_name(kDifficultyMembers,
+-                                     sizeof(kDifficultyMembers) / sizeof(kDifficultyMembers[0]),
+-                                     static_cast<int32_t>(value));
+-    if (member == nullptr) return nullptr;
+-    static thread_local std::string text;
+-    text = ini_enum("EBCS_Difficulty", member);
+-    return text.c_str();
++    switch (value) {
++        case BcsDifficulty::Normal:
++            return "EBCS_Difficulty_Normal";
++        case BcsDifficulty::Hard:
++            return "EBCS_Difficulty_Hard";
++    }
++    return nullptr;
+ }
+ 
+ bool parse_bcs_difficulty_ini(std::string_view text, BcsDifficulty& out) {
