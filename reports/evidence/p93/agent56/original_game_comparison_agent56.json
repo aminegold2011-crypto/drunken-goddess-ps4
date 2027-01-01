@@ -1,0 +1,105 @@
+{
+  "boot_pins_vs_pkg_extras": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "expected_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "in_pkg_extras": true,
+      "sha256_matches": true
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "expected_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "in_pkg_extras": true,
+      "sha256_matches": true
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "expected_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "in_pkg_extras": true,
+      "sha256_matches": true
+    }
+  },
+  "manifest_copies_vs_pkg_extras": {
+    "analysis/video/prepared_movies_manifest.json": {
+      "bytes": 292017,
+      "sha256_matches": true
+    },
+    "assets/prepared_movies_manifest.json": {
+      "bytes": 292017,
+      "sha256_matches": true
+    },
+    "movies/prepared_movies_manifest.json": {
+      "bytes": 292017,
+      "sha256_matches": true
+    }
+  },
+  "ok": true,
+  "original_blueprint_probe": {
+    "blueprint_classes": 275,
+    "non_widget_classes": 174,
+    "packages_failed": 0,
+    "packages_ok": 4201,
+    "packages_scanned": 4201,
+    "widget_classes": 101
+  },
+  "original_exe": {
+    "bytes": 151393064,
+    "matches_original_pin_9c657b78": true,
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "original_pak": {
+    "bytes": 592471391,
+    "matches_original_pin_5ce71aed": true,
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "original_pak_movie_payloads": {
+    "bytes": 484012981,
+    "matches_inventory_and_uniform720_manifest_inputs": true,
+    "mismatches": [],
+    "total": 85,
+    "verified": 85
+  },
+  "original_title_event_script": {
+    "assetCount": 4,
+    "assets": [
+      "CS_Title_Continue",
+      "CS_Title_Exit",
+      "CS_Title_NewGame",
+      "CS_Title_Settings"
+    ]
+  },
+  "schema": "dgps4.p93.agent56.original-game-comparison/1",
+  "shader_binaries_in_pkg_extras": {
+    "count": 7,
+    "sha256": {
+      "assets/shaders/clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "assets/shaders/dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "assets/shaders/dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "assets/shaders/dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "assets/shaders/dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "assets/shaders/tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "assets/shaders/tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+    }
+  },
+  "uniform720_manifest": {
+    "input_bytes": 484012981,
+    "output_bytes": 118386369,
+    "output_mismatches": [],
+    "outputs_matching_pkg_report_extras": 85,
+    "pack_digest_expected": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "pack_digest_matches_summary": true,
+    "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "payload_committed": false,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "uniform_1280x720_outputs": 85,
+    "videos": 85
+  },
+  "video_inventory": {
+    "movies": 85,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    "source_pak_sha256_matches_original": true,
+    "source_pak_size_matches_original": true
+  }
+}

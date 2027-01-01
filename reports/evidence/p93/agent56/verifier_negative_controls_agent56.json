@@ -1,0 +1,269 @@
+{
+  "all_controls_as_expected": true,
+  "controls": {
+    "m10_literal_github_8_assets": {
+      "counts": {
+        "failed": 1,
+        "passed": 159,
+        "total": 160
+      },
+      "expected": "FAIL (shows verifier exact-contents rejects the literal published 8-asset release set)",
+      "failed_checks": [
+        "release.dir.contents"
+      ],
+      "failed_n": 1,
+      "mutation": "literal published GitHub release asset set (8 assets) + PKG; 3 evidence JSONs are extra vs exact-contents rule",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m11_manifest_missing_build_info_record": {
+      "counts": {
+        "failed": 4,
+        "passed": 153,
+        "total": 157
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "manifest.required_file.build-info.txt",
+        "release.dir.contents",
+        "sums.coverage",
+        "sums.hashes"
+      ],
+      "failed_n": 4,
+      "mutation": "build-info.txt record removed from release-manifest.files",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m12_wrong_cli_expected_sha": {
+      "counts": {
+        "failed": 2,
+        "passed": 158,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "manifest.expected.sha256",
+        "package.expected.sha256"
+      ],
+      "failed_n": 2,
+      "mutation": "positive dir but --expected-sha256 0*64",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m13_reference_tamper": {
+      "counts": {
+        "failed": 3,
+        "passed": 157,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "reference.label",
+        "reference.cross.label",
+        "reference.cross.reference_file_sha256"
+      ],
+      "failed_n": 3,
+      "mutation": "reference dir label bundle-uniform720-v2 -> bundle-uniform720-vX",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m14_truncated_pkg": {
+      "counts": {
+        "failed": 7,
+        "passed": 153,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "package.bytes",
+        "package.sha256",
+        "package.expected.sha256",
+        "package.expected.bytes",
+        "sums.hashes",
+        "full_pkg.bytes",
+        "full_pkg.sha256"
+      ],
+      "failed_n": 7,
+      "mutation": "4-byte magic-only PKG substituted",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m1_manifest_split_schema": {
+      "counts": {
+        "failed": 12,
+        "passed": 113,
+        "total": 125
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "manifest.split.chunk_bytes",
+        "manifest.parts.list",
+        "manifest.split.part_count",
+        "manifest.parts.total_bytes",
+        "release.dir.contents",
+        "joined.bytes",
+        "joined.sha256",
+        "joined.expected.sha256",
+        "joined.expected.bytes",
+        "sums.coverage",
+        "sums.hashes",
+        "reproduce.chunk_matches_manifest"
+      ],
+      "failed_n": 12,
+      "mutation": "release-manifest schema changed to dg.ps4-release-split/1 (dispatches split verifier; missing split parts)",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m2_manifest_with_split_parts": {
+      "counts": {
+        "failed": 2,
+        "passed": 158,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "manifest.single.no_split_parts",
+        "sums.hashes"
+      ],
+      "failed_n": 2,
+      "mutation": "single schema but manifest.split part_count=2/parts_detail added",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m3_extra_file": {
+      "counts": {
+        "failed": 1,
+        "passed": 159,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "release.dir.contents"
+      ],
+      "failed_n": 1,
+      "mutation": "extra.txt added to release dir",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m4_extra_part_file": {
+      "counts": {
+        "failed": 1,
+        "passed": 159,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "release.dir.contents"
+      ],
+      "failed_n": 1,
+      "mutation": "stray IV0000-...pkg.part-aa added",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m5_manifest_pkg_sha_tamper": {
+      "counts": {
+        "failed": 7,
+        "passed": 153,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "manifest.expected.sha256",
+        "package.sha256",
+        "sums.hashes",
+        "sums.comment.full_package",
+        "report.package.identity",
+        "build_info.pkg_sha256",
+        "full_pkg.sha256"
+      ],
+      "failed_n": 7,
+      "mutation": "release-manifest package.sha256 replaced by 0*64",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m6_sums_tamper": {
+      "counts": {
+        "failed": 1,
+        "passed": 159,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "sums.hashes"
+      ],
+      "failed_n": 1,
+      "mutation": "SHA256SUMS package-report entry replaced by 0*64",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m7_build_info_split": {
+      "counts": {
+        "failed": 4,
+        "passed": 156,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "file.build-info.txt.size",
+        "file.build-info.txt.sha256",
+        "sums.hashes",
+        "build_info.split_release"
+      ],
+      "failed_n": 4,
+      "mutation": "build-info.txt split_release=0 -> 1 (file hash + semantic)",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m8_reproduce_split": {
+      "counts": {
+        "failed": 3,
+        "passed": 157,
+        "total": 160
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "file.reproduce.sh.sha256",
+        "sums.hashes",
+        "reproduce.split_disabled"
+      ],
+      "failed_n": 3,
+      "mutation": "reproduce.sh PS4_SPLIT_RELEASE=0 -> 1 (file hash + semantic)",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "m9_missing_reproduce": {
+      "counts": {
+        "failed": 4,
+        "passed": 149,
+        "total": 153
+      },
+      "expected": "FAIL",
+      "failed_checks": [
+        "release.dir.contents",
+        "file.reproduce.sh.exists",
+        "sums.hashes",
+        "reproduce.exists"
+      ],
+      "failed_n": 4,
+      "mutation": "reproduce.sh deleted",
+      "rc": 1,
+      "verdict": "FAIL"
+    },
+    "positive": {
+      "counts": {
+        "failed": 0,
+        "passed": 160,
+        "total": 160
+      },
+      "expected": "PASS",
+      "failed_checks": [],
+      "failed_n": 0,
+      "mutation": "unmodified 5 release metadata assets + canonical PKG + tag-tree bundle_v2 reference",
+      "rc": 0,
+      "verdict": "PASS"
+    }
+  },
+  "controls_expected_all_reject_except_positive": true,
+  "schema": "dgps4.p93.agent56.verifier-negctl/1",
+  "verifier_sha256": "0a05092b8b6745d5fbffe71b948b253aefa6240669938638e5e4867a5dc9dbe6"
+}

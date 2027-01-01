@@ -1,0 +1,63 @@
+{
+  "declared_build_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "expected_pkg": {
+    "bytes": 2784952320,
+    "magic": "7f434e54",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "hard_fail_sections": [],
+  "schema": "dgps4.p93.agent56.audit-summary/1",
+  "sections": {
+    "live_chain": {
+      "live_checks": 64,
+      "ok": true,
+      "raw_matches": true
+    },
+    "negative_controls": {
+      "mutations_rejected": 14,
+      "mutations_total": 14,
+      "ok": true,
+      "positive_rc": 0
+    },
+    "original_game": {
+      "movies_total": 85,
+      "movies_verified": 85,
+      "ok": true,
+      "output_bytes": 118386369,
+      "pack_digest_ok": true
+    },
+    "pkg_identity": {
+      "ok": true
+    },
+    "provenance": {
+      "extras_missing_in_build": 141,
+      "extras_missing_in_tag": 145,
+      "extras_present_in_build": 180,
+      "extras_present_in_tag": 176,
+      "manifest_in_tag": "1df0c144",
+      "manifest_shipped": "370f53cf",
+      "ok": true,
+      "tag_vs_build_merge_base": "a8fc9f2a99a2"
+    },
+    "release_alignment": {
+      "assets": 8,
+      "ok": true
+    },
+    "verifier_reproduction": {
+      "fresh": {
+        "failed": 0,
+        "passed": 160,
+        "total": 160
+      },
+      "ok": true,
+      "rc": 0,
+      "verdict": "PASS"
+    }
+  },
+  "skipped_sections": [],
+  "tag": "ps4-fake-pkg-v2.1",
+  "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+  "tool": "tools/ps4/p93/agent56/audit_p93_agent56.py",
+  "verdict": "PASS"
+}

@@ -1,0 +1,50 @@
+{
+  "comparison": {
+    "fresh_failed": [],
+    "owner_failed": [],
+    "same_check_names": true,
+    "same_pass_status_all_checks": true
+  },
+  "expected_pkg": {
+    "bytes": 2784952320,
+    "magic": "7f434e54",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "fresh_run": {
+    "counts": {
+      "failed": 0,
+      "passed": 160,
+      "total": 160
+    },
+    "errors": [],
+    "ok": true,
+    "rc": 0,
+    "release_layout": "single-file",
+    "verdict": "PASS",
+    "warnings": []
+  },
+  "owner_committed_artifact": {
+    "counts": {
+      "failed": 0,
+      "passed": 160,
+      "total": 160
+    },
+    "generated_utc": "2027-01-01T00:55:31Z",
+    "ok": true,
+    "release_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\release_stage_single",
+    "release_layout": "single-file",
+    "tag_blob_sha256": "624cb67f8d2cc18f709be38f7043052cff53f7e5a6d89d4c8426c00b20f28605",
+    "verdict": "PASS"
+  },
+  "reference_dir": "git archive 35e15dee analysis/bundle_v2 extracted locally (5 files)",
+  "release_dir_built_from": "5 GitHub release metadata assets (build-info.txt, package-report.json, release-manifest.json, reproduce.sh, SHA256SUMS.txt) + canonical PKG hardlink = verifier exact-contents layout",
+  "schema": "dgps4.p93.agent56.verifier-reproduction/1",
+  "scope_note": "verify_p30_release.py verifies release metadata, file hashes, build-info/reproduce parsing, bundle reference metadata and the PKG byte hash/magic. It does not extract or inspect PKG payload contents.",
+  "verifier": {
+    "bytes": 92062,
+    "path_in_tag": "tools/ps4/release_gate/verify_p30_release.py",
+    "sha256": "0a05092b8b6745d5fbffe71b948b253aefa6240669938638e5e4867a5dc9dbe6",
+    "source_tag": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+  }
+}

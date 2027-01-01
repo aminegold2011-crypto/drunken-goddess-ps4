@@ -1,0 +1,75 @@
+{
+  "crlf_note": "final_delivery.json / live_release_verification_v21.json / verify_p30_release_v21_artifact.json published GitHub assets are CRLF copies; tag blobs are LF; JSON content is identical modulo CRLF.",
+  "final_delivery": {
+    "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "bundle_reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+    "bundle_reference_label": "bundle-uniform720-v2",
+    "bytes": 2784952320,
+    "downloadPage": "https://gofile.io/d/mIkbc6ge",
+    "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "embedded_elf_bytes": 8561560,
+    "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "embedded_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "extra_asset_file_count": 321,
+    "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "magic": "7f434e54",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+    "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "release_tag": "ps4-fake-pkg-v2.1",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "single_file": true,
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "split_release": "0"
+  },
+  "final_delivery_matches_measured": {
+    "bytes": true,
+    "magic": true,
+    "md5": true,
+    "sha256": true
+  },
+  "live": {
+    "all_checks_ok": true,
+    "checks_failed": 0,
+    "checks_passed": 64,
+    "checks_total": 64,
+    "mode": "final",
+    "observed": {
+      "bytes": 2784952320,
+      "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "magic": "7f434e54",
+      "md5": "2ff15c6578807a96f54cb398f18ca41a",
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    "ok": true,
+    "raw_evidence_path": "reports/evidence/p93/agent59/a59_freshdl_official.json",
+    "raw_evidence_sha256_field": "bcceb81edaa11e079715df24582e73932964897ccf14da552393079f23c3a772",
+    "verdict": "PASS"
+  },
+  "measured_pkg": {
+    "bytes": 2784952320,
+    "magic_hex": "7f434e54",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "raw_evidence_in_tag": {
+    "bytes": 22864,
+    "matches_live_field": true,
+    "path": "reports/evidence/p93/agent59/a59_freshdl_official.json",
+    "sha256": "bcceb81edaa11e079715df24582e73932964897ccf14da552393079f23c3a772"
+  },
+  "release_metadata_SHA256SUMS": {
+    "entries": [
+      "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755  IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51  package-report.json",
+      "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc  build-info.txt",
+      "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c  reproduce.sh",
+      "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf  release-manifest.json"
+    ],
+    "text": "# full_package=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=2784952320 sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\r\n# single-file release: ONE full .pkg, no split parts\r\nc1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755  IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg\r\nacecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51  package-report.json\r\n2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc  build-info.txt\r\n7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c  reproduce.sh\r\n732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf  release-manifest.json\r\n"
+  },
+  "schema": "dgps4.p93.agent56.live-evidence-chain/1"
+}

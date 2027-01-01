@@ -1,0 +1,181 @@
+{
+  "declared_build_commit": {
+    "commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "is_ancestor_of_origin_main": false,
+    "remote_branches_containing": [
+      "origin/agent-1/help-p95",
+      "origin/agent-10/help-p95",
+      "origin/agent-19/help-p93",
+      "origin/agent-2/p95",
+      "origin/agent-30/help-p95"
+    ],
+    "subject": "p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED"
+  },
+  "findings": [
+    "release tag 35e15dee is not the declared build source commit 5ad3c14a and neither contains the other; merge-base is a8fc9f2a99a2",
+    "tag tree lacks src/boot_harness, the 2 dg_scene3d GLSL sources, runtime_engine.cpp wiring and 145 of the 321 packaged extras (incl all 85 shipped movies, 47 atlas pages, 7 shaders)",
+    "in-tree prepared_movies_manifest.json is stale 1df0c144 in tag, build commit and origin/main; the packaged uniform720 manifest 370f53cf only exists on origin/agent-12/help-p93",
+    "reproduce.sh embeds 313 extra_file_at_build source paths on C:/dgps4-a30 and external a30 defaults; 137 of 313 extra destinations do not exist in the tag tree",
+    "build-info.txt pkg_report_sha256 field holds the PKG sha256, not package-report.json sha256"
+  ],
+  "metadata_consistency": {
+    "actual_package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "build_info_extra_file_count": "321",
+    "build_info_extra_file_list_count": "313",
+    "build_info_pkg_report_sha256_field": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "extras_not_in_tsv_nor_shaders": [
+      "assets/prepared_movies_manifest.json"
+    ],
+    "pkg_report_sha256_equals_pkg_sha": true,
+    "pkg_report_sha256_equals_report_sha": false,
+    "short_sha256_in_sums_comment": true,
+    "staging_extras_total": 321,
+    "tsv_entries": 313,
+    "tsv_entries_not_in_extras": []
+  },
+  "origin_main_head": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97",
+  "owner_branch_tip": {
+    "branch": "origin/agent-51/p93",
+    "commit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "note": "p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance\n\n reports/tasks/p93.md | 30 +++++++++++++++++++++++++++---\n 1 file changed, 27 insertions(+), 3 deletions(-)"
+  },
+  "release_tag": {
+    "commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "is_ancestor_of_origin_main": false,
+    "name": "ps4-fake-pkg-v2.1",
+    "tree": "30a2c259d81eb6e067e978544547a274639e2d16"
+  },
+  "reproduce_script": {
+    "bytes": 96268,
+    "distinct_drive_paths": 323,
+    "external_defaults": {
+      "DG_REPO_ROOT_default": "C:/dgps4-a30/work/p93_a44_final_p95p87/tree",
+      "OO_PS4_TOOLCHAIN_default": "C:/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain",
+      "PS4_BUNDLE_DIR": "required env (no default)",
+      "PS4_PREPARED_MOVIES_MANIFEST_default": "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+      "PS4_REFERENCE_DIR_default": "C:/dgps4-a30/work/p93_a44_final_p95p87/tree/analysis/bundle_v2",
+      "PS4_SHADER_DIR_default": "C:/dgps4-a30/work/p93_a48/shaders",
+      "PYTHON_default": "C:/hostedtoolcache/windows/Python/3.12.10/x64/python"
+    },
+    "extra_dest_in_tag_tree": 176,
+    "extra_dest_missing_in_tag_tree": 137,
+    "extra_file_at_build_entries": 313,
+    "sample_missing_dests": [
+      "analysis/fonts/atlas/font_atlas_000.r8",
+      "analysis/fonts/atlas/font_atlas_001.r8",
+      "analysis/fonts/atlas/font_atlas_002.r8",
+      "analysis/fonts/atlas/font_atlas_003.r8",
+      "analysis/fonts/atlas/font_atlas_004.r8",
+      "analysis/fonts/atlas/font_atlas_005.r8",
+      "analysis/fonts/atlas/font_atlas_006.r8",
+      "analysis/fonts/atlas/font_atlas_007.r8",
+      "analysis/fonts/atlas/font_atlas_008.r8",
+      "analysis/fonts/atlas/font_atlas_009.r8",
+      "analysis/fonts/atlas/font_atlas_010.r8",
+      "analysis/fonts/atlas/font_atlas_011.r8"
+    ],
+    "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  },
+  "schema": "dgps4.p93.agent56.reproducibility-provenance/1",
+  "staged_extras_vs_git": {
+    "build_commit": {
+      "diff": [
+        {
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "ref_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "shipped_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        }
+      ],
+      "extras_total": 321,
+      "missing_from_ref": 141,
+      "present_in_ref": 180,
+      "sha256_diff": 1,
+      "sha256_equal": 179
+    },
+    "missing_from_tag_categories": {
+      "analysis/fonts/atlas/font_atlas_*.r8 (47 font atlas pages)": 47,
+      "assets/shaders/*.sb (7 compiled shader binaries; not tracked in any git ref)": 7,
+      "movies/movie_XX.mp4 (bundle-uniform720-v2 loose videos; published as GitHub release assets, not in git)": 85,
+      "other: analysis/ui/inputs/p44/ui_nav_rules.json": 1,
+      "other: analysis/ui/runtime/p18_flow_bindings.json": 1,
+      "other: analysis/ui/runtime/ui_texture_index.json": 1,
+      "other: data/config/boot_harness_scenarios.json": 1,
+      "uniform720 prepared_movies_manifest copies (assets/, movies/)": 2
+    },
+    "missing_from_tag_other_files": [
+      "analysis/ui/inputs/p44/ui_nav_rules.json",
+      "analysis/ui/runtime/p18_flow_bindings.json",
+      "analysis/ui/runtime/ui_texture_index.json",
+      "data/config/boot_harness_scenarios.json"
+    ],
+    "origin_main": {
+      "diff": [
+        {
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "ref_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "shipped_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        }
+      ],
+      "extras_total": 321,
+      "missing_from_ref": 145,
+      "present_in_ref": 176,
+      "sha256_diff": 1,
+      "sha256_equal": 175
+    },
+    "release_tag_tree": {
+      "diff": [
+        {
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "ref_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "shipped_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        }
+      ],
+      "extras_total": 321,
+      "missing_from_ref": 145,
+      "present_in_ref": 176,
+      "sha256_diff": 1,
+      "sha256_equal": 175
+    }
+  },
+  "tag_vs_build_commit": {
+    "diff_shortstat_build_to_tag": "1512 files changed, 19824 insertions(+), 1795203 deletions(-)",
+    "diff_shortstat_src_scripts_cmake": "310 files changed, 3705 insertions(+), 81867 deletions(-)",
+    "examples": {
+      "build_commit_ps4_app_cmake_has_runtime_engine": true,
+      "build_glsl_count": 11,
+      "build_has_src_boot_harness": true,
+      "release_tag_ps4_app_cmake_has_runtime_engine": false,
+      "shipped_shader_sb_names": [
+        "assets/shaders/clear.frag.sb",
+        "assets/shaders/dg_2d.frag.sb",
+        "assets/shaders/dg_2d.vert.sb",
+        "assets/shaders/dg_scene3d.frag.sb",
+        "assets/shaders/dg_scene3d.vert.sb",
+        "assets/shaders/tri_static.frag.sb",
+        "assets/shaders/tri_static.vert.sb"
+      ],
+      "tag_glsl_count": 9,
+      "tag_has_src_boot_harness": false,
+      "tag_lacks_glsl_sources_present_in_build": [
+        "src/render/ps4/shaders/dg_scene3d.frag.glsl",
+        "src/render/ps4/shaders/dg_scene3d.vert.glsl"
+      ]
+    },
+    "is_build_commit_ancestor_of_tag": false,
+    "is_same_commit": false,
+    "is_tag_ancestor_of_build_commit": false,
+    "merge_base": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf"
+  },
+  "uniform720_manifest": {
+    "blob_bytes": 292017,
+    "blob_location_found": "origin/agent-12/help-p93:reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json",
+    "blob_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "in_release_tag_tree": false,
+    "sha256_matches_shipped": true,
+    "stale_main_bytes": 165744,
+    "stale_main_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "stale_tag_bytes": 165744,
+    "stale_tag_path": "analysis/video/prepared_movies_manifest.json",
+    "stale_tag_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  }
+}
