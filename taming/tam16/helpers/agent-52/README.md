@@ -18,8 +18,8 @@ commits). Override verification results will be added as
 
 | Path | What it is |
 |---|---|
-| `IL_LOSS_AUDIT.md` | human-readable blocker audit: per-file baseline/IL/marker summary, category taxonomy, decompiler-note drift, per-method note tables, cross-file address map, inventory cross-check, verification implications |
-| `il_loss_audit.json` | machine-readable audit: per-target hashes/markers, full per-method note records (key, IL instruction count, categories, addresses, full message multiset), note-diff vs baseline C#, cross-file address union with per-address method lists |
+| `IL_LOSS_AUDIT.md` (31,549 B) | human-readable blocker audit: per-file baseline/IL/marker summary, category taxonomy, decompiler-note drift, compiler-generated vs game-code breakdown, per-method note tables, cross-file address map, inventory cross-check, verification implications |
+| `il_loss_audit.json` (343,778 B) | machine-readable audit: per-target hashes/markers, full per-method note records (key, IL instruction count, categories, addresses, full message multiset), generated-vs-game-code split, note-diff vs baseline C#, cross-file address union with per-address method lists |
 | `unresolved_address_index.json` | compact 85-address index (34 Method-not-found + 51 unmanaged-load) with uses/files/categories/methods |
 | `BASELINE_REPRO.md` + `reproduction_check.json` + `selftest_*.json` | proof of exact wave-3 baseline reproduction (fresh compile vs published tam13 evidence, 0 per-file diffs) |
 | `negtest_mdp_verification.json` | negative-control verification of untouched MDP baseline: verifier correctly reports FAIL (403 errors/717 markers, ILSpy tokens, OnClick/OnEvent empty-like) |
@@ -60,6 +60,17 @@ Key findings for the owner/reviewers:
   85 distinct addresses total (34 Method-not-found, 51 unmanaged-load,
   disjoint). Mapping them to managed callees requires native-side evidence or
   IL call-site patterns; otherwise reconstructed behavior is HYPOTHESIS.
+- **Compiler-generated boilerplate inflates raw note counts.** CE: 101
+  generated methods carry 304/583 note calls, including 51
+  `IEnumerator.Reset` stubs with 207 calls (all 102 uses of `18032C750`; each
+  body is `NoteDecompilerIssue` + `newobj NotSupportedException` + `throw`);
+  92 game-code methods carry the other 279. MT: 22 generated methods carry
+  77/233 (10 Reset stubs 40 calls, all 20 uses of `18032C750`); 33 game-code
+  methods carry 156. MDP: 2 generated lambda methods carry 2 indirect-jump
+  notes (`<OnClick>b__0`, `<OnEvent>b__0`); 21 game-code methods carry 253.
+  `18032B9C0`/`18032C370` call sites sit next to `IndexOutOfRangeException` /
+  throw blocks as well as ordinary code, consistent with IL2CPP exception
+  helpers (HYPOTHESIS on exact identity; call-site pattern observed in IL).
 
 ## How to run verification on a candidate override
 

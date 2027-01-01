@@ -90,6 +90,21 @@ Key confirmed findings:
   `TriggerOutfitExpression` 14, `GetRageQuitTokens` 9; MT `BuildUI` 48,
   `ApplyTexts` 23, `MoveNext` (coroutine) 16, `IsCalm` 14, `VisibleRect` 11;
   MDP `Bind` 99, `Refresh` 38, `FitColumns` 37, `CreateLayout` 25, `Format` 14.
+- **Compiler-generated boilerplate inflates raw note counts.** Splitting IL
+  keys into compiler-generated vs game-code: CE 101 generated methods carry
+  304/583 note calls, including 51 `System.Collections.IEnumerator.Reset` stubs
+  with 207 calls (all 102 uses of `18032C750`; bodies are
+  `NoteDecompilerIssue("Method not found @18032C750")`, `newobj
+  System.NotSupportedException::.ctor()`, stores and `throw` = standard C#
+  iterator Reset boilerplate), leaving 92 game-code methods with 279 calls.
+  MT: 22 generated methods carry 77/233 (10 Reset stubs 40 calls, all 20 uses
+  of `18032C750`); 33 game-code methods carry 156. MDP: 2 generated lambda
+  methods (`<OnClick>b__0`/`<OnEvent>b__0`) carry 2 indirect-jump notes; 21
+  game-code methods carry 253. `18032B9C0`/`18032C370` call sites sit next to
+  `newobj IndexOutOfRangeException` / `throw` blocks and ordinary code,
+  consistent with IL2CPP exception helpers (HYPOTHESIS on exact identity,
+  call-site pattern observed in IL). Game-code counts are the realistic
+  recovery workload.
 - Roslyn syntax inventories (csaudit): CE 83 types / 399 methods / 51 ctors /
   103 properties / 424 fields / 51 empty-like (all compiler-generated coroutine
   Dispose etc.); MT 14 / 121 / 12 / 26 / 140 / 10 empty-like (all generated);
@@ -100,11 +115,11 @@ Key confirmed findings:
 Added on `agent-52/help-tam16` under `taming/tam16/helpers/agent-52/`:
 
 - `README.md` - bundle index, headline findings, verification usage.
-- `IL_LOSS_AUDIT.md` (28,858 B) - full audit report with per-method tables and
-  cross-file address map.
-- `il_loss_audit.json` (335,518 B) - machine-readable audit (per-method note
-  records incl. full message multisets, address map with per-address methods,
-  marker/note diffs, layer attribution).
+- `IL_LOSS_AUDIT.md` (31,549 B) - full audit report with per-method tables,
+  compiler-generated vs game-code breakdown and cross-file address map.
+- `il_loss_audit.json` (343,778 B) - machine-readable audit (per-method note
+  records incl. full message multisets, generated-vs-game-code split, address
+  map with per-address methods, marker/note diffs, layer attribution).
 - `unresolved_address_index.json` (28,998 B) - 85-address index.
 - `BASELINE_REPRO.md`, `reproduction_check.json`, `selftest_verification.json`,
   `selftest_compile_after.json`, `negtest_mdp_verification.json`,
@@ -151,6 +166,10 @@ Commands run on this RDP (fresh session 2027-01-01T13:11Z):
      (expected; proves no rubber-stamp).
 5. csaudit build: `dotnet build -c Release` in `tools/csaudit` -> 0 warnings,
    0 errors (.NET SDK 10.0.405).
+6. Refreshed audit after adding the compiler-generated vs game-code split:
+   `python work\tam16\tools\audit_il_loss.py` + `make_audit_md.py` -> updated
+   `il_loss_audit.json` (343,778 B) and `IL_LOSS_AUDIT.md` (31,549 B);
+   `unresolved_address_index.json` regenerated from the refreshed JSON.
 
 ## Handoff / Next steps
 

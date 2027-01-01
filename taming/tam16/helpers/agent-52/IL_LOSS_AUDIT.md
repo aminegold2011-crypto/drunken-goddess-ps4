@@ -131,6 +131,25 @@ Missing from baseline C# (present in DLL IL):
 - 2 x `Warning: Method ends with non empty stack (-C0), the output could be wrong!`
 - 1 x `Warning: Method ends with non empty stack (-78), the output could be wrong!`
 
+## Compiler-generated vs game-code blockers
+
+The IL dumps contain compiler-generated state machines / lambdas (nested type or method name contains `<`, `>`, or `d__`). Splitting note calls into compiler-generated vs game-code shows that a large share of the raw note counts is iterator/closure boilerplate rather than lost gameplay logic:
+
+| File | Generated methods w/ notes | Generated note calls | Game-code methods w/ notes | Game-code note calls | Generated IEnumerator.Reset methods | Reset note calls | Addresses used only in Reset |
+|---|---|---|---|---|---|---|---|
+| CommandExecutor | 101 | 304 | 92 | 279 | 51 | 207 | 18032C750 |
+| MassageTutorial | 22 | 77 | 33 | 156 | 10 | 40 | 18032C750 |
+| MeasureDetailPage | 2 | 2 | 21 | 253 | 0 | 0 | - |
+
+Observed IL pattern (confirmed from dump bodies, not inferred): every compiler-generated `System.Collections.IEnumerator.Reset` body contains `NoteDecompilerIssue("Method not found @18032C750")`, `newobj System.NotSupportedException::.ctor()`, stores, and a `throw`; the address `18032C750` appears **only** inside those Reset methods (CE 51 methods / 102 uses; MT 10 methods / 20 uses). This is standard C# iterator Reset boilerplate (`throw new NotSupportedException()`), not gameplay logic; HYPOTHESIS: 18032C750 is the IL2CPP runtime helper behind the NotSupportedException ctor/throw, but the boilerplate classification follows directly from the method bodies.
+
+Similarly, `18032B9C0` / `18032C370` call sites in generated `MoveNext` and in game-code methods sit directly next to `newobj System.IndexOutOfRangeException::.ctor()` / `throw` blocks and exception-helper dispatch (`ldloc; throw`), consistent with IL2CPP exception/throw helpers rather than lost game methods (HYPOTHESIS on the exact helper identity; call-site pattern is observed IL).
+
+Game-code method counts are therefore the better workload estimate for recovery:
+- **CommandExecutor** game-code top methods: ExecuteOrder 45, ExecuteTouch 14, TriggerOutfitExpression 14, GetRageQuitTokens 9, ApplyTouchEffects 7, OnSexTick 7, OnStrainOutfitChoice 7, OnStrainAssShakeChoice 6.
+- **MassageTutorial** game-code top methods: BuildUI 48, ApplyTexts 23, IsCalm 14, VisibleRect 11, CreateImage 6, CreateText 6, Update 6, ApplyHole 5.
+- **MeasureDetailPage** game-code top methods: Bind 99, Refresh 38, FitColumns 37, CreateLayout 25, Format 14, Place 6, Step 6, CreateMarker 5.
+
 ## Per-file blocker detail
 
 ### CommandExecutor (`Reception/Controllers/CommandExecutor.cs`)
@@ -298,7 +317,7 @@ Top shared addresses (by total uses):
 Full per-address/per-method map: `unresolved_address_index.json` and `il_loss_audit.json`.
 
 Notable address facts:
-- `18032C750` is the single dominant Method-not-found address in CommandExecutor (102 uses) and also appears in MassageTutorial (20 uses); 18032B9C0, 18032C370, 18032B9E0 are shared across all three files, suggesting common unresolved Unity/IL2CPP helper calls rather than per-method unique logic.
+- `18032C750` is the single dominant Method-not-found address in CommandExecutor (102 uses) and also appears in MassageTutorial (20 uses), but **all** of its uses are inside compiler-generated `System.Collections.IEnumerator.Reset` boilerplate (see compiler-generated vs game-code section), not gameplay logic. `18032B9C0`, `18032C370`, `18032B9E0` are shared across all three files and sit in exception-helper patterns (`IndexOutOfRangeException` / `throw`) as well as ordinary code, suggesting shared IL2CPP/runtime helpers rather than per-method unique game logic.
 - The 0x18xxxxxxx addresses are reported by Cpp2IL as native VAs; mapping each to a specific managed callee requires the original native binary/data (not present in this recovered DLL) or IL call-site pattern matching. Anything reconstructed without that native proof must be marked HYPOTHESIS by the owner.
 
 ## Method inventory cross-check (Roslyn syntax, csaudit)

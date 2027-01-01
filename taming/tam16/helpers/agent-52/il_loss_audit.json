@@ -70,6 +70,166 @@
      "equals_raw388": false
     }
    ],
+   "generated_vs_game_code": {
+    "compiler_generated_methods_with_notes": {
+     "methods": 101,
+     "note_calls": 304,
+     "categories": {
+      "Method not found @": 135,
+      "Warning": 132,
+      "Unmanaged memory load": 18,
+      "Unknown call target": 8,
+      "Not implemented instruction": 5,
+      "Indirect jump": 4,
+      "Indirect call": 2
+     },
+     "addresses": [
+      "18032B9C0",
+      "18032C750",
+      "1803EDE40",
+      "180405B20",
+      "18041E330",
+      "180427E70",
+      "1804332D0",
+      "1804333E0",
+      "180433420",
+      "180433BF0",
+      "180482B60",
+      "18101C140",
+      "1829A6A45",
+      "1829A6A46",
+      "1829A6A47",
+      "1829A6A48",
+      "1829A6A53",
+      "1829A6AD4"
+     ]
+    },
+    "game_code_methods_with_notes": {
+     "methods": 92,
+     "note_calls": 279,
+     "categories": {
+      "Unmanaged memory load": 161,
+      "Method not found @": 42,
+      "Warning": 38,
+      "Unknown call target": 22,
+      "Indirect jump": 5,
+      "Invalid instruction": 4,
+      "Not implemented instruction": 4,
+      "Indirect call": 2,
+      "other: Invalid numeric operand: \"pussy.soaked\"": 1
+     },
+     "addresses": [
+      "18032B9C0",
+      "18032C370",
+      "1803EDE40",
+      "180405B20",
+      "18041E250",
+      "180427E70",
+      "1804332D0",
+      "180552BE0",
+      "1829A6989",
+      "1829A69AD",
+      "1829A69AE",
+      "1829A69AF",
+      "1829A69B6",
+      "1829A69B8",
+      "1829A69BC",
+      "1829A69C1",
+      "1829A69CA",
+      "1829A69CB",
+      "1829A69CC",
+      "1829A69CD",
+      "1829A69D5",
+      "1829A69DA",
+      "1829A69DB",
+      "1829A69DE",
+      "1829A69E0",
+      "1829A69E7",
+      "1829A69E8",
+      "1829A69EA",
+      "1829A69EC",
+      "1829A69ED",
+      "1829A69EF",
+      "1829A69F1",
+      "1829A69F6",
+      "1829A69FB",
+      "1829A6A03",
+      "1829A6A04",
+      "1829A6A06",
+      "1829A6A07",
+      "1829A6A08",
+      "1829A6A0F",
+      "1829A6A10",
+      "1829A6A28",
+      "1829A6A30",
+      "1829A6A34",
+      "1829A6A36",
+      "1829A6A37"
+     ]
+    },
+    "generated_Reset_methods": {
+     "methods": 51,
+     "note_calls": 207,
+     "addresses": {
+      "18032C750": 102,
+      "18032B9C0": 1
+     },
+     "addresses_used_only_in_Reset": [
+      "18032C750"
+     ]
+    },
+    "rule": "generated if IL key owner or method name contains < or > or owner contains d__",
+    "game_code_top_methods": [
+     {
+      "key": "CommandExecutor::ExecuteOrder",
+      "notes": 45
+     },
+     {
+      "key": "CommandExecutor::ExecuteTouch",
+      "notes": 14
+     },
+     {
+      "key": "CommandExecutor::TriggerOutfitExpression",
+      "notes": 14
+     },
+     {
+      "key": "CommandExecutor::GetRageQuitTokens",
+      "notes": 9
+     },
+     {
+      "key": "CommandExecutor::ApplyTouchEffects",
+      "notes": 7
+     },
+     {
+      "key": "CommandExecutor::OnSexTick",
+      "notes": 7
+     },
+     {
+      "key": "CommandExecutor::OnStrainOutfitChoice",
+      "notes": 7
+     },
+     {
+      "key": "CommandExecutor::OnStrainAssShakeChoice",
+      "notes": 6
+     },
+     {
+      "key": "CommandExecutor::OnStrainChoice",
+      "notes": 6
+     },
+     {
+      "key": "CommandExecutor::OnStrainMasturbationChoice",
+      "notes": 6
+     },
+     {
+      "key": "CommandExecutor::TriggerOrderExpression",
+      "notes": 6
+     },
+     {
+      "key": "CommandExecutor::ExecuteOutfit",
+      "notes": 5
+     }
+    ]
+   },
    "il_dump": {
     "file": "C:\\dgps4-a52\\work\\tam16\\il\\CommandExecutor.il.txt",
     "sha256": "5f782c9bc6242f04748d7850b905902130bbe29509918eb1c6cc9e9a4437b3ac",
@@ -6713,6 +6873,121 @@
     "compile_hard_markers": 0
    },
    "layer_hits": [],
+   "generated_vs_game_code": {
+    "compiler_generated_methods_with_notes": {
+     "methods": 22,
+     "note_calls": 77,
+     "categories": {
+      "Method not found @": 30,
+      "Warning": 20,
+      "Unmanaged memory load": 12,
+      "Indirect call": 9,
+      "Indirect jump": 3,
+      "Unknown call target": 3
+     },
+     "addresses": [
+      "18032B9C0",
+      "18032B9E0",
+      "18032C370",
+      "18032C750",
+      "1803EDD20",
+      "1829A72C2",
+      "1829A72C3",
+      "1829A72D9"
+     ]
+    },
+    "game_code_methods_with_notes": {
+     "methods": 33,
+     "note_calls": 156,
+     "categories": {
+      "Unmanaged memory load": 66,
+      "Method not found @": 53,
+      "Warning": 22,
+      "Indirect call": 8,
+      "Unknown call target": 3,
+      "Not implemented instruction": 2,
+      "Indirect jump": 1,
+      "Invalid instruction": 1
+     },
+     "addresses": [
+      "18032B9C0",
+      "18032B9E0",
+      "18032C370",
+      "1803B1560",
+      "180502690",
+      "180502750",
+      "180502790",
+      "1805027D0",
+      "180502850",
+      "180512670",
+      "1807F5DA0",
+      "18101C140",
+      "1811B2C80",
+      "181F45A80"
+     ]
+    },
+    "generated_Reset_methods": {
+     "methods": 10,
+     "note_calls": 40,
+     "addresses": {
+      "18032C750": 20
+     },
+     "addresses_used_only_in_Reset": [
+      "18032C750"
+     ]
+    },
+    "rule": "generated if IL key owner or method name contains < or > or owner contains d__",
+    "game_code_top_methods": [
+     {
+      "key": "MassageTutorial::BuildUI",
+      "notes": 48
+     },
+     {
+      "key": "MassageTutorial::ApplyTexts",
+      "notes": 23
+     },
+     {
+      "key": "MassageTutorial::IsCalm",
+      "notes": 14
+     },
+     {
+      "key": "MassageTutorial::VisibleRect",
+      "notes": 11
+     },
+     {
+      "key": "MassageTutorial::CreateImage",
+      "notes": 6
+     },
+     {
+      "key": "MassageTutorial::CreateText",
+      "notes": 6
+     },
+     {
+      "key": "MassageTutorial::Update",
+      "notes": 6
+     },
+     {
+      "key": "MassageTutorial::ApplyHole",
+      "notes": 5
+     },
+     {
+      "key": "MassageTutorial::ScreenBounds",
+      "notes": 5
+     },
+     {
+      "key": "MassageTutorial::CardPosition",
+      "notes": 3
+     },
+     {
+      "key": "MassageTutorial::AutoNextRects",
+      "notes": 2
+     },
+     {
+      "key": "MassageTutorial::HandlePartChanged",
+      "notes": 2
+     }
+    ]
+   },
    "il_dump": {
     "file": "C:\\dgps4-a52\\work\\tam16\\il\\MassageTutorial.il.txt",
     "sha256": "d03848e84a0b28c3dd10ba534438cce88d4a6e5aa9d6718163b7921ce3525563",
@@ -8813,6 +9088,104 @@
     "compile_hard_markers": 0
    },
    "layer_hits": [],
+   "generated_vs_game_code": {
+    "compiler_generated_methods_with_notes": {
+     "methods": 2,
+     "note_calls": 2,
+     "categories": {
+      "Indirect jump": 2
+     },
+     "addresses": []
+    },
+    "game_code_methods_with_notes": {
+     "methods": 21,
+     "note_calls": 253,
+     "categories": {
+      "Unmanaged memory load": 176,
+      "Method not found @": 46,
+      "Indirect call": 10,
+      "Not implemented instruction": 10,
+      "Warning": 9,
+      "Unknown call target": 1,
+      "Indirect jump": 1
+     },
+     "addresses": [
+      "1800043E0",
+      "18032B990",
+      "18032B9C0",
+      "18032B9E0",
+      "18032C370",
+      "1803B1308",
+      "1803B1560",
+      "1803B1E84",
+      "1803B1F0C",
+      "1803B36D8",
+      "1803B3778",
+      "1803EDE40",
+      "180C6BDF0",
+      "181F44CD0",
+      "181F44DC0",
+      "1829A6FDB"
+     ]
+    },
+    "generated_Reset_methods": {
+     "methods": 0,
+     "note_calls": 0,
+     "addresses": {},
+     "addresses_used_only_in_Reset": []
+    },
+    "rule": "generated if IL key owner or method name contains < or > or owner contains d__",
+    "game_code_top_methods": [
+     {
+      "key": "MeasureDetailPage::Bind",
+      "notes": 99
+     },
+     {
+      "key": "MeasureDetailPage::Refresh",
+      "notes": 38
+     },
+     {
+      "key": "MeasureDetailPage::FitColumns",
+      "notes": 37
+     },
+     {
+      "key": "MeasureDetailPage::CreateLayout",
+      "notes": 25
+     },
+     {
+      "key": "MeasureDetailPage::Format",
+      "notes": 14
+     },
+     {
+      "key": "MeasureDetailPage::Place",
+      "notes": 6
+     },
+     {
+      "key": "MeasureDetailPage::Step",
+      "notes": 6
+     },
+     {
+      "key": "MeasureDetailPage::CreateMarker",
+      "notes": 5
+     },
+     {
+      "key": "MeasureDetailPage::MakeTexture",
+      "notes": 5
+     },
+     {
+      "key": "MeasureDetailPage::Segment",
+      "notes": 5
+     },
+     {
+      "key": "MeasureDetailPage::Animate",
+      "notes": 3
+     },
+     {
+      "key": "MeasureDetailPage::.ctor",
+      "notes": 1
+     }
+    ]
+   },
    "il_dump": {
     "file": "C:\\dgps4-a52\\work\\tam16\\il\\MeasureDetailPage.il.txt",
     "sha256": "5bafb2e590e94fc88aa343bcb3d291e1a4e3165aa7b322304b3206c1cd380240",
