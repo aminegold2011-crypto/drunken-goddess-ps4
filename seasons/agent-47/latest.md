@@ -4,8 +4,8 @@
 - Title: tam24 wave-3 merge and PS4 crash
 - Directory: `C:/dgps4-a47`
 - Session updated: 2027-01-01T20:05:49Z
-- Exported: 2027-01-01T20:07:10Z
-- Reason: task_complete:tam24
+- Exported: 2027-01-01T20:10:44Z
+- Reason: all_tasks_done
 - Run: 53186509957
 - Messages: 165 (assistant=155, compaction=3, idle=1, synthetic=5, user=1)
 - Repo archive: `seasons/agent-47/latest.md` + `seasons/agent-47/history/` (previous seasons; branch `agent-47/session-log`)
