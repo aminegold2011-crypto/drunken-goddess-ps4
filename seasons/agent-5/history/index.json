@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-5",
   "branch": "agent-5/session-log",
-  "latest": "20270101T030811Z-sesd30c8",
-  "updated_at": "2027-01-01T03:08:13Z",
+  "latest": "20270101T040828Z-sesd30c0",
+  "updated_at": "2027-01-01T04:08:29Z",
   "seasons": [
     {
       "id": "20261231T134045Z-sesd33ab",
@@ -102,6 +102,20 @@
       "json": "history/20270101T030811Z-sesd30c8.json",
       "md_bytes": 7736,
       "json_bytes": 7831
+    },
+    {
+      "id": "20270101T040828Z-sesd30c0",
+      "archived_at": "2027-01-01T04:08:28Z",
+      "session_id": "ses_d30c0b929ffeLczuTlFl1DZx5f",
+      "title": "fix11 release-source provenance",
+      "reason": "free_limit_replace",
+      "run_id": "53080164248",
+      "session_updated": "2027-01-01T04:08:24Z",
+      "message_count": 257,
+      "md": "history/20270101T040828Z-sesd30c0.md",
+      "json": "history/20270101T040828Z-sesd30c0.json",
+      "md_bytes": 1643040,
+      "json_bytes": 1755712
     }
   ]
 }
