@@ -179,8 +179,9 @@ passes with the fresh trace.
   `p03c_wiring_freshness.json` (candidate ancestry, file hashes, fresh/committed
   trace metrics, audit results, tests, wiring map, stale-pin list),
   `audit_fresh_default.json` and `audit_fresh_be9a.json` (full 79-check audit
-  outputs on fresh trace), `verify_scoring_exe.log` and
-  `verify_scoring_exe_fresh.log` (native-body Unicorn probe outputs).
+  outputs on fresh trace). The native-body Unicorn probe log and raw test logs
+  are kept on the agent-8 RDP under `work/par03_a8/logs/` (gitignored `*.log`);
+  their summary counts are embedded in `p03c_wiring_freshness.json`.
 - **No production source changes** in this helper branch (verification-only).
   Proposed fixes are listed in Handoff; draw/overkill wiring fixes need owner
   integration plus tests/trace updates.
@@ -247,8 +248,10 @@ original exe bodies); no PS4 console capture was available, and the gaps
 `B_RUNTIME_CAPTURE`, `B_OVERKILL_RUNTIME`, `B_BP_BYTECODE`, `B_BUST_BRANCH`
 remain open for live timeline verification. `pytest` is not installed in this
 Python environment, so Python unit tests (`tests/parity/test_p20_agent47...`)
-were not re-run; their fixture pins are flagged above. The prior-season
-untracked `verify_scoring_exe.log` was included as P03-A/P03-C evidence.
+were not re-run; their fixture pins are flagged above. The verify_scoring_exe
+probe logs remain in `work/par03_a8/logs/` (and prior `work/par03_a8/verify_*.log`)
+because `*.log` is gitignored; probe summary counts are in
+`reports/evidence/par03/agent8/p03c_wiring_freshness.json`.
 
 ## Handoff / Next steps
 
