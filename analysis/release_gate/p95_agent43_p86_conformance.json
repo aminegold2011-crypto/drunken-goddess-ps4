@@ -1,0 +1,139 @@
+{
+  "schema": "dgps4.p95.agent43-p86-conformance.v1",
+  "agent": 43,
+  "task": "p95",
+  "role": "helper",
+  "slice": "p86 scoring/result/session conformance on latest p95 candidate + independent original-exe comparison + gate/crash-fix evidence checks",
+  "candidate": {
+    "ref": "origin/agent-2/p95",
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "head_date": "2026-12-30T19:30:02+00:00",
+    "unchanged_during_audit": true,
+    "p87_final_merged": false,
+    "p87_final_head": "385fbe40a29e99262612b801a440b06528920ec8",
+    "p93_head": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf"
+  },
+  "p86_integration": {
+    "p86_head": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+    "p86_head_is_ancestor": true,
+    "merge_commits_ancestors": ["9a2e687f", "95448b4d", "2e3b7054", "216258fa", "06ca3f75", "2c6cacaa"],
+    "core_scoring_sources_byte_identical_to_p86_head": true,
+    "only_changed_p86_file": "tests/scoring_ui/test_scoring_ui.cpp (+87/-31, p90 system-font test / hash-pin replacement; p95 49b4b51e)",
+    "synthetic_victory_coin_hook_in_main_game_session": false,
+    "source_sha256": {
+      "src/gameplay/scoring.h": "c1fb02afaf4d9d809358aa7731bd739f7fed9e99e529487f87a0c303ba46721e",
+      "src/gameplay/scoring.cpp": "80140c59a9625863c6152668cedc1838a8c2301e26d73ff5ccb14a59e9ed1dfd",
+      "src/gameplay/scoring_recovered.h": "9689adc9c5d7e6c59db32a093a8856701552716ac597d97314fa805297e310fc",
+      "src/gameplay/scoring_recovered.cpp": "e67b79066ce3a268772deee3b9eb758d6deaab74e5e7103615a73e07518b3676",
+      "src/gameplay/scoring_data.inc": "45ebc740f4c3197e10a934d7f63861acc1585475bb09da7e1ad8aa913b0572a4",
+      "src/gameplay/scoring_recovered_data.inc": "0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c",
+      "src/scoring_ui/scoring_ui.h": "a9cff3e5bbd9c3b5b3733aa73d536a997c2414452f14ef7a6a88ff6d8f43ab05",
+      "src/scoring_ui/scoring_ui.cpp": "c25bc12b61564f0298692102d847dce092ebf58cc10100aea648d7e24e7d1d97"
+    }
+  },
+  "environment": {
+    "compiler": "g++ (MinGW-Builds) 15.2.0",
+    "cmake": "4.5.0",
+    "ninja": "1.13.2",
+    "python": "3.12.10",
+    "build_dir": "C:/dgps4-a43/work/p95_a900/build-a43",
+    "clean_worktree": "C:/dgps4-a43/work/p95_a900"
+  },
+  "verification": {
+    "ctest": {"passed": 197, "total": 197, "rc": 0},
+    "scoring_tests": {
+      "dg_scoring_tests": "17/17",
+      "dg_scoring_recovered_tests": "414/414 matched + 19/19 Overkill NaN/SSE",
+      "dg_p16_agent47_scoring_facade_tests": "8/8",
+      "dg_scoring_ui_p16_agent29_tests": "10/10",
+      "dg_scoring_ui_tests": "11/11",
+      "dg_gameplay_session_tests": "29/29"
+    },
+    "scoring_conformance_harness": {
+      "records": 486,
+      "p07": "414/414 exact",
+      "extra": "72/72 exact",
+      "rc": 0
+    },
+    "scoring_conformance_corpus": {
+      "vectors": 414,
+      "unique_ids": 414,
+      "runners": 60,
+      "units": 30,
+      "canonical_bytes": 164377,
+      "canonical_sha256": "41d5367e1d377d84856471f3e3e852f343ca1a84544c23cb2328dba36b3bdd36",
+      "model_sha256": "cd6943953b9fbdfd6063a249125385cb94ef0bb43056468e88faec0769249264",
+      "self_reference": "414/414 PASS"
+    },
+    "original_exe_validation": {
+      "exe": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "size": 151393064,
+      "image_base": "0x140000000",
+      "data_hashes": "5/5 PASS",
+      "vectors": "414/414 PASS units=30",
+      "dossier": "items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS",
+      "constants": "111/111 PASS",
+      "exe_fingerprints": "88/88 PASS",
+      "exe_data_checks": "14/14 PASS",
+      "overall": "PASS",
+      "fingerprint_examples": {
+        "CalcVictoryCoinReward": "0x144ded2b0",
+        "CalcDrinkDeckBonus": "0x144decde0",
+        "IsFamOverkill": "0x144df26b0",
+        "GetExcessAlcohol": "0x144daa4d0",
+        "GetCumulativeXPTable": "0x144e0a7b0",
+        "CalcLevelForXP": "0x144e07fb0",
+        "AddBattleXP": "0x144e05570",
+        "GetDifficultyPreview": "0x144e0abb0",
+        "BuildRankThresholds": "0x144dcfc10",
+        "GetEffectiveTrickRank": "0x144dce5f0",
+        "ResolveRetryButtonText": "0x144e65ec0",
+        "EvaluateAdvanceCondition": "0x144e2e820",
+        "MakeSignedNumberText": "0x144e57270"
+      }
+    },
+    "p20_scoring_flow_audit": {
+      "committed_golden": "79/79 PASS (records=732, sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8)",
+      "fresh_trace": "79/79 PASS (records=732, sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708)",
+      "session_trace_hash": "f142f4eacaa64e57"
+    },
+    "partial_p07_items": ["H6", "H9", "H10", "U10", "U11", "U12", "U13", "U14", "U16", "U17", "U19", "U20"],
+    "cpp_unresolved_mechanics": ["U10", "U11", "U12", "U13", "U14", "U16", "U17", "U19", "U20"],
+    "p07_blocker_count": 15,
+    "scoring_ui_localization_spotcheck": "all 12 sampled scoring keys present in analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json; resolve_key has no English-literal fallback"
+  },
+  "drift_and_blockers": {
+    "session_trace": {
+      "fresh_cli": {"entries": 559, "ticks": 32, "hash": "f142f4eacaa64e57", "seed_12345_hash": "9e84f08d4bc2958c", "bytes": 33221, "sha256": "7662038d4acb948beee98780554bef166f233385a714f372ceadff3ed398107", "matches_test_pins": true},
+      "committed_r15_legacy": {"entries": 547, "hash": "9b591e95711a7b4e", "bytes": 31956, "sha256": "6100d6d0c920eed9bab6f8609f7510b27f18146237ee8326ca44c5e3a7d80131"},
+      "docs_session_controller_md_stale": {"claims_test_hash": "1b08c7f87df23b21", "claims_seed12345_hash": "2e1c9e514393f1cd", "claims_legacy_hash": "ae59211c19d6af4e", "claims_legacy_bytes": 31960}
+    },
+    "p20_golden_drift": {
+      "committed_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "fresh_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+      "records": 732,
+      "diff": "GameData save/load records (ticks 2651/2671) size 5752/sha256 7a3a1ba2... vs 4623/sha256 7d65aa32...; summary save_profile_bytes/sha256; scoring audit still 79/79"
+    },
+    "release_gate_on_committed_bundle": {"rc": 2, "status": "BLOCKED", "blockers": 15, "components": "8 PASS / 5 BLOCKED / 1 FAIL"},
+    "release_truth_gate": {"rc": 3, "status": "pending", "pending": "12/12", "truth_errors": 0, "verified_passes": 0, "device_selftest": "116/116"},
+    "verify_p30_reference": {"rc": 0, "checks": "37/37 PASS"},
+    "wave5_no_placeholders_strict": {"rc": 0, "findings": 0, "blockers": 0, "warnings": 0, "files_scanned": 290},
+    "stale_evidence_pin": {"committed_signoff_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b", "candidate_signoff_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666"},
+    "candidate_boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": {"sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9", "bytes": 119926, "matches_pin": true},
+      "analysis/gameplay/extracted/event_scripts/title.json": {"sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d", "bytes": 8457, "matches_pin": true},
+      "analysis/video/video_inventory.json": {"sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817", "bytes": 491557, "matches_pin": true}
+    },
+    "candidate_prepared_movies_manifest": {
+      "policy": "action",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "matches_uniform720_pin_4525faa9": false,
+      "note": "stale action-policy manifest in candidate tree; final package requires uniform720 manifest pin 4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da copied to movies/, assets/, analysis/video/"
+    },
+    "live_github_releases_latest": "ps4-fake-pkg-v2.0 (2026-12-30T14:24:03Z); no ps4-fake-pkg-v2.1 tag/release",
+    "missing_reports_in_candidate": ["reports/tasks/p95.md", "reports/tasks/p93.md", "reports/tasks/p87.md"],
+    "overall_verdict": "BLOCKED (not release-ready; crash fix not yet verified in a final single-file v2.1 PKG)"
+  }
+}
