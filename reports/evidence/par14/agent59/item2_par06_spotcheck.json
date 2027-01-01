@@ -1,0 +1,152 @@
+{
+  "row": "P14-D independent spot-check item 2",
+  "track": "par06 / P06-A (helper agent-12, branch agent-12/help-par06 @ e64b09ff)",
+  "candidate": {
+    "ref": "origin/agent-2/p95",
+    "commit": "a520f1f10b4615923f5560f90e2937974afea171"
+  },
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "files": {
+    "fresh_trace_run1": {
+      "path": "p20_run1/trace.jsonl",
+      "bytes": 99258,
+      "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+    },
+    "fresh_trace_run2": {
+      "path": "p20_run2/trace.jsonl",
+      "bytes": 99258,
+      "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+    },
+    "fresh_trace_run3_relinked": {
+      "path": "p20_run3/trace.jsonl",
+      "bytes": 99258,
+      "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+    },
+    "fresh_summary": {
+      "path": "p20_run1/summary.json",
+      "bytes": 2189,
+      "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+    },
+    "fresh_GameData": {
+      "path": "p20_run1/save_state/GameData.sav",
+      "bytes": 4623,
+      "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+    },
+    "fresh_SystemData": {
+      "path": "p20_run1/save_state/SystemData.sav",
+      "bytes": 1869,
+      "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+    },
+    "fresh_GameUserSettings": {
+      "path": "p20_run1/save_state/GameUserSettings.ini",
+      "bytes": 464,
+      "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    },
+    "committed_trace": {
+      "path": "wt_p95/analysis/parity/p20_full_playthrough.trace.jsonl",
+      "bytes": 99102,
+      "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+    },
+    "committed_golden": {
+      "path": "wt_p95/analysis/parity/p20_trace_golden.json",
+      "bytes": 2595,
+      "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+    },
+    "proposed_golden_fresh": {
+      "path": "proposed_golden.json",
+      "bytes": 2595,
+      "sha256": "75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574"
+    },
+    "agent12_proposed_golden": {
+      "path": "a12_proposed_golden.json",
+      "bytes": 2595,
+      "sha256": "75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574"
+    }
+  },
+  "checks": [
+    {
+      "id": "2a",
+      "name": "fresh dg_playthrough on candidate a520f1f1 (2 runs + 1 after relink)",
+      "result": "PASS determinism",
+      "output": "ok=1 records=733 body_records=731 final_tick=2674 final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+      "trace_bytes": 99258,
+      "run1_equals_run2_equals_run3": true
+    },
+    {
+      "id": "2b",
+      "name": "p20_trace_tool validate + determinism",
+      "result": "PASS (rc=0 both)",
+      "validate": "PASS trace sha256=47417b66... bytes=99258 records=733 source=port",
+      "run_parity": "VALID records=733 source=port"
+    },
+    {
+      "id": "2c",
+      "name": "p20_trace_tool check-golden vs committed golden",
+      "result": "MISMATCH (rc=1, 6 errors)",
+      "errors": [
+        "trace_sha256 golden=8b579471... actual=47417b66...",
+        "trace_bytes golden=99102 actual=99258",
+        "records golden=732 actual=733",
+        "record_counts event 557->558",
+        "cues event 557->558",
+        "save_load digest/matches differ"
+      ]
+    },
+    {
+      "id": "2d",
+      "name": "trace line diff committed(732) vs fresh(733)",
+      "result": "confirmed",
+      "body_old_1_139_identical": true,
+      "inserted_line": 140,
+      "inserted_record": {
+        "name": "level_runtime",
+        "type": "event",
+        "tick": 2571,
+        "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+        "seq": 10
+      },
+      "semantic_diffs_after_seq_shift": 9,
+      "semantic_diff_list": [
+        "6 x drink event lines: FamAlcoholMax 14 -> 6 (old lines 210/296/381/475/575/669 -> new 211/297/382/476/576/670)",
+        "save GameData line old 724 -> new 725: 5752 B/7a3a1ba2... -> 4623 B/7d65aa32...",
+        "load GameData line old 728 -> new 729: 5752 B/7a3a1ba2... -> 4623 B/7d65aa32...",
+        "summary line old 732 -> new 733: records 732->733, body_records 730->731, session_entries 559->560, session_trace_hash f142f4ea->be9a6e1a, save_profile_bytes 5752->4623, save_profile_sha256 7a3a1ba2->7d65aa32"
+      ]
+    },
+    {
+      "id": "2e",
+      "name": "regenerate golden from fresh trace",
+      "result": "PASS (rc=0)",
+      "fresh_golden_sha256": "75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574",
+      "bytes": 2595,
+      "byte_identical_to_agent12_proposed_golden": true,
+      "check-golden_against_proposed": "PASS rc=0"
+    },
+    {
+      "id": "2g",
+      "name": "ctest -R playthrough in candidate build dir",
+      "result": "dg_playthrough_cli Passed 0.32s; dg_playthrough_tests Not Run (target not built in build_p95)",
+      "note": "CLI ctest passes while check-golden fails, confirming stale-golden masking at ctest level"
+    },
+    {
+      "id": "2f",
+      "name": "original reference goldens audit",
+      "result": "BLOCKED / ORIGINAL_PARITY_GAP",
+      "goldens": {
+        "p02.full_flow.jsonl": 178,
+        "p49.boot_title.jsonl": 32,
+        "p49.late_flow.jsonl": 106
+      },
+      "header_source": "original",
+      "header_original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "description_gate": "Reference-only (gate=false): no port replay emitter for this scenario yet",
+      "save_or_audio_record_types": 0,
+      "note": "original goldens contain no save bytes/digests and no per-tick event trace; cannot settle 732-vs-733/GameData delta against original runtime. Fresh port trace header itself states original shipping exe not re-executed by host run."
+    }
+  ],
+  "verdict": "agent-12 P06-A MISMATCH REPRODUCED on candidate a520f1f1: committed p20 golden/trace stale (732/99,102/8b579471, GameData 5752/7a3a1ba2) vs deterministic fresh output (733/99,258/47417b66, GameData 4623/7d65aa32); proposed golden 75341afa reproduces byte-identically. Original-vs-port save/tick parity BLOCKED (reference-only originals, no original save payload/tick trace). fix08 open."
+}

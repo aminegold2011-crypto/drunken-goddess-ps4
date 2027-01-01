@@ -1,0 +1,171 @@
+{
+  "row": "P14-D independent spot-check item 1",
+  "track": "par04 / P04-B (helper agent-56, branch agent-56/help-par04 @ d1f9b1be)",
+  "candidate": {
+    "ref": "origin/agent-2/p95",
+    "commit": "a520f1f10b4615923f5560f90e2937974afea171",
+    "note": "fresh detached checkout work/par14_a59/wt_p95 files match a520f1f1 git blobs; p93 d8d0a25f merged"
+  },
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "files": {
+    "a56_probe_rerun": {
+      "path": "enum_probe_rerun2.json",
+      "bytes": 1442,
+      "sha256": "1878558a453403af7919264f86cf555477e50c66c470a831ce8b2992839087c9"
+    },
+    "a56_probe_git_blob": {
+      "path": "tmp_enum.json",
+      "bytes": 1442,
+      "sha256": "1878558a453403af7919264f86cf555477e50c66c470a831ce8b2992839087c9"
+    },
+    "a56_probe_worktree_crlf": {
+      "path": "ref_par04/par04_agent56_weight_scaling_enum.json",
+      "bytes": 1500,
+      "sha256": "25827eb3d8f2cafaf24f62134c82823b2342a31877ea4aa3f6424b0e4f3381b5"
+    },
+    "indep_enum": {
+      "path": "indep_enum.json",
+      "bytes": 940,
+      "sha256": "201a17fda59cc1cbfdc292476fa4a7554630d901920111df1d7f179b2f62d759"
+    },
+    "diff_rerun": {
+      "path": "par04_diff_rerun2.json",
+      "bytes": 3590,
+      "sha256": "35f0339410da4ca018b4b8927fe40650d93f8cf209024e73f72770d51c024179"
+    },
+    "a56_diff_git_blob": {
+      "path": "tmp_diff.json",
+      "bytes": 3590,
+      "sha256": "35f0339410da4ca018b4b8927fe40650d93f8cf209024e73f72770d51c024179"
+    },
+    "a56_diff_worktree_crlf": {
+      "path": "ref_par04/par04_agent56_level_data_diff.json",
+      "bytes": 3731,
+      "sha256": "79f2a3130622074d5823aea71efd56ddaa01fa0b68b3f46a58c361b88cbf20f9"
+    },
+    "levels_json_candidate": {
+      "path": "wt_p95/data/gameplay/levels.json",
+      "bytes": 31352,
+      "sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e"
+    }
+  },
+  "checks": [
+    {
+      "id": "1a",
+      "name": "original exe pin",
+      "result": "PASS",
+      "observed": "size 151,393,064 B sha256 9c657b78...a082 == report"
+    },
+    {
+      "id": "1b",
+      "name": "rerun agent-56 enum probe on original exe",
+      "result": "PASS",
+      "command": "python par04_agent56_weight_scaling_enum_probe.py --json-out enum_probe_rerun2.json",
+      "rc": 0,
+      "output_sha256": "1878558a453403af7919264f86cf555477e50c66c470a831ce8b2992839087c9",
+      "output_bytes": 1442,
+      "matches_agent56_committed_git_blob_sha256": true,
+      "worktree_checkout_crlf_copy": {
+        "bytes": 1500,
+        "sha256": "25827eb3d8f2cafaf24f62134c82823b2342a31877ea4aa3f6424b0e4f3381b5",
+        "json_equal": true
+      },
+      "values": {
+        "None": 0,
+        "FamAlcoholRatio": 1,
+        "FamAlcoholHalfDouble": 2
+      }
+    },
+    {
+      "id": "1c",
+      "name": "independent agent-59 PE UEnum decode (own parser, no agent-56 code)",
+      "result": "PASS",
+      "tool": "tools/ps4/par14/agent59_indep_enum_probe.py",
+      "output_file": "indep_enum.json",
+      "output_sha256": "201a17fda59cc1cbfdc292476fa4a7554630d901920111df1d7f179b2f62d759",
+      "entries": [
+        {
+          "index": 0,
+          "record_va": "0x1478ea2c8",
+          "record_file_off": "0x78e94c8",
+          "section": ".rdata",
+          "name_ptr": "0x1478ea368",
+          "value": 0,
+          "name": "EBCS_FamSkillWeightScaling::None"
+        },
+        {
+          "index": 1,
+          "record_va": "0x1478ea2d8",
+          "record_file_off": "0x78e94d8",
+          "section": ".rdata",
+          "name_ptr": "0x1478ea390",
+          "value": 1,
+          "name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio"
+        },
+        {
+          "index": 2,
+          "record_va": "0x1478ea2e8",
+          "record_file_off": "0x78e94e8",
+          "section": ".rdata",
+          "name_ptr": "0x1478ea3c0",
+          "value": 2,
+          "name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble"
+        }
+      ]
+    },
+    {
+      "id": "1d",
+      "name": "rerun agent-56 level-data diff vs original cooked data",
+      "result": "PASS",
+      "command": "python par04_agent56_level_data_diff.py --repo wt_p95 --json-out par04_diff_rerun2.json",
+      "rc": 0,
+      "output_sha256": "35f0339410da4ca018b4b8927fe40650d93f8cf209024e73f72770d51c024179",
+      "output_bytes": 3590,
+      "matches_agent56_committed_git_blob_sha256": true,
+      "worktree_checkout_crlf_copy": {
+        "bytes": 3731,
+        "sha256": "79f2a3130622074d5823aea71efd56ddaa01fa0b68b3f46a58c361b88cbf20f9",
+        "json_equal": true
+      },
+      "summary": "ok=True levels=5 rounds=111 items=51 combos=30 random_pairs=3 override_rounds=89 defaults=9 mismatches=0 levels_sha256=51dc316c... include_sha256=86d39866..."
+    },
+    {
+      "id": "1e",
+      "name": "stale levels.json pins on candidate a520f1f1 (F3)",
+      "result": "MISMATCH CONFIRMED",
+      "expected_on_candidate": "tools pass with data/gameplay/levels.json sha256 51dc316c...",
+      "actual": "3/3 p87 tools exit rc=1 expecting stale a5c8bc3e...",
+      "source_pin_locations": [
+        "tools/gameplay/p87_fam_level_conformance.py:72",
+        "tools/gameplay/p87_agent43_level_state_vectors.py:82",
+        "tools/rev/p87_agent57_level_cost_native.py:134",
+        "tests/gameplay/p87_agent43_fam_level_state_test.cpp:642"
+      ],
+      "analysis_json_refs": [
+        "analysis/bundle/manifest.json",
+        "analysis/bundle_v2/manifest.json",
+        "analysis/gameplay/p87_agent43_level_state_vectors.json",
+        "analysis/gameplay/p87_agent57_level_cost_native.json",
+        "analysis/gameplay/p87_fam_level_conformance.json"
+      ]
+    },
+    {
+      "id": "1f",
+      "name": "WeightScaling consumer enum mapping on candidate a520f1f1 (F4)",
+      "result": "MISMATCH CONFIRMED",
+      "original": "EBCS_FamSkillWeightScaling: None=0, FamAlcoholRatio=1, FamAlcoholHalfDouble=2 (VA 0x1478ea2c8, file 0x78e94c8 .rdata)",
+      "port": "src/gameplay/data/model.h:73-82 enum WeightScaling { None=0, FamAlcoholHalfDouble=1 } (FamAlcoholRatio omitted in enum and loader); src/gameplay/data/loader.cpp:650-652 maps 'EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble' to numeric 1; src/gameplay/rules/rules.cpp:342-349 mode 1 = ratio formula; mode 2 half-double (rules.cpp:350-356) unreachable via serialized data; git grep FamAlcoholRatio in src/tests = 0 hits",
+      "model_comment_contradicted": "model.h:79-80 comment claims modes 2 'are not serialized by the shipped assets' but levels.json has 9 FamAlcoholHalfDouble entries",
+      "levels_json_occurrences": {
+        "FamAlcoholHalfDouble": 9,
+        "FamAlcoholRatio": 0
+      },
+      "impact": "9 serialized FamAlcoholHalfDouble entries (3 famSkillItems + 6 famSkillCombos across levels 3-5) in data/gameplay/levels.json (31,352 B sha256 51dc316c...) take ratio semantics instead of half-double; e.g. alcohol 6/max 12 -> 0.5 instead of 2.0"
+    }
+  ],
+  "verdict": "agent-56 P04-B evidence REPRODUCED (rerun probe/diff byte-identical to committed git blobs 1878558a/35f03394; worktree checkouts with CRLF differ only in line endings) + MISMATCHES CONFIRMED (F3 stale pins; F4 wrong WeightScaling consumer mapping). Owner fix task fix07 is open on board; neither fix is present on candidate a520f1f1."
+}

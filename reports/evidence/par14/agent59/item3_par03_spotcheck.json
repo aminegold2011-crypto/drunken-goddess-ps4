@@ -1,0 +1,105 @@
+{
+  "row": "P14-D independent spot-check item 3",
+  "track": "par03 / P03-A (helper agent-15, branch agent-15/help-par03 @ 6f49b530)",
+  "candidate": {
+    "ref": "origin/agent-2/p95",
+    "commit": "a520f1f10b4615923f5560f90e2937974afea171"
+  },
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "files": {
+    "a47_probe_fresh": {
+      "path": "probes/a47_probe.json",
+      "bytes": 40161,
+      "sha256": "5c19828cfb5bcb1825732894165311a68a4c02288f4affd919c1a206642bcf78"
+    },
+    "a47_probe_committed": {
+      "path": "wt_p95/analysis/gameplay/p16_agent47_scoring_exe_probe.json",
+      "bytes": 40161,
+      "sha256": "5c19828cfb5bcb1825732894165311a68a4c02288f4affd919c1a206642bcf78"
+    },
+    "a45_probe_fresh": {
+      "path": "probes/a45_probe.json",
+      "bytes": 7107,
+      "sha256": "9b2f852eac22d640cb1bee4694a405577400ce1e1a60fcbf6ec12b426d23bdc6"
+    },
+    "a45_probe_committed": {
+      "path": "wt_p95/analysis/gameplay/p16_agent45_signed_number_probe.json",
+      "bytes": 7107,
+      "sha256": "9b2f852eac22d640cb1bee4694a405577400ce1e1a60fcbf6ec12b426d23bdc6"
+    }
+  },
+  "checks": [
+    {
+      "id": "3a",
+      "name": "p07_validate.py --exe original",
+      "result": "PASS rc=0",
+      "output": [
+        "[data] hashes 5/5 PASS",
+        "[vectors] 414/414 PASS units=30",
+        "[dossier] items 30/30 resolved=18 partial=12 blocked=0 PASS",
+        "[constants] 111/111 PASS",
+        "[exe] sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS",
+        "OVERALL PASS"
+      ]
+    },
+    {
+      "id": "3b",
+      "name": "p16_agent5_scoring_conformance.py --audit-corpus / --self-reference",
+      "result": "PASS rc=0",
+      "audit": "vectors=414 unique_ids=414 runners=60 units=30 PASS",
+      "self_reference": "checked=414 passed=414 failed=0 PASS"
+    },
+    {
+      "id": "3c",
+      "name": "C++ conformance harness on candidate build (dg_p16_agent5_scoring_conformance.exe)",
+      "result": "PASS rc=0",
+      "output": [
+        "[harness] exit=0 records=486 parse_errors=0",
+        "p07_414 total=414 passed=414 failed=0 missing=0 extra=0 float_near_miss=0",
+        "extra total=72 passed=72 failed=0 missing=0 extra=0 float_near_miss=0",
+        "[result] PASS"
+      ],
+      "total_vectors": 486,
+      "mismatches": 0
+    },
+    {
+      "id": "3d",
+      "name": "fresh original-exe Unicorn/scoring probes",
+      "result": "PASS rc=0; outputs byte-identical to committed",
+      "a47_fresh_sha256": "5c19828cfb5bcb1825732894165311a68a4c02288f4affd919c1a206642bcf78",
+      "a47_committed_sha256": "5c19828cfb5bcb1825732894165311a68a4c02288f4affd919c1a206642bcf78",
+      "a45_fresh_sha256": "9b2f852eac22d640cb1bee4694a405577400ce1e1a60fcbf6ec12b426d23bdc6",
+      "a45_committed_sha256": "9b2f852eac22d640cb1bee4694a405577400ce1e1a60fcbf6ec12b426d23bdc6",
+      "a10_lp_start_verify": "failures=0 evidence verified rc=0",
+      "a39_level_data_probe": "OK 122/122 checks rc=0"
+    },
+    {
+      "id": "3e",
+      "name": "8 scoring/session C++ test binaries from candidate a520f1f1",
+      "result": "PASS rc=0 all 8",
+      "results": {
+        "dg_scoring_tests": "17/17",
+        "dg_scoring_recovered_tests": "414/414 + 19/19",
+        "dg_p16_agent47_scoring_facade_tests": "8/8",
+        "dg_scoring_ui_tests": "11/11",
+        "dg_scoring_ui_recovered_tests": "2/2",
+        "dg_scoring_ui_p16_agent7_crosscheck": "2/2 (121 checks)",
+        "dg_scoring_ui_p16_agent29_tests": "10/10",
+        "dg_gameplay_session_tests": "29/29"
+      }
+    },
+    {
+      "id": "3f",
+      "name": "test_p16_agent52_generated_data_literals.py (agent-15 flagged stale expectation)",
+      "result": "MISMATCH CONFIRMED rc=1",
+      "observed": "FAILED (failures=3) Ran 20 tests; e.g. test_repo_generated_gameplay_includes_pass AssertionError: 7 != 6",
+      "source_inc_files_present": 7,
+      "literal_audit_tool": "SUMMARY files=7 ok=7 raw_literals=14 max_raw_literal=12017 violations=0 rc=0"
+    }
+  ],
+  "verdict": "agent-15 P03-A scoring-vector PASS REPRODUCED on candidate a520f1f1 (0/486 mismatches; p07_validate 414/414, constants 111/111, exe fingerprints 88/88 + 14/14; fresh probes byte-identical 5c19828c/9b2f852e) + pre-existing p16 agent52 generated-literal test drift MISMATCH CONFIRMED (7 files vs 6 asserted, 3 failures). Scoring host logic vs original exe confirmed; original runtime/console not exercised by this row."
+}
