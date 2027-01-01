@@ -1,0 +1,91 @@
+agent-57 tam11 — independent verification commands and observed outputs
+=======================================================================
+
+Environment (agent-57 RDP, 2027-01-01 ~05:45-06:05Z):
+- Recovered DLL: C:\taming\dll\Assembly-CSharp.dll, 3,724,800 B,
+  SHA-256 2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D
+  (Get-FileHash -Algorithm SHA256 and Python hashlib agree).
+- Harness: extracted from agent-18's C:\taming\harness_tam08.zip into C:\taming:
+  combined/ (388 .cs baseline = raw Cpp2IL + tam02 overrides + tam02 wip_partial),
+  unityrefs/refs2 (166 Unity DLLs), tools/compile_real.py,
+  System.Runtime.CompilerServices.Unsafe.dll (19336 B).
+- Compiler: C:\Program Files\dotnet\sdk\9.0.321\Roslyn\bincore\csc.dll
+  4.14.0-3.26064.1 (450493a9); ilspycmd 11.3.0.10298.
+- Marker terms counted: "//IL_", "NoteDecompilerIssue", "Method not found @".
+
+1. Reproduce baseline (388 sources / 167 refs):
+   python C:\taming\tools\compile_real.py --src C:\taming\a57\base ^
+     --log C:\taming\a57\base.log --json C:\taming\a57\base.json ^
+     --refs C:\taming\unityrefs\refs2
+   -> {"rc":1,"sources":388,"refs":167,"errors":13968,"files_with_errors":139,
+       "files_zero_error":249,"files_zero_error_zero_markers":226}
+
+2. Owner tip 5478b0fc (10 overrides):
+   git -C C:\dgps4-a57\repo fetch origin "+refs/heads/agent-18/tam11:refs/remotes/origin/agent-18/tam11"
+   git -C C:\dgps4-a57\repo archive origin/agent-18/tam11 taming/overrides | tar -x -C C:\taming\a57\tmp_owner10
+   # copy baseline tree -> owner10tree, overwrite the 10 target files with the
+   # override files from tmp_owner10\taming\overrides\Assets\Scripts\Assembly-CSharp
+   python C:\taming\tools\compile_real.py --src C:\taming\a57\owner10tree ^
+     --log C:\taming\a57\owner10.log --json C:\taming\a57\owner10.json ^
+     --refs C:\taming\unityrefs\refs2
+   -> {"rc":1,"sources":388,"refs":167,"errors":13762,"files_with_errors":131,
+       "files_zero_error":257,"files_zero_error_zero_markers":235}
+   Delta vs baseline: errors -206, files_with_errors -8, files_zero_error +8,
+   files_zero_error_zero_markers +9. Matches owner MANIFEST/COMPILE_EVIDENCE.
+   Per-target (base errors/markers -> after):
+     GambleRoulette.cs                    2/20   -> 0/0
+     LockerMiniGame/LockerHotspot.cs      0/0    -> 0/0
+     LockerMiniGame/LockerCutscene.cs     32/127 -> 0/0
+     Reception/Controllers/TouchMenuBuilder.cs 2/8 -> 0/0
+     Reception/UI/HeartGauge.cs           1/12   -> 0/0
+     Reception/UI/StatusHeartsUI.cs       0/40   -> 0/0
+     WRMY/Lobby/HintTooltip.cs            75/167 -> 0/0
+     WRMY/Lobby/LobbyEasterEggs.cs        52/119 -> 0/0
+     WRMY/VersionLabel.cs                 32/47  -> 0/0
+     PoseChangeTalk.cs                    10/53  -> 0/0
+   Regressions: 0 error, 0 marker.
+   Non-target files with any diagnostic-set difference vs baseline: 0
+   (base.log vs owner10.log, exact (line, CS code, message) multiset per file).
+   Tree diff base vs owner10tree: 378 unchanged .cs, 10 changed (exactly targets).
+   Tree diff owner8tree vs owner10tree: 386 unchanged, 2 changed
+   (PoseChangeTalk.cs, WRMY/VersionLabel.cs).
+   Lines mentioning any of the 10 target .cs files in owner10.log: 0.
+   Marker scan of all 10 override files: [0,0,0] each.
+   All 10 override bytes+sha256 match owner MANIFEST (10/10) and are
+   byte-identical to the files compiled in owner10tree.
+
+3. Independent standalone overlay checks for the two new files:
+   python C:\taming\tools\compile_real.py --src C:\taming\a57\solo_pc ...
+   -> {"rc":1,...,"errors":13958,"files_with_errors":138,"files_zero_error":250,
+       "files_zero_error_zero_markers":227}  (matches owner pc2; PoseChangeTalk 0/0)
+   python C:\taming\tools\compile_real.py --src C:\taming\a57\solo_vl ...
+   -> {"rc":1,...,"errors":13936,"files_with_errors":138,"files_zero_error":250,
+       "files_zero_error_zero_markers":227}  (matches owner vl1; VersionLabel 0/0)
+
+4. Owner8 @ 3eaa0be9 re-verification (earlier in session):
+   -> {"rc":1,"sources":388,"refs":167,"errors":13804,"files_with_errors":133,
+       "files_zero_error":255,"files_zero_error_zero_markers":233}; 0 regressions;
+   non-target diagnostic-set diff vs base = 0; all 8 targets 0/0.
+
+5. Agent-10 WIP cross-check (not integrated; retrieved via ssh/scp ~05:56Z,
+   agent-10/help-tam11 was not on origin at 06:02Z):
+   copy owner8tree -> combo10; replace WRMY\VersionLabel.cs (6524 B, sha
+   9a939c3f...) and PoseChangeTalk.cs (7662 B, sha 5353d397...) with agent-10
+   C:\taming\overrides_10 files; compile:
+   -> {"rc":1,...,"errors":13762,"files_with_errors":131,"files_zero_error":257,
+       "files_zero_error_zero_markers":235}; both files 0/0; 0 regressions.
+
+6. IL audit:
+   ilspycmd -il -t <Type> C:\taming\dll\Assembly-CSharp.dll > il\<Type>.il.txt
+   (types: GambleRoulette, WRMY.Lobby.LobbyEasterEggs,
+    LockerMiniGame.LockerCutscene, LockerMiniGame.LockerHotspot,
+    Reception.Controllers.TouchMenuBuilder, Reception.UI.HeartGauge,
+    Reception.UI.StatusHeartsUI, WRMY.Lobby.HintTooltip,
+    WRMY.VersionLabel, PoseChangeTalk)
+   UTF-16LE string scans of the DLL confirmed: pose_change_reply_*,
+   request_pose_* literals; towel_offer_reply_first_1 / towel_offer_reply_1 /
+   towel_skip_reply_1 / towel_skip_arin_1 / request_pose_obey_1 /
+   request_pose_change_1 / pose_change_reply_dozing_1 present; no
+   "undress_gamble" string anywhere; "LobbyProps/lamp_outline" absent,
+   "LampOutline"/"LobbyProps/pot_sparkle" present.
+   Details and per-method results: IL_AUDIT.md.

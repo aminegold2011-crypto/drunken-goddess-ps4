@@ -1,0 +1,363 @@
+{
+ "harness": {
+  "compiler": "Roslyn csc.dll 4.14.0-3.26064.1 (450493a9), dotnet SDK 9.0.321",
+  "csc_path": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+  "compile_driver": "C:\\taming\\tools\\compile_real.py (copy of repo/taming/tam02/compile_real.py from agent-18 harness_tam08.zip)",
+  "flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize-",
+  "refs": "167 = 166 Unity 6000.0.85f1 reference DLLs (unityrefs/refs2) + real System.Runtime.CompilerServices.Unsafe.dll (19336 B)",
+  "sources": 388,
+  "baseline_tree": "C:\\taming\\combined (raw Cpp2IL + tam02 overrides + tam02 wip_partial)",
+  "marker_terms": [
+   "//IL_",
+   "NoteDecompilerIssue",
+   "Method not found @"
+  ],
+  "il_dump_tool": "ilspycmd 11.3.0.10298"
+ },
+ "runs": {
+  "baseline": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13968,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226
+  },
+  "owner8_3eaa0be9": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13804,
+   "files_with_errors": 133,
+   "files_zero_error": 255,
+   "files_zero_error_zero_markers": 233
+  },
+  "owner10_5478b0fc": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13762,
+   "files_with_errors": 131,
+   "files_zero_error": 257,
+   "files_zero_error_zero_markers": 235
+  },
+  "solo_PoseChangeTalk_only": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13958,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "solo_VersionLabel_only": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13936,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "combo10_owner8_plus_a10_wip": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13762,
+   "files_with_errors": 131,
+   "files_zero_error": 257,
+   "files_zero_error_zero_markers": 235
+  }
+ },
+ "deltas_vs_baseline": {
+  "owner8_3eaa0be9": {
+   "errors": -164,
+   "files_with_errors": -6,
+   "files_zero_error": 6,
+   "files_zero_error_zero_markers": 7
+  },
+  "owner10_5478b0fc": {
+   "errors": -206,
+   "files_with_errors": -8,
+   "files_zero_error": 8,
+   "files_zero_error_zero_markers": 9
+  },
+  "solo_PoseChangeTalk_only": {
+   "errors": -10,
+   "files_with_errors": -1
+  },
+  "solo_VersionLabel_only": {
+   "errors": -32,
+   "files_with_errors": -1
+  }
+ },
+ "per_target": [
+  {
+   "target": "GambleRoulette.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/GambleRoulette.cs",
+   "bytes": 5258,
+   "sha256": "918f6f655bbf10723a49b54c3b79e63c46decc58ed7c587636c7199cd926a3cd",
+   "manifest_bytes": 5258,
+   "manifest_sha256": "918f6f655bbf10723a49b54c3b79e63c46decc58ed7c587636c7199cd926a3cd",
+   "manifest_match": true,
+   "baseline_errors": 2,
+   "after_errors_independent": 0,
+   "baseline_markers": 20,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "LockerMiniGame/LockerHotspot.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspot.cs",
+   "bytes": 1465,
+   "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c",
+   "manifest_bytes": 1465,
+   "manifest_sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c",
+   "manifest_match": true,
+   "baseline_errors": 0,
+   "after_errors_independent": 0,
+   "baseline_markers": 0,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "LockerMiniGame/LockerCutscene.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerCutscene.cs",
+   "bytes": 23101,
+   "sha256": "928e6f47051d1bb805edd78b36844173025c0c46d0b10447923233ce14402cab",
+   "manifest_bytes": 23101,
+   "manifest_sha256": "928e6f47051d1bb805edd78b36844173025c0c46d0b10447923233ce14402cab",
+   "manifest_match": true,
+   "baseline_errors": 32,
+   "after_errors_independent": 0,
+   "baseline_markers": 127,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "Reception/Controllers/TouchMenuBuilder.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchMenuBuilder.cs",
+   "bytes": 3427,
+   "sha256": "db6f30c61d4706af80a772000aca68b5b7dee67afd2839cc30569c0ac4c280f6",
+   "manifest_bytes": 3427,
+   "manifest_sha256": "db6f30c61d4706af80a772000aca68b5b7dee67afd2839cc30569c0ac4c280f6",
+   "manifest_match": true,
+   "baseline_errors": 2,
+   "after_errors_independent": 0,
+   "baseline_markers": 8,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "Reception/UI/HeartGauge.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/HeartGauge.cs",
+   "bytes": 3327,
+   "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+   "manifest_bytes": 3327,
+   "manifest_sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+   "manifest_match": true,
+   "baseline_errors": 1,
+   "after_errors_independent": 0,
+   "baseline_markers": 12,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "Reception/UI/StatusHeartsUI.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/StatusHeartsUI.cs",
+   "bytes": 6871,
+   "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+   "manifest_bytes": 6871,
+   "manifest_sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+   "manifest_match": true,
+   "baseline_errors": 0,
+   "after_errors_independent": 0,
+   "baseline_markers": 40,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "WRMY/Lobby/HintTooltip.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HintTooltip.cs",
+   "bytes": 6704,
+   "sha256": "88eb6145067c3d0b099a08ca63271b60cf295a3bc5884606bceda365c43f18ce",
+   "manifest_bytes": 6704,
+   "manifest_sha256": "88eb6145067c3d0b099a08ca63271b60cf295a3bc5884606bceda365c43f18ce",
+   "manifest_match": true,
+   "baseline_errors": 75,
+   "after_errors_independent": 0,
+   "baseline_markers": 167,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs",
+   "bytes": 17892,
+   "sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1",
+   "manifest_bytes": 17892,
+   "manifest_sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1",
+   "manifest_match": true,
+   "baseline_errors": 52,
+   "after_errors_independent": 0,
+   "baseline_markers": 119,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "WRMY/VersionLabel.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/VersionLabel.cs",
+   "bytes": 8080,
+   "sha256": "e4aeef7de80d23cdb2dbf12b8c3f5e73da0b4a875208cf2f560c73463f069989",
+   "manifest_bytes": 8080,
+   "manifest_sha256": "e4aeef7de80d23cdb2dbf12b8c3f5e73da0b4a875208cf2f560c73463f069989",
+   "manifest_match": true,
+   "baseline_errors": 32,
+   "after_errors_independent": 0,
+   "baseline_markers": 47,
+   "after_markers_independent": 0
+  },
+  {
+   "target": "PoseChangeTalk.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+   "bytes": 10680,
+   "sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+   "manifest_bytes": 10680,
+   "manifest_sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+   "manifest_match": true,
+   "baseline_errors": 10,
+   "after_errors_independent": 0,
+   "baseline_markers": 53,
+   "after_markers_independent": 0
+  }
+ ],
+ "regressions": [],
+ "marker_regressions": [],
+ "owner10_checks": {
+  "non_target_files_with_diagnostic_set_difference_vs_baseline": 0,
+  "diagnostic_diff_method": "parsed base.log and owner10.log; for each non-target file compared the exact multiset of (line, CS code, message); only the 10 target files differ",
+  "changed_cs_files_base_vs_owner10tree": [
+   "GambleRoulette.cs",
+   "LockerMiniGame/LockerHotspot.cs",
+   "LockerMiniGame/LockerCutscene.cs",
+   "Reception/Controllers/TouchMenuBuilder.cs",
+   "Reception/UI/HeartGauge.cs",
+   "Reception/UI/StatusHeartsUI.cs",
+   "WRMY/Lobby/HintTooltip.cs",
+   "WRMY/Lobby/LobbyEasterEggs.cs",
+   "WRMY/VersionLabel.cs",
+   "PoseChangeTalk.cs"
+  ],
+  "unchanged_cs_files_base_vs_owner10tree": 378,
+  "changed_cs_files_owner8tree_vs_owner10tree": [
+   "PoseChangeTalk.cs",
+   "WRMY/VersionLabel.cs"
+  ],
+  "unchanged_cs_files_owner8tree_vs_owner10tree": 386,
+  "target_lines_in_owner10_compile_log": 0,
+  "target_override_marker_scan": {
+   "GambleRoulette.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "LockerMiniGame/LockerHotspot.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "LockerMiniGame/LockerCutscene.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "Reception/Controllers/TouchMenuBuilder.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "Reception/UI/HeartGauge.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "Reception/UI/StatusHeartsUI.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "WRMY/Lobby/HintTooltip.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "WRMY/Lobby/LobbyEasterEggs.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "WRMY/VersionLabel.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "PoseChangeTalk.cs": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   }
+  },
+  "owner_manifest_and_evidence_numbers_match_independent_runs": true,
+  "owner_BEFORE_AFTER_LOGS_txt": {
+   "bytes": 30843,
+   "lines": 300
+  }
+ },
+ "standalone_overlays_independent": {
+  "PoseChangeTalk.cs only": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13958,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "WRMY/VersionLabel.cs only": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13936,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "owner_check_overrides_reported_pc2_vl1_match": true,
+  "HeartGauge+StatusHeartsUI pair": "not re-run here by agent-57; owner COMPILE_EVIDENCE hearts2 = 13967/138/250/228; owner report, agent-42 and agent-55 state HeartGauge alone regresses baseline StatusHeartsUI 2x CS0122, so the pair must be merged together"
+ },
+ "agent10_wip_cross_check": {
+  "files": {
+   "WRMY/VersionLabel.cs": {
+    "bytes": 6524,
+    "sha256": "9a939c3f773ea6afc6dbe43ea5c2c7a87c5c390840c07de777c3e7fba756c76e",
+    "source": "agent-10:C:/taming/overrides_10/Assets/Scripts/Assembly-CSharp/WRMY\\VersionLabel.cs"
+   },
+   "PoseChangeTalk.cs": {
+    "bytes": 7662,
+    "sha256": "5353d39795322d52fd158f87cffb53d8d7c75f7015e247824b765ba7ae2e583c",
+    "source": "agent-10:C:/taming/overrides_10/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs"
+   }
+  },
+  "combo10_run": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13762,
+   "files_with_errors": 131,
+   "files_zero_error": 257,
+   "files_zero_error_zero_markers": 235
+  },
+  "per_file": {
+   "WRMY/VersionLabel.cs": {
+    "errors": "32->0",
+    "markers": "47->0"
+   },
+   "PoseChangeTalk.cs": {
+    "errors": "10->0",
+    "markers": "53->0"
+   }
+  },
+  "regressions": [],
+  "marker_regressions": [],
+  "not_integrated": true
+ },
+ "notes": [
+  "compiler rc is 1 in every run because unrelated baseline tree files still have errors; target-file counts are computed per file from the same JSON/log.",
+  "per_file_errors/per_file_markers only list files with non-zero counts, so absence of a target key equals 0.",
+  "IL audits are recorded in IL_AUDIT.md; honesty findings are in reports/helpers/tam11-agent-57.md."
+ ]
+}
