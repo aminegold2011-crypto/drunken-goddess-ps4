@@ -41,46 +41,18 @@
    "status": "PASS"
   },
   {
-   "detail": "actual extracted index=1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56 census=bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576; stale-pin datasets=23; index stale=True",
+   "detail": "actual extracted index=1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56 census=bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576; stale-pin datasets=0; index stale=False",
    "id": "data_repro.source_pins",
-   "stale_datasets": [
-    "asset_census.json",
-    "audio_metadata.json",
-    "bar_rules.json",
-    "chobi_assets.json",
-    "config.json",
-    "curves.json",
-    "decks.json",
-    "drinks.json",
-    "fam_animations.json",
-    "fam_mouth_table.json",
-    "fam_rules.json",
-    "level_looks.json",
-    "levels.json",
-    "localization_keys.json",
-    "nega_pulse.json",
-    "scoring.json",
-    "script_metadata.json",
-    "search_mode.json",
-    "skill_items.json",
-    "souls.json",
-    "text.json",
-    "tips.json",
-    "ui_metadata.json"
-   ],
-   "stale_values": [
-    "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
-   ],
-   "status": "FAIL"
+   "stale_datasets": [],
+   "stale_values": [],
+   "status": "PASS"
   },
   {
-   "detail": "fresh compile rc=0; semantic diffs=1; pin-only diffs=23; missing=0",
+   "detail": "fresh compile rc=0; semantic diffs=0; pin-only diffs=0; missing=0",
    "id": "data_repro.compile_semantics",
    "missing": [],
-   "semantic_diffs": [
-    "diagnostics.json: data/census/bytes: old=1304993 new=1280887; data/census/sha256: old=abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba new=bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576; data/e08Index/extractedIndexSha256: old=6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad new=1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
-   ],
-   "status": "FAIL"
+   "semantic_diffs": [],
+   "status": "PASS"
   },
   {
    "detail": "index.json dataset sha256 entries vs data/gameplay files: 0 mismatch",
@@ -132,8 +104,8 @@
   }
  ],
  "counts": {
-  "fail": 2,
-  "pass": 12,
+  "fail": 0,
+  "pass": 14,
   "total": 16,
   "warn": 2
  },
@@ -175,5 +147,5 @@
  },
  "schema": "dgps4.p95.agent1_original_crossreview/1",
  "tool": "tools/gameplay/p95_agent1_original_crossreview.py",
- "verdict": "FAIL"
+ "verdict": "PASS"
 }
