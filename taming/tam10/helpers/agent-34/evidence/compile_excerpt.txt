@@ -1,0 +1,34 @@
+TAM10 agent-34 MTimingBar.cs compile evidence excerpt
+====================================================
+
+== Baseline (C:\taming\work: 388-file tree with 4 clean peer overrides) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\work --log C:\taming\c_work.log --json C:\taming\c_work_baseline.json
+rc=1 sources=388 refs=167 errors=13875 files_with_errors=135 files_zero_error=253 files_zero_error_zero_markers=230 total_markers=27374
+MTimingBar.cs: errors=278 markers=357
+c_work.log lines mentioning MTimingBar.cs: 294
+First 8 baseline compiler diagnostics for MTimingBar.cs:
+  C:\taming\work\MTimingBar.cs(421,17): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+  C:\taming\work\MTimingBar.cs(451,49): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  C:\taming\work\MTimingBar.cs(456,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  C:\taming\work\MTimingBar.cs(463,13): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+  C:\taming\work\MTimingBar.cs(467,51): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  C:\taming\work\MTimingBar.cs(470,18): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  C:\taming\work\MTimingBar.cs(481,13): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+  C:\taming\work\MTimingBar.cs(500,19): error CS0030: Cannot convert type 'System.Type' to 'nint'
+
+== After reconstruction (C:\taming\sub_a34: work copy with only MTimingBar.cs replaced) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\sub_a34 --log C:\taming\sub_a34.log --json C:\taming\sub_a34.json
+stdout summary: {"rc": 1, "sources": 388, "refs": 167, "errors": 13597, "files_with_errors": 134, "files_zero_error": 254, "files_zero_error_zero_markers": 231}
+stdout top codes: [('CS0030', 7784), ('CS1061', 1504), ('CS0019', 1371), ('CS0266', 870), ('CS0037', 781), ('CS0029', 351), ('CS1503', 322), ('CS0023', 232), ('CS1510', 81), ('CS1950', 43), ('CS1678', 32), ('CS1661', 29)]
+rc=1 sources=388 refs=167 errors=13597 files_with_errors=134 files_zero_error=254 files_zero_error_zero_markers=231 total_markers=27017
+MTimingBar.cs: errors=0 markers=0
+sub_a34.log lines mentioning MTimingBar.cs: 0
+Delivered MTimingBar.cs marker counts: //IL_=0, NoteDecompilerIssue=0, Method not found @=0 (total=0)
+Delivered MTimingBar.cs: lines=400 bytes=11032 sha256=f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271
+
+== Differential vs baseline (both JSON files committed as before.json/after.json) ==
+Files whose per_file_errors changed: [('MTimingBar.cs', 278, 0)]
+Files whose per_file_markers changed: [('MTimingBar.cs', 357, 0)]
+All other 387 files have identical per-file error and marker counts.
+Totals delta: errors -278 (= 13597-13875), markers -357 (= 27017-27374)
+rc=1 is expected because 134 other untouched files still have baseline compiler errors; target MTimingBar.cs has 0 errors and 0 markers.

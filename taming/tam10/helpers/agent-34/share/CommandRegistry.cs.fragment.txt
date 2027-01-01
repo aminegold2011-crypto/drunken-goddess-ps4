@@ -1,0 +1,88 @@
+// PARTIAL / TRUNCATED fragment of agent-34's earlier private CommandRegistry.cs draft
+// Source: archived season transcript 20270101T042412Z-sesd30a7.md, tool write call (seq ~596, 2027-01-01T03:59:57Z).
+// The archive truncated the tool input at 4000 characters (omitted 7665 chars), so this is NOT compilable
+// and is NOT a deliverable. Full draft was lost with the replaced RDP's C:\taming\work34.
+// Archived session compile log reported: Reception/Controllers/CommandRegistry.cs err=0 markers=0 in work34.
+// ----------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using Reception.Data;
+
+namespace Reception.Controllers
+{
+	public static class CommandRegistry
+	{
+		private static Dictionary<string, CommandDefinition> commands;
+
+		private static bool initialized;
+
+		public static void EnsureInitialized()
+		{
+			if (!initialized)
+			{
+				initialized = true;
+				BuildOutfitCommands();
+				BuildOrderPoseCommands();
+				BuildOrderCoverCommands();
+				BuildTouchCommands();
+				Register(new CommandDefinition("order.player_masturbate", "order.player_masturbate", CommandCategory.Misc, 0, default(ReactionThreshold), true));
+			}
+		}
+
+		public static CommandDefinition Get(string id)
+		{
+			EnsureInitialized();
+			if (commands == null)
+			{
+				throw new NullReferenceException();
+			}
+			commands.TryGetValue(id, out CommandDefinition value);
+			return value;
+		}
+
+		public static void Register(CommandDefinition cmd)
+		{
+			if (cmd == null || string.IsNullOrEmpty(cmd.id))
+			{
+				return;
+			}
+			commands[cmd.id] = cmd;
+		}
+
+		private static void BuildCommands()
+		{
+			BuildOutfitCommands();
+			BuildOrderPoseCommands();
+			BuildOrderCoverCommands();
+			BuildTouchCommands();
+			Register(new CommandDefinition("order.player_masturbate", "order.player_masturbate", CommandCategory.Misc, 0, default(ReactionThreshold), true));
+		}
+
+		private static void BuildMiscCommands()
+		{
+			Register(new CommandDefinition("order.player_masturbate", "order.player_masturbate", CommandCategory.Misc, 0, default(ReactionThreshold), true));
+		}
+
+		private static void BuildOutfitCommands()
+		{
+			Register(new CommandDefinition("outfit.top_off", "outfit.top_off", CommandCategory.Outfit, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("outfit.top_put_on", "outfit.top_put_on", CommandCategory.Outfit, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("outfit.bot_off_slight", "outfit.bot_off_slight", CommandCategory.Outfit, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("outfit.bot_put_on", "outfit.bot_put_on", CommandCategory.Outfit, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("outfit.bot_off_full", "outfit.bot_off_full", CommandCategory.Outfit, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("outfit.put_on", "outfit.put_on", CommandCategory.Outfit, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("outfit.full_off", "outfit.full_off", CommandCategory.Outfit, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("order.work_focus", "order.work_focus", CommandCategory.Order, 0, default(ReactionThreshold), true));
+		}
+
+		private static void BuildOrderPoseCommands()
+		{
+			Register(new CommandDefinition("order.A_to_A1", "order.A_to_A1", CommandCategory.Order, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("order.A1_to_A", "order.A1_to_A", CommandCategory.Order, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("order.A_to_B", "order.A_to_B", CommandCategory.Order, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("order.B_to_A", "order.B_to_A", CommandCategory.Order, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("order.A_to_C", "order.A_to_C", CommandCategory.Order, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("order.C_to_A", "order.C_to_A", CommandCategory.Order, 0, default(ReactionThreshold), true));
+			Register(new CommandDefinition("order.B_to_C", "order.B_to_C", CommandCategory.Order, 0, default(ReactionThreshold), true));
+			Register(new CommandDefin
+// [TRUNCATED HERE MID-TOKEN: archive omitted the remaining 7665 characters of the original write input]

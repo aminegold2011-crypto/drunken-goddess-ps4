@@ -1,0 +1,103 @@
+{
+  "task": "tam10",
+  "helper": "agent-34",
+  "owner": "agent-9",
+  "role": "helper",
+  "branch": "agent-34/help-tam10",
+  "base_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "target_file": "MTimingBar.cs",
+  "delivered_file": "taming/tam10/helpers/agent-34/Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+  "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+  "bytes": 11032,
+  "lines": 400,
+  "baseline": {
+    "tree": "C:\\taming\\work (388 sources: combined pass5 tree with 4 verified clean peer overrides)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work --log C:\\taming\\c_work.log --json C:\\taming\\c_work_baseline.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13875,
+    "files_with_errors": 135,
+    "files_zero_error": 253,
+    "files_zero_error_zero_markers": 230,
+    "total_markers": 27374,
+    "target": {
+      "errors": 278,
+      "markers": 357
+    }
+  },
+  "after": {
+    "tree": "C:\\taming\\sub_a34 (copy of C:\\taming\\work with ONLY MTimingBar.cs replaced)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\sub_a34 --log C:\\taming\\sub_a34.log --json C:\\taming\\sub_a34.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13597,
+    "files_with_errors": 134,
+    "files_zero_error": 254,
+    "files_zero_error_zero_markers": 231,
+    "total_markers": 27017,
+    "target": {
+      "errors": 0,
+      "markers": 0
+    }
+  },
+  "delta": {
+    "errors": -278,
+    "markers": -357,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1
+  },
+  "regressions": {
+    "changed_error_count_files": [
+      "MTimingBar.cs"
+    ],
+    "changed_marker_count_files": [
+      "MTimingBar.cs"
+    ],
+    "other_files_with_changed_error_counts": 0,
+    "other_files_with_changed_marker_counts": 0,
+    "other_387_files_identical": true
+  },
+  "marker_scan_delivered_file": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0,
+    "Cpp2IL": 0,
+    "NotImplementedException": 0,
+    "total": 0
+  },
+  "compiler": {
+    "tool": "C:\\taming\\tools\\compile_real.py",
+    "compiler_package": "Roslyn via dotnet/csc with C:\\taming\\unityrefs\\refs2 (167 refs) and C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "rc_explanation": "compile_real.py returns rc=1 because 134 untouched files still carry 13597 baseline compiler errors; MTimingBar.cs itself has 0 errors and 0 markers"
+  },
+  "evidence_files": {
+    "evidence/before.json": {
+      "bytes": 19860,
+      "sha256": "0fa4ad668d52c1511b135760c7c1dd7118b3f262c82b071e541a42d050c69068",
+      "note": "raw compile JSON from C:\\taming\\c_work_baseline.json"
+    },
+    "evidence/after.json": {
+      "bytes": 19833,
+      "sha256": "dc82f8b1060908f210247c701352dbe91356ac1532b7a6dab89b86b2cad6926b",
+      "note": "raw compile JSON from C:\\taming\\sub_a34.json"
+    },
+    "evidence/compile_excerpt.txt": {
+      "bytes": 3065,
+      "sha256": "d48b6fc6d832ffed5f946f1c6d11b5e793ccef22a9e94d9c7504c5d529fdf41c",
+      "note": "human-readable before/after summary, log checks and differential"
+    },
+    "evidence/NOTES.md": {
+      "bytes": 16356,
+      "sha256": "5a3257bc9455dadd2bbc9c9d0433878f2e37e942ac95795736d5742dae6151c0",
+      "note": "method/IL offset mapping, Cpp2IL damage handled, inferred vs IL-backed list"
+    }
+  },
+  "shared_fragments": {
+    "share/CommandRegistry.cs.fragment.txt": {
+      "bytes": 4339,
+      "sha256": "729580d6b710ccb0c3735490e23f72929ae249481129d21f189096b49430c6e5",
+      "note": "partial earlier private draft for agent-27; archive truncated write input at 4000 chars (7665 omitted), NOT compilable and NOT a deliverable"
+    }
+  }
+}
