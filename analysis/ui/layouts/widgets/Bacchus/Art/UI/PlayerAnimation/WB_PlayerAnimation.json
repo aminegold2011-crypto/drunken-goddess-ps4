@@ -1,0 +1,575 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation",
+  "file": "Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.uasset",
+  "asset_name": "WB_PlayerAnimation",
+  "counts": {
+    "exports": 33,
+    "widgets": 4,
+    "widgets_reachable": 4,
+    "slot_exports": 3,
+    "widget_slots": 3,
+    "texts": 0,
+    "animations": 1,
+    "asset_refs": 2,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_PlayerAnimation_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_PlayerAnimation_C",
+    "class_export_index": 31,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_PlayerAnimation_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 32,
+    "root_widget_export": "Overlay_26",
+    "animation_names": [
+      "FadeIn_INST"
+    ],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Auto Remove When Finished": "411095EE40C135549B4A24B708CE8719",
+      "AutoStart": "CE43BB3B4D01A56DFC40878E1D255867",
+      "CurrentFrame": "3F4967484C296F913F9F46AB157D9891",
+      "FadeIn": "E0CA263342A6169FB0C8F5B84D5195B2",
+      "Image": "EB248FC844AC05D6D6D82E938533EC74",
+      "Image Offset": "B536990C4EAEF4ABA21F32894A939814",
+      "Image Reverse Offset": "031D80B340431933E5C0008E2434208B",
+      "Image_Reverse": "FFBD49D14236AD4151F28DBA897AFE5F",
+      "Loop": "8BF6EEDD417D24AFB43460987593B632",
+      "Material": "51AE401B48D9E8FEE6A5F78154409EFF",
+      "MaxFrame": "1A61B6454742820ECF49EC8EB537DFA9",
+      "OnFinished": "FF4755204738A34C9B562DAAAAEC7C7D",
+      "Only Use Reverse": "30A74EDD4E21F0FBFC438EBA3C731722",
+      "Texture2DArray": "20FF59144C8FCDDFBF3A489181B60C30",
+      "Timer_UpdateTextureIndex": "73A0689549A8731D526CBB8DF549BB3F",
+      "Use Reverse": "8FC444D2486973FD2550B682A7D6B463",
+      "UseChromaKey": "E10300FD4CC28259C91C56BEFF772C4B",
+      "UseFadeInAnimation": "55691AA04F12FB68C4F087B3305EBEE6"
+    },
+    "default_class_object_export": "Default__WB_PlayerAnimation_C",
+    "default_class_object_export_index": 29,
+    "defaults": {
+      "UberGraphFrame": {},
+      "Texture2DArray": {
+        "name": "T2DArray_Player_Cheer",
+        "class": "Texture2DArray",
+        "path": "/Game/Bacchus/Art/Character/Player/Media/T2DArray_Player_Cheer.T2DArray_Player_Cheer",
+        "kind": "import"
+      },
+      "MaxFrame": 24,
+      "Timer_UpdateTextureIndex": {
+        "Handle": 0
+      },
+      "OnFinished": [],
+      "Auto Remove When Finished": true,
+      "AutoStart": true,
+      "Image Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "Image Reverse Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "UseChromaKey": true,
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_PlayerAnimation",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.WB_PlayerAnimation_C:ExecuteUbergraph_WB_PlayerAnimation",
+      "kind": "export",
+      "export_index": 14
+    }
+  },
+  "root_widget": "Overlay_26",
+  "widgets": [
+    {
+      "path": "Overlay_26",
+      "name": "Overlay_26",
+      "export_index": 27,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_26/CanvasPanel_10"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_26/CanvasPanel_10",
+      "name": "CanvasPanel_10",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_26",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 28,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_26/CanvasPanel_10/Image",
+        "Overlay_26/CanvasPanel_10/Image_Reverse"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Overlay_26/CanvasPanel_10/Image",
+      "name": "Image",
+      "export_index": 19,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_26/CanvasPanel_10",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ResourceObject": {
+            "name": "BaseM_T2DArrayAnimation",
+            "class": "Material",
+            "path": "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_T2DArrayAnimation.BaseM_T2DArrayAnimation",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_26/CanvasPanel_10/Image_Reverse",
+      "name": "Image_Reverse",
+      "export_index": 20,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_26/CanvasPanel_10",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Scale": {
+          "x": -1.0,
+          "y": 1.0
+        }
+      },
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ResourceObject": {
+            "name": "BaseM_T2DArrayAnimation",
+            "class": "Material",
+            "path": "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_T2DArrayAnimation.BaseM_T2DArrayAnimation",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [
+    {
+      "name": "FadeIn_INST",
+      "export_index": 30,
+      "display_label": "FadeIn",
+      "signature": "84733C2A47BA6266D3BE168C8FA4BA2D",
+      "movie_scene": {
+        "export": "FadeIn",
+        "export_index": 21
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "CanvasPanel_10",
+          "slot_widget_name": null,
+          "animation_guid": "4A21C10B4E0ACD6C3E9504B301350137",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 15001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "CanvasPanel_10",
+          "guid": "4A21C10B4E0ACD6C3E9504B301350137",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "4A21C10B4E0ACD6C3E9504B301350137",
+          "widget_name": "CanvasPanel_10",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieScene2DTransformTrack_0",
+              "export_index": 23,
+              "class": "MovieScene2DTransformTrack",
+              "property_binding": {
+                "property_name": "RenderTransform",
+                "property_path": "RenderTransform",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieScene2DTransformSection_0",
+                  "export_index": 22,
+                  "class": "MovieScene2DTransformSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 15000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.WB_PlayerAnimation_C:FadeIn_INST.FadeIn.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 24
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/PlayerAnimation/WB_PlayerAnimation.WB_PlayerAnimation_C:FadeIn_INST.FadeIn.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 25
+                    }
+                  },
+                  "channels": {
+                    "Translation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 200.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 15000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Rotation": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Scale": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ],
+                    "Shear": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      },
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {
+                    "TransformMask": {
+                      "Mask": 3
+                    }
+                  },
+                  "signature": "D7FE736D4E2250EB6842599DF08E9EA0"
+                }
+              ],
+              "signature": "3DA6FB244506F2B1860AF1B886221789"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    }
+  ],
+  "asset_refs": [
+    {
+      "name": "T2DArray_Player_Cheer",
+      "class": "Texture2DArray",
+      "path": "/Game/Bacchus/Art/Character/Player/Media/T2DArray_Player_Cheer.T2DArray_Player_Cheer",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_PlayerAnimation_C.Texture2DArray"
+      ]
+    },
+    {
+      "name": "BaseM_T2DArrayAnimation",
+      "class": "Material",
+      "path": "/Game/Bacchus/Art/Shared/BaseMaterial/BaseM_T2DArrayAnimation.BaseM_T2DArrayAnimation",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_26/CanvasPanel_10/Image.Brush.ResourceObject",
+        "widget:Overlay_26/CanvasPanel_10/Image_Reverse.Brush.ResourceObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
