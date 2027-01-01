@@ -1,0 +1,113 @@
+{
+  "task": "tam10",
+  "helper": "agent-20",
+  "owner": "agent-9",
+  "role": "helper",
+  "branch": "agent-20/help-tam10",
+  "base_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "target_file": "Reception/Controllers/DanaController.cs",
+  "delivered_file": "taming/tam10/helpers/agent-20/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaController.cs",
+  "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+  "bytes": 25651,
+  "lines": 1114,
+  "baseline": {
+    "tree": "C:\\taming\\work (388 sources: pass5 tree with 4 verified clean peer overrides + owner OrderMenuBuilder fix; 3 errors fewer than agent-34 baseline 13875)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work --log C:\\taming\\c_work_a20.log --json C:\\taming\\c_work_a20.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13872,
+    "files_with_errors": 134,
+    "files_zero_error": 254,
+    "files_zero_error_zero_markers": 231,
+    "total_markers": 27345,
+    "target": {
+      "errors": 45,
+      "markers": 57,
+      "sha256": "4c9be1b3663490265b64dea2c3d15dd792b7b97276fe5d23bec974e3daa3061e",
+      "bytes": 44599,
+      "lines": 1670
+    }
+  },
+  "after": {
+    "tree": "C:\\taming\\sub_a20 (copy of C:\\taming\\work with ONLY Reception/Controllers/DanaController.cs replaced)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\sub_a20 --log C:\\taming\\c_a20.log --json C:\\taming\\c_a20.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13827,
+    "files_with_errors": 133,
+    "files_zero_error": 255,
+    "files_zero_error_zero_markers": 232,
+    "total_markers": 27288,
+    "target": {
+      "errors": 0,
+      "markers": 0,
+      "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+      "bytes": 25651,
+      "lines": 1114
+    }
+  },
+  "delta": {
+    "errors": -45,
+    "markers": -57,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1
+  },
+  "regressions": {
+    "changed_error_count_files": [
+      [
+        "Reception/Controllers/DanaController.cs",
+        45,
+        0
+      ]
+    ],
+    "changed_marker_count_files": [
+      [
+        "Reception/Controllers/DanaController.cs",
+        57,
+        0
+      ]
+    ],
+    "other_files_with_changed_error_counts": 0,
+    "other_files_with_changed_marker_counts": 0,
+    "changed_source_files_between_work_and_sub_a20": [
+      "Reception/Controllers/DanaController.cs"
+    ],
+    "other_387_files_identical": true
+  },
+  "marker_scan_delivered_file": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0,
+    "Cpp2IL": 0,
+    "NotImplementedException": 0,
+    "total": 0
+  },
+  "compiler": {
+    "tool": "C:\\taming\\tools\\compile_real.py",
+    "compiler_package": "Roslyn via csc with C:\\taming\\unityrefs\\refs2 (167 refs) and C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "rc_explanation": "compile_real.py returns rc=1 because 133 untouched files still carry 13827 baseline compiler errors; DanaController.cs itself has 0 errors and 0 markers"
+  },
+  "evidence_files": {
+    "evidence/before.json": {
+      "bytes": 20756,
+      "sha256": "68bd80b585d604f499c4595f3f7fc53983e873069f009dc823701fe747d6cd91",
+      "note": "raw compile JSON from C:\\taming\\c_work_a20.json (local baseline)"
+    },
+    "evidence/after.json": {
+      "bytes": 21096,
+      "sha256": "c2de5e24c4727423ea5d464f1bb02c097bb551f9b5eb26f6b9184ba8e20011a9",
+      "note": "raw compile JSON from C:\\taming\\c_a20.json (local after)"
+    },
+    "evidence/compile_excerpt.txt": {
+      "bytes": 4912,
+      "sha256": "2e63b94374b5f36b097a402e9e0e3c522fdc765b5435c1cde48e2fd98c5245c9",
+      "note": "human-readable before/after summary, log checks and differential"
+    },
+    "evidence/NOTES.md": {
+      "bytes": 20977,
+      "sha256": "1b093ddc9c25263eaf0fa6cdad90df269461635bda256d49c90c40d47e4b1db8",
+      "note": "method/IL offset mapping, inferred vs IL-backed list, baseline API compatibility notes"
+    }
+  }
+}

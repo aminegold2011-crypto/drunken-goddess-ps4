@@ -1,0 +1,33 @@
+TAM10 agent-20 DanaController.cs compile evidence excerpt
+==========================================================
+
+== Baseline (C:\taming\work: 388-file tree with 4 clean peer overrides + owner OrderMenuBuilder fix) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\work --log C:\taming\c_work_a20.log --json C:\taming\c_work_a20.json
+rc=1 sources=388 refs=167 errors=13872 files_with_errors=134 files_zero_error=254 files_zero_error_zero_markers=231 total_markers=27345
+top codes: [('CS0030', 8006), ('CS1061', 1525), ('CS0019', 1375), ('CS0266', 872), ('CS0037', 798), ('CS0029', 360), ('CS1503', 322), ('CS0023', 232), ('CS1510', 82), ('CS1950', 43), ('CS1678', 31), ('CS0165', 29)]
+DanaController.cs (work/Reception/Controllers/DanaController.cs): errors=45 markers=57 sha256=4c9be1b3663490265b64dea2c3d15dd792b7b97276fe5d23bec974e3daa3061e bytes=44599 lines=1670
+c_work_a20.log lines mentioning DanaController.cs: 69
+First 8 baseline compiler diagnostics for DanaController.cs:
+  work\Reception\Controllers\DanaController.cs(316,20): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+  work\Reception\Controllers\DanaController.cs(317,23): error CS1061: 'List<string>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+  work\Reception\Controllers\DanaController.cs(318,9): error CS1061: 'List<string>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+  work\Reception\Controllers\DanaController.cs(319,9): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+  work\Reception\Controllers\DanaController.cs(320,13): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+  work\Reception\Controllers\DanaController.cs(322,22): error CS1061: 'List<string>' does not contain a definition for '_items' and no accessible extension method '_items' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+  work\Reception\Controllers\DanaController.cs(322,38): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+  work\Reception\Controllers\DanaController.cs(340,26): error CS1061: 'List<object>' does not contain a definition for '_version' and no accessible extension method '_version' accepting a first argument of type 'List<object>' could be found (are you missing a using directive or an assembly reference?)
+
+== After reconstruction (C:\taming\sub_a20: work copy with ONLY Reception/Controllers/DanaController.cs replaced) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\sub_a20 --log C:\taming\c_a20.log --json C:\taming\c_a20.json
+rc=1 sources=388 refs=167 errors=13827 files_with_errors=133 files_zero_error=255 files_zero_error_zero_markers=232 total_markers=27288
+top codes: [('CS0030', 7984), ('CS1061', 1509), ('CS0019', 1373), ('CS0266', 869), ('CS0037', 798), ('CS0029', 360), ('CS1503', 322), ('CS0023', 230), ('CS1510', 82), ('CS1950', 43), ('CS1678', 31), ('CS0165', 29)]
+DanaController.cs (sub_a20/Reception/Controllers/DanaController.cs): errors=0 markers=0 sha256=81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f bytes=25651 lines=1114
+c_a20.log lines mentioning DanaController.cs: 0
+Delivered DanaController.cs marker counts: //IL_=0, NoteDecompilerIssue=0, Method not found @=0, Cpp2IL=0, NotImplementedException=0, total=0
+
+== Differential vs baseline (both JSON files committed as before.json/after.json) ==
+Files whose per_file_errors changed: [('Reception/Controllers/DanaController.cs', 45, 0)]
+Files whose per_file_markers changed: [('Reception/Controllers/DanaController.cs', 57, 0)]
+All other 387 files have identical per-file error and marker counts.
+Totals delta: errors -45 (= 13827-13872), markers -57 (= 27288-27345)
+rc=1 is expected because 133 other untouched files still have baseline compiler errors; target DanaController.cs has 0 errors and 0 markers.
