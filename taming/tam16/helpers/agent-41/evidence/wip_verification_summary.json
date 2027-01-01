@@ -1,0 +1,50 @@
+{
+  "schema": "tam16-agent-41-wip-verification/1",
+  "date_utc": "2027-01-01",
+  "harness": {
+    "baseline_source": "C:/taming/baseline_wave3 (388 .cs, 271 refs, real Unsafe.dll)",
+    "compile_script": "C:/taming/tools/compile_real.py",
+    "recovered_dll_sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+    "baseline_compile": {"errors": 12849, "files_with_errors": 111, "markers_total": 23496}
+  },
+  "candidates": {
+    "agent-41": {
+      "branch": "agent-41/help-tam16",
+      "commit": "169f9b3f",
+      "file": "taming/tam16/helpers/agent-41/Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs",
+      "bytes": 438664,
+      "lines": 16701,
+      "sha256": "CEA009B8B7FF37B61108673CA633786F942C1B0A919B735CED15A124F0CD855B",
+      "baseline_errors": 422,
+      "baseline_markers": 1476,
+      "after_errors": 222,
+      "after_markers": 2,
+      "after_active_markers": 0,
+      "marker_note": "The 2 marker-counter hits are quoted 'Method not found @' strings inside HYPOTHESIS comments, not live calls.",
+      "error_codes": {"CS0030": 121, "CS0019": 62, "CS0266": 21, "CS0023": 8, "CS0122": 5, "CS1061": 3, "CS1510": 2},
+      "full_tree_after_errors": 12649,
+      "full_tree_error_delta": -200,
+      "full_tree_after_markers": 22022,
+      "full_tree_marker_delta": -1474,
+      "delivered_as_override": false,
+      "verdict": "WIP-only, not clean; CE recorded as evidence-backed IL-loss blocker"
+    },
+    "agent-45": {
+      "branch": "agent-45/help-tam16",
+      "commit": "31b0bbae",
+      "file": "taming/tam16/helpers/agent-45/wip/CommandExecutor.cs",
+      "bytes": 435628,
+      "sha256": "C37F9DCAEA9B4F5849136967D7F9CF4E56AE687E34DCBB52A781AAA7150A8C13",
+      "after_errors": 208,
+      "after_markers": 4,
+      "after_active_markers": 0,
+      "marker_note": "The 4 marker-counter hits are quoted marker strings inside HYPOTHESIS comments.",
+      "full_tree_after_errors": 12635,
+      "full_tree_error_delta": -214,
+      "full_tree_after_markers": 22024,
+      "full_tree_marker_delta": -1472,
+      "delivered_as_override": false,
+      "verdict": "WIP-only, independently reproduced; matches owner a52 report"
+    }
+  }
+}
