@@ -1,0 +1,57 @@
+tam22 helper agent-48 - full-tree Roslyn compile evidence (ModeRuleHint.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\dgps4-a48\work\tam22\il\ModeRuleHint.il (100,318 B)
+  ILSpy C# decompile C:\dgps4-a48\work\tam22\il\ModeRuleHint.cs.decompiled (43,321 B)
+  Method RVAs from IL dump comments: Start 0x7c550, Update 0x7c604, OnDisable 0x7c8f0,
+    OnPointerEnter 0x7c95c, OnPointerExit 0x7cc24, RuleKey 0x7cc98, SetIconAlpha 0x7cd28,
+    Build 0x7cd90, Fill 0x7dc38, NewText 0x7e528, .ctor 0x7e924
+
+Candidate file:
+  C:\dgps4-a48\repo\taming\tam22\overrides\Assets\Scripts\Assembly-CSharp\ModeRuleHint.cs
+  10306 bytes, 314 lines
+  SHA-256 ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled comment lines: 10
+
+Tree construction:
+  baseline_w3 = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  after       = copy of baseline_w3 with only ModeRuleHint.cs replaced by the override
+  diff check  = 387 other sources byte-identical (full recursive file hash comparison)
+
+Commands:
+  python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\baseline_w3 --log C:\dgps4-a48\work\tam22\evidence_raw\before.log --json C:\dgps4-a48\work\tam22\evidence_raw\before.json --out-dll C:\dgps4-a48\work\tam22\evidence_raw\before.dll
+  python C:\taming\compile_real.py --src C:\dgps4-a48\work\tam22\after --log C:\dgps4-a48\work\tam22\evidence_raw\after.log --json C:\dgps4-a48\work\tam22\evidence_raw\after.json --out-dll C:\dgps4-a48\work\tam22\evidence_raw\after.dll
+
+Harness output:
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 275}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12744, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+
+Per-file check (ModeRuleHint.cs):
+  before: 105 errors / 180 active markers
+  after:  0 errors / 0 active markers / 0 hard markers
+  baseline error codes fixed: CS0019=1, CS0023=2, CS0029=8, CS0030=86, CS0117=1, CS0266=5, CS1061=1, CS1510=1
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 275 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12744 errors / 110 files_with_errors / 278 files_zero_error / 276 zero-error+zero-marker / 23316 active markers / 0 hard markers
+  delta:  -105 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -180 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['ModeRuleHint.cs', 105, 0]]
+  marker decreases: [['ModeRuleHint.cs', 180, 0]]
+
+Conservation checks (17/17 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -1, 'CS0023': -2, 'CS0029': -8, 'CS0030': -86, 'CS0117': -1, 'CS0266': -5, 'CS1061': -1, 'CS1510': -1}
+  target_before_codes={'CS0019': 1, 'CS0023': 2, 'CS0029': 8, 'CS0030': 86, 'CS0117': 1, 'CS0266': 5, 'CS1061': 1, 'CS1510': 1}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}
