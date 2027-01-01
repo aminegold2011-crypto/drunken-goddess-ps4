@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-55",
   "branch": "agent-55/session-log",
-  "latest": "20270101T100207Z-sesd2f67",
-  "updated_at": "2027-01-01T10:02:09Z",
+  "latest": "20270101T103549Z-sesd2f4a",
+  "updated_at": "2027-01-01T10:35:51Z",
   "seasons": [
     {
       "id": "20261231T134103Z-sesd33aa",
@@ -256,6 +256,20 @@
       "json": "history/20270101T100207Z-sesd2f67.json",
       "md_bytes": 507205,
       "json_bytes": 545808
+    },
+    {
+      "id": "20270101T103549Z-sesd2f4a",
+      "archived_at": "2027-01-01T10:35:49Z",
+      "session_id": "ses_d2f4a78e8ffekle2ykqqTBLVoO",
+      "title": "fix12d ending and GameOver flow",
+      "reason": "free_limit_replace",
+      "run_id": "53118846414",
+      "session_updated": "2027-01-01T10:35:45Z",
+      "message_count": 133,
+      "md": "history/20270101T103549Z-sesd2f4a.md",
+      "json": "history/20270101T103549Z-sesd2f4a.json",
+      "md_bytes": 805927,
+      "json_bytes": 854795
     }
   ]
 }
