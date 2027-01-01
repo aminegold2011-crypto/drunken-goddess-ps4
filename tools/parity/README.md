@@ -15,6 +15,7 @@ tasks, p52 screenshot diff and CI. Normative documentation:
 | `runner.py` | replay specs (`dg-parity-replay-v1`) and producers: `synthetic-vector`, `dg-runtime` (real host runtime adapter), `command` (external JSONL emitter) |
 | `run_parity.py` | CLI (`schema`, `validate`, `validate-manifest`, `add-golden`, `diff`, `replay`, `host-smoke`, `gate`) |
 | `make_synthetic_goldens.py` | deterministic generator for the synthetic unit-vector seed corpus |
+| `fix12_script_command_spec.py` | fix12/agent-49 independent decoded script-command spec + original-exe PE/VA anchor cross-check for the six result/session scripts (`dgps4.fix12.script_command_spec/1`; evidence `reports/evidence/fix12/agent-49/fix12_script_command_spec.json`; tests `tests/parity/test_fix12_script_command_spec.py`) |
 | `goldens/manifest.json` | committed golden index: 3 original reference captures (`gate: false`) + 6 synthetic unit vectors (`gate: true`), 9 entries / 446 records; sha256 `accc66b5...f3f8400` |
 | `goldens/originals/*/*.jsonl` | real original reference traces transcribed from committed raw capture evidence (p02.full_flow, p49.boot_title, p49.late_flow); shipping exe SHA-256 pinned |
 | `goldens/synthetic/*.jsonl` | clearly labelled synthetic unit vectors — harness fixtures, **not** game evidence |
