@@ -1,0 +1,35 @@
+fix12c helper agent-1 — independent reproduction of a22c F6 witness ledger
+=========================================================================
+Tree: owner a22 04cb1fcfb038bd3a04a8756617349542908fcdfe
+Host: agent-1 (original exe present at C:\dgps4-cache\original\...)
+
+Command (cwd repo):
+  python tools\parity\fix12_agent22c_retry_witness_ledger.py --repo . ^
+      --ctest-output reports/evidence/fix12/agent22c/f6_witness_ctest.txt ^
+      --out <work>/ledger_repro.json --out-text <work>/ledger_repro.txt
+
+Result: verdict PASS
+  base rows=64  counts new=49 continue=4 empty=11
+  agent22 probe ok=True rows=32 extra=13
+  agent40 probe ok=True outcome_rows=16 counts={'': 8, 'From=NewGame?': 6, 'From=Continue?': 2}
+  cpp witness checked=True:
+    observed_line = fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11
+
+Reproduced TXT output equals committed f6_witness_ledger.txt:
+  repro   sha256 55B346C2C05129BF88617B25836E3C26955B2817393C9E6468A35B70513601C8
+  commit  sha256 55B346C2C05129BF88617B25836E3C26955B2817393C9E6468A35B70513601C8
+
+JSON difference (only cpp_verification.ctest_output.{bytes,sha256}):
+  committed ledger JSON sha256 A5995D5967648F5D92598661EE449D5D7F2F76916396270DB0BB2E948AD1F801
+    records 5556 bytes / 2CAD39AB039CA7230266E52C39F7861103EFCFF49DFF016F83A68C6DF862B4F0
+  regenerated JSON sha256 9C3321AC31A6F9CE97B04853EB3BD500C7FB55308CF561B9BD1D8F22B78AC411
+    records 5451 bytes / E02C0693E28AB1866C9255A002408D3FB8D9FE909627EA1D72CD632D77D10FAF
+  The committed LF file reports\evidence\fix12\agent22c\f6_witness_ctest.txt is
+  5451 bytes / E02C0693... (git eol=lf).  The 5556-byte / 2CAD39AB... pin in the
+  committed JSON is the Windows CRLF working-tree byte image: a fresh direct
+  run of dg_gameplay_session_tests.exe on agent-1 produced exactly 5556 bytes
+  (CRLF) / 2CAD39AB039CA7230266E52C39F7861103EFCFF49DFF016F83A68C6DF862B4F0
+  and the same 51/51 + witness lines.  All logic fields of the regenerated
+  ledger match the committed JSON; only that one line-ending-sensitive pin differs.
+  Note: the ledger tool calls relative_to(repo) on output paths, so use output
+  paths inside the repo if you need clean exit (it had already written outputs).

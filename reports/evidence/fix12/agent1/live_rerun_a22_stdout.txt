@@ -1,0 +1,15 @@
+exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (151393064 B, sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082)
+pins: size_ok=True sha256_ok=True image_base=0x140000000
+byte_checks: 65/65
+call_checks: 10/10
+lea_checks: 2/2
+pdata[thunk]: {'begin_va': '0x144d208e0', 'end_va': '0x144d2095a', 'unwind_va': '0x148175e24'}
+pdata[impl]: {'begin_va': '0x144e65a70', 'end_va': '0x144e65be6', 'unwind_va': '0x1481efe1c'}
+pdata[challenge_check]: {'begin_va': '0x144e0c370', 'end_va': '0x144e0c39b', 'unwind_va': '0x148175954'}
+pdata[demo_flag]: None
+truth_table counts: {"From=NewGame?": 17, "From=Continue?": 4, "": 11}
+u16 vectors: 10/10 matched
+capstone: {"available": true, "version": "5.0.7", "ranges": [{"name": "thunk_144d208e0_GetRetryOpenLevelOptions_ctor", "start": "0x144d208e0", "end": "0x144d2095a", "instructions": 36}, {"name": "impl_144e65a70_GetRetryOpenLevelOptions", "start": "0x144e65a70", "end": "0x144e65be5", "instructions": 109}, {"name": "ChallengeCheck_144e0c370", "start": "0x144e0c370", "end": "0x144e0c39b", "instructions": 17}, {"name": "ShippingDemoFlag_144480680", "start": "0x144480680", "end": "0x144480682", "instructions": 2}]}
+wrote: C:\dgps4-a1\work\fix12c_a1\f6_live_probe.json\retry_open_level_options_probe.json
+wrote: C:\dgps4-a1\work\fix12c_a1\f6_live_probe.json\retry_open_level_options_disasm.txt
+VERDICT: PASS

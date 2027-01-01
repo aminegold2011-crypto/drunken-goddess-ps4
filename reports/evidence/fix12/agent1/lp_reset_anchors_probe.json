@@ -1,0 +1,1793 @@
+{
+  "schema": "dgps4.fix12.agent1.lp_reset_anchors.v1",
+  "verdict": "PASS",
+  "exe_pin": {
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "image_base": "0x140000000"
+  },
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "present": true,
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size_ok": true,
+    "sha256_ok": true,
+    "image_base": "0x140000000",
+    "image_base_ok": true,
+    "capstone_version": "5.0.7",
+    "capstone_used": true,
+    "anchors_total": 95,
+    "anchors_passed": 95,
+    "anchors_failed": [],
+    "groups": {
+      "ctor": {
+        "total": 4,
+        "passed": 4
+      },
+      "apply_level_row": {
+        "total": 4,
+        "passed": 4
+      },
+      "reset_progress_for_new_game": {
+        "total": 4,
+        "passed": 4
+      },
+      "reset_core": {
+        "total": 29,
+        "passed": 29
+      },
+      "start_new_game": {
+        "total": 11,
+        "passed": 11
+      },
+      "get_difficulty": {
+        "total": 10,
+        "passed": 10
+      },
+      "effective_total_xp_wrapper": {
+        "total": 7,
+        "passed": 7
+      },
+      "effective_total_xp_core": {
+        "total": 9,
+        "passed": 9
+      },
+      "calc_level_for_xp": {
+        "total": 10,
+        "passed": 10
+      },
+      "max_player_level": {
+        "total": 5,
+        "passed": 5
+      },
+      "get_level_row": {
+        "total": 2,
+        "passed": 2
+      }
+    },
+    "call_targets_checked": 17,
+    "call_targets_passed": 17,
+    "call_targets_failed": [],
+    "disasm_checked": 95,
+    "disasm_failed": [],
+    "demo_flag": {
+      "va": "0x144480680",
+      "bytes": "32c0c3",
+      "expected_bytes": "32c0c3",
+      "ok": true,
+      "semantics": "xor al, al; ret -> Shipping build is not demo"
+    },
+    "anchor_rows": [
+      {
+        "name": "ctor_xor",
+        "va": "0x144d11472",
+        "group": "ctor",
+        "expected_bytes": "33ff",
+        "actual_bytes": "33ff",
+        "bytes_ok": true,
+        "disasm": "xor edi, edi",
+        "expected_disasm": "xor edi, edi"
+      },
+      {
+        "name": "ctor_lp",
+        "va": "0x144d11683",
+        "group": "ctor",
+        "expected_bytes": "4889bb44020000",
+        "actual_bytes": "4889bb44020000",
+        "bytes_ok": true,
+        "disasm": "mov qword ptr [rbx + 0x244], rdi",
+        "expected_disasm": "mov qword ptr [rbx + 0x244], rdi"
+      },
+      {
+        "name": "ctor_lvl",
+        "va": "0x144d1168a",
+        "group": "ctor",
+        "expected_bytes": "48c7834c02000001000000",
+        "actual_bytes": "48c7834c02000001000000",
+        "bytes_ok": true,
+        "disasm": "mov qword ptr [rbx + 0x24c], 1",
+        "expected_disasm": "mov qword ptr [rbx + 0x24c], 1"
+      },
+      {
+        "name": "ctor_diff",
+        "va": "0x144d11695",
+        "group": "ctor",
+        "expected_bytes": "4088bb54020000",
+        "actual_bytes": "4088bb54020000",
+        "bytes_ok": true,
+        "disasm": "mov byte ptr [rbx + 0x254], dil",
+        "expected_disasm": "mov byte ptr [rbx + 0x254], dil"
+      },
+      {
+        "name": "app_src",
+        "va": "0x144e05efc",
+        "group": "apply_level_row",
+        "expected_bytes": "8b471c",
+        "actual_bytes": "8b471c",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rdi + 0x1c]",
+        "expected_disasm": "mov eax, dword ptr [rdi + 0x1c]"
+      },
+      {
+        "name": "app_maxlp",
+        "va": "0x144e05f04",
+        "group": "apply_level_row",
+        "expected_bytes": "898348020000",
+        "actual_bytes": "898348020000",
+        "bytes_ok": true,
+        "disasm": "mov dword ptr [rbx + 0x248], eax",
+        "expected_disasm": "mov dword ptr [rbx + 0x248], eax"
+      },
+      {
+        "name": "app_src2",
+        "va": "0x144e05f0a",
+        "group": "apply_level_row",
+        "expected_bytes": "8b471c",
+        "actual_bytes": "8b471c",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rdi + 0x1c]",
+        "expected_disasm": "mov eax, dword ptr [rdi + 0x1c]"
+      },
+      {
+        "name": "app_lp",
+        "va": "0x144e05f0d",
+        "group": "apply_level_row",
+        "expected_bytes": "898344020000",
+        "actual_bytes": "898344020000",
+        "bytes_ok": true,
+        "disasm": "mov dword ptr [rbx + 0x244], eax",
+        "expected_disasm": "mov dword ptr [rbx + 0x244], eax"
+      },
+      {
+        "name": "rpn_rax",
+        "va": "0x144d273e6",
+        "group": "reset_progress_for_new_game",
+        "expected_bytes": "488b4220",
+        "actual_bytes": "488b4220",
+        "bytes_ok": true,
+        "disasm": "mov rax, qword ptr [rdx + 0x20]",
+        "expected_disasm": "mov rax, qword ptr [rdx + 0x20]"
+      },
+      {
+        "name": "rpn_call",
+        "va": "0x144d273fe",
+        "group": "reset_progress_for_new_game",
+        "expected_bytes": "e8ed920e00",
+        "actual_bytes": "e8ed920e00",
+        "bytes_ok": true,
+        "call_target": "0x144e106f0",
+        "expected_call_target": "0x144e106f0",
+        "call_target_ok": true,
+        "disasm": "call 0x144e106f0",
+        "expected_disasm": "call 0x144e106f0"
+      },
+      {
+        "name": "rpn_mov",
+        "va": "0x144d27403",
+        "group": "reset_progress_for_new_game",
+        "expected_bytes": "8803",
+        "actual_bytes": "8803",
+        "bytes_ok": true,
+        "disasm": "mov byte ptr [rbx], al",
+        "expected_disasm": "mov byte ptr [rbx], al"
+      },
+      {
+        "name": "rpn_ret",
+        "va": "0x144d2740a",
+        "group": "reset_progress_for_new_game",
+        "expected_bytes": "c3",
+        "actual_bytes": "c3",
+        "bytes_ok": true,
+        "disasm": "ret",
+        "expected_disasm": "ret"
+      },
+      {
+        "name": "rc_lvl",
+        "va": "0x144e10cb7",
+        "group": "reset_core",
+        "expected_bytes": "8b874c020000",
+        "actual_bytes": "8b874c020000",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rdi + 0x24c]",
+        "expected_disasm": "mov eax, dword ptr [rdi + 0x24c]"
+      },
+      {
+        "name": "rc_xp",
+        "va": "0x144e10cc1",
+        "group": "reset_core",
+        "expected_bytes": "8b8750020000",
+        "actual_bytes": "8b8750020000",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rdi + 0x250]",
+        "expected_disasm": "mov eax, dword ptr [rdi + 0x250]"
+      },
+      {
+        "name": "rc_diff",
+        "va": "0x144e10ccb",
+        "group": "reset_core",
+        "expected_bytes": "0fb68754020000",
+        "actual_bytes": "0fb68754020000",
+        "bytes_ok": true,
+        "disasm": "movzx eax, byte ptr [rdi + 0x254]",
+        "expected_disasm": "movzx eax, byte ptr [rdi + 0x254]"
+      },
+      {
+        "name": "rc_clr1b5",
+        "va": "0x144e10d17",
+        "group": "reset_core",
+        "expected_bytes": "6689b7b5010000",
+        "actual_bytes": "6689b7b5010000",
+        "bytes_ok": true,
+        "disasm": "mov word ptr [rdi + 0x1b5], si",
+        "expected_disasm": "mov word ptr [rdi + 0x1b5], si"
+      },
+      {
+        "name": "rc_del",
+        "va": "0x144e11135",
+        "group": "reset_core",
+        "expected_bytes": "e806040000",
+        "actual_bytes": "e806040000",
+        "bytes_ok": true,
+        "call_target": "0x144e11540",
+        "expected_call_target": "0x144e11540",
+        "call_target_ok": true,
+        "disasm": "call 0x144e11540",
+        "expected_disasm": "call 0x144e11540"
+      },
+      {
+        "name": "rc_restdiff",
+        "va": "0x144e11142",
+        "group": "reset_core",
+        "expected_bytes": "888754020000",
+        "actual_bytes": "888754020000",
+        "bytes_ok": true,
+        "disasm": "mov byte ptr [rdi + 0x254], al",
+        "expected_disasm": "mov byte ptr [rdi + 0x254], al"
+      },
+      {
+        "name": "rc_cmovs",
+        "va": "0x144e1114e",
+        "group": "reset_core",
+        "expected_bytes": "0f48c6",
+        "actual_bytes": "0f48c6",
+        "bytes_ok": true,
+        "disasm": "cmovs eax, esi",
+        "expected_disasm": "cmovs eax, esi"
+      },
+      {
+        "name": "rc_storexp",
+        "va": "0x144e11151",
+        "group": "reset_core",
+        "expected_bytes": "898750020000",
+        "actual_bytes": "898750020000",
+        "bytes_ok": true,
+        "disasm": "mov dword ptr [rdi + 0x250], eax",
+        "expected_disasm": "mov dword ptr [rdi + 0x250], eax"
+      },
+      {
+        "name": "rc_maxlvl",
+        "va": "0x144e11157",
+        "group": "reset_core",
+        "expected_bytes": "e814a5ffff",
+        "actual_bytes": "e814a5ffff",
+        "bytes_ok": true,
+        "call_target": "0x144e0b670",
+        "expected_call_target": "0x144e0b670",
+        "call_target_ok": true,
+        "disasm": "call 0x144e0b670",
+        "expected_disasm": "call 0x144e0b670"
+      },
+      {
+        "name": "rc_cmptab",
+        "va": "0x144e1115f",
+        "group": "reset_core",
+        "expected_bytes": "4839b7d8020000",
+        "actual_bytes": "4839b7d8020000",
+        "bytes_ok": true,
+        "disasm": "cmp qword ptr [rdi + 0x2d8], rsi",
+        "expected_disasm": "cmp qword ptr [rdi + 0x2d8], rsi"
+      },
+      {
+        "name": "rc_demo",
+        "va": "0x144e11168",
+        "group": "reset_core",
+        "expected_bytes": "e813f566ff",
+        "actual_bytes": "e813f566ff",
+        "bytes_ok": true,
+        "call_target": "0x144480680",
+        "expected_call_target": "0x144480680",
+        "call_target_ok": true,
+        "disasm": "call 0x144480680",
+        "expected_disasm": "call 0x144480680"
+      },
+      {
+        "name": "rc_glc",
+        "va": "0x144e1118d",
+        "group": "reset_core",
+        "expected_bytes": "8b8820010000",
+        "actual_bytes": "8b8820010000",
+        "bytes_ok": true,
+        "disasm": "mov ecx, dword ptr [rax + 0x120]",
+        "expected_disasm": "mov ecx, dword ptr [rax + 0x120]"
+      },
+      {
+        "name": "rc_cmp1",
+        "va": "0x144e11193",
+        "group": "reset_core",
+        "expected_bytes": "83f901",
+        "actual_bytes": "83f901",
+        "bytes_ok": true,
+        "disasm": "cmp ecx, 1",
+        "expected_disasm": "cmp ecx, 1"
+      },
+      {
+        "name": "rc_cmplevel",
+        "va": "0x144e11198",
+        "group": "reset_core",
+        "expected_bytes": "398f9c010000",
+        "actual_bytes": "398f9c010000",
+        "bytes_ok": true,
+        "disasm": "cmp dword ptr [rdi + 0x19c], ecx",
+        "expected_disasm": "cmp dword ptr [rdi + 0x19c], ecx"
+      },
+      {
+        "name": "rc_sethard",
+        "va": "0x144e111a0",
+        "group": "reset_core",
+        "expected_bytes": "c644244001",
+        "actual_bytes": "c644244001",
+        "bytes_ok": true,
+        "disasm": "mov byte ptr [rsp + 0x40], 1",
+        "expected_disasm": "mov byte ptr [rsp + 0x40], 1"
+      },
+      {
+        "name": "rc_diff2",
+        "va": "0x144e111a7",
+        "group": "reset_core",
+        "expected_bytes": "0fb68754020000",
+        "actual_bytes": "0fb68754020000",
+        "bytes_ok": true,
+        "disasm": "movzx eax, byte ptr [rdi + 0x254]",
+        "expected_disasm": "movzx eax, byte ptr [rdi + 0x254]"
+      },
+      {
+        "name": "rc_effxp",
+        "va": "0x144e111b5",
+        "group": "reset_core",
+        "expected_bytes": "e8b69bffff",
+        "actual_bytes": "e8b69bffff",
+        "bytes_ok": true,
+        "call_target": "0x144e0ad70",
+        "expected_call_target": "0x144e0ad70",
+        "call_target_ok": true,
+        "disasm": "call 0x144e0ad70",
+        "expected_disasm": "call 0x144e0ad70"
+      },
+      {
+        "name": "rc_calc",
+        "va": "0x144e111c5",
+        "group": "reset_core",
+        "expected_bytes": "e8e66dffff",
+        "actual_bytes": "e8e66dffff",
+        "bytes_ok": true,
+        "call_target": "0x144e07fb0",
+        "expected_call_target": "0x144e07fb0",
+        "call_target_ok": true,
+        "disasm": "call 0x144e07fb0",
+        "expected_disasm": "call 0x144e07fb0"
+      },
+      {
+        "name": "rc_cmp",
+        "va": "0x144e111d0",
+        "group": "reset_core",
+        "expected_bytes": "413bc7",
+        "actual_bytes": "413bc7",
+        "bytes_ok": true,
+        "disasm": "cmp eax, r15d",
+        "expected_disasm": "cmp eax, r15d"
+      },
+      {
+        "name": "rc_cmovl",
+        "va": "0x144e111d6",
+        "group": "reset_core",
+        "expected_bytes": "440f4cf8",
+        "actual_bytes": "440f4cf8",
+        "bytes_ok": true,
+        "disasm": "cmovl r15d, eax",
+        "expected_disasm": "cmovl r15d, eax"
+      },
+      {
+        "name": "rc_mov1",
+        "va": "0x144e111da",
+        "group": "reset_core",
+        "expected_bytes": "b801000000",
+        "actual_bytes": "b801000000",
+        "bytes_ok": true,
+        "disasm": "mov eax, 1",
+        "expected_disasm": "mov eax, 1"
+      },
+      {
+        "name": "rc_cmp1b",
+        "va": "0x144e111df",
+        "group": "reset_core",
+        "expected_bytes": "4183ff01",
+        "actual_bytes": "4183ff01",
+        "bytes_ok": true,
+        "disasm": "cmp r15d, 1",
+        "expected_disasm": "cmp r15d, 1"
+      },
+      {
+        "name": "rc_cmovg",
+        "va": "0x144e111e3",
+        "group": "reset_core",
+        "expected_bytes": "410f4fc7",
+        "actual_bytes": "410f4fc7",
+        "bytes_ok": true,
+        "disasm": "cmovg eax, r15d",
+        "expected_disasm": "cmovg eax, r15d"
+      },
+      {
+        "name": "rc_storelvl",
+        "va": "0x144e111e9",
+        "group": "reset_core",
+        "expected_bytes": "89874c020000",
+        "actual_bytes": "89874c020000",
+        "bytes_ok": true,
+        "disasm": "mov dword ptr [rdi + 0x24c], eax",
+        "expected_disasm": "mov dword ptr [rdi + 0x24c], eax"
+      },
+      {
+        "name": "rc_getrow",
+        "va": "0x144e111ef",
+        "group": "reset_core",
+        "expected_bytes": "e83c9fffff",
+        "actual_bytes": "e83c9fffff",
+        "bytes_ok": true,
+        "call_target": "0x144e0b130",
+        "expected_call_target": "0x144e0b130",
+        "call_target_ok": true,
+        "disasm": "call 0x144e0b130",
+        "expected_disasm": "call 0x144e0b130"
+      },
+      {
+        "name": "rc_apply",
+        "va": "0x144e111ff",
+        "group": "reset_core",
+        "expected_bytes": "e84c4cffff",
+        "actual_bytes": "e84c4cffff",
+        "bytes_ok": true,
+        "call_target": "0x144e05e50",
+        "expected_call_target": "0x144e05e50",
+        "call_target_ok": true,
+        "disasm": "call 0x144e05e50",
+        "expected_disasm": "call 0x144e05e50"
+      },
+      {
+        "name": "rc_rest238",
+        "va": "0x144e11204",
+        "group": "reset_core",
+        "expected_bytes": "8b442470",
+        "actual_bytes": "8b442470",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rsp + 0x70]",
+        "expected_disasm": "mov eax, dword ptr [rsp + 0x70]"
+      },
+      {
+        "name": "rc_rest260",
+        "va": "0x144e11210",
+        "group": "reset_core",
+        "expected_bytes": "8b442474",
+        "actual_bytes": "8b442474",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rsp + 0x74]",
+        "expected_disasm": "mov eax, dword ptr [rsp + 0x74]"
+      },
+      {
+        "name": "sn_guard418",
+        "va": "0x144e1335a",
+        "group": "start_new_game",
+        "expected_bytes": "80b91804000000",
+        "actual_bytes": "80b91804000000",
+        "bytes_ok": true,
+        "disasm": "cmp byte ptr [rcx + 0x418], 0",
+        "expected_disasm": "cmp byte ptr [rcx + 0x418], 0"
+      },
+      {
+        "name": "sn_guard419",
+        "va": "0x144e1336d",
+        "group": "start_new_game",
+        "expected_bytes": "80b91904000000",
+        "actual_bytes": "80b91904000000",
+        "bytes_ok": true,
+        "disasm": "cmp byte ptr [rcx + 0x419], 0",
+        "expected_disasm": "cmp byte ptr [rcx + 0x419], 0"
+      },
+      {
+        "name": "sn_3f0",
+        "va": "0x144e1337a",
+        "group": "start_new_game",
+        "expected_bytes": "80b9f003000001",
+        "actual_bytes": "80b9f003000001",
+        "bytes_ok": true,
+        "disasm": "cmp byte ptr [rcx + 0x3f0], 1",
+        "expected_disasm": "cmp byte ptr [rcx + 0x3f0], 1"
+      },
+      {
+        "name": "sn_pre",
+        "va": "0x144e13383",
+        "group": "start_new_game",
+        "expected_bytes": "e878afffff",
+        "actual_bytes": "e878afffff",
+        "bytes_ok": true,
+        "call_target": "0x144e0e300",
+        "expected_call_target": "0x144e0e300",
+        "call_target_ok": true,
+        "disasm": "call 0x144e0e300",
+        "expected_disasm": "call 0x144e0e300"
+      },
+      {
+        "name": "sn_clr1b0",
+        "va": "0x144e1339f",
+        "group": "start_new_game",
+        "expected_bytes": "89abb0010000",
+        "actual_bytes": "89abb0010000",
+        "bytes_ok": true,
+        "disasm": "mov dword ptr [rbx + 0x1b0], ebp",
+        "expected_disasm": "mov dword ptr [rbx + 0x1b0], ebp"
+      },
+      {
+        "name": "sn_clr1d4",
+        "va": "0x144e133a5",
+        "group": "start_new_game",
+        "expected_bytes": "4088abd4010000",
+        "actual_bytes": "4088abd4010000",
+        "bytes_ok": true,
+        "disasm": "mov byte ptr [rbx + 0x1d4], bpl",
+        "expected_disasm": "mov byte ptr [rbx + 0x1d4], bpl"
+      },
+      {
+        "name": "sn_demo",
+        "va": "0x144e133ac",
+        "group": "start_new_game",
+        "expected_bytes": "e8cfd266ff",
+        "actual_bytes": "e8cfd266ff",
+        "bytes_ok": true,
+        "call_target": "0x144480680",
+        "expected_call_target": "0x144480680",
+        "call_target_ok": true,
+        "disasm": "call 0x144480680",
+        "expected_disasm": "call 0x144480680"
+      },
+      {
+        "name": "sn_diff",
+        "va": "0x144e133b8",
+        "group": "start_new_game",
+        "expected_bytes": "888b54020000",
+        "actual_bytes": "888b54020000",
+        "bytes_ok": true,
+        "disasm": "mov byte ptr [rbx + 0x254], cl",
+        "expected_disasm": "mov byte ptr [rbx + 0x254], cl"
+      },
+      {
+        "name": "sn_reset",
+        "va": "0x144e133c1",
+        "group": "start_new_game",
+        "expected_bytes": "e82ad3ffff",
+        "actual_bytes": "e82ad3ffff",
+        "bytes_ok": true,
+        "call_target": "0x144e106f0",
+        "expected_call_target": "0x144e106f0",
+        "call_target_ok": true,
+        "disasm": "call 0x144e106f0",
+        "expected_disasm": "call 0x144e106f0"
+      },
+      {
+        "name": "sn_notify",
+        "va": "0x144e133f1",
+        "group": "start_new_game",
+        "expected_bytes": "e8caf0ffff",
+        "actual_bytes": "e8caf0ffff",
+        "bytes_ok": true,
+        "call_target": "0x144e124c0",
+        "expected_call_target": "0x144e124c0",
+        "call_target_ok": true,
+        "disasm": "call 0x144e124c0",
+        "expected_disasm": "call 0x144e124c0"
+      },
+      {
+        "name": "sn_ret1",
+        "va": "0x144e133fb",
+        "group": "start_new_game",
+        "expected_bytes": "b001",
+        "actual_bytes": "b001",
+        "bytes_ok": true,
+        "disasm": "mov al, 1",
+        "expected_disasm": "mov al, 1"
+      },
+      {
+        "name": "demo",
+        "va": "0x144480680",
+        "group": "get_difficulty",
+        "expected_bytes": "32c0",
+        "actual_bytes": "32c0",
+        "bytes_ok": true,
+        "disasm": "xor al, al",
+        "expected_disasm": "xor al, al"
+      },
+      {
+        "name": "gd_demo1",
+        "va": "0x144e0aad9",
+        "group": "get_difficulty",
+        "expected_bytes": "e8a25b67ff",
+        "actual_bytes": "e8a25b67ff",
+        "bytes_ok": true,
+        "call_target": "0x144480680",
+        "expected_call_target": "0x144480680",
+        "call_target_ok": true,
+        "disasm": "call 0x144480680",
+        "expected_disasm": "call 0x144480680"
+      },
+      {
+        "name": "gd_xor",
+        "va": "0x144e0aae2",
+        "group": "get_difficulty",
+        "expected_bytes": "32c0",
+        "actual_bytes": "32c0",
+        "bytes_ok": true,
+        "disasm": "xor al, al",
+        "expected_disasm": "xor al, al"
+      },
+      {
+        "name": "gd_demo2",
+        "va": "0x144e0aaea",
+        "group": "get_difficulty",
+        "expected_bytes": "e8915b67ff",
+        "actual_bytes": "e8915b67ff",
+        "bytes_ok": true,
+        "call_target": "0x144480680",
+        "expected_call_target": "0x144480680",
+        "call_target_ok": true,
+        "disasm": "call 0x144480680",
+        "expected_disasm": "call 0x144480680"
+      },
+      {
+        "name": "gd_glc",
+        "va": "0x144e0aaff",
+        "group": "get_difficulty",
+        "expected_bytes": "8b8820010000",
+        "actual_bytes": "8b8820010000",
+        "bytes_ok": true,
+        "disasm": "mov ecx, dword ptr [rax + 0x120]",
+        "expected_disasm": "mov ecx, dword ptr [rax + 0x120]"
+      },
+      {
+        "name": "gd_cmp1",
+        "va": "0x144e0ab05",
+        "group": "get_difficulty",
+        "expected_bytes": "83f901",
+        "actual_bytes": "83f901",
+        "bytes_ok": true,
+        "disasm": "cmp ecx, 1",
+        "expected_disasm": "cmp ecx, 1"
+      },
+      {
+        "name": "gd_set1",
+        "va": "0x144e0ab0a",
+        "group": "get_difficulty",
+        "expected_bytes": "b001",
+        "actual_bytes": "b001",
+        "bytes_ok": true,
+        "disasm": "mov al, 1",
+        "expected_disasm": "mov al, 1"
+      },
+      {
+        "name": "gd_cmplevel",
+        "va": "0x144e0ab0c",
+        "group": "get_difficulty",
+        "expected_bytes": "398b9c010000",
+        "actual_bytes": "398b9c010000",
+        "bytes_ok": true,
+        "disasm": "cmp dword ptr [rbx + 0x19c], ecx",
+        "expected_disasm": "cmp dword ptr [rbx + 0x19c], ecx"
+      },
+      {
+        "name": "gd_je",
+        "va": "0x144e0ab12",
+        "group": "get_difficulty",
+        "expected_bytes": "7407",
+        "actual_bytes": "7407",
+        "bytes_ok": true,
+        "disasm": "je 0x144e0ab1b",
+        "expected_disasm": "je 0x144e0ab1b"
+      },
+      {
+        "name": "gd_diff",
+        "va": "0x144e0ab14",
+        "group": "get_difficulty",
+        "expected_bytes": "0fb68354020000",
+        "actual_bytes": "0fb68354020000",
+        "bytes_ok": true,
+        "disasm": "movzx eax, byte ptr [rbx + 0x254]",
+        "expected_disasm": "movzx eax, byte ptr [rbx + 0x254]"
+      },
+      {
+        "name": "eg_demo",
+        "va": "0x144e0ad79",
+        "group": "effective_total_xp_wrapper",
+        "expected_bytes": "e8025967ff",
+        "actual_bytes": "e8025967ff",
+        "bytes_ok": true,
+        "call_target": "0x144480680",
+        "expected_call_target": "0x144480680",
+        "call_target_ok": true,
+        "disasm": "call 0x144480680",
+        "expected_disasm": "call 0x144480680"
+      },
+      {
+        "name": "eg_glc",
+        "va": "0x144e0ada6",
+        "group": "effective_total_xp_wrapper",
+        "expected_bytes": "8b8820010000",
+        "actual_bytes": "8b8820010000",
+        "bytes_ok": true,
+        "disasm": "mov ecx, dword ptr [rax + 0x120]",
+        "expected_disasm": "mov ecx, dword ptr [rax + 0x120]"
+      },
+      {
+        "name": "eg_cmp1",
+        "va": "0x144e0adac",
+        "group": "effective_total_xp_wrapper",
+        "expected_bytes": "83f901",
+        "actual_bytes": "83f901",
+        "bytes_ok": true,
+        "disasm": "cmp ecx, 1",
+        "expected_disasm": "cmp ecx, 1"
+      },
+      {
+        "name": "eg_set1",
+        "va": "0x144e0adb1",
+        "group": "effective_total_xp_wrapper",
+        "expected_bytes": "b201",
+        "actual_bytes": "b201",
+        "bytes_ok": true,
+        "disasm": "mov dl, 1",
+        "expected_disasm": "mov dl, 1"
+      },
+      {
+        "name": "eg_cmp",
+        "va": "0x144e0adb3",
+        "group": "effective_total_xp_wrapper",
+        "expected_bytes": "398b9c010000",
+        "actual_bytes": "398b9c010000",
+        "bytes_ok": true,
+        "disasm": "cmp dword ptr [rbx + 0x19c], ecx",
+        "expected_disasm": "cmp dword ptr [rbx + 0x19c], ecx"
+      },
+      {
+        "name": "eg_je",
+        "va": "0x144e0adb9",
+        "group": "effective_total_xp_wrapper",
+        "expected_bytes": "7407",
+        "actual_bytes": "7407",
+        "bytes_ok": true,
+        "disasm": "je 0x144e0adc2",
+        "expected_disasm": "je 0x144e0adc2"
+      },
+      {
+        "name": "eg_diff",
+        "va": "0x144e0adbb",
+        "group": "effective_total_xp_wrapper",
+        "expected_bytes": "0fb69354020000",
+        "actual_bytes": "0fb69354020000",
+        "bytes_ok": true,
+        "disasm": "movzx edx, byte ptr [rbx + 0x254]",
+        "expected_disasm": "movzx edx, byte ptr [rbx + 0x254]"
+      },
+      {
+        "name": "ec_demo",
+        "va": "0x144e07f1a",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "e8618767ff",
+        "actual_bytes": "e8618767ff",
+        "bytes_ok": true,
+        "call_target": "0x144480680",
+        "expected_call_target": "0x144480680",
+        "call_target_ok": true,
+        "disasm": "call 0x144480680",
+        "expected_disasm": "call 0x144480680"
+      },
+      {
+        "name": "ec_add40",
+        "va": "0x144e07f39",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "4883c040",
+        "actual_bytes": "4883c040",
+        "bytes_ok": true,
+        "disasm": "add rax, 0x40",
+        "expected_disasm": "add rax, 0x40"
+      },
+      {
+        "name": "ec_xp",
+        "va": "0x144e07f44",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "8b9f50020000",
+        "actual_bytes": "8b9f50020000",
+        "bytes_ok": true,
+        "disasm": "mov ebx, dword ptr [rdi + 0x250]",
+        "expected_disasm": "mov ebx, dword ptr [rdi + 0x250]"
+      },
+      {
+        "name": "ec_mul",
+        "va": "0x144e07f4c",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "f30f107044",
+        "actual_bytes": "f30f107044",
+        "bytes_ok": true,
+        "disasm": "movss xmm6, dword ptr [rax + 0x44]",
+        "expected_disasm": "movss xmm6, dword ptr [rax + 0x44]"
+      },
+      {
+        "name": "ec_cmovs",
+        "va": "0x144e07f54",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "0f48de",
+        "actual_bytes": "0f48de",
+        "bytes_ok": true,
+        "disasm": "cmovs ebx, esi",
+        "expected_disasm": "cmovs ebx, esi"
+      },
+      {
+        "name": "ec_round",
+        "va": "0x144e07f91",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "660f3a09da01",
+        "actual_bytes": "660f3a09da01",
+        "bytes_ok": true,
+        "disasm": "roundpd xmm3, xmm2, 1",
+        "expected_disasm": "roundpd xmm3, xmm2, 1"
+      },
+      {
+        "name": "ec_min",
+        "va": "0x144e07f97",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "f20f5d1df121b501",
+        "actual_bytes": "f20f5d1df121b501",
+        "bytes_ok": true,
+        "disasm": "minsd xmm3, qword ptr [rip + 0x1b521f1]",
+        "expected_disasm": "minsd xmm3, qword ptr [rip + 0x1b521f1]"
+      },
+      {
+        "name": "ec_max",
+        "va": "0x144e07f9f",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "f20f5fd8",
+        "actual_bytes": "f20f5fd8",
+        "bytes_ok": true,
+        "disasm": "maxsd xmm3, xmm0",
+        "expected_disasm": "maxsd xmm3, xmm0"
+      },
+      {
+        "name": "ec_cvtt",
+        "va": "0x144e07fa3",
+        "group": "effective_total_xp_core",
+        "expected_bytes": "f20f2cc3",
+        "actual_bytes": "f20f2cc3",
+        "bytes_ok": true,
+        "disasm": "cvttsd2si eax, xmm3",
+        "expected_disasm": "cvttsd2si eax, xmm3"
+      },
+      {
+        "name": "cl_null",
+        "va": "0x144e07fbd",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "4883b9d802000000",
+        "actual_bytes": "4883b9d802000000",
+        "bytes_ok": true,
+        "disasm": "cmp qword ptr [rcx + 0x2d8], 0",
+        "expected_disasm": "cmp qword ptr [rcx + 0x2d8], 0"
+      },
+      {
+        "name": "cl_ret1",
+        "va": "0x144e07fce",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "b801000000",
+        "actual_bytes": "b801000000",
+        "bytes_ok": true,
+        "disasm": "mov eax, 1",
+        "expected_disasm": "mov eax, 1"
+      },
+      {
+        "name": "cl_maxlvl",
+        "va": "0x144e07ff9",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "e872360000",
+        "actual_bytes": "e872360000",
+        "bytes_ok": true,
+        "call_target": "0x144e0b670",
+        "expected_call_target": "0x144e0b670",
+        "call_target_ok": true,
+        "disasm": "call 0x144e0b670",
+        "expected_disasm": "call 0x144e0b670"
+      },
+      {
+        "name": "cl_cmpdiff",
+        "va": "0x144e080b4",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "453ae5",
+        "actual_bytes": "453ae5",
+        "bytes_ok": true,
+        "disasm": "cmp r12b, r13b",
+        "expected_disasm": "cmp r12b, r13b"
+      },
+      {
+        "name": "cl_hard",
+        "va": "0x144e080b9",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "8b430c",
+        "actual_bytes": "8b430c",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rbx + 0xc]",
+        "expected_disasm": "mov eax, dword ptr [rbx + 0xc]"
+      },
+      {
+        "name": "cl_test",
+        "va": "0x144e080bc",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "85c0",
+        "actual_bytes": "85c0",
+        "bytes_ok": true,
+        "disasm": "test eax, eax",
+        "expected_disasm": "test eax, eax"
+      },
+      {
+        "name": "cl_jns",
+        "va": "0x144e080be",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "7903",
+        "actual_bytes": "7903",
+        "bytes_ok": true,
+        "disasm": "jns 0x144e080c3",
+        "expected_disasm": "jns 0x144e080c3"
+      },
+      {
+        "name": "cl_norm",
+        "va": "0x144e080c0",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "8b4308",
+        "actual_bytes": "8b4308",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rbx + 8]",
+        "expected_disasm": "mov eax, dword ptr [rbx + 8]"
+      },
+      {
+        "name": "cl_add",
+        "va": "0x144e080c3",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "03f0",
+        "actual_bytes": "03f0",
+        "bytes_ok": true,
+        "disasm": "add esi, eax",
+        "expected_disasm": "add esi, eax"
+      },
+      {
+        "name": "cl_cmp",
+        "va": "0x144e080c5",
+        "group": "calc_level_for_xp",
+        "expected_bytes": "39b42488000000",
+        "actual_bytes": "39b42488000000",
+        "bytes_ok": true,
+        "disasm": "cmp dword ptr [rsp + 0x88], esi",
+        "expected_disasm": "cmp dword ptr [rsp + 0x88], esi"
+      },
+      {
+        "name": "ml_fallback",
+        "va": "0x144e0b6aa",
+        "group": "max_player_level",
+        "expected_bytes": "bb14000000",
+        "actual_bytes": "bb14000000",
+        "bytes_ok": true,
+        "disasm": "mov ebx, 0x14",
+        "expected_disasm": "mov ebx, 0x14"
+      },
+      {
+        "name": "ml_over",
+        "va": "0x144e0b6d4",
+        "group": "max_player_level",
+        "expected_bytes": "8b8080010000",
+        "actual_bytes": "8b8080010000",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rax + 0x180]",
+        "expected_disasm": "mov eax, dword ptr [rax + 0x180]"
+      },
+      {
+        "name": "ml_cmp1",
+        "va": "0x144e0b6da",
+        "group": "max_player_level",
+        "expected_bytes": "3bc6",
+        "actual_bytes": "3bc6",
+        "bytes_ok": true,
+        "disasm": "cmp eax, esi",
+        "expected_disasm": "cmp eax, esi"
+      },
+      {
+        "name": "ml_cmpmin",
+        "va": "0x144e0b6de",
+        "group": "max_player_level",
+        "expected_bytes": "3bd8",
+        "actual_bytes": "3bd8",
+        "bytes_ok": true,
+        "disasm": "cmp ebx, eax",
+        "expected_disasm": "cmp ebx, eax"
+      },
+      {
+        "name": "ml_cmovl",
+        "va": "0x144e0b6e0",
+        "group": "max_player_level",
+        "expected_bytes": "0f4cc3",
+        "actual_bytes": "0f4cc3",
+        "bytes_ok": true,
+        "disasm": "cmovl eax, ebx",
+        "expected_disasm": "cmovl eax, ebx"
+      },
+      {
+        "name": "lv_null",
+        "va": "0x144e0b13f",
+        "group": "get_level_row",
+        "expected_bytes": "4885ff",
+        "actual_bytes": "4885ff",
+        "bytes_ok": true,
+        "disasm": "test rdi, rdi",
+        "expected_disasm": "test rdi, rdi"
+      },
+      {
+        "name": "lv_zero",
+        "va": "0x144e0b13d",
+        "group": "get_level_row",
+        "expected_bytes": "33c0",
+        "actual_bytes": "33c0",
+        "bytes_ok": true,
+        "disasm": "xor eax, eax",
+        "expected_disasm": "xor eax, eax"
+      },
+      {
+        "name": "rc_null_fallback",
+        "va": "0x144e111cc",
+        "group": "reset_core",
+        "expected_bytes": "8b44246c",
+        "actual_bytes": "8b44246c",
+        "bytes_ok": true,
+        "disasm": "mov eax, dword ptr [rsp + 0x6c]",
+        "expected_disasm": "mov eax, dword ptr [rsp + 0x6c]"
+      }
+    ]
+  },
+  "dt_player_level_status": {
+    "path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+    "present": true,
+    "sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf",
+    "sha256_ok": true,
+    "row_count": 20,
+    "row_count_ok": true,
+    "lp_rows": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 2,
+      "10": 3,
+      "11": 3,
+      "12": 3,
+      "13": 3,
+      "14": 3,
+      "15": 3,
+      "16": 3,
+      "17": 3,
+      "18": 3,
+      "19": 3,
+      "20": 3
+    },
+    "lp_bands_ok": true,
+    "spot_fields_ok": true
+  },
+  "vectors": {
+    "count": 23,
+    "passed": 23,
+    "rows": [
+      {
+        "label": "fresh_reset_lp0",
+        "inputs": [
+          1,
+          0,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "got": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp30_level2_lp0",
+        "inputs": [
+          1,
+          30,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          30,
+          2,
+          0
+        ],
+        "got": [
+          0,
+          30,
+          2,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp59_still_level2_lp0",
+        "inputs": [
+          1,
+          59,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          59,
+          2,
+          0
+        ],
+        "got": [
+          0,
+          59,
+          2,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp63_level3_lp1",
+        "inputs": [
+          1,
+          63,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          63,
+          3,
+          1
+        ],
+        "got": [
+          0,
+          63,
+          3,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp100_level4_lp1",
+        "inputs": [
+          1,
+          100,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          100,
+          4,
+          1
+        ],
+        "got": [
+          0,
+          100,
+          4,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp141_level5_lp1",
+        "inputs": [
+          1,
+          141,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          141,
+          5,
+          1
+        ],
+        "got": [
+          0,
+          141,
+          5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp186_level6_lp2",
+        "inputs": [
+          1,
+          186,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          186,
+          6,
+          2
+        ],
+        "got": [
+          0,
+          186,
+          6,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp236_level7_lp2",
+        "inputs": [
+          1,
+          236,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          236,
+          7,
+          2
+        ],
+        "got": [
+          0,
+          236,
+          7,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp290_level8_lp2",
+        "inputs": [
+          1,
+          290,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          290,
+          8,
+          2
+        ],
+        "got": [
+          0,
+          290,
+          8,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp349_level9_lp2",
+        "inputs": [
+          1,
+          349,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          349,
+          9,
+          2
+        ],
+        "got": [
+          0,
+          349,
+          9,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp413_level10_lp3",
+        "inputs": [
+          1,
+          413,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          413,
+          10,
+          3
+        ],
+        "got": [
+          0,
+          413,
+          10,
+          3
+        ],
+        "ok": true
+      },
+      {
+        "label": "normal_xp_huge_cap_level20_lp3",
+        "inputs": [
+          1,
+          100000,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          100000,
+          20,
+          3
+        ],
+        "got": [
+          0,
+          100000,
+          20,
+          3
+        ],
+        "ok": true
+      },
+      {
+        "label": "negative_xp_clamped_0_lp0",
+        "inputs": [
+          1,
+          -5,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "got": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "label": "final_gl5_forces_hard_xp33_lp0",
+        "inputs": [
+          1,
+          33,
+          0,
+          5,
+          5,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          1,
+          33,
+          2,
+          0
+        ],
+        "got": [
+          1,
+          33,
+          2,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "label": "final_gl5_forces_hard_xp71_lp1",
+        "inputs": [
+          1,
+          71,
+          0,
+          5,
+          5,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          1,
+          71,
+          3,
+          1
+        ],
+        "got": [
+          1,
+          71,
+          3,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "label": "final_gl5_forces_hard_xp523_lp3",
+        "inputs": [
+          1,
+          523,
+          0,
+          5,
+          5,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          1,
+          523,
+          10,
+          3
+        ],
+        "got": [
+          1,
+          523,
+          10,
+          3
+        ],
+        "ok": true
+      },
+      {
+        "label": "gl4_no_override_uses_diff_byte",
+        "inputs": [
+          1,
+          63,
+          0,
+          5,
+          4,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          63,
+          3,
+          1
+        ],
+        "got": [
+          0,
+          63,
+          3,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "label": "hard_diff_byte1_effective",
+        "inputs": [
+          1,
+          63,
+          1,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          1,
+          63,
+          2,
+          0
+        ],
+        "got": [
+          1,
+          63,
+          2,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "label": "hard_mult_1p5_xp100_eff150_level4",
+        "inputs": [
+          1,
+          100,
+          1,
+          5,
+          1,
+          1.5,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          1,
+          150,
+          4,
+          1
+        ],
+        "got": [
+          1,
+          150,
+          4,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "label": "hard_mult_1p5_ignored_when_normal",
+        "inputs": [
+          1,
+          100,
+          0,
+          5,
+          1,
+          1.5,
+          false,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          100,
+          4,
+          1
+        ],
+        "got": [
+          0,
+          100,
+          4,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "label": "demo_build_forces_difficulty0",
+        "inputs": [
+          1,
+          100,
+          1,
+          5,
+          5,
+          1.5,
+          true,
+          true,
+          null
+        ],
+        "expected": [
+          0,
+          100,
+          4,
+          1
+        ],
+        "got": [
+          0,
+          100,
+          4,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "label": "table_missing_keeps_saved_level_no_apply",
+        "inputs": [
+          7,
+          63,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          false,
+          null
+        ],
+        "expected": [
+          0,
+          63,
+          7,
+          null
+        ],
+        "got": [
+          0,
+          63,
+          7,
+          null
+        ],
+        "ok": true
+      },
+      {
+        "label": "rule_max_level_override_5",
+        "inputs": [
+          1,
+          1000,
+          0,
+          5,
+          1,
+          1.0,
+          false,
+          true,
+          5
+        ],
+        "expected": [
+          0,
+          1000,
+          5,
+          1
+        ],
+        "got": [
+          0,
+          1000,
+          5,
+          1
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "host_source_checks": [
+    {
+      "check": "no_initial_lp_member_in_src_code",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "main_game_session_has:reset_recovered_progress_baseline",
+      "ok": true
+    },
+    {
+      "check": "main_game_session_has:effective_total_xp",
+      "ok": true
+    },
+    {
+      "check": "main_game_session_has:calc_level_for_xp",
+      "ok": true
+    },
+    {
+      "check": "main_game_session_has:get_level_row",
+      "ok": true
+    },
+    {
+      "check": "scoring_recovered_has:get_difficulty",
+      "ok": true
+    },
+    {
+      "check": "scoring_recovered_has:get_retry_open_level_options",
+      "ok": true
+    },
+    {
+      "check": "scoring_recovered_has:apply_level_row",
+      "ok": true
+    },
+    {
+      "check": "scoring_recovered_has:add_battle_xp",
+      "ok": true
+    }
+  ],
+  "limitations": [
+    "Static byte/disasm/data verification only: does not execute the exe or observe live per-result option bytes at GetRetryOpenLevelOptions time (B_RETRY_OPTION_BYTES remains BLOCKED).",
+    "Live original runtime and PS4 console capture are unavailable here (B_RUNTIME_CAPTURE BLOCKED).",
+    "Rule CDO defaults and DT row fields are cross-checked from committed extracted JSON, not from a fresh cooked-pak dump."
+  ],
+  "problems": [],
+  "outputs": {
+    "json": "reports/evidence/fix12/agent1/lp_reset_anchors_probe.json",
+    "text": "reports/evidence/fix12/agent1/lp_reset_anchors_probe.txt"
+  }
+}
