@@ -190,26 +190,27 @@ int main() {
   CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(32));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
-  // fix12 F8: launch_gameplay ran the 57 session scripts through
-  // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
-  // a25 P03-C added the 6 overkill trace rows and turn-4 coin reward (a22
-  // AddBattleXP) on top of the a16/a49 562-entry round, so the merged trace is
-  // 568 entries / aa251774ca587d40 (seed 20261229).
-  CHECK_STR(status.gameplay_trace_hash, std::string("aa251774ca587d40"));
-  CHECK_EQ(status.gameplay_script_executions, 57);
+  // fix12 F8 + F2 (agent-25, polarity corrected by agent-53): launch_gameplay
+  // ran the 56 session scripts through StoryScriptRunner over the loaded
+  // decoded story bundle (126 scripts). T26 runs a single async
+  // CS_EVENT_010_00 (fresh save fam_won=false -> MarkFamWon=true -> original
+  // SwitchValue @4546 true branch) instead of the old pair (57 -> 56), and
+  // the F1/F2 result flow produces the 577-entry trace c98f26a4ad3313af.
+  CHECK_STR(status.gameplay_trace_hash, std::string("c98f26a4ad3313af"));
+  CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
-  // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
-  // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
-  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130).
-  // fix12 helper agent-51 / agent-57 W1: the session StoryScriptRunner shares
-  // RuntimeState with the P03-C on_overkill_evaluated bridge, so turn 4 drives
-  // the BCS_ChobiCondition_FamOverkill Then branches in CS_Battle_Win If_0
-  // (export 235, +5 cmds) / If_9 (export 237, TiltBoard_0+ShowOverkillBonus_0)
-  // and CS_EVENT_010_00 If_1 (export 55, +2 cmds): 1089 -> 1096 commands.
-  // Both scripts execute ShowOverkillBonus (counter below); without the shared
-  // state the count drops back to 1089 and the counter is 0.
-  CHECK_EQ(status.gameplay_script_commands, 1096LL);
-  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 2);
+  // evaluator reads a dg::event_runtime RuntimeState (game_level=1,
+  // current_phase=0, ...) with the exe-backed omitted-Value default 1. With
+  // the corrected F2 polarity only CS_EVENT_010_00 runs at T26 instead of
+  // CS_Battle_Win. On the merged tree the W1 overkill bridge (agent-51/57,
+  // shared RuntimeState) drives CS_EVENT_010_00 If_1 Then (export 55 -> +2
+  // commands: TiltBoard_0 + ShowOverkillBonus_0), so the script executes 59
+  // decoded commands (not 57) and the total is 1032 - 117 + 59 = 974.
+  CHECK_EQ(status.gameplay_script_commands, 974LL);
+  // The W1 bridge surfaces the decoded CS_EVENT_010_00 ShowOverkillBonus_0
+  // command once (agent-53: CS_Battle_Win is not executed by this scenario).
+  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
+  CHECK_EQ(status.gameplay_script_faults, 0);
   // P03-C: each Cheer forwarded its recovered overkill evaluation into the
   // event-runtime RuntimeState via RuntimeGameplayService::apply_battle_overkill.
   // The full-round scenario turns 1-3/5-6 are not overkill; turn 4 (Fam 118/6,

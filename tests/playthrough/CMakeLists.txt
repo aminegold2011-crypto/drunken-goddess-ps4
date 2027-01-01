@@ -26,7 +26,7 @@ if(NOT DG_TARGET_PS4)
             --summary "${CMAKE_CURRENT_BINARY_DIR}/cli_out/summary.json"
   )
   set_tests_properties(dg_playthrough_cli PROPERTIES
-    PASS_REGULAR_EXPRESSION "ok=1 records=741 body_records=739 .* final_screen=load"
+    PASS_REGULAR_EXPRESSION "ok=1 records=749 body_records=747 .* final_screen=load"
   )
   # P93-12: malformed --seed values must be rejected (exit 2), not coerced
   # to 0/ULLONG_MAX or partially parsed.
