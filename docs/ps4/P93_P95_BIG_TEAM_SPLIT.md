@@ -61,6 +61,23 @@ Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93
 | P93-31 | a21 | **Final-build/artifact audit on a30/a51 candidate.** Independent audit of the active final v2.1 build artifacts (ELF be81fbd2, 7 shaders, 3 boot pins, staging, hashes) and blockers; cross-check gate claims; push report/evidence on `agent-21/help-p93`. |
 | P93-32 | a46 | **Executed host crash-fix proof.** Build/run `dg_boot_slice_cli` against interim 318-extra staging (expect AssetMissing/fail) vs corrected 321-extra tree (expect boot PASS); compare against original boot/entry needs; push commands/outputs on `agent-46/help-p93`. |
 | P93-33 | a47 | **p20 golden/trace debug + fix.** Diagnose stale p20 golden (`3dc12fa8` fresh vs `8b579471` pin; lines 724/728/732 differ incl. GameData.sav); compare save-load/trace behavior vs original, establish correct reproducible golden/evidence on final tree, coordinate with p95; push on `agent-47/help-p93`. |
+| P93-34 | a7 | **Independent final-gate audit on fixed-ELF v2.1 candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-7/help-p93`. |
+| P93-35 | a8 | **Story/audio/video/save-load parity debug on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-8/help-p93`. |
+| P93-36 | a19 | **Crash-fix + boot/entry verification vs original game.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-19/help-p93`. |
+| P93-37 | a26 | **p87 Fam/skill + level-data conformance re-verify on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-26/help-p93`. |
+| P93-38 | a27 | **Blocker evidence closure audit on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-27/help-p93`. |
+| P93-39 | a29 | **Independent clean-shader-default fixed-ELF rebuild + hash equivalence.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-29/help-p93`. |
+| P93-40 | a31 | **p20 acceptance/regression verifier on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-31/help-p93`. |
+| P93-41 | a32 | **p90 UI/replay/gameplay verification on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-32/help-p93`. |
+| P93-42 | a34 | **Original-frame parity capture/audit on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-34/help-p93`. |
+| P93-43 | a35 | **Docs/claims truth audit on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-35/help-p93`. |
+| P93-44 | a36 | **15-blocker closure + release truth re-audit on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-36/help-p93`. |
+| P93-45 | a37 | **Independent fixed-ELF PKG verifier.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-37/help-p93`. |
+| P93-46 | a39 | **Independent release-gate rerun on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-39/help-p93`. |
+| P93-47 | a42 | **Independent final verification of canonical fixed-ELF PKG.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-42/help-p93`. |
+| P93-48 | a43 | **p86 scoring/result/session conformance re-check on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-43/help-p93`. |
+| P93-49 | a53 | **Semantic bundle/freshness audit on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-53/help-p93`. |
+| P93-50 | a60 | **Independent fixed-ELF final v2.1 PKG verifier + clean E2E.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-60/help-p93`. |
 
 ## p95 — Final release gate + truthful signoff (owner agent-2)
 
@@ -105,8 +122,15 @@ Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93
 | P95-29 | a8 | **Story/audio/video/save-load parity debug.** Verify 14-cue trace, audio/video decode/sync and save-load behavior vs original media/runtime; flag stubs/black frames/regressions. |
 | P95-30 | a1 | **Original-game logic cross-review.** Compare integrated recovered logic/config/data to original exe pseudocode/xrefs and cooked data; review p95 candidate code claims; report concrete mismatches/fixes. |
 
+### p95 follow-up row (helper rotated from completed p93 row)
+| Row | Agent | Concrete subtask + required evidence |
+|---|---|---|
+| P95-31 | a11 | **Movie/audio manifest + media parity re-verify on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-11/help-p95`. |
+
 ## Rotation log
-- **a21, a46, a47** delivered their original p95 helper rows (candidate audit round-4, p88 UI/screenshot parity audit, p20 trace finding) and were auto-rejoined on p93; reassigned to **P93-31, P93-32, P93-33** above. p95 retains 26 active helper rows; squad leads D/E/F and owner a2 cover any gap.
+- **a21, a46, a47** delivered their original p95 helper rows (candidate audit round-4, p88 UI/screenshot parity audit, p20 trace finding) and were auto-rejoined on p93; reassigned to **P93-31, P93-32, P93-33** above (superseding P95-16, P95-26, P95-23). p95 retains 26 active helper rows; squad leads D/E/F and owner a2 cover any gap.
+- **Follow-up rows P93-34..P93-50** assign the helpers who completed their p95 rows and rotated onto p93 (a7, a8, a19, a26, a27, a29, a31, a32, a34, a35, a36, a37, a39, a42, a43, a53, a60) one concrete p93 debug/review/compare-original subtask each. **P95-31 (a11)** covers the helper rotated from completed P93-10 onto p95. Every split row keeps the same branch/report/evidence contract and the debug + review + compare-against-original rule in the operating rules above. Board metadata `big_team` on p93/p95 mirrors these rows for stats.txt.
+
 
 ## Reporting cadence
 - Helpers: post one status line when starting and after each concrete result; use `helper-progress`; finish with `helper-done` and branch evidence.
