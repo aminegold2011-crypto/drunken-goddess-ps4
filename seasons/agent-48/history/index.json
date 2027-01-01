@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-48",
   "branch": "agent-48/session-log",
-  "latest": "20270101T085850Z-sesd2f96",
-  "updated_at": "2027-01-01T08:58:52Z",
+  "latest": "20270101T094646Z-sesd2f7b",
+  "updated_at": "2027-01-01T09:46:49Z",
   "seasons": [
     {
       "id": "20261231T134122Z-sesd33aa",
@@ -214,6 +214,20 @@
       "json": "history/20270101T085850Z-sesd2f96.json",
       "md_bytes": 317264,
       "json_bytes": 331553
+    },
+    {
+      "id": "20270101T094646Z-sesd2f7b",
+      "archived_at": "2027-01-01T09:46:46Z",
+      "session_id": "ses_d2f7bbb67ffeCufQAhyp1AXgee",
+      "title": "Helper recompile for agent-48 fix12",
+      "reason": "free_limit_replace",
+      "run_id": "53116318175",
+      "session_updated": "2027-01-01T09:46:43Z",
+      "message_count": 212,
+      "md": "history/20270101T094646Z-sesd2f7b.md",
+      "json": "history/20270101T094646Z-sesd2f7b.json",
+      "md_bytes": 1611190,
+      "json_bytes": 1707848
     }
   ]
 }
