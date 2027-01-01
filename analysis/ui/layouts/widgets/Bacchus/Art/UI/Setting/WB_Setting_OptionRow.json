@@ -1,0 +1,880 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting_OptionRow",
+  "file": "Bacchus/Art/UI/Setting/WB_Setting_OptionRow.uasset",
+  "asset_name": "WB_Setting_OptionRow",
+  "counts": {
+    "exports": 14,
+    "widgets": 6,
+    "widgets_reachable": 6,
+    "slot_exports": 5,
+    "widget_slots": 5,
+    "texts": 3,
+    "animations": 0,
+    "asset_refs": 5,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Setting_OptionRow_C",
+    "BCS_SettingOptionRow",
+    "UINavHorizontalComponent",
+    "UINavComponent",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Setting_OptionRow_C",
+    "class_export_index": 12,
+    "parent_class": "BCS_SettingOptionRow",
+    "class_hierarchy": [
+      "WB_Setting_OptionRow_C",
+      "BCS_SettingOptionRow",
+      "UINavHorizontalComponent",
+      "UINavComponent",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 13,
+    "root_widget_export": "SizeBox_Root",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_Setting_OptionRow_C",
+    "default_class_object_export_index": 11,
+    "defaults": {
+      "bUseTextColor": true,
+      "TextDefaultColor": {
+        "r": 0.75,
+        "g": 0.75,
+        "b": 0.75,
+        "a": 1.0,
+        "hex": "E1E1E1"
+      },
+      "TextNavigatedColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0,
+        "hex": "FFFFFF"
+      },
+      "NavigatedSlateSound": {
+        "ResourceObject": {
+          "name": "FocusButton",
+          "class": "SoundWave",
+          "path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton",
+          "kind": "import"
+        }
+      },
+      "StyleOverride": {
+        "Normal": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.4955,
+              "g": 0.4955,
+              "b": 0.4955,
+              "a": 1.0,
+              "hex": "BBBBBB"
+            }
+          },
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 1501.0,
+            "y": 138.0
+          },
+          "ResourceObject": {
+            "name": "zabuton_Normal",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Normal.zabuton_Normal",
+            "kind": "import"
+          },
+          "OutlineSettings": {
+            "CornerRadii": {
+              "x": 3.0,
+              "y": 3.0,
+              "z": 3.0,
+              "w": 3.0
+            },
+            "Color": {
+              "SpecifiedColor": {
+                "r": 0.35,
+                "g": 0.35,
+                "b": 0.35,
+                "a": 1.0,
+                "hex": "A0A0A0"
+              }
+            },
+            "Width": 1.0,
+            "RoundingType": "ESlateBrushRoundingType::FixedRadius",
+            "bUseBrushTransparency": true
+          }
+        },
+        "Hovered": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.7243,
+              "g": 0.7243,
+              "b": 0.7243,
+              "a": 1.0,
+              "hex": "DEDEDE"
+            }
+          },
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 1510.0,
+            "y": 148.0
+          },
+          "ResourceObject": {
+            "name": "zabuton_Hover",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Hover.zabuton_Hover",
+            "kind": "import"
+          },
+          "OutlineSettings": {
+            "CornerRadii": {
+              "x": 3.0,
+              "y": 3.0,
+              "z": 3.0,
+              "w": 3.0
+            },
+            "Color": {
+              "SpecifiedColor": {
+                "r": 0.95,
+                "g": 0.1,
+                "b": 0.35,
+                "a": 1.0,
+                "hex": "FA59A0"
+              }
+            },
+            "Width": 2.0,
+            "RoundingType": "ESlateBrushRoundingType::FixedRadius",
+            "bUseBrushTransparency": true
+          }
+        },
+        "Pressed": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.3843,
+              "g": 0.3843,
+              "b": 0.3843,
+              "a": 1.0,
+              "hex": "A7A7A7"
+            }
+          },
+          "DrawAs": "ESlateBrushDrawType::RoundedBox",
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 1510.0,
+            "y": 148.0
+          },
+          "ResourceObject": {
+            "name": "zabuton_Hover",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Hover.zabuton_Hover",
+            "kind": "import"
+          },
+          "OutlineSettings": {
+            "CornerRadii": {
+              "x": 3.0,
+              "y": 3.0,
+              "z": 3.0,
+              "w": 3.0
+            },
+            "Color": {
+              "SpecifiedColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0,
+                "hex": "FFFFFF"
+              }
+            },
+            "Width": 2.0,
+            "RoundingType": "ESlateBrushRoundingType::FixedRadius",
+            "bUseBrushTransparency": true
+          }
+        },
+        "Disabled": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 0.6,
+              "hex": "99000000"
+            }
+          },
+          "DrawAs": "ESlateBrushDrawType::RoundedBox",
+          "OutlineSettings": {
+            "CornerRadii": {
+              "x": 3.0,
+              "y": 3.0,
+              "z": 3.0,
+              "w": 3.0
+            },
+            "Color": {
+              "SpecifiedColor": {
+                "r": 0.2,
+                "g": 0.2,
+                "b": 0.2,
+                "a": 1.0,
+                "hex": "7C7C7C"
+              }
+            },
+            "Width": 1.0,
+            "RoundingType": "ESlateBrushRoundingType::FixedRadius"
+          }
+        },
+        "NormalForeground": {
+          "SpecifiedColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0,
+            "hex": "FFFFFF"
+          },
+          "ColorUseRule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "HoveredForeground": {
+          "SpecifiedColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0,
+            "hex": "FFFFFF"
+          },
+          "ColorUseRule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "PressedForeground": {
+          "SpecifiedColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0,
+            "hex": "FFFFFF"
+          },
+          "ColorUseRule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "DisabledForeground": {
+          "SpecifiedColor": {
+            "r": 0.5271,
+            "g": 0.5271,
+            "b": 0.5271,
+            "a": 1.0,
+            "hex": "C0C0C0"
+          },
+          "ColorUseRule": "ESlateColorStylingMode::UseColor_Specified"
+        },
+        "NormalPadding": {
+          "Left": 18.0,
+          "Right": 18.0
+        },
+        "PressedPadding": {
+          "Left": 18.0,
+          "Right": 18.0
+        },
+        "PressedSlateSound": {
+          "ResourceObject": {
+            "name": "ClickButton",
+            "class": "SoundWave",
+            "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+            "kind": "import"
+          }
+        },
+        "ClickedSlateSound": {
+          "ResourceObject": {
+            "name": "ClickButton",
+            "class": "SoundWave",
+            "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+            "kind": "import"
+          }
+        }
+      },
+      "bOverride_Style": true,
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "SizeBox_Root",
+  "widgets": [
+    {
+      "path": "SizeBox_Root",
+      "name": "SizeBox_Root",
+      "export_index": 6,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 620.0,
+        "HeightOverride": 58.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "SizeBox_Root/NavButton"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "SizeBox_Root/NavButton",
+      "name": "NavButton",
+      "export_index": 10,
+      "class": "UINavButtonBase",
+      "class_hierarchy": [
+        "UINavButtonBase",
+        "Button",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "SizeBox_Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 7,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidgetStyle": {
+          "Normal": {
+            "DrawAs": "ESlateBrushDrawType::Image",
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 1501.0,
+              "y": 138.0
+            },
+            "ResourceObject": {
+              "name": "zabuton_Normal",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Normal.zabuton_Normal",
+              "kind": "import"
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 3.0,
+                "y": 3.0,
+                "z": 3.0,
+                "w": 3.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 0.35,
+                  "g": 0.35,
+                  "b": 0.35,
+                  "a": 1.0,
+                  "hex": "A0A0A0"
+                }
+              }
+            }
+          },
+          "Hovered": {
+            "DrawAs": "ESlateBrushDrawType::Image",
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 1510.0,
+              "y": 148.0
+            },
+            "ResourceObject": {
+              "name": "zabuton_Hover",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Hover.zabuton_Hover",
+              "kind": "import"
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 3.0,
+                "y": 3.0,
+                "z": 3.0,
+                "w": 3.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 0.95,
+                  "g": 0.1,
+                  "b": 0.35,
+                  "a": 1.0,
+                  "hex": "FA59A0"
+                }
+              },
+              "Width": 2.0
+            }
+          },
+          "Pressed": {
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 1510.0,
+              "y": 148.0
+            },
+            "ResourceObject": {
+              "name": "zabuton_Hover",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Hover.zabuton_Hover",
+              "kind": "import"
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 3.0,
+                "y": 3.0,
+                "z": 3.0,
+                "w": 3.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0,
+                  "hex": "FFFFFF"
+                }
+              },
+              "Width": 2.0
+            }
+          },
+          "Disabled": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.6,
+                "hex": "99000000"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::RoundedBox",
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 3.0,
+                "y": 3.0,
+                "z": 3.0,
+                "w": 3.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 0.2,
+                  "g": 0.2,
+                  "b": 0.2,
+                  "a": 1.0,
+                  "hex": "7C7C7C"
+                }
+              },
+              "Width": 1.0,
+              "RoundingType": "ESlateBrushRoundingType::FixedRadius"
+            }
+          },
+          "NormalForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FFFFFF"
+            }
+          },
+          "HoveredForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FFFFFF"
+            }
+          },
+          "PressedForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FFFFFF"
+            }
+          },
+          "NormalPadding": {
+            "Left": 18.0,
+            "Top": 0.0,
+            "Right": 18.0,
+            "Bottom": 0.0
+          },
+          "PressedPadding": {
+            "Left": 18.0,
+            "Top": 0.0,
+            "Right": 18.0,
+            "Bottom": 0.0
+          }
+        },
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "SizeBox_Root/NavButton/HBox"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "SizeBox_Root/NavButton/HBox",
+      "name": "HBox",
+      "export_index": 2,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "SizeBox_Root/NavButton",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ButtonSlot_0",
+        "export_index": 1,
+        "class": "ButtonSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "SizeBox_Root/NavButton/HBox/NavText",
+        "SizeBox_Root/NavButton/HBox/ValueText",
+        "SizeBox_Root/NavButton/HBox/ArrowText"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "SizeBox_Root/NavButton/HBox/NavText",
+      "name": "NavText",
+      "export_index": 0,
+      "class": "BCS_FitTextBlock",
+      "class_hierarchy": [
+        "BCS_FitTextBlock",
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "SizeBox_Root/NavButton/HBox",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 3,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 0.42
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "Label",
+        "key": "F6047FBB460DCB184E44F39A7A6FA00B",
+        "namespace": "",
+        "source_string": "Label",
+        "localized_string": "Label"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Default",
+        "Size": 22.0
+      },
+      "properties": {
+        "NoWrapMinScale": 0.5,
+        "MinScale": 0.5,
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.75,
+            "g": 0.75,
+            "b": 0.75,
+            "a": 1.0,
+            "hex": "E1E1E1"
+          }
+        },
+        "Margin": {
+          "Right": 8.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "SizeBox_Root/NavButton/HBox/ValueText",
+      "name": "ValueText",
+      "export_index": 9,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "SizeBox_Root/NavButton/HBox",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 4,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 0.58
+        }
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "VALUE",
+        "key": "FBAC3EE048DD4E9198BD1DA468580719",
+        "namespace": "",
+        "source_string": "VALUE",
+        "localized_string": "VALUE"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Default"
+      },
+      "properties": {
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "SizeBox_Root/NavButton/HBox/ArrowText",
+      "name": "ArrowText",
+      "export_index": 8,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "SizeBox_Root/NavButton/HBox",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 5,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "▼",
+        "key": "59EF923F4E99052BD01579A2FCFDFDB2",
+        "namespace": "",
+        "source_string": "▼",
+        "localized_string": "▼"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Default",
+        "Size": 22.0
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:SizeBox_Root/NavButton/HBox/NavText.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "Label",
+      "key": "F6047FBB460DCB184E44F39A7A6FA00B",
+      "namespace": "",
+      "source_string": "Label",
+      "localized_string": "Label"
+    },
+    {
+      "location": "widget:SizeBox_Root/NavButton/HBox/ValueText.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "VALUE",
+      "key": "FBAC3EE048DD4E9198BD1DA468580719",
+      "namespace": "",
+      "source_string": "VALUE",
+      "localized_string": "VALUE"
+    },
+    {
+      "location": "widget:SizeBox_Root/NavButton/HBox/ArrowText.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "▼",
+      "key": "59EF923F4E99052BD01579A2FCFDFDB2",
+      "namespace": "",
+      "source_string": "▼",
+      "localized_string": "▼"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "zabuton_Hover",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Hover.zabuton_Hover",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.Hovered.ResourceObject",
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.Pressed.ResourceObject",
+        "widget:SizeBox_Root/NavButton.WidgetStyle.Hovered.ResourceObject",
+        "widget:SizeBox_Root/NavButton.WidgetStyle.Pressed.ResourceObject"
+      ]
+    },
+    {
+      "name": "zabuton_Normal",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Setting/Texture/zabuton_Normal.zabuton_Normal",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.Normal.ResourceObject",
+        "widget:SizeBox_Root/NavButton.WidgetStyle.Normal.ResourceObject"
+      ]
+    },
+    {
+      "name": "ClickButton",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.ClickedSlateSound.ResourceObject",
+        "default:Default__WB_Setting_OptionRow_C.StyleOverride.PressedSlateSound.ResourceObject"
+      ]
+    },
+    {
+      "name": "FocusButton",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Setting_OptionRow_C.NavigatedSlateSound.ResourceObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:SizeBox_Root/NavButton/HBox/ArrowText.Font.FontObject",
+        "widget:SizeBox_Root/NavButton/HBox/NavText.Font.FontObject",
+        "widget:SizeBox_Root/NavButton/HBox/ValueText.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "settings",
+    "groups": [
+      "settings",
+      "game_menu"
+    ]
+  }
+}
