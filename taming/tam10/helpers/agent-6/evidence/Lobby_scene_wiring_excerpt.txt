@@ -1,0 +1,15 @@
+Source: export artifact 18248449635, taming/ExportedProject/Assets/Scenes/Lobby.unity
+
+ConfirmWindowManager instance fileID 4024 (GameObject 674 'ConfirmWindow'):
+  confirmWindow: {fileID: 674}
+  xButton: {fileID: 3894}  -> GameObject 554 m_Name: X
+  oButton: {fileID: 3330}  -> GameObject 80 m_Name: O
+  confirmText: {fileID: 3934}
+  fadeInOut: {fileID: 4482}
+  lobbyUIManager: {fileID: 4483}
+  mapManager: {fileID: 3540}
+
+Scene Button OnClick persistent calls to ConfirmWindowManager.ShowGoHomeConfirm:
+  component 3506 on GameObject 225 m_Name: GoHome -> m_Target: {fileID: 4024} (ShowGoHomeConfirm)
+  component 3775 on GameObject 446 m_Name: GoHomeBtn -> m_Target: {fileID: 4024} (ShowGoHomeConfirm)
+total ShowGoHomeConfirm persistent calls: 2

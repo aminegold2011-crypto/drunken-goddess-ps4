@@ -1,0 +1,155 @@
+Roslyn (dotnet SDK 9.0 csc) lowering of lambda_numbering_repro.cs (decompiled with ilspycmd 11.3.0.10298 -il):
+lambda methods are numbered b__5_0..b__5_3 in lexical source order: (==0 branch) 0,1; (else branch) 2,3.
+
+		instance void ShowGoHomeConfirm () cil managed 
+	{
+		// Method begins at RVA 0x2064
+		// Header size: 12
+		// Code size: 123 (0x7b)
+		.maxstack 3
+		.locals init (
+			[0] bool,
+			[1] string,
+			[2] class [System.Runtime]System.Action,
+			[3] class [System.Runtime]System.Action,
+			[4] bool,
+			[5] bool
+		)
+
+		IL_0000: nop
+		IL_0001: ldarg.0
+		IL_0002: ldfld int32 ConfirmWindowManager::_shopState
+		IL_0007: ldc.i4.0
+		IL_0008: cgt.un
+		IL_000a: stloc.0
+		IL_000b: ldstr "ui.confirm.go_home"
+		IL_0010: stloc.1
+		IL_0011: ldloc.0
+		IL_0012: ldc.i4.0
+		IL_0013: ceq
+		IL_0015: stloc.s 4
+		IL_0017: ldloc.s 4
+		IL_0019: brfalse.s IL_0021
+
+		IL_001b: ldstr "ui.confirm.close_shop"
+		IL_0020: stloc.1
+
+		IL_0021: ldloc.1
+		IL_0022: call void [System.Console]System.Console::WriteLine(string)
+		IL_0027: nop
+		IL_0028: ldarg.0
+		IL_0029: ldfld int32 ConfirmWindowManager::_shopState
+		IL_002e: ldc.i4.0
+		IL_002f: ceq
+		IL_0031: stloc.s 5
+		IL_0033: ldloc.s 5
+		IL_0035: brfalse.s IL_0055
+
+		IL_0037: nop
+		IL_0038: ldarg.0
+		IL_0039: ldftn instance void ConfirmWindowManager::'<ShowGoHomeConfirm>b__5_0'()
+		IL_003f: newobj instance void [System.Runtime]System.Action::.ctor(object, native int)
+		IL_0044: stloc.2
+		IL_0045: ldarg.0
+		IL_0046: ldftn instance void ConfirmWindowManager::'<ShowGoHomeConfirm>b__5_1'()
+		IL_004c: newobj instance void [System.Runtime]System.Action::.ctor(object, native int)
+		IL_0051: stloc.3
+		IL_0052: nop
+		IL_0053: br.s IL_0071
+
+		IL_0055: nop
+		IL_0056: ldarg.0
+		IL_0057: ldftn instance void ConfirmWindowManager::'<ShowGoHomeConfirm>b__5_2'()
+		IL_005d: newobj instance void [System.Runtime]System.Action::.ctor(object, native int)
+		IL_0062: stloc.2
+		IL_0063: ldarg.0
+		IL_0064: ldftn instance void ConfirmWindowManager::'<ShowGoHomeConfirm>b__5_3'()
+		IL_006a: newobj instance void [System.Runtime]System.Action::.ctor(object, native int)
+		IL_006f: stloc.3
+		IL_0070: nop
+
+		IL_0071: ldarg.0
+		IL_0072: ldloc.2
+		IL_0073: ldloc.3
+		IL_0074: call instance void ConfirmWindowManager::SetButtons(class [System.Runtime]System.Action, class [System.Runtime]System.Action)
+		IL_0079: nop
+		IL_007a: ret
+	} // end of method ConfirmWindowManager::ShowGoHomeConfirm
+
+		instance void '<ShowGoHomeConfirm>b__5_0' () cil managed 
+	{
+		.custom instance void [System.Runtime]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Method begins at RVA 0x20f4
+		// Header size: 1
+		// Code size: 21 (0x15)
+		.maxstack 8
+
+		IL_0000: nop
+		IL_0001: ldstr "close-shop"
+		IL_0006: call void [System.Console]System.Console::WriteLine(string)
+		IL_000b: nop
+		IL_000c: ldarg.0
+		IL_000d: ldc.i4.0
+		IL_000e: call instance void ConfirmWindowManager::SetActive(bool)
+		IL_0013: nop
+		IL_0014: ret
+	} // end of method ConfirmWindowManager::'<ShowGoHomeConfirm>b__5_0'
+
+		instance void '<ShowGoHomeConfirm>b__5_1' () cil managed 
+	{
+		.custom instance void [System.Runtime]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Method begins at RVA 0x210a
+		// Header size: 1
+		// Code size: 10 (0xa)
+		.maxstack 8
+
+		IL_0000: nop
+		IL_0001: ldarg.0
+		IL_0002: ldc.i4.0
+		IL_0003: call instance void ConfirmWindowManager::SetActive(bool)
+		IL_0008: nop
+		IL_0009: ret
+	} // end of method ConfirmWindowManager::'<ShowGoHomeConfirm>b__5_1'
+
+		instance void '<ShowGoHomeConfirm>b__5_2' () cil managed 
+	{
+		.custom instance void [System.Runtime]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Method begins at RVA 0x2115
+		// Header size: 1
+		// Code size: 21 (0x15)
+		.maxstack 8
+
+		IL_0000: nop
+		IL_0001: ldstr "gohome"
+		IL_0006: call void [System.Console]System.Console::WriteLine(string)
+		IL_000b: nop
+		IL_000c: ldarg.0
+		IL_000d: ldc.i4.0
+		IL_000e: call instance void ConfirmWindowManager::SetActive(bool)
+		IL_0013: nop
+		IL_0014: ret
+	} // end of method ConfirmWindowManager::'<ShowGoHomeConfirm>b__5_2'
+
+		instance void '<ShowGoHomeConfirm>b__5_3' () cil managed 
+	{
+		.custom instance void [System.Runtime]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Method begins at RVA 0x210a
+		// Header size: 1
+		// Code size: 10 (0xa)
+		.maxstack 8
+
+		IL_0000: nop
+		IL_0001: ldarg.0
+		IL_0002: ldc.i4.0
+		IL_0003: call instance void ConfirmWindowManager::SetActive(bool)
+		IL_0008: nop
+		IL_0009: ret
+	} // end of method ConfirmWindowManager::'<ShowGoHomeConfirm>b__5_3'

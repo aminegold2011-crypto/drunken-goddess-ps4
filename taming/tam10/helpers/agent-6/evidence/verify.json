@@ -1,0 +1,244 @@
+{
+  "helper": "agent-6",
+  "task": "tam10",
+  "target": "ConfirmWindowManager.cs",
+  "owner_branch": "agent-9/tam10",
+  "owner_commit": "9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+  "source_tree": {
+    "base_tree": "C:/taming/base (raw 388-file Cpp2IL tree)",
+    "owner_final_tree": "C:/taming/final (base + 12 owner overrides)",
+    "corrected_tree": "C:/taming/fix6_tree (owner final + agent-6 ConfirmWindowManager.cs)"
+  },
+  "files": {
+    "base_ConfirmWindowManager_cs": {
+      "sha256": "4ea4f8acd6919ac0206ae20cad28b5cfa6f3c01218a9bb2eb9b43d9caab704b2",
+      "bytes": 5324,
+      "lines": 210,
+      "errors": 8,
+      "markers": 6
+    },
+    "owner_override": {
+      "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+      "bytes": 4872,
+      "lines": 181,
+      "errors": 0,
+      "markers": 0,
+      "equals_origin_agent9_tam10_file": true
+    },
+    "corrected_override": {
+      "sha256": "62256339e1e9527b96494e3008406e3ddd44ba6c24081cd962bf15bd01d1991c",
+      "bytes": 5765,
+      "lines": 203,
+      "errors": 0,
+      "markers": 0
+    }
+  },
+  "tree_compile": {
+    "owner_final": {
+      "sources": 388,
+      "refs": 167,
+      "errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "markers": 26122
+    },
+    "corrected": {
+      "sources": 388,
+      "refs": 167,
+      "errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "markers": 26122
+    },
+    "per_file_errors_and_markers_identical_after_prefix_normalization": true
+  },
+  "defect": {
+    "where": "ShowGoHomeConfirm, _shopState == 0 branch ('ui.confirm.close_shop' dialog)",
+    "owner_wiring": {
+      "oButton": "GoHome lambda (schedules visit 10, fades to Scenes/DateSkip)",
+      "xButton": "b__11_0 CloseShopForToday body (sets shopState=1 + closes window)"
+    },
+    "correct_wiring": {
+      "oButton": "b__11_0 CloseShopForToday body (sets shopState=1 + closes window)",
+      "xButton": "b__11_1 close window only"
+    },
+    "owner_unused_lambdas": [
+      "b__11_1",
+      "b__11_3"
+    ],
+    "correct_else_branch_unchanged": {
+      "oButton": "b__11_2 GoHome body",
+      "xButton": "b__11_3 close window only"
+    }
+  },
+  "behavior_test": {
+    "owner_final": [
+      {
+        "scenario": "state0_clickO",
+        "shopStateBefore": 0,
+        "clicked": "O",
+        "dialogTextKey": "ui.confirm.close_shop",
+        "windowOpenAfterShow": true,
+        "windowActiveAfterClick": false,
+        "shopStateAfterClick": 0,
+        "scheduledVisits": [
+          10
+        ],
+        "nextVisitScheduledByMassageAfter": false,
+        "loadedScenes": [
+          "Scenes/DateSkip"
+        ],
+        "mapEnterNightModeCalls": 0
+      },
+      {
+        "scenario": "state0_clickX",
+        "shopStateBefore": 0,
+        "clicked": "X",
+        "dialogTextKey": "ui.confirm.close_shop",
+        "windowOpenAfterShow": true,
+        "windowActiveAfterClick": false,
+        "shopStateAfterClick": 1,
+        "scheduledVisits": [],
+        "nextVisitScheduledByMassageAfter": false,
+        "loadedScenes": [],
+        "mapEnterNightModeCalls": 0
+      },
+      {
+        "scenario": "state1_clickO",
+        "shopStateBefore": 1,
+        "clicked": "O",
+        "dialogTextKey": "ui.confirm.go_home",
+        "windowOpenAfterShow": true,
+        "windowActiveAfterClick": false,
+        "shopStateAfterClick": 1,
+        "scheduledVisits": [
+          10
+        ],
+        "nextVisitScheduledByMassageAfter": false,
+        "loadedScenes": [
+          "Scenes/DateSkip"
+        ],
+        "mapEnterNightModeCalls": 0
+      },
+      {
+        "scenario": "state1_clickX",
+        "shopStateBefore": 1,
+        "clicked": "X",
+        "dialogTextKey": "ui.confirm.go_home",
+        "windowOpenAfterShow": true,
+        "windowActiveAfterClick": false,
+        "shopStateAfterClick": 1,
+        "scheduledVisits": [],
+        "nextVisitScheduledByMassageAfter": false,
+        "loadedScenes": [],
+        "mapEnterNightModeCalls": 0
+      }
+    ],
+    "corrected": [
+      {
+        "scenario": "state0_clickO",
+        "shopStateBefore": 0,
+        "clicked": "O",
+        "dialogTextKey": "ui.confirm.close_shop",
+        "windowOpenAfterShow": true,
+        "windowActiveAfterClick": false,
+        "shopStateAfterClick": 1,
+        "scheduledVisits": [],
+        "nextVisitScheduledByMassageAfter": false,
+        "loadedScenes": [],
+        "mapEnterNightModeCalls": 0
+      },
+      {
+        "scenario": "state0_clickX",
+        "shopStateBefore": 0,
+        "clicked": "X",
+        "dialogTextKey": "ui.confirm.close_shop",
+        "windowOpenAfterShow": true,
+        "windowActiveAfterClick": false,
+        "shopStateAfterClick": 0,
+        "scheduledVisits": [],
+        "nextVisitScheduledByMassageAfter": false,
+        "loadedScenes": [],
+        "mapEnterNightModeCalls": 0
+      },
+      {
+        "scenario": "state1_clickO",
+        "shopStateBefore": 1,
+        "clicked": "O",
+        "dialogTextKey": "ui.confirm.go_home",
+        "windowOpenAfterShow": true,
+        "windowActiveAfterClick": false,
+        "shopStateAfterClick": 1,
+        "scheduledVisits": [
+          10
+        ],
+        "nextVisitScheduledByMassageAfter": false,
+        "loadedScenes": [
+          "Scenes/DateSkip"
+        ],
+        "mapEnterNightModeCalls": 0
+      },
+      {
+        "scenario": "state1_clickX",
+        "shopStateBefore": 1,
+        "clicked": "X",
+        "dialogTextKey": "ui.confirm.go_home",
+        "windowOpenAfterShow": true,
+        "windowActiveAfterClick": false,
+        "shopStateAfterClick": 1,
+        "scheduledVisits": [],
+        "nextVisitScheduledByMassageAfter": false,
+        "loadedScenes": [],
+        "mapEnterNightModeCalls": 0
+      }
+    ]
+  },
+  "evidence_files": {
+    "Lobby_scene_wiring_excerpt.txt": {
+      "sha256": "bf487fe00a8215b5c90a19d791ede0f3f0035750e05119ae5459b3edf9d5c3a5",
+      "bytes": 748
+    },
+    "UITexts_confirm_excerpt.txt": {
+      "sha256": "e9df44f006f7752f744291b14ce612999fee10b00dab264076636f2c00770b43",
+      "bytes": 1039
+    },
+    "b11_reference_scan.txt": {
+      "sha256": "a2fcfecfb24ff56db8197b1cc3322b6cbe84ba4b26acbc13c8bf37be245c6563",
+      "bytes": 940
+    },
+    "behavior_test_fix6.jsonl": {
+      "sha256": "d4fe935b968e1e9e72dead17b70ab228b99a9374c806b24b1c88905e93d64864",
+      "bytes": 1185
+    },
+    "behavior_test_owner.jsonl": {
+      "sha256": "90efebc2fde3036a0cf0dda28c9dc923d8fc260510ea13e63d3ca1e79b17b477",
+      "bytes": 1204
+    },
+    "compile_fix6.json": {
+      "sha256": "96ed86e96536b838faf8d1ad32d66ab1e44c83b8e0294c14e93f65b238250c68",
+      "bytes": 21089
+    },
+    "compile_owner_final.json": {
+      "sha256": "57642d250fe03eff5aee243e03a96af4167ec5cde7ef6a201419276f2aea2009",
+      "bytes": 20577
+    },
+    "lambda_numbering_il_excerpt.txt": {
+      "sha256": "064db8c9a629b73d879edec229737f680d8b1769df88e04ab98aa751549568ba",
+      "bytes": 4686
+    },
+    "lambda_numbering_repro.cs": {
+      "sha256": "560634bb18b0cc9e0c982cb48fbf0068ddaf44d40e45809d5cdc18460c214d99",
+      "bytes": 687
+    },
+    "showgohome_il_excerpt.txt": {
+      "sha256": "52b1ce710bc2a5bc7711e8ea02194027a9f5decdf848c9b2064ea970acdcada4",
+      "bytes": 8175
+    },
+    "unreferenced_lambdas_scan.txt": {
+      "sha256": "9c4304732eee7276683fe584a2d6acf171070050f7f1bfa96e7f97e5302d790d",
+      "bytes": 1005
+    }
+  }
+}

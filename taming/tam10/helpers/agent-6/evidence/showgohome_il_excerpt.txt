@@ -1,0 +1,279 @@
+		instance void ShowGoHomeConfirm () cil managed 
+	{
+		// Method begins at RVA 0x12e54
+		// Header size: 12
+		// Code size: 332 (0x14c)
+		.maxstack 0
+		.locals init (
+			[0] class ConfirmWindowManager,
+			[1] object,
+			[2] object,
+			[3] object,
+			[4] object,
+			[5] object,
+			[6] object,
+			[7] class DataManager,
+			[8] class PlayerData,
+			[9] object,
+			[10] string,
+			[11] bool,
+			[12] bool,
+			[13] string,
+			[14] object,
+			[15] class [UnityEngine.CoreModule]UnityEngine.Events.UnityAction,
+			[16] native int,
+			[17] class [UnityEngine.CoreModule]UnityEngine.Events.UnityAction,
+			[18] class [UnityEngine.CoreModule]UnityEngine.Events.UnityAction,
+			[19] native int,
+			[20] object
+		)
+
+		IL_0000: br IL_0117
+		// loop start (head: IL_0117)
+			IL_0005: ldloc 7
+			IL_0009: ldfld class PlayerData DataManager::nowPlayer
+			IL_000e: stloc 8
+			IL_0012: br IL_0017
+
+			IL_0017: ldstr "Unknown call target operand: \"il2cpp_value_box\""
+			IL_001c: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0021: br IL_0026
+
+			IL_0026: ldloc 9
+			IL_002a: call void [UnityEngine.CoreModule]UnityEngine.Debug::Log(object)
+			IL_002f: ldloc 8
+			IL_0033: ldfld int32 PlayerData::_shopState
+			IL_0038: ldc.i4 0
+			IL_003d: ceq
+			IL_003f: ldc.i4.0
+			IL_0040: ceq
+			IL_0042: stloc 11
+			IL_0046: ldstr "ui.confirm.go_home"
+			IL_004b: stloc 13
+			IL_004f: ldloc 11
+			IL_0053: brtrue IL_011c
+
+			IL_0058: br IL_005d
+
+			IL_005d: ldstr "ui.confirm.close_shop"
+			IL_0062: stloc 13
+			IL_0066: br IL_011c
+
+			IL_006b: ldarg.0
+			IL_006c: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject ConfirmWindowManager::confirmWindow
+			IL_0071: ldc.i4 1
+			IL_0076: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+			IL_007b: br IL_0080
+
+			IL_0080: ldarg.0
+			IL_0081: ldfld class [UnityEngine.UI]UnityEngine.UI.Text ConfirmWindowManager::confirmText
+			IL_0086: ldloc 10
+			IL_008a: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+			IL_008f: ldarg.0
+			IL_0090: ldftn instance void ConfirmWindowManager::'<ShowGoHomeConfirm>b__11_2'()
+			IL_0096: newobj instance void [UnityEngine.CoreModule]UnityEngine.Events.UnityAction::.ctor(object, native int)
+			IL_009b: stloc 15
+			IL_009f: ldloc 8
+			IL_00a3: ldfld int32 PlayerData::_shopState
+			IL_00a8: ldc.i4 0
+			IL_00ad: ceq
+			IL_00af: stloc 12
+			IL_00b3: ldloc 12
+			IL_00b7: brtrue IL_00e9
+
+			IL_00bc: br IL_00c1
+
+			IL_00c1: nop
+			IL_00c2: ldarg.0
+			IL_00c3: ldloc 16
+			IL_00c7: newobj instance void [UnityEngine.CoreModule]UnityEngine.Events.UnityAction::.ctor(object, native int)
+			IL_00cc: stloc 18
+			IL_00d0: br IL_00d5
+
+			IL_00d5: nop
+			IL_00d6: ldc.i4.0
+			IL_00d7: conv.i
+			IL_00d8: stloc 16
+			IL_00dc: ldloc 18
+			IL_00e0: stloc 17
+			IL_00e4: br IL_012e
+
+			IL_00e9: ldloc 15
+			IL_00ed: ldarg.0
+			IL_00ee: ldftn instance void ConfirmWindowManager::'<ShowGoHomeConfirm>b__11_0'()
+			IL_00f4: call instance void [UnityEngine.CoreModule]UnityEngine.Events.UnityAction::.ctor(object, native int)
+			IL_00f9: ldnull
+			IL_00fa: stloc 18
+			IL_00fe: br IL_0103
+
+			IL_0103: nop
+			IL_0104: ldc.i4.0
+			IL_0105: conv.i
+			IL_0106: stloc 16
+			IL_010a: ldloc 18
+			IL_010e: stloc 17
+			IL_0112: br IL_012e
+
+			IL_0117: br IL_013e
+
+			IL_011c: ldloc 13
+			IL_0120: call string ConfirmWindowManager::ConfirmText(string)
+			IL_0125: stloc 10
+			IL_0129: br IL_006b
+
+			IL_012e: nop
+			IL_012f: ldarg.0
+			IL_0130: ldloc 15
+			IL_0134: ldloc 17
+			IL_0138: call instance void ConfirmWindowManager::SetButtons(class [UnityEngine.CoreModule]UnityEngine.Events.UnityAction, class [UnityEngine.CoreModule]UnityEngine.Events.UnityAction)
+			IL_013d: ret
+
+			IL_013e: ldsfld class DataManager DataManager::'instance'
+			IL_0143: stloc 7
+			IL_0147: br IL_0005
+		// end loop
+	} // end of method ConfirmWindowManager::ShowGoHomeConfirm
+
+		instance void '<ShowGoHomeConfirm>b__11_0' () cil managed 
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Method begins at RVA 0x1320c
+		// Header size: 12
+		// Code size: 65 (0x41)
+		.maxstack 0
+		.locals init (
+			[0] class DataManager,
+			[1] native int,
+			[2] class ConfirmWindowManager
+		)
+
+		IL_0000: br IL_002e
+		// loop start (head: IL_002e)
+			IL_0005: ldloc 0
+			IL_0009: ldfld class PlayerData DataManager::nowPlayer
+			IL_000e: ldc.i4 1
+			IL_0013: call instance void PlayerData::set_shopState(int32)
+			IL_0018: br IL_001d
+
+			IL_001d: ldarg.0
+			IL_001e: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject ConfirmWindowManager::confirmWindow
+			IL_0023: ldc.i4 0
+			IL_0028: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+			IL_002d: ret
+
+			IL_002e: br IL_0033
+
+			IL_0033: ldsfld class DataManager DataManager::'instance'
+			IL_0038: stloc 0
+			IL_003c: br IL_0005
+		// end loop
+	} // end of method ConfirmWindowManager::'<ShowGoHomeConfirm>b__11_0'
+
+		instance void '<ShowGoHomeConfirm>b__11_1' () cil managed 
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Method begins at RVA 0x1325c
+		// Header size: 12
+		// Code size: 17 (0x11)
+		.maxstack 0
+		.locals init (
+			[0] class ConfirmWindowManager
+		)
+
+		IL_0000: ldarg.0
+		IL_0001: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject ConfirmWindowManager::confirmWindow
+		IL_0006: ldc.i4 0
+		IL_000b: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+		IL_0010: ret
+	} // end of method ConfirmWindowManager::'<ShowGoHomeConfirm>b__11_1'
+
+		instance void '<ShowGoHomeConfirm>b__11_2' () cil managed 
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Method begins at RVA 0x1327c
+		// Header size: 12
+		// Code size: 156 (0x9c)
+		.maxstack 0
+		.locals init (
+			[0] class PlayerData,
+			[1] class DataManager,
+			[2] bool,
+			[3] class ConfirmWindowManager,
+			[4] native int,
+			[5] native int
+		)
+
+		IL_0000: br IL_0005
+
+		IL_0005: ldarg.0
+		IL_0006: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject ConfirmWindowManager::confirmWindow
+		IL_000b: ldc.i4 0
+		IL_0010: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+		IL_0015: br IL_008e
+		// loop start (head: IL_008e)
+			IL_001a: ldloc 1
+			IL_001e: ldfld class PlayerData DataManager::nowPlayer
+			IL_0023: stloc 0
+			IL_0027: br IL_002c
+
+			IL_002c: ldloc 0
+			IL_0030: ldfld bool PlayerData::nextVisitScheduledByMassage
+			IL_0035: ldc.i4 0
+			IL_003a: ceq
+			IL_003c: ldc.i4.0
+			IL_003d: ceq
+			IL_003f: stloc 2
+			IL_0043: ldloc 2
+			IL_0047: brtrue IL_006a
+
+			IL_004c: br IL_0051
+
+			IL_0051: br IL_0056
+
+			IL_0056: ldsfld class DataManager DataManager::'instance'
+			IL_005b: ldc.i4 10
+			IL_0060: call instance void DataManager::ScheduleNextArinVisit(int32)
+			IL_0065: br IL_006a
+
+			IL_006a: ldloc 0
+			IL_006e: ldc.i4 0
+			IL_0073: stfld bool PlayerData::nextVisitScheduledByMassage
+			IL_0078: br IL_007d
+
+			IL_007d: ldarg.0
+			IL_007e: ldfld class FadeInOut ConfirmWindowManager::fadeInOut
+			IL_0083: ldstr "Scenes/DateSkip"
+			IL_0088: call instance void FadeInOut::FadeOutAndLoadScene(string)
+			IL_008d: ret
+
+			IL_008e: ldsfld class DataManager DataManager::'instance'
+			IL_0093: stloc 1
+			IL_0097: br IL_001a
+		// end loop
+	} // end of method ConfirmWindowManager::'<ShowGoHomeConfirm>b__11_2'
+
+		instance void '<ShowGoHomeConfirm>b__11_3' () cil managed 
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Method begins at RVA 0x13324
+		// Header size: 12
+		// Code size: 17 (0x11)
+		.maxstack 0
+		.locals init (
+			[0] class ConfirmWindowManager
+		)
+
+		IL_0000: ldarg.0
+		IL_0001: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject ConfirmWindowManager::confirmWindow
+		IL_0006: ldc.i4 0
+		IL_000b: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+		IL_0010: ret
+	} // end of method ConfirmWindowManager::'<ShowGoHomeConfirm>b__11_3'
