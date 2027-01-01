@@ -1,0 +1,36 @@
+{
+  "after": {
+    "bytes": 100664,
+    "counters_script_commands_executed": 1096,
+    "label": "merged tree with a51 W1 scenario bridge (85aba7c6)",
+    "lines": 741,
+    "trace_sha256": "9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8"
+  },
+  "before": {
+    "bytes": 100664,
+    "counters_script_commands_executed": 1089,
+    "label": "merged tree before a51 W1 scenario bridge (owner e2019bb3 + a33 OnAborted + a22 F6/pins + a57 engine-only W1)",
+    "lines": 741,
+    "trace_sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+  },
+  "body_record_lines_compared": 740,
+  "body_records_before_summary_equal": true,
+  "differing_line_count": 1,
+  "differing_lines": [
+    {
+      "after_type": "summary",
+      "before_type": "summary",
+      "changes": [
+        {
+          "after": 1096,
+          "before": 1089,
+          "path": "counters.script_commands_executed"
+        }
+      ],
+      "line_0_based": 740,
+      "line_1_based": 741
+    }
+  ],
+  "tool": "fix12 helper agent-57 playthrough trace differential",
+  "verdict": "PASS"
+}

@@ -9,8 +9,8 @@ The optional d04 renderer adapter (D04RenderSink) is enabled automatically when
 src/render/renderer.h exists next to src/ui (i.e. after the d04 branch is
 merged), or when -D04SourceDir points at a checked-out src/render directory.
 No original game files are required; tests and the sample demo discover system
-fonts at runtime (see src/ui/system_fonts.cpp) and fall back to the embedded
-5x7 bitmap font when none are present.
+fonts at runtime (see src/ui/system_fonts.cpp); there is no embedded fallback
+font, so tests skip TrueType-only assertions when no system font is present.
 
 .EXAMPLE
 pwsh scripts/build_ui_host.ps1

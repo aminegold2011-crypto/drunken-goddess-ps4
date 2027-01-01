@@ -2,6 +2,7 @@
 // table), recording mocks, concrete RuntimeState-mutating services and
 // save/import round-trips.
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <string>
 #include <utility>
@@ -53,7 +54,7 @@ bool contains(const std::vector<std::string>& values,
 }  // namespace
 
 TEST_CASE("event_router.classification_table") {
-  CHECK_EQ(er::event_kind_category_count(), std::size_t(158));
+  CHECK_EQ(er::event_kind_category_count(), std::size_t(162));
   CHECK_EQ(std::string(er::event_kind_category("play_se")),
            std::string("audio"));
   CHECK_EQ(std::string(er::event_kind_category("command")),
@@ -89,6 +90,10 @@ TEST_CASE("event_router.classification_table") {
       {"achieve_ending", er::RouteCategory::Save},
       {"preload_class", er::RouteCategory::System},
       {"hide_frame", er::RouteCategory::Ui},
+      {"bp_addcoinbattlewin", er::RouteCategory::Ui},
+      {"bp_hidecoinui", er::RouteCategory::Ui},
+      {"bp_hideselectglassguide", er::RouteCategory::Ui},
+      {"bp_showselectglassguide", er::RouteCategory::Ui},
       {"lock_input", er::RouteCategory::Input},
       {"play_fullscreen_movie", er::RouteCategory::Movie},
       {"start_comic", er::RouteCategory::Comic},
@@ -383,8 +388,11 @@ TEST_CASE("event_router.concrete_approve_level_advance") {
   CHECK(router.dispatch(approve) == er::RouteCategory::Gameplay);
   CHECK_EQ(state.search.game_level, 1);
   CHECK(!state.battle.level_advanced);
-  CHECK_EQ(state.search.script_approved_levels.size(), std::size_t(1));
-  CHECK_EQ(state.search.script_approved_levels[0], 1);
+  // Recovered p06 U15: ApproveLevelAdvance sets soul+0x31a, then
+  // TryAdvanceGameLevelOnRoundStart (0x144e35b20) clears it on both success
+  // and failure. The blocked attempt (missing KEY_SILVER) therefore leaves no
+  // stored approval behind.
+  CHECK(state.search.script_approved_levels.empty());
   CHECK(!eval(state, "BCS_ChobiCondition_LevelAdvanced"));
 
   state.search.owned_key_items.push_back("KEY_SILVER");
@@ -407,6 +415,47 @@ TEST_CASE("event_router.concrete_approve_level_advance") {
   CHECK_EQ(level3.search.game_level, 4);
   CHECK(level3.battle.level_advanced);
   CHECK_EQ(level3.profile.game_level, 4);
+}
+
+TEST_CASE("event_router.runtime_gameplay_apply_battle_overkill") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state = er::make_runtime_state(&catalog);
+  er::EventRouter router;
+  er::RuntimeGameplayService& gameplay =
+      router.bind_runtime_services(state, &catalog);
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+
+  // P07 U08/U10 recovered margin: Rule+0xec CDO = 10. Fam 60/50 => excess 10
+  // (>= margin) sets BCS_ChobiCondition_FamOverkill true.
+  CHECK(gameplay.apply_battle_overkill(60, 50));
+  CHECK(state.battle.fam_overkill);
+  CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
+
+  // Excess 9 < margin 10 clears the condition again.
+  CHECK(!gameplay.apply_battle_overkill(59, 50));
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+
+  // ScoringHooks.overkill_predicate overrides the recovered predicate.
+  dg::gameplay::scoring::ScoringHooks suppress;
+  suppress.overkill_predicate = [](int, int, bool) { return false; };
+  CHECK(!gameplay.apply_battle_overkill(100, 50, suppress));
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  dg::gameplay::scoring::ScoringHooks accept;
+  accept.overkill_predicate = [](int, int, bool) { return true; };
+  CHECK(gameplay.apply_battle_overkill(51, 50, accept));
+  CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
+
+  // apply_battle_start_bonus (decoded typed gameplay event) resets fam_overkill.
+  // The service method itself is not a routed VM event: applied() only holds
+  // the dispatched apply_battle_start_bonus entry, never the overkill updates.
+  CHECK(router.dispatch(make_event("apply_battle_start_bonus")) ==
+        er::RouteCategory::Gameplay);
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  CHECK_EQ(gameplay.applied().size(), std::size_t(1));
+  CHECK_EQ(gameplay.applied()[0], std::string("apply_battle_start_bonus"));
 }
 
 TEST_CASE("event_router.runtime_services_save_round_trip") {
@@ -450,4 +499,232 @@ TEST_CASE("event_router.runtime_services_save_round_trip") {
   }
   CHECK(er::export_profile_save(restored) == profile);
   CHECK(er::export_challenge_save(restored) == challenge);
+}
+
+// fix12 R2-3: RuntimeDialogueService / RuntimeAudioService /
+// RuntimePresentationService apply decoded OutputEvents to the transient
+// RuntimeState snapshots. Payloads below are the exact decoded payloads from
+// CS_Battle_GameOver, CS_Battle_Glass_Wait_Select and CS_Battle_Win in
+// analysis/gameplay/story_bundle.json.
+TEST_CASE("event_router.runtime_presentation_audio_dialogue_state") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state = er::make_runtime_state(&catalog);
+  er::EventRouter router;
+  router.bind_runtime_services(state, &catalog);
+  CHECK(router.runtime_dialogue() != nullptr);
+  CHECK(router.runtime_audio() != nullptr);
+  CHECK(router.runtime_presentation() != nullptr);
+  CHECK_EQ(router.runtime_dialogue()->events().size(), std::size_t(0));
+  CHECK_EQ(router.runtime_audio()->events().size(), std::size_t(0));
+  CHECK_EQ(router.runtime_presentation()->events().size(), std::size_t(0));
+
+  auto send = [&](const char* kind, Json payload = Json::object()) {
+    return router.dispatch(make_event(kind, "", std::move(payload)));
+  };
+
+  // Dialogue + wait (wait_next): decoded BCS_ChobiCommand_Dialogue payload
+  // from CS_Battle_Glass_Wait_Select.
+  CHECK(send("dialogue",
+             props({{"text_key", Json("BATTLE_B-CHOICE_PHASE000_010")},
+                    {"auto", Json(true)}})) == er::RouteCategory::Dialogue);
+  CHECK_EQ(state.dialogue.last_text_key,
+           std::string("BATTLE_B-CHOICE_PHASE000_010"));
+  CHECK(state.dialogue.last_auto);
+  CHECK_EQ(state.dialogue.dialogue_lines, 1);
+  CHECK(send("wait_next") == er::RouteCategory::Wait);
+  CHECK_EQ(state.dialogue.wait_events, 1);
+  CHECK_EQ(state.dialogue.last_wait_kind, std::string("wait_next"));
+  CHECK_EQ(router.runtime_dialogue()->count_kind("dialogue"), 1);
+  CHECK_EQ(router.runtime_dialogue()->count_kind("wait_next"), 1);
+
+  // ShowEnding (BCS_ChobiCommand_ShowEnding payload from CS_Battle_GameOver).
+  CHECK(send("show_ending",
+             props({{"fade_seconds", Json(0.30000001192092896)},
+                    {"heading_key", Json("END_HEADING_BAD")},
+                    {"name_key", Json("END_000")},
+                    {"voice_key", Json("END_000_VOICE")},
+                    {"image", Json("/Game/Bacchus/Art/UI/Ending/Thumbnail/"
+                                   "T_ENDING_000.T_ENDING_000")}})) ==
+        er::RouteCategory::Ui);
+  CHECK(state.presentation.ending_visible);
+  CHECK_EQ(state.presentation.ending_shows, 1);
+  CHECK_EQ(state.presentation.ending_heading_key,
+           std::string("END_HEADING_BAD"));
+  CHECK_EQ(state.presentation.ending_name_key, std::string("END_000"));
+  CHECK_EQ(state.presentation.ending_voice_key, std::string("END_000_VOICE"));
+  CHECK_EQ(state.presentation.ending_image_path,
+           std::string("/Game/Bacchus/Art/UI/Ending/Thumbnail/"
+                       "T_ENDING_000.T_ENDING_000"));
+  CHECK(std::abs(state.presentation.ending_fade_seconds - 0.3) < 1e-6);
+
+  // Other presentation categories are recorded without touching ending state.
+  CHECK(send("show_main_game_hud",
+             props({{"widget", Json("WBP_BarHUD")}})) ==
+        er::RouteCategory::Ui);
+  CHECK(state.presentation.ending_visible);
+  CHECK_EQ(state.presentation.ending_shows, 1);
+
+  // FadeIn(0.5) then FadeOut(0.0) payloads from CS_Battle_GameOver /
+  // CS_Battle_Lose.
+  CHECK(send("fade_in", props({{"duration", Json(0.5)}})) ==
+        er::RouteCategory::Fade);
+  CHECK(!state.presentation.faded_out);
+  CHECK_EQ(state.presentation.fade_ins, 1);
+  CHECK(std::abs(state.presentation.last_fade_seconds - 0.5) < 1e-6);
+  CHECK(send("fade_out", props({{"duration", Json(0.0)}})) ==
+        er::RouteCategory::Fade);
+  CHECK(state.presentation.faded_out);
+  CHECK_EQ(state.presentation.fade_outs, 1);
+  CHECK(std::abs(state.presentation.last_fade_seconds) < 1e-9);
+
+  // HideEnding (BCS_ChobiCommand_HideEnding payload from CS_Battle_GameOver).
+  CHECK(send("hide_ending",
+             props({{"fade_seconds", Json(0.30000001192092896)},
+                    {"keep_back_seconds", Json(0.20000000298023224)}})) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.ending_visible);
+  CHECK_EQ(state.presentation.ending_hides, 1);
+  CHECK(std::abs(state.presentation.ending_fade_seconds - 0.3) < 1e-6);
+  CHECK(std::abs(state.presentation.ending_keep_back_seconds - 0.2) < 1e-6);
+
+  // Audio: SetBGMVolume with explicit Volume (CS_Battle_GameOver 0.3), then
+  // the decoded CS_Battle_Win payload that omits Volume (must not fabricate a
+  // volume value).
+  CHECK(send("set_bgm_volume",
+             props({{"duration", Json(0.30000001192092896)},
+                    {"volume", Json(0.30000001192092896)}})) ==
+        er::RouteCategory::Audio);
+  CHECK(state.audio.has_bgm_volume);
+  CHECK(std::abs(state.audio.bgm_volume - 0.3) < 1e-6);
+  CHECK_EQ(state.audio.bgm_volume_sets, 1);
+  CHECK(send("set_bgm_volume", props({{"duration", Json(1.0)}})) ==
+        er::RouteCategory::Audio);
+  CHECK_EQ(state.audio.bgm_volume_sets, 2);
+  CHECK(state.audio.has_bgm_volume);
+  CHECK(std::abs(state.audio.bgm_volume - 0.3) < 1e-6);
+
+  CHECK(send("play_bgm",
+             props({{"sound_path",
+                     Json("/Game/Bacchus/Audio/BGM/BGM_001.BGM_001")},
+                    {"fade_in_time", Json(1.0)}})) == er::RouteCategory::Audio);
+  CHECK_EQ(state.audio.current_bgm,
+           std::string("/Game/Bacchus/Audio/BGM/BGM_001.BGM_001"));
+  CHECK_EQ(state.audio.bgm_plays, 1);
+  CHECK(send("play_se",
+             props({{"sound_path",
+                     Json("/Game/Bacchus/Audio/SE/Blackout.Blackout")}})) ==
+        er::RouteCategory::Audio);
+  CHECK_EQ(state.audio.last_se,
+           std::string("/Game/Bacchus/Audio/SE/Blackout.Blackout"));
+  CHECK_EQ(state.audio.se_plays, 1);
+  CHECK(send("stop_bgm", props({{"fade_out_time", Json(0.5)}})) ==
+        er::RouteCategory::Audio);
+  CHECK(state.audio.current_bgm.empty());
+  CHECK_EQ(state.audio.bgm_stops, 1);
+
+  // 12 typed events: dialogue(1) + wait(1) + ui(3) + fade(2) + audio(5).
+  const er::RouterStats& stats = router.stats();
+  CHECK_EQ(stats.total_events, 12);
+  CHECK_EQ(stats.typed_command_events, 12);
+  CHECK_EQ(stats.routed_events, 12);
+  CHECK_EQ(stats.unrouted_events, 0);
+  CHECK_EQ(stats.by_category.at("dialogue"), 1);
+  CHECK_EQ(stats.by_category.at("wait"), 1);
+  CHECK_EQ(stats.by_category.at("ui"), 3);
+  CHECK_EQ(stats.by_category.at("fade"), 2);
+  CHECK_EQ(stats.by_category.at("audio"), 5);
+  CHECK_EQ(router.runtime_presentation()->events().size(), std::size_t(5));
+  CHECK_EQ(router.runtime_presentation()->count_category(er::RouteCategory::Ui),
+           3);
+  CHECK_EQ(
+      router.runtime_presentation()->count_category(er::RouteCategory::Fade),
+      2);
+  CHECK_EQ(router.runtime_audio()->events().size(), std::size_t(5));
+  CHECK_EQ(router.runtime_audio()->count_kind("play_se"), 1);
+  CHECK_EQ(router.runtime_audio()->count_kind("set_bgm_volume"), 2);
+
+  // The transient snapshots are not persisted through the r28 save mapping.
+  const save::ProfileSave profile = er::export_profile_save(state);
+  er::RuntimeState restored = er::make_runtime_state(&catalog);
+  er::import_profile_save(restored, profile, er::export_challenge_save(state));
+  CHECK(!restored.presentation.ending_visible);
+  CHECK_EQ(restored.presentation.ending_shows, 0);
+  CHECK_EQ(restored.presentation.ending_hides, 0);
+  CHECK(restored.audio.current_bgm.empty());
+  CHECK(!restored.audio.has_bgm_volume);
+  CHECK_EQ(restored.audio.bgm_volume_sets, 0);
+  CHECK(restored.dialogue.last_text_key.empty());
+  CHECK_EQ(restored.dialogue.dialogue_lines, 0);
+  CHECK_EQ(restored.dialogue.wait_events, 0);
+  // The live state keeps the applied values after the export.
+  CHECK_EQ(state.presentation.ending_shows, 1);
+  CHECK_EQ(state.audio.se_plays, 1);
+  CHECK_EQ(state.dialogue.dialogue_lines, 1);
+
+  // Replacing a bound service clears only the matching accessor; the old
+  // adopted service object stays alive (owned by the router) but stops
+  // receiving events.
+  const er::RuntimePresentationService* bound_presentation =
+      router.runtime_presentation();
+  const er::RuntimeAudioService* bound_audio = router.runtime_audio();
+  const std::size_t presentation_before = bound_presentation->events().size();
+  const std::size_t audio_before = bound_audio->events().size();
+  er::RecordingPresentationService recording_presentation;
+  router.set_presentation_service(&recording_presentation);
+  CHECK(router.runtime_presentation() == nullptr);
+  CHECK(router.runtime_audio() != nullptr);
+  CHECK(router.runtime_dialogue() != nullptr);
+  send("show_main_game_hud", props({{"widget", Json("WBP_BarHUD")}}));
+  CHECK_EQ(recording_presentation.events.size(), std::size_t(1));
+  CHECK_EQ(bound_presentation->events().size(), presentation_before);
+
+  auto new_audio = std::make_unique<er::RecordingAudioService>();
+  er::RecordingAudioService* new_audio_raw = new_audio.get();
+  router.adopt_audio_service(std::move(new_audio));
+  CHECK(router.runtime_audio() == nullptr);
+  send("play_se",
+       props({{"sound_path", Json("/Game/Bacchus/Audio/SE/me004.me004")}}));
+  CHECK_EQ(new_audio_raw->count_kind("play_se"), 1);
+  CHECK_EQ(bound_audio->events().size(), audio_before);
+}
+
+// Calling bind_runtime_services() again on the same router recreates the
+// router-owned services so they target the new RuntimeState, while an
+// externally installed service stays bound and untouched.
+TEST_CASE("event_router.rebind_runtime_services_tracks_new_state") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state_one = er::make_runtime_state(&catalog);
+  er::RuntimeState state_two = er::make_runtime_state(&catalog);
+  er::EventRouter router;
+  router.bind_runtime_services(state_one, &catalog);
+  router.dispatch(make_event(
+      "play_bgm",
+      "", props({{"sound_path", Json("/Game/Bacchus/BGM/BGM_001.BGM_001")}})));
+  CHECK_EQ(state_one.audio.bgm_plays, 1);
+  CHECK_EQ(state_two.audio.bgm_plays, 0);
+
+  router.bind_runtime_services(state_two, &catalog);
+  CHECK(router.runtime_audio() != nullptr);
+  CHECK(router.runtime_dialogue() != nullptr);
+  CHECK(router.runtime_presentation() != nullptr);
+  router.dispatch(make_event(
+      "play_bgm",
+      "", props({{"sound_path", Json("/Game/Bacchus/BGM/BGM_002.BGM_002")}})));
+  CHECK_EQ(state_one.audio.bgm_plays, 1);
+  CHECK_EQ(state_two.audio.bgm_plays, 1);
+  CHECK_EQ(state_two.audio.current_bgm,
+           std::string("/Game/Bacchus/BGM/BGM_002.BGM_002"));
+
+  // External dialogue service installed before bind is preserved on rebind.
+  er::EventRouter external_router;
+  er::RecordingDialogueService dialogue;
+  external_router.set_dialogue_service(&dialogue);
+  external_router.bind_runtime_services(state_one, &catalog);
+  CHECK(external_router.runtime_dialogue() == nullptr);
+  external_router.bind_runtime_services(state_two, &catalog);
+  CHECK(external_router.runtime_dialogue() == nullptr);
+  external_router.dispatch(make_event("wait_next", ""));
+  CHECK_EQ(dialogue.events.size(), std::size_t(1));
+  CHECK_EQ(state_one.dialogue.wait_events, 0);
+  CHECK_EQ(state_two.dialogue.wait_events, 0);
 }

@@ -52,7 +52,14 @@ class InputManager {
   void set_config(const InputConfig& config);
   const InputConfig& config() const { return config_; }
 
+  // Frame-only update: uses the legacy frame-counted repeat timing
+  // (repeat_delay_frames/repeat_interval_frames) for DGRP v1 compatibility.
   void update(const RawInputFrame& raw);
+  // Timed update: uses the recovered native UINavPCComponent seconds-based
+  // repeat state machine (float32 accumulator; 0.5 s hold wait, 0.15 s chain
+  // interval) for digital actions. The host runtime loop calls this with the
+  // fixed timestep.
+  void update(const RawInputFrame& raw, double dt_seconds);
   // Poll a backend and update. Returns the backend's poll() result.
   bool update_from(InputBackend& backend);
 
@@ -71,7 +78,18 @@ class InputManager {
     return state_.action(action).repeated;
   }
 
+  // Recovered native repeat state per digital action after a timed update:
+  // 0 = idle, 1 = hold-wait (accumulating toward repeat_delay_seconds),
+  // 2 = chain (accumulating toward repeat_interval_seconds).
+  std::uint8_t repeat_state(LogicalAction action) const {
+    return repeat_state_[logical_action_index(action)];
+  }
+  float repeat_timer_seconds(LogicalAction action) const {
+    return repeat_timers_[logical_action_index(action)];
+  }
+
  private:
+  void update_impl(const RawInputFrame& raw, bool timed, double dt_seconds);
   InputConfig config_;
   KeyboardMapper keyboard_mapper_;
   GamepadMapper gamepad_mapper_;
@@ -81,6 +99,8 @@ class InputManager {
   FrameState state_{};
   std::array<bool, kLogicalActionCount> prev_held_{};
   std::array<std::uint32_t, kLogicalActionCount> prev_held_frames_{};
+  std::array<float, kLogicalActionCount> repeat_timers_{};
+  std::array<std::uint8_t, kLogicalActionCount> repeat_state_{};
 };
 
 }  // namespace dg::input

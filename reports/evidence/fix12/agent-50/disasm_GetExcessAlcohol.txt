@@ -1,0 +1,6 @@
+0x144daa4d0: 8b9124010000             mov edx, dword ptr [rcx + 0x124]
+0x144daa4d6: 33c0                     xor eax, eax
+0x144daa4d8: 2b912c010000             sub edx, dword ptr [rcx + 0x12c]
+0x144daa4de: 85d2                     test edx, edx
+0x144daa4e0: 0f4fc2                   cmovg eax, edx
+0x144daa4e3: c3                       ret 

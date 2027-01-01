@@ -263,13 +263,18 @@ bool compare_int(int64_t actual, CompareOp op, int64_t expected) {
 }
 
 // Compares `actual` against the decoded Value property using the decoded Op
-// property (absent Op => Equal, absent Value => 0).
+// property. Absent Op => Equal (0) and absent Value => 1: the original exe
+// constructors of the Op/Value condition classes write byte[obj+0x38]=0 and
+// dword[obj+0x3c]=1 (RemainLife 0x144d92740, GameLevel 0x144d91930,
+// ChallengeBGMLevel 0x144d90a20, CurrentPhase 0x144d90c90, FamTableLevel
+// 0x144d916e0; docs/gameplay/search_rules_recovered.md U17). A propertyless
+// export therefore tests `actual == 1`, not `actual == 0`.
 bool compare_property(const Json& properties, int64_t actual) {
   CompareOp op = CompareOp::Equal;
   if (!parse_compare_op(property_of(properties, "Op"), op)) {
     return false;
   }
-  const int64_t expected = property_int(properties, "Value", 0);
+  const int64_t expected = property_int(properties, "Value", 1);
   return compare_int(actual, op, expected);
 }
 

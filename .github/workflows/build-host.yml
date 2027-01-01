@@ -42,6 +42,13 @@ jobs:
           c++ --version | sed -n '1p'
           python3 --version
 
+      - name: Wave-5 host gate (module wiring + compact artifacts)
+        run: |
+          set -euo pipefail
+          python3 tools/ci/wave5_gates.py run --profile host \
+            --json-out "$RUNNER_TEMP/wave5-host-ci.json" \
+            --summary-out "$GITHUB_STEP_SUMMARY"
+
       - name: Configure
         run: |
           set -euo pipefail
@@ -66,6 +73,14 @@ jobs:
       - name: Asset pipeline gate
         run: python3 tools/assets/check_asset_pipeline.py
 
+      - name: Parity harness tests and gate
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests/parity -p "test_*.py" -v
+          python3 tools/parity/run_parity.py gate \
+            --manifest tools/parity/goldens/manifest.json \
+            --host-smoke
+
   windows-msvc:
     name: Windows MSVC (C++${{ matrix.cxx_standard }})
     runs-on: windows-latest
@@ -85,6 +100,14 @@ jobs:
         run: |
           cmake --version | Select-Object -First 1
           python --version
+
+      - name: Wave-5 host gate (module wiring + compact artifacts)
+        shell: pwsh
+        run: |
+          python tools/ci/wave5_gates.py run --profile host `
+            --json-out "$env:RUNNER_TEMP\wave5-host-ci.json" `
+            --summary-out "$env:GITHUB_STEP_SUMMARY"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Configure
         shell: pwsh
@@ -118,4 +141,14 @@ jobs:
         shell: pwsh
         run: |
           python tools/assets/check_asset_pipeline.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Parity harness tests and gate
+        shell: pwsh
+        run: |
+          python -m unittest discover -s tests/parity -p "test_*.py" -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/parity/run_parity.py gate `
+            --manifest tools/parity/goldens/manifest.json `
+            --host-smoke
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

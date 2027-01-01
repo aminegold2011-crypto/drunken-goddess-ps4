@@ -1,0 +1,1042 @@
+{
+ "adjacent_observations": {
+  "GetEffectiveTotalXP_rounding_observation": {
+   "bytes": "660f3a09da01",
+   "examples_with_hard_multiplier_1_5": {
+    "xp_29_x_1_5 = 43.5 -> floor": 43,
+    "xp_31_x_1_5 = 46.5 -> floor": 46
+   },
+   "instruction": "roundpd xmm3, xmm2, 1",
+   "note": "Corrects agent-10's initial note: p07 floor model is correct. Fresh XP=0 is unaffected by the rounding mode; this adjacent observation is outside B_LP_START.",
+   "semantics": "imm8[1:0]=01 is round toward -infinity (floor), not nearest-even; followed by minsd INT_MAX 2147483647.0, maxsd 0.0, cvttsd2si.",
+   "va": "0x144e07f91"
+  }
+ },
+ "blocker_resolution": {
+  "B_LP_START": {
+   "answer": "Fresh StartNewGameWithDifficulty yields level 1, LP = 0, MaxLP = 0. ApplyLevelRow copies DT row 1 LP (0) raw into both +0x248 and +0x244; there is no additive base LP constant in the StartNewGameWithDifficulty path.",
+   "confidence": "high for static control flow and fresh-ctor state; live flow not captured",
+   "fresh_level1_lp": 0,
+   "fresh_level1_max_lp": 0,
+   "lp_bands": {
+    "1-2": 0,
+    "10-20": 3,
+    "3-5": 1,
+    "6-9": 2
+   },
+   "status": "resolved-statically (live runtime capture pending as B_RUNTIME_CAPTURE)"
+  }
+ },
+ "constructor_chain": {
+  "class_align": 8,
+  "class_flags": "0x10000000",
+  "class_size": 1296,
+  "ctor": "0x144d11460",
+  "ctor_thunk": "0x144d0f5c0",
+  "note": "ctor_thunk reads obj=[rcx] from FObjectInitializer and jumps to ctor(obj, initializer); ctor writes vtable 0x14790b3c0 and all subsystem field defaults below.",
+  "registration_class_name_str": "0x147919bd0 (BCS_PlayerProgressSubsystem)",
+  "registration_class_slot": "0x148afe418",
+  "registration_fn": "0x144cfba40",
+  "registration_module_str": "0x1478458c0 (/Script/Bacchus)",
+  "registration_stack_arg_for_ctor_thunk": "[r11-0x30] = 0x144d0f5c0 (lea @0x144cfbaaf)",
+  "uobject_base_ctor": "0x142ef0f70",
+  "vtable": "0x14790b3c0"
+ },
+ "datatable": {
+  "asset": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus",
+  "field_offsets": {
+   "AlcoholMax": "row+0x10",
+   "HandLimit": "row+0x18",
+   "LP": "row+0x1c",
+   "SoulCapacity": "row+0x20",
+   "SoulVariety": "row+0x24",
+   "TrickCount": "row+0x14",
+   "XPToThisLevel": "row+0x08",
+   "XPToThisLevelHard": "row+0x0c"
+  },
+  "lp_bands": {
+   "0": [
+    1,
+    2
+   ],
+   "1": [
+    3,
+    4,
+    5
+   ],
+   "2": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "3": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "lp_by_level": {
+   "1": 0,
+   "10": 3,
+   "11": 3,
+   "12": 3,
+   "13": 3,
+   "14": 3,
+   "15": 3,
+   "16": 3,
+   "17": 3,
+   "18": 3,
+   "19": 3,
+   "2": 0,
+   "20": 3,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 2,
+   "7": 2,
+   "8": 2,
+   "9": 2
+  },
+  "path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+  "row_1": {
+   "AlcoholMax": 15,
+   "HandLimit": 2,
+   "LP": 0,
+   "SoulCapacity": 3,
+   "SoulVariety": 7,
+   "TrickCount": 0,
+   "XPToThisLevel": 0,
+   "XPToThisLevelHard": 0
+  },
+  "row_2": {
+   "AlcoholMax": 16,
+   "HandLimit": 3,
+   "LP": 0,
+   "SoulCapacity": 3,
+   "SoulVariety": 7,
+   "TrickCount": 0,
+   "XPToThisLevel": 30,
+   "XPToThisLevelHard": 33
+  },
+  "row_count": 20,
+  "row_struct": "BCS_PlayerLevelTableRow",
+  "sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf"
+ },
+ "fresh_state_defaults": {
+  "anchored": [
+   {
+    "field": "pending_flag_byte",
+    "offset": "0x1b4",
+    "source": "mov qword ptr [rbx+0x1b0], rdi (oversized 8-byte store; +0x1b0..+0x1b7 = 0)",
+    "source_va": "0x144d1160c",
+    "value": 0
+   },
+   {
+    "field": "lp",
+    "offset": "0x244",
+    "source": "mov qword ptr [rbx+0x244], rdi (+0x244 LP and +0x248 MaxLP = 0)",
+    "source_va": "0x144d11683",
+    "value": 0
+   },
+   {
+    "field": "max_lp",
+    "offset": "0x248",
+    "source": "mov qword ptr [rbx+0x244], rdi",
+    "source_va": "0x144d11683",
+    "value": 0
+   },
+   {
+    "field": "level",
+    "offset": "0x24c",
+    "source": "mov qword ptr [rbx+0x24c], 1 (+0x24c level = 1, +0x250 XP = 0)",
+    "source_va": "0x144d1168a",
+    "value": 1
+   },
+   {
+    "field": "xp",
+    "offset": "0x250",
+    "source": "mov qword ptr [rbx+0x24c], 1",
+    "source_va": "0x144d1168a",
+    "value": 0
+   },
+   {
+    "field": "difficulty",
+    "offset": "0x254",
+    "source": "mov byte ptr [rbx+0x254], dil (dil = 0)",
+    "source_va": "0x144d11695",
+    "value": 0
+   },
+   {
+    "field": "max_player_level_rule",
+    "offset": "0x2d0",
+    "source": "mov qword ptr [rbx+0x2d0], rdi",
+    "source_va": "0x144d1172b",
+    "value": 0
+   },
+   {
+    "field": "player_level_datatable",
+    "offset": "0x2d8",
+    "source": "mov qword ptr [rbx+0x2d8], rdi",
+    "source_va": "0x144d11732",
+    "value": 0
+   },
+   {
+    "field": "current_save_object",
+    "offset": "0x3d8",
+    "source": "mov qword ptr [rbx+0x3d8], rdi",
+    "source_va": "0x144d1180d",
+    "value": 0
+   },
+   {
+    "field": "alt_mode_flag",
+    "offset": "0x3f0",
+    "source": "mov byte ptr [rbx+0x3f0], dil",
+    "source_va": "0x144d11822",
+    "value": 0
+   },
+   {
+    "field": "blocking_flags",
+    "offset": "0x418",
+    "source": "mov dword ptr [rbx+0x418], edi (bytes +0x418,+0x419,+0x41a,+0x41b = 0)",
+    "source_va": "0x144d11841",
+    "value": 0
+   },
+   {
+    "field": "alt_mode_flag_41c",
+    "offset": "0x41c",
+    "source": "mov byte ptr [rbx+0x41c], dil",
+    "source_va": "0x144d11847",
+    "value": 0
+   }
+  ],
+  "derived_fresh_state": {
+   "blocking_418_419": 0,
+   "datatable_2d8": 0,
+   "difficulty": 0,
+   "level": 1,
+   "lp": 0,
+   "max_lp": 0,
+   "mode_3f0": 0,
+   "pending_flag_1b4": 0,
+   "rule_2d0": 0,
+   "save_3d8": 0,
+   "xp": 0
+  },
+  "other_ctor_defaults": {
+   "0x19c": 1,
+   "0x21c_notes": "vtable 0x14790b3c0; UObject base ctor 0x142ef0f70",
+   "0x238": 100,
+   "0x23c": 10,
+   "0x240": 0,
+   "0x260": 0,
+   "0x264": 3,
+   "0x268": 7,
+   "0x26c": 1
+  }
+ },
+ "functions": {
+  "ApplyLevelRow": {
+   "entry16": "48895c24104889742418574883ec2048",
+   "role": "ApplyLevelRow",
+   "va": "0x144e05e50"
+  },
+  "CalcLevelForXP": {
+   "entry16": "8954241053415541574883ec604883b9",
+   "role": "CalcLevelForXP",
+   "va": "0x144e07fb0"
+  },
+  "DeleteOldSave_0x144e11540": {
+   "entry16": "48895c240848897c241055488bec4883",
+   "role": "DeleteOldSave_0x144e11540",
+   "va": "0x144e11540"
+  },
+  "GetDefaultDifficultyModifiers": {
+   "entry16": "4883ec288b0d26d1d80365488b042558",
+   "role": "GetDefaultDifficultyModifiers",
+   "va": "0x144de61c0"
+  },
+  "GetEffectiveTotalXP_impl": {
+   "entry16": "48895c24084889742410574883ec300f",
+   "role": "GetEffectiveTotalXP_impl",
+   "va": "0x144e07f00"
+  },
+  "GetEffectiveTotalXP_thunk": {
+   "entry16": "40534883ec20488bd9e8025967ff84c0",
+   "role": "GetEffectiveTotalXP_thunk",
+   "va": "0x144e0ad70"
+  },
+  "GetLevelRow": {
+   "entry16": "40574883ec40488bb9d802000033c048",
+   "role": "GetLevelRow",
+   "va": "0x144e0b130"
+  },
+  "GetMaxPlayerLevel": {
+   "entry16": "48895c24104889742418574883ec3033",
+   "role": "GetMaxPlayerLevel",
+   "va": "0x144e0b670"
+  },
+  "GetOwner_0x142f057b0": {
+   "entry16": "40534883ec20488b59204885db742b33",
+   "role": "GetOwner_0x142f057b0",
+   "va": "0x142f057b0"
+  },
+  "NotifyHelper_0x144e124c0": {
+   "entry16": "4885c90f848c000000574883ec20488b",
+   "role": "NotifyHelper_0x144e124c0",
+   "va": "0x144e124c0"
+  },
+  "PlayerProgressSubsystem_ctor": {
+   "entry16": "48895c2408574883ec20488bd9e8fefa",
+   "role": "PlayerProgressSubsystem_ctor",
+   "va": "0x144d11460"
+  },
+  "PlayerProgressSubsystem_ctor_thunk": {
+   "entry16": "488b014885c0740b488bd1488bc8e98d",
+   "role": "PlayerProgressSubsystem_ctor_thunk",
+   "va": "0x144d0f5c0"
+  },
+  "PlayerProgressSubsystem_register": {
+   "entry16": "4c8bdc4883ec7884c90f85a700000048",
+   "role": "PlayerProgressSubsystem_register",
+   "va": "0x144cfba40"
+  },
+  "Precheck_0x144e0e300": {
+   "entry16": "48895c2408574883ec20488bd9e86e23",
+   "role": "Precheck_0x144e0e300",
+   "va": "0x144e0e300"
+  },
+  "ResetOrTransitionCore": {
+   "entry16": "40555657488d6c24d04881ec30010000",
+   "role": "ResetOrTransitionCore",
+   "va": "0x144e106f0"
+  },
+  "StartNewGameWithDifficulty_exec": {
+   "entry16": "48895c24084889742418574883ec2049",
+   "role": "StartNewGameWithDifficulty_exec",
+   "va": "0x144d2a650"
+  },
+  "StartNewGameWithDifficulty_impl": {
+   "entry16": "48895c2418564883ec2080b918040000",
+   "role": "StartNewGameWithDifficulty_impl",
+   "va": "0x144e13350"
+  }
+ },
+ "helper": "agent-10",
+ "instruction_anchors": [
+  {
+   "bytes": "0fb6542438",
+   "name": "exec_reads_single_byte_param",
+   "rel_target": null,
+   "va": "0x144d2a6ae"
+  },
+  {
+   "bytes": "e8888c0e00",
+   "name": "exec_calls_impl",
+   "rel_target": "0x144e13350",
+   "va": "0x144d2a6c3"
+  },
+  {
+   "bytes": "8807",
+   "name": "exec_writes_result_byte",
+   "rel_target": null,
+   "va": "0x144d2a6d2"
+  },
+  {
+   "bytes": "488d050a3b0100",
+   "name": "register_lea_ctor_thunk",
+   "rel_target": "0x144d0f5c0",
+   "va": "0x144cfbaaf"
+  },
+  {
+   "bytes": "c744243000000010",
+   "name": "register_flags_10000000",
+   "rel_target": null,
+   "va": "0x144cfbacd"
+  },
+  {
+   "bytes": "e98d1e0000",
+   "name": "ctor_thunk_jmp_ctor",
+   "rel_target": "0x144d11460",
+   "va": "0x144d0f5ce"
+  },
+  {
+   "bytes": "4889bbb0010000",
+   "name": "ctor_zeros_1b0_qword_including_1b4",
+   "rel_target": null,
+   "va": "0x144d1160c"
+  },
+  {
+   "bytes": "4889bb44020000",
+   "name": "ctor_zeros_244_qword_LP_and_MaxLP",
+   "rel_target": null,
+   "va": "0x144d11683"
+  },
+  {
+   "bytes": "48c7834c02000001000000",
+   "name": "ctor_sets_24c_qword_level1_xp0",
+   "rel_target": null,
+   "va": "0x144d1168a"
+  },
+  {
+   "bytes": "4088bb54020000",
+   "name": "ctor_zeros_254_difficulty",
+   "rel_target": null,
+   "va": "0x144d11695"
+  },
+  {
+   "bytes": "4889bbd0020000",
+   "name": "ctor_zeros_2d0_rule",
+   "rel_target": null,
+   "va": "0x144d1172b"
+  },
+  {
+   "bytes": "4889bbd8020000",
+   "name": "ctor_zeros_2d8_datatable",
+   "rel_target": null,
+   "va": "0x144d11732"
+  },
+  {
+   "bytes": "4889bbd8030000",
+   "name": "ctor_zeros_3d8_save",
+   "rel_target": null,
+   "va": "0x144d1180d"
+  },
+  {
+   "bytes": "4088bbf0030000",
+   "name": "ctor_zeros_3f0_mode",
+   "rel_target": null,
+   "va": "0x144d11822"
+  },
+  {
+   "bytes": "89bb18040000",
+   "name": "ctor_zeros_418_419_41a_41b_dword",
+   "rel_target": null,
+   "va": "0x144d11841"
+  },
+  {
+   "bytes": "4088bb1c040000",
+   "name": "ctor_zeros_41c",
+   "rel_target": null,
+   "va": "0x144d11847"
+  },
+  {
+   "bytes": "80b91804000000",
+   "name": "impl_guard_418",
+   "rel_target": null,
+   "va": "0x144e1335a"
+  },
+  {
+   "bytes": "80b91904000000",
+   "name": "impl_guard_419",
+   "rel_target": null,
+   "va": "0x144e1336d"
+  },
+  {
+   "bytes": "80b9f003000001",
+   "name": "impl_mode_check_3f0_eq_1",
+   "rel_target": null,
+   "va": "0x144e1337a"
+  },
+  {
+   "bytes": "0fb6bb54020000",
+   "name": "impl_saves_old_difficulty",
+   "rel_target": null,
+   "va": "0x144e13398"
+  },
+  {
+   "bytes": "e878afffff",
+   "name": "impl_calls_precheck_when_3f0",
+   "rel_target": "0x144e0e300",
+   "va": "0x144e13383"
+  },
+  {
+   "bytes": "888b54020000",
+   "name": "impl_stores_difficulty",
+   "rel_target": null,
+   "va": "0x144e133b8"
+  },
+  {
+   "bytes": "e82ad3ffff",
+   "name": "impl_calls_transition_core",
+   "rel_target": "0x144e106f0",
+   "va": "0x144e133c1"
+  },
+  {
+   "bytes": "4088bb54020000",
+   "name": "impl_restores_difficulty_on_false",
+   "rel_target": null,
+   "va": "0x144e133cf"
+  },
+  {
+   "bytes": "e8c2230ffe",
+   "name": "impl_calls_get_owner",
+   "rel_target": "0x142f057b0",
+   "va": "0x144e133e9"
+  },
+  {
+   "bytes": "e8caf0ffff",
+   "name": "impl_calls_notify_no_lp",
+   "rel_target": "0x144e124c0",
+   "va": "0x144e133f1"
+  },
+  {
+   "bytes": "e806040000",
+   "name": "reset_call_delete_old_save",
+   "rel_target": "0x144e11540",
+   "va": "0x144e11135"
+  },
+  {
+   "bytes": "888754020000",
+   "name": "reset_restores_difficulty",
+   "rel_target": null,
+   "va": "0x144e11142"
+  },
+  {
+   "bytes": "898750020000",
+   "name": "reset_stores_xp_nonnegative",
+   "rel_target": null,
+   "va": "0x144e11151"
+  },
+  {
+   "bytes": "e814a5ffff",
+   "name": "reset_calls_max_level",
+   "rel_target": "0x144e0b670",
+   "va": "0x144e11157"
+  },
+  {
+   "bytes": "4839b7d8020000",
+   "name": "reset_checks_datatable_null",
+   "rel_target": null,
+   "va": "0x144e1115f"
+  },
+  {
+   "bytes": "e8b69bffff",
+   "name": "reset_calls_effective_xp_thunk",
+   "rel_target": "0x144e0ad70",
+   "va": "0x144e111b5"
+  },
+  {
+   "bytes": "e8e66dffff",
+   "name": "reset_calls_calc_level",
+   "rel_target": "0x144e07fb0",
+   "va": "0x144e111c5"
+  },
+  {
+   "bytes": "e83c9fffff",
+   "name": "reset_calls_get_level_row",
+   "rel_target": "0x144e0b130",
+   "va": "0x144e111ef"
+  },
+  {
+   "bytes": "e84c4cffff",
+   "name": "reset_calls_apply_level_row",
+   "rel_target": "0x144e05e50",
+   "va": "0x144e111ff"
+  },
+  {
+   "bytes": "89874c020000",
+   "name": "reset_stores_new_level_24c",
+   "rel_target": null,
+   "va": "0x144e111e9"
+  },
+  {
+   "bytes": "e931d1ffff",
+   "name": "threshold_wrapper_jmp_impl",
+   "rel_target": "0x144e07f00",
+   "va": "0x144e0adca"
+  },
+  {
+   "bytes": "8b9f50020000",
+   "name": "threshold_loads_xp_250",
+   "rel_target": null,
+   "va": "0x144e07f44"
+  },
+  {
+   "bytes": "f30f107044",
+   "name": "threshold_loads_multiplier_rule44",
+   "rel_target": null,
+   "va": "0x144e07f4c"
+  },
+  {
+   "bytes": "f30f1035c7e3b101",
+   "name": "threshold_fallback_movss_one",
+   "rel_target": null,
+   "va": "0x144e07f69"
+  },
+  {
+   "bytes": "660f3a09da01",
+   "name": "threshold_round_floor",
+   "rel_target": null,
+   "va": "0x144e07f91"
+  },
+  {
+   "bytes": "f20f5d1df121b501",
+   "name": "threshold_minsd_intmax",
+   "rel_target": "0x14695a190",
+   "va": "0x144e07f97"
+  },
+  {
+   "bytes": "f20f5fd8",
+   "name": "threshold_maxsd_zero",
+   "rel_target": null,
+   "va": "0x144e07f9f"
+  },
+  {
+   "bytes": "f20f2cc3",
+   "name": "threshold_cvttsd2si",
+   "rel_target": null,
+   "va": "0x144e07fa3"
+  },
+  {
+   "bytes": "4883b9d802000000",
+   "name": "calclevel_null_table_returns_1",
+   "rel_target": null,
+   "va": "0x144e07fbd"
+  },
+  {
+   "bytes": "b801000000",
+   "name": "calclevel_null_table_mov_eax_1",
+   "rel_target": null,
+   "va": "0x144e07fce"
+  },
+  {
+   "bytes": "453ae5",
+   "name": "calclevel_cmp_difficulty_eq_1",
+   "rel_target": null,
+   "va": "0x144e080b4"
+  },
+  {
+   "bytes": "8b430c",
+   "name": "calclevel_uses_hard_column_0c",
+   "rel_target": null,
+   "va": "0x144e080b9"
+  },
+  {
+   "bytes": "8b4308",
+   "name": "calclevel_uses_normal_column_08",
+   "rel_target": null,
+   "va": "0x144e080c0"
+  },
+  {
+   "bytes": "39b42488000000",
+   "name": "calclevel_compares_threshold_sum",
+   "rel_target": null,
+   "va": "0x144e080c5"
+  },
+  {
+   "bytes": "8d47ff",
+   "name": "calclevel_returns_level_minus_1",
+   "rel_target": null,
+   "va": "0x144e080dc"
+  },
+  {
+   "bytes": "410f4cc5",
+   "name": "calclevel_clamps_min_1",
+   "rel_target": null,
+   "va": "0x144e080e2"
+  },
+  {
+   "bytes": "8b5808",
+   "name": "maxlevel_rowcount_from_table",
+   "rel_target": null,
+   "va": "0x144e0b6a3"
+  },
+  {
+   "bytes": "bb14000000",
+   "name": "maxlevel_default_20",
+   "rel_target": null,
+   "va": "0x144e0b6aa"
+  },
+  {
+   "bytes": "8b471c",
+   "name": "apply_reads_row_LP",
+   "rel_target": null,
+   "va": "0x144e05efc"
+  },
+  {
+   "bytes": "898348020000",
+   "name": "apply_sets_MaxLP_248",
+   "rel_target": null,
+   "va": "0x144e05f04"
+  },
+  {
+   "bytes": "8b471c",
+   "name": "apply_reads_row_LP_again",
+   "rel_target": null,
+   "va": "0x144e05f0a"
+  },
+  {
+   "bytes": "898344020000",
+   "name": "apply_sets_LP_244",
+   "rel_target": null,
+   "va": "0x144e05f0d"
+  }
+ ],
+ "limitations": [
+  "Static exe recovery only; no live runtime capture in this helper slice. B_RUNTIME_CAPTURE remains open for a fresh-save live confirmation.",
+  "Fresh defaults are proven for the freshly constructed subsystem object. If the game's Initialize/PostInit flow sets [+0x2d0]/[+0x2d8] before StartNewGameWithDifficulty, the reset path still deterministically yields level 1 / LP 0 / MaxLP 0 because old XP = 0; if it does not, the DataTable-null fallback uses saved level = constructor 1 and skips ApplyLevelRow, leaving constructor LP = MaxLP = 0.",
+  "External gameplay code (outside the StartNewGameWithDifficulty call graph) could call SetLP_0x144e12ae0 after new-game creation; only LP writers in the subsystem code range are ApplyLevelRow (0x144e05f0d), ResetCore load override (0x144e11c35), SetLP (0x144e12b05) and an AddBattleXP preserve/clamp write (0x144e056a7). StartNewGameWithDifficulty does not call SetLP.",
+  "GetMaxPlayerLevel rule+0x180 override and GetDifficulty hard override are modeled from disassembly; on a freshly constructed subsystem [+0x19c]=1 so the final-level hard override is inactive unless rule+0x120 == 1 (also excluded by > 1 check)."
+ ],
+ "original_exe": {
+  "coff_machine": "0x8664",
+  "extracted_registration_bytes_144cfba40": "4c8bdc4883ec7884c90f85a7000000488b05c229e0034885c00f85bd000000488d05cad344fc498943104c8d0dbfec0100488d05e817c8fd498943f04c8d059529e003488d05369909fe498943e8488d153be1c102498d4310498943e0488d0d1c9eb402488d05a52d78ff498943d8488d050a3b0100498943d0488d050796c501498943c849c743c000000000c744243000000010c744242808000000c744242010050000e8560b6ffc488b052729e0034883c478c3488b052329e0034885c0751a488d1537b4bf02488d0d1029e003e82b217ffc488b050429e0034883c478c3cccccccccccccccccccccccccccccc4883ec28488b05b53ee0034885c0751a",
+  "image_base": "0x140000000",
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064
+ },
+ "proposed_p07_updates": {
+  "analysis/gameplay/scoring_recovered.json": {
+   "blocker_catalog.B_LP_START": "remove from blocker_catalog and global_blockers",
+   "items.H5.evidence_add": [
+    "p16_agent10_lp_start_evidence.json",
+    "StartNewGameWithDifficulty 0x144d2a650/0x144e13350",
+    "ResetOrTransitionCore 0x144e106f0",
+    "PlayerProgressSubsystem ctor 0x144d11460"
+   ],
+   "items.H5.recovered": "ApplyLevelRow 0x144e05e50 copies row.LP raw to MaxLP(+0x248) and LP(+0x244); startup path StartNewGameWithDifficulty 0x144d2a650 -> 0x144e13350 -> reset core 0x144e106f0: fresh ctor (0x144d11460) level=1, XP=0, LP=MaxLP=0, difficulty=0, pending flag +0x1b4=0, mode +0x3f0=0; reset sets XP=max(0,0)=0, CalcLevelForXP 0x144e07fb0(threshold 0, difficulty)=1 (Normal and Hard), level=1, ApplyLevelRow row 1 => LP=MaxLP=0. DataTable-null fallback: old level=1, no ApplyLevelRow, LP=MaxLP=0. No additive base LP in this path. Static only; live capture pending.",
+   "items.H5.status": "resolved (keep B_RUNTIME_CAPTURE if runtime items remain partial)",
+   "items.U05.recovered": "LP column is the raw life capacity: ApplyLevelRow writes row.LP into both MaxLP and current LP; fresh new game level 1 => LP=MaxLP=0 (agent-10 decompile); rows 1-2=0, 3-5=1, 6-9=2, 10-20=3.",
+   "items.U05.status": "resolved (static; runtime capture pending)"
+  },
+  "docs/gameplay/scoring_recovered.md": {
+   "blocker_table_row_new": "| `B_LP_START` | H5/U05 | Resolved statically by agent-10 (`analysis/gameplay/p16_agent10_lp_start_evidence.json`): fresh reset -> level 1, LP=MaxLP=row1.LP=0. Remaining live check folded into `B_RUNTIME_CAPTURE` |",
+   "blocker_table_row_old": "| `B_LP_START` | H5/U05 | Decompile `StartNewGameWithDifficulty`; capture fresh-save LP |",
+   "h5_block_new": "### H5 \u2014 LP column interpretation (static recovery complete; runtime capture pending `B_RUNTIME_CAPTURE`)\n\n`ApplyLevelRow` `0x144e05e50` copies `row.LP` (`row+0x1c`) directly into both MaxLP\n(`+0x248`) and current LP (`+0x244`); TrickCount clamped `[0,5]`; HandLimit\n`max(0, ...)`; AlcoholMax `max(0, min(rule+0xf8 MaxAlcoholMax or INT_MAX,\nrow.AlcoholMax))`; SoulCapacity/Variety raw. Level-up carry adds only the max-LP gain\n(see H3). Real LP column: rows 1\u20132 = 0, row 3 = 1, \u2026, row 20 = 3.\n\nInitial LP (`B_LP_START`, recovered by agent-10 from\n`analysis/gameplay/p16_agent10_lp_start_evidence.json`): UFunction exec thunk\n`0x144d2a650` calls `0x144e13350`, which stores difficulty `+0x254` and calls the\nreset/transition core `0x144e106f0`. On a freshly constructed subsystem (ctor\n`0x144d11460` via registration thunk `0x144d0f5c0`: level `+0x24c=1`, XP `+0x250=0`,\nLP `+0x244=0`, MaxLP `+0x248=0`, difficulty `+0x254=0`, `+0x1b4=0`, `+0x3f0=0`,\n`+0x418..+0x41b=0`) the core takes the reset path `0x144e10ca9`: XP = max(0,0) = 0,\n`GetEffectiveTotalXP 0x144e0ad70 -> 0x144e07f00` threshold = 0,\n`CalcLevelForXP 0x144e07fb0(0, difficulty)` = 1 for Normal and Hard (row 1 cumulative\n0 is not > 0; row 2 cumulative 30/33 is), `GetMaxPlayerLevel 0x144e0b670` = 20,\nnew level = max(1, min(20, 1)) = 1, `GetLevelRow 0x144e0b130(1)` = row 1, then\n`ApplyLevelRow` sets LP = MaxLP = row 1 LP = 0. If the DataTable is not yet loaded\n(`+0x2d8=0`), level falls back to old `+0x24c=1` and `ApplyLevelRow` is skipped,\nleaving constructor LP = MaxLP = 0. No additive base LP constant exists anywhere in\nthe `StartNewGameWithDifficulty` path.\n\nRemaining caveat: static recovery only. Live capture should confirm no external\ngameplay code calls `SetLP 0x144e12ae0` after new-game creation (`B_RUNTIME_CAPTURE`).\n\nVectors: `H5_U05_001..005` (5) + agent-10 fresh/level/table vectors in\n`p16_agent10_lp_start_evidence.json`.",
+   "h5_block_old": "### H5 \u2014 LP column interpretation (partial; blocker `B_LP_START`)\n\n`ApplyLevelRow` `0x144e05e50` copies `row.LP` into both MaxLP (`+0x248`) and current LP\n(`+0x244`); TrickCount clamped `[0,5]`; HandLimit `max(0, ...)`; AlcoholMax\n`max(0, min(rule+0xf8 MaxAlcoholMax or INT_MAX, row.AlcoholMax))`; SoulCapacity/Variety\nraw. Level-up carry adds only the max-LP gain (see H3). Real LP column: rows 1\u20132 = 0,\nrow 3 = 1, \u2026, row 20 = 3.\n\nUnresolved: `StartNewGameWithDifficulty` was not decompiled, so whether fresh-save LP\nstarts at 0 or a native base constant exists is not confirmed. Next probe: decompile\n`StartNewGameWithDifficulty` and capture LP in a fresh live save.\n\nVectors: `H5_U05_001..005` (5).",
+   "u05_table_row_new": "| U05 | resolved (static) | `ApplyLevelRow` writes raw row.LP to current/max LP; `StartNewGameWithDifficulty` fresh reset -> level 1, LP = MaxLP = row1.LP = 0, no base constant | 5 + agent-10 vectors | `B_RUNTIME_CAPTURE` |",
+   "u05_table_row_old": "| U05 | partial | `ApplyLevelRow` writes `LP` to current/max LP; fresh-save base LP unresolved | 5 | `B_LP_START`, `B_RUNTIME_CAPTURE` |"
+  },
+  "tools/gameplay/p07_scoring_model.py": {
+   "BLOCKERS.B_LP_START": {
+    "replacement": {
+     "detail": "StartNewGameWithDifficulty exec 0x144d2a650 -> 0x144e13350 -> 0x144e106f0 reset path; fresh ctor 0x144d11460 defaults (+0x24c=1,+0x250=0,+0x244=0,+0x248=0,+0x1b4=0,+0x3f0=0); threshold 0 -> CalcLevelForXP 0x144e07fb0 = 1; GetLevelRow 0x144e0b130(1); ApplyLevelRow 0x144e05e50 copies row+0x1c LP raw to +0x248 and +0x244 = 0. No additive base exists in this path.",
+     "next_probe": "Live capture only (B_RUNTIME_CAPTURE): confirm no external SetLP 0x144e12ae0 call grants LP immediately after new-game creation.",
+     "title": "Resolved statically (agent-10): fresh StartNewGameWithDifficulty -> level 1, LP=MaxLP=0"
+    },
+    "suggested_action": "remove B_LP_START from BLOCKERS (or mark resolved); keep B_RUNTIME_CAPTURE"
+   },
+   "FUNCTION_FINGERPRINTS": {
+    "DeleteOldSave_0x144e11540": {
+     "entry16": "48895c240848897c241055488bec4883",
+     "va": 5450569024
+    },
+    "NotifyHelper_0x144e124c0": {
+     "entry16": "4885c90f848c000000574883ec20488b",
+     "va": 5450572992
+    },
+    "PlayerProgressSubsystem_ctor": {
+     "entry16": "48895c2408574883ec20488bd9e8fefa",
+     "va": 5449520224
+    },
+    "PlayerProgressSubsystem_ctor_thunk": {
+     "entry16": "488b014885c0740b488bd1488bc8e98d",
+     "va": 5449512384
+    },
+    "ResetOrTransitionCore": {
+     "entry16": "40555657488d6c24d04881ec30010000",
+     "va": 5450565360
+    },
+    "StartNewGameWithDifficulty_exec": {
+     "entry16": "48895c24084889742418574883ec2049",
+     "va": 5449623120
+    },
+    "StartNewGameWithDifficulty_impl": {
+     "entry16": "48895c2418564883ec2080b918040000",
+     "va": 5450576720
+    }
+   }
+  }
+ },
+ "pseudocode": {
+  "ApplyLevelRow_0x144e05e50_LP": [
+   "void apply(this, rdx=row):",
+   "  // row layout: +0x08 XPToThisLevel, +0x0c XPToThisLevelHard, +0x10 AlcoholMax,",
+   "  //              +0x14 TrickCount, +0x18 HandLimit, +0x1c LP, +0x20 SoulCapacity, +0x24 SoulVariety",
+   "  eax = dword[row+0x1c]",
+   "  dword[this+0x248] = eax   // MaxLP = row.LP (raw, no base)",
+   "  eax = dword[row+0x1c]",
+   "  dword[this+0x244] = eax   // LP = row.LP (raw, no base)",
+   "  // fixed -> LP == MaxLP on reset/new-game/load baseline"
+  ],
+  "CalcLevelForXP_0x144e07fb0": [
+   "int calc(this, edx=threshold, r8b=difficulty):",
+   "  if qword[+0x2d8] == 0: return 1",
+   "  max_level = GetMaxPlayerLevel_0x144e0b670(this)",
+   "  hard = (ShippingDemoFlag()==0 and difficulty == 1)",
+   "  total = 0",
+   "  for i = 1 .. max_level:",
+   "      row = GetLevelRow(this, i); if row == null: return max_level",
+   "      xp_add = hard ? (row+0x0c >= 0 ? row+0x0c : row+0x08) : row+0x08",
+   "      total += xp_add",
+   "      if threshold < total: return max(1, i - 1)",
+   "  return max_level"
+  ],
+  "GetEffectiveTotalXP_thunk_0x144e0ad70_to_impl_0x144e07f00": [
+   "thunk(this):",
+   "  if ShippingDemoFlag() != 0: dl = 0",
+   "  elif [+0x2d0] != 0 and dword[rule+0x120] > 1 and dword[+0x19c] == dword[rule+0x120]: dl = 1",
+   "  else: dl = byte[+0x254]",
+   "  return impl(this, dl)",
+   "impl(this, dl):",
+   "  if dl == 1 and qword[+0x2d0] != 0: rule = [+0x2d0] + 0x40 else rule = GetDefaultDifficultyModifiers_0x144de61c0()",
+   "  xp = max(0, dword[+0x250]); mult = float[rule+0x44]; if invalid/negative mult: mult = 1.0f",
+   "  return clamp(floor(double(xp) * double(mult)), 0.0, 2147483647.0)"
+  ],
+  "PlayerProgressSubsystem_ctor_0x144d0f5c0_to_0x144d11460": [
+   "thunk(rcx=&FObjectInitializer): obj = [rcx]; if obj: jmp ctor(obj, rcx)",
+   "ctor(rcx=obj, rdx=initializer):",
+   "  UObjectBaseCtor_0x142ef0f70(obj)",
+   "  vtable[obj] = 0x14790b3c0",
+   "  dword[+0x19c]=1; dword[+0x238]=100; qword[+0x23c]=10",
+   "  qword[+0x244]=0  => LP(+0x244)=0, MaxLP(+0x248)=0",
+   "  qword[+0x24c]=1  => Level(+0x24c)=1, XP(+0x250)=0",
+   "  byte[+0x254]=0   => difficulty=0",
+   "  dword[+0x264]=3; dword[+0x268]=7  // match DT row 1 SoulCapacity/SoulVariety",
+   "  qword[+0x1b0]=0  => byte[+0x1b4] pending-reset flag = 0",
+   "  +0x2d0=0; +0x2d8=0; +0x3d8=0; byte[+0x3f0]=0",
+   "  dword[+0x418]=0 => bytes +0x418..+0x41b = 0; byte[+0x41c]=0"
+  ],
+  "ResetOrTransitionCore_0x144e106f0_relevant_path": [
+   "bool core(this):",
+   "  if ShippingDemoFlag()!=0 and byte[+0x3f0]==1: return AltFlow_0x144e0e970(this)",
+   "  if byte[+0x418]!=0 or byte[+0x419]!=0: return false",
+   "  if dword[+0x1b0] != 0: ... return true   // legacy clear path, not fresh",
+   "  if byte[+0x1b6]!=0 and qword[+0x1c8]!=0: ... return true  // pending apply, not fresh",
+   "  byte[+0x1d4]=0; byte[+0x1b7]=0",
+   "  if byte[+0x1b4] != 0: ... return true   // pending save/load path, not fresh",
+   "  // ---- reset path @0x144e10ca9 ----",
+   "  qword[+0x1c8]=0; qword[+0x1c0]=0",
+   "  saved = {level=[+0x24c], xp=[+0x250], diff=byte[+0x254], v238=[+0x238], v260=[+0x260]}",
+   "  word[+0x1b5]=0; copy legacy flags from old save [+0x3d8] if nonnull",
+   "  DeleteOldSave_0x144e11540(this)",
+   "  @0x144e1113a: byte[+0x254] = saved.diff",
+   "  dword[+0x250] = max(0, saved.xp)          // 0 for fresh state",
+   "  r15d = GetMaxPlayerLevel_0x144e0b670(this)  // 20 (table row count, or 20 if null)",
+   "  if qword[+0x2d8] != 0:",
+   "      threshold = GetEffectiveTotalXP_thunk_0x144e0ad70(this) // impl 0x144e07f00; with xp=0 => 0",
+   "      eff_diff  = effective_difficulty(this)                  // 0 if demo; 1 on max-level hard override; else byte[+0x254]",
+   "      candidate = CalcLevelForXP_0x144e07fb0(this, threshold, eff_diff)",
+   "      // sums row.XPToThisLevelHard if eff_diff==1 else row.XPToThisLevel;",
+   "      // returns max(1, i-1) at first level i whose cumulative sum > threshold; else max_level",
+   "      // threshold 0 => row1 cumulative 0 not > 0, row2 cumulative 30/33 > 0 => returns 1",
+   "  else:",
+   "      candidate = saved.level   // DataTable null fallback; fresh saved.level = 1",
+   "  level = max(1, min(r15d, candidate))",
+   "  dword[+0x24c] = level",
+   "  row = GetLevelRow_0x144e0b130(this, level)   // null if +0x2d8 == 0 or out of range",
+   "  if row != null: ApplyLevelRow_0x144e05e50(this, row)",
+   "  ... allocate new save object, copy subsystem state into it, return true"
+  ],
+  "StartNewGameWithDifficulty_exec_0x144d2a650": [
+   "bool exec(rcx=UFunction, rdx=FFrame, r8=RESULT_DECL):",
+   "  byte difficulty = read_single_byte_param(rdx)  // 0x144d2a6ae..",
+   "  al = StartNewGameWithDifficulty_impl(this=rcx[?], difficulty)  // call 0x144e13350 @0x144d2a6c3",
+   "  *r8 = al; return"
+  ],
+  "StartNewGameWithDifficulty_impl_0x144e13350": [
+   "bool impl(this, dl=difficulty):",
+   "  if byte[+0x418] != 0 or byte[+0x419] != 0: return false",
+   "  if byte[+0x3f0] == 1:",
+   "      if !Precheck_0x144e0e300(this): return false",
+   "  old_diff = byte[+0x254]",
+   "  dword[+0x1b0] = 0",
+   "  byte[+0x1d4] = 0",
+   "  if ShippingDemoFlag_0x144480680() != 0: difficulty = 0   // always 0 in shipping",
+   "  byte[+0x254] = difficulty",
+   "  ok = ResetOrTransitionCore_0x144e106f0(this)",
+   "  if !ok: byte[+0x254] = old_diff; return false",
+   "  // success: notify only (no LP write)",
+   "  owner = GetOwner_0x142f057b0(this)",
+   "  NotifyHelper_0x144e124c0(owner)",
+   "  return true"
+  ]
+ },
+ "schema": "p16-agent10-lp-start-evidence-v1",
+ "slice": "p07 B_LP_START / H5 / U05 static recovery (StartNewGameWithDifficulty initial LP)",
+ "source_policy": "Original Windows UE 5.8 shipping exe + cooked DT_PlayerLevelStatus.json only; no iOS-port artifacts used.",
+ "task": "p16",
+ "vectors": {
+  "calc_level_for_xp_boundaries": {
+   "hard": [
+    {
+     "level": 1,
+     "xp": 32
+    },
+    {
+     "level": 2,
+     "xp": 33
+    },
+    {
+     "level": 2,
+     "xp": 70
+    },
+    {
+     "level": 3,
+     "xp": 71
+    }
+   ],
+   "normal": [
+    {
+     "level": 1,
+     "xp": 0
+    },
+    {
+     "level": 1,
+     "xp": 29
+    },
+    {
+     "level": 2,
+     "xp": 30
+    },
+    {
+     "level": 2,
+     "xp": 62
+    },
+    {
+     "level": 3,
+     "xp": 63
+    },
+    {
+     "level": 4,
+     "xp": 100
+    }
+   ]
+  },
+  "fresh_new_game": [
+   {
+    "difficulty": 0,
+    "id": "fresh_new_game_difficulty_0",
+    "level": 1,
+    "lp": 0,
+    "max_lp": 0,
+    "table_present": true,
+    "xp": 0
+   },
+   {
+    "difficulty": 1,
+    "id": "fresh_new_game_difficulty_1",
+    "level": 1,
+    "lp": 0,
+    "max_lp": 0,
+    "table_present": true,
+    "xp": 0
+   },
+   {
+    "difficulty": 2,
+    "id": "fresh_new_game_difficulty_2",
+    "level": 1,
+    "lp": 0,
+    "max_lp": 0,
+    "table_present": true,
+    "xp": 0
+   },
+   {
+    "difficulty": 255,
+    "id": "fresh_new_game_difficulty_255",
+    "level": 1,
+    "lp": 0,
+    "max_lp": 0,
+    "table_present": true,
+    "xp": 0
+   }
+  ],
+  "fresh_new_game_no_table": [
+   {
+    "difficulty": 0,
+    "id": "fresh_new_game_no_table_difficulty_0",
+    "level": 1,
+    "lp": 0,
+    "max_lp": 0,
+    "table_present": false,
+    "xp": 0
+   },
+   {
+    "difficulty": 1,
+    "id": "fresh_new_game_no_table_difficulty_1",
+    "level": 1,
+    "lp": 0,
+    "max_lp": 0,
+    "table_present": false,
+    "xp": 0
+   }
+  ],
+  "fresh_thresholds": {
+   "adjacent_xp_29_mult_1_5_floor": 43,
+   "adjacent_xp_31_mult_1_5_floor": 46,
+   "xp_0_hard_mult_1_5_floor": 0,
+   "xp_0_normal_floor": 0
+  },
+  "lp_bands": {
+   "0": [
+    1,
+    2
+   ],
+   "1": [
+    3,
+    4,
+    5
+   ],
+   "2": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "3": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "lp_by_level": {
+   "1": 0,
+   "10": 3,
+   "11": 3,
+   "12": 3,
+   "13": 3,
+   "14": 3,
+   "15": 3,
+   "16": 3,
+   "17": 3,
+   "18": 3,
+   "19": 3,
+   "2": 0,
+   "20": 3,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 2,
+   "7": 2,
+   "8": 2,
+   "9": 2
+  },
+  "reset_from_old_level_5": {
+   "difficulty": 0,
+   "id": "reset_from_old_level_5_xp0",
+   "level": 1,
+   "lp": 0,
+   "max_lp": 0,
+   "table_present": true,
+   "xp": 0
+  }
+ }
+}

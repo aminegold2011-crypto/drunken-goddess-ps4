@@ -183,9 +183,25 @@ class RecordingSaveService final : public SaveService {
 // Concrete runtime state-updating services
 // ---------------------------------------------------------------------------
 
-// Audio service that records routed audio events and applies
+// Dialogue/wait service that records routed dialogue- and wait-category
+// events and applies the decoded Dialogue text_key/auto and any wait_*
+// seconds/duration properties to RuntimeState.dialogue.
+class RuntimeDialogueService final : public DialogueService {
+ public:
+  explicit RuntimeDialogueService(RuntimeState& state) : state_(state) {}
+  void on_dialogue_event(const story::OutputEvent& event) override;
+  const std::vector<story::OutputEvent>& events() const { return events_; }
+  int count_kind(std::string_view kind) const;
+
+ private:
+  RuntimeState& state_;
+  std::vector<story::OutputEvent> events_;
+};
+
+// Audio service that records routed audio events, applies
 // set_challenge_bgm_level to RuntimeState.search.challenge_bgm_level and
-// RuntimeState.challenge.bgm_game_level.
+// RuntimeState.challenge.bgm_game_level, and applies the decoded
+// play_bgm/stop_bgm/play_se/set_bgm_volume commands to RuntimeState.audio.
 class RuntimeAudioService final : public AudioService {
  public:
   explicit RuntimeAudioService(RuntimeState& state) : state_(state) {}
@@ -196,6 +212,25 @@ class RuntimeAudioService final : public AudioService {
  private:
   RuntimeState& state_;
   std::vector<story::OutputEvent> events_;
+};
+
+// Presentation service that records every routed presentation-category event
+// and applies the decoded ShowEnding/HideEnding (BCS_ChobiCommand_ShowEnding
+// 0x144d86610 / HideEnding 0x144d7f010) and fade_in/fade_out state to
+// RuntimeState.presentation.
+class RuntimePresentationService final : public PresentationService {
+ public:
+  explicit RuntimePresentationService(RuntimeState& state) : state_(state) {}
+  void on_presentation_event(RouteCategory category,
+                             const story::OutputEvent& event) override;
+  const std::vector<story::OutputEvent>& events() const { return events_; }
+  int count_kind(std::string_view kind) const;
+  int count_category(RouteCategory category) const;
+
+ private:
+  RuntimeState& state_;
+  std::vector<story::OutputEvent> events_;
+  std::vector<RouteCategory> categories_;
 };
 
 // Gameplay/level/glass/flow service applying the decoded typed commands to
@@ -209,6 +244,13 @@ class RuntimeGameplayService final : public GameplayService {
       const gameplay::search::Catalog* catalog = nullptr)
       : state_(state), catalog_(catalog) {}
   void on_gameplay_event(const story::OutputEvent& event) override;
+  // P03-C: evaluates the recovered g02/p07 overkill predicate for the Fam
+  // actor (IsFamOverkill 0x144df26b0 / GetExcessAlcohol 0x144daa4d0, margin
+  // Rule+0xec CDO 10) and stores state.battle.fam_overkill so
+  // BCS_ChobiCondition_FamOverkill reflects the current battle round.
+  // Returns the evaluated predicate.
+  bool apply_battle_overkill(int fam_intoxication, int fam_alcohol_max,
+                             const gameplay::scoring::ScoringHooks& hooks = {});
   const std::vector<std::string>& applied() const { return applied_; }
   const std::vector<story::OutputEvent>& events() const { return events_; }
   int count_kind(std::string_view kind) const;
@@ -248,10 +290,21 @@ class EventRouter {
 
   void set_dialogue_service(DialogueService* service) {
     dialogue_ = service;
+    if (dialogue_ != runtime_dialogue_) {
+      runtime_dialogue_ = nullptr;
+    }
   }
-  void set_audio_service(AudioService* service) { audio_ = service; }
+  void set_audio_service(AudioService* service) {
+    audio_ = service;
+    if (audio_ != runtime_audio_) {
+      runtime_audio_ = nullptr;
+    }
+  }
   void set_presentation_service(PresentationService* service) {
     presentation_ = service;
+    if (presentation_ != runtime_presentation_) {
+      runtime_presentation_ = nullptr;
+    }
   }
   void set_gameplay_service(GameplayService* service) { gameplay_ = service; }
   void set_save_service(SaveService* service) { save_ = service; }
@@ -263,13 +316,28 @@ class EventRouter {
   void adopt_gameplay_service(std::unique_ptr<GameplayService> service);
   void adopt_save_service(std::unique_ptr<SaveService> service);
 
-  // Creates and binds RuntimeAudioService, RuntimeGameplayService and
-  // RuntimeSaveService around `state` (catalog optional). The router owns
-  // the created services for its lifetime; returns the created gameplay
-  // service pointer for inspection.
+  // Creates and binds RuntimeDialogueService, RuntimeAudioService,
+  // RuntimePresentationService, RuntimeGameplayService and RuntimeSaveService
+  // around `state` (catalog optional). Caller-installed dialogue/audio/
+  // presentation services are preserved; services previously created by this
+  // method are recreated so they track the `state` passed here. The router
+  // owns the created services for its lifetime; returns the gameplay service
+  // reference for inspection.
   RuntimeGameplayService& bind_runtime_services(
       RuntimeState& state,
       const gameplay::search::Catalog* catalog = nullptr);
+
+  // Non-owning pointers to the concrete services created by the most recent
+  // bind_runtime_services() call while they remain the active bound services;
+  // null when the slot was already bound by the caller or was replaced via
+  // set_* / adopt_*.
+  const RuntimeDialogueService* runtime_dialogue() const {
+    return runtime_dialogue_;
+  }
+  const RuntimeAudioService* runtime_audio() const { return runtime_audio_; }
+  const RuntimePresentationService* runtime_presentation() const {
+    return runtime_presentation_;
+  }
 
   // Classifies and routes one VM OutputEvent. Returns its RouteCategory.
   RouteCategory dispatch(const story::OutputEvent& event);
@@ -289,6 +357,9 @@ class EventRouter {
   std::vector<std::unique_ptr<GameplayService>> owned_gameplay_;
   std::vector<std::unique_ptr<SaveService>> owned_save_;
 
+  RuntimeDialogueService* runtime_dialogue_ = nullptr;
+  RuntimeAudioService* runtime_audio_ = nullptr;
+  RuntimePresentationService* runtime_presentation_ = nullptr;
   RouterStats stats_;
 };
 

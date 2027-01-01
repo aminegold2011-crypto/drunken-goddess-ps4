@@ -1,4 +1,4 @@
-// r19 headless Fam runtime host (clean-room).
+// r19 headless Fam runtime host (manifest-driven over recovered Fam data).
 //
 // Wires the g04 runtime (FamCharacterRuntime + FamSequencePlayer + trick
 // cut-in builder) to the d04 renderer through FamRenderBridge, the x10

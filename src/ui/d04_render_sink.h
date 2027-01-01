@@ -47,20 +47,30 @@ public:
                                    const uint8_t* alpha) override;
     void update_alpha_texture(TextureId id, uint32_t width, uint32_t height,
                               const uint8_t* alpha) override;
+    TextureId create_rgba_texture(uint32_t width, uint32_t height,
+                                  const uint8_t* rgba) override;
+    TextureId create_texture(uint32_t width, uint32_t height, TexturePixelFormat format,
+                             const uint8_t* pixels, std::size_t size) override;
+    void update_rgba_texture(TextureId id, uint32_t width, uint32_t height,
+                             const uint8_t* rgba) override;
     void destroy_texture(TextureId id) override;
     void draw_textured_quad(const TextQuad& quad) override;
+    void draw_textured_quad_corners(const TexturedQuadCorners& quad) override;
 
 private:
     struct TextureInfo {
         uint32_t width = 0;
         uint32_t height = 0;
+        bool linear = false;  // RGBA brush textures use bilinear sampling
     };
 
     void fail(const std::string& message);
     bool expand_alpha(uint32_t width, uint32_t height, const uint8_t* alpha);
+    dg::render::PipelineId create_pipeline(dg::render::FilterMode filter);
 
     dg::render::Renderer& renderer_;
     dg::render::PipelineId pipeline_ = dg::render::kInvalidPipeline;
+    dg::render::PipelineId pipeline_linear_ = dg::render::kInvalidPipeline;
     std::unordered_map<TextureId, TextureInfo> textures_;
     std::vector<uint8_t> rgba_scratch_;
     std::string last_error_;
