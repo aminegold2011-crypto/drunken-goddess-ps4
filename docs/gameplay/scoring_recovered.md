@@ -362,7 +362,7 @@ Vectors: `H10_U14_001..013` (13) + shared H10 vectors (14 total).
 | U13 | partial | `CountUpPlayRate = CountUpLength * EndTime / Duration` fallback 1.0; duration source un-serialized | 1 | `B_BOARD_DURATION` |
 | U14 | partial | AddCoin/SetCoin helper, event scripts, `AddCoinBattleWin_C` bytecode; BustPlayer/K2 cross-check pending | 14 | `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RUNTIME_CAPTURE` |
 | U15 | resolved | AdvanceCondition, TryAdvance/SetCurrentGameLevel, key-item loss/return, challenge skip, Chobi ops, round data | 109 | — |
-| U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options precedence (F6 re-probe: exact `+0x3f0 == 1`, `+0x1b7` before `+0x1d4`/`+0x1b5`), setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body and live option-byte writer semantics unresolved | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
+| U16 | partial | Retry text resolve, `IsLevelUpOnly` byte `+0x328`, retry options precedence (F6 re-probe: exact `+0x3f0 == 1`, `+0x1b7` before `+0x1d4`/`+0x1b5`), setup/notify/apply growth; `ShowGrowthScreenLeftOnly` body unresolved; F6 producer writers statically pinned (`+0x3f0` only writer `0x144e134b7`, reset/prepare/delete writers, 16-case post-reset outcome table), live writer timing pending | 39 | `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT` |
 | U17 | partial | `GetDifficulty` reads state `+0x254`, final level forces Hard, demo forces Normal; save writer unresolved | 8 | `B_DIFFICULTY_SAVE`, `B_DIFFICULTY_FINAL_LEVEL` |
 | U18 | resolved | `MakeSignedNumberText` format `{0}{1}{2}` + sign/prefix/`AsNumber(abs)`; default `FNumberFormattingOptions::Default` (`UseGrouping=1`) groups with `,` every 3 digits for `|N| >= 1000` (`+1,234`, `-2,147,483,648`) | 10 | - |
 | U19 | partial | Rank thresholds/effective rank/required alcohol/skill-map ops; `RankAdjustmentHelper` soul writer and percent branch unresolved | 70 | `B_RANK_HELPER`, `B_RANK_PERCENT_BRANCH` |
@@ -412,6 +412,32 @@ Additional recovered detail:
   table over `(subsystem_present, challenge, continue, +0x1d4, +0x1b5)`:
   `From=NewGame?` 17, `From=Continue?` 4, `""` 11. The host policy now evaluates
   the recovered precedence via `SessionContext::retry_*` mirrors.
+  Writer side (F6 producer probe `tools/parity/fix12_agent40_retry_writers_probe.py`,
+  evidence `reports/evidence/fix12/agent-40/retry_writers_probe.json` + disasm):
+  `.rdata` name/pointer entries pin `AsyncSaveData` `0x144d1c540` → stub
+  `0x144e06500` → impl `0x144e06510`, `DeleteSaveData` `0x144d1d8a0` →
+  `0x144e09660`, `PrepareChallengeContinueFromTitle` `0x144d26330` →
+  `0x144e0df20`, `PrepareChallengeNewGameFromTitle`/`StartChallengeFromTitle`
+  `0x144d26360` → `0x144e0e010`, `PrepareNormalContinueFromTitle` `0x144d26390`
+  → `0x144e0e300`, `ResetProgressForNewGame` `0x144d273e0` → `0x144e106f0`.
+  `byte[+0x3f0]` has a single pinned writer `0x144e134b7`
+  (`mov byte[rbx+0x3f0],bpl`, same-value short circuit at `0x144e13444`, exact
+  3 direct xrefs: `0x144e0dfe8`/`0x144e0e049` call with `dl=1`,
+  `0x144e0e3c5` tail-jmps with `dl=0`). `ResetProgressForNewGame` never writes
+  `+0x3f0`; its challenge branch (`+0x3f0 == 1`) tail-jumps to `0x144e0e970`
+  and (guard `+0x419 == 0` + progress object present) clears
+  `+0x1b0..+0x1b7/+0x1b8/+0x1c0/+0x1c8/+0x1d4/+0x41c` then sets `+0x1d4=1`
+  (`""`); the generic reset clears `+0x1d4/+0x1b5/+0x1b7` and ends in
+  `From=NewGame?` unless `+0x1b4 != 0` (→ `+0x1b5=1`, `""`), `+0x1b0 != 0`
+  (helper `0x144e0e090` bounds ok → `+0x1d4=1`, `""`; bounds fail → prior
+  flags kept), or the continue tag path (`+0x1b6 != 0` and `qword[+0x1c8] != 0`
+  and `(tag & 0x10200000) == 0` → `word[+0x1b6]=0x0100`, `+0x1b7=1`,
+  `From=Continue?`). Flag-like writes inside Reset/AsyncSaveData chunkB target
+  `[subsystem+0x3d8]` (progress object) or `0x144e09c70()` and are recorded
+  separately as non-subsystem decoys. 16-case post-reset outcome table: `""` 8,
+  `From=NewGame?` 6, `From=Continue?` 2. Gameplay names/meaning for
+  `+0x1b0/+0x1b4/+0x1b6/+0x1c8` remain unassigned; live writer timing stays
+  under `B_RUNTIME_CAPTURE`.
   `ApplyGameOverGrowth` `0x144e05ce0` returns status `+0x2c=0x80`, `+0x30=-1`, sets `+0x41c=1`.
 * **U19** — `BuildRankThresholds` `0x144dcfc10`: fixed arrays cumulative-maxed and
   padded by repeating the last value; empty + non-percent duplicates `RequiredAlcohol
@@ -472,7 +498,7 @@ The JSON dossier embeds the full catalog with `title` and `next_probe` matching
 | `B_RUNTIME_CAPTURE` | cross-cutting | Integrate agent-24 live before/after save + result capture |
 | `B_AUDIO_ORDER` | U20 | Instrument `PlayManagedSE`/`StopManagedSEOfOwner` timestamps on finish/skip |
 | `B_DIFFICULTY_FINAL_LEVEL` | H3/H6/U17 | Live save at level 5 Normal: break `GetDifficulty 0x144e0aad0`, expect return 1 |
-| `B_RETRY_OPTION_BYTES` | U16 | Xref writers to subsystem `+0x1b7/+0x1d4/+0x1b5` and log at each result |
+| `B_RETRY_OPTION_BYTES` | U16 | Writers statically pinned by `tools/parity/fix12_agent40_retry_writers_probe.py` (only `+0x3f0` writer `0x144e134b7`, reset/prepare/delete writers, 16-case post-reset outcome table); remaining: live log of writer hits at each result (`B_RUNTIME_CAPTURE`) |
 | `B_BUST_BRANCH` | H10/U14 | Decode `GA_MainGameState_BustPlayer` @3285..@3921 and correlate RandomBool outcomes |
 | `B_DIFFICULTY_SAVE` | H6/U17 | Decompile save/load writer; diff live save after Normal→Hard switch |
 | `B_COIN_END_SEMANTIC` | U12 | Trigger coin change live; record `WB_Coin` PingPong End visibility |
