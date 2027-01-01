@@ -1,0 +1,7264 @@
+{
+ "probe": "fix12_agent38_progress_subsystem_writers",
+ "verdict": "PASS",
+ "exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000",
+  "size_of_image": "0x93de000"
+ },
+ "windows": [
+  {
+   "name": "subsystem_class_region_144d11460",
+   "start": "0x144d11460",
+   "end": "0x144d11d00"
+  },
+  {
+   "name": "subsystem_reset_144df8240",
+   "start": "0x144df8240",
+   "end": "0x144df8c00"
+  },
+  {
+   "name": "subsystem_methods_144e04b00",
+   "start": "0x144e04b00",
+   "end": "0x144e23000"
+  },
+  {
+   "name": "retry_impl_144e65000",
+   "start": "0x144e65000",
+   "end": "0x144e67000"
+  }
+ ],
+ "scan_fields": [
+  "0x1b5",
+  "0x1b7",
+  "0x1d4",
+  "0x3f0",
+  "0x1b0",
+  "0x1b4",
+  "0x1b6",
+  "0x1b8",
+  "0x1c0",
+  "0x1c8"
+ ],
+ "truth_fields": [
+  "0x1b5",
+  "0x1b7",
+  "0x1d4",
+  "0x3f0"
+ ],
+ "scan_summary": {
+  "total_candidates_in_text": 19914,
+  "in_scope_candidates": 212,
+  "in_scope_writes": 113,
+  "in_scope_hits": [
+   {
+    "va": "0x144d115bf",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rdi",
+    "bytes": "4889bbc0010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d115c6",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rdi",
+    "bytes": "4889bbc8010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d1160c",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1b0], rdi",
+    "bytes": "4889bbb0010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11613",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], dil",
+    "bytes": "4088bbb8010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11624",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1d4], dil",
+    "bytes": "4088bbd4010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11822",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x3f0], dil",
+    "bytes": "4088bbf0030000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11a84",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "word ptr [rbx + 0x1b0], ax",
+    "bytes": "668983b0010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11a91",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b4], eax",
+    "bytes": "8983b4010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11a97",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], al",
+    "bytes": "8883b8010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11cc3",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1b0], rcx",
+    "bytes": "48898bb0010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11cca",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1b8], rcx",
+    "bytes": "48898bb8010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11cd1",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rcx",
+    "bytes": "48898bc0010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144d11cd8",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rcx",
+    "bytes": "48898bc8010000",
+    "window": "subsystem_class_region_144d11460"
+   },
+   {
+    "va": "0x144df8730",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rdi + 0x3f0], r13d",
+    "bytes": "4489aff0030000",
+    "window": "subsystem_reset_144df8240"
+   },
+   {
+    "va": "0x144df8855",
+    "fields": [
+     "0x1b5"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rax + 0x1b5], r13b",
+    "bytes": "4438a8b5010000",
+    "window": "subsystem_reset_144df8240"
+   },
+   {
+    "va": "0x144df886e",
+    "fields": [
+     "0x1b5"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b5], r13b",
+    "bytes": "4488abb5010000",
+    "window": "subsystem_reset_144df8240"
+   },
+   {
+    "va": "0x144e05cff",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x1b8], sil",
+    "bytes": "4038b1b8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e05d08",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x1b6], sil",
+    "bytes": "4038b1b6010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e05d11",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rcx + 0x1c8]",
+    "bytes": "488b81c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e05d61",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c8]",
+    "bytes": "488b97c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0603b",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rdi + 0x1c8]",
+    "bytes": "8b87c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e06045",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c8], eax",
+    "bytes": "408981c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e06066",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rdi + 0x1c0]",
+    "bytes": "8b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0606c",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c0], eax",
+    "bytes": "8981c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e061f2",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1d4], eax",
+    "bytes": "8981d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e06219",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b4], eax",
+    "bytes": "8981b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e065af",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], bpl",
+    "bytes": "4038abf0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e066b1",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c0], eax",
+    "bytes": "8981c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e066d7",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c8], eax",
+    "bytes": "8981c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e06789",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rax + 0x1b4], ecx",
+    "bytes": "8988b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0687d",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1d4], eax",
+    "bytes": "8981d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e069af",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], 1",
+    "bytes": "80bbf003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e069db",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], 1",
+    "bytes": "80bbf003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e082bd",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rdi",
+    "bytes": "4889bbc0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e08b02",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1b0], r15",
+    "bytes": "4c89b9b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e08b10",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], r15b",
+    "bytes": "4488b9b8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e08b1a",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], r15",
+    "bytes": "4c89b9c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e08b21",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c0], r15",
+    "bytes": "4c89b9c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e08b28",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1d4], r15b",
+    "bytes": "4488b9d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e09330",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "read",
+    "mnemonic": "movzx",
+    "op_str": "eax, byte ptr [rcx + 0x1d4]",
+    "bytes": "0fb681d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e09337",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1d4], 0",
+    "bytes": "c681d401000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0966f",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1b0], rbp",
+    "bytes": "4889a9b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e09676",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], bpl",
+    "bytes": "4088a9b8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0967d",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], rbp",
+    "bytes": "4889a9c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e09684",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c0], rbp",
+    "bytes": "4889a9c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0968b",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1d4], bpl",
+    "bytes": "4088a9d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e096ac",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], 1",
+    "bytes": "80b9f003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e09c87",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], 0",
+    "bytes": "80b9f003000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e09ccb",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], 0",
+    "bytes": "80bbf003000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0a07c",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], al",
+    "bytes": "3881f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0a0c0",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], 0",
+    "bytes": "80b9f003000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0a51c",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rsi + 0x3f0], 1",
+    "bytes": "80bef003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bd22",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b0], eax",
+    "bytes": "8981b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bd28",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b4], al",
+    "bytes": "8881b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bd2e",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b6], al",
+    "bytes": "8881b6010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bd34",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], al",
+    "bytes": "8881b8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bd3a",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], rax",
+    "bytes": "488981c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bdbc",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], r10b",
+    "bytes": "443891f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bf1c",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], r8b",
+    "bytes": "443881f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bf7c",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], al",
+    "bytes": "3881f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bfac",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], al",
+    "bytes": "3881f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0bfdc",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], al",
+    "bytes": "3881f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c00c",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], r8b",
+    "bytes": "443881f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c332",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], bl",
+    "bytes": "3899f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c353",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x1b0], 0",
+    "bytes": "80bbb001000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c382",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], 1",
+    "bytes": "80bbf003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c3d0",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], al",
+    "bytes": "3883f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c48c",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], al",
+    "bytes": "3881f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c835",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], 0",
+    "bytes": "48c783c001000000000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c840",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b4], 0",
+    "bytes": "c783b401000000000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c84a",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], 0",
+    "bytes": "48c783c801000000000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0c855",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], 0",
+    "bytes": "c683b801000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0d169",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], dil",
+    "bytes": "4038b9f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0d193",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x1b0], 0",
+    "bytes": "80bfb001000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0d1ac",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], al",
+    "bytes": "3883f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0d1c8",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rax + 0x1b0], 1",
+    "bytes": "c680b001000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0d5d2",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x1b8], 0",
+    "bytes": "80bbb801000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0d5e8",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], 1",
+    "bytes": "c683b801000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0d821",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x3f0], al",
+    "bytes": "3887f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0dda5",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x3f0], dl",
+    "bytes": "3897f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0df47",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], 1",
+    "bytes": "80bbf003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0e2a7",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1d4], 1",
+    "bytes": "c683d401000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0e326",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], al",
+    "bytes": "3883f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0e992",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], 1",
+    "bytes": "80bbf003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0ea03",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], al",
+    "bytes": "3883f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0ea17",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rax + 0x1b4]",
+    "bytes": "8b80b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0ea8a",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rax + 0x1b8], cl",
+    "bytes": "8888b8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0eaf5",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1d4], 1",
+    "bytes": "c683d401000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f164",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rax + 0x1b4], ecx",
+    "bytes": "8988b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f808",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b0], edx",
+    "bytes": "8991b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f812",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b4], 0",
+    "bytes": "c681b401000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f819",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b6], 0",
+    "bytes": "c681b601000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f820",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], 0",
+    "bytes": "c681b801000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f827",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], 0",
+    "bytes": "48c781c801000000000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f842",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b4], 1",
+    "bytes": "c681b401000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f849",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], rax",
+    "bytes": "488981c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f850",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b0], eax",
+    "bytes": "8981b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f856",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b6], 0",
+    "bytes": "c681b601000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f85d",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], 0",
+    "bytes": "c681b801000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f87a",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rcx + 0x1c0]",
+    "bytes": "488b81c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f8d0",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdi, qword ptr [rbx + 0x1c0]",
+    "bytes": "488bbbc0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f8e5",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b4], 1",
+    "bytes": "c683b401000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f8ec",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b6], bpl",
+    "bytes": "4088abb6010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f8f3",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], bpl",
+    "bytes": "4088abb8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f8fa",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rbp",
+    "bytes": "4889abc8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f901",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], ebp",
+    "bytes": "89abb0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f94d",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rdi",
+    "bytes": "4889bbc8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f964",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rsi, qword ptr [rbx + 0x1c8]",
+    "bytes": "488bb3c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f96b",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b6], 1",
+    "bytes": "c683b601000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f972",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], 1",
+    "bytes": "c683b801000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f979",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b4], bpl",
+    "bytes": "4088abb4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0f980",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], ebp",
+    "bytes": "89abb0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fa2d",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rsi + 0x1c8]",
+    "bytes": "8b86c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fa33",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c8], eax",
+    "bytes": "8981c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fa53",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rsi + 0x1c0]",
+    "bytes": "8b86c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fa59",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c0], eax",
+    "bytes": "8981c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fbcb",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1d4], eax",
+    "bytes": "8981d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fbf2",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b4], eax",
+    "bytes": "8981b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fcd0",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b4], 1",
+    "bytes": "c683b401000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fcd7",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b6], bpl",
+    "bytes": "4088abb6010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fcde",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], bpl",
+    "bytes": "4088abb8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fce5",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rbp",
+    "bytes": "4889abc8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fcec",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], ebp",
+    "bytes": "89abb0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fd14",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], 0",
+    "bytes": "c681b801000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fd66",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rdi",
+    "bytes": "4889bbc8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fdb2",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rbx + 0x1c8]",
+    "bytes": "488b93c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fdc8",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rbx + 0x1c8]",
+    "bytes": "488b83c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fdd6",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b6], cl",
+    "bytes": "888bb6010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fddc",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b4], 0",
+    "bytes": "c683b401000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e0fde3",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], 0",
+    "bytes": "c783b001000000000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10711",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x3f0], 1",
+    "bytes": "80bff003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10746",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "edx, dword ptr [rdi + 0x1b0]",
+    "bytes": "8b97b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10750",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "word ptr [rdi + 0x1b6], si",
+    "bytes": "6689b7b6010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1075a",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1b8], sil",
+    "bytes": "4088b7b8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10761",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rdi + 0x1c8], rsi",
+    "bytes": "4889b7c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10768",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rdi + 0x1b0], esi",
+    "bytes": "89b7b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10788",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x1b6], sil",
+    "bytes": "4038b7b6010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10795",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c8]",
+    "bytes": "488b87c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e107df",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "read",
+    "mnemonic": "movzx",
+    "op_str": "ebx, byte ptr fs:[rdi + 0x1b8]",
+    "bytes": "640fb69fb8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e107ea",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c8]",
+    "bytes": "488b97c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e107f5",
+    "fields": [
+     "0x1b6"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "word ptr [rdi + 0x1b6], 0x100",
+    "bytes": "66c787b60100000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e107fe",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1d4], sil",
+    "bytes": "4088b7d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10805",
+    "fields": [
+     "0x1b5"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1b5], sil",
+    "bytes": "4088b7b5010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1080c",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1b8], sil",
+    "bytes": "4088b7b8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10828",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rdi + 0x1c8], rsi",
+    "bytes": "4889b7c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10844",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1d4], sil",
+    "bytes": "4088b7d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1084b",
+    "fields": [
+     "0x1b7"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1b7], sil",
+    "bytes": "4088b7b7010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10852",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x1b4], sil",
+    "bytes": "4038b7b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1085f",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10866",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "word ptr [rdi + 0x1b4], 0x100",
+    "bytes": "66c787b40100000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e108e8",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e108f5",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10909",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10931",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "40488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10946",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10961",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1096f",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rax + 0x1c8]",
+    "bytes": "8b80c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10975",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c8], eax",
+    "bytes": "8981c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1097b",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10995",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e109a3",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rax + 0x1c0]",
+    "bytes": "8b80c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e109a9",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c0], eax",
+    "bytes": "8981c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e109af",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e109c9",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e109e3",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10a04",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10a25",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10a46",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10a67",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10a88",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10aa9",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10aca",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b97c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10aeb",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10b0d",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10b28",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rax, qword ptr [rdi + 0x1c0]",
+    "bytes": "488b87c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10b63",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1d4], eax",
+    "bytes": "8981d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10b8a",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b4], eax",
+    "bytes": "8981b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10ca9",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rdi + 0x1c8], rsi",
+    "bytes": "4889b7c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10cb0",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rdi + 0x1c0], rsi",
+    "bytes": "4889b7c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e10d17",
+    "fields": [
+     "0x1b5"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "word ptr [rdi + 0x1b5], si",
+    "bytes": "6689b7b5010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e11124",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rax + 0x1b0], sil",
+    "bytes": "4038b0b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e112b1",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x3f0], sil",
+    "bytes": "4038b7f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e112d4",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x3f0], sil",
+    "bytes": "4038b7f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e113b4",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x3f0], 0",
+    "bytes": "80bff003000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1147a",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rax + 0x1b0], cl",
+    "bytes": "428888b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1148e",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b4], eax",
+    "bytes": "8981b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e115de",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], dil",
+    "bytes": "4038bbf0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e11b3e",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rdx + 0x1d4]",
+    "bytes": "8b82d4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e11b98",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rax + 0x1b4]",
+    "bytes": "8b80b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e11bd1",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "edi, dword ptr [rax + 0x1c0]",
+    "bytes": "8bb8c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e11c14",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rdx + 0x1c8]",
+    "bytes": "8b82c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1337a",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rcx + 0x3f0], 1",
+    "bytes": "80b9f003000001",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1339f",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], ebp",
+    "bytes": "89abb0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e133a5",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1d4], bpl",
+    "bytes": "4088abd4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e13444",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "movzx",
+    "op_str": "eax, byte ptr [rcx + 0x3f0]",
+    "bytes": "0fb681f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e134b7",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x3f0], bpl",
+    "bytes": "4088abf0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e13556",
+    "fields": [
+     "0x3f0"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x3f0], al",
+    "bytes": "3883f0030000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1356a",
+    "fields": [
+     "0x1b4"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "eax, dword ptr [rax + 0x1b4]",
+    "bytes": "8b80b4010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e17304",
+    "fields": [
+     "0x1b8"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rdi + 0x1b8], 0",
+    "bytes": "80bfb801000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e187bf",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rcx + 0x1c0]",
+    "bytes": "488b91c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e187da",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rbx + 0x1c8]",
+    "bytes": "488b93c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e187e3",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rsi",
+    "bytes": "4889b3c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e18802",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rsi",
+    "bytes": "4889b3c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1b44e",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rbx + 0x1c0]",
+    "bytes": "488b93c0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1b481",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "read",
+    "mnemonic": "mov",
+    "op_str": "rdx, qword ptr [rbx + 0x1c8]",
+    "bytes": "488b93c8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1b48b",
+    "fields": [
+     "0x1c0"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rcx",
+    "bytes": "48898bc0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1b4c1",
+    "fields": [
+     "0x1c8"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rcx",
+    "bytes": "48898bc8010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1e476",
+    "fields": [
+     "0x1b7"
+    ],
+    "access": "write",
+    "mnemonic": "mov",
+    "op_str": "byte ptr [r15 + 0x1b7], 0",
+    "bytes": "41c687b701000000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e1f4e9",
+    "fields": [
+     "0x1b0"
+    ],
+    "access": "read",
+    "mnemonic": "lea",
+    "op_str": "r14, [rcx + 0x1b0]",
+    "bytes": "4c8db1b0010000",
+    "window": "subsystem_methods_144e04b00"
+   },
+   {
+    "va": "0x144e65ac2",
+    "fields": [
+     "0x1b7"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x1b7], r14b",
+    "bytes": "4438b3b7010000",
+    "window": "retry_impl_144e65000"
+   },
+   {
+    "va": "0x144e65ad9",
+    "fields": [
+     "0x1d4"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x1d4], r14b",
+    "bytes": "4438b3d4010000",
+    "window": "retry_impl_144e65000"
+   },
+   {
+    "va": "0x144e65ae2",
+    "fields": [
+     "0x1b5"
+    ],
+    "access": "read",
+    "mnemonic": "cmp",
+    "op_str": "byte ptr [rbx + 0x1b5], r14b",
+    "bytes": "4438b3b5010000",
+    "window": "retry_impl_144e65000"
+   }
+  ]
+ },
+ "ledger_summary": {
+  "entries": 113,
+  "ok": 113,
+  "errors": [],
+  "by_base": {
+   "save_object": 22,
+   "subsystem_this": 81,
+   "subsystem_this_via_getter": 2,
+   "unresolved_other_object": 8
+  },
+  "truth_field_writers": {
+   "0x1b5": {
+    "attributed": [
+     {
+      "va": "0x144d1160c",
+      "base": "subsystem_this",
+      "value": "0 (rdi)",
+      "func": "0x144d11460",
+      "label": "ctor"
+     },
+     {
+      "va": "0x144e08b02",
+      "base": "subsystem_this",
+      "value": "0 (r15)",
+      "func": "0x144e08ae0",
+      "label": "state init/reset 0x144e08ae0"
+     },
+     {
+      "va": "0x144e0c840",
+      "base": "subsystem_this",
+      "value": "0",
+      "func": "0x144e0c790",
+      "label": "save-object setter 0x144e0c790"
+     },
+     {
+      "va": "0x144e0966f",
+      "base": "subsystem_this",
+      "value": "0 (rbp)",
+      "func": "0x144e09660",
+      "label": "DeleteSaveData"
+     },
+     {
+      "va": "0x144e10805",
+      "base": "subsystem_this",
+      "value": "sil (0)",
+      "func": "0x144e106f0",
+      "label": "ResetProgressForNewGame (path D, save clone)"
+     },
+     {
+      "va": "0x144e10866",
+      "base": "subsystem_this",
+      "value": "word 0x100: +0x1b4=0, +0x1b5=1 (block flag 2 SET)",
+      "func": "0x144e106f0",
+      "label": "ResetProgressForNewGame (path E, +1b4!=0)"
+     },
+     {
+      "va": "0x144e10d17",
+      "base": "subsystem_this",
+      "value": "si (0): word +0x1b5 clears +0x1b5 and +0x1b6",
+      "func": "0x144e106f0",
+      "label": "ResetProgressForNewGame (0x144e10d07 chunk)"
+     },
+     {
+      "va": "0x144df886e",
+      "base": "subsystem_this_via_getter",
+      "value": "r13b (0)",
+      "func": "0x144df8240",
+      "label": "world/save tick 0x144df8240 (chained funclet 0x144df841a)"
+     }
+    ],
+    "non_subsystem": [
+     {
+      "va": "0x144d11a91",
+      "base": "unresolved_other_object",
+      "value": "eax",
+      "func": "0x144d11930"
+     },
+     {
+      "va": "0x144d11cc3",
+      "base": "unresolved_other_object",
+      "value": "rcx (0)",
+      "func": "0x144d11ba0"
+     },
+     {
+      "va": "0x144e06219",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x260]",
+      "func": "0x144e05f80"
+     },
+     {
+      "va": "0x144e06789",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x260]",
+      "func": "0x144e06510"
+     },
+     {
+      "va": "0x144e0f164",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x260]",
+      "func": "0x144e0f100"
+     },
+     {
+      "va": "0x144e0fbf2",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x260]",
+      "func": "0x144e0f870"
+     },
+     {
+      "va": "0x144e10b8a",
+      "base": "save_object",
+      "value": "copy of subsystem [rdi+0x260]",
+      "func": "0x144e106f0"
+     },
+     {
+      "va": "0x144e1148e",
+      "base": "save_object",
+      "value": "copy of subsystem [rdi+0x260]",
+      "func": "0x144e106f0"
+     }
+    ]
+   },
+   "0x1b7": {
+    "attributed": [
+     {
+      "va": "0x144d1160c",
+      "base": "subsystem_this",
+      "value": "0 (rdi)",
+      "func": "0x144d11460",
+      "label": "ctor"
+     },
+     {
+      "va": "0x144e08b02",
+      "base": "subsystem_this",
+      "value": "0 (r15)",
+      "func": "0x144e08ae0",
+      "label": "state init/reset 0x144e08ae0"
+     },
+     {
+      "va": "0x144e0c840",
+      "base": "subsystem_this",
+      "value": "0",
+      "func": "0x144e0c790",
+      "label": "save-object setter 0x144e0c790"
+     },
+     {
+      "va": "0x144e0966f",
+      "base": "subsystem_this",
+      "value": "0 (rbp)",
+      "func": "0x144e09660",
+      "label": "DeleteSaveData"
+     },
+     {
+      "va": "0x144e10750",
+      "base": "subsystem_this",
+      "value": "si (0): word +0x1b6 clears +0x1b6 and +0x1b7",
+      "func": "0x144e106f0",
+      "label": "ResetProgressForNewGame (path C, +1b0!=0)"
+     },
+     {
+      "va": "0x144e107f5",
+      "base": "subsystem_this",
+      "value": "word 0x100: +0x1b6=0, +0x1b7=1 (continue flag SET)",
+      "func": "0x144e106f0",
+      "label": "ResetProgressForNewGame (path D, save clone)"
+     },
+     {
+      "va": "0x144e1084b",
+      "base": "subsystem_this",
+      "value": "sil (0)",
+      "func": "0x144e106f0",
+      "label": "ResetProgressForNewGame (boundary 0x144e10844)"
+     },
+     {
+      "va": "0x144e1e476",
+      "base": "subsystem_this_via_getter",
+      "value": "0",
+      "func": "0x144e1e040",
+      "label": "retry consume 0x144e1e040 (chained funclet 0x144e1e386)"
+     }
+    ],
+    "non_subsystem": [
+     {
+      "va": "0x144d11a91",
+      "base": "unresolved_other_object",
+      "value": "eax",
+      "func": "0x144d11930"
+     },
+     {
+      "va": "0x144d11cc3",
+      "base": "unresolved_other_object",
+      "value": "rcx (0)",
+      "func": "0x144d11ba0"
+     },
+     {
+      "va": "0x144e06219",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x260]",
+      "func": "0x144e05f80"
+     },
+     {
+      "va": "0x144e06789",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x260]",
+      "func": "0x144e06510"
+     },
+     {
+      "va": "0x144e0f164",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x260]",
+      "func": "0x144e0f100"
+     },
+     {
+      "va": "0x144e0fbf2",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x260]",
+      "func": "0x144e0f870"
+     },
+     {
+      "va": "0x144e10b8a",
+      "base": "save_object",
+      "value": "copy of subsystem [rdi+0x260]",
+      "func": "0x144e106f0"
+     },
+     {
+      "va": "0x144e1148e",
+      "base": "save_object",
+      "value": "copy of subsystem [rdi+0x260]",
+      "func": "0x144e106f0"
+     }
+    ]
+   },
+   "0x1d4": {
+    "attributed": [
+     {
+      "va": "0x144d11624",
+      "base": "subsystem_this",
+      "value": "0 (dil)",
+      "func": "0x144d11460",
+      "label": "ctor"
+     },
+     {
+      "va": "0x144e08b28",
+      "base": "subsystem_this",
+      "value": "0 (r15b)",
+      "func": "0x144e08ae0",
+      "label": "state init/reset 0x144e08ae0"
+     },
+     {
+      "va": "0x144e0968b",
+      "base": "subsystem_this",
+      "value": "0 (bpl)",
+      "func": "0x144e09660",
+      "label": "DeleteSaveData"
+     },
+     {
+      "va": "0x144e09337",
+      "base": "subsystem_this",
+      "value": "0 (returns previous byte in eax)",
+      "func": "0x144e09330",
+      "label": "atomic read-and-clear +0x1d4"
+     },
+     {
+      "va": "0x144e0e2a7",
+      "base": "subsystem_this",
+      "value": "1",
+      "func": "0x144e0e090",
+      "label": "reset path 0x144e0e090"
+     },
+     {
+      "va": "0x144e0eaf5",
+      "base": "subsystem_this",
+      "value": "1",
+      "func": "0x144e0e970",
+      "label": "challenge retry reset 0x144e0e970"
+     },
+     {
+      "va": "0x144e107fe",
+      "base": "subsystem_this",
+      "value": "sil (0)",
+      "func": "0x144e106f0",
+      "label": "ResetProgressForNewGame (path D, save clone)"
+     },
+     {
+      "va": "0x144e10844",
+      "base": "subsystem_this",
+      "value": "sil (0)",
+      "func": "0x144e106f0",
+      "label": "ResetProgressForNewGame (boundary 0x144e10844)"
+     },
+     {
+      "va": "0x144e133a5",
+      "base": "subsystem_this",
+      "value": "bpl (0)",
+      "func": "0x144e13350",
+      "label": "StartNewGameWithDifficulty"
+     }
+    ],
+    "non_subsystem": [
+     {
+      "va": "0x144e061f2",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x250]",
+      "func": "0x144e05f80"
+     },
+     {
+      "va": "0x144e0687d",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x250]",
+      "func": "0x144e06510"
+     },
+     {
+      "va": "0x144e0fbcb",
+      "base": "save_object",
+      "value": "copy of subsystem [rbx+0x250]",
+      "func": "0x144e0f870"
+     },
+     {
+      "va": "0x144e10b63",
+      "base": "save_object",
+      "value": "copy of subsystem [rdi+0x250]",
+      "func": "0x144e106f0"
+     }
+    ]
+   },
+   "0x3f0": {
+    "attributed": [
+     {
+      "va": "0x144d11822",
+      "base": "subsystem_this",
+      "value": "0 (dil)",
+      "func": "0x144d11460",
+      "label": "ctor"
+     },
+     {
+      "va": "0x144e134b7",
+      "base": "subsystem_this",
+      "value": "bpl (zero-extended dl argument, movzx ebp,dl at 0x144e13432)",
+      "func": "0x144e13420",
+      "label": "challenge flag setter 0x144e13420"
+     }
+    ],
+    "non_subsystem": [
+     {
+      "va": "0x144df8730",
+      "base": "unresolved_other_object",
+      "value": "r13d (0)",
+      "func": "0x144df8240"
+     }
+    ]
+   }
+  },
+  "uncovered_in_scope_writes": [],
+  "truth_field_scan_coverage": {
+   "0x1b5": {
+    "scan_writes": 3,
+    "ledger_entries": 16,
+    "uncovered": []
+   },
+   "0x1b7": {
+    "scan_writes": 2,
+    "ledger_entries": 16,
+    "uncovered": []
+   },
+   "0x1d4": {
+    "scan_writes": 13,
+    "ledger_entries": 13,
+    "uncovered": []
+   },
+   "0x3f0": {
+    "scan_writes": 3,
+    "ledger_entries": 3,
+    "uncovered": []
+   }
+  }
+ },
+ "ledger": [
+  {
+   "va": "0x144d115bf",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (rdi)",
+   "func": "0x144d11460",
+   "label": "ctor",
+   "bytes": "4889bbc0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rdi",
+    "base": "rbx",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144d11460",
+    "end": "0x144d11922",
+    "unwind": "0x148175a1c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144d1146a",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144d11472",
+     "bytes": "33ff",
+     "note": "xor edi,edi (0)"
+    }
+   ],
+   "scan_va": "0x144d115bf",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "payload ptr cleared",
+   "ok": true
+  },
+  {
+   "va": "0x144d115c6",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (rdi)",
+   "func": "0x144d11460",
+   "label": "ctor",
+   "bytes": "4889bbc8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rdi",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144d11460",
+    "end": "0x144d11922",
+    "unwind": "0x148175a1c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144d1146a",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144d11472",
+     "bytes": "33ff",
+     "note": "xor edi,edi (0)"
+    }
+   ],
+   "scan_va": "0x144d115c6",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "payload ptr cleared",
+   "ok": true
+  },
+  {
+   "va": "0x144d1160c",
+   "field": "0x1b0",
+   "width": 8,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3",
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (rdi)",
+   "func": "0x144d11460",
+   "label": "ctor",
+   "bytes": "4889bbb0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1b0], rdi",
+    "base": "rbx",
+    "disp": 432,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144d11460",
+    "end": "0x144d11922",
+    "unwind": "0x148175a1c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144d1146a",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144d11472",
+     "bytes": "33ff",
+     "note": "xor edi,edi (0)"
+    }
+   ],
+   "scan_va": "0x144d1160c",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "qword +0x1b0 covers +0x1b0..+0x1b7: clears +0x1b4/+0x1b5/+0x1b6/+0x1b7",
+   "ok": true
+  },
+  {
+   "va": "0x144d11613",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (dil)",
+   "func": "0x144d11460",
+   "label": "ctor",
+   "bytes": "4088bbb8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], dil",
+    "base": "rbx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144d11460",
+    "end": "0x144d11922",
+    "unwind": "0x148175a1c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144d1146a",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144d11472",
+     "bytes": "33ff",
+     "note": "xor edi,edi (0)"
+    }
+   ],
+   "scan_va": "0x144d11613",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144d11624",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (dil)",
+   "func": "0x144d11460",
+   "label": "ctor",
+   "bytes": "4088bbd4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1d4], dil",
+    "base": "rbx",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144d11460",
+    "end": "0x144d11922",
+    "unwind": "0x148175a1c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144d1146a",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144d11472",
+     "bytes": "33ff",
+     "note": "xor edi,edi (0)"
+    }
+   ],
+   "scan_va": "0x144d11624",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "block flag 1 cleared",
+   "ok": true
+  },
+  {
+   "va": "0x144d11822",
+   "field": "0x3f0",
+   "width": 1,
+   "covers": [
+    "0x3f0"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (dil)",
+   "func": "0x144d11460",
+   "label": "ctor",
+   "bytes": "4088bbf0030000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x3f0], dil",
+    "base": "rbx",
+    "disp": 1008,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144d11460",
+    "end": "0x144d11922",
+    "unwind": "0x148175a1c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144d1146a",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144d11472",
+     "bytes": "33ff",
+     "note": "xor edi,edi (0)"
+    }
+   ],
+   "scan_va": "0x144d11822",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "challenge flag cleared",
+   "ok": true
+  },
+  {
+   "va": "0x144e08b02",
+   "field": "0x1b0",
+   "width": 8,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3",
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (r15)",
+   "func": "0x144e08ae0",
+   "label": "state init/reset 0x144e08ae0",
+   "bytes": "4c89b9b0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1b0], r15",
+    "base": "rcx",
+    "disp": 432,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e08ae0",
+    "end": "0x144e08f98",
+    "unwind": "0x14817aba8",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e08af8",
+     "bytes": "4533ff",
+     "note": "xor r15d,r15d (0)"
+    }
+   ],
+   "scan_va": "0x144e08b02",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "qword +0x1b0 clears +0x1b0..+0x1b7 incl +0x1b4/+0x1b5/+0x1b6/+0x1b7; called from 0x144e0c790, 0x144e0e970, 0x144e11540, 0x144e13420",
+   "ok": true
+  },
+  {
+   "va": "0x144e08b10",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (r15b)",
+   "func": "0x144e08ae0",
+   "label": "state init/reset 0x144e08ae0",
+   "bytes": "4488b9b8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], r15b",
+    "base": "rcx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e08ae0",
+    "end": "0x144e08f98",
+    "unwind": "0x14817aba8",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e08af8",
+     "bytes": "4533ff",
+     "note": "xor r15d,r15d (0)"
+    }
+   ],
+   "scan_va": "0x144e08b10",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e08b1a",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (r15)",
+   "func": "0x144e08ae0",
+   "label": "state init/reset 0x144e08ae0",
+   "bytes": "4c89b9c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], r15",
+    "base": "rcx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e08ae0",
+    "end": "0x144e08f98",
+    "unwind": "0x14817aba8",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e08af8",
+     "bytes": "4533ff",
+     "note": "xor r15d,r15d (0)"
+    }
+   ],
+   "scan_va": "0x144e08b1a",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e08b21",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (r15)",
+   "func": "0x144e08ae0",
+   "label": "state init/reset 0x144e08ae0",
+   "bytes": "4c89b9c0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c0], r15",
+    "base": "rcx",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e08ae0",
+    "end": "0x144e08f98",
+    "unwind": "0x14817aba8",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e08af8",
+     "bytes": "4533ff",
+     "note": "xor r15d,r15d (0)"
+    }
+   ],
+   "scan_va": "0x144e08b21",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e08b28",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (r15b)",
+   "func": "0x144e08ae0",
+   "label": "state init/reset 0x144e08ae0",
+   "bytes": "4488b9d4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1d4], r15b",
+    "base": "rcx",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e08ae0",
+    "end": "0x144e08f98",
+    "unwind": "0x14817aba8",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e08af8",
+     "bytes": "4533ff",
+     "note": "xor r15d,r15d (0)"
+    }
+   ],
+   "scan_va": "0x144e08b28",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "block flag 1 cleared",
+   "ok": true
+  },
+  {
+   "va": "0x144e0c835",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0c790",
+   "label": "save-object setter 0x144e0c790",
+   "bytes": "48c783c001000000000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], 0",
+    "base": "rbx",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e0c790",
+    "end": "0x144e0c8f5",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0c7a4",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e0c835",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "payload ptr cleared",
+   "ok": true
+  },
+  {
+   "va": "0x144e0c840",
+   "field": "0x1b4",
+   "width": 4,
+   "covers": [
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0c790",
+   "label": "save-object setter 0x144e0c790",
+   "bytes": "c783b401000000000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b4], 0",
+    "base": "rbx",
+    "disp": 436,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0c790",
+    "end": "0x144e0c8f5",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0c7a4",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e0c840",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "dword +0x1b4 covers +0x1b4..+0x1b7: clears +0x1b4/+0x1b5/+0x1b6/+0x1b7",
+   "ok": true
+  },
+  {
+   "va": "0x144e0c84a",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0c790",
+   "label": "save-object setter 0x144e0c790",
+   "bytes": "48c783c801000000000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], 0",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e0c790",
+    "end": "0x144e0c8f5",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0c7a4",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e0c84a",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0c855",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0c790",
+   "label": "save-object setter 0x144e0c790",
+   "bytes": "c683b801000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], 0",
+    "base": "rbx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0c790",
+    "end": "0x144e0c8f5",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0c7a4",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e0c855",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0966f",
+   "field": "0x1b0",
+   "width": 8,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3",
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (rbp)",
+   "func": "0x144e09660",
+   "label": "DeleteSaveData",
+   "bytes": "4889a9b0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1b0], rbp",
+    "base": "rcx",
+    "disp": 432,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e09660",
+    "end": "0x144e096c2",
+    "unwind": "0x1481a043c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0966a",
+     "bytes": "33ed",
+     "note": "xor ebp,ebp (0)"
+    },
+    {
+     "va": "0x144e0966c",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e0966f",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "qword +0x1b0 clears +0x1b0..+0x1b7 incl +0x1b4/+0x1b5/+0x1b6/+0x1b7",
+   "ok": true
+  },
+  {
+   "va": "0x144e09676",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (bpl)",
+   "func": "0x144e09660",
+   "label": "DeleteSaveData",
+   "bytes": "4088a9b8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], bpl",
+    "base": "rcx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e09660",
+    "end": "0x144e096c2",
+    "unwind": "0x1481a043c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0966a",
+     "bytes": "33ed",
+     "note": "xor ebp,ebp (0)"
+    }
+   ],
+   "scan_va": "0x144e09676",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0967d",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (rbp)",
+   "func": "0x144e09660",
+   "label": "DeleteSaveData",
+   "bytes": "4889a9c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], rbp",
+    "base": "rcx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e09660",
+    "end": "0x144e096c2",
+    "unwind": "0x1481a043c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0966a",
+     "bytes": "33ed",
+     "note": "xor ebp,ebp (0)"
+    }
+   ],
+   "scan_va": "0x144e0967d",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e09684",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (rbp)",
+   "func": "0x144e09660",
+   "label": "DeleteSaveData",
+   "bytes": "4889a9c0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c0], rbp",
+    "base": "rcx",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e09660",
+    "end": "0x144e096c2",
+    "unwind": "0x1481a043c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0966a",
+     "bytes": "33ed",
+     "note": "xor ebp,ebp (0)"
+    }
+   ],
+   "scan_va": "0x144e09684",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0968b",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (bpl)",
+   "func": "0x144e09660",
+   "label": "DeleteSaveData",
+   "bytes": "4088a9d4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1d4], bpl",
+    "base": "rcx",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e09660",
+    "end": "0x144e096c2",
+    "unwind": "0x1481a043c",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0966a",
+     "bytes": "33ed",
+     "note": "xor ebp,ebp (0)"
+    }
+   ],
+   "scan_va": "0x144e0968b",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "block flag 1 cleared",
+   "ok": true
+  },
+  {
+   "va": "0x144e0bd22",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (eax)",
+   "func": "0x144e0bd20",
+   "label": "leaf 0x144e0bd20",
+   "bytes": "8981b0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b0], eax",
+    "base": "rcx",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": null,
+   "base_evidence": [
+    {
+     "va": "0x144e0bd20",
+     "bytes": "33c0",
+     "note": "xor eax,eax (0)"
+    }
+   ],
+   "scan_va": "0x144e0bd22",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "dword +0x1b0 clears +0x1b0..+0x1b3 only",
+   "ok": true
+  },
+  {
+   "va": "0x144e0bd28",
+   "field": "0x1b4",
+   "width": 1,
+   "covers": [
+    "0x1b4"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (al)",
+   "func": "0x144e0bd20",
+   "label": "leaf 0x144e0bd20",
+   "bytes": "8881b4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b4], al",
+    "base": "rcx",
+    "disp": 436,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [
+    {
+     "va": "0x144e0bd20",
+     "bytes": "33c0",
+     "note": "xor eax,eax (0)"
+    }
+   ],
+   "scan_va": "0x144e0bd28",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0bd2e",
+   "field": "0x1b6",
+   "width": 1,
+   "covers": [
+    "0x1b6"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (al)",
+   "func": "0x144e0bd20",
+   "label": "leaf 0x144e0bd20",
+   "bytes": "8881b6010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b6], al",
+    "base": "rcx",
+    "disp": 438,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [
+    {
+     "va": "0x144e0bd20",
+     "bytes": "33c0",
+     "note": "xor eax,eax (0)"
+    }
+   ],
+   "scan_va": "0x144e0bd2e",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0bd34",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (al)",
+   "func": "0x144e0bd20",
+   "label": "leaf 0x144e0bd20",
+   "bytes": "8881b8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], al",
+    "base": "rcx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [
+    {
+     "va": "0x144e0bd20",
+     "bytes": "33c0",
+     "note": "xor eax,eax (0)"
+    }
+   ],
+   "scan_va": "0x144e0bd34",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0bd3a",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (rax)",
+   "func": "0x144e0bd20",
+   "label": "leaf 0x144e0bd20",
+   "bytes": "488981c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], rax",
+    "base": "rcx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": null,
+   "base_evidence": [
+    {
+     "va": "0x144e0bd20",
+     "bytes": "33c0",
+     "note": "xor eax,eax (0)"
+    }
+   ],
+   "scan_va": "0x144e0bd3a",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "does NOT touch +1b5/+1b7/+1d4",
+   "ok": true
+  },
+  {
+   "va": "0x144e082bd",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "subsystem_this",
+   "value": "payload ptr (0x1414efa90 copy or 0x144e04b30 load)",
+   "func": "0x144e08260",
+   "label": "payload reload 0x144e08260",
+   "bytes": "4889bbc0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rdi",
+    "base": "rbx",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e08260",
+    "end": "0x144e082e3",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0826a",
+     "bytes": "488bb9d8030000",
+     "note": "mov rdi,[rcx+0x3d8] (save obj)"
+    },
+    {
+     "va": "0x144e08271",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e082bd",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "called as 0x144e08260(rcx=subsystem) from 0x144df8869",
+   "ok": true
+  },
+  {
+   "va": "0x144e09337",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "0 (returns previous byte in eax)",
+   "func": "0x144e09330",
+   "label": "atomic read-and-clear +0x1d4",
+   "bytes": "c681d401000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1d4], 0",
+    "base": "rcx",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [
+    {
+     "va": "0x144e09330",
+     "bytes": "0fb681d4010000",
+     "note": "movzx eax,byte [rcx+0x1d4]"
+    }
+   ],
+   "scan_va": "0x144e09337",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "block flag 1 cleared after read",
+   "ok": true
+  },
+  {
+   "va": "0x144e0e2a7",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "1",
+   "func": "0x144e0e090",
+   "label": "reset path 0x144e0e090",
+   "bytes": "c683d401000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1d4], 1",
+    "base": "rbx",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0e195",
+    "end": "0x144e0e2f8",
+    "unwind": "0x1484bf220",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0e0a7",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144e1076e",
+     "bytes": "e81dd9ffff",
+     "note": "call 0x144e0e090 (rcx=rdi=subsystem)"
+    }
+   ],
+   "scan_va": "0x144e0e2a7",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "called only from 0x144e1076e with rcx=rdi=subsystem; also sets +0x41a/+0x41c",
+   "ok": true
+  },
+  {
+   "va": "0x144e0eaf5",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "1",
+   "func": "0x144e0e970",
+   "label": "challenge retry reset 0x144e0e970",
+   "bytes": "c683d401000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1d4], 1",
+    "base": "rbx",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0e970",
+    "end": "0x144e0eb48",
+    "unwind": "0x1481df9fc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0e982",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144e0e992",
+     "bytes": "80bbf003000001",
+     "note": "cmp byte [rbx+0x3f0],1 (entry gate)"
+    }
+   ],
+   "scan_va": "0x144e0eaf5",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "entry requires byte[+0x3f0]==1, byte[+0x419]==0; tail of ResetProgress 0x144e10727 jmp when challenge flag is set",
+   "ok": true
+  },
+  {
+   "va": "0x144e0ea8a",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "save_object",
+   "value": "cl",
+   "func": "0x144e0e970",
+   "label": "challenge retry reset 0x144e0e970",
+   "bytes": "8888b8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rax + 0x1b8], cl",
+    "base": "rax",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0e970",
+    "end": "0x144e0eb48",
+    "unwind": "0x1481df9fc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0ea78",
+     "bytes": "488b83d8030000",
+     "note": "mov rax,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0ea8a",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "store via rax=[rbx+0x3d8] (save object, NOT subsystem)",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f808",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "edx (clamped 1..max)",
+   "func": "0x144e0f7e0",
+   "label": "leaf 0x144e0f7e0",
+   "bytes": "8991b0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b0], edx",
+    "base": "rcx",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": null,
+   "base_evidence": [
+    {
+     "va": "0x144e0f7e0",
+     "bytes": "83fa01",
+     "note": "cmp edx,1; jl -> return 0 (edx>=1)"
+    }
+   ],
+   "scan_va": "0x144e0f808",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "sets retry open level count",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f812",
+   "field": "0x1b4",
+   "width": 1,
+   "covers": [
+    "0x1b4"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0f7e0",
+   "label": "leaf 0x144e0f7e0",
+   "bytes": "c681b401000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b4], 0",
+    "base": "rcx",
+    "disp": 436,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f812",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f819",
+   "field": "0x1b6",
+   "width": 1,
+   "covers": [
+    "0x1b6"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0f7e0",
+   "label": "leaf 0x144e0f7e0",
+   "bytes": "c681b601000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b6], 0",
+    "base": "rcx",
+    "disp": 438,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f819",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f820",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0f7e0",
+   "label": "leaf 0x144e0f7e0",
+   "bytes": "c681b801000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], 0",
+    "base": "rcx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f820",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f827",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0f7e0",
+   "label": "leaf 0x144e0f7e0",
+   "bytes": "48c781c801000000000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], 0",
+    "base": "rcx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f827",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f842",
+   "field": "0x1b4",
+   "width": 1,
+   "covers": [
+    "0x1b4"
+   ],
+   "base": "subsystem_this",
+   "value": "1",
+   "func": "0x144e0f840",
+   "label": "leaf 0x144e0f840",
+   "bytes": "c681b401000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b4], 1",
+    "base": "rcx",
+    "disp": 436,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f842",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "writes +1b4=1; does NOT touch +1b5/+1b7/+1d4",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f849",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rax (0)",
+   "func": "0x144e0f840",
+   "label": "leaf 0x144e0f840",
+   "bytes": "488981c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rcx + 0x1c8], rax",
+    "base": "rcx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f849",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f850",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "eax (0)",
+   "func": "0x144e0f840",
+   "label": "leaf 0x144e0f840",
+   "bytes": "8981b0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b0], eax",
+    "base": "rcx",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f850",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f856",
+   "field": "0x1b6",
+   "width": 1,
+   "covers": [
+    "0x1b6"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0f840",
+   "label": "leaf 0x144e0f840",
+   "bytes": "c681b601000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b6], 0",
+    "base": "rcx",
+    "disp": 438,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f856",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f85d",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0f840",
+   "label": "leaf 0x144e0f840",
+   "bytes": "c681b801000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], 0",
+    "base": "rcx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": null,
+   "base_evidence": [],
+   "scan_va": "0x144e0f85d",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f8e5",
+   "field": "0x1b4",
+   "width": 1,
+   "covers": [
+    "0x1b4"
+   ],
+   "base": "subsystem_this",
+   "value": "1",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (failure path)",
+   "bytes": "c683b401000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b4], 1",
+    "base": "rbx",
+    "disp": 436,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0f8cb",
+    "end": "0x144e0f912",
+    "unwind": "0x1484bee20",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f8e5",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f8ec",
+   "field": "0x1b6",
+   "width": 1,
+   "covers": [
+    "0x1b6"
+   ],
+   "base": "subsystem_this",
+   "value": "bpl (0)",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (failure path)",
+   "bytes": "4088abb6010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b6], bpl",
+    "base": "rbx",
+    "disp": 438,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0f8cb",
+    "end": "0x144e0f912",
+    "unwind": "0x1484bee20",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f8ec",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f8f3",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "bpl (0)",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (failure path)",
+   "bytes": "4088abb8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], bpl",
+    "base": "rbx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0f8cb",
+    "end": "0x144e0f912",
+    "unwind": "0x1484bee20",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f8f3",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f8fa",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rbp (0)",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (failure path)",
+   "bytes": "4889abc8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rbp",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e0f8cb",
+    "end": "0x144e0f912",
+    "unwind": "0x1484bee20",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f8fa",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f901",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "ebp (0)",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (failure path)",
+   "bytes": "89abb0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], ebp",
+    "base": "rbx",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0f8cb",
+    "end": "0x144e0f912",
+    "unwind": "0x1484bee20",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f901",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f94d",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rdi (payload clone)",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (success path)",
+   "bytes": "4889bbc8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rdi",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f94d",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f96b",
+   "field": "0x1b6",
+   "width": 1,
+   "covers": [
+    "0x1b6"
+   ],
+   "base": "subsystem_this",
+   "value": "1",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (success path)",
+   "bytes": "c683b601000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b6], 1",
+    "base": "rbx",
+    "disp": 438,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f96b",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "+1b6=1 but +1b7 untouched",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f972",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "1",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (success path)",
+   "bytes": "c683b801000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], 1",
+    "base": "rbx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f972",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f979",
+   "field": "0x1b4",
+   "width": 1,
+   "covers": [
+    "0x1b4"
+   ],
+   "base": "subsystem_this",
+   "value": "bpl (0)",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (success path)",
+   "bytes": "4088abb4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b4], bpl",
+    "base": "rbx",
+    "disp": 436,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f979",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f980",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "ebp (0)",
+   "func": "0x144e0f870",
+   "label": "retry payload apply 0x144e0f870 (success path)",
+   "bytes": "89abb0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], ebp",
+    "base": "rbx",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0f980",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fcd0",
+   "field": "0x1b4",
+   "width": 1,
+   "covers": [
+    "0x1b4"
+   ],
+   "base": "subsystem_this",
+   "value": "1",
+   "func": "0x144e0fcd0",
+   "label": "retry payload apply 0x144e0f870 (failure tail)",
+   "bytes": "c683b401000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b4], 1",
+    "base": "rbx",
+    "disp": 436,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0fcd0",
+    "end": "0x144e0fcfd",
+    "unwind": "0x1484bee4c",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fcd0",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fcd7",
+   "field": "0x1b6",
+   "width": 1,
+   "covers": [
+    "0x1b6"
+   ],
+   "base": "subsystem_this",
+   "value": "bpl (0)",
+   "func": "0x144e0fcd0",
+   "label": "retry payload apply 0x144e0f870 (failure tail)",
+   "bytes": "4088abb6010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b6], bpl",
+    "base": "rbx",
+    "disp": 438,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0fcd0",
+    "end": "0x144e0fcfd",
+    "unwind": "0x1484bee4c",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fcd7",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fcde",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "bpl (0)",
+   "func": "0x144e0fcd0",
+   "label": "retry payload apply 0x144e0f870 (failure tail)",
+   "bytes": "4088abb8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], bpl",
+    "base": "rbx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0fcd0",
+    "end": "0x144e0fcfd",
+    "unwind": "0x1484bee4c",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fcde",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fce5",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rbp (0)",
+   "func": "0x144e0fcd0",
+   "label": "retry payload apply 0x144e0f870 (failure tail)",
+   "bytes": "4889abc8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rbp",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e0fcd0",
+    "end": "0x144e0fcfd",
+    "unwind": "0x1484bee4c",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fce5",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fcec",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "ebp (0)",
+   "func": "0x144e0fcd0",
+   "label": "retry payload apply 0x144e0f870 (failure tail)",
+   "bytes": "89abb0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], ebp",
+    "base": "rbx",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0fcd0",
+    "end": "0x144e0fcfd",
+    "unwind": "0x1484bee4c",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fcec",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fd14",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0fd00",
+   "label": "retry payload restore 0x144e0fd00",
+   "bytes": "c681b801000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rcx + 0x1b8], 0",
+    "base": "rcx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0fd00",
+    "end": "0x144e0fdf8",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fd14",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fd66",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rdi (clone of save object [rcx+0x3d8])",
+   "func": "0x144e0fd00",
+   "label": "retry payload restore 0x144e0fd00",
+   "bytes": "4889bbc8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rdi",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e0fd00",
+    "end": "0x144e0fdf8",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fd66",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fdd6",
+   "field": "0x1b6",
+   "width": 1,
+   "covers": [
+    "0x1b6"
+   ],
+   "base": "subsystem_this",
+   "value": "cl = payload[+0x280]",
+   "func": "0x144e0fd00",
+   "label": "retry payload restore 0x144e0fd00",
+   "bytes": "888bb6010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b6], cl",
+    "base": "rbx",
+    "disp": 438,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0fd00",
+    "end": "0x144e0fdf8",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fdd6",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fddc",
+   "field": "0x1b4",
+   "width": 1,
+   "covers": [
+    "0x1b4"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0fd00",
+   "label": "retry payload restore 0x144e0fd00",
+   "bytes": "c683b401000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b4], 0",
+    "base": "rbx",
+    "disp": 436,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0fd00",
+    "end": "0x144e0fdf8",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fddc",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fde3",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "0",
+   "func": "0x144e0fd00",
+   "label": "retry payload restore 0x144e0fd00",
+   "bytes": "c783b001000000000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], 0",
+    "base": "rbx",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0fd00",
+    "end": "0x144e0fdf8",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e0fde3",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e10750",
+   "field": "0x1b6",
+   "width": 2,
+   "covers": [
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "subsystem_this",
+   "value": "si (0): word +0x1b6 clears +0x1b6 and +0x1b7",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path C, +1b0!=0)",
+   "bytes": "6689b7b6010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "word ptr [rdi + 0x1b6], si",
+    "base": "rdi",
+    "disp": 438,
+    "width": 2
+   },
+   "pdata": {
+    "root": "0x144e106f0",
+    "end": "0x144e10780",
+    "unwind": "0x1484befa0",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e10702",
+     "bytes": "488bf9",
+     "note": "mov rdi,rcx (this)"
+    },
+    {
+     "va": "0x144e10700",
+     "bytes": "33f6",
+     "note": "xor esi,esi (0)"
+    }
+   ],
+   "scan_va": "0x144e10750",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "clears continue flag +0x1b7 together with +0x1b6",
+   "ok": true
+  },
+  {
+   "va": "0x144e1075a",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "sil (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path C, +1b0!=0)",
+   "bytes": "4088b7b8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1b8], sil",
+    "base": "rdi",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e106f0",
+    "end": "0x144e10780",
+    "unwind": "0x1484befa0",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e10702",
+     "bytes": "488bf9",
+     "note": "mov rdi,rcx (this)"
+    },
+    {
+     "va": "0x144e10700",
+     "bytes": "33f6",
+     "note": "xor esi,esi (0)"
+    }
+   ],
+   "scan_va": "0x144e1075a",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e10761",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rsi (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path C, +1b0!=0)",
+   "bytes": "4889b7c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rdi + 0x1c8], rsi",
+    "base": "rdi",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e106f0",
+    "end": "0x144e10780",
+    "unwind": "0x1484befa0",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e10702",
+     "bytes": "488bf9",
+     "note": "mov rdi,rcx (this)"
+    },
+    {
+     "va": "0x144e10700",
+     "bytes": "33f6",
+     "note": "xor esi,esi (0)"
+    }
+   ],
+   "scan_va": "0x144e10761",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e10768",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "esi (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path C, +1b0!=0)",
+   "bytes": "89b7b0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rdi + 0x1b0], esi",
+    "base": "rdi",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e106f0",
+    "end": "0x144e10780",
+    "unwind": "0x1484befa0",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e10702",
+     "bytes": "488bf9",
+     "note": "mov rdi,rcx (this)"
+    },
+    {
+     "va": "0x144e10700",
+     "bytes": "33f6",
+     "note": "xor esi,esi (0)"
+    }
+   ],
+   "scan_va": "0x144e10768",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e107f5",
+   "field": "0x1b6",
+   "width": 2,
+   "covers": [
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "subsystem_this",
+   "value": "word 0x100: +0x1b6=0, +0x1b7=1 (continue flag SET)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path D, save clone)",
+   "bytes": "66c787b60100000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "word ptr [rdi + 0x1b6], 0x100",
+    "base": "rdi",
+    "disp": 438,
+    "width": 2
+   },
+   "pdata": {
+    "root": "0x144e10780",
+    "end": "0x144e10844",
+    "unwind": "0x1484befb0",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e107f5",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "word store sets continue byte +0x1b7=1",
+   "ok": true
+  },
+  {
+   "va": "0x144e107fe",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "sil (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path D, save clone)",
+   "bytes": "4088b7d4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1d4], sil",
+    "base": "rdi",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e10780",
+    "end": "0x144e10844",
+    "unwind": "0x1484befb0",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e107fe",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "clears block flag 1",
+   "ok": true
+  },
+  {
+   "va": "0x144e10805",
+   "field": "0x1b5",
+   "width": 1,
+   "covers": [
+    "0x1b5"
+   ],
+   "base": "subsystem_this",
+   "value": "sil (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path D, save clone)",
+   "bytes": "4088b7b5010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1b5], sil",
+    "base": "rdi",
+    "disp": 437,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e10780",
+    "end": "0x144e10844",
+    "unwind": "0x1484befb0",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e10805",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "clears block flag 2",
+   "ok": true
+  },
+  {
+   "va": "0x144e1080c",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "subsystem_this",
+   "value": "sil (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path D, save clone)",
+   "bytes": "4088b7b8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1b8], sil",
+    "base": "rdi",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e10780",
+    "end": "0x144e10844",
+    "unwind": "0x1484befb0",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e1080c",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e10828",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rsi (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path D, save clone)",
+   "bytes": "4889b7c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rdi + 0x1c8], rsi",
+    "base": "rdi",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e10780",
+    "end": "0x144e10844",
+    "unwind": "0x1484befb0",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e10828",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e10844",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "sil (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (boundary 0x144e10844)",
+   "bytes": "4088b7d4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1d4], sil",
+    "base": "rdi",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e10844",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e1084b",
+   "field": "0x1b7",
+   "width": 1,
+   "covers": [
+    "0x1b7"
+   ],
+   "base": "subsystem_this",
+   "value": "sil (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (boundary 0x144e10844)",
+   "bytes": "4088b7b7010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rdi + 0x1b7], sil",
+    "base": "rdi",
+    "disp": 439,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e1084b",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "clears continue flag +0x1b7 when path E not taken",
+   "ok": true
+  },
+  {
+   "va": "0x144e10866",
+   "field": "0x1b4",
+   "width": 2,
+   "covers": [
+    "0x1b4",
+    "0x1b5"
+   ],
+   "base": "subsystem_this",
+   "value": "word 0x100: +0x1b4=0, +0x1b5=1 (block flag 2 SET)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path E, +1b4!=0)",
+   "bytes": "66c787b40100000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "word ptr [rdi + 0x1b4], 0x100",
+    "base": "rdi",
+    "disp": 436,
+    "width": 2
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e10866",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "taken when byte[+0x1b4]!=0",
+   "ok": true
+  },
+  {
+   "va": "0x144e10ca9",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rsi (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path E skip join)",
+   "bytes": "4889b7c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rdi + 0x1c8], rsi",
+    "base": "rdi",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e10ca9",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e10cb0",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "subsystem_this",
+   "value": "rsi (0)",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (path E skip join)",
+   "bytes": "4889b7c0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rdi + 0x1c0], rsi",
+    "base": "rdi",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e10cb0",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "",
+   "ok": true
+  },
+  {
+   "va": "0x144e10d17",
+   "field": "0x1b5",
+   "width": 2,
+   "covers": [
+    "0x1b5",
+    "0x1b6"
+   ],
+   "base": "subsystem_this",
+   "value": "si (0): word +0x1b5 clears +0x1b5 and +0x1b6",
+   "func": "0x144e106f0",
+   "label": "ResetProgressForNewGame (0x144e10d07 chunk)",
+   "bytes": "6689b7b5010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "word ptr [rdi + 0x1b5], si",
+    "base": "rdi",
+    "disp": 437,
+    "width": 2
+   },
+   "pdata": {
+    "root": "0x144e10d07",
+    "end": "0x144e114e3",
+    "unwind": "0x1484bf000",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144e10d17",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "word store clears block flag 2 +0x1b5",
+   "ok": true
+  },
+  {
+   "va": "0x144e1339f",
+   "field": "0x1b0",
+   "width": 4,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3"
+   ],
+   "base": "subsystem_this",
+   "value": "ebp (0)",
+   "func": "0x144e13350",
+   "label": "StartNewGameWithDifficulty",
+   "bytes": "89abb0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b0], ebp",
+    "base": "rbx",
+    "disp": 432,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e1338c",
+    "end": "0x144e133cf",
+    "unwind": "0x1484bf048",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e13361",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144e13391",
+     "bytes": "33ed",
+     "note": "xor ebp,ebp (0)"
+    }
+   ],
+   "scan_va": "0x144e1339f",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "dword +0x1b0 clears +0x1b0..+0x1b3",
+   "ok": true
+  },
+  {
+   "va": "0x144e133a5",
+   "field": "0x1d4",
+   "width": 1,
+   "covers": [
+    "0x1d4"
+   ],
+   "base": "subsystem_this",
+   "value": "bpl (0)",
+   "func": "0x144e13350",
+   "label": "StartNewGameWithDifficulty",
+   "bytes": "4088abd4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1d4], bpl",
+    "base": "rbx",
+    "disp": 468,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e1338c",
+    "end": "0x144e133cf",
+    "unwind": "0x1484bf048",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e13361",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144e13391",
+     "bytes": "33ed",
+     "note": "xor ebp,ebp (0)"
+    }
+   ],
+   "scan_va": "0x144e133a5",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "clears block flag 1",
+   "ok": true
+  },
+  {
+   "va": "0x144e134b7",
+   "field": "0x3f0",
+   "width": 1,
+   "covers": [
+    "0x3f0"
+   ],
+   "base": "subsystem_this",
+   "value": "bpl (zero-extended dl argument, movzx ebp,dl at 0x144e13432)",
+   "func": "0x144e13420",
+   "label": "challenge flag setter 0x144e13420",
+   "bytes": "4088abf0030000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x3f0], bpl",
+    "base": "rbx",
+    "disp": 1008,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e13454",
+    "end": "0x144e1353f",
+    "unwind": "0x1484bf424",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e13432",
+     "bytes": "0fb6ea",
+     "note": "movzx ebp,dl"
+    },
+    {
+     "va": "0x144e13435",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e134b7",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "the ONLY subsystem +0x3f0 writer besides the ctor clear at 0x144d11822; argument/caller side is outside this ledger's write scan",
+   "ok": true
+  },
+  {
+   "va": "0x144e187e3",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "subsystem_this",
+   "value": "rsi (0)",
+   "func": "0x144e187b0",
+   "label": "payload release 0x144e187b0",
+   "bytes": "4889b3c0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rsi",
+    "base": "rbx",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e187b0",
+    "end": "0x144e18998",
+    "unwind": "0x148177b48",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e187c6",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144e187e1",
+     "bytes": "33f6",
+     "note": "xor esi,esi (0)"
+    }
+   ],
+   "scan_va": "0x144e187e3",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "frees [rcx+0x1c0] then clears",
+   "ok": true
+  },
+  {
+   "va": "0x144e18802",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rsi (0)",
+   "func": "0x144e187b0",
+   "label": "payload release 0x144e187b0",
+   "bytes": "4889b3c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rsi",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e187b0",
+    "end": "0x144e18998",
+    "unwind": "0x148177b48",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e187c6",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144e187e1",
+     "bytes": "33f6",
+     "note": "xor esi,esi (0)"
+    }
+   ],
+   "scan_va": "0x144e18802",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "frees [rcx+0x1c8] then clears",
+   "ok": true
+  },
+  {
+   "va": "0x144e1b48b",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "subsystem_this",
+   "value": "rcx = *0x144e13ae0(...)",
+   "func": "0x144e1b440",
+   "label": "payload load 0x144e1b440",
+   "bytes": "48898bc0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rcx",
+    "base": "rbx",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e1b440",
+    "end": "0x144e1b4ce",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e1b446",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e1b48b",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "frees old [rbx+0x1c0] then stores loaded asset ptr",
+   "ok": true
+  },
+  {
+   "va": "0x144e1b4c1",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "subsystem_this",
+   "value": "rcx = *0x144d4c5a0(...)",
+   "func": "0x144e1b440",
+   "label": "payload load 0x144e1b440",
+   "bytes": "48898bc8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rcx",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144e1b440",
+    "end": "0x144e1b4ce",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e1b446",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144e1b4c1",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "frees old [rbx+0x1c8] then stores loaded asset ptr",
+   "ok": true
+  },
+  {
+   "va": "0x144e1e476",
+   "field": "0x1b7",
+   "width": 1,
+   "covers": [
+    "0x1b7"
+   ],
+   "base": "subsystem_this_via_getter",
+   "value": "0",
+   "func": "0x144e1e040",
+   "label": "retry consume 0x144e1e040 (chained funclet 0x144e1e386)",
+   "bytes": "41c687b701000000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [r15 + 0x1b7], 0",
+    "base": "r15",
+    "disp": 439,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e1e386",
+    "end": "0x144e1e483",
+    "unwind": "0x1484bf988",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e1e0c6",
+     "bytes": "e8d5c1ffff",
+     "note": "call 0x144e1a2a0 (subsystem getter)"
+    },
+    {
+     "va": "0x144e1e0cd",
+     "bytes": "4c8bf8",
+     "note": "mov r15,rax"
+    },
+    {
+     "va": "0x144e1e46e",
+     "bytes": "41c6871c04000000",
+     "note": "mov byte [r15+0x41c],0 (same-register subsystem state write)"
+    }
+   ],
+   "scan_va": "0x144e1e476",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "ONLY subsystem +0x1b7 clearer besides ResetProgress; value 0 only; same block writes byte [r15+0x41c]=0 at 0x144e1e46e",
+   "ok": true
+  },
+  {
+   "va": "0x144df886e",
+   "field": "0x1b5",
+   "width": 1,
+   "covers": [
+    "0x1b5"
+   ],
+   "base": "subsystem_this_via_getter",
+   "value": "r13b (0)",
+   "func": "0x144df8240",
+   "label": "world/save tick 0x144df8240 (chained funclet 0x144df841a)",
+   "bytes": "4488abb5010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b5], r13b",
+    "base": "rbx",
+    "disp": 437,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144df841a",
+    "end": "0x144df8be5",
+    "unwind": "0x1484bc804",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144df8848",
+     "bytes": "e8938fffff",
+     "note": "call 0x144df17e0"
+    },
+    {
+     "va": "0x144df884d",
+     "bytes": "488bd8",
+     "note": "mov rbx,rax"
+    },
+    {
+     "va": "0x144df8861",
+     "bytes": "e83a770100",
+     "note": "call 0x144e0ffa0 (rcx=rax)"
+    },
+    {
+     "va": "0x144df8866",
+     "bytes": "488bcb",
+     "note": "mov rcx,rbx"
+    },
+    {
+     "va": "0x144df8869",
+     "bytes": "e8f2f90000",
+     "note": "call 0x144e08260 (rcx=rbx)"
+    }
+   ],
+   "scan_va": "0x144df886e",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "rbx = 0x144df17e0(rdi); then calls subsystem methods 0x144e0ffa0(rcx=rbx) and 0x144e08260(rcx=rbx) before clearing +0x1b5",
+   "ok": true
+  },
+  {
+   "va": "0x144df8730",
+   "field": "0x3f0",
+   "width": 4,
+   "covers": [
+    "0x3f0",
+    "0x3f1",
+    "0x3f2",
+    "0x3f3"
+   ],
+   "base": "unresolved_other_object",
+   "value": "r13d (0)",
+   "func": "0x144df8240",
+   "label": "world/save tick 0x144df8240 (chained funclet 0x144df841a)",
+   "bytes": "4489aff0030000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rdi + 0x3f0], r13d",
+    "base": "rdi",
+    "disp": 1008,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144df841a",
+    "end": "0x144df8be5",
+    "unwind": "0x1484bc804",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [],
+   "scan_va": "0x144df8730",
+   "scan_misaligned_alias": false,
+   "confidence": "low",
+   "note": "dword +0x3f0 = 0 in outer object rdi (also touches +0x460/+0x634/+0x638/+0x63c); the actual subsystem is resolved later via 0x144df17e0 into rbx, so this store is NOT attributed to the subsystem +0x3f0 challenge byte",
+   "ok": true
+  },
+  {
+   "va": "0x144d11a84",
+   "field": "0x1b0",
+   "width": 2,
+   "covers": [
+    "0x1b0",
+    "0x1b1"
+   ],
+   "base": "unresolved_other_object",
+   "value": "ax",
+   "func": "0x144d11930",
+   "label": "unclassified ctor-like 0x144d11930",
+   "bytes": "668983b0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "word ptr [rbx + 0x1b0], ax",
+    "base": "rbx",
+    "disp": 432,
+    "width": 2
+   },
+   "pdata": {
+    "root": "0x144d11930",
+    "end": "0x144d11b9f",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144d11936",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    }
+   ],
+   "scan_va": "0x144d11a84",
+   "scan_misaligned_alias": false,
+   "confidence": "low",
+   "note": "pdata 0x144d11930..0x144d11b9f, adjacent to subsystem ctor 0x144d11460..0x144d11922. rbx=rcx. Ctor-like init of a larger object up to +0x1c8; touches NO truth fields (+0x1d4/+0x1b5/+0x1b7/+0x3f0). Not provably BCS_PlayerProgressSubsystem (likely save object or a sibling class with overlapping offsets): NOT attributed.",
+   "ok": true
+  },
+  {
+   "va": "0x144d11a91",
+   "field": "0x1b4",
+   "width": 4,
+   "covers": [
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "unresolved_other_object",
+   "value": "eax",
+   "func": "0x144d11930",
+   "label": "unclassified ctor-like 0x144d11930",
+   "bytes": "8983b4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rbx + 0x1b4], eax",
+    "base": "rbx",
+    "disp": 436,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144d11930",
+    "end": "0x144d11b9f",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144d11a91",
+   "scan_misaligned_alias": false,
+   "confidence": "low",
+   "note": "same function as 0x144d11a84; not attributed",
+   "ok": true
+  },
+  {
+   "va": "0x144d11a97",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "unresolved_other_object",
+   "value": "al",
+   "func": "0x144d11930",
+   "label": "unclassified ctor-like 0x144d11930",
+   "bytes": "8883b8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], al",
+    "base": "rbx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144d11930",
+    "end": "0x144d11b9f",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144d11a97",
+   "scan_misaligned_alias": false,
+   "confidence": "low",
+   "note": "same function as 0x144d11a84; not attributed",
+   "ok": true
+  },
+  {
+   "va": "0x144d11cc3",
+   "field": "0x1b0",
+   "width": 8,
+   "covers": [
+    "0x1b0",
+    "0x1b1",
+    "0x1b2",
+    "0x1b3",
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "unresolved_other_object",
+   "value": "rcx (0)",
+   "func": "0x144d11ba0",
+   "label": "unclassified ctor-like 0x144d11ba0",
+   "bytes": "48898bb0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1b0], rcx",
+    "base": "rbx",
+    "disp": 432,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144d11ba0",
+    "end": "0x144d11e6a",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144d11ba6",
+     "bytes": "488bd9",
+     "note": "mov rbx,rcx (this)"
+    },
+    {
+     "va": "0x144d11bae",
+     "bytes": "33c9",
+     "note": "xor ecx,ecx (0)"
+    }
+   ],
+   "scan_va": "0x144d11cc3",
+   "scan_misaligned_alias": false,
+   "confidence": "low",
+   "note": "pdata 0x144d11ba0..0x144d11e6a. rbx=rcx; zero-init of a larger object up to +0x1c8; touches NO truth fields. Not provably BCS_PlayerProgressSubsystem: NOT attributed.",
+   "ok": true
+  },
+  {
+   "va": "0x144d11cca",
+   "field": "0x1b8",
+   "width": 8,
+   "covers": [
+    "0x1b8",
+    "0x1b9",
+    "0x1ba",
+    "0x1bb",
+    "0x1bc",
+    "0x1bd",
+    "0x1be",
+    "0x1bf"
+   ],
+   "base": "unresolved_other_object",
+   "value": "rcx (0)",
+   "func": "0x144d11ba0",
+   "label": "unclassified ctor-like 0x144d11ba0",
+   "bytes": "48898bb8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1b8], rcx",
+    "base": "rbx",
+    "disp": 440,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144d11ba0",
+    "end": "0x144d11e6a",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144d11cca",
+   "scan_misaligned_alias": false,
+   "confidence": "low",
+   "note": "same function as 0x144d11cc3; not attributed",
+   "ok": true
+  },
+  {
+   "va": "0x144d11cd1",
+   "field": "0x1c0",
+   "width": 8,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3",
+    "0x1c4",
+    "0x1c5",
+    "0x1c6",
+    "0x1c7"
+   ],
+   "base": "unresolved_other_object",
+   "value": "rcx (0)",
+   "func": "0x144d11ba0",
+   "label": "unclassified ctor-like 0x144d11ba0",
+   "bytes": "48898bc0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c0], rcx",
+    "base": "rbx",
+    "disp": 448,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144d11ba0",
+    "end": "0x144d11e6a",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144d11cd1",
+   "scan_misaligned_alias": false,
+   "confidence": "low",
+   "note": "same function as 0x144d11cc3; not attributed",
+   "ok": true
+  },
+  {
+   "va": "0x144d11cd8",
+   "field": "0x1c8",
+   "width": 8,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb",
+    "0x1cc",
+    "0x1cd",
+    "0x1ce",
+    "0x1cf"
+   ],
+   "base": "unresolved_other_object",
+   "value": "rcx (0)",
+   "func": "0x144d11ba0",
+   "label": "unclassified ctor-like 0x144d11ba0",
+   "bytes": "48898bc8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "qword ptr [rbx + 0x1c8], rcx",
+    "base": "rbx",
+    "disp": 456,
+    "width": 8
+   },
+   "pdata": {
+    "root": "0x144d11ba0",
+    "end": "0x144d11e6a",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [],
+   "scan_va": "0x144d11cd8",
+   "scan_misaligned_alias": false,
+   "confidence": "low",
+   "note": "same function as 0x144d11cc3; not attributed",
+   "ok": true
+  },
+  {
+   "va": "0x144e06046",
+   "field": "0x1c8",
+   "width": 4,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb"
+   ],
+   "base": "save_object",
+   "value": "copy of payload [rdi+0x1c8]",
+   "func": "0x144e05f80",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c8], eax",
+    "base": "rcx",
+    "disp": 456,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e05f98",
+    "end": "0x144e0608a",
+    "unwind": "0x1484bf1e8",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e06034",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e06045",
+   "scan_misaligned_alias": true,
+   "confidence": "high",
+   "note": "NOT a subsystem write: rcx=[rbx+0x3d8] at 0x144e06034. Chained pdata funclet 0x144e05f98..0x144e0608a. Raw scanner reports a misaligned duplicate at 0x144e06045 (40 89 81 c8 01 00 00) because byte 0x40 is the last byte of mov rsi,[rsp+0x40] at 0x144e06041; the real instruction starts at 0x144e06046.",
+   "ok": true
+  },
+  {
+   "va": "0x144e0606c",
+   "field": "0x1c0",
+   "width": 4,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3"
+   ],
+   "base": "save_object",
+   "value": "copy of payload [rdi+0x1c0]",
+   "func": "0x144e05f80",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981c0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c0], eax",
+    "base": "rcx",
+    "disp": 448,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e05f98",
+    "end": "0x144e0608a",
+    "unwind": "0x1484bf1e8",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0605f",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0606c",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT a subsystem write: rcx=[rbx+0x3d8] at 0x144e0605f; chained funclet 0x144e05f98..0x144e0608a",
+   "ok": true
+  },
+  {
+   "va": "0x144e061f2",
+   "field": "0x1d4",
+   "width": 4,
+   "covers": [
+    "0x1d4",
+    "0x1d5",
+    "0x1d6",
+    "0x1d7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x250]",
+   "func": "0x144e05f80",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981d4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1d4], eax",
+    "base": "rcx",
+    "disp": 468,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0608a",
+    "end": "0x144e062df",
+    "unwind": "0x1484bf1fc",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e061eb",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e061f2",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT a subsystem write: rcx=[rbx+0x3d8] immediately before store; chained pdata funclet 0x144e0608a..0x144e062df of primary 0x144e05f80",
+   "ok": true
+  },
+  {
+   "va": "0x144e06219",
+   "field": "0x1b4",
+   "width": 4,
+   "covers": [
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x260]",
+   "func": "0x144e05f80",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981b4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b4], eax",
+    "base": "rcx",
+    "disp": 436,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0608a",
+    "end": "0x144e062df",
+    "unwind": "0x1484bf1fc",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0620c",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e06219",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT a subsystem write: rcx=[rbx+0x3d8] at 0x144e0620c; chained funclet 0x144e0608a..0x144e062df",
+   "ok": true
+  },
+  {
+   "va": "0x144e06789",
+   "field": "0x1b4",
+   "width": 4,
+   "covers": [
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x260]",
+   "func": "0x144e06510",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8988b4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rax + 0x1b4], ecx",
+    "base": "rax",
+    "disp": 436,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e06618",
+    "end": "0x144e06909",
+    "unwind": "0x1484bf340",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e06779",
+     "bytes": "e8f2340000",
+     "note": "call 0x144e09c70 (active save object)"
+    }
+   ],
+   "scan_va": "0x144e06789",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT a subsystem write: rax=0x144e09c70(this) returns active save object ([this+0x3e0] or [this+0x3d8] or 0x144e04b30)",
+   "ok": true
+  },
+  {
+   "va": "0x144e0687d",
+   "field": "0x1d4",
+   "width": 4,
+   "covers": [
+    "0x1d4",
+    "0x1d5",
+    "0x1d6",
+    "0x1d7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x250]",
+   "func": "0x144e06510",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981d4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1d4], eax",
+    "base": "rcx",
+    "disp": 468,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e06618",
+    "end": "0x144e06909",
+    "unwind": "0x1484bf340",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e06876",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0687d",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT a subsystem write: rcx=[rbx+0x3d8] at 0x144e06876",
+   "ok": true
+  },
+  {
+   "va": "0x144e066b1",
+   "field": "0x1c0",
+   "width": 4,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x240]",
+   "func": "0x144e06510",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981c0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c0], eax",
+    "base": "rcx",
+    "disp": 448,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e06618",
+    "end": "0x144e06909",
+    "unwind": "0x1484bf340",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e066a4",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e066b1",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT a subsystem write: rcx=[rbx+0x3d8] at 0x144e066a4",
+   "ok": true
+  },
+  {
+   "va": "0x144e066d7",
+   "field": "0x1c8",
+   "width": 4,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x244]",
+   "func": "0x144e06510",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c8], eax",
+    "base": "rcx",
+    "disp": 456,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e06618",
+    "end": "0x144e06909",
+    "unwind": "0x1484bf340",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e066ca",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e066d7",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT a subsystem write: rcx=[rbx+0x3d8] at 0x144e066ca",
+   "ok": true
+  },
+  {
+   "va": "0x144e0d1c8",
+   "field": "0x1b0",
+   "width": 1,
+   "covers": [
+    "0x1b0"
+   ],
+   "base": "save_object",
+   "value": "1",
+   "func": "0x144e0d150",
+   "label": "save object activation 0x144e0d150",
+   "bytes": "c680b001000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rax + 0x1b0], 1",
+    "base": "rax",
+    "disp": 432,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0d150",
+    "end": "0x144e0d290",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0d1a0",
+     "bytes": "488b83e0030000",
+     "note": "mov rax,[rbx+0x3e0]"
+    },
+    {
+     "va": "0x144e0d1b8",
+     "bytes": "488b83d8030000",
+     "note": "mov rax,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0d1c8",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rax=[rbx+0x3e0] else [rbx+0x3d8] (rcx=subsystem this)",
+   "ok": true
+  },
+  {
+   "va": "0x144e0d5e8",
+   "field": "0x1b8",
+   "width": 1,
+   "covers": [
+    "0x1b8"
+   ],
+   "base": "save_object",
+   "value": "1",
+   "func": "0x144e0d530",
+   "label": "save object flag 0x144e0d530",
+   "bytes": "c683b801000001",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rbx + 0x1b8], 1",
+    "base": "rbx",
+    "disp": 440,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e0d530",
+    "end": "0x144e0d622",
+    "unwind": "0x1481759bc",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0d53a",
+     "bytes": "488b99d8030000",
+     "note": "mov rbx,[rcx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0d5e8",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rbx=[rcx+0x3d8]",
+   "ok": true
+  },
+  {
+   "va": "0x144e0f164",
+   "field": "0x1b4",
+   "width": 4,
+   "covers": [
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x260]",
+   "func": "0x144e0f100",
+   "label": "challenge increment 0x144e0f100",
+   "bytes": "8988b4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rax + 0x1b4], ecx",
+    "base": "rax",
+    "disp": 436,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0f100",
+    "end": "0x144e0f1de",
+    "unwind": "0x148175954",
+    "unwind_flags": 0,
+    "chained_funclet": false
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0f154",
+     "bytes": "e817abffff",
+     "note": "call 0x144e09c70 (active save object)"
+    }
+   ],
+   "scan_va": "0x144e0f164",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rax=0x144e09c70(this) returns active save object",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fbcb",
+   "field": "0x1d4",
+   "width": 4,
+   "covers": [
+    "0x1d4",
+    "0x1d5",
+    "0x1d6",
+    "0x1d7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x250]",
+   "func": "0x144e0f870",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981d4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1d4], eax",
+    "base": "rcx",
+    "disp": 468,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0fbc4",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0fbcb",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rbx+0x3d8] at 0x144e0fbc4",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fbf2",
+   "field": "0x1b4",
+   "width": 4,
+   "covers": [
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rbx+0x260]",
+   "func": "0x144e0f870",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981b4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b4], eax",
+    "base": "rcx",
+    "disp": 436,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0fbe5",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0fbf2",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rbx+0x3d8] at 0x144e0fbe5",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fa33",
+   "field": "0x1c8",
+   "width": 4,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb"
+   ],
+   "base": "save_object",
+   "value": "copy of payload [rsi+0x1c8]",
+   "func": "0x144e0f870",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c8], eax",
+    "base": "rcx",
+    "disp": 456,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0fa1f",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0fa33",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rbx+0x3d8] at 0x144e0fa1f",
+   "ok": true
+  },
+  {
+   "va": "0x144e0fa59",
+   "field": "0x1c0",
+   "width": 4,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3"
+   ],
+   "base": "save_object",
+   "value": "copy of payload [rsi+0x1c0]",
+   "func": "0x144e0f870",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981c0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c0], eax",
+    "base": "rcx",
+    "disp": 448,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e0f912",
+    "end": "0x144e0fcd0",
+    "unwind": "0x1484bee34",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e0fa4c",
+     "bytes": "488b8bd8030000",
+     "note": "mov rcx,[rbx+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e0fa59",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rbx+0x3d8] at 0x144e0fa4c",
+   "ok": true
+  },
+  {
+   "va": "0x144e10975",
+   "field": "0x1c8",
+   "width": 4,
+   "covers": [
+    "0x1c8",
+    "0x1c9",
+    "0x1ca",
+    "0x1cb"
+   ],
+   "base": "save_object",
+   "value": "copy of payload [rax+0x1c8]",
+   "func": "0x144e106f0",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981c8010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c8], eax",
+    "base": "rcx",
+    "disp": 456,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e10968",
+     "bytes": "488b8fd8030000",
+     "note": "mov rcx,[rdi+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e10975",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rdi+0x3d8] at 0x144e10968",
+   "ok": true
+  },
+  {
+   "va": "0x144e109a9",
+   "field": "0x1c0",
+   "width": 4,
+   "covers": [
+    "0x1c0",
+    "0x1c1",
+    "0x1c2",
+    "0x1c3"
+   ],
+   "base": "save_object",
+   "value": "copy of payload [rax+0x1c0]",
+   "func": "0x144e106f0",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981c0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1c0], eax",
+    "base": "rcx",
+    "disp": 448,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e1099c",
+     "bytes": "488b8fd8030000",
+     "note": "mov rcx,[rdi+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e109a9",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rdi+0x3d8] at 0x144e1099c",
+   "ok": true
+  },
+  {
+   "va": "0x144e10b63",
+   "field": "0x1d4",
+   "width": 4,
+   "covers": [
+    "0x1d4",
+    "0x1d5",
+    "0x1d6",
+    "0x1d7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rdi+0x250]",
+   "func": "0x144e106f0",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981d4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1d4], eax",
+    "base": "rcx",
+    "disp": 468,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e10b5c",
+     "bytes": "488b8fd8030000",
+     "note": "mov rcx,[rdi+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e10b63",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rdi+0x3d8] at 0x144e10b5c",
+   "ok": true
+  },
+  {
+   "va": "0x144e10b8a",
+   "field": "0x1b4",
+   "width": 4,
+   "covers": [
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rdi+0x260]",
+   "func": "0x144e106f0",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981b4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b4], eax",
+    "base": "rcx",
+    "disp": 436,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e10844",
+    "end": "0x144e10cd2",
+    "unwind": "0x1484befc4",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e10b7d",
+     "bytes": "488b8fd8030000",
+     "note": "mov rcx,[rdi+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e10b8a",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rdi+0x3d8] at 0x144e10b7d",
+   "ok": true
+  },
+  {
+   "va": "0x144e1147b",
+   "field": "0x1b0",
+   "width": 1,
+   "covers": [
+    "0x1b0"
+   ],
+   "base": "save_object",
+   "value": "byte from stack temp [rsp+0x42]",
+   "func": "0x144e106f0",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8888b0010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "byte ptr [rax + 0x1b0], cl",
+    "base": "rax",
+    "disp": 432,
+    "width": 1
+   },
+   "pdata": {
+    "root": "0x144e10d07",
+    "end": "0x144e114e3",
+    "unwind": "0x1484bf000",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e1146f",
+     "bytes": "488b87d8030000",
+     "note": "mov rax,[rdi+0x3d8]"
+    },
+    {
+     "va": "0x144e11476",
+     "bytes": "0fb64c2442",
+     "note": "movzx ecx,byte [rsp+0x42]"
+    }
+   ],
+   "scan_va": "0x144e1147a",
+   "scan_misaligned_alias": true,
+   "confidence": "high",
+   "note": "NOT subsystem: rax=[rdi+0x3d8] at 0x144e1146f; predecessor at 0x144e11476 (0fb64c2442). Raw scanner also reports a misaligned duplicate at 0x144e1147a (42 88 88 b0 01 00 00) that decodes with a spurious REX.X prefix; the real instruction starts at 0x144e1147b.",
+   "ok": true
+  },
+  {
+   "va": "0x144e1148e",
+   "field": "0x1b4",
+   "width": 4,
+   "covers": [
+    "0x1b4",
+    "0x1b5",
+    "0x1b6",
+    "0x1b7"
+   ],
+   "base": "save_object",
+   "value": "copy of subsystem [rdi+0x260]",
+   "func": "0x144e106f0",
+   "label": "save-object sync copy (fields at same offsets on save object, NOT subsystem)",
+   "bytes": "8981b4010000",
+   "decoded": {
+    "mnemonic": "mov",
+    "op_str": "dword ptr [rcx + 0x1b4], eax",
+    "base": "rcx",
+    "disp": 436,
+    "width": 4
+   },
+   "pdata": {
+    "root": "0x144e10d07",
+    "end": "0x144e114e3",
+    "unwind": "0x1484bf000",
+    "unwind_flags": 4,
+    "chained_funclet": true
+   },
+   "base_evidence": [
+    {
+     "va": "0x144e11481",
+     "bytes": "488b8fd8030000",
+     "note": "mov rcx,[rdi+0x3d8]"
+    }
+   ],
+   "scan_va": "0x144e1148e",
+   "scan_misaligned_alias": false,
+   "confidence": "high",
+   "note": "NOT subsystem: rcx=[rdi+0x3d8] at 0x144e11481",
+   "ok": true
+  }
+ ],
+ "corrections": [
+  "agent-36/agent-22 attributed the save-sync stores (+0x1d4/+0x1b4) to the subsystem. All of them store through the save object at [this+0x3d8] or the active save object returned by 0x144e09c70, NOT through the subsystem `this`: primary 0x144e05f80 (chained funclets 0x144e05f98/0x144e0608a) stores 0x144e061f2 (+0x1d4), 0x144e06219 (+0x1b4), 0x144e06046 (+0x1c8), 0x144e0606c (+0x1c0); primary 0x144e06510 (chained funclet 0x144e06618) stores 0x144e06789 (+0x1b4), 0x144e0687d (+0x1d4), 0x144e066b1 (+0x1c0), 0x144e066d7 (+0x1c8); also 0x144e0f164 (in 0x144e0f100 via 0x144e09c70), 0x144e0d1c8/0x144e0d5e8, and the ResetProgressForNewGame segment 0x144e10975/0x144e109a9/0x144e10b63/0x144e10b8a/0x144e1147b/0x144e1148e.",
+  "agent-22 anchor 0x144e65b3d described as 'NewGame literal length' is the temp-cleanup flag word (see sibling emulation probe).",
+  "true subsystem +0x1b7 writers are only 0x144e1084b (clear via sil=0), 0x144e107f5 (word +0x1b6=0x100 sets +0x1b7=1), 0x144e10750 (word +0x1b6=si clears +0x1b7) and 0x144e1e476 (clear via getter r15).",
+  "true subsystem +0x1b5 writers: init/clear at 0x144d1160c/0x144e08b02/0x144e0c840/0x144e0966f, clear 0x144e10805, set 0x144e10866 (word 0x100), clear 0x144e10d17 (word), clear 0x144df886e (getter).",
+  "true subsystem +0x1d4 writers: clear at 0x144d11624/0x144e08b28/0x144e0968b/0x144e107fe/0x144e10844/0x144e133a5/0x144e09337(read+clear); set 1 at 0x144e0e2a7/0x144e0eaf5; plus ctor/method clears.",
+  "true subsystem +0x3f0 writers: clear 0x144d11822 (ctor), set 0x144e134b7 (value from edx arg, gate for +0x3f0==1 challenge state); 0x144df8730 is a dword clear on an unresolved outer object, not attributed.",
+  "sibling ctor-like functions 0x144d11930 (pdata 0x144d11930..0x144d11b9f) and 0x144d11ba0 (pdata 0x144d11ba0..0x144d11e6a) write +0x1b0/+0x1b4/+0x1b8/+0x1c0/+0x1c8 but touch no truth fields and are not provably the subsystem; classified unresolved_other_object, not attributed.",
+  "scanner misalignment notes: 0x144e1147a and 0x144e06045 are misaligned aliases of real stores at 0x144e1147b and 0x144e06046."
+ ]
+}

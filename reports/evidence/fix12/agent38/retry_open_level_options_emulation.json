@@ -1,0 +1,285 @@
+{
+ "probe": "fix12_agent38_retry_open_level_options_emulation",
+ "verdict": "PASS",
+ "exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000",
+  "size_of_image": "0x93de000",
+  "sections": 8
+ },
+ "unicorn_version": "2.1.4",
+ "pdata": {
+  "impl": [
+   "0x144e65a70",
+   "0x144e65be6",
+   "0x1481efe1c"
+  ],
+  "challenge": [
+   "0x144e0c370",
+   "0x144e0c39b",
+   "0x148175954"
+  ]
+ },
+ "anchors": {
+  "count": 43,
+  "failed": [],
+  "corrections": [
+   "0x144e65b3d mov ebx,0xc is the temp-cleanup flag word, not the NewGame literal length (agent-22 anchor description wrong); literal lengths are 13 (NewGame) and 14 (Continue) from the emulated FString ctor and verified literal bytes."
+  ]
+ },
+ "call_checks": {
+  "count": 9,
+  "failed": []
+ },
+ "lea_checks": {
+  "failed": [],
+  "targets": [
+   {
+    "va": "0x144e65af3",
+    "target": "0x14793e968",
+    "text": "From=Continue?",
+    "note": "impl Continue literal",
+    "computed": "0x14793e968"
+   },
+   {
+    "va": "0x144e65b2c",
+    "target": "0x14793e988",
+    "text": "From=NewGame?",
+    "note": "impl NewGame literal",
+    "computed": "0x14793e988"
+   }
+  ]
+ },
+ "literals": {
+  "continue": {
+   "va": "0x14793e968",
+   "text": "From=Continue?",
+   "chars": 14,
+   "utf16le_hex": "460072006f006d003d0043006f006e00740069006e00750065003f00",
+   "terminator_hex": "0000",
+   "expected": "From=Continue?",
+   "ok": true
+  },
+  "newgame": {
+   "va": "0x14793e988",
+   "text": "From=NewGame?",
+   "chars": 13,
+   "utf16le_hex": "460072006f006d003d004e0065007700470061006d0065003f00",
+   "terminator_hex": "0000",
+   "expected": "From=NewGame?",
+   "ok": true
+  }
+ },
+ "emulation": {
+  "entry_va": "0x144e65a70",
+  "return_va": "0x144e65be5",
+  "challenge_va": "0x144e0c370",
+  "demo_flag_va": "0x144480680",
+  "hooked_boundaries": {
+   "0x143d87310": "GameInstance getter -> FAKE_GI or 0 per row",
+   "0x144da8e20": "subsystem getter -> FAKE_SUB or 0 per row",
+   "0x14115ec10": "UE FString ctor from UTF-16 literal -> heap FString{ptr,len,len+1}",
+   "0x14115d520": "FString data alloc",
+   "0x1467d6535": "memcpy",
+   "0x1411c4430": "FString free",
+   "0x144480680": "ShippingDemoFlag: demo=0 executes real 32 c0 c3 bytes; demo=1 test hook returns 1"
+  },
+  "canonical_sweep": {
+   "grid": "has_gi(2) x has_subsystem(2) x demo_build(2) x f3f0{0,1,2} x f1b7{0,1} x f1d4{0,1} x f1b5{0,1}",
+   "rows": 192,
+   "mismatches": 0,
+   "schema_errors": 0,
+   "counts_by_result": {
+    "": 23,
+    "From=Continue?": 20,
+    "From=NewGame?": 149
+   },
+   "mismatch_samples": [],
+   "schema_error_samples": []
+  },
+  "extended_sweep": {
+   "grid": "has_gi=1 x has_subsystem{0,1} x demo_build{0,1} x f3f0{0,1,2,0x80,0xFF} x f1b7{0,1,0x7F,0x80,0xFF} x f1d4{0,1,0x80,0xFF} x f1b5{0,1,0x80,0xFF}",
+   "rows": 1600,
+   "mismatches": 0,
+   "schema_errors": 0,
+   "counts_by_result": {
+    "": 215,
+    "From=Continue?": 576,
+    "From=NewGame?": 809
+   },
+   "mismatch_samples": []
+  },
+  "branch_hooks": [
+   {
+    "name": "impl_challenge_check",
+    "va": "0x144e65aad",
+    "rows_visiting": 48
+   },
+   {
+    "name": "impl_continue_check",
+    "va": "0x144e65ac2",
+    "rows_visiting": 40
+   },
+   {
+    "name": "impl_continue_literal",
+    "va": "0x144e65af3",
+    "rows_visiting": 20
+   },
+   {
+    "name": "impl_block_check",
+    "va": "0x144e65ad9",
+    "rows_visiting": 40
+   },
+   {
+    "name": "impl_empty_literal",
+    "va": "0x144e65b18",
+    "rows_visiting": 15
+   },
+   {
+    "name": "impl_newgame_literal",
+    "va": "0x144e65b2c",
+    "rows_visiting": 149
+   },
+   {
+    "name": "impl_no_gi_path",
+    "va": "0x144e65acf",
+    "rows_visiting": 96
+   },
+   {
+    "name": "impl_empty_early",
+    "va": "0x144e65ab6",
+    "rows_visiting": 8
+   },
+   {
+    "name": "challenge_entry",
+    "va": "0x144e0c370",
+    "rows_visiting": 48
+   },
+   {
+    "name": "challenge_demo_false",
+    "va": "0x144e0c393",
+    "rows_visiting": 40
+   },
+   {
+    "name": "challenge_true",
+    "va": "0x144e0c38b",
+    "rows_visiting": 8
+   },
+   {
+    "name": "demo_flag_entry",
+    "va": "0x144480680",
+    "rows_visiting": 48
+   }
+  ],
+  "samples": [
+   {
+    "has_gi": 1,
+    "has_subsystem": 1,
+    "demo_build": 0,
+    "f3f0": 0,
+    "f1b7": 0,
+    "f1d4": 0,
+    "f1b5": 1,
+    "expected": "",
+    "observed": "",
+    "out_len": 0,
+    "out_cap": 0,
+    "out_ptr": "0x0",
+    "ctor": [],
+    "trace": [
+     "impl_challenge_check",
+     "challenge_entry",
+     "demo_flag_entry",
+     "challenge_demo_false",
+     "impl_continue_check",
+     "impl_block_check",
+     "impl_empty_literal"
+    ],
+    "gi_calls": 1,
+    "sub_calls": 1,
+    "demo_hook": false,
+    "errors": []
+   },
+   {
+    "has_gi": 1,
+    "has_subsystem": 1,
+    "demo_build": 0,
+    "f3f0": 0,
+    "f1b7": 1,
+    "f1d4": 0,
+    "f1b5": 0,
+    "expected": "From=Continue?",
+    "observed": "From=Continue?",
+    "out_len": 14,
+    "out_cap": 15,
+    "out_ptr": "0x20010020",
+    "ctor": [
+     {
+      "va": 5495843176,
+      "str": "From=Continue?",
+      "len": 14
+     }
+    ],
+    "trace": [
+     "impl_challenge_check",
+     "challenge_entry",
+     "demo_flag_entry",
+     "challenge_demo_false",
+     "impl_continue_check",
+     "impl_block_check",
+     "impl_continue_literal"
+    ],
+    "gi_calls": 1,
+    "sub_calls": 1,
+    "demo_hook": false,
+    "errors": []
+   },
+   {
+    "has_gi": 0,
+    "has_subsystem": 0,
+    "demo_build": 0,
+    "f3f0": 0,
+    "f1b7": 0,
+    "f1d4": 0,
+    "f1b5": 0,
+    "expected": "From=NewGame?",
+    "observed": "From=NewGame?",
+    "out_len": 13,
+    "out_cap": 14,
+    "out_ptr": "0x20010020",
+    "ctor": [
+     {
+      "va": 5495843208,
+      "str": "From=NewGame?",
+      "len": 13
+     }
+    ],
+    "trace": [
+     "impl_no_gi_path",
+     "impl_newgame_literal"
+    ],
+    "gi_calls": 1,
+    "sub_calls": 0,
+    "demo_hook": false,
+    "errors": []
+   }
+  ]
+ },
+ "checks": {
+  "pin_ok": true,
+  "anchors_failed": 0,
+  "calls_failed": 0,
+  "leas_failed": 0,
+  "literals_ok": true,
+  "canonical_rows": 192,
+  "canonical_mismatches": 0,
+  "canonical_schema_errors": 0,
+  "extended_rows": 1600,
+  "extended_mismatches": 0,
+  "extended_schema_errors": 0,
+  "branch_hooks_uncovered": [],
+  "demo_hook_semantics_ok": true
+ }
+}

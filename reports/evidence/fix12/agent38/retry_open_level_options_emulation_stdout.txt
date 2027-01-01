@@ -1,0 +1,12 @@
+exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe size 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 pin_ok True
+image_base 0x140000000 size_of_image 0x93de000 sections 8
+anchors 43 failed 0; calls 9 failed 0; leas 2 failed 0; literals_ok True
+literal continue 0x14793e968 'From=Continue?' chars 14
+literal newgame 0x14793e988 'From=NewGame?' chars 13
+pdata impl ('0x144e65a70', '0x144e65be6', '0x1481efe1c')
+pdata challenge ('0x144e0c370', '0x144e0c39b', '0x148175954')
+canonical rows 192 mismatches 0 schema_errors 0 counts {"": 23, "From=Continue?": 20, "From=NewGame?": 149}
+extended rows 1600 mismatches 0 schema_errors 0 counts {"": 215, "From=Continue?": 576, "From=NewGame?": 809}
+branch row coverage: {"challenge_demo_false": 40, "challenge_entry": 48, "challenge_true": 8, "demo_flag_entry": 48, "impl_block_check": 40, "impl_challenge_check": 48, "impl_continue_check": 40, "impl_continue_literal": 20, "impl_empty_early": 8, "impl_empty_literal": 15, "impl_newgame_literal": 149, "impl_no_gi_path": 96}
+elapsed load 0.31s emulation 0.32s total 0.63s
+verdict PASS evidence reports\evidence\fix12\agent38\retry_open_level_options_emulation.json

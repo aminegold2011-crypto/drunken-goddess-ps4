@@ -1,0 +1,14 @@
+exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe size 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 pin_ok True
+scan: total candidates 19914, in-scope 212, in-scope writes 113
+ledger entries 113 ok 113 errors 0
+uncovered in-scope writes: 0 (truth fields: 0)
+truth field 0x1b5: scan_writes 3 ledger_entries 16 uncovered 0
+truth field 0x1b7: scan_writes 2 ledger_entries 16 uncovered 0
+truth field 0x1d4: scan_writes 13 ledger_entries 13 uncovered 0
+truth field 0x3f0: scan_writes 3 ledger_entries 3 uncovered 0
+by base: {"save_object": 22, "subsystem_this": 81, "subsystem_this_via_getter": 2, "unresolved_other_object": 8}
+truth +0x1b5 attributed subsystem writers: 8, non-subsystem: 8
+truth +0x1b7 attributed subsystem writers: 8, non-subsystem: 8
+truth +0x1d4 attributed subsystem writers: 9, non-subsystem: 4
+truth +0x3f0 attributed subsystem writers: 2, non-subsystem: 1
+verdict PASS evidence reports\evidence\fix12\agent38\progress_subsystem_writers.json
