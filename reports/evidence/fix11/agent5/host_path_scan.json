@@ -1,0 +1,112 @@
+{
+  "binaries": {
+    "drunken_goddess.eboot.bin": {
+      "bytes": 7382432,
+      "drive_abs_path_matches": 3,
+      "note": "the 3 drive_abs_path_matches are loose-regex false positives, not host paths: 2 x86 code byte sequences (46 3a 5c) and the literal asset:// in OpenH264 hook text; there are no D:/fix11, C:/dgps4, /d/fix11 or dgps4-a* host tokens; the only ELF-name string is the bare relative name drunken_goddess.elf.",
+      "relative_elf_name_refs": 1,
+      "sha256": "c7fe8be153a318dd434ae66f48ff476299d8a2c905b18e81c4b53f761d3c068f",
+      "tokens": {}
+    },
+    "drunken_goddess.elf": {
+      "bytes": 9092056,
+      "drive_abs_path_matches": 3,
+      "note": "the 3 drive_abs_path_matches are loose-regex false positives, not host paths: 2 x86 code byte sequences (46 3a 5c) and the literal asset:// in OpenH264 hook text; there are no D:/fix11, C:/dgps4, /d/fix11 or dgps4-a* host tokens; the only ELF-name string is the bare relative name drunken_goddess.elf.",
+      "relative_elf_name_refs": 0,
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+      "tokens": {}
+    },
+    "drunken_goddess.oelf": {
+      "bytes": 9329944,
+      "drive_abs_path_matches": 3,
+      "note": "the 3 drive_abs_path_matches are loose-regex false positives, not host paths: 2 x86 code byte sequences (46 3a 5c) and the literal asset:// in OpenH264 hook text; there are no D:/fix11, C:/dgps4, /d/fix11 or dgps4-a* host tokens; the only ELF-name string is the bare relative name drunken_goddess.elf.",
+      "relative_elf_name_refs": 1,
+      "sha256": "d1cd4a9115124c1ed3f32c95952567c4936ca9e809eb07c4fa6d631306e25591",
+      "tokens": {}
+    }
+  },
+  "build_info_note": "build-info.txt intentionally records build-time env host dirs (toolchain_root/opengnm_library/openh264_library/bundle_dir); it is release metadata outside the PKG and reproduce.sh carries no host paths.",
+  "host_path_regex": "(?<![A-Za-z0-9])[A-Za-z]:[\\\\/]|(?<![A-Za-z0-9])/(?:Users|home)/[A-Za-z0-9_.-]+",
+  "reproduce_sh": {
+    "bytes": 5498,
+    "host_path_matches_active_lines": 0,
+    "host_path_matches_all_lines": 0,
+    "repo_commit_pin": "a780bf3f77d9eee62f098e61fd3b30e3cee55ae6",
+    "sha256": "147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0"
+  },
+  "schema": "dg.fix11.host_path_scan/1",
+  "staged_repo_text_metadata": {
+    "by_repo_file": {
+      "analysis/fonts/font_atlas_fragment.json": 1,
+      "analysis/fonts/font_fragment.json": 1,
+      "analysis/fonts/font_inventory.json": 79,
+      "analysis/gameplay/blueprint_probe.json": 1,
+      "analysis/ui/inputs/p44/ui_nav_rules.json": 2,
+      "analysis/video/prepared_movies_manifest.json": 1,
+      "analysis/video/video_inventory.json": 91,
+      "data/config/save_schema.json": 1,
+      "data/gameplay/diagnostics.json": 2
+    },
+    "staged_payload_tokens": 181,
+    "staged_payloads": 11,
+    "staged_payloads_detail": [
+      {
+        "repo_path": "analysis/fonts/font_atlas_fragment.json",
+        "stage_path": "analysis/fonts/font_atlas_fragment.json",
+        "tokens": 1
+      },
+      {
+        "repo_path": "analysis/fonts/font_fragment.json",
+        "stage_path": "analysis/fonts/font_fragment.json",
+        "tokens": 1
+      },
+      {
+        "repo_path": "analysis/fonts/font_inventory.json",
+        "stage_path": "analysis/fonts/font_inventory.json",
+        "tokens": 79
+      },
+      {
+        "repo_path": "analysis/gameplay/blueprint_probe.json",
+        "stage_path": "analysis/gameplay/blueprint_probe.json",
+        "tokens": 1
+      },
+      {
+        "repo_path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+        "stage_path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+        "tokens": 2
+      },
+      {
+        "repo_path": "analysis/video/prepared_movies_manifest.json",
+        "stage_path": "analysis/video/prepared_movies_manifest.json",
+        "tokens": 1
+      },
+      {
+        "repo_path": "analysis/video/video_inventory.json",
+        "stage_path": "analysis/video/video_inventory.json",
+        "tokens": 91
+      },
+      {
+        "repo_path": "analysis/video/prepared_movies_manifest.json",
+        "stage_path": "assets/prepared_movies_manifest.json",
+        "tokens": 1
+      },
+      {
+        "repo_path": "data/config/save_schema.json",
+        "stage_path": "data/config/save_schema.json",
+        "tokens": 1
+      },
+      {
+        "repo_path": "data/gameplay/diagnostics.json",
+        "stage_path": "data/gameplay/diagnostics.json",
+        "tokens": 2
+      },
+      {
+        "repo_path": "analysis/video/prepared_movies_manifest.json",
+        "stage_path": "movies/prepared_movies_manifest.json",
+        "tokens": 1
+      }
+    ],
+    "unique_repo_files": 9,
+    "unique_repo_tokens": 179
+  }
+}

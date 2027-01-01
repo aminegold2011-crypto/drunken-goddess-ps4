@@ -1084,12 +1084,17 @@ entry fails closed (`error: packaging lock verification failed (2 problem(s)) ..
 
 ### 10.3 Clean rebuild from the declared commit (2027-01-01)
 
-Clean detached worktree at declared source commit `34698075cef9cf7118be2a74c28396b28ebffd84`
-(`repo_tree_dirty=0`); real v2 bundle payload validated (`analysis/bundle_v2` reference
-`bundle-uniform720-v2`, manifest `e74af7a2...`, 10 packs / 2,681 entries / 85 loose,
+Clean detached worktree at declared source commit `a780bf3f77d9eee62f098e61fd3b30e3cee55ae6`
+(C1; the earlier `34698075` rebuild compiled the same sources and produced the identical
+ELF/eboot/oelf), `repo_tree_dirty=0`; real v2 bundle payload validated (`analysis/bundle_v2`
+reference `bundle-uniform720-v2`, manifest `e74af7a2...`, 10 packs / 2,681 entries / 85 loose,
 pack bytes 2,444,803,422 + loose 118,386,369 = 2,563,189,791 B <= 2.5 GiB, validator
-`payloads=verified`); OpenOrbis PS4Toolchain v0.5.4, clang/LLD 20.1.8, CMake 3.31.6,
-Ninja; `PS4_RENDER_PS4_GNM=ON`, `PS4_VIDEO_ENABLE_OPENH264=ON`. Command: full wrapper
+`payloads=verified`); real locked payloads verified (`packaging_lock.py verify`:
+`extras=314 shaders=7 repo=182 bundle=85 inputs=47 total_bytes=191388946`); OpenOrbis
+PS4Toolchain working checkout (the copied tree carries no version marker so
+`build-info.txt` records `openorbis_version=unknown` / `openorbis_sha256=unknown`),
+clang/LLD 20.1.8, CMake 3.31.6, Ninja;
+`PS4_RENDER_PS4_GNM=ON`, `PS4_VIDEO_ENABLE_OPENH264=ON`. Command: full wrapper
 `scripts/ps4/ci/build-ps4-full-package.sh` with `PS4_PACKAGE_MODE=full`,
 `PS4_BUNDLE_DIR=<bundle_v2>`, `PS4_INPUTS_ROOT=<runtime_inputs>`, pinned OpenGNM/OpenH264
 include+lib dirs, `PS4_OUT_DIR=<out>`, `PS4_BUILD_ROOT=<build>`. Result: 243/243 compile
@@ -1100,14 +1105,16 @@ targets, exit 0.
 | `drunken_goddess.elf` | 9,092,056 | `881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d` |
 | `drunken_goddess.eboot.bin` | 7,382,432 | `c7fe8be153a318dd434ae66f48ff476299d8a2c905b18e81c4b53f761d3c068f` |
 | `drunken_goddess.oelf` | 9,329,944 | `d1cd4a9115124c1ed3f32c95952567c4936ca9e809eb07c4fa6d631306e25591` |
-| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` | 2,785,411,072 | `a11910987c7ad424ed451354fb4e9bf7afc9e9d75cac10a9326fd98a8e68a2be` |
-| `package-report.json` | 283,462 | `074fbe9242aca3a377336f054345122d588d88fc57d714f83d2a3a40333d042f` |
-| `reproduce.sh` | 5,498 | `d57558cc236df7a3bb7c94fa58e1c17659544758ad48906f588b6776f62e038c` |
-| `build-info.txt` | 3,759 | `00a8d6b2b487e6065eab2c91e1a1a9a3bc9d9889c468f47adaabdc854b0aed02` |
+| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` | 2,785,411,072 | `5cbfb73b202fb8da6efb6420ae7af2056ed2069088416ecdee3cb3e666ba383e` |
+| `package-report.json` | 283,462 | `fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb` |
+| `reproduce.sh` | 5,498 | `147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0` |
+| `build-info.txt` | 3,759 | `a21dc0f89cb88dec5379172248e3d501143dda0181aa1b3d5a6fcccb89319f45` |
+| `release-manifest.json` (single-file stage) | 788 | `3a803523abf09073b207ce9b0a0285c0d1121e05421ea60bd5e53c34e8d2adc9` |
 
-ELF/eboot/oelf are deterministic across clean rebuilds. PKG bytes embed create-gp4/PkgTool
-timestamps, so the PKG SHA-256 differs per run while `pkg_bytes` and the deterministic
-content pins stay identical; record the observed PKG hash with its run.
+ELF/eboot/oelf are deterministic across clean rebuilds (identical hashes at `34698075` and
+`a780bf3f`). PKG bytes embed create-gp4/PkgTool timestamps, so the PKG SHA-256 differs per
+run while `pkg_bytes` and the deterministic content pins stay identical; record the observed
+PKG hash with its run (the `34698075` run observed `a1191098...`; this run `5cbfb73b...`).
 
 `package-report.json`: `status=ok`, `pkg_validate` 28 `[OK]` / 0 `[FAIL]` (Hash 25,
 Limit 1, Signature 2), `pkg_listentries` 14 entries, `pkg_extract` 421/421 staged files
@@ -1130,11 +1137,13 @@ build-info `repo_tree_dirty=1`, legacy `pkg_report_sha256=<pkg sha>`,
   manifest copies are `370f53cf...` (uniform720), so the p95 statement that the tracked
   uniform720 manifest was absent from the canonical package was stale; agent-60 verified
   all three manifest copies in the canonical PKG equal `370f53cf...`.
-- `origin/main` still lacks RuntimeEngine (3 files, 9 CMake references), the wave-5
-  shaders and packaging lock; tag `ps4-fake-pkg-v2.1` points at `35e15dee` (ELF
-  `cbf7fdd3...` tag rebuild, no RuntimeEngine). Reconciling main/tag requires the
-  integrator to merge `agent-5/fix11` (`origin/main` + `a520f1f1` merge-tree dry run is
-  clean: exit 0, tree `1f79bf7c`, 0 conflicts).
+- `origin/main` (`c51e2131`, merged fix12) still lacks RuntimeEngine (3 files
+  `src/ps4_app/runtime_engine.{cpp,h}` + `tests/ps4_app/test_runtime_engine.cpp`, 9
+  `runtime_engine` CMake lines), the wave-5 shaders and packaging lock; tag
+  `ps4-fake-pkg-v2.1` points at `35e15dee` (ELF `cbf7fdd3...` tag rebuild, no
+  RuntimeEngine). Reconciling main/tag requires the integrator to merge `agent-5/fix11`
+  (`origin/main` + `a780bf3f` merge-tree dry run is clean: exit 0, tree `e4c6ef0b`,
+  0 conflicts; `a520f1f1` dry run also clean: tree `1f79bf7c`).
 - ELF, eboot, oelf and `reproduce.sh` contain zero host-path tokens. The PKG payload still
   carries 11 committed text metadata files with historical absolute paths inherited from
   the repo inputs (pinned by the lock, not emitted by this build): 3 copies of
