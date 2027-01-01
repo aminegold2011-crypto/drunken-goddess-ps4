@@ -9,6 +9,7 @@ canonical board has no assignable work left (all tasks done or only blocked deps
 or when the stop file exists.
 """
 import base64
+import fcntl
 import json
 import os
 import pathlib
@@ -29,6 +30,7 @@ FLEETS = [
 CANON_TOKEN = pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold2011-crypto.token")
 STOP_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-rdp-keepalive.stop")
 STATE_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-rdp-keepalive-state.json")
+LOCK_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-rdp-keepalive.lock")
 LOG_FILE = pathlib.Path("/var/jb/tmp/opencode/ps4-rdp-keepalive.log")
 WAVE5 = [f"p{i:02d}" for i in range(1, 96)]
 RUNNER_OS_DEFAULT = "windows-2022"   # Windows 10 generation (default fleet image)
@@ -36,6 +38,8 @@ RUNNER_OS_FALLBACK = "windows-2025"  # Windows 11 generation fallback when windo
 RUNNER_OS_CHOICES = (RUNNER_OS_DEFAULT, RUNNER_OS_FALLBACK)
 QUEUE_FALLBACK_SECONDS = 180         # queued longer than this with free account slots => switch image
 OS_SWITCH_COOLDOWN = 600             # don't flip a fleet's image more than once per 10 min
+SUSPEND_BACKOFF = 600                # retry a 403-suspended fleet account every 10 min
+SUSPEND_LOG_COOLDOWN = 3600          # don't repeat the suspended-account log more than hourly
 
 
 def log(msg):
@@ -111,9 +115,15 @@ def board_state(token):
             continue
         if all(str(d) in done for d in (t.get("deps") or [])):
             open_ready.append(tid)
+    dg_ids = {i for i in ids if not i.startswith("tam")}
+    tam_ids = {i for i in ids if i.startswith("tam")}
     return {
         "total": len(ids),
         "done": len(done),
+        "dg_total": len(dg_ids),
+        "dg_done": len(done & dg_ids),
+        "tam_total": len(tam_ids),
+        "tam_done": len(done & tam_ids),
         "open_ready": sorted(open_ready),
         "claimed": sorted(claims - done),
         "unfinished": sorted(ids - done),
@@ -126,6 +136,9 @@ def cancel_fleet_runs(token_map):
     for name, repo, _tpath, _rng in FLEETS:
         tok = token_map[name]
         st, data = api(tok, "GET", f"/repos/{repo}/actions/workflows/windows-rdp.yml/runs?per_page=100")
+        if st == 403 and "suspended" in str(data).lower():
+            log(f"{name}: account suspended; no runs can be cancelled on this fleet")
+            continue
         if st != 200 or not isinstance(data, dict):
             log(f"{name}: shutdown list runs failed status={st} {str(data)[:120]}")
             continue
@@ -223,6 +236,12 @@ def run_job_labels(token, repo, run_id):
 
 
 def main():
+    lock_fh = open(LOCK_FILE, "w")
+    try:
+        fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        log("another keepalive instance holds the lock; exiting")
+        return
     token_map = {}
     for name, repo, tpath, rng in FLEETS:
         token_map[name] = tpath.read_text().strip()
@@ -236,7 +255,13 @@ def main():
             return
         bs = board_state(canon)
         if bs is not None:
-            summary = (f"done={bs['done']}/{bs['total']} open_ready={len(bs['open_ready'])} "
+            def _pct(d, t):
+                return f"{100.0 * d / t:.1f}%" if t else "0.0%"
+            summary = (f"DG {_pct(bs.get('dg_done', 0), bs.get('dg_total', 0))} "
+                       f"({bs.get('dg_done', 0)}/{bs.get('dg_total', 0)}) · "
+                       f"Taming {_pct(bs.get('tam_done', 0), bs.get('tam_total', 0))} "
+                       f"({bs.get('tam_done', 0)}/{bs.get('tam_total', 0)}) · "
+                       f"open_ready={len(bs['open_ready'])} "
                        f"claimed={len(bs['claimed'])} unfinished={len(bs['unfinished'])}")
             if state.get("last_board_summary") != summary:
                 state["last_board_summary"] = summary
@@ -254,9 +279,24 @@ def main():
             log("board state fetch failed; keeping fleet alive and retrying")
         now = time.time()
         os_prefs = state.setdefault("runner_os", {})
+        suspended_until = state.setdefault("suspended_until", {})
+        suspended_logged = state.setdefault("suspended_logged", {})
         for name, repo, tpath, rng in FLEETS:
             tok = token_map[name]
+            if now < float(suspended_until.get(name, 0) or 0):
+                continue
             st, data = api(tok, "GET", f"/repos/{repo}/actions/workflows/windows-rdp.yml/runs?per_page=100")
+            if st == 403 and "suspended" in str(data).lower():
+                suspended_until[name] = now + SUSPEND_BACKOFF
+                if now - float(suspended_logged.get(name, 0) or 0) >= SUSPEND_LOG_COOLDOWN:
+                    suspended_logged[name] = now
+                    log(f"{name}: account suspended (403) -> skipping fleet; retry every {SUSPEND_BACKOFF}s")
+                save_state(state)
+                continue
+            if suspended_until.pop(name, None) is not None:
+                suspended_logged.pop(name, None)
+                save_state(state)
+                log(f"{name}: account reachable again -> keepalive resumed")
             if st != 200 or not isinstance(data, dict):
                 log(f"{name}: list runs failed status={st} {str(data)[:120]}")
                 continue

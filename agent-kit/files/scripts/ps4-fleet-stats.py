@@ -254,15 +254,22 @@ def main():
                   file=sys.stderr)
             return 1
         runs_by_name = {}
+        unavailable_runners = set()
         for name, fut in fut_runs.items():
             try:
                 runs = fut.result()
             except Exception:
                 runs = None
             if runs is None:
-                print(f"snapshot incomplete ({name} runs fetch failed); keeping previous stats.txt",
-                      file=sys.stderr)
-                return 1
+                if name == "canonical":
+                    print(f"snapshot incomplete ({name} runs fetch failed); keeping previous stats.txt",
+                          file=sys.stderr)
+                    return 1
+                # 2027-01-01: fleet1/fleet2 GitHub accounts suspended (403) -> runner list
+                # unavailable, but keep stats.txt fresh from the canonical fleet instead.
+                unavailable_runners.add(name)
+                runs_by_name[name] = []
+                continue
             runs_by_name[name] = runs
 
     # Owners from claims/<task> (open tasks only).
@@ -404,6 +411,8 @@ def main():
     tam_done = sum(1 for tid in done_ids if str(tid).startswith("tam"))
     par_total = sum(1 for t in tasks if re.fullmatch(r"par\d+", str(t["id"])))
     par_done = sum(1 for tid in done_ids if re.fullmatch(r"par\d+", str(tid)))
+    dg_total = sum(1 for t in tasks if not str(t["id"]).startswith("tam"))
+    dg_done = sum(1 for tid in done_ids if not str(tid).startswith("tam"))
 
     now = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     total_runners = len(active_nums)
@@ -413,29 +422,44 @@ def main():
     total_agents = sum(len(rng) for rng in AGENT_RANGES.values())
     lines = []
     lines.append(f"Drunken Goddess PS4 fleet — {now}")
-    progress_bits = [f"Wave 5 {w5_done}/{w5_total}"]
+    # Never mix the two games' progress counters: each game reports its own percent + done/total.
+    def pct_str(done, total):
+        return f"{100.0 * done / total:.1f}%" if total else "0.0%"
+
+    progress_bits = []
+    if dg_total:
+        progress_bits.append(f"DG {pct_str(dg_done, dg_total)} ({dg_done}/{dg_total} done)")
+    if tam_total:
+        progress_bits.append(f"Taming {pct_str(tam_done, tam_total)} ({tam_done}/{tam_total} done)")
+    lines.append("Progress: " + " · ".join(progress_bits))
+    dg_detail = []
+    if w5_total:
+        dg_detail.append(f"Wave 5 {pct_str(w5_done, w5_total)} ({w5_done}/{w5_total})")
     if par_total:
-        progress_bits.append(f"Parity {par_done}/{par_total}")
-    progress_bits.append(f"Taming {tam_done}/{tam_total}")
-    lines.append(
-        f"Progress: {len(done_ids)}/{len(tasks)} done · " + " · ".join(progress_bits)
+        dg_detail.append(f"Parity {pct_str(par_done, par_total)} ({par_done}/{par_total})")
+    if dg_detail:
+        lines.append("DG milestones: " + " · ".join(dg_detail))
+    owner_agent_count = len(
+        {p.get("agent") for p in owners.values() if isinstance(p.get("agent"), int)}
     )
+    helper_agent_count = len({a for agents in helpers_by_task.values() for a in agents})
     if big_team_tasks or par_total:
         reserved_bit = f" + {len(reserved_idle)} reserved" if reserved_idle else ""
         lines.append(
-            f"Team: {len(owners)} owners + {helper_total} helpers + {len(idle)} idle{reserved_bit} = "
-            f"{len(owners) + helper_total + len(idle) + len(reserved_idle)}/{total_agents}"
+            f"Team: {owner_agent_count} owners + {helper_agent_count} helpers + {len(idle)} idle{reserved_bit} = "
+            f"{owner_agent_count + helper_agent_count + len(idle) + len(reserved_idle)}/{total_agents}"
         )
     else:
         lines.append(
-            f"Active: {len(owners)} tasks · {helper_total} helpers · {len(unclaimed)} unclaimed"
+            f"Active: {owner_agent_count} owners · {helper_agent_count} helpers · {len(unclaimed)} unclaimed"
         )
-    lines.append(
-        f"Runners: {total_runners}/{total_agents} active — "
-        + " · ".join(
-            f"{name} {len(runners[name])}/20" for name in ("fleet1", "fleet2", "canonical")
-        )
-    )
+    runner_bits = []
+    for name in ("fleet1", "fleet2", "canonical"):
+        if name in unavailable_runners:
+            runner_bits.append(f"{name} n/a (account suspended)")
+        else:
+            runner_bits.append(f"{name} {len(runners[name])}/20")
+    lines.append(f"Runners: {total_runners}/{total_agents} active — " + " · ".join(runner_bits))
     if any(failures.values()):
         lines.append(
             "Failed runs (6h): "
@@ -611,7 +635,7 @@ def main():
     render_big_team()
     render_parity()
     render_owned_or_compact("Taming", tam_tasks)
-    render_owned_or_compact("Other", other_tasks)
+    render_owned_or_compact("DG other", other_tasks)
 
     blocked_tasks = [
         t["id"] for t in remaining
