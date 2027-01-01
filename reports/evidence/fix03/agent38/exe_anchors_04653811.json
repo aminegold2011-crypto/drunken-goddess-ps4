@@ -1,0 +1,249 @@
+{
+  "agent": "agent-38",
+  "purpose": "independent exe-anchor audit for reopened fix03 (par03 corrections)",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size_bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000"
+  },
+  "checks": [
+    {
+      "name": "iat_0x1468f2910_is_crt_finite",
+      "pass": true,
+      "detail": {
+        "slot": "0x1468f2910",
+        "imports": [
+          {
+            "dll": "api-ms-win-crt-math-l1-1-0.dll",
+            "name": "_finite",
+            "ordinal": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "eff_call_0x144e07f57_targets_finite_iat",
+      "pass": true,
+      "detail": {
+        "instruction": {
+          "va": 5450530647,
+          "bytes": "ff15b3a9ae01",
+          "mnemonic": "call",
+          "op_str": "qword ptr [rip + 0x1aea9b3]"
+        },
+        "computed_target": "0x1468f2910"
+      }
+    },
+    {
+      "name": "eff_test_eax_je_fallback_then_comiss_keep_nonneg",
+      "pass": true,
+      "detail": {
+        "sequence": [
+          [
+            "0x144e07f5d",
+            "test",
+            "eax, eax"
+          ],
+          [
+            "0x144e07f5f",
+            "je",
+            "0x144e07f69"
+          ],
+          [
+            "0x144e07f61",
+            "xorps",
+            "xmm0, xmm0"
+          ],
+          [
+            "0x144e07f64",
+            "comiss",
+            "xmm6, xmm0"
+          ],
+          [
+            "0x144e07f67",
+            "jae",
+            "0x144e07f71"
+          ],
+          [
+            "0x144e07f69",
+            "movss",
+            "xmm6, dword ptr [rip + 0x1b1e3c7]"
+          ],
+          [
+            "0x144e07f71",
+            "mov",
+            "rsi, qword ptr [rsp + 0x48]"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "eff_fallback_const_1.0f_at_0x146926338",
+      "pass": true,
+      "detail": {
+        "target": "0x146926338",
+        "bytes": "0000803f",
+        "value": 1.0
+      }
+    },
+    {
+      "name": "ucrt_finite_returns_0_for_inf_nan_and_1_for_finite",
+      "pass": true,
+      "detail": {
+        "ucrtbase.dll": {
+          "0.0": 1,
+          "1.5": 1,
+          "-2.5": 1,
+          "FLT_MAX": 1,
+          "+inf": 0,
+          "-inf": 0,
+          "nan": 0
+        },
+        "C:\\Windows\\System32\\downlevel\\api-ms-win-crt-math-l1-1-0.dll": {
+          "0.0": 1,
+          "1.5": 1,
+          "-2.5": 1,
+          "FLT_MAX": 1,
+          "+inf": 0,
+          "-inf": 0,
+          "nan": 0
+        }
+      }
+    },
+    {
+      "name": "m5_setcoin_wrapper_sets_r8b_1",
+      "pass": true,
+      "detail": {
+        "wrapper": [
+          {
+            "va": 5450573840,
+            "bytes": "41b001",
+            "mnemonic": "mov",
+            "op_str": "r8b, 1"
+          },
+          {
+            "va": 5450573843,
+            "bytes": "e908000000",
+            "mnemonic": "jmp",
+            "op_str": "0x144e12820"
+          },
+          {
+            "va": 5450573848,
+            "bytes": "cc",
+            "mnemonic": "int3",
+            "op_str": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "m5_helper_coin_zero_passes_r8d_1_to_addsavestat",
+      "pass": true,
+      "detail": {
+        "lea_fname": {
+          "va": 5450574005,
+          "bytes": "488d151ca3b202",
+          "mnemonic": "lea",
+          "op_str": "rdx, [rip + 0x2b2a31c]"
+        },
+        "fname": "COIN_ZERO",
+        "fname_va": "0x14793cbd8",
+        "mov_r8d": {
+          "va": 5450574022,
+          "bytes": "41b801000000",
+          "mnemonic": "mov",
+          "op_str": "r8d, 1"
+        },
+        "call_addsavestat": {
+          "va": 5450574034,
+          "bytes": "e80975fcff",
+          "mnemonic": "call",
+          "op_str": "0x144dd9de0"
+        }
+      }
+    },
+    {
+      "name": "m6_deck_is_special_tests_low_byte_0x48",
+      "pass": true,
+      "detail": {
+        "cmp": {
+          "va": 5450419894,
+          "bytes": "807e4800",
+          "mnemonic": "cmp",
+          "op_str": "byte ptr [rsi + 0x48], 0"
+        },
+        "je": {
+          "va": 5450419898,
+          "bytes": "7403",
+          "mnemonic": "je",
+          "op_str": "0x144decebf"
+        },
+        "inc": {
+          "va": 5450419900,
+          "bytes": "41ff07",
+          "mnemonic": "inc",
+          "op_str": "dword ptr [r15]"
+        }
+      }
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "all_pass": true,
+  "anchors": {
+    "finite_iat": {
+      "va": "0x1468f2910",
+      "imports": [
+        {
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "name": "_finite",
+          "ordinal": null
+        }
+      ]
+    },
+    "effective_total_xp_call": {
+      "va": 5450530647,
+      "bytes": "ff15b3a9ae01",
+      "mnemonic": "call",
+      "op_str": "qword ptr [rip + 0x1aea9b3]"
+    },
+    "effective_total_xp_fallback_const": {
+      "va": "0x146926338",
+      "bytes": "0000803f",
+      "f32": 1.0
+    },
+    "setcoin_wrapper": [
+      {
+        "va": 5450573840,
+        "bytes": "41b001",
+        "mnemonic": "mov",
+        "op_str": "r8b, 1"
+      },
+      {
+        "va": 5450573843,
+        "bytes": "e908000000",
+        "mnemonic": "jmp",
+        "op_str": "0x144e12820"
+      },
+      {
+        "va": 5450573848,
+        "bytes": "cc",
+        "mnemonic": "int3",
+        "op_str": ""
+      }
+    ],
+    "coin_zero_mov_r8d": {
+      "va": 5450574022,
+      "bytes": "41b801000000",
+      "mnemonic": "mov",
+      "op_str": "r8d, 1"
+    },
+    "deck_cmp_is_special": {
+      "va": 5450419894,
+      "bytes": "807e4800",
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [rsi + 0x48], 0"
+    }
+  }
+}

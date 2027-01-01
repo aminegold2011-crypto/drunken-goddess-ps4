@@ -1,0 +1,48 @@
+[harness] exec: C:\dgps4-a38\work\build_fix03_base\bin\dg_p16_agent5_scoring_conformance.exe --vectors C:\dgps4-a38\work\fix03_owner\analysis\gameplay\scoring_vectors.json --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json
+[harness] exit=0 records=546 parse_errors=0
+[compare:p07_414] total=474 passed=474 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:p07_414] PASS 474/474 exact expected conformance
+[compare:extra] total=72 passed=57 failed=15 missing=0 extra=0 float_near_miss=0
+[compare:extra] mismatches (first 15):
+  - A5_X47_add_coin_custom_cap_100 [add_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X48_add_coin_zero_to_zero_noop [add_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X49_add_coin_to_zero_emits_coin_zero [add_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X50_add_coin_broadcast_gain_false [add_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X51_add_coin_negative_floor_zero [add_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X52_add_coin_saturates_int32_max [add_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X72_add_coin_default_cap_999_clamps_down [add_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X53_set_coin_negative_clamps_zero [set_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X54_set_coin_equal_custom_cap_noop [set_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X55_set_coin_above_custom_cap [set_coin] ['H10']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X65_apply_row_synth_clamps [apply_level_row] ['H5']
+      $.events: list length expected 1 got 2
+      $.events[0][0]: expected 'alcohol_max_changed' got 'one_shot_flag_broadcast'
+      $.events[0][1]: expected [0, 99] (list) got True (bool)
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+      $.state.broadcast_flag: expected 0 got 1
+  - A5_X66_apply_row_negative_alcoholmax [apply_level_row] ['H5']
+      $.events[0][0]: expected 'alcohol_max_changed' got 'one_shot_flag_broadcast'
+      $.events[0][1]: expected [5, 0] (list) got True (bool)
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+      $.state.broadcast_flag: expected 0 got 1
+  - A5_X69_add_xp_29_run_consumed_cleared [add_battle_xp] ['H3']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X70_add_xp_hard_mult15_difficulty_state [add_battle_xp] ['H3']
+      $.events[1][0]: expected 'alcohol_max_changed' got 'cached_alcohol_changed'
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+  - A5_X71_add_xp_negative_amount_clamp_and_run_consumed [add_battle_xp] ['H3']
+      $.state: unexpected keys ['alcohol_max_base', 'cached_alcohol', 'cached_alcohol_flag']
+[compare:extra] failed units: H10=10, H3=3, H5=2
+[compare:extra] failed runners: add_battle_xp=3, add_coin=7, apply_level_row=2, set_coin=3
+[result] FAIL errors=1
+[result][FAIL] extra: 15/72 vectors failed conformance
