@@ -1,0 +1,506 @@
+{
+ "schema": "dgps4.fix08.agent58.stale_pin_scan/1",
+ "tree_commit": "e536140f0f374fe19f4474d7304c5b0f39e1421d",
+ "roots": [
+  "docs",
+  "analysis/parity",
+  "tools",
+  "tests",
+  "src",
+  "reports"
+ ],
+ "tokens": [
+  "hash_8b579471",
+  "hash_7a3a1ba2",
+  "hash_f142f4ea",
+  "hash_9b591e95",
+  "hash_47417b66_preliteral",
+  "hash_75341afa",
+  "bytes_99102",
+  "bytes_99,102",
+  "bytes_5752",
+  "bytes_5,752",
+  "entries_559",
+  "entries_561",
+  "records_730_732",
+  "session_entries_559"
+ ],
+ "counts": {
+  "hash_8b579471": 8,
+  "hash_7a3a1ba2": 2,
+  "hash_f142f4ea": 15,
+  "hash_9b591e95": 13,
+  "hash_47417b66_preliteral": 4,
+  "hash_75341afa": 0,
+  "bytes_99102": 2,
+  "bytes_99,102": 5,
+  "bytes_5752": 1,
+  "bytes_5,752": 2,
+  "entries_559": 16,
+  "entries_561": 0,
+  "records_730_732": 19,
+  "session_entries_559": 0
+ },
+ "hits": {
+  "hash_8b579471": [
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 110,
+    "text": "is sha256 `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`"
+   },
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 328,
+    "text": "above; committed p20 golden `8b579471...` not refreshed)."
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 12,
+    "text": "99,102 bytes, sha256 `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`,"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 131,
+    "text": "`8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 135,
+    "text": "-> `VALID ... records=732 source=port scenario=p20.full_playthrough ... sha256=8b579471...`"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 139,
+    "text": "-> `PASS golden=p20.full_playthrough trace_sha256=8b579471... bytes=99102 records=732`"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 148,
+    "text": "save_load, ui_provenance, video_provenance), trace sha `8b579471...`,"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 161,
+    "text": "`8b579471...` x2, bytes 99,102 x2."
+   }
+  ],
+  "hash_7a3a1ba2": [
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 9,
+    "text": "- p16 search placement: the original `DrawSearchAssignments` (`0x144e2c080`) / `place_catalog_souls` uses the `BCS_GameLevelDataAsset` CDO default `SoulDropCount = 3`, `UniqueSoulDrawRate = 80`, `SoulSpotCandidates = [8,7,3,9]`. The stale 1"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 51,
+    "text": "`BCS_SaveGame`, 5,752 B, `7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7`),"
+   }
+  ],
+  "hash_f142f4ea": [
+   {
+    "file": "docs/parity_playthrough.md",
+    "line": 156,
+    "text": "historical 559-entry / `f142f4eacaa64e57` golden)."
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 15,
+    "text": "agent-44/p20 559 entries / f142f4eacaa64e57 (seed 12345 => 559 /"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 58,
+    "text": "#    559 entries / 9b591e95711a7b4e, merged p20 559 / f142f4eacaa64e57)"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 483,
+    "text": "\"9b591e95711a7b4e or merged agent-44/p20 f142f4eacaa64e57 when \""
+   },
+   {
+    "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+    "line": 92,
+    "text": "// 559-entry pre-p87 p20 golden f142f4eacaa64e57). p86 removed the synthetic"
+   },
+   {
+    "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+    "line": 160,
+    "text": "\"f142f4eacaa64e57\"):"
+   },
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 111,
+    "text": "(99,102 B, internal session 559/`f142f4ea...`, save_profile_bytes 5752 vs"
+   },
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 8,
+    "text": "- p87 FAM rule: the original `GetCurrentFamAlcoholMax` (`0x144df0df0`) reads cooked `DA_GameLevel_01.Rounds[0].FamAlcoholMax = 6` (rounds `6/12/18`) and scales by `HardModifiers.FamAlcoholMaxMultiplier` (`1.5` on Hard, `1.0` on Normal), sep"
+   },
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 47,
+    "text": "Historical reports and pre-p86 artifacts were not modified: `reports/tasks/p20.md`, `reports/helpers/p20-*.md`, `reports/helpers/p95-agent-1.md`, `reports/helpers/p91-agent-15.md`, `reports/evidence/p93/agent13/closure_a44.json`, `analysis/"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 40,
+    "text": "amount=0 coin=0->0`; the round hash is `f142f4eacaa64e57` (559 entries,"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 44,
+    "text": "`--session-trace-hash f142f4eacaa64e57`."
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 90,
+    "text": "golden `f142f4eacaa64e57`/`9e84f08d4bc2958c`, refreshed six scoring UI hashes"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 108,
+    "text": "pin `f142f4eacaa64e57` (was `18ab32864d7c9869`)."
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 143,
+    "text": "- `python tools\\parity\\p20_agent47_scoring_flow_audit.py --trace analysis\\parity\\p20_full_playthrough.trace.jsonl --session-trace-hash f142f4eacaa64e57`"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 166,
+    "text": "accepts merged scenario hash `f142f4eacaa64e57`."
+   }
+  ],
+  "hash_9b591e95": [
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 14,
+    "text": "entries / 9b591e95711a7b4e (seed 12345 => 547 / 2107e5fbaadcf063); merged"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 58,
+    "text": "#    559 entries / 9b591e95711a7b4e, merged p20 559 / f142f4eacaa64e57)"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 483,
+    "text": "\"9b591e95711a7b4e or merged agent-44/p20 f142f4eacaa64e57 when \""
+   },
+   {
+    "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+    "line": 159,
+    "text": "for stale_hash in (\"18ab32864d7c9869\", \"9b591e95711a7b4e\","
+   },
+   {
+    "file": "reports/helpers/p20-agent-35.md",
+    "line": 89,
+    "text": "`18ab3286... -> 9b591e95...`). The owner needs to merge"
+   },
+   {
+    "file": "reports/helpers/p20-agent-35.md",
+    "line": 252,
+    "text": "hash `9b591e95...`), rebuild, regenerate"
+   },
+   {
+    "file": "reports/helpers/p20-agent-35.md",
+    "line": 278,
+    "text": "`9b591e95...`; my audit tool can be reused as-is (it reads the pushed tree"
+   },
+   {
+    "file": "reports/helpers/p20-agent-47.md",
+    "line": 71,
+    "text": "| Session golden | `session_trace_hash=18ab32864d7c9869` (559 entries, 32 ticks) | `9b591e95711a7b4e` (559/32; `test_main_game_session_scenario.cpp`); seed 12345 = 547 / `2107e5fbaadcf063` |"
+   },
+   {
+    "file": "reports/helpers/p20-agent-47.md",
+    "line": 97,
+    "text": "- `session_trace_hash = 9b591e95711a7b4e` (559 entries, 32 ticks)"
+   },
+   {
+    "file": "reports/helpers/p20-agent-47.md",
+    "line": 154,
+    "text": "`session_trace_hash 9b591e95711a7b4e`, `victory_coin base=0 coins=0`,"
+   },
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 96,
+    "text": "Earlier failures on the path to this result (fixed, not hidden): pre-fix `check-golden` exited 1 with 6 mismatches (stale golden/trace); `p20_agent47` default failed 77/79 on stale 559/`9b591e95...` pins; agent-21 reference-flow test initia"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 42,
+    "text": "standalone hash `9b591e95711a7b4e` differs because the merged branch also"
+   },
+   {
+    "file": "reports/tasks/p86.md",
+    "line": 140,
+    "text": "`9b591e95711a7b4e` (seed 12345 `2107e5fbaadcf063`), 547 entries, 32 ticks,"
+   }
+  ],
+  "hash_47417b66_preliteral": [
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 108,
+    "text": "`ok=1 records=733 body_records=731 ... sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58`"
+   },
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 327,
+    "text": "final_tick=2674 final_screen=load sha256=47417b66...` (see drift finding"
+   },
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 10,
+    "text": "- **Fixed a trace evidence-literal defect.** `src/playthrough/playthrough.cpp` hardcoded `\" (559-entry reference trace hash \"` while emitting the 560-entry hash. It now uses `std::to_string(round.trace.size())`, so the final header reads `("
+   },
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 29,
+    "text": "Helper agent-2 independently confirmed H1 on branch `agent-2/help-fix08` @ `adf1a649` (`reports/helpers/fix08-agent-2.md`, evidence `reports/evidence/fix08/agent2/`): independent Capstone/Unicorn probe 341/341 checks PASS, fresh original ex"
+   }
+  ],
+  "hash_75341afa": [],
+  "bytes_99102": [
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 137,
+    "text": "-> `PASS ... bytes=99102 records=732 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load`"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 139,
+    "text": "-> `PASS golden=p20.full_playthrough trace_sha256=8b579471... bytes=99102 records=732`"
+   }
+  ],
+  "bytes_99,102": [
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 111,
+    "text": "(99,102 B, internal session 559/`f142f4ea...`, save_profile_bytes 5752 vs"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 12,
+    "text": "99,102 bytes, sha256 `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`,"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 85,
+    "text": "wired tests and CLI, updated for 732 records / 99,102 B / p73 save files."
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 130,
+    "text": "trace 99,102 bytes, sha256"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 161,
+    "text": "`8b579471...` x2, bytes 99,102 x2."
+   }
+  ],
+  "bytes_5752": [
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 111,
+    "text": "(99,102 B, internal session 559/`f142f4ea...`, save_profile_bytes 5752 vs"
+   }
+  ],
+  "bytes_5,752": [
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 9,
+    "text": "- p16 search placement: the original `DrawSearchAssignments` (`0x144e2c080`) / `place_catalog_souls` uses the `BCS_GameLevelDataAsset` CDO default `SoulDropCount = 3`, `UniqueSoulDrawRate = 80`, `SoulSpotCandidates = [8,7,3,9]`. The stale 1"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 51,
+    "text": "`BCS_SaveGame`, 5,752 B, `7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7`),"
+   }
+  ],
+  "entries_559": [
+   {
+    "file": "docs/parity_playthrough.md",
+    "line": 156,
+    "text": "historical 559-entry / `f142f4eacaa64e57` golden)."
+   },
+   {
+    "file": "analysis/parity/p20_agent9_trace_pre_p86.jsonl",
+    "line": 1,
+    "text": "{\"capture_tool\":\"dg_playthrough (p20 host composition)\",\"description\":\"Deterministic host full playthrough (boot -> title -> pause/settings -> menu -> bar_round -> search -> result -> save -> load) composed from the recovered port modules a"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 15,
+    "text": "agent-44/p20 559 entries / f142f4eacaa64e57 (seed 12345 => 559 /"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 58,
+    "text": "#    559 entries / 9b591e95711a7b4e, merged p20 559 / f142f4eacaa64e57)"
+   },
+   {
+    "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+    "line": 92,
+    "text": "// 559-entry pre-p87 p20 golden f142f4eacaa64e57). p86 removed the synthetic"
+   },
+   {
+    "file": "tests/ps4_app/test_runtime_real_flow.cpp",
+    "line": 376,
+    "text": "// (the pre-p87 p95 candidate produced 559 entries; p87 adds the Start-state"
+   },
+   {
+    "file": "reports/helpers/p20-agent-47.md",
+    "line": 71,
+    "text": "| Session golden | `session_trace_hash=18ab32864d7c9869` (559 entries, 32 ticks) | `9b591e95711a7b4e` (559/32; `test_main_game_session_scenario.cpp`); seed 12345 = 547 / `2107e5fbaadcf063` |"
+   },
+   {
+    "file": "reports/helpers/p20-agent-47.md",
+    "line": 97,
+    "text": "- `session_trace_hash = 9b591e95711a7b4e` (559 entries, 32 ticks)"
+   },
+   {
+    "file": "reports/helpers/p91-agent-15.md",
+    "line": 19,
+    "text": "stale p28 golden adapted to p95's real gameplay trace (547 -> 559 entries,"
+   },
+   {
+    "file": "reports/helpers/p91-agent-15.md",
+    "line": 205,
+    "text": "only p28-vs-p95 test drift found is the 559-entry gameplay trace golden"
+   },
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 86,
+    "text": "559-entry p20-based test and refreshed the expected golden to the merged"
+   },
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 113,
+    "text": "tools still pin the old 559-entry hash; p95 owner must refresh or explicitly"
+   },
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 10,
+    "text": "- **Fixed a trace evidence-literal defect.** `src/playthrough/playthrough.cpp` hardcoded `\" (559-entry reference trace hash \"` while emitting the 560-entry hash. It now uses `std::to_string(round.trace.size())`, so the final header reads `("
+   },
+   {
+    "file": "reports/tasks/fix08.md",
+    "line": 47,
+    "text": "Historical reports and pre-p86 artifacts were not modified: `reports/tasks/p20.md`, `reports/helpers/p20-*.md`, `reports/helpers/p95-agent-1.md`, `reports/helpers/p91-agent-15.md`, `reports/evidence/p93/agent13/closure_a44.json`, `analysis/"
+   },
+   {
+    "file": "reports/tasks/p15.md",
+    "line": 115,
+    "text": "trace golden 559 entries/32 ticks/hash `1b08c7f87df23b21`, seed 12345"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 40,
+    "text": "amount=0 coin=0->0`; the round hash is `f142f4eacaa64e57` (559 entries,"
+   }
+  ],
+  "entries_561": [],
+  "records_730_732": [
+   {
+    "file": "reports/helpers/p20-agent-35.md",
+    "line": 32,
+    "text": "- Deterministic trace: **730 records, 98,170 bytes, SHA-256"
+   },
+   {
+    "file": "reports/helpers/p20-agent-35.md",
+    "line": 203,
+    "text": "# run1 and run2: ok=1 records=730 body_records=728 final_tick=2673 final_screen=load"
+   },
+   {
+    "file": "reports/helpers/p20-agent-35.md",
+    "line": 208,
+    "text": "#   pass=true, records=730, final_screen=load, sha256=e5c546ee...  (exit 0)"
+   },
+   {
+    "file": "reports/helpers/p20-agent-35.md",
+    "line": 213,
+    "text": "#   PASS runs=2 identical=true sha256=e5c546ee... records=730"
+   },
+   {
+    "file": "reports/helpers/p20-agent-35.md",
+    "line": 216,
+    "text": "#   PASS golden=p20.full_playthrough trace_sha256=e5c546ee... records=730"
+   },
+   {
+    "file": "reports/helpers/p20-agent-47.md",
+    "line": 65,
+    "text": "- trace: 98,170 bytes, 730 records, sha256"
+   },
+   {
+    "file": "reports/helpers/p20-agent-9.md",
+    "line": 31,
+    "text": "are byte-identical, 730 records cover all 10 required screens and all cue"
+   },
+   {
+    "file": "reports/helpers/p20-agent-9.md",
+    "line": 87,
+    "text": "\u2192 `PASS checks=10 failed=[] skipped=[] gaps=['save_format_clean_room_dgrs'] trace_sha256=e5c546ee... records=730`."
+   },
+   {
+    "file": "reports/helpers/p20-agent-9.md",
+    "line": 88,
+    "text": "Two fresh runs: both return `ok=1 records=730 body_records=728 final_tick=2673 final_screen=load`,"
+   },
+   {
+    "file": "reports/helpers/p20-agent-9.md",
+    "line": 92,
+    "text": "3. Trace content: 730 records = 557 event, 74 state, 39 input, 32 ui, 14 audio,"
+   },
+   {
+    "file": "reports/helpers/p20-agent-9.md",
+    "line": 114,
+    "text": "\u2192 `VALID ... records=730 ... sha256=e5c546ee... exit=0`;"
+   },
+   {
+    "file": "reports/helpers/p20-agent-9.md",
+    "line": 115,
+    "text": "`p20_trace_tool.py validate` \u2192 `PASS ... records=730 exit=0`;"
+   },
+   {
+    "file": "reports/helpers/p95-agent-1.md",
+    "line": 102,
+    "text": "- `tests/playthrough/CMakeLists.txt`: CLI regex `records=732"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 11,
+    "text": "- `analysis/parity/p20_full_playthrough.trace.jsonl`: 732 records (730 body),"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 85,
+    "text": "wired tests and CLI, updated for 732 records / 99,102 B / p73 save files."
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 129,
+    "text": "- Both: `ok=1 records=732 body_records=730 final_tick=2674 final_screen=load`,"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 135,
+    "text": "-> `VALID ... records=732 source=port scenario=p20.full_playthrough ... sha256=8b579471...`"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 137,
+    "text": "-> `PASS ... bytes=99102 records=732 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load`"
+   },
+   {
+    "file": "reports/tasks/p20.md",
+    "line": 139,
+    "text": "-> `PASS golden=p20.full_playthrough trace_sha256=8b579471... bytes=99102 records=732`"
+   }
+  ],
+  "session_entries_559": []
+ }
+}

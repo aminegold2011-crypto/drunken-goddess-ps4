@@ -1,0 +1,384 @@
+{
+ "schema": "dgps4.fix08.agent58.soul_draw_probe/1",
+ "task": "fix08",
+ "agent": 58,
+ "tree_commit": "e536140f0f374fe19f4474d7304c5b0f39e1421d",
+ "exe": {
+  "relative": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size_bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000"
+ },
+ "findings": {
+  "cdo_constructor_va": "0x144de6870",
+  "cdo_defaults": {
+   "LevelIndex": {
+    "offset": "0x28",
+    "value": 1
+   },
+   "RerollCostBase": {
+    "offset": "0x50",
+    "value": 10
+   },
+   "VictoryCoinMultiplier": {
+    "offset": "0x54",
+    "value": 2
+   },
+   "SoulDropCount": {
+    "offset": "0x58",
+    "value": 3
+   },
+   "UniqueSoulDrawRate": {
+    "offset": "0x5c",
+    "value": 80
+   },
+   "SoulSpotCandidates": {
+    "offset": "0x60",
+    "count_offset": "0x68",
+    "bytes": [
+     8,
+     7,
+     3,
+     9
+    ]
+   }
+  },
+  "reflection": [
+   {
+    "name": "SoulDropCount",
+    "cstr_va": "0x1478f0c58",
+    "cstr": "SoulDropCount",
+    "offset_qword": "0x580001",
+    "offset": "0x58"
+   },
+   {
+    "name": "UniqueSoulDrawRate",
+    "cstr_va": "0x1478f0c68",
+    "cstr": "UniqueSoulDrawRate",
+    "offset_qword": "0x5c0001",
+    "offset": "0x5c"
+   },
+   {
+    "name": "SoulSpotCandidates",
+    "cstr_va": "0x1478f0c80",
+    "cstr": "SoulSpotCandidates",
+    "offset_qword": "0x600001",
+    "offset": "0x60"
+   }
+  ],
+  "draw_search_assignments_va": "0x144e2c080",
+  "get_level_data_va": "0x144e0aec0",
+  "native_lcg": {
+   "mul": "0x0bb38435",
+   "add": "0x3619636b",
+   "shift": 9,
+   "float_or": "0x3f800000"
+  },
+  "cooked_game_levels": {
+   "path": "analysis/gameplay/extracted/data/game_levels.json",
+   "size_bytes": 31339,
+   "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+   "assets": [
+    {
+     "name": "DA_GameLevel_01",
+     "className": "BCS_GameLevelDataAsset",
+     "serialized_property_count": 5,
+     "serialized_properties": [
+      "AdvanceCondition",
+      "BattleBGMByAlcohol",
+      "FamSkillItems",
+      "Rounds",
+      "SearchBGM"
+     ],
+     "draw_properties_present": [],
+     "fam_alcohol_max_first3": [
+      6,
+      12,
+      18
+     ]
+    },
+    {
+     "name": "DA_GameLevel_02",
+     "className": "BCS_GameLevelDataAsset",
+     "serialized_property_count": 10,
+     "serialized_properties": [
+      "AdvanceCondition",
+      "BattleBGMByAlcohol",
+      "FamSkillComboBaseChance",
+      "FamSkillCombos",
+      "FamSkillItems",
+      "LevelIndex",
+      "LevelLook",
+      "RerollCostBase",
+      "Rounds",
+      "SearchBGM"
+     ],
+     "draw_properties_present": [],
+     "fam_alcohol_max_first3": [
+      36,
+      42,
+      48
+     ]
+    },
+    {
+     "name": "DA_GameLevel_03",
+     "className": "BCS_GameLevelDataAsset",
+     "serialized_property_count": 12,
+     "serialized_properties": [
+      "AdvanceCondition",
+      "BattleBGMByAlcohol",
+      "FamSkillComboBaseChance",
+      "FamSkillCombos",
+      "FamSkillItems",
+      "KeyItemsLostOnLevelStart",
+      "KeyItemsReturnedOnWin",
+      "LevelIndex",
+      "LevelLook",
+      "RerollCostBase",
+      "Rounds",
+      "SearchBGM"
+     ],
+     "draw_properties_present": [],
+     "fam_alcohol_max_first3": [
+      66,
+      72,
+      78
+     ]
+    },
+    {
+     "name": "DA_GameLevel_04",
+     "className": "BCS_GameLevelDataAsset",
+     "serialized_property_count": 11,
+     "serialized_properties": [
+      "AdvanceCondition",
+      "BattleBGMByAlcohol",
+      "FamSkillComboBaseChance",
+      "FamSkillCombos",
+      "FamSkillItems",
+      "LevelIndex",
+      "LevelLook",
+      "RerollCostBase",
+      "Rounds",
+      "SearchBGM",
+      "SearchFamTexture"
+     ],
+     "draw_properties_present": [],
+     "fam_alcohol_max_first3": [
+      108,
+      138,
+      168
+     ]
+    },
+    {
+     "name": "DA_GameLevel_05",
+     "className": "BCS_GameLevelDataAsset",
+     "serialized_property_count": 7,
+     "serialized_properties": [
+      "AdvanceCondition",
+      "BattleBGMByAlcohol",
+      "FamSkillItems",
+      "LevelIndex",
+      "RerollCostBase",
+      "Rounds",
+      "SearchBGM"
+     ],
+     "draw_properties_present": [],
+     "fam_alcohol_max_first3": [
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "name": "exe_size_sha256",
+   "ok": true,
+   "detail": "path=original/shipping/exe size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  {
+   "name": "cdo_level_index_default",
+   "ok": true,
+   "detail": "va=0x144de689d bytes=c7432801000000 disasm=mov dword ptr [rbx + 0x28], 1 expected=mov dword ptr [rbx + 0x28], 1"
+  },
+  {
+   "name": "cdo_reroll_cost_default",
+   "ok": true,
+   "detail": "va=0x144de68a8 bytes=c743500a000000 disasm=mov dword ptr [rbx + 0x50], 0xa expected=mov dword ptr [rbx + 0x50], 0xa"
+  },
+  {
+   "name": "cdo_victory_coin_multiplier_default",
+   "ok": true,
+   "detail": "va=0x144de68b6 bytes=c7435402000000 disasm=mov dword ptr [rbx + 0x54], 2 expected=mov dword ptr [rbx + 0x54], 2"
+  },
+  {
+   "name": "cdo_soul_drop_count_default_3",
+   "ok": true,
+   "detail": "va=0x144de68bd bytes=c7435803000000 disasm=mov dword ptr [rbx + 0x58], 3 expected=mov dword ptr [rbx + 0x58], 3"
+  },
+  {
+   "name": "cdo_unique_soul_draw_rate_default_80",
+   "ok": true,
+   "detail": "va=0x144de693a bytes=c7435c50000000 disasm=mov dword ptr [rbx + 0x5c], 0x50 expected=mov dword ptr [rbx + 0x5c], 0x50"
+  },
+  {
+   "name": "cdo_candidates_tarray_lea_plus60",
+   "ok": true,
+   "detail": "va=0x144de68a4 bytes=488d7360 disasm=lea rsi, [rbx + 0x60] expected=lea rsi, [rbx + 0x60]"
+  },
+  {
+   "name": "cdo_candidates_bytes_imm",
+   "ok": true,
+   "detail": "va=0x144de6a61 bytes=c744246008070309 disasm=mov dword ptr [rsp + 0x60], 0x9030708 expected=mov dword ptr [rsp + 0x60], 0x9030708"
+  },
+  {
+   "name": "cdo_candidates_bytes_order",
+   "ok": true,
+   "detail": "raw_le_bytes=[8, 7, 3, 9] expected=[8, 7, 3, 9]"
+  },
+  {
+   "name": "cdo_candidates_count_edi_4",
+   "ok": true,
+   "detail": "va=0x144de6a49 bytes=bf04000000 disasm=mov edi, 4 expected=mov edi, 4"
+  },
+  {
+   "name": "cdo_candidates_count_store_plus68",
+   "ok": true,
+   "detail": "va=0x144de6a77 bytes=897e08 disasm=mov dword ptr [rsi + 8], edi expected=mov dword ptr [rsi + 8], edi"
+  },
+  {
+   "name": "reflection_SoulDropCount",
+   "ok": true,
+   "detail": "name_slot=0x1478efdf8->fname_entry=0x1478f0c58 cstr='SoulDropCount' off_qword=0x580001 offset=0x58"
+  },
+  {
+   "name": "reflection_UniqueSoulDrawRate",
+   "ok": true,
+   "detail": "name_slot=0x1478efe50->fname_entry=0x1478f0c68 cstr='UniqueSoulDrawRate' off_qword=0x5c0001 offset=0x5c"
+  },
+  {
+   "name": "reflection_SoulSpotCandidates",
+   "ok": true,
+   "detail": "name_slot=0x1478eff78->fname_entry=0x1478f0c80 cstr='SoulSpotCandidates' off_qword=0x600001 offset=0x60"
+  },
+  {
+   "name": "draw_function_entry",
+   "ok": true,
+   "detail": "va=0x144e2c080 bytes=4055 disasm=push rbp expected=push rbp"
+  },
+  {
+   "name": "draw_get_level_data_call",
+   "ok": true,
+   "detail": "va=0x144e2c57b bytes=e840e9fdff disasm=call 0x144e0aec0 expected=call 0x144e0aec0"
+  },
+  {
+   "name": "draw_get_level_data_call_target",
+   "ok": true,
+   "detail": "rel32=-136896 target=0x144e0aec0 expected=0x144e0aec0"
+  },
+  {
+   "name": "draw_read_candidates_ptr_plus60",
+   "ok": true,
+   "detail": "va=0x144e2c5a6 bytes=488b7860 disasm=mov rdi, qword ptr [rax + 0x60] expected=mov rdi, qword ptr [rax + 0x60]"
+  },
+  {
+   "name": "draw_read_candidates_count_plus68",
+   "ok": true,
+   "detail": "va=0x144e2c5ad bytes=4c637868 disasm=movsxd r15, dword ptr [rax + 0x68] expected=movsxd r15, dword ptr [rax + 0x68]"
+  },
+  {
+   "name": "draw_compare_soul_drop_count_plus58",
+   "ok": true,
+   "detail": "va=0x144e2c717 bytes=45395558 disasm=cmp dword ptr [r13 + 0x58], r10d expected=cmp dword ptr [r13 + 0x58], r10d"
+  },
+  {
+   "name": "draw_clamp_limit_soul_drop_count_plus58",
+   "ok": true,
+   "detail": "va=0x144e2c727 bytes=450f4c5558 disasm=cmovl r10d, dword ptr [r13 + 0x58] expected=cmovl r10d, dword ptr [r13 + 0x58]"
+  },
+  {
+   "name": "draw_weight_cap_100_constant",
+   "ok": true,
+   "detail": "va=0x144e2c71b bytes=b964000000 disasm=mov ecx, 0x64 expected=mov ecx, 0x64"
+  },
+  {
+   "name": "draw_compare_unique_rate_plus5c",
+   "ok": true,
+   "detail": "va=0x144e2c74e bytes=41394d5c disasm=cmp dword ptr [r13 + 0x5c], ecx expected=cmp dword ptr [r13 + 0x5c], ecx"
+  },
+  {
+   "name": "draw_clamp_rate_plus5c",
+   "ok": true,
+   "detail": "va=0x144e2c75b bytes=410f4c4d5c disasm=cmovl ecx, dword ptr [r13 + 0x5c] expected=cmovl ecx, dword ptr [r13 + 0x5c]"
+  },
+  {
+   "name": "draw_lcg_mul_imm",
+   "ok": true,
+   "detail": "va=0x144e2c6a9 bytes=416945043584b30b disasm=imul eax, dword ptr [r13 + 4], 0xbb38435 expected=imul eax, dword ptr [r13 + 4], 0xbb38435"
+  },
+  {
+   "name": "draw_lcg_add_imm",
+   "ok": true,
+   "detail": "va=0x144e2c6b9 bytes=056b631936 disasm=add eax, 0x3619636b expected=add eax, 0x3619636b"
+  },
+  {
+   "name": "draw_lcg_shift9",
+   "ok": true,
+   "detail": "va=0x144e2c6c2 bytes=c1e809 disasm=shr eax, 9 expected=shr eax, 9"
+  },
+  {
+   "name": "draw_lcg_or_float_one",
+   "ok": true,
+   "detail": "va=0x144e2c6c5 bytes=0d0000803f disasm=or eax, 0x3f800000 expected=or eax, 0x3f800000"
+  },
+  {
+   "name": "cooked_game_levels_sha256",
+   "ok": true,
+   "detail": "analysis/gameplay/extracted/data/game_levels.json size=31339 sha256=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+  },
+  {
+   "name": "cooked_levels_count",
+   "ok": true,
+   "detail": "assetCount=5 assets=5"
+  },
+  {
+   "name": "cooked_levels_all_omit_draw_fields",
+   "ok": true,
+   "detail": "all 5 cooked BCS_GameLevelDataAsset entries omit SoulDropCount, UniqueSoulDrawRate, SoulSpotCandidates"
+  },
+  {
+   "name": "cooked_levels_class_names",
+   "ok": true,
+   "detail": "classNames=BCS_GameLevelDataAsset,BCS_GameLevelDataAsset,BCS_GameLevelDataAsset,BCS_GameLevelDataAsset,BCS_GameLevelDataAsset"
+  },
+  {
+   "name": "port_header_soul_drop_count_3",
+   "ok": true,
+   "detail": "src/gameplay/p16_agent39_level_data.h declares kDefaultSoulDropCount = 3"
+  },
+  {
+   "name": "port_header_unique_rate_80",
+   "ok": true,
+   "detail": "src/gameplay/p16_agent39_level_data.h declares kDefaultUniqueSoulDrawRate = 80"
+  },
+  {
+   "name": "port_default_candidates_8_7_3_9",
+   "ok": true,
+   "detail": "src/gameplay/p16_agent39_level_data.cpp default_soul_spot_candidates() = {8, 7, 3, 9}"
+  },
+  {
+   "name": "port_native_lcg_constants",
+   "ok": true,
+   "detail": "src/gameplay/search_collection.cpp NativeLcg32 matches exe immediates 0x0BB38435 / 0x3619636B / >>9 | 0x3F800000"
+  }
+ ],
+ "summary": {
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "failed_names": []
+ },
+ "result": "PASS"
+}

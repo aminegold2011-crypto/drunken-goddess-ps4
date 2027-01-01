@@ -1,0 +1,399 @@
+{
+ "schema": "dgps4.fix08.agent58.verification_summary/1",
+ "task": "fix08",
+ "agent": 58,
+ "role": "helper",
+ "branch": "agent-58/help-fix08",
+ "candidate_commit": "e536140f0f374fe19f4474d7304c5b0f39e1421d",
+ "candidate_base": "a520f1f1",
+ "owner_branch": "origin/agent-10/fix08",
+ "toolchain": {
+  "gxx": "g++.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0",
+  "cmake": "4.5.0",
+  "ninja": "1.13.2",
+  "python": "3.12.10",
+  "capstone": "5.0.7",
+  "pefile": "2024.8.26",
+  "build_dir": "C:\\dgps4-a58\\work\\fix08_a58\\build_mingw",
+  "generator": "Ninja",
+  "build_type": "Release"
+ },
+ "builds": {
+  "pre_literal_a520f1f1": {
+   "binary_bytes": 6409693,
+   "binary_sha256": "69a3eeda84742023b52011fa907edc1e28597eab26ca323bde59c5ffb9f0dcaf",
+   "note": "hash recorded from Get-FileHash right after building a520f1f1; the binary was then overwritten by the incremental rebuild to e536140f, and the pre-literal run evidence below came from it"
+  },
+  "final_e536140f": {
+   "binary_path": "C:\\dgps4-a58\\work\\fix08_a58\\build_mingw\\bin\\dg_playthrough.exe",
+   "bytes": 6409533,
+   "sha256": "b2ed93b7d169d20803c81c9c9e1d68f51ba9f9664df4d945db7cf4d7a336db03",
+   "note": "local binary hash differs from owner's 5,894,406 B / 1df32cbf... build because of local toolchain paths/build layout; emitted trace/golden/GameData artifacts are byte-identical to the owner's pins"
+  }
+ },
+ "fresh_runs": {
+  "pre_literal_a520f1f1": {
+   "runs": 2,
+   "trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "trace_bytes": 99258,
+   "records": 733,
+   "body_records": 731,
+   "final_tick": 2674,
+   "final_screen": "load",
+   "game_data": {
+    "bytes": 4623,
+    "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+   },
+   "note": "before the owner's dynamic entry-count literal fix; GameData already 3 SoulAssignments/4623 B, trace differs only by the header literal"
+  },
+  "final_e536140f": {
+   "runs": 2,
+   "runs_identical": true,
+   "trace": {
+    "bytes": 99258,
+    "sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+   },
+   "summary": {
+    "bytes": 2189,
+    "sha256": "9ee9fe4c372fcb75f07f5e0a75cf3ba15d840644aaa745e033c64c7e53e3d8f0"
+   },
+   "save_state": {
+    "GameData.sav": {
+     "bytes": 4623,
+     "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+    },
+    "SystemData.sav": {
+     "bytes": 1869,
+     "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+    },
+    "GameUserSettings.ini": {
+     "bytes": 464,
+     "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    }
+   },
+   "run2_matches_run1": {
+    "trace": true,
+    "summary": true,
+    "GameData.sav": true,
+    "SystemData.sav": true,
+    "GameUserSettings.ini": true
+   },
+   "trace_byte_identical_to_committed": true,
+   "records": 733,
+   "body_records": 731,
+   "record_types": {
+    "header": 1,
+    "state": 74,
+    "event": 558,
+    "input": 39,
+    "ui": 32,
+    "audio": 14,
+    "save": 8,
+    "score": 4,
+    "video": 2,
+    "summary": 1
+   },
+   "final_tick": 2674,
+   "final_screen": "load",
+   "header_evidence_560": true,
+   "header_evidence_has_559_literal": false,
+   "summary_counters_verified": {
+    "session_entries": 560,
+    "session_trace_hash": "be9a6e1aeb039f74",
+    "records": 733,
+    "body_records": 731,
+    "final_tick": 2674,
+    "search_events": 8,
+    "search_log_hash": "6851bd110e522968",
+    "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+    "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+   }
+  }
+ },
+ "committed_artifacts_verified_on_e536140f": {
+  "analysis/parity/p20_full_playthrough.trace.jsonl": {
+   "bytes": 99258,
+   "sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7",
+   "path": "analysis/parity/p20_full_playthrough.trace.jsonl"
+  },
+  "analysis/parity/p20_trace_golden.json": {
+   "bytes": 2595,
+   "sha256": "a77d93eb0348f3297f04177222e39ba00cfb1644aaeb1d976c692dc78916c9d0",
+   "path": "analysis/parity/p20_trace_golden.json"
+  },
+  "analysis/parity/p20_agent21_reference_flow_evidence.json": {
+   "bytes": 7959,
+   "sha256": "46255f282c1d1b902b1c3ad0297b6804893348d1d6fad82305198cf1334325fa",
+   "path": "analysis/parity/p20_agent21_reference_flow_evidence.json"
+  },
+  "analysis/parity/p20_agent31_full_run_acceptance.json": {
+   "bytes": 10041,
+   "sha256": "a32d00bd930312fce5015f84e91f50ca6f5174c4ee4c10619b8343de47c8f4d0",
+   "path": "analysis/parity/p20_agent31_full_run_acceptance.json"
+  },
+  "analysis/parity/p20_agent35_acceptance_audit.json": {
+   "bytes": 38733,
+   "sha256": "bcdfb87f2771f60251ff51dfbf4fce351d8bbdaac3e8a3ff701f30451121cee8",
+   "path": "analysis/parity/p20_agent35_acceptance_audit.json"
+  },
+  "analysis/parity/p20_agent9_host_integration.json": {
+   "bytes": 27206,
+   "sha256": "2c84da2cb9a18668f5dc6750bba2f58cf6b8bd6d931fab9ebc4dc7bebc15dc3f",
+   "path": "analysis/parity/p20_agent9_host_integration.json"
+  },
+  "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json": {
+   "bytes": 10294,
+   "sha256": "7be1eee48e1c926229e6f2ab1815a50744379e7209cd9dfcfff1984b94256fe8",
+   "path": "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json"
+  },
+  "docs/parity_playthrough.md": {
+   "bytes": 24873,
+   "sha256": "eb68887644adaafe5c976581fee7f90e5117604e9a55bf12d10161b74e598b19",
+   "path": "docs/parity_playthrough.md"
+  },
+  "reports/tasks/fix08.md": {
+   "bytes": 17877,
+   "sha256": "15553cfc6c308d7fa60859e4a7e8b5ec8440d6388e19be72e06649556bde86a0",
+   "path": "reports/tasks/fix08.md"
+  }
+ },
+ "tool_reruns": {
+  "p20_trace_tool_validate": "PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7 bytes=99258 records=733",
+  "p20_trace_tool_determinism": "PASS determinism runs=2 identical=true sha256=a130a3f0... bytes=99258 records=733",
+  "p20_trace_tool_check_golden": "PASS golden=p20.full_playthrough trace_sha256=a130a3f0... bytes=99258 records=733",
+  "run_parity_validate": "VALID trace=analysis/parity/p20_full_playthrough.trace.jsonl records=733 source=port scenario=p20.full_playthrough sha256=a130a3f0...",
+  "p20_agent47_scoring_flow_audit": {
+   "result": "PASS 79/79",
+   "fresh_json_out": {
+    "bytes": 10294,
+    "sha256": "7be1eee48e1c926229e6f2ab1815a50744379e7209cd9dfcfff1984b94256fe8"
+   },
+   "matches_committed_evidence_byte_for_byte": true
+  },
+  "p20_agent31_acceptance_run": {
+   "pass": true,
+   "runs_requested": 2,
+   "checks": {
+    "runs_completed": true,
+    "determinism": true,
+    "acceptance_all_runs": true
+   },
+   "trace_sha256_both_runs": [
+    "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7",
+    "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+   ],
+   "trace_bytes_both_runs": [
+    99258,
+    99258
+   ],
+   "fresh_evidence": {
+    "bytes": 10041,
+    "sha256": "c3f83c8c884c60d7831c5ce08dcde4d74b71091a3551739f91693dd088a31d55"
+   },
+   "diff_vs_committed": "only runs[*].output_sha256 differs (stdout embeds per-run temp output path); all deterministic fields identical"
+  },
+  "p20_agent35_acceptance_audit": {
+   "verdict": "PASS",
+   "hard_checks": "20/20",
+   "failed_hard_checks": [],
+   "gaps_count": 8,
+   "gap_ids": [
+    "eventscript_vm_not_linked",
+    "post_title_stages_have_no_input_records",
+    "hand_authored_stage_transitions",
+    "growth_transition_inputs",
+    "save_format_p73_host_payload",
+    "audio_cue_semantics_scope",
+    "original_golden_gate_status",
+    "docs_honesty_keywords"
+   ],
+   "docs_honesty_gap_keywords": {},
+   "docs_keywords_all_missing_empty": true,
+   "fresh_evidence": {
+    "bytes": 37916,
+    "sha256": "0795d96cb1dc85cf50b5dda7a152bea04fb79b1db4f873e8ff3d585efa0980d1"
+   }
+  },
+  "p20_agent9_host_integration": {
+   "result": "PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a130a3f0... records=733",
+   "fresh_evidence": {
+    "bytes": 26639,
+    "sha256": "84452bb2b6fb8d9667bbc8144bccfb2a3b192700416d45f459bc2ccb5bd108e8"
+   },
+   "note": "fresh evidence embeds local binary hash b2ed93b7... and local workspace paths, so bytes differ from committed evidence (which records the owner's binary 1df32cbf...); verdicts and trace/golden hashes identical"
+  },
+  "p20_agent21_reference_flow": {
+   "oracle": "63/63 checks passed",
+   "composite_trace": {
+    "records": 780,
+    "bytes": 137275,
+    "sha256": "88de08c891eb17ae92433a2f68ffcb93a7a9508dea319c923cab2821c238a694",
+    "runs": 2,
+    "deterministic": true
+   },
+   "fresh_evidence": {
+    "bytes": 7959,
+    "sha256": "46255f282c1d1b902b1c3ad0297b6804893348d1d6fad82305198cf1334325fa"
+   },
+   "matches_committed_evidence_byte_for_byte": true
+  },
+  "python_p20_tests": {
+   "default_env": "Ran 150 tests OK (skipped=1) with DG_P20_21_BUILD_DIR set; without env, test_p20_agent21_reference_flow setUpClass skips (Ran 134, skipped=2)",
+   "with_live_env": "Ran 150 tests in 10.178s OK (0 skipped) with DG_P20_21_BUILD_DIR=build_mingw, DG_P20_RUN_ACCEPTANCE_LIVE=1, DG_BOOT_HARNESS_CLI=build_mingw/bin/dg_boot_harness_cli.exe"
+  },
+  "probes_rerun_on_e536140f": {
+   "tools/rev/p16_agent28_search_provenance_probe.py --check": "81/81 passed; failed=0",
+   "tools/rev/p16_agent39_level_data_probe.py --check": "OK 122/122 checks; evidence matches analysis/gameplay/p16_agent39_level_data_evidence.json",
+   "tools/rev/p06_search_rules_probe.py --check": "128/128 passed; failed=0",
+   "tools/gameplay/p06_search_rules_oracle.py --check": "RESULT: PASS; pins=12 facts_groups=13 vectors=281"
+  },
+  "independent_soul_draw_probe": {
+   "tool": "tools/rev/fix08_a58_soul_draw_probe.py",
+   "evidence": "reports/evidence/fix08/agent58/soul_draw_probe.json",
+   "result": "36/36 checks passed; failed=0"
+  }
+ },
+ "game_data_decode": {
+  "codec": "tools/gameplay/bcs_save_codec.py",
+  "input": "C:\\dgps4-a58\\work\\fix08_a58\\run_fin1\\save_state\\GameData.sav",
+  "class_name": "/Script/Bacchus.BCS_SaveGame",
+  "engine": "5.8.4 CL 58902052",
+  "unknown_fields": [],
+  "roundtrip": "ROUNDTRIP_OK generic size=4623 sha256=7d65aa32... ; TYPED_ROUNDTRIP_OK unknown=0",
+  "SearchState.fields": {
+   "bInProgress": true,
+   "bWin": false,
+   "RemainingSearchCount": 3,
+   "MaxSearchCount": 4,
+   "SoulAssignments": [
+    {
+     "SpotName": "PaintingRight",
+     "SoulID": "SOULS_UNIQUE_GREED01"
+    },
+    {
+     "SpotName": "PaintingLeft",
+     "SoulID": "SOULS_UNIQUE_PRIDE01"
+    },
+    {
+     "SpotName": "Armor",
+     "SoulID": "SOULS_UNIQUE_CHARITY01"
+    }
+   ],
+   "RabbitAssignments_count": 8,
+   "RabbitAssignments": [
+    {
+     "SpotName": "RabbitBarTable",
+     "MemoID": "Memo100",
+     "bFound": true
+    },
+    {
+     "SpotName": "RabbitBox",
+     "MemoID": "Memo040",
+     "bFound": false
+    },
+    {
+     "SpotName": "RabbitFamRoomSide",
+     "MemoID": "Memo060",
+     "bFound": false
+    },
+    {
+     "SpotName": "RabbitUnderFamTable",
+     "MemoID": "Memo120",
+     "bFound": false
+    },
+    {
+     "SpotName": "RabbitTreasureBox",
+     "MemoID": "Memo050",
+     "bFound": false
+    },
+    {
+     "SpotName": "RabbitToilet",
+     "MemoID": "Memo000",
+     "bFound": false
+    },
+    {
+     "SpotName": "RabbitFamRoomChair",
+     "MemoID": "Memo030",
+     "bFound": false
+    },
+    {
+     "SpotName": "RabbitArmorStool",
+     "MemoID": "Memo020",
+     "bFound": false
+    }
+   ]
+  }
+ },
+ "original_live_save_evidence": {
+  "source": "origin/agent-39/help-par06 (pomir/par06 live original capture evidence), extracted locally to work/fix08_a58/orig_live_save_evidence.json",
+  "exe": {
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "original_GameData_sav_run1": {
+   "bytes": 2190,
+   "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+   "properties": [
+    "SaveDataVersion=19",
+    "UnlockedDrinkIDs=[10,20]",
+    "SeenSkillRanks={1:0,2:0,3:0}",
+    "AlcoholMax=15",
+    "Coins=100",
+    "LastSavedTime"
+   ],
+   "has_SearchState_property": false
+  },
+  "original_GameData_sav_run2": {
+   "bytes": 2190,
+   "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+   "diff_vs_run1": "5 bytes at offsets 2169-2173 (LastSavedTime FDateTime ticks only)"
+  },
+  "original_SystemData_sav": {
+   "bytes": 1866,
+   "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "decoded": {
+    "CultureName": "en",
+    "SaveDataVersion": 1
+   }
+  },
+  "original_GameUserSettings_ini": {
+   "bytes": 2232,
+   "line_endings": "CRLF",
+   "lines": 81
+  },
+  "interpretation": "Original fresh live GameData.sav omits SearchState because all its fields are default (serializer omits default-valued properties); this is consistent with CDO SoulDropCount=3 being the draw limit but does not directly prove the original serialized SearchState.SoulAssignments payload for a mid-search state. Port SystemData (en-US v3, 1869 B) and INI (464 B) differ from the original live files; tracked under par06/P06-D, out of fix08 scope."
+ },
+ "stale_pin_scan": {
+  "tool": "tools/rev/fix08_a58_stale_pin_scan.py",
+  "evidence": "reports/evidence/fix08/agent58/stale_pin_scan.json",
+  "roots": [
+   "docs",
+   "analysis/parity",
+   "tools",
+   "tests",
+   "src",
+   "reports"
+  ],
+  "total_hits": 87,
+  "classification": {
+   "current_fact_violations": 0,
+   "historical_prose_or_negative_vectors": [
+    "docs/parity_playthrough.md:156 (explicitly labeled historical 559-entry golden)",
+    "tests/gameplay/test_main_game_session_scenario.cpp:92 (pre-p87 history comment)",
+    "tests/ps4_app/test_runtime_real_flow.cpp:376 (pre-p87 history comment)",
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py:159-166 (negative test rejecting stale hashes/559)",
+    "tools/parity/p20_agent47_scoring_flow_audit.py:14-15,58,483 (docstring/comment/help text; live defaults are 560 / be9a6e1aeb039f74)",
+    "analysis/parity/p20_agent9_trace_pre_p86.jsonl:1 (pre-p86 historical artifact)",
+    "reports/** historical reports (p20.md, p20-agent-9/35/47.md, p95-agent-1.md, p91-agent-15.md, p86.md, p15.md) and reports/tasks/fix08.md describing pre-fix values"
+   ]
+  }
+ },
+ "residual_gaps_out_of_scope": [
+  "Original per-tick trace/save/audio parity remains BLOCKED (ORIGINAL_PARITY_GAP): no live original full-playthrough capture with per-tick state/cue/save evidence exists; goldens p02/p49 are gate=false reference-only and p89 is 0/6.",
+  "Original mid-search GameData.sav payload (SearchState.SoulAssignments serialized bytes) not directly captured; count 3 is verified from the original CDO/draw code and cooked data omission, not from an original post-search save.",
+  "Port SystemData.sav (1869 B, d007c2b8..., en-US v3) and GameUserSettings.ini (464 B, e57b3c0a...) differ from original live captures (1866 B 7f28e230..., en v1; INI 2232 B CRLF); tracked by par06/P06-D, not fix08.",
+  "Local rebuild binary hash differs from owner's build (toolchain/build-dir dependent); emitted trace/golden/save bytes are identical."
+ ]
+}
