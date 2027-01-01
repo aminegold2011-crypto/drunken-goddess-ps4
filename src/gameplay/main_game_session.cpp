@@ -417,10 +417,11 @@ int MemoryProgressService::add_battle_xp(int amount) {
     state.max_lp = snapshot_.max_lp;
     state.difficulty =
         snapshot_.difficulty == scoring::Difficulty::Hard ? 1LL : 0LL;
-    // ProgressSnapshot carries no current game level, so the H6 final-level
-    // Hard force (GetDifficulty 0x144e0aad0) is not modelled here (same as
-    // scoring::apply_battle_xp's recovered path).
-    state.current_game_level = 1;
+    // H6 final-level Hard force (GetDifficulty 0x144e0aad0): when the current
+    // game level equals rule GameLevelCount (5) the effective difficulty is
+    // Hard regardless of the stored Normal/Hard byte.  ProgressSnapshot now
+    // carries current_game_level (default 1 = first level, no force).
+    state.current_game_level = snapshot_.current_game_level;
     state.run_alcohol_consumed = snapshot_.run_alcohol_consumed;
     const rec_scoring::BattleXpResult result =
         rec_scoring::add_battle_xp(state, amount, &rows, &rule);
@@ -561,19 +562,25 @@ SessionPolicies default_session_policies() {
         return suggested_rule_id > 0;
     };
     // G10 GetRetryOpenLevelOptions recovered from p07 U16
-    // (0x144e65a70, vectors U16_018..U16_027):
-    //   no subsystem / GI -> "From=NewGame?"; ChallengeCheck (+0x3f0) -> "";
-    //   continue byte +0x1b7 -> "From=Continue?"; +0x1d4 or +0x1b5 -> "";
-    //   otherwise -> "From=NewGame?".
-    // The session models the challenge path as bChallengeChoiceOnly; the
-    // continue/blocked flags are host policy inputs until save state exposes
-    // them. No-GI/no-flag default therefore resolves to From=NewGame?, not an
-    // invented empty option string.
+    // (0x144e65a70, vectors U16_018..U16_027) and re-proven from the original
+    // Shipping exe by the F6 probe (agent-22):
+    //   no GI / no subsystem -> "From=NewGame?";
+    //   ChallengeCheck -> "" (subsystem +0x3f0 exactly 1; demo flag false in
+    //     Shipping, byte 0x144480680 = 32 c0 c3);
+    //   continue byte +0x1b7 -> "From=Continue?" (checked before +0x1d4/+0x1b5);
+    //   +0x1d4 or +0x1b5 -> ""; otherwise -> "From=NewGame?".
+    // bChallengeChoiceOnly forces the challenge path (equivalent to +0x3f0==1);
+    // otherwise the subsystem +0x3f0 byte is modelled by the host mirror. The
+    // continue/blocked bytes are host policy inputs until save state exposes
+    // them; the zero-flag default still resolves From=NewGame?.
     policies.retry_open_level_options = [](const SessionContext& ctx) {
-        if (ctx.challenge_choice_only) {
-            return std::string();
-        }
-        return std::string("From=NewGame?");
+        const long long challenge_flag =
+            ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+        return rec_scoring::get_retry_open_level_options(
+            ctx.retry_has_game_instance, ctx.retry_subsystem_present,
+            challenge_flag, ctx.retry_continue_flag_1b7 ? 1 : 0,
+            ctx.retry_block_flag_1d4 ? 1 : 0, ctx.retry_block_flag_1b5 ? 1 : 0,
+            ctx.retry_demo_build);
     };
     // p07 U16: retry label resolver recovered (ResolveRetryButtonText).
     // Empty override uses the resolved default key; hide byte +0x340 -> false.

@@ -549,6 +549,43 @@ DG_TEST(r15_game_over_growth_and_navigation) {
         DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
     }
     {
+        // F6/agent-22: default GetRetryOpenLevelOptions policy wired through
+        // the GameOver retry handler (G10): subsystem +0x1b7 continue byte
+        // forwards "From=Continue?" to OpenLevelBySoftObjectPtr.
+        Rig rig;
+        rig.ctx().retry_continue_flag_1b7 = true;
+        rig.enter(StateIndex::GameOver);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(rig.progress->b_start_new_game());
+        DG_CHECK(trace_has(ctx, "transition", "GameOver",
+                           "to=LV_Sandbox_MainGame G10 options=From=Continue?"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK_EQ(rig.navigation->requests()[0].options,
+                        std::string("From=Continue?"));
+        }
+    }
+    {
+        // F6/agent-22: subsystem +0x1b5 block byte alone -> empty options.
+        Rig rig;
+        rig.ctx().retry_block_flag_1b5 = true;
+        rig.enter(StateIndex::GameOver);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(rig.progress->b_start_new_game());
+        DG_CHECK(trace_has(ctx, "transition", "GameOver",
+                           "to=LV_Sandbox_MainGame G10 options=<empty>"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK(rig.navigation->requests()[0].options.empty());
+        }
+    }
+    {
         // Challenge mode retry clears bStartNewGame and forwards policy options.
         SessionDependencies deps;
         deps.policies.retry_open_level_options = [](const SessionContext&) {
@@ -839,6 +876,50 @@ DG_TEST(r15_progress_add_battle_xp_recovered_semantics) {
         DG_CHECK_EQ(progress.add_battle_xp(1), 33);
         DG_CHECK_EQ(progress.player_level(), 2);
         DG_CHECK_EQ(progress.get_lp(), 0);
+    }
+    {
+        // F6/agent-22: ProgressSnapshot carries the current game level
+        // (default 1 = first level, no final-level force).
+        ProgressSnapshot snap;
+        DG_CHECK_EQ(snap.current_game_level, 1);
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.current_game_level(), 1);
+        progress.set_current_game_level(3);
+        DG_CHECK_EQ(progress.current_game_level(), 3);
+    }
+    {
+        // H6 final-level Hard force (GetDifficulty 0x144e0aad0): on Normal,
+        // game level 4 keeps the Normal threshold (row 2 = 30) so 30+2 -> 32
+        // levels up to 2; on game level 5 (== Rule GameLevelCount 5) the
+        // effective difficulty is Hard (row 2 = 33) so 32 stays level 1 and
+        // 33 levels up.  No difficulty byte change is needed.
+        ProgressSnapshot snap;
+        snap.total_xp = 30;
+        snap.player_level = 1;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        snap.difficulty = scoring::Difficulty::Normal;
+        snap.current_game_level = 4;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(2), 32);
+        DG_CHECK_EQ(progress.player_level(), 2);
+        DG_CHECK(progress.last_battle_xp().leveled_up);
+
+        ProgressSnapshot final_snap;
+        final_snap.total_xp = 30;
+        final_snap.player_level = 1;
+        final_snap.lp = 0;
+        final_snap.max_lp = 0;
+        final_snap.difficulty = scoring::Difficulty::Normal;
+        final_snap.current_game_level = 5;
+        MemoryProgressService final_progress(final_snap);
+        DG_CHECK_EQ(final_progress.add_battle_xp(2), 32);
+        DG_CHECK_EQ(final_progress.player_level(), 1);
+        DG_CHECK(!final_progress.last_battle_xp().leveled_up);
+        DG_CHECK_EQ(final_progress.add_battle_xp(1), 33);
+        DG_CHECK_EQ(final_progress.player_level(), 2);
+        DG_CHECK(final_progress.last_battle_xp().leveled_up);
+        DG_CHECK_EQ(final_progress.current_game_level(), 5);
     }
     {
         // Negative stored total must stay negative (no lower clamp on raw
