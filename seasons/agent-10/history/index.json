@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-10",
   "branch": "agent-10/session-log",
-  "latest": "20270101T120532Z-sesd2ef0",
-  "updated_at": "2027-01-01T12:05:35Z",
+  "latest": "20270101T124555Z-sesd2ed4",
+  "updated_at": "2027-01-01T12:45:57Z",
   "seasons": [
     {
       "id": "20261231T134054Z-sesd33ab",
@@ -298,6 +298,20 @@
       "json": "history/20270101T120532Z-sesd2ef0.json",
       "md_bytes": 443493,
       "json_bytes": 479243
+    },
+    {
+      "id": "20270101T124555Z-sesd2ed4",
+      "archived_at": "2027-01-01T12:45:55Z",
+      "session_id": "ses_d2ed4daeaffeD8s6954TowiRfQ",
+      "title": "Taming wave-3 cluster B errors",
+      "reason": "free_limit_replace",
+      "run_id": "53136077587",
+      "session_updated": "2027-01-01T12:45:48Z",
+      "message_count": 256,
+      "md": "history/20270101T124555Z-sesd2ed4.md",
+      "json": "history/20270101T124555Z-sesd2ed4.json",
+      "md_bytes": 1442432,
+      "json_bytes": 1568167
     }
   ]
 }
