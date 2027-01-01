@@ -1,0 +1,763 @@
+{
+ "agent": 3,
+ "checks": {
+  "data_counts": true,
+  "data_hashes": true,
+  "enum_corroboration": true,
+  "enum_record_bytes_sha256": true,
+  "exe_size_sha256": true,
+  "native_bytes": true,
+  "native_constants": true,
+  "owner_vector_counts": true
+ },
+ "cpp_harness": {
+  "compiled_with": "g++ 14.2.0 -std=c++17 -O2 -ffp-contract=off against built libdg_gameplay_rules/data/text",
+  "describe_enums": [
+   [
+    0,
+    "None"
+   ],
+   [
+    1,
+    "FamAlcoholRatio"
+   ],
+   [
+    2,
+    "FamAlcoholHalfDouble"
+   ]
+  ],
+  "emoji_modes_6_12_and_12_12": {
+   "mode0_None_12/12": "3f800000",
+   "mode0_None_6/12": "3f800000",
+   "mode1_FamAlcoholRatio_12/12": "3f800000",
+   "mode1_FamAlcoholRatio_6/12": "3f000000",
+   "mode2_FamAlcoholHalfDouble_12/12": "40000000",
+   "mode2_FamAlcoholHalfDouble_6/12": "40000000"
+  },
+  "grid": {
+   "alcohol_max_values": [
+    -2147483648,
+    -12,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10,
+    12,
+    13,
+    16,
+    24,
+    25,
+    100,
+    1000,
+    16777217,
+    33554432,
+    2147483647
+   ],
+   "alcohols": [
+    -2147483648,
+    -1000000,
+    -100,
+    -4,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    13,
+    18,
+    24,
+    25,
+    100,
+    1000,
+    1000000,
+    16777215,
+    16777216,
+    16777217,
+    16777219,
+    2147483647
+   ],
+   "cases": 7056,
+   "modes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    127,
+    254,
+    255,
+    256,
+    257,
+    258,
+    65537
+   ],
+   "sample_formula_mismatches": [],
+   "sample_mismatches": [],
+   "unicorn_cpp_mismatches": 0,
+   "unicorn_formula_mismatches": 0
+  },
+  "owner_entry_effective_vectors": {
+   "cases": 486,
+   "mismatches": 0,
+   "sample_mismatches": []
+  },
+  "owner_entry_scale_vectors": {
+   "cases": 486,
+   "mismatches": 0,
+   "sample_mismatches": []
+  },
+  "owner_formula_vectors": {
+   "cases": 30,
+   "mismatches": 0,
+   "sample_mismatches": []
+  },
+  "p16_weight_scaling_vectors": {
+   "cases": 150,
+   "mismatches": 0,
+   "sample_mismatches": []
+  },
+  "total_emulated_calls": 7722
+ },
+ "data": {
+  "affected_entries": [
+   "DA_GameLevel_03 item 8",
+   "DA_GameLevel_03 combo 2",
+   "DA_GameLevel_03 combo 3",
+   "DA_GameLevel_03 combo 4",
+   "DA_GameLevel_04 item 7",
+   "DA_GameLevel_04 combo 8",
+   "DA_GameLevel_04 combo 9",
+   "DA_GameLevel_04 combo 10",
+   "DA_GameLevel_05 item 7"
+  ],
+  "compiled": {
+   "bytes": 31352,
+   "path": "data/gameplay/levels.json",
+   "sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e"
+  },
+  "compiled_counts_block": {
+   "battleBgmEntries": 15,
+   "famSkillCombos": 30,
+   "famSkillItems": 51,
+   "levels": 5,
+   "levelsWithLevelLook": 3,
+   "levelsWithReturnConditions": 1,
+   "levelsWithSearchFamTexture": 1,
+   "rounds": 111
+  },
+  "compiled_source": {
+   "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+   "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+  },
+  "counts": {
+   "affected_entries": 9,
+   "combos": 30,
+   "enum_counts": {
+    "FamAlcoholHalfDouble": 9,
+    "FamAlcoholRatio": 0,
+    "None": 72
+   },
+   "items": 51,
+   "levels": 5,
+   "total_weight_scaling_occurrences": 81
+  },
+  "entry_metadata_mismatches": 0,
+  "entry_metadata_sample": [],
+  "level_order_ok": true,
+  "levels": 5,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "owner_affected_entries": [
+   "DA_GameLevel_03 item 8",
+   "DA_GameLevel_03 combo 2",
+   "DA_GameLevel_03 combo 3",
+   "DA_GameLevel_03 combo 4",
+   "DA_GameLevel_04 item 7",
+   "DA_GameLevel_04 combo 8",
+   "DA_GameLevel_04 combo 9",
+   "DA_GameLevel_04 combo 10",
+   "DA_GameLevel_05 item 7"
+  ],
+  "owner_counts": {
+   "affected_entries": 9,
+   "combos": 30,
+   "enum_counts": {
+    "FamAlcoholHalfDouble": 9,
+    "FamAlcoholRatio": 0,
+    "None": 72
+   },
+   "items": 51,
+   "levels": 5,
+   "total_weight_scaling_occurrences": 81
+  },
+  "owner_entries_compared": 81,
+  "owner_enum_block": [
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::None",
+    "name": "None",
+    "name_ptr_va": "0x1478ea368",
+    "record_va": "0x1478ea2c8",
+    "value": 0
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+    "name": "FamAlcoholRatio",
+    "name_ptr_va": "0x1478ea390",
+    "record_va": "0x1478ea2d8",
+    "value": 1
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+    "name": "FamAlcoholHalfDouble",
+    "name_ptr_va": "0x1478ea3c0",
+    "record_va": "0x1478ea2e8",
+    "value": 2
+   }
+  ],
+  "owner_enum_expected": [
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::None",
+    "name": "None",
+    "name_ptr_va": "0x1478ea368",
+    "record_va": "0x1478ea2c8",
+    "value": 0
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+    "name": "FamAlcoholRatio",
+    "name_ptr_va": "0x1478ea390",
+    "record_va": "0x1478ea2d8",
+    "value": 1
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+    "name": "FamAlcoholHalfDouble",
+    "name_ptr_va": "0x1478ea3c0",
+    "record_va": "0x1478ea2e8",
+    "value": 2
+   }
+  ],
+  "owner_source_mismatches": [],
+  "owner_sources": {
+   "compiled_levels_json": {
+    "bytes": 31352,
+    "path": "data/gameplay/levels.json",
+    "sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e"
+   },
+   "enum_evidence": {
+    "bytes": 2395,
+    "path": "analysis/parity/fix07_weight_scaling_enum.json",
+    "sha256": "9b07afa3c4e73ff807cc9e0ba28e8f796c8f3f332e3dde555dcdc16b829fc84f"
+   },
+   "exe": {
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+   },
+   "native_exe_vectors": {
+    "bytes": 104067,
+    "path": "analysis/gameplay/p16_agent32_fam_exe_vectors.json",
+    "sha256": "10c987b2d1961a9d58d17574fe7423117aa5e08c7a45fd93b19cdf4f7231220a",
+    "total_vectors": 867,
+    "weight_scaling_matched": 150,
+    "weight_scaling_vectors": 150
+   },
+   "raw_cooked_game_levels": {
+    "bytes": 31339,
+    "path": "analysis/gameplay/extracted/data/game_levels.json",
+    "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+   }
+  },
+  "raw": {
+   "bytes": 31339,
+   "path": "analysis/gameplay/extracted/data/game_levels.json",
+   "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+  }
+ },
+ "enum": {
+  "array_va": "0x1478ea2c8",
+  "corroboration": {
+   "bytes_after_table": "0000000000000000",
+   "occurrences": {
+    "full_name_ascii_occurrences": {
+     "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble": 1,
+     "EBCS_FamSkillWeightScaling::FamAlcoholRatio": 1,
+     "EBCS_FamSkillWeightScaling::None": 1
+    },
+    "name_pointer_at_record": [
+     {
+      "at_record_file_offset": true,
+      "full_name": "EBCS_FamSkillWeightScaling::None",
+      "occurrences": 1
+     },
+     {
+      "at_record_file_offset": true,
+      "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+      "occurrences": 1
+     },
+     {
+      "at_record_file_offset": true,
+      "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+      "occurrences": 1
+     }
+    ],
+    "record_ptr_occurrences": [
+     141836168
+    ],
+    "type_name_ascii_occurrences": 4,
+    "type_name_ptr_occurrences": [
+     141836152,
+     141836160
+    ],
+    "type_name_utf16le_occurrences": 1
+   },
+   "records": [
+    {
+     "full_name": "EBCS_FamSkillWeightScaling::None",
+     "index": 0,
+     "name": "None",
+     "name_file_offset": 126784872,
+     "name_ptr_va": "0x1478ea368",
+     "name_section": ".rdata",
+     "record_file_offset": 126784712,
+     "record_hex": "68a38e47010000000000000000000000",
+     "record_va": "0x1478ea2c8",
+     "value": 0
+    },
+    {
+     "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+     "index": 1,
+     "name": "FamAlcoholRatio",
+     "name_file_offset": 126784912,
+     "name_ptr_va": "0x1478ea390",
+     "name_section": ".rdata",
+     "record_file_offset": 126784728,
+     "record_hex": "90a38e47010000000100000000000000",
+     "record_va": "0x1478ea2d8",
+     "value": 1
+    },
+    {
+     "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+     "index": 2,
+     "name": "FamAlcoholHalfDouble",
+     "name_file_offset": 126784960,
+     "name_ptr_va": "0x1478ea3c0",
+     "name_section": ".rdata",
+     "record_file_offset": 126784744,
+     "record_hex": "c0a38e47010000000200000000000000",
+     "record_va": "0x1478ea2e8",
+     "value": 2
+    }
+   ],
+   "type_name": "EBCS_FamSkillWeightScaling"
+  },
+  "count": 3,
+  "entries": [
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::None",
+    "index": 0,
+    "name": "None",
+    "name_file_offset": 126784872,
+    "name_ptr_va": "0x1478ea368",
+    "name_section": ".rdata",
+    "record_file_offset": 126784712,
+    "record_hex": "68a38e47010000000000000000000000",
+    "record_va": "0x1478ea2c8",
+    "value": 0
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+    "index": 1,
+    "name": "FamAlcoholRatio",
+    "name_file_offset": 126784912,
+    "name_ptr_va": "0x1478ea390",
+    "name_section": ".rdata",
+    "record_file_offset": 126784728,
+    "record_hex": "90a38e47010000000100000000000000",
+    "record_va": "0x1478ea2d8",
+    "value": 1
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+    "index": 2,
+    "name": "FamAlcoholHalfDouble",
+    "name_file_offset": 126784960,
+    "name_ptr_va": "0x1478ea3c0",
+    "name_section": ".rdata",
+    "record_file_offset": 126784744,
+    "record_hex": "c0a38e47010000000200000000000000",
+    "record_va": "0x1478ea2e8",
+    "value": 2
+   }
+  ],
+  "record_bytes_sha256": "6cff4058f1d36100edf04587c6e064e42d30133b62ef1415184cbc4df58e6b0b",
+  "record_size": 16,
+  "type_name": "EBCS_FamSkillWeightScaling",
+  "type_name_file_offset": 126785120,
+  "type_name_va": "0x1478ea460"
+ },
+ "exe": {
+  "bytes": 151393064,
+  "image_base": "0x140000000",
+  "machine": "0x8664",
+  "sections": [
+   {
+    "name": ".text",
+    "raw_ptr": 1536,
+    "raw_size": 110033920,
+    "va": "0x140001000",
+    "vsize": 110033836
+   },
+   {
+    "name": ".rdata",
+    "raw_ptr": 110035456,
+    "raw_size": 30649856,
+    "va": "0x1468f1000",
+    "vsize": 30649836
+   },
+   {
+    "name": ".data",
+    "raw_ptr": 140685312,
+    "raw_size": 1881600,
+    "va": "0x14862c000",
+    "vsize": 5535976
+   },
+   {
+    "name": ".pdata",
+    "raw_ptr": 142566912,
+    "raw_size": 5504000,
+    "va": "0x148b74000",
+    "vsize": 5503500
+   },
+   {
+    "name": ".msvcjmc",
+    "raw_ptr": 148070912,
+    "raw_size": 512,
+    "va": "0x1490b4000",
+    "vsize": 8
+   },
+   {
+    "name": "_RDATA",
+    "raw_ptr": 148071424,
+    "raw_size": 382464,
+    "va": "0x1490b5000",
+    "vsize": 381968
+   },
+   {
+    "name": ".rsrc",
+    "raw_ptr": 148453888,
+    "raw_size": 575488,
+    "va": "0x149113000",
+    "vsize": 575212
+   },
+   {
+    "name": ".reloc",
+    "raw_ptr": 149029376,
+    "raw_size": 2348032,
+    "va": "0x1491a0000",
+    "vsize": 2347544
+   }
+  ],
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "failures": [],
+ "fresh_extraction": {
+  "byte_different_files": [
+   "index.json"
+  ],
+  "byte_identical_files": 59,
+  "data_files": 59,
+  "fresh_files": 60,
+  "fresh_game_levels": {
+   "byte_identical_to_committed": true,
+   "bytes": 31339,
+   "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+  },
+  "fresh_index": {
+   "bytes": 25199,
+   "committed_bytes": 24409,
+   "committed_crlf_lines": 0,
+   "committed_lf_lines": 791,
+   "committed_sha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56",
+   "fresh_crlf_lines": 790,
+   "fresh_lf_lines": 791,
+   "json_equal": true,
+   "sha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+  },
+  "fresh_path": "C:/dgps4-a3/work/fix07_a3/extract_out",
+  "reference_files": 60,
+  "same_file_names": true
+ },
+ "native_weight_scaling_function": {
+  "file_offset": 81709120,
+  "instruction_count": 33,
+  "instructions": [
+   {
+    "address": "0x144ded240",
+    "bytes": "440fb6c9",
+    "mnemonic": "movzx",
+    "op_str": "r9d, cl"
+   },
+   {
+    "address": "0x144ded244",
+    "bytes": "84c9",
+    "mnemonic": "test",
+    "op_str": "cl, cl"
+   },
+   {
+    "address": "0x144ded246",
+    "bytes": "745a",
+    "mnemonic": "je",
+    "op_str": "0x144ded2a2"
+   },
+   {
+    "address": "0x144ded248",
+    "bytes": "4183e901",
+    "mnemonic": "sub",
+    "op_str": "r9d, 1"
+   },
+   {
+    "address": "0x144ded24c",
+    "bytes": "7422",
+    "mnemonic": "je",
+    "op_str": "0x144ded270"
+   },
+   {
+    "address": "0x144ded24e",
+    "bytes": "4183f901",
+    "mnemonic": "cmp",
+    "op_str": "r9d, 1"
+   },
+   {
+    "address": "0x144ded252",
+    "bytes": "754e",
+    "mnemonic": "jne",
+    "op_str": "0x144ded2a2"
+   },
+   {
+    "address": "0x144ded254",
+    "bytes": "4585c0",
+    "mnemonic": "test",
+    "op_str": "r8d, r8d"
+   },
+   {
+    "address": "0x144ded257",
+    "bytes": "7e49",
+    "mnemonic": "jle",
+    "op_str": "0x144ded2a2"
+   },
+   {
+    "address": "0x144ded259",
+    "bytes": "4863ca",
+    "mnemonic": "movsxd",
+    "op_str": "rcx, edx"
+   },
+   {
+    "address": "0x144ded25c",
+    "bytes": "4803c9",
+    "mnemonic": "add",
+    "op_str": "rcx, rcx"
+   },
+   {
+    "address": "0x144ded25f",
+    "bytes": "4963c0",
+    "mnemonic": "movsxd",
+    "op_str": "rax, r8d"
+   },
+   {
+    "address": "0x144ded262",
+    "bytes": "483bc8",
+    "mnemonic": "cmp",
+    "op_str": "rcx, rax"
+   },
+   {
+    "address": "0x144ded265",
+    "bytes": "7c3b",
+    "mnemonic": "jl",
+    "op_str": "0x144ded2a2"
+   },
+   {
+    "address": "0x144ded267",
+    "bytes": "f30f1005895bb601",
+    "mnemonic": "movss",
+    "op_str": "xmm0, dword ptr [rip + 0x1b65b89]",
+    "rip_target": "0x146952df8"
+   },
+   {
+    "address": "0x144ded26f",
+    "bytes": "c3",
+    "mnemonic": "ret",
+    "op_str": ""
+   },
+   {
+    "address": "0x144ded270",
+    "bytes": "4585c0",
+    "mnemonic": "test",
+    "op_str": "r8d, r8d"
+   },
+   {
+    "address": "0x144ded273",
+    "bytes": "7e26",
+    "mnemonic": "jle",
+    "op_str": "0x144ded29b"
+   },
+   {
+    "address": "0x144ded275",
+    "bytes": "660f6eca",
+    "mnemonic": "movd",
+    "op_str": "xmm1, edx"
+   },
+   {
+    "address": "0x144ded279",
+    "bytes": "0f5bc9",
+    "mnemonic": "cvtdq2ps",
+    "op_str": "xmm1, xmm1"
+   },
+   {
+    "address": "0x144ded27c",
+    "bytes": "66410f6ec0",
+    "mnemonic": "movd",
+    "op_str": "xmm0, r8d"
+   },
+   {
+    "address": "0x144ded281",
+    "bytes": "0f5bc0",
+    "mnemonic": "cvtdq2ps",
+    "op_str": "xmm0, xmm0"
+   },
+   {
+    "address": "0x144ded284",
+    "bytes": "f30f5ec8",
+    "mnemonic": "divss",
+    "op_str": "xmm1, xmm0"
+   },
+   {
+    "address": "0x144ded288",
+    "bytes": "0f57c0",
+    "mnemonic": "xorps",
+    "op_str": "xmm0, xmm0"
+   },
+   {
+    "address": "0x144ded28b",
+    "bytes": "f30f5d0da590b301",
+    "mnemonic": "minss",
+    "op_str": "xmm1, dword ptr [rip + 0x1b390a5]",
+    "rip_target": "0x146926338"
+   },
+   {
+    "address": "0x144ded293",
+    "bytes": "f30f5fc8",
+    "mnemonic": "maxss",
+    "op_str": "xmm1, xmm0"
+   },
+   {
+    "address": "0x144ded297",
+    "bytes": "0f28c1",
+    "mnemonic": "movaps",
+    "op_str": "xmm0, xmm1"
+   },
+   {
+    "address": "0x144ded29a",
+    "bytes": "c3",
+    "mnemonic": "ret",
+    "op_str": ""
+   },
+   {
+    "address": "0x144ded29b",
+    "bytes": "0f57c9",
+    "mnemonic": "xorps",
+    "op_str": "xmm1, xmm1"
+   },
+   {
+    "address": "0x144ded29e",
+    "bytes": "0f28c1",
+    "mnemonic": "movaps",
+    "op_str": "xmm0, xmm1"
+   },
+   {
+    "address": "0x144ded2a1",
+    "bytes": "c3",
+    "mnemonic": "ret",
+    "op_str": ""
+   },
+   {
+    "address": "0x144ded2a2",
+    "bytes": "f30f10058e90b301",
+    "mnemonic": "movss",
+    "op_str": "xmm0, dword ptr [rip + 0x1b3908e]",
+    "rip_target": "0x146926338"
+   },
+   {
+    "address": "0x144ded2aa",
+    "bytes": "c3",
+    "mnemonic": "ret",
+    "op_str": ""
+   }
+  ],
+  "length": 107,
+  "rip_constants": {
+   "0x146926338": {
+    "bits": "3f800000",
+    "float": 1.0,
+    "reference_sites": [
+     "0x144ded28b minss",
+     "0x144ded2a2 movss"
+    ]
+   },
+   "0x146952df8": {
+    "bits": "40000000",
+    "float": 2.0,
+    "reference_sites": [
+     "0x144ded267 movss"
+    ]
+   }
+  },
+  "section": ".text",
+  "semantics": {
+   "mode0": "1.0f",
+   "mode1_FamAlcoholRatio": "max<=0 ? 0.0f : float32 clamp(float32(alcohol)/float32(max), 0, 1)",
+   "mode2_FamAlcoholHalfDouble": "max<=0 ? 1.0f : (int64(alcohol)*2 >= int64(max) ? 2.0f : 1.0f)",
+   "other": "1.0f"
+  },
+  "semantics_constants": {
+   "0x146926338": {
+    "bits": "3f800000",
+    "float": 1.0,
+    "reference_sites": [
+     "0x144ded28b minss",
+     "0x144ded2a2 movss"
+    ]
+   },
+   "0x146952df8": {
+    "bits": "40000000",
+    "float": 2.0,
+    "reference_sites": [
+     "0x144ded267 movss"
+    ]
+   }
+  },
+  "sha256": "57f5a89c5d0ff80e7afb2c6148cdb0599bda44b5f762c06f903360a7337503d5",
+  "va": "0x144ded240"
+ },
+ "ok": true,
+ "owner_enum_evidence": {
+  "bytes": 2395,
+  "mismatches": [],
+  "path": "analysis/parity/fix07_weight_scaling_enum.json",
+  "sha256": "9b07afa3c4e73ff807cc9e0ba28e8f796c8f3f332e3dde555dcdc16b829fc84f"
+ },
+ "role": "helper",
+ "schema": "dg.fix07.agent3.independent_verification/1",
+ "task": "fix07"
+}
