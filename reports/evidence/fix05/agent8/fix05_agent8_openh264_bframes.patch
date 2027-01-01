@@ -1,0 +1,448 @@
+diff --git a/src/video/ps4_openh264_hook.cpp b/src/video/ps4_openh264_hook.cpp
+index b1ae848e..8509b824 100644
+--- a/src/video/ps4_openh264_hook.cpp
++++ b/src/video/ps4_openh264_hook.cpp
+@@ -142,16 +142,39 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+       demux_.close();
+       return fail(error, "OpenH264 decode hook: too many frames");
+     }
+-    // Composition offsets (B-frames) reorder decoded output relative to sample
+-    // order; the recovered uniform720 pack is baseline/main without B-frames.
++    // Build the presentation order (decode order != presentation order when
++    // ctts composition offsets / B-frames are present, e.g. original movie 0
++    // T_EVENT_010_090.mp4). OpenH264 emits frames in display order and echoes
++    // the input access-unit timestamp we set (sampleIndex + 1), so outputs are
++    // mapped back to their sample and then to their presentation index.
+     const std::vector<Mp4Sample>& samples = demux_.videoSamples();
+-    for (const Mp4Sample& sample : samples) {
+-      if (sample.pts != sample.dts) {
++    if (samples.size() != track.sampleCount) {
++      demux_.close();
++      return fail(error,
++                  "OpenH264 decode hook: sample table count mismatch (" +
++                      std::to_string(samples.size()) + " vs " +
++                      std::to_string(track.sampleCount) + ")");
++    }
++    displayOrder_.resize(samples.size());
++    for (uint32_t i = 0; i < samples.size(); ++i) {
++      displayOrder_[i] = i;
++    }
++    std::stable_sort(displayOrder_.begin(), displayOrder_.end(),
++                     [&samples](uint32_t a, uint32_t b) {
++                       return samples[a].pts < samples[b].pts;
++                     });
++    sampleDisplay_.assign(samples.size(), 0);
++    for (uint32_t d = 0; d < displayOrder_.size(); ++d) {
++      const uint32_t sampleIndex = displayOrder_[d];
++      sampleDisplay_[sampleIndex] = d;
++      if (d > 0 &&
++          samples[displayOrder_[d - 1]].pts == samples[sampleIndex].pts) {
+         demux_.close();
++        displayOrder_.clear();
++        sampleDisplay_.clear();
+         return fail(error,
+-                    "OpenH264 decode hook: composition offsets (B-frame "
+-                    "reordering) are not supported; the prepared movie pack "
+-                    "has none");
++                    "OpenH264 decode hook: duplicate composition timestamps "
++                    "(pts) in video track");
+       }
+     }
+ 
+@@ -164,12 +187,13 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+ 
+     if (!resetDecoder(error)) {
+       demux_.close();
++      displayOrder_.clear();
++      sampleDisplay_.clear();
+       info_ = VideoInfo{};
+       return false;
+     }
+     lastReturnedIndex_ = -1;
+     nextSample_ = 0;
+-    nextOutputIndex_ = 0;
+     frameBuffer_.clear();
+     active_ = true;
+     if (outInfo != nullptr) {
+@@ -196,7 +220,7 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+ 
+     const int64_t target = static_cast<int64_t>(frameIndex);
+     bool needReset = false;
+-    if (!decoder_ || lastReturnedIndex_ < 0) {
++    if (!decoder_ || lastReturnedIndex_ < 0 || exhausted_) {
+       needReset = true;
+     } else if (target <= lastReturnedIndex_ ||
+                target - lastReturnedIndex_ >
+@@ -204,12 +228,14 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+       needReset = true;
+     }
+     if (needReset) {
+-      const uint32_t keyframe = demux_.keyframeAtOrBefore(frameIndex);
++      // Keyframe tables are indexed in decode (sample) order; map the
++      // requested presentation index to its sample first.
++      const uint32_t targetSample = displayOrder_[frameIndex];
++      const uint32_t keyframe = demux_.keyframeAtOrBefore(targetSample);
+       if (!resetDecoder(error)) {
+         return false;
+       }
+       nextSample_ = keyframe;
+-      nextOutputIndex_ = keyframe;
+       hasCached_ = false;
+     }
+ 
+@@ -236,7 +262,8 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+     cachedIndex_ = 0;
+     hasCached_ = false;
+     nextSample_ = 0;
+-    nextOutputIndex_ = 0;
++    displayOrder_.clear();
++    sampleDisplay_.clear();
+     active_ = false;
+   }
+ 
+@@ -271,6 +298,7 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+     int32_t traceLevel = WELS_LOG_QUIET;
+     decoder->SetOption(DECODER_OPTION_TRACE_LEVEL, &traceLevel);
+     decoder_ = decoder;
++    exhausted_ = false;
+     return true;
+   }
+ 
+@@ -435,13 +463,26 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+     return videoFrameToRgba8(view, &frameBuffer_, error, options);
+   }
+ 
++  static bool outputSampleIndex(const SBufferInfo& bufferInfo,
++                                uint32_t frameCount, uint32_t* sampleIndex) {
++    if (bufferInfo.uiInBsTimeStamp == 0 ||
++        bufferInfo.uiInBsTimeStamp > frameCount) {
++      return false;
++    }
++    *sampleIndex = bufferInfo.uiInBsTimeStamp - 1u;
++    return true;
++  }
++
+   bool decodeUntil(uint32_t target, std::vector<uint8_t>& outRgba,
+                    std::string* error) {
+     (void)outRgba;
+     hasCached_ = false;
+-    while (static_cast<int64_t>(nextOutputIndex_) <=
+-               static_cast<int64_t>(target) &&
+-           nextSample_ < info_.frameCount) {
++    if (target >= displayOrder_.size()) {
++      return fail(error,
++                  "OpenH264 decode hook: presentation index out of range");
++    }
++    const uint32_t targetSample = displayOrder_[target];
++    while (nextSample_ < info_.frameCount) {
+       const uint32_t sampleIndex = nextSample_;
+       if (!buildAnnexB(sampleIndex, error)) {
+         return false;
+@@ -462,24 +503,24 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+                         std::to_string(sampleIndex));
+       }
+       if (bufferInfo.iBufferStatus == 1) {
+-        const uint32_t outputIndex = nextOutputIndex_++;
+-        if (outputIndex > target) {
++        uint32_t outSample = 0;
++        if (!outputSampleIndex(bufferInfo, info_.frameCount, &outSample)) {
+           return fail(error,
+-                      "OpenH264 decode hook: decoder output order mismatch "
+-                      "(got frame " +
+-                          std::to_string(outputIndex) + " while waiting for " +
+-                          std::to_string(target) + ")");
++                      "OpenH264 decode hook: decoder output missing input "
++                      "timestamp at sample " +
++                          std::to_string(sampleIndex));
+         }
+-        if (outputIndex == target) {
++        if (outSample == targetSample) {
+           return convertOutput(dst, bufferInfo, error);
+         }
+       }
+     }
+ 
+-    // If the decoder buffered frames (reordering), flush them at end of
+-    // stream until the target frame appears.
+-    while (static_cast<int64_t>(nextOutputIndex_) <=
+-           static_cast<int64_t>(target)) {
++    // If the decoder buffered frames (B-frame reordering / end of stream),
++    // flush them until the target frame appears. Mark the decoder exhausted so
++    // a later forward read resets from the preceding sync sample first.
++    exhausted_ = true;
++    while (true) {
+       int32_t remaining = 0;
+       if (decoder_->GetOption(DECODER_OPTION_NUM_OF_FRAMES_REMAINING_IN_BUFFER,
+                               &remaining) != 0 ||
+@@ -497,20 +538,22 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+       if (bufferInfo.iBufferStatus != 1) {
+         break;
+       }
+-      const uint32_t outputIndex = nextOutputIndex_++;
+-      if (outputIndex > target) {
++      uint32_t outSample = 0;
++      if (!outputSampleIndex(bufferInfo, info_.frameCount, &outSample)) {
+         return fail(error,
+-                    "OpenH264 decode hook: flush output order mismatch");
++                    "OpenH264 decode hook: flushed output missing input "
++                    "timestamp");
+       }
+-      if (outputIndex == target) {
++      if (outSample == targetSample) {
+         return convertOutput(dst, bufferInfo, error);
+       }
+     }
+     return fail(error,
+-                "OpenH264 decode hook: decoder produced only " +
+-                    std::to_string(nextOutputIndex_) + " of " +
+-                    std::to_string(info_.frameCount) +
+-                    " frames (wanted frame " + std::to_string(target) + ")");
++                "OpenH264 decode hook: decoder produced no frame for "
++                "presentation index " +
++                    std::to_string(target) + " (sample " +
++                    std::to_string(targetSample) + ", " +
++                    std::to_string(info_.frameCount) + " samples)");
+   }
+ 
+   Mp4Demuxer demux_;
+@@ -518,11 +561,14 @@ class OpenH264DecodeHook final : public Ps4VideoDecodeHook {
+   VideoInfo info_;
+   ISVCDecoder* decoder_ = nullptr;
+   bool active_ = false;
++  bool exhausted_ = false;
+   int64_t lastReturnedIndex_ = -1;
+   bool hasCached_ = false;
+   uint32_t cachedIndex_ = 0;
+   uint32_t nextSample_ = 0;
+-  uint32_t nextOutputIndex_ = 0;
++  // Presentation index -> decode (sample) index and the inverse mapping.
++  std::vector<uint32_t> displayOrder_;
++  std::vector<uint32_t> sampleDisplay_;
+   std::vector<uint8_t> frameBuffer_;
+   std::vector<uint8_t> annexb_;
+ };
+diff --git a/src/video/ps4_openh264_hook.h b/src/video/ps4_openh264_hook.h
+index d4cdafae..daeb6908 100644
+--- a/src/video/ps4_openh264_hook.h
++++ b/src/video/ps4_openh264_hook.h
+@@ -9,10 +9,15 @@
+ // NV12 according to Ps4DecoderConfig::outputFormat.
+ //
+ // Frame indexing follows the VideoPlayer contract: frame index n is presented
+-// at n / fps seconds. Random access resets the decoder at the preceding stss
+-// sync sample and decodes forward; exact repeats are served from the last
+-// decoded frame cache. The uniform720 pack has no B-frames (no ctts), so
+-// display order equals sample order.
++// at n / fps seconds (presentation order). The demuxer's ctts composition
++// offsets are resolved to a presentation-order permutation (fix05 agent-8);
++// OpenH264 emits frames in display order and echoes the per-access-unit
++// timestamp (sampleIndex + 1), so decoded frames are mapped back to their
++// presentation index. This keeps B-frame originals such as
++// T_EVENT_010_090.mp4 decodable while the uniform720 pack (no ctts) maps
++// identity. Random access resets the decoder at the preceding stss sync
++// sample (in decode order) and decodes forward; exact repeats are served from
++// the last decoded frame cache.
+ #pragma once
+ 
+ #include <memory>
+diff --git a/tests/video/ps4_backend_tests.cpp b/tests/video/ps4_backend_tests.cpp
+index cad7dcb2..01097f6e 100644
+--- a/tests/video/ps4_backend_tests.cpp
++++ b/tests/video/ps4_backend_tests.cpp
+@@ -814,6 +814,176 @@ void testPs4OpenH264RealMovies() {
+   CHECK(failedMovies == 0u);
+ }
+ 
++// Env-gated original-media validation (fix05 agent-8): decodes the shipping
++// original movie set (e.g. the 85 MP4s extracted from the original pak under
++// DG_VIDEO_ORIGINAL_DIR) through the OpenH264 software hook. Unlike
++// testPs4OpenH264RealMovies (uniform720 prepared pack: 1280x720, movie_*.mp4
++// only, no B-frames) this walks every *.mp4 recursively with its native
++// dimensions, including 2560x1440 Main@L5.0 clips, the non-faststart
++// T_FAM_RULE_CUTIN.mp4 and the B-frame/ctts clip T_EVENT_010_090.mp4 (movie 0).
++// Per clip: open, frame 0, last frame, frame 0 reseek (determinism), plus a
++// full sequential decode for clips <= 60 frames. Skipped when
++// DG_VIDEO_ORIGINAL_DIR is unset or OpenH264 is not compiled in.
++void testPs4OpenH264OriginalMovies() {
++  const bool openh264 = ps4OpenH264HookCompiled();
++  const char* dirEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
++  if (!openh264 || dirEnv == nullptr || dirEnv[0] == '\0') {
++    std::cout << "ps4_openh264_original_movies: skipped ("
++              << (!openh264 ? "DG_VIDEO_ENABLE_OPENH264=OFF"
++                            : "DG_VIDEO_ORIGINAL_DIR unset")
++              << ")\n";
++    return;
++  }
++  namespace fs = std::filesystem;
++  const auto start = std::chrono::steady_clock::now();
++  std::error_code ec;
++  const fs::path dir(dirEnv);
++  CHECK_MSG(fs::is_directory(dir, ec),
++            std::string("DG_VIDEO_ORIGINAL_DIR is not a directory: ") +
++                dirEnv);
++  if (!fs::is_directory(dir, ec)) {
++    return;
++  }
++  std::vector<fs::path> movies;
++  for (const fs::directory_entry& entry :
++       fs::recursive_directory_iterator(dir, ec)) {
++    if (entry.is_regular_file(ec) && entry.path().extension() == ".mp4") {
++      movies.push_back(entry.path());
++    }
++  }
++  CHECK_MSG(ec.value() == 0,
++            "recursive_directory_iterator error: " + ec.message());
++  std::sort(movies.begin(), movies.end());
++  CHECK_MSG(!movies.empty(),
++            std::string("no *.mp4 files under DG_VIDEO_ORIGINAL_DIR: ") +
++                dirEnv);
++  if (movies.empty()) {
++    return;
++  }
++
++  size_t failedMovies = 0;
++  size_t bframeMovies = 0;
++  uint64_t totalFramesDecoded = 0;
++  for (const fs::path& path : movies) {
++    std::error_code relEc;
++    const std::string rel = fs::relative(path, dir, relEc).generic_string();
++    const int failuresBefore = g_failures;
++    std::string error;
++    std::unique_ptr<Ps4VideoDecodeHook> hook =
++        createPs4OpenH264DecodeHook();
++    CHECK(hook != nullptr);
++    if (hook == nullptr) {
++      ++failedMovies;
++      continue;
++    }
++    Ps4DecoderConfig cfg;
++    cfg.streamUri = path.string();
++    cfg.outputFormat = PixelFormat::Yuv420p;
++    VideoInfo info;
++    const bool opened = hook->open(cfg, &info, &error);
++    CHECK_MSG(opened, rel + ": " + error);
++    if (!opened) {
++      ++failedMovies;
++      continue;
++    }
++    CHECK(info.valid());
++    CHECK(info.width > 0u && info.height > 0u);
++    CHECK((info.width & 1u) == 0u && (info.height & 1u) == 0u);
++    CHECK(info.width <= 4096u && info.height <= 4096u);
++    CHECK(info.fps > 0.0);
++    CHECK(info.frameCount > 0u);
++    const size_t expectedBytes = info.frameBytes();
++    CHECK(expectedBytes ==
++          static_cast<size_t>(info.width) * info.height * 3u / 2u);
++
++    // Detect ctts composition offsets (B-frames) so the log records that the
++    // presentation-order path was exercised.
++    {
++      Mp4Demuxer demux;
++      std::string demuxError;
++      if (demux.openFile(path.string(), &demuxError)) {
++        for (const Mp4Sample& sample : demux.videoSamples()) {
++          if (sample.pts != sample.dts) {
++            ++bframeMovies;
++            break;
++          }
++        }
++      }
++    }
++
++    std::vector<uint8_t> frame0;
++    std::vector<uint8_t> last;
++    std::vector<uint8_t> again;
++    error.clear();
++    const bool ok0 = hook->readFrame(0u, frame0, &error);
++    CHECK_MSG(ok0, rel + " frame 0: " + error);
++    if (ok0) {
++      CHECK(frame0.size() == expectedBytes);
++    }
++    error.clear();
++    const bool okLast =
++        hook->readFrame(info.frameCount - 1u, last, &error);
++    CHECK_MSG(okLast, rel + " last frame: " + error);
++    if (okLast) {
++      CHECK(last.size() == expectedBytes);
++    }
++    error.clear();
++    const bool okAgain = hook->readFrame(0u, again, &error);
++    CHECK_MSG(okAgain, rel + " frame 0 reseek: " + error);
++    if (ok0 && okAgain) {
++      CHECK(again == frame0);
++    }
++    totalFramesDecoded += 3;
++
++    uint64_t fullHash = 1469598103934665603ULL;
++    if (info.frameCount <= 60u) {
++      std::vector<uint8_t> seq;
++      bool seqOk = true;
++      for (uint32_t i = 0; i < info.frameCount; ++i) {
++        error.clear();
++        if (!hook->readFrame(i, seq, &error) ||
++            seq.size() != expectedBytes) {
++          CHECK_MSG(false, rel + " sequential frame " + std::to_string(i) +
++                               ": " + error);
++          seqOk = false;
++          break;
++        }
++        fullHash = digestBytes(fullHash, seq.data(), seq.size());
++        ++totalFramesDecoded;
++      }
++      CHECK(seqOk);
++    }
++    hook->close();
++
++    const uint64_t frame0Hash =
++        frame0.empty() ? 0
++                       : digestBytes(1469598103934665603ULL, frame0.data(),
++                                     frame0.size());
++    if (g_failures != failuresBefore) {
++      ++failedMovies;
++    }
++    std::cout << "original-movie: " << rel << " " << info.width << "x"
++              << info.height << " fps=" << info.fps
++              << " frames=" << info.frameCount
++              << " f0=" << hex64(frame0Hash);
++    if (info.frameCount <= 60u) {
++      std::cout << " full=" << hex64(fullHash);
++    }
++    std::cout << (g_failures == failuresBefore ? " OK" : " FAIL") << "\n";
++  }
++
++  const auto elapsedMs =
++      std::chrono::duration_cast<std::chrono::milliseconds>(
++          std::chrono::steady_clock::now() - start)
++          .count();
++  std::cout << "original-movies: movies=" << movies.size()
++            << " failed_movies=" << failedMovies
++            << " bframe_movies=" << bframeMovies
++            << " frames_decoded=" << totalFramesDecoded
++            << " elapsed_ms=" << elapsedMs << "\n";
++  CHECK(failedMovies == 0u);
++}
++
+ void testPs4HeapAllocator() {
+   HeapPs4VideoOutBufferAllocator alloc;
+   CHECK(alloc.liveBytes() == 0u);
+diff --git a/tests/video/ps4_test_main.cpp b/tests/video/ps4_test_main.cpp
+index b24c1576..831da26a 100644
+--- a/tests/video/ps4_test_main.cpp
++++ b/tests/video/ps4_test_main.cpp
+@@ -22,6 +22,7 @@ void testPs4DecoderSelectionPolicy();
+ void testPs4DecodeHookSelectionAndFallback();
+ void testPs4FfmpegHookConfigContract();
+ void testPs4OpenH264RealMovies();
++void testPs4OpenH264OriginalMovies();
+ void testPs4HeapAllocator();
+ void testPs4VideoOutOpenOrbisAbiMirror();
+ void testPs4VideoOutUploaderLifecycle();
+@@ -58,6 +59,7 @@ int main() {
+           testPs4DecodeHookSelectionAndFallback);
+   runTest("ps4_ffmpeg_hook_config_contract", testPs4FfmpegHookConfigContract);
+   runTest("ps4_openh264_real_movies", testPs4OpenH264RealMovies);
++  runTest("ps4_openh264_original_movies", testPs4OpenH264OriginalMovies);
+   runTest("ps4_heap_allocator", testPs4HeapAllocator);
+   runTest("ps4_videoout_openorbis_abi_mirror",
+           testPs4VideoOutOpenOrbisAbiMirror);
