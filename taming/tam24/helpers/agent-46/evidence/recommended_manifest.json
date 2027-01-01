@@ -1,0 +1,1634 @@
+{
+ "schema": "tam24-agent-46-recommended-wave3/1",
+ "generated_utc": "2027-01-01T19:55:18Z",
+ "agent": "agent-46",
+ "task": "tam24",
+ "branch": "agent-46/help-tam24",
+ "base_commit": "613896ee5a30461603faad8fddbde989120844c7",
+ "baseline": {
+  "tree": "C:\\taming\\baseline_wave3",
+  "sources": 388,
+  "refs": 271,
+  "manifest_digest_sha256": "015415964bfcb714fb5bf1dfcf40e2e1a09a85e3d72bb78f427ed77a45343d69",
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "true_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "scalar_artifact_note": "compile_real.py summay scalar files_zero_error_zero_markers is 275 due to relative per_file_errors keys; normalized per-file intersection is 271"
+ },
+ "recommended_tree": {
+  "targets_count": 74,
+  "targets_clean": 74,
+  "after": {
+   "errors": 6256,
+   "files_with_errors": 37,
+   "files_zero_error": 351,
+   "files_zero_error_zero_markers": 345,
+   "markers_total": 11917,
+   "hard_markers_total": 0
+  },
+  "deltas": {
+   "total_errors": -6593,
+   "target_errors": -6546,
+   "non_target_errors": -47,
+   "errors_conserved": true,
+   "total_markers": -11579,
+   "target_markers": -11579,
+   "non_target_markers": 0,
+   "markers_conserved": true,
+   "total_hard_markers": 0
+  },
+  "zero_regressions": true,
+  "non_target_error_changes": [
+   {
+    "path": "ArinRequest.cs",
+    "before": 387,
+    "after": 385
+   },
+   {
+    "path": "FaceController.cs",
+    "before": 147,
+    "after": 145
+   },
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "before": 84,
+    "after": 74
+   },
+   {
+    "path": "MassageTutorial.cs",
+    "before": 420,
+    "after": 402
+   },
+   {
+    "path": "PartCondition.cs",
+    "before": 118,
+    "after": 105
+   },
+   {
+    "path": "SleepCutController.cs",
+    "before": 248,
+    "after": 246
+   }
+  ],
+  "non_target_marker_changes": [],
+  "regressions_errors": [],
+  "regressions_markers": [],
+  "regressions_hard": [],
+  "ok": true
+ },
+ "delta_files": {
+  "WRMY/Lobby/OpeningStageScript.cs": {
+   "ref": "origin/agent-50/help-tam17",
+   "commit": "a8ded440",
+   "blob": "28aa8a64b082890011c5b8e2060bc8907a76f0ee",
+   "path": "taming/tam17/helpers/agent-50/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+   "replaces": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+   "reason": "replaces owner tam17 OSS (5 raw-IL-confirmed behavioral defects: Switch, Jolt, Whoosh, ApplyEffect, ShakesOnEntry); no compile-metric change",
+   "sha256": "c671ba3a16fa76c0c95bf0fb586989f02ffe220ef6361b02ccf8b1edafe20ffa",
+   "bytes": 78859,
+   "lines": 3120
+  },
+  "BraPeekSlider.cs": {
+   "ref": "origin/agent-46/help-tam23",
+   "commit": "8a9ca5df",
+   "blob": "67f9ea5c53d090f89b3a28329066f96054eb13dc",
+   "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/BraPeekSlider.cs",
+   "replaces": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+   "reason": "tam23 round3 refined override (annotation/fidelity fixes; 13 HYP); a54 independently verified against raw IL",
+   "sha256": "11c08c65ac88f194aca766f0992afe6d1b7cde3f5ba2906f06942a1685966b76",
+   "bytes": 15522,
+   "lines": 570
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "ref": "origin/agent-46/help-tam23",
+   "commit": "8a9ca5df",
+   "blob": "0783831dec6b153b6804e9c2ac0efdb3749ca69c",
+   "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinStandingLook.cs",
+   "replaces": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+   "reason": "tam23 round3 refined override (Child transform null-guard fidelity + HYP tags; 7 HYP); a54 verified against raw IL",
+   "sha256": "8a0e78f39242c913012d6121e4a3ba58ae274e5602f10ba1a1de0794b05ebec1",
+   "bytes": 7444,
+   "lines": 261
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "ref": "origin/agent-46/help-tam23",
+   "commit": "8a9ca5df",
+   "blob": "9e6024a194392a7f60ddff85c0347cb4f43a09f6",
+   "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerLobbyReturn.cs",
+   "replaces": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+   "reason": "tam23 round3 fixes 4 Cpp2IL saved-local defects (Start pending/fadeDuration, SnapMap moveDuration, SnapPlayer fadeDuration); a54 verified each vs raw IL",
+   "sha256": "6bb49e99147a3b17ac380872fcebafae038cb4f90b88c4807063f0d52531160f",
+   "bytes": 18049,
+   "lines": 620
+  },
+  "RageReaction.cs": {
+   "ref": "origin/agent-42/help-tam20",
+   "commit": "825f78e8",
+   "blob": "eb3efe94fc133661a71d3e5bd6855231a97345b7",
+   "path": "taming/tam20/helpers/agent-42/Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+   "replaces": null,
+   "reason": "late helper override (17:29Z) absent from owner tam20 @24e86cee (17:15Z); adds 7th clean tam20 override, -159e/-278mk, PartCondition -1e",
+   "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+   "bytes": 26195,
+   "lines": 1045
+  },
+  "WRMY/Opening/OpeningIntro.cs": {
+   "ref": "origin/agent-55/help-tam22",
+   "commit": "acbc15d7",
+   "blob": "0c7fa4b725c17b568be61b8322bd565637f88b32",
+   "path": "taming/tam22/helpers/agent-55/Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+   "replaces": null,
+   "reason": "late helper override (19:24Z) absent from owner tam22 @f2b69142 (19:08Z); adds 25th clean tam22 override, -112e/-237mk, 23 HYP",
+   "sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+   "bytes": 31863,
+   "lines": 1197
+  },
+  "OptionButtons.cs": {
+   "ref": "origin/agent-53/help-tam22",
+   "commit": "e1f74b7a",
+   "blob": "fab2ac9ee0f65edb8c53e6ee312267a86e84cea7",
+   "path": "taming/tam22/helpers/agent-53/Assets/Scripts/Assembly-CSharp/OptionButtons.cs",
+   "replaces": null,
+   "reason": "late helper override (19:48Z) absent from owner tam22 @f2b69142; adds 26th clean tam22 override, -93e/-175mk, 10 HYP",
+   "sha256": "f2b2c0dbc612adb7790bd7aa2febb13e99f65941b8ff7111305d1e4c8d322250",
+   "bytes": 29438,
+   "lines": 1070
+  },
+  "M1Massage.cs": {
+   "ref": "origin/agent-49/help-tam24",
+   "commit": "3e88496d",
+   "blob": "abc2db9909eb29849d2c771ebbcf4ac99500b7ba",
+   "path": "taming/tam24/helpers/agent-49/fixes/M1Massage.cs",
+   "replaces": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+   "reason": "restores dropped .ctor field initializers (actions = new List<M1Action>(); undressPushed = new bool[2]) in owner tam22 M1Massage; compile metrics unchanged, fixes runtime NRE",
+   "sha256": "1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259",
+   "bytes": 17552,
+   "lines": 643
+  }
+ },
+ "task_summary": {
+  "tam23": {
+   "files": 30,
+   "before_errors": 618,
+   "before_markers": 1469,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "tam22": {
+   "files": 23,
+   "before_errors": 1738,
+   "before_markers": 3171,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "delta:BraPeekSlider.cs": {
+   "files": 1,
+   "before_errors": 16,
+   "before_markers": 57,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "tam15": {
+   "files": 3,
+   "before_errors": 1472,
+   "before_markers": 1950,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "tam20": {
+   "files": 6,
+   "before_errors": 973,
+   "before_markers": 1702,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "delta:ArinStandingLook.cs": {
+   "files": 1,
+   "before_errors": 12,
+   "before_markers": 32,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "delta:LockerLobbyReturn.cs": {
+   "files": 1,
+   "before_errors": 10,
+   "before_markers": 37,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "delta:M1Massage.cs": {
+   "files": 1,
+   "before_errors": 101,
+   "before_markers": 241,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "delta:OptionButtons.cs": {
+   "files": 1,
+   "before_errors": 93,
+   "before_markers": 175,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "delta:RageReaction.cs": {
+   "files": 1,
+   "before_errors": 159,
+   "before_markers": 278,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "tam21": {
+   "files": 2,
+   "before_errors": 265,
+   "before_markers": 493,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "tam16": {
+   "files": 1,
+   "before_errors": 403,
+   "before_markers": 717,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "delta:OpeningStageScript.cs": {
+   "files": 1,
+   "before_errors": 302,
+   "before_markers": 627,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "delta:OpeningIntro.cs": {
+   "files": 1,
+   "before_errors": 112,
+   "before_markers": 237,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  "tam17": {
+   "files": 1,
+   "before_errors": 272,
+   "before_markers": 393,
+   "after_errors": 0,
+   "after_markers": 0
+  }
+ },
+ "targets": {
+  "ActionOrderManager.cs": {
+   "before_errors": 15,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+   "bytes": 52651,
+   "lines": 2058,
+   "hypothesis_lines": 14,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs"
+   }
+  },
+  "ArinNextPanel.cs": {
+   "before_errors": 89,
+   "after_errors": 0,
+   "before_markers": 121,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+   "bytes": 16007,
+   "lines": 355,
+   "hypothesis_lines": 35,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs"
+   }
+  },
+  "BraPeekSlider.cs": {
+   "before_errors": 16,
+   "after_errors": 0,
+   "before_markers": 57,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "11c08c65ac88f194aca766f0992afe6d1b7cde3f5ba2906f06942a1685966b76",
+   "bytes": 15522,
+   "lines": 570,
+   "hypothesis_lines": 13,
+   "origin": {
+    "kind": "helper_delta",
+    "ref": "origin/agent-46/help-tam23",
+    "commit": "8a9ca5df",
+    "blob": "67f9ea5c53d090f89b3a28329066f96054eb13dc",
+    "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/BraPeekSlider.cs",
+    "replaces": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+    "reason": "tam23 round3 refined override (annotation/fidelity fixes; 13 HYP); a54 independently verified against raw IL"
+   }
+  },
+  "BubbleLine.cs": {
+   "before_errors": 20,
+   "after_errors": 0,
+   "before_markers": 49,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+   "bytes": 5310,
+   "lines": 247,
+   "hypothesis_lines": 4,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/BubbleLine.cs"
+   }
+  },
+  "ButtonHoverScale.cs": {
+   "before_errors": 18,
+   "after_errors": 0,
+   "before_markers": 23,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+   "bytes": 3656,
+   "lines": 123,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/ButtonHoverScale.cs"
+   }
+  },
+  "CharacterInteractionMenu.cs": {
+   "before_errors": 11,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+   "bytes": 13511,
+   "lines": 503,
+   "hypothesis_lines": 10,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs"
+   }
+  },
+  "CustomerManager.cs": {
+   "before_errors": 29,
+   "after_errors": 0,
+   "before_markers": 69,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+   "bytes": 5694,
+   "lines": 199,
+   "hypothesis_lines": 5,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/CustomerManager.cs"
+   }
+  },
+  "DemoShowcase.cs": {
+   "before_errors": 593,
+   "after_errors": 0,
+   "before_markers": 679,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+   "bytes": 54429,
+   "lines": 1923,
+   "hypothesis_lines": 17,
+   "origin": {
+    "kind": "owner",
+    "task": "tam15",
+    "ref": "origin/agent-49/tam15",
+    "commit": "c2966977",
+    "path": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/DemoShowcase.cs"
+   }
+  },
+  "DialogueManager.cs": {
+   "before_errors": 165,
+   "after_errors": 0,
+   "before_markers": 247,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+   "bytes": 14259,
+   "lines": 543,
+   "hypothesis_lines": 12,
+   "origin": {
+    "kind": "owner",
+    "task": "tam20",
+    "ref": "origin/agent-59/tam20",
+    "commit": "24e86cee",
+    "path": "taming/tam20/overrides/Assets/Scripts/Assembly-CSharp/DialogueManager.cs"
+   }
+  },
+  "FacePartTransitions.cs": {
+   "before_errors": 423,
+   "after_errors": 0,
+   "before_markers": 446,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+   "bytes": 28396,
+   "lines": 1051,
+   "hypothesis_lines": 15,
+   "origin": {
+    "kind": "owner",
+    "task": "tam15",
+    "ref": "origin/agent-49/tam15",
+    "commit": "c2966977",
+    "path": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs"
+   }
+  },
+  "FaceZoom.cs": {
+   "before_errors": 22,
+   "after_errors": 0,
+   "before_markers": 46,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+   "bytes": 7513,
+   "lines": 305,
+   "hypothesis_lines": 6,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/FaceZoom.cs"
+   }
+  },
+  "FadeInOut.cs": {
+   "before_errors": 29,
+   "after_errors": 0,
+   "before_markers": 82,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+   "bytes": 6949,
+   "lines": 237,
+   "hypothesis_lines": 7,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/FadeInOut.cs"
+   }
+  },
+  "Hstatus1Manager.cs": {
+   "before_errors": 4,
+   "after_errors": 0,
+   "before_markers": 29,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+   "bytes": 12377,
+   "lines": 388,
+   "hypothesis_lines": 4,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/Hstatus1Manager.cs"
+   }
+  },
+  "LanguageManager.cs": {
+   "before_errors": 42,
+   "after_errors": 0,
+   "before_markers": 54,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+   "bytes": 8197,
+   "lines": 334,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/LanguageManager.cs"
+   }
+  },
+  "Lobby/DateSkip/DateSkipController.cs": {
+   "before_errors": 105,
+   "after_errors": 0,
+   "before_markers": 195,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+   "bytes": 27528,
+   "lines": 888,
+   "hypothesis_lines": 8,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipController.cs"
+   }
+  },
+  "Lobby/DateSkip/DateSkipSidePanel.cs": {
+   "before_errors": 102,
+   "after_errors": 0,
+   "before_markers": 174,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+   "bytes": 19707,
+   "lines": 521,
+   "hypothesis_lines": 38,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipSidePanel.cs"
+   }
+  },
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "before_errors": 33,
+   "after_errors": 0,
+   "before_markers": 30,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+   "bytes": 7150,
+   "lines": 285,
+   "hypothesis_lines": 4,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinFaceScript.cs"
+   }
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "before_errors": 12,
+   "after_errors": 0,
+   "before_markers": 32,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "8a0e78f39242c913012d6121e4a3ba58ae274e5602f10ba1a1de0794b05ebec1",
+   "bytes": 7444,
+   "lines": 261,
+   "hypothesis_lines": 7,
+   "origin": {
+    "kind": "helper_delta",
+    "ref": "origin/agent-46/help-tam23",
+    "commit": "8a9ca5df",
+    "blob": "0783831dec6b153b6804e9c2ac0efdb3749ca69c",
+    "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinStandingLook.cs",
+    "replaces": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+    "reason": "tam23 round3 refined override (Child transform null-guard fidelity + HYP tags; 7 HYP); a54 verified against raw IL"
+   }
+  },
+  "LockerMiniGame/ChangingRoomManager.cs": {
+   "before_errors": 456,
+   "after_errors": 0,
+   "before_markers": 825,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+   "bytes": 45617,
+   "lines": 1884,
+   "hypothesis_lines": 10,
+   "origin": {
+    "kind": "owner",
+    "task": "tam15",
+    "ref": "origin/agent-49/tam15",
+    "commit": "c2966977",
+    "path": "taming/tam15/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs"
+   }
+  },
+  "LockerMiniGame/LobbyLockerDoors.cs": {
+   "before_errors": 35,
+   "after_errors": 0,
+   "before_markers": 49,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+   "bytes": 8455,
+   "lines": 324,
+   "hypothesis_lines": 4,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LobbyLockerDoors.cs"
+   }
+  },
+  "LockerMiniGame/LockerEntryDoor.cs": {
+   "before_errors": 11,
+   "after_errors": 0,
+   "before_markers": 32,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+   "bytes": 5573,
+   "lines": 247,
+   "hypothesis_lines": 0,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerEntryDoor.cs"
+   }
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "before_errors": 10,
+   "after_errors": 0,
+   "before_markers": 37,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "6bb49e99147a3b17ac380872fcebafae038cb4f90b88c4807063f0d52531160f",
+   "bytes": 18049,
+   "lines": 620,
+   "hypothesis_lines": 8,
+   "origin": {
+    "kind": "helper_delta",
+    "ref": "origin/agent-46/help-tam23",
+    "commit": "8a9ca5df",
+    "blob": "9e6024a194392a7f60ddff85c0347cb4f43a09f6",
+    "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerLobbyReturn.cs",
+    "replaces": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+    "reason": "tam23 round3 fixes 4 Cpp2IL saved-local defects (Start pending/fadeDuration, SnapMap moveDuration, SnapPlayer fadeDuration); a54 verified each vs raw IL"
+   }
+  },
+  "LockerMiniGame/TimerGauge.cs": {
+   "before_errors": 53,
+   "after_errors": 0,
+   "before_markers": 108,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+   "bytes": 5849,
+   "lines": 189,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/TimerGauge.cs"
+   }
+  },
+  "M1Massage.cs": {
+   "before_errors": 101,
+   "after_errors": 0,
+   "before_markers": 241,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259",
+   "bytes": 17552,
+   "lines": 643,
+   "hypothesis_lines": 9,
+   "origin": {
+    "kind": "helper_delta",
+    "ref": "origin/agent-49/help-tam24",
+    "commit": "3e88496d",
+    "blob": "abc2db9909eb29849d2c771ebbcf4ac99500b7ba",
+    "path": "taming/tam24/helpers/agent-49/fixes/M1Massage.cs",
+    "replaces": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+    "reason": "restores dropped .ctor field initializers (actions = new List<M1Action>(); undressPushed = new bool[2]) in owner tam22 M1Massage; compile metrics unchanged, fixes runtime NRE"
+   }
+  },
+  "MRouteMassage.cs": {
+   "before_errors": 84,
+   "after_errors": 0,
+   "before_markers": 195,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+   "bytes": 18128,
+   "lines": 466,
+   "hypothesis_lines": 6,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MRouteMassage.cs"
+   }
+  },
+  "MapManager.cs": {
+   "before_errors": 92,
+   "after_errors": 0,
+   "before_markers": 147,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+   "bytes": 23393,
+   "lines": 821,
+   "hypothesis_lines": 22,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MapManager.cs"
+   }
+  },
+  "MassageGaugeUI.cs": {
+   "before_errors": 34,
+   "after_errors": 0,
+   "before_markers": 102,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+   "bytes": 19726,
+   "lines": 691,
+   "hypothesis_lines": 14,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/MassageGaugeUI.cs"
+   }
+  },
+  "MassageModeUI.cs": {
+   "before_errors": 55,
+   "after_errors": 0,
+   "before_markers": 73,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+   "bytes": 8349,
+   "lines": 321,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MassageModeUI.cs"
+   }
+  },
+  "MassageRejection.cs": {
+   "before_errors": 22,
+   "after_errors": 0,
+   "before_markers": 85,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+   "bytes": 5793,
+   "lines": 208,
+   "hypothesis_lines": 8,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/MassageRejection.cs"
+   }
+  },
+  "ModeRuleHint.cs": {
+   "before_errors": 105,
+   "after_errors": 0,
+   "before_markers": 180,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+   "bytes": 10306,
+   "lines": 314,
+   "hypothesis_lines": 10,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs"
+   }
+  },
+  "OptionButtons.cs": {
+   "before_errors": 93,
+   "after_errors": 0,
+   "before_markers": 175,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "f2b2c0dbc612adb7790bd7aa2febb13e99f65941b8ff7111305d1e4c8d322250",
+   "bytes": 29438,
+   "lines": 1070,
+   "hypothesis_lines": 10,
+   "origin": {
+    "kind": "helper_delta",
+    "ref": "origin/agent-53/help-tam22",
+    "commit": "e1f74b7a",
+    "blob": "fab2ac9ee0f65edb8c53e6ee312267a86e84cea7",
+    "path": "taming/tam22/helpers/agent-53/Assets/Scripts/Assembly-CSharp/OptionButtons.cs",
+    "replaces": null,
+    "reason": "late helper override (19:48Z) absent from owner tam22 @f2b69142; adds 26th clean tam22 override, -93e/-175mk, 10 HYP"
+   }
+  },
+  "OrderSlotDrag.cs": {
+   "before_errors": 60,
+   "after_errors": 0,
+   "before_markers": 125,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+   "bytes": 5730,
+   "lines": 165,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/OrderSlotDrag.cs"
+   }
+  },
+  "PainFlash.cs": {
+   "before_errors": 37,
+   "after_errors": 0,
+   "before_markers": 48,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+   "bytes": 11410,
+   "lines": 346,
+   "hypothesis_lines": 9,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/PainFlash.cs"
+   }
+  },
+  "PlaybackSpeedButton.cs": {
+   "before_errors": 154,
+   "after_errors": 0,
+   "before_markers": 241,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+   "bytes": 14364,
+   "lines": 424,
+   "hypothesis_lines": 15,
+   "origin": {
+    "kind": "owner",
+    "task": "tam20",
+    "ref": "origin/agent-59/tam20",
+    "commit": "24e86cee",
+    "path": "taming/tam20/overrides/Assets/Scripts/Assembly-CSharp/PlaybackSpeedButton.cs"
+   }
+  },
+  "PoseChangeTalk.cs": {
+   "before_errors": 15,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+   "bytes": 10474,
+   "lines": 327,
+   "hypothesis_lines": 5,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs"
+   }
+  },
+  "RageReaction.cs": {
+   "before_errors": 159,
+   "after_errors": 0,
+   "before_markers": 278,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+   "bytes": 26195,
+   "lines": 1045,
+   "hypothesis_lines": 14,
+   "origin": {
+    "kind": "helper_delta",
+    "ref": "origin/agent-42/help-tam20",
+    "commit": "825f78e8",
+    "blob": "eb3efe94fc133661a71d3e5bd6855231a97345b7",
+    "path": "taming/tam20/helpers/agent-42/Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+    "replaces": null,
+    "reason": "late helper override (17:29Z) absent from owner tam20 @24e86cee (17:15Z); adds 7th clean tam20 override, -159e/-278mk, PartCondition -1e"
+   }
+  },
+  "Reception/Controllers/DanaAssShakeVisual.cs": {
+   "before_errors": 12,
+   "after_errors": 0,
+   "before_markers": 25,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+   "bytes": 5174,
+   "lines": 184,
+   "hypothesis_lines": 5,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaAssShakeVisual.cs"
+   }
+  },
+  "Reception/Controllers/DanaExpressionRotator.cs": {
+   "before_errors": 28,
+   "after_errors": 0,
+   "before_markers": 55,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+   "bytes": 4885,
+   "lines": 127,
+   "hypothesis_lines": 4,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaExpressionRotator.cs"
+   }
+  },
+  "Reception/Controllers/GameStateManager.cs": {
+   "before_errors": 24,
+   "after_errors": 0,
+   "before_markers": 56,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+   "bytes": 21239,
+   "lines": 634,
+   "hypothesis_lines": 14,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/GameStateManager.cs"
+   }
+  },
+  "Reception/Controllers/GuestRoutineController.cs": {
+   "before_errors": 19,
+   "after_errors": 0,
+   "before_markers": 87,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+   "bytes": 25092,
+   "lines": 866,
+   "hypothesis_lines": 27,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestRoutineController.cs"
+   }
+  },
+  "Reception/Controllers/PlayerController.cs": {
+   "before_errors": 84,
+   "after_errors": 0,
+   "before_markers": 135,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+   "bytes": 13654,
+   "lines": 505,
+   "hypothesis_lines": 2,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/PlayerController.cs"
+   }
+  },
+  "Reception/Controllers/TouchRefuseCoverRules.cs": {
+   "before_errors": 2,
+   "after_errors": 0,
+   "before_markers": 48,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+   "bytes": 5566,
+   "lines": 194,
+   "hypothesis_lines": 7,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/TouchRefuseCoverRules.cs"
+   }
+  },
+  "Reception/Data/GameState.cs": {
+   "before_errors": 17,
+   "after_errors": 0,
+   "before_markers": 55,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+   "bytes": 11917,
+   "lines": 615,
+   "hypothesis_lines": 4,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/GameState.cs"
+   }
+  },
+  "Reception/UI/ObedienceLevelHint.cs": {
+   "before_errors": 83,
+   "after_errors": 0,
+   "before_markers": 200,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+   "bytes": 9197,
+   "lines": 346,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/ObedienceLevelHint.cs"
+   }
+  },
+  "SaveLoadPanel.cs": {
+   "before_errors": 30,
+   "after_errors": 0,
+   "before_markers": 36,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+   "bytes": 5011,
+   "lines": 258,
+   "hypothesis_lines": 0,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/SaveLoadPanel.cs"
+   }
+  },
+  "SaveSlot.cs": {
+   "before_errors": 24,
+   "after_errors": 0,
+   "before_markers": 47,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+   "bytes": 14682,
+   "lines": 428,
+   "hypothesis_lines": 18,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/SaveSlot.cs"
+   }
+  },
+  "StatusPageBuilder.cs": {
+   "before_errors": 89,
+   "after_errors": 0,
+   "before_markers": 168,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+   "bytes": 21278,
+   "lines": 613,
+   "hypothesis_lines": 11,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs"
+   }
+  },
+  "SubPoseTogglePill.cs": {
+   "before_errors": 105,
+   "after_errors": 0,
+   "before_markers": 112,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+   "bytes": 14410,
+   "lines": 396,
+   "hypothesis_lines": 18,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs"
+   }
+  },
+  "TMPro/Examples/Benchmark01_UGUI.cs": {
+   "before_errors": 19,
+   "after_errors": 0,
+   "before_markers": 79,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+   "bytes": 4440,
+   "lines": 169,
+   "hypothesis_lines": 2,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark01_UGUI.cs"
+   }
+  },
+  "TMPro/Examples/TMP_TextSelector_A.cs": {
+   "before_errors": 25,
+   "after_errors": 0,
+   "before_markers": 84,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+   "bytes": 4067,
+   "lines": 113,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_TextSelector_A.cs"
+   }
+  },
+  "TipToast.cs": {
+   "before_errors": 19,
+   "after_errors": 0,
+   "before_markers": 57,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+   "bytes": 3588,
+   "lines": 155,
+   "hypothesis_lines": 3,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/TipToast.cs"
+   }
+  },
+  "WRMY/Legal/CreditsMenu.cs": {
+   "before_errors": 160,
+   "after_errors": 0,
+   "before_markers": 270,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+   "bytes": 21898,
+   "lines": 790,
+   "hypothesis_lines": 18,
+   "origin": {
+    "kind": "owner",
+    "task": "tam20",
+    "ref": "origin/agent-59/tam20",
+    "commit": "24e86cee",
+    "path": "taming/tam20/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/CreditsMenu.cs"
+   }
+  },
+  "WRMY/Legal/LicenseMenu.cs": {
+   "before_errors": 19,
+   "after_errors": 0,
+   "before_markers": 33,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+   "bytes": 7077,
+   "lines": 302,
+   "hypothesis_lines": 5,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Legal/LicenseMenu.cs"
+   }
+  },
+  "WRMY/Lobby/AnalPulse.cs": {
+   "before_errors": 45,
+   "after_errors": 0,
+   "before_markers": 126,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+   "bytes": 9245,
+   "lines": 347,
+   "hypothesis_lines": 4,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/AnalPulse.cs"
+   }
+  },
+  "WRMY/Lobby/ChatTable.cs": {
+   "before_errors": 76,
+   "after_errors": 0,
+   "before_markers": 95,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+   "bytes": 6266,
+   "lines": 276,
+   "hypothesis_lines": 2,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs"
+   }
+  },
+  "WRMY/Lobby/ChoiceOverlay.cs": {
+   "before_errors": 178,
+   "after_errors": 0,
+   "before_markers": 345,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+   "bytes": 10972,
+   "lines": 311,
+   "hypothesis_lines": 14,
+   "origin": {
+    "kind": "owner",
+    "task": "tam20",
+    "ref": "origin/agent-59/tam20",
+    "commit": "24e86cee",
+    "path": "taming/tam20/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceOverlay.cs"
+   }
+  },
+  "WRMY/Lobby/DanaLaundryDay.cs": {
+   "before_errors": 38,
+   "after_errors": 0,
+   "before_markers": 71,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+   "bytes": 12208,
+   "lines": 485,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/DanaLaundryDay.cs"
+   }
+  },
+  "WRMY/Lobby/EroUnlocks.cs": {
+   "before_errors": 44,
+   "after_errors": 0,
+   "before_markers": 62,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+   "bytes": 10720,
+   "lines": 437,
+   "hypothesis_lines": 1,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/EroUnlocks.cs"
+   }
+  },
+  "WRMY/Lobby/FertilityIcon.cs": {
+   "before_errors": 48,
+   "after_errors": 0,
+   "before_markers": 105,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+   "bytes": 6094,
+   "lines": 227,
+   "hypothesis_lines": 7,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityIcon.cs"
+   }
+  },
+  "WRMY/Lobby/FertilityPulse.cs": {
+   "before_errors": 31,
+   "after_errors": 0,
+   "before_markers": 128,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+   "bytes": 6549,
+   "lines": 219,
+   "hypothesis_lines": 5,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/FertilityPulse.cs"
+   }
+  },
+  "WRMY/Lobby/HStatus.cs": {
+   "before_errors": 67,
+   "after_errors": 0,
+   "before_markers": 196,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+   "bytes": 17213,
+   "lines": 620,
+   "hypothesis_lines": 5,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs"
+   }
+  },
+  "WRMY/Lobby/LobbyEasterEggs.cs": {
+   "before_errors": 1,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+   "bytes": 17888,
+   "lines": 640,
+   "hypothesis_lines": 2,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LobbyEasterEggs.cs"
+   }
+  },
+  "WRMY/Lobby/MapClickGuard.cs": {
+   "before_errors": 13,
+   "after_errors": 0,
+   "before_markers": 35,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+   "bytes": 4093,
+   "lines": 123,
+   "hypothesis_lines": 7,
+   "origin": {
+    "kind": "owner",
+    "task": "tam23",
+    "ref": "origin/agent-56/tam23",
+    "commit": "6e3d23c6",
+    "path": "taming/tam23/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapClickGuard.cs"
+   }
+  },
+  "WRMY/Lobby/MeasureDatabasePage.cs": {
+   "before_errors": 131,
+   "after_errors": 0,
+   "before_markers": 243,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+   "bytes": 25015,
+   "lines": 759,
+   "hypothesis_lines": 20,
+   "origin": {
+    "kind": "owner",
+    "task": "tam21",
+    "ref": "origin/agent-60/tam21",
+    "commit": "dd894f7b",
+    "path": "taming/tam21/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDatabasePage.cs"
+   }
+  },
+  "WRMY/Lobby/MeasureDetailPage.cs": {
+   "before_errors": 403,
+   "after_errors": 0,
+   "before_markers": 717,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+   "bytes": 45738,
+   "lines": 1455,
+   "hypothesis_lines": 33,
+   "origin": {
+    "kind": "owner",
+    "task": "tam16",
+    "ref": "origin/agent-52/tam16",
+    "commit": "c70f7b99",
+    "path": "taming/tam16/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs"
+   }
+  },
+  "WRMY/Lobby/OpeningStageScript.cs": {
+   "before_errors": 302,
+   "after_errors": 0,
+   "before_markers": 627,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "c671ba3a16fa76c0c95bf0fb586989f02ffe220ef6361b02ccf8b1edafe20ffa",
+   "bytes": 78859,
+   "lines": 3120,
+   "hypothesis_lines": 42,
+   "origin": {
+    "kind": "helper_delta",
+    "ref": "origin/agent-50/help-tam17",
+    "commit": "a8ded440",
+    "blob": "28aa8a64b082890011c5b8e2060bc8907a76f0ee",
+    "path": "taming/tam17/helpers/agent-50/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+    "replaces": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+    "reason": "replaces owner tam17 OSS (5 raw-IL-confirmed behavioral defects: Switch, Jolt, Whoosh, ApplyEffect, ShakesOnEntry); no compile-metric change"
+   }
+  },
+  "WRMY/Lobby/SecretCodeWindow.cs": {
+   "before_errors": 152,
+   "after_errors": 0,
+   "before_markers": 220,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+   "bytes": 13175,
+   "lines": 387,
+   "hypothesis_lines": 11,
+   "origin": {
+    "kind": "owner",
+    "task": "tam20",
+    "ref": "origin/agent-59/tam20",
+    "commit": "24e86cee",
+    "path": "taming/tam20/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SecretCodeWindow.cs"
+   }
+  },
+  "WRMY/Lobby/SensitivityPage.cs": {
+   "before_errors": 134,
+   "after_errors": 0,
+   "before_markers": 250,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+   "bytes": 18730,
+   "lines": 574,
+   "hypothesis_lines": 10,
+   "origin": {
+    "kind": "owner",
+    "task": "tam21",
+    "ref": "origin/agent-60/tam21",
+    "commit": "dd894f7b",
+    "path": "taming/tam21/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SensitivityPage.cs"
+   }
+  },
+  "WRMY/Lobby/SpeakerFocus.cs": {
+   "before_errors": 107,
+   "after_errors": 0,
+   "before_markers": 221,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+   "bytes": 12506,
+   "lines": 425,
+   "hypothesis_lines": 2,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs"
+   }
+  },
+  "WRMY/Lobby/StandingFace.cs": {
+   "before_errors": 100,
+   "after_errors": 0,
+   "before_markers": 163,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+   "bytes": 9012,
+   "lines": 309,
+   "hypothesis_lines": 2,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs"
+   }
+  },
+  "WRMY/Lobby/StartButtonGlow.cs": {
+   "before_errors": 65,
+   "after_errors": 0,
+   "before_markers": 145,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+   "bytes": 8964,
+   "lines": 271,
+   "hypothesis_lines": 11,
+   "origin": {
+    "kind": "owner",
+    "task": "tam22",
+    "ref": "origin/agent-57/tam22",
+    "commit": "f2b69142",
+    "path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StartButtonGlow.cs"
+   }
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "before_errors": 164,
+   "after_errors": 0,
+   "before_markers": 379,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+   "bytes": 19507,
+   "lines": 767,
+   "hypothesis_lines": 10,
+   "origin": {
+    "kind": "owner",
+    "task": "tam20",
+    "ref": "origin/agent-59/tam20",
+    "commit": "24e86cee",
+    "path": "taming/tam20/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningCuts.cs"
+   }
+  },
+  "WRMY/Opening/OpeningIntro.cs": {
+   "before_errors": 112,
+   "after_errors": 0,
+   "before_markers": 237,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+   "bytes": 31863,
+   "lines": 1197,
+   "hypothesis_lines": 23,
+   "origin": {
+    "kind": "helper_delta",
+    "ref": "origin/agent-55/help-tam22",
+    "commit": "acbc15d7",
+    "blob": "0c7fa4b725c17b568be61b8322bd565637f88b32",
+    "path": "taming/tam22/helpers/agent-55/Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+    "replaces": null,
+    "reason": "late helper override (19:24Z) absent from owner tam22 @f2b69142 (19:08Z); adds 25th clean tam22 override, -112e/-237mk, 23 HYP"
+   }
+  },
+  "WRMY/Opening/PlayerNameEntry.cs": {
+   "before_errors": 272,
+   "after_errors": 0,
+   "before_markers": 393,
+   "after_markers": 0,
+   "clean_0e_0mk_0hard": true,
+   "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+   "bytes": 21112,
+   "lines": 524,
+   "hypothesis_lines": 15,
+   "origin": {
+    "kind": "owner",
+    "task": "tam17",
+    "ref": "origin/agent-58/tam17",
+    "commit": "34908707",
+    "path": "taming/tam17/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/PlayerNameEntry.cs"
+   }
+  }
+ },
+ "integration_notes": [
+  "Apply the 71 owner overrides from branch commits recorded per file, then overlay the 8 delta files in delta_files (same paths replace owner versions: OSS, BraPeekSlider, ArinStandingLook, LockerLobbyReturn, M1Massage; new paths: RageReaction, OpeningIntro, OptionButtons).",
+  "Resulting tree = 74 override paths, 74/74 0e/0mk/0hard, 6256 errors / 37 error files / 351 zero-error / 345 true zero+0mk / 11917 active markers / 0 hard, 0 regressions, conservation exact (-6593 = -6546 target + -47 non-target cascade).",
+  "Still open (not included): tam22 SMMassage/UIManager/ArinLobbyFlow/PlayerActionSequencer (355e/698mk), tam19 placeholder delivery, tam18 manifest stale hashes, tam16 CE/MT WIP blockers, tam17 AR/ER IL-loss blockers, tam23 3 IL-loss blockers, 37 residual error files (top: CommandExecutor 422, MassageTutorial 402, ArinRequest 385, ExpressionResolver 288)."
+ ]
+}

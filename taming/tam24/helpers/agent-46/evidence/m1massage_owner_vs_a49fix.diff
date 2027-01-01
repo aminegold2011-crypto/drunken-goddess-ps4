@@ -1,0 +1,14 @@
+diff --git "a/C:\\dgps4-a46\\work\\wave3_a46\\extracted\\tam22_owner\\M1Massage.cs" "b/C:\\dgps4-a46\\work\\wave3_a46\\extracted\\a49_m1fix\\M1Massage.cs"
+index 9227d15e..abc2db99 100644
+--- "a/C:\\dgps4-a46\\work\\wave3_a46\\extracted\\tam22_owner\\M1Massage.cs"
++++ "b/C:\\dgps4-a46\\work\\wave3_a46\\extracted\\a49_m1fix\\M1Massage.cs"
+@@ -124,3 +124,3 @@ public class M1Massage : MonoBehaviour
+ 
+-	private readonly List<M1Action> actions;
++	private readonly List<M1Action> actions = new List<M1Action>(); // tam24 a49: restore .ctor 0x66758 field init (raw388 lines 1949-1951)
+ 
+@@ -136,3 +136,3 @@ public class M1Massage : MonoBehaviour
+ 
+-	private readonly bool[] undressPushed;
++	private readonly bool[] undressPushed = new bool[2]; // tam24 a49: restore .ctor 0x66758 field init
+ 

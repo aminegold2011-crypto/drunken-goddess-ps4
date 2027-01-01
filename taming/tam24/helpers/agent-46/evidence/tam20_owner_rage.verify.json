@@ -1,0 +1,170 @@
+{
+ "name": "tam20_owner_rage",
+ "tree": "C:\\dgps4-a46\\work\\wave3_a46\\trees\\tam20_owner_rage",
+ "targets_count": 7,
+ "targets_clean": 7,
+ "targets_not_clean": {},
+ "targets": {
+  "DialogueManager.cs": {
+   "before_errors": 165,
+   "after_errors": 0,
+   "before_markers": 247,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk_0hard": true,
+   "delta_errors": -165,
+   "delta_markers": -247
+  },
+  "PlaybackSpeedButton.cs": {
+   "before_errors": 154,
+   "after_errors": 0,
+   "before_markers": 241,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk_0hard": true,
+   "delta_errors": -154,
+   "delta_markers": -241
+  },
+  "RageReaction.cs": {
+   "before_errors": 159,
+   "after_errors": 0,
+   "before_markers": 278,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk_0hard": true,
+   "delta_errors": -159,
+   "delta_markers": -278
+  },
+  "WRMY/Legal/CreditsMenu.cs": {
+   "before_errors": 160,
+   "after_errors": 0,
+   "before_markers": 270,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk_0hard": true,
+   "delta_errors": -160,
+   "delta_markers": -270
+  },
+  "WRMY/Lobby/ChoiceOverlay.cs": {
+   "before_errors": 178,
+   "after_errors": 0,
+   "before_markers": 345,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk_0hard": true,
+   "delta_errors": -178,
+   "delta_markers": -345
+  },
+  "WRMY/Lobby/SecretCodeWindow.cs": {
+   "before_errors": 152,
+   "after_errors": 0,
+   "before_markers": 220,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk_0hard": true,
+   "delta_errors": -152,
+   "delta_markers": -220
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "before_errors": 164,
+   "after_errors": 0,
+   "before_markers": 379,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk_0hard": true,
+   "delta_errors": -164,
+   "delta_markers": -379
+  }
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "files_zero_error_zero_markers_reported": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": {},
+  "per_code_top": {
+   "CS0030": 6795,
+   "CS1061": 1463,
+   "CS0019": 1235,
+   "CS0266": 769,
+   "CS0037": 685,
+   "CS0122": 680,
+   "CS0029": 294,
+   "CS0023": 211,
+   "CS0104": 169,
+   "CS0117": 147,
+   "CS1503": 77,
+   "CS1510": 67,
+   "CS1950": 43,
+   "CS1678": 26,
+   "CS0165": 26
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 11716,
+  "files_with_errors": 104,
+  "files_zero_error": 284,
+  "files_zero_error_zero_markers": 278,
+  "files_zero_error_zero_markers_reported": 282,
+  "markers_total": 21516,
+  "hard_markers_total": 0,
+  "hard_marker_files": {},
+  "per_code_top": {
+   "CS0030": 6091,
+   "CS1061": 1368,
+   "CS0019": 1165,
+   "CS0266": 731,
+   "CS0122": 622,
+   "CS0037": 601,
+   "CS0029": 265,
+   "CS0023": 198,
+   "CS0104": 161,
+   "CS0117": 124,
+   "CS1503": 77,
+   "CS1510": 64,
+   "CS1950": 43,
+   "CS1678": 26,
+   "CS0234": 24
+  }
+ },
+ "deltas": {
+  "total_errors": -1133,
+  "target_errors": -1132,
+  "non_target_errors": -1,
+  "errors_conserved": true,
+  "total_markers": -1980,
+  "target_markers": -1980,
+  "non_target_markers": 0,
+  "markers_conserved": true,
+  "total_hard_markers": 0
+ },
+ "non_target_error_changes": [
+  {
+   "path": "PartCondition.cs",
+   "before": 118,
+   "after": 117
+  }
+ ],
+ "non_target_marker_changes": [],
+ "regressions_errors": [],
+ "regressions_markers": [],
+ "regressions_hard": [],
+ "zero_regressions": true,
+ "ok": true
+}

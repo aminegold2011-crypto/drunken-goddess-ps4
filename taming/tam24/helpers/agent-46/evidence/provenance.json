@@ -1,0 +1,98 @@
+{
+ "generated_utc": "2027-01-01T19:55:18Z",
+ "tools": {
+  "compile_real.py_sha256": "511469e61e98c1c59e2d1377cae1e7147dbe8ba71ffc3d64b1d504a3aeb0fe7a",
+  "verify_compile.py_sha256": "c81984a239f69067e8e9ec4734976ccb424183dd5e2d3f7d72aedc9b45df7616",
+  "Assembly-CSharp.dll_sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+  "Unsafe.dll_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "ilspycmd_version": "11.3.0.10298",
+  "dotnet_version": "11.0.101",
+  "baseline_wave3_manifest_digest": "015415964bfcb714fb5bf1dfcf40e2e1a09a85e3d72bb78f427ed77a45343d69"
+ },
+ "raw_il_dumps": {
+  "OSS_il.txt": {
+   "bytes": 534789,
+   "sha256": "0810f6e7d80ab82501381dd124c0abc9d6c7c7827cee504c4d3b8ed5bd125471"
+  },
+  "LockerLobbyReturn_il.txt": {
+   "bytes": 77127,
+   "sha256": "1bced2096f5711499ece04dfe871f2f691cf743c8f56fcc8eb01e35a70d5eed5"
+  },
+  "ArinStandingLook_il.txt": {
+   "bytes": 62214,
+   "sha256": "ee1bb389d303d5417dd74bd3b3fd4caf2edb8c6536a78af657d61e99ff7c685c"
+  }
+ },
+ "refs_observed_utc": "2027-01-01T19:55Z",
+ "delta_sources": {
+  "WRMY/Lobby/OpeningStageScript.cs": {
+   "ref": "origin/agent-50/help-tam17",
+   "commit": "a8ded440",
+   "blob": "28aa8a64b082890011c5b8e2060bc8907a76f0ee",
+   "path": "taming/tam17/helpers/agent-50/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+   "sha256": "c671ba3a16fa76c0c95bf0fb586989f02ffe220ef6361b02ccf8b1edafe20ffa",
+   "bytes": 78859
+  },
+  "BraPeekSlider.cs": {
+   "ref": "origin/agent-46/help-tam23",
+   "commit": "8a9ca5df",
+   "blob": "67f9ea5c53d090f89b3a28329066f96054eb13dc",
+   "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/BraPeekSlider.cs",
+   "sha256": "11c08c65ac88f194aca766f0992afe6d1b7cde3f5ba2906f06942a1685966b76",
+   "bytes": 15522
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "ref": "origin/agent-46/help-tam23",
+   "commit": "8a9ca5df",
+   "blob": "0783831dec6b153b6804e9c2ac0efdb3749ca69c",
+   "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinStandingLook.cs",
+   "sha256": "8a0e78f39242c913012d6121e4a3ba58ae274e5602f10ba1a1de0794b05ebec1",
+   "bytes": 7444
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "ref": "origin/agent-46/help-tam23",
+   "commit": "8a9ca5df",
+   "blob": "9e6024a194392a7f60ddff85c0347cb4f43a09f6",
+   "path": "taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerLobbyReturn.cs",
+   "sha256": "6bb49e99147a3b17ac380872fcebafae038cb4f90b88c4807063f0d52531160f",
+   "bytes": 18049
+  },
+  "RageReaction.cs": {
+   "ref": "origin/agent-42/help-tam20",
+   "commit": "825f78e8",
+   "blob": "eb3efe94fc133661a71d3e5bd6855231a97345b7",
+   "path": "taming/tam20/helpers/agent-42/Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+   "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+   "bytes": 26195
+  },
+  "WRMY/Opening/OpeningIntro.cs": {
+   "ref": "origin/agent-55/help-tam22",
+   "commit": "acbc15d7",
+   "blob": "0c7fa4b725c17b568be61b8322bd565637f88b32",
+   "path": "taming/tam22/helpers/agent-55/Assets/Scripts/Assembly-CSharp/WRMY/Opening/OpeningIntro.cs",
+   "sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+   "bytes": 31863
+  },
+  "OptionButtons.cs": {
+   "ref": "origin/agent-53/help-tam22",
+   "commit": "e1f74b7a",
+   "blob": "fab2ac9ee0f65edb8c53e6ee312267a86e84cea7",
+   "path": "taming/tam22/helpers/agent-53/Assets/Scripts/Assembly-CSharp/OptionButtons.cs",
+   "sha256": "f2b2c0dbc612adb7790bd7aa2febb13e99f65941b8ff7111305d1e4c8d322250",
+   "bytes": 29438
+  },
+  "M1Massage.cs": {
+   "ref": "origin/agent-49/help-tam24",
+   "commit": "3e88496d",
+   "blob": "abc2db9909eb29849d2c771ebbcf4ac99500b7ba",
+   "path": "taming/tam24/helpers/agent-49/fixes/M1Massage.cs",
+   "sha256": "1d0a855d926898ebf2f103a2281c29ef65a07162ac829d3ce02596d4a5849259",
+   "bytes": 17552
+  }
+ },
+ "stale_evidence_discrepancies": {
+  "tam23_owner_final_overrides_verify_and_manifest": "7 files recorded stale sha256/bytes vs delivered blobs (BubbleLine, CharacterInteractionMenu, CustomerManager, FaceZoom, MassageRejection, DanaAssShakeVisual, SaveSlot); delivered files compile 0e/0mk; details in evidence/tam23_owner_vs_evidence.json",
+  "a46_round3_report": "LockerLobbyReturn recorded 68815e1b/18669 B in round3_audit.md vs pushed blob 6bb49e99/18049 B (current round3 file compiles 0e/0mk)",
+  "a49_fix_report": "M1Massage fix recorded 629edad9/18195 B (CRLF local copy) vs committed LF blob 1d0a855d/17552 B (643 lines; +643 B exactly CRLF inflation); committed blob restores both initializers and verifies clean"
+ }
+}

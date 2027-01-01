@@ -1,0 +1,56 @@
+{
+ "targets": {
+  "Reception/Controllers/DanaArmSelector.cs": {
+   "before": [
+    4,
+    59
+   ],
+   "after": [
+    0,
+    0
+   ]
+  },
+  "Reception/Utils/GuestDebugUI.cs": {
+   "before": [
+    5,
+    20
+   ],
+   "after": [
+    0,
+    0
+   ]
+  },
+  "WRMY/Lobby/MeasureBody.cs": {
+   "before": [
+    4,
+    72
+   ],
+   "after": [
+    0,
+    0
+   ]
+  }
+ },
+ "totals": {
+  "errors_before": 12849,
+  "errors_after": 12836,
+  "markers_before": 23496,
+  "markers_after": 23345,
+  "zero_error_zero_markers_before": 271,
+  "zero_error_zero_markers_after": 274
+ },
+ "deltas": {
+  "errors": -13,
+  "targets": -13,
+  "non_targets": 0,
+  "conserved": true,
+  "markers": -151,
+  "targets_m": -151,
+  "non_targets_m": 0,
+  "conserved_m": true
+ },
+ "regressions": {
+  "errors": [],
+  "markers": []
+ }
+}
