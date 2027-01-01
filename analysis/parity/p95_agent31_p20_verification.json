@@ -1,0 +1,1354 @@
+{
+  "blockers": [
+    {
+      "detail": "check-golden rc=1 (trace_sha256, save_load / save_load_pairs). p20_trace_tool: 8b579471 vs 3dc12fa8. p20_agent31_acceptance: baseline GameData 5752/7a3a1ba2 vs 4623/7d65aa32. p20_agent35_acceptance_audit FAIL rc=2, sole failing hard check deliverables.reference_trace_and_golden. 40 occurrences of 8b579471 across 6 files; docs/report still claim ctest 185/185 vs actual 197/197.",
+      "id": "A31-B1",
+      "title": "Committed p20 golden/evidence/docs stale vs candidate"
+    },
+    {
+      "detail": "Refresh analysis/parity/p20_full_playthrough.trace.jsonl, p20_trace_golden.json, p20_agent31_full_run_acceptance.json, p20_agent9_host_integration.json, p20_agent35_acceptance_audit.json, docs/parity_playthrough.md and reports/tasks/p20.md from deterministic candidate output 3dc12fa8/4623/7d65aa32; rerun a9/a35/acceptance tools; update ctest count to 197/197. Do NOT revert the recovered p16 placement rebind to restore the old 12-soul golden.",
+      "id": "A31-B2",
+      "title": "Owner refresh required (not helper-edited)"
+    },
+    {
+      "detail": "3 original goldens are reference-only gate=false; p89 ORIGINAL_PARITY_GAP 0/6 exact, 0/6 runtime, 0/6 semantic, 0 port screenshots vs 66; p20 missing cutscene state, differs in screen set/order/tick domain, has 0 screenshots and composed independent stages (a35 gaps eventscript_vm_not_linked, post_title_stages_have_no_input_records, hand_authored_stage_transitions, ...).",
+      "id": "A31-B3",
+      "title": "Original-reference parity not established"
+    },
+    {
+      "detail": "analysis/release_gate/final_verdict.json at a900566a: verdict BLOCKED exit_code 2 release_ready=false (15 prior blockers list); final single-file v2.1 PKG + interim 6c411665 crash fix unverified per peer evidence; p95 cannot be signed off on a900566a.",
+      "id": "A31-B4",
+      "title": "Release package/signoff not ready"
+    }
+  ],
+  "boot_harness_determinism": {
+    "first_run": {
+      "golden_sha256": "3944bc6df1c56b66cac8a357c48561797c461f015ef14a5260288c04898cadf8",
+      "identical": true,
+      "runs": 2,
+      "summary_sha256": "709d29f5754f9e9dac39a78c9924a8d1f3c96c241ff815671a2c176ed0e888b8",
+      "trace_bytes": 19299,
+      "trace_records": 131,
+      "trace_sha256": "33eaadf0b9d24bf9f07eb7fe8312aecde9e04842ccb6bed2ba76910d79859764"
+    },
+    "replay_boot_flow": {
+      "golden_sha256": "5b12fe87f9878df2b29e3f81bfe8b119539461b3937029fef56e8eaf4f4ecf4e",
+      "identical": true,
+      "runs": 2,
+      "summary_sha256": "18bcd9681d7d8bba1cae7ea466f09449a32840fbf6e563b958ecfd7926a2a100",
+      "trace_bytes": 17379,
+      "trace_records": 117,
+      "trace_sha256": "4b44475ac54e9c953f6c4ae10d452cb2ec5a0d5ce441a1668927da5cab59efac"
+    },
+    "returning_player": {
+      "golden_sha256": "1e827fb3c6b97d0981e6f736481d6d3e92df945911c597d5ace8681f2fb9f1ae",
+      "identical": true,
+      "runs": 2,
+      "summary_sha256": "08783ff4f9565cc0d55d00cd46e10c09ee6eb681213974c626ddfde18178f3b0",
+      "trace_bytes": 16600,
+      "trace_records": 113,
+      "trace_sha256": "32ca8f251a8586d8f4b8ad77dc0f222fb2ebcd4f23b5a46e40c1b844fb8d4dc9"
+    }
+  },
+  "build": {
+    "binaries": {
+      "dg_boot_harness_cli.exe": {
+        "sha256": "dc2b274b761ce25b8ee117368a04856a8304fac335325ce3f27f84b0e29472bc"
+      },
+      "dg_p20_edge_flows_tests.exe": {
+        "sha256": "449690f6148549d9dcd0c098dc599f6458e8d133fdeaf6fab387fb6d42f10b14"
+      },
+      "dg_playthrough.exe": {
+        "bytes": 5873725,
+        "sha256": "65bead4e0ec63d754a38e2a7290650fca2dac9f1b6d83fdc382fd8bb9274c427"
+      },
+      "dg_playthrough_tests.exe": {
+        "sha256": "b48cba8d4c1e2fcbd08d48c58f808355c97d13ac256b90f9ef3eeb14a8e75b16"
+      }
+    },
+    "command": "cmake --build <scratch>/b-p95 -j 8",
+    "result": "441/441 steps, rc=0"
+  },
+  "candidate": {
+    "branch": "agent-2/p95",
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "head_recheck_ls_remote": "a900566a502579624460917ada274978ec62195b (unchanged during verification)",
+    "origin_main_head_observed": "c695d93cfa1d169a58234315fee9f743e4204e69"
+  },
+  "committed_p20_artifacts": {
+    "analysis/parity/p20_agent31_full_run_acceptance.json": {
+      "baseline_game_data": {
+        "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+        "size": 5752,
+        "slot": "GameData"
+      },
+      "baseline_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "bytes": 10041,
+      "sha256": "aa63b97d10e0d95f175103c128e7c185b82aeb801c5e25514936123f1bd1c133"
+    },
+    "analysis/parity/p20_agent35_acceptance_audit.json": {
+      "bytes": 38222,
+      "sha256": "d0d12ac6262463e26e7ebf617627c728347a05de75c7a5a130eb03b77edc3029"
+    },
+    "analysis/parity/p20_agent9_host_integration.json": {
+      "bytes": 27151,
+      "sha256": "5d374d4e7df9976b95664bc9086c2c2b479afab28b2a0a7eb12de632349e3a6e"
+    },
+    "analysis/parity/p20_full_playthrough.trace.jsonl": {
+      "bytes": 99102,
+      "records": 732,
+      "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+    },
+    "analysis/parity/p20_trace_golden.json": {
+      "bytes": 2595,
+      "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76",
+      "tool": "p20_trace_tool",
+      "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+    },
+    "docs_ctest_count_stale": {
+      "actual": "197/197 passed",
+      "docs/parity_playthrough.md line 287": "185/185 passed",
+      "reports/tasks/p20.md line 17": "185/185 passed"
+    },
+    "stale_pin_occurrences_a900566a": {
+      "7a3a1ba2": {
+        "files": 7,
+        "paths": [
+          "analysis/parity/p20_agent31_full_run_acceptance.json",
+          "analysis/parity/p20_agent35_acceptance_audit.json",
+          "analysis/parity/p20_agent9_host_integration.json",
+          "analysis/parity/p20_full_playthrough.trace.jsonl",
+          "analysis/parity/p20_trace_golden.json",
+          "docs/parity_playthrough.md",
+          "reports/tasks/p20.md"
+        ]
+      },
+      "8b579471": {
+        "files": 6,
+        "occurrences": 40,
+        "paths": [
+          "analysis/parity/p20_agent31_full_run_acceptance.json",
+          "analysis/parity/p20_agent35_acceptance_audit.json",
+          "analysis/parity/p20_agent9_host_integration.json",
+          "analysis/parity/p20_trace_golden.json",
+          "docs/parity_playthrough.md",
+          "reports/tasks/p20.md"
+        ]
+      }
+    }
+  },
+  "committed_vs_fresh_trace_diff": {
+    "diff_by_tick": {
+      "2651": 1,
+      "2671": 1,
+      "2674": 1
+    },
+    "diff_by_type": {
+      "save": 2,
+      "summary": 1
+    },
+    "differing_indices": [
+      723,
+      727,
+      731
+    ],
+    "differing_records": 3,
+    "first_differing_index": 723,
+    "identical": false,
+    "identical_records": 729,
+    "record_count_equal": true,
+    "record_summaries": [
+      {
+        "action": "save",
+        "committed": {
+          "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+          "size": 5752
+        },
+        "fresh": {
+          "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+          "size": 4623
+        },
+        "index": 723,
+        "slot": "GameData",
+        "tick": 2651,
+        "type": "save"
+      },
+      {
+        "action": "load",
+        "committed": {
+          "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+          "size": 5752
+        },
+        "fresh": {
+          "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+          "size": 4623
+        },
+        "index": 727,
+        "slot": "GameData",
+        "tick": 2671,
+        "type": "save"
+      },
+      {
+        "changed_counters": [
+          "save_profile_bytes 5752->4623",
+          "save_profile_sha256 7a3a1ba2...->7d65aa32..."
+        ],
+        "index": 731,
+        "tick": 2674,
+        "type": "summary"
+      }
+    ],
+    "summary_counter_diffs": [
+      {
+        "a": 5752,
+        "b": 4623,
+        "key": "save_profile_bytes"
+      },
+      {
+        "a": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+        "b": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+        "key": "save_profile_sha256"
+      }
+    ],
+    "tool": "reports/helpers/p20-agent-31.md tool tools/parity/p20_agent31_trace_diff.py (restored onto helper branch for reproducibility)",
+    "total_records": 732
+  },
+  "ctest": {
+    "command": "ctest --output-on-failure -j 4",
+    "failed": 0,
+    "passed": 197,
+    "rc": 0,
+    "seconds": 30.85,
+    "total": 197
+  },
+  "fresh_playthrough": {
+    "acceptance_tool_run": {
+      "checks": [
+        [
+          "runs_completed",
+          true
+        ],
+        [
+          "determinism",
+          true
+        ],
+        [
+          "acceptance_all_runs",
+          true
+        ]
+      ],
+      "command": "python tools/parity/p20_agent31_acceptance.py run --runner-cmd <dg_playthrough argv> --runs 3 --record-golden <scratch>/a31_golden.json --out <scratch>/acceptance_run.json",
+      "fresh_golden_check_rc": 0,
+      "pass": true,
+      "rc": 0
+    },
+    "body_records": 730,
+    "command": "dg_playthrough.exe --repo-root <candidate-worktree> --out <scratch>/rN --trace <scratch>/rN/trace.jsonl --summary <scratch>/rN/summary.json (N=1..3, fresh dirs)",
+    "final_screen": "load",
+    "final_tick": 2674,
+    "identical": true,
+    "record_counts": {
+      "audio": 14,
+      "event": 557,
+      "input": 39,
+      "save": 8,
+      "ui": 32,
+      "video": 2
+    },
+    "records": 732,
+    "runs": 3,
+    "save_state": {
+      "GameData.sav": {
+        "bytes": 4623,
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      },
+      "GameUserSettings.ini": {
+        "bytes": 464,
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+      },
+      "SystemData.sav": {
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      }
+    },
+    "screens_entered": [
+      "boot",
+      "title",
+      "pause",
+      "settings",
+      "menu",
+      "bar_round",
+      "search",
+      "result",
+      "save",
+      "load"
+    ],
+    "trace_bytes": 99102,
+    "trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708"
+  },
+  "helper": "agent-31",
+  "original_reference": {
+    "manifest_gate_status": "3 source=original entries status=loaded (gate=false); 6 synthetic entries gated PASS",
+    "originals": [
+      {
+        "bytes": 27434,
+        "first_state_tick": 32399,
+        "last_state_tick": 3350537,
+        "path": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+        "records": 178,
+        "screenshot_counts_by_screen": {
+          "bar_round": 8,
+          "boot": 5,
+          "cutscene": 3,
+          "load": 1,
+          "menu": 2,
+          "pause": 2,
+          "result": 2,
+          "search": 4,
+          "settings": 3,
+          "title": 2
+        },
+        "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+        "state_count": 15,
+        "state_screens": [
+          "bar_round",
+          "boot",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "state_sequence": [
+          [
+            "boot",
+            "probe_01"
+          ],
+          [
+            "title",
+            "video_05"
+          ],
+          [
+            "settings",
+            "settings_from_title"
+          ],
+          [
+            "menu",
+            "after_newgame_click"
+          ],
+          [
+            "cutscene",
+            "story_a1"
+          ],
+          [
+            "bar_round",
+            "event_drink_a"
+          ],
+          [
+            "result",
+            "after_fade"
+          ],
+          [
+            "pause",
+            "ingame_pause4"
+          ],
+          [
+            "settings",
+            "ingame_settings2"
+          ],
+          [
+            "pause",
+            "to_title_dlg_b"
+          ],
+          [
+            "title",
+            "title_after_save_b"
+          ],
+          [
+            "load",
+            "continue_load2"
+          ],
+          [
+            "bar_round",
+            "continue_load3"
+          ],
+          [
+            "menu",
+            "deception_click_b"
+          ],
+          [
+            "search",
+            "explore_w3"
+          ]
+        ],
+        "type_counts": {
+          "event": 105,
+          "header": 1,
+          "input": 24,
+          "screenshot": 32,
+          "state": 15,
+          "summary": 1
+        }
+      },
+      {
+        "bytes": 6920,
+        "first_state_tick": 37248,
+        "last_state_tick": 97962,
+        "path": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+        "records": 32,
+        "screenshot_counts_by_screen": {
+          "boot": 5,
+          "cutscene": 2,
+          "menu": 1,
+          "settings": 3,
+          "title": 2
+        },
+        "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+        "state_count": 6,
+        "state_screens": [
+          "boot",
+          "cutscene",
+          "menu",
+          "settings",
+          "title"
+        ],
+        "state_sequence": [
+          [
+            "boot",
+            "lang_select"
+          ],
+          [
+            "title",
+            "title"
+          ],
+          [
+            "settings",
+            "settings_general"
+          ],
+          [
+            "title",
+            "title"
+          ],
+          [
+            "menu",
+            "difficulty"
+          ],
+          [
+            "cutscene",
+            "opening_quote"
+          ]
+        ],
+        "type_counts": {
+          "event": 9,
+          "header": 1,
+          "input": 2,
+          "screenshot": 13,
+          "state": 6,
+          "summary": 1
+        }
+      },
+      {
+        "bytes": 17896,
+        "first_state_tick": 212811,
+        "last_state_tick": 3875699,
+        "path": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+        "records": 106,
+        "screenshot_counts_by_screen": {
+          "bar_round": 9,
+          "cutscene": 1,
+          "menu": 1,
+          "pause": 1,
+          "result": 2,
+          "search": 3,
+          "settings": 3,
+          "title": 1
+        },
+        "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+        "state_count": 10,
+        "state_screens": [
+          "bar_round",
+          "cutscene",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "state_sequence": [
+          [
+            "title",
+            "title_continue_available"
+          ],
+          [
+            "bar_round",
+            "bar_explore_round2"
+          ],
+          [
+            "search",
+            "talk_dialogue_bottom"
+          ],
+          [
+            "bar_round",
+            "challenge_intro_table"
+          ],
+          [
+            "cutscene",
+            "rule_change_cutin_water_chaser"
+          ],
+          [
+            "bar_round",
+            "bar_round_turn4_rule_active"
+          ],
+          [
+            "result",
+            "round_end_dialogue"
+          ],
+          [
+            "pause",
+            "in_game_pause_menu"
+          ],
+          [
+            "settings",
+            "settings_general"
+          ],
+          [
+            "menu",
+            "drunken_deception_deck"
+          ]
+        ],
+        "type_counts": {
+          "event": 65,
+          "header": 1,
+          "input": 8,
+          "screenshot": 21,
+          "state": 10,
+          "summary": 1
+        }
+      }
+    ],
+    "p20_vs_original_structural_comparison": {
+      "conclusion": "Deterministic boot/trace vs original is NOT established: originals are reference-only, p89 exact/runtime diffs 0/6 and 0/66 screenshots, p20 lacks cutscene states, screen/order/tick domains differ, and p20 has no screenshot records.",
+      "original_cutscene_state_records": [
+        {
+          "from": "menu",
+          "golden": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+          "raw": "story_a1",
+          "tick": 538924
+        },
+        {
+          "from": "menu",
+          "golden": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+          "raw": "opening_quote",
+          "tick": 97962
+        },
+        {
+          "from": "bar_round",
+          "golden": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+          "raw": "rule_change_cutin_water_chaser",
+          "tick": 2201274
+        }
+      ],
+      "original_state_sequences": {
+        "tools/parity/goldens/originals/p02/p02.full_flow.jsonl": [
+          [
+            "boot",
+            "probe_01"
+          ],
+          [
+            "title",
+            "video_05"
+          ],
+          [
+            "settings",
+            "settings_from_title"
+          ],
+          [
+            "menu",
+            "after_newgame_click"
+          ],
+          [
+            "cutscene",
+            "story_a1"
+          ],
+          [
+            "bar_round",
+            "event_drink_a"
+          ],
+          [
+            "result",
+            "after_fade"
+          ],
+          [
+            "pause",
+            "ingame_pause4"
+          ],
+          [
+            "settings",
+            "ingame_settings2"
+          ],
+          [
+            "pause",
+            "to_title_dlg_b"
+          ],
+          [
+            "title",
+            "title_after_save_b"
+          ],
+          [
+            "load",
+            "continue_load2"
+          ],
+          [
+            "bar_round",
+            "continue_load3"
+          ],
+          [
+            "menu",
+            "deception_click_b"
+          ],
+          [
+            "search",
+            "explore_w3"
+          ]
+        ],
+        "tools/parity/goldens/originals/p49/p49.boot_title.jsonl": [
+          [
+            "boot",
+            "lang_select"
+          ],
+          [
+            "title",
+            "title"
+          ],
+          [
+            "settings",
+            "settings_general"
+          ],
+          [
+            "title",
+            "title"
+          ],
+          [
+            "menu",
+            "difficulty"
+          ],
+          [
+            "cutscene",
+            "opening_quote"
+          ]
+        ],
+        "tools/parity/goldens/originals/p49/p49.late_flow.jsonl": [
+          [
+            "title",
+            "title_continue_available"
+          ],
+          [
+            "bar_round",
+            "bar_explore_round2"
+          ],
+          [
+            "search",
+            "talk_dialogue_bottom"
+          ],
+          [
+            "bar_round",
+            "challenge_intro_table"
+          ],
+          [
+            "cutscene",
+            "rule_change_cutin_water_chaser"
+          ],
+          [
+            "bar_round",
+            "bar_round_turn4_rule_active"
+          ],
+          [
+            "result",
+            "round_end_dialogue"
+          ],
+          [
+            "pause",
+            "in_game_pause_menu"
+          ],
+          [
+            "settings",
+            "settings_general"
+          ],
+          [
+            "menu",
+            "drunken_deception_deck"
+          ]
+        ]
+      },
+      "original_states_union_screens": [
+        "bar_round",
+        "boot",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings",
+        "title"
+      ],
+      "p20_state_screens": [
+        "bar_round",
+        "boot",
+        "gameplay",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "save",
+        "search",
+        "settings",
+        "title",
+        "video"
+      ],
+      "p20_state_sequence": [
+        [
+          "boot",
+          "boot_checks"
+        ],
+        [
+          "boot",
+          "boot_notice"
+        ],
+        [
+          "video",
+          "boot_logo"
+        ],
+        [
+          "title",
+          "title"
+        ],
+        [
+          "gameplay",
+          "gameplay"
+        ],
+        [
+          "pause",
+          "pause"
+        ],
+        [
+          "settings",
+          "settings"
+        ],
+        [
+          "pause",
+          "pause"
+        ],
+        [
+          "gameplay",
+          "gameplay"
+        ],
+        [
+          "pause",
+          "pause"
+        ],
+        [
+          "title",
+          "title"
+        ],
+        [
+          "menu",
+          "difficulty_select"
+        ],
+        [
+          "bar_round",
+          "MapEntry"
+        ],
+        [
+          "bar_round",
+          "Start"
+        ],
+        [
+          "bar_round",
+          "PlayDrinkToBoard"
+        ],
+        [
+          "bar_round",
+          "ShuffleDrinksOnBoard"
+        ],
+        [
+          "bar_round",
+          "SelectTrickCard"
+        ],
+        [
+          "bar_round",
+          "SelectGlassPlayer"
+        ],
+        [
+          "bar_round",
+          "SelectGlassBartender"
+        ],
+        [
+          "bar_round",
+          "SelectedGlassBoth"
+        ],
+        [
+          "bar_round",
+          "Cheer"
+        ],
+        [
+          "bar_round",
+          "DrawCard"
+        ],
+        [
+          "bar_round",
+          "SuggestChangeRules"
+        ],
+        [
+          "bar_round",
+          "PlayDrinkToBoard"
+        ],
+        [
+          "bar_round",
+          "ShuffleDrinksOnBoard"
+        ],
+        [
+          "bar_round",
+          "SelectTrickCard"
+        ],
+        [
+          "bar_round",
+          "SelectGlassPlayer"
+        ],
+        [
+          "bar_round",
+          "SelectGlassBartender"
+        ],
+        [
+          "bar_round",
+          "SelectedGlassBoth"
+        ],
+        [
+          "bar_round",
+          "Cheer"
+        ],
+        [
+          "bar_round",
+          "DrawCard"
+        ],
+        [
+          "bar_round",
+          "SuggestChangeRules"
+        ],
+        [
+          "bar_round",
+          "PlayDrinkToBoard"
+        ],
+        [
+          "bar_round",
+          "ShuffleDrinksOnBoard"
+        ],
+        [
+          "bar_round",
+          "SelectTrickCard"
+        ],
+        [
+          "bar_round",
+          "SelectGlassPlayer"
+        ],
+        [
+          "bar_round",
+          "SelectGlassBartender"
+        ],
+        [
+          "bar_round",
+          "SelectedGlassBoth"
+        ],
+        [
+          "bar_round",
+          "Cheer"
+        ],
+        [
+          "bar_round",
+          "DrawCard"
+        ],
+        [
+          "bar_round",
+          "SuggestChangeRules"
+        ],
+        [
+          "bar_round",
+          "PlayDrinkToBoard"
+        ],
+        [
+          "bar_round",
+          "ShuffleDrinksOnBoard"
+        ],
+        [
+          "bar_round",
+          "SelectTrickCard"
+        ],
+        [
+          "bar_round",
+          "SelectGlassPlayer"
+        ],
+        [
+          "bar_round",
+          "SelectGlassBartender"
+        ],
+        [
+          "bar_round",
+          "SelectedGlassBoth"
+        ],
+        [
+          "bar_round",
+          "Cheer"
+        ],
+        [
+          "bar_round",
+          "BustBartender"
+        ],
+        [
+          "bar_round",
+          "ChoiseSkillItem"
+        ],
+        [
+          "bar_round",
+          "SuggestChangeRules"
+        ],
+        [
+          "bar_round",
+          "PlayDrinkToBoard"
+        ],
+        [
+          "bar_round",
+          "ShuffleDrinksOnBoard"
+        ],
+        [
+          "bar_round",
+          "SelectTrickCard"
+        ],
+        [
+          "bar_round",
+          "SelectGlassPlayer"
+        ],
+        [
+          "bar_round",
+          "SelectGlassBartender"
+        ],
+        [
+          "bar_round",
+          "SelectedGlassBoth"
+        ],
+        [
+          "bar_round",
+          "Cheer"
+        ],
+        [
+          "bar_round",
+          "BustPlayer"
+        ],
+        [
+          "bar_round",
+          "ChoiseSkillItem"
+        ],
+        [
+          "bar_round",
+          "SuggestChangeRules"
+        ],
+        [
+          "bar_round",
+          "PlayDrinkToBoard"
+        ],
+        [
+          "bar_round",
+          "ShuffleDrinksOnBoard"
+        ],
+        [
+          "bar_round",
+          "SelectTrickCard"
+        ],
+        [
+          "bar_round",
+          "SelectGlassPlayer"
+        ],
+        [
+          "bar_round",
+          "SelectGlassBartender"
+        ],
+        [
+          "bar_round",
+          "SelectedGlassBoth"
+        ],
+        [
+          "bar_round",
+          "Cheer"
+        ],
+        [
+          "bar_round",
+          "BustPlayer"
+        ],
+        [
+          "bar_round",
+          "GameOver"
+        ],
+        [
+          "search",
+          "search_mode"
+        ],
+        [
+          "result",
+          "game_over"
+        ],
+        [
+          "save",
+          "save_profile"
+        ],
+        [
+          "load",
+          "load_profile"
+        ]
+      ],
+      "p20_vs_original_screen_sets_differ": true,
+      "port_p20_composition_note": "p20 post-title stages are independent host scenarios (menu=difficulty_select, bar_round=r15 seed scenario, search=r18 SearchRuntime default catalog, result=scoring), not one recovered state machine; see a35 gaps.",
+      "port_p20_has_screenshots": false,
+      "record_type_totals_original": {
+        "event": 179,
+        "goldens": 3,
+        "header": 3,
+        "input": 34,
+        "records": 316,
+        "screenshot": 66,
+        "state": 31,
+        "summary": 3
+      },
+      "screens_in_original_states_missing_from_p20": [
+        "cutscene"
+      ],
+      "screens_in_p20_states_not_in_original_states": [
+        "gameplay",
+        "save",
+        "video"
+      ],
+      "tick_domain": "original goldens use ms-scale WARP capture ticks (first state ticks 32399/37248/212811; up to 3875699); p20 uses fixed 60 Hz host ticks 0..2674; ticks are not comparable"
+    },
+    "p89_port_vs_original": {
+      "exact_diffs_failed": 6,
+      "exact_diffs_passed": 0,
+      "missing_port_screens": [
+        "bar_round",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings"
+      ],
+      "original_screens_union": [
+        "bar_round",
+        "boot",
+        "cutscene",
+        "load",
+        "menu",
+        "pause",
+        "result",
+        "search",
+        "settings",
+        "title"
+      ],
+      "original_screenshot_records": 66,
+      "port_screenshot_records": 0,
+      "runtime_diffs_failed": 6,
+      "runtime_diffs_passed": 0,
+      "semantic_matches_passed": null,
+      "summary": "Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutscene', 'load', 'menu', 'pause', 'result', 'search', 'settings'].",
+      "verdict": "ORIGINAL_PARITY_GAP"
+    },
+    "reference_only_gate_false": true
+  },
+  "recommended_actions": [
+    "Owner agent-2 (or P95-23 owner agent-47) regenerates the committed p20 trace/golden/acceptance/a9/a35 evidence and doc/report pins from candidate output 3dc12fa8 (GameData 4623/7d65aa32), ctest 197/197.",
+    "Keep the p16 recovered native placement rebind; document the 3-assignment default and the deterministic host seed caveat vs original random seeding.",
+    "Keep the vs-original verdict truthful: reference-only originals, p89 ORIGINAL_PARITY_GAP, cutscene missing, no screenshots/frames; do not upgrade parity_original to PASS.",
+    "Re-run this verification after the refreshed candidate head lands and before final p95 signoff; also verify the final p93 single-file v2.1 PKG."
+  ],
+  "regression_checks_against_candidate": {
+    "av_cue_table": {
+      "bytes": 25213,
+      "check_rc": 0,
+      "entries": 109,
+      "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+    },
+    "dg_playthrough_tests": {
+      "failed": 0,
+      "ran": 2,
+      "rc": 0
+    },
+    "p20_agent31_acceptance_check_golden_fresh_vs_committed_baseline": {
+      "committed_trace_vs_committed_baseline_rc": 0,
+      "failed_checks": [
+        "trace_sha256",
+        "save_load_pairs"
+      ],
+      "note": "p20_agent31_acceptance.py check-golden expects schema dg-p20-acceptance-golden-v1; the committed p20_trace_golden.json is dg-p20-trace-golden-v1 (checked separately by p20_trace_tool.py). Baseline extracted from p20_agent31_full_run_acceptance.json fails identically.",
+      "ok_checks": [
+        "current_trace_pass",
+        "golden_schema",
+        "trace_bytes",
+        "record_count",
+        "record_counts",
+        "screens_entered",
+        "cues_present"
+      ],
+      "pass": false,
+      "rc": 1
+    },
+    "p20_agent31_acceptance_check_profile": {
+      "committed_trace_rc": 0,
+      "fresh_trace_rc": 0
+    },
+    "p20_agent31_acceptance_fresh_golden_vs_fresh_trace_rc": 0,
+    "p20_agent31_full_run_delta_fresh_vs_committed_baseline": {
+      "GameData": {
+        "committed": {
+          "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+          "size": 5752
+        },
+        "fresh": {
+          "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+          "size": 4623
+        }
+      },
+      "SystemData_identical": true,
+      "differing_keys": [
+        "save_load_pairs",
+        "trace"
+      ],
+      "identical": [
+        "cues_present",
+        "profile",
+        "screens_entered",
+        "tool_version",
+        "schema"
+      ],
+      "settings_identical": true
+    },
+    "p20_agent35_acceptance_audit": {
+      "committed_verdict_at_8b579471": "PASS",
+      "failed_detail": {
+        "deliverables.reference_trace_and_golden": "reference_trace_sha=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace_sha=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708 golden_sha=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 golden_error=None"
+      },
+      "failed_hard_checks": [
+        "deliverables.reference_trace_and_golden"
+      ],
+      "gaps": [
+        {
+          "id": "eventscript_vm_not_linked",
+          "severity": "high"
+        },
+        {
+          "id": "post_title_stages_have_no_input_records",
+          "severity": "medium"
+        },
+        {
+          "id": "hand_authored_stage_transitions",
+          "severity": "medium"
+        },
+        {
+          "id": "growth_transition_inputs",
+          "severity": "low"
+        },
+        {
+          "id": "save_format_p73_host_payload",
+          "severity": "low"
+        },
+        {
+          "id": "audio_cue_semantics_scope",
+          "severity": "medium"
+        },
+        {
+          "id": "original_golden_gate_status",
+          "severity": "medium"
+        },
+        {
+          "id": "docs_honesty_keywords",
+          "severity": "low"
+        }
+      ],
+      "hard_checks_total": 20,
+      "rc": 2,
+      "verdict": "FAIL"
+    },
+    "p20_agent47_scoring_flow_audit": {
+      "detail": "checks passed: 79/79",
+      "pass": true,
+      "rc": 0
+    },
+    "p20_agent9_host_integration_check": {
+      "checks": 10,
+      "failed": 0,
+      "gaps": 0,
+      "pass": true,
+      "rc": 0,
+      "trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708"
+    },
+    "p20_edge_flows_tests": {
+      "failed": 0,
+      "ran": 5,
+      "rc": 0
+    },
+    "p20_trace_tool_check_golden_fresh_vs_committed": {
+      "errors": [
+        "trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708'",
+        "save_load: digest/matches differ from golden"
+      ],
+      "pass": false,
+      "rc": 1,
+      "regen_golden_diff_keys": [
+        "label",
+        "save_load",
+        "trace_sha256"
+      ]
+    },
+    "p20_trace_tool_determinism": {
+      "identical": true,
+      "rc": 0,
+      "runs": 2,
+      "sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708"
+    },
+    "p20_trace_tool_validate": {
+      "committed_trace_rc": 0,
+      "fresh_trace_rc": 0
+    },
+    "run_parity_gate": {
+      "gate_failed": 0,
+      "gate_passed": 6,
+      "loaded_only": 3,
+      "rc": 0,
+      "synthetic_mismatches": 0
+    },
+    "run_parity_validate_manifest": {
+      "coverage_gaps": 0,
+      "entries": 9,
+      "gate": 6,
+      "rc": 0,
+      "records": 446,
+      "sources": {
+        "original": 3,
+        "synthetic": 6
+      }
+    },
+    "unittest_other_p20_parity_modules": {
+      "modules": [
+        "test_p20_trace_tool",
+        "test_p20_agent21_reference_flow",
+        "test_p20_agent47_scoring_flow_audit",
+        "test_p20_agent9_host_integration"
+      ],
+      "ok": true,
+      "ran": 94,
+      "skipped": 1
+    },
+    "unittest_tests_parity_test_p20_agent31_acceptance": {
+      "ok": true,
+      "ran": 40,
+      "skipped": 1
+    }
+  },
+  "root_cause": {
+    "all_other_gamedata_leaves_identical": true,
+    "caveat": "The 3-assignment list matches the recovered native placement pipeline under the deterministic host seed, not a fresh original-game random seed (original seeds CRT rand from QPC; FixedSeed path is srand(0) but packaged config/launch args unverified).",
+    "changed_files_48388701_to_a900566a_scope": [
+      "src/gameplay/search_collection.cpp",
+      "src/gameplay/search_runtime.cpp",
+      "src/gameplay/search_runtime.h"
+    ],
+    "changed_gamedata_leaf_scope": [
+      "SearchState.fields.SoulAssignments (all entries; no other GameData field differs)"
+    ],
+    "committed_owner_soul_assignments": [
+      [
+        "WallMirror",
+        "SOULS_SPECIAL_GOLD01"
+      ],
+      [
+        "WallMirror",
+        "SOULS_SPECIAL_SILVER01"
+      ],
+      [
+        "ToiletMirror",
+        "SOULS_UNIQUE_ICE01"
+      ],
+      [
+        "ToiletMirror",
+        "SOULS_UNIQUE_ICE02"
+      ],
+      [
+        "ToiletMirror",
+        "SOULS_UNIQUE_ICE03"
+      ],
+      [
+        "Gramophone",
+        "SOULS_UNIQUE_PRIDE03"
+      ],
+      [
+        "GramophoneBox",
+        "SOULS_UNIQUE_ORDER01"
+      ],
+      [
+        "PaintingRight",
+        "SOULS_UNIQUE_LUST03"
+      ],
+      [
+        "PaintingLeft",
+        "SOULS_UNIQUE_GLUTTONY02"
+      ],
+      [
+        "Armor",
+        "SOULS_UNIQUE_ENVY01"
+      ],
+      [
+        "CounterShelf",
+        "SOULS_UNIQUE_GREED04"
+      ],
+      [
+        "FamWallet",
+        "SOULS_UNIQUE_ENVY03"
+      ]
+    ],
+    "fresh_soul_assignments": [
+      [
+        "PaintingRight",
+        "SOULS_UNIQUE_GREED01"
+      ],
+      [
+        "PaintingLeft",
+        "SOULS_UNIQUE_PRIDE01"
+      ],
+      [
+        "Armor",
+        "SOULS_UNIQUE_CHARITY01"
+      ]
+    ],
+    "native_provenance_evidence": "reports/helpers/p16-agent-28.md (merged into candidate): recovered DrawSearchAssignments 0x144e2c080 / BuildSearchAssignments 0x144e2a3f0; default state probe expects 3 assignments PaintingRight->SOULS_UNIQUE_GREED01, PaintingLeft->SOULS_UNIQUE_PRIDE01, Armor->SOULS_UNIQUE_CHARITY01; default deterministic host soul_seed in src/gameplay/search_runtime.h",
+    "new_build_soul_assignments_a900566a": "build_soul_assignments(catalog, state, policy) -> search_placement::place_catalog_souls(make_recovered_draw_context(catalog, state, policy))",
+    "old_build_soul_assignments_48388701": "host fallback build_soul_assignments(catalog, policy) (fixed spots + NativeLcg32 shuffle); save carries 12 souls",
+    "owner_p20_head_is_ancestor_of_candidate": true,
+    "playthrough_sources_changed_between_48388701_and_a900566a": false,
+    "rabbit_assignments_identical": true,
+    "save_size_delta_bytes": -1129,
+    "summary": "p20 host playthrough and game data are byte-identical to owner p20 head 48388701 except SearchState.SoulAssignments; candidate a900566a includes recovered p16 native DrawSearchAssignments placement rebind in search_runtime."
+  },
+  "row": "P95-22",
+  "schema": "dgps4.p95-agent31-p20-verification/1",
+  "scope": "p20 acceptance/regression verifier vs original on p95 candidate",
+  "task": "p95",
+  "toolchain": {
+    "build_dir": "local scratch work\\b-p95 (Ninja)",
+    "build_type": "Release",
+    "cmake": "3.31.6",
+    "compiler": "g++ (MinGW-Builds) 14.2.0 x86_64-posix-seh-rev2",
+    "ninja": "1.13.2"
+  },
+  "verdict": "BLOCKED"
+}
