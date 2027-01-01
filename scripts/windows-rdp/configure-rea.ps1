@@ -1,6 +1,14 @@
+param(
+  [switch]$NoSkills
+)
+
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
+# Provision REA MCP for OpenCode: installs REA's OpenCode integration config
+# (mcp.servers.rea) and, unless -NoSkills is set, the reverse-engineer-anything
+# skill into ProgramData. The RDP profile later receives this MCP config only
+# (and skills when enabled); no restored workspace/board/task/progress/checkpoint state.
 $root = "C:\runner-tools"
 $npmPrefix = "C:\npm\prefix"
 $logs = "$root\logs"
@@ -88,25 +96,39 @@ try {
   New-Item -ItemType Directory -Force -Path $systemDir | Out-Null
   Copy-Item -Force -Path $configPath -Destination (Join-Path $systemDir "opencode.json")
 
-  $skillDest = Join-Path $systemDir "skills\reverse-engineer-anything"
-  New-Item -ItemType Directory -Force -Path $skillDest | Out-Null
-  $skillSources = @(
-    (Join-Path $env:USERPROFILE ".config\opencode\skills\reverse-engineer-anything"),
-    (Join-Path $env:USERPROFILE ".agents\skills\reverse-engineer-anything")
-  )
-  $skillCopied = $false
-  foreach ($src in $skillSources) {
-    if (Test-Path (Join-Path $src "SKILL.md")) {
-      Copy-Item -Recurse -Force -Path (Join-Path $src "*") -Destination $skillDest
-      $skillCopied = $true
-      break
+  if ($NoSkills) {
+    # MCP-only mode: keep mcp.servers.rea but remove every REA-installed skill
+    # from ProgramData and runner profiles so OpenCode starts without skills.
+    foreach ($skillsDir in @(
+      (Join-Path $systemDir "skills"),
+      (Join-Path $env:USERPROFILE ".config\opencode\skills"),
+      (Join-Path $env:USERPROFILE ".agents\skills")
+    )) {
+      if (Test-Path -LiteralPath $skillsDir) {
+        Remove-Item -LiteralPath $skillsDir -Recurse -Force -ErrorAction SilentlyContinue
+      }
     }
+    Write-Host "REA ready for OpenCode (mcp.servers.rea only; skills disabled by -NoSkills)."
+  } else {
+    $skillDest = Join-Path $systemDir "skills\reverse-engineer-anything"
+    New-Item -ItemType Directory -Force -Path $skillDest | Out-Null
+    $skillSources = @(
+      (Join-Path $env:USERPROFILE ".config\opencode\skills\reverse-engineer-anything"),
+      (Join-Path $env:USERPROFILE ".agents\skills\reverse-engineer-anything")
+    )
+    $skillCopied = $false
+    foreach ($src in $skillSources) {
+      if (Test-Path (Join-Path $src "SKILL.md")) {
+        Copy-Item -Recurse -Force -Path (Join-Path $src "*") -Destination $skillDest
+        $skillCopied = $true
+        break
+      }
+    }
+    if (-not $skillCopied -or -not (Test-Path (Join-Path $skillDest "SKILL.md"))) {
+      throw "REA reverse-engineer-anything skill not found after setup"
+    }
+    Write-Host "REA ready for OpenCode (mcp.servers.rea + reverse-engineer-anything skill)."
   }
-  if (-not $skillCopied -or -not (Test-Path (Join-Path $skillDest "SKILL.md"))) {
-    throw "REA reverse-engineer-anything skill not found after setup"
-  }
-
-  Write-Host "REA ready for OpenCode (mcp.servers.rea + system skill)."
 } catch {
   Show-ReaLog
   throw
