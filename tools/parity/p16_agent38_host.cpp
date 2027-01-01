@@ -1635,23 +1635,68 @@ struct ChallengeAdvanceResult {
 ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
                                                 const ChallengeData& data,
                                                 int rounds, int cost_arg) {
+  // Exact gate order from recovered 0x144e13590 (mirrors p06 oracle
+  // advance_challenge_rounds): no mutation on any rejected path.
   ChallengeAdvanceResult result;
-  const auto rec_it = data.records.find(data.max_level);
+  result.coins = player.coins;
+  result.win_count = player.win_count;
+  result.touched_41a = player.touched_41a;
+  if (data.max_level <= 1) {
+    result.reason = "max_level_le_1";
+    return result;
+  }
+  const int max_level = data.max_level;
+  if (player.level != max_level) {
+    result.reason = "not_max_level";
+    return result;
+  }
+  const auto rec_it = data.records.find(max_level);
   if (rec_it == data.records.end()) {
-    result.reason = "cost_mismatch";
-    result.coins = player.coins;
-    result.win_count = player.win_count;
+    result.reason = "record_missing";
     return result;
   }
-  const int cost = skip_option_cost(rec_it->second, rounds);
-  if (cost < 0 || cost != cost_arg) {
-    result.reason = "cost_mismatch";
-    result.coins = player.coins;
-    result.win_count = player.win_count;
+  const ChallengeRecord& record = rec_it->second;
+  if (!record.enabled) {
+    result.reason = "disabled";
     return result;
   }
-  player.coins -= cost;
-  player.win_count += rounds;
+  const int lookup = skip_option_cost(record, rounds);
+  if (lookup != cost_arg) {
+    result.reason = "cost_mismatch";
+    return result;
+  }
+  const int win = player.win_count;
+  const std::int32_t win_plus_one = static_cast<std::int32_t>(
+      static_cast<std::uint32_t>(win) + 1u);  // 32-bit inc at +0x274
+  if (win_plus_one < 1) {
+    result.reason = "win_plus_one_nonpositive";
+    return result;
+  }
+  if (rounds <= 0) {
+    result.reason = "nonpositive_rounds";
+    return result;
+  }
+  if (cost_arg < 0) {
+    result.reason = "negative_cost";
+    return result;
+  }
+  if (player.coins < cost_arg) {
+    result.reason = "insufficient_coins";
+    return result;
+  }
+  const int required_wins = record.required_wins;
+  if (required_wins <= 0) {
+    result.reason = "required_wins_nonpositive";
+    return result;
+  }
+  if (static_cast<std::int64_t>(win_plus_one) +
+          static_cast<std::int64_t>(rounds) >
+      static_cast<std::int64_t>(required_wins)) {
+    result.reason = "exceeds_required_wins";
+    return result;
+  }
+  player.coins -= cost_arg;
+  player.win_count = win + rounds;
   player.touched_41a = 1;
   result.ok = true;
   result.coins = player.coins;
@@ -2122,7 +2167,9 @@ bool emit_search_flow(const HostOptions&, std::string& trace_text,
     challenge_data.cur_level = 3;
     ChallengeRecord record3;
     record3.enabled = true;
-    record3.required_wins = 10;
+    // Matches p16_agent38_emit.py: recovered gate (win+1)+N <= required_wins
+    // needs required_wins >= 11 to admit two skip_5 calls.
+    record3.required_wins = 20;
     record3.skip_options = {{5, 400}, {10, 800}};
     challenge_data.records.emplace(3, record3);
     ChallengePlayer challenge_player;

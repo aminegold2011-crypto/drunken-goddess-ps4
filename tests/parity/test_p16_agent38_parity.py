@@ -44,7 +44,7 @@ EXPECTED = {
     "p16_agent38_search_flow": {
         "entry_id": "p16_agent38.search_flow",
         "records": 77,
-        "sha256": "4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce",
+        "sha256": "d7f0e0713135b3098c067a0d12777849acf09449027be01e1e031a928b64fc18",
         "provenance": "synthetic-p16-recovered-search-rules",
         "screens": ["search"],
         "last_tick": 17,
@@ -60,7 +60,7 @@ EXPECTED = {
     "p16_agent38_fam_flow": {
         "entry_id": "p16_agent38.fam_flow",
         "records": 77,
-        "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
+        "sha256": "159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d",
         "provenance": "synthetic-p16-recovered-fam-rules",
         "screens": ["bar_round"],
         "last_tick": 9,
@@ -293,7 +293,7 @@ class ManifestAndCorpusTests(unittest.TestCase):
             ).hexdigest()
             self.assertEqual(
                 manifest_sha,
-                "7ef15c8e2d7e8143f716655dab1aa3657de9862c19a4605666c662bf928e24d1",
+                "406d36b9df6c363d2128b9423e4cfb9627643cbfed7fe88751dcbea4f1ceef92",
             )
 
     def test_emitter_rejects_malformed_replay_inputs(self) -> None:
@@ -399,10 +399,20 @@ class RecoveredModelEdgeTests(unittest.TestCase):
             [e["reason"] for e in events(records, "search.advance_level")],
             ["advanced", "locked", "gate", "max_level"],
         )
+        # Recovered gate 0x144e13590: (win+1)+N <= required_wins; the fixture
+        # uses required_wins=20 so both skip_5 calls succeed.
+        self.assertEqual(
+            events(records, "search.can_advance_challenge")[0],
+            {"n5": True, "n10": True},
+        )
         challenge = events(records, "search.advance_challenge")
         self.assertEqual([c["ok"] for c in challenge], [False, True, True])
         self.assertEqual([c["win_count"] for c in challenge], [0, 5, 10])
         self.assertEqual([c["coins"] for c in challenge], [1000, 600, 200])
+        self.assertEqual(
+            [c["reason"] for c in challenge],
+            ["cost_mismatch", "", ""],
+        )
         summary = records[-1]["counters"]
         self.assertEqual(summary["rng_draws"], 6)
         self.assertEqual(summary["soul_acquisitions"], 3)
@@ -545,10 +555,23 @@ class RecoveredModelEdgeTests(unittest.TestCase):
         changes = {e["case"]: e["cost"] for e in events(records, "fam.rule_change_cost")}
         self.assertEqual(changes["non_combo_third_change"], 269)
         self.assertEqual(changes["combo_cached_cost"], 44)
-        rerolls = {e["case"]: e["cost"] for e in events(records, "fam.reroll_cost")}
+        reroll_events = {e["case"]: e for e in events(records, "fam.reroll_cost")}
+        rerolls = {case: e["cost"] for case, e in reroll_events.items()}
         self.assertEqual(rerolls["epoch_match_count1_free1"], 0)
         self.assertEqual(rerolls["epoch_match_count2_free1"], 44)
         self.assertEqual(rerolls["epoch_mismatch_count5_free1"], 0)
+        # Erratum D1 (0x144df0c30 jge path, p87 agent-11): same-epoch
+        # count>=cached_max keeps +0x670 (cached_max) unchanged (0 here);
+        # only the epoch-mismatch path writes count (5).
+        self.assertEqual(
+            {case: e["new_cached_max"] for case, e in reroll_events.items()},
+            {
+                "epoch_match_count0_free1": 0,
+                "epoch_match_count1_free1": 0,
+                "epoch_match_count2_free1": 0,
+                "epoch_mismatch_count5_free1": 5,
+            },
+        )
         selects = {e["case"]: e for e in events(records, "fam.select_skill")}
         self.assertEqual(selects["single_rand15_0"]["item_id"], 1)
         self.assertEqual(selects["single_rand15_29000"]["item_id"], 5)
