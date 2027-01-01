@@ -1,0 +1,65 @@
+{
+ "schema": "dgps4.p95.agent16.owner-tip-audit/1",
+ "owner_tip": "2c594d427ecd8ce812937b0572227aa940326d69",
+ "candidate_tested": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+ "components_json": {
+  "sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120",
+  "generated_utc": "2027-01-01T01:17:33Z",
+  "tree_label": "p95-owner-4bf6eace",
+  "candidate_tree": {
+   "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+   "branch": "agent-2/p95"
+  },
+  "count": 13,
+  "statuses": {
+   "host_build_tests": "FAIL",
+   "release_artifacts": "BLOCKED",
+   "parity_original": "BLOCKED",
+   "no_placeholder": "PASS",
+   "device_evaluator_machinery": "PASS",
+   "signoff_truth": "PASS",
+   "release_pipeline": "PASS",
+   "p28_runtime": "BLOCKED",
+   "p29_device_markers": "FAIL",
+   "p30_release": "BLOCKED",
+   "p31_hardware_attempt": "FAIL",
+   "p34_performance": "FAIL",
+   "docs_claims": "BLOCKED"
+  },
+  "blockers_total": 19
+ },
+ "committed_final_verdict": {
+  "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+  "same_as_p85_f32138b4": true,
+  "generated_utc": "2026-12-30T15:41:38Z",
+  "tree": {
+   "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+   "branch": "agent-2/p85",
+   "dirty": false,
+   "error": "",
+   "label": "agent-2/p85 final candidate"
+  },
+  "components": 14,
+  "status": "BLOCKED",
+  "blockers": 15,
+  "host_checks_passed": false
+ },
+ "last_commit_touching_final_verdict": "f32138b4f01e1ce838db38ff289ba395c95d1103 2026-12-30 15:44:04 +0000",
+ "last_commit_touching_components": "2c594d427ecd8ce812937b0572227aa940326d69 2027-01-01 01:51:16 +0000",
+ "p95_report": {
+  "sha256": "a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595",
+  "bytes": 9759,
+  "mentions_final_verdict": true,
+  "claims_publication_unconfirmed": true,
+  "commit_changed_in_2c594d42": false
+ },
+ "release_signoff": {
+  "sha256": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696",
+  "claims_final_verdict_p95_refreshed": true
+ },
+ "stale_claims": [
+  "analysis/release_gate/final_verdict.json on owner tip 2c594d42 is still the p85 blob f32138b4 (generated 2026-12-30T15:41:38Z, 15 blockers) while refreshed components.json (2027-01-01T01:17:33Z, 13 components/19 blockers) was committed",
+  "reports/tasks/p95.md still states GitHub release/tag and p93 publication are not confirmed (v2.1 published at tag 35e15dee)",
+  "docs/ps4/release_signoff.md points to analysis/release_gate/final_verdict.json as the p95 refreshed run, but that file is stale p85"
+ ]
+}

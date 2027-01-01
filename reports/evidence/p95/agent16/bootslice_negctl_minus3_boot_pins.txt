@@ -1,0 +1,20 @@
+$ C:\dgps4-a30\work\p95_a6\bootslice\dg_boot_slice_cli.exe --repo-root C:\dgps4-a30\work\p93_agent16_verify\work_p95\neg3_uroot --no-write-outputs --max-ticks 12000
+ok=false
+reached_title=false
+final_phase=error
+entered_states=boot_checks,loading,error
+ticks=1
+trace_lines=9
+trace_hash=8aa089cfd8f274bd
+assets_loaded=0/12
+active_language=en
+ui_language=en
+logo_uri=
+logo_played=false
+save_mode=memory
+save_recovered=false
+save_writes=0
+error_code=AssetMissing
+error=AssetMissing: missing asset: Boot.umap
+
+[exit_code=1]

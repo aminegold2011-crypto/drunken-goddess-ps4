@@ -1,0 +1,236 @@
+{
+ "schema": "dgps4.p95.agent16.provenance-audit/1",
+ "factual_checks": 36,
+ "factual_passed": 36,
+ "factual_failed": 0,
+ "ok": true,
+ "failed_checks": [],
+ "gaps": [
+  {
+   "name": "source_commit_not_ancestor_of_tag",
+   "detail": "tag ps4-fake-pkg-v2.1 (35e15dee) is not a descendant of declared source_commit 5ad3c14a; rebuilding from the tag cannot reproduce the declared source"
+  },
+  {
+   "name": "tag_missing_file",
+   "detail": "tools/ps4/release_gate/release_gate.py exists at source_commit but not in tag tree"
+  },
+  {
+   "name": "tag_missing_file",
+   "detail": "reports/tasks/p87.md exists at source_commit but not in tag tree"
+  },
+  {
+   "name": "tracked_manifest_stale",
+   "detail": "analysis/video/prepared_movies_manifest.json in tag tree is 1df0c14414401366 (165744 B) != embedded uniform720 370f53cf05afeefb"
+  },
+  {
+   "name": "tracked_manifest_stale",
+   "detail": "analysis/video/prepared_movies_manifest.json in source tree is 1df0c14414401366 (165744 B) != embedded uniform720 370f53cf05afeefb"
+  },
+  {
+   "name": "release_asset_crlf_vs_tag_blob",
+   "detail": "final_delivery.json uploaded CRLF (2383 B c0cc0e1b055ecdb4) vs LF tag blob (2331 B 4bdaa760aa33062f); JSON-semantic equal"
+  },
+  {
+   "name": "release_asset_crlf_vs_tag_blob",
+   "detail": "live_release_verification_v21.json uploaded CRLF (14826 B d3caf85c06a8aaa5) vs LF tag blob (14358 B aa60cfe684a5641a); JSON-semantic equal"
+  },
+  {
+   "name": "release_asset_crlf_vs_tag_blob",
+   "detail": "verify_p30_release_v21_artifact.json uploaded CRLF (38239 B 18245bd2ab5e898c) vs LF tag blob (37201 B 624cb67f8d2cc18f); JSON-semantic equal"
+  },
+  {
+   "name": "reproduce_depends_on_external_host",
+   "detail": "reproduce.sh references host work path dgps4-a30 636 time(s) (external manifest/shader inputs)"
+  },
+  {
+   "name": "buildinfo_key_misnomer",
+   "detail": "build-info pkg_report_sha256=c1d9a22a29b881b2 equals the PKG sha256, not package-report.json sha256 (acecfb6f088d771f)"
+  },
+  {
+   "name": "buildinfo_extra_count_quirk",
+   "detail": "extra_file_list_count=313 != extra_file_count=321/321 (derived extras pass)"
+  }
+ ],
+ "checks": [
+  {
+   "name": "tag.resolves",
+   "ok": true,
+   "detail": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+  },
+  {
+   "name": "source_commit.exists",
+   "ok": true,
+   "detail": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  {
+   "name": "release.declares_tag",
+   "ok": true,
+   "detail": "ps4-fake-pkg-v2.1"
+  },
+  {
+   "name": "release.declares_source",
+   "ok": true,
+   "detail": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  {
+   "name": "ancestry.source_is_ancestor_of_tag_FALSE_pinned",
+   "ok": true,
+   "detail": "rc=1"
+  },
+  {
+   "name": "ancestry.tag_is_ancestor_of_source_FALSE_pinned",
+   "ok": true,
+   "detail": "rc=1"
+  },
+  {
+   "name": "ancestry.merge_base_pinned",
+   "ok": true,
+   "detail": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf"
+  },
+  {
+   "name": "tree.tag_file_count",
+   "ok": true,
+   "detail": "1588"
+  },
+  {
+   "name": "tree.source_file_count",
+   "ok": true,
+   "detail": "2821"
+  },
+  {
+   "name": "tree.files_differ",
+   "ok": true,
+   "detail": "tag_only=22 src_only=1255"
+  },
+  {
+   "name": "tree.tag_lacks.tools/ps4/release_gate/release_gate.py",
+   "ok": true,
+   "detail": "tag=False src=True"
+  },
+  {
+   "name": "tree.tag_lacks.reports/tasks/p87.md",
+   "ok": true,
+   "detail": "tag=False src=True"
+  },
+  {
+   "name": "manifest.tag.tracked_is_stale",
+   "ok": true,
+   "detail": "165744B 1df0c14414401366"
+  },
+  {
+   "name": "manifest.source.tracked_is_stale",
+   "ok": true,
+   "detail": "165744B 1df0c14414401366"
+  },
+  {
+   "name": "manifest.git_blob_pinned",
+   "ok": true,
+   "detail": "99087cb22172597373e300e9ca11b9c0bb2d3f65"
+  },
+  {
+   "name": "asset.tag_blob_exists.final_delivery.json",
+   "ok": true,
+   "detail": "reports/evidence/p93/final_delivery.json"
+  },
+  {
+   "name": "asset.semantic_matches_tag.final_delivery.json",
+   "ok": true,
+   "detail": "raw_eq=False semantic_eq=True"
+  },
+  {
+   "name": "asset.tag_blob_exists.live_release_verification_v21.json",
+   "ok": true,
+   "detail": "reports/evidence/p93/live_release_verification_v21.json"
+  },
+  {
+   "name": "asset.semantic_matches_tag.live_release_verification_v21.json",
+   "ok": true,
+   "detail": "raw_eq=False semantic_eq=True"
+  },
+  {
+   "name": "asset.tag_blob_exists.verify_p30_release_v21_artifact.json",
+   "ok": true,
+   "detail": "reports/evidence/p93/verify_p30_release_v21_artifact.json"
+  },
+  {
+   "name": "asset.semantic_matches_tag.verify_p30_release_v21_artifact.json",
+   "ok": true,
+   "detail": "raw_eq=False semantic_eq=True"
+  },
+  {
+   "name": "asset.tag_blob_exists.package-report.json",
+   "ok": true,
+   "detail": "reports/evidence/p93/release_metadata/package-report.json"
+  },
+  {
+   "name": "asset.raw_matches_tag.package-report.json",
+   "ok": true,
+   "detail": "272190B acecfb6f088d771f"
+  },
+  {
+   "name": "asset.tag_blob_exists.release-manifest.json",
+   "ok": true,
+   "detail": "reports/evidence/p93/release_metadata/release-manifest.json"
+  },
+  {
+   "name": "asset.raw_matches_tag.release-manifest.json",
+   "ok": true,
+   "detail": "789B 732400311ee014b3"
+  },
+  {
+   "name": "asset.tag_blob_exists.build-info.txt",
+   "ok": true,
+   "detail": "reports/evidence/p93/release_metadata/build-info.txt"
+  },
+  {
+   "name": "asset.raw_matches_tag.build-info.txt",
+   "ok": true,
+   "detail": "2776B 2f973fc08064ad81"
+  },
+  {
+   "name": "asset.tag_blob_exists.reproduce.sh",
+   "ok": true,
+   "detail": "reports/evidence/p93/release_metadata/reproduce.sh"
+  },
+  {
+   "name": "asset.raw_matches_tag.reproduce.sh",
+   "ok": true,
+   "detail": "96268B 7f539d3abfed7ecc"
+  },
+  {
+   "name": "asset.tag_blob_exists.SHA256SUMS.txt",
+   "ok": true,
+   "detail": "reports/evidence/p93/release_metadata/SHA256SUMS.txt"
+  },
+  {
+   "name": "asset.raw_matches_tag.SHA256SUMS.txt",
+   "ok": true,
+   "detail": "646B ff70bcb4a9e05008"
+  },
+  {
+   "name": "reproduce.repo_commit",
+   "ok": true,
+   "detail": "5ad3c14a"
+  },
+  {
+   "name": "reproduce.external_host_refs_recorded",
+   "ok": true,
+   "detail": "dgps4-a30 refs=636"
+  },
+  {
+   "name": "buildinfo.pkg_report_sha_key_equals_pkg_sha",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "buildinfo.extra_file_list_mismatch_recorded",
+   "ok": true,
+   "detail": "list=313 count=321"
+  },
+  {
+   "name": "repo.tracked_clean_at_audit",
+   "ok": true,
+   "detail": "dirty_tracked_lines=0"
+  }
+ ]
+}

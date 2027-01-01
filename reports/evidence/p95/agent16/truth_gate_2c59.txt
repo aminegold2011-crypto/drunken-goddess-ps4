@@ -1,0 +1,13 @@
+RELEASE_TRUTH_GATE PENDING exit=3 PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off
+  gate  1 boot              doc=PENDING evidence=unverified result=ok-pending
+  gate  2 gnm_firstlight    doc=PENDING evidence=unverified result=ok-pending
+  gate  3 ui_2d             doc=PENDING evidence=unverified result=ok-pending
+  gate  4 audio             doc=PENDING evidence=unverified result=ok-pending
+  gate  5 video             doc=PENDING evidence=unverified result=ok-pending
+  gate  6 pad               doc=PENDING evidence=unverified result=ok-pending
+  gate  7 saves             doc=PENDING evidence=unverified result=ok-pending
+  gate  8 telemetry_fatal   doc=PENDING evidence=unverified result=ok-pending
+  gate  9 console_commands  doc=PENDING evidence=unverified result=ok-pending
+  gate 10 cleanup           doc=PENDING evidence=unverified result=ok-pending
+  gate 11 evidence_manifest doc=PENDING evidence=unverified result=ok-pending
+  gate 12 evaluation        doc=PENDING evidence=unverified result=ok-pending

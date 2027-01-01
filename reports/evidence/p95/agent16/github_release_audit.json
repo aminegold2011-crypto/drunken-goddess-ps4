@@ -1,0 +1,711 @@
+{
+ "schema": "dgps4.p95.agent16.release-audit/1",
+ "total": 140,
+ "passed": 140,
+ "failed": 0,
+ "ok": true,
+ "failed_checks": [],
+ "checks": [
+  {
+   "name": "asset.present.build-info.txt",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\build-info.txt"
+  },
+  {
+   "name": "asset.present.final_delivery.json",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\final_delivery.json"
+  },
+  {
+   "name": "asset.present.live_release_verification_v21.json",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\live_release_verification_v21.json"
+  },
+  {
+   "name": "asset.present.package-report.json",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\package-report.json"
+  },
+  {
+   "name": "asset.present.release-manifest.json",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\release-manifest.json"
+  },
+  {
+   "name": "asset.present.reproduce.sh",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\reproduce.sh"
+  },
+  {
+   "name": "asset.present.SHA256SUMS.txt",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\SHA256SUMS.txt"
+  },
+  {
+   "name": "asset.present.verify_p30_release_v21_artifact.json",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\verify_p30_release_v21_artifact.json"
+  },
+  {
+   "name": "api.meta_available",
+   "ok": true,
+   "detail": "C:\\dgps4-a16\\work\\p95_a16_release\\_api_meta.json"
+  },
+  {
+   "name": "api.tag",
+   "ok": true,
+   "detail": "ps4-fake-pkg-v2.1"
+  },
+  {
+   "name": "api.target",
+   "ok": true,
+   "detail": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+  },
+  {
+   "name": "api.not_draft",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "api.prerelease",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "api.published",
+   "ok": true,
+   "detail": "2027-01-01T01:00:42Z"
+  },
+  {
+   "name": "api.body.console_pending",
+   "ok": true,
+   "detail": "console PENDING in body"
+  },
+  {
+   "name": "api.body.not_release_ready_claim",
+   "ok": true,
+   "detail": "console PENDING + no RELEASE_READY claim"
+  },
+  {
+   "name": "api.body.interim_retired",
+   "ok": true,
+   "detail": "interim sha cited"
+  },
+  {
+   "name": "api.body.final_sha",
+   "ok": true,
+   "detail": "final sha cited"
+  },
+  {
+   "name": "api.body.elf_sha",
+   "ok": true,
+   "detail": "elf sha cited"
+  },
+  {
+   "name": "api.body.open264_gap",
+   "ok": true,
+   "detail": "honest video gap"
+  },
+  {
+   "name": "api.asset_names",
+   "ok": true,
+   "detail": "['SHA256SUMS.txt', 'build-info.txt', 'final_delivery.json', 'live_release_verification_v21.json', 'package-report.json', 'release-manifest.json', 'reproduce.sh', 'verify_p30_release_v21_artifact.json']"
+  },
+  {
+   "name": "asset.size.build-info.txt",
+   "ok": true,
+   "detail": "2776 vs 2776"
+  },
+  {
+   "name": "asset.api_digest.build-info.txt",
+   "ok": true,
+   "detail": "sha256:2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+  },
+  {
+   "name": "asset.size.final_delivery.json",
+   "ok": true,
+   "detail": "2383 vs 2383"
+  },
+  {
+   "name": "asset.api_digest.final_delivery.json",
+   "ok": true,
+   "detail": "sha256:c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b"
+  },
+  {
+   "name": "asset.size.live_release_verification_v21.json",
+   "ok": true,
+   "detail": "14826 vs 14826"
+  },
+  {
+   "name": "asset.api_digest.live_release_verification_v21.json",
+   "ok": true,
+   "detail": "sha256:d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1"
+  },
+  {
+   "name": "asset.size.package-report.json",
+   "ok": true,
+   "detail": "272190 vs 272190"
+  },
+  {
+   "name": "asset.api_digest.package-report.json",
+   "ok": true,
+   "detail": "sha256:acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+  },
+  {
+   "name": "asset.size.release-manifest.json",
+   "ok": true,
+   "detail": "789 vs 789"
+  },
+  {
+   "name": "asset.api_digest.release-manifest.json",
+   "ok": true,
+   "detail": "sha256:732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf"
+  },
+  {
+   "name": "asset.size.reproduce.sh",
+   "ok": true,
+   "detail": "96268 vs 96268"
+  },
+  {
+   "name": "asset.api_digest.reproduce.sh",
+   "ok": true,
+   "detail": "sha256:7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  },
+  {
+   "name": "asset.size.SHA256SUMS.txt",
+   "ok": true,
+   "detail": "646 vs 646"
+  },
+  {
+   "name": "asset.api_digest.SHA256SUMS.txt",
+   "ok": true,
+   "detail": "sha256:ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3"
+  },
+  {
+   "name": "asset.size.verify_p30_release_v21_artifact.json",
+   "ok": true,
+   "detail": "38239 vs 38239"
+  },
+  {
+   "name": "asset.api_digest.verify_p30_release_v21_artifact.json",
+   "ok": true,
+   "detail": "sha256:18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127"
+  },
+  {
+   "name": "sums.full_package.sha",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "sums.full_package.bytes",
+   "ok": true,
+   "detail": "2784952320"
+  },
+  {
+   "name": "sums.full_package.name",
+   "ok": true,
+   "detail": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  {
+   "name": "sums.single_file_note",
+   "ok": true,
+   "detail": "no split parts"
+  },
+  {
+   "name": "sums.no_part_lines",
+   "ok": true,
+   "detail": "no split entries"
+  },
+  {
+   "name": "sums.named.package-report.json",
+   "ok": true,
+   "detail": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+  },
+  {
+   "name": "sums.named.build-info.txt",
+   "ok": true,
+   "detail": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+  },
+  {
+   "name": "sums.named.reproduce.sh",
+   "ok": true,
+   "detail": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  },
+  {
+   "name": "sums.named.release-manifest.json",
+   "ok": true,
+   "detail": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf"
+  },
+  {
+   "name": "sums.matches_local.build-info.txt",
+   "ok": true,
+   "detail": "build-info.txt"
+  },
+  {
+   "name": "sums.matches_local.package-report.json",
+   "ok": true,
+   "detail": "package-report.json"
+  },
+  {
+   "name": "sums.matches_local.release-manifest.json",
+   "ok": true,
+   "detail": "release-manifest.json"
+  },
+  {
+   "name": "sums.matches_local.reproduce.sh",
+   "ok": true,
+   "detail": "reproduce.sh"
+  },
+  {
+   "name": "manifest.schema",
+   "ok": true,
+   "detail": "dg.ps4-release-single/1"
+  },
+  {
+   "name": "manifest.pkg.name",
+   "ok": true,
+   "detail": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  {
+   "name": "manifest.pkg.sha256",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "manifest.pkg.bytes",
+   "ok": true,
+   "detail": "2784952320"
+  },
+  {
+   "name": "manifest.pkg.magic",
+   "ok": true,
+   "detail": "7f434e54"
+  },
+  {
+   "name": "manifest.files.set",
+   "ok": true,
+   "detail": "['build-info.txt', 'package-report.json', 'reproduce.sh']"
+  },
+  {
+   "name": "manifest.files.sha.package-report.json",
+   "ok": true,
+   "detail": "package-report.json"
+  },
+  {
+   "name": "manifest.files.bytes.package-report.json",
+   "ok": true,
+   "detail": "package-report.json"
+  },
+  {
+   "name": "manifest.files.sha.build-info.txt",
+   "ok": true,
+   "detail": "build-info.txt"
+  },
+  {
+   "name": "manifest.files.bytes.build-info.txt",
+   "ok": true,
+   "detail": "build-info.txt"
+  },
+  {
+   "name": "manifest.files.sha.reproduce.sh",
+   "ok": true,
+   "detail": "reproduce.sh"
+  },
+  {
+   "name": "manifest.files.bytes.reproduce.sh",
+   "ok": true,
+   "detail": "reproduce.sh"
+  },
+  {
+   "name": "report.schema",
+   "ok": true,
+   "detail": "dg.ps4-package-report/1"
+  },
+  {
+   "name": "report.status",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "report.mode_full",
+   "ok": true,
+   "detail": "full"
+  },
+  {
+   "name": "report.pkg.sha",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "report.pkg.bytes",
+   "ok": true,
+   "detail": "2784952320"
+  },
+  {
+   "name": "report.pkg.magic",
+   "ok": true,
+   "detail": "7f434e54"
+  },
+  {
+   "name": "report.pkg.name",
+   "ok": true,
+   "detail": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  {
+   "name": "report.elf.sha",
+   "ok": true,
+   "detail": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  {
+   "name": "report.elf.bytes",
+   "ok": true,
+   "detail": "8561560"
+  },
+  {
+   "name": "report.elf.magic",
+   "ok": true,
+   "detail": "7f454c46"
+  },
+  {
+   "name": "report.eboot.sha",
+   "ok": true,
+   "detail": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  {
+   "name": "report.eboot.bytes",
+   "ok": true,
+   "detail": "6904240"
+  },
+  {
+   "name": "report.elf.not_bad_elf",
+   "ok": true,
+   "detail": "elf not be81fbd2"
+  },
+  {
+   "name": "report.extras.count",
+   "ok": true,
+   "detail": "321"
+  },
+  {
+   "name": "report.extras.bytes",
+   "ok": true,
+   "detail": "191388946"
+  },
+  {
+   "name": "report.staging.files",
+   "ok": true,
+   "detail": "423"
+  },
+  {
+   "name": "report.staging.assets",
+   "ok": true,
+   "detail": "96"
+  },
+  {
+   "name": "report.validate.28_0",
+   "ok": true,
+   "detail": "{\"exit_code\": 0, \"fail_checks\": 0, \"log\": \"full-package.pkg-build.txt\", \"log_sha256\": \"5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b\", \"ok_checks\": 28, \"ok_types\": {\"Hash\": 25, \"Limit\": 1, \"Signature\": 2}}"
+  },
+  {
+   "name": "report.extract.421",
+   "ok": true,
+   "detail": "{\"checked_files\": 421, \"matched_files\": 421, \"mismatches\": [], \"exit_code\": 0}"
+  },
+  {
+   "name": "report.listentries.14",
+   "ok": true,
+   "detail": "{\"entries\": 14, \"has_icon0_png\": true, \"has_param_sfo\": true, \"log\": \"pkg-listentries.txt\", \"log_sha256\": \"9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0\"}"
+  },
+  {
+   "name": "report.bundle.id",
+   "ok": true,
+   "detail": "game-bundle-v2"
+  },
+  {
+   "name": "report.bundle.manifest_sha",
+   "ok": true,
+   "detail": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+  },
+  {
+   "name": "report.bundle.reference_label",
+   "ok": true,
+   "detail": "bundle-uniform720-v2"
+  },
+  {
+   "name": "report.bundle.counts",
+   "ok": true,
+   "detail": "{\"entries\": 2681, \"loose_entries\": 85, \"loose_hashes_verified\": 85, \"packed_entries\": 2596, \"packs\": 10}"
+  },
+  {
+   "name": "report.bundle.totals",
+   "ok": true,
+   "detail": "{\"budget_bytes\": 2684354560, \"budget_compliant\": true, \"budget_headroom\": 121164769, \"loose_bytes\": 118386369, \"pack_bytes\": 2444803422, \"total_bytes\": 2563189791}"
+  },
+  {
+   "name": "report.toolchain.root",
+   "ok": true,
+   "detail": "toolchain root recorded"
+  },
+  {
+   "name": "buildinfo.pkg_sha",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "buildinfo.pkg_bytes",
+   "ok": true,
+   "detail": "2784952320"
+  },
+  {
+   "name": "buildinfo.elf_sha",
+   "ok": true,
+   "detail": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  {
+   "name": "buildinfo.eboot_sha",
+   "ok": true,
+   "detail": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  {
+   "name": "buildinfo.oelf_sha",
+   "ok": true,
+   "detail": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+  },
+  {
+   "name": "buildinfo.manifest_sha",
+   "ok": true,
+   "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  {
+   "name": "buildinfo.extras_321",
+   "ok": true,
+   "detail": "321"
+  },
+  {
+   "name": "buildinfo.single_file",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "buildinfo.gnm_on",
+   "ok": true,
+   "detail": "ON"
+  },
+  {
+   "name": "buildinfo.openorbis_sha",
+   "ok": true,
+   "detail": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526"
+  },
+  {
+   "name": "buildinfo.validate",
+   "ok": true,
+   "detail": "28"
+  },
+  {
+   "name": "buildinfo.extract_421",
+   "ok": true,
+   "detail": "421"
+  },
+  {
+   "name": "buildinfo.no_interim_sha",
+   "ok": true,
+   "detail": "interim sha absent"
+  },
+  {
+   "name": "buildinfo.elf_not_bad",
+   "ok": true,
+   "detail": "elf not be81fbd2"
+  },
+  {
+   "name": "buildinfo.pkg_report_sha.key_matches_pkg",
+   "ok": true,
+   "detail": "known key quirk documented"
+  },
+  {
+   "name": "delivery.schema",
+   "ok": true,
+   "detail": "dgps4.p93.final-delivery/1"
+  },
+  {
+   "name": "delivery.sha",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "delivery.md5",
+   "ok": true,
+   "detail": "2ff15c6578807a96f54cb398f18ca41a"
+  },
+  {
+   "name": "delivery.bytes",
+   "ok": true,
+   "detail": "2784952320"
+  },
+  {
+   "name": "delivery.single_file",
+   "ok": true,
+   "detail": "single file"
+  },
+  {
+   "name": "delivery.tag",
+   "ok": true,
+   "detail": "ps4-fake-pkg-v2.1"
+  },
+  {
+   "name": "delivery.source_commit",
+   "ok": true,
+   "detail": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  {
+   "name": "delivery.elf_sha",
+   "ok": true,
+   "detail": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  {
+   "name": "delivery.eboot_sha",
+   "ok": true,
+   "detail": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  {
+   "name": "delivery.manifest_sha",
+   "ok": true,
+   "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  {
+   "name": "delivery.shader_manifest_sha",
+   "ok": true,
+   "detail": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+  },
+  {
+   "name": "delivery.extras_321",
+   "ok": true,
+   "detail": "321"
+  },
+  {
+   "name": "delivery.gofile_page",
+   "ok": true,
+   "detail": "https://gofile.io/d/mIkbc6ge"
+  },
+  {
+   "name": "delivery.no_interim",
+   "ok": true,
+   "detail": "not interim"
+  },
+  {
+   "name": "delivery.elf_not_bad",
+   "ok": true,
+   "detail": "elf not be81fbd2"
+  },
+  {
+   "name": "delivery.report_sha",
+   "ok": true,
+   "detail": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+  },
+  {
+   "name": "delivery.name",
+   "ok": true,
+   "detail": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  {
+   "name": "delivery.mirrors",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "p30.schema",
+   "ok": true,
+   "detail": "dg.ps4-p30-verification-result/1"
+  },
+  {
+   "name": "p30.ok",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "p30.mode",
+   "ok": true,
+   "detail": "release/single-file"
+  },
+  {
+   "name": "p30.counts",
+   "ok": true,
+   "detail": "{\"failed\": 0, \"passed\": 160, \"total\": 160}"
+  },
+  {
+   "name": "p30.expected.sha",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "p30.expected.reference",
+   "ok": true,
+   "detail": "bundle-uniform720-v2"
+  },
+  {
+   "name": "p30.expected.counts",
+   "ok": true,
+   "detail": "bundle counts"
+  },
+  {
+   "name": "live.schema",
+   "ok": true,
+   "detail": "dgps4.p93.live-release-verification/1"
+  },
+  {
+   "name": "live.verdict",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "live.mode_final",
+   "ok": true,
+   "detail": "final"
+  },
+  {
+   "name": "live.sha",
+   "ok": true,
+   "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  {
+   "name": "live.bytes",
+   "ok": true,
+   "detail": "2784952320"
+  },
+  {
+   "name": "live.checks",
+   "ok": true,
+   "detail": "64/64"
+  },
+  {
+   "name": "live.gofile",
+   "ok": true,
+   "detail": "https://gofile.io/d/mIkbc6ge"
+  },
+  {
+   "name": "live.raw_download",
+   "ok": true,
+   "detail": "{\"ok\": true, \"http_status\": 200, \"sha256\": \"c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\", \"bytes\": 2784952320}"
+  },
+  {
+   "name": "reproduce.repo_commit",
+   "ok": true,
+   "detail": "repo_commit 5ad3c14a"
+  },
+  {
+   "name": "reproduce.no_split",
+   "ok": true,
+   "detail": "split 0"
+  },
+  {
+   "name": "reproduce.observed_sha",
+   "ok": true,
+   "detail": "observed pkg sha"
+  },
+  {
+   "name": "reproduce.no_host_git_shader_cmd",
+   "ok": true,
+   "detail": "no host shader path"
+  }
+ ],
+ "dir": "C:\\dgps4-a16\\work\\p95_a16_release"
+}

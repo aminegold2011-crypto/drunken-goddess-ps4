@@ -1,0 +1,844 @@
+{
+  "schema": "dgps4.agent16.p93-verifier/1",
+  "task": "p93",
+  "agent": "agent-16",
+  "generated_utc": "2027-01-01T01:21:35Z",
+  "verdict": "PASS",
+  "inputs": {
+    "pkg": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "elf": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\drunken_goddess.elf",
+    "pkgtool": "C:\\dgps4-a45\\work\\p93_agent45\\tools\\PS4Toolchain\\bin\\windows\\PkgTool.Core.exe",
+    "build_info": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\build-info.txt",
+    "package_report": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\package-report.json",
+    "expected_elf_sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+    "expected_pkg_sha256": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+    "expected_eboot_sha256": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd",
+    "expected_extras_catalog_sha256": "25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee"
+  },
+  "summary": {
+    "checks_total": 109,
+    "checks_passed": 109,
+    "checks_failed": 0,
+    "failed_ids": [],
+    "seconds": 37.29
+  },
+  "facts": {
+    "work_dir": "C:\\dgps4-a45\\work\\agent16_work_961",
+    "pkg_path": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_sha256": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+    "pkg_bytes": 2785411072,
+    "elf_path": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\drunken_goddess.elf",
+    "elf_sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+    "elf_bytes": 9092056,
+    "elf_load_segments": [
+      {
+        "vaddr": "0x0",
+        "offset": "0x4000",
+        "filesz": "0x525610",
+        "flags": "0x5"
+      },
+      {
+        "vaddr": "0x525610",
+        "offset": "0x529610",
+        "filesz": "0x17eb10",
+        "flags": "0x4"
+      },
+      {
+        "vaddr": "0x6a8000",
+        "offset": "0x6ac000",
+        "filesz": "0x1c688",
+        "flags": "0x6"
+      },
+      {
+        "vaddr": "0x6c8000",
+        "offset": "0x6cc000",
+        "filesz": "0x4458",
+        "flags": "0x6"
+      }
+    ],
+    "elf_needed": [
+      "libkernel.so",
+      "libScePad.so",
+      "libSceAudioOut.so",
+      "libSceUserService.so",
+      "libSceGnmDriver.so",
+      "libSceVideoOut.so"
+    ],
+    "elf_marker_symbol_counts": {
+      "createPs4GcmBackend": 1,
+      "Ps4GnmBackend": 24,
+      "Ps4GnmDevice": 24,
+      "Ps4VideoPresenter": 20,
+      "Ps4VideoPresentation": 10,
+      "RuntimeStateTelemetry": 12
+    },
+    "elf_symbol_count": 17109,
+    "elf_host_token_counts": {},
+    "elf_shader_token_file_offset": "0x5a9205",
+    "elf_shader_token_vaddr": "0x5a5205",
+    "elf_default_shader_dir_symbol": {
+      "va": "0x45ccf0",
+      "size": 188
+    },
+    "elf_default_shader_dir_clean_refs": [
+      "0x45cd48"
+    ],
+    "elf_initialize_symbol": {
+      "name": "_ZN2dg6render12_GLOBAL__N_113Ps4GnmBackend10initializeERKNS0_14RendererConfigEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE",
+      "va": "0x45d120",
+      "size": 1501
+    },
+    "elf_initialize_clean_refs": [
+      "0x45d318"
+    ],
+    "elf_initialize_calls_default_shader_dir": [],
+    "elf_shader_env_name_count": 1,
+    "pkgtool_validate": {
+      "rc": 0,
+      "ok_count": 28,
+      "fail_count": 0,
+      "ok_types": {
+        "Limit": 1,
+        "Hash": 25,
+        "Signature": 2
+      },
+      "fail_lines": [],
+      "seconds": 4.8,
+      "attempts": [
+        {
+          "attempt": 1,
+          "rc": 0,
+          "seconds": 4.8
+        }
+      ]
+    },
+    "pkgtool_listentries": {
+      "rc": 0,
+      "entry_count": 14,
+      "entries": [
+        {
+          "index": 0,
+          "name": "DIGESTS",
+          "offset": "0x2c40",
+          "size": 448
+        },
+        {
+          "index": 1,
+          "name": "ENTRY_KEYS",
+          "offset": "0x2000",
+          "size": 2048
+        },
+        {
+          "index": 2,
+          "name": "IMAGE_KEY",
+          "offset": "0x2800",
+          "size": 256
+        },
+        {
+          "index": 3,
+          "name": "GENERAL_DIGESTS",
+          "offset": "0x2900",
+          "size": 384
+        },
+        {
+          "index": 4,
+          "name": "METAS",
+          "offset": "0x2a80",
+          "size": 448
+        },
+        {
+          "index": 5,
+          "name": "ENTRY_NAMES",
+          "offset": "0x2e00",
+          "size": 75
+        },
+        {
+          "index": 6,
+          "name": "LICENSE_DAT",
+          "offset": "0x2c980",
+          "size": 1024
+        },
+        {
+          "index": 7,
+          "name": "LICENSE_INFO",
+          "offset": "0x2cd80",
+          "size": 512
+        },
+        {
+          "index": 8,
+          "name": "PSRESERVED_DAT",
+          "offset": "0x2d3c0",
+          "size": 8192
+        },
+        {
+          "index": 9,
+          "name": "PARAM_SFO",
+          "offset": "0x2cf80",
+          "size": 1076
+        },
+        {
+          "index": 10,
+          "name": "PLAYGO_CHUNK_DAT",
+          "offset": "0x2e50",
+          "size": 416
+        },
+        {
+          "index": 11,
+          "name": "PLAYGO_CHUNK_SHA",
+          "offset": "0x2ff0",
+          "size": 170008
+        },
+        {
+          "index": 12,
+          "name": "PLAYGO_MANIFEST_XML",
+          "offset": "0x2c810",
+          "size": 368
+        },
+        {
+          "index": 13,
+          "name": "ICON0_PNG",
+          "offset": "0x2f3c0",
+          "size": 38221
+        }
+      ],
+      "seconds": 0.11,
+      "attempts": [
+        {
+          "attempt": 1,
+          "rc": 0,
+          "seconds": 0.11
+        }
+      ]
+    },
+    "pkgtool_extract": {
+      "rc": 0,
+      "seconds": 21.75,
+      "dir": "C:\\dgps4-a45\\work\\agent16_work_961\\extract",
+      "attempts": [
+        {
+          "attempt": 1,
+          "rc": 0,
+          "seconds": 21.75
+        }
+      ]
+    },
+    "pkg_header_sfo": {
+      "entry_index": 9,
+      "bytes": 1076,
+      "entry_table_size": 1076,
+      "sha256": "bb392cb2dcae1b5f65fbb6b26296b6fac02060fe34a25c1f8f92ac305906b2c6"
+    },
+    "uroot_file_count": 422,
+    "uroot_total_bytes": 2763301457,
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "prepared_movies_manifest_bytes": 292017,
+    "extras_count": 321,
+    "extras_bytes": 191388946,
+    "extras_prefix_counts": {
+      "analysis": 184,
+      "assets": 8,
+      "data": 43,
+      "movies": 86
+    },
+    "extras_catalog_sha256": "25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee",
+    "extras_catalog_expected_sha256": "25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee",
+    "bundle_totals": {
+      "pack_bytes": 2444803422,
+      "loose_bytes": 118386369,
+      "total_bytes": 2563189791,
+      "budget_bytes": 2684354560,
+      "headroom_bytes": 121164769,
+      "asset_total_bytes": 2564321471
+    },
+    "pkg_header_sfo_sha256": "bb392cb2dcae1b5f65fbb6b26296b6fac02060fe34a25c1f8f92ac305906b2c6",
+    "pkg_header_sfo_bytes": 1076,
+    "sfo_fields": {
+      "APP_TYPE": 1,
+      "APP_VER": "1.00",
+      "ATTRIBUTE": 0,
+      "CATEGORY": "gd",
+      "CONTENT_ID": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+      "DOWNLOAD_DATA_SIZE": 0,
+      "PUBTOOLINFO": "c_date=20270101,img0_l0_size=2657,img0_l1_size=0,img0_sc_ksize=512,img0_pc_ksize=832",
+      "PUBTOOLVER": 42532864,
+      "SYSTEM_VER": 0,
+      "TITLE": "Drunken Goddess Reflux",
+      "TITLE_ID": "DGOD00001",
+      "VERSION": "1.00"
+    },
+    "eboot_sha256": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd",
+    "eboot_bytes": 7382464,
+    "eboot_embedded_segments": [
+      {
+        "vaddr": "0x0",
+        "elf_offset": "0x4000",
+        "filesz": 5395984,
+        "flags": "0x5",
+        "eboot_offset": "0x3ce0",
+        "delta": -800,
+        "equal": true
+      },
+      {
+        "vaddr": "0x525610",
+        "elf_offset": "0x529610",
+        "filesz": 1567504,
+        "flags": "0x4",
+        "eboot_offset": "0x5292f0",
+        "delta": -800,
+        "equal": true
+      }
+    ],
+    "eboot_fself_elf_path_strings": [
+      "C:/dgps4-a45/work/p93_a19_oh264_pkg/out/drunken_goddess.elf"
+    ],
+    "eboot_host_C_slash_count": 1
+  },
+  "checks": [
+    {
+      "id": "pkg.exists",
+      "ok": true,
+      "detail": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=2785411072"
+    },
+    {
+      "id": "pkg.magic",
+      "ok": true,
+      "detail": "first4=7f434e54 want=7f434e54"
+    },
+    {
+      "id": "pkg.size_sane",
+      "ok": true,
+      "detail": "bytes=2785411072 (single-file final expected in [2.5e9, 4 GiB])"
+    },
+    {
+      "id": "pkg.name_label_clean",
+      "ok": true,
+      "detail": "name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+    },
+    {
+      "id": "pkg.no_split_siblings",
+      "ok": true,
+      "detail": "split-looking siblings=[]"
+    },
+    {
+      "id": "pkg.sha256_not_forbidden",
+      "ok": true,
+      "detail": "sha256=961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb hits=[]"
+    },
+    {
+      "id": "pkg.sha256_expected",
+      "ok": true,
+      "detail": "actual=961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb expected=961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb"
+    },
+    {
+      "id": "elf.exists",
+      "ok": true,
+      "detail": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\drunken_goddess.elf bytes=9092056"
+    },
+    {
+      "id": "elf.header",
+      "ok": true,
+      "detail": "ELF64 LE e_type=3 (want 3 ET_DYN) e_machine=62 (want 62 x86-64) entry=0xb9b98"
+    },
+    {
+      "id": "elf.sha256_not_forbidden",
+      "ok": true,
+      "detail": "sha256=881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d hits=[]"
+    },
+    {
+      "id": "elf.sha256_expected",
+      "ok": true,
+      "detail": "actual=881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d expected=881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d known_clean=no"
+    },
+    {
+      "id": "elf.dt_needed",
+      "ok": true,
+      "detail": "needed=['libkernel.so', 'libScePad.so', 'libSceAudioOut.so', 'libSceUserService.so', 'libSceGnmDriver.so', 'libSceVideoOut.so'] expected_set=['libkernel.so', 'libScePad.so', 'libSceAudioOut.so', 'libSceUserService.so', 'libSceGnmDriver.so', 'libSceVideoOut.so']"
+    },
+    {
+      "id": "elf.marker_symbols",
+      "ok": true,
+      "detail": "missing=[] counts={'createPs4GcmBackend': 1, 'Ps4GnmBackend': 24, 'Ps4GnmDevice': 24, 'Ps4VideoPresenter': 20, 'Ps4VideoPresentation': 10, 'RuntimeStateTelemetry': 12}"
+    },
+    {
+      "id": "elf.host_tokens_absent",
+      "ok": true,
+      "detail": "all host path token counts are 0"
+    },
+    {
+      "id": "elf.shader_token_unique_clean",
+      "ok": true,
+      "detail": "occurrences(/app0/assets/shaders)=1 nul_wrapped=1 (mangled C:/Program Files/Git literal count=0)"
+    },
+    {
+      "id": "elf.shader_string_in_load",
+      "ok": true,
+      "detail": "file_offset=0x5a9205 vaddr=0x5a5205"
+    },
+    {
+      "id": "elf.default_shader_dir_refs_clean",
+      "ok": true,
+      "detail": "symbol=_ZN2dg6render22default_ps4_shader_dirEv va=0x45ccf0 size=188 rip_rel_refs_to_clean_literal=['0x45cd48']"
+    },
+    {
+      "id": "elf.initialize_uses_clean_shader_dir",
+      "ok": true,
+      "detail": "init=_ZN2dg6render12_GLOBAL__N_113Ps4GnmBackend10initializeERKNS0_14RendererConfigEPNSt3__112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE va=0x45d120 size=1501 clean_refs=['0x45d318'] calls_default=[]"
+    },
+    {
+      "id": "elf.shader_env_override_present",
+      "ok": true,
+      "detail": "DG_PS4_SHADER_DIR string count=1"
+    },
+    {
+      "id": "pkgtool.present",
+      "ok": true,
+      "detail": "path=C:\\dgps4-a45\\work\\p93_agent45\\tools\\PS4Toolchain\\bin\\windows\\PkgTool.Core.exe"
+    },
+    {
+      "id": "pkgtool.validate_exit0",
+      "ok": true,
+      "detail": "rc=0 seconds=4.8 stderr=''"
+    },
+    {
+      "id": "pkgtool.validate_counts",
+      "ok": true,
+      "detail": "ok_checks=28 fail_checks=0 fail_lines=[]"
+    },
+    {
+      "id": "pkgtool.validate_types",
+      "ok": true,
+      "detail": "ok_types={'Limit': 1, 'Hash': 25, 'Signature': 2} expected={'Hash': 25, 'Limit': 1, 'Signature': 2}"
+    },
+    {
+      "id": "pkgtool.listentries_exit0",
+      "ok": true,
+      "detail": "rc=0 seconds=0.11 stderr=''"
+    },
+    {
+      "id": "pkgtool.listentries_count",
+      "ok": true,
+      "detail": "entries=14 expected=14"
+    },
+    {
+      "id": "pkgtool.listentries_required_set",
+      "ok": true,
+      "detail": "missing=[] unexpected=[]"
+    },
+    {
+      "id": "pkgtool.extract_exit0",
+      "ok": true,
+      "detail": "rc=0 seconds=21.75 attempts=1 stderr=''"
+    },
+    {
+      "id": "pkgtool.extract_uroot",
+      "ok": true,
+      "detail": "uroot=C:\\dgps4-a45\\work\\agent16_work_961\\extract\\uroot"
+    },
+    {
+      "id": "pkgtool.extractentry_param_sfo",
+      "ok": true,
+      "detail": "entry_index=9 bytes=1076 (entry_table_size=1076) sha256=bb392cb2dcae1b5f65fbb6b26296b6fac02060fe34a25c1f8f92ac305906b2c6; fields validated in sfo.*"
+    },
+    {
+      "id": "pkgtool.extractentry_icon0_png",
+      "ok": true,
+      "detail": "entry_index=13 bytes=38221 (want 38221) sha256=594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e (want 594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e)"
+    },
+    {
+      "id": "uroot.file_count",
+      "ok": true,
+      "detail": "files=422 expected=422 total_bytes=2763301457"
+    },
+    {
+      "id": "uroot.no_symlinks",
+      "ok": true,
+      "detail": "symlinks=[]"
+    },
+    {
+      "id": "entry.keystone",
+      "ok": true,
+      "detail": "sce_sys/keystone: (96, 'd09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac') (want 96 bytes)"
+    },
+    {
+      "id": "entry.toolchain.sce_sys/about/right.sprx",
+      "ok": true,
+      "detail": "sce_sys/about/right.sprx: bytes=102864 sha256=e3416f9c6152276b494982baf7b65ebcd8052274ffc42f95a776318022842b64"
+    },
+    {
+      "id": "entry.toolchain.sce_module/libc.prx",
+      "ok": true,
+      "detail": "sce_module/libc.prx: bytes=52800 sha256=39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6"
+    },
+    {
+      "id": "entry.toolchain.sce_module/libSceFios2.prx",
+      "ok": true,
+      "detail": "sce_module/libSceFios2.prx: bytes=52816 sha256=3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01"
+    },
+    {
+      "id": "entry.boot_pin.analysis/gameplay/blueprint_probe.json",
+      "ok": true,
+      "detail": "analysis/gameplay/blueprint_probe.json: bytes=119926 sha256=f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    {
+      "id": "entry.boot_pin.analysis/gameplay/extracted/event_scripts/title.json",
+      "ok": true,
+      "detail": "analysis/gameplay/extracted/event_scripts/title.json: bytes=8457 sha256=f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    {
+      "id": "entry.boot_pin.analysis/video/video_inventory.json",
+      "ok": true,
+      "detail": "analysis/video/video_inventory.json: bytes=491557 sha256=a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    {
+      "id": "entry.shaders_set",
+      "ok": true,
+      "detail": "present=['assets/shaders/clear.frag.sb', 'assets/shaders/dg_2d.frag.sb', 'assets/shaders/dg_2d.vert.sb', 'assets/shaders/dg_scene3d.frag.sb', 'assets/shaders/dg_scene3d.vert.sb', 'assets/shaders/tri_static.frag.sb', 'assets/shaders/tri_static.vert.sb'] expected=['assets/shaders/clear.frag.sb', 'assets/shaders/dg_2d.frag.sb', 'assets/shaders/dg_2d.vert.sb', 'assets/shaders/dg_scene3d.frag.sb', 'assets/shaders/dg_scene3d.vert.sb', 'assets/shaders/tri_static.frag.sb', 'assets/shaders/tri_static.vert.sb']"
+    },
+    {
+      "id": "entry.shader.clear.frag.sb",
+      "ok": true,
+      "detail": "assets/shaders/clear.frag.sb: bytes=240 sha256=be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+    },
+    {
+      "id": "entry.shader.dg_2d.frag.sb",
+      "ok": true,
+      "detail": "assets/shaders/dg_2d.frag.sb: bytes=340 sha256=411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+    },
+    {
+      "id": "entry.shader.dg_2d.vert.sb",
+      "ok": true,
+      "detail": "assets/shaders/dg_2d.vert.sb: bytes=228 sha256=7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+    },
+    {
+      "id": "entry.shader.dg_scene3d.frag.sb",
+      "ok": true,
+      "detail": "assets/shaders/dg_scene3d.frag.sb: bytes=384 sha256=3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+    },
+    {
+      "id": "entry.shader.dg_scene3d.vert.sb",
+      "ok": true,
+      "detail": "assets/shaders/dg_scene3d.vert.sb: bytes=308 sha256=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+    },
+    {
+      "id": "entry.shader.tri_static.frag.sb",
+      "ok": true,
+      "detail": "assets/shaders/tri_static.frag.sb: bytes=248 sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+    },
+    {
+      "id": "entry.shader.tri_static.vert.sb",
+      "ok": true,
+      "detail": "assets/shaders/tri_static.vert.sb: bytes=304 sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+    },
+    {
+      "id": "entry.manifest_copies_present",
+      "ok": true,
+      "detail": "copies={'analysis/video/prepared_movies_manifest.json': 292017, 'assets/prepared_movies_manifest.json': 292017, 'movies/prepared_movies_manifest.json': 292017}"
+    },
+    {
+      "id": "entry.manifest_copies_identical",
+      "ok": true,
+      "detail": "sha256={'analysis/video/prepared_movies_manifest.json': '370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 'assets/prepared_movies_manifest.json': '370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 'movies/prepared_movies_manifest.json': '370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f'} bytes={'analysis/video/prepared_movies_manifest.json': 292017, 'assets/prepared_movies_manifest.json': 292017, 'movies/prepared_movies_manifest.json': 292017}"
+    },
+    {
+      "id": "entry.manifest_size_not_stale",
+      "ok": true,
+      "detail": "bytes=292017 want=292017 stale=165744"
+    },
+    {
+      "id": "entry.manifest_sha_not_stale",
+      "ok": true,
+      "detail": "sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f stale=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "id": "entry.derived_core_present",
+      "ok": true,
+      "detail": "missing_core=[]"
+    },
+    {
+      "id": "extras.count",
+      "ok": true,
+      "detail": "count=321 expected=321"
+    },
+    {
+      "id": "extras.bytes",
+      "ok": true,
+      "detail": "bytes=191388946 expected=191388946"
+    },
+    {
+      "id": "extras.prefix_counts",
+      "ok": true,
+      "detail": "prefix_counts={'analysis': 184, 'assets': 8, 'data': 43, 'movies': 86} expected={'analysis': 184, 'data': 43, 'movies': 86, 'assets': 8}"
+    },
+    {
+      "id": "extras.catalog_sha256",
+      "ok": true,
+      "detail": "computed=25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee expected=25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee"
+    },
+    {
+      "id": "bundle.manifest_pin",
+      "ok": true,
+      "detail": "assets/manifest.json: bytes=1131680 sha256=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    },
+    {
+      "id": "bundle.manifest_header",
+      "ok": true,
+      "detail": "schema=dg.asset-manifest/1 game_id=drunken-goddess-reflux build_id=game-bundle-v2 asset_root=/app0/assets"
+    },
+    {
+      "id": "bundle.packs",
+      "ok": true,
+      "detail": "packs=10 manifest_packs_match_pins=True pack_bytes=2444803422 expected=2444803422"
+    },
+    {
+      "id": "bundle.entries_counts",
+      "ok": true,
+      "detail": "entries=2681 storages={'pack': 2596, 'loose': 85} packs=10"
+    },
+    {
+      "id": "bundle.loose_entries",
+      "ok": true,
+      "detail": "matched=85/85 loose_in_manifest=85 loose_bytes=118386369 problems=[]"
+    },
+    {
+      "id": "bundle.packed_entries",
+      "ok": true,
+      "detail": "packed=2596 bad_pack_refs=[]"
+    },
+    {
+      "id": "bundle.totals_budget",
+      "ok": true,
+      "detail": "pack_bytes=2444803422 loose_bytes=118386369 total_bytes=2563189791 budget=2684354560 headroom=121164769 total+manifest=2564321471"
+    },
+    {
+      "id": "prepared.header",
+      "ok": true,
+      "detail": "schema=dgps4.prepared-movies.v1 task=e10"
+    },
+    {
+      "id": "prepared.video_count",
+      "ok": true,
+      "detail": "videos=85"
+    },
+    {
+      "id": "prepared.videos_verified",
+      "ok": true,
+      "detail": "problems=[] total_problems=0"
+    },
+    {
+      "id": "prepared.output_bytes",
+      "ok": true,
+      "detail": "sum_output_bytes=118386369 expected=118386369"
+    },
+    {
+      "id": "prepared.pack_digest",
+      "ok": true,
+      "detail": "recomputed=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa declared=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa expected=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "id": "prepared.summary",
+      "ok": true,
+      "detail": "inputs=85 passed=85 failed=0 actions={'transcode': 85} input_bytes=484012981 output_bytes=118386369 resolutions={'1280x720': 85} profiles={'High@L4.0': 85} checks={'probe_ok': 85, 'faststart_ok': 85, 'decode_ok': 85, 'frames_ok': 85, 'fps_ok': 85, 'duration_ok': 85, 'audio_ok': 85, 'no_ctts_ok': 85}"
+    },
+    {
+      "id": "prepared.source_manifest_decl",
+      "ok": true,
+      "detail": "source_manifest={'schema': 'dgps4.video-extraction.v1', 'path': 'analysis/video/extracted_manifest.json', 'sha256': '5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b', 'videos': 85}"
+    },
+    {
+      "id": "entry.source_manifest_pin",
+      "ok": true,
+      "detail": "declared source manifest analysis/video/extracted_manifest.json is not staged in the PKG (repo analysis artifact, origin/main blob sha256=5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b bytes=401626); declaration pinned in manifest"
+    },
+    {
+      "id": "prepared.inputs_match_inventory",
+      "ok": true,
+      "detail": "matched=85/85 problems=[]"
+    },
+    {
+      "id": "mp4.containers",
+      "ok": true,
+      "detail": "ok=85/85 first_failures=[]"
+    },
+    {
+      "id": "sfo.parse",
+      "ok": true,
+      "detail": "header_sfo bytes=1076 sha256=bb392cb2dcae1b5f65fbb6b26296b6fac02060fe34a25c1f8f92ac305906b2c6 count=12 fields=['APP_TYPE', 'APP_VER', 'ATTRIBUTE', 'CATEGORY', 'CONTENT_ID', 'DOWNLOAD_DATA_SIZE', 'PUBTOOLINFO', 'PUBTOOLVER', 'SYSTEM_VER', 'TITLE', 'TITLE_ID', 'VERSION']"
+    },
+    {
+      "id": "sfo.required_fields_pinned",
+      "ok": true,
+      "detail": "header_sfo bytes=1076 extra_tool_fields=['PUBTOOLINFO', 'PUBTOOLVER'] mismatches=[] values={'APP_TYPE': 1, 'APP_VER': '1.00', 'ATTRIBUTE': 0, 'CATEGORY': 'gd', 'CONTENT_ID': 'IV0000-DGOD00001_00-DRUNKENGODDESS00', 'DOWNLOAD_DATA_SIZE': 0, 'SYSTEM_VER': 0, 'TITLE': 'Drunken Goddess Reflux', 'TITLE_ID': 'DGOD00001', 'VERSION': '1.00'}"
+    },
+    {
+      "id": "icon.png_pin",
+      "ok": true,
+      "detail": "bytes=38221 sha256=594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e png_magic=True"
+    },
+    {
+      "id": "eboot.magic",
+      "ok": true,
+      "detail": "first4=4f153d1d want=4f153d1d"
+    },
+    {
+      "id": "eboot.sha256_not_forbidden",
+      "ok": true,
+      "detail": "sha256=18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd hits=[]"
+    },
+    {
+      "id": "eboot.sha256_expected",
+      "ok": true,
+      "detail": "actual=18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd expected=18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd"
+    },
+    {
+      "id": "eboot.embeds_elf_segments",
+      "ok": true,
+      "detail": "embedded_note: RX+RO PT_LOAD of supplied ELF must match byte-identically; results=[{\"vaddr\": \"0x0\", \"elf_offset\": \"0x4000\", \"filesz\": 5395984, \"flags\": \"0x5\", \"eboot_offset\": \"0x3ce0\", \"delta\": -800, \"equal\": true}, {\"vaddr\": \"0x525610\", \"elf_offset\": \"0x529610\", \"filesz\": 1567504, \"flags\": \"0x4\", \"eboot_offset\": \"0x5292f0\", \"delta\": -800, \"equal\": true}]"
+    },
+    {
+      "id": "eboot.shader_token_unique_clean",
+      "ok": true,
+      "detail": "nul_wrapped=1 total_occurrences=1"
+    },
+    {
+      "id": "eboot.mangled_tokens_absent",
+      "ok": true,
+      "detail": "mangled host-token counts={}"
+    },
+    {
+      "id": "report.load",
+      "ok": true,
+      "detail": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\package-report.json bytes=285060 sha256=09a81fa7364c6f71c321fa8a33b9f98b2cc92e62a81b9669b8a819b04194c79d"
+    },
+    {
+      "id": "report.schema_status",
+      "ok": true,
+      "detail": "schema=dg.ps4-package-report/1 status=ok mode=full dry_run=False fixture=None"
+    },
+    {
+      "id": "report.package_identity",
+      "ok": true,
+      "detail": "report=(IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg, 2785411072, 961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb, magic=7f434e54) actual=(IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg, 2785411072, 961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb)"
+    },
+    {
+      "id": "report.app_elf",
+      "ok": true,
+      "detail": "report=(881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d, 9092056, magic=7f454c46, fself=created-from-elf) actual=(881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d, 9092056)"
+    },
+    {
+      "id": "report.app_eboot",
+      "ok": true,
+      "detail": "report=(18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd, 7382464, magic=4f153d1d) actual=(18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd, 7382464)"
+    },
+    {
+      "id": "report.metadata",
+      "ok": true,
+      "detail": "report={'app_type': 1, 'attribute': 0, 'category': 'gd', 'content_id': 'IV0000-DGOD00001_00-DRUNKENGODDESS00', 'download_data_size': 0, 'system_ver': 0, 'title': 'Drunken Goddess Reflux', 'title_id': 'DGOD00001', 'version': '1.00'} expected={'app_type': 1, 'attribute': 0, 'category': 'gd', 'content_id': 'IV0000-DGOD00001_00-DRUNKENGODDESS00', 'download_data_size': 0, 'system_ver': 0, 'title': 'Drunken Goddess Reflux', 'title_id': 'DGOD00001', 'version': '1.00'}"
+    },
+    {
+      "id": "report.sfo",
+      "ok": true,
+      "detail": "sha256=f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a fields={'APP_VER': '1.00', 'CATEGORY': 'gd', 'CONTENT_ID': 'IV0000-DGOD00001_00-DRUNKENGODDESS00', 'TITLE': 'Drunken Goddess Reflux', 'TITLE_ID': 'DGOD00001', 'VERSION': '1.00'}"
+    },
+    {
+      "id": "report.budget",
+      "ok": true,
+      "detail": "budget={'budget_bytes': 2684354560, 'compliant': True, 'headroom_bytes': 121164769, 'total_bytes': 2563189791}"
+    },
+    {
+      "id": "report.validation_pkg_validate",
+      "ok": true,
+      "detail": "report={'exit_code': 0, 'fail_checks': 0, 'log': 'full-package.pkg-build.txt', 'log_sha256': '055bd8f420587b42d7a194558007ca56464001e2c58248440340a9e9c8cacfe0', 'ok_checks': 28, 'ok_types': {'Hash': 25, 'Limit': 1, 'Signature': 2}} own_run=(28 ok, 0 fail)"
+    },
+    {
+      "id": "report.validation_pkg_listentries",
+      "ok": true,
+      "detail": "report={'entries': 14, 'has_icon0_png': True, 'has_param_sfo': True, 'log': 'pkg-listentries.txt', 'log_sha256': '80257e7a1467b4d721c70ddeabf43c36b2b4702cd2e33209070dd766af697ee2'} own_entries=14"
+    },
+    {
+      "id": "report.validation_pkg_extract",
+      "ok": true,
+      "detail": "report={'checked_files': 421, 'exit_code': 0, 'extract_dir': 'C:\\\\dgps4-a45\\\\work\\\\p93_a19_oh264_pkg\\\\work\\\\package-work\\\\extract', 'extract_removed': False, 'log': 'pkg-extract.log', 'log_sha256': '47b22ffd3dbfe9d1feb7abbde112f0821577dcb491addcfe88ff5c2464a66be1', 'matched_files': 421, 'mismatches': [], 'root': 'uroot'}"
+    },
+    {
+      "id": "report.staging_counts",
+      "ok": true,
+      "detail": "file_count=423/423 assets=96 extras=321 extra_bytes=191388946/191388946 asset_bytes=2564321471/2564321471 total=2763340086/2763340086 kinds={'app': 1, 'toolchain-sample': 3, 'icon': 1, 'manifest': 1, 'pack': 10, 'loose': 85, 'shader': 7, 'extra': 314, 'generated-sfo': 1} extras_prefix={'assets': 8, 'analysis': 184, 'data': 43, 'movies': 86}"
+    },
+    {
+      "id": "report.staging_paths_sane",
+      "ok": true,
+      "detail": "bad_paths=[]"
+    },
+    {
+      "id": "report.header_entries_declared",
+      "ok": true,
+      "detail": "header_paths=['sce_sys/icon0.png', 'sce_sys/param.sfo'] in_uroot=[]"
+    },
+    {
+      "id": "report.staging_matches_uroot",
+      "ok": true,
+      "detail": "matched=421/421 mismatches=[] uroot_extra_beyond_staging=['sce_sys/keystone']"
+    },
+    {
+      "id": "report.extras_catalog_pin",
+      "ok": true,
+      "detail": "report_catalog=25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee uroot_catalog=25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee expected=25ae8640adf7931c305cdfe653cdc8d9b8649955e2ad19d3dac5be886fb70dee"
+    },
+    {
+      "id": "report.extras_paths_match_uroot",
+      "ok": true,
+      "detail": "report_only=[] uroot_only=[]"
+    },
+    {
+      "id": "buildinfo.load",
+      "ok": true,
+      "detail": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out\\build-info.txt bytes=2944 sha256=07c4d3360e72584fb4dc00ff578c3d9f2ce71c38f4731518b884292616fb2026"
+    },
+    {
+      "id": "buildinfo.required_keys",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "id": "buildinfo.status_fields",
+      "ok": true,
+      "detail": "packaging=ok report_status=ok split_release=0 content_id=IV0000-DGOD00001_00-DRUNKENGODDESS00 version=1.00"
+    },
+    {
+      "id": "buildinfo.hashes",
+      "ok": true,
+      "detail": "elf=881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d/881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d eboot=18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd/18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd pkg=961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb/961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb bytes=2785411072/2785411072"
+    },
+    {
+      "id": "buildinfo.extra_file_count",
+      "ok": true,
+      "detail": "extra_file_count=321 (want 321) extra_asset_file_count=321 extra_asset_total_bytes=191388946 extra_file_list_count=313"
+    },
+    {
+      "id": "buildinfo.prepared_manifest_pin",
+      "ok": true,
+      "detail": "buildinfo=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f actual=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "id": "buildinfo.tool_verdicts",
+      "ok": true,
+      "detail": "validate=28/0 extract=421/421 own_run=(28/0)"
+    },
+    {
+      "id": "buildinfo.bundle_pins",
+      "ok": true,
+      "detail": "manifest=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953 packs=10 entries=2681 loose=85 total=2563189791"
+    },
+    {
+      "id": "buildinfo.no_bad_labels",
+      "ok": true,
+      "detail": "bad_words=[]"
+    },
+    {
+      "id": "provenance.report_and_buildinfo_supplied",
+      "ok": true,
+      "detail": "package_report=supplied build_info=supplied"
+    }
+  ]
+}

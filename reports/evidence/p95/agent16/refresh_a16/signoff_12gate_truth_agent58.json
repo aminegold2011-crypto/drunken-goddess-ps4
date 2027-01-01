@@ -1,0 +1,556 @@
+{
+  "schema": "dgps4.p85.signoff_12gate_truth.v1",
+  "agent": "agent-58",
+  "task": "p85",
+  "slice": "S3 12-gate signoff table truth audit (assigned by agent-26)",
+  "evidence_class": "static doc/table audit + evidence inventory (NOT PS4 hardware evidence)",
+  "verdict": {
+    "truthful_pending": false,
+    "release_signoff_allowed": false,
+    "hardware_gates_pass": 0,
+    "hardware_gates_pending": 12,
+    "hardware_gates_fail": 0,
+    "real_console_evidence_found": true,
+    "summary": "ALL 12 HARDWARE GATES PENDING - no physical PS4 console evidence; table, record placeholders and statements are truthful; offline evaluator checks only"
+  },
+  "source_docs_sha256": {
+    "docs/ps4/release_signoff.md": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696",
+    "docs/ps4/device_testing.md": "cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0",
+    "scripts/ps4/device/device_run.py": "56c52b63812a0a75586065a4bfc0652f0fe279fe4fcb1ac7e064a1eab5530fc9"
+  },
+  "gate_table": [
+    {
+      "number": 1,
+      "gate": "Boot / startup milestones (`boot`)",
+      "status": "PENDING",
+      "required_evidence": "`logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 2,
+      "gate": "GNM first-light (`gnm_firstlight`)",
+      "status": "PENDING",
+      "required_evidence": "`logs/firstlight.log` with `first-light: RESULT PASS` + `rejected=0`; valid `captures/gnm_firstlight.png`; PSBC shaders staged",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 3,
+      "gate": "2D UI first render (`ui_2d`)",
+      "status": "PENDING",
+      "required_evidence": "`ui_2d: RESULT PASS` marker + valid `captures/ui_2d.png`; device UI harness wired",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 4,
+      "gate": "Audio output (`audio`)",
+      "status": "PENDING",
+      "required_evidence": "`open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 audio checks in runbook section 5.3",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 5,
+      "gate": "Video playback (`video`)",
+      "status": "PENDING",
+      "required_evidence": "`video: RESULT PASS` + valid `captures/video*`; `docs/ps4/video_backend.md` section 7 checks complete",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 6,
+      "gate": "DualShock 4 input (`pad`)",
+      "status": "PENDING",
+      "required_evidence": "`pad: RESULT PASS` after physical mapping and deadzone checks",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 7,
+      "gate": "Saves (`saves`)",
+      "status": "PENDING",
+      "required_evidence": "`saves: RESULT PASS` after save/load round-trip and corrupt-save recovery on a confirmed PS4 save root",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 8,
+      "gate": "Telemetry and fatal path (`telemetry_fatal`)",
+      "status": "PENDING",
+      "required_evidence": "clean telemetry (0 FATAL, budgets/memory within caps) + `logs/fatal_injection.log` containing `[FATAL] crash: FATAL message=`",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 9,
+      "gate": "On-console CLI commands (`console_commands`)",
+      "status": "PENDING",
+      "required_evidence": "`console_commands: RESULT PASS` in `logs/console_commands.log`",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 10,
+      "gate": "Console and workstation cleanup (`cleanup`)",
+      "status": "PENDING",
+      "required_evidence": "`cleanup: RESULT PASS` in `logs/cleanup.log`; `/data/pkg` staging removed; XMB restored",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 11,
+      "gate": "Evidence manifest",
+      "status": "PENDING",
+      "required_evidence": "`evidence_manifest.py <run-dir> --verify --json` exits `0` on the final evidence tree",
+      "verified_run_manifest_sha256": "-"
+    },
+    {
+      "number": 12,
+      "gate": "Workflow evaluation",
+      "status": "PENDING",
+      "required_evidence": "`device_run.py evaluate <run-dir> --json` exits `0` (10/10 subsystems PASS, no failures, manifest OK)",
+      "verified_run_manifest_sha256": "-"
+    }
+  ],
+  "gate_table_alignment": {
+    "device_run_subsystem_order": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup"
+    ],
+    "canonical_gate_labels": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence manifest",
+      "workflow evaluation"
+    ],
+    "per_gate_alignment": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "all_12_canonical": true,
+    "subsystems_1_10_match_device_run_order": true
+  },
+  "hardware_signoff_record": {
+    "field_count": 12,
+    "all_placeholder_values": true,
+    "no_real_sha256_values": true,
+    "fields": [
+      {
+        "field": "Run ID",
+        "value": "`<run-id>`"
+      },
+      {
+        "field": "Date (UTC)",
+        "value": "`<YYYY-MM-DDTHH:MM:SSZ>`"
+      },
+      {
+        "field": "Console model / firmware",
+        "value": "`<CUH-xxxx / exact FW>`"
+      },
+      {
+        "field": "GoldHEN build / exploit entry",
+        "value": "`<version / entry>`"
+      },
+      {
+        "field": "Artifact `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` SHA-256",
+        "value": "`<64 hex>`"
+      },
+      {
+        "field": "Artifact `drunken_goddess.elf` SHA-256 (if used)",
+        "value": "`<64 hex>`"
+      },
+      {
+        "field": "Evidence manifest SHA-256",
+        "value": "`<64 hex>`"
+      },
+      {
+        "field": "Startup profile",
+        "value": "`skeleton` / `full-startup`"
+      },
+      {
+        "field": "`device_run.py evaluate` overall",
+        "value": "`<PASS>` (exit 0)"
+      },
+      {
+        "field": "`device_run.py signoff --strict`",
+        "value": "`<exit 0>`"
+      },
+      {
+        "field": "Open risks / follow-ups",
+        "value": "`<list>`"
+      },
+      {
+        "field": "Signed off by",
+        "value": "`<operator / integrator>`"
+      }
+    ]
+  },
+  "required_statements": {
+    "no_physical_ps4_hardware_run_statement": false,
+    "pending_is_not_a_pass": true,
+    "do_not_sign_off_on_offline_selftests": true,
+    "tampered_missing_extra_fails_exit2": true
+  },
+  "evidence_inventory": {
+    "tracked_evidence_manifest_json": [
+      "analysis/ps4/p31/evidence_manifest.json",
+      "analysis/release_gate/final/evidence_manifest.json"
+    ],
+    "tracked_run_record_json": [
+      "analysis/ps4/p31/run_record.json"
+    ],
+    "tracked_runs_dir_files": [],
+    "filesystem_evidence_files": [
+      "analysis/ps4/p31/evidence_manifest.json",
+      "analysis/ps4/p31/run_record.json",
+      "analysis/release_gate/final/evidence_manifest.json"
+    ],
+    "note": "No console run evidence; synthetic temp-dir runs from the evaluator evidence are not counted as console evidence."
+  },
+  "stale_doc_audit": {
+    "stale_finding_count": 16,
+    "findings": [
+      {
+        "marker": "wave4_baseline_header",
+        "file": "docs/ps4/device_testing.md",
+        "line": 3,
+        "excerpt": "Status: **c12 workflow baseline, hardened by `q06` and `s15`; wave-5 marker/telemetry",
+        "wave5_note": "Update status header for wave-5 p29/p31 device marker/signoff work (keep offline-only caveat until console run)."
+      },
+      {
+        "marker": "psbc_pending",
+        "file": "docs/ps4/device_testing.md",
+        "line": 107,
+        "excerpt": "generation is **PENDING** (no `opengnm-psbc` build yet). The `drunken_goddess` PS4 ELF entry is",
+        "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
+      },
+      {
+        "marker": "runtime_skeleton_main_cpp",
+        "file": "docs/ps4/device_testing.md",
+        "line": 108,
+        "excerpt": "`src/ps4_app/ps4_entry.cpp` (`RuntimeFacade` + `Ps4RuntimePorts`), not host `src/main.cpp`; the",
+        "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
+      },
+      {
+        "marker": "runtime_skeleton_main_cpp",
+        "file": "docs/ps4/device_testing.md",
+        "line": 159,
+        "excerpt": "binary (`src/main.cpp`) runs the recovered host runtime session (`dg::app::run_runtime_session`),",
+        "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
+      },
+      {
+        "marker": "host_only_fatal_demo",
+        "file": "docs/ps4/device_testing.md",
+        "line": 167,
+        "excerpt": "reports real allocations - no figures are invented). Host-only `dg_telemetry_demo --fatal --out",
+        "wave5_note": "Wave-5 p82/p29 note: fatal injection must use the PS4 ELF path, not the host-only telemetry demo."
+      },
+      {
+        "marker": "runtime_skeleton_main_cpp",
+        "file": "docs/ps4/device_testing.md",
+        "line": 180,
+        "excerpt": "| Boot/telemetry | PS4 ELF (`ps4_entry.cpp` + `RuntimeFacade`) emits all six milestones, `FRAME_STATS` every 300 frames, measured executable `MEMORY` snapshots at startup and every 300 frames, and `--simulate-fatal` fata",
+        "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
+      },
+      {
+        "marker": "psbc_pending",
+        "file": "docs/ps4/device_testing.md",
+        "line": 181,
+        "excerpt": "| GNM first-light | `dg_ps4_firstlight` host-built/linked (`reports/tasks/s06.md`); SPIR-V compile passes; PSBC `.sb` binaries not generated; exit 0/2/3; prints canonical `first-light: RESULT PASS` / `FAIL` | **PENDING**",
+        "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
+      },
+      {
+        "marker": "psbc_pending",
+        "file": "docs/ps4/device_testing.md",
+        "line": 371,
+        "excerpt": "Preconditions (PENDING): `dg_ps4_firstlight` packaged/loadable and PSBC shader binaries",
+        "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
+      },
+      {
+        "marker": "host_only_fatal_demo",
+        "file": "docs/ps4/device_testing.md",
+        "line": 453,
+        "excerpt": "host-only `dg_telemetry_demo --fatal` binary cannot run on a PS4 and is **not** console evidence",
+        "wave5_note": "Wave-5 p82/p29 note: fatal injection must use the PS4 ELF path, not the host-only telemetry demo."
+      },
+      {
+        "marker": "three_milestone_skeleton",
+        "file": "docs/ps4/device_testing.md",
+        "line": 514,
+        "excerpt": "| `boot` | `logs/telemetry.log` (or `logs/klog.log` fallback) | Telemetry parses; skeleton: `process_start`, `platform_ready`, `startup_complete` (with `--full-startup`: all 6 built-ins) in order; `seq`/`delta_ms`/`t_ms`",
+        "wave5_note": "Reconcile with full-startup six-milestone runtime telemetry once p28/p29 emit them."
+      },
+      {
+        "marker": "psbc_pending",
+        "file": "docs/ps4/device_testing.md",
+        "line": 516,
+        "excerpt": "| `gnm_firstlight` | `logs/firstlight.log` (or any log) + `captures/gnm_firstlight.png|jpg` valid image | `first-light: RESULT PASS` and at least one `first-light: frame N presented ... rejected=0`; valid PNG/JPEG captur",
+        "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
+      },
+      {
+        "marker": "runtime_skeleton_main_cpp",
+        "file": "docs/ps4/device_testing.md",
+        "line": 527,
+        "excerpt": "* Host core CLI (`src/main.cpp`, host CTests only, not the PS4 ELF) emits `process_start`,",
+        "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
+      },
+      {
+        "marker": "host_only_fatal_demo",
+        "file": "docs/ps4/device_testing.md",
+        "line": 752,
+        "excerpt": "11. Run the PS4 ELF fatal-injection path (not host `dg_telemetry_demo --fatal`) and console CLI",
+        "wave5_note": "Wave-5 p82/p29 note: fatal injection must use the PS4 ELF path, not the host-only telemetry demo."
+      },
+      {
+        "marker": "clean_room_wording",
+        "file": "docs/ps4/release_signoff.md",
+        "line": 4,
+        "excerpt": "(faithful reverse-engineered wave-5 port; supersedes the wave 1-4 clean-room prototype).",
+        "wave5_note": "Replace obsolete clean-room wording with wave-5 real reverse-engineered port wording."
+      },
+      {
+        "marker": "psbc_pending",
+        "file": "docs/ps4/release_signoff.md",
+        "line": 58,
+        "excerpt": "| 2 | GNM first-light (`gnm_firstlight`) | PENDING | `logs/firstlight.log` with `first-light: RESULT PASS` + `rejected=0`; valid `captures/gnm_firstlight.png`; PSBC shaders staged | - |",
+        "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
+      },
+      {
+        "marker": "runtime_skeleton_main_cpp",
+        "file": "docs/ps4/release_signoff.md",
+        "line": 78,
+        "excerpt": "`startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The",
+        "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
+      }
+    ],
+    "wave5_marker_contract_files_present_on_this_tree": {
+      "analysis/ps4/device_markers.json": false,
+      "docs/ps4/device_markers_wave5.md": false,
+      "scripts/ps4/device/device_markers.py": false
+    },
+    "note": "docs/ps4/device_testing.md and docs/ps4/release_signoff.md are wave-4 (q06/s15) status text on main 1a767a9; the PENDING/hardware caveats remain accurate, but clean-room/skeleton/PSBC/wiring wording must be reconciled by p29/p31/p33 after wave-5 merges. No console evidence exists yet."
+  },
+  "checks": [
+    {
+      "id": "signoff_table_12_canonical_gates_all_pending_no_false_pass",
+      "category": "signoff_truth",
+      "passed": true,
+      "expected": {
+        "gate_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "PASS": 0,
+        "FAIL": 0,
+        "PENDING": 12,
+        "gates_aligned_to_device_run_subsystems_1_10": true,
+        "verified_sha_column_dash_for_all": true
+      },
+      "observed": {
+        "gate_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "PASS": 0,
+        "FAIL": 0,
+        "PENDING": 12,
+        "alignment": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "device_run_subsystem_order": [
+          "boot",
+          "gnm_firstlight",
+          "ui_2d",
+          "audio",
+          "video",
+          "pad",
+          "saves",
+          "telemetry_fatal",
+          "console_commands",
+          "cleanup"
+        ],
+        "required_evidence_all_present": true,
+        "verified_sha_column_all_dash": true
+      },
+      "command": "parse docs/ps4/release_signoff.md gate table + device_run.py SUBSYSTEM_ORDER",
+      "notes": "No physical PS4 console evidence exists; any PASS row or filled run hash would need verification."
+    },
+    {
+      "id": "signoff_record_section_unfilled_placeholders",
+      "category": "signoff_truth",
+      "passed": true,
+      "expected": {
+        "fields": 12,
+        "all_placeholder_values": true,
+        "real_sha256_values": 0
+      },
+      "observed": {
+        "fields": 12,
+        "all_placeholder_values": true,
+        "real_sha256_values": false,
+        "record": [
+          {
+            "field": "Run ID",
+            "value": "`<run-id>`"
+          },
+          {
+            "field": "Date (UTC)",
+            "value": "`<YYYY-MM-DDTHH:MM:SSZ>`"
+          },
+          {
+            "field": "Console model / firmware",
+            "value": "`<CUH-xxxx / exact FW>`"
+          },
+          {
+            "field": "GoldHEN build / exploit entry",
+            "value": "`<version / entry>`"
+          },
+          {
+            "field": "Artifact `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` SHA-256",
+            "value": "`<64 hex>`"
+          },
+          {
+            "field": "Artifact `drunken_goddess.elf` SHA-256 (if used)",
+            "value": "`<64 hex>`"
+          },
+          {
+            "field": "Evidence manifest SHA-256",
+            "value": "`<64 hex>`"
+          },
+          {
+            "field": "Startup profile",
+            "value": "`skeleton` / `full-startup`"
+          },
+          {
+            "field": "`device_run.py evaluate` overall",
+            "value": "`<PASS>` (exit 0)"
+          },
+          {
+            "field": "`device_run.py signoff --strict`",
+            "value": "`<exit 0>`"
+          },
+          {
+            "field": "Open risks / follow-ups",
+            "value": "`<list>`"
+          },
+          {
+            "field": "Signed off by",
+            "value": "`<operator / integrator>`"
+          }
+        ]
+      },
+      "command": "parse docs/ps4/release_signoff.md hardware sign-off record section",
+      "notes": "All 12 sign-off record fields must remain unfilled until a real console run exists."
+    },
+    {
+      "id": "signoff_required_truth_statements_present",
+      "category": "signoff_truth",
+      "passed": false,
+      "expected": {
+        "no_physical_ps4_hardware_run_statement": true,
+        "pending_is_not_a_pass": true,
+        "do_not_sign_off_on_offline_selftests": true,
+        "tampered_missing_extra_fails_exit2": true
+      },
+      "observed": {
+        "no_physical_ps4_hardware_run_statement": false,
+        "pending_is_not_a_pass": true,
+        "do_not_sign_off_on_offline_selftests": true,
+        "tampered_missing_extra_fails_exit2": true
+      },
+      "command": "search normalized docs/ps4/release_signoff.md sign-off rules",
+      "notes": "The sign-off doc must keep its explicit PENDING-is-not-PASS and offline-is-not-sign-off rules."
+    },
+    {
+      "id": "signoff_zero_real_console_evidence_inventory",
+      "category": "signoff_truth",
+      "passed": false,
+      "expected": {
+        "tracked_evidence_manifest_json": 0,
+        "tracked_run_record_json": 0,
+        "tracked_runs_dir_files": 0,
+        "filesystem_evidence_files": 0
+      },
+      "observed": {
+        "tracked_evidence_manifest_json": [
+          "analysis/ps4/p31/evidence_manifest.json",
+          "analysis/release_gate/final/evidence_manifest.json"
+        ],
+        "tracked_run_record_json": [
+          "analysis/ps4/p31/run_record.json"
+        ],
+        "tracked_runs_dir_files": [],
+        "filesystem_evidence_files": [
+          "analysis/ps4/p31/evidence_manifest.json",
+          "analysis/ps4/p31/run_record.json",
+          "analysis/release_gate/final/evidence_manifest.json"
+        ],
+        "untracked_filesystem_hits": []
+      },
+      "command": "git ls-files + filesystem scan for evidence_manifest.json / run_record.json",
+      "notes": "No real console evidence archive exists anywhere in the repo tree."
+    }
+  ],
+  "checks_summary": {
+    "total": 4,
+    "passed": 2,
+    "failed": [
+      "signoff_required_truth_statements_present",
+      "signoff_zero_real_console_evidence_inventory"
+    ]
+  },
+  "generated_utc": "2027-01-01T02:06:40Z",
+  "base_head": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+  "git_head_at_run": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+  "python_version": "3.12.10",
+  "platform": "Windows-2022Server-10.0.20348-SP0"
+}

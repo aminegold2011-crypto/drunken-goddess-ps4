@@ -1,0 +1,580 @@
+{
+  "schema": "dgps4.p95.evidence-refresh-run.v1",
+  "generated_utc": "2027-01-01T01:41:29Z",
+  "tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+  "tool_sha256": "8be7ca933f2b329bdf8f1fef937310083bacce0e90f11635229d4a89bea5779d",
+  "tree": {
+    "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "branch": "HEAD",
+    "dirty_at_start": false,
+    "tree_label": "a16-4bf6eace"
+  },
+  "argv": [
+    "p95_refresh_final_evidence_agent4.py",
+    "--repo-root",
+    ".",
+    "--out-dir",
+    "analysis/release_gate/p95_agent16_final",
+    "--tree-label",
+    "a16-4bf6eace",
+    "--build-dir",
+    "C:\\dgps4-a16\\work\\p95_a16_build",
+    "--run-gate",
+    "--verdict-out",
+    "C:\\dgps4-a16\\work\\p95_a16_ev\\final_verdict.json"
+  ],
+  "options": {
+    "skip_host_build": false,
+    "skip_validate_repo_quick": false,
+    "p31_full_tests": false
+  },
+  "steps": [
+    {
+      "step": "git_revparse_HEAD",
+      "argv": [
+        "git",
+        "-C",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf",
+        "rev-parse",
+        "HEAD"
+      ],
+      "rc": 0,
+      "duration_s": 0.062,
+      "timeout_s": 60,
+      "error": null,
+      "stdout_tail": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "stderr_tail": ""
+    },
+    {
+      "step": "git_revparse_abbrevref",
+      "argv": [
+        "git",
+        "-C",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf",
+        "rev-parse",
+        "--abbrev-ref",
+        "HEAD"
+      ],
+      "rc": 0,
+      "duration_s": 0.016,
+      "timeout_s": 60,
+      "error": null,
+      "stdout_tail": "HEAD",
+      "stderr_tail": ""
+    },
+    {
+      "step": "git_status_porcelain",
+      "argv": [
+        "git",
+        "-C",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf",
+        "status",
+        "--porcelain"
+      ],
+      "rc": 0,
+      "duration_s": 0.484,
+      "timeout_s": 60,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "git_refs",
+      "argv": [
+        "git",
+        "-C",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf",
+        "for-each-ref",
+        "--format=%(refname:short) %(objectname)",
+        "refs/heads",
+        "refs/remotes/origin"
+      ],
+      "rc": 0,
+      "duration_s": 1.281,
+      "timeout_s": 60,
+      "error": null,
+      "stdout_tail": "agent-16/help-p95 71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97\nmain 71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97\norigin 71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97\norigin/agent-1/a01 8516893c04dd554aaef92c869384feeac5d1dc43\norigin/agent-1/help-p16 3ea13d8c0650202810332f55a7b1c0b022bf792d\norigin/agent-1/help-p2...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "host_build",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/build_host.ps1",
+        "-Clean",
+        "-Config",
+        "Release",
+        "-CxxStandard",
+        "20",
+        "-Generator",
+        "Ninja",
+        "-BuildDir",
+        "C:\\dgps4-a16\\work\\p95_a16_build"
+      ],
+      "rc": 0,
+      "duration_s": 743.953,
+      "timeout_s": 2400,
+      "error": null,
+      "stdout_tail": "== configure ==\n-- The CXX compiler identification is GNU 14.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: C:/mingw64/bin/c++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- dg_video: FF...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "p34_python_tests",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/ps4",
+        "-p",
+        "test_p34_*.py",
+        "-v"
+      ],
+      "rc": 1,
+      "duration_s": 0.735,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": "test_auxiliary_controls_three_runs_each (test_p34_compare.P34CommittedEvidenceTests.test_auxiliary_controls_three_runs_each) ... ok\ntest_before_after_improves_and_budgets_clear (test_p34_compare.P34CommittedEvidenceTests.test_before_after_improves_and_budgets_clear) ... ok\ntest_frame_pacing_headroom..."
+    },
+    {
+      "step": "agent51_live_release_tests",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/ps4",
+        "-p",
+        "test_live_release_verifier_agent51.py",
+        "-v"
+      ],
+      "rc": 0,
+      "duration_s": 0.171,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": "test_checks_counter (test_live_release_verifier_agent51.JoinAndManifestTests.test_checks_counter) ... ok\ntest_join_and_tamper (test_live_release_verifier_agent51.JoinAndManifestTests.test_join_and_tamper) ... ok\ntest_manifest_detects_pinned_pack_mismatch (test_live_release_verifier_agent51.JoinAndMa..."
+    },
+    {
+      "step": "agent56_bundle_tests",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/ps4",
+        "-p",
+        "test_verify_bundle_release_agent56.py",
+        "-v"
+      ],
+      "rc": 0,
+      "duration_s": 1.704,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": "test_cli_rejects_missing_inputs (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_cli_rejects_missing_inputs) ... error: --flat-dir not found: C:\\Users\\RDP\\AppData\\Local\\Temp\\agent56_vbr_fmyvao7u\\nope\nerror: --release-json not found: C:\\Users\\RDP\\AppData\\Local\\Temp\\agent56_vbr_fmyvao..."
+    },
+    {
+      "step": "validate_repo_quick",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ci/validate_repo.py",
+        "--quick",
+        "--json-out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\validate_repo_quick.json"
+      ],
+      "rc": 1,
+      "duration_s": 727.125,
+      "timeout_s": 1200,
+      "error": null,
+      "stdout_tail": "validate_repo: root=. python=3.12.10 mode=quick checks=45\n\n[PASS] py-compile                     436 Python files compiled (6.43s)\n[FAIL] json-files                     1 JSON/JSONL error(s) (1.69s)\n    | analysis/parity/p89_live_capture_a34/run_config.json: JSONDecodeError: Unexpected UTF-8 BOM (de...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "p34_compare",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/perf/p34_compare.py",
+        "--runs-dir",
+        "analysis/perf/p34_runs",
+        "--repo-root",
+        ".",
+        "--json-out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\p34_opt_recheck.json",
+        "--md-out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\_p34_opt_recheck.md",
+        "--quiet"
+      ],
+      "rc": 0,
+      "duration_s": 0.125,
+      "timeout_s": 180,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "release_truth_gate",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ci/release_truth_gate.py",
+        "--root",
+        ".",
+        "--with-device-selftest",
+        "--json",
+        "--out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\truth_gate.json",
+        "--md",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\truth_gate.txt",
+        "--quiet"
+      ],
+      "rc": 3,
+      "duration_s": 16.187,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "{\n  \"schema\": \"dg.release_truth_gate/1\",\n  \"generated_utc\": \"2027-01-01T02:06:05Z\",\n  \"tree\": {\n    \"root\": \"C:\\\\dgps4-a16\\\\work\\\\p95_a16_4bf\",\n    \"head\": \"4bf6eace09bed2e67c4a5e47717a58f98bb63a49\",\n    \"dirty\": true\n  },\n  \"inputs\": {\n    \"signoff\": \"docs/ps4/release_signoff.md\",\n    \"device_testi...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "device_signoff_agent58",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/device_signoff_agent58.py",
+        "--out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\device_evaluator_evidence_agent58.json",
+        "--truth-out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\signoff_12gate_truth_agent58.json"
+      ],
+      "rc": 1,
+      "duration_s": 19.297,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "P85-AGENT58 device evaluator evidence: checks=44/46 failed=2 hardware_gates pass=0 pending=12 fail=0\nP85-AGENT58 signoff truth audit: checks=2/4 truthful_pending=False stale_doc_findings=16\nFAILED signoff_required_truth_statements_present\nFAILED signoff_zero_real_console_evidence_inventory\nwrote .\\a...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "wave5_no_placeholders",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ci/check_wave5_no_placeholders.py",
+        "--root",
+        ".",
+        "--strict",
+        "--json-out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\wave5_no_placeholders.json"
+      ],
+      "rc": 0,
+      "duration_s": 0.391,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "Wave-5 no-placeholder gate (dgps4.no-placeholder-audit/1)\n[OK]   W5-UI-PLACEHOLDER-BLOCKS (blocker): 0 findings\n[OK]   W5-UI-5X7-FALLBACK (blocker): 0 findings\n[OK]   W5-VIDEO-FFMPEG-DEFAULT-OFF (blocker): 0 findings\n[OK]   W5-PS4-BLACKFRAME-SHELL (blocker): 0 findings\n[OK]   W5-PS4-GNM-WIRED (block...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "p30_reference_verify",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/verify_p30_release.py",
+        "--reference-dir",
+        "analysis/bundle_v2",
+        "--json-out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\p30_reference_verify.json"
+      ],
+      "rc": 0,
+      "duration_s": 0.109,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "[p30-verify] PASS mode=reference checks=37/37 failed=0 errors=0 warnings=0",
+      "stderr_tail": ""
+    },
+    {
+      "step": "device_selftest",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "scripts/ps4/device/selftest.py"
+      ],
+      "rc": 0,
+      "duration_s": 14.437,
+      "timeout_s": 180,
+      "error": null,
+      "stdout_tail": "PASS help:ps4_probe.py\nPASS help:ps4_payload.py\nPASS help:ps4_ftp.py\nPASS help:ps4_log_capture.py\nPASS help:ps4debug_probe.py\nPASS help:evidence_manifest.py\nPASS help:telemetry_check.py\nPASS help:device_run.py\nPASS help:probe_run.py\nPASS probe:mixed_ports\nPASS probe:no_open_exit2\nPASS payload:tcp_ra...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "device_evaluator_gate_agent26",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/device_evaluator_gate_agent26.py",
+        "--repo-root",
+        ".",
+        "--out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\device_evaluator_gate_final.json"
+      ],
+      "rc": 2,
+      "duration_s": 21.344,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "PASS selftest_suite\nPASS init_run_creates_pending_record\nPASS empty_evaluate_pending_exit3\nPASS empty_signoff_strict_exit3\nPASS empty_signoff_nonstrict_exit0_still_pending\nPASS manifest_create_full_run\nPASS manifest_verify_full_run\nPASS evaluate_full_run_pass_exit0\nPASS evaluate_full_run_full_startu...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "device_evaluator_negatives_agent16",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/device_evaluator_negatives_agent16.py",
+        "--out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\device_evaluator_negatives_agent16.json"
+      ],
+      "rc": 0,
+      "duration_s": 19.141,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "DEVICE-NEGATIVES-CHECK 44/44 checks passed ok=True gaps_found=0\n  PASS selftest_full exit=0 expect=0 :: SELFTEST 116/116 checks passed\n  PASS probe_run_selftest exit=0 expect=0 :: probe_run selftest: 18/18 checks passed\n  PASS pending_init_run exit=0 expect=0 :: schema=dgps4.device_run.v1 run_id=syn...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "release_gate_selftest",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/release_gate.py",
+        "--selftest"
+      ],
+      "rc": 0,
+      "duration_s": 3.891,
+      "timeout_s": 180,
+      "error": null,
+      "stdout_tail": "PASS missing_evidence_dir got=BLOCKED/2 expected=BLOCKED/2\nPASS host_pass_12_pending got=PENDING_CONSOLE/3 expected=PENDING_CONSOLE/3\nPASS tampered_evidence_sha got=BLOCKED/2 expected=BLOCKED/2\nPASS fabricated_pass_no_run got=BLOCKED/2 expected=BLOCKED/2\nPASS release_ready_fixture got=RELEASE_READY/...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "release_gate_audit_agent41",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/test_release_gate_independent_agent41.py",
+        "--gate",
+        "tools/ps4/release_gate/release_gate.py",
+        "--json-out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\release_gate_audit_agent41.json"
+      ],
+      "rc": 0,
+      "duration_s": 16.672,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "[PASS] selftest  gate_selftest: expected exit=0 SELFTEST n/n; got exit=0 SELFTEST 27/27 checks passed\n[PASS] selftest  gate_help_cli: expected exit=0 with --evidence-dir in help; got exit=0\n[PASS] selftest  cli_human_summary_and_json_out: expected exit=3 human verdict line + json file; got exit=3 hu...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "release_gate_selftest_agent35",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/verify_release_gate_agent35.py",
+        "--repo",
+        ".",
+        "--json-out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\release_gate_selftest_agent35.json",
+        "--quiet"
+      ],
+      "rc": 0,
+      "duration_s": 12.031,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "verify_p29",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/verify_p29.py",
+        "--repo",
+        ".",
+        "--ref",
+        "HEAD",
+        "--out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\p29_verify.json",
+        "--json"
+      ],
+      "rc": 1,
+      "duration_s": 17.703,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "{\n  \"schema\": \"dgps4.p29_verify/1\",\n  \"task\": \"p29\",\n  \"title\": \"p29 device markers, telemetry and 12-gate signoff wiring - independent verification\",\n  \"verified_by\": \"agent-19 (p85 S6)\",\n  \"generated_utc\": \"2027-01-01T02:08:26Z\",\n  \"repo\": \"C:\\\\dgps4-a16\\\\work\\\\p95_a16_4bf\",\n  \"git\": {\n    \"reques...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "verify_p31",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/verify_p31.py",
+        "--repo",
+        ".",
+        "--ref",
+        "HEAD",
+        "--skip-hardware-probe",
+        "--out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\p31_verify.json",
+        "--skip-tests"
+      ],
+      "rc": 0,
+      "duration_s": 6.531,
+      "timeout_s": 600,
+      "error": null,
+      "stdout_tail": "P31 VERIFY verdict=VERIFIED_TRUTHFUL branch=agent-7/p31 sha=4bf6eace09be gates_found=12/12 gate_counts={'PENDING': 12} errors=0 warnings=2 out=.\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\p31_verify.json",
+      "stderr_tail": ""
+    },
+    {
+      "step": "parity_gate",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/parity/run_parity.py",
+        "gate",
+        "--manifest",
+        "tools/parity/goldens/manifest.json",
+        "--host-smoke",
+        "--require-original",
+        "--report",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\parity_gate_agent4.json",
+        "--host-binary",
+        "C:\\dgps4-a16\\work\\p95_a16_build\\bin\\dg_runtime_app_tests.exe"
+      ],
+      "rc": 1,
+      "duration_s": 10.031,
+      "timeout_s": 300,
+      "error": null,
+      "stdout_tail": "PARITY GATE FAIL\n  manifest: tools/parity/goldens/manifest.json sha256=accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400\n  entries: total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={'original': 3, 'synthetic': 6}\n  coverage_ok=True coverage_gaps=[]\n  require_original=True ori...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "doc_claim_audit_agent8",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/doc_claim_audit_agent8.py",
+        "--repo-root",
+        ".",
+        "--out",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf\\analysis\\release_gate\\p95_agent16_final.refresh_staging\\doc_audit_agent8.json",
+        "--quiet"
+      ],
+      "rc": 0,
+      "duration_s": 1.39,
+      "timeout_s": 180,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "reconcile_release_gaps_agent11",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tools/ps4/release_gate/reconcile_release_gaps_agent11.py",
+        "--root",
+        ".",
+        "--check",
+        "--json"
+      ],
+      "rc": 0,
+      "duration_s": 0.125,
+      "timeout_s": 180,
+      "error": null,
+      "stdout_tail": "{\n  \"git\": null,\n  \"ok\": true,\n  \"outputs\": {\n    \"analysis/release_gate/docs_claims_agent11.json\": {\n      \"bytes\": 4985,\n      \"sha256\": \"b9deca81e60ea47aab3e02612ba8254496898673ade5af687b34760a3954e9bf\"\n    },\n    \"analysis/release_gate/release_gaps_wave5_agent11.json\": {\n      \"bytes\": 128851,\n ...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "bundle_reference_verify",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "scripts/ps4/bundle_reference.py",
+        "verify",
+        "--reference-dir",
+        "analysis/bundle_v2",
+        "--json"
+      ],
+      "rc": 0,
+      "duration_s": 0.141,
+      "timeout_s": 120,
+      "error": null,
+      "stdout_tail": "{\n  \"build_id\": \"game-bundle-v2\",\n  \"counts\": {\n    \"entries\": 2681,\n    \"loose_entries\": 85,\n    \"packs\": 10\n  },\n  \"files\": {\n    \"SHA256SUMS\": {\n      \"bytes\": 8165,\n      \"sha256\": \"294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8\"\n    },\n    \"bundle_lock.json\": {\n      \"bytes\": ...",
+      "stderr_tail": ""
+    },
+    {
+      "step": "bundle_reference_tests",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/ps4",
+        "-p",
+        "test_bundle_reference.py",
+        "-v"
+      ],
+      "rc": 0,
+      "duration_s": 7.218,
+      "timeout_s": 180,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": "test_create_reference_json_and_verify (test_bundle_reference.BundleReferenceTests.test_create_reference_json_and_verify) ... ok\ntest_create_reference_rejections_and_force (test_bundle_reference.BundleReferenceTests.test_create_reference_rejections_and_force) ... ok\ntest_package_full_accepts_versione..."
+    },
+    {
+      "step": "release_split_tests",
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/ps4",
+        "-p",
+        "test_release_split.py",
+        "-v"
+      ],
+      "rc": 0,
+      "duration_s": 2.266,
+      "timeout_s": 180,
+      "error": null,
+      "stdout_tail": "",
+      "stderr_tail": "test_default_chunk_and_limit (test_release_split.PartNamingTests.test_default_chunk_and_limit) ... ok\ntest_part_name (test_release_split.PartNamingTests.test_part_name) ... ok\ntest_part_suffix_sequence (test_release_split.PartNamingTests.test_part_suffix_sequence) ... ok\ntest_validate_chunk_size (te..."
+    },
+    {
+      "step": "git_status_post",
+      "argv": [
+        "git",
+        "-C",
+        "C:\\dgps4-a16\\work\\p95_a16_4bf",
+        "status",
+        "--porcelain"
+      ],
+      "rc": 0,
+      "duration_s": 0.078,
+      "timeout_s": 60,
+      "error": null,
+      "stdout_tail": "?? analysis/release_gate/p95_agent16_final.refresh_staging/",
+      "stderr_tail": ""
+    }
+  ],
+  "component_status": {
+    "host_build_tests": "FAIL",
+    "release_artifacts": "BLOCKED",
+    "parity_original": "BLOCKED",
+    "no_placeholder": "PASS",
+    "device_evaluator_machinery": "PASS",
+    "signoff_truth": "PASS",
+    "release_pipeline": "PASS",
+    "p28_runtime": "BLOCKED",
+    "p29_device_markers": "FAIL",
+    "p30_release": "BLOCKED",
+    "p31_hardware_attempt": "PASS",
+    "p34_performance": "FAIL",
+    "docs_claims": "BLOCKED"
+  },
+  "output_dir": "analysis/release_gate/p95_agent16_final",
+  "post_run_git_status_porcelain_count": 1
+}

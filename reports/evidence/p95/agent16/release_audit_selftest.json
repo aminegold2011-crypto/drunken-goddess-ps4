@@ -1,0 +1,111 @@
+{
+ "cases": [
+  {
+   "name": "tamper_sums_hash",
+   "caught": true,
+   "failed_count": 3,
+   "failed_names": [
+    "asset.api_digest.SHA256SUMS.txt",
+    "sums.named.package-report.json",
+    "sums.matches_local.package-report.json"
+   ]
+  },
+  {
+   "name": "tamper_delivery_sha",
+   "caught": true,
+   "failed_count": 3,
+   "failed_names": [
+    "asset.size.final_delivery.json",
+    "asset.api_digest.final_delivery.json",
+    "delivery.sha"
+   ]
+  },
+  {
+   "name": "interim_identity",
+   "caught": true,
+   "failed_count": 5,
+   "failed_names": [
+    "asset.size.final_delivery.json",
+    "asset.api_digest.final_delivery.json",
+    "delivery.sha",
+    "delivery.bytes",
+    "delivery.no_interim"
+   ]
+  },
+  {
+   "name": "stale_bad_elf",
+   "caught": true,
+   "failed_count": 9,
+   "failed_names": [
+    "asset.size.package-report.json",
+    "asset.api_digest.package-report.json",
+    "sums.named.package-report.json",
+    "sums.matches_local.package-report.json",
+    "manifest.files.sha.package-report.json",
+    "manifest.files.bytes.package-report.json"
+   ]
+  },
+  {
+   "name": "missing_p30_asset",
+   "caught": true,
+   "failed_count": 1,
+   "failed_names": [
+    "asset.present.verify_p30_release_v21_artifact.json"
+   ]
+  },
+  {
+   "name": "split_schema",
+   "caught": true,
+   "failed_count": 5,
+   "failed_names": [
+    "asset.size.release-manifest.json",
+    "asset.api_digest.release-manifest.json",
+    "sums.named.release-manifest.json",
+    "sums.matches_local.release-manifest.json",
+    "manifest.schema"
+   ]
+  },
+  {
+   "name": "body_pending_removed",
+   "caught": true,
+   "failed_count": 2,
+   "failed_names": [
+    "api.body.console_pending",
+    "api.body.not_release_ready_claim"
+   ]
+  },
+  {
+   "name": "api_prerelease_false",
+   "caught": true,
+   "failed_count": 1,
+   "failed_names": [
+    "api.prerelease"
+   ]
+  },
+  {
+   "name": "live_63_of_64",
+   "caught": true,
+   "failed_count": 3,
+   "failed_names": [
+    "asset.size.live_release_verification_v21.json",
+    "asset.api_digest.live_release_verification_v21.json",
+    "live.checks"
+   ]
+  },
+  {
+   "name": "manifest_wrong_bytes",
+   "caught": true,
+   "failed_count": 5,
+   "failed_names": [
+    "asset.size.release-manifest.json",
+    "asset.api_digest.release-manifest.json",
+    "sums.named.release-manifest.json",
+    "sums.matches_local.release-manifest.json",
+    "manifest.pkg.bytes"
+   ]
+  }
+ ],
+ "caught": 10,
+ "total": 10,
+ "all_caught": true
+}
