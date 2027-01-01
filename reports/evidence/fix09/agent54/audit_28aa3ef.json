@@ -1,0 +1,754 @@
+{
+  "label": "owner-28aa3efd",
+  "repo_root": "C:/dgps4-a54/work/wt_fix09_owner",
+  "committed": {
+    "manifest": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "crlf": 10923,
+      "lf": 10923,
+      "matches_expected": true,
+      "policy": "uniform720",
+      "generated_utc": "2026-12-31T23:57:58Z",
+      "out_dir": "C:/dgps4-cache/analysis/video_prepared_720",
+      "summary": {
+        "inputs": 85,
+        "outputs": 85,
+        "passed": 85,
+        "failed": 0,
+        "actions": {
+          "transcode": 85
+        },
+        "escalated": 0,
+        "input_bytes": 484012981,
+        "output_bytes": 118386369,
+        "output_resolutions": {
+          "1280x720": 85
+        },
+        "output_video_profiles": {
+          "High@L4.0": 85
+        },
+        "checks": {
+          "probe_ok": 85,
+          "faststart_ok": 85,
+          "decode_ok": 85,
+          "frames_ok": 85,
+          "fps_ok": 85,
+          "duration_ok": 85,
+          "audio_ok": 85,
+          "no_ctts_ok": 85
+        },
+        "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "wall_seconds": 14.341
+      },
+      "tools": {
+        "python": "3.12.10",
+        "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+        "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+        "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+        "x264_threads": 1
+      },
+      "recipe_extra_keys": {
+        "uniform720_escalated_contract": "all 85 movies are transcoded by uniform720 policy even when e04 ps4.action is copy/remux_faststart; those policy-mandated overrides are not inconsistency escalations, so summary.escalated=0 as required by validatePreparedMovieManifest",
+        "regenerated_from": "bundle-uniform720-v2 loose movie payloads (85/85) probed with ffprobe/ffmpeg 9.1 + committed analysis/video/extracted_manifest.json input metadata"
+      },
+      "recomputed_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "pack_digest_matches": true,
+      "serializer_roundtrip_equals_committed": true
+    },
+    "video_fragment": {
+      "bytes": 58168,
+      "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+      "matches_expected": true,
+      "source_root": "C:/dgps4-cache/analysis/video_prepared_720",
+      "generated_utc": "2026-12-31T23:57:58Z",
+      "entries": 85
+    },
+    "video_fragment_uniform720": {
+      "bytes": 58168,
+      "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+      "matches_expected": true
+    },
+    "fragments_byte_identical": true,
+    "fragments_note_action_variant_lost": true
+  },
+  "logos": {
+    "68": {
+      "filename": "T_PRERENDER_OP_EN.mp4",
+      "action": "transcode",
+      "e04_action": "copy",
+      "input": {
+        "width": 1920,
+        "height": 1080,
+        "profile": "High",
+        "level": 42,
+        "fps": "24/1",
+        "nb_frames": 973,
+        "duration": 40.541667,
+        "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+        "bytes": 83715183
+      },
+      "output": {
+        "width": 1280,
+        "height": 720,
+        "profile": "High",
+        "level": 40,
+        "fps": "24/1",
+        "nb_frames": 973,
+        "duration": 40.541667,
+        "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+        "bytes": 20567661
+      },
+      "verify": {
+        "probe": true,
+        "decode": true,
+        "faststart": true,
+        "no_ctts": true,
+        "frames": true,
+        "fps": true,
+        "duration": true,
+        "audio": true,
+        "duration_delta_ms": 0.0,
+        "decode_errors": [],
+        "errors": []
+      }
+    },
+    "69": {
+      "filename": "T_PRERENDER_OP_JP.mp4",
+      "action": "transcode",
+      "e04_action": "copy",
+      "input": {
+        "width": 1920,
+        "height": 1080,
+        "profile": "High",
+        "level": 42,
+        "fps": "24/1",
+        "nb_frames": 973,
+        "duration": 40.541667,
+        "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+        "bytes": 83685215
+      },
+      "output": {
+        "width": 1280,
+        "height": 720,
+        "profile": "High",
+        "level": 40,
+        "fps": "24/1",
+        "nb_frames": 973,
+        "duration": 40.541667,
+        "sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+        "bytes": 20693764
+      },
+      "verify": {
+        "probe": true,
+        "decode": true,
+        "faststart": true,
+        "no_ctts": true,
+        "frames": true,
+        "fps": true,
+        "duration": true,
+        "audio": true,
+        "duration_delta_ms": 0.0,
+        "decode_errors": [],
+        "errors": []
+      }
+    },
+    "70": {
+      "filename": "T_PRERENDER_OP_SC.mp4",
+      "action": "transcode",
+      "e04_action": "copy",
+      "input": {
+        "width": 1920,
+        "height": 1080,
+        "profile": "High",
+        "level": 42,
+        "fps": "24/1",
+        "nb_frames": 973,
+        "duration": 40.541667,
+        "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+        "bytes": 53918832
+      },
+      "output": {
+        "width": 1280,
+        "height": 720,
+        "profile": "High",
+        "level": 40,
+        "fps": "24/1",
+        "nb_frames": 973,
+        "duration": 40.541667,
+        "sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+        "bytes": 20171956
+      },
+      "verify": {
+        "probe": true,
+        "decode": true,
+        "faststart": true,
+        "no_ctts": true,
+        "frames": true,
+        "fps": true,
+        "duration": true,
+        "audio": true,
+        "duration_delta_ms": 0.0,
+        "decode_errors": [],
+        "errors": []
+      }
+    }
+  },
+  "fragment_derivation": {
+    "parsed_equal": true,
+    "bytes_equal_lf": true,
+    "validate_errors": []
+  },
+  "build_manifest_reconstruction": {
+    "with_canonical_wall_tools_utc_outdir": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "exact_match": true,
+    "wall_15_0_sha256": "8a3722b0e6b16bf80addaf6d351bffc35552d489dffab5abe53237a3e00a22a5",
+    "out_dir_video_prepared_sha256": "7dc520d2783b2f7c5fca99906b001a13513366dd2b6f5244d25bc14994a591bc",
+    "generated_utc_changed_sha256": "8136ae9389ef56c5725135803160d202d6322a0dadb2e9473643a99a0911aeea"
+  },
+  "determinism_gaps": {
+    "prepare_movies_DEFAULT_OUT_DIR": "C:/dgps4-cache/analysis/video_prepared",
+    "canonical_manifest_out_dir": "C:/dgps4-cache/analysis/video_prepared_720",
+    "default_out_dir_matches_canonical": false,
+    "prepare_movies_cli_defaults": {
+      "policy": "action",
+      "out_dir": "C:/dgps4-cache/analysis/video_prepared",
+      "output_manifest_equals_tracked": true
+    },
+    "build_movie_pack_cli_defaults": {
+      "policy": "uniform720",
+      "out_dir": "C:/dgps4-cache/analysis/video_prepared_720",
+      "manifest_equals_tracked": true
+    },
+    "pure_posix_default_cache_label": "C:\\dgps4-cache/analysis/video_prepared_720",
+    "pure_posix_label_has_backslash": true,
+    "build_movie_pack_out_dir_rule_rejects_backslash": true,
+    "wall_seconds_embedded_and_measured": 14.341,
+    "tools_embedded_host_specific_fields": [
+      "python",
+      "ffmpeg",
+      "ffprobe",
+      "ffmpeg_sha256",
+      "ffprobe_sha256",
+      "x264_threads"
+    ],
+    "note": "--generated-utc pins only generated_utc; wall_seconds, tool version strings/sha256, Python version, and resolved out_dir remain host/run-dependent; prepare_movies defaults to action policy + video_prepared while build_movie_pack defaults to uniform720 + video_prepared_720"
+  },
+  "staged_layout_validation": {
+    "empty_movies_dir_errors": [],
+    "movies_with_prepared_manifest_errors": [
+      "unexpected files in C:\\Users\\RDP\\AppData\\Local\\Temp\\dg_fix09_a54_h6yu1602\\out\\movies: ['prepared_movies_manifest.json']"
+    ],
+    "rejects_staged_manifest": true
+  },
+  "release_gaps_artifact_pins": {
+    "checked": 15,
+    "mismatches": []
+  },
+  "bundle_metadata_fragment_drift": {
+    "analysis/bundle/bundle_lock.json": {
+      "records": [
+        {
+          "id": "x10",
+          "fragment": "analysis/video/video_fragment_uniform720.json",
+          "bytes": 60170,
+          "sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32"
+        }
+      ],
+      "actual": {
+        "bytes": 58168,
+        "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+      },
+      "stale": true
+    },
+    "analysis/bundle/budget_report.json": {
+      "records": [
+        {
+          "id": "x10",
+          "fragment": "analysis/video/video_fragment_uniform720.json",
+          "fragment_bytes": 60170,
+          "fragment_sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32"
+        }
+      ],
+      "actual": {
+        "bytes": 58168,
+        "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+      },
+      "stale": true
+    },
+    "analysis/bundle/bundle_report.json": {
+      "records": [
+        {
+          "id": "x10",
+          "fragment": "analysis/video/video_fragment_uniform720.json",
+          "fragment_bytes": 60170,
+          "fragment_sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32"
+        }
+      ],
+      "actual": {
+        "bytes": 58168,
+        "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+      },
+      "stale": true
+    }
+  },
+  "fragment_variant_collision": {
+    "video_fragment_sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+    "video_fragment_uniform720_sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+    "byte_identical": true,
+    "video_fragment_notes_uniform720": true,
+    "build_game_bundle_action_variant_fragment": "analysis/video/video_fragment.json",
+    "impact": "build_game_bundle.py --video-variant action (default) resolves x10 to analysis/video/video_fragment.json, which now contains uniform720 content identical to the uniform720 variant; docs/tests/bundle metadata that describe an action (1080p/copy/remux) variant are stale."
+  },
+  "single_layout_packaging_gaps": {
+    "package_full_assets_video_doc_lines": [
+      17
+    ],
+    "package_full_has_extra_file_list": false,
+    "package_full_has_prepared_manifest_staging": false,
+    "build_ps4_full_package_has_extra_file_list": false,
+    "workflow_has_extra_file_list": false,
+    "note": "agent-1/fix09 @28aa3efd has not yet changed packaging/runtime/CI layout; agent-22 H3 backport notes apply."
+  },
+  "scan": {
+    "files_scanned": 1084,
+    "old_tokens": {
+      "old_manifest_sha_prefix": {
+        "count": 8,
+        "hits": [
+          {
+            "file": "docs/architecture/video_runtime.md",
+            "line": 51,
+            "text": "SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`."
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 88,
+            "text": "| Manifest bytes / SHA-256 | 165,744 / `1df0c144...a7fab` | 180,483 / `5ffc4d59...db92b` (temp run) |"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 124,
+            "text": "`1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`):"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 286,
+            "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 356,
+            "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 79,
+            "text": "\"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\");"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 102,
+            "text": "\"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\");"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 1049,
+            "text": "<< \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+          }
+        ]
+      },
+      "old_pack_digest_prefix": {
+        "count": 11,
+        "hits": [
+          {
+            "file": "docs/architecture/video_runtime.md",
+            "line": 52,
+            "text": "- Pack digest `0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d`."
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 87,
+            "text": "| `pack_digest_sha256` | `0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d` | `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa` |"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 285,
+            "text": "pack_digest_sha256=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d wall_seconds=38.762"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 306,
+            "text": "same `pack_digest_sha256` (`0ad3fad8...`) and an identical manifest after"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 347,
+            "text": "`pack_digest_sha256=0ad3fad8...` in 58.024 s wall; the regenerated manifest is"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 355,
+            "text": "pack_digest_sha256=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d actions={'copy': 18, 'remux_faststart': 1, 'transcode': 66}"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 120,
+            "text": "\"0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d\");"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 219,
+            "text": "\"0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d\");"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 312,
+            "text": "replaceFirstOrDie(base, \"\\\"pack_digest_sha256\\\":\\\"0ad3fad8\","
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 356,
+            "text": "base, \"\\\"pack_digest_sha256\\\":\\\"0ad3fad8\","
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 1052,
+            "text": "<< \"0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d\""
+          }
+        ]
+      },
+      "old_manifest_bytes": {
+        "count": 5,
+        "hits": [
+          {
+            "file": "docs/architecture/video_runtime.md",
+            "line": 50,
+            "text": "- 85 movies, schema `dgps4.prepared-movies.v1`, 165744 bytes,"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 286,
+            "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 356,
+            "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 77,
+            "text": "CHECK(json.size() == 165744);"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 100,
+            "text": "CHECK(report.manifestBytes == 165744);"
+          }
+        ]
+      },
+      "action_pack_bytes": {
+        "count": 4,
+        "hits": [
+          {
+            "file": "analysis/release_gaps.json",
+            "line": 79,
+            "text": "\"raw_video_bytes\": 376766973,"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 283,
+            "text": "bytes: input=484012981 (461.59 MiB) output=376766973 (359.31 MiB) ratio=0.7784"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 354,
+            "text": "bytes: input=484012981 (461.59 MiB) output=376766973 (359.31 MiB) ratio=0.7784"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 114,
+            "text": "CHECK(report.totalOutputBytes == 376766973);"
+          }
+        ]
+      },
+      "old_uniform720_fragment_sha_prefix": {
+        "count": 4,
+        "hits": [
+          {
+            "file": "analysis/release_gaps.json",
+            "line": 1068,
+            "text": "\"item\": \"bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x..."
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 526,
+            "text": "| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows reso..."
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 549,
+            "text": "| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,122 | `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972` |"
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 562,
+            "text": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/video/video_fragment_uniform720.json` i..."
+          }
+        ]
+      },
+      "bundle_lock_fragment_sha_prefix": {
+        "count": 6,
+        "hits": [
+          {
+            "file": "analysis/bundle/budget_report.json",
+            "line": 142,
+            "text": "\"fragment_sha256\": \"7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32\","
+          },
+          {
+            "file": "analysis/bundle/bundle_lock.json",
+            "line": 113,
+            "text": "\"sha256\": \"7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32\""
+          },
+          {
+            "file": "analysis/bundle/bundle_report.json",
+            "line": 645,
+            "text": "\"fragment_sha256\": \"7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32\","
+          },
+          {
+            "file": "analysis/release_gaps.json",
+            "line": 1068,
+            "text": "\"item\": \"bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x..."
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 526,
+            "text": "| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows reso..."
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 562,
+            "text": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/video/video_fragment_uniform720.json` i..."
+          }
+        ]
+      },
+      "old_fragment_sha_prefix": {
+        "count": 1,
+        "hits": [
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 357,
+            "text": "fragment=analysis\\video\\video_fragment.json bytes=57973 sha256=2c5655b46757bd0107a22dcd3c867b297e04267b0f2242be2577687bc7ca1772 entries=85 wrote=True mode=skip-prepare"
+          }
+        ]
+      },
+      "bundle_lock_fragment_bytes_60170": {
+        "count": 3,
+        "hits": [
+          {
+            "file": "analysis/bundle/budget_report.json",
+            "line": 141,
+            "text": "\"fragment_bytes\": 60170,"
+          },
+          {
+            "file": "analysis/bundle/bundle_lock.json",
+            "line": 105,
+            "text": "\"bytes\": 60170,"
+          },
+          {
+            "file": "analysis/bundle/bundle_report.json",
+            "line": 644,
+            "text": "\"fragment_bytes\": 60170,"
+          }
+        ]
+      },
+      "bundle_lock_fragment_bytes_60_170": {
+        "count": 3,
+        "hits": [
+          {
+            "file": "analysis/release_gaps.json",
+            "line": 1068,
+            "text": "\"item\": \"bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x..."
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 526,
+            "text": "| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows reso..."
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 562,
+            "text": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/video/video_fragment_uniform720.json` i..."
+          }
+        ]
+      }
+    },
+    "old_sizes": {
+      "old_fragment_bytes_58122": {
+        "count": 4,
+        "hits": [
+          {
+            "file": "analysis/release_gaps.json",
+            "line": 1068,
+            "text": "\"item\": \"bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x..."
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 526,
+            "text": "| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows reso..."
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 549,
+            "text": "| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,122 | `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972` |"
+          },
+          {
+            "file": "docs/RELEASE_GAPS.md",
+            "line": 562,
+            "text": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/video/video_fragment_uniform720.json` i..."
+          }
+        ]
+      },
+      "old_fragment_bytes_57973": {
+        "count": 1,
+        "hits": [
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 357,
+            "text": "fragment=analysis\\video\\video_fragment.json bytes=57973 sha256=2c5655b46757bd0107a22dcd3c867b297e04267b0f2242be2577687bc7ca1772 entries=85 wrote=True mode=skip-prepare"
+          }
+        ]
+      }
+    },
+    "stale_action_pins": {
+      "copy18_pin": {
+        "count": 7,
+        "hits": [
+          {
+            "file": "docs/architecture/video_runtime.md",
+            "line": 53,
+            "text": "- Actions: `copy=18`, `remux_faststart=1` (index 51,"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 282,
+            "text": "summary: inputs=85 outputs=85 passed=85 failed=0 actions={'copy': 18, 'remux_faststart': 1, 'transcode': 66} escalated=0"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 346,
+            "text": "`passed=85 failed=0`, actions `copy=18 / remux_faststart=1 / transcode=66`,"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 355,
+            "text": "pack_digest_sha256=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d actions={'copy': 18, 'remux_faststart': 1, 'transcode': 66}"
+          },
+          {
+            "file": "tests/assets/test_build_movie_pack.py",
+            "line": 317,
+            "text": "d[\"summary\"][\"actions\"] = {\"copy\": 18, \"remux_faststart\": 1, \"transcode\": 66}"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 225,
+            "text": "CHECK(containsText(reportText, \"actions: copy=18 remux_faststart=1 \""
+          },
+          {
+            "file": "tools/ps4/build_movie_pack.py",
+            "line": 84,
+            "text": "\"action\": {\"copy\": 18, \"remux_faststart\": 1, \"transcode\": 66},"
+          }
+        ]
+      },
+      "remux1_pin": {
+        "count": 3,
+        "hits": [
+          {
+            "file": "docs/architecture/video_runtime.md",
+            "line": 53,
+            "text": "- Actions: `copy=18`, `remux_faststart=1` (index 51,"
+          },
+          {
+            "file": "docs/ps4/movie_preparation.md",
+            "line": 346,
+            "text": "`passed=85 failed=0`, actions `copy=18 / remux_faststart=1 / transcode=66`,"
+          },
+          {
+            "file": "tests/runtime/runtime_tests.cpp",
+            "line": 225,
+            "text": "CHECK(containsText(reportText, \"actions: copy=18 remux_faststart=1 \""
+          }
+        ]
+      }
+    },
+    "new_tokens": {
+      "manifest_sha": {
+        "count": 4,
+        "files": [
+          ".gitattributes",
+          "tests/assets/test_build_movie_pack.py",
+          "tools/ps4/build_movie_pack.py",
+          "tools/ps4/prepare_movies.py"
+        ]
+      },
+      "pack_digest": {
+        "count": 8,
+        "files": [
+          "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md",
+          "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md",
+          "docs/ps4/movie_preparation.md",
+          "tests/assets/test_build_movie_pack.py"
+        ]
+      },
+      "fragment_sha": {
+        "count": 2,
+        "files": [
+          "analysis/release_gaps.json",
+          "tests/assets/test_build_movie_pack.py"
+        ]
+      },
+      "manifest_bytes": {
+        "count": 1,
+        "files": [
+          "tests/assets/test_build_movie_pack.py"
+        ]
+      },
+      "fragment_bytes": {
+        "count": 1,
+        "files": [
+          "analysis/release_gaps.json"
+        ]
+      },
+      "output_bytes": {
+        "count": 7,
+        "files": [
+          "analysis/bundle/budget_report.json",
+          "analysis/bundle/bundle_lock.json",
+          "analysis/bundle/bundle_report.json",
+          "analysis/release_gaps.json",
+          "docs/ps4/movie_preparation.md",
+          "tests/assets/test_build_movie_pack.py"
+        ]
+      },
+      "input_bytes": {
+        "count": 6,
+        "files": [
+          "analysis/video/video_inventory.json",
+          "docs/ps4/movie_preparation.md",
+          "tests/assets/test_build_movie_pack.py",
+          "tests/runtime/runtime_tests.cpp"
+        ]
+      }
+    }
+  },
+  "gitattributes": [
+    "analysis/video/prepared_movies_manifest.json: text: unset",
+    "analysis/video/prepared_movies_manifest.json: eol: unset"
+  ]
+}
