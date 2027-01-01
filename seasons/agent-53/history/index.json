@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-53",
   "branch": "agent-53/session-log",
-  "latest": "20270101T171247Z-sesd2dcc",
-  "updated_at": "2027-01-01T17:12:50Z",
+  "latest": "20270101T175803Z-sesd2db7",
+  "updated_at": "2027-01-01T17:58:05Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -312,6 +312,20 @@
       "json": "history/20270101T171247Z-sesd2dcc.json",
       "md_bytes": 317414,
       "json_bytes": 344892
+    },
+    {
+      "id": "20270101T175803Z-sesd2db7",
+      "archived_at": "2027-01-01T17:58:03Z",
+      "session_id": "ses_d2db7eee7ffel3dNP1tRPeH86L",
+      "title": "tam22 wave-3 PS4 crash fix",
+      "reason": "task_complete:tam22",
+      "run_id": "53171515949",
+      "session_updated": "2027-01-01T17:56:39Z",
+      "message_count": 165,
+      "md": "history/20270101T175803Z-sesd2db7.md",
+      "json": "history/20270101T175803Z-sesd2db7.json",
+      "md_bytes": 1131119,
+      "json_bytes": 1210880
     }
   ]
 }
