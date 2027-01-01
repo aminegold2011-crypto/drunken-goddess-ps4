@@ -1,0 +1,216 @@
+{
+ "task": "tam22",
+ "helper": "agent-53",
+ "role": "helper",
+ "branch": "agent-53/help-tam22",
+ "date_utc": "2027-01-01",
+ "slice": "WRMY/Lobby/SpeakerFocus.cs (full-file clean override; 107 -> 0 errors, 221 -> 0 active markers)",
+ "il_source": {
+  "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+  "bytes": 3726848,
+  "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "tools": [
+   "ilspycmd 11.3.0.10298 IL dump C:\\taming\\SpeakerFocus.il (3,127 lines, 93,668 bytes, sha256 111da37586d2e7299542219d98987dfce395224e11c2494993fa805707e6ad5f)",
+   "ILSpy 11.3.0.10298 C# decompile C:\\taming\\ilspy_all\\WRMY.Lobby\\SpeakerFocus.cs (1,064 lines, 36,318 bytes)",
+   "raw stripped source C:\\taming\\baseline_wave3\\WRMY\\Lobby\\SpeakerFocus.cs for field/method signatures and custom attributes (1,030 lines, 32,960 bytes, sha256 4C6D7A96F3F7B8A44050266B445A80B7DA26798AF33BCAFAC3A19A921E6F6D6C; identical to raw388)"
+  ],
+  "methods": {
+   "SetNudge": "0x19af50",
+   "SetZoom": "0x19b01c",
+   "GetZoom": "0x19b148",
+   "Register": "0x19b198",
+   "OnSceneLoaded": "0x19b1f0",
+   "OnEnable": "0x19b378",
+   "OnDisable": "0x19b3ac",
+   "OnSpeaker": "0x19b3e0",
+   "OnDestroy": "0x19b44c",
+   "LateUpdate": "0x19b55c",
+   "Target": "0x19be0c",
+   "PlayerCastFocused": "0x19bf78",
+   "SpeakerCast": "0x19bfc4",
+   "GetActor": "0x19c0a0",
+   "Apply": "0x19c87c",
+   "LoadNames": "0x19cb28",
+   ".ctor": "0x19ce0c",
+   ".cctor": "0x19ce7c",
+   "Actor..ctor": "0x22c4e8"
+  }
+ },
+ "compiler": {
+  "harness": "C:\\taming\\tools\\compile_real.py (rebuilt harness copy from agent-47 C:\\taming\\taming_full.tgz; same script as taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "csc_version": "5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)",
+  "sources": 388,
+  "refs": 271,
+  "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "raw_harness_files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12742,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "raw_harness_files_zero_error_zero_markers": 272,
+  "markers_total": 23275,
+  "hard_markers_total": 0
+ },
+ "delta": {
+  "errors": -107,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -221,
+  "hard_markers": 0,
+  "target_errors": -107,
+  "target_markers": -221
+ },
+ "zero_error_zero_marker_reconciliation": {
+  "normalized_map_baseline_zero_error_zero_markers": 271,
+  "normalized_map_after_zero_error_zero_markers": 272,
+  "raw_harness_baseline_scalar": 271,
+  "raw_harness_after_scalar": 272,
+  "owner_ledger_baseline_scalar": 275,
+  "owner_ledger_after_scalar": 276,
+  "explanation": "compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger wave-3 baseline run, per_file_errors keys carried a 'baseline_w3\\\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). Both fresh compiles used for this evidence were run with cwd C:\\dgps4-a53 (not an ancestor of the source trees), so csc emitted absolute paths, compile_real.py normalized them to tree-relative keys, and the raw scalar matches the strict normalized-map count 271 -> 272 (+1 for SpeakerFocus.cs)."
+ },
+ "files": [
+  {
+   "path": "WRMY/Lobby/SpeakerFocus.cs",
+   "override_repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs",
+   "helper_copy": "taming/tam22/helpers/agent-53/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SpeakerFocus.cs",
+   "bytes": 12506,
+   "lines": 425,
+   "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+   "baseline_sha256": "4c6d7a96f3f7b8a44050266b445a80b7da26798af33bcafac3a19a921e6f6d6c",
+   "baseline_errors": 107,
+   "baseline_markers": 221,
+   "baseline_error_codes": {
+    "CS0019": 23,
+    "CS0023": 9,
+    "CS0030": 38,
+    "CS0037": 13,
+    "CS0117": 5,
+    "CS0123": 2,
+    "CS0234": 2,
+    "CS0266": 10,
+    "CS1061": 3,
+    "CS1510": 2
+   },
+   "after_errors": 0,
+   "after_markers": 0,
+   "active_marker_scan": 0,
+   "hard_marker_scan": 0,
+   "compiler_diagnostics_for_file": 0,
+   "hypothesis_labels": 2,
+   "no_cpp2il_markers": true
+  }
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "raw_before_scalar_matches_strict": true,
+   "raw_after_scalar_matches_strict": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "target_zero_errors": true,
+   "target_zero_log_diagnostics": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true,
+   "no_parse_error_diags_before": true,
+   "no_parse_error_diags_after": true,
+   "no_parse_error_diags_in_full_corpus_before": true,
+   "no_parse_error_diags_in_full_corpus_after": true,
+   "only_target_source_differs_between_trees": true,
+   "override_matches_after_tree_target": true,
+   "baseline_target_sha_matches_raw388": true
+  },
+  "all_ok": true
+ },
+ "il_recovered": [
+  "Fields/attributes: private Actor { rect, baseScale, basePos, bottomY, topY, graphics, baseColors, focus=1f, wasActive, stageOffset, stageScale=1f }; useFocus=true, static Suspended, [Tooltip(\"Brightness of characters who are not speaking (1 = unchanged)\")][Range(0f,1f)] dimBrightness=0.6f, [Tooltip(\"Scale of characters who are not speaking\")] dimScale=0.97f, [Tooltip(\"Extra vertical move of characters who are not speaking (canvas units, minus = down)\")] dimOffsetY, [Tooltip(\"Seconds for the change\")] duration=0.2f, [Tooltip(\"Cast name of the player (on \\\"me\\\" lines everyone else steps back)\")] playerCast=\"Player\", private const string NamesFile=\"Localization/SpeakerNames\", private readonly Dictionary<Transform,Actor> _actors, private static readonly Dictionary<Transform,Vector2> Nudges, private static readonly Dictionary<Transform,float> Zooms, private Dictionary<string,string> _nameToCast, private string _speaker; Actor..ctor sets focus=1f and stageScale=1f; .ctor sets useFocus=true, dimBrightness=0.6f, dimScale=0.97f, duration=0.2f, playerCast=\"Player\", new Dictionary _actors, calls MonoBehaviour..ctor; .cctor creates Nudges and Zooms dictionaries",
+  "SetNudge(Transform character, Vector2 offset): lifted Vector2 sqrMagnitude (Vector2.zero subtraction + x*x+y*y) compared with ldc.r4 9.9999994E-11f; if sqrMagnitude < 1E-10f Nudges.Remove(character) else Nudges[character]=offset",
+  "SetZoom(Transform character, float zoom): inlined Mathf.Approximately(zoom, 1f) (|1-zoom| vs Max(Max(zoom,1f)*1e-6f, Mathf.Epsilon*8f)); if approx equal Zooms.Remove(character) else Zooms[character]=zoom",
+  "GetZoom(Transform character): Zooms.TryGetValue(character, out zoom) ? zoom : 1f",
+  "Register([RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]): UnityAction<Scene,LoadSceneMode> handler = OnSceneLoaded; SceneManager.sceneLoaded -= handler; SceneManager.sceneLoaded += OnSceneLoaded (two delegate constructions in lifted IL)",
+  "OnSceneLoaded(Scene scene, LoadSceneMode mode): Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include, FindObjectsSortMode.None); for each array[i]: if (!(name == \"StandingCG\")) continue; gameObject=...; scene2=gameObject.scene; if (!(scene2 == scene)) continue (missing helper @181B8AB00 = Scene.op_Equality); if (rt.GetComponent<SpeakerFocus>() == null) rt.gameObject.AddComponent<SpeakerFocus>()",
+  "OnEnable: DialogueManager.SpeakerChanged += OnSpeaker; OnDisable: DialogueManager.SpeakerChanged -= OnSpeaker",
+  "OnSpeaker(string speaker): _speaker = speaker; if (speaker == null) { Suspended = false; Zooms.Clear(); }",
+  "OnDestroy: foreach (Actor actor in _actors.Values) { actor.stageOffset = Vector2.zero; actor.stageScale = 1f; Apply(actor, 1f); }",
+  "LateUpdate: step = duration > 0f ? Time.unscaledDeltaTime/duration : 1f; foreach (Transform child in base.transform) { Actor actor = GetActor(child); if (actor == null) continue; target = (useFocus && !Suspended) ? Target(child.name) : 1f; go = child.gameObject; active = go.activeInHierarchy; if (active && actor.wasActive) target = Mathf.MoveTowards(actor.focus, target, step); actor.focus = target; actor.wasActive = active; if (ChatStage.Active || ChatStage.Preview) { if (ChatStage.TryGet(child.name, out ChatStageCast layout)) { actor.stageOffset = layout.offset; actor.stageScale = layout.scale > 0f ? layout.scale : 1f; Apply(actor, actor.focus); continue; } } if (!active || ChatStage.Active || ChatStage.Preview) { actor.stageOffset = Vector2.zero; actor.stageScale = 1f; } Apply(actor, actor.focus); } (missing @1804CDF20 twice = ChatStage.Active getter; Preview read as ldsfld; Transform.GetEnumerator = non-generic foreach)",
+  "Target(string cast): if (_speaker == null) return 1f; if (_speaker.Length == 0) return 0f; if (_nameToCast == null) LoadNames(); if (_nameToCast.TryGetValue(_speaker.Trim(), out value) && value != null) { castName = (value == playerCast) ? playerCast : value; if (cast.StartsWith(castName, StringComparison.OrdinalIgnoreCase)) return 1f; } return 0f",
+  "PlayerCastFocused(string cast) (private, uncalled in class): cast.StartsWith(playerCast, StringComparison.OrdinalIgnoreCase) ? 1f : 0f",
+  "SpeakerCast(string speaker) (private, uncalled in class): if (_nameToCast == null) LoadNames(); if (speaker == null) return null; key = speaker.Trim(); if (_nameToCast != null && _nameToCast.TryGetValue(key, out value)) return value; return null (lifted NullReferenceException returns at null sites are Cpp2IL artifacts)",
+  "GetActor(Transform child): if (_actors.TryGetValue(child, out actor)) { for i over actor.graphics: if (graphics[i] == null) { Apply(actor, 1f); _actors.Remove(child); actor = null; break; } if (actor != null) return actor; } rect = child as RectTransform; if (rect == null) return null; actor = new Actor { rect, baseScale=rect.localScale, basePos=rect.anchoredPosition, graphics=child.GetComponentsInChildren<Graphic>(true) }; baseColors = new Color[graphics.Length]; for i: baseColors[i]=graphics[i].color; corners=new Vector3[4]; hasBounds=false; for i over graphics: graphics[i].rectTransform.GetWorldCorners(corners); for j 0..3: local=rect.InverseTransformPoint(corners[j]); if (!hasBounds) { bottomY=topY=local.y; hasBounds=true; } else if (local.y < bottomY) bottomY=local.y; else if (local.y > topY) topY=local.y; _actors[child]=actor; return actor",
+  "Apply(Actor a, float focus) (structure only; see HYPOTHESIS): clamp 0..1 focus; loop a.graphics: if graphics[i] != null set graphics[i].color from baseColors[i] and focus; if (a.rect != null) { Zooms.TryGetValue(a.rect, out float); set a.rect.localScale from a.baseScale; read a.rect.rect; Nudges.TryGetValue(a.rect, out Vector2); clamp 0..1 focus; set a.rect.anchoredPosition }",
+  "LoadNames: _nameToCast = new Dictionary<string,string>(); TextAsset ta = Resources.Load<TextAsset>(\"Localization/SpeakerNames\"); if (ta == null) { Debug.LogWarning(\"[SpeakerFocus] Resources/Localization/SpeakerNames.csv not found\"); return; } lines = ta.text.Split('\\n', StringSplitOptions.None); for i=1..lines.Length-1 { columns = lines[i].Replace(\"\\r\",\"\").Split(',', StringSplitOptions.None); if (columns.Length < 2) continue; cast=columns[0].Trim(); if (cast.Length == 0) continue; for c=1..columns.Length-1 { aliases=columns[c].Split('|', StringSplitOptions.None); for a=0..aliases.Length-1 { alias=aliases[a].Trim(); if (alias.Length > 0) _nameToCast[alias]=cast; } } }"
+ ],
+ "hypothesis_notes": [
+  "Apply arithmetic (HYPOTHESIS): Cpp2IL's native lift dropped every float/vector arithmetic instruction inside Apply. Preserved in the lifted IL: method skeleton; the three inlined Mathf.Clamp01 0..1 bounds tests on focus; field accesses graphics/baseColors/rect/baseScale/basePos/stageOffset/stageScale; Zooms.TryGetValue and Nudges.TryGetValue lookups; the a.rect.rect read; and the setters Graphic.color, localScale, anchoredPosition. The Color/Vector3/Vector2 operands are read from stack slots/locals that are never written (default placeholders), so the formulas cannot be recovered from the lifted IL alone. Reconstructed from the serialized field tooltips and field names, and labelled HYPOTHESIS in the source header: (1) brightness = Mathf.Lerp(dimBrightness, 1f, focus) multiplied into rgb with alpha unchanged; (2) localScale = baseScale * (Mathf.Lerp(dimScale, 1f, focus) * zoom * stageScale) with zoom = Zooms value or 1f; (3) anchoredPosition = basePos + stageOffset + nudge * focus with y += Mathf.Lerp(dimOffsetY, 0f, focus), nudge = Nudges value or Vector2.zero. The a.rect.rect read had its only use lost in lifting and is not reconstructed. The three clamp sites line up one-to-one with the three Lerp calls.",
+  "Apply alternative formulas cannot be excluded without the original native library/asset behavior capture: e.g. Color.Lerp toward a dimmed color vs rgb multiply, nudge weighting (focus vs unweighted), zoom/stageScale multiplication order, or a rect-height/pivot term from the lost a.rect.rect use. They are documented as HYPOTHESIS rather than claimed as exact.",
+  "SetNudge arithmetic is recovered from IL: lifted sqrMagnitude compare uses 9.9999994E-11f (1E-10f); reproduced as offset.sqrMagnitude < 1E-10f -> Nudges.Remove(character), else set entry.",
+  "SetZoom is recovered from IL as inlined Mathf.Approximately(zoom, 1f); reproduced with Mathf.Approximately.",
+  "Register: IL shows two delegate constructions and a remove/add pair; reproduced as handler local for -= and += OnSceneLoaded.",
+  "OnSceneLoaded: missing helper @181B8AB00 is Scene.op_Equality(scene2, scene); reproduced as !(scene2 == scene) continue.",
+  "LateUpdate: two missing calls @1804CDF20 are ChatStage.Active getter (same target referenced in both guard sites); Preview is a static field. Reproduced as ChatStage.Active || ChatStage.Preview.",
+  "Target preserves the lifted (value == playerCast) ? playerCast : value ternary verbatim.",
+  "SpeakerCast: lifted NullReferenceException returns at null-speaker/null-dictionary sites are Cpp2IL dereference artifacts; reproduced as return null. PlayerCastFocused and SpeakerCast are private and uncalled inside SpeakerFocus but present in IL, so retained for fidelity.",
+  "GetActor: min/max bottomY/topY stores were replaced by 'Unmanaged memory load' placeholders in the lifted IL; reproduced as the y-range update. A stale actor with a null graphic entry runs Apply(actor, 1f), removes child from _actors, and rebuilds the Actor from the child (lifted control flow falls through to the creation path)."
+ ],
+ "evidence_files": {
+  "compile_before.json": {
+   "bytes": 19162,
+   "sha256": "6d2feac571d80517a32875f234c8e9800adcfb6daec1cc3c7a3438aad868cbd2"
+  },
+  "compile_after.json": {
+   "bytes": 19111,
+   "sha256": "1842d5952bee44c83a0656cc1f0fcfef4206e6e7bd6cf986a07872bc58b548fa"
+  },
+  "verification.json": {
+   "bytes": 6642,
+   "sha256": "cb86ececb2931d95b2c3336a576ec01c2ea1642a7f20ce035b8a8d5a223c7978"
+  },
+  "compile_run.txt": {
+   "bytes": 5111,
+   "sha256": "f7676ba64892ca8150a7130916ec76feccba96368b8d51f76ff7b50762b87978"
+  },
+  "baseline_SpeakerFocus_errors.txt": {
+   "bytes": 15895,
+   "sha256": "8044ff0cdbb260360610776fa120ec1a85be923f656ed142590ada1f87193db9"
+  },
+  "build_evidence.py": {
+   "bytes": 40763,
+   "sha256": "e149b50b58ffcfc94db610ea8457e6e6b36ff91eaa4356a626b11f073730ff0e"
+  }
+ }
+}

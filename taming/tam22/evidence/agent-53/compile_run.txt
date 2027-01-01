@@ -1,0 +1,68 @@
+tam22 helper agent-53 - full-tree Roslyn compile evidence (WRMY/Lobby/SpeakerFocus.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\taming\SpeakerFocus.il (3,127 lines, 93,668 bytes, sha256 111da37586d2e7299542219d98987dfce395224e11c2494993fa805707e6ad5f)
+  ILSpy C# decompile C:\taming\ilspy_all\WRMY.Lobby\SpeakerFocus.cs (1,064 lines, 36,318 bytes)
+  raw stripped source baseline_wave3\WRMY\Lobby\SpeakerFocus.cs for field/method signatures and custom attributes
+    (1,030 lines, 32,960 bytes, sha256 4C6D7A96F3F7B8A44050266B445A80B7DA26798AF33BCAFAC3A19A921E6F6D6C; identical to raw388)
+  Method RVAs from IL dump comments: SetNudge 0x19af50, SetZoom 0x19b01c, GetZoom 0x19b148,
+    Register 0x19b198, OnSceneLoaded 0x19b1f0, OnEnable 0x19b378, OnDisable 0x19b3ac,
+    OnSpeaker 0x19b3e0, OnDestroy 0x19b44c, LateUpdate 0x19b55c, Target 0x19be0c,
+    PlayerCastFocused 0x19bf78, SpeakerCast 0x19bfc4, GetActor 0x19c0a0, Apply 0x19c87c,
+    LoadNames 0x19cb28, .ctor 0x19ce0c, .cctor 0x19ce7c, Actor..ctor 0x22c4e8
+
+Candidate file:
+  taming\tam22\overrides\Assets\Scripts\Assembly-CSharp\WRMY\Lobby\SpeakerFocus.cs
+  12506 bytes, 425 lines
+  SHA-256 f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled comment lines: 2
+
+Tree construction:
+  baseline_wave3    = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  work_53/run       = copy of baseline_wave3 with only WRMY/Lobby/SpeakerFocus.cs replaced by the override
+  diff check        = 387 other sources byte-identical (full recursive file hash comparison); differing files = ['WRMY/Lobby/SpeakerFocus.cs']
+
+Commands (run from cwd C:\dgps4-a53):
+  python C:\taming\tools\compile_real.py --src C:\taming\baseline_wave3 --log C:\taming\work_53\baseline_clean.log --json C:\taming\work_53\baseline_clean.json
+  python C:\taming\tools\compile_real.py --src C:\taming\work_53\run --log C:\taming\work_53\after_clean.log --json C:\taming\work_53\after_clean.json
+
+Harness output (raw compile_real scalar shown; normalized map counts in Totals):
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12742, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}
+
+Zero-error+zero-marker reconciliation:
+  normalized per-file maps: 271 -> 272 (+1)
+  fresh compile raw harness scalar: 271 -> 272 (+1)
+  owner ledger scalar: 275 -> 276 (+1)
+  compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger wave-3 baseline run, per_file_errors keys carried a 'baseline_w3\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). Both fresh compiles used for this evidence were run with cwd C:\dgps4-a53 (not an ancestor of the source trees), so csc emitted absolute paths, compile_real.py normalized them to tree-relative keys, and the raw scalar matches the strict normalized-map count 271 -> 272 (+1 for SpeakerFocus.cs).
+
+Per-file check (WRMY/Lobby/SpeakerFocus.cs):
+  before: 107 errors / 221 active markers
+  after:  0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics
+  baseline error codes fixed: CS0019=23, CS0023=9, CS0030=38, CS0037=13, CS0117=5, CS0123=2, CS0234=2, CS0266=10, CS1061=3, CS1510=2
+  parse-error diagnostics (CS1002/CS1525/etc.): before=0 after=0
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 271 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12742 errors / 110 files_with_errors / 278 files_zero_error / 272 zero-error+zero-marker / 23275 active markers / 0 hard markers
+  delta:  -107 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -221 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['WRMY/Lobby/SpeakerFocus.cs', 107, 0]]
+  marker decreases: [['WRMY/Lobby/SpeakerFocus.cs', 221, 0]]
+
+Conservation checks (27/27 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -23, 'CS0023': -9, 'CS0030': -38, 'CS0037': -13, 'CS0117': -5, 'CS0123': -2, 'CS0234': -2, 'CS0266': -10, 'CS1061': -3, 'CS1510': -2}
+  target_before_codes={'CS0019': 23, 'CS0023': 9, 'CS0030': 38, 'CS0037': 13, 'CS0117': 5, 'CS0123': 2, 'CS0234': 2, 'CS0266': 10, 'CS1061': 3, 'CS1510': 2}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}

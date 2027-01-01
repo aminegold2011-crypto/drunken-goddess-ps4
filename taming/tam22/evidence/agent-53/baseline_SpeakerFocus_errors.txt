@@ -1,0 +1,111 @@
+Baseline compiler errors for WRMY/Lobby/SpeakerFocus.cs from C:\taming\work_53\baseline_clean.log
+total lines: 107
+per code: CS0019=23, CS0023=9, CS0030=38, CS0037=13, CS0117=5, CS0123=2, CS0234=2, CS0266=10, CS1061=3, CS1510=2
+
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(79,15): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(82,34): error CS0117: 'Vector2' does not contain a definition for 'zeroVector'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(85,18): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(86,18): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(87,18): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(88,18): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(89,71): error CS1510: A ref or out value must be an assignable variable
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(109,17): error CS0019: Operator '&' cannot be applied to operands of type 'float' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(111,18): error CS0019: Operator '&' cannot be applied to operands of type 'float' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(113,8): error CS0019: Operator '<' cannot be applied to operands of type 'UIntPtr' and 'UIntPtr'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(118,18): error CS0019: Operator '&' cannot be applied to operands of type 'float' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(125,71): error CS1510: A ref or out value must be an assignable variable
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(147,119): error CS0234: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(147,89): error CS0123: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(149,120): error CS0234: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(149,90): error CS0123: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(165,25): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(168,36): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(173,38): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(176,39): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(181,5): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(222,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(229,33): error CS0117: 'Vector2' does not contain a definition for 'zeroVector'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(328,22): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(330,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(334,40): error CS0019: Operator '+' cannot be applied to operands of type 'ChatStageCast' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(337,12): error CS0030: Cannot convert type 'WRMY.Lobby.ChatStageCast' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(343,21): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(346,21): error CS0019: Operator '<<' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(347,21): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(348,15): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(351,21): error CS0030: Cannot convert type 'object*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(354,21): error CS0030: Cannot convert type 'object*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(370,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(377,17): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(385,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(386,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(392,24): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(395,13): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(396,13): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(409,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(422,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(428,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(429,23): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(430,13): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(431,13): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(442,12): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(443,22): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(451,13): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(455,14): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(462,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(471,20): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(481,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(488,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(492,13): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(499,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(527,18): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(530,26): error CS0117: 'Vector2' does not contain a definition for 'zeroVector'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(533,33): error CS0117: 'Vector2' does not contain a definition for 'zeroVector'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(541,22): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(552,17): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(672,104): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(688,10): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(694,10): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(697,13): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(699,36): error CS0019: Operator '+' cannot be applied to operands of type 'Object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(712,10): error CS0030: Cannot convert type 'int' to 'WRMY.Lobby.SpeakerFocus.Actor'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(715,20): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(736,23): error CS0030: Cannot convert type 'float' to 'UnityEngine.Vector3'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(740,22): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(742,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(764,10): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(772,10): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(777,22): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(781,11): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(784,56): error CS0019: Operator '+' cannot be applied to operands of type 'Object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(785,23): error CS0019: Operator '+' cannot be applied to operands of type 'Object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(786,23): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(819,38): error CS0030: Cannot convert type 'int' to 'UnityEngine.UI.Graphic'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(828,38): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(829,24): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(830,24): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(844,11): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(847,27): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(855,11): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(858,27): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(872,9): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(873,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(878,7): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(887,6): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.Dictionary<object, object>'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(895,11): error CS0030: Cannot convert type 'int' to 'WRMY.Lobby.SpeakerFocus.Actor'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(918,19): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(921,17): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(921,30): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Color'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(923,6): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(938,25): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Vector3'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(945,31): error CS0030: Cannot convert type 'float' to 'UnityEngine.Vector2'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(975,28): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(980,17): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(986,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(990,32): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(991,20): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(993,31): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(996,10): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(998,9): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(1003,6): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\SpeakerFocus.cs(1019,9): error CS0117: 'MonoBehaviour' does not contain a definition for '_002Ector'
