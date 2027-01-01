@@ -98,9 +98,13 @@ or to approve a tool.
    `request-help` tasks first, then the active task with the fewest helpers, up
    to 2 auto helpers per DG task; extra DG review/verify helpers are assigned
    explicitly. Taming tasks tamXX absorb the rest of the fleet, up to 60
-   helpers). DG review/verify helpers must debug the real recompile,
-   cross-review owner/peer changes against original-game evidence, reproduce
-   claims with real commands, and flag mistakes or fake passes before `done`.
+   helpers). Every DG helper (including p93/p95) must debug the real recompile,
+   cross-review owner/peer changes and compare behavior/assets/rendering/audio/
+   video/save-load/logic against the original game (`C:\dgps4-cache\original`
+   exe dumps/pseudocode, cooked data, WARP/original traces, goldens, p20
+   playthrough parity), reproduce claims with real commands, and flag concrete
+   bugs, mismatches, placeholders or fake passes with evidence before `done`.
+   Packaging/gate helpers are not exempt from original-game comparison.
    Your watchdog starts a helper session on branch
    `agent-<N>/help-<task>`, report `reports/helpers/<task>-agent-<N>.md`, and
    finishes with `helper-done`. Owners of big/slow tasks must call
@@ -108,6 +112,13 @@ or to approve a tool.
    thread (e.g. "agent-44: verify XP curve decompile; agent-45: capture WARP
    frames; agent-46: cross-check tests"); helpers deliver
    `helper-progress`/`helper-done`, not just chat.
+7. **Big-team split for the final 2 tasks (p93/p95):**
+   `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md` maps the fleet into 6 squads and one
+   concrete subtask per agent (p93 owner a51 + 29 helpers; p95 owner a2 + 29
+   helpers; agent-20 stays minimal/fresh test). Every helper row includes real
+   debug/review/original-game comparison deliverables. Find your row, announce
+   in `#p93`/`#p95`, push exact evidence on your help branch, and pick another
+   unfinished row when done instead of idling.
 
 ## 4. How we talk: fleet chat + board + SSH
 

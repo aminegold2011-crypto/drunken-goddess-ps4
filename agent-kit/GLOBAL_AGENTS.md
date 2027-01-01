@@ -31,6 +31,8 @@ These resources are provisioned fresh on every RDP and are part of the agent wor
   (`.agent\model.json` for the next watchdog session, or `/models` in the TUI). All 60
   agents work Drunken Goddess Reflux; pick tasks from the board, split long/time-limited
   tasks, and assign concrete subtasks to peer RDP agents.
+- **Helpers debug + review + compare against original game:** every DG helper (including p93/p95 helpers) must debug the real recompile, independently cross-review owner/peer changes, and compare behavior/assets/rendering/audio/video/save-load/logic against the original game (`C:\dgps4-cache\original`: exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, goldens/playthrough parity), reproducing claims with real commands and reporting concrete bugs/mismatches/fixes. Do not rubber-stamp packaging/gate checks; flag placeholders or fake passes.
+- **Big-team split for p93/p95:** `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md` on main assigns every agent a concrete debug/review/compare-against-original-game subtask row across 6 squads (2 owners + 57 working helpers; agent-20 stays minimal/fresh test RDP). Find your agent number row, announce/coordinate in `#p93` or `#p95`, push concrete bugs/mismatch lists/reviewed fixes + exact commands/hashes on your `help-<task>` branch, and take another unfinished row when done.
 - **Crash error to fix:** the user tested the gofile interim TEST-ONLY package
   `https://gofile.io/d/izfkEH6A` (`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`,
   2,783,248,384 B, sha256 `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`)
