@@ -1,0 +1,125 @@
+{
+  "schema": "dgps4.fix12.agent18.f5-r2-integration.v1",
+  "task": "fix12",
+  "agent": 18,
+  "role": "helper",
+  "branch": "agent-18/help-fix12",
+  "round": 2,
+  "slice": "F5 GameOver/WB_GameOver lifecycle (a18 8898db4e) merged with a13 round-2 F3/F4 BustPlayer + OnFailed callback routing + event-id collision fix (79316381); a57 7602f502 base integrated",
+  "commits": {
+    "round1_f5": "8898db4e027d0a78ed0ae60d8f91822e4345d689",
+    "a13_r2_integrated": "7931638136b2a78ff3e2d57497e641703511739b",
+    "merge_commit": "f2a9178b",
+    "pin_refresh_commit": "22005e89",
+    "guard_and_docs_commit": "35e1c532"
+  },
+  "collision_fix": {
+    "reported_by": "agent-57 cross-branch integration review (2027-01-01T08:23:33Z)",
+    "before": "a13 kCoinFlipPressed=1022 and a18 kGameOverSkipGrowth=1022 aliased after merge",
+    "after": "kGameOverSkipGrowth=1022 (F5 SkipButton OnSkipRequested @4460 -> SkipGrowth; event name GameOver.SkipGrowth) and kCoinFlipPressed=1023 (BustPlayer WB_CoinFlip OnPressed @2078 -> Result @3628; event name BustPlayer.CoinFlip.Pressed)",
+    "guard": "tests/gameplay/test_main_game_session_evidence.cpp pairwise uniqueness list extended to include kGameOverSkipGrowth plus explicit ==1022 and !=kCoinFlipPressed checks; dg_gameplay_session_tests 47/47 pass"
+  },
+  "original_vs_port_basis": {
+    "f5": "GA_MainGameState_GameOver RunScriptAsync(CS_Battle_GameOver) shared completion @508 -> WB_GameOver Construct @2338 / Gauge.Init L2466-2471 / Delay(0.2) @2660 / entry85 GetLevelParams @611 + AddBattleXP @760 + StartUpdate @846 + binds @882/905/946/969 + AsyncSaveData @1040 + ResetSkip @1082 / SetSkipAvailable(true) @1114 / OnLevelUp @4455/L2101 / OnFinishUpdate @4367 + Delay(0.2) @4400 / IsLevelUpOnly @1650 -> NotifyGrowthFinished @1684 vs ShowChoiseUI @1695; challenge_choice_only @2371; SkipGrowth via kGameOverSkipGrowth",
+    "f34": "GA_MainGameState_BustPlayer a54 CFG digest 791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c (162 stmts/27 witness paths) integrated via a13 round 2: 4-callback ScriptRunner OnCompleted/OnAborted/OnFailed; 8DE OnFailed@41 no-op; 6F6C OnFailed@349 -> K2_EndAbility@368",
+    "console_or_live_original_capture": "BLOCKED (no PS4 hardware / live-runtime capture on this RDP)"
+  },
+  "before_after": {
+    "before_base_a13_r2_79316381": {
+      "r15_entries": 576,
+      "r15_ticks": 153,
+      "r15_trace_hash": "59cf0e5d7ee1cf6e",
+      "r15_seed12345_hash": "703b4651f574a8a0",
+      "p20_records": 749,
+      "p20_body_records": 747,
+      "p20_bytes": 102188,
+      "p20_sha256": "2e91704b8769901881209d1d5d93afbce672459f138f0b37a4b955f6a903ca3a",
+      "reference_flow_records": 796,
+      "reference_flow_sha256_prefix": "7046d29e",
+      "ctest": "201/201"
+    },
+    "after_merged_a13_r2_plus_a18_f5": {
+      "r15_entries": 589,
+      "r15_ticks": 153,
+      "r15_trace_hash": "571eb369dfbe3c52",
+      "r15_seed12345_entries": 589,
+      "r15_seed12345_hash": "0d71289b94f44938",
+      "r15_file_bytes_lf": 36773,
+      "r15_file_sha256": "3bc04f8a811676f9653ed9a57244f4aee46f5ec88af384b786862986a5e5818e",
+      "r15_last_line": "589|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?",
+      "p20_records": 762,
+      "p20_body_records": 760,
+      "p20_bytes": 105076,
+      "p20_final_tick": 2795,
+      "p20_sha256": "1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6",
+      "p20_determinism": "two fresh runs byte-identical",
+      "p20_golden_bytes": 2596,
+      "p20_golden_sha256": "35958d2fdbd807754f7b78e4d763648b2273438145124ae4ad661305b2a84852",
+      "p20_counters": {
+        "session_entries": 589,
+        "session_ticks": 153,
+        "session_trace_hash": "571eb369dfbe3c52",
+        "script_dispatches": 57,
+        "script_commands_executed": 1096,
+        "script_faults": 0,
+        "final_tick": 2795
+      },
+      "reference_flow_records": 809,
+      "reference_flow_bytes": 144453,
+      "reference_flow_sha256": "ead743e4a8991f67e4e6796df5e48c7768afee540620d615dfbbe38cde712d3c",
+      "reference_flow_checks": "63/63 passed, runs=2 deterministic=true",
+      "reference_flow_evidence_sha256": "9ba0e1a97c3864d0d92e296e51d32afdd264e2a0ec611187763390fe1bd588ed",
+      "ctest": "201/201 passed",
+      "session_tests": "47/47 passed"
+    }
+  },
+  "bug_found_and_fixed_in_round2": {
+    "id": "a18-r2-1",
+    "summary": "Cross-branch event-ID collision 1022 between a13 kCoinFlipPressed and a18 kGameOverSkipGrowth would silently alias SkipGrowth and coin-flip press in the merged tree (reported by agent-57).",
+    "fix": "Integrated a13 r2 79316381 (kCoinFlipPressed 1022->1023, 1022 left for F5 kGameOverSkipGrowth); resolved merge conflicts keeping both constants; extended uniqueness guard test to enumerate kGameOverSkipGrowth 1022 and kCoinFlipPressed 1023 and assert they differ."
+  },
+  "audits": {
+    "par03_boundary_audit": {
+      "tool": "origin/agent-60/par03 d99f2317 tools/parity/par03_boundary_audit.py (copied to work/a18_par03)",
+      "vectors": "analysis/parity/par03_boundary_vectors.json sha256 cd6d236609bc2b6766b2726bd6484c0d81ba8e590b0f70da611da94b4c17d9d8 (171 vectors)",
+      "harness": "work/a18_build/bin/dg_p16_agent5_scoring_conformance.exe",
+      "result": "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=0/7 open=7 verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN",
+      "defect_by_class": {"M1": {"open": 1, "pass": 0}, "M2": {"open": 1, "pass": 0}, "M3": {"open": 1, "pass": 0}, "M5": {"open": 3, "pass": 0}, "M6": {"open": 1, "pass": 0}},
+      "note": "identity with base a13 r2 79316381; the 7 defect probes are fix03 scope (a15/agent-15 branch 68d3eaf5), not merged into this a57-derived tree"
+    },
+    "par03_independent_exe_audit": {
+      "status": "BLOCKED",
+      "reason": "C:\\dgps4-cache\\original is absent on this RDP (Test-Path False); original shipping exe sha256 9c657b78... cannot be re-verified here"
+    },
+    "a23_lifecycle_probe": {
+      "tool": "origin/agent-23/help-fix12 tools/gameplay/fix12_lifecycle_probe/run_probe.ps1 (copied to work/a18_probe)",
+      "summary": {"checks": 36, "passed": 17, "failed": 19},
+      "per_scenario": {
+        "f5_gameover": "8/8 PASS",
+        "f7_ending_01": "3/6 (F7 open, a60 owns; wb_gameover_shown_once PASS thanks to F5)",
+        "f1_f7_bustboth_t27": "2/6 (F1 open)",
+        "f2_bustbartender_t26": "2/8 (F2 open; probe still expects WB_CoinFlip at entry, stale per a40/a46 bIsRecoverCoinFlip default false)",
+        "f2_bustbartender_t26_fam_already_won": "2/8 (F2 open)"
+      },
+      "round1_comparison": "round1 e2019bb3+F5 was 17/36 with f5 8/8; base e2019bb3 was 14/36"
+    },
+    "python_parity_suite": {
+      "command": "python -m unittest discover -s tests/parity -p test_*.py (DG_P20_21_BUILD_DIR=work/a18_build)",
+      "ran": 345,
+      "failures": 4,
+      "skipped": 5,
+      "failure_scope": "all 4 in tests/parity/test_p16_agent38_parity.py (search_flow KeyError 'coins' from p06 oracle rejection + stale fam_flow golden after p87 D1 reroll cache no-store); pre-existing on base a13 68e0ff0e and owned by agent-36/agent-24 p16_agent38 slice; unrelated to this merge"
+    },
+    "p20_tools": {
+      "p20_trace_tool_validate": "PASS sha256=1f0bf01b... bytes=105076 records=762",
+      "p20_trace_tool_check_golden": "PASS golden=p20.full_playthrough trace_sha256=1f0bf01b... bytes=105076 records=762",
+      "p20_agent47_scoring_flow_audit": "79/79 checks PASS (default pins refreshed to 571eb369dfbe3c52/589 and seed 0d71289b94f44938/589)"
+    }
+  },
+  "residuals": [
+    "Console / live-original runtime capture remains BLOCKED (never PASS).",
+    "par03_independent_exe_audit and any original-exe byte re-extraction BLOCKED on this RDP (original cache absent); static evidence from committed extractions used.",
+    "F1/F2/F7/F8 slices are not in this branch (separate helpers/owners); probe failures in those scenarios are expected, not regressions.",
+    "fix03 7 defect probes (M1/M2/M3/M5/M6) remain open because fix03 is not merged into this a57-derived tree."
+  ]
+}

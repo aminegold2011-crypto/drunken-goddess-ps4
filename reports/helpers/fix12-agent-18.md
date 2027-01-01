@@ -1,4 +1,155 @@
-# fix12 — F5 GameOver enter / WB_GameOver lifecycle (agent-18 helper)
+# fix12 - F5 GameOver enter / WB_GameOver lifecycle (agent-18 helper)
+
+## Round 2 - verified merge of a13 r2 (F3/F4 + OnFailed + event-id fix) with F5
+
+### Round 2 Summary
+
+Round 1 delivered F5 on owner base `e2019bb3` (`8898db4e`). After delivery,
+agent-57 found a real cross-branch integration defect: a13's
+`kCoinFlipPressed = 1022` collided with F5's `kGameOverSkipGrowth = 1022`, so a
+merged tree would silently alias a BustPlayer coin-flip press with GameOver
+SkipGrowth. Round 2 resolves that on `agent-18/help-fix12`:
+
+- Merged a13 round-2 `79316381` (a57 `7602f502` base + F3/F4 BustPlayer async
+  coin flip + distinct `OnFailed` routing 8DE@41 no-op / 6F6C@349 ->
+  `K2_EndAbility@368` + `kCoinFlipPressed` renumbered `1022 -> 1023`) into the
+  F5 branch at merge commit `f2a9178b`; the only three conflicts were
+  keep-both (`kGameOverSkipGrowth = 1022` next to `kCoinFlipPressed = 1023`,
+  F5 `growth_is_level_up_only`/`growth_pause_after_start` next to F6
+  `retry_*` fields, and both `event_type_name` cases).
+- Extended the session event-id uniqueness guard in
+  `tests/gameplay/test_main_game_session_evidence.cpp` to enumerate
+  `kGameOverSkipGrowth` (==1022) and `kCoinFlipPressed` (==1023), assert
+  `kGameOverSkipGrowth != kCoinFlipPressed`, and keep the pairwise uniqueness
+  sweep over every session/core event id (`dg_gameplay_session_tests` 47/47).
+- Refreshed every dependent golden/pin on the merged tree (`22005e89`,
+  `35e1c532`): r15 589 entries / 153 ticks / `571eb369dfbe3c52` (seed12345
+  589 / `0d71289b94f44938`; file 36,773 B LF sha256
+  `3bc04f8a811676f9653ed9a57244f4aee46f5ec88af384b786862986a5e5818e`, last
+  line `589|153|transition|GameOver|to=LV_Sandbox_MainGame G10
+  options=From=NewGame?`); p20 playthrough 762 records / 760 body / 105,076 B
+  / final_tick 2795 / sha256
+  `1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6`
+  (two fresh runs byte-identical); p20 golden 2,596 B sha256
+  `35958d2fdbd807754f7b78e4d763648b2273438145124ae4ad661305b2a84852`;
+  agent-21 reference flow 809 records / 144,453 B / sha256
+  `ead743e4a8991f67e4e6796df5e48c7768afee540620d615dfbbe38cde712d3c`
+  (63/63 checks, runs=2 deterministic, save/load local ticks +13 -> 618/620);
+  agent-47 scoring-flow audit pins `571eb369dfbe3c52`/589 and
+  `0d71289b94f44938`/589 (79/79 PASS); `docs/gameplay/session_controller.md`
+  and `docs/parity_playthrough.md` updated to the same pins.
+- Machine-readable record:
+  `reports/evidence/fix12/agent18/f5_r2_integration_evidence.json`.
+
+### Round 2 Findings
+
+- **Collision confirmed + fixed:** a13 r2 already moved `kCoinFlipPressed` to
+  1023 and left 1022 for F5; the merge keeps both constants distinct and the
+  extended guard now rejects any future alias covering both new IDs. Event
+  names verified in tests: `kGameOverSkipGrowth` -> `GameOver.SkipGrowth`
+  (WB_GameOver SkipButton OnSkipRequested @4460 -> SkipGrowth), and
+  `kCoinFlipPressed` -> `BustPlayer.CoinFlip.Pressed` (GA_MainGameState_BustPlayer
+  OnPressed @2078 -> Result @3628). No source logic of either slice changed by
+  the merge beyond the three keep-both resolutions.
+- **Guard against silent regressions:** the merge is a real integration proof,
+  not a branch-tip claim: the merged library compiles clean, all 201 ctest
+  targets pass, and both slices' behavior is exercised together (F5 8/8 on the
+  a23 lifecycle probe; a13 F3/F4/OnFailed tests in `dg_gameplay_session_tests`
+  47/47).
+- **Trace delta explained:** F5 contributes +13 rows vs a13's 576-row golden
+  (589 total; ticks stay 153 because the new GameOver lifecycle rows occur
+  inside the existing completion tick), and p20 grows 749 -> 762 records
+  (+13) / 102,188 -> 105,076 B while final tick stays 2795.
+- **Pre-existing, not caused by this merge:** `tests/parity/test_p16_agent38_parity.py`
+  fails 4 tests on this tree exactly as on base a13 `68e0ff0e` (search_flow
+  producer `KeyError: 'coins'` from p06 oracle rejection of a 2nd skip;
+  fam_flow golden stale after p87 D1 reroll cache no-store). agent-36/agent-24
+  own the p16_agent38 corpus refresh; all other 341 parity tests pass
+  (`Ran 345 tests, failures=4, skipped=5`).
+- **Boundary audit unchanged:** par03 boundary audit (a60 `d99f2317` tool +
+  `analysis/parity/par03_boundary_vectors.json`, 171 vectors) on the merged
+  harness: `vectors=171 checks=178 boundary=171/171 pass (0 fail)
+  defect_probes_fixed=0/7 open=7 verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN`
+  (M1 1, M2 1, M3 1, M5 3, M6 1 open) - identical to base a13 r2 because
+  fix03 (a15 `68d3eaf5`) is not part of this a57-derived tree.
+- **Independent exe audit BLOCKED on this RDP:** `C:\dgps4-cache\original`
+  is absent (`Test-Path` False), so `par03_independent_exe_audit.py` and any
+  fresh original-exe byte extraction cannot run here; committed original
+  extractions/Kismet evidence were used. Console/live-original capture remains
+  BLOCKED and is never claimed PASS.
+
+### Round 2 Changes
+
+- Merge `f2a9178b` of `79316381` into `agent-18/help-fix12`
+  (`src/gameplay/main_game_session.h/.cpp` conflicts resolved keep-both).
+- `35e1c532`: `tests/gameplay/test_main_game_session_evidence.cpp` guard
+  extended (`kGameOverSkipGrowth == 1022`, `kGameFlipPressed == 1023`,
+  pairwise sweep includes both); `docs/gameplay/session_controller.md` and
+  `docs/parity_playthrough.md` pin refresh.
+- `22005e89`: refreshed pins/artifacts - `analysis/gameplay/r15_full_round_trace.txt`
+  (589 rows), `analysis/parity/p20_full_playthrough.trace.jsonl` (762 records),
+  `analysis/parity/p20_trace_golden.json` (2596 B), `analysis/parity/p20_agent21_reference_flow_evidence.json`
+  (809 records), `tools/parity/p20_agent21_reference_flow/run_reference_flow.py`
+  oracle, `tools/parity/p20_agent47_scoring_flow_audit.py`, and tests
+  `test_main_game_session_scenario.cpp` (589/571eb369dfbe3c52/seed
+  0d71289b94f44938/last line 589), `test_story_script_runner.cpp`,
+  `test_runtime_engine.cpp`, `test_runtime_real_flow.cpp`,
+  `test_fix12_agent51_overkill_bridge.cpp`, `tests/playthrough/CMakeLists.txt`
+  (records=762 body_records=760), `test_p20_agent21_reference_flow.py`
+  (entries 589, hash, bar_round_steps 589, save/load ticks 618/620),
+  `test_p20_agent47_scoring_flow_audit.py`.
+- `reports/evidence/fix12/agent18/f5_r2_integration_evidence.json` (this
+  round's verification record) and this report section.
+
+### Round 2 Verification
+
+Commands run on this RDP (`C:\dgps4-a18`, build `work\a18_build`, GCC 14.2.0
+Release Ninja):
+
+```
+python bin\ps4-git.py start-task 18 fix12 --helper   (then reset to origin/agent-18/help-fix12 8898db4e)
+git merge 79316381                                    -> 3 keep-both conflicts resolved, merge f2a9178b
+cmake --build work\a18_build -j 8                     -> rc=0 (669 targets)
+ctest --test-dir work\a18_build -j 8                  -> 100% tests passed, 0 failed out of 201
+work\a18_build\bin\dg_gameplay_session_tests.exe      -> Summary: 47/47 tests passed, 0 failed checks
+work\a18_build\bin\dg_gameplay_session_trace.exe full_round -> 589 rows, ticks=153, hash=571eb369dfbe3c52
+  file 36,773 B, sha256 3BC04F8A811676F9653ED9A57244F4AEE46F5EC88AF384B786862986A5E5818E
+  --seed 12345 -> hash=0d71289b94f44938
+work\a18_build\bin\dg_playthrough.exe --repo-root repo --out work\a18_p20_run1 --trace ... --summary ...
+  run1 == run2: ok=1 records=762 body_records=760 final_tick=2795 final_screen=load
+  sha256=1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6 bytes=105076
+python tools\parity\p20_trace_tool.py validate       -> PASS records=762 sha256=1f0bf01b... bytes=105076
+python tools\parity\p20_trace_tool.py check-golden   -> PASS golden=p20.full_playthrough trace_sha256=1f0bf01b...
+python tools\parity\p20_agent47_scoring_flow_audit.py --trace analysis\parity\p20_full_playthrough.trace.jsonl
+  -> 79/79 checks passed, RESULT: PASS
+python tools\parity\p20_agent21_reference_flow\run_reference_flow.py --build-dir work\a18_build --runs 2
+  -> records=809 bytes=144453 sha256=ead743e4... deterministic=true checks=63 passed
+python -m unittest tests.parity.test_p20_agent21_reference_flow tests.parity.test_p20_agent47_scoring_flow_audit
+  -> 25 tests OK (after save/load local tick +13 refresh 618/620)
+python -m unittest discover -s tests/parity -p "test_*.py"
+  -> Ran 345 tests, failures=4 (all test_p16_agent38_parity.py, pre-existing), skipped=5
+work\a18_par03\par03_boundary_audit.py --harness work\a18_build\bin\dg_p16_agent5_scoring_conformance.exe ...
+  -> boundary=171/171 pass (0 fail), defect_probes_fixed=0/7 open=7, BOUNDARY_PASS_KNOWN_DEFECTS_OPEN
+work\a18_probe\run_probe.ps1 (a23)                    -> 36 checks 17 pass/19 fail; f5_gameover 8/8 PASS
+python tools\parity\par03_independent_exe_audit.py    -> BLOCKED: C:\dgps4-cache\original absent on this RDP
+```
+
+### Round 2 Handoff / Next steps
+
+- Owner a31 / integrators (a2/a20/a42/a47): `agent-18/help-fix12` is now a
+  verified merge-ready candidate for the F3/F4 + F5 pair (base a57
+  `7602f502` + a13 r2 `79316381` + F5 `8898db4e`), pins
+  **589 / 153 / `571eb369dfbe3c52`**, p20 **762 / 105,076 B /
+  `1f0bf01b...`**; merge or cherry-pick the three commits
+  `f2a9178b`+`22005e89`+`35e1c532` onto the final combined tree and refresh
+  pins once more after adding F1/F2/F7/F8.
+- a13's `kCoinFlipPressed` must stay 1023 when merging; F5 keeps 1022. The
+  guard in `test_main_game_session_evidence.cpp` enforces both values and
+  pairwise uniqueness.
+- Still open elsewhere (not this slice): F1/F2 (T27/T26 corrected semantics),
+  F7 (Ending_01, a60), F8/F3/F4 cross-review (a16), fix03 M1/M2/M3/M5/M6
+  defects, p16_agent38 corpus drift (a36/a24), original-exe/console capture
+  BLOCKED.
 
 ## Summary
 
