@@ -1,0 +1,160 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon",
+  "file": "Bacchus/Art/UI/SeachMode/WB_SoulResult_SoulIcon.uasset",
+  "asset_name": "WB_SoulResult_SoulIcon",
+  "counts": {
+    "exports": 6,
+    "widgets": 2,
+    "widgets_reachable": 2,
+    "slot_exports": 1,
+    "widget_slots": 1,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 1,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_SoulResult_SoulIcon_C",
+    "BCS_SoulResultIcon",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_SoulResult_SoulIcon_C",
+    "class_export_index": 4,
+    "parent_class": "BCS_SoulResultIcon",
+    "class_hierarchy": [
+      "WB_SoulResult_SoulIcon_C",
+      "BCS_SoulResultIcon",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 5,
+    "root_widget_export": "SizeBox_Root",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_SoulResult_SoulIcon_C",
+    "default_class_object_export_index": 3,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "SizeBox_Root",
+  "widgets": [
+    {
+      "path": "SizeBox_Root",
+      "name": "SizeBox_Root",
+      "export_index": 1,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 112.0,
+        "HeightOverride": 112.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "SizeBox_Root/SoulIcon"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "SizeBox_Root/SoulIcon",
+      "name": "SoulIcon",
+      "export_index": 0,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "SizeBox_Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 2,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 8.0,
+          "top": 2.0,
+          "right": 8.0,
+          "bottom": 2.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 256.0,
+            "y": 256.0
+          },
+          "ResourceObject": {
+            "name": "T_GHOST_A_Menu_0001",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/Character/Ghost/Texture_Menu/T_GHOST_A_Menu/T_GHOST_A_Menu_0001.T_GHOST_A_Menu_0001",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "T_GHOST_A_Menu_0001",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/Character/Ghost/Texture_Menu/T_GHOST_A_Menu/T_GHOST_A_Menu_0001.T_GHOST_A_Menu_0001",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:SizeBox_Root/SoulIcon.Brush.ResourceObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "result",
+    "groups": [
+      "result",
+      "search_mode"
+    ]
+  }
+}
