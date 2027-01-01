@@ -24,6 +24,16 @@
 // (973 presented, 0 dropped, 0 audio fallbacks) through the real OpenH264 +
 // FDK-AAC decoders on the original T_PRERENDER_OP_EN.mp4.
 //
+// The same A/V run is repeated for:
+//   * all three localizations selected by RuntimeEngine system language:
+//     EN ("en", movie_68), JP ("ja", movie_69), SC ("zh-Hans", movie_70),
+//     each resolving its own original MP4 in the prepared catalog, presenting
+//     973/973 frames, and producing pairwise-distinct mid-logo surfaces;
+//   * a jittered audio device: every 5th tick runs the present tick before
+//     that tick's 800-frame device render, leaving one 1/60 s tick of drift
+//     on those ticks.  Still 973/973 presented, 0 dropped, 0 stall fallbacks
+//     (max drift 0.0166667 s << 0.5 s stall timeout).
+//
 // Also exercises the merged lifecycle on two more real originals:
 //   T_EVENT_010_090.mp4  (movie_00, 26 frames, 52,000-frame AAC-LC with ctts)
 //     preload -> play (audio-master clock) -> 26/26 frames, 0 drops, exact
@@ -254,6 +264,12 @@ bool copyMovie(const std::filesystem::path& source,
   return !ec;
 }
 
+std::string sha256Bytes(const std::vector<std::uint8_t>& bytes) {
+  dg::runtime::Sha256 sha;
+  sha.update(bytes.data(), bytes.size());
+  return sha.finalHex();
+}
+
 bool loadRealManifest(dg::runtime::VideoService& service) {
   std::string error;
   dg::runtime::ManifestValidationReport report;
@@ -285,14 +301,41 @@ struct AudioSnapshot {
   bool clockPlaying = false;
 };
 
+struct BootLogoCase {
+  const char* label;
+  const char* key;        // catalog lookup key (original MP4 filename)
+  const char* uri;        // BootConfig logo URI for the localization
+  const char* language;   // system/ui language that selects the variant
+  const char* app0_name;  // prepared manifest output under /app0/movies
+  bool jitter_late_audio; // true: every 5th audio callback runs after tick
+};
+
+// SHA-256 of each case's captured mid-logo presenter surface (64x36 RGBA at
+// frame ~480), keyed by case label.  After all cases run the EN/JP/SC hashes
+// are asserted pairwise distinct, proving the selected localized movie's
+// pixels (not just its catalog key) reach the presenter.
+std::vector<std::pair<std::string, std::string>> g_boot_logo_surface_hashes;
+
+std::string surfaceHashFor(const std::string& label) {
+  for (const auto& entry : g_boot_logo_surface_hashes) {
+    if (entry.first == label) return entry.second;
+  }
+  return {};
+}
+
 // ---------------------------------------------------------------------------
 // A: real boot logo through RuntimeEngine::start() with the merged A/V chain
-//    and a deterministically paced 48 kHz audio device.
+//    and a deterministically paced 48 kHz audio device.  Shared by the EN,
+//    JP and SC localizations plus the late-audio-callback jitter variant.
 // ---------------------------------------------------------------------------
-void testRealBootLogoAudioDriven() {
-  std::cout << "[test] real original boot logo: audio-clock-driven 973/973 "
-               "frames through merged RuntimeEngine + VideoService + "
-               "Ps4VideoPresentation + FDK/OpenH264\n";
+void runRealBootLogoCase(const BootLogoCase& c) {
+  std::cout << "[test] real original boot logo " << c.label << " (" << c.key
+            << "): audio-clock-driven 973/973 frames through merged "
+            << "RuntimeEngine + VideoService + Ps4VideoPresentation + "
+            << "FDK/OpenH264"
+            << (c.jitter_late_audio ? " [audio callback late every 5th tick]"
+                                    : "")
+            << "\n";
   if (!dg::video::ps4OpenH264HookCompiled()) {
     std::cout << "  skipped (OpenH264 hook not compiled in this build)\n";
     return;
@@ -301,7 +344,7 @@ void testRealBootLogoAudioDriven() {
     std::cout << "  skipped (FDK-AAC decoder not compiled in this build)\n";
     return;
   }
-  const std::filesystem::path logo_path = locateOriginalMovie(kLogoKey);
+  const std::filesystem::path logo_path = locateOriginalMovie(c.key);
   if (logo_path.empty()) {
     std::cout << "  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 "
                  "to run)\n";
@@ -316,12 +359,12 @@ void testRealBootLogoAudioDriven() {
   if (ref_pcm.size() != kLogoFrames * kAudioChannels) return;
   const std::string ref_sha = sha256Pcm16(ref_pcm, kLogoFrames);
   CHECK_MSG(ref_sha == kLogoPcmSha256,
-            "reference logo PCM sha256=" + ref_sha);
+            std::string(c.label) + " reference logo PCM sha256=" + ref_sha);
 
-  TempDir dir("fix05_a26_logo_av");
+  TempDir dir(std::string("fix05_a26_logo_") + c.label);
   const std::filesystem::path app0 = dir.path() / "app0";
-  CHECK_MSG(copyMovie(logo_path, app0 / "movies", "movie_68.mp4"),
-            "copy logo to temp app0/movies/movie_68.mp4");
+  CHECK_MSG(copyMovie(logo_path, app0 / "movies", c.app0_name),
+            std::string("copy logo to temp app0/movies/") + c.app0_name);
 
   dg::render::Renderer renderer;
   CHECK_MSG(initSoftware(renderer, kSurfaceWidth, kSurfaceHeight),
@@ -354,8 +397,8 @@ void testRealBootLogoAudioDriven() {
   dg::ps4app::RuntimeEngineConfig config;
   config.repo_root = DG_BOOT_LOGO_TEST_REPO_ROOT;
   config.save_root = (dir.path() / "save_logo_av").generic_string();
-  config.language = "en";
-  config.system_language = "en";
+  config.language = c.language;
+  config.system_language = c.language;
   config.skip_splash = true;
   config.write_boot_outputs = false;
   config.allow_missing_assets = true;
@@ -373,15 +416,22 @@ void testRealBootLogoAudioDriven() {
   // Mirrors ps4_entry.cpp -> Ps4RuntimePorts::tickBootVideo(): the audio
   // device callback renders 800 frames (48 kHz / 60 Hz tick) before the boot
   // tick advances the service and presents through the unified presenter with
-  // the boot-safe (empty) overlay.
+  // the boot-safe (empty) overlay.  For the jitter case every 5th tick runs
+  // the presentation tick before that tick's 800-frame device callback render,
+  // modelling an audio thread scheduled after the video tick.
   config.shared_video_tick = [&](double dt, std::string* err) {
     ++tick_calls;
-    audio_buf.fill(0.0f);
-    service.movieAudio().renderFloat(audio_buf.data(), kFramesPerTick);
-    live_audio.insert(live_audio.end(), audio_buf.begin(), audio_buf.end());
+    const bool late_audio = c.jitter_late_audio && (tick_calls % 5 == 0);
+    const auto render_audio_chunk = [&]() {
+      audio_buf.fill(0.0f);
+      service.movieAudio().renderFloat(audio_buf.data(), kFramesPerTick);
+      live_audio.insert(live_audio.end(), audio_buf.begin(), audio_buf.end());
+    };
+    if (!late_audio) render_audio_chunk();
 
     const dg::runtime::Ps4VideoPresentationTick tick =
         presentation.tick(dt, dg::render::ps4::Ps4VideoOverlayCallback{});
+    if (late_audio) render_audio_chunk();
     if (!tick.ok) {
       if (err != nullptr) {
         *err = tick.error.empty() ? "boot presentation tick failed"
@@ -432,7 +482,8 @@ void testRealBootLogoAudioDriven() {
   CHECK(engine.status().boot_slice_ok);
   CHECK(engine.status().boot_reached_title);
   CHECK(engine.status().boot_phase == "title");
-  CHECK(engine.status().boot_logo_uri == kLogoUri);
+  CHECK(engine.status().boot_logo_uri == c.uri);
+  CHECK(!engine.status().boot_language.empty());
   CHECK(preload_calls == 1);
   CHECK(backend_name == "ps4-openh264-software-decode");
   CHECK(video_info.width == 1920u && video_info.height == 1080u);
@@ -445,7 +496,9 @@ void testRealBootLogoAudioDriven() {
   CHECK(ended.taken);
   const size_t live_frames = live_audio.size() / kAudioChannels;
 
-  std::cout << "  logo: backend=" << backend_name
+  std::cout << "  logo[" << c.label << "]: uri=" << engine.status().boot_logo_uri
+            << " boot_language=" << engine.status().boot_language
+            << " backend=" << backend_name
             << " video=" << video_info.width << "x" << video_info.height
             << " fps=" << video_info.fps << " frames=" << video_info.frameCount
             << " duration=" << preload_duration
@@ -473,7 +526,7 @@ void testRealBootLogoAudioDriven() {
             << ended.playerStats.audioStallFallbacks
             << " max_audio_drift_s=" << ended.playerStats.maxAudioDriftSeconds
             << " ends=" << svc.ends << " elapsed_ms=" << elapsed_ms << "\n";
-  std::cout << "  logo audio: content_frames="
+  std::cout << "  logo[" << c.label << "] audio: content_frames="
             << ended.movieStats.contentFrames
             << " silence_frames=" << ended.movieStats.silenceFrames
             << " grains=" << ended.movieStats.grainsRendered
@@ -512,7 +565,15 @@ void testRealBootLogoAudioDriven() {
   CHECK(ended.playerStats.wallDrivenUpdates == 0u);
   CHECK(ended.playerStats.audioFallbackUpdates == 0u);
   CHECK(ended.playerStats.audioStallFallbacks == 0u);
-  CHECK(ended.playerStats.maxAudioDriftSeconds < 1e-9);
+  if (c.jitter_late_audio) {
+    // A late render on tick k leaves the clock at (k-1)/60 while wall time is
+    // k/60: exactly one frame of 1/60 s drift, caught up on tick k+1.  Well
+    // below the 0.5 s audio stall timeout, so still audio-driven with no
+    // dropped frames and no stall fallback.
+    CHECK_NEAR(ended.playerStats.maxAudioDriftSeconds, 1.0 / 60.0, 1e-8);
+  } else {
+    CHECK(ended.playerStats.maxAudioDriftSeconds < 1e-9);
+  }
   CHECK(ended.playerStats.framesDropped == 0u);
   CHECK(ended.playerStats.decodeFailures == 0u);
   CHECK(ended.playerStats.uploadFailures == 0u);
@@ -578,10 +639,14 @@ void testRealBootLogoAudioDriven() {
   CHECK(mid_ctx.frameIndex >= 480u && mid_ctx.frameIndex <= 520u);
   CHECK(mid_ctx.mediaTimeSeconds >= 19.5 && mid_ctx.mediaTimeSeconds <= 22.0);
   const size_t mid_nonblack = countNonBlackPixels(mid_fb);
-  std::cout << "  logo surface: mid_frame=" << mid_ctx.frameIndex
+  const std::string mid_surface_sha = sha256Bytes(mid_fb);
+  g_boot_logo_surface_hashes.emplace_back(c.label, mid_surface_sha);
+  std::cout << "  logo[" << c.label << "] surface: mid_frame="
+            << mid_ctx.frameIndex
             << " mid_media_time=" << mid_ctx.mediaTimeSeconds
             << " mid_nonblack=" << mid_nonblack << "/"
-            << static_cast<size_t>(kSurfaceWidth) * kSurfaceHeight << "\n";
+            << static_cast<size_t>(kSurfaceWidth) * kSurfaceHeight
+            << " mid_surface_sha256=" << mid_surface_sha << "\n";
   CHECK(mid_nonblack > 1000u);
 
   std::vector<std::uint8_t> fb;
@@ -589,7 +654,8 @@ void testRealBootLogoAudioDriven() {
   CHECK(fb.size() ==
         static_cast<std::size_t>(kSurfaceWidth) * kSurfaceHeight * 4u);
   const size_t final_nonblack = countNonBlackPixels(fb);
-  std::cout << "  logo surface: final_nonblack=" << final_nonblack << "/"
+  std::cout << "  logo[" << c.label << "] surface: final_nonblack="
+            << final_nonblack << "/"
             << static_cast<std::size_t>(kSurfaceWidth) * kSurfaceHeight
             << "\n";
   CHECK(final_nonblack == 0u);
@@ -597,6 +663,45 @@ void testRealBootLogoAudioDriven() {
   engine.shutdown();
   CHECK(!engine.initialized());
   CHECK(engine.videoService() == nullptr);
+}
+
+void testRealBootLogoAudioDriven() {
+  runRealBootLogoCase({"EN", kLogoKey, kLogoUri, "en", "movie_68.mp4",
+                       false});
+}
+
+void testLocalizedBootLogoVariants() {
+  // Original boot flow selects the logo by system language: "ja" -> JP,
+  // "zh-Hans" -> SC (exact case-insensitive switch recovered in
+  // boot_sequence.cpp logo_variant_for_language).  All three localized
+  // movies are 973 frames / 40.541667 s 1920x1080 24 fps with the same AAC
+  // stream (FFmpeg PCM sha 4a828b2f... for EN/JP/SC); the runtime must resolve
+  // each catalog key to its own movie_69/movie_70 file and play it to the end
+  // through the same merged A/V path.
+  runRealBootLogoCase({"JP", "T_PRERENDER_OP_JP.mp4",
+                       "Movie/Logo/T_PRERENDER_OP_JP.mp4", "ja",
+                       "movie_69.mp4", false});
+  runRealBootLogoCase({"SC", "T_PRERENDER_OP_SC.mp4",
+                       "Movie/Logo/T_PRERENDER_OP_SC.mp4", "zh-Hans",
+                       "movie_70.mp4", false});
+  const std::string en_hash = surfaceHashFor("EN");
+  const std::string jp_hash = surfaceHashFor("JP");
+  const std::string sc_hash = surfaceHashFor("SC");
+  CHECK(!en_hash.empty());
+  CHECK(!jp_hash.empty());
+  CHECK(!sc_hash.empty());
+  CHECK_MSG(en_hash != jp_hash, "EN and JP logo surfaces are identical");
+  CHECK_MSG(en_hash != sc_hash, "EN and SC logo surfaces are identical");
+  CHECK_MSG(jp_hash != sc_hash, "JP and SC logo surfaces are identical");
+}
+
+void testRealBootLogoJitteredAudioCallback() {
+  // Console robustness: the audio thread can run after the boot video tick.
+  // Rendering every 5th tick's 800 frames after presentation.tick must not
+  // drop frames or trip the 0.5 s stall fallback; drift stays at one 1/60 s
+  // tick on those ticks.
+  runRealBootLogoCase({"EN-jitter", kLogoKey, kLogoUri, "en",
+                       "movie_68.mp4", true});
 }
 
 // ---------------------------------------------------------------------------
@@ -1038,6 +1143,8 @@ void testRealNoAudioMovie() {
 
 int main() {
   testRealBootLogoAudioDriven();
+  testLocalizedBootLogoVariants();
+  testRealBootLogoJitteredAudioCallback();
   testRealMovie0AudioClockAndSeek();
   testRealNoAudioMovie();
 
