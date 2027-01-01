@@ -1,0 +1,69 @@
+tam22 helper agent-47 - full-tree Roslyn compile evidence (WRMY/Lobby/HStatus.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\dgps4-a47\work\tam22\HStatus.il (162,078 bytes, 6,139 lines)
+  ILSpy C# decompile C:\taming\ilspy_all\WRMY.Lobby\HStatus.cs (52,722 bytes, 1,825 lines)
+  raw stripped source C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs (52,550 bytes, 1,826 lines)
+  Method RVAs from IL dump comments: .cctor 0x1744f4, add_Changed 0x171284, remove_Changed 0x1713a4,
+    get_Player 0x1714c4, Level 0x171550, LevelFor 0x171624, Ensure 0x171728, NotifyChanged 0x171f0c,
+    OnMassageTouch 0x171f7c, OnActionContact 0x171fec, PartFromMassage 0x172100, Apply 0x172454,
+    Touch 0x172838, IsKissBy 0x17293c, Kiss 0x1729d8, get_Contacts 0x172ba8, get_LifeEvents 0x173358,
+    OnNewDay 0x173c1c, ReadCsv 0x174434, SplitList 0x174494
+
+Candidate file:
+  C:\dgps4-a47\repo\taming\tam22\overrides\Assets\Scripts\Assembly-CSharp\WRMY\Lobby\HStatus.cs
+  17213 bytes, 620 lines
+  SHA-256 355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled comment lines: 5
+
+Tree construction:
+  baseline_w3 = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  run_hstatus = copy of baseline_w3 with only WRMY/Lobby/HStatus.cs replaced by the override
+  diff check  = 387 other sources byte-identical (full recursive file hash comparison); differing files = ['WRMY/Lobby/HStatus.cs']
+
+Commands:
+  baseline: python C:\taming\compile_real.py --src C:\taming\baseline_wave3 --log C:\dgps4-a47\work\tam22\baseline.log --json C:\dgps4-a47\work\tam22\baseline.json
+  after:    python C:\taming\compile_real.py --src C:\dgps4-a47\work\tam22\run_hstatus --log C:\dgps4-a47\work\tam22\hstatus_after_final.log --json C:\dgps4-a47\work\tam22\hstatus_after_final.json  (run from cwd C:\taming)
+
+Harness output (fresh clean-key compile; raw scalar equals normalized map count):
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12782, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}
+
+Zero-error+zero-marker reconciliation:
+  normalized per-file maps: 271 -> 272 (+1)
+  fresh compile raw harness scalar: 271 -> 272 (+1)
+  owner ledger scalar: 275 -> 276 (+1)
+  compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger run, per_file_errors keys carried a 'baseline_w3\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). These fresh compiles use clean tree-relative error keys (absolute csc paths normalized by compile_real.py), so both the raw scalar and the normalized-map strict count read 271 -> 272 (+1 for HStatus.cs).
+
+Per-file check (WRMY/Lobby/HStatus.cs):
+  before: 67 errors / 196 active markers
+  after:  0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics
+  baseline error codes fixed: CS0019=5, CS0023=3, CS0029=4, CS0030=34, CS0037=1, CS0104=4, CS0122=4, CS0266=6, CS1061=6
+  parse-error diagnostics (CS1002/CS1525/etc.): before=0 after=0
+  CS0079 diagnostics (event access outside owner type): before=16 after=16 sets_equal=True
+  HStatus.Changed CS0079 preserved at EroUnlocks.cs 516/30, 517/17 and HStatusPage.cs 162/27, 247/27: True
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 271 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12782 errors / 110 files_with_errors / 278 files_zero_error / 272 zero-error+zero-marker / 23300 active markers / 0 hard markers
+  delta:  -67 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -196 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['WRMY/Lobby/HStatus.cs', 67, 0]]
+  marker decreases: [['WRMY/Lobby/HStatus.cs', 196, 0]]
+
+Conservation checks (24/24 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -5, 'CS0023': -3, 'CS0029': -4, 'CS0030': -34, 'CS0037': -1, 'CS0104': -4, 'CS0122': -4, 'CS0266': -6, 'CS1061': -6}
+  target_before_codes={'CS0019': 5, 'CS0023': 3, 'CS0029': 4, 'CS0030': 34, 'CS0037': 1, 'CS0104': 4, 'CS0122': 4, 'CS0266': 6, 'CS1061': 6}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}

@@ -1,0 +1,214 @@
+{
+ "task": "tam22",
+ "helper": "agent-47",
+ "role": "helper",
+ "branch": "agent-47/help-tam22",
+ "date_utc": "2027-01-01",
+ "slice": "WRMY/Lobby/HStatus.cs (full-file clean override; 67 -> 0 errors, 196 -> 0 active markers)",
+ "il_source": {
+  "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+  "bytes": 3726848,
+  "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "tools": [
+   "ilspycmd 11.3.0.10298 IL dump C:\\dgps4-a47\\work\\tam22\\HStatus.il (162,078 bytes, 6,139 lines)",
+   "ILSpy 11.3.0.10298 C# decompile C:\\taming\\ilspy_all\\WRMY.Lobby\\HStatus.cs (52,722 bytes, 1,825 lines)",
+   "raw stripped source C:\\taming\\baseline_wave3\\WRMY\\Lobby\\HStatus.cs (52,550 bytes, 1,826 lines) for field/method signatures and custom attributes"
+  ],
+  "methods": {
+   ".cctor": "0x1744f4",
+   "add_Changed": "0x171284",
+   "remove_Changed": "0x1713a4",
+   "get_Player": "0x1714c4",
+   "Level": "0x171550",
+   "LevelFor": "0x171624",
+   "Ensure": "0x171728",
+   "NotifyChanged": "0x171f0c",
+   "OnMassageTouch": "0x171f7c",
+   "OnActionContact": "0x171fec",
+   "PartFromMassage": "0x172100",
+   "Apply": "0x172454",
+   "Touch": "0x172838",
+   "IsKissBy": "0x17293c",
+   "Kiss": "0x1729d8",
+   "get_Contacts": "0x172ba8",
+   "get_LifeEvents": "0x173358",
+   "OnNewDay": "0x173c1c",
+   "ReadCsv": "0x174434",
+   "SplitList": "0x174494"
+  }
+ },
+ "compiler": {
+  "harness": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "csc_version": "5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)",
+  "sources": 388,
+  "refs": 271,
+  "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12782,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "markers_total": 23300,
+  "hard_markers_total": 0
+ },
+ "delta": {
+  "errors": -67,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -196,
+  "hard_markers": 0,
+  "target_errors": -67,
+  "target_markers": -196
+ },
+ "zero_error_zero_marker_reconciliation": {
+  "normalized_map_baseline_zero_error_zero_markers": 271,
+  "normalized_map_after_zero_error_zero_markers": 272,
+  "raw_harness_baseline_scalar": 271,
+  "raw_harness_after_scalar": 272,
+  "owner_ledger_baseline_scalar": 275,
+  "owner_ledger_after_scalar": 276,
+  "explanation": "compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger run, per_file_errors keys carried a 'baseline_w3\\\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). These fresh compiles use clean tree-relative error keys (absolute csc paths normalized by compile_real.py), so both the raw scalar and the normalized-map strict count read 271 -> 272 (+1 for HStatus.cs)."
+ },
+ "files": [
+  {
+   "file": "WRMY/Lobby/HStatus.cs",
+   "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs",
+   "helper_copy": "taming/tam22/helpers/agent-47/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs",
+   "bytes": 17213,
+   "lines": 620,
+   "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+   "baseline_errors": 67,
+   "baseline_markers": 196,
+   "after_errors": 0,
+   "after_markers": 0,
+   "active_marker_scan": 0,
+   "hard_marker_scan": 0,
+   "compiler_diagnostics_for_file": 0,
+   "hypothesis_labels": 5,
+   "no_cpp2il_markers": true
+  }
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "target_zero_errors": true,
+   "target_zero_log_diagnostics": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true,
+   "no_parse_error_diags_before": true,
+   "no_parse_error_diags_after": true,
+   "only_target_source_differs_between_trees": true,
+   "override_matches_after_tree_target": true,
+   "cs0079_diagnostics_unchanged": true,
+   "hstatus_changed_cs0079_preserved": true
+  },
+  "all_ok": true
+ },
+ "cs0079_diagnostics": {
+  "before_count": 16,
+  "after_count": 16,
+  "sets_equal": true,
+  "hstatus_changed_expected_preserved": true,
+  "after_hstatus_changed_lines": [
+   "EroUnlocks.cs(516,30): The event 'HStatus.Changed' can only appear on the left hand side of += or -=",
+   "EroUnlocks.cs(517,17): The event 'HStatus.Changed' can only appear on the left hand side of += or -=",
+   "HStatusPage.cs(162,27): The event 'HStatus.Changed' can only appear on the left hand side of += or -=",
+   "HStatusPage.cs(247,27): The event 'HStatus.Changed' can only appear on the left hand side of += or -="
+  ]
+ },
+ "il_recovered": [
+  "Constants/fields: MaxLevel=4, PublicParts=3, Hand=0..Foot=7, LevelAffection={0f,10f,20f,30f}, PartKeys={\"hand\",\"shoulder\",\"back\",\"chest\",\"thigh\",\"butt\",\"pussy\",\"foot\"}, MassageWhat=\"massage\"; private static Action m_Changed ([CompilerGenerated] backing field for Changed), _contacts, _lifeEvents; nested Contact{parts,lips,tongue,by}, LifeEvent{id,parts,perYear,min,max}",
+  "Changed (add 0x171284 / remove 0x1713a4): field-like event compiler pattern over Interlocked.CompareExchange with Delegate.Combine/Remove loops and reference-equality retry; restored as explicit [CompilerGenerated] accessors over m_Changed",
+  "get_Player 0x1714c4: DataManager.instance == null ? null : DataManager.instance.nowPlayer",
+  "get_Contacts 0x172ba8: lazy load Resources HStatusContacts via ReadCsv; row[0] key, row[1] semicolon parts (lips/tongue flags, PartKeys index lookup, unknown-part warning), row[2] by default empty; Contact.parts=list.ToArray()",
+  "get_LifeEvents 0x173358: lazy load Resources HStatusLifeEvents via ReadCsv; skip rows <3 cols; id=row[0]; parts from row[1] SplitList with PartKeys lookup + unknown warning; perYear=float.TryParse(row[2], Float, InvariantCulture); min=max(1, row[3]) default 1; max=max(min, row[4]) default min",
+  "Level 0x171550: p==null -> 1; Ensure; hsSecurity<1 -> 1; >4 -> 4; else hsSecurity. HYPOTHESIS: unresolved @1804EC260 native call gate omitted (returns 4 when non-null)",
+  "LevelFor 0x171624: num=1; for i=1..LevelAffection.Length-1 if affection>=LevelAffection[i] num=i+1; return num",
+  "Ensure 0x171728: ensure hsTouchCount/Month/Day/What/Year arrays (length != PartKeys.Length -> defaults {62000,154,35,12,41,7,0,23}, {4,6,6,5,6,3,0,5}, {12,10,7,28,3,2,0,30}, {handshake,manager,zipper,stylist,trainer,member,\"\",taping}, year[i]=what[i]==\"massage\"?currentYear:1); hsCumCount/hsCumMl length 4 -> zero-init; hsVersion<1 migration sets version=1, orgasms=1, nippleMasturbationCount=max(2,...), hsSecurity>=1, removes h_status1 from eroUnlocked/eroNoticePending; hsVersion<2 migration sets version=2 and if hsTouchWhat[2] empty && hsTouchMonth[2]==0 sets month=6 day=7 what=zipper",
+  "NotifyChanged 0x171f0c: m_Changed?.Invoke()",
+  "OnMassageTouch 0x171f7c: Contacts.TryGetValue(pose+\"/\"+key, out c); Apply(PartFromMassage(massagePart), c)",
+  "OnActionContact 0x171fec: pairKey non-empty lookup -> Apply(-1,c) return; key empty -> return; key lookup -> Apply(-1,c)",
+  "PartFromMassage 0x172100: switch arm->0, shoulder->1, back/waist->2, chest->3, leg->4, butt->5, groin->6, default -1",
+  "Apply 0x172454: DataManager.instance/nowPlayer null or (basePart<0 && c==null) -> return; Ensure(nowPlayer); basePart>=0 -> Touch(nowPlayer, basePart, \"massage\", 1); c!=null -> for c.parts[i]!=basePart Touch(nowPlayer, part, \"massage\", 1); if IsKissBy(c.by) lips->Kiss(false,c.by), tongue->Kiss(true,c.by); final m_Changed?.Invoke()",
+  "Touch 0x172838: hsTouchCount[i]=clamp via Math.Min(int.MaxValue, (long)count+amount); set month/day/year/what to current values and what",
+  "IsKissBy 0x17293c: by==\"lips\" || by==\"tongue\" || by==\"cock\"",
+  "Kiss 0x1729d8: shallow (!deep): if hsKissCount<int.MaxValue ++; recent what/year/month/day = by/current; deep: if hsDeepKissCount<=0 || IsNullOrEmpty(hsDeepKissFirstWhat) set first what/year/month/day; if hsDeepKissCount<int.MaxValue ++; set recent what/year/month/day",
+  "OnNewDay 0x173c1c: p==null -> return; Ensure; touched=false; foreach LifeEvent in LifeEvents: skip parts.Length==0; if !(Random.value < perYear/365f) skip; amount=Random.Range(min, max+1); foreach part Touch(p, part, lifeEvent.id, amount); Debug.Log(string.Format(\"[HStatus] {0}/{1}: {2} +{3}\", p.currentMonth, p.currentDay, lifeEvent.id, amount)); touched=true; if touched m_Changed?.Invoke()",
+  "ReadCsv 0x174434 (iterator <ReadCsv>d__38): Resources.Load<TextAsset>(resource); null -> Debug.LogWarning(\"[HStatus] Missing Resources/\"+resource+\".csv\") yield break; header=true; split '\\n' None; Trim; skip empty/'#'; first non-comment row header skipped; Split(',',None) each cell Trim; yield row if length>0 && row[0] non-empty",
+  "SplitList 0x174494 (iterator <SplitList>d__39): split ';' None; Trim; yield non-empty entries"
+ ],
+ "hypothesis_notes": [
+  "Level: lifted IL starts with unresolved Method not found @1804EC260 whose result gates an immediate return 4. Same target appears in raw decompiles of EroUnlocks.IsUnlocked, PCManager, FertilityCycle, FertilityIcon and HStatusPage.Refresh; HYPOTHESIS it is an inactive build/editor unlock-all gate, omitted so shipping hsSecurity clamp 1..4 applies.",
+  "get_Player / Apply: lifted IL has duplicated null checks and placeholder NullReferenceException thunks; restored to plain DataManager.instance/nowPlayer guards with identical branch outcomes.",
+  "Contacts / LifeEvents: Cpp2IL lost field operand loads; offsets recovered from unmanaged-load notes (array length +0x18, elements +0x20/28/30/38/40; Contact parts/lips/tongue/by; LifeEvent id+0x10, parts+0x18, perYear+0x20, min+0x24, max+0x28). Parsing/defaults match lifted checks.",
+  "OnNewDay: boxed string.Format arguments lost their operand loads (il2cpp_value_box unresolved). {2}=lifeEvent.id (+0x10) and {3}=rolled amount are IL-backed; {0}/{1} HYPOTHESIS are p.currentMonth/p.currentDay matching the \"M/D\" prefix. Lifted null branches on lifeEvent/parts are Cpp2IL dereference NRE thunks; only parts.Length==0 is a source-level skip.",
+  "Apply: unresolved [1829A6EB7] is the inlined IsKissBy string tests; restored as IsKissBy(c.by) guarding lips/tongue Kiss. Lifted dead text/what local assignments omitted.",
+  "Changed: raw field is private static Action Changed ([CompilerGenerated]) with field-like add/remove accessors. Restored as explicit custom accessors over m_Changed so external reads keep baseline CS0079 diagnostics (EroUnlocks 516/517, HStatusPage 162/247).",
+  "Touch: lift stored int32 add into int64 local and called Math.Min(int64,int64); HYPOTHESIS source widened before addition ((long)hsTouchCount[i]+amount) to saturate at int.MaxValue rather than wrap.",
+  "OnActionContact: pairKey TryGetValue result lost to constant in lift; restored !IsNullOrEmpty(pairKey) && TryGetValue(pairKey, out c) precedence.",
+  "PartFromMassage: lifted string-hash switch comparisons restored as switch with the same mapping (back/waist->2, arm->0, shoulder->1, chest->3, leg->4, butt->5, groin->6, default -1).",
+  "ReadCsv/SplitList: lifted compiler-generated iterator state machines (<ReadCsv>d__38, <SplitList>d__39) with unresolved calls; reproduced as C# iterators preserving header/comment/Trim/split/non-empty filters."
+ ],
+ "evidence_files": {
+  "compile_before.json": {
+   "bytes": 19162,
+   "sha256": "350861cc653fe1a5a84fddbcf6681a87bf96b490e494d8e09618f5a1ac14257f"
+  },
+  "compile_after.json": {
+   "bytes": 19125,
+   "sha256": "238d86c068a986f0a81e6b6be95a2ef489df22e60c6964f219e59172f4643f04"
+  },
+  "verification.json": {
+   "bytes": 6693,
+   "sha256": "485b5a2e658c91f075adf803e45883b9f1c3d855e28dc46d7e9dd32b570e8a50"
+  },
+  "compile_run.txt": {
+   "bytes": 4988,
+   "sha256": "98b45049872fd2934656cb17ed8bfbba37ab80528ed8c9bd1e5705f5f9339c5c"
+  },
+  "baseline_HStatus_errors.txt": {
+   "bytes": 10791,
+   "sha256": "30570e52eb6114b6cf8af40b2ba1a25dc4a26ff6403dd020ccbc95dba569a676"
+  },
+  "build_evidence.py": {
+   "bytes": 37169,
+   "sha256": "56994e79f7873e92274dd240189d87089edbca5cb8f728637852fa46abc736e4"
+  }
+ }
+}
