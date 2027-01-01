@@ -1,0 +1,10 @@
+tam21 agent-55 verification: PASS
+target: WRMY/Lobby/SensitivityPage.cs
+baseline: errors=12849 files_with_errors=111 markers=23496 zero_err_zero_mk=271 | target errors=134 markers=250 sha256=3c3c8947768e7ba6a83006f89df2e02f722b3d2391f3be18c68c813101f9605f
+candidate: errors=12715 files_with_errors=110 markers=23246 zero_err_zero_mk=272 | target errors=0 markers=0 sha256=54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd
+delta: errors=-134 (expected -134) markers=-250 (expected -250) files_with_errors=-1 zero_err_zero_mk=+1
+conservation: changed_files=1 only_target_changed=True tree_diff=['WRMY/Lobby/SensitivityPage.cs']
+non_target deltas: errors=0 markers=0
+target marker counts: {'//IL_': 0, 'NoteDecompilerIssue': 0, 'Method not found @': 0}
+target hard marker counts: {'/*Error': 0, 'Error near IL_': 0, 'Stack underflow': 0, 'void x =': 0}
+HYPOTHESIS comments in target: 10
