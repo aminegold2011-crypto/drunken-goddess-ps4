@@ -1,0 +1,134 @@
+{
+  "schema": "dgps4.p95.agent38.p85-blocker-closure.v1",
+  "source_component_list": "f32138b4:analysis/release_gate/final/components.json (p85 candidate, 15 blockers)",
+  "current_candidate": "2c594d42 (13 components + evidence_integrity; 19 current blockers, see verdict_2c594d42.json)",
+  "legend": "CLOSED = the specific p85 blocker statement is resolved or superseded by verified evidence (component may still be blocked for other reasons); PARTIAL = materially advanced but part of the sweep remains; OPEN = unchanged/unmet",
+  "rows": [
+    {
+      "id": "B01",
+      "component": "release_artifacts",
+      "p85_blocker": "published PKG v2 embeds p21 ELF 796913c1 with zero p29 markers/no p28 runtime: v2.1 repack required",
+      "status": "CLOSED",
+      "evidence": "Canonical v2.1 single-file PKG c1d9a22a (2,784,952,320 B, 422 files) fresh-downloaded from https://gofile.io/d/mIkbc6ge and verified 64/64 with eboot 38ff5b9e, 3 boot pins, uniform720 manifest, 7 shaders; supersedes v2. Caveat: release_artifacts component remains BLOCKED by 0/12 console gates, lack of re-download in owner refresh, OPENH264=OFF and non-final-tip provenance (tracked in current blockers, not this old p85 statement)."
+    },
+    {
+      "id": "B02",
+      "component": "release_artifacts",
+      "p85_blocker": "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "status": "OPEN",
+      "evidence": "Fresh truth_gate rc3 and release_gate live rerun still show 0/12 PASS, 12 PENDING; no PS4 hardware exists in fleet."
+    },
+    {
+      "id": "B03",
+      "component": "parity_original",
+      "p85_blocker": "0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+      "status": "PARTIAL",
+      "evidence": "Parity tooling now has 3 original-source goldens loaded and 2 port replays (60 records each); 6 synthetic entries still labelled synthetic. Gate fails: analysis/parity/p89_port_vs_original.json verdict ORIGINAL_PARITY_GAP; exact-profile diffs 0/6, runtime-profile 0/6, semantic 0/6, port screenshots 0 vs original 66. Parity component still BLOCKED."
+    },
+    {
+      "id": "B04",
+      "component": "parity_original",
+      "p85_blocker": "p14 parity tool not merged; original game cache not present on this host",
+      "status": "CLOSED",
+      "evidence": "tools/parity/run_parity.py + manifest present; original cache fetched (C:/dgps4-cache/original, PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe 151,393,064 B sha256 9c657b78...); p95_agent1_original_crossreview PASS 14 PASS/2 WARN/0 FAIL."
+    },
+    {
+      "id": "B05",
+      "component": "no_placeholder",
+      "p85_blocker": "44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+      "status": "CLOSED",
+      "evidence": "Fresh tools/ci/check_wave5_no_placeholders.py --strict rc0 PASS; 0 findings/0 blockers/0 warnings, rules_triggered 0/10, 292 files scanned; committed wave5_no_placeholders.json matches. (Legacy tools/qa/placeholder_scan.py --strict-stale baseline still stale; separate legacy gate.)"
+    },
+    {
+      "id": "B06",
+      "component": "p28_runtime",
+      "p85_blocker": "origin/agent-13/p28 @20ad5406c is WIP with no reports/tasks/p28.md",
+      "status": "CLOSED",
+      "evidence": "reports/tasks/p28.md present on candidate; runtime modules present and compiled (runtime_engine.cpp/h, runtime_state_telemetry, gnm_scene3d, tests); fresh clean ctest 198/198 PASS; fresh p28 audit 5/6 checks ok. Remaining p28 blocker is console-command support (see B07/current)."
+    },
+    {
+      "id": "B07",
+      "component": "p28_runtime",
+      "p85_blocker": "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10",
+      "status": "PARTIAL",
+      "evidence": "p28_runtime_audit 2027-01-01T01:48:26Z: runtime_engine_sources=True, entry_references_runtime_engine=True, entry_binds_state_telemetry=True, host_runtime_tests=True, runtime_entry_doc=True; only entry_has_console_command_support=False (ps4_entry.cpp missing console-commands-check/simulate-fatal tokens) and entry_audit_agent16=null. Component still BLOCKED."
+    },
+    {
+      "id": "B08",
+      "component": "p28_runtime",
+      "p85_blocker": "p28 recovered modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) absent from p85 candidate tree",
+      "status": "CLOSED",
+      "evidence": "Modules present in candidate git tree (src/ps4_app/runtime_state_telemetry.*, src/render/ps4/gnm_scene3d*, src/render/scene3d/*, gameplay bcs sources; compiled in fresh build; dg_ps4_runtime_* ctest suites pass within 198/198)."
+    },
+    {
+      "id": "B09",
+      "component": "p28_runtime",
+      "p85_blocker": "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test only on agent-9/help-p28",
+      "status": "CLOSED",
+      "evidence": "src/ps4_app/runtime_engine.cpp/.h, tests/ps4_app/test_runtime_engine.cpp, tests/ps4_app/test_runtime_real_flow.cpp and docs/ps4/runtime_entry_v2.md (14,105 B, missing_states=[]) all present on candidate."
+    },
+    {
+      "id": "B10",
+      "component": "p30_release",
+      "p85_blocker": "v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+      "status": "PARTIAL",
+      "evidence": "v2.1 single-file repack c1d9a22a is published (gofile mIkbc6ge; mirrors shdjU7So, bIQhZEZ8) and fresh-download PASS 64/64 (eboot 38ff5b9e, 3/3 boot pins, uniform720 manifest, 7 shaders). Not fully closed as final-candidate runtime: package tree is a59 a8fc9f2a + prebuilt ELF injection (repo_commit_at_build 5ad3c14a), not from-source rebuild of evidenced tip 2c594d42; data/gameplay/index.json pin pre-refresh 7599992a; embedded ELF a1b86d9f has DG_VIDEO_ENABLE_OPENH264=OFF; 0/12 console gates. p30_release still BLOCKED (3 blockers)."
+    },
+    {
+      "id": "B11",
+      "component": "p30_release",
+      "p85_blocker": "agent-4/p30 @75e5882 unmerged into main",
+      "status": "CLOSED",
+      "evidence": "p30 deliverables (tools/ps4/release_gate/verify_p30_release.py, scripts/ps4/package_full.py, p30 report, bundle_v2 reference) present on candidate; fresh verify_p30_release.py --reference-dir analysis/bundle_v2 PASS 37/37 rc0. Note literal commit 75e5882 is not an ancestor (content integrated via candidate history), so mark closed for deliverable integration on candidate, not for main merge."
+    },
+    {
+      "id": "B12",
+      "component": "docs_claims",
+      "p85_blocker": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "status": "OPEN",
+      "evidence": "Unchanged: fresh truth_gate rc3 12 PENDING; release_gate console gates pass=0 pending=12 fail=0."
+    },
+    {
+      "id": "B13",
+      "component": "docs_claims",
+      "p85_blocker": "canonical docs/register reconciliation is branch-local; origin/main 4d32e97 retains stale wave-4 claims",
+      "status": "PARTIAL",
+      "evidence": "Candidate docs/ps4/release_signoff.md + gap reconciliation are internally consistent (fresh truth_gate truth_errors=0; doc_audit checks: 407 links resolve, 0 unresolved 64hex, 0 stale claim hits, signoff 12 PENDING consistent, register 15/15 artifacts). Still branch-local (origin/main 71fa26fe lacks this candidate work); doc_audit_agent8 emits WAVE5_NOT_ON_TREE blocker (overstated: 53 p_task_reports_on_tree incl p95/p28/p30, runtime_entry_v2 exists; root RELEASE_NOTES.md and reports/tasks/p93.md missing) so docs_claims remains BLOCKED."
+    },
+    {
+      "id": "B14",
+      "component": "docs_claims",
+      "p85_blocker": "66-item dispositions: 37 partially addressed, 7 open, 9 resolved on branch only, 6 hardware pending",
+      "status": "PARTIAL",
+      "evidence": "reconcile_release_gaps_agent11.json refreshed on candidate (register internally consistent; 15/15 artifacts); docs_claims_audit still records OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on audited tree; origin/main reconciliation still absent."
+    },
+    {
+      "id": "B15",
+      "component": "docs_claims",
+      "p85_blocker": "wave-5 parity vs original and no-placeholder criteria unmet",
+      "status": "PARTIAL",
+      "evidence": "No-placeholder criterion now PASS (fresh strict scan 0 findings/292 files). Parity criterion still unmet (parity gate rc1, ORIGINAL_PARITY_GAP 0/6 diffs, 0 port screenshots vs 66 original). docs_claims still BLOCKED (6 blockers)."
+    }
+  ],
+  "counts": {
+    "CLOSED": 7,
+    "PARTIAL": 6,
+    "OPEN": 2,
+    "total": 15
+  },
+  "current_gate_summary": {
+    "verdict": "BLOCKED",
+    "exit_code": 2,
+    "release_ready": false,
+    "host_checks_passed": false,
+    "console_passes": 0,
+    "console_pending": 12,
+    "components_with_evidence_integrity": 14,
+    "component_statuses": {
+      "PASS": 5,
+      "FAIL": 4,
+      "BLOCKED": 5
+    },
+    "blockers": 19
+  }
+}

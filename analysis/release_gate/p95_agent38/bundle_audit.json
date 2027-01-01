@@ -1,0 +1,79 @@
+{
+  "schema": "dgps4.p95.agent38.bundle-freshness-audit.v1",
+  "manifest": {
+    "path": "analysis/release_gate/final/evidence_manifest.json",
+    "generated_at": "2027-01-01T01:17:33Z",
+    "declared_file_count": 44,
+    "entries": 44,
+    "verified_hashes_ok": 44,
+    "mismatches": [],
+    "anchored_by_live_release_gate": "PASS (44 verified files, anchored=True)"
+  },
+  "components": {
+    "path": "analysis/release_gate/final/components.json",
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "tree_label": "p95-owner-4bf6eace",
+    "candidate_tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "agent-2/p95"
+    },
+    "declared_components": 13,
+    "declared_blockers": 19,
+    "status_counts": {
+      "FAIL": 4,
+      "BLOCKED": 5,
+      "PASS": 4
+    },
+    "live_rerun_matches_status": true,
+    "live_rerun_matches_blockers": true
+  },
+  "discrepancies": [
+    {
+      "id": "STALE_FINAL_VERDICT",
+      "severity": "HIGH",
+      "finding": "analysis/release_gate/final_verdict.json is stale p85 output (generated 2026-12-30T15:41:38Z, tree df88f5dd/agent-2/p85, 15 blockers); unchanged since f32138b4 and same blob in 2c594d42; not listed in evidence_manifest.json. Refreshed bundle components.json is 13 components/19 blockers on candidate 4bf6eace. reports/tasks/p95.md Changes claims 'analysis/release_gate/final_verdict.json refreshed from the exact release gate run' — false.",
+      "fix": "Regenerate committed final_verdict.json from a release_gate.py run on the final candidate (or remove/reference the fresh output), and fix report text."
+    },
+    {
+      "id": "INVALID_JSON_P95_OWNER_BOOTSLICE",
+      "severity": "HIGH",
+      "finding": "analysis/release_gate/p95_owner/bootslice_positive.json is plain key=value text, not JSON (362 B, sha256 c455c0cf8f8d4ca2c5c305f0515d7bac7c7f947c924f7ca19e77a889a0d058ff; JSONDecodeError: Expecting value line 1 column 1). It breaks fresh asset-pipeline-gate and asset-pipeline-unittest and adds a second repo JSON parse failure beyond the pre-existing BOM file.",
+      "fix": "Rename to bootslice_positive.txt (update README hash) or emit real JSON; rerun validate_repo/asset-pipeline gates."
+    },
+    {
+      "id": "MISSING_LOG_REFERENCED_BY_P95_OWNER_README",
+      "severity": "MEDIUM",
+      "finding": "analysis/release_gate/p95_owner/README.md table lists official_verify.log (194 B sha256 badab157...) but git tree 2c594d42 has only README.md, bootslice_negative.txt, bootslice_positive.json, official_verify.json; official_verify.log is absent. README also cites embedded ELF a1b86d9f which is not present in official_verify.json (delivery verifier v1.3.0 checks eboot 38ff5b9e, pins/shaders/manifests; ELF pin comes from other p93/agent-1 evidence).",
+      "fix": "Commit the log or remove the row; cite exact evidence source for ELF a1b86d9f."
+    },
+    {
+      "id": "P95_REPORT_MISSING_GATE_RESULTS_SECTION",
+      "severity": "MEDIUM",
+      "finding": "reports/tasks/p95.md says 'Exact final gate commands/exit codes and refreshed blocker list are appended in the gate-results section below' and 'after the clean-tree refresh completes' — no gate-results section exists (file ends at Handoff/Next steps).",
+      "fix": "Append actual final gate command outputs/exit codes and refreshed 19-blocker list, then remove draft wording."
+    },
+    {
+      "id": "DOC_AUDIT_WAVE5_NOT_ON_TREE_OVERSTATED",
+      "severity": "MEDIUM",
+      "finding": "doc_audit_agent8.json blocker WAVE5_NOT_ON_TREE claims no p*.md wave-5 reports, runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on 4bf6eace. Actual tree at 4bf6eace has 53 p_task_reports_on_tree (incl. reports/tasks/p95.md, p28.md, p30.md), docs/ps4/runtime_entry_v2.md (14,105 B), and the 44-file analysis/release_gate/final bundle; only root RELEASE_NOTES.md (docs/RELEASE_NOTES.md exists) and reports/tasks/p93.md are absent. check wave5_deliverables_merged_on_tree=false is real but the blocker text is factually wrong.",
+      "fix": "Fix doc_audit tool/blocker message to list exact missing deliverables (root RELEASE_NOTES.md, reports/tasks/p93.md) and regenerate; docs_claims stays BLOCKED."
+    },
+    {
+      "id": "P34_EVIDENCE_STALE_SOURCE_HASH",
+      "severity": "MEDIUM",
+      "finding": "Fresh p34 test fails: analysis/perf/p34_ps4_build_evidence.json source.sha256=80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc but current src/render/software_backend.cpp sha256=7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8.",
+      "fix": "Regenerate p34 build evidence from current source or update source pin legitimately."
+    },
+    {
+      "id": "HOST_BUILD_CTEST_CONFIRMED",
+      "severity": "INFO",
+      "finding": "Committed host_build_ctest.json claims build rc0/658 steps, ctest 198/198, p34 46/47, validate_repo --quick 27/45 with 8 failures. Fresh agent-38 clean build confirms 658 steps, ctest 198/198 rc0, p34 46/47 (fresh repro), p29 FAIL (fresh repro), validate_repo targeted failures reproduced and asset-pipeline now additionally fails on p95_owner/bootslice_positive.json.",
+      "fix": "None for build claim; fix new invalid JSON and other open gaps."
+    }
+  ],
+  "reports_p95_claims_check": {
+    "says_final_verdict_refreshed": true,
+    "actual_final_verdict_stale": true,
+    "says_gate_results_section_below": true
+  }
+}

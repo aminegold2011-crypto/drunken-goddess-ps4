@@ -1,0 +1,63 @@
+{
+  "schema": "dgps4.p95.agent38.uroot-diff.v1",
+  "method": "Full recursive sha256 scan of both PkgTool.Core pkg_extract /app0 output roots (Python, 4 MiB chunks).",
+  "interim": "interim TEST-ONLY 6c411665 uroot (419 files)",
+  "final": "canonical 2c594d42-mikbc6ge uroot (422 files)",
+  "counts": {
+    "interim_files": 419,
+    "final_files": 422,
+    "same": 415,
+    "changed": 4,
+    "only_interim": 0,
+    "only_final": 3
+  },
+  "only_final_list": [
+    {
+      "path": "analysis/gameplay/blueprint_probe.json",
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    {
+      "path": "analysis/gameplay/extracted/event_scripts/title.json",
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    {
+      "path": "analysis/video/video_inventory.json",
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  ],
+  "only_interim_list": [],
+  "changed_list": [
+    {
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "interim_bytes": 165744,
+      "interim_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "final_bytes": 292017,
+      "final_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "path": "assets/prepared_movies_manifest.json",
+      "interim_bytes": 165744,
+      "interim_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "final_bytes": 292017,
+      "final_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    {
+      "path": "eboot.bin",
+      "interim_bytes": 6372928,
+      "interim_sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+      "final_bytes": 6904240,
+      "final_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    {
+      "path": "movies/prepared_movies_manifest.json",
+      "interim_bytes": 165744,
+      "interim_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "final_bytes": 292017,
+      "final_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    }
+  ],
+  "scan_elapsed_s": 10.4
+}

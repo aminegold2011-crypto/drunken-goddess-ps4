@@ -1,0 +1,44 @@
+{
+  "schema": "dgps4.p95.agent38.host-build-ctest.v1",
+  "candidate_head": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "worktree": "C:/dgps4-a38/work/p95_a38",
+  "commands": [
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:/dgps4-a38/work/p95_a38_build",
+    "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build_host.ps1 -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:/dgps4-a38/work/p95_a38_build"
+  ],
+  "note": "First invocation created the build dir from scratch (-Clean, empty dir) and compiled 445/658 targets before the agent shell's 600s client timeout terminated it (NOT a build failure). The resume invocation completed the remaining targets and ran ctest; final exit code 0.",
+  "compiler": "g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+  "cmake": "cmake version 3.31.6",
+  "ninja": "1.13.2",
+  "configure_summary": {
+    "cxx_std": "20",
+    "target_ps4": "OFF",
+    "tests": "ON",
+    "ffmpeg": "not found (DG_VIDEO hook not compiled; OpenH264 hook requires -DDG_VIDEO_ENABLE_OPENH264=ON)"
+  },
+  "build": {
+    "rc": 0,
+    "steps": 658,
+    "initial_log_last_step": "[445/658]",
+    "resume_log_final_status": "BUILD_RESUME_RC=0"
+  },
+  "ctest": {
+    "ran": true,
+    "rc": 0,
+    "total": 198,
+    "passed": 198,
+    "failed": 0,
+    "summary_line": "100% tests passed, 0 tests failed out of 198",
+    "tail": "host build complete: C:\\dgps4-a38\\work\\p95_a38_build (Release, C++20)"
+  },
+  "logs": {
+    "initial": {
+      "bytes": 77803,
+      "sha256": "a36cbf429bd57e57322d7026092ced3f6fac05d6a28891ef5a7e4e3556a5025e"
+    },
+    "resume": {
+      "bytes": 50726,
+      "sha256": "11db52ae6d18ea023434ebcbb9db46d911d9bfdb954063e46d4c3678632d3eeb"
+    }
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "dgps4.p95.agent38.fresh-reruns.v1",
+  "captured_utc": "2027-01-01T02:20:00Z",
+  "candidate": {
+    "head": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "branch": "agent-2/p95",
+    "main": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97",
+    "worktree": "C:/dgps4-a38/work/p95_a38"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "cmake": "3.31.6",
+    "ninja": "1.13.2",
+    "gxx": "g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+    "git": "2.56.1.windows.2",
+    "pkgtool": "PkgTool/LibOrbisPkg 0.2.231.0 (OpenOrbis v0.5.4, toolchain-llvm-18.tar.gz sha256 3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526)",
+    "pkgtool_exe_sha256": "0e689d8f03f45a9bdeceb832398c278e4f0989a0776fcf0e240e8a86ca8d1a65"
+  },
+  "release_gate_live": {
+    "command": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis\\release_gate\\final --json-out <out> --tree-label \"agent-2/p95 2c594d42 (agent-38 independent p95 final gate rerun)\"",
+    "exit_code": 2,
+    "status": "BLOCKED",
+    "release_ready": false,
+    "host_checks_passed": false,
+    "console_pending": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence_manifest",
+      "workflow_evaluation"
+    ],
+    "blockers_count": 19,
+    "component_status_counts_including_evidence_integrity": {
+      "PASS": 5,
+      "FAIL": 4,
+      "BLOCKED": 5
+    },
+    "evidence_integrity": "PASS 44 files verified, anchored=True",
+    "evidence_file": "verdict_2c594d42.json",
+    "note": "release_gate.py is an aggregator/evaluator: it verifies evidence hashes/anchor and component claims; it does NOT itself rebuild/retest. Fresh host build/ctest and fresh gate tools were run separately (this file)."
+  },
+  "truth_gate_live": {
+    "command": "python tools/ci/release_truth_gate.py --root . --with-device-selftest --json --out <out>",
+    "exit_code": 3,
+    "status": "pending",
+    "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+    "doc_counts": {
+      "pass": 0,
+      "pending": 12,
+      "fail": 0,
+      "unknown": 0
+    },
+    "verified_passes": 0,
+    "truth_errors": [],
+    "warnings": [],
+    "device_selftest": {
+      "returncode": 0,
+      "passed": 116,
+      "total": 116,
+      "ok": true
+    },
+    "matches_committed": true
+  },
+  "placeholders_strict_live": {
+    "command": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out <out>",
+    "exit_code": 0,
+    "summary": {
+      "strict": true,
+      "status": "PASS",
+      "rules": 10,
+      "rules_triggered": 0,
+      "blockers": 0,
+      "warnings": 0,
+      "findings": 0,
+      "files_scanned": 292
+    },
+    "findings": [],
+    "matches_committed": true
+  },
+  "p30_reference_live": {
+    "command": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis\\bundle_v2 --json-out <out>",
+    "exit_code": 0,
+    "ok": true,
+    "verdict": "PASS",
+    "mode": "reference",
+    "checks_passed": 37,
+    "checks_total": 37,
+    "failed": 0,
+    "errors": [],
+    "warnings": [],
+    "generated_utc": "2027-01-01T01:53:58Z",
+    "summary_reference_build_id": "game-bundle-v2",
+    "summary_reference_counts": {
+      "entries": 2681,
+      "loose_entries": 85,
+      "packs": 10
+    }
+  },
+  "p29_verify_live": {
+    "command": "python tools/ps4/release_gate/verify_p29.py --repo . --ref HEAD --out <out> --json",
+    "exit_code": 1,
+    "overall": "FAIL",
+    "summary": {
+      "PASS": 5,
+      "FAIL": 1,
+      "PENDING": 0,
+      "SKIP": 0,
+      "BLOCKED": 0
+    },
+    "failed_check": {
+      "id": "docs_stale_contract",
+      "detail": "12 resolved, 3 p29-owned staleness failures, 1 shared-owner pending",
+      "resolved": 12,
+      "clean_room_residual_count": 12,
+      "nonpass_items": [
+        {
+          "id": "STALE-10",
+          "file": "docs/ps4/release_signoff.md",
+          "status": "FAIL",
+          "owners": [
+            "p29"
+          ],
+          "detail": "stale text still present at docs/ps4/release_signoff.md:78 (owners p29)"
+        },
+        {
+          "id": "STALE-11",
+          "file": "docs/ps4/release_signoff.md",
+          "status": "FAIL",
+          "owners": [
+            "p29"
+          ],
+          "detail": "stale text still present at docs/ps4/release_signoff.md:57 (owners p29)"
+        },
+        {
+          "id": "STALE-13",
+          "file": "docs/ps4/runtime_constraints.md",
+          "status": "FAIL",
+          "owners": [
+            "p29"
+          ],
+          "detail": "stale text still present at docs/ps4/runtime_constraints.md:10 (owners p29)"
+        },
+        {
+          "id": "STALE-16",
+          "file": "scripts/ps4/device/device_run.py",
+          "status": "PENDING",
+          "owners": [
+            "p29",
+            "p30",
+            "p31"
+          ],
+          "detail": "stale text still present at scripts/ps4/device/device_run.py:58 (owners p29,p30,p31)"
+        }
+      ]
+    }
+  },
+  "p34_python_live": {
+    "commands": [
+      "python tests/ps4/test_p34_compare.py",
+      "python tests/ps4/test_p34_ps4_build_evidence.py",
+      "python tests/ps4/test_p34_resolution_budget.py"
+    ],
+    "ran": 47,
+    "passed": 46,
+    "failed": 1,
+    "suites": {
+      "test_p34_compare.py": "13 tests OK rc0",
+      "test_p34_ps4_build_evidence.py": "11 tests, 1 failure rc1",
+      "test_p34_resolution_budget.py": "23 tests OK rc0"
+    },
+    "failure": {
+      "test": "test_source_hash_matches_current_source",
+      "file": "tests/ps4/test_p34_ps4_build_evidence.py:184",
+      "evidence_sha256": "80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc",
+      "current_source": "src/render/software_backend.cpp",
+      "current_sha256": "7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8"
+    }
+  },
+  "original_crossreview_live": {
+    "command": "python tools/gameplay/p95_agent1_original_crossreview.py --root . --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --json-out <out>",
+    "exit_code": 0,
+    "verdict": "PASS",
+    "counts": {
+      "fail": 0,
+      "pass": 14,
+      "total": 16,
+      "warn": 2
+    },
+    "warnings": [
+      {
+        "id": "code.level_advance_and_rule_change_cost_wiring",
+        "detail": "recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider"
+      },
+      {
+        "id": "code.reroll_cost_rule_multiplier_layer",
+        "detail": "handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs"
+      }
+    ],
+    "evidence_file": "original_crossreview.json"
+  },
+  "quick_validate_checks_live": {
+    "note": "Targeted fast repro of failing validate_repo.py --quick checks on candidate 2c594d42; full validate_repo.py --quick (601s) was NOT re-run by agent-38.",
+    "committed_validate_repo_quick": {
+      "rc": 1,
+      "passed": 27,
+      "failed": 8,
+      "skipped": 10,
+      "total": 45,
+      "failed_ids": [
+        "json-files",
+        "asset-pipeline-gate",
+        "asset-pipeline-unittest",
+        "repo-hygiene-tests",
+        "repo-hygiene-audit",
+        "ui-recovery-validate",
+        "parity-harness-tests",
+        "placeholder-gate"
+      ],
+      "elapsed_s": 601.437
+    },
+    "checks": [
+      {
+        "check": "json-files",
+        "result": "FAIL",
+        "detail": "analysis/parity/p89_live_capture_a34/run_config.json is UTF-8 BOM JSON (963 B, sha256 f3fb2af3d8afb51584ae950ce4797e1f2172ac5a8367810c996efd824076b562, bom=true)"
+      },
+      {
+        "check": "asset-pipeline-gate",
+        "command": "python tools/assets/check_asset_pipeline.py",
+        "rc": 1,
+        "result": "FAIL subchecks=5 failed=1 elapsed=35.08s",
+        "detail": "2 invalid JSON files: run_config.json (UTF-8 BOM) and analysis/release_gate/p95_owner/bootslice_positive.json (Expecting value: line 1 column 1) [second is new in 2c594d42]"
+      },
+      {
+        "check": "asset-pipeline-unittest",
+        "command": "python tests/assets/test_check_asset_pipeline.py",
+        "rc": 1,
+        "result": "Ran 14 tests, FAILED (failures=1)",
+        "detail": "expects zero JSON parse errors; got the two above"
+      },
+      {
+        "check": "ui-recovery-validate",
+        "command": "python tools/ui/validate_ui_recovery.py",
+        "rc": 1,
+        "result": "FAIL determinism-build",
+        "detail": "tests/ui/goldens/screen_trees.json expected_sha256 cf3ce81b4265e93ff7811fc5d8d3109d868253cc50484c7db6282a0108b9f0b6 != on_disk abe9336b317e97569414d53ea2c69a02d586648..."
+      },
+      {
+        "check": "placeholder-gate",
+        "command": "python tools/qa/placeholder_scan.py --gate --strict-stale",
+        "rc": 1,
+        "result": "FAIL",
+        "detail": "ERROR: --strict-stale is set; refresh the baseline (legacy baseline stale; distinct from wave5 strict gate which PASSes)"
+      }
+    ]
+  },
+  "host_build_ctest_live": {
+    "evidence_file": "host_build_ctest.json",
+    "build_rc": 0,
+    "compile_steps": 658,
+    "ctest_passed": 198,
+    "ctest_total": 198,
+    "ctest_rc": 0,
+    "note": "fresh clean build dir, resumed after 600s client timeout; see file"
+  },
+  "p31_verify_live": {
+    "command": "python tools/ps4/release_gate/verify_p31.py --repo . --ref HEAD --skip-hardware-probe --out <out>",
+    "exit_code": 2,
+    "verdict": "FAILED",
+    "errors": [
+      "test:p31_added_tests: {'returncode': 124, 'tail': 'timeout after 300s'}"
+    ],
+    "warnings": [
+      "report_has_code_fence: no fenced command block found",
+      "manifest_verify:analysis/release_gate/final: {'returncode': 2}"
+    ],
+    "gates_found_in_report": 12,
+    "gate_counts": {
+      "PENDING": 12
+    },
+    "branch": "agent-7/p31",
+    "branch_sha": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "non_ok_checks": [
+      {
+        "id": "report_has_code_fence",
+        "severity": "warning",
+        "detail": "no fenced command block found"
+      },
+      {
+        "id": "manifest_verify:analysis/release_gate/final",
+        "severity": "warning",
+        "detail": "{'returncode': 2}"
+      },
+      {
+        "id": "test:p31_added_tests",
+        "severity": "error",
+        "detail": "{'returncode': 124, 'tail': 'timeout after 300s'}"
+      }
+    ],
+    "matches_committed": true
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "dgps4.p95.agent38.bootslice-matrix.v1",
+  "candidate_build": "C:/dgps4-a38/work/p95_a38_build/bin/dg_boot_slice_cli.exe built from candidate 2c594d42",
+  "binary_sha256": "623951a21ea7371bc53ccca42028f837d9caeff91b5d6ff463683234492e9472",
+  "command_template": "dg_boot_slice_cli.exe --repo-root <root> --output-dir <tmp> --no-write-outputs --max-ticks 12000",
+  "positive_reference": {
+    "rc": 0,
+    "reached_title": true,
+    "ticks": 2482,
+    "trace_hash": "f476557f2ade1144",
+    "assets_loaded": "12/12",
+    "logo_played": true,
+    "save_writes": 2
+  },
+  "results": [
+    {
+      "scenario": "positive_final_c1d9a22a",
+      "rc": 0,
+      "elapsed_s": 0.52,
+      "kv": {
+        "ok": "true",
+        "reached_title": "true",
+        "final_phase": "title",
+        "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+        "ticks": "2482",
+        "trace_lines": "35",
+        "trace_hash": "f476557f2ade1144",
+        "assets_loaded": "12/12",
+        "active_language": "en",
+        "ui_language": "en",
+        "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played": "true",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "2",
+        "error_code": "",
+        "error": ""
+      }
+    },
+    {
+      "scenario": "negative_interim_6c411665_actual",
+      "rc": 1,
+      "elapsed_s": 0.2,
+      "kv": {
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "entered_states": "boot_checks,loading,error",
+        "ticks": "1",
+        "trace_lines": "9",
+        "trace_hash": "8aa089cfd8f274bd",
+        "assets_loaded": "0/12",
+        "active_language": "en",
+        "ui_language": "en",
+        "logo_uri": "",
+        "logo_played": "false",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "0",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: Boot.umap"
+      }
+    },
+    {
+      "scenario": "negative_final_minus_blueprint_probe",
+      "rc": 1,
+      "elapsed_s": 0.21,
+      "kv": {
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "entered_states": "boot_checks,loading,error",
+        "ticks": "1",
+        "trace_lines": "9",
+        "trace_hash": "8aa089cfd8f274bd",
+        "assets_loaded": "0/12",
+        "active_language": "en",
+        "ui_language": "en",
+        "logo_uri": "",
+        "logo_played": "false",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "0",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: Boot.umap"
+      }
+    },
+    {
+      "scenario": "negative_final_minus_title",
+      "rc": 1,
+      "elapsed_s": 0.19,
+      "kv": {
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "entered_states": "boot_checks,loading,error",
+        "ticks": "1",
+        "trace_lines": "9",
+        "trace_hash": "7a16c07247bdba74",
+        "assets_loaded": "0/12",
+        "active_language": "en",
+        "ui_language": "en",
+        "logo_uri": "",
+        "logo_played": "false",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "0",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: CS_Title_NewGame"
+      }
+    },
+    {
+      "scenario": "negative_final_minus_video_inventory",
+      "rc": 1,
+      "elapsed_s": 0.21,
+      "kv": {
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "entered_states": "boot_checks,loading,boot_notice,boot_logo,error",
+        "ticks": "48",
+        "trace_lines": "26",
+        "trace_hash": "34fcd640d1f6673e",
+        "assets_loaded": "12/12",
+        "active_language": "en",
+        "ui_language": "en",
+        "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played": "true",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "0",
+        "error_code": "MediaPlaybackFailed",
+        "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a38/work/uroot_minus_video_inventory/analysis/video/video_inventory.json"
+      }
+    },
+    {
+      "scenario": "interim_6c411665_plus_only_3_boot_files",
+      "rc": 0,
+      "kv": {
+        "ok": "true",
+        "reached_title": "true",
+        "final_phase": "title",
+        "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+        "ticks": "2482",
+        "trace_lines": "35",
+        "trace_hash": "f476557f2ade1144",
+        "assets_loaded": "12/12",
+        "active_language": "en",
+        "ui_language": "en",
+        "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played": "true",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "2",
+        "error_code": "",
+        "error": ""
+      },
+      "note": "Hardlink copy of the real interim extracted payload with only the 3 missing boot files restored (same files as final). Reaches title with identical trace/ticks/assets as canonical positive."
+    }
+  ]
+}
