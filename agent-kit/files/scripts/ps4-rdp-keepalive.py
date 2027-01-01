@@ -242,8 +242,12 @@ def main():
             return
         bs = board_state(canon)
         if bs is not None:
-            summary = (f"DG {bs.get('dg_done', 0)}/{bs.get('dg_total', 0)} · "
-                       f"Taming {bs.get('tam_done', 0)}/{bs.get('tam_total', 0)} · "
+            def _pct(d, t):
+                return f"{100.0 * d / t:.1f}%" if t else "0.0%"
+            summary = (f"DG {_pct(bs.get('dg_done', 0), bs.get('dg_total', 0))} "
+                       f"({bs.get('dg_done', 0)}/{bs.get('dg_total', 0)}) · "
+                       f"Taming {_pct(bs.get('tam_done', 0), bs.get('tam_total', 0))} "
+                       f"({bs.get('tam_done', 0)}/{bs.get('tam_total', 0)}) · "
                        f"open_ready={len(bs['open_ready'])} "
                        f"claimed={len(bs['claimed'])} unfinished={len(bs['unfinished'])}")
             if state.get("last_board_summary") != summary:
