@@ -1,0 +1,802 @@
+{
+  "schema": "dgps4.par01.agent24.p01c-audit/1",
+  "generated_utc": "2027-01-01T02:19:53Z",
+  "tree": "D:\\par01_a24\\a45_official_uroot",
+  "contract": "C:\\dgps4-a24\\repo\\tools\\ps4\\p93\\agent24\\contract_default.json",
+  "original_root": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+  "pass": true,
+  "summary": {
+    "checks_total": 24,
+    "checks_passed": 24,
+    "checks_failed": 0
+  },
+  "checks": [
+    {
+      "id": "C0_P93_STAGING_PAYLOAD_AUDIT",
+      "ok": true,
+      "detail": "checks=32/32 failed=0 files=422"
+    },
+    {
+      "id": "C1_BOOT_PINS_HASHES",
+      "ok": true,
+      "detail": "blueprint_probe.json=OK(119926B/f65d1295); title.json=OK(8457B/f393fbe3); video_inventory.json=OK(491557B/a706f8b9)"
+    },
+    {
+      "id": "C2_ORIG_BLUEPRINT_PROBE_REGEN",
+      "ok": true,
+      "detail": "regen_from_original_sha=f65d1295f70028d7 bytes=119926 pinned_sha=f65d1295f70028d7 bytes=119926 byte_equal=True semantic_equal=True packages=4201/4201 entries=275"
+    },
+    {
+      "id": "C3_BOOT_PROBE_REQUIRED_RECORDS",
+      "ok": true,
+      "detail": "Boot.umap=ok(Boot_C->LevelScriptActor,exports=23); BP_GameMode_Boot=ok(BP_GameMode_Boot_C->BCS_GameModeBase,exports=5); BP_PlayerController_Boot=ok(BP_PlayerController_Boot_C->BCS_PlayerController,exports=23)"
+    },
+    {
+      "id": "C4_ORIG_TITLE_SCRIPTS_REGEN",
+      "ok": true,
+      "detail": "regen_from_original_sha=f393fbe3eca5bf17 bytes=8457 pinned_sha=f393fbe3eca5bf17 bytes=8457 byte_equal=True semantic_equal=True"
+    },
+    {
+      "id": "C5_BOOT_TITLE_SCRIPT_NAMES",
+      "ok": true,
+      "detail": "assetCount=4 names=['CS_Title_Continue', 'CS_Title_Exit', 'CS_Title_NewGame', 'CS_Title_Settings']"
+    },
+    {
+      "id": "C6_ORIGINAL_SOURCE_HASHES",
+      "ok": true,
+      "detail": "exe 151393064B sha=9c657b7870bdf0cb (expect 151393064B/9c657b78); pak 592471391B sha=5ce71aed856d5d41 (expect 592471391B/5ce71aed)"
+    },
+    {
+      "id": "C7_ORIG_VIDEO_INVENTORY_REGEN",
+      "ok": true,
+      "detail": "movies=85 total_bytes=484012981 field_diffs=0 disk_mismatches=0 pak_sha=5ce71aed856d5d41"
+    },
+    {
+      "id": "C8_BOOT_CONFIG_LOGO_VS_ORIGINAL",
+      "ok": true,
+      "detail": "EN/JP/SC logo bytes/sha/duration/uri match original pak payloads + video_inventory"
+    },
+    {
+      "id": "C9_EXTRAS_321_STAGING_HASHES",
+      "ok": true,
+      "detail": "present=321/321 total_bytes=191388946 (expect 191388946) prefix_counts={'analysis': 184, 'assets': 8, 'data': 43, 'movies': 86} missing=0 mismatches=0"
+    },
+    {
+      "id": "C10_MANIFEST_UNIFORM720_VS_ORIGINAL_INPUTS",
+      "ok": true,
+      "detail": "sha=370f53cf05afeefb bytes=292017 copies_identical=True inputs_match_original=85/85 pack_digest=a670e0887376326a (True) output_bytes=118386369 problems=0"
+    },
+    {
+      "id": "C11_BOOT_REQUIRED_EXTRAS",
+      "ok": true,
+      "detail": "6/6 boot-required extras present+hash-ok (boot_config.json, WB_Boot.json, WB_LanguageSelect.json, WB_Title.json, WB_Title_Logo.json, WB_Setting.json)"
+    },
+    {
+      "id": "C12_ORIG_GAMEPLAY_EXTRACT_REGEN_VS_EXTRAS",
+      "ok": true,
+      "detail": "regenerated extracted files overlapping 321 extras=19 byte_identical=19 mismatches=0"
+    },
+    {
+      "id": "C13_BOOTSLICE_POSITIVE",
+      "ok": true,
+      "detail": "rc=0 ok=true reached_title=true phase=title ticks=2482 trace=f476557f2ade1144 assets=12/12"
+    },
+    {
+      "id": "NEG_NC_MISSING_BLUEPRINT_PROBE",
+      "ok": true,
+      "detail": "removed analysis/gameplay/blueprint_probe.json; boot rc=1 ok=false err=AssetMissing:AssetMissing: missing asset: Boot.umap trace=8aa089cfd8f274bd detector=DETECTED missing_extras:1"
+    },
+    {
+      "id": "NEG_NC_MISSING_TITLE_SCRIPTS",
+      "ok": true,
+      "detail": "removed analysis/gameplay/extracted/event_scripts/title.json; boot rc=1 ok=false err=AssetMissing:AssetMissing: missing asset: CS_Title_NewGame trace=7a16c07247bdba74 detector=DETECTED missing_extras:1"
+    },
+    {
+      "id": "NEG_NC_MISSING_VIDEO_INVENTORY",
+      "ok": true,
+      "detail": "removed analysis/video/video_inventory.json; boot rc=1 ok=false err=MediaPlaybackFailed:MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: D:/par01_a24/work/nc_missing_video_inventory/uroot/analysis/video/video_inventory.json trace=a2de489dbb9e647c detector=DETECTED missing_extras:1"
+    },
+    {
+      "id": "NEG_NC_STALE_MANIFEST",
+      "ok": true,
+      "detail": "replaced 3 manifest copies with stale 1df0c144 bytes; boot rc=0 ok=true err=: trace=f476557f2ade1144 detector=DETECTED mismatched_extras:3,stale_manifest_1df0c144"
+    },
+    {
+      "id": "NEG_NC_MISSING_BOOT_CONFIG",
+      "ok": true,
+      "detail": "removed data/config/boot_config.json; boot rc=1 ok=false err=:boot config: load data/config/boot_config.json: cannot open file: D:/par01_a24/work/nc_missing_boot_config/uroot/data/config/boot_config.json trace=cbf29ce484222325 detector=DETECTED missing_extras:1"
+    },
+    {
+      "id": "NEG_NC_MISSING_WB_BOOT_LAYOUT",
+      "ok": true,
+      "detail": "removed analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json; boot rc=1 ok=false err=AssetMissing:AssetMissing: missing asset: WB_Boot trace=7b5962f01915f97e detector=DETECTED missing_extras:1"
+    },
+    {
+      "id": "NEG_NC_MISSING_NONBOOT_EXTRA",
+      "ok": true,
+      "detail": "removed analysis/ui/widget_inventory.json; boot rc=0 ok=true err=: trace=f476557f2ade1144 detector=DETECTED missing_extras:1"
+    },
+    {
+      "id": "NEG_NC_MISSING_MOVIE_EXTRA",
+      "ok": true,
+      "detail": "removed movies/movie_00.mp4; boot rc=0 ok=true err=: trace=f476557f2ade1144 detector=DETECTED missing_extras:1"
+    },
+    {
+      "id": "NEG_NC_TAMPER_BLUEPRINT_PROBE_PARENT",
+      "ok": true,
+      "detail": "BP_GameMode_Boot.parent 'BCS_GameModeBase' -> ''; boot rc=1 ok=false err=AssetLoadFailed:AssetLoadFailed: asset BP_GameMode_Boot: analysis/gameplay/blueprint_probe.json: invalid record for BP_GameMode_Boot (field 'parent' must not be empty) trace=554b168866e9de1d detector=DETECTED mismatched_extras:2"
+    },
+    {
+      "id": "NEG_NC_TAMPER_VIDEO_INVENTORY_LOGO_SHA",
+      "ok": true,
+      "detail": "T_PRERENDER_OP_EN.sha256 3fa300817f7a.. -> 0000..; boot rc=1 ok=false err=MediaPlaybackFailed:MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: T_PRERENDER_OP_EN: boot_config sha256 mismatch trace=bf7a3fe5379a6979 detector=DETECTED mismatched_extras:2"
+    }
+  ],
+  "diffs": {
+    "C0_P93_STAGING_PAYLOAD_AUDIT": []
+  },
+  "evidence": {
+    "p93_audit_summary": {
+      "checks_total": 32,
+      "checks_passed": 32,
+      "checks_failed": 0,
+      "files_total": 422,
+      "expected_required_files": 421,
+      "generated_allowed_present": [
+        "sce_sys/keystone"
+      ],
+      "extras_present": 321,
+      "extras_expected": 321,
+      "extras_total_bytes": 191388946,
+      "extras_expected_bytes": 191388946,
+      "asset_core_present": 96,
+      "asset_core_expected": 96,
+      "assets_total_bytes": 2564321471,
+      "assets_expected_bytes": 2564321471,
+      "movies_loose_ok": 85,
+      "movies_bundle_ok": 85,
+      "movies_expected": 85,
+      "movie_bytes_loose": 118386369,
+      "movie_bytes_bundle": 118386369,
+      "boot_files_ok": 3,
+      "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "manifest_bytes": 292017,
+      "manifest_copies_identical": true,
+      "manifest_classification": "known-regenerated",
+      "shader_manifest_info": {
+        "expected_contract_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "expected_contract_lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "target": "base",
+        "gnm_target_mode": 1,
+        "entries": 7,
+        "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "lf_bytes": 2954,
+        "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "crlf_bytes": 3059,
+        "matched_variant": "CRLF",
+        "lf_expected_ok": true
+      },
+      "assets_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "packs_ok": 10,
+      "packs_expected": 10,
+      "elapsed_seconds": 2.984
+    },
+    "p93_audit_failed_checks": [],
+    "boot_pins": [
+      {
+        "path": "analysis/gameplay/blueprint_probe.json",
+        "present": true,
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "expected_bytes": 119926,
+        "expected_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "ok": true
+      },
+      {
+        "path": "analysis/gameplay/extracted/event_scripts/title.json",
+        "present": true,
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "expected_bytes": 8457,
+        "expected_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "ok": true
+      },
+      {
+        "path": "analysis/video/video_inventory.json",
+        "present": true,
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "expected_bytes": 491557,
+        "expected_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "ok": true
+      }
+    ],
+    "blueprint_probe_regen": {
+      "regen_path": "D:\\par01_a24\\regen\\blueprint_probe.json",
+      "regen_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "regen_bytes": 119926,
+      "pinned_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "pinned_bytes": 119926,
+      "byte_equal": true,
+      "semantic_equal": true,
+      "packages_scanned": 4201,
+      "packages_ok": 4201,
+      "entries": 275,
+      "boot_records": {
+        "Boot.umap": {
+          "found": true,
+          "valid": true,
+          "record": {
+            "asset": "Bacchus/Maps/Boot.umap",
+            "package": "/Game/Bacchus/Maps/Boot",
+            "generated_class": "Boot_C",
+            "kind": "blueprint",
+            "parent": "LevelScriptActor",
+            "parent_evidence": "CDO.Class.Super",
+            "export_count": 23,
+            "function_count": 11,
+            "script_expressions": 163
+          }
+        },
+        "BP_GameMode_Boot": {
+          "found": true,
+          "valid": true,
+          "record": {
+            "asset": "Bacchus/Gameplay/System/BP_GameMode_Boot.uasset",
+            "package": "/Game/Bacchus/Gameplay/System/BP_GameMode_Boot",
+            "generated_class": "BP_GameMode_Boot_C",
+            "kind": "blueprint",
+            "parent": "BCS_GameModeBase",
+            "parent_evidence": "CDO.Class.Super",
+            "export_count": 5,
+            "function_count": 0,
+            "script_expressions": 0
+          }
+        },
+        "BP_PlayerController_Boot": {
+          "found": true,
+          "valid": true,
+          "record": {
+            "asset": "Bacchus/Gameplay/System/BP_PlayerController_Boot.uasset",
+            "package": "/Game/Bacchus/Gameplay/System/BP_PlayerController_Boot",
+            "generated_class": "BP_PlayerController_Boot_C",
+            "kind": "blueprint",
+            "parent": "BCS_PlayerController",
+            "parent_evidence": "CDO.Class.Super",
+            "export_count": 23,
+            "function_count": 14,
+            "script_expressions": 84
+          }
+        }
+      }
+    },
+    "title_scripts_regen": {
+      "regen_path": "D:\\par01_a24\\regen\\extracted\\event_scripts\\title.json",
+      "regen_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "regen_bytes": 8457,
+      "pinned_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "pinned_bytes": 8457,
+      "byte_equal": true,
+      "semantic_equal": true,
+      "asset_count": 4,
+      "names": [
+        "CS_Title_Continue",
+        "CS_Title_Exit",
+        "CS_Title_NewGame",
+        "CS_Title_Settings"
+      ]
+    },
+    "original_sources": {
+      "exe": {
+        "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+        "bytes": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "pak": {
+        "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+        "bytes": 592471391,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+      }
+    },
+    "video_inventory_regen": {
+      "regen_json": "D:\\par01_a24\\regen\\video_extract.json",
+      "regen_dir": "D:\\par01_a24\\regen\\video",
+      "movies": 85,
+      "total_bytes": 484012981,
+      "field_diffs": [],
+      "disk_mismatches": []
+    },
+    "extras_staging": {
+      "present": 321,
+      "missing": [],
+      "total_bytes": 191388946,
+      "prefix_counts": {
+        "analysis": 184,
+        "assets": 8,
+        "data": 43,
+        "movies": 86
+      },
+      "prefix_bytes": {
+        "analysis": 65050395,
+        "assets": 294069,
+        "data": 7366096,
+        "movies": 118678386
+      },
+      "mismatches": []
+    },
+    "manifest": {
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "bytes": 292017,
+      "copies": {
+        "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "inputs_match_original": 85,
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "output_bytes": 118386369,
+      "problems": []
+    },
+    "boot_required_extras": [
+      {
+        "path": "data/config/boot_config.json",
+        "bytes": 43321,
+        "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+        "schema": "dg.config.boot_config/1"
+      },
+      {
+        "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json",
+        "bytes": 38330,
+        "sha256": "52460b28317e60efd638e8904b4703e128fa5fd2be6df08a0b5f585413597d75",
+        "schema": "dgps4.ui_widget_layout/1"
+      },
+      {
+        "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json",
+        "bytes": 12439,
+        "sha256": "e29e34ec6ef72df41fed38954a5a9610e290931731f2da71e6e5229768b1a406",
+        "schema": "dgps4.ui_widget_layout/1"
+      },
+      {
+        "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json",
+        "bytes": 218373,
+        "sha256": "1be7cd65857598857e65604dfafd5c12827d7dfa3561320131900a834c16f646",
+        "schema": "dgps4.ui_widget_layout/1"
+      },
+      {
+        "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json",
+        "bytes": 7396,
+        "sha256": "b2fb8aba7e76380964efc8afb66a27645d48e678765251ad5ea4b3ed2b518cd4",
+        "schema": "dgps4.ui_widget_layout/1"
+      },
+      {
+        "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json",
+        "bytes": 81331,
+        "sha256": "569cd6d9cd49346cf3e6c2caa0bf6bfd9572c537f240f37dbf393b4d13f17b7b",
+        "schema": "dgps4.ui_widget_layout/1"
+      }
+    ],
+    "gameplay_extract_regen": {
+      "regen_root": "D:\\par01_a24\\regen\\extracted",
+      "checked": 19,
+      "byte_identical": 19,
+      "matched_files": [
+        "analysis/gameplay/extracted/event_scripts/title.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_BarTalk.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Femme.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Bar_Souls.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Battle.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_DEMO.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Event.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Item.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Past.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_SoulsSkill.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trophy.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json",
+        "analysis/gameplay/extracted/text/index.json"
+      ],
+      "mismatches": []
+    },
+    "stale_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "boot_slice_positive": {
+      "argv": [
+        "C:\\dgps4-a24\\work\\p95_a24\\build\\bin\\dg_boot_slice_cli.exe",
+        "--repo-root",
+        "D:\\par01_a24\\a45_official_uroot",
+        "--output-dir",
+        "D:\\par01_a24\\work\\pos_out",
+        "--memory-save",
+        "--no-write-outputs"
+      ],
+      "exit_code": 0,
+      "keys": {
+        "ok": "true",
+        "reached_title": "true",
+        "final_phase": "title",
+        "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+        "ticks": "2482",
+        "trace_lines": "35",
+        "trace_hash": "f476557f2ade1144",
+        "assets_loaded": "12/12",
+        "active_language": "en",
+        "ui_language": "en",
+        "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played": "true",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "2",
+        "error_code": "",
+        "error": ""
+      },
+      "stdout": "ok=true\nreached_title=true\nfinal_phase=title\nentered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title\nticks=2482\ntrace_lines=35\ntrace_hash=f476557f2ade1144\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=2\nerror_code=\nerror=\n",
+      "stderr": ""
+    },
+    "boot_slice_negative_controls": [
+      {
+        "id": "nc_missing_blueprint_probe",
+        "mutation": "removed analysis/gameplay/blueprint_probe.json",
+        "exit_code": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "1",
+        "trace_hash": "8aa089cfd8f274bd",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "boot_slice_failed": true,
+        "boot_failure_expected": true,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "missing_extras:1"
+          ],
+          "extras_checked": 320,
+          "missing": [
+            "analysis/gameplay/blueprint_probe.json"
+          ],
+          "mismatched": [],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=8aa089cfd8f274bd\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: Boot.umap\n"
+      },
+      {
+        "id": "nc_missing_title_scripts",
+        "mutation": "removed analysis/gameplay/extracted/event_scripts/title.json",
+        "exit_code": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "1",
+        "trace_hash": "7a16c07247bdba74",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: CS_Title_NewGame",
+        "boot_slice_failed": true,
+        "boot_failure_expected": true,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "missing_extras:1"
+          ],
+          "extras_checked": 320,
+          "missing": [
+            "analysis/gameplay/extracted/event_scripts/title.json"
+          ],
+          "mismatched": [],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=7a16c07247bdba74\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: CS_Title_NewGame\n"
+      },
+      {
+        "id": "nc_missing_video_inventory",
+        "mutation": "removed analysis/video/video_inventory.json",
+        "exit_code": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "48",
+        "trace_hash": "a2de489dbb9e647c",
+        "error_code": "MediaPlaybackFailed",
+        "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: D:/par01_a24/work/nc_missing_video_inventory/uroot/analysis/video/video_inventory.json",
+        "boot_slice_failed": true,
+        "boot_failure_expected": true,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "missing_extras:1"
+          ],
+          "extras_checked": 320,
+          "missing": [
+            "analysis/video/video_inventory.json"
+          ],
+          "mismatched": [],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,boot_notice,boot_logo,error\nticks=48\ntrace_lines=26\ntrace_hash=a2de489dbb9e647c\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=MediaPlaybackFailed\nerror=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: D:/par01_a24/work/nc_missing_video_inventory/uroot/analysis/video/video_inventory.json\n"
+      },
+      {
+        "id": "nc_stale_manifest",
+        "mutation": "replaced 3 manifest copies with stale 1df0c144 bytes",
+        "exit_code": 0,
+        "ok": "true",
+        "reached_title": "true",
+        "final_phase": "title",
+        "ticks": "2482",
+        "trace_hash": "f476557f2ade1144",
+        "error_code": "",
+        "error": "",
+        "boot_slice_failed": false,
+        "boot_failure_expected": null,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "mismatched_extras:3",
+            "stale_manifest_1df0c144"
+          ],
+          "extras_checked": 321,
+          "missing": [],
+          "mismatched": [
+            {
+              "path": "analysis/video/prepared_movies_manifest.json",
+              "why": "bytes",
+              "actual": 165744,
+              "expected": 292017
+            },
+            {
+              "path": "assets/prepared_movies_manifest.json",
+              "why": "bytes",
+              "actual": 165744,
+              "expected": 292017
+            },
+            {
+              "path": "movies/prepared_movies_manifest.json",
+              "why": "bytes",
+              "actual": 165744,
+              "expected": 292017
+            }
+          ],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+            "assets/prepared_movies_manifest.json": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+            "movies/prepared_movies_manifest.json": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=true\nreached_title=true\nfinal_phase=title\nentered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title\nticks=2482\ntrace_lines=35\ntrace_hash=f476557f2ade1144\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=2\nerror_code=\nerror=\n"
+      },
+      {
+        "id": "nc_missing_boot_config",
+        "mutation": "removed data/config/boot_config.json",
+        "exit_code": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "",
+        "ticks": "0",
+        "trace_hash": "cbf29ce484222325",
+        "error_code": "",
+        "error": "boot config: load data/config/boot_config.json: cannot open file: D:/par01_a24/work/nc_missing_boot_config/uroot/data/config/boot_config.json",
+        "boot_slice_failed": true,
+        "boot_failure_expected": true,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "missing_extras:1"
+          ],
+          "extras_checked": 320,
+          "missing": [
+            "data/config/boot_config.json"
+          ],
+          "mismatched": [],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=false\nreached_title=false\nfinal_phase=\nentered_states=\nticks=0\ntrace_lines=0\ntrace_hash=cbf29ce484222325\nassets_loaded=0/0\nactive_language=\nui_language=\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=\nerror=boot config: load data/config/boot_config.json: cannot open file: D:/par01_a24/work/nc_missing_boot_config/uroot/data/config/boot_config.json\n"
+      },
+      {
+        "id": "nc_missing_wb_boot_layout",
+        "mutation": "removed analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json",
+        "exit_code": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "1",
+        "trace_hash": "7b5962f01915f97e",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: WB_Boot",
+        "boot_slice_failed": true,
+        "boot_failure_expected": true,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "missing_extras:1"
+          ],
+          "extras_checked": 320,
+          "missing": [
+            "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json"
+          ],
+          "mismatched": [],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=7b5962f01915f97e\nassets_loaded=0/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetMissing\nerror=AssetMissing: missing asset: WB_Boot\n"
+      },
+      {
+        "id": "nc_missing_nonboot_extra",
+        "mutation": "removed analysis/ui/widget_inventory.json",
+        "exit_code": 0,
+        "ok": "true",
+        "reached_title": "true",
+        "final_phase": "title",
+        "ticks": "2482",
+        "trace_hash": "f476557f2ade1144",
+        "error_code": "",
+        "error": "",
+        "boot_slice_failed": false,
+        "boot_failure_expected": false,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "missing_extras:1"
+          ],
+          "extras_checked": 320,
+          "missing": [
+            "analysis/ui/widget_inventory.json"
+          ],
+          "mismatched": [],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=true\nreached_title=true\nfinal_phase=title\nentered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title\nticks=2482\ntrace_lines=35\ntrace_hash=f476557f2ade1144\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=2\nerror_code=\nerror=\n"
+      },
+      {
+        "id": "nc_missing_movie_extra",
+        "mutation": "removed movies/movie_00.mp4",
+        "exit_code": 0,
+        "ok": "true",
+        "reached_title": "true",
+        "final_phase": "title",
+        "ticks": "2482",
+        "trace_hash": "f476557f2ade1144",
+        "error_code": "",
+        "error": "",
+        "boot_slice_failed": false,
+        "boot_failure_expected": false,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "missing_extras:1"
+          ],
+          "extras_checked": 320,
+          "missing": [
+            "movies/movie_00.mp4"
+          ],
+          "mismatched": [],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=true\nreached_title=true\nfinal_phase=title\nentered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title\nticks=2482\ntrace_lines=35\ntrace_hash=f476557f2ade1144\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=2\nerror_code=\nerror=\n"
+      },
+      {
+        "id": "nc_tamper_blueprint_probe_parent",
+        "mutation": "BP_GameMode_Boot.parent 'BCS_GameModeBase' -> ''",
+        "exit_code": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "1",
+        "trace_hash": "554b168866e9de1d",
+        "error_code": "AssetLoadFailed",
+        "error": "AssetLoadFailed: asset BP_GameMode_Boot: analysis/gameplay/blueprint_probe.json: invalid record for BP_GameMode_Boot (field 'parent' must not be empty)",
+        "boot_slice_failed": true,
+        "boot_failure_expected": true,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "mismatched_extras:2"
+          ],
+          "extras_checked": 321,
+          "missing": [],
+          "mismatched": [
+            {
+              "path": "analysis/gameplay/blueprint_probe.json",
+              "why": "bytes",
+              "actual": 97311,
+              "expected": 119926
+            },
+            {
+              "path": "analysis/gameplay/blueprint_probe.json",
+              "why": "sha256",
+              "actual": "c91b3f5403b870ccda676537484e278f3caf1717e97c53efde9395c37b093b54",
+              "expected": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+            }
+          ],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,error\nticks=1\ntrace_lines=9\ntrace_hash=554b168866e9de1d\nassets_loaded=1/12\nactive_language=en\nui_language=en\nlogo_uri=\nlogo_played=false\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=AssetLoadFailed\nerror=AssetLoadFailed: asset BP_GameMode_Boot: analysis/gameplay/blueprint_probe.json: invalid record for BP_GameMode_Boot (field 'parent' must not be empty)\n"
+      },
+      {
+        "id": "nc_tamper_video_inventory_logo_sha",
+        "mutation": "T_PRERENDER_OP_EN.sha256 3fa300817f7a.. -> 0000..",
+        "exit_code": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "48",
+        "trace_hash": "bf7a3fe5379a6979",
+        "error_code": "MediaPlaybackFailed",
+        "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: T_PRERENDER_OP_EN: boot_config sha256 mismatch",
+        "boot_slice_failed": true,
+        "boot_failure_expected": true,
+        "detector": {
+          "detected": true,
+          "findings": [
+            "mismatched_extras:2"
+          ],
+          "extras_checked": 321,
+          "missing": [],
+          "mismatched": [
+            {
+              "path": "analysis/video/video_inventory.json",
+              "why": "bytes",
+              "actual": 358806,
+              "expected": 491557
+            },
+            {
+              "path": "analysis/video/video_inventory.json",
+              "why": "sha256",
+              "actual": "127e29de75e608311070768779780bce8876eac11dece217fce3b7973516aac8",
+              "expected": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+            }
+          ],
+          "manifest_shas": {
+            "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "scenario_pass": true,
+        "stdout": "ok=false\nreached_title=false\nfinal_phase=error\nentered_states=boot_checks,loading,boot_notice,boot_logo,error\nticks=48\ntrace_lines=26\ntrace_hash=bf7a3fe5379a6979\nassets_loaded=12/12\nactive_language=en\nui_language=en\nlogo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4\nlogo_played=true\nsave_mode=memory\nsave_recovered=false\nsave_writes=0\nerror_code=MediaPlaybackFailed\nerror=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: T_PRERENDER_OP_EN: boot_config sha256 mismatch\n"
+      }
+    ]
+  }
+}

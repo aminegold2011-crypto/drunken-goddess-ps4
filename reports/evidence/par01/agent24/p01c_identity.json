@@ -1,0 +1,59 @@
+{
+  "schema": "dgps4.par01.agent24.p01c-identity/1",
+  "generated_utc": "2027-01-01T02:20:35Z",
+  "original_cache": {
+    "root": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+    "files": {
+      "exe": {
+        "size": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "pak": {
+        "size": 592471391,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+      },
+      "ucas": {
+        "size": 390163568,
+        "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+      },
+      "utoc": {
+        "size": 849459,
+        "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+      }
+    }
+  },
+  "canonical_pkg": {
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "verified_copies": [
+      {
+        "host": "agent-45",
+        "path": "C:\\\\dgps4-a45\\\\work\\\\p93_agent45\\\\official_dl\\\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "role": "fresh gofile download (published artifact)",
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "bytes": 2784952320
+      },
+      {
+        "host": "agent-30",
+        "path": "C:\\\\dgps4-a30\\\\work\\\\p93_a44_final_p95p87\\\\out\\\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "role": "canonical build output",
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "bytes": 2784952320
+      }
+    ]
+  },
+  "audited_tree": {
+    "host": "agent-24",
+    "path": "D:\\\\par01_a24\\\\a45_official_uroot",
+    "source": "scp copy of agent-45 official_dl/extract/uroot (fresh-download PKG extraction)",
+    "files": 422,
+    "bytes": 2762823233,
+    "sha256_manifest": "local_uroot_manifest.txt (sha256  size  relpath lines, sorted by relpath)",
+    "a30_canonical_build_extract_manifest": "C:\\\\dgps4-a30\\\\work\\\\p93_a44_final_p95p87\\\\uroot_manifest_a39.txt (copied local)",
+    "identical_to_a30_canonical_extract": true,
+    "only_in_a30": 0,
+    "only_in_local": 0,
+    "manifest_lines": 422
+  }
+}
