@@ -558,8 +558,10 @@ agent-14 `5c0b84ec` source diffs temporarily and reverted them.
      `reports/evidence/fix12/agent-20/head_sha.txt` to the final head.
 - **Board:** helper round 3 delivery is complete for the current af2ddd78 head;
   fix12 should not be closed until items 1-5 above are merged and re-verified.
-- **My P93-24 row** (independent final single-file PKG verifier): still gated
-  on a final gofile single-file package link; no final link observed in
-  `reports/tasks/fix12.md`/chat at this time, so P93-24 remains BLOCKED
-  pending that artifact (host/static verification only; no PS4 hardware on
-  this VM).
+- **P93-24 note:** this round's scope is fix12 only. P93-24 was already
+  delivered in an earlier season on branch `agent-12/help-p93 @ 4da5c442`
+  (`reports/helpers/p93-agent-12.md`: independent verifier PASS 163/163 on
+  the canonical final single-file PKG `c1d9a22a...`, 2,784,952,320 B,
+  official link `https://gofile.io/d/mIkbc6ge`); fleet chat recorded p93
+  done 100% at 2027-01-01T02:05Z. No P93 work was performed in this fix12
+  round.
