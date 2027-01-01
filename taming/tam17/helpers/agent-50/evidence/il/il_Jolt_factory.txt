@@ -1,0 +1,60 @@
+===== lines 11867-11925 =====
+	.method private hidebysig static 
+		class [mscorlib]System.Collections.IEnumerator Jolt (
+			class [UnityEngine.CoreModule]UnityEngine.RectTransform rt,
+			float32 px,
+			float32 seconds
+		) cil managed 
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.IteratorStateMachineAttribute::.ctor(class [mscorlib]System.Type) = (
+			01 00 28 57 52 4d 59 2e 4c 6f 62 62 79 2e 4f 70
+			65 6e 69 6e 67 53 74 61 67 65 53 63 72 69 70 74
+			2b 3c 4a 6f 6c 74 3e 64 5f 5f 39 00 00
+		)
+		// Method begins at RVA 0x162d6c
+		// Header size: 12
+		// Code size: 107 (0x6b)
+		.maxstack 0
+		.locals init (
+			[0] class [UnityEngine.CoreModule]UnityEngine.RectTransform,
+			[1] float32,
+			[2] float32,
+			[3] class WRMY.Lobby.OpeningStageScript/'<Jolt>d__9',
+			[4] bool,
+			[5] class [mscorlib]System.NullReferenceException
+		)
+
+		IL_0000: br IL_003f
+		// loop start (head: IL_003f)
+			IL_0005: ldloc 3
+			IL_0009: ldarg rt
+			IL_000d: stfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Jolt>d__9'::rt
+			IL_0012: ldloc 3
+			IL_0016: ldarg px
+			IL_001a: stfld float32 WRMY.Lobby.OpeningStageScript/'<Jolt>d__9'::px
+			IL_001f: ldloc 3
+			IL_0023: ldarg seconds
+			IL_0027: stfld float32 WRMY.Lobby.OpeningStageScript/'<Jolt>d__9'::seconds
+			IL_002c: ldloc 3
+			IL_0030: ret
+			// loop start (head: IL_003f)
+				IL_0031: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+				IL_0036: stloc 5
+				IL_003a: ldloc 5
+				IL_003e: ret
+
+				IL_003f: ldc.i4 0
+				IL_0044: newobj instance void WRMY.Lobby.OpeningStageScript/'<Jolt>d__9'::.ctor(int32)
+				IL_0049: stloc 3
+				IL_004d: nop
+				IL_004e: ldloc 3
+				IL_0052: ldc.i4 0
+				IL_0057: ceq
+				IL_0059: stloc 4
+				IL_005d: ldloc 4
+				IL_0061: brtrue IL_0031
+			// end loop
+
+			IL_0066: br IL_0005
+		// end loop
+	} // end of method OpeningStageScript::Jolt

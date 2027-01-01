@@ -1,0 +1,661 @@
+===== lines 14405-15064 =====
+	.method private hidebysig static 
+		void ApplyEffect (
+			class [UnityEngine.CoreModule]UnityEngine.MonoBehaviour host,
+			class [UnityEngine.CoreModule]UnityEngine.RectTransform dialogueLayer,
+			class [mscorlib]System.Collections.Generic.Dictionary`2<string, class [UnityEngine.CoreModule]UnityEngine.GameObject> members,
+			string spec,
+			string line
+		) cil managed 
+	{
+		// Method begins at RVA 0x164918
+		// Header size: 12
+		// Code size: 2011 (0x7db)
+		.maxstack 0
+		.locals init (
+			[0] class [mscorlib]System.Collections.Generic.Dictionary`2<string, class [UnityEngine.CoreModule]UnityEngine.GameObject>,
+			[1] string,
+			[2] class [UnityEngine.CoreModule]UnityEngine.RectTransform,
+			[3] class [UnityEngine.CoreModule]UnityEngine.MonoBehaviour,
+			[4] char[],
+			[5] string[],
+			[6] object,
+			[7] class [UnityEngine.CoreModule]UnityEngine.RectTransform,
+			[8] object,
+			[9] string[],
+			[10] string,
+			[11] bool,
+			[12] string,
+			[13] class [mscorlib]System.Collections.IEnumerator,
+			[14] string,
+			[15] bool,
+			[16] string,
+			[17] bool,
+			[18] string,
+			[19] class [mscorlib]System.Collections.IEnumerator,
+			[20] string,
+			[21] bool,
+			[22] class [UnityEngine.UIModule]UnityEngine.Canvas,
+			[23] class [mscorlib]System.Collections.IEnumerator,
+			[24] bool,
+			[25] string,
+			[26] object,
+			[27] string,
+			[28] bool,
+			[29] float32,
+			[30] string,
+			[31] class [UnityEngine.CoreModule]UnityEngine.Coroutine,
+			[32] bool,
+			[33] bool,
+			[34] bool,
+			[35] bool,
+			[36] string,
+			[37] bool,
+			[38] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[39] bool,
+			[40] bool,
+			[41] bool,
+			[42] bool,
+			[43] bool,
+			[44] bool,
+			[45] bool,
+			[46] bool,
+			[47] bool,
+			[48] bool,
+			[49] bool,
+			[50] bool,
+			[51] bool,
+			[52] string,
+			[53] string,
+			[54] bool,
+			[55] bool,
+			[56] bool,
+			[57] bool,
+			[58] class [UnityEngine.UIModule]UnityEngine.Canvas,
+			[59] float32,
+			[60] bool,
+			[61] float32,
+			[62] float32,
+			[63] float32,
+			[64] class [UnityEngine.CoreModule]UnityEngine.Coroutine,
+			[65] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[66] class [UnityEngine.CoreModule]UnityEngine.Coroutine,
+			[67] native int,
+			[68] native int,
+			[69] native int,
+			[70] native int
+		)
+
+		IL_0000: br IL_0770
+
+		IL_0005: ldarg spec
+		IL_0009: ldloc 4
+		IL_000d: ldc.i4 1
+		IL_0012: call instance string[] [mscorlib]System.String::Split(char[], valuetype [mscorlib]System.StringSplitOptions)
+		IL_0017: stloc 5
+		IL_001b: br IL_0020
+
+		IL_0020: ldnull
+		IL_0021: stloc 6
+		IL_0025: ldloc 27
+		IL_0029: stloc 30
+		IL_002d: ldc.i4 0
+		IL_0032: stloc 8
+		IL_0036: ldc.i4 0
+		IL_003b: stloc 26
+		IL_003f: br IL_0791
+
+		IL_0044: ldloc 5
+		IL_0048: ldloc 8
+		IL_004c: ldelem [mscorlib]System.String
+		IL_0051: ldc.i4 58
+		IL_0056: ldc.i4 0
+		IL_005b: call instance string[] [mscorlib]System.String::Split(char, valuetype [mscorlib]System.StringSplitOptions)
+		IL_0060: stloc 9
+		IL_0064: br IL_0069
+
+		IL_0069: ldloc 9
+		IL_006d: ldlen
+		IL_006e: conv.i4
+		IL_006f: ldc.i4 1
+		IL_0074: cgt
+		IL_0076: ldc.i4.0
+		IL_0077: ceq
+		IL_0079: stloc 32
+		IL_007d: ldloc 32
+		IL_0081: brtrue IL_034b
+
+		IL_0086: br IL_008b
+
+		IL_008b: ldloc 9
+		IL_008f: ldc.i4 0
+		IL_0094: ldelem [mscorlib]System.String
+		IL_0099: call instance string [mscorlib]System.String::Trim()
+		IL_009e: stloc 10
+		IL_00a2: br IL_00a7
+
+		IL_00a7: ldarg members
+		IL_00ab: ldloc 10
+		IL_00af: ldloca 6
+		IL_00b3: call instance bool class [mscorlib]System.Collections.Generic.Dictionary`2<object, object>::TryGetValue(!0, !1&)
+		IL_00b8: stloc 11
+		IL_00bc: ldloc 11
+		IL_00c0: ldc.i4.0
+		IL_00c1: ceq
+		IL_00c3: stloc 33
+		IL_00c7: ldloc 33
+		IL_00cb: brtrue IL_034b
+
+		IL_00d0: br IL_00d5
+
+		IL_00d5: ldloc 6
+		IL_00d9: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.GameObject::get_transform()
+		IL_00de: stloc 38
+		IL_00e2: ldloc 38
+		IL_00e6: ldc.i4 0
+		IL_00eb: ceq
+		IL_00ed: stloc 39
+		IL_00f1: ldnull
+		IL_00f2: stloc 7
+		IL_00f6: ldloc 39
+		IL_00fa: brtrue IL_0140
+
+		IL_00ff: br IL_0104
+
+		IL_0104: ldloc 38
+		IL_0108: callvirt instance class [mscorlib]System.Type [mscorlib]System.Object::GetType()
+		IL_010d: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_0112: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_0117: ceq
+		IL_0119: ldc.i4.0
+		IL_011a: ceq
+		IL_011c: stloc 41
+		IL_0120: ldnull
+		IL_0121: stloc 7
+		IL_0125: ldloc 41
+		IL_0129: brtrue IL_0140
+
+		IL_012e: br IL_0133
+
+		IL_0133: ldloc 38
+		IL_0137: stloc 7
+		IL_013b: br IL_0140
+
+		IL_0140: ldloc 9
+		IL_0144: ldc.i4 1
+		IL_0149: ldelem [mscorlib]System.String
+		IL_014e: call instance string [mscorlib]System.String::Trim()
+		IL_0153: stloc 12
+		IL_0157: br IL_015c
+
+		IL_015c: ldloc 12
+		IL_0160: call instance string [mscorlib]System.String::ToLowerInvariant()
+		IL_0165: stloc 53
+		IL_0169: ldloc 53
+		IL_016d: ldstr "shake"
+		IL_0172: call bool [mscorlib]System.String::op_Equality(string, string)
+		IL_0177: stloc 54
+		IL_017b: br IL_0180
+
+		IL_0180: ldloc 54
+		IL_0184: ldc.i4.0
+		IL_0185: ceq
+		IL_0187: stloc 55
+		IL_018b: ldloc 55
+		IL_018f: brtrue IL_021f
+
+		IL_0194: br IL_0199
+
+		IL_0199: br IL_019e
+
+		IL_019e: ldloc 9
+		IL_01a2: ldc.i4 2
+		IL_01a7: ldc.r4 9
+		IL_01ac: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_01b1: stloc 59
+		IL_01b5: ldloc 9
+		IL_01b9: ldc.i4 3
+		IL_01be: ldc.r4 0.8
+		IL_01c3: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_01c8: stloc 29
+		IL_01cc: br IL_01d1
+
+		IL_01d1: ldloc 7
+		IL_01d5: ldloc 59
+		IL_01d9: ldloc 29
+		IL_01dd: call class [mscorlib]System.Collections.IEnumerator WRMY.Lobby.OpeningStageScript::Jolt(class [UnityEngine.CoreModule]UnityEngine.RectTransform, float32, float32)
+		IL_01e2: stloc 13
+		IL_01e6: br IL_01eb
+
+		IL_01eb: ldarg host
+		IL_01ef: ldloc 13
+		IL_01f3: call instance class [UnityEngine.CoreModule]UnityEngine.Coroutine [UnityEngine.CoreModule]UnityEngine.MonoBehaviour::StartCoroutine(class [mscorlib]System.Collections.IEnumerator)
+		IL_01f8: stloc 31
+		IL_01fc: ldloc 8
+		IL_0200: ldc.i4 1
+		IL_0205: add
+		IL_0206: stloc 8
+		IL_020a: ldloc 27
+		IL_020e: stloc 30
+		IL_0212: ldloc 8
+		IL_0216: stloc 26
+		IL_021a: br IL_0791
+
+		IL_021f: ldloc 53
+		IL_0223: ldstr "sway"
+		IL_0228: call bool [mscorlib]System.String::op_Equality(string, string)
+		IL_022d: stloc 57
+		IL_0231: ldloc 57
+		IL_0235: ldc.i4.0
+		IL_0236: ceq
+		IL_0238: stloc 60
+		IL_023c: ldloc 60
+		IL_0240: brtrue IL_029c
+
+		IL_0245: br IL_024a
+
+		IL_024a: br IL_024f
+
+		IL_024f: ldloc 9
+		IL_0253: ldc.i4 2
+		IL_0258: ldc.r4 14
+		IL_025d: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_0262: stloc 61
+		IL_0266: ldloc 9
+		IL_026a: ldc.i4 3
+		IL_026f: ldc.r4 0.2
+		IL_0274: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_0279: stloc 29
+		IL_027d: br IL_0282
+
+		IL_0282: ldloc 7
+		IL_0286: ldloc 61
+		IL_028a: ldloc 29
+		IL_028e: call class [mscorlib]System.Collections.IEnumerator WRMY.Lobby.OpeningStageScript::Sway(class [UnityEngine.CoreModule]UnityEngine.RectTransform, float32, float32)
+		IL_0293: stloc 13
+		IL_0297: br IL_01eb
+
+		IL_029c: ldloc 53
+		IL_02a0: ldstr "zoom"
+		IL_02a5: call bool [mscorlib]System.String::op_Equality(string, string)
+		IL_02aa: stloc 46
+		IL_02ae: ldloc 46
+		IL_02b2: ldc.i4.0
+		IL_02b3: ceq
+		IL_02b5: stloc 49
+		IL_02b9: ldloc 49
+		IL_02bd: brtrue IL_0319
+
+		IL_02c2: br IL_02c7
+
+		IL_02c7: br IL_02cc
+
+		IL_02cc: ldloc 9
+		IL_02d0: ldc.i4 2
+		IL_02d5: ldc.r4 1
+		IL_02da: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_02df: stloc 62
+		IL_02e3: ldloc 9
+		IL_02e7: ldc.i4 3
+		IL_02ec: ldc.r4 0.0
+		IL_02f1: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_02f6: stloc 29
+		IL_02fa: br IL_02ff
+
+		IL_02ff: ldloc 7
+		IL_0303: ldloc 62
+		IL_0307: ldloc 29
+		IL_030b: call class [mscorlib]System.Collections.IEnumerator WRMY.Lobby.OpeningStageScript::Zoom(class [UnityEngine.CoreModule]UnityEngine.RectTransform, float32, float32)
+		IL_0310: stloc 13
+		IL_0314: br IL_01eb
+
+		IL_0319: ldloc 27
+		IL_031d: stloc 30
+		IL_0321: br IL_07b2
+
+		IL_0326: ldloc 52
+		IL_032a: call void [UnityEngine.CoreModule]UnityEngine.Debug::LogWarning(object)
+		IL_032f: ldloc 8
+		IL_0333: ldc.i4 1
+		IL_0338: add
+		IL_0339: stloc 8
+		IL_033d: nop
+		IL_033e: ldloc 8
+		IL_0342: stloc 26
+		IL_0346: br IL_0791
+
+		IL_034b: ldloc 9
+		IL_034f: ldlen
+		IL_0350: conv.i4
+		IL_0351: ldc.i4 1
+		IL_0356: cgt
+		IL_0358: ldc.i4.0
+		IL_0359: ceq
+		IL_035b: stloc 34
+		IL_035f: ldloc 34
+		IL_0363: brtrue IL_0517
+
+		IL_0368: br IL_036d
+
+		IL_036d: ldloc 9
+		IL_0371: ldc.i4 0
+		IL_0376: ldelem [mscorlib]System.String
+		IL_037b: call instance string [mscorlib]System.String::Trim()
+		IL_0380: stloc 14
+		IL_0384: br IL_0389
+
+		IL_0389: ldloc 14
+		IL_038d: ldstr "box"
+		IL_0392: ldc.i4 5
+		IL_0397: call instance bool [mscorlib]System.String::Equals(string, valuetype [mscorlib]System.StringComparison)
+		IL_039c: stloc 15
+		IL_03a0: ldloc 15
+		IL_03a4: ldc.i4.0
+		IL_03a5: ceq
+		IL_03a7: stloc 35
+		IL_03ab: ldloc 35
+		IL_03af: brtrue IL_0517
+
+		IL_03b4: br IL_03b9
+
+		IL_03b9: ldloc 9
+		IL_03bd: ldc.i4 1
+		IL_03c2: ldelem [mscorlib]System.String
+		IL_03c7: call instance string [mscorlib]System.String::Trim()
+		IL_03cc: stloc 16
+		IL_03d0: br IL_03d5
+
+		IL_03d5: ldloc 16
+		IL_03d9: ldstr "stop"
+		IL_03de: ldc.i4 5
+		IL_03e3: call instance bool [mscorlib]System.String::Equals(string, valuetype [mscorlib]System.StringComparison)
+		IL_03e8: stloc 17
+		IL_03ec: ldloc 17
+		IL_03f0: brtrue IL_04f2
+
+		IL_03f5: br IL_03fa
+
+		IL_03fa: ldloc 9
+		IL_03fe: ldc.i4 1
+		IL_0403: ldelem [mscorlib]System.String
+		IL_0408: call instance string [mscorlib]System.String::Trim()
+		IL_040d: stloc 18
+		IL_0411: br IL_0416
+
+		IL_0416: ldloc 18
+		IL_041a: ldstr "shake"
+		IL_041f: ldc.i4 5
+		IL_0424: call instance bool [mscorlib]System.String::Equals(string, valuetype [mscorlib]System.StringComparison)
+		IL_0429: stloc 47
+		IL_042d: ldloc 47
+		IL_0431: ldc.i4.0
+		IL_0432: ceq
+		IL_0434: stloc 50
+		IL_0438: ldloc 50
+		IL_043c: brtrue IL_07b2
+
+		IL_0441: br IL_0446
+
+		IL_0446: br IL_044b
+
+		IL_044b: ldarg dialogueLayer
+		IL_044f: ldnull
+		IL_0450: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0455: stloc 48
+		IL_0459: ldloc 48
+		IL_045d: ldc.i4.0
+		IL_045e: ceq
+		IL_0460: stloc 51
+		IL_0464: ldloc 51
+		IL_0468: brtrue IL_07b2
+
+		IL_046d: br IL_0472
+
+		IL_0472: br IL_0477
+
+		IL_0477: call void WRMY.Lobby.OpeningStageScript::StopBoxShake()
+		IL_047c: ldarg host
+		IL_0480: stsfld class [UnityEngine.CoreModule]UnityEngine.MonoBehaviour WRMY.Lobby.OpeningStageScript::_boxHost
+		IL_0485: br IL_048a
+
+		IL_048a: ldloc 9
+		IL_048e: ldc.i4 2
+		IL_0493: ldc.r4 7
+		IL_0498: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_049d: stloc 29
+		IL_04a1: ldarg dialogueLayer
+		IL_04a5: ldloc 29
+		IL_04a9: call class [mscorlib]System.Collections.IEnumerator WRMY.Lobby.OpeningStageScript::BoxShake(class [UnityEngine.CoreModule]UnityEngine.RectTransform, float32)
+		IL_04ae: stloc 19
+		IL_04b2: br IL_04b7
+
+		IL_04b7: ldarg host
+		IL_04bb: ldloc 19
+		IL_04bf: call instance class [UnityEngine.CoreModule]UnityEngine.Coroutine [UnityEngine.CoreModule]UnityEngine.MonoBehaviour::StartCoroutine(class [mscorlib]System.Collections.IEnumerator)
+		IL_04c4: stloc 64
+		IL_04c8: ldloc 64
+		IL_04cc: stsfld class [UnityEngine.CoreModule]UnityEngine.Coroutine WRMY.Lobby.OpeningStageScript::_boxShake
+		IL_04d1: br IL_04d6
+
+		IL_04d6: ldloc 8
+		IL_04da: ldc.i4 1
+		IL_04df: add
+		IL_04e0: stloc 8
+		IL_04e4: nop
+		IL_04e5: ldloc 8
+		IL_04e9: stloc 26
+		IL_04ed: br IL_0791
+
+		IL_04f2: br IL_04f7
+
+		IL_04f7: call void WRMY.Lobby.OpeningStageScript::StopBoxShake()
+		IL_04fc: ldloc 8
+		IL_0500: ldc.i4 1
+		IL_0505: add
+		IL_0506: stloc 8
+		IL_050a: ldloc 8
+		IL_050e: stloc 26
+		IL_0512: br IL_0791
+
+		IL_0517: ldloc 9
+		IL_051b: ldc.i4 0
+		IL_0520: ldelem [mscorlib]System.String
+		IL_0525: call instance string [mscorlib]System.String::Trim()
+		IL_052a: stloc 20
+		IL_052e: br IL_0533
+
+		IL_0533: ldloc 20
+		IL_0537: call instance string [mscorlib]System.String::ToLowerInvariant()
+		IL_053c: stloc 36
+		IL_0540: ldloc 36
+		IL_0544: ldstr "dark"
+		IL_0549: call bool [mscorlib]System.String::op_Inequality(string, string)
+		IL_054e: stloc 37
+		IL_0552: br IL_0557
+
+		IL_0557: ldloc 37
+		IL_055b: brtrue IL_0565
+
+		IL_0560: br IL_06bd
+
+		IL_0565: ldloc 36
+		IL_0569: ldstr "light"
+		IL_056e: call bool [mscorlib]System.String::op_Inequality(string, string)
+		IL_0573: stloc 40
+		IL_0577: ldloc 40
+		IL_057b: brtrue IL_0585
+
+		IL_0580: br IL_06bd
+
+		IL_0585: ldloc 36
+		IL_0589: ldstr "shake"
+		IL_058e: call bool [mscorlib]System.String::op_Equality(string, string)
+		IL_0593: stloc 42
+		IL_0597: ldloc 42
+		IL_059b: ldc.i4.0
+		IL_059c: ceq
+		IL_059e: stloc 44
+		IL_05a2: ldloc 44
+		IL_05a6: brtrue IL_07b2
+
+		IL_05ab: br IL_05b0
+
+		IL_05b0: br IL_05b5
+
+		IL_05b5: ldarg dialogueLayer
+		IL_05b9: ldnull
+		IL_05ba: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_05bf: stloc 21
+		IL_05c3: ldloc 21
+		IL_05c7: brtrue IL_05d1
+
+		IL_05cc: br IL_0754
+
+		IL_05d1: ldarg dialogueLayer
+		IL_05d5: call instance !!0 [UnityEngine.CoreModule]UnityEngine.Component::GetComponentInParent<class [UnityEngine.UIModule]UnityEngine.Canvas>()
+		IL_05da: stloc 58
+		IL_05de: br IL_05e3
+
+		IL_05e3: ldloc 58
+		IL_05e7: ldnull
+		IL_05e8: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_05ed: stloc 45
+		IL_05f1: ldloc 45
+		IL_05f5: brtrue IL_05ff
+
+		IL_05fa: br IL_0754
+
+		IL_05ff: br IL_0604
+
+		IL_0604: ldloc 9
+		IL_0608: ldc.i4 1
+		IL_060d: ldc.r4 45
+		IL_0612: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_0617: stloc 63
+		IL_061b: ldloc 9
+		IL_061f: ldc.i4 2
+		IL_0624: ldc.r4 0.9
+		IL_0629: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_062e: stloc 29
+		IL_0632: br IL_0637
+
+		IL_0637: call void WRMY.Lobby.OpeningStageScript::StopShake()
+		IL_063c: ldarg host
+		IL_0640: stsfld class [UnityEngine.CoreModule]UnityEngine.MonoBehaviour WRMY.Lobby.OpeningStageScript::_shakeHost
+		IL_0645: br IL_064a
+
+		IL_064a: ldloc 58
+		IL_064e: call instance class [UnityEngine.UIModule]UnityEngine.Canvas [UnityEngine.UIModule]UnityEngine.Canvas::get_rootCanvas()
+		IL_0653: stloc 22
+		IL_0657: br IL_065c
+
+		IL_065c: ldloc 22
+		IL_0660: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.Component::get_transform()
+		IL_0665: stloc 65
+		IL_0669: ldloc 65
+		IL_066d: ldloc 63
+		IL_0671: ldloc 29
+		IL_0675: call class [mscorlib]System.Collections.IEnumerator WRMY.Lobby.OpeningStageScript::Shake(class [UnityEngine.CoreModule]UnityEngine.Transform, float32, float32)
+		IL_067a: stloc 23
+		IL_067e: br IL_0683
+
+		IL_0683: ldarg host
+		IL_0687: ldloc 23
+		IL_068b: call instance class [UnityEngine.CoreModule]UnityEngine.Coroutine [UnityEngine.CoreModule]UnityEngine.MonoBehaviour::StartCoroutine(class [mscorlib]System.Collections.IEnumerator)
+		IL_0690: stloc 66
+		IL_0694: ldloc 66
+		IL_0698: stsfld class [UnityEngine.CoreModule]UnityEngine.Coroutine WRMY.Lobby.OpeningStageScript::_shake
+		IL_069d: br IL_06a2
+
+		IL_06a2: ldloc 8
+		IL_06a6: ldc.i4 1
+		IL_06ab: add
+		IL_06ac: stloc 8
+		IL_06b0: ldloc 8
+		IL_06b4: stloc 26
+		IL_06b8: br IL_0791
+
+		IL_06bd: br IL_06c2
+
+		IL_06c2: ldarg dialogueLayer
+		IL_06c6: ldnull
+		IL_06c7: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_06cc: stloc 24
+		IL_06d0: ldloc 24
+		IL_06d4: ldc.i4.0
+		IL_06d5: ceq
+		IL_06d7: stloc 43
+		IL_06db: ldloc 43
+		IL_06df: brtrue IL_0754
+
+		IL_06e4: br IL_06e9
+
+		IL_06e9: ldloc 9
+		IL_06ed: ldc.i4 0
+		IL_06f2: ldelem [mscorlib]System.String
+		IL_06f7: call instance string [mscorlib]System.String::Trim()
+		IL_06fc: stloc 25
+		IL_0700: br IL_0705
+
+		IL_0705: ldloc 25
+		IL_0709: ldstr "dark"
+		IL_070e: ldc.i4 5
+		IL_0713: call instance bool [mscorlib]System.String::Equals(string, valuetype [mscorlib]System.StringComparison)
+		IL_0718: stloc 56
+		IL_071c: br IL_0721
+
+		IL_0721: ldloc 9
+		IL_0725: ldc.i4 1
+		IL_072a: ldc.r4 0.6
+		IL_072f: call float32 WRMY.Lobby.OpeningStageScript::Num(string[], int32, float32)
+		IL_0734: stloc 29
+		IL_0738: ldarg host
+		IL_073c: ldarg dialogueLayer
+		IL_0740: ldloc 56
+		IL_0744: ldloc 29
+		IL_0748: call void WRMY.Lobby.OpeningStageScript::Dark(class [UnityEngine.CoreModule]UnityEngine.MonoBehaviour, class [UnityEngine.CoreModule]UnityEngine.RectTransform, bool, float32)
+		IL_074d: nop
+		IL_074e: nop
+		IL_074f: br IL_0754
+
+		IL_0754: ldloc 8
+		IL_0758: ldc.i4 1
+		IL_075d: add
+		IL_075e: stloc 8
+		IL_0762: ldloc 8
+		IL_0766: stloc 26
+		IL_076a: br IL_0791
+
+		IL_076f: ret
+
+		IL_0770: ldc.i4 3
+		IL_0775: newarr [mscorlib]System.Char
+		IL_077a: stloc 4
+		IL_077e: ldloc 4
+		IL_0782: ldtoken field valuetype '<PrivateImplementationDetails>'/'__StaticArrayInitTypeSize=6' '<PrivateImplementationDetails>'::B68D6932D8F7AF03E66B1B09D5E6C6EE5DC53B7EA8BFB8696135EF69166D8C43
+		IL_0787: call void [mscorlib]System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray(class [mscorlib]System.Array, valuetype [mscorlib]System.RuntimeFieldHandle)
+		IL_078c: br IL_0005
+
+		IL_0791: ldloc 26
+		IL_0795: ldloc 5
+		IL_0799: ldlen
+		IL_079a: conv.i4
+		IL_079b: clt
+		IL_079d: ldc.i4.0
+		IL_079e: ceq
+		IL_07a0: stloc 28
+		IL_07a4: ldloc 28
+		IL_07a8: brtrue IL_076f
+
+		IL_07ad: br IL_0044
+
+		IL_07b2: ldstr "[OpeningStage] Unknown Effect \""
+		IL_07b7: ldloc 5
+		IL_07bb: ldloc 8
+		IL_07bf: ldelem [mscorlib]System.String
+		IL_07c4: ldstr "\" on line "
+		IL_07c9: ldloc 30
+		IL_07cd: call string [mscorlib]System.String::Concat(string, string, string, string)
+		IL_07d2: stloc 52
+		IL_07d6: br IL_0326
+	} // end of method OpeningStageScript::ApplyEffect

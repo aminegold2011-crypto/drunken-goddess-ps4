@@ -1,0 +1,85 @@
+{
+ "il_sha256": "e7297e4ade1c96b1543aa689368d8dfdd60b4529fe8fccc9cc06032beb8752da",
+ "override_sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+ "raw388_sha256": "8e85bbb68412facc965207bc33a4d06449029c87cab5e4fa9d67894b973790f4",
+ "methods_total": 28,
+ "methods_with_notes": 11,
+ "note_calls_total": 95,
+ "notes_by_method": {
+  "'<Run>d__13'::MoveNext": 46,
+  "'<>c__DisplayClass13_0'::'<Run>g__Refresh|0'": 17,
+  "'<>c__DisplayClass13_0'::'<Run>g__Submit|1'": 9,
+  "PlayerNameEntry::.cctor": 7,
+  "PlayerNameEntry::NewRect": 5,
+  "'<Run>d__13'::System.Collections.IEnumerator.Reset": 4,
+  "PlayerNameEntry::Clean": 3,
+  "'<>c__DisplayClass13_0'::'<Run>b__4'": 1,
+  "PlayerNameEntry::Problem": 1,
+  "PlayerNameEntry::Allowed": 1,
+  "PlayerNameEntry::NewButton": 1
+ },
+ "array_init_token_present": true,
+ "initialize_array_in_cctor": true,
+ "override_array_literal": true,
+ "raw388_array_literal_same": true,
+ "il_has_ui_name_strings": [
+  "ui.name.check",
+  "ui.name.err.chars",
+  "ui.name.err.empty",
+  "ui.name.err.long",
+  "ui.name.no",
+  "ui.name.notice",
+  "ui.name.ok",
+  "ui.name.placeholder",
+  "ui.name.rule",
+  "ui.name.title",
+  "ui.name.yes"
+ ],
+ "problem_has_err_empty": true,
+ "problem_has_err_long": true,
+ "problem_has_err_chars": true,
+ "problem_calls_MaxLengthFor": true,
+ "problem_calls_Allowed": false,
+ "allowed_has_bt_note": true,
+ "allowed_consts": {
+  "21504": true,
+  "11171": true,
+  "12353": true,
+  "12449": true,
+  "19968": true,
+  "40959": true,
+  "12293": true,
+  "57": true
+ },
+ "iskana_consts": {
+  "12353": true,
+  "85": true,
+  "12449": true,
+  "89": true,
+  "12540": true
+ },
+ "ishan_consts": {
+  "19968": true,
+  "40959": true
+ },
+ "override_patterns": {
+  "byte_cast": 0,
+  "default_literal": 0,
+  "il_comment": 0,
+  "note_call": 0,
+  "null_object_cast": 0,
+  "not_impl_string": 1,
+  "question_mark_todo": 0
+ },
+ "raw388_patterns": {
+  "byte_cast": 7,
+  "default_literal": 33,
+  "il_comment": 298,
+  "note_call": 100,
+  "null_object_cast": 47,
+  "not_impl_string": 22,
+  "question_mark_todo": 0
+ },
+ "override_hypothesis_lines": 15,
+ "raw388_notes": 100
+}

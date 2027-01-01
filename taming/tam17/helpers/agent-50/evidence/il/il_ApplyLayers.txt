@@ -1,0 +1,282 @@
+===== lines 11927-12207 =====
+	.method private hidebysig static 
+		void ApplyLayers (
+			class [mscorlib]System.Collections.Generic.Dictionary`2<string, class [UnityEngine.CoreModule]UnityEngine.GameObject> members,
+			string spec,
+			string line
+		) cil managed 
+	{
+		// Method begins at RVA 0x162de4
+		// Header size: 12
+		// Code size: 898 (0x382)
+		.maxstack 0
+		.locals init (
+			[0] string,
+			[1] string,
+			[2] class [mscorlib]System.Collections.Generic.Dictionary`2<string, class [UnityEngine.CoreModule]UnityEngine.GameObject>,
+			[3] char[],
+			[4] object,
+			[5] bool,
+			[6] object,
+			[7] object,
+			[8] string[],
+			[9] char[],
+			[10] char[],
+			[11] string[],
+			[12] bool,
+			[13] string[],
+			[14] bool,
+			[15] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+			[16] object,
+			[17] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[18] bool,
+			[19] bool,
+			[20] string,
+			[21] bool,
+			[22] bool,
+			[23] string,
+			[24] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[25] string
+		)
+
+		IL_0000: br IL_0005
+
+		IL_0005: ldc.i4 2
+		IL_000a: newarr [mscorlib]System.Char
+		IL_000f: stloc 3
+		IL_0013: ldloc 3
+		IL_0017: ldc.i4 0
+		IL_001c: ldc.i4 32
+		IL_0021: stelem [mscorlib]System.Char
+		IL_0026: ldloc 3
+		IL_002a: ldc.i4 1
+		IL_002f: ldc.i4 44
+		IL_0034: stelem [mscorlib]System.Char
+		IL_0039: ldarg spec
+		IL_003d: ldloc 3
+		IL_0041: ldc.i4 1
+		IL_0046: call instance string[] [mscorlib]System.String::Split(char[], valuetype [mscorlib]System.StringSplitOptions)
+		IL_004b: stloc 8
+		IL_004f: br IL_0054
+
+		IL_0054: ldnull
+		IL_0055: stloc 4
+		IL_0059: ldc.i4 47
+		IL_005e: stloc 6
+		IL_0062: ldc.i4 0
+		IL_0067: stloc 7
+		IL_006b: nop
+		IL_006c: ldc.i4 0
+		IL_0071: stloc 16
+		IL_0075: br IL_0361
+		// loop start (head: IL_0361)
+			IL_007a: ldloc 8
+			IL_007e: ldloc 7
+			IL_0082: ldelem [mscorlib]System.String
+			IL_0087: ldstr "-"
+			IL_008c: call instance bool [mscorlib]System.String::StartsWith(string)
+			IL_0091: stloc 19
+			IL_0095: ldloc 19
+			IL_0099: ldc.i4 1
+			IL_009e: xor
+			IL_009f: stloc 5
+			IL_00a3: br IL_00a8
+
+			IL_00a8: ldc.i4 2
+			IL_00ad: newarr [mscorlib]System.Char
+			IL_00b2: stloc 9
+			IL_00b6: ldloc 9
+			IL_00ba: ldc.i4 0
+			IL_00bf: ldc.i4 43
+			IL_00c4: stelem [mscorlib]System.Char
+			IL_00c9: ldloc 9
+			IL_00cd: ldc.i4 1
+			IL_00d2: ldc.i4 45
+			IL_00d7: stelem [mscorlib]System.Char
+			IL_00dc: ldloc 8
+			IL_00e0: ldloc 7
+			IL_00e4: ldelem [mscorlib]System.String
+			IL_00e9: ldloc 9
+			IL_00ed: call instance string [mscorlib]System.String::TrimStart(char[])
+			IL_00f2: stloc 20
+			IL_00f6: ldc.i4 1
+			IL_00fb: newarr [mscorlib]System.Char
+			IL_0100: stloc 10
+			IL_0104: br IL_0109
+
+			IL_0109: ldloc 10
+			IL_010d: ldc.i4 0
+			IL_0112: ldloc 6
+			IL_0116: stelem [mscorlib]System.Char
+			IL_011b: br IL_0120
+
+			IL_0120: ldloc 20
+			IL_0124: ldloc 10
+			IL_0128: ldc.i4 2
+			IL_012d: call instance string[] [mscorlib]System.String::Split(char[], int32)
+			IL_0132: stloc 11
+			IL_0136: br IL_013b
+
+			IL_013b: ldloc 11
+			IL_013f: ldlen
+			IL_0140: conv.i4
+			IL_0141: ldc.i4 2
+			IL_0146: clt
+			IL_0148: stloc 21
+			IL_014c: ldloc 21
+			IL_0150: brtrue IL_0312
+
+			IL_0155: br IL_015a
+
+			IL_015a: ldarg members
+			IL_015e: ldloc 11
+			IL_0162: ldc.i4 0
+			IL_0167: ldelem [mscorlib]System.String
+			IL_016c: ldloca 4
+			IL_0170: call instance bool class [mscorlib]System.Collections.Generic.Dictionary`2<object, object>::TryGetValue(!0, !1&)
+			IL_0175: stloc 12
+			IL_0179: ldloc 12
+			IL_017d: ldc.i4.0
+			IL_017e: ceq
+			IL_0180: stloc 22
+			IL_0184: ldloc 22
+			IL_0188: brtrue IL_0312
+
+			IL_018d: br IL_0192
+
+			IL_0192: ldloc 4
+			IL_0196: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.GameObject::get_transform()
+			IL_019b: stloc 17
+			IL_019f: br IL_01a4
+
+			IL_01a4: br IL_01a9
+
+			IL_01a9: ldloc 17
+			IL_01ad: ldloc 11
+			IL_01b1: ldc.i4 1
+			IL_01b6: ldelem [mscorlib]System.String
+			IL_01bb: call class [UnityEngine.CoreModule]UnityEngine.Transform WRMY.Lobby.OpeningStageScript::FindDeep(class [UnityEngine.CoreModule]UnityEngine.Transform, string)
+			IL_01c0: stloc 24
+			IL_01c4: br IL_01c9
+
+			IL_01c9: ldloc 24
+			IL_01cd: ldnull
+			IL_01ce: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Equality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_01d3: stloc 14
+			IL_01d7: ldloc 14
+			IL_01db: brtrue IL_01e5
+
+			IL_01e0: br IL_02ce
+
+			IL_01e5: ldc.i4 7
+			IL_01ea: newarr [mscorlib]System.String
+			IL_01ef: stloc 13
+			IL_01f3: ldloc 13
+			IL_01f7: ldc.i4 0
+			IL_01fc: ldstr "[OpeningStage] "
+			IL_0201: stelem [mscorlib]System.String
+			IL_0206: ldloc 13
+			IL_020a: ldc.i4 1
+			IL_020f: ldloc 11
+			IL_0213: ldc.i4 0
+			IL_0218: ldelem [mscorlib]System.String
+			IL_021d: stelem [mscorlib]System.String
+			IL_0222: ldloc 13
+			IL_0226: ldc.i4 2
+			IL_022b: ldstr " has no \""
+			IL_0230: stelem [mscorlib]System.String
+			IL_0235: ldloc 13
+			IL_0239: ldc.i4 3
+			IL_023e: ldloc 11
+			IL_0242: ldc.i4 1
+			IL_0247: ldelem [mscorlib]System.String
+			IL_024c: stelem [mscorlib]System.String
+			IL_0251: ldloc 13
+			IL_0255: ldc.i4 4
+			IL_025a: ldstr "\" (line "
+			IL_025f: stelem [mscorlib]System.String
+			IL_0264: ldloc 13
+			IL_0268: ldc.i4 5
+			IL_026d: ldarg line
+			IL_0271: stelem [mscorlib]System.String
+			IL_0276: ldloc 13
+			IL_027a: ldc.i4 6
+			IL_027f: ldstr ")"
+			IL_0284: stelem [mscorlib]System.String
+			IL_0289: ldloc 13
+			IL_028d: call string [mscorlib]System.String::Concat(string[])
+			IL_0292: stloc 25
+			IL_0296: br IL_029b
+
+			IL_029b: br IL_02a0
+
+			IL_02a0: ldloc 25
+			IL_02a4: call void [UnityEngine.CoreModule]UnityEngine.Debug::LogWarning(object)
+			IL_02a9: ldloc 7
+			IL_02ad: ldc.i4 1
+			IL_02b2: add
+			IL_02b3: stloc 7
+			IL_02b7: ldc.i4 47
+			IL_02bc: stloc 6
+			IL_02c0: nop
+			IL_02c1: ldloc 7
+			IL_02c5: stloc 16
+			IL_02c9: br IL_0361
+
+			IL_02ce: ldloc 24
+			IL_02d2: call instance class [UnityEngine.CoreModule]UnityEngine.GameObject [UnityEngine.CoreModule]UnityEngine.Component::get_gameObject()
+			IL_02d7: stloc 15
+			IL_02db: br IL_02e0
+
+			IL_02e0: ldloc 15
+			IL_02e4: ldloc 5
+			IL_02e8: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+			IL_02ed: ldloc 7
+			IL_02f1: ldc.i4 1
+			IL_02f6: add
+			IL_02f7: stloc 7
+			IL_02fb: ldc.i4 47
+			IL_0300: stloc 6
+			IL_0304: nop
+			IL_0305: ldloc 7
+			IL_0309: stloc 16
+			IL_030d: br IL_0361
+
+			IL_0312: ldstr "[OpeningStage] Bad Layers item \""
+			IL_0317: ldloc 8
+			IL_031b: ldloc 7
+			IL_031f: ldelem [mscorlib]System.String
+			IL_0324: ldstr "\" on line "
+			IL_0329: ldarg line
+			IL_032d: call string [mscorlib]System.String::Concat(string, string, string, string)
+			IL_0332: stloc 23
+			IL_0336: br IL_033b
+
+			IL_033b: ldloc 23
+			IL_033f: call void [UnityEngine.CoreModule]UnityEngine.Debug::LogWarning(object)
+			IL_0344: ldloc 7
+			IL_0348: ldc.i4 1
+			IL_034d: add
+			IL_034e: stloc 7
+			IL_0352: nop
+			IL_0353: ldloc 7
+			IL_0357: stloc 16
+			IL_035b: br IL_0361
+			// loop start (head: IL_0361)
+				IL_0360: ret
+
+				IL_0361: ldloc 16
+				IL_0365: ldloc 8
+				IL_0369: ldlen
+				IL_036a: conv.i4
+				IL_036b: clt
+				IL_036d: ldc.i4.0
+				IL_036e: ceq
+				IL_0370: stloc 18
+				IL_0374: ldloc 18
+				IL_0378: brtrue IL_0360
+			// end loop
+
+			IL_037d: br IL_007a
+		// end loop
+	} // end of method OpeningStageScript::ApplyLayers

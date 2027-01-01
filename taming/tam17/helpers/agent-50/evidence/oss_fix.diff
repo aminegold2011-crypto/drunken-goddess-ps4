@@ -1,0 +1,119 @@
+diff --git "a/a58\\OpeningStageScript.cs" "b/fix\\OpeningStageScript.cs"
+index 4d7229f..28aa8a6 100644
+--- "a/a58\\OpeningStageScript.cs"
++++ "b/fix\\OpeningStageScript.cs"
+@@ -1335,13 +1335,19 @@ namespace WRMY.Lobby
+ 					float num = unscaledDeltaTime + _003Ct_003E5__5;
+ 					_003Ct_003E5__5 = num;
+ 				}
+-				Vector2 vector = default;
++				// HYPOTHESIS: Cpp2IL lost the jitter offset computation in Jolt MoveNext
++				// (IL RVA 0x227800: loc12 receives Random.insideUnitCircle and is never read;
++				// loc15 is passed twice to Nudge without ever being assigned; stored
++				// <basePos>5__3 is never read and the px field, stored by the Jolt factory at
++				// IL_001a, is never loaded by MoveNext). Minimal reconstruction from the
++				// surviving pieces: basePos = <basePos>5__3, offset = insideUnitCircle * px.
++				// The original offset arithmetic remains an open IL-loss item.
+ 				if (seconds > _003Ct_003E5__5)
+ 				{
+ 					if (!(_003Ct_003E5__5 < _003Cnext_003E5__4))
+ 					{
+-						Vector2 insideUnitCircle = UnityEngine.Random.insideUnitCircle;
+-						Nudge(rt, vector, vector, _003Cvia_003E5__2);
++						Vector2 offset = UnityEngine.Random.insideUnitCircle * px;
++						Nudge(rt, _003CbasePos_003E5__3, offset, _003Cvia_003E5__2);
+ 						float num2 = _003Ct_003E5__5 + 0.025f;
+ 						_003Cnext_003E5__4 = num2;
+ 					}
+@@ -1349,7 +1355,8 @@ namespace WRMY.Lobby
+ 					_003C_003E1__state = 1;
+ 					return true;
+ 				}
+-				Nudge(rt, vector, vector, _003Cvia_003E5__2);
++				// HYPOTHESIS: post-loop Nudge restores the stored base position with zero offset.
++				Nudge(rt, _003CbasePos_003E5__3, Vector2.zero, _003Cvia_003E5__2);
+ 				return false;
+ 				IL_0190:
+ 				return false;
+@@ -1824,7 +1831,13 @@ namespace WRMY.Lobby
+ 					float num2 = _003Ct_003E5__6 / seconds;
+ 					if (_003Crt_003E5__2 != null)
+ 					{
+-						Nudge(_003Crt_003E5__2, vector2, vector2, _003Cvia_003E5__4);
++						// HYPOTHESIS: Cpp2IL lost Whoosh's Nudge arguments (IL RVA 0x228ca8:
++						// loc29 is passed twice to Nudge but never assigned; <basePos>5__5 is
++						// stored from rt.anchoredPosition and never read; loc35 is popped at
++						// IL_0433). Passing default for both teleported the rect to (0,0) on
++						// non-viaFocus. Restore basePos with a zero offset (minimal non-destructive
++						// recovery; original offset arithmetic is an open IL-loss blocker).
++						Nudge(_003Crt_003E5__2, _003CbasePos_003E5__5, Vector2.zero, _003Cvia_003E5__4);
+ 					}
+ 					if ((object)_003Cgroup_003E5__3 != null)
+ 					{
+@@ -1843,7 +1856,8 @@ namespace WRMY.Lobby
+ 						_003Cgroup_003E5__3.alpha = 1f;
+ 						if (_003Crt_003E5__2 != null)
+ 						{
+-							Nudge(_003Crt_003E5__2, vector2, vector2, _003Cvia_003E5__4);
++							// HYPOTHESIS: same lost-argument recovery as the loop Nudge above.
++							Nudge(_003Crt_003E5__2, _003CbasePos_003E5__5, Vector2.zero, _003Cvia_003E5__4);
+ 						}
+ 						goto IL_039d;
+ 					}
+@@ -2108,8 +2122,11 @@ namespace WRMY.Lobby
+ 				component.alpha = 1f;
+ 			}
+ 			go.SetActive(on);
+-			object obj = sway & on;
+-			if (obj == null)
++			// HYPOTHESIS: IL RVA 0x1629d8 (IL_005e..IL_007e) computes `sway & on` then tests
++			// `ldc.i4 0; ceq; brtrue ret`; no boxing or null check exists. The recovered
++			// `object obj = sway & on; if (obj == null) return;` boxed a bool (never null), so
++			// Sway always started even when sway/on was false. Fixed per IL.
++			if ((sway & on) == false)
+ 			{
+ 				return;
+ 			}
+@@ -2582,8 +2599,11 @@ namespace WRMY.Lobby
+ 		{
+ 			string[] array = spec.Split(new char[3] { ' ', ',', '+' }, StringSplitOptions.RemoveEmptyEntries);
+ 			object value = null;
+-			string text2 = default;
+-			string text = text2;
++			// HYPOTHESIS: IL RVA 0x164918 copies an unassigned local 27 into local 30 at
++			// IL_0025/IL_020a/IL_0319 and never loads the `line` parameter; the warning at
++			// IL_07c9 prints local 30 ("... on line " + text). The previous default/null
++			// text printed an empty line number. Recover text = line.
++			string text = line;
+ 			int obj = 0;
+ 			int obj2 = 0;
+ 			while ((nint)obj2 < array.Length)
+@@ -2635,11 +2655,11 @@ namespace WRMY.Lobby
+ 							IL_01eb:
+ 							coroutine = host.StartCoroutine(routine);
+ 							obj++;
+-							text = text2;
++							text = line;
+ 							obj2 = obj;
+ 							continue;
+ 						}
+-						text = text2;
++						text = line;
+ 						goto IL_07b2;
+ 					}
+ 				}
+@@ -2819,8 +2839,12 @@ namespace WRMY.Lobby
+ 					if (text != null)
+ 					{
+ 						int num = text.IndexOf(value2, StringComparison.OrdinalIgnoreCase);
+-						int num2 = num >> 31;
+-						return (byte)(num2 ^ 1) != 0;
++						// HYPOTHESIS: lifted IL RVA 0x165608 (IL_00d7..IL_00f7) computes
++						// `(num >> 31) ^ 1` and returns it as bool without normalization. The
++						// baseline `(byte)(num2 ^ 1) != 0` evaluates (byte)(-2) == 0xFE != 0,
++						// i.e. it is true even when IndexOf returned -1 (not found). Recover
++						// the intended found test `num >= 0`.
++						return num >= 0;
+ 					}
+ 				}
+ 				throw new NullReferenceException();

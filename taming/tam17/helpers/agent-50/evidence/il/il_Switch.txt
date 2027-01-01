@@ -1,0 +1,122 @@
+===== lines 11449-11569 =====
+	.method private hidebysig static 
+		void Switch (
+			class [UnityEngine.CoreModule]UnityEngine.MonoBehaviour host,
+			class [UnityEngine.CoreModule]UnityEngine.GameObject go,
+			bool on,
+			bool sway
+		) cil managed 
+	{
+		// Method begins at RVA 0x1629d8
+		// Header size: 12
+		// Code size: 299 (0x12b)
+		.maxstack 0
+		.locals init (
+			[0] bool,
+			[1] bool,
+			[2] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+			[3] class [UnityEngine.CoreModule]UnityEngine.MonoBehaviour,
+			[4] class [UnityEngine.UIModule]UnityEngine.CanvasGroup,
+			[5] bool,
+			[6] class [mscorlib]System.Collections.IEnumerator,
+			[7] class [UnityEngine.CoreModule]UnityEngine.RectTransform,
+			[8] bool,
+			[9] object,
+			[10] bool,
+			[11] class [UnityEngine.CoreModule]UnityEngine.Transform,
+			[12] class [UnityEngine.CoreModule]UnityEngine.Coroutine,
+			[13] bool,
+			[14] bool
+		)
+
+		IL_0000: br IL_0005
+
+		IL_0005: ldarg go
+		IL_0009: call instance !!0 [UnityEngine.CoreModule]UnityEngine.GameObject::GetComponent<class [UnityEngine.UIModule]UnityEngine.CanvasGroup>()
+		IL_000e: stloc 4
+		IL_0012: br IL_0017
+
+		IL_0017: ldloc 4
+		IL_001b: ldnull
+		IL_001c: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_0021: stloc 5
+		IL_0025: ldloc 5
+		IL_0029: ldc.i4.0
+		IL_002a: ceq
+		IL_002c: stloc 8
+		IL_0030: ldloc 8
+		IL_0034: brtrue IL_0051
+
+		IL_0039: br IL_003e
+
+		IL_003e: ldloc 4
+		IL_0042: ldc.r4 1
+		IL_0047: call instance void [UnityEngine.UIModule]UnityEngine.CanvasGroup::set_alpha(float32)
+		IL_004c: br IL_0051
+
+		IL_0051: ldarg go
+		IL_0055: ldarg on
+		IL_0059: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+		IL_005e: ldarg sway
+		IL_0062: ldarg on
+		IL_0066: and
+		IL_0067: stloc 9
+		IL_006b: ldloc 9
+		IL_006f: ldc.i4 0
+		IL_0074: ceq
+		IL_0076: stloc 10
+		IL_007a: ldloc 10
+		IL_007e: brtrue IL_010e
+
+		IL_0083: br IL_0088
+
+		IL_0088: ldarg go
+		IL_008c: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.GameObject::get_transform()
+		IL_0091: stloc 11
+		IL_0095: br IL_009a
+
+		IL_009a: ldloc 11
+		IL_009e: ldc.i4 0
+		IL_00a3: ceq
+		IL_00a5: stloc 13
+		IL_00a9: ldnull
+		IL_00aa: stloc 7
+		IL_00ae: ldloc 13
+		IL_00b2: brtrue IL_010f
+
+		IL_00b7: br IL_00bc
+
+		IL_00bc: ldloc 11
+		IL_00c0: callvirt instance class [mscorlib]System.Type [mscorlib]System.Object::GetType()
+		IL_00c5: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+		IL_00ca: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+		IL_00cf: ceq
+		IL_00d1: ldc.i4.0
+		IL_00d2: ceq
+		IL_00d4: stloc 14
+		IL_00d8: ldnull
+		IL_00d9: stloc 7
+		IL_00dd: ldloc 14
+		IL_00e1: brtrue IL_010f
+
+		IL_00e6: br IL_00eb
+
+		IL_00eb: ldloc 11
+		IL_00ef: stloc 7
+		IL_00f3: br IL_010f
+
+		IL_00f8: ldarg host
+		IL_00fc: ldloc 6
+		IL_0100: call instance class [UnityEngine.CoreModule]UnityEngine.Coroutine [UnityEngine.CoreModule]UnityEngine.MonoBehaviour::StartCoroutine(class [mscorlib]System.Collections.IEnumerator)
+		IL_0105: stloc 12
+		IL_0109: br IL_010e
+
+		IL_010e: ret
+
+		IL_010f: ldloc 7
+		IL_0113: ldc.r4 14
+		IL_0118: ldc.r4 0.2
+		IL_011d: call class [mscorlib]System.Collections.IEnumerator WRMY.Lobby.OpeningStageScript::Sway(class [UnityEngine.CoreModule]UnityEngine.RectTransform, float32, float32)
+		IL_0122: stloc 6
+		IL_0126: br IL_00f8
+	} // end of method OpeningStageScript::Switch

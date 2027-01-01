@@ -1,0 +1,235 @@
+===== lines 4744-4977 =====
+	.method public hidebysig static 
+		string Problem (
+			string name,
+			int32 language
+		) cil managed 
+	{
+		// Method begins at RVA 0x14ce80
+		// Header size: 12
+		// Code size: 612 (0x264)
+		.maxstack 0
+		.locals init (
+			[0] int32,
+			[1] string,
+			[2] bool,
+			[3] bool,
+			[4] class [mscorlib]System.NullReferenceException,
+			[5] string,
+			[6] bool,
+			[7] int32,
+			[8] int32,
+			[9] bool,
+			[10] char,
+			[11] object,
+			[12] bool,
+			[13] bool,
+			[14] object,
+			[15] bool,
+			[16] object,
+			[17] object,
+			[18] bool,
+			[19] bool,
+			[20] bool,
+			[21] bool,
+			[22] bool,
+			[23] bool
+		)
+
+		IL_0000: br IL_01f5
+
+		IL_0005: ldarg name
+		IL_0009: ldc.i4 0
+		IL_000e: ceq
+		IL_0010: stloc 3
+		IL_0014: ldloc 3
+		IL_0018: brtrue IL_01e7
+
+		IL_001d: br IL_0022
+
+		IL_0022: br IL_0027
+
+		IL_0027: ldarg language
+		IL_002b: call int32 WRMY.Opening.PlayerNameEntry::MaxLengthFor(int32)
+		IL_0030: stloc 7
+		IL_0034: ldarg name
+		IL_0038: ldfld int32 [mscorlib]System.String::_stringLength
+		IL_003d: ldloc 7
+		IL_0041: cgt
+		IL_0043: stloc 6
+		IL_0047: ldloc 6
+		IL_004b: brtrue IL_01db
+
+		IL_0050: br IL_0055
+
+		IL_0055: ldc.i4 0
+		IL_005a: stloc 8
+		IL_005e: br IL_023b
+
+		IL_0063: ldarg name
+		IL_0067: ldloc 8
+		IL_006b: call instance char [mscorlib]System.String::get_Chars(int32)
+		IL_0070: stloc 10
+		IL_0074: br IL_0079
+
+		IL_0079: br IL_0210
+
+		IL_007e: ldstr "Not implemented instruction: \"bt rcx,rax\""
+		IL_0083: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0088: ldloc 11
+		IL_008c: ldc.i4 57
+		IL_0091: clt
+		IL_0093: stloc 13
+		IL_0097: ldloc 13
+		IL_009b: brtrue IL_01be
+
+		IL_00a0: br IL_00a5
+
+		IL_00a5: ldc.i4 21504
+		IL_00aa: ldloc 10
+		IL_00ae: add
+		IL_00af: stloc 14
+		IL_00b3: ldloc 14
+		IL_00b7: ldc.i4 11171
+		IL_00bc: cgt
+		IL_00be: ldc.i4.0
+		IL_00bf: ceq
+		IL_00c1: stloc 15
+		IL_00c5: ldloc 15
+		IL_00c9: brtrue IL_01be
+
+		IL_00ce: br IL_00d3
+
+		IL_00d3: br IL_00d8
+
+		IL_00d8: ldloc 10
+		IL_00dc: ldc.i4 12353
+		IL_00e1: sub
+		IL_00e2: stloc 16
+		IL_00e6: ldloc 16
+		IL_00ea: ldc.i4 85
+		IL_00ef: cgt
+		IL_00f1: ldc.i4.0
+		IL_00f2: ceq
+		IL_00f4: stloc 19
+		IL_00f8: ldloc 19
+		IL_00fc: brtrue IL_01be
+
+		IL_0101: br IL_0106
+
+		IL_0106: ldloc 10
+		IL_010a: ldc.i4 12449
+		IL_010f: sub
+		IL_0110: stloc 17
+		IL_0114: ldloc 17
+		IL_0118: ldc.i4 89
+		IL_011d: cgt
+		IL_011f: ldc.i4.0
+		IL_0120: ceq
+		IL_0122: stloc 20
+		IL_0126: ldloc 20
+		IL_012a: brtrue IL_01be
+
+		IL_012f: br IL_0134
+
+		IL_0134: ldloc 10
+		IL_0138: ldc.i4 12540
+		IL_013d: ceq
+		IL_013f: stloc 22
+		IL_0143: ldloc 22
+		IL_0147: brtrue IL_01be
+
+		IL_014c: br IL_0151
+
+		IL_0151: br IL_0156
+
+		IL_0156: ldloc 10
+		IL_015a: ldc.i4 19968
+		IL_015f: clt
+		IL_0161: ldc.i4.0
+		IL_0162: ceq
+		IL_0164: stloc 21
+		IL_0168: ldloc 21
+		IL_016c: brtrue IL_01a1
+
+		IL_0171: br IL_0176
+
+		IL_0176: ldloc 10
+		IL_017a: ldc.i4 12293
+		IL_017f: ceq
+		IL_0181: stloc 23
+		IL_0185: ldloc 23
+		IL_0189: brtrue IL_01be
+
+		IL_018e: br IL_0193
+
+		IL_0193: ldstr "ui.name.err.chars"
+		IL_0198: stloc 5
+		IL_019c: br IL_025f
+
+		IL_01a1: ldloc 10
+		IL_01a5: ldc.i4 40959
+		IL_01aa: cgt
+		IL_01ac: stloc 18
+		IL_01b0: ldloc 18
+		IL_01b4: brtrue IL_0193
+
+		IL_01b9: br IL_01be
+
+		IL_01be: ldloc 8
+		IL_01c2: ldc.i4 1
+		IL_01c7: add
+		IL_01c8: stloc 8
+		IL_01cc: br IL_023b
+
+		IL_01d1: ldnull
+		IL_01d2: stloc 5
+		IL_01d6: br IL_025f
+
+		IL_01db: ldstr "ui.name.err.long"
+		IL_01e0: ret
+
+		IL_01e1: ldstr "ui.name.err.empty"
+		IL_01e6: ret
+
+		IL_01e7: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+		IL_01ec: stloc 4
+		IL_01f0: ldloc 4
+		IL_01f4: ret
+
+		IL_01f5: ldarg name
+		IL_01f9: call bool [mscorlib]System.String::IsNullOrEmpty(string)
+		IL_01fe: stloc 2
+		IL_0202: ldloc 2
+		IL_0206: brtrue IL_01e1
+
+		IL_020b: br IL_0005
+
+		IL_0210: ldloc 10
+		IL_0214: ldc.i4 65
+		IL_0219: sub
+		IL_021a: stloc 11
+		IL_021e: ldloc 11
+		IL_0222: ldc.i4 57
+		IL_0227: cgt
+		IL_0229: stloc 12
+		IL_022d: ldloc 12
+		IL_0231: brtrue IL_00a5
+
+		IL_0236: br IL_007e
+
+		IL_023b: ldloc 8
+		IL_023f: ldarg name
+		IL_0243: ldfld int32 [mscorlib]System.String::_stringLength
+		IL_0248: clt
+		IL_024a: ldc.i4.0
+		IL_024b: ceq
+		IL_024d: stloc 9
+		IL_0251: ldloc 9
+		IL_0255: brtrue IL_01d1
+
+		IL_025a: br IL_0063
+
+		IL_025f: ldloc 5
+		IL_0263: ret
+	} // end of method PlayerNameEntry::Problem

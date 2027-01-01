@@ -1,0 +1,171 @@
+===== lines 4325-4405 =====
+	.method public hidebysig specialname static 
+		bool get_Needed () cil managed 
+	{
+		// Method begins at RVA 0x14ca44
+		// Header size: 12
+		// Code size: 189 (0xbd)
+		.maxstack 0
+		.locals init (
+			[0] bool,
+			[1] bool,
+			[2] class PlayerData,
+			[3] bool,
+			[4] class DataManager,
+			[5] bool,
+			[6] bool,
+			[7] class [mscorlib]System.NullReferenceException,
+			[8] native int,
+			[9] native int
+		)
+
+		IL_0000: br IL_008c
+		// loop start (head: IL_008c)
+			IL_0005: ldsfld class DataManager DataManager::'instance'
+			IL_000a: ldnull
+			IL_000b: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_0010: stloc 0
+			IL_0014: ldloc 0
+			IL_0018: ldc.i4.0
+			IL_0019: ceq
+			IL_001b: stloc 1
+			IL_001f: ldloc 1
+			IL_0023: brtrue IL_0078
+
+			IL_0028: br IL_002d
+
+			IL_002d: br IL_0091
+
+			IL_0032: ldloc 4
+			IL_0036: ldfld class PlayerData DataManager::nowPlayer
+			IL_003b: stloc 2
+			IL_003f: ldloc 4
+			IL_0043: ldfld class PlayerData DataManager::nowPlayer
+			IL_0048: ldc.i4 0
+			IL_004d: ceq
+			IL_004f: stloc 3
+			IL_0053: ldloc 3
+			IL_0057: brtrue IL_0078
+
+			IL_005c: br IL_0061
+
+			IL_0061: ldloc 2
+			IL_0065: ldfld string PlayerData::playerName
+			IL_006a: call bool [mscorlib]System.String::IsNullOrEmpty(string)
+			IL_006f: stloc 6
+			IL_0073: ldloc 6
+			IL_0077: ret
+
+			IL_0078: ldc.i4 0
+			IL_007d: ret
+
+			IL_007e: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_0083: stloc 7
+			IL_0087: ldloc 7
+			IL_008b: ret
+
+			IL_008c: br IL_00b8
+
+			IL_0091: ldsfld class DataManager DataManager::'instance'
+			IL_0096: stloc 4
+			IL_009a: ldsfld class DataManager DataManager::'instance'
+			IL_009f: ldc.i4 0
+			IL_00a4: ceq
+			IL_00a6: stloc 5
+			IL_00aa: ldloc 5
+			IL_00ae: brtrue IL_007e
+
+			IL_00b3: br IL_0032
+
+			IL_00b8: br IL_0005
+		// end loop
+	} // end of method PlayerNameEntry::get_Needed
+===== lines 4407-4494 =====
+	.method public hidebysig specialname static 
+		string get_Current () cil managed 
+	{
+		// Method begins at RVA 0x14cb10
+		// Header size: 12
+		// Code size: 210 (0xd2)
+		.maxstack 0
+		.locals init (
+			[0] bool,
+			[1] bool,
+			[2] class PlayerData,
+			[3] bool,
+			[4] bool,
+			[5] class DataManager,
+			[6] bool,
+			[7] class [mscorlib]System.NullReferenceException,
+			[8] native int,
+			[9] native int
+		)
+
+		IL_0000: br IL_00a1
+		// loop start (head: IL_00a1)
+			IL_0005: ldsfld class DataManager DataManager::'instance'
+			IL_000a: ldnull
+			IL_000b: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_0010: stloc 0
+			IL_0014: ldloc 0
+			IL_0018: ldc.i4.0
+			IL_0019: ceq
+			IL_001b: stloc 1
+			IL_001f: ldloc 1
+			IL_0023: brtrue IL_008d
+
+			IL_0028: br IL_002d
+
+			IL_002d: br IL_00a6
+
+			IL_0032: ldloc 5
+			IL_0036: ldfld class PlayerData DataManager::nowPlayer
+			IL_003b: stloc 2
+			IL_003f: ldloc 5
+			IL_0043: ldfld class PlayerData DataManager::nowPlayer
+			IL_0048: ldc.i4 0
+			IL_004d: ceq
+			IL_004f: stloc 3
+			IL_0053: ldloc 3
+			IL_0057: brtrue IL_008d
+
+			IL_005c: br IL_0061
+
+			IL_0061: ldloc 2
+			IL_0065: ldfld string PlayerData::playerName
+			IL_006a: ldc.i4 0
+			IL_006f: ceq
+			IL_0071: stloc 4
+			IL_0075: ldloc 4
+			IL_0079: brtrue IL_008d
+
+			IL_007e: br IL_0083
+
+			IL_0083: ldloc 2
+			IL_0087: ldfld string PlayerData::playerName
+			IL_008c: ret
+
+			IL_008d: ldstr ""
+			IL_0092: ret
+
+			IL_0093: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_0098: stloc 7
+			IL_009c: ldloc 7
+			IL_00a0: ret
+
+			IL_00a1: br IL_00cd
+
+			IL_00a6: ldsfld class DataManager DataManager::'instance'
+			IL_00ab: stloc 5
+			IL_00af: ldsfld class DataManager DataManager::'instance'
+			IL_00b4: ldc.i4 0
+			IL_00b9: ceq
+			IL_00bb: stloc 6
+			IL_00bf: ldloc 6
+			IL_00c3: brtrue IL_0093
+
+			IL_00c8: br IL_0032
+
+			IL_00cd: br IL_0005
+		// end loop
+	} // end of method PlayerNameEntry::get_Current

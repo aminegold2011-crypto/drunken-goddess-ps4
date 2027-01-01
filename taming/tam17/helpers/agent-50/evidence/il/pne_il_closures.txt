@@ -1,0 +1,588 @@
+===== lines 40-456 =====
+		.method assembly hidebysig 
+			instance void '<Run>g__Refresh|0' (
+				string 'value'
+			) cil managed 
+		{
+			// Method begins at RVA 0x21c9dc
+			// Header size: 12
+			// Code size: 1169 (0x491)
+			.maxstack 0
+			.locals init (
+				[0] string,
+				[1] object,
+				[2] object,
+				[3] object,
+				[4] object,
+				[5] string,
+				[6] bool,
+				[7] bool,
+				[8] native int,
+				[9] native int,
+				[10] valuetype [mscorlib]System.DateTime,
+				[11] string,
+				[12] class [UnityEngine.UI]UnityEngine.UI.Text,
+				[13] bool,
+				[14] bool,
+				[15] bool,
+				[16] bool,
+				[17] bool,
+				[18] bool,
+				[19] bool,
+				[20] int32,
+				[21] int32,
+				[22] bool,
+				[23] bool,
+				[24] bool,
+				[25] bool,
+				[26] object,
+				[27] object,
+				[28] bool,
+				[29] bool,
+				[30] object,
+				[31] bool,
+				[32] bool,
+				[33] bool,
+				[34] valuetype [UnityEngine.CoreModule]UnityEngine.Color,
+				[35] native int,
+				[36] bool,
+				[37] object,
+				[38] object,
+				[39] bool,
+				[40] bool,
+				[41] string,
+				[42] object,
+				[43] native int,
+				[44] native int,
+				[45] object,
+				[46] class WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0',
+				[47] native int,
+				[48] native int,
+				[49] object
+			)
+
+			IL_0000: br IL_0421
+
+			IL_0005: ldarg 'value'
+			IL_0009: call string WRMY.Opening.PlayerNameEntry::Clean(string)
+			IL_000e: stloc 5
+			IL_0012: ldloc 5
+			IL_0016: ldc.i4 0
+			IL_001b: ceq
+			IL_001d: stloc 6
+			IL_0021: ldc.i4 0
+			IL_0026: stloc 36
+			IL_002a: ldarg 'value'
+			IL_002e: stloc 41
+			IL_0032: ldloc 6
+			IL_0036: brtrue IL_0415
+
+			IL_003b: br IL_0040
+
+			IL_0040: ldarg.0
+			IL_0041: ldfld class [UnityEngine.UI]UnityEngine.UI.Button WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::ok
+			IL_0046: ldc.i4 0
+			IL_004b: ceq
+			IL_004d: stloc 7
+			IL_0051: ldc.i4 0
+			IL_0056: stloc 36
+			IL_005a: ldarg 'value'
+			IL_005e: stloc 41
+			IL_0062: ldloc 7
+			IL_0066: brtrue IL_0415
+
+			IL_006b: br IL_0070
+
+			IL_0070: ldloc 5
+			IL_0074: ldfld int32 [mscorlib]System.String::_stringLength
+			IL_0079: ldloc 5
+			IL_007d: ldfld int32 [mscorlib]System.String::_stringLength
+			IL_0082: xor
+			IL_0083: stloc 20
+			IL_0087: ldloc 5
+			IL_008b: ldfld int32 [mscorlib]System.String::_stringLength
+			IL_0090: ldloc 20
+			IL_0094: and
+			IL_0095: stloc 21
+			IL_0099: ldloc 21
+			IL_009d: ldc.i4 0
+			IL_00a2: clt
+			IL_00a4: stloc 22
+			IL_00a8: ldloc 5
+			IL_00ac: ldfld int32 [mscorlib]System.String::_stringLength
+			IL_00b1: ldc.i4 0
+			IL_00b6: clt
+			IL_00b8: stloc 23
+			IL_00bc: ldloc 5
+			IL_00c0: ldfld int32 [mscorlib]System.String::_stringLength
+			IL_00c5: ldc.i4 0
+			IL_00ca: ceq
+			IL_00cc: stloc 24
+			IL_00d0: ldloc 23
+			IL_00d4: ldloc 22
+			IL_00d8: ceq
+			IL_00da: stloc 13
+			IL_00de: ldloc 24
+			IL_00e2: ldc.i4.0
+			IL_00e3: ceq
+			IL_00e5: stloc 25
+			IL_00e9: ldloc 25
+			IL_00ed: ldloc 13
+			IL_00f1: and
+			IL_00f2: stloc 36
+			IL_00f6: ldarg.0
+			IL_00f7: ldfld class [UnityEngine.UI]UnityEngine.UI.Button WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::ok
+			IL_00fc: ldloc 36
+			IL_0100: call instance void [UnityEngine.UI]UnityEngine.UI.Selectable::set_interactable(bool)
+			IL_0105: ldarg.0
+			IL_0106: ldfld class [UnityEngine.UI]UnityEngine.UI.Button WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::ok
+			IL_010b: stloc 41
+			IL_010f: ldarg.0
+			IL_0110: ldfld class [UnityEngine.UI]UnityEngine.UI.Button WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::ok
+			IL_0115: ldc.i4 0
+			IL_011a: ceq
+			IL_011c: stloc 15
+			IL_0120: ldnull
+			IL_0121: stloc 35
+			IL_0125: ldloc 15
+			IL_0129: brtrue IL_0415
+
+			IL_012e: br IL_0133
+
+			IL_0133: ldstr "Unmanaged memory load: [v272 @ rbx_v2 (System.String)+E0]"
+			IL_0138: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_013d: ldc.i4.0
+			IL_013e: conv.i
+			IL_013f: stloc 41
+			IL_0143: ldtoken [UnityEngine.UI]UnityEngine.UI.Image
+			IL_0148: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_014d: stloc 9
+			IL_0151: ldloc 5
+			IL_0155: ldfld int32 [mscorlib]System.String::_stringLength
+			IL_015a: ldc.i4 0
+			IL_015f: cgt
+			IL_0161: ldc.i4.0
+			IL_0162: ceq
+			IL_0164: stloc 31
+			IL_0168: ldloc 31
+			IL_016c: brtrue IL_024a
+
+			IL_0171: br IL_0176
+
+			IL_0176: ldstr "Unmanaged memory load: [v272 @ rbx_v2 (System.String)+E0]"
+			IL_017b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0180: ldc.i4.0
+			IL_0181: conv.i
+			IL_0182: ldc.i4 0
+			IL_0187: ceq
+			IL_0189: stloc 32
+			IL_018d: ldnull
+			IL_018e: stloc 8
+			IL_0192: ldloc 32
+			IL_0196: brtrue IL_0245
+
+			IL_019b: br IL_01a0
+
+			IL_01a0: ldloc 41
+			IL_01a4: stloc 35
+			IL_01a8: ldstr "Unmanaged memory load: [v89 @ rdx_v7 (Il2CppClass<UnityEngine.UI.Image>)+130]"
+			IL_01ad: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_01b2: ldc.i4.0
+			IL_01b3: conv.i
+			IL_01b4: stloc 26
+			IL_01b8: ldstr "Unmanaged memory load: [v260 @ r8_v1 (Il2CppMethodInfo)+130]"
+			IL_01bd: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_01c2: ldc.i4.0
+			IL_01c3: conv.i
+			IL_01c4: ldstr "Unmanaged memory load: [v89 @ rdx_v7 (Il2CppClass<UnityEngine.UI.Image>)+130]"
+			IL_01c9: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_01ce: ldc.i4.0
+			IL_01cf: conv.i
+			IL_01d0: clt
+			IL_01d2: stloc 28
+			IL_01d6: ldtoken [UnityEngine.UI]UnityEngine.UI.Image
+			IL_01db: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_01e0: stloc 36
+			IL_01e4: ldloc 28
+			IL_01e8: brtrue IL_0426
+
+			IL_01ed: br IL_01f2
+
+			IL_01f2: ldstr "Unmanaged memory load: [v260 @ r8_v1 (Il2CppMethodInfo)+C8]"
+			IL_01f7: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_01fc: ldc.i4.0
+			IL_01fd: conv.i
+			IL_01fe: stloc 27
+			IL_0202: ldstr "Unmanaged memory load: [v186 @ rax_v34+FFFFFFF8+v185 @ rax_v33*8]"
+			IL_0207: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_020c: ldc.i4.0
+			IL_020d: conv.i
+			IL_020e: ldtoken [UnityEngine.UI]UnityEngine.UI.Image
+			IL_0213: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+... (197 more lines)
+===== lines 458-819 =====
+		.method assembly hidebysig 
+			instance void '<Run>g__Submit|1' () cil managed 
+		{
+			// Method begins at RVA 0x21ce7c
+			// Header size: 12
+			// Code size: 1014 (0x3f6)
+			.maxstack 0
+			.locals init (
+				[0] native int,
+				[1] object,
+				[2] object,
+				[3] object,
+				[4] object,
+				[5] class WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0',
+				[6] class [UnityEngine.UI]UnityEngine.UI.InputField,
+				[7] bool,
+				[8] class [UnityEngine.UI]UnityEngine.UI.Text,
+				[9] object[],
+				[10] string,
+				[11] object,
+				[12] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+				[13] bool,
+				[14] bool,
+				[15] bool,
+				[16] bool,
+				[17] bool,
+				[18] bool,
+				[19] string,
+				[20] string,
+				[21] object[],
+				[22] object,
+				[23] native int,
+				[24] bool,
+				[25] native int,
+				[26] object[],
+				[27] native int,
+				[28] bool,
+				[29] bool,
+				[30] string,
+				[31] object,
+				[32] object,
+				[33] object,
+				[34] object[],
+				[35] object,
+				[36] native int,
+				[37] bool,
+				[38] object,
+				[39] native int,
+				[40] native int,
+				[41] native int,
+				[42] object
+			)
+
+			IL_0000: br IL_036a
+			// loop start (head: IL_036a)
+				IL_0005: br IL_000a
+
+				IL_000a: ldloc 6
+				IL_000e: ldfld string [UnityEngine.UI]UnityEngine.UI.InputField::m_Text
+				IL_0013: call string WRMY.Opening.PlayerNameEntry::Clean(string)
+				IL_0018: stloc 19
+				IL_001c: ldloc 19
+				IL_0020: ldarg.0
+				IL_0021: ldfld int32 WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::language
+				IL_0026: call string WRMY.Opening.PlayerNameEntry::Problem(string, int32)
+				IL_002b: stloc 20
+				IL_002f: br IL_0034
+
+				IL_0034: ldloc 20
+				IL_0038: ldc.i4 0
+				IL_003d: ceq
+				IL_003f: ldc.i4.0
+				IL_0040: ceq
+				IL_0042: stloc 13
+				IL_0046: ldloc 13
+				IL_004a: brtrue IL_0288
+
+				IL_004f: br IL_0054
+
+				IL_0054: ldarg.0
+				IL_0055: ldloc 19
+				IL_0059: stfld string WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::pending
+				IL_005e: ldarg.0
+				IL_005f: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::checkText
+				IL_0064: stloc 8
+				IL_0068: ldc.i4 1
+				IL_006d: newarr [mscorlib]System.Object
+				IL_0072: stloc 9
+				IL_0076: br IL_007b
+
+				IL_007b: ldloc 9
+				IL_007f: ldc.i4 0
+				IL_0084: ceq
+				IL_0086: stloc 15
+				IL_008a: ldc.i4 0
+				IL_008f: stloc 33
+				IL_0093: ldc.i4 1
+				IL_0098: stloc 21
+				IL_009c: ldtoken object[]
+				IL_00a1: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+				IL_00a6: stloc 23
+				IL_00aa: ldloc 15
+				IL_00ae: brtrue IL_035e
+
+				IL_00b3: br IL_00b8
+
+				IL_00b8: ldloc 19
+				IL_00bc: ldc.i4 0
+				IL_00c1: ceq
+				IL_00c3: stloc 28
+				IL_00c7: ldc.i4 1
+				IL_00cc: stloc 34
+				IL_00d0: ldtoken object[]
+				IL_00d5: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+				IL_00da: stloc 36
+				IL_00de: ldloc 28
+				IL_00e2: brtrue IL_0154
+
+				IL_00e7: br IL_00ec
+
+				IL_00ec: ldloc 9
+				IL_00f0: stloc 39
+				IL_00f4: ldstr "Unmanaged memory load: [v386 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]"
+				IL_00f9: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+				IL_00fe: ldc.i4.0
+				IL_00ff: conv.i
+				IL_0100: stloc 34
+				IL_0104: ldstr "Method not found @18032B9C0"
+				IL_0109: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+				IL_010e: ldloc 22
+				IL_0112: ldc.i4 0
+				IL_0117: ceq
+				IL_0119: stloc 24
+				IL_011d: ldloc 19
+				IL_0121: stloc 36
+				IL_0125: ldc.i4 0
+				IL_012a: stloc 33
+				IL_012e: ldstr "Unmanaged memory load: [v386 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]"
+				IL_0133: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+				IL_0138: ldc.i4.0
+				IL_0139: conv.i
+				IL_013a: stloc 21
+				IL_013e: ldloc 19
+				IL_0142: stloc 23
+				IL_0146: ldloc 24
+				IL_014a: brtrue IL_03a0
+
+				IL_014f: br IL_0154
+
+				IL_0154: ldloc 9
+				IL_0158: ldlen
+				IL_0159: conv.i4
+				IL_015a: ldc.i4 0
+				IL_015f: cgt
+				IL_0161: ldc.i4.0
+				IL_0162: ceq
+				IL_0164: stloc 14
+				IL_0168: ldc.i4 0
+				IL_016d: stloc 33
+				IL_0171: ldloc 14
+				IL_0175: brtrue IL_03c2
+
+				IL_017a: br IL_017f
+
+				IL_017f: ldloc 9
+				IL_0183: ldc.i4 0
+				IL_0188: ldloc 19
+				IL_018c: stelem [mscorlib]System.Object
+				IL_0191: ldstr "ui.name.check"
+				IL_0196: ldloc 9
+				IL_019a: call string UIText::Format(string, object[])
+				IL_019f: stloc 10
+				IL_01a3: br IL_01a8
+
+				IL_01a8: ldarg.0
+				IL_01a9: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::checkText
+				IL_01ae: ldc.i4 0
+				IL_01b3: ceq
+				IL_01b5: stloc 16
+				IL_01b9: ldc.i4 0
+				IL_01be: stloc 33
+				IL_01c2: ldloc 9
+				IL_01c6: stloc 21
+				IL_01ca: ldstr "ui.name.check"
+				IL_01cf: stloc 23
+				IL_01d3: ldloc 16
+				IL_01d7: brtrue IL_035e
+
+				IL_01dc: br IL_01e1
+
+				IL_01e1: ldloc 8
+				IL_01e5: stloc 41
+				IL_01e9: ldstr "Unmanaged memory load: [v477 @ r8_v13 (Il2CppClass<UnityEngine.UI.Text>)+5F0]"
+				IL_01ee: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+				IL_01f3: ldc.i4.0
+				IL_01f4: conv.i
+				IL_01f5: stloc 33
+				IL_01f9: ldarg.0
+				IL_01fa: ldfld class [UnityEngine.UI]UnityEngine.UI.Text WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::checkText
+				IL_01ff: ldloc 10
+				IL_0203: call instance void [UnityEngine.UI]UnityEngine.UI.Text::set_text(string)
+				IL_0208: ldarg.0
+				IL_0209: ldfld class [UnityEngine.UI]UnityEngine.UI.Image WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::check
+				IL_020e: ldc.i4 0
+				IL_0213: ceq
+				IL_0215: stloc 17
+				IL_0219: ldloc 10
+				IL_021d: stloc 21
+				IL_0221: ldarg.0
+				IL_0222: ldfld class [UnityEngine.UI]UnityEngine.UI.Image WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::check
+				IL_0227: stloc 23
+				IL_022b: ldloc 17
+				IL_022f: brtrue IL_035e
+
+				IL_0234: br IL_0239
+
+				IL_0239: ldarg.0
+				IL_023a: ldfld class [UnityEngine.UI]UnityEngine.UI.Image WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::check
+				IL_023f: call instance class [UnityEngine.CoreModule]UnityEngine.GameObject [UnityEngine.CoreModule]UnityEngine.Component::get_gameObject()
+				IL_0244: stloc 12
+... (142 more lines)
+===== lines 821-862 =====
+		.method assembly hidebysig 
+			instance void '<Run>b__2' (
+				string _
+			) cil managed 
+		{
+			// Method begins at RVA 0x21d280
+			// Header size: 12
+			// Code size: 75 (0x4b)
+			.maxstack 0
+			.locals init (
+				[0] class WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0',
+				[1] bool,
+				[2] bool,
+				[3] bool
+			)
+
+			IL_0000: ldc.i4 13
+			IL_0005: call bool [UnityEngine.InputLegacyModule]UnityEngine.Input::GetKeyDownInt(valuetype [UnityEngine.CoreModule]UnityEngine.KeyCode)
+			IL_000a: stloc 1
+			IL_000e: ldloc 1
+			IL_0012: brtrue IL_0043
+
+			IL_0017: br IL_001c
+
+			IL_001c: ldc.i4 271
+			IL_0021: call bool [UnityEngine.InputLegacyModule]UnityEngine.Input::GetKeyDownInt(valuetype [UnityEngine.CoreModule]UnityEngine.KeyCode)
+			IL_0026: stloc 2
+			IL_002a: ldloc 2
+			IL_002e: ldc.i4.0
+			IL_002f: ceq
+			IL_0031: stloc 3
+			IL_0035: ldloc 3
+			IL_0039: brtrue IL_004a
+
+			IL_003e: br IL_0043
+
+			IL_0043: ldarg.0
+			IL_0044: call instance void WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::'<Run>g__Submit|1'()
+			IL_0049: ret
+
+			IL_004a: ret
+		} // end of method '<>c__DisplayClass13_0'::'<Run>b__2'
+===== lines 864-891 =====
+		.method assembly hidebysig 
+			instance void '<Run>b__3' () cil managed 
+		{
+			// Method begins at RVA 0x21d2d8
+			// Header size: 12
+			// Code size: 51 (0x33)
+			.maxstack 0
+			.locals init (
+				[0] class [UnityEngine.CoreModule]UnityEngine.GameObject,
+				[1] class WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'
+			)
+
+			IL_0000: ldarg.0
+			IL_0001: ldfld class [UnityEngine.UI]UnityEngine.UI.Image WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::check
+			IL_0006: call instance class [UnityEngine.CoreModule]UnityEngine.GameObject [UnityEngine.CoreModule]UnityEngine.Component::get_gameObject()
+			IL_000b: stloc 0
+			IL_000f: br IL_0014
+
+			IL_0014: ldloc 0
+			IL_0018: ldc.i4 0
+			IL_001d: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+			IL_0022: br IL_0027
+
+			IL_0027: ldarg.0
+			IL_0028: ldfld class [UnityEngine.UI]UnityEngine.UI.InputField WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::input
+			IL_002d: call instance void [UnityEngine.UI]UnityEngine.UI.InputField::ActivateInputField()
+			IL_0032: ret
+		} // end of method '<>c__DisplayClass13_0'::'<Run>b__3'
+===== lines 893-963 =====
+		.method assembly hidebysig 
+			instance void '<Run>b__4' () cil managed 
+		{
+			// Method begins at RVA 0x21d318
+			// Header size: 12
+			// Code size: 163 (0xa3)
+			.maxstack 0
+			.locals init (
+				[0] bool,
+				[1] bool,
+				[2] class PlayerData,
+				[3] bool,
+				[4] class DataManager,
+				[5] native int,
+				[6] class WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0',
+				[7] native int
+			)
+
+			IL_0000: br IL_0081
+			// loop start (head: IL_0081)
+				IL_0005: ldsfld class DataManager DataManager::'instance'
+				IL_000a: ldnull
+				IL_000b: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+				IL_0010: stloc 0
+				IL_0014: ldloc 0
+				IL_0018: ldc.i4.0
+				IL_0019: ceq
+				IL_001b: stloc 1
+				IL_001f: ldloc 1
+				IL_0023: brtrue IL_0075
+
+				IL_0028: br IL_002d
+
+				IL_002d: br IL_0086
+
+				IL_0032: ldloc 4
+				IL_0036: ldfld class PlayerData DataManager::nowPlayer
+				IL_003b: stloc 2
+				IL_003f: ldloc 4
+				IL_0043: ldfld class PlayerData DataManager::nowPlayer
+				IL_0048: ldc.i4 0
+				IL_004d: ceq
+				IL_004f: stloc 3
+				IL_0053: ldloc 3
+				IL_0057: brtrue IL_0075
+
+				IL_005c: br IL_0061
+
+				IL_0061: ldloc 2
+				IL_0065: ldarg.0
+				IL_0066: ldfld string WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::pending
+				IL_006b: stfld string PlayerData::playerName
+				IL_0070: br IL_0075
+
+				IL_0075: ldarg.0
+				IL_0076: ldc.i4 1
+				IL_007b: stfld bool WRMY.Opening.PlayerNameEntry/'<>c__DisplayClass13_0'::done
+				IL_0080: ret
+
+				IL_0081: br IL_0094
+
+				IL_0086: ldsfld class DataManager DataManager::'instance'
+				IL_008b: stloc 4
+				IL_008f: br IL_0032
+
+				IL_0094: br IL_0005
+			// end loop
+
+			IL_0099: ldstr "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+			IL_009e: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		} // end of method '<>c__DisplayClass13_0'::'<Run>b__4'

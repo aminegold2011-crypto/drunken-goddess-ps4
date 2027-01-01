@@ -1,0 +1,328 @@
+{
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496
+ },
+ "variants": {
+  "pne_only": {
+   "label": "pne_only",
+   "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496
+   },
+   "variant": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12577,
+    "files_with_errors": 110,
+    "files_zero_error": 278,
+    "files_zero_error_zero_markers": 272,
+    "markers_total": 23103
+   },
+   "delta": {
+    "errors": -272,
+    "markers": -393,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1
+   },
+   "changed_or_improved": [
+    {
+     "file": "WRMY/Opening/PlayerNameEntry.cs",
+     "errors_before": 272,
+     "errors_after": 0,
+     "delta_errors": -272,
+     "markers_before": 393,
+     "markers_after": 0,
+     "delta_markers": -393
+    }
+   ],
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "conservation": {
+    "sum_per_file_delta_errors": -272,
+    "sum_per_file_delta_markers": -393,
+    "matches_total_errors": true,
+    "matches_total_markers": true
+   },
+   "applied": [
+    "WRMY/Opening/PlayerNameEntry.cs"
+   ],
+   "override_sha256": {
+    "WRMY/Opening/PlayerNameEntry.cs": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50"
+   },
+   "hash_diff_files": [
+    "WRMY/Opening/PlayerNameEntry.cs"
+   ]
+  },
+  "oss_only": {
+   "label": "oss_only",
+   "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496
+   },
+   "variant": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12547,
+    "files_with_errors": 110,
+    "files_zero_error": 278,
+    "files_zero_error_zero_markers": 272,
+    "markers_total": 22869
+   },
+   "delta": {
+    "errors": -302,
+    "markers": -627,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1
+   },
+   "changed_or_improved": [
+    {
+     "file": "WRMY/Lobby/OpeningStageScript.cs",
+     "errors_before": 302,
+     "errors_after": 0,
+     "delta_errors": -302,
+     "markers_before": 627,
+     "markers_after": 0,
+     "delta_markers": -627
+    }
+   ],
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "conservation": {
+    "sum_per_file_delta_errors": -302,
+    "sum_per_file_delta_markers": -627,
+    "matches_total_errors": true,
+    "matches_total_markers": true
+   },
+   "applied": [
+    "WRMY/Lobby/OpeningStageScript.cs"
+   ],
+   "override_sha256": {
+    "WRMY/Lobby/OpeningStageScript.cs": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71"
+   },
+   "hash_diff_files": [
+    "WRMY/Lobby/OpeningStageScript.cs"
+   ]
+  },
+  "final_combined": {
+   "label": "final_combined",
+   "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496
+   },
+   "variant": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12275,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 22476
+   },
+   "delta": {
+    "errors": -574,
+    "markers": -1020,
+    "files_with_errors": -2,
+    "files_zero_error": 2,
+    "files_zero_error_zero_markers": 2
+   },
+   "changed_or_improved": [
+    {
+     "file": "WRMY/Lobby/OpeningStageScript.cs",
+     "errors_before": 302,
+     "errors_after": 0,
+     "delta_errors": -302,
+     "markers_before": 627,
+     "markers_after": 0,
+     "delta_markers": -627
+    },
+    {
+     "file": "WRMY/Opening/PlayerNameEntry.cs",
+     "errors_before": 272,
+     "errors_after": 0,
+     "delta_errors": -272,
+     "markers_before": 393,
+     "markers_after": 0,
+     "delta_markers": -393
+    }
+   ],
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "conservation": {
+    "sum_per_file_delta_errors": -574,
+    "sum_per_file_delta_markers": -1020,
+    "matches_total_errors": true,
+    "matches_total_markers": true
+   },
+   "applied": [
+    "WRMY/Opening/PlayerNameEntry.cs",
+    "WRMY/Lobby/OpeningStageScript.cs"
+   ],
+   "override_sha256": {
+    "WRMY/Opening/PlayerNameEntry.cs": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+    "WRMY/Lobby/OpeningStageScript.cs": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71"
+   },
+   "hash_diff_files": [
+    "WRMY/Lobby/OpeningStageScript.cs",
+    "WRMY/Opening/PlayerNameEntry.cs"
+   ]
+  },
+  "oss_fix": {
+   "label": "oss_fix",
+   "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496
+   },
+   "variant": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12547,
+    "files_with_errors": 110,
+    "files_zero_error": 278,
+    "files_zero_error_zero_markers": 272,
+    "markers_total": 22869
+   },
+   "delta": {
+    "errors": -302,
+    "markers": -627,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1
+   },
+   "changed_or_improved": [
+    {
+     "file": "WRMY/Lobby/OpeningStageScript.cs",
+     "errors_before": 302,
+     "errors_after": 0,
+     "delta_errors": -302,
+     "markers_before": 627,
+     "markers_after": 0,
+     "delta_markers": -627
+    }
+   ],
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "conservation": {
+    "sum_per_file_delta_errors": -302,
+    "sum_per_file_delta_markers": -627,
+    "matches_total_errors": true,
+    "matches_total_markers": true
+   },
+   "applied": [
+    "WRMY/Lobby/OpeningStageScript.cs"
+   ],
+   "override_sha256": {
+    "WRMY/Lobby/OpeningStageScript.cs": "c671ba3a16fa76c0c95bf0fb586989f02ffe220ef6361b02ccf8b1edafe20ffa"
+   },
+   "hash_diff_files": [
+    "WRMY/Lobby/OpeningStageScript.cs"
+   ]
+  },
+  "final_fix": {
+   "label": "final_fix",
+   "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 271,
+    "markers_total": 23496
+   },
+   "variant": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12275,
+    "files_with_errors": 109,
+    "files_zero_error": 279,
+    "files_zero_error_zero_markers": 273,
+    "markers_total": 22476
+   },
+   "delta": {
+    "errors": -574,
+    "markers": -1020,
+    "files_with_errors": -2,
+    "files_zero_error": 2,
+    "files_zero_error_zero_markers": 2
+   },
+   "changed_or_improved": [
+    {
+     "file": "WRMY/Lobby/OpeningStageScript.cs",
+     "errors_before": 302,
+     "errors_after": 0,
+     "delta_errors": -302,
+     "markers_before": 627,
+     "markers_after": 0,
+     "delta_markers": -627
+    },
+    {
+     "file": "WRMY/Opening/PlayerNameEntry.cs",
+     "errors_before": 272,
+     "errors_after": 0,
+     "delta_errors": -272,
+     "markers_before": 393,
+     "markers_after": 0,
+     "delta_markers": -393
+    }
+   ],
+   "regressions_errors": [],
+   "regressions_markers": [],
+   "conservation": {
+    "sum_per_file_delta_errors": -574,
+    "sum_per_file_delta_markers": -1020,
+    "matches_total_errors": true,
+    "matches_total_markers": true
+   },
+   "applied": [
+    "WRMY/Lobby/OpeningStageScript.cs",
+    "WRMY/Opening/PlayerNameEntry.cs"
+   ],
+   "override_sha256": {
+    "WRMY/Lobby/OpeningStageScript.cs": "c671ba3a16fa76c0c95bf0fb586989f02ffe220ef6361b02ccf8b1edafe20ffa",
+    "WRMY/Opening/PlayerNameEntry.cs": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50"
+   },
+   "hash_diff_files": [
+    "WRMY/Lobby/OpeningStageScript.cs",
+    "WRMY/Opening/PlayerNameEntry.cs"
+   ]
+  }
+ }
+}

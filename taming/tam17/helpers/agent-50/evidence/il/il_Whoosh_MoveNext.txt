@@ -1,0 +1,439 @@
+===== lines 9664-10101 =====
+		.method private final hidebysig newslot virtual 
+			instance bool MoveNext () cil managed 
+		{
+			.override method instance bool [mscorlib]System.Collections.IEnumerator::MoveNext()
+			// Method begins at RVA 0x228ca8
+			// Header size: 12
+			// Code size: 1195 (0x4ab)
+			.maxstack 0
+			.locals init (
+				[0] bool,
+				[1] bool,
+				[2] bool,
+				[3] class [UnityEngine.CoreModule]UnityEngine.Transform,
+				[4] float32,
+				[5] bool,
+				[6] bool,
+				[7] bool,
+				[8] bool,
+				[9] bool,
+				[10] bool,
+				[11] bool,
+				[12] bool,
+				[13] bool,
+				[14] class [mscorlib]System.NullReferenceException,
+				[15] float32,
+				[16] bool,
+				[17] bool,
+				[18] bool,
+				[19] float32,
+				[20] float32,
+				[21] bool,
+				[22] bool,
+				[23] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+				[24] class [UnityEngine.CoreModule]UnityEngine.Transform,
+				[25] bool,
+				[26] bool,
+				[27] class [UnityEngine.UIModule]UnityEngine.CanvasGroup,
+				[28] bool,
+				[29] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+				[30] bool,
+				[31] class [UnityEngine.UIModule]UnityEngine.CanvasGroup,
+				[32] bool,
+				[33] bool,
+				[34] valuetype [UnityEngine.CoreModule]UnityEngine.Vector2,
+				[35] object,
+				[36] class WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'
+			)
+
+			IL_0000: br IL_03b9
+
+			IL_0005: ldarg.0
+			IL_0006: ldc.i8 4294967295
+			IL_000f: stfld int32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<>1__state'
+			IL_0014: ldarg.0
+			IL_0015: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::go
+			IL_001a: ldc.i4 0
+			IL_001f: ceq
+			IL_0021: stloc 1
+			IL_0025: ldloc 1
+			IL_0029: brtrue IL_03ab
+
+			IL_002e: br IL_0033
+
+			IL_0033: ldarg.0
+			IL_0034: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::go
+			IL_0039: call instance class [UnityEngine.CoreModule]UnityEngine.Transform [UnityEngine.CoreModule]UnityEngine.GameObject::get_transform()
+			IL_003e: stloc 3
+			IL_0042: ldloc 3
+			IL_0046: ldc.i4 0
+			IL_004b: ceq
+			IL_004d: ldc.i4.0
+			IL_004e: ceq
+			IL_0050: stloc 18
+			IL_0054: ldloc 18
+			IL_0058: brtrue IL_006e
+
+			IL_005d: br IL_0062
+
+			IL_0062: ldarg.0
+			IL_0063: ldnull
+			IL_0064: stfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_0069: br IL_03db
+
+			IL_006e: ldloc 3
+			IL_0072: callvirt instance class [mscorlib]System.Type [mscorlib]System.Object::GetType()
+			IL_0077: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+			IL_007c: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_0081: ceq
+			IL_0083: ldc.i4.0
+			IL_0084: ceq
+			IL_0086: stloc 22
+			IL_008a: ldnull
+			IL_008b: stloc 24
+			IL_008f: ldloc 22
+			IL_0093: brtrue IL_03fa
+
+			IL_0098: br IL_009d
+
+			IL_009d: ldloc 3
+			IL_00a1: stloc 24
+			IL_00a5: br IL_03fa
+
+			IL_00aa: ldarg.0
+			IL_00ab: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::go
+			IL_00b0: call instance !!0 [UnityEngine.CoreModule]UnityEngine.GameObject::GetComponent<class [UnityEngine.UIModule]UnityEngine.CanvasGroup>()
+			IL_00b5: stloc 27
+			IL_00b9: ldarg.0
+			IL_00ba: ldloc 27
+			IL_00be: stfld class [UnityEngine.UIModule]UnityEngine.CanvasGroup WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<group>5__3'
+			IL_00c3: br IL_00c8
+
+			IL_00c8: br IL_00cd
+
+			IL_00cd: ldarg.0
+			IL_00ce: ldfld class [UnityEngine.UIModule]UnityEngine.CanvasGroup WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<group>5__3'
+			IL_00d3: ldnull
+			IL_00d4: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Equality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_00d9: stloc 5
+			IL_00dd: ldloc 5
+			IL_00e1: ldc.i4.0
+			IL_00e2: ceq
+			IL_00e4: stloc 30
+			IL_00e8: ldloc 30
+			IL_00ec: brtrue IL_0133
+
+			IL_00f1: br IL_00f6
+
+			IL_00f6: ldarg.0
+			IL_00f7: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::go
+			IL_00fc: ldc.i4 0
+			IL_0101: ceq
+			IL_0103: stloc 9
+			IL_0107: ldloc 9
+			IL_010b: brtrue IL_03ab
+
+			IL_0110: br IL_0115
+
+			IL_0115: ldarg.0
+			IL_0116: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::go
+			IL_011b: call instance !!0 [UnityEngine.CoreModule]UnityEngine.GameObject::AddComponent<class [UnityEngine.UIModule]UnityEngine.CanvasGroup>()
+			IL_0120: stloc 31
+			IL_0124: ldarg.0
+			IL_0125: ldloc 31
+			IL_0129: stfld class [UnityEngine.UIModule]UnityEngine.CanvasGroup WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<group>5__3'
+			IL_012e: br IL_0133
+
+			IL_0133: br IL_0138
+
+			IL_0138: ldarg.0
+			IL_0139: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_013e: ldnull
+			IL_013f: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_0144: stloc 32
+			IL_0148: ldloc 32
+			IL_014c: brtrue IL_015b
+
+			IL_0151: br IL_0156
+
+			IL_0156: br IL_0174
+
+			IL_015b: br IL_0160
+
+			IL_0160: ldarg.0
+			IL_0161: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_0166: call bool WRMY.Lobby.OpeningStageScript::ViaFocus(class [UnityEngine.CoreModule]UnityEngine.RectTransform)
+			IL_016b: stloc 32
+			IL_016f: br IL_0174
+
+			IL_0174: ldarg.0
+			IL_0175: ldloc 32
+			IL_0179: stfld bool WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<via>5__4'
+			IL_017e: br IL_0183
+
+			IL_0183: ldarg.0
+			IL_0184: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_0189: ldnull
+			IL_018a: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_018f: stloc 6
+			IL_0193: ldloc 6
+			IL_0197: ldc.i4.0
+			IL_0198: ceq
+			IL_019a: stloc 33
+			IL_019e: ldloc 33
+			IL_01a2: brtrue IL_01e7
+
+			IL_01a7: br IL_01ac
+
+			IL_01ac: ldarg.0
+			IL_01ad: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_01b2: ldc.i4 0
+			IL_01b7: ceq
+			IL_01b9: stloc 10
+			IL_01bd: ldloc 10
+			IL_01c1: brtrue IL_03ab
+
+			IL_01c6: br IL_01cb
+
+			IL_01cb: ldarg.0
+			IL_01cc: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_01d1: call instance valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 [UnityEngine.CoreModule]UnityEngine.RectTransform::get_anchoredPosition()
+			IL_01d6: stloc 34
+			IL_01da: ldloc 34
+			IL_01de: stloc 23
+			IL_01e2: br IL_0429
+
+			IL_01e7: br IL_0448
+
+			IL_01ec: ldarg.0
+			IL_01ed: ldfld int32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<>1__state'
+			IL_01f2: ldc.i4 1
+			IL_01f7: ceq
+			IL_01f9: ldc.i4.0
+			IL_01fa: ceq
+			IL_01fc: stloc 2
+			IL_0200: ldloc 2
+			IL_0204: brtrue IL_039d
+
+			IL_0209: br IL_020e
+
+			IL_020e: ldarg.0
+			IL_020f: ldc.i8 4294967295
+			IL_0218: stfld int32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<>1__state'
+			IL_021d: call float32 [UnityEngine.CoreModule]UnityEngine.Time::get_unscaledDeltaTime()
+			IL_0222: stloc 15
+			IL_0226: ldloc 15
+			IL_022a: conv.r4
+			IL_022b: ldarg.0
+			IL_022c: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<t>5__6'
+			IL_0231: conv.r4
+			IL_0232: add
+			IL_0233: stloc 19
+			IL_0237: ldarg.0
+			IL_0238: ldloc 19
+			IL_023c: stfld float32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<t>5__6'
+			IL_0241: br IL_047e
+
+			IL_0246: ldarg.0
+			IL_0247: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<t>5__6'
+			IL_024c: conv.r4
+			IL_024d: ldarg.0
+			IL_024e: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::seconds
+			IL_0253: conv.r4
+			IL_0254: div
+			IL_0255: stloc 4
+			IL_0259: br IL_025e
+
+			IL_025e: ldarg.0
+			IL_025f: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_0264: ldnull
+			IL_0265: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_026a: stloc 26
+			IL_026e: ldloc 26
+			IL_0272: ldc.i4.0
+			IL_0273: ceq
+			IL_0275: stloc 28
+			IL_0279: ldloc 28
+			IL_027d: brtrue IL_0455
+
+			IL_0282: br IL_0287
+
+			IL_0287: br IL_028c
+
+			IL_028c: ldarg.0
+			IL_028d: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_0292: ldloc 29
+			IL_0296: ldloc 29
+			IL_029a: ldarg.0
+			IL_029b: ldfld bool WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<via>5__4'
+			IL_02a0: call void WRMY.Lobby.OpeningStageScript::Nudge(class [UnityEngine.CoreModule]UnityEngine.RectTransform, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, bool)
+			IL_02a5: br IL_0455
+
+			IL_02aa: ldc.r4 1
+			IL_02af: conv.r4
+			IL_02b0: ldloc 4
+			IL_02b4: conv.r4
+			IL_02b5: sub
+			IL_02b6: stloc 20
+			IL_02ba: ldarg.0
+			IL_02bb: ldfld class [UnityEngine.UIModule]UnityEngine.CanvasGroup WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<group>5__3'
+			IL_02c0: ldloc 20
+			IL_02c4: call instance void [UnityEngine.UIModule]UnityEngine.CanvasGroup::set_alpha(float32)
+			IL_02c9: ldarg.0
+			IL_02ca: ldnull
+			IL_02cb: stfld object WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<>2__current'
+			IL_02d0: br IL_02d5
+
+			IL_02d5: ldarg.0
+			IL_02d6: ldc.i4 1
+			IL_02db: stfld int32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<>1__state'
+			IL_02e0: ldc.i4 1
+			IL_02e5: stloc 21
+			IL_02e9: br IL_0474
+
+			IL_02ee: ldarg.0
+			IL_02ef: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::go
+			IL_02f4: ldc.i4 0
+			IL_02f9: ceq
+			IL_02fb: stloc 11
+			IL_02ff: ldloc 11
+			IL_0303: brtrue IL_03ab
+
+			IL_0308: br IL_030d
+
+			IL_030d: ldarg.0
+			IL_030e: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::go
+			IL_0313: ldc.i4 0
+			IL_0318: call instance void [UnityEngine.CoreModule]UnityEngine.GameObject::SetActive(bool)
+			IL_031d: ldarg.0
+			IL_031e: ldfld class [UnityEngine.UIModule]UnityEngine.CanvasGroup WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<group>5__3'
+			IL_0323: ldc.i4 0
+			IL_0328: ceq
+			IL_032a: stloc 12
+			IL_032e: ldloc 12
+			IL_0332: brtrue IL_03ab
+
+			IL_0337: br IL_033c
+
+			IL_033c: ldarg.0
+			IL_033d: ldfld class [UnityEngine.UIModule]UnityEngine.CanvasGroup WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<group>5__3'
+			IL_0342: ldc.r4 1
+			IL_0347: call instance void [UnityEngine.UIModule]UnityEngine.CanvasGroup::set_alpha(float32)
+			IL_034c: br IL_0351
+
+			IL_0351: ldarg.0
+			IL_0352: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_0357: ldnull
+			IL_0358: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_035d: stloc 16
+			IL_0361: ldloc 16
+			IL_0365: ldc.i4.0
+			IL_0366: ceq
+			IL_0368: stloc 17
+			IL_036c: ldloc 17
+			IL_0370: brtrue IL_039d
+
+			IL_0375: br IL_037a
+
+			IL_037a: br IL_0479
+
+			IL_037f: ldarg.0
+			IL_0380: ldfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_0385: ldloc 29
+			IL_0389: ldloc 29
+			IL_038d: ldarg.0
+			IL_038e: ldfld bool WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<via>5__4'
+			IL_0393: call void WRMY.Lobby.OpeningStageScript::Nudge(class [UnityEngine.CoreModule]UnityEngine.RectTransform, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, valuetype [UnityEngine.CoreModule]UnityEngine.Vector2, bool)
+			IL_0398: br IL_039d
+
+			IL_039d: ldc.i4 0
+			IL_03a2: stloc 21
+			IL_03a6: br IL_0474
+
+			IL_03ab: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_03b0: stloc 14
+			IL_03b4: ldloc 14
+			IL_03b8: ret
+
+			IL_03b9: ldarg.0
+			IL_03ba: ldfld int32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<>1__state'
+			IL_03bf: ldc.i4 0
+			IL_03c4: ceq
+			IL_03c6: ldc.i4.0
+			IL_03c7: ceq
+			IL_03c9: stloc 0
+			IL_03cd: ldloc 0
+			IL_03d1: brtrue IL_01ec
+
+			IL_03d6: br IL_0005
+
+			IL_03db: ldarg.0
+			IL_03dc: ldfld class [UnityEngine.CoreModule]UnityEngine.GameObject WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::go
+			IL_03e1: ldc.i4 0
+			IL_03e6: ceq
+			IL_03e8: stloc 8
+			IL_03ec: ldloc 8
+			IL_03f0: brtrue IL_03ab
+
+			IL_03f5: br IL_00aa
+
+			IL_03fa: ldarg.0
+			IL_03fb: ldloc 24
+			IL_03ff: stfld class [UnityEngine.CoreModule]UnityEngine.RectTransform WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<rt>5__2'
+			IL_0404: ldloc 3
+			IL_0408: callvirt instance class [mscorlib]System.Type [mscorlib]System.Object::GetType()
+			IL_040d: ldtoken [UnityEngine.CoreModule]UnityEngine.RectTransform
+			IL_0412: call class [mscorlib]System.Type [mscorlib]System.Type::GetTypeFromHandle(valuetype [mscorlib]System.RuntimeTypeHandle)
+			IL_0417: ceq
+			IL_0419: ldc.i4.0
+			IL_041a: ceq
+			IL_041c: stloc 25
+			IL_0420: ldloc 25
+			IL_0424: brtrue IL_03db
+
+			IL_0429: ldarg.0
+			IL_042a: ldloc 23
+			IL_042e: stfld valuetype [UnityEngine.CoreModule]UnityEngine.Vector2 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<basePos>5__5'
+			IL_0433: ldloc 35
+			IL_0437: pop
+			IL_0438: ldarg.0
+			IL_0439: ldc.r4 0.0
+			IL_043e: stfld float32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<t>5__6'
+			IL_0443: br IL_047e
+
+			IL_0448: ldloc 29
+			IL_044c: stloc 23
+			IL_0450: br IL_0429
+
+			IL_0455: ldarg.0
+			IL_0456: ldfld class [UnityEngine.UIModule]UnityEngine.CanvasGroup WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<group>5__3'
+			IL_045b: ldc.i4 0
+			IL_0460: ceq
+			IL_0462: stloc 13
+			IL_0466: ldloc 13
+			IL_046a: brtrue IL_03ab
+
+			IL_046f: br IL_02aa
+
+			IL_0474: ldloc 21
+			IL_0478: ret
+
+			IL_0479: br IL_037f
+
+			IL_047e: ldarg.0
+			IL_047f: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::seconds
+			IL_0484: ldarg.0
+			IL_0485: ldfld float32 WRMY.Lobby.OpeningStageScript/'<Whoosh>d__4'::'<t>5__6'
+			IL_048a: cgt
+			IL_048c: ldc.i4.0
+			IL_048d: ceq
+			IL_048f: stloc 7
+			IL_0493: ldloc 7
+			IL_0497: brtrue IL_02ee
+
+			IL_049c: br IL_0246
+
+			IL_04a1: ldstr "Warning: Method ends with non empty stack (-88), the output could be wrong!"
+			IL_04a6: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		} // end of method '<Whoosh>d__4'::MoveNext

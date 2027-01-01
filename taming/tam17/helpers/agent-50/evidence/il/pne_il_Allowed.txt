@@ -1,0 +1,146 @@
+===== lines 4979-5123 =====
+	.method public hidebysig static 
+		bool Allowed (
+			char c
+		) cil managed 
+	{
+		// Method begins at RVA 0x14d0f0
+		// Header size: 12
+		// Code size: 365 (0x16d)
+		.maxstack 0
+		.locals init (
+			[0] char,
+			[1] object,
+			[2] bool,
+			[3] bool,
+			[4] object,
+			[5] bool,
+			[6] object,
+			[7] object,
+			[8] bool,
+			[9] bool,
+			[10] bool,
+			[11] bool,
+			[12] bool,
+			[13] object,
+			[14] bool
+		)
+
+		IL_0000: br IL_0114
+
+		IL_0005: ldstr "Not implemented instruction: \"bt rcx,rax\""
+		IL_000a: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_000f: ldloc 1
+		IL_0013: ldc.i4 57
+		IL_0018: clt
+		IL_001a: stloc 3
+		IL_001e: ldloc 3
+		IL_0022: brtrue IL_010e
+
+		IL_0027: br IL_002c
+
+		IL_002c: ldc.i4 21504
+		IL_0031: ldarg c
+		IL_0035: add
+		IL_0036: stloc 4
+		IL_003a: ldloc 4
+		IL_003e: ldc.i4 11171
+		IL_0043: cgt
+		IL_0045: ldc.i4.0
+		IL_0046: ceq
+		IL_0048: stloc 5
+		IL_004c: ldloc 5
+		IL_0050: brtrue IL_010e
+
+		IL_0055: br IL_005a
+
+		IL_005a: br IL_013f
+
+		IL_005f: ldarg c
+		IL_0063: ldc.i4 12449
+		IL_0068: sub
+		IL_0069: stloc 6
+		IL_006d: ldloc 6
+		IL_0071: ldc.i4 89
+		IL_0076: cgt
+		IL_0078: ldc.i4.0
+		IL_0079: ceq
+		IL_007b: stloc 8
+		IL_007f: ldloc 8
+		IL_0083: brtrue IL_010e
+
+		IL_0088: br IL_008d
+
+		IL_008d: ldarg c
+		IL_0091: ldc.i4 12540
+		IL_0096: ceq
+		IL_0098: stloc 11
+		IL_009c: ldloc 11
+		IL_00a0: brtrue IL_010e
+
+		IL_00a5: br IL_00aa
+
+		IL_00aa: br IL_00af
+
+		IL_00af: ldarg c
+		IL_00b3: ldc.i4 19968
+		IL_00b8: clt
+		IL_00ba: stloc 14
+		IL_00be: ldloc 14
+		IL_00c2: brtrue IL_00ec
+
+		IL_00c7: br IL_00cc
+
+		IL_00cc: ldarg c
+		IL_00d0: ldc.i4 40959
+		IL_00d5: cgt
+		IL_00d7: ldc.i4.0
+		IL_00d8: ceq
+		IL_00da: stloc 9
+		IL_00de: ldloc 9
+		IL_00e2: brtrue IL_010e
+
+		IL_00e7: br IL_00ec
+
+		IL_00ec: ldarg c
+		IL_00f0: ldc.i4 12293
+		IL_00f5: sub
+		IL_00f6: stloc 13
+		IL_00fa: ldloc 13
+		IL_00fe: ldc.i4 0
+		IL_0103: ceq
+		IL_0105: stloc 12
+		IL_0109: ldloc 12
+		IL_010d: ret
+
+		IL_010e: ldc.i4 1
+		IL_0113: ret
+
+		IL_0114: ldarg c
+		IL_0118: ldc.i4 65
+		IL_011d: sub
+		IL_011e: stloc 1
+		IL_0122: ldloc 1
+		IL_0126: ldc.i4 57
+		IL_012b: cgt
+		IL_012d: stloc 2
+		IL_0131: ldloc 2
+		IL_0135: brtrue IL_002c
+
+		IL_013a: br IL_0005
+
+		IL_013f: ldarg c
+		IL_0143: ldc.i4 12353
+		IL_0148: sub
+		IL_0149: stloc 7
+		IL_014d: ldloc 7
+		IL_0151: ldc.i4 85
+		IL_0156: cgt
+		IL_0158: ldc.i4.0
+		IL_0159: ceq
+		IL_015b: stloc 10
+		IL_015f: ldloc 10
+		IL_0163: brtrue IL_010e
+
+		IL_0168: br IL_005f
+	} // end of method PlayerNameEntry::Allowed
