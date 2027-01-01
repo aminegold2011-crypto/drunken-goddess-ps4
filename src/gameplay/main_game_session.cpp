@@ -494,6 +494,24 @@ void MemoryProgressService::reset_recovered_progress_baseline() {
     }
 }
 
+void MemoryProgressService::restore_saved_progress(
+    bool saved_has_won_against_fam,
+    const std::vector<int>& saved_achieved_endings) {
+    // BCS_SaveGame bHasWonAgainstFam (+0x1b8) restored as-is: Continue keeps
+    // the loaded value; New Game / Retry reset 0x144e106f0 clears it.
+    snapshot_.fam_won = saved_has_won_against_fam;
+    // AchievedEndingIDs (+0x168): the native subsystem array mirrors the saved
+    // array and AchieveEnding 0x144e051a0 only appends when absent, so keep
+    // first-seen order and drop duplicate ids.
+    snapshot_.achieved_endings.clear();
+    for (const int ending_id : saved_achieved_endings) {
+        if (std::find(snapshot_.achieved_endings.begin(), snapshot_.achieved_endings.end(),
+                      ending_id) == snapshot_.achieved_endings.end()) {
+            snapshot_.achieved_endings.push_back(ending_id);
+        }
+    }
+}
+
 void MemoryProgressService::reset_progress_for_new_game() {
     // Recovered ResetProgressForNewGame 0x144d273e0 -> ResetOrTransitionCore
     // 0x144e106f0 reset path.  LP/MaxLP come from the level row recomputed
@@ -3538,11 +3556,24 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                                        std::shared_ptr<ScriptRunner> script_runner,
                                        SessionPolicies policies) {
+    return run_full_round_scenario(rng_seed, std::move(script_runner), std::move(policies),
+                                   std::shared_ptr<MemoryProgressService>{});
+}
+
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                                       std::shared_ptr<ScriptRunner> script_runner,
+                                       SessionPolicies policies,
+                                       std::shared_ptr<MemoryProgressService> progress) {
     using namespace session_events;
 
     SessionDependencies deps;
     deps.policies = std::move(policies);
-    auto progress = std::make_shared<MemoryProgressService>();
+    if (!progress) {
+        progress = std::make_shared<MemoryProgressService>();
+    }
+    // Host deterministic LP setup of the synthetic round (unchanged from the
+    // original 3-argument form; saved-progress callers keep fam_won /
+    // achieved_endings restored by restore_saved_progress()).
     progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
     deps.progress = progress;
     std::shared_ptr<StoryScriptRunner> story_retry_runner =

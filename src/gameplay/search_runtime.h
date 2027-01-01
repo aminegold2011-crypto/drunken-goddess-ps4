@@ -299,6 +299,12 @@ class SearchRuntime {
   void set_skip_next_search_cost_reduction(bool value);
   void set_lock_drink(std::string value);
   void set_reset_glass_location(bool value);
+  // fix12 helper agent-9: New Game reset of the save-persisted
+  // bHasWonAgainstFam flag (BCS_SaveGame [save+0x1b8]). Original
+  // StartNewGameWithDifficulty 0x144e13350 calls reset 0x144e106f0, which
+  // clears +0x1b8 at 0x144e1075a (same reset as WB_GameOver Retry); it does
+  // not clear AchievedEndingIDs (+0x168). Continue never calls it.
+  void reset_saved_fam_won_for_new_game();
 
   // ---- recovered native search counter / alcohol rules (p06 U09/P08) -----
   // OnUpdateAlcohol 0x144e20da0: uses catalog.main.max_search_available_count
@@ -430,7 +436,9 @@ class SearchRuntime {
   bool has_acquired_rabbit_memo_ = false;
 
   // Sanitized copy of the last imported profile; source of pass-through fields
-  // and lastSavedTime for export_profile(). Not modified by wrappers.
+  // and lastSavedTime for export_profile(). Not modified by wrappers (except
+  // reset_saved_fam_won_for_new_game(), which mirrors the original New Game
+  // reset of BCS_SaveGame.bHasWonAgainstFam at +0x1b8).
   dg::save::ProfileSave base_profile_;
 };
 

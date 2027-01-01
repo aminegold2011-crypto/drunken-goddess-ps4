@@ -1,0 +1,68 @@
+fix12 helper agent-9 round 3 verification (saved-progress -> session bridge F2/F7)
+Host: Windows RDP agent-9, g++ 14.2.0 (C:/mingw64), CMake + Ninja Release build.
+Branch: agent-9/help-fix12 @ round-3 tree on top of merge 789e883f (a53 c0a1ebed).
+Paths sanitized: <repo> = worktree, <build> = build dir, <work> = scratch dir.
+
+1. Build
+   cmake --build <build> --parallel 8
+   -> ninja: no work to do. (built: libdg_ps4_app, libdg_gameplay_session,
+      libdg_search_runtime, dg_gameplay_session_trace, dg_playthrough,
+      dg_fix12_agent9_saved_progress_bridge_tests, ...)
+
+2. Full ctest
+   ctest --test-dir <build> -C Release --output-on-failure -j 8
+   -> 100% tests passed, 0 tests failed out of 205
+      Total Test time (real) = 22.55 sec
+
+3. New regression test (direct run)
+   <build>/bin/dg_fix12_agent9_saved_progress_bridge_tests.exe
+   -> dg_fix12_agent9_saved_progress_bridge_tests: all passed (exit 0)
+   Covers: restore_saved_progress semantics (Continue keep / Retry + New Game
+   clear fam_won only / dedupe), BCS_SaveGame GVAS roundtrip
+   (bHasWonAgainstFam=true, AchievedEndingIDs=[1,2,1]), ProfileSave token
+   strictness + PersistenceService roundtrip, fresh session T26 selects
+   CS_EVENT_010_00 (577 entries, hash c98f26a4ad3313af, 56 scripts, 974
+   commands) vs seeded session selects CS_Battle_Win (0 CS_EVENT_010_00),
+   Ending_01/Ending_02 AchieveEnding dedupe, RuntimeEngine runFullFlow fresh
+   (seeded_from_save=true, saved fam_won=false, trace c98f26a4ad3313af),
+   RuntimeEngine pre-seeded profile.sav launchGameplay (Continue-like ->
+   saved_has_won=true, ending_count=2, seeded trace), RuntimeEngine
+   pre-seeded + beginNewGame (-> reset trace c98f26a4ad3313af, persisted
+   has_won_against_fam=false, achieved ids {1,2} preserved).
+
+4. Session trace tool (fresh profile path unchanged)
+   <build>/bin/dg_gameplay_session_trace.exe full_round --seed 20261229
+   -> 577 trace lines; ticks=32; states=MapEntry,...,GameOver;
+      hash=c98f26a4ad3313af
+   <build>/bin/dg_gameplay_session_trace.exe full_round --seed 12345
+   -> 577 trace lines; hash=38aade8232eb8e72
+
+5. Host playthrough CLI (unchanged fresh path)
+   <build>/bin/dg_playthrough.exe --repo-root <repo> --out <work>/playthrough
+     --trace <work>/playthrough/trace.jsonl --summary <work>/playthrough/summary.json
+   -> ok=1 records=749 body_records=747 final_tick=2674 final_screen=load
+      sha256=8123915321318b235e520233300426388ece256f7d820557ffb95a3b73a5d7d5
+
+6. Audit tool (static + executable)
+   python tools/parity/fix12_agent9_save_load_f2_f7_audit.py \
+     --repo-root <repo> --build-dir <build> --work-dir <work>/audit_work \
+     --out <evidence>/fix12_agent9_save_load_f2_f7_audit.json
+   -> dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26
+      skipped=0 errors=0
+      groups: source 17/17, evidence 3/3, tests 2/2, executables 4/4
+      (exe.bridge_tests, exe.session_trace_fresh, exe.session_trace_12345,
+      exe.playthrough); portable_evidence pass=true leaks=[]
+
+7. Unit tests (stdlib unittest; pytest not installed on this RDP)
+   python -m unittest discover -s <repo>/tests/parity \
+     -p test_fix12_agent9_save_load_f2_f7_audit.py
+   -> Ran 19 tests in 0.243s OK
+      (positive on real tree, 8 mutated-tree negative cases, portability
+      leak detection, skip-exe determinism, missing build-dir/binary failures)
+   python -m unittest discover -s <repo>/tests/parity \
+     -p test_p20_agent9_host_integration.py
+   -> Ran 36 tests in 1.886s OK (round-1 suite still green)
+
+8. Evidence files
+   reports/evidence/fix12/agent-9/fix12_agent9_save_load_f2_f7_audit.json
+   reports/evidence/fix12/agent-9/round3_verification_a9.txt (this file)
