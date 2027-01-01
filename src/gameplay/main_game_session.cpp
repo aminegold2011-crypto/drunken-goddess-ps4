@@ -2097,21 +2097,34 @@ public:
         // fix12 F2 (agent-23/agent-46 Kismet evidence, original
         // GA_MainGameState_BustBartender): K2_ActivateAbility @6117 gate ->
         // Bust @6909 -> @4319 PlayerProgress->MarkFamWon() @4349 ->
-        // SwitchValue @4546 selects exactly ONE script (fam_won true ->
-        // CS_EVENT_010_00, false -> CS_Battle_Win) -> RunScriptAsync @4546 ->
-        // Activate @4926 -> Create WB_CoinFlip_C @4963 + AddToViewport(0)
-        // @5035. CalcVictoryCoinReward @1596 / AddCoin @1646 / Delay(3.0)
-        // @1687 / Out Coin UI @1485 / OnPressedAccept @1521 live in the later
-        // coin-UI continuation, so no coin is awarded before the script runs.
-        // The port drives that continuation from the script completion
-        // callback (a23 lifecycle probe contract) and executes the decoded
-        // result-script commands through scoring::plan_battle_coin_flow.
+        // SwitchValue @4546 selects exactly ONE script from the MarkFamWon
+        // return value (true -> CS_EVENT_010_00, false -> CS_Battle_Win) ->
+        // RunScriptAsync @4546 -> Activate @4926 -> Create WB_CoinFlip_C
+        // @4963 + AddToViewport(0) @5035. CalcVictoryCoinReward @1596 /
+        // AddCoin @1646 / Delay(3.0) @1687 / Out Coin UI @1485 /
+        // OnPressedAccept @1521 live in the later coin-UI continuation, so no
+        // coin is awarded before the script runs. The port drives that
+        // continuation from the script completion callback (a23 lifecycle
+        // probe contract) and executes the decoded result-script commands
+        // through scoring::plan_battle_coin_flow.
+        //
+        // MarkFamWon return semantics (original exe, verified disassembly):
+        // exec thunk 0x144d248f0 -> implementation 0x144e0d530 reads
+        // BCS_SaveGame.bHasWonAgainstFam at +0x1b8 (reflection property
+        // offset, bar_round.jsonl): if already set it returns false; if clear
+        // it sets the flag, fires the first-win delegate and returns true.
+        // So true means "first fam win" -> CS_EVENT_010_00, false means
+        // "already won before" -> CS_Battle_Win. The earlier port/probe
+        // mapping used the prior fam_won state directly and inverted the two
+        // scripts.
         const bool was_fam_won = ctx.progress->fam_won();
         ctx.progress->mark_fam_won();
+        const bool mark_fam_won_result = !was_fam_won;
         ctx.record("mark_fam_won", name(), sm.tick_index(), "fam_won=true");
-        const std::string script_id = was_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win";
+        const std::string script_id =
+            mark_fam_won_result ? "CS_EVENT_010_00" : "CS_Battle_Win";
         ctx.record("script_select", name(), sm.tick_index(),
-                   "MarkFamWon=" + bool_text(was_fam_won) + " -> " + script_id +
+                   "MarkFamWon=" + bool_text(mark_fam_won_result) + " -> " + script_id +
                        " (SwitchValue @4546)");
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_CoinFlip");

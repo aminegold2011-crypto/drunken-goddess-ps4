@@ -1,0 +1,142 @@
+{
+  "schema": "fix12.agent10.f2_markfamwon_fix_verification.v1",
+  "base_commit": "0bec5b2aa51aa0202ad132e1fa38d1292bd5f721",
+  "base_branch": "origin/agent-25/help-fix12",
+  "fix_branch_worktree": "a10-f2fix (stacked on 0bec5b2a)",
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "original_exe_size": 151393064,
+  "build": {
+    "cmake_build_dir": "C:/dgps4-a10/work/build_a10_f1f2",
+    "toolchain": "MinGW g++ C:/mingw64/bin/g++.exe + Ninja (C:/ProgramData/chocolatey/bin/ninja.exe), Release",
+    "build_log": "work/a10_build_fix2.log (full 198-target build succeeded)"
+  },
+  "session_trace": {
+    "scenario": "full_round seed=20261229",
+    "before": {
+      "entries": 577,
+      "bytes_lf": 34833,
+      "sha256": "d92d89a523105622353918d7bce99ae94e63dd6faa4461e3e41b36906379dbb8",
+      "hash_line": "9f4a407c8322093e"
+    },
+    "after": {
+      "entries": 577,
+      "bytes_lf": 34842,
+      "sha256": "69b209166346b02bb15daace9fa68bb714375d3db8e0bc25d606e10ef528bc10",
+      "hash_line": "c98f26a4ad3313af"
+    },
+    "seed_12345_after": {
+      "entries": 577,
+      "hash_line": "38aade8232eb8e72"
+    },
+    "changed_vs_base": [
+      "line 361 script_select: MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)",
+      "line 363 script: CS_EVENT_010_00 async",
+      "line 364 script_completed: CS_EVENT_010_00",
+      "line 373 search_mode_start: SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode",
+      "line 377 transition: to=ChoiseSkillItem T26 after CS_EVENT_010_00 completion (MarkFamWon -> RunScriptAsync -> WB_CoinFlip)",
+      "line 581 hash=c98f26a4ad3313af"
+    ],
+    "analysis_file_matches_stdout": true
+  },
+  "playthrough": {
+    "p20_full_playthrough_trace": {
+      "records": 749,
+      "body_records": 747,
+      "bytes": 101989,
+      "sha256": "f7aeaf1024094203ef2d94d707a2c5a7ff4cbb8514c03643758869f4385d1ff8",
+      "deterministic_two_runs": true
+    },
+    "counters": {
+      "audio_cue_bgm": 4,
+      "audio_cue_one_shot": 9,
+      "audio_cue_records": 13,
+      "audio_cue_scripts": 4,
+      "body_records": 747,
+      "boot_harness_records": 108,
+      "boot_harness_ticks": 2550,
+      "final_tick": 2674,
+      "menu_bound": 27,
+      "records": 749,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 4623,
+      "save_settings_bytes": 464,
+      "save_system_bytes": 1869,
+      "script_commands_executed": 972,
+      "script_dispatches": 56,
+      "script_executions": 56,
+      "script_faults": 0,
+      "search_coins": 50,
+      "search_events": 8,
+      "search_log_hash_low32": 240265576,
+      "search_rabbit_coin": 50,
+      "session_entries": 577,
+      "session_score_records": 1,
+      "session_states": 15,
+      "session_ticks": 32
+    },
+    "before_from_agent25_evidence": {
+      "records": 748,
+      "body_records": 746,
+      "sha256": "96f5f5e84a4534cdfc37e82378953ac633a3a5b0434a9ff6112d4f57b93e2d6a",
+      "bytes": 101876
+    },
+    "golden": {
+      "path": "analysis/parity/p20_trace_golden.json",
+      "label": "p20.full_playthrough",
+      "records": 749,
+      "trace_sha256": "f7aeaf1024094203ef2d94d707a2c5a7ff4cbb8514c03643758869f4385d1ff8",
+      "validate": "PASS",
+      "check_golden": "PASS"
+    },
+    "p20_agent47_audit": {
+      "result": "PASS",
+      "checks_passed": "79/79",
+      "trace_sha256": null
+    }
+  },
+  "tests": {
+    "ctest": "198/198 passed (work/a10_ctest_f2fix2.log)",
+    "dg_gameplay_session_tests": "40/40 tests passed, 0 failed checks (work/a10_final_gameplay_tests.log)",
+    "dg_ps4_runtime_engine_tests": "PASS (gameplay_trace_hash c98f26a4ad3313af, gameplay_script_commands 972)",
+    "dg_playthrough_tests": "2/2 passed (audio_cue_records 13, bgm 4, one_shot 9, scripts 4, me/me002=1)",
+    "dg_playthrough_cli": "ok=1 records=749 body_records=747 final_tick=2674 final_screen=load sha256=f7aeaf1024094203ef2d94d707a2c5a7ff4cbb8514c03643758869f4385d1ff8",
+    "parity_unittests_p20_fix12": "145 tests OK (skipped=2)",
+    "parity_unittests_full": "316/320 pass; 4 pre-existing unrelated p16_agent38_* failures (tools/parity/p16_agent38_emit.py KeyError coins / host hook compile)"
+  },
+  "script_spec": {
+    "script_checks": "81/81 PASS",
+    "exe_checks": "7/7 PASS",
+    "full_output_sha256": "c8fca01ea3700adcdd0fce3654a292f392524a62d7c49844ae10a0364b96cf97"
+  },
+  "lifecycle_probe_agent23": {
+    "tool": "work/a23_probe/fix12_lifecycle_probe.cpp via run_probe.ps1 (unmodified)",
+    "before": {
+      "checks": 36,
+      "passed": 30,
+      "failed": 6,
+      "f2_fresh_script_calls": [
+        "CS_Battle_Win:async"
+      ],
+      "f2_already_won_script_calls": [
+        "CS_EVENT_010_00:async"
+      ]
+    },
+    "after": {
+      "checks": 36,
+      "passed": 30,
+      "failed": 6,
+      "f2_fresh_script_calls": [
+        "CS_EVENT_010_00:async"
+      ],
+      "f2_already_won_script_calls": [
+        "CS_Battle_Win:async"
+      ]
+    },
+    "remaining_failures": [
+      "f5_gameover 6/8",
+      "f7_ending_01 2/6"
+    ],
+    "note": "The probe f2 checks are script-agnostic (single call / not both / async / ordering); the recorded script_calls flip to the corrected mapping. Probe score stays 30/36 because f5/f7 checks are outside the F1/F2 slice."
+  }
+}

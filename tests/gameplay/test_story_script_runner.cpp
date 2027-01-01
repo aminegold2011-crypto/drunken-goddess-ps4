@@ -512,12 +512,15 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     DG_CHECK_EQ(with_runner.ticks, 32ULL);
     DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(577));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("9f4a407c8322093e"));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("c98f26a4ad3313af"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2
-    // (agent-25): T26 runs a single async CS_Battle_Win (fam_won=false) instead
-    // of the old CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56 dispatches).
+    // (agent-25 + agent-10 MarkFamWon correction): T26 runs a single async
+    // CS_EVENT_010_00 on the first fam win (MarkFamWon returns true: original
+    // exe 0x144e0d530 transitions BCS_SaveGame.bHasWonAgainstFam +0x1b8 0->1)
+    // instead of the old CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56
+    // dispatches). CS_Battle_Win is selected only on later wins.
     int script_rows = 0;
     for (const SessionTraceEntry& entry : with_runner.trace) {
         if (entry.action == "script") {
@@ -537,8 +540,8 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
             ++event_010_calls;
         }
     }
-    DG_CHECK_EQ(win_calls, 1);
-    DG_CHECK_EQ(event_010_calls, 0);
+    DG_CHECK_EQ(win_calls, 0);
+    DG_CHECK_EQ(event_010_calls, 1);
     DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(0));
     DG_CHECK(!runner->has_pending());
     long long executed_commands = 0;
@@ -552,7 +555,7 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
         unknown_commands += static_cast<int>(exec.unknown_commands);
     }
     DG_CHECK_EQ(unknown_commands, 0);
-    DG_CHECK(executed_commands > 1000);
+    DG_CHECK_EQ(executed_commands, 972LL);
 
     // CS_Battle_Lose in the scenario receives RemainLife=GetLP() (LP=1 ->
     // Case_0 export 28 because the omitted Value defaults to 1 per original
@@ -583,7 +586,8 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     }
 
     // CS_Battle_GameOver executes AchieveEnding(1) / ShowEnding / WaitNext /
-    // HideEnding; CS_Battle_Win executes its decoded result commands.
+    // HideEnding; CS_EVENT_010_00 (first fam win, MarkFamWon=true) executes
+    // its decoded result commands.
     const ScriptExecution* game_over = runner->last_execution("CS_Battle_GameOver");
     DG_CHECK(game_over != nullptr);
     if (game_over != nullptr) {
@@ -604,6 +608,27 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
             DG_CHECK_EQ(payload_int(*achieve, "ending_id"), 1);
         }
     }
+    const ScriptExecution* event_010 = runner->last_execution("CS_EVENT_010_00");
+    DG_CHECK(event_010 != nullptr);
+    if (event_010 != nullptr) {
+        DG_CHECK(event_010->finished && !event_010->faulted);
+        DG_CHECK(event_010->executed_commands > 30ULL);
+        // Decoded CS_EVENT_010_00 (61 exports: 59 commands + If/FamOverkill
+        // + root): one AddCoinBattleWin, two HideCoinUI (exports 35/36),
+        // one HideOverkillBonus/ShowLevelUp/StartSearchMode. ShowOverkillBonus
+        // sits behind If@7 (export 55) and depends on FamOverkill.
+        // AddCoinBattleWin emits its command event plus the latent Delay(0.5s)
+        // resume event, so class_count sees both.
+        DG_CHECK(event_010->class_count("BP_ChobiCommand_AddCoinBattleWin_C") >= 1);
+        DG_CHECK(event_010->event_count("bp_addcoinbattlewin") >= 1);
+        DG_CHECK_EQ(event_010->class_count("BP_ChobiCommand_HideCoinUI_C"), 2);
+        DG_CHECK_EQ(event_010->class_count("BCS_ChobiCommand_HideOverkillBonus"), 1);
+        DG_CHECK_EQ(event_010->class_count("BCS_ChobiCommand_ShowLevelUp"), 1);
+        DG_CHECK_EQ(event_010->class_count("BCS_ChobiCommand_StartSearchMode"), 1);
+    }
+    // The CS_Battle_Win branch (later fam wins, MarkFamWon=false) still
+    // decodes and executes through the same ScriptVm runner.
+    runner->run_script("CS_Battle_Win", false, [] {});
     const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
     DG_CHECK(win != nullptr);
     if (win != nullptr) {
