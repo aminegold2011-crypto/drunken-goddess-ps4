@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-47",
   "branch": "agent-47/session-log",
-  "latest": "20270101T074033Z-sesd2fe3",
-  "updated_at": "2027-01-01T07:40:35Z",
+  "latest": "20270101T082817Z-sesd2fcb",
+  "updated_at": "2027-01-01T08:28:19Z",
   "seasons": [
     {
       "id": "20261231T134148Z-sesd33aa",
@@ -172,6 +172,20 @@
       "json": "history/20270101T074033Z-sesd2fe3.json",
       "md_bytes": 588438,
       "json_bytes": 628846
+    },
+    {
+      "id": "20270101T082817Z-sesd2fcb",
+      "archived_at": "2027-01-01T08:28:17Z",
+      "session_id": "ses_d2fcb4a56ffe0RHll7FOtr4xyJ",
+      "title": "fix12: par03 mismatches and P03-C wiring",
+      "reason": "free_limit_replace",
+      "run_id": "53104889609",
+      "session_updated": "2027-01-01T08:28:11Z",
+      "message_count": 234,
+      "md": "history/20270101T082817Z-sesd2fcb.md",
+      "json": "history/20270101T082817Z-sesd2fcb.json",
+      "md_bytes": 1122043,
+      "json_bytes": 1198270
     }
   ]
 }
