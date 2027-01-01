@@ -142,7 +142,7 @@
       "elapsed_seconds": 52.45,
       "summary": "dg_ps4_boot_logo_video_tests: PASS checks=168",
       "log": "reports/evidence/fix05/agent13/logs/dg_ps4_boot_logo_video_tests.log",
-      "log_sha256": "c733155579aa3c7bda32d3173cac6c3487fd12f25d46951583b5872fd1c5a9b4"
+      "log_sha256": "2ab979f5cfa426b3af2a06c41f9a25c399e6430aa50464dd955ed36b203d4a42"
     },
     {
       "name": "dg_ps4_runtime_engine_tests",
@@ -172,7 +172,7 @@
       "elapsed_seconds": 0.31,
       "summary": "ALL TESTS PASSED",
       "log": "reports/evidence/fix05/agent13/logs/dg_runtime_tests.log",
-      "log_sha256": "987866e2226dcc7a872b7122b4939d5fe314d3768eb0b9476776083a80f14398"
+      "log_sha256": "62ec7b5c19329c7cef8d31d8c9d2c6449e80737d114f953f6d6d487c6d578fd1"
     },
     {
       "name": "dg_ps4_video_presentation_tests",
@@ -182,7 +182,7 @@
       "elapsed_seconds": 0.03,
       "summary": "[PASS] dg_ps4_video_presentation_tests",
       "log": "reports/evidence/fix05/agent13/logs/dg_ps4_video_presentation_tests.log",
-      "log_sha256": "4d8c63dfe43b8b5302d6888bfb51eee17320541f8c3a033a3714c955f00fd229"
+      "log_sha256": "fc2ea12114db4e212c32d99605e127c267514102979fc898d44d68c6de40a9a6"
     },
     {
       "name": "dg_boot_slice_tests",
@@ -192,7 +192,7 @@
       "elapsed_seconds": 5.48,
       "summary": "[==========] 12 test(s) run, 0 failed",
       "log": "reports/evidence/fix05/agent13/logs/dg_boot_slice_tests.log",
-      "log_sha256": "4a1947671057355150b300b7217a4a6bd3d53c57dd082c8a3ad2d2067ae06bd7"
+      "log_sha256": "622876815306e420fcca9ee42caf80bb26cd3323bc3c753b99220f0cc49db0aa"
     },
     {
       "name": "dg_ps4_runtime_real_flow_tests",
@@ -202,7 +202,7 @@
       "elapsed_seconds": 0.87,
       "summary": "dg_ps4_runtime_real_flow_tests: all checks passed",
       "log": "reports/evidence/fix05/agent13/logs/dg_ps4_runtime_real_flow_tests.log",
-      "log_sha256": "b46447a798576642c25a25020ea808987ec7db24570388d81039d3ffda882025"
+      "log_sha256": "08f42fe24795e063ea78551a4ef0221e4f2392f86c0463c70846a0f68fd61438"
     },
     {
       "name": "dg_ps4_entry_real_flow_tests",
@@ -212,7 +212,7 @@
       "elapsed_seconds": 0.58,
       "summary": "dg_ps4_entry_real_flow_tests: PASS log=C:/Users/RDP/AppData/Local/Temp/dg_p91_entry_flow_3493533634400/entry_telemetry.log",
       "log": "reports/evidence/fix05/agent13/logs/dg_ps4_entry_real_flow_tests.log",
-      "log_sha256": "55fc6a8b49671550900bee3ee8e604446fbde366f75e7dd544e93f96410d4280"
+      "log_sha256": "328b2f86c1d124e64222869c8fbbab1b0b25dbfd49c5cd05fa2f80b5feec7f47"
     },
     {
       "name": "dg_ps4_runtime_entry_flow_tests",
@@ -285,5 +285,9 @@
     "PS4 hardware execution of the shared-service boot logo path (ps4_runtime_ports/ps4_entry/presenter uploader + real OpenH264 build) is console-PENDING; only host RuntimeEngine/VideoService tests ran here.",
     "On PS4 the service uses AudioSyncMode::Ps4AudioOutClock. During the synchronous boot slice audio grains may not advance the clock yet; VideoPlayer's audioStallTimeoutSeconds (default 0.5s) falls back to its wall clock so the logo still completes, but audio-synced boot playback and submitGrain/clock wiring (agent-10 slice) are console-PENDING.",
     "GNM renderer texture creation/update from the boot-slice upload path must be confirmed on console hardware."
+  ],
+  "notes": [
+    "Log sha256 values are computed over the committed LF-normalized blobs (git normalized CRLF on add).",
+    "Code commit d4df7275 contains only source/test changes on p95 base a520f1f1; report/evidence/logs are in the follow-up commits on agent-13/help-fix05."
   ]
 }
