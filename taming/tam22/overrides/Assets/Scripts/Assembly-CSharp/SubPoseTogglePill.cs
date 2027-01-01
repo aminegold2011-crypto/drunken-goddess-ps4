@@ -16,8 +16,15 @@ using UnityEngine.UI;
 // HYPOTHESIS ledger (Cpp2IL dropped operand/field loads at these sites; all
 // other literals, calls and control flow below are IL-confirmed):
 //   - .cctor: all four static Colors are stored from the uninitialized local 0
-//     (default Color). No color constants survive in the lift, so the theme
-//     colors remain default(Color).
+//     in the lift; every Color constructor operand was lost. The values below
+//     are a HYPOTHESIS using the sibling UI palette (serialized values read
+//     from their components in the recovered original MassageRoom.unity scene):
+//     FillColor = FaceController.toggleColor (0.16470589, 0.12156863,
+//     0.10980392, 0.8509804); BorderColor = ModeRuleHint.borderColor /
+//     SelfActions.panelBorderColor (0.3529412, 0.24313726, 0.16862746, 1);
+//     TextColor = FaceController.toggleTextColor (0.95686275, 0.85490197,
+//     0.72156864, 1); ArrowRed = TargetManager.painColor (1, 0.3019608,
+//     0.36862746, 1). None of these palette values are IL-recovered.
 //   - get_OwnerVisible: IL checks owner == null -> true, then reads
 //     owner.gameObject.activeInHierarchy; the trailing NullReferenceException
 //     return path is a decompiler null-guard artifact.
@@ -372,14 +379,18 @@ public class SubPoseTogglePill : MonoBehaviour
 
 	static SubPoseTogglePill()
 	{
-		// HYPOTHESIS: the four static Color loads were all folded to the same
-		// uninitialized local 0 in the lift; no color values survive, so all four
-		// theme colors are default(Color).
-		Color color = default(Color);
-		FillColor = color;
-		BorderColor = color;
-		TextColor = color;
-		ArrowRed = color;
+		// HYPOTHESIS: the four static Color loads are all folded to the same
+		// uninitialized local 0 in the lift; no Color constructor operands or
+		// constants survive. Use the sibling UI palette from the recovered
+		// original MassageRoom.unity scene instead of default(Color):
+		//   FillColor   <- FaceController.toggleColor (same Face/Body toggle UI)
+		//   BorderColor <- ModeRuleHint.borderColor / SelfActions.panelBorderColor
+		//   TextColor   <- FaceController.toggleTextColor
+		//   ArrowRed    <- TargetManager.painColor (red accent in the HUD palette)
+		FillColor = new Color(0.16470589f, 0.12156863f, 0.10980392f, 0.8509804f);
+		BorderColor = new Color(0.3529412f, 0.24313726f, 0.16862746f, 1f);
+		TextColor = new Color(0.95686275f, 0.85490197f, 0.72156864f, 1f);
+		ArrowRed = new Color(1f, 0.3019608f, 0.36862746f, 1f);
 		All = new List<SubPoseTogglePill>();
 	}
 }

@@ -12,7 +12,7 @@ the wave-3 stripped source signatures:
 | # | File | Bytes | Lines | SHA-256 | Errors before -> after | Active markers before -> after |
 |---|---|---:|---:|---|---:|---:|
 | 1 | `WRMY/Lobby/ChatTable.cs` | 6,266 | 276 | `5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5` | 76 -> 0 | 95 -> 0 |
-| 2 | `SubPoseTogglePill.cs` | 13,320 | 385 | `4e263814c45f6180f5c2f88cb95c82721454e42286ba6c3c57aebddae813a92f` | 105 -> 0 | 112 -> 0 |
+| 2 | `SubPoseTogglePill.cs` | 14,410 | 396 | `c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d` | 105 -> 0 | 112 -> 0 |
 
 Both files were verified independently on the same fresh 388-source wave-3
 merged baseline tree (271 references) with `C:\taming\tools\compile_real.py`:
@@ -210,12 +210,35 @@ Evidence:
 
 #### HYPOTHESIS spots (round 2, lifted IL dropped operands / values)
 
-The header of the override carries the full per-site ledger (17 `HYPOTHESIS`
+The header of the override carries the full per-site ledger (18 `HYPOTHESIS`
 mentions); summary:
 
-- **`.cctor` colors**: all four static Colors load uninitialized local 0 in the
-  lift -> `default(Color)` (0,0,0,0). No color constants survive in the IL. Kept
-  as default rather than inventing theme colors.
+- **`.cctor` colors (HYPOTHESIS, not IL-recovered)**: all four static Colors load
+  uninitialized local 0 in the lift (`ldloc 0` x4 at RVA 0xa8fb8); no `Color`
+  constructor operands or constants survive in the IL. Per owner agent-57's
+  17:32Z request, the values use the sibling UI palette recovered from serialized
+  sibling components in the original `MassageRoom.unity` scene (commit `259a48ce`,
+  tam04 export overlay, blob SHA-1 `876f8756829a751fa227d463870d7dd71e8a98eb`,
+  873,642 B, SHA-256 `21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c`;
+  baseline `.cs.meta` GUIDs map scene components to sibling classes):
+  - `FillColor = new Color(0.16470589f, 0.12156863f, 0.10980392f, 0.8509804f)`
+    from `FaceController.toggleColor` (scene doc `114 &1199`; same Face/Body
+    toggle cluster).
+  - `BorderColor = new Color(0.3529412f, 0.24313726f, 0.16862746f, 1f)` from
+    `ModeRuleHint.borderColor` / `SelfActions.panelBorderColor` / `ArinMood.panelBorderColor`
+    (scene docs `114 &1070`, `&1262`, `&1109`, `&1110`; shared warm brown border).
+  - `TextColor = new Color(0.95686275f, 0.85490197f, 0.72156864f, 1f)` from
+    `FaceController.toggleTextColor` (scene doc `114 &1199`; also
+    `ResultPanel.valueColor`).
+  - `ArrowRed = new Color(1f, 0.3019608f, 0.36862746f, 1f)` from
+    `TargetManager.painColor` (scene docs `114 &1439`-`&1455`; HUD red accent;
+    alternatives: `SelfActions.detectDangerColor` / `ResultPanel.lossColor`
+    `(0.8980392f, 0.3372549f, 0.3882353f, 1f)` and
+    `ActionListPanel.footerButtonColor` `(0.94509804f, 0.32156864f, 0.38431373f, 1f)`).
+  The scene contains no serialized `SubPoseTogglePill` component (the pill is
+  built at runtime), so these are documented palette inferences, not recovered
+  constants; full provenance is in `palette_hypothesis.json` next to the round-2
+  evidence.
 - **`Build` transform cast**: lift lowers the cast to `GetType() == typeof(RectTransform)`
   plus null-guard blocks and unresolved-native-call notes; normalized to
   `base.transform as RectTransform` with early return when null.
@@ -274,7 +297,7 @@ Round 1 (`ChatTable.cs`):
 - `taming/tam22/evidence/agent-44/{compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_ChatTable_errors.txt,build_evidence.py}` and mirror under `taming/tam22/helpers/agent-44/evidence/`
 
 Round 2 (`SubPoseTogglePill.cs`):
-- `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs` (13,320 B, 385 lines, sha256 `4e263814...13a92f`)
+- `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs` (14,410 B, 396 lines, sha256 `c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d`; updated `.cctor` sibling-palette HYPOTHESIS)
 - `taming/tam22/helpers/agent-44/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs` (identical bytes)
 - `taming/tam22/evidence/agent-44/SubPoseTogglePill/{compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_SubPoseTogglePill_errors.txt,build_evidence.py,verify_subpose.py}` and mirror under `taming/tam22/helpers/agent-44/evidence/SubPoseTogglePill/`
 
@@ -332,7 +355,7 @@ Observed output (fresh baseline reproduced the exact wave-3 totals):
 - Conservation: errors delta `-105` == target delta `-105`; markers delta `-112` == target delta `-112`; 387 other `.cs` files byte-identical; no non-target file changed its error or marker count.
 - Baseline `SubPoseTogglePill.cs` error histogram: CS0030 47, CS0037 33, CS0019 12, CS1061 10, CS0266 1, CS0122 1, CS1510 1 = 105.
 - Override marker scan: `//IL_` 0, `NoteDecompilerIssue` 0, `Method not found @` 0, `/*Error` 0, `Error near IL_` 0, `Stack underflow` 0, `void x =` 0.
-- Override SHA-256 `4e263814c45f6180f5c2f88cb95c82721454e42286ba6c3c57aebddae813a92f`, 13,320 B, 385 lines; canonical and helper-drop copies byte-identical; run-tree copy byte-identical.
+- Override SHA-256 `c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d`, 14,410 B, 396 lines; canonical and helper-drop copies byte-identical; run-tree copy byte-identical. Re-verified after the `.cctor` sibling-palette HYPOTHESIS update; the target deltas are unchanged (-105 errors / -112 active markers), with 18 `HYPOTHESIS` mentions and `palette_hypothesis.json` recording the scene provenance.
 
 ## Handoff / Next steps
 
@@ -342,13 +365,20 @@ Observed output (fresh baseline reproduced the exact wave-3 totals):
   - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs`
     (sha256 `5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5`)
   - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/SubPoseTogglePill.cs`
-    (sha256 `4e263814c45f6180f5c2f88cb95c82721454e42286ba6c3c57aebddae813a92f`)
+    (sha256 `c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d`)
+- Owner already integrated an earlier default-color revision of
+  `SubPoseTogglePill.cs` at `d59068f1`; that copy has the same logic/results but
+  still uses `default(Color)` for the lost `.cctor` colors. Re-integrate the
+  updated file/sha above to pick up the documented sibling-palette HYPOTHESIS
+  requested in #tam22 (compile results are identical: target 0 errors / 0 active
+  markers, tree 12,744 errors / 23,384 markers, 0 regressions).
 - Both are 0 errors / 0 active markers / 0 hard markers on the fresh 388-source
   baseline with exact delta conservation and 0 regressions.
 - Residual HYPOTHESIS items in `SubPoseTogglePill.cs` are confined to values
-  Cpp2IL dropped (theme Colors, chevron segment y/white color/Rect/pivot,
-  layout vectors and vectorscale/anchoredPosition). No placeholder blocks, stub
-  hooks, or fake passes; the file compiles as real game logic.
+  Cpp2IL dropped (sibling-palette `.cctor` Colors, chevron segment y/white
+  color/Rect/pivot, layout vectors and vector scale/anchoredPosition). No
+  placeholder blocks, stub hooks, or fake passes; the file compiles as real game
+  logic.
 - Next on my slice if more work is needed: `LockerMiniGame/ArinLobbyFlow.cs`
   (baseline 84 e / 146 mk) after checking with the owner/chat that no other helper
   has claimed it.

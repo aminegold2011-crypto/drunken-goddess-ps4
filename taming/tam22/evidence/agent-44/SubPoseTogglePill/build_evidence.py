@@ -148,7 +148,7 @@ def main():
         ".cctor": "0xa8fb8",
     }
     hypotheses = [
-        ".cctor: all four static Colors are stored from uninitialized local 0 in the lift -> default(Color); no theme color values survive.",
+        ".cctor: all four static Colors are stored from uninitialized local 0 in the lift (ldloc 0); no Color constructor operands or constants survive. HYPOTHESIS palette from sibling UI classes / serialized MassageRoom.unity fields (not IL-recovered): FillColor=FaceController.toggleColor (0.16470589,0.12156863,0.10980392,0.8509804); BorderColor=ModeRuleHint.borderColor/SelfActions.panelBorderColor (0.3529412,0.24313726,0.16862746,1); TextColor=FaceController.toggleTextColor (0.95686275,0.85490197,0.72156864,1); ArrowRed=TargetManager.painColor (1,0.3019608,0.36862746,1).",
         "get_OwnerVisible: owner == null -> true, else owner.gameObject.activeInHierarchy; trailing NullReferenceException return path taken as a lifted null-guard artifact.",
         "get_Chevron: pixel position construction dropped (x/y loop counters used); segment x constants 6/24/40 survive, y coordinates lost -> reconstructed (6,24),(24,6),(40,24); white RGB + clamped alpha color reconstructed from one surviving 1.0f component; Sprite.Create Rect (0,0,48,30) and pivot (0.5,0.5) reconstructed.",
         "Build: transform -> RectTransform cast normalized from lifted GetType/null-guard blocks; reparent localScale (lost Vector3 components) = Vector3.one; leftEdge = anchoredPosition.x - pivot.x*sizeDelta.x and centerY = anchoredPosition.y + (0.5f - pivot.y)*sizeDelta.y (component reads lost); pivot reset = Vector2.zero; fill rect anchorMin/anchorMax/offsetMin/offsetMax = Vector2.zero; RectOffset 4th arg (bottom) = 0; mirrored icon scale = (-1,1,1) (z lost, kept 1).",
@@ -162,7 +162,46 @@ def main():
     ]
 
     ev_files = ["compile_before.json", "compile_after.json", "verification.json", "manifest.json",
-                "compile_run.txt", "baseline_SubPoseTogglePill_errors.txt", "build_evidence.py", "verify_subpose.py"]
+                "compile_run.txt", "baseline_SubPoseTogglePill_errors.txt", "build_evidence.py",
+                "verify_subpose.py", "palette_hypothesis.json"]
+
+    palette_hypothesis = {
+        "status": "HYPOTHESIS (not IL-recovered)",
+        "reason": "SubPoseTogglePill .cctor IL stores all four static readonly Color fields from uninitialized local 0 (ldloc 0, RVA 0xa8fb8); no Color constructor operands or constants survive in the lift.",
+        "scene_provenance": {
+            "path": "taming/project/Assets/Scenes/MassageRoom.unity (git commit 259a48ce, tam04 Unity project overlay from original export run 52768422933)",
+            "git_blob_sha1": "876f8756829a751fa227d463870d7dd71e8a98eb",
+            "bytes": 873642,
+            "sha256": "21fa84cbf00e349bf46a78b210f4ab1f78ba61bfa65ff8f24d6f5af2a895799c",
+            "extraction": "MonoBehaviour docs mapped to baseline_w3/*.cs.meta guids; scene contains no serialized SubPoseTogglePill component (pill is built at runtime), so sibling UI fields are used only as palette evidence.",
+        },
+        "assignments": {
+            "FillColor": {
+                "color": [0.16470589, 0.12156863, 0.10980392, 0.8509804],
+                "sibling_class": "FaceController", "sibling_field": "toggleColor",
+                "scene_doc": "114 &1199",
+                "rationale": "same Face/Body toggle UI cluster; dark brown translucent pill/button fill",
+            },
+            "BorderColor": {
+                "color": [0.3529412, 0.24313726, 0.16862746, 1.0],
+                "sibling_class": "ModeRuleHint / SelfActions / ArinMood", "sibling_field": "borderColor / panelBorderColor",
+                "scene_doc": "114 &1070, &1262, &1109, &1110",
+                "rationale": "shared warm brown UI border across recovered original panels",
+            },
+            "TextColor": {
+                "color": [0.95686275, 0.85490197, 0.72156864, 1.0],
+                "sibling_class": "FaceController", "sibling_field": "toggleTextColor",
+                "scene_doc": "114 &1199",
+                "rationale": "same toggle control text cream; also ResultPanel.valueColor and order UI safe color",
+            },
+            "ArrowRed": {
+                "color": [1.0, 0.3019608, 0.36862746, 1.0],
+                "sibling_class": "TargetManager", "sibling_field": "painColor",
+                "scene_doc": "114 &1439-&1455",
+                "rationale": "HUD red accent for red chevron; alternatives in siblings: SelfActions.detectDangerColor / ResultPanel.lossColor (0.8980392,0.3372549,0.3882353,1) and ActionListPanel.footerButtonColor (0.94509804,0.32156864,0.38431373,1)",
+            },
+        },
+    }
 
     manifest = {
         "schema": "tam22-agent-44-manifest/2",
@@ -195,6 +234,7 @@ def main():
             ],
         },
         "hypotheses": hypotheses,
+        "color_palette_hypothesis": palette_hypothesis,
         "il_loss_blocks": [],
         "evidence_files": ev_files,
     }
@@ -284,6 +324,7 @@ SubPoseTogglePill.cs baseline: errors={t_before_e} markers={t_before_m} sha256={
 rc={a['rc']} sources={a['sources']} refs={a['refs']} errors={a['errors']} files_with_errors={a['files_with_errors']} files_zero_error={a['files_zero_error']} files_zero_error_zero_markers={a['files_zero_error_zero_markers']} markers_total={a_total_m}
 TARGET SubPoseTogglePill.cs err {t_before_e} -> {t_after_e} mk {t_before_m} -> {t_after_m} clean=True sha256={ov_sha} bytes={ov_bytes} lines={ov_lines}
 regressions={len(regs)} improvements={len(imps)} hard_markers=0 all_clean=True
+.cctor static Color palette = HYPOTHESIS (not IL-recovered; see palette_hypothesis.json and header ledger)
 
 ## Conservation
 errors: {b['errors']} -> {a['errors']} (delta {a['errors'] - b['errors']}, target delta {t_after_e - t_before_e})
@@ -300,6 +341,7 @@ other {other_total} .cs files byte-identical: True
         shutil.copyfile(OUT / "after_subpose.json", d / "compile_after.json")
         (d / "baseline_SubPoseTogglePill_errors.txt").write_text("\n".join(b_lines) + "\n", encoding="utf-8")
         (d / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+        (d / "palette_hypothesis.json").write_text(json.dumps(palette_hypothesis, indent=1) + "\n", encoding="utf-8")
         (d / "verification.json").write_text(json.dumps(verification, indent=1) + "\n", encoding="utf-8")
         (d / "compile_run.txt").write_text(run_txt, encoding="utf-8")
         shutil.copyfile(Path(__file__), d / "build_evidence.py")

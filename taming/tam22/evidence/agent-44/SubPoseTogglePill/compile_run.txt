@@ -14,8 +14,9 @@ SubPoseTogglePill.cs baseline: errors=105 markers=112 sha256=fb719415404d009279d
 
 ## After override compile (388 sources, 271 refs)
 rc=1 sources=388 refs=271 errors=12744 files_with_errors=110 files_zero_error=278 files_zero_error_zero_markers=276 markers_total=23384
-TARGET SubPoseTogglePill.cs err 105 -> 0 mk 112 -> 0 clean=True sha256=4e263814c45f6180f5c2f88cb95c82721454e42286ba6c3c57aebddae813a92f bytes=13320 lines=385
+TARGET SubPoseTogglePill.cs err 105 -> 0 mk 112 -> 0 clean=True sha256=c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d bytes=14410 lines=396
 regressions=0 improvements=0 hard_markers=0 all_clean=True
+.cctor static Color palette = HYPOTHESIS (not IL-recovered; see palette_hypothesis.json and header ledger)
 
 ## Conservation
 errors: 12849 -> 12744 (delta -105, target delta -105)
