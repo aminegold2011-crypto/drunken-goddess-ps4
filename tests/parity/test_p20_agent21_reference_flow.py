@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 589,
+                "entries": 597,
                 "ticks": 153,
                 "visited_states": 15,
-                "trace_hash": "571eb369dfbe3c52",
+                "trace_hash": "a6ce4727d645f155",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 589)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 597)
         self.assertEqual(
             metrics["search"],
             {
@@ -318,13 +318,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        # Local ticks +17 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
-        # in the bar_round step stream, one extra p16 search-level event,
-        # 2 merged owner-WIP session rows and 8 a13 fix12 BustPlayer F3/F4
-        # rows (576 on the a57+a13 tree) and a18 F5 GameOver lifecycle rows
-        # (589 total on the a57+a13+a60+a18 tree).
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 618)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 620)
+        # The reference-flow driver advances one output tick per session trace
+        # row. The merged superset serves 597 rows (589 on the a57+a13+a60+a18
+        # tree + 8 decoded result-UI / LP-residual rows from a48/a55) and the
+        # wait-delay ticks are carried in source_tick, so the save/load ticks
+        # shift by +8 vs the 589-row tree (618/620 -> 626/628).
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 626)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 628)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)

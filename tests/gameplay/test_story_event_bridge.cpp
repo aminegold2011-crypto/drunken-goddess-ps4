@@ -318,7 +318,7 @@ DG_TEST(fix12_bridge_full_round_endings_recorded_is_deduplicated) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
-    DG_CHECK(round.ticks == 32ULL);
+    DG_CHECK(round.ticks == 153ULL);
     const gsearch::Catalog& catalog = gsearch::default_catalog();
     er::RuntimeState state = er::make_runtime_state(&catalog);
     er::EventRouter router;
