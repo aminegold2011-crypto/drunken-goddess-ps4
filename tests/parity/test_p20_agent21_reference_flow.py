@@ -318,12 +318,12 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        # Local ticks +8 vs the previous 618/620 pins: the fix12 F1/F2 union
+        # Local ticks +9 vs the previous 618/620 pins: the fix12 F1/F2 union
         # adds bar_round step rows over the a57+a13+a60+a18 tree (589 -> 598
         # entries, 153 ticks; the fix12a integration adds the a34 script-command
         # ordering row and refreshes the trace hash to 84d8b725fc947348).
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 626)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 628)
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 627)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 629)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)
