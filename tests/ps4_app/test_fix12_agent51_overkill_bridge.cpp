@@ -173,6 +173,14 @@ int main() {
       // default margin 10) to the runner condition state, exactly like the
       // fixed session bridge does with ctx.fam_intoxication/fam_alcohol_max.
       const dg::gameplay::scoring::ScoringHooks hooks;
+      // Original IsFamOverkill 0x144df26b0 tests the live player DrinkerStatus
+      // byte[+0x120] (0x144df273c/0x144df2763): with the player busted
+      // (BustBoth/BustPlayer) the predicate is false even at excess 112.
+      CHECK(!dg::event_runtime::apply_fam_overkill(runner.condition_state(),
+                                                   118, 6, hooks, true));
+      CHECK(!runner.condition_state().battle.fam_overkill);
+      CHECK(dg::event_runtime::apply_fam_overkill(runner.condition_state(),
+                                                  118, 6, hooks, false));
       CHECK(dg::event_runtime::apply_fam_overkill(runner.condition_state(),
                                                   118, 6, hooks));
       CHECK(runner.condition_state().battle.fam_overkill);
