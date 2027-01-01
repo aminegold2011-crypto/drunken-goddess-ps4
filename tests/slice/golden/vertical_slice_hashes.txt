@@ -1,0 +1,53 @@
+# Deterministic golden hashes/counts for the r01 vertical slice.
+# Expected run: software renderer + WAV audio sink, 120 fixed 60 Hz frames,
+# fresh output directory (missing settings => defaults), default scripted input.
+# Regenerate with:
+#   dg_vertical_slice --pack tests/fixtures/dgpack/sample.dgpack \
+#     --output-dir build/slice_golden --fresh \
+#     --emit-golden tests/slice/golden/vertical_slice_hashes.txt
+format=vertical-slice-golden-v1
+backend=software
+frames_requested=120
+frames_run=120
+ticks=120
+final_stack=title
+final_stack_depth=1
+stack_empty=false
+quit_requested=false
+gameplay_ticks=50
+placeholder_score=50.00
+events_dispatched=4
+transitions_applied=6
+input_frames_consumed=120
+pack_entries=13
+asset_hash=fb6024107f4c3ada
+trace_hash=f5f5d429bb6cd6c3
+trace_bytes=15181
+trace_lines=120
+state_trace_hash=d13972ae684b4fb0
+state_trace_entries=11
+initial_load_status=DefaultsFileMissing
+final_load_status=Loaded
+settings_saved=true
+settings_roundtrip_equal=true
+settings_file_hash=7607c6db79b38a59
+settings_file_bytes=730
+ppm_hash=6914fd8b0c1bcddf
+ppm_bytes=172815
+rgba_hash=5ee9303a8fc24995
+rgba_bytes=230400
+render_draw_calls=764
+render_triangles=1528
+render_fragments=5192724
+wav_hash=3f333b95088554db
+wav_bytes=384044
+wav_frames=96000
+wav_nonzero_samples=134232
+mixer_voices_started=6
+mixer_voices_finished=6
+mixer_peak_active_voices=2
+mixer_frames_rendered=96000
+video_opened=true
+video_uploads=31
+video_sequence_hash=184a3a0bb5aacb52
+video_last_frame=6
