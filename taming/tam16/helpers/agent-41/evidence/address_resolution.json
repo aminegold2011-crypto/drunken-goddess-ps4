@@ -1,0 +1,3532 @@
+{
+ "schema": "tam16-agent41-address-resolution/1",
+ "target": "Reception/Controllers/CommandExecutor.cs",
+ "notes": "method_not_found addresses in CommandExecutor raw388/baseline C#; fanout measured across the 388-source raw388 tree vs canonical wave-3 baseline tree; precedents are clean-baseline comments (HYPOTHESIS/inference from peers).",
+ "addresses": [
+  {
+   "address": "18032C750",
+   "ce_calls": 102,
+   "raw_files": 108,
+   "raw_calls": 748,
+   "baseline_files": 61,
+   "baseline_calls": 584,
+   "resolved_in_files": 47,
+   "resolved_files_sample": [
+    "ActionOrderManager.cs",
+    "ArinBlinkController.cs",
+    "ArinBlinkControllerSC.cs",
+    "ArinIdleTalk.cs",
+    "ArinSlapManager.cs",
+    "EnvMapAnimator.cs",
+    "GambleRoulette.cs",
+    "GaugeBar.cs",
+    "LockerMiniGame/ComicCutPopup.cs",
+    "LockerMiniGame/LockerCutscene.cs",
+    "LockerMiniGame/WomenRoomGate.cs",
+    "LogSystem.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "ActionOrderManager.cs",
+     "hunks": [
+      [
+       "@@ -380,15 +598,12 @@",
+       " \t\tvoid IEnumerator.Reset()",
+       " \t\t{",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+       "-\t\t\tNotSupportedException ex = new NotSupportedException();",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+       "-\t\t\tthrow ex;",
+       "+\t\t\tthrow new NotSupportedException();",
+       " \t\t}",
+       " \t}",
+       " ",
+       " \t[CompilerGenerated]",
+       "-\tprivate sealed class _003CConfirmRoutine_003Ed__69 : IEnumerator<object>, IEnumerator, IDisposable",
+       "-\t{",
+       "-\t\tprivate int _003C_003E1__state;",
+       "+\tprivate sealed class _003CFadeBackgroundRoutine_003Ed__74 : IEnumerator<object>, IEnumerator, IDisposable",
+       "+\t{",
+       "+\t\tpublic int _003C_003E1__state;",
+       " ",
+       " \t\tprivate object _003C_003E2__current;"
+      ],
+      [
+       "@@ -440,520 +653,39 @@",
+       " \t\tprivate bool MoveNext()",
+       " \t\t{",
+       "-\t\t\t//IL_0143: Expected I4, but got I8",
+       "-\t\t\t//IL_0015: Expected Obj, but got I4",
+       "-\t\t\t//IL_04fb: Expected I4, but got Obj",
+       "-\t\t\t//IL_012f: Expected I4, but got I8",
+       "-\t\t\t//IL_002c: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_0031: Expected Obj, but got Unknown",
+       "-\t\t\t//IL_011b: Expected I4, but got I8",
+       "-\t\t\t//IL_0048: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_004d: Expected Obj, but got Unknown",
+       "-\t\t\t//IL_00b0: Expected I4, but got I8",
+       "-\t\t\t//IL_00e9: Expected I4, but got I8",
+       "-\t\t\t//IL_0093: Expected I4, but got I8",
+       "-\t\t\tActionOrderManager actionOrderManager = _003C_003E4__this;",
+       "-\t\t\tbool flag = _003C_003E1__state == 0;",
+       "-\t\t\tbool result;",
+       "-\t\t\tif (!flag)",
+       "-\t\t\t{",
+       "-\t\t\t\tobject obj = _003C_003E1__state - 1;",
+       "-\t\t\t\tif (flag)",
+       "-\t\t\t\t{",
+       "-\t\t\t\t\t_003C_003E1__state = -1;",
+       "-\t\t\t\t\tgoto IL_02f3;",
+       "-\t\t\t\t}",
+       "-\t\t\t\tobject obj2 = obj - 1;",
+       "-\t\t\t\tif (flag)",
+       "-\t\t\t\t{",
+       "-\t\t\t\t\t_003C_003E1__state = -1;"
+      ]
+     ]
+    },
+    {
+     "file": "ArinBlinkController.cs",
+     "hunks": [
+      [
+       "@@ -10,74 +5,4 @@",
+       " public class ArinBlinkController : MonoBehaviour",
+       " {",
+       "-\t[CompilerGenerated]",
+       "-\tprivate sealed class _003CBlinkLoop_003Ed__16 : IEnumerator<object>, IEnumerator, IDisposable",
+       "-\t{",
+       "-\t\tprivate int _003C_003E1__state;",
+       "-",
+       "-\t\tprivate object _003C_003E2__current;",
+       "-",
+       "-\t\tpublic ArinBlinkController _003C_003E4__this;",
+       "-",
+       "-\t\tobject IEnumerator<object>.Current",
+       "-\t\t{",
+       "-\t\t\t[DebuggerHidden]",
+       "-\t\t\tget",
+       "-\t\t\t{",
+       "-\t\t\t\treturn _003C_003E2__current;",
+       "-\t\t\t}",
+       "-\t\t}",
+       "-",
+       "-\t\tobject IEnumerator.Current",
+       "-\t\t{",
+       "-\t\t\t[DebuggerHidden]",
+       "-\t\t\tget",
+       "-\t\t\t{",
+       "-\t\t\t\treturn _003C_003E2__current;",
+       "-\t\t\t}",
+       "-\t\t}",
+       "-"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 747,
+     "method_start": 745,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 749,
+     "method_start": 745,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 1002,
+     "method_start": 1000,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 1004,
+     "method_start": 1000,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 1154,
+     "method_start": 1152,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 1156,
+     "method_start": 1152,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 1359,
+     "method_start": 1357,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 1361,
+     "method_start": 1357,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 1553,
+     "method_start": 1551,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 1555,
+     "method_start": 1551,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 1766,
+     "method_start": 1764,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 1768,
+     "method_start": 1764,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 1953,
+     "method_start": 1951,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 1955,
+     "method_start": 1951,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 2087,
+     "method_start": 2085,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 2089,
+     "method_start": 2085,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 2295,
+     "method_start": 2293,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 2297,
+     "method_start": 2293,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 2384,
+     "method_start": 2382,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 2386,
+     "method_start": 2382,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 2518,
+     "method_start": 2516,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 2520,
+     "method_start": 2516,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 2682,
+     "method_start": 2680,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 2684,
+     "method_start": 2680,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 2860,
+     "method_start": 2858,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 2862,
+     "method_start": 2858,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 2994,
+     "method_start": 2992,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 2996,
+     "method_start": 2992,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 3183,
+     "method_start": 3181,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 3185,
+     "method_start": 3181,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 3497,
+     "method_start": 3495,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 3499,
+     "method_start": 3495,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 3756,
+     "method_start": 3754,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 3758,
+     "method_start": 3754,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 3963,
+     "method_start": 3961,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 3965,
+     "method_start": 3961,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 4130,
+     "method_start": 4128,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 4132,
+     "method_start": 4128,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 4215,
+     "method_start": 4213,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 4217,
+     "method_start": 4213,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 4450,
+     "method_start": 4448,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 4452,
+     "method_start": 4448,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 4618,
+     "method_start": 4616,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 4620,
+     "method_start": 4616,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 4809,
+     "method_start": 4807,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 4811,
+     "method_start": 4807,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 5132,
+     "method_start": 5130,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 5134,
+     "method_start": 5130,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 5347,
+     "method_start": 5345,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 5349,
+     "method_start": 5345,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 5456,
+     "method_start": 5454,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 5458,
+     "method_start": 5454,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 5641,
+     "method_start": 5639,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 5643,
+     "method_start": 5639,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 5933,
+     "method_start": 5931,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 5935,
+     "method_start": 5931,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 6054,
+     "method_start": 6052,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 6056,
+     "method_start": 6052,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 6132,
+     "method_start": 6130,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 6134,
+     "method_start": 6130,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 6259,
+     "method_start": 6257,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 6261,
+     "method_start": 6257,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 6428,
+     "method_start": 6426,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 6430,
+     "method_start": 6426,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 6605,
+     "method_start": 6603,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 6607,
+     "method_start": 6603,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 6816,
+     "method_start": 6814,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 6818,
+     "method_start": 6814,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 7017,
+     "method_start": 7015,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 7019,
+     "method_start": 7015,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 7122,
+     "method_start": 7120,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 7124,
+     "method_start": 7120,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 7435,
+     "method_start": 7433,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 7437,
+     "method_start": 7433,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 7585,
+     "method_start": 7583,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 7587,
+     "method_start": 7583,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 7697,
+     "method_start": 7695,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 7699,
+     "method_start": 7695,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 8036,
+     "method_start": 8034,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 8038,
+     "method_start": 8034,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 8353,
+     "method_start": 8351,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 8355,
+     "method_start": 8351,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 8712,
+     "method_start": 8710,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 8714,
+     "method_start": 8710,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 8871,
+     "method_start": 8869,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 8873,
+     "method_start": 8869,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 9059,
+     "method_start": 9057,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 9061,
+     "method_start": 9057,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 9221,
+     "method_start": 9219,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 9223,
+     "method_start": 9219,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 9410,
+     "method_start": 9408,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 9412,
+     "method_start": 9408,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 9494,
+     "method_start": 9492,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 9496,
+     "method_start": 9492,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 9674,
+     "method_start": 9672,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 9676,
+     "method_start": 9672,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 9798,
+     "method_start": 9796,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 9800,
+     "method_start": 9796,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 9925,
+     "method_start": 9923,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 9927,
+     "method_start": 9923,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    },
+    {
+     "line": 10077,
+     "method_start": 10075,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "void IEnumerator.Reset()",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");"
+     ]
+    },
+    {
+     "line": 10079,
+     "method_start": 10075,
+     "method": "void IEnumerator.Reset()",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "NotSupportedException ex = new NotSupportedException();",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C750\");",
+      "throw ex;",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "1804332D0",
+   "ce_calls": 12,
+   "raw_files": 2,
+   "raw_calls": 13,
+   "baseline_files": 1,
+   "baseline_calls": 12,
+   "resolved_in_files": 1,
+   "resolved_files_sample": [
+    "Reception/UI/CommandBox.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "Reception/UI/CommandBox.cs",
+     "hunks": [
+      [
+       "@@ -659,163 +404,106 @@",
+       " \t\tprivate void ScrollToButton(CommandButton btn)",
+       " \t\t{",
+       "-\t\t\t//IL_0082: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_0087: Expected Obj, but got Unknown",
+       "-\t\t\t//IL_015d: Invalid comparison between F4 and Obj",
+       "-\t\t\tif (!(btn != null) || !(this.scrollRect != null))",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}",
+       "-\t\t\tScrollRect scrollRect = this.scrollRect;",
+       "+\t\t\tif (btn == null || scrollRect == null)",
+       "+\t\t\t{",
+       "+\t\t\t\treturn;",
+       "+\t\t\t}",
+       " \t\t\tRectTransform component = btn.GetComponent<RectTransform>();",
+       " \t\t\tVector2 anchoredPosition = component.anchoredPosition;",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [181F44D70]\");",
+       "-\t\t\tobject obj2 = default;",
+       "-\t\t\tobject obj = obj2 ^ 0;",
+       "+\t\t\tfloat buttonTop = 0f - anchoredPosition.y;",
+       " \t\t\tRect rect = component.rect;",
+       "-\t\t\tScrollRect scrollRect2 = this.scrollRect;",
+       "-\t\t\tfloat num = rect.m_Height + (float)obj;",
+       "-\t\t\tRect rect2 = scrollRect2.m_Viewport.rect;",
+       "-\t\t\tRect rect3 = scrollRect.m_Content.rect;",
+       "-\t\t\tif (!(rect2.m_Height < rect3.m_Height))",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 5236,
+     "method_start": 5184,
+     "method": "private bool MoveNext()",
+     "context": [
+      "_003C_003Ec__DisplayClass174_0 obj7 = _003C_003E8__1;",
+      "obj7.chosenPart = null;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj8 = default;",
+      "bool flag2 = obj8 != null;"
+     ]
+    },
+    {
+     "line": 10366,
+     "method_start": 10206,
+     "method": "public Reaction ExecuteOutfit(string commandId, OutfitState targetState)",
+     "context": [
+      "if ((nint)tier <= (nint)0)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj6 = default;",
+      "if (!(obj6 != null))"
+     ]
+    },
+    {
+     "line": 11717,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (gameState8.obedienceLevel <= 29)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj14 = default;",
+      "if (obj14 != null)"
+     ]
+    },
+    {
+     "line": 11904,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "return Reaction.Performed;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj49 = default;",
+      "bool flag16 = obj49 != null;"
+     ]
+    },
+    {
+     "line": 11911,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "string message3 = $\"[ExecuteOrder] Strained - ChoiceUI.Instance={arg}\";",
+      "Debug.Log(message3);",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj50 = default;",
+      "if (!(obj50 != null))"
+     ]
+    },
+    {
+     "line": 12155,
+     "method_start": 12082,
+     "method": "public void ExecuteOrder_PushOut(string commandId)",
+     "context": [
+      "if ((nint)obj5 <= 0)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj6 = default;",
+      "if (!(obj6 != null))"
+     ]
+    },
+    {
+     "line": 12418,
+     "method_start": 12324,
+     "method": "public void ExecuteOrder_AnalClench()",
+     "context": [
+      "if ((nint)obj6 <= 0)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj7 = default;",
+      "if (obj7 != null)"
+     ]
+    },
+    {
+     "line": 16707,
+     "method_start": 16617,
+     "method": "public void ExecuteOrder_AssShake()",
+     "context": [
+      "if ((nint)obj6 <= 0)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj7 = default;",
+      "if (!(obj7 != null))"
+     ]
+    },
+    {
+     "line": 17187,
+     "method_start": 17113,
+     "method": "public void ExecuteOrder_ParadeRest()",
+     "context": [
+      "if ((nint)obj5 <= 0)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj6 = default;",
+      "if (!(obj6 != null))"
+     ]
+    },
+    {
+     "line": 17422,
+     "method_start": 17346,
+     "method": "public void ExecuteOrder_FellatioAccept()",
+     "context": [
+      "if ((nint)obj5 <= 0)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj6 = default;",
+      "if (obj6 != null)"
+     ]
+    },
+    {
+     "line": 17700,
+     "method_start": 17682,
+     "method": "public void TryRunFellatioCompanionRound(string commandId)",
+     "context": [
+      "return;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "UnityEngine.Object obj = default;",
+      "if (obj != null)"
+     ]
+    },
+    {
+     "line": 17704,
+     "method_start": 17682,
+     "method": "public void TryRunFellatioCompanionRound(string commandId)",
+     "context": [
+      "if (obj != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804332D0\");",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v272 @ rax_v49+58]\");",
+      "if ((nint)0 != 0)"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "180427E70",
+   "ce_calls": 10,
+   "raw_files": 2,
+   "raw_calls": 11,
+   "baseline_files": 1,
+   "baseline_calls": 10,
+   "resolved_in_files": 1,
+   "resolved_files_sample": [
+    "Reception/UI/TopInfoUI.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "Reception/UI/TopInfoUI.cs",
+     "hunks": [
+      [
+       "@@ -181,51 +167,28 @@",
+       " \t\t\tif (OngoingCommandRunner.Instance != null)",
+       " \t\t\t{",
+       "-\t\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+       "-\t\t\t\tobject obj = default;",
+       "-\t\t\t\tif (obj != null)",
+       "-\t\t\t\t{",
+       "-\t\t\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433350\");",
+       "-\t\t\t\t\tobject obj2 = default;",
+       "-\t\t\t\t\tif (obj2 != null)",
+       "-\t\t\t\t\t{",
+       "-\t\t\t\t\t\tfloat num = secondsConsumed + steadyDebt;",
+       "-\t\t\t\t\t\tsteadyDebt = num;",
+       "-\t\t\t\t\t\treturn;",
+       "-\t\t\t\t\t}",
+       "-\t\t\t\t}",
+       "-\t\t\t}",
+       "-\t\t\tburstSpeed = (burstRemaining = secondsConsumed + burstRemaining);",
+       "-\t\t}",
+       "-",
+       "-\t\tprivate unsafe void Update()",
+       "-\t\t{",
+       "-\t\t\t//IL_0239: Expected I, but got Obj",
+       "-\t\t\t//IL_0249: Expected Obj, but got I",
+       "-\t\t\t//IL_03be: Expected Obj, but got I4",
+       "-\t\t\t//IL_06a7: Expected Obj, but got I4",
+       "-\t\t\t//IL_03b0: Expected Obj, but got I4",
+       "-\t\t\t//IL_05fa: Expected VT, but got F4",
+       "-\t\t\t//IL_049d: Expected F4, but got I4",
+       "-\t\t\t//IL_03a2: Expected Obj, but got I4"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [
+    {
+     "file": "Reception/UI/TopInfoUI.cs",
+     "line": 169,
+     "comment": "// Recovered IL has two unresolved calls here: @180427E70 (consistent with",
+     "context": [
+      "{",
+      "// Recovered IL has two unresolved calls here: @180427E70 (consistent with",
+      "// OngoingCommandRunner.IsRunning, same target before Stop() in CommandExecutor)",
+      "// and @180433350 (consistent with Mathf.Approximately, unresolved the same way in"
+     ]
+    }
+   ],
+   "ce_call_sites": [
+    {
+     "line": 1923,
+     "method_start": 1816,
+     "method": "private bool MoveNext()",
+     "context": [
+      "if (OngoingCommandRunner.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj13 = default;",
+      "if (obj13 != null)"
+     ]
+    },
+    {
+     "line": 2758,
+     "method_start": 2730,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "goto IL_04a9;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj = default;",
+      "if (obj != null)"
+     ]
+    },
+    {
+     "line": 2778,
+     "method_start": 2730,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "goto IL_04a9;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj2 = default;",
+      "if (obj2 != null)"
+     ]
+    },
+    {
+     "line": 3315,
+     "method_start": 3235,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "goto IL_07b8;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj12 = default;",
+      "bool flag5 = obj12 == null;"
+     ]
+    },
+    {
+     "line": 3392,
+     "method_start": 3235,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "goto IL_07b8;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj17 = default;",
+      "if (obj17 != null)"
+     ]
+    },
+    {
+     "line": 4328,
+     "method_start": 4263,
+     "method": "private bool MoveNext()",
+     "context": [
+      "if (OngoingCommandRunner.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj3 = default;",
+      "if (obj3 != null)"
+     ]
+    },
+    {
+     "line": 4342,
+     "method_start": 4263,
+     "method": "private bool MoveNext()",
+     "context": [
+      "if (OngoingCommandRunner.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj4 = default;",
+      "if (obj4 != null)"
+     ]
+    },
+    {
+     "line": 15343,
+     "method_start": 15339,
+     "method": "public void StopOngoingCommand()",
+     "context": [
+      "if (OngoingCommandRunner.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj = default;",
+      "if (obj != null)"
+     ]
+    },
+    {
+     "line": 16197,
+     "method_start": 16130,
+     "method": "public void StopMasturbationPart(string stopCommandId)",
+     "context": [
+      "return;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj = default;",
+      "if (obj == null)"
+     ]
+    },
+    {
+     "line": 17461,
+     "method_start": 17455,
+     "method": "private unsafe void ForceEndSexForFellatio(GameState state)",
+     "context": [
+      "if (OngoingCommandRunner.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180427E70\");",
+      "object obj = default;",
+      "if (obj != null)"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "1803EDE40",
+   "ce_calls": 7,
+   "raw_files": 24,
+   "raw_calls": 57,
+   "baseline_files": 14,
+   "baseline_calls": 32,
+   "resolved_in_files": 10,
+   "resolved_files_sample": [
+    "ActionOrderManager.cs",
+    "IntensityBadge.cs",
+    "Lobby/DateSkip/CalendarGridUI.cs",
+    "LobbyUIManager.cs",
+    "LockerMiniGame/MazePath.cs",
+    "PussyCutNarration.cs",
+    "Reception/UI/StatusHeartsUI.cs",
+    "TargetManager.cs",
+    "TimeGaugeUI.cs",
+    "WRMY/Lobby/XwitterPage.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "ActionOrderManager.cs",
+     "hunks": [
+      [
+       "@@ -2687,40 +1399,48 @@",
+       " \t\tGameObject gameObject = rejectChanceText.gameObject;",
+       " \t\tgameObject.SetActive(flag2);",
+       "-\t\tif (flag2)",
+       "-\t\t{",
+       "-\t\t\tList<int> list2 = MassageIndices(allInfos);",
+       "-\t\t\tConverter<int, MassageActionInfo> converter = (int i) => (MassageActionInfo)((allInfos != null) ? ((object)allInfos[i]) : ((object)new NullReferenceException()));",
+       "-\t\t\tList<MassageActionInfo> actions = list2.ConvertAll(converter);",
+       "-\t\t\tMassageStateManager massageStateManager = MassageStateManager.Instance;",
+       "-\t\t\tList<MassageActionInfo> awakeActions = MassageRejection.GetAwakeActions(actions, massageStateManager.State, out var awakeIndex);",
+       "-\t\t\tfloat num2;",
+       "-\t\t\tif (awakeActions._size == 0)",
+       "-\t\t\t{",
+       "-\t\t\t\tnum2 = 0f;",
+       "-\t\t\t\tobject obj = (object)(&awakeIndex);",
+       "+\t\tif (!flag2)",
+       "+\t\t{",
+       "+\t\t\treturn;",
+       "+\t\t}",
+       "+\t\tList<int> list2 = MassageIndices(allInfos);",
+       "+\t\tList<MassageActionInfo> actions = list2.ConvertAll((int i) => allInfos[i]);",
+       "+\t\tMassageStateManager stateManager = MassageStateManager.Instance;",
+       "+\t\tList<MassageActionInfo> awakeActions = MassageRejection.GetAwakeActions(actions, stateManager.State, out var awakeIndex);",
+       "+\t\tfloat percent;",
+       "+\t\tif (awakeActions.Count == 0)",
+       "+\t\t{",
+       "+\t\t\tpercent = 0f;",
+       "+\t\t}",
+       "+\t\telse",
+       "+\t\t{"
+      ]
+     ]
+    },
+    {
+     "file": "IntensityBadge.cs",
+     "hunks": [
+      [
+       "@@ -6,436 +4,86 @@",
+       " public static class IntensityBadge",
+       " {",
+       "-\tprivate static readonly Color Mild;",
+       "+\tprivate static readonly Color Mild = new Color(0.55f, 0.80f, 0.95f, 1f);",
+       " ",
+       "-\tprivate static readonly Color Edge;",
+       "+\tprivate static readonly Color Edge = new Color(1f, 0.72f, 0.30f, 1f);",
+       " ",
+       "-\tprivate static readonly Color Hot;",
+       "+\tprivate static readonly Color Hot = new Color(1f, 0.32f, 0.38f, 1f);",
+       " ",
+       "-\tpublic unsafe static Color ColorFor(int level)",
+       "+\tpublic static Color ColorFor(int level)",
+       " \t{",
+       "-\t\t//IL_00e5: Expected F4, but got VT",
+       "-\t\t//IL_00e0: Expected native int or pointer, but got VT",
+       "-\t\t//IL_0097: Expected Obj, but got I4",
+       "-\t\t//IL_00cd: Expected native int or pointer, but got VT",
+       "-\t\t//IL_0084: Expected F4, but got VT",
+       "-\t\t//IL_007f: Expected native int or pointer, but got VT",
+       "-\t\tColor color = default;",
+       "-\t\tif (level > 3)",
+       "+\t\tif (level <= 3)",
+       " \t\t{",
+       "-\t\t\tif (level >= 7)",
+       "-\t\t\t{",
+       "-\t\t\t\t((Color*)(nint)color)->r = (float)Hot;",
+       "-\t\t\t\treturn color;",
+       "-\t\t\t}"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [
+    {
+     "file": "ActionOrderManager.cs",
+     "line": 1420,
+     "comment": "// HYPOTHESIS: recovered IL lost the call @1803EDE40 feeding the boxed {1} argument; Mathf.RoundToInt(percent) is the best-fit integer conversion for the \"{0} : {1}%\" label.",
+     "context": [
+      "string text = LanguageManager.GetText(\"reject_chance_label\");",
+      "// HYPOTHESIS: recovered IL lost the call @1803EDE40 feeding the boxed {1} argument; Mathf.RoundToInt(percent) is the best-fit integer conversion for the \"{0} : {1}%\" label.",
+      "string text2 = string.Format(\"{0} : {1}%\", text, Mathf.RoundToInt(percent));",
+      "rejectChanceText.text = text2;"
+     ]
+    },
+    {
+     "file": "LockerMiniGame/MazePath.cs",
+     "line": 9,
+     "comment": "// The unresolved call target @1803EDE40 in Build is Mathf.RoundToInt(float)",
+     "context": [
+      "// Reconstructed from recovered Assembly-CSharp.dll IL (RVA 0x141ec4..0x1432c0).",
+      "// The unresolved call target @1803EDE40 in Build is Mathf.RoundToInt(float)",
+      "// (result used as int texture-rect width/height/x/y and threshold 1..254).",
+      "[RequireComponent(typeof(Image))]"
+     ]
+    },
+    {
+     "file": "PussyCutNarration.cs",
+     "line": 140,
+     "comment": "// HYPOTHESIS: lost call target @1803EDE40 is Mathf.RoundToInt(float).",
+     "context": [
+      "int fontSize = narration.fontSize;",
+      "// HYPOTHESIS: lost call target @1803EDE40 is Mathf.RoundToInt(float).",
+      "int size = Mathf.RoundToInt((float)fontSize * 0.8f);",
+      "string text = LanguageManager.GetText(\"pussy_state_title\");"
+     ]
+    }
+   ],
+   "ce_call_sites": [
+    {
+     "line": 6391,
+     "method_start": 6315,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "float num = (float)tier * 1.2f;",
+      "float num2 = 30f - num;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1803EDE40\");",
+      "GameState gameState6 = state;",
+      "bool flag = (nint)state < 0;"
+     ]
+    },
+    {
+     "line": 6558,
+     "method_start": 6480,
+     "method": "private bool MoveNext()",
+     "context": [
+      "float num = (float)gameState4.obedienceLevel * 1.2f;",
+      "float num2 = 30f - num;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1803EDE40\");",
+      "GameState gameState5 = _003Cstate_003E5__2;",
+      "bool flag = (nint)_003Cstate_003E5__2 < 0;"
+     ]
+    },
+    {
+     "line": 6755,
+     "method_start": 6663,
+     "method": "private bool MoveNext()",
+     "context": [
+      "float num = (float)gameState4.obedienceLevel * 1.2f;",
+      "float num2 = 30f - num;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1803EDE40\");",
+      "GameState gameState5 = _003Cstate_003E5__2;",
+      "bool flag3 = (nint)_003Cstate_003E5__2 < 0;"
+     ]
+    },
+    {
+     "line": 6955,
+     "method_start": 6876,
+     "method": "private bool MoveNext()",
+     "context": [
+      "float num = (float)gameState5.obedienceLevel * 1.2f;",
+      "float num2 = 30f - num;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1803EDE40\");",
+      "GameState gameState6 = state;",
+      "bool flag3 = (nint)state < 0;"
+     ]
+    },
+    {
+     "line": 12827,
+     "method_start": 12817,
+     "method": "private string BuildRefuseDeltaSuffix(GameState state, int arBefore, int expBefore, float orgBefore)",
+     "context": [
+      "float num = state.orgasm - (float)obj;",
+      "object obj2 = state.arousal - arBefore;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1803EDE40\");",
+      "int num2 = default;",
+      "object obj3 = state.obedienceExp - num2;"
+     ]
+    },
+    {
+     "line": 15490,
+     "method_start": 15392,
+     "method": "private void OnSexTick()",
+     "context": [
+      "gameStateManager.State.AddOrgasm(baseAmount);",
+      "float num6 = num * 9f;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1803EDE40\");",
+      "object obj5 = default;",
+      "string text = (string)(gameState.cumshotGauge + obj5);"
+     ]
+    },
+    {
+     "line": 15532,
+     "method_start": 15392,
+     "method": "private void OnSexTick()",
+     "context": [
+      "int num7 = UnityEngine.Random.Range(5, 11);",
+      "float num8 = (float)num7 * num;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1803EDE40\");",
+      "num6 = SuspicionCalc.CalculateMasturbationSuspicion(baseAmount2, guestGameState, gameStateManager.State);",
+      "if (guestGameState.isOccupied)"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "18041E250",
+   "ce_calls": 7,
+   "raw_files": 2,
+   "raw_calls": 8,
+   "baseline_files": 1,
+   "baseline_calls": 7,
+   "resolved_in_files": 1,
+   "resolved_files_sample": [
+    "Reception/UI/CommandBox.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "Reception/UI/CommandBox.cs",
+     "hunks": [
+      [
+       "@@ -659,163 +404,106 @@",
+       " \t\tprivate void ScrollToButton(CommandButton btn)",
+       " \t\t{",
+       "-\t\t\t//IL_0082: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_0087: Expected Obj, but got Unknown",
+       "-\t\t\t//IL_015d: Invalid comparison between F4 and Obj",
+       "-\t\t\tif (!(btn != null) || !(this.scrollRect != null))",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}",
+       "-\t\t\tScrollRect scrollRect = this.scrollRect;",
+       "+\t\t\tif (btn == null || scrollRect == null)",
+       "+\t\t\t{",
+       "+\t\t\t\treturn;",
+       "+\t\t\t}",
+       " \t\t\tRectTransform component = btn.GetComponent<RectTransform>();",
+       " \t\t\tVector2 anchoredPosition = component.anchoredPosition;",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [181F44D70]\");",
+       "-\t\t\tobject obj2 = default;",
+       "-\t\t\tobject obj = obj2 ^ 0;",
+       "+\t\t\tfloat buttonTop = 0f - anchoredPosition.y;",
+       " \t\t\tRect rect = component.rect;",
+       "-\t\t\tScrollRect scrollRect2 = this.scrollRect;",
+       "-\t\t\tfloat num = rect.m_Height + (float)obj;",
+       "-\t\t\tRect rect2 = scrollRect2.m_Viewport.rect;",
+       "-\t\t\tRect rect3 = scrollRect.m_Content.rect;",
+       "-\t\t\tif (!(rect2.m_Height < rect3.m_Height))",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 11425,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (!(commandId != \"order.parade_rest\"))",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18041E250\");",
+      "object obj = default;",
+      "if (obj != null)"
+     ]
+    },
+    {
+     "line": 11432,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if ((nint)0 != 0)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18041E250\");",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v166 @ rax_v107+20]\");",
+      "if (((GameState)0).HasGuestAtCounter())"
+     ]
+    },
+    {
+     "line": 11436,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (((GameState)0).HasGuestAtCounter())",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18041E250\");",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v167 @ rax_v109+20]\");",
+      "object obj2 = 0;"
+     ]
+    },
+    {
+     "line": 11442,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if ((nint)0 == 5)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18041E250\");",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v169 @ rax_v111+20]\");",
+      "GameState gameState = (GameState)0;"
+     ]
+    },
+    {
+     "line": 11476,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (cmd2 != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18041E250\");",
+      "object obj3 = default;",
+      "GameState gameState2;"
+     ]
+    },
+    {
+     "line": 11702,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (gameState7.currentDanaPose == DanaPose.C)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18041E250\");",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v175 @ rax_v36+20]\");",
+      "GameState gs = (GameState)0;"
+     ]
+    },
+    {
+     "line": 14313,
+     "method_start": 14272,
+     "method": "public unsafe void ExecuteTouch(string commandId)",
+     "context": [
+      "return;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18041E250\");",
+      "object obj = default;",
+      "if (obj == null)"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "18032B9C0",
+   "ce_calls": 7,
+   "raw_files": 89,
+   "raw_calls": 534,
+   "baseline_files": 64,
+   "baseline_calls": 404,
+   "resolved_in_files": 25,
+   "resolved_files_sample": [
+    "ActionListPanel.cs",
+    "ActionOrderManager.cs",
+    "CharacterInteractionMenu.cs",
+    "IntensityBadge.cs",
+    "Letterbox16x9.cs",
+    "Lobby/DateSkip/CalendarGridUI.cs",
+    "LobbyUIManager.cs",
+    "LogSystem.cs",
+    "MTimingBar.cs",
+    "PointerOver3.cs",
+    "PussyCutNarration.cs",
+    "Reception/Controllers/ReceptionDebugInitializer.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "ActionListPanel.cs",
+     "hunks": [
+      [
+       "@@ -532,366 +266,40 @@",
+       " \t}",
+       " ",
+       "-\tprivate unsafe void BuildFooterButton()",
+       "-\t{",
+       "-\t\t//IL_0045: Expected VT, but got Obj",
+       "-\t\t//IL_0070: Expected VT, but got Obj",
+       "-\t\t//IL_0108: Expected VT, but got Obj",
+       "-\t\t//IL_00a3: Expected I, but got Obj",
+       "-\t\t//IL_00b3: Expected Obj, but got I",
+       "-\t\t//IL_00d9: Expected VT, but got Obj",
+       "-\t\t//IL_019b: Expected VT, but got Obj",
+       "-\t\t//IL_0136: Expected I, but got Obj",
+       "-\t\t//IL_0146: Expected Obj, but got I",
+       "-\t\t//IL_022e: Expected VT, but got Obj",
+       "-\t\t//IL_01c9: Expected I, but got Obj",
+       "-\t\t//IL_01d9: Expected Obj, but got I",
+       "-\t\t//IL_02fb: Expected VT, but got Obj",
+       "-\t\t//IL_025c: Expected I, but got Obj",
+       "-\t\t//IL_026c: Expected Obj, but got I",
+       "-\t\t//IL_0334: Expected Obj, but got I",
+       "-\t\t//IL_0344: Expected VT, but got Obj",
+       "-\t\t//IL_035a: Expected I, but got Obj",
+       "-\t\t//IL_037a: Expected Obj, but got I",
+       "-\t\t//IL_041c: Expected VT, but got Obj",
+       "-\t\t//IL_0457: Expected VT, but got Obj",
+       "-\t\t//IL_09b2: Expected I, but got Obj",
+       "-\t\t//IL_0529: Expected Obj, but got I",
+       "-\t\t//IL_0536: Expected VT, but got Obj",
+       "-\t\t//IL_054c: Expected I, but got Obj"
+      ],
+      [
+       "@@ -948,1777 +350,188 @@",
+       " \tprivate void RefreshLevel(string partKey)",
+       " \t{",
+       "-\t\t//IL_0123: Expected F4, but got I4",
+       " \t\tint level = MassageProgress.GetLevel(partKey);",
+       "-\t\tstring format;",
+       "-\t\tif (MassageProgress.IsMaxLevel(partKey))",
+       "-\t\t{",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");",
+       "-\t\t\tformat = \"Lv.{0} MAX\";",
+       "-\t\t}",
+       "-\t\telse",
+       "-\t\t{",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");",
+       "-\t\t\tformat = \"Lv.{0}\";",
+       "-\t\t}",
+       "-\t\tobject arg = default;",
+       "-\t\tstring text = string.Format(format, arg);",
+       "-\t\tlevelLabel.text = text;",
+       "-\t\tFont currentFont = LanguageManager.GetCurrentFont();",
+       "-\t\tif (currentFont != null)",
+       "-\t\t{",
+       "-\t\t\tlevelLabel.font = currentFont;",
+       "+\t\tstring format = MassageProgress.IsMaxLevel(partKey) ? \"Lv.{0} MAX\" : \"Lv.{0}\";",
+       "+\t\tlevelLabel.text = string.Format(format, level);",
+       "+\t\tFont font = LanguageManager.GetCurrentFont();",
+       "+\t\tif (font != null)",
+       "+\t\t{",
+       "+\t\t\tlevelLabel.font = font;",
+       " \t\t}"
+      ]
+     ]
+    },
+    {
+     "file": "ActionOrderManager.cs",
+     "hunks": [
+      [
+       "@@ -1716,574 +1048,95 @@",
+       " \t\tif (reloadButton != null)",
+       " \t\t{",
+       "-\t\t\tGameObject gameObject = reloadButton.gameObject;",
+       "-\t\t\tgameObject.SetActive(visible);",
+       "+\t\t\treloadButton.gameObject.SetActive(visible);",
+       " \t\t}",
+       " \t\tif (confirmButton != null)",
+       " \t\t{",
+       "-\t\t\tGameObject gameObject2 = confirmButton.gameObject;",
+       "-\t\t\tgameObject2.SetActive(visible);",
+       "-\t\t}",
+       "-\t}",
+       "-",
+       "-\tpublic unsafe List<string> GetSelectedParts()",
+       "-\t{",
+       "-\t\t//IL_0031: Expected VT, but got Ref",
+       "-\t\t//IL_0056: Expected VT, but got Ref",
+       "-\t\t//IL_0091: Expected VT, but got Obj",
+       "-\t\t//IL_00fe: Expected Obj, but got I",
+       "+\t\t\tconfirmButton.gameObject.SetActive(visible);",
+       "+\t\t}",
+       "+\t}",
+       "+",
+       "+\tpublic List<string> GetSelectedParts()",
+       "+\t{",
+       " \t\tList<string> list = new List<string>();",
+       "-\t\tList<MassageActionInfo> infos = GetInfos(selectedKeys);",
+       "-\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18101C140\");",
+       "-\t\tnint num = 0;"
+      ],
+      [
+       "@@ -3499,385 +1871,112 @@",
+       " \t\t}",
+       " \t\tList<MassageActionInfo> infos = GetInfos(selectedKeys);",
+       "-\t\tList<MassageActionInfo> infos2 = infos;",
+       "-\t\tList<int> list = MassageIndices(infos2);",
+       "-\t\tConverter<int, MassageActionInfo> converter = (int i) => (MassageActionInfo)((infos2 != null) ? ((object)infos2[i]) : ((object)new NullReferenceException()));",
+       "-\t\tList<MassageActionInfo> actions = list.ConvertAll(converter);",
+       "-\t\tLocalizedText[] array = orderTexts;",
+       "-\t\tint num = 0;",
+       "-\t\tobject obj = 0;",
+       "-\t\tfor (int num2 = 0; num2 < array.Length; array = orderTexts, num++, num2 = num)",
+       "-\t\t{",
+       "-\t\t\tLocalizedText[] array2 = orderTexts;",
+       "-\t\t\tUnityEngine.Object obj2;",
+       "-\t\t\tif (array2[num] != null)",
+       "-\t\t\t{",
+       "-\t\t\t\tLocalizedText[] array3 = orderTexts;",
+       "-\t\t\t\tText component = array3[num].GetComponent<Text>();",
+       "-\t\t\t\tobj2 = component;",
+       "+\t\tList<int> list = MassageIndices(infos);",
+       "+\t\tList<MassageActionInfo> actions = list.ConvertAll((int i) => infos[i]);",
+       "+\t\tfor (int i = 0; i < orderTexts.Length; i++)",
+       "+\t\t{",
+       "+\t\t\tText text = ((orderTexts[i] != null) ? orderTexts[i].GetComponent<Text>() : null);",
+       "+\t\t\tif (text == null)",
+       "+\t\t\t{",
+       "+\t\t\t\tcontinue;",
+       "+\t\t\t}",
+       "+\t\t\tint num = list.IndexOf(i);",
+       "+\t\t\tColor color;"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [
+    {
+     "file": "WRMY/Lobby/ChatStageBox.cs",
+     "line": 60,
+     "comment": "// (unresolved call notes @180002430 / @18032B9C0 / psrldq) around the",
+     "context": [
+      "// HYPOTHESIS: Cpp2IL lost the IEnumerator.MoveNext/Current call targets",
+      "// (unresolved call notes @180002430 / @18032B9C0 / psrldq) around the",
+      "// _standing.GetEnumerator() loop. The surviving checks operate on each",
+      "// child Transform: activeInHierarchy, name longer than cast, case-insensitive"
+     ]
+    }
+   ],
+   "ce_call_sites": [
+    {
+     "line": 11770,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "{",
+      "nint num = (nint)array2;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032B9C0\");",
+      "object obj16 = default;",
+      "if (obj16 == null)"
+     ]
+    },
+    {
+     "line": 11787,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v2624 @ rdx_v148 (Il2CppClass<System.Object[]>)+40]\");",
+      "object obj19 = 0;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032B9C0\");",
+      "object obj20 = default;",
+      "bool flag10 = obj20 == null;"
+     ]
+    },
+    {
+     "line": 11806,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v2689 @ rdx_v146 (Il2CppClass<System.Object[]>)+40]\");",
+      "object obj24 = 0;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032B9C0\");",
+      "object obj25 = default;",
+      "bool flag11 = obj25 == null;"
+     ]
+    },
+    {
+     "line": 11825,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v2784 @ rdx_v144 (Il2CppClass<System.Object[]>)+40]\");",
+      "object obj29 = 0;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032B9C0\");",
+      "object obj30 = default;",
+      "bool flag12 = obj30 == null;"
+     ]
+    },
+    {
+     "line": 11844,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v2851 @ rdx_v142 (Il2CppClass<System.Object[]>)+40]\");",
+      "object obj34 = 0;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032B9C0\");",
+      "object obj35 = default;",
+      "bool flag13 = obj35 == null;"
+     ]
+    },
+    {
+     "line": 11863,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v2895 @ rdx_v140 (Il2CppClass<System.Object[]>)+40]\");",
+      "object obj39 = 0;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032B9C0\");",
+      "object obj40 = default;",
+      "bool flag14 = obj40 == null;"
+     ]
+    },
+    {
+     "line": 11882,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [v2923 @ rdx_v138 (Il2CppClass<System.Object[]>)+40]\");",
+      "object obj45 = 0;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032B9C0\");",
+      "object obj46 = default;",
+      "bool flag15 = obj46 == null;"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "18032C370",
+   "ce_calls": 7,
+   "raw_files": 80,
+   "raw_calls": 511,
+   "baseline_files": 59,
+   "baseline_calls": 390,
+   "resolved_in_files": 21,
+   "resolved_files_sample": [
+    "ActionListPanel.cs",
+    "ActionOrderManager.cs",
+    "IntensityBadge.cs",
+    "Letterbox16x9.cs",
+    "Lobby/DateSkip/CalendarGridUI.cs",
+    "LobbyUIManager.cs",
+    "LogSystem.cs",
+    "MTimingBar.cs",
+    "PointerOver3.cs",
+    "PussyCutNarration.cs",
+    "Reception/Controllers/ReceptionDebugInitializer.cs",
+    "Reception/Controllers/ReceptionInitializer.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "ActionListPanel.cs",
+     "hunks": [
+      [
+       "@@ -532,366 +266,40 @@",
+       " \t}",
+       " ",
+       "-\tprivate unsafe void BuildFooterButton()",
+       "-\t{",
+       "-\t\t//IL_0045: Expected VT, but got Obj",
+       "-\t\t//IL_0070: Expected VT, but got Obj",
+       "-\t\t//IL_0108: Expected VT, but got Obj",
+       "-\t\t//IL_00a3: Expected I, but got Obj",
+       "-\t\t//IL_00b3: Expected Obj, but got I",
+       "-\t\t//IL_00d9: Expected VT, but got Obj",
+       "-\t\t//IL_019b: Expected VT, but got Obj",
+       "-\t\t//IL_0136: Expected I, but got Obj",
+       "-\t\t//IL_0146: Expected Obj, but got I",
+       "-\t\t//IL_022e: Expected VT, but got Obj",
+       "-\t\t//IL_01c9: Expected I, but got Obj",
+       "-\t\t//IL_01d9: Expected Obj, but got I",
+       "-\t\t//IL_02fb: Expected VT, but got Obj",
+       "-\t\t//IL_025c: Expected I, but got Obj",
+       "-\t\t//IL_026c: Expected Obj, but got I",
+       "-\t\t//IL_0334: Expected Obj, but got I",
+       "-\t\t//IL_0344: Expected VT, but got Obj",
+       "-\t\t//IL_035a: Expected I, but got Obj",
+       "-\t\t//IL_037a: Expected Obj, but got I",
+       "-\t\t//IL_041c: Expected VT, but got Obj",
+       "-\t\t//IL_0457: Expected VT, but got Obj",
+       "-\t\t//IL_09b2: Expected I, but got Obj",
+       "-\t\t//IL_0529: Expected Obj, but got I",
+       "-\t\t//IL_0536: Expected VT, but got Obj",
+       "-\t\t//IL_054c: Expected I, but got Obj"
+      ],
+      [
+       "@@ -948,1777 +350,188 @@",
+       " \tprivate void RefreshLevel(string partKey)",
+       " \t{",
+       "-\t\t//IL_0123: Expected F4, but got I4",
+       " \t\tint level = MassageProgress.GetLevel(partKey);",
+       "-\t\tstring format;",
+       "-\t\tif (MassageProgress.IsMaxLevel(partKey))",
+       "-\t\t{",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");",
+       "-\t\t\tformat = \"Lv.{0} MAX\";",
+       "-\t\t}",
+       "-\t\telse",
+       "-\t\t{",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");",
+       "-\t\t\tformat = \"Lv.{0}\";",
+       "-\t\t}",
+       "-\t\tobject arg = default;",
+       "-\t\tstring text = string.Format(format, arg);",
+       "-\t\tlevelLabel.text = text;",
+       "-\t\tFont currentFont = LanguageManager.GetCurrentFont();",
+       "-\t\tif (currentFont != null)",
+       "-\t\t{",
+       "-\t\t\tlevelLabel.font = currentFont;",
+       "+\t\tstring format = MassageProgress.IsMaxLevel(partKey) ? \"Lv.{0} MAX\" : \"Lv.{0}\";",
+       "+\t\tlevelLabel.text = string.Format(format, level);",
+       "+\t\tFont font = LanguageManager.GetCurrentFont();",
+       "+\t\tif (font != null)",
+       "+\t\t{",
+       "+\t\t\tlevelLabel.font = font;",
+       " \t\t}"
+      ]
+     ]
+    },
+    {
+     "file": "ActionOrderManager.cs",
+     "hunks": [
+      [
+       "@@ -1716,574 +1048,95 @@",
+       " \t\tif (reloadButton != null)",
+       " \t\t{",
+       "-\t\t\tGameObject gameObject = reloadButton.gameObject;",
+       "-\t\t\tgameObject.SetActive(visible);",
+       "+\t\t\treloadButton.gameObject.SetActive(visible);",
+       " \t\t}",
+       " \t\tif (confirmButton != null)",
+       " \t\t{",
+       "-\t\t\tGameObject gameObject2 = confirmButton.gameObject;",
+       "-\t\t\tgameObject2.SetActive(visible);",
+       "-\t\t}",
+       "-\t}",
+       "-",
+       "-\tpublic unsafe List<string> GetSelectedParts()",
+       "-\t{",
+       "-\t\t//IL_0031: Expected VT, but got Ref",
+       "-\t\t//IL_0056: Expected VT, but got Ref",
+       "-\t\t//IL_0091: Expected VT, but got Obj",
+       "-\t\t//IL_00fe: Expected Obj, but got I",
+       "+\t\t\tconfirmButton.gameObject.SetActive(visible);",
+       "+\t\t}",
+       "+\t}",
+       "+",
+       "+\tpublic List<string> GetSelectedParts()",
+       "+\t{",
+       " \t\tList<string> list = new List<string>();",
+       "-\t\tList<MassageActionInfo> infos = GetInfos(selectedKeys);",
+       "-\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18101C140\");",
+       "-\t\tnint num = 0;"
+      ],
+      [
+       "@@ -3499,385 +1871,112 @@",
+       " \t\t}",
+       " \t\tList<MassageActionInfo> infos = GetInfos(selectedKeys);",
+       "-\t\tList<MassageActionInfo> infos2 = infos;",
+       "-\t\tList<int> list = MassageIndices(infos2);",
+       "-\t\tConverter<int, MassageActionInfo> converter = (int i) => (MassageActionInfo)((infos2 != null) ? ((object)infos2[i]) : ((object)new NullReferenceException()));",
+       "-\t\tList<MassageActionInfo> actions = list.ConvertAll(converter);",
+       "-\t\tLocalizedText[] array = orderTexts;",
+       "-\t\tint num = 0;",
+       "-\t\tobject obj = 0;",
+       "-\t\tfor (int num2 = 0; num2 < array.Length; array = orderTexts, num++, num2 = num)",
+       "-\t\t{",
+       "-\t\t\tLocalizedText[] array2 = orderTexts;",
+       "-\t\t\tUnityEngine.Object obj2;",
+       "-\t\t\tif (array2[num] != null)",
+       "-\t\t\t{",
+       "-\t\t\t\tLocalizedText[] array3 = orderTexts;",
+       "-\t\t\t\tText component = array3[num].GetComponent<Text>();",
+       "-\t\t\t\tobj2 = component;",
+       "+\t\tList<int> list = MassageIndices(infos);",
+       "+\t\tList<MassageActionInfo> actions = list.ConvertAll((int i) => infos[i]);",
+       "+\t\tfor (int i = 0; i < orderTexts.Length; i++)",
+       "+\t\t{",
+       "+\t\t\tText text = ((orderTexts[i] != null) ? orderTexts[i].GetComponent<Text>() : null);",
+       "+\t\t\tif (text == null)",
+       "+\t\t\t{",
+       "+\t\t\t\tcontinue;",
+       "+\t\t\t}",
+       "+\t\t\tint num = list.IndexOf(i);",
+       "+\t\t\tColor color;"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 11774,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (obj16 == null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C370\");",
+      "object obj17 = default;",
+      "throw obj17;"
+     ]
+    },
+    {
+     "line": 11793,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (flag10)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C370\");",
+      "object obj22 = default;",
+      "throw obj22;"
+     ]
+    },
+    {
+     "line": 11812,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (flag11)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C370\");",
+      "object obj27 = default;",
+      "throw obj27;"
+     ]
+    },
+    {
+     "line": 11831,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (flag12)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C370\");",
+      "object obj32 = default;",
+      "throw obj32;"
+     ]
+    },
+    {
+     "line": 11850,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (flag13)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C370\");",
+      "object obj37 = default;",
+      "throw obj37;"
+     ]
+    },
+    {
+     "line": 11869,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (flag14)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C370\");",
+      "object obj42 = default;",
+      "throw obj42;"
+     ]
+    },
+    {
+     "line": 11888,
+     "method_start": 11371,
+     "method": "public Reaction ExecuteOrder(string commandId)",
+     "context": [
+      "if (flag15)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18032C370\");",
+      "object obj48 = default;",
+      "throw obj48;"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "180482B60",
+   "ce_calls": 6,
+   "raw_files": 2,
+   "raw_calls": 9,
+   "baseline_files": 1,
+   "baseline_calls": 6,
+   "resolved_in_files": 1,
+   "resolved_files_sample": [
+    "Reception/UI/FirstVisitGuideUI.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "Reception/UI/FirstVisitGuideUI.cs",
+     "hunks": [
+      [
+       "@@ -72,5 +71,10 @@",
+       " \t\t\tif ((object)PlayerActionSequencer.Instance != null)",
+       " \t\t\t{",
+       "-\t\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180482B60\");",
+       "+\t\t\t\t// HYPOTHESIS: the recovered IL replaces the guarded call with",
+       "+\t\t\t\t// decompiler note (unresolved call @180482B60) (same address at every PlayerActionSequencer",
+       "+\t\t\t\t// call site in CommandExecutor/FirstVisitGuideUI). The only public bool-arg",
+       "+\t\t\t\t// method on PlayerActionSequencer is SetBusy(bool); the guide is a full-screen",
+       "+\t\t\t\t// blocker, so showing it marks the sequencer busy.",
+       "+\t\t\t\tPlayerActionSequencer.Instance.SetBusy(busy: true);",
+       " \t\t\t}",
+       " \t\t\treturn;"
+      ],
+      [
+       "@@ -95,5 +99,7 @@",
+       " \t\t\t\tif ((object)PlayerActionSequencer.Instance != null)",
+       " \t\t\t\t{",
+       "-\t\t\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180482B60\");",
+       "+\t\t\t\t\t// HYPOTHESIS: same decompiler note (unresolved call @180482B60) as Start;",
+       "+\t\t\t\t\t// closing the guide releases the sequencer busy flag (SetBusy(false)).",
+       "+\t\t\t\t\tPlayerActionSequencer.Instance.SetBusy(busy: false);",
+       " \t\t\t\t}",
+       " \t\t\t}"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [
+    {
+     "file": "Reception/UI/FirstVisitGuideUI.cs",
+     "line": 74,
+     "comment": "// decompiler note (unresolved call @180482B60) (same address at every PlayerActionSequencer",
+     "context": [
+      "// HYPOTHESIS: the recovered IL replaces the guarded call with",
+      "// decompiler note (unresolved call @180482B60) (same address at every PlayerActionSequencer",
+      "// call site in CommandExecutor/FirstVisitGuideUI). The only public bool-arg",
+      "// method on PlayerActionSequencer is SetBusy(bool); the guide is a full-screen"
+     ]
+    },
+    {
+     "file": "Reception/UI/FirstVisitGuideUI.cs",
+     "line": 101,
+     "comment": "// HYPOTHESIS: same decompiler note (unresolved call @180482B60) as Start;",
+     "context": [
+      "{",
+      "// HYPOTHESIS: same decompiler note (unresolved call @180482B60) as Start;",
+      "// closing the guide releases the sequencer busy flag (SetBusy(false)).",
+      "PlayerActionSequencer.Instance.SetBusy(busy: false);"
+     ]
+    },
+    {
+     "file": "Reception/UI/FirstVisitGuideUI.cs",
+     "line": 117,
+     "comment": "// HYPOTHESIS: see Start (unresolved @180482B60 -> PlayerActionSequencer.SetBusy).",
+     "context": [
+      "{",
+      "// HYPOTHESIS: see Start (unresolved @180482B60 -> PlayerActionSequencer.SetBusy).",
+      "PlayerActionSequencer.Instance.SetBusy(busy: false);",
+      "}"
+     ]
+    }
+   ],
+   "ce_call_sites": [
+    {
+     "line": 2927,
+     "method_start": 2908,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "goto IL_02bb;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180482B60\");",
+      "}",
+      "if ((object)playerController != null)"
+     ]
+    },
+    {
+     "line": 2976,
+     "method_start": 2908,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "goto IL_02bb;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180482B60\");",
+      "}",
+      "}"
+     ]
+    },
+    {
+     "line": 6208,
+     "method_start": 6182,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "if ((object)PlayerActionSequencer.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180482B60\");",
+      "}",
+      "if (dana != null)"
+     ]
+    },
+    {
+     "line": 7238,
+     "method_start": 7190,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "if ((object)PlayerActionSequencer.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180482B60\");",
+      "}",
+      "result = false;"
+     ]
+    },
+    {
+     "line": 7366,
+     "method_start": 7190,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "if ((object)PlayerActionSequencer.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180482B60\");",
+      "}",
+      "DanaController danaController = UnityEngine.Object.FindFirstObjectByType<DanaController>();"
+     ]
+    },
+    {
+     "line": 8330,
+     "method_start": 8106,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "if ((object)PlayerActionSequencer.Instance != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180482B60\");",
+      "}",
+      "result = false;"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "180433420",
+   "ce_calls": 5,
+   "raw_files": 3,
+   "raw_calls": 8,
+   "baseline_files": 2,
+   "baseline_calls": 7,
+   "resolved_in_files": 1,
+   "resolved_files_sample": [
+    "Reception/UI/CommandBox.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "Reception/UI/CommandBox.cs",
+     "hunks": [
+      [
+       "@@ -659,163 +404,106 @@",
+       " \t\tprivate void ScrollToButton(CommandButton btn)",
+       " \t\t{",
+       "-\t\t\t//IL_0082: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_0087: Expected Obj, but got Unknown",
+       "-\t\t\t//IL_015d: Invalid comparison between F4 and Obj",
+       "-\t\t\tif (!(btn != null) || !(this.scrollRect != null))",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}",
+       "-\t\t\tScrollRect scrollRect = this.scrollRect;",
+       "+\t\t\tif (btn == null || scrollRect == null)",
+       "+\t\t\t{",
+       "+\t\t\t\treturn;",
+       "+\t\t\t}",
+       " \t\t\tRectTransform component = btn.GetComponent<RectTransform>();",
+       " \t\t\tVector2 anchoredPosition = component.anchoredPosition;",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unmanaged memory load: [181F44D70]\");",
+       "-\t\t\tobject obj2 = default;",
+       "-\t\t\tobject obj = obj2 ^ 0;",
+       "+\t\t\tfloat buttonTop = 0f - anchoredPosition.y;",
+       " \t\t\tRect rect = component.rect;",
+       "-\t\t\tScrollRect scrollRect2 = this.scrollRect;",
+       "-\t\t\tfloat num = rect.m_Height + (float)obj;",
+       "-\t\t\tRect rect2 = scrollRect2.m_Viewport.rect;",
+       "-\t\t\tRect rect3 = scrollRect.m_Content.rect;",
+       "-\t\t\tif (!(rect2.m_Height < rect3.m_Height))",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 692,
+     "method_start": 586,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "}",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433420\");",
+      "UnityEngine.Object obj11 = default;",
+      "if (obj11 == null)"
+     ]
+    },
+    {
+     "line": 698,
+     "method_start": 586,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "goto IL_05dd;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433420\");",
+      "_003C_003Ec__DisplayClass105_0 obj12 = _003C_003E8__1;",
+      "GameState gameState3 = obj12.state;"
+     ]
+    },
+    {
+     "line": 7818,
+     "method_start": 7755,
+     "method": "private bool MoveNext()",
+     "context": [
+      "{",
+      "obj4.seqDone2 = false;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433420\");",
+      "PlayerActionSequencer playerActionSequencer = default;",
+      "if ((object)playerActionSequencer != null)"
+     ]
+    },
+    {
+     "line": 7850,
+     "method_start": 7755,
+     "method": "private bool MoveNext()",
+     "context": [
+      "{",
+      "obj6.seqDone = false;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433420\");",
+      "PlayerActionSequencer playerActionSequencer2 = default;",
+      "if ((object)playerActionSequencer2 != null)"
+     ]
+    },
+    {
+     "line": 7882,
+     "method_start": 7755,
+     "method": "private bool MoveNext()",
+     "context": [
+      "{",
+      "obj8.seqDoneV = false;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433420\");",
+      "PlayerActionSequencer playerActionSequencer3 = default;",
+      "if ((object)playerActionSequencer3 != null)"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "180405B20",
+   "ce_calls": 4,
+   "raw_files": 5,
+   "raw_calls": 12,
+   "baseline_files": 3,
+   "baseline_calls": 9,
+   "resolved_in_files": 2,
+   "resolved_files_sample": [
+    "LobbyUIManager.cs",
+    "Reception/UI/CommandBox.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "LobbyUIManager.cs",
+     "hunks": [
+      [
+       "@@ -190,29 +102,20 @@",
+       " \tprivate static void FitToWidth(Text text, ref int baseSize)",
+       " \t{",
+       "-\t\t//IL_00dd: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t//IL_00e2: Expected Obj, but got Unknown",
+       "-\t\tif (!(text != null))",
+       "+\t\tif (text == null)",
+       " \t\t{",
+       " \t\t\treturn;",
+       " \t\t}",
+       "-\t\tif (baseSize.m_value < 0)",
+       "+\t\tif (baseSize < 0)",
+       " \t\t{",
+       "-\t\t\tint fontSize = text.fontSize;",
+       "-\t\t\tbaseSize.m_value = fontSize;",
+       "+\t\t\tbaseSize = text.fontSize;",
+       " \t\t}",
+       " \t\ttext.resizeTextForBestFit = false;",
+       " \t\ttext.horizontalOverflow = HorizontalWrapMode.Overflow;",
+       "-\t\ttext.fontSize = baseSize.m_value;",
+       "-\t\tRectTransform rectTransform = text.rectTransform;",
+       "-\t\tRect rect = rectTransform.rect;",
+       "+\t\ttext.fontSize = baseSize;",
+       "+\t\tRect rect = text.rectTransform.rect;",
+       " \t\tfloat preferredWidth = text.preferredWidth;",
+       "-\t\tobject obj = default;",
+       "-\t\tobject obj2 = default;",
+       "-\t\tif ((nint)obj > 0 && System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref obj2) > System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref obj))",
+       "+\t\tif (rect.width > 0f && preferredWidth > rect.width)",
+       " \t\t{"
+      ],
+      [
+       "@@ -225,198 +128,27 @@",
+       " \tpublic void OnCalendarChanged()",
+       " \t{",
+       "-\t\t//IL_048a: Expected I, but got Obj",
+       "-\t\t//IL_04b1: Expected Obj, but got I4",
+       "-\t\t//IL_0026: Expected Obj, but got I4",
+       "-\t\t//IL_0057: Expected Obj, but got I4",
+       "-\t\t//IL_0082: Expected Obj, but got I4",
+       "-\t\t//IL_00b4: Expected Obj, but got I4",
+       "-\t\t//IL_00be: Expected I, but got Obj",
+       "-\t\t//IL_00e6: Expected Obj, but got I4",
+       "-\t\t//IL_00f0: Expected I, but got Obj",
+       "-\t\t//IL_0140: Expected Obj, but got I4",
+       "-\t\t//IL_0149: Expected I, but got Obj",
+       "-\t\t//IL_01b2: Expected Obj, but got I4",
+       "-\t\t//IL_01ba: Expected I, but got Obj",
+       "-\t\t//IL_01d8: Expected Obj, but got I",
+       "-\t\t//IL_029c: Expected Obj, but got I",
+       "-\t\t//IL_02bb: Expected I, but got Obj",
+       "-\t\t//IL_0242: Expected I, but got Obj",
+       "-\t\t//IL_0252: Expected Obj, but got I",
+       "-\t\t//IL_0274: Expected Obj, but got I4",
+       "-\t\t//IL_0366: Expected I, but got Obj",
+       "-\t\t//IL_03c9: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t//IL_03ce: Expected Obj, but got Unknown",
+       "-\t\tint num = PlayerPrefs.GetInt(\"Language\", 1);",
+       "-\t\tnint num2 = (nint)typeof(DataManager);",
+       "-\t\tFont instance = (Font)(object)DataManager.instance;",
+       "-\t\tbool flag = (object)DataManager.instance == null;",
+       "-\t\tobject obj = 0;"
+      ]
+     ]
+    },
+    {
+     "file": "Reception/UI/CommandBox.cs",
+     "hunks": [
+      [
+       "@@ -827,661 +515,276 @@",
+       " \t\tprivate void HandleEntryClick(string entryId)",
+       " \t\t{",
+       "-\t\t\t//IL_03da: Expected Obj, but got I4",
+       "-\t\t\t//IL_01ef: Expected Obj, but got I4",
+       "-\t\t\t//IL_02b0: Expected Obj, but got I4",
+       "-\t\t\t//IL_081d: Expected Obj, but got I4",
+       "-\t\t\t//IL_0418: Expected Obj, but got I4",
+       "-\t\t\t//IL_0854: Expected Obj, but got I4",
+       "-\t\t\t//IL_088b: Expected Obj, but got I4",
+       "-\t\t\t//IL_0442: Expected Obj, but got I4",
+       "-\t\t\t//IL_05f2: Expected Obj, but got I4",
+       "-\t\t\t//IL_05fb: Expected I4, but got Obj",
+       "-\t\t\t//IL_04fa: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_04ff: Expected I4, but got Unknown",
+       "-\t\t\t//IL_0620: Expected Obj, but got I4",
+       "-\t\t\t//IL_0674: Expected F4, but got I4",
+       "-\t\t\t//IL_099e: Expected F4, but got I4",
+       "-\t\t\tPlayerActionSequencer playerActionSequencer = PlayerActionSequencer.Instance;",
+       "-\t\t\tif ((object)PlayerActionSequencer.Instance != null && playerActionSequencer.IsBusy)",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}",
+       "-\t\t\tGameStateManager gameStateManager = GameStateManager.Instance;",
+       "-\t\t\tGameState gameState2;",
+       "-\t\t\tSfxManager sfxManager;",
+       "-\t\t\tif ((object)GameStateManager.Instance != null)",
+       "-\t\t\t{",
+       "-\t\t\t\tGameState gameState = gameStateManager.State;",
+       "-\t\t\t\tbool flag = gameStateManager.State == null;"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 1515,
+     "method_start": 1411,
+     "method": "private bool MoveNext()",
+     "context": [
+      "if (state != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180405B20\");",
+      "if (state != null)",
+      "{"
+     ]
+    },
+    {
+     "line": 1522,
+     "method_start": 1411,
+     "method": "private bool MoveNext()",
+     "context": [
+      "if (state != null)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180405B20\");",
+      "string text = LangManager.T(\"touch.critical\");",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");"
+     ]
+    },
+    {
+     "line": 15100,
+     "method_start": 15064,
+     "method": "public void ApplyVibeTurnEffect(float secondsConsumed)",
+     "context": [
+      "float num6 = num3 + vibeArousalCarry;",
+      "vibeArousalCarry = num6;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180405B20\");",
+      "int num7 = default;",
+      "bool flag = num7 <= 0;"
+     ]
+    },
+    {
+     "line": 15115,
+     "method_start": 15064,
+     "method": "public void ApplyVibeTurnEffect(float secondsConsumed)",
+     "context": [
+      "float num10 = num9 + vibeExpCarry;",
+      "vibeExpCarry = num10;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180405B20\");",
+      "int num11 = default;",
+      "if (num11 > 0)"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "180433BF0",
+   "ce_calls": 3,
+   "raw_files": 1,
+   "raw_calls": 3,
+   "baseline_files": 1,
+   "baseline_calls": 3,
+   "resolved_in_files": 0,
+   "resolved_files_sample": [],
+   "resolved_delta_samples": [],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 624,
+     "method_start": 586,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "string text2 = LangManager.T(\"cumshot.stop_sex\");",
+      "ChoiceItem[] array = new ChoiceItem[2];",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433BF0\");",
+      "if (array != null)",
+      "{"
+     ]
+    },
+    {
+     "line": 628,
+     "method_start": 586,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "{",
+      "_ = 0;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433BF0\");",
+      "_ = 0;",
+      "Action<int> onSelectedCallback = (int selected) =>"
+     ]
+    },
+    {
+     "line": 1883,
+     "method_start": 1816,
+     "method": "private bool MoveNext()",
+     "context": [
+      "string key = \"cumshot.choice.\" + text;",
+      "string text2 = LangManager.T(key);",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180433BF0\");",
+      "if (array == null)",
+      "{"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "1804333E0",
+   "ce_calls": 2,
+   "raw_files": 1,
+   "raw_calls": 2,
+   "baseline_files": 1,
+   "baseline_calls": 2,
+   "resolved_in_files": 0,
+   "resolved_files_sample": [],
+   "resolved_delta_samples": [],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 3303,
+     "method_start": 3235,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "{",
+      "gameState.currentMasturbation = MasturbationType.None;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804333E0\");",
+      "UnityEngine.Object obj11 = default;",
+      "bool flag3 = obj11 != null;"
+     ]
+    },
+    {
+     "line": 3384,
+     "method_start": 3235,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "{",
+      "gameState2.isAssShaking = false;",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @1804333E0\");",
+      "UnityEngine.Object obj16 = default;",
+      "if (obj16 != null)"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "180552BE0",
+   "ce_calls": 2,
+   "raw_files": 6,
+   "raw_calls": 12,
+   "baseline_files": 4,
+   "baseline_calls": 10,
+   "resolved_in_files": 2,
+   "resolved_files_sample": [
+    "Reception/Controllers/SuspicionCalc.cs",
+    "Reception/UI/CommandBox.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "Reception/Controllers/SuspicionCalc.cs",
+     "hunks": [
+      [
+       "@@ -10,376 +9,104 @@",
+       " \t\tpublic static float CalculateTouchSuspicion(TouchCategory cat, GuestGameState guest, GameState state)",
+       " \t\t{",
+       "-\t\t\t//IL_0069: Expected Obj, but got I8",
+       "-\t\t\t//IL_0083: Expected Obj, but got I8",
+       "-\t\t\t//IL_0138: Expected Obj, but got I4",
+       "-\t\t\t//IL_014f: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_0154: Expected Obj, but got Unknown",
+       "-\t\t\t//IL_016b: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_0170: Expected Obj, but got Unknown",
+       " \t\t\tif (state == null)",
+       " \t\t\t{",
+       "-\t\t\t\tgoto IL_0311;",
+       "-\t\t\t}",
+       "-\t\t\tfloat num;",
+       "-\t\t\tfloat num2;",
+       "-\t\t\tfloat result;",
+       "-\t\t\tif (state.currentDanaPose != DanaPose.C1)",
+       "-\t\t\t{",
+       "-\t\t\t\tfloat poseSuspicionMultiplier = default;",
+       "-\t\t\t\tif (cat <= TouchCategory.Genital3)",
+       "+\t\t\t\tthrow new NullReferenceException();",
+       "+\t\t\t}",
+       "+\t\t\tif (state.currentDanaPose == DanaPose.C1)",
+       "+\t\t\t{",
+       "+\t\t\t\treturn UnityEngine.Random.Range(1f, 3f);",
+       "+\t\t\t}",
+       "+\t\t\tfloat num = OutfitTurnEffects.GetPoseSuspicionMultiplier(state.currentOutfit, state.currentDanaPose) * GetTouchBase(cat);",
+       "+\t\t\tif (guest == null)",
+       "+\t\t\t{"
+      ]
+     ]
+    },
+    {
+     "file": "Reception/UI/CommandBox.cs",
+     "hunks": [
+      [
+       "@@ -827,661 +515,276 @@",
+       " \t\tprivate void HandleEntryClick(string entryId)",
+       " \t\t{",
+       "-\t\t\t//IL_03da: Expected Obj, but got I4",
+       "-\t\t\t//IL_01ef: Expected Obj, but got I4",
+       "-\t\t\t//IL_02b0: Expected Obj, but got I4",
+       "-\t\t\t//IL_081d: Expected Obj, but got I4",
+       "-\t\t\t//IL_0418: Expected Obj, but got I4",
+       "-\t\t\t//IL_0854: Expected Obj, but got I4",
+       "-\t\t\t//IL_088b: Expected Obj, but got I4",
+       "-\t\t\t//IL_0442: Expected Obj, but got I4",
+       "-\t\t\t//IL_05f2: Expected Obj, but got I4",
+       "-\t\t\t//IL_05fb: Expected I4, but got Obj",
+       "-\t\t\t//IL_04fa: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_04ff: Expected I4, but got Unknown",
+       "-\t\t\t//IL_0620: Expected Obj, but got I4",
+       "-\t\t\t//IL_0674: Expected F4, but got I4",
+       "-\t\t\t//IL_099e: Expected F4, but got I4",
+       "-\t\t\tPlayerActionSequencer playerActionSequencer = PlayerActionSequencer.Instance;",
+       "-\t\t\tif ((object)PlayerActionSequencer.Instance != null && playerActionSequencer.IsBusy)",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}",
+       "-\t\t\tGameStateManager gameStateManager = GameStateManager.Instance;",
+       "-\t\t\tGameState gameState2;",
+       "-\t\t\tSfxManager sfxManager;",
+       "-\t\t\tif ((object)GameStateManager.Instance != null)",
+       "-\t\t\t{",
+       "-\t\t\t\tGameState gameState = gameStateManager.State;",
+       "-\t\t\t\tbool flag = gameStateManager.State == null;"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 14085,
+     "method_start": 14047,
+     "method": "private DanaPose ParseTargetPoseFromCommandId(string commandId)",
+     "context": [
+      "text2 = text3;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180552BE0\");",
+      "object obj2 = default;",
+      "if ((long)obj2 > 2279222777L)"
+     ]
+    },
+    {
+     "line": 18541,
+     "method_start": 18534,
+     "method": "private bool IsPussyInteraction(string commandId)",
+     "context": [
+      "_ = 1;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @180552BE0\");",
+      "object obj = default;",
+      "string text;"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "18041E330",
+   "ce_calls": 1,
+   "raw_files": 2,
+   "raw_calls": 3,
+   "baseline_files": 1,
+   "baseline_calls": 1,
+   "resolved_in_files": 1,
+   "resolved_files_sample": [
+    "Reception/UI/CommandBox.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "Reception/UI/CommandBox.cs",
+     "hunks": [
+      [
+       "@@ -827,661 +515,276 @@",
+       " \t\tprivate void HandleEntryClick(string entryId)",
+       " \t\t{",
+       "-\t\t\t//IL_03da: Expected Obj, but got I4",
+       "-\t\t\t//IL_01ef: Expected Obj, but got I4",
+       "-\t\t\t//IL_02b0: Expected Obj, but got I4",
+       "-\t\t\t//IL_081d: Expected Obj, but got I4",
+       "-\t\t\t//IL_0418: Expected Obj, but got I4",
+       "-\t\t\t//IL_0854: Expected Obj, but got I4",
+       "-\t\t\t//IL_088b: Expected Obj, but got I4",
+       "-\t\t\t//IL_0442: Expected Obj, but got I4",
+       "-\t\t\t//IL_05f2: Expected Obj, but got I4",
+       "-\t\t\t//IL_05fb: Expected I4, but got Obj",
+       "-\t\t\t//IL_04fa: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t\t//IL_04ff: Expected I4, but got Unknown",
+       "-\t\t\t//IL_0620: Expected Obj, but got I4",
+       "-\t\t\t//IL_0674: Expected F4, but got I4",
+       "-\t\t\t//IL_099e: Expected F4, but got I4",
+       "-\t\t\tPlayerActionSequencer playerActionSequencer = PlayerActionSequencer.Instance;",
+       "-\t\t\tif ((object)PlayerActionSequencer.Instance != null && playerActionSequencer.IsBusy)",
+       "-\t\t\t{",
+       "-\t\t\t\treturn;",
+       "-\t\t\t}",
+       "-\t\t\tGameStateManager gameStateManager = GameStateManager.Instance;",
+       "-\t\t\tGameState gameState2;",
+       "-\t\t\tSfxManager sfxManager;",
+       "-\t\t\tif ((object)GameStateManager.Instance != null)",
+       "-\t\t\t{",
+       "-\t\t\t\tGameState gameState = gameStateManager.State;",
+       "-\t\t\t\tbool flag = gameStateManager.State == null;"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 5048,
+     "method_start": 4867,
+     "method": "private bool MoveNext()",
+     "context": [
+      "if (!gameState6.isAssShaking)",
+      "{",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18041E330\");",
+      "TurnManager turnManager = default;",
+      "if ((object)turnManager != null)"
+     ]
+    }
+   ]
+  },
+  {
+   "address": "18101C140",
+   "ce_calls": 1,
+   "raw_files": 51,
+   "raw_calls": 136,
+   "baseline_files": 28,
+   "baseline_calls": 93,
+   "resolved_in_files": 23,
+   "resolved_files_sample": [
+    "ActionListPanel.cs",
+    "ActionOrderManager.cs",
+    "CharacterInteractionMenu.cs",
+    "DialogueMarkup.cs",
+    "Letterbox16x9.cs",
+    "Lobby/DateSkip/CalendarGridUI.cs",
+    "LockerMiniGame/WomenRoomGate.cs",
+    "MTimingBar.cs",
+    "MassageActionTable.cs",
+    "MassageProgress.cs",
+    "MassageState.cs",
+    "PlayerManager.cs"
+   ],
+   "resolved_delta_samples": [
+    {
+     "file": "ActionListPanel.cs",
+     "hunks": [
+      [
+       "@@ -204,300 +152,89 @@",
+       " \t}",
+       " ",
+       "-\tpublic unsafe void ShowPart(string partKey)",
+       "-\t{",
+       "-\t\t//IL_06bf: Expected Obj, but got I4",
+       "-\t\t//IL_02cb: Expected VT, but got Ref",
+       "-\t\t//IL_0532: Expected VT, but got Ref",
+       "-\t\t//IL_02eb: Expected Obj, but got I4",
+       "-\t\t//IL_030a: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t//IL_030f: Expected I4, but got Unknown",
+       "-\t\t//IL_073c: Expected Obj, but got I4",
+       "-\t\t//IL_0744: Unknown result type (might be due to invalid IL or missing references)",
+       "-\t\t//IL_0749: Expected Obj, but got Unknown",
+       "-\t\t//IL_0763: Expected Obj, but got I4",
+       "-\t\t//IL_03da: Invalid comparison between VT and I4",
+       "-\t\t//IL_03e9: Expected VT, but got I4",
+       "-\t\t//IL_0457: Expected Obj, but got I",
+       "-\t\tif (currentPart != partKey)",
+       "-\t\t{",
+       "-\t\t\tcontent.SetActive(value: true);",
+       "-\t\t\tClearEntries();",
+       "-\t\t\tstring currentPosePath = bodyPoseController.CurrentPosePath;",
+       "-\t\t\tList<MassageActionInfo> actions = MassageActionTable.GetActions(currentPosePath, partKey);",
+       "-\t\t\tif (actions._size == 0)",
+       "+\tpublic void ShowPart(string partKey)",
+       "+\t{",
+       "+\t\tif (currentPart == partKey)",
+       "+\t\t{",
+       "+\t\t\tHide();"
+      ],
+      [
+       "@@ -948,1777 +350,188 @@",
+       " \tprivate void RefreshLevel(string partKey)",
+       " \t{",
+       "-\t\t//IL_0123: Expected F4, but got I4",
+       " \t\tint level = MassageProgress.GetLevel(partKey);",
+       "-\t\tstring format;",
+       "-\t\tif (MassageProgress.IsMaxLevel(partKey))",
+       "-\t\t{",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");",
+       "-\t\t\tformat = \"Lv.{0} MAX\";",
+       "-\t\t}",
+       "-\t\telse",
+       "-\t\t{",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Unknown call target operand: \\\"il2cpp_value_box\\\"\");",
+       "-\t\t\tformat = \"Lv.{0}\";",
+       "-\t\t}",
+       "-\t\tobject arg = default;",
+       "-\t\tstring text = string.Format(format, arg);",
+       "-\t\tlevelLabel.text = text;",
+       "-\t\tFont currentFont = LanguageManager.GetCurrentFont();",
+       "-\t\tif (currentFont != null)",
+       "-\t\t{",
+       "-\t\t\tlevelLabel.font = currentFont;",
+       "+\t\tstring format = MassageProgress.IsMaxLevel(partKey) ? \"Lv.{0} MAX\" : \"Lv.{0}\";",
+       "+\t\tlevelLabel.text = string.Format(format, level);",
+       "+\t\tFont font = LanguageManager.GetCurrentFont();",
+       "+\t\tif (font != null)",
+       "+\t\t{",
+       "+\t\t\tlevelLabel.font = font;",
+       " \t\t}"
+      ]
+     ]
+    },
+    {
+     "file": "ActionOrderManager.cs",
+     "hunks": [
+      [
+       "@@ -1716,574 +1048,95 @@",
+       " \t\tif (reloadButton != null)",
+       " \t\t{",
+       "-\t\t\tGameObject gameObject = reloadButton.gameObject;",
+       "-\t\t\tgameObject.SetActive(visible);",
+       "+\t\t\treloadButton.gameObject.SetActive(visible);",
+       " \t\t}",
+       " \t\tif (confirmButton != null)",
+       " \t\t{",
+       "-\t\t\tGameObject gameObject2 = confirmButton.gameObject;",
+       "-\t\t\tgameObject2.SetActive(visible);",
+       "-\t\t}",
+       "-\t}",
+       "-",
+       "-\tpublic unsafe List<string> GetSelectedParts()",
+       "-\t{",
+       "-\t\t//IL_0031: Expected VT, but got Ref",
+       "-\t\t//IL_0056: Expected VT, but got Ref",
+       "-\t\t//IL_0091: Expected VT, but got Obj",
+       "-\t\t//IL_00fe: Expected Obj, but got I",
+       "+\t\t\tconfirmButton.gameObject.SetActive(visible);",
+       "+\t\t}",
+       "+\t}",
+       "+",
+       "+\tpublic List<string> GetSelectedParts()",
+       "+\t{",
+       " \t\tList<string> list = new List<string>();",
+       "-\t\tList<MassageActionInfo> infos = GetInfos(selectedKeys);",
+       "-\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18101C140\");",
+       "-\t\tnint num = 0;"
+      ],
+      [
+       "@@ -2592,20 +1337,12 @@",
+       " \t\t{",
+       " \t\t\tstring currentPosePath = bodyPoseController.CurrentPosePath;",
+       "-\t\t\tCpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18101C140\");",
+       "-\t\t\tList<object>.Enumerator enumerator = default;",
+       "-\t\t\tstring key = default;",
+       "-\t\t\twhile (enumerator.MoveNext())",
+       "+\t\t\tforeach (string key in keys)",
+       " \t\t\t{",
+       " \t\t\t\tMassageActionInfo massageActionInfo = MassageActionTable.Find(currentPosePath, key);",
+       " \t\t\t\tif (massageActionInfo != null)",
+       " \t\t\t\t{",
+       "-\t\t\t\t\tif (list == null)",
+       "-\t\t\t\t\t{",
+       "-\t\t\t\t\t\tthrow new NullReferenceException();",
+       "-\t\t\t\t\t}",
+       " \t\t\t\t\tlist.Add(massageActionInfo);",
+       " \t\t\t\t}",
+       " \t\t\t}",
+       "-\t\t\t((List<string>.Enumerator*)(&enumerator))->Dispose();",
+       " \t\t}",
+       " \t\treturn list;"
+      ]
+     ]
+    }
+   ],
+   "comment_precedents": [],
+   "ce_call_sites": [
+    {
+     "line": 8603,
+     "method_start": 8405,
+     "method": "private unsafe bool MoveNext()",
+     "context": [
+      "goto IL_0b18;",
+      "}",
+      "Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @18101C140\");",
+      "List<object>.Enumerator enumerator = default;",
+      "while (enumerator.MoveNext())"
+     ]
+    }
+   ]
+  }
+ ],
+ "unmanaged_load_hex_addresses": {
+  "1829A69DE": 3,
+  "1829A6A47": 2,
+  "1829A6A48": 2,
+  "1829A69AD": 2,
+  "1829A69AE": 2,
+  "1829A69CB": 2,
+  "1829A69CC": 2,
+  "1829A69CD": 2,
+  "1829A69E8": 2,
+  "1829A69EA": 2,
+  "1829A69F1": 2,
+  "1829A69EC": 2,
+  "1829A69ED": 2,
+  "1829A6A06": 2,
+  "1829A6A08": 2,
+  "1829A6A53": 1,
+  "1829A6AD4": 1,
+  "1829A69AF": 1,
+  "1829A69B6": 1,
+  "1829A69B8": 1,
+  "1829A69BC": 1,
+  "1829A69C1": 1,
+  "1829A69CA": 1,
+  "1829A6989": 1,
+  "1829A69D5": 1,
+  "1829A69DA": 1,
+  "1829A69DB": 1,
+  "1829A69E0": 1,
+  "1829A69E7": 1,
+  "1829A69EF": 1,
+  "1829A69F6": 1,
+  "1829A69FB": 1,
+  "1829A6A03": 1,
+  "1829A6A04": 1,
+  "1829A6A07": 1,
+  "1829A6A0F": 1,
+  "1829A6A10": 1,
+  "1829A6A45": 1,
+  "1829A6A46": 1,
+  "1829A6A28": 1,
+  "1829A6A30": 1,
+  "1829A6A34": 1,
+  "1829A6A36": 1,
+  "1829A6A37": 1
+ }
+}
