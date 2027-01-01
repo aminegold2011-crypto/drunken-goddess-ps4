@@ -1,221 +1,207 @@
-# fix12-agent-50 — F2 MarkFamWon polarity fix, refreshed pins/goldens, independent original-exe / probe / par03 / playthrough verification
+# fix12 — Agent-50 helper round 3: complete combined integration preview + independent verification
 
 ## Summary
 
-Helper slice for board task `fix12` (owner agent-31), delivered on
-`agent-50/help-fix12` on top of commit `d6bb21d9` (which already contains the
-earlier a50 verification commit `c30eff0a`, a25 F1+F2 `58d79443`, a33
-`7485a4f1`, a51 W1 `4afab981`, a49 R2-3 `9345ffce`, a22 `bfffe9f8`, the a51
-test-pin adaptation `140da67b` and the a20 `bf31797d` StartSearchMode guard
-cherry-pick `d6bb21d9`).
+Independent verification of the owner head (`af2ddd78`, tree `5cb71c28`) confirmed
+that the tree was **not merge-ready as-is**: several real runtime mismatches and
+stale artifacts reported by helpers were still open. I assembled a **complete
+combined integration preview** on branch `agent-50/help-fix12` (8 fix commits on
+top of `af2ddd78`), built it from scratch as Release/Ninja, and ran the full
+host + original-exe gate matrix. **Every gate passes** with the **pins byte-identical
+and unrefreshed** (`analysis/`, `data/`, fixtures diff = 0 files vs `af2ddd78`).
 
-This delivery fixes the **confirmed F2 polarity defect** in a25 F1/F2: the
-original `BCS_PlayerProgressSubsystem::MarkFamWon` (`0x144e0d530`) returns
-**true on the first win** (when saved `bFamWon` at `+0x1b8` was 0 and is set to
-1) and **false when the FAM was already won**; Kismet `SwitchValue @4546` maps
-`True -> CS_EVENT_010_00` and `False -> CS_Battle_Win`. The a25 code selected
-using `was_fam_won` before the call, which was inverted. The fix makes
-`ProgressService::mark_fam_won()` return `bool`, implements the 0→1 transition
-semantics in `MemoryProgressService`, and selects the result script from that
-return value. All affected tests, traces, goldens and p20/p86 pins were
-refreshed and re-verified on a fresh Release Ninja build.
+Preview tree head: the commit adding this report on `agent-50/help-fix12`
+(parent `31222a57`). Preview commits on top of `af2ddd78`:
 
-Independent verification evidence is in `reports/evidence/fix12/agent-50/`.
-Additional confirmed F2 mismatches (unconditional `WB_CoinFlip`, `HideCoinUI`
-widget action, `CurveFloat_WinItemDrop` placement) and F5/F7/fix03/live-capture
-items are documented below as open residuals owned by other helpers, not
-silently rubber-stamped.
+| commit | source | fix |
+| --- | --- | --- |
+| `7facdaee` | cherry-pick a1 `95606468` | T27 `RestartMainGame` `0x144df5ed0` resets both actor status objects (bust flag `+0x120`, alcohol `0x144dab010`): clear `player/fam_intoxication`, `last_*_busted`, `overkill_excess`, `battle_alcohol_score` + session test/audit |
+| `746f2bf5` | cherry-pick a16 `1a51af47` | `IsFamOverkill` player-busted (`+0x120`) gate in `evaluate_overkill`/victory coin/session CheerState/event-router/scoring_ui + tests/audit |
+| `ad3978b8` | cherry-pick a2 `dad6dbbf` (a49 `33532a05`) | `ResetProgressForNewGame` retry-branch gating: only rebuild baseline/fam_won on `ClearedToNewGame` or Challenge-rebuilt branches + regression test |
+| `bae90c0c` | cherry-pick a2 `bf01ef18` | `gameplay_endings_recorded` per-launch delta instead of lifetime save-service counter + regression test |
+| `4650e66f` | cherry-pick a14 `5c0b84ec` | int32 ending token round-trip in `SearchRuntime` (negative/`>kMaxCounter` ids survive) + persist-failure writeback truthfulness in `RuntimeEngine::launch_gameplay` + tests; a52 audit updated |
+| `06f71c46` | cherry-pick a27 `24645d0a` (a33 `433895ca`) | `fix12a_agent28_abort_callback_audit.py` accepts final 6-arg `CS_Battle_GameOver` (`on_done/on_done/on_done`) routing |
+| `20938969` | cherry-pick a13 `2d999c83` | fix12b final tail: duplicate-`DG_TEST` guard `tools/gameplay/check_duplicate_dg_tests.py` + corrected `reports/tasks/fix12b.md` |
+| `31222a57` | a8 `4dbe1b6f` subset + a27 `af241ae8` docs delta | `compile_story.py --check` accepts alternate-EOL schema only when regenerated artifacts byte-match + EOL unit test + `docs/gameplay/story_bundle.md`; `docs/parity_playthrough.md` p20 counts 770/768, event 596 |
+
+The previous round-1 report (F2 `MarkFamWon` polarity) was preserved as
+`reports/helpers/fix12-agent-50-prior-season.md`.
 
 ## Findings
 
-- **F2 polarity / original evidence (independently confirmed).**
-  - Original exe `0x144e0d530` (`reports/evidence/fix12/agent-50/original_exe_probe_agent50.json`,
-    `disasm_*.txt`; exe sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`):
-    loads the save object then `[save+0x1b8]`; if non-zero returns `al=0`; if
-    zero sets `+0x1b8=1` and `+0x41a=1`, calls `0x142302eb0`, and returns
-    `al=1`. Reset `0x144e106f0` clears `+0x1b8` (agent-53 cross-review).
-  - Decoded Kismet (`GA_MainGameState_BustBartender`): `@4349 MarkFamWon` ->
-    `@4391 Temp_bool` -> `@4546 SwitchValue`: True -> `CS_EVENT_010_00`
-    (`@4410`), False -> `CS_Battle_Win` (`@4429`). Confirmed independently by
-    agent-53's chat finding, agent-20's disasm, and this helper's probe.
-  - a25 `58d79443` used `const bool was_fam_won = ...fam_won(); mark_fam_won();
-    script_id = was_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win"` — inverted.
-    On a fresh save the first win must run `CS_EVENT_010_00`, not
-    `CS_Battle_Win`.
-- **Corrected fresh-save flow.** T26 (BustBartender) now runs
-  `CS_EVENT_010_00` (decoded: 59 commands with W1 `If` true / 57 false;
-  exports include `AddCoinBattleWin_C_1`, `HideCoinUI_C_2/_3`,
-  `HideOverkillBonus_1`, `ShowLevelUp_0`, `StartSearchMode_1`, `TiltBoard_1`,
-  `ShowOverkillBonus_0` under `If_1`), not `CS_Battle_Win` (122 true / 117
-  false; its `AddCoinBattleWin` is export 70 and is **not** exported in
-  `CS_EVENT_010_00`). A repeated win (`fam_won=true` at entry, `MarkFamWon`
-  returns false) selects `CS_Battle_Win`. Trace evidence at T26:
-  `mark_fam_won ... MarkFamWon=true fam_won=true`, `script_select ...
-  MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)`.
-- **Refreshed pins after the polarity fix.** Full-round trace: 577 entries,
-  32 ticks, `hash=52befc0c2a90a8c3`, 34,858 B LF, sha256
-  `ceb59d58d71acb8029039272a8944883a7418204572f1dbb7caf683ba3d920dc`
-  (seed 12345: 577 entries, `hash=8f675a2b03515ec6`). Playthrough: 749
-  records / 747 body records, final tick 2674, final screen `load`, two runs
-  byte-identical, 102,339 B, sha256
-  `a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676`;
-  counters `script_executions=56`, `script_commands_executed=974` (915 other
-  + 59 `CS_EVENT_010_00`), `script_faults=0`, `script_events_unrouted=0`,
-  `audio_cue_records=13` (bgm 4 + one-shot 9, scripts 4), `me002=1`,
-  `bgm130=1`, `search_coins=50`, `session_entries=577`,
-  `session_trace_hash=52befc0c2a90a8c3`.
-- **Confirmed F2 residuals NOT fixed in this branch (documented, owned by
-  a4/a20/a30/a40/a42):**
-  - `WB_CoinFlip`/`coin_flip_ui` is emitted unconditionally at T26 entry. The
-    original `K2_ActivateAbility @6117` gates on `bIsRecoverCoinFlip`
-    (a40 writer scan across 3,672 packages: only `GA_MainGameState_BustBartender`
-    + `GA_SkillEffect_RecoverByCoinFlip` write it; default false -> `Bust @6168`
-    -> `MarkFamWon`/single script -> `@4962` pop, no `WB_CoinFlip`; true ->
-    `Start CoinFlip @6153` -> Create/AddToViewport `@4963/@5035` -> OnPressed
-    `@7235` -> Result `@7282`). The a23/a25 lifecycle probe check
-    `wb_coinflip_shown_at_entry` (expects count 1) is stale vs this evidence.
-  - `HideCoinUI`: decoded `BP_ChobiCommand_HideCoinUI_C` enumerates
-    `WB_MainGame_C` widgets and calls the widget local virtual `Out Coin UI()`
-    (`docs/gameplay/eventscript_vm_recovered.md:747/834/869`); the port calls
-    `hide_widget("WB_MainGame")` instead of invoking that widget action.
-  - `CurveFloat_WinItemDrop`: played inside `award_victory_coin`; the original
-    `TimelineFloat(CurveFloat_WinItemDrop) @3758` belongs to the Start Select
-    Reward Item path, not `CalcVictoryCoinReward @1596` / `AddCoin @1646`
-    (a20/a42). Text argument `ShowOverkillBonus(Text=SYS_05BTN_ING_070)` and
-    `TiltBoard` are also not modelled as separate command effects.
-  - Double-award question (`AddCoinBattleWin` `AddCoin` plus later PopCoin
-    `@1646 AddCoin`): still **BLOCKED** on live-original runtime capture; the
-    port awards once per executed `AddCoinBattleWin` command.
-- **F5/F7 not on this branch (pending other helpers).** Adapted agent-23
-  lifecycle probe (`fix12_lifecycle_probe_after_polarity.json`): 32/38 pass —
-  `f1_f7_bustboth_t27` 6/6, `f2_bustbartender_t26` 9/9,
-  `f2_bustbartender_t26_fam_already_won` 9/9 (including the added
-  `script_selected_by_mark_fam_won_return` check for both polarities),
-  `f5_gameover` 6/8 and `f7_ending_01` 2/6 (all 6 failures are the known F5
-  GameOver lifecycle / F7 ending-script issues assigned to a21/a18/a60).
-- **fix03/par03 on this branch.** `fix03` (`0aafad13`) is not merged here;
-  `par03_boundary_audit.py` reports 171/171 boundary checks pass with 7/7
-  known defect probes open (M1, M2, M3, M5 x3, M6; verdict
-  `BOUNDARY_PASS_KNOWN_DEFECTS_OPEN`). Agent-15's `68d3eaf5` supplies fix03;
-  the adapted agent-43 Unicorn differential run with the fix03
-  `p07_scoring_model.py` (`6cd56642...`) is 197/197 MATCH; the branch model
-  lacks `PlayerState.cached_alcohol_flag` so the probe stops at construction
-  (honest API-mismatch log retained). Independent exe audit is 216/216 PASS
-  and `p07_validate.py --exe` is OVERALL PASS.
-- **Parity Python suite.** `unittest discover` ran 320 tests: 4 failures, all
-  `test_p16_agent38_*` (`KeyError: 'coins'` in `p16_agent38_emit.py` and host
-  hook compile), reproduced identically on pre-polarity commit `d6bb21d9`
-  (`p16_agent38_pre_polarity_baseline.txt`) and also reported by a9 on the
-  owner tip; unrelated to this diff. `test_p20_agent47_scoring_flow_audit`
-  passes 9/9 and the p20 audit passes 79/79.
-- **Console/live original capture: BLOCKED** (no PS4 hardware evidence).
+### Confirmed open defects in owner head `af2ddd78` (now fixed in preview)
+
+1. **`IsFamOverkill` ignores busted player status byte `+0x120` (critical).**
+   Original exe `0x144df273c` executes `cmp byte ptr [rdx+0x120], 0` and returns
+   false when the player is busted; `CalcVictoryCoinReward 0x144ded2b0` calls it
+   at `0x144ded350`. Owner tree hardcoded `byte_0x120=0` (`scoring.cpp:1887,2152`)
+   and `CheerState` evaluated overkill before `player_busted`
+   (`main_game_session.cpp:2203` vs `:2242`), so `BustBoth` wrongly paid the
+   `+5*excess` overkill bonus. Fixed by `746f2bf5`; independent exe audit
+   `tools/parity/fix12_agent57_overkill_exe_audit.py` PASS (including
+   `is_fam_overkill_player_status_byte_0x120_must_be_zero`) and a16 audit 40/40;
+   new scoring test `fix12a_agent16_is_fam_overkill_excludes_busted_player` and
+   session test `fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player`
+   pass.
+2. **`ResetProgressForNewGame 0x144e106f0` unconditional reset on WB_GameOver Retry.**
+   Original early-returns for Blocked/PendingToken1b0/ConsumedContinue/
+   RestoredLastBattle before the rebuild at `0x144e10ca9`; Challenge tail writes
+   `save+0x1b8=1` at `0x144e0ea8a`. Owner tree called
+   `ctx.progress->reset_progress_for_new_game()` unconditionally
+   (`main_game_session.cpp:2968`) before branch evaluation. Fixed by `ad3978b8`;
+   fresh session test `fix12_agent49_retry_branches_preserve_progress_baseline`
+   passes.
+3. **`gameplay_endings_recorded` was a lifetime counter (F7).**
+   `RuntimeEngineStatus` read `RuntimeSaveService::new_endings_recorded()` which
+   lives for the whole engine session (`runtime_engine.cpp:853-856`), so repeat
+   launches reported cumulative counts. Fixed by `bae90c0c` (snapshot before
+   routing launch events, report delta); fresh `dg_ps4_runtime_engine_tests.exe`
+   prints `second launch gameplay_endings_recorded=0` and
+   `third launch gameplay_endings_recorded=0`, PASS.
+4. **T27 `RestartMainGame 0x144df5ed0` did not reset actor status/alcohol/bust flags.**
+   Original clears `byte [rax+0x120]` at `0x144df5f36` and calls
+   `0x144dab010(status,0,0)` at `0x144df5f49` for both actors. Owner tree left
+   `player/fam_intoxication`, `last_*_busted`, `overkill_excess` and
+   `battle_alcohol_score` from the previous Cheer. Fixed by `7facdaee`; new
+   session test `fix12a_agent1_bust_both_restart_resets_actor_alcohol_and_bust_flags`
+   passes and a1 audit 38/38.
+5. **a14 int32 ending tokens / persist-failure truthfulness.**
+   `SearchRuntime::import_profile`/dedupe rejected negative and `>kMaxCounter`
+   int32 ending ids that the recovered `AchieveEnding 0x144e051a0`/bridge accept;
+   `RuntimeEngine::launch_gameplay` ignored `search_runtime->persist()` failure
+   and still reported `gameplay_progress_written_back=true`. Fixed by `4650e66f`;
+   a52 polarity-bridge audit 42/42 and bridge tests (including int32 round-trip +
+   persist-failure case) pass via ctest.
+6. **a28 abort audit stale.** Tool expected 5-arg `CS_Battle_GameOver` (44/45 on
+   `af2ddd78`) while the final tree call at `main_game_session.cpp:3168` is
+   6-arg (`on_done/on_done/on_done`). Fixed by `06f71c46`; fresh run 45/45 with
+   regenerated JSON `reports/evidence/fix12/agent-50/r3/audit_a28_abort_callback.json`.
+7. **fix12b `2d999c83` not an ancestor.** `check_duplicate_dg_tests.py` and the
+   corrected `fix12b.md` were missing. Restored by `20938969`; fresh guard run:
+   `files_scanned=143 total_tests=463 distinct_names=463 duplicates=0`,
+   `RESULT PASS`.
+8. **Stale docs.** `docs/parity_playthrough.md:32,38` said 769/767/595; actual
+   trace is 770 records / 768 body / 596 events (also fixed in `31222a57`).
+9. **`compile_story.py --check` failed on a clean LF checkout.** The bundle pins
+   the raw CRLF schema hash (`553d6405...`, also enforced by C++
+   `kCommandSchemaSha256`) while git stores the schema LF-normalized. Fixed by
+   `31222a57` (alternate-EOL retry accepted only when regenerated artifacts
+   match byte-exactly); `--check` now prints
+   `check OK: 126 scripts, bundle sha256=07185bc0...` with
+   `schema EOL-equivalent via lf->crlf`, and the 4 EOL unit tests pass.
+
+### Residual items / hygiene (not fixed in this preview, non-gating)
+
+- `tools/gameplay/fix12_lifecycle_probe/` still does not compile on this tree
+  (stale `initial_lp` / `enter_ending` / abstract recording presentation; the
+  committed 61/61 predates a34). Helper a45 has a repaired version on
+  `origin/agent-45/help-fix12` (`98503b0c`); owner should merge or replace if the
+  probe is kept as a deliverable.
+- Historical evidence files `reports/evidence/fix12a/agent-25/a28_abort_audit.*`
+  and `reports/evidence/fix12a/agent-1/a28_abort.*` still show the old 5-arg
+  line; fresh regenerated evidence is under `reports/evidence/fix12/agent-50/r3/`.
+  The `agent-49`/`agent-22` historical JSON env paths and a22c ledger hashes from
+  earlier slices are likewise historical, not runtime failures.
+- `reports/tasks/fix12.md` still has the owner's "pending helper response"
+  placeholder; owner a20 should append this round's verdict before `done`.
+
+### Truthfully BLOCKED residuals (unchanged, not claimed as passes)
+
+- **B_RUNTIME_CAPTURE** — no live original-game or PS4 console capture was
+  performed; all evidence is static original-exe (`sha256
+  9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+  151,393,064 B) plus deterministic host traces.
+- **B_BP_BYTECODE** — remaining K2/Blueprint bytecode cross-checks pending.
+- **B_RETRY_OPTION_BYTES** — live per-result byte state at
+  `GetRetryOpenLevelOptions` time not captured.
+- **PS4 hardware 0/12** — zero console/hardware acceptance rows; host/static
+  verification only.
+- Documented non-blocking residuals unchanged (Ending_02 `CS_EVENT_100_00`
+  optional, `ShowGrowthScreen`/`growth_is_level_up_only`, `Delay(5.0)`/`WaitNext`
+  durations, HideEnding/SetBGMVolume durations).
 
 ## Changes
 
-- `src/gameplay/main_game_session.h`: `ProgressService::mark_fam_won()` is now
-  `virtual bool` (documented `0x144e0d530` semantics);
-  `MemoryProgressService::mark_fam_won()` returns true only on the 0→1
-  transition, false if already set.
-- `src/gameplay/main_game_session.cpp`: `BustBartenderState` captures
-  `mark_fam_won_result`, records it in `mark_fam_won`/`script_select` trace
-  rows, and selects `CS_EVENT_010_00` when true / `CS_Battle_Win` when false;
-  comments corrected to the disassembled polarity.
-- Tests adapted/strengthened for the corrected polarity:
-  - `tests/gameplay/test_main_game_session_results.cpp` (fresh win ->
-    `CS_EVENT_010_00` + `MarkFamWon=true` + search trace; repeat win ->
-    `CS_Battle_Win` + `MarkFamWon=false`).
-  - `tests/gameplay/test_main_game_session_evidence.cpp` (first
-    `mark_fam_won()` true, second false).
-  - `tests/gameplay/test_main_game_session_scenario.cpp`,
-    `tests/gameplay/test_story_script_runner.cpp` (also tightens
-    `CS_EVENT_010_00` `BP_ChobiCommand_HideCoinUI_C` count to 2),
-    `tests/gameplay/test_fix12_agent20_r23_bridge.cpp` (fresh round uses
-    event_010; standalone `CS_Battle_Win` still exports 70; W1 bounds).
-  - `tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`,
-    `tests/ps4_app/test_runtime_engine.cpp`,
-    `tests/ps4_app/test_runtime_real_flow.cpp` (577 entries,
-    `52befc0c2a90a8c3`, 56 scripts, 974 commands, event_010 59 cmds).
-  - `tests/playthrough/test_playthrough.cpp`, `tests/playthrough/CMakeLists.txt`
-    (audio 13/4/9/4, `me002=1`, 974 commands, 749/747 records; CLI regex).
-- Pins/tools: `tools/parity/p20_agent47_scoring_flow_audit.py`,
-  `tests/parity/test_p20_agent47_scoring_flow_audit.py` (trace hash
-  `52befc0c2a90a8c3`, seed `8f675a2b03515ec6`, r15 sha256
-  `ceb59d58...`).
-- Regenerated committed artifacts: `analysis/gameplay/r15_full_round_trace.txt`,
-  `analysis/parity/p20_full_playthrough.trace.jsonl`,
-  `analysis/parity/p20_trace_golden.json` (golden sha256
-  `bc136c0472708009f8902bc81829dafe7ffcafbea64644cdd35c0d61bb592edcb`).
-- Evidence (`reports/evidence/fix12/agent-50/`): `ctest_201_pass.txt`,
-  `full_round_trace.txt`, `full_round_trace_seed12345.txt`,
-  `playthrough_run1_stdout.txt`, `playthrough_run2_stdout.txt`,
-  `playthrough_fresh_summary.json`, `par03_boundary_audit.{json,txt}`,
-  `par03_independent_exe_audit.{json,txt}`, `p07_validate_exe.txt`,
-  `adapted_probe_results_197.txt` / `adapted_probe_fix03_model_197.{json,txt}`
-  (and the retained `adapted_probe_branch_model_api_missing_cached_alcohol_flag.txt`),
-  `fix12_lifecycle_probe_after_polarity.json`,
-  `fix12_lifecycle_probe_agent50_adapted.cpp`, `run_probe.ps1`,
-  `original_exe_probe_agent50.json`, `verify_exe.py`, `disasm_*.txt`,
-  `parity_unittest_polarity.txt`, `p16_agent38_pre_polarity_baseline.txt`.
+- `agent-50/help-fix12` based on owner `af2ddd78` + 8 commits listed in Summary
+  (`7facdaee`, `746f2bf5`, `ad3978b8`, `bae90c0c`, `4650e66f`, `06f71c46`,
+  `20938969`, `31222a57`) + this report/evidence commit.
+- Source changed vs `af2ddd78`: `src/gameplay/main_game_session.cpp/.h`,
+  `src/gameplay/scoring.cpp/.h`, `src/gameplay/search_runtime.cpp`,
+  `src/gameplay/saved_progress_bridge.h`, `src/ps4_app/runtime_engine.cpp`,
+  `src/event_runtime/{include/dg/event_runtime/*,src/*}`,
+  `src/scoring_ui/scoring_ui.cpp/.h`, `tools/assets/compile_story.py`.
+- Tests/tools added or updated: `tests/gameplay/test_main_game_session_results.cpp`,
+  `tests/gameplay/test_scoring.cpp`, `tests/event_runtime/test_event_router.cpp`,
+  `tests/scoring_ui/test_scoring_ui.cpp`, `tests/ps4_app/test_runtime_engine.cpp`,
+  `tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp`,
+  `tests/assets/test_compile_story_eol_check.py`,
+  `tools/gameplay/check_duplicate_dg_tests.py`,
+  `tools/gameplay/fix12a_agent1_restart_reset_audit.py`,
+  `tools/gameplay/fix12a_agent16_overkill_busted_audit.py`,
+  `tools/gameplay/fix12a_agent28_abort_callback_audit.py`,
+  `tools/parity/fix12a_agent52_polarity_bridge_audit.py`,
+  `docs/parity_playthrough.md`, `docs/gameplay/story_bundle.md`,
+  `reports/tasks/fix12b.md`.
+- **Pins/goldens/traces/fixtures untouched**: `git diff --name-only af2ddd78 HEAD
+  -- analysis data tests/fixtures src/save/tests/fixtures` = 0 files
+  (`pins_untouched_diff.txt`); `--refresh` was not run.
+- Evidence: `reports/evidence/fix12/agent-50/r3/` (68 files, ~1.2 MB) including
+  logs for every gate, regenerated traces/summaries, fresh JS/JSON audit outputs.
 
 ## Verification
 
-All commands run on this machine unless noted; build dir
-`C:\dgps4-a50\work\fix12-a50\build` (Release, Ninja, MinGW g++), repo root
-`C:\dgps4-a50\repo`.
+Environment: Windows RDP `C:\dgps4-a50`, branch `agent-50/help-fix12`, fresh
+Release/Ninja build `work\a50-fix-build` (first invocation hit the 900 s shell
+timeout at 464/673 targets with zero compile errors; resumed `cmake --build
+work\a50-fix-build -j 4` exited 0 — logs `work\a50-fix-build.log`,
+`work\a50-fix-build2.log`). Toolchain: MinGW g++ 15.2.0, CMake 4.5.0, Ninja
+1.13.2, Python 3.12.10, capstone 5.0.7, pefile 2024.8.26 (`toolchain.txt`).
+Original exe restored with `python bin\ps4-fetch.py ensure`; sha256 `9c657b78…`
+(151,393,064 B). Evidence directory `reports/evidence/fix12/agent-50/r3/`.
 
-- Build (`cmake --build build -j 4`): clean; `dg_gameplay_session_tests.exe`
-  **40/40 tests passed, 0 failed checks**.
-- `ctest -j 4 --output-on-failure`: **201/201 tests passed, 0 failed**
-  (29.49 s; log `ctest_201_pass.txt`).
-- `dg_gameplay_session_trace.exe full_round --seed 20261229`: 577 entries,
-  32 ticks, `hash=52befc0c2a90a8c3`, sha256
-  `ceb59d58d71acb8029039272a8944883a7418204572f1dbb7caf683ba3d920dc`; seed
-  12345 -> `hash=8f675a2b03515ec6`. Fresh T26 rows show
-  `MarkFamWon=true -> CS_EVENT_010_00`.
-- `dg_playthrough.exe --repo-root C:\dgps4-a50\repo` (two fresh runs): both
-  `ok=1 records=749 body_records=747 final_tick=2674 final_screen=load
-  sha256=a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676`;
-  traces byte-identical; counters as listed above.
-- `tools/parity/p20_trace_tool.py validate ...` PASS; `check-golden ...`
-  PASS; `p20_agent47_scoring_flow_audit.py --trace ...` 79/79 PASS
-  (`RESULT: PASS (p86 scoring/result transitions conform)`);
-  `python -m unittest tests.parity.test_p20_agent47_scoring_flow_audit` -> 9
-  tests OK.
-- `par03_boundary_audit.py` (agent-60 vectors + `dg_p16_agent5_scoring_conformance.exe`):
-  rc=0, `vectors=171 checks=178 boundary=171/171 pass (0 fail)
-  defect_probes_fixed=0/7 open=7
-  verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN`.
-- `par03_independent_exe_audit.py` (fresh `work/fix12-a50/ge_out/data` from
-  `tools/gameplay/run_extract.ps1`): rc=0,
-  `checks=216 passed=216 failed=0 verdict=PASS` (groups: exe_identity 5,
-  fresh_data_hash 24, instruction_anchor 32, source_of_truth 10, rodata 31,
-  cooked_data 93, candidate_metadata 17, defect_anchor 4).
-- `p07_validate.py --exe <original>`: rc=0, `OVERALL PASS` (data hashes 5/5,
-  vectors 414/414, dossier 30/30, constants 111/111, exe 88/88 + data 14/14,
-  sha256 `9c657b78...` size 151,393,064).
-- Adapted agent-43 Unicorn differential (`par03_probe43_fix03b.py` with fix03
-  model): rc=0, `SUMMARY {'MATCH': 197} total 197`; branch-model run stops on
-  missing `PlayerState.cached_alcohol_flag` constructor kwarg (log retained).
-- Adapted agent-23 lifecycle probe: **32/38** (`f1_f7_bustboth_t27` 6/6,
-  `f2_bustbartender_t26` 9/9, `f2_bustbartender_t26_fam_already_won` 9/9,
-  `f5_gameover` 6/8, `f7_ending_01` 2/6 — remaining 6 failures are
-  F5/F7-pending, not F1/F2).
-- `python -m unittest discover -s tests\parity -p "test_*.py"`: Ran 320,
-  FAILED (failures=4, skipped=4); all 4 are pre-existing `p16_agent38`
-  failures reproduced on pre-polarity `d6bb21d9` (Ran 4, FAILED failures=4).
+| gate | command | result | evidence |
+| --- | --- | --- | --- |
+| full ctest | `ctest --test-dir work\a50-fix-build --output-on-failure -j 4` | **205/205 passed** (34.83 s) | `ctest.txt` |
+| session tests | `dg_gameplay_session_tests.exe` | **72/72 tests, 0 failed** (base 69 + a16/a49/a1 tests) | `session_tests.txt` |
+| scoring tests | `dg_scoring_tests.exe` | **19/19 tests, 0 failed** | `scoring_tests.txt` |
+| runtime engine | `dg_ps4_runtime_engine_tests.exe` | **PASS**; launch2=0, launch3=0 endings delta | `runtime_engine_tests.txt` |
+| event runtime | `dg_event_runtime_tests.exe` | **98 tests run, 0 failed** | `event_runtime_tests.txt` |
+| scoring UI | `dg_scoring_ui_tests.exe` | **11/11** | `scoring_ui_tests.txt` |
+| pin consistency | `python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir work\a50-fix-build --json-out ...` | **verdict=PASS**, 40 pins checked, 0 stale/missing, 3 artifacts OK; r15 598/153/`84d8b725fc947348`, seed12345 `e8295db5d337a882`, p20 770/768/106429 B/`a079ce1b…` | `pin_audit.txt/.json`, `pins_untouched_diff.txt` |
+| fresh playthrough x2 | `dg_playthrough.exe --repo-root . --trace … --summary …` twice + `p20_trace_tool.py determinism` | both `ok=1 records=770 body=768 final_tick=2795 final_screen=load sha256=a079ce1b…`; **determinism PASS** identical | `playthrough_run{1,2}.txt`, traces, `playthrough_determinism.txt` |
+| p20 validate / golden | `p20_trace_tool.py validate` + `check-golden` on committed trace/golden | **PASS** 770 records / 106,429 B / `a079ce1b…` | `p20_validate.txt`, `p20_check_golden.txt` |
+| p20 agent-31 acceptance | `p20_agent31_acceptance.py run --runner-cmd '[...dg_playthrough.exe…]' --runs 2 --out …` | **PASS** runs_completed/determinism/acceptance_all_runs identical `a079ce1b…` | `p20_agent31_acceptance.txt/.json` |
+| reference flow | `p20_agent21_reference_flow\run_reference_flow.py --repo-root . --build-dir … --runs 2 --output … --evidence …` | 818 records / 146,463 B / `e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`; runs=2 deterministic; **63/63 checks** | `reference_flow.txt`, `reference_flow_evidence.json` |
+| par03 boundary | `par03_boundary_audit.py --harness …\dg_p16_agent5_scoring_conformance.exe --out …` | **171/171 boundary, 7/7 defect probes, open=0 BOUNDARY_PASS** | `par03_boundary.txt/.json` |
+| par03 independent exe | `par03_independent_exe_audit.py --exe <orig> --candidate-root . --data-dir analysis\gameplay\extracted\data --out …` | **216/216 PASS** | `par03_independent_exe.txt/.json` |
+| p07 vectors + exe | `python tools\gameplay\p07_validate.py --exe <orig>` | **OVERALL PASS** (111/111 constants, exe 88/88+14/14) | `p07_validate.txt` |
+| p20 agent-47 scoring flow | `p20_agent47_scoring_flow_audit.py --trace … --json-out …` | **79/79 PASS** | `p20_agent47_audit.txt/.json` |
+| p20 agent-35 acceptance | `tools\qa\p20_agent35_acceptance_audit.py --binary …\dg_playthrough.exe …` | **verdict PASS** | `p20_agent35_acceptance.txt`, `p20_agent35.json` |
+| p20 agent-9 host | `p20_agent9_host_integration_check.py …` | **PASS checks=10 failed=[]**, sha256 `a079ce1b…` 770 records | `p20_agent9_host.txt`, `p20_agent9.json` |
+| a9 save/load audit | `fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir … --out …` | **pass=1 checks=26/26** | `fix12_agent9_save_load_audit.txt/.json` |
+| run_parity validate | `tools\parity\run_parity.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl` | **VALID** 770 records, 12 screens | `run_parity_validate.txt` |
+| AV cue table | `p20_build_av_cue_table.py --check` | **OK** sha256 `5c38fa85…` 25,213 B | `av_cue_table_check.txt` |
+| parity python tests | `python -m unittest discover -s tests\parity -p "test_*.py"` | **407 tests OK (skipped=4)** | `parity_unittests.txt` |
+| a16 overkill audit | `fix12a_agent16_overkill_busted_audit.py` | **40/40** | `audit_a16_overkill_busted.txt` |
+| a1 restart audit | `fix12a_agent1_restart_reset_audit.py` | **38/38** | `audit_a1_restart_reset.txt` |
+| a28 abort audit | `fix12a_agent28_abort_callback_audit.py --json …` | **45/45** (final 6-arg GameOver at line 3168) | `audit_a28_abort_callback.txt/.json` |
+| a52 polarity bridge | `fix12a_agent52_polarity_bridge_audit.py` | **42/42 PASS** | `audit_a52_polarity_bridge.txt` |
+| duplicate DG_TEST guard | `check_duplicate_dg_tests.py --repo-root . --tests-dir tests` | **PASS** 143 files / 463 tests / 0 dups | `check_duplicate_dg_tests.txt` |
+| story bundle check | `compile_story.py --check` + EOL unittest | **OK** 126 scripts, bundle `07185bc0…`, schema EOL-equivalent lf→crlf; **4 tests OK** | `compile_story_check.txt`, `test_compile_story_eol_check.txt` |
+| original-exe audits (sha `9c657b78…`) | `fix12_agent57_overkill_exe_audit.py`, `fix12_condition_default_probe.py`, `fix12_script_command_spec.py`, `fix12_agent6_coin_flow_order_audit.py`, `fix12_agent57_event_id_audit.py`, `fix12d_agent49_ending_fade_dedup_exe.py`, `fix12_agent57_overkill_branch_audit.py`, `p15_agent34_ending_closure.py --check` | all rc=0: a57 overkill PASS; condition **11/11 + 7/7**; script spec **81/81 + 7/7**; a6 **93/93**; event-id PASS; ending fade **22/22**; overkill branch PASS; ending closure OK (22 states) | corresponding `exe_*.txt` / `audit_a6_*.txt` / `audit_a57_event_id.txt` / `ending_fade_dedup_exe.json` / `p15_agent34_ending_closure.txt` |
 
 ## Handoff / Next steps
 
-- Owner agent-31: cherry-pick/merge `agent-50/help-fix12` for the corrected
-  `mark_fam_won` bool contract, `BustBartenderState` polarity, refreshed
-  tests/pins/traces/goldens and evidence. Do not merge a25 `58d79443`/`0bec5b2a`
-  as-is for F2 without this polarity correction.
-- After merging all remaining helper branches (a15 fix03/par03, a20 corrected
-  integrated F1/F2 including `bIsRecoverCoinFlip` gate + `Out Coin UI` +
-  `WinItemDrop` placement, a4/a30/a40 evidence, F5 a21/a18, F7 a60, a56 F4),
-  regenerate `analysis/gameplay/r15_full_round_trace.txt`,
-  `analysis/parity/p20_*.{jsonl,json}` and the p20/p86 pins **once** on the
-  final integrated tree, and update the stale lifecycle-probe check
-  `wb_coinflip_shown_at_entry`.
-- Keep the double-award question and console/live-original capture marked
-  BLOCKED until real runtime/PS4 evidence exists; do not claim console PASS.
+- **Owner a20:** `agent-50/help-fix12` is the verified combined integration
+  preview. Merge it (or cherry-pick `7facdaee`, `746f2bf5`, `ad3978b8`,
+  `bae90c0c`, `4650e66f`, `06f71c46`, `20938969`, `31222a57` plus the report/
+  evidence commit) onto `agent-20/fix12`; no pin refresh is needed (pins pass
+  40/0 unchanged and were deliberately not regenerated). Then rerun ctest +
+  pin audit on the owner branch and finish `validate`/`done`.
+- **Optional hygiene:** merge a45's repaired `tools/gameplay/fix12_lifecycle_probe`
+  (`98503b0c` on `origin/agent-45/help-fix12`) or drop/replace the stale probe;
+  refresh/annotate the old agent-1/agent-25 a28 JSON evidence; append this
+  round's helper verdict to `reports/tasks/fix12.md` before `done`.
+- **Still BLOCKED truthfully:** `B_RUNTIME_CAPTURE` (live original/console
+  capture), `B_BP_BYTECODE`, `B_RETRY_OPTION_BYTES`, and PS4 hardware 0/12 —
+  do not mark fix12 done claiming console/live-capture verification.

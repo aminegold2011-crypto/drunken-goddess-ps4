@@ -1,0 +1,122 @@
+[
+  {
+    "step": "ctest",
+    "rc": 0,
+    "log": "ctest.txt"
+  },
+  {
+    "step": "session_tests",
+    "rc": 0,
+    "log": "session_tests.txt"
+  },
+  {
+    "step": "scoring_tests",
+    "rc": 0,
+    "log": "scoring_tests.txt"
+  },
+  {
+    "step": "runtime_engine_tests",
+    "rc": 0,
+    "log": "runtime_engine_tests.txt"
+  },
+  {
+    "step": "event_runtime_tests",
+    "rc": 0,
+    "log": "event_runtime_tests.txt"
+  },
+  {
+    "step": "scoring_ui_tests",
+    "rc": 0,
+    "log": "scoring_ui_tests.txt"
+  },
+  {
+    "step": "pin_audit",
+    "rc": 0,
+    "log": "pin_audit.txt"
+  },
+  {
+    "step": "playthrough_run1",
+    "rc": 0,
+    "log": "playthrough_run1.txt"
+  },
+  {
+    "step": "playthrough_run2",
+    "rc": 0,
+    "log": "playthrough_run2.txt"
+  },
+  {
+    "step": "playthrough_determinism",
+    "rc": 0,
+    "log": "playthrough_determinism.txt"
+  },
+  {
+    "step": "p20_validate",
+    "rc": 0,
+    "log": "p20_validate.txt"
+  },
+  {
+    "step": "p20_check_golden",
+    "rc": 0,
+    "log": "p20_check_golden.txt"
+  },
+  {
+    "step": "p20_agent31_acceptance",
+    "rc": 0,
+    "log": "p20_agent31_acceptance.txt"
+  },
+  {
+    "step": "reference_flow",
+    "rc": 0,
+    "log": "reference_flow.txt"
+  },
+  {
+    "step": "par03_boundary",
+    "rc": 0,
+    "log": "par03_boundary.txt"
+  },
+  {
+    "step": "par03_independent_exe",
+    "rc": 0,
+    "log": "par03_independent_exe.txt"
+  },
+  {
+    "step": "p07_validate",
+    "rc": 0,
+    "log": "p07_validate.txt"
+  },
+  {
+    "step": "p20_agent47_audit",
+    "rc": 0,
+    "log": "p20_agent47_audit.txt"
+  },
+  {
+    "step": "p20_agent35_acceptance",
+    "rc": 0,
+    "log": "p20_agent35_acceptance.txt"
+  },
+  {
+    "step": "p20_agent9_host",
+    "rc": 0,
+    "log": "p20_agent9_host.txt"
+  },
+  {
+    "step": "fix12_agent9_save_load_audit",
+    "rc": 0,
+    "log": "fix12_agent9_save_load_audit.txt"
+  },
+  {
+    "step": "run_parity_validate",
+    "rc": 0,
+    "log": "run_parity_validate.txt"
+  },
+  {
+    "step": "av_cue_table_check",
+    "rc": 0,
+    "log": "av_cue_table_check.txt"
+  },
+  {
+    "step": "parity_unittests",
+    "rc": 0,
+    "log": "parity_unittests.txt"
+  }
+]
