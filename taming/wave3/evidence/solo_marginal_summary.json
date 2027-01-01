@@ -1,0 +1,231 @@
+{
+ "schema": "tam24-solo-marginal/1",
+ "method": "baseline_wave3 + single override compile (solo) and merged tree minus one override reverted to baseline (marginal); 142 compiles, neutral cwd, 388 sources, 271 refs",
+ "solo": {
+  "compiles": 71,
+  "targets_clean_0e_0mk": 69,
+  "targets_not_solo_clean": [
+   {
+    "rel": "Lobby/DateSkip/DateSkipController.cs",
+    "task": "tam22",
+    "solo_after_errors": 9,
+    "solo_after_markers": 0
+   },
+   {
+    "rel": "SaveLoadPanel.cs",
+    "task": "tam23",
+    "solo_after_errors": 2,
+    "solo_after_markers": 0
+   }
+  ],
+  "non_target_side_effects": [
+   {
+    "override": "BubbleLine.cs",
+    "task": "tam23",
+    "other_file": "RageReaction.cs",
+    "errors_before": 159,
+    "errors_after": 150,
+    "markers_before": 278,
+    "markers_after": 278
+   },
+   {
+    "override": "ButtonHoverScale.cs",
+    "task": "tam23",
+    "other_file": "FaceController.cs",
+    "errors_before": 147,
+    "errors_after": 145,
+    "markers_before": 185,
+    "markers_after": 185
+   },
+   {
+    "override": "ButtonHoverScale.cs",
+    "task": "tam23",
+    "other_file": "SleepCutController.cs",
+    "errors_before": 248,
+    "errors_after": 246,
+    "markers_before": 391,
+    "markers_after": 391
+   },
+   {
+    "override": "ButtonHoverScale.cs",
+    "task": "tam23",
+    "other_file": "ArinRequest.cs",
+    "errors_before": 387,
+    "errors_after": 385,
+    "markers_before": 873,
+    "markers_after": 873
+   },
+   {
+    "override": "Lobby/DateSkip/DateSkipSidePanel.cs",
+    "task": "tam22",
+    "other_file": "Lobby/DateSkip/DateSkipController.cs",
+    "errors_before": 105,
+    "errors_after": 96,
+    "markers_before": 195,
+    "markers_after": 195
+   },
+   {
+    "override": "LockerMiniGame/ArinFaceScript.cs",
+    "task": "tam23",
+    "other_file": "LockerMiniGame/ArinLobbyFlow.cs",
+    "errors_before": 84,
+    "errors_after": 74,
+    "markers_before": 146,
+    "markers_after": 146
+   },
+   {
+    "override": "MassageGaugeUI.cs",
+    "task": "tam23",
+    "other_file": "MassageTutorial.cs",
+    "errors_before": 420,
+    "errors_after": 402,
+    "markers_before": 639,
+    "markers_after": 639
+   },
+   {
+    "override": "PainFlash.cs",
+    "task": "tam23",
+    "other_file": "PartCondition.cs",
+    "errors_before": 118,
+    "errors_after": 106,
+    "markers_before": 194,
+    "markers_after": 194
+   },
+   {
+    "override": "SaveLoadPanel.cs",
+    "task": "tam23",
+    "other_file": "SaveSlot.cs",
+    "errors_before": 24,
+    "errors_after": 21,
+    "markers_before": 47,
+    "markers_after": 47
+   },
+   {
+    "override": "SaveSlot.cs",
+    "task": "tam23",
+    "other_file": "SaveLoadPanel.cs",
+    "errors_before": 30,
+    "errors_after": 28,
+    "markers_before": 36,
+    "markers_after": 36
+   }
+  ],
+  "no_hard_markers_in_solo_trees": true,
+  "no_target_regressions_in_merged_from_solo": true
+ },
+ "marginal": {
+  "compiles": 71,
+  "targets_restoring_baseline_exactly": 68,
+  "targets_not_restoring_baseline": [
+   {
+    "rel": "Lobby/DateSkip/DateSkipController.cs",
+    "task": "tam22",
+    "baseline_errors": 105,
+    "marginal_revert_errors": 96,
+    "baseline_markers": 195,
+    "marginal_revert_markers": 195
+   },
+   {
+    "rel": "SaveLoadPanel.cs",
+    "task": "tam23",
+    "baseline_errors": 30,
+    "marginal_revert_errors": 28,
+    "baseline_markers": 36,
+    "marginal_revert_markers": 36
+   },
+   {
+    "rel": "SaveSlot.cs",
+    "task": "tam23",
+    "baseline_errors": 24,
+    "marginal_revert_errors": 21,
+    "baseline_markers": 47,
+    "marginal_revert_markers": 47
+   }
+  ],
+  "non_target_coupling": [
+   {
+    "reverted_override": "BubbleLine.cs",
+    "task": "tam23",
+    "other_file": "RageReaction.cs",
+    "merged_errors": 150,
+    "after_revert_errors": 159,
+    "merged_markers": 278,
+    "after_revert_markers": 278
+   },
+   {
+    "reverted_override": "ButtonHoverScale.cs",
+    "task": "tam23",
+    "other_file": "SleepCutController.cs",
+    "merged_errors": 246,
+    "after_revert_errors": 248,
+    "merged_markers": 391,
+    "after_revert_markers": 391
+   },
+   {
+    "reverted_override": "ButtonHoverScale.cs",
+    "task": "tam23",
+    "other_file": "ArinRequest.cs",
+    "merged_errors": 385,
+    "after_revert_errors": 387,
+    "merged_markers": 873,
+    "after_revert_markers": 873
+   },
+   {
+    "reverted_override": "ButtonHoverScale.cs",
+    "task": "tam23",
+    "other_file": "FaceController.cs",
+    "merged_errors": 145,
+    "after_revert_errors": 147,
+    "merged_markers": 185,
+    "after_revert_markers": 185
+   },
+   {
+    "reverted_override": "Lobby/DateSkip/DateSkipSidePanel.cs",
+    "task": "tam22",
+    "other_file": "Lobby/DateSkip/DateSkipController.cs",
+    "merged_errors": 0,
+    "after_revert_errors": 9,
+    "merged_markers": 0,
+    "after_revert_markers": 0
+   },
+   {
+    "reverted_override": "LockerMiniGame/ArinFaceScript.cs",
+    "task": "tam23",
+    "other_file": "LockerMiniGame/ArinLobbyFlow.cs",
+    "merged_errors": 74,
+    "after_revert_errors": 84,
+    "merged_markers": 146,
+    "after_revert_markers": 146
+   },
+   {
+    "reverted_override": "MassageGaugeUI.cs",
+    "task": "tam23",
+    "other_file": "MassageTutorial.cs",
+    "merged_errors": 402,
+    "after_revert_errors": 420,
+    "merged_markers": 639,
+    "after_revert_markers": 639
+   },
+   {
+    "reverted_override": "PainFlash.cs",
+    "task": "tam23",
+    "other_file": "PartCondition.cs",
+    "merged_errors": 106,
+    "after_revert_errors": 118,
+    "merged_markers": 194,
+    "after_revert_markers": 194
+   },
+   {
+    "reverted_override": "SaveSlot.cs",
+    "task": "tam23",
+    "other_file": "SaveLoadPanel.cs",
+    "merged_errors": 0,
+    "after_revert_errors": 2,
+    "merged_markers": 0,
+    "after_revert_markers": 0
+   }
+  ],
+  "no_hard_markers_in_marginal_trees": true
+ },
+ "conclusion": "69/71 overrides are independently 0e/0mk solo-clean. 2 overrides (DateTimeSkip pair DateSkipController+DateSkipSidePanel, tam22; SaveLoadPanel+SaveSlot, tam23) are documented cross-file pairs; all 71 targets are 0e/0mk in the merged tree and no non-target file regresses (only beneficial accessibility-error reductions)."
+}

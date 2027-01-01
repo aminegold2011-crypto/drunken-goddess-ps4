@@ -1,0 +1,505 @@
+{
+ "schema": "tam24-wave3-verification/1",
+ "agent": "agent-43",
+ "task": "tam24",
+ "role": "helper",
+ "branch": "agent-43/help-tam24",
+ "toolchain": {
+  "python": "3.12.10",
+  "compiler": "tam13 calibrated compile_real.py (C:\\taming\\tools\\compile_real.py)",
+  "compile_real_sha256": "511469e61e98c1c59e2d1377cae1e7147dbe8ba71ffc3d64b1d504a3aeb0fe7a",
+  "csc_cwd": "neutral directory C:\\taming\\runs\\_neutral_cwd (absolute diagnostics paths)",
+  "sources": 388,
+  "refs": 271,
+  "baseline_tree_sha256": "820c15ca9c9a1d5f729cad5618f1ee1d54ce5706589b16e13c28868102d853ab"
+ },
+ "baseline": {
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "markers_files": 113,
+  "hard_markers_total": 0,
+  "per_code": {
+   "CS0030": 6795,
+   "CS1061": 1463,
+   "CS0019": 1235,
+   "CS0266": 769,
+   "CS0037": 685,
+   "CS0122": 680,
+   "CS0029": 294,
+   "CS0023": 211,
+   "CS0104": 169,
+   "CS0117": 147,
+   "CS1503": 77,
+   "CS1510": 67,
+   "CS1950": 43,
+   "CS1678": 26,
+   "CS0234": 26,
+   "CS0165": 26,
+   "CS1661": 23,
+   "CS0177": 17,
+   "CS0079": 16,
+   "CS0269": 13,
+   "CS0272": 12,
+   "CS0103": 12,
+   "CS0123": 12,
+   "CS0716": 9,
+   "CS0191": 9,
+   "CS0161": 2,
+   "CS8172": 2,
+   "CS0246": 2,
+   "CS0149": 2,
+   "CS0020": 2,
+   "CS0128": 2,
+   "CS1686": 1
+  }
+ },
+ "merged": {
+  "sources": 388,
+  "refs": 271,
+  "errors": 6612,
+  "files_with_errors": 40,
+  "files_zero_error": 348,
+  "files_zero_error_zero_markers": 342,
+  "markers_total": 12607,
+  "markers_files": 46,
+  "hard_markers_total": 0,
+  "per_code": {
+   "CS0030": 3463,
+   "CS0019": 687,
+   "CS1061": 684,
+   "CS0266": 409,
+   "CS0122": 390,
+   "CS0037": 285,
+   "CS0029": 142,
+   "CS0104": 127,
+   "CS0023": 102,
+   "CS1503": 77,
+   "CS0117": 56,
+   "CS1950": 43,
+   "CS1510": 38,
+   "CS1678": 19,
+   "CS1661": 17,
+   "CS0165": 14,
+   "CS0272": 12,
+   "CS0234": 10,
+   "CS0079": 8,
+   "CS0269": 6,
+   "CS0103": 6,
+   "CS0123": 6,
+   "CS0020": 2,
+   "CS0246": 2,
+   "CS0128": 2,
+   "CS0070": 2,
+   "CS0149": 1,
+   "CS0191": 1,
+   "CS1686": 1
+  }
+ },
+ "delta": {
+  "errors": -6237,
+  "markers": -10889,
+  "files_with_errors": -71,
+  "files_zero_error": 71,
+  "files_zero_error_zero_markers": 71
+ },
+ "metric_correction": {
+  "issue": "tam13 compile_real.py run from a non-neutral cwd emits relative per_file_errors keys while per_file_markers keys are absolute, so the reported scalar files_zero_error_zero_markers was 275 baseline instead of the true 271.",
+  "tam13_reported_cwd_relative_scalar": 275,
+  "baseline_true_zero_error_zero_markers": 271,
+  "baseline_neutral_cwd_compile_real_scalar": 271,
+  "merged_true_zero_error_zero_markers": 342,
+  "merged_neutral_cwd_compile_real_scalar": 342,
+  "fix": "run compile_real.py with neutral cwd and normalize/verify absolute keys; hard markers scanned separately by audit_compile.py"
+ },
+ "overrides": {
+  "total": 71,
+  "by_task": {
+   "tam15": 3,
+   "tam16": 1,
+   "tam17": 2,
+   "tam20": 6,
+   "tam21": 2,
+   "tam22": 24,
+   "tam23": 33
+  },
+  "all_targets_zero_error_zero_markers": true,
+  "all_71_branch_blobs_byte_identical_to_audited_files": true,
+  "hash_claims_matching": 64,
+  "hash_claims_stale": 7,
+  "hash_claims_stale_files": [
+   {
+    "task": "tam23",
+    "rel": "BubbleLine.cs",
+    "actual_sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800"
+   },
+   {
+    "task": "tam23",
+    "rel": "CharacterInteractionMenu.cs",
+    "actual_sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c"
+   },
+   {
+    "task": "tam23",
+    "rel": "CustomerManager.cs",
+    "actual_sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397"
+   },
+   {
+    "task": "tam23",
+    "rel": "FaceZoom.cs",
+    "actual_sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade"
+   },
+   {
+    "task": "tam23",
+    "rel": "MassageRejection.cs",
+    "actual_sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07"
+   },
+   {
+    "task": "tam23",
+    "rel": "Reception/Controllers/DanaAssShakeVisual.cs",
+    "actual_sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e"
+   },
+   {
+    "task": "tam23",
+    "rel": "SaveSlot.cs",
+    "actual_sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f"
+   }
+  ],
+  "stale_note": "tam23 evidence/manifest.json sha256/bytes for these 7 files predate the committed branch blobs (post-manifest owner edits); actual branch blobs were independently compiled/audited here and are authoritative.",
+  "hard_markers_in_overrides": 0,
+  "forbidden_token_scan": "semantic_audit.py + scan_patterns/nre context review: only benign compiler-generated/IL-lift artifacts (iterator Reset NotSupportedException, Cpp2IL null-check/NRE throws in decompiled bodies, UI/dialogue Text placeholder wording, field-like events, empty ctors with inline initializers, compiler-generated closure classes absent from source). No fake-clean stub found."
+ },
+ "conservation": {
+  "targets_baseline_errors_sum": 6182,
+  "targets_baseline_markers_sum": 10889,
+  "non_target_error_delta_sum": -55,
+  "non_target_marker_delta_sum": 0,
+  "non_target_changed_files": [
+   {
+    "file": "ArinRequest.cs",
+    "errors_before": 387,
+    "errors_after": 385,
+    "markers_before": 873,
+    "markers_after": 873
+   },
+   {
+    "file": "FaceController.cs",
+    "errors_before": 147,
+    "errors_after": 145,
+    "markers_before": 185,
+    "markers_after": 185
+   },
+   {
+    "file": "LockerMiniGame/ArinLobbyFlow.cs",
+    "errors_before": 84,
+    "errors_after": 74,
+    "markers_before": 146,
+    "markers_after": 146
+   },
+   {
+    "file": "MassageTutorial.cs",
+    "errors_before": 420,
+    "errors_after": 402,
+    "markers_before": 639,
+    "markers_after": 639
+   },
+   {
+    "file": "PartCondition.cs",
+    "errors_before": 118,
+    "errors_after": 106,
+    "markers_before": 194,
+    "markers_after": 194
+   },
+   {
+    "file": "RageReaction.cs",
+    "errors_before": 159,
+    "errors_after": 150,
+    "markers_before": 278,
+    "markers_after": 278
+   },
+   {
+    "file": "SleepCutController.cs",
+    "errors_before": 248,
+    "errors_after": 246,
+    "markers_before": 391,
+    "markers_after": 391
+   }
+  ],
+  "errors_identity": "-6237 == -6182 + -55",
+  "errors_identity_holds": true,
+  "markers_identity": "-10889 == -10889 + 0",
+  "markers_identity_holds": true,
+  "per_task": {
+   "tam15": {
+    "files": 3,
+    "baseline_errors": 1472,
+    "baseline_markers": 1950,
+    "after_errors": 0,
+    "after_markers": 0,
+    "target_delta_errors": -1472,
+    "target_delta_markers": -1950,
+    "non_target_attributed_delta": [
+     0,
+     0
+    ],
+    "lines": 4858,
+    "hypothesis_occurrences": 42,
+    "branch_reported_target_delta": [
+     -1472,
+     -1950
+    ],
+    "matches_branch_reported_target_delta": true,
+    "branch_reported_full_delta": [
+     -1472,
+     -1950
+    ],
+    "matches_branch_reported_full_delta": true
+   },
+   "tam16": {
+    "files": 1,
+    "baseline_errors": 403,
+    "baseline_markers": 717,
+    "after_errors": 0,
+    "after_markers": 0,
+    "target_delta_errors": -403,
+    "target_delta_markers": -717,
+    "non_target_attributed_delta": [
+     0,
+     0
+    ],
+    "lines": 1455,
+    "hypothesis_occurrences": 33,
+    "branch_reported_target_delta": [
+     -403,
+     -717
+    ],
+    "matches_branch_reported_target_delta": true,
+    "branch_reported_full_delta": [
+     -403,
+     -717
+    ],
+    "matches_branch_reported_full_delta": true
+   },
+   "tam17": {
+    "files": 2,
+    "baseline_errors": 574,
+    "baseline_markers": 1020,
+    "after_errors": 0,
+    "after_markers": 0,
+    "target_delta_errors": -574,
+    "target_delta_markers": -1020,
+    "non_target_attributed_delta": [
+     0,
+     0
+    ],
+    "lines": 3620,
+    "hypothesis_occurrences": 50,
+    "branch_reported_target_delta": [
+     -574,
+     -1020
+    ],
+    "matches_branch_reported_target_delta": true,
+    "branch_reported_full_delta": [
+     -574,
+     -1020
+    ],
+    "matches_branch_reported_full_delta": true
+   },
+   "tam20": {
+    "files": 6,
+    "baseline_errors": 973,
+    "baseline_markers": 1702,
+    "after_errors": 0,
+    "after_markers": 0,
+    "target_delta_errors": -973,
+    "target_delta_markers": -1702,
+    "non_target_attributed_delta": [
+     0,
+     0
+    ],
+    "lines": 3222,
+    "hypothesis_occurrences": 80,
+    "branch_reported_target_delta": [
+     -973,
+     -1702
+    ],
+    "matches_branch_reported_target_delta": true,
+    "branch_reported_full_delta": [
+     -973,
+     -1702
+    ],
+    "matches_branch_reported_full_delta": true
+   },
+   "tam21": {
+    "files": 2,
+    "baseline_errors": 265,
+    "baseline_markers": 493,
+    "after_errors": 0,
+    "after_markers": 0,
+    "target_delta_errors": -265,
+    "target_delta_markers": -493,
+    "non_target_attributed_delta": [
+     0,
+     0
+    ],
+    "lines": 1333,
+    "hypothesis_occurrences": 30,
+    "branch_reported_target_delta": [
+     -265,
+     -493
+    ],
+    "matches_branch_reported_target_delta": true,
+    "branch_reported_full_delta": [
+     -265,
+     -493
+    ],
+    "matches_branch_reported_full_delta": true
+   },
+   "tam22": {
+    "files": 24,
+    "baseline_errors": 1839,
+    "baseline_markers": 3412,
+    "after_errors": 0,
+    "after_markers": 0,
+    "target_delta_errors": -1839,
+    "target_delta_markers": -3412,
+    "non_target_attributed_delta": [
+     0,
+     0
+    ],
+    "lines": 10274,
+    "hypothesis_occurrences": 199,
+    "branch_reported_target_delta": [
+     -1839,
+     -3412
+    ],
+    "matches_branch_reported_target_delta": true,
+    "branch_reported_full_delta": [
+     -1839,
+     -3412
+    ],
+    "matches_branch_reported_full_delta": true
+   },
+   "tam23": {
+    "files": 33,
+    "baseline_errors": 656,
+    "baseline_markers": 1595,
+    "after_errors": 0,
+    "after_markers": 0,
+    "target_delta_errors": -656,
+    "target_delta_markers": -1595,
+    "non_target_attributed_delta": [
+     -55,
+     0
+    ],
+    "lines": 12900,
+    "hypothesis_occurrences": 218,
+    "branch_reported_target_delta": [
+     -656,
+     -1595
+    ],
+    "matches_branch_reported_target_delta": true,
+    "branch_reported_full_delta": [
+     -711,
+     -1595
+    ],
+    "matches_branch_reported_full_delta": true
+   }
+  }
+ },
+ "zero_error_marker_only_files": [
+  {
+   "file": "Reception/Data/TouchPoseTable.cs",
+   "markers": 17
+  },
+  {
+   "file": "Reception/Data/TouchEffectTable.cs",
+   "markers": 8
+  },
+  {
+   "file": "Reception/Data/TouchPermissionTable.cs",
+   "markers": 5
+  },
+  {
+   "file": "TMPro/TMP_PhoneNumberValidator.cs",
+   "markers": 3
+  },
+  {
+   "file": "PCManager.cs",
+   "markers": 2
+  },
+  {
+   "file": "Cpp2ILInjected/Cpp2ILHelpers.cs",
+   "markers": 1
+  }
+ ],
+ "remaining": {
+  "files": 46,
+  "error_files": 40,
+  "errors": 6612,
+  "markers": 12607
+ },
+ "semantic_audit": {
+  "files_scanned": 71,
+  "files_with_hypothesis_occurrences": 69,
+  "files_with_zero_hypothesis": [
+   "LockerMiniGame/LockerEntryDoor.cs",
+   "SaveLoadPanel.cs"
+  ],
+  "hypothesis_occurrences_total": 652,
+  "suspicious_tokens_all_triaged_benign": true
+ },
+ "spot_checks_equivalent_to_original_IL": [
+  {
+   "file": "ActionOrderManager.cs",
+   "override": "ArinRequest.Instance.NagBeforeCombo() / OnComboFinished() / OnActionPlayed(part, rejected)",
+   "ilspy": "ActionOrderManager constructs ArinRequest._003CNagBeforeCombo_003Ed__103(0) with _003C_003E4__this = ArinRequest.Instance__BackingField; ArinRequest.NagBeforeCombo() (baseline/ILSpy L4432) returns exactly that state machine; OnComboFinished=if(WillJudge())Judge(); OnActionPlayed updates entries[].played; accessibilities fixed"
+  },
+  {
+   "file": "CharacterInteractionMenu.cs",
+   "override": "dialogueTrigger.Chat_Arin(), dialogueTrigger.Approach_Dana_ArinWaiting(), fadeInOut.FadeOutAndLoadScene(\"Scenes/Reception\")",
+   "ilspy": "ILSpy OnChat_Arin inlines the same switch as DialogueTrigger.Chat_Arin; Approach_Dana_ArinWaiting nulls OnDialogueLineStart/OnDialogueEnd and ShowDialogue(\"Approach/Dana/arin_waiting\"); FadeOutAndLoadScene guards !isLoading, sets isLoading, StopAllCoroutines, StartCoroutine(FadeOutAndLoad(sceneName)); raw DialogueTrigger wrappers match"
+  },
+  {
+   "file": "PoseChangeTalk.cs",
+   "override": "RageReaction.ClearLines(), ShowArinText(line), EndTalk() wrappers",
+   "ilspy": "raw/ILSpy RageReaction.ClearLines clears playerText+arinText, ShowArinText calls ShowLineText(arinText,line), EndTalk calls Finish(unlockUI:true)"
+  },
+  {
+   "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "override": "DialogueManager.IsOpen instead of isDialogue",
+   "ilspy": "ILSpy DialogueManager.IsOpen => isDialogue"
+  },
+  {
+   "file": "ActionOrderManager.cs/CharacterInteractionMenu.cs/etc",
+   "override": "cross-file wrappers",
+   "ilspy": "baseline and ILSpy have matching public/internal members; tam22/tam23 widen visibility only where documented"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "info",
+   "finding": "2 documented cross-file pairs are not independently solo-clean: tam22 DateSkipController needs DateSkipSidePanel (9 CS0122 solo) and tam23 SaveLoadPanel needs SaveSlot internal members selected/UpdateLook (2 CS0122 solo); both pairs included together in merged candidate; owners documented the pairs in reports. No other override couples."
+  },
+  {
+   "severity": "info",
+   "finding": "8 overrides (1 tam22 + 7 tam23) fix accessibility errors in 7 non-target baseline files: -55 errors / 0 marker change total; hib beneficial, no regression."
+  },
+  {
+   "severity": "minor",
+   "finding": "tam23 manifest sha256/bytes stale for 7 files (BubbleLine, CharacterInteractionMenu, CustomerManager, FaceZoom, MassageRejection, DanaAssShakeVisual, SaveSlot); actual branch blobs compiled 0e/0mk and are recorded in wave3 candidate manifest; integrator should regenerate tam23 manifest or rely on taming/wave3/evidence/override_audit.json."
+  },
+  {
+   "severity": "minor",
+   "finding": "tam13 metric bug: compile_real.py non-neutral cwd gives zero-error+0-marker scalar 275 vs true 271; wave3 evidence uses neutral-cwd normalized counts (baseline true 271, merged true 342)."
+  },
+  {
+   "severity": "info",
+   "finding": "tam18/tam19 delivered 0 overrides (all targets documented IL-loss blockers) and tam23 rejected 3 fake-clean candidates (MeasureBody, DanaArmSelector, GuestDebugUI); 46 files remain (40 error files with 6612e, plus 6 marker-only zero-error files with 36mk)."
+  }
+ ],
+ "verdict": "PASS WITH FINDINGS: all 71 delivered wave-3 overrides compile 0 errors / 0 active markers / 0 hard markers in the merged tree; exact global conservation; 0 regressions; merged candidate bundle and evidence built. Residual 40 error files and 3 rejected blockers documented for next wave."
+}

@@ -1,0 +1,4498 @@
+{
+ "ActionOrderManager.cs": {
+  "task": "tam23",
+  "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+  "bytes": 52651,
+  "lines": 2059,
+  "base_bytes": 53313,
+  "base_lines": 2079,
+  "raw_lines": 4024,
+  "ilspy_path": "C:\\taming\\ilspy_all\\ActionOrderManager.cs",
+  "ilspy_lines": 4116,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 14,
+  "hypothesis_any": 14,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {
+   "NotSupportedException": 6,
+   "stub": 1
+  },
+  "classes_override": [
+   "ActionOrderManager",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass69_0",
+   "_003C_003Ec__DisplayClass77_0",
+   "_003CAfterSequenceRoutine_003Ed__70",
+   "_003CConfirmRoutine_003Ed__69",
+   "_003CEndSessionRoutine_003Ed__81",
+   "_003CEnterSMNowRoutine_003Ed__79",
+   "_003CFadeBackgroundRoutine_003Ed__74",
+   "_003CShowAfterDelay_003Ed__75"
+  ],
+  "classes_base": [
+   "ActionOrderManager",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass69_0",
+   "_003C_003Ec__DisplayClass77_0",
+   "_003CAfterSequenceRoutine_003Ed__70",
+   "_003CConfirmRoutine_003Ed__69",
+   "_003CEndSessionRoutine_003Ed__81",
+   "_003CEnterSMNowRoutine_003Ed__79",
+   "_003CFadeBackgroundRoutine_003Ed__74",
+   "_003CShowAfterDelay_003Ed__75"
+  ],
+  "classes_ilspy": [
+   "ActionOrderManager",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass69_0",
+   "_003C_003Ec__DisplayClass77_0",
+   "_003CAfterSequenceRoutine_003Ed__70",
+   "_003CConfirmRoutine_003Ed__69",
+   "_003CEndSessionRoutine_003Ed__81",
+   "_003CEnterSMNowRoutine_003Ed__79",
+   "_003CFadeBackgroundRoutine_003Ed__74",
+   "_003CShowAfterDelay_003Ed__75"
+  ],
+  "class_header_diff": [],
+  "methods_override": 73,
+  "methods_base": 73,
+  "methods_ilspy": 73,
+  "fields_override": 75,
+  "fields_base": 75,
+  "fields_ilspy": 77,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CAfterSequenceRoutine_003Ed__70.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "throw_stub:throw new NotSupportedException();",
+    "base_body": "throw new NotSupportedException();"
+   },
+   {
+    "key": "_003CConfirmRoutine_003Ed__69.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "throw_stub:throw new NotSupportedException();",
+    "base_body": "throw new NotSupportedException();"
+   },
+   {
+    "key": "_003CEndSessionRoutine_003Ed__81.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "throw_stub:throw new NotSupportedException();",
+    "base_body": "throw new NotSupportedException();"
+   },
+   {
+    "key": "_003CEnterSMNowRoutine_003Ed__79.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "throw_stub:throw new NotSupportedException();",
+    "base_body": "throw new NotSupportedException();"
+   },
+   {
+    "key": "_003CFadeBackgroundRoutine_003Ed__74.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "throw_stub:throw new NotSupportedException();",
+    "base_body": "throw new NotSupportedException();"
+   },
+   {
+    "key": "_003CShowAfterDelay_003Ed__75.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "throw_stub:throw new NotSupportedException();",
+    "base_body": "throw new NotSupportedException();"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "ArinNextPanel.cs": {
+  "task": "tam22",
+  "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+  "bytes": 16007,
+  "lines": 356,
+  "base_bytes": 23957,
+  "base_lines": 792,
+  "raw_lines": 803,
+  "ilspy_path": "C:\\taming\\ilspy_all\\ArinNextPanel.cs",
+  "ilspy_lines": 849,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 35,
+  "hypothesis_any": 35,
+  "has_recovered_header": true,
+  "rva_refs": 12,
+  "suspicious": {
+   "placeholder": 2
+  },
+  "classes_override": [
+   "ArinNextPanel"
+  ],
+  "classes_base": [
+   "ArinNextPanel"
+  ],
+  "classes_ilspy": [
+   "ArinNextPanel"
+  ],
+  "class_header_diff": [],
+  "methods_override": 11,
+  "methods_base": 12,
+  "methods_ilspy": 12,
+  "fields_override": 21,
+  "fields_base": 21,
+  "fields_ilspy": 21,
+  "missing_methods_vs_base": [
+   "ArinNextPanel..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "ArinNextPanel..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "BraPeekSlider.cs": {
+  "task": "tam23",
+  "sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+  "bytes": 14569,
+  "lines": 557,
+  "base_bytes": 20086,
+  "base_lines": 862,
+  "raw_lines": 862,
+  "ilspy_path": "C:\\taming\\ilspy_all\\BraPeekSlider.cs",
+  "ilspy_lines": 887,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 10,
+  "hypothesis_any": 10,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {
+   "NotSupportedException": 1
+  },
+  "classes_override": [
+   "BraPeekSlider",
+   "_003CSnapBack_003Ed__43"
+  ],
+  "classes_base": [
+   "BraPeekSlider",
+   "_003CSnapBack_003Ed__43"
+  ],
+  "classes_ilspy": [
+   "BraPeekSlider",
+   "_003CSnapBack_003Ed__43"
+  ],
+  "class_header_diff": [],
+  "methods_override": 17,
+  "methods_base": 17,
+  "methods_ilspy": 17,
+  "fields_override": 34,
+  "fields_base": 34,
+  "fields_ilspy": 35,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CSnapBack_003Ed__43.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "BubbleLine.cs": {
+  "task": "tam23",
+  "sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+  "bytes": 5310,
+  "lines": 248,
+  "base_bytes": 14227,
+  "base_lines": 634,
+  "raw_lines": 634,
+  "ilspy_path": "C:\\taming\\ilspy_all\\BubbleLine.cs",
+  "ilspy_lines": 634,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 4,
+  "hypothesis_any": 4,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "BubbleLine"
+  ],
+  "classes_base": [
+   "BubbleLine"
+  ],
+  "classes_ilspy": [
+   "BubbleLine"
+  ],
+  "class_header_diff": [],
+  "methods_override": 4,
+  "methods_base": 4,
+  "methods_ilspy": 4,
+  "fields_override": 7,
+  "fields_base": 7,
+  "fields_ilspy": 7,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "ButtonHoverScale.cs": {
+  "task": "tam23",
+  "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+  "bytes": 3656,
+  "lines": 124,
+  "base_bytes": 6965,
+  "base_lines": 289,
+  "raw_lines": 289,
+  "ilspy_path": "C:\\taming\\ilspy_all\\ButtonHoverScale.cs",
+  "ilspy_lines": 316,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 11,
+  "suspicious": {
+   "stub": 1
+  },
+  "classes_override": [
+   "ButtonHoverScale"
+  ],
+  "classes_base": [
+   "ButtonHoverScale",
+   "_003CScaleTo_003Ed__14"
+  ],
+  "classes_ilspy": [
+   "ButtonHoverScale",
+   "_003CScaleTo_003Ed__14"
+  ],
+  "class_header_diff": [],
+  "methods_override": 9,
+  "methods_base": 14,
+  "methods_ilspy": 14,
+  "fields_override": 7,
+  "fields_base": 13,
+  "fields_ilspy": 13,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "CharacterInteractionMenu.cs": {
+  "task": "tam23",
+  "sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+  "bytes": 13511,
+  "lines": 504,
+  "base_bytes": 12098,
+  "base_lines": 512,
+  "raw_lines": 1107,
+  "ilspy_path": "C:\\taming\\ilspy_all\\CharacterInteractionMenu.cs",
+  "ilspy_lines": 1124,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 10,
+  "hypothesis_any": 10,
+  "has_recovered_header": false,
+  "rva_refs": 1,
+  "suspicious": {},
+  "classes_override": [
+   "CharacterInteractionMenu",
+   "MenuOption"
+  ],
+  "classes_base": [
+   "CharacterInteractionMenu",
+   "MenuOption"
+  ],
+  "classes_ilspy": [
+   "CharacterInteractionMenu",
+   "MenuOption",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass40_0"
+  ],
+  "class_header_diff": [],
+  "methods_override": 24,
+  "methods_base": 24,
+  "methods_ilspy": 29,
+  "fields_override": 37,
+  "fields_base": 37,
+  "fields_ilspy": 42,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [
+   "CharacterInteractionMenu..ctor",
+   "_003C_003Ec..ctor",
+   "_003C_003Ec._003CBuildArinOptions_003Eb__41_0",
+   "_003C_003Ec._003COnSecretCode_Dana_003Eb__53_0"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [
+   "_003C_003Ec._003C_003E9",
+   "_003C_003Ec._003C_003E9__41_0",
+   "_003C_003Ec._003C_003E9__53_0"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": [
+   "class_missing_vs_ilspy:_003C_003Ec"
+  ]
+ },
+ "CustomerManager.cs": {
+  "task": "tam23",
+  "sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+  "bytes": 5694,
+  "lines": 200,
+  "base_bytes": 14010,
+  "base_lines": 411,
+  "raw_lines": 411,
+  "ilspy_path": "C:\\taming\\ilspy_all\\CustomerManager.cs",
+  "ilspy_lines": 419,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 5,
+  "hypothesis_any": 5,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "CustomerManager"
+  ],
+  "classes_base": [
+   "CustomerManager"
+  ],
+  "classes_ilspy": [
+   "CustomerManager"
+  ],
+  "class_header_diff": [],
+  "methods_override": 7,
+  "methods_base": 7,
+  "methods_ilspy": 8,
+  "fields_override": 2,
+  "fields_base": 2,
+  "fields_ilspy": 2,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [
+   "CustomerManager..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "DemoShowcase.cs": {
+  "task": "tam15",
+  "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+  "bytes": 54429,
+  "lines": 1924,
+  "base_bytes": 138228,
+  "base_lines": 4453,
+  "raw_lines": 4453,
+  "ilspy_path": "C:\\taming\\ilspy_all\\DemoShowcase.cs",
+  "ilspy_lines": 4571,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 17,
+  "hypothesis_any": 17,
+  "has_recovered_header": true,
+  "rva_refs": 4,
+  "suspicious": {
+   "NotSupportedException": 7,
+   "stub": 4
+  },
+  "classes_override": [
+   "DemoShowcase",
+   "Slide",
+   "Shot",
+   "Link",
+   "ButtonFx",
+   "_003C_003Ec__DisplayClass64_0",
+   "_003CFade_003Ed__57",
+   "_003CHoldOrClick_003Ed__54",
+   "_003CPlayRoutine_003Ed__53",
+   "_003CScaleLine_003Ed__56",
+   "_003CShowChapter_003Ed__55",
+   "_003CShowShots_003Ed__58",
+   "_003CWaitClick_003Ed__63"
+  ],
+  "classes_base": [
+   "DemoShowcase",
+   "Slide",
+   "Shot",
+   "Link",
+   "ButtonFx",
+   "_003C_003Ec__DisplayClass64_0",
+   "_003CFade_003Ed__57",
+   "_003CHoldOrClick_003Ed__54",
+   "_003CPlayRoutine_003Ed__53",
+   "_003CScaleLine_003Ed__56",
+   "_003CShowChapter_003Ed__55",
+   "_003CShowShots_003Ed__58",
+   "_003CWaitClick_003Ed__63"
+  ],
+  "classes_ilspy": [
+   "DemoShowcase",
+   "Slide",
+   "Shot",
+   "Link",
+   "ButtonFx",
+   "_003C_003Ec__DisplayClass64_0",
+   "_003CFade_003Ed__57",
+   "_003CHoldOrClick_003Ed__54",
+   "_003CPlayRoutine_003Ed__53",
+   "_003CScaleLine_003Ed__56",
+   "_003CShowChapter_003Ed__55",
+   "_003CShowShots_003Ed__58",
+   "_003CWaitClick_003Ed__63"
+  ],
+  "class_header_diff": [],
+  "methods_override": 73,
+  "methods_base": 73,
+  "methods_ilspy": 73,
+  "fields_override": 104,
+  "fields_base": 104,
+  "fields_ilspy": 106,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CFade_003Ed__57.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CHoldOrClick_003Ed__54.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CPlayRoutine_003Ed__53.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CScaleLine_003Ed__56.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CShowChapter_003Ed__55.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CShowShots_003Ed__58.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CWaitClick_003Ed__63.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "DialogueManager.cs": {
+  "task": "tam20",
+  "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+  "bytes": 14259,
+  "lines": 544,
+  "base_bytes": 56866,
+  "base_lines": 1826,
+  "raw_lines": 1826,
+  "ilspy_path": "C:\\taming\\ilspy_all\\DialogueManager.cs",
+  "ilspy_lines": 1846,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 12,
+  "hypothesis_any": 12,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {
+   "placeholder": 1
+  },
+  "classes_override": [
+   "DialogueManager"
+  ],
+  "classes_base": [
+   "DialogueManager",
+   "_003CAutoNextAfterSkip_003Ed__47",
+   "_003CTypeDialogue_003Ed__46"
+  ],
+  "classes_ilspy": [
+   "DialogueManager",
+   "_003CAutoNextAfterSkip_003Ed__47",
+   "_003CTypeDialogue_003Ed__46"
+  ],
+  "class_header_diff": [],
+  "methods_override": 13,
+  "methods_base": 25,
+  "methods_ilspy": 25,
+  "fields_override": 25,
+  "fields_base": 41,
+  "fields_ilspy": 41,
+  "missing_methods_vs_base": [
+   "DialogueManager..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "DialogueManager..ctor"
+  ],
+  "missing_fields_vs_base": [
+   "DialogueManager.m_SpeakerChanged",
+   "DialogueManager.m_PauseMarkReached",
+   "DialogueManager.m_LineTyped"
+  ],
+  "missing_fields_vs_ilspy": [
+   "DialogueManager.m_SpeakerChanged",
+   "DialogueManager.m_PauseMarkReached",
+   "DialogueManager.m_LineTyped"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [
+   "DialogueManager.SpeakerChanged",
+   "DialogueManager.PauseMarkReached",
+   "DialogueManager.LineTyped"
+  ],
+  "missing_properties_vs_base": [
+   "DialogueManager.SpeakerChanged",
+   "DialogueManager.PauseMarkReached",
+   "DialogueManager.LineTyped"
+  ],
+  "notes": []
+ },
+ "FacePartTransitions.cs": {
+  "task": "tam15",
+  "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+  "bytes": 28396,
+  "lines": 1052,
+  "base_bytes": 109458,
+  "base_lines": 3459,
+  "raw_lines": 3458,
+  "ilspy_path": "C:\\taming\\ilspy_all\\FacePartTransitions.cs",
+  "ilspy_lines": 3561,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 15,
+  "hypothesis_any": 15,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {
+   "unimplemented": 2
+  },
+  "classes_override": [
+   "FacePartTransitions",
+   "Part",
+   "EyeDetail"
+  ],
+  "classes_base": [
+   "FacePartTransitions",
+   "Part",
+   "EyeDetail",
+   "_003C_003Ec__DisplayClass27_0"
+  ],
+  "classes_ilspy": [
+   "FacePartTransitions",
+   "Part",
+   "EyeDetail",
+   "_003C_003Ec__DisplayClass27_0"
+  ],
+  "class_header_diff": [],
+  "methods_override": 35,
+  "methods_base": 36,
+  "methods_ilspy": 36,
+  "fields_override": 32,
+  "fields_base": 34,
+  "fields_ilspy": 34,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "FacePartTransitions..ctor",
+    "override_trivial": "empty",
+    "override_body": "",
+    "ilspy_body": "List<EyeDetail> list = new List<EyeDetail>(); eyeDetails = list; List<Part> list2 = new List<Part>(); parts = list2; Dictionary<string, Part> dictionary = new Dictionary<string, Part>(); byEvent = dictionary; Dictionary<(Animation, int), float> dictionary2 = new Dictionary<(Animation, int), float>()",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "List<EyeDetail> list = new List<EyeDetail>(); eyeDetails = list; parts = new List<Part>(); byEvent = new Dictionary<string, Part>(); firstKeyCache = new Dictionary<(Animation, int), float>();"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "FaceZoom.cs": {
+  "task": "tam23",
+  "sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+  "bytes": 7513,
+  "lines": 306,
+  "base_bytes": 11491,
+  "base_lines": 473,
+  "raw_lines": 473,
+  "ilspy_path": "C:\\taming\\ilspy_all\\FaceZoom.cs",
+  "ilspy_lines": 519,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 6,
+  "hypothesis_any": 6,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {
+   "NotSupportedException": 2
+  },
+  "classes_override": [
+   "FaceZoom",
+   "PoseZoom",
+   "_003CMove_003Ed__16",
+   "_003CZoomOut_003Ed__15"
+  ],
+  "classes_base": [
+   "FaceZoom",
+   "PoseZoom",
+   "_003CMove_003Ed__16",
+   "_003CZoomOut_003Ed__15"
+  ],
+  "classes_ilspy": [
+   "FaceZoom",
+   "PoseZoom",
+   "_003CMove_003Ed__16",
+   "_003CZoomOut_003Ed__15"
+  ],
+  "class_header_diff": [],
+  "methods_override": 16,
+  "methods_base": 16,
+  "methods_ilspy": 17,
+  "fields_override": 25,
+  "fields_base": 25,
+  "fields_ilspy": 26,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [
+   "FaceZoom..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CMove_003Ed__16.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CZoomOut_003Ed__15.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "FadeInOut.cs": {
+  "task": "tam23",
+  "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+  "bytes": 6949,
+  "lines": 238,
+  "base_bytes": 23564,
+  "base_lines": 947,
+  "raw_lines": 947,
+  "ilspy_path": "C:\\taming\\ilspy_all\\FadeInOut.cs",
+  "ilspy_lines": 970,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 7,
+  "hypothesis_any": 7,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "FadeInOut"
+  ],
+  "classes_base": [
+   "FadeInOut",
+   "_003CFadeIn_003Ed__15",
+   "_003CFadeInAndOut_003Ed__14",
+   "_003CFadeOut_003Ed__16",
+   "_003CFadeOutAndLoad_003Ed__26",
+   "_003CFadeThroughRoutine_003Ed__25"
+  ],
+  "classes_ilspy": [
+   "FadeInOut",
+   "_003CFadeIn_003Ed__15",
+   "_003CFadeInAndOut_003Ed__14",
+   "_003CFadeOut_003Ed__16",
+   "_003CFadeOutAndLoad_003Ed__26",
+   "_003CFadeThroughRoutine_003Ed__25"
+  ],
+  "class_header_diff": [],
+  "methods_override": 10,
+  "methods_base": 36,
+  "methods_ilspy": 36,
+  "fields_override": 10,
+  "fields_base": 28,
+  "fields_ilspy": 29,
+  "missing_methods_vs_base": [
+   "FadeInOut..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "FadeInOut..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Hstatus1Manager.cs": {
+  "task": "tam23",
+  "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+  "bytes": 12377,
+  "lines": 389,
+  "base_bytes": 11939,
+  "base_lines": 432,
+  "raw_lines": 432,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Hstatus1Manager.cs",
+  "ilspy_lines": 441,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 4,
+  "hypothesis_any": 4,
+  "has_recovered_header": false,
+  "rva_refs": 3,
+  "suspicious": {},
+  "classes_override": [
+   "Hstatus1Manager"
+  ],
+  "classes_base": [
+   "Hstatus1Manager"
+  ],
+  "classes_ilspy": [
+   "Hstatus1Manager"
+  ],
+  "class_header_diff": [],
+  "methods_override": 5,
+  "methods_base": 4,
+  "methods_ilspy": 4,
+  "fields_override": 21,
+  "fields_base": 21,
+  "fields_ilspy": 21,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "LanguageManager.cs": {
+  "task": "tam22",
+  "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+  "bytes": 8197,
+  "lines": 335,
+  "base_bytes": 16859,
+  "base_lines": 675,
+  "raw_lines": 675,
+  "ilspy_path": "C:\\taming\\ilspy_all\\LanguageManager.cs",
+  "ilspy_lines": 677,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 15,
+  "suspicious": {},
+  "classes_override": [
+   "LanguageManager"
+  ],
+  "classes_base": [
+   "LanguageManager"
+  ],
+  "classes_ilspy": [
+   "LanguageManager"
+  ],
+  "class_header_diff": [],
+  "methods_override": 12,
+  "methods_base": 12,
+  "methods_ilspy": 12,
+  "fields_override": 7,
+  "fields_base": 6,
+  "fields_ilspy": 6,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [
+   "LanguageManager.m_OnLanguageChanged"
+  ],
+  "missing_fields_vs_ilspy": [
+   "LanguageManager.m_OnLanguageChanged"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [
+   "LanguageManager.OnLanguageChanged"
+  ],
+  "missing_properties_vs_base": [
+   "LanguageManager.OnLanguageChanged"
+  ],
+  "notes": []
+ },
+ "Lobby/DateSkip/DateSkipController.cs": {
+  "task": "tam22",
+  "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+  "bytes": 27528,
+  "lines": 889,
+  "base_bytes": 47837,
+  "base_lines": 1576,
+  "raw_lines": 1576,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Lobby.DateSkip\\DateSkipController.cs",
+  "ilspy_lines": 1607,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 8,
+  "hypothesis_any": 8,
+  "has_recovered_header": true,
+  "rva_refs": 1,
+  "suspicious": {
+   "NotSupportedException": 2
+  },
+  "classes_override": [
+   "DateSkipController",
+   "_003CRunSkip_003Ed__54"
+  ],
+  "classes_base": [
+   "DateSkipController",
+   "_003CRunSkip_003Ed__54"
+  ],
+  "classes_ilspy": [
+   "DateSkipController",
+   "_003CRunSkip_003Ed__54"
+  ],
+  "class_header_diff": [],
+  "methods_override": 22,
+  "methods_base": 22,
+  "methods_ilspy": 22,
+  "fields_override": 58,
+  "fields_base": 58,
+  "fields_ilspy": 58,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CRunSkip_003Ed__54.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Lobby/DateSkip/DateSkipSidePanel.cs": {
+  "task": "tam22",
+  "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+  "bytes": 19707,
+  "lines": 522,
+  "base_bytes": 51129,
+  "base_lines": 1564,
+  "raw_lines": 1564,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Lobby.DateSkip\\DateSkipSidePanel.cs",
+  "ilspy_lines": 1702,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 38,
+  "hypothesis_any": 38,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "DateSkipSidePanel",
+   "Style"
+  ],
+  "classes_base": [
+   "DateSkipSidePanel",
+   "Style",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass27_0",
+   "_003C_003Ec__DisplayClass40_0",
+   "_003CLossPopRoutine_003Ed__35",
+   "_003CSavedRoutine_003Ed__39",
+   "_003CThoughtRoutine_003Ed__37"
+  ],
+  "classes_ilspy": [
+   "DateSkipSidePanel",
+   "Style",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass27_0",
+   "_003C_003Ec__DisplayClass40_0",
+   "_003CLossPopRoutine_003Ed__35",
+   "_003CSavedRoutine_003Ed__39",
+   "_003CThoughtRoutine_003Ed__37"
+  ],
+  "class_header_diff": [],
+  "methods_override": 25,
+  "methods_base": 45,
+  "methods_ilspy": 45,
+  "fields_override": 41,
+  "fields_base": 52,
+  "fields_ilspy": 52,
+  "missing_methods_vs_base": [
+   "DateSkipSidePanel..ctor",
+   "_003C_003Ec..ctor",
+   "_003C_003Ec._003CBuildMemo_003Eb__25_0"
+  ],
+  "missing_methods_vs_ilspy": [
+   "DateSkipSidePanel..ctor",
+   "_003C_003Ec..ctor",
+   "_003C_003Ec._003CBuildMemo_003Eb__25_0"
+  ],
+  "missing_fields_vs_base": [
+   "_003C_003Ec._003C_003E9",
+   "_003C_003Ec._003C_003E9__25_0"
+  ],
+  "missing_fields_vs_ilspy": [
+   "_003C_003Ec._003C_003E9",
+   "_003C_003Ec._003C_003E9__25_0"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": [
+   "class_missing_vs_base:_003C_003Ec",
+   "class_missing_vs_ilspy:_003C_003Ec"
+  ]
+ },
+ "LockerMiniGame/ArinFaceScript.cs": {
+  "task": "tam23",
+  "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+  "bytes": 7150,
+  "lines": 286,
+  "base_bytes": 9744,
+  "base_lines": 415,
+  "raw_lines": 415,
+  "ilspy_path": "C:\\taming\\ilspy_all\\LockerMiniGame\\ArinFaceScript.cs",
+  "ilspy_lines": 414,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 4,
+  "hypothesis_any": 4,
+  "has_recovered_header": true,
+  "rva_refs": 6,
+  "suspicious": {},
+  "classes_override": [
+   "ArinFaceScript",
+   "_003C_003Ec__DisplayClass2_0"
+  ],
+  "classes_base": [
+   "ArinFaceScript",
+   "_003C_003Ec__DisplayClass2_0"
+  ],
+  "classes_ilspy": [
+   "ArinFaceScript",
+   "_003C_003Ec__DisplayClass2_0"
+  ],
+  "class_header_diff": [],
+  "methods_override": 8,
+  "methods_base": 6,
+  "methods_ilspy": 6,
+  "fields_override": 4,
+  "fields_base": 4,
+  "fields_ilspy": 4,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "LockerMiniGame/ArinStandingLook.cs": {
+  "task": "tam23",
+  "sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+  "bytes": 6398,
+  "lines": 244,
+  "base_bytes": 11301,
+  "base_lines": 437,
+  "raw_lines": 437,
+  "ilspy_path": "C:\\taming\\ilspy_all\\LockerMiniGame\\ArinStandingLook.cs",
+  "ilspy_lines": 467,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 6,
+  "hypothesis_any": 6,
+  "has_recovered_header": true,
+  "rva_refs": 3,
+  "suspicious": {},
+  "classes_override": [
+   "ArinStandingLook"
+  ],
+  "classes_base": [
+   "ArinStandingLook"
+  ],
+  "classes_ilspy": [
+   "ArinStandingLook"
+  ],
+  "class_header_diff": [],
+  "methods_override": 11,
+  "methods_base": 11,
+  "methods_ilspy": 12,
+  "fields_override": 16,
+  "fields_base": 16,
+  "fields_ilspy": 17,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [
+   "ArinStandingLook..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "LockerMiniGame/ChangingRoomManager.cs": {
+  "task": "tam15",
+  "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+  "bytes": 45617,
+  "lines": 1885,
+  "base_bytes": 183816,
+  "base_lines": 6487,
+  "raw_lines": 6487,
+  "ilspy_path": "C:\\taming\\ilspy_all\\LockerMiniGame\\ChangingRoomManager.cs",
+  "ilspy_lines": 6748,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 10,
+  "hypothesis_any": 10,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {
+   "stub": 4
+  },
+  "classes_override": [
+   "ChangingRoomManager",
+   "SitPose",
+   "Turn",
+   "_003C_003Ec__DisplayClass129_0"
+  ],
+  "classes_base": [
+   "ChangingRoomManager",
+   "SitPose",
+   "Turn",
+   "_003C_003Ec__DisplayClass129_0",
+   "_003CClosedTurn_003Ed__143",
+   "_003CEndGame_003Ed__172",
+   "_003CExtraNakedAction_003Ed__150",
+   "_003CFadeInText_003Ed__190",
+   "_003CFadeTo_003Ed__196",
+   "_003CFirstTurn_003Ed__133",
+   "_003CHoldPeek_003Ed__155",
+   "_003CNormalPeek_003Ed__145",
+   "_003COpenTurn_003Ed__144",
+   "_003CPeekLogs_003Ed__148",
+   "_003CPeekRoutine_003Ed__137",
+   "_003CPunch_003Ed__198",
+   "_003CRestInTurn_003Ed__142",
+   "_003CSitHintLog_003Ed__154",
+   "_003CSitOnChair_003Ed__153",
+   "_003CWarningRoutine_003Ed__141"
+  ],
+  "classes_ilspy": [
+   "ChangingRoomManager",
+   "SitPose",
+   "Turn",
+   "_003C_003Ec__DisplayClass129_0",
+   "_003CClosedTurn_003Ed__143",
+   "_003CEndGame_003Ed__172",
+   "_003CExtraNakedAction_003Ed__150",
+   "_003CFadeInText_003Ed__190",
+   "_003CFadeTo_003Ed__196",
+   "_003CFirstTurn_003Ed__133",
+   "_003CHoldPeek_003Ed__155",
+   "_003CNormalPeek_003Ed__145",
+   "_003COpenTurn_003Ed__144",
+   "_003CPeekLogs_003Ed__148",
+   "_003CPeekRoutine_003Ed__137",
+   "_003CPunch_003Ed__198",
+   "_003CRestInTurn_003Ed__142",
+   "_003CSitHintLog_003Ed__154",
+   "_003CSitOnChair_003Ed__153",
+   "_003CWarningRoutine_003Ed__141"
+  ],
+  "class_header_diff": [],
+  "methods_override": 62,
+  "methods_base": 142,
+  "methods_ilspy": 142,
+  "fields_override": 138,
+  "fields_base": 207,
+  "fields_ilspy": 208,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "LockerMiniGame/LobbyLockerDoors.cs": {
+  "task": "tam23",
+  "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+  "bytes": 8455,
+  "lines": 325,
+  "base_bytes": 17034,
+  "base_lines": 659,
+  "raw_lines": 659,
+  "ilspy_path": "C:\\taming\\ilspy_all\\LockerMiniGame\\LobbyLockerDoors.cs",
+  "ilspy_lines": 661,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 4,
+  "hypothesis_any": 4,
+  "has_recovered_header": true,
+  "rva_refs": 17,
+  "suspicious": {},
+  "classes_override": [
+   "LobbyLockerDoors",
+   "Door"
+  ],
+  "classes_base": [
+   "LobbyLockerDoors",
+   "Door",
+   "_003C_003Ec__DisplayClass19_0",
+   "_003CClickRoutine_003Ed__24"
+  ],
+  "classes_ilspy": [
+   "LobbyLockerDoors",
+   "Door",
+   "_003C_003Ec__DisplayClass19_0",
+   "_003CClickRoutine_003Ed__24"
+  ],
+  "class_header_diff": [],
+  "methods_override": 11,
+  "methods_base": 17,
+  "methods_ilspy": 17,
+  "fields_override": 22,
+  "fields_base": 27,
+  "fields_ilspy": 27,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "LockerMiniGame/LockerEntryDoor.cs": {
+  "task": "tam23",
+  "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+  "bytes": 5573,
+  "lines": 248,
+  "base_bytes": 10673,
+  "base_lines": 361,
+  "raw_lines": 361,
+  "ilspy_path": "C:\\taming\\ilspy_all\\LockerMiniGame\\LockerEntryDoor.cs",
+  "ilspy_lines": 362,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 0,
+  "hypothesis_any": 0,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {
+   "NotSupportedException": 1
+  },
+  "classes_override": [
+   "LockerEntryDoor",
+   "_003CEnterRoutine_003Ed__14"
+  ],
+  "classes_base": [
+   "LockerEntryDoor",
+   "_003CEnterRoutine_003Ed__14"
+  ],
+  "classes_ilspy": [
+   "LockerEntryDoor",
+   "_003CEnterRoutine_003Ed__14"
+  ],
+  "class_header_diff": [],
+  "methods_override": 11,
+  "methods_base": 11,
+  "methods_ilspy": 11,
+  "fields_override": 15,
+  "fields_base": 15,
+  "fields_ilspy": 15,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CEnterRoutine_003Ed__14.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "LockerMiniGame/LockerLobbyReturn.cs": {
+  "task": "tam23",
+  "sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+  "bytes": 16020,
+  "lines": 587,
+  "base_bytes": 17336,
+  "base_lines": 638,
+  "raw_lines": 638,
+  "ilspy_path": "C:\\taming\\ilspy_all\\LockerMiniGame\\LockerLobbyReturn.cs",
+  "ilspy_lines": 639,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 3,
+  "hypothesis_any": 3,
+  "has_recovered_header": true,
+  "rva_refs": 2,
+  "suspicious": {
+   "NotSupportedException": 6
+  },
+  "classes_override": [
+   "LockerLobbyReturn",
+   "_003C_003Ec__DisplayClass13_0",
+   "_003C_003Ec__DisplayClass14_0",
+   "_003CRoomDoneMonologue_003Ed__16",
+   "_003CSkillOfferTalk_003Ed__13",
+   "_003CTalk_003Ed__14"
+  ],
+  "classes_base": [
+   "LockerLobbyReturn",
+   "_003C_003Ec__DisplayClass13_0",
+   "_003C_003Ec__DisplayClass14_0",
+   "_003CRoomDoneMonologue_003Ed__16",
+   "_003CSkillOfferTalk_003Ed__13",
+   "_003CTalk_003Ed__14"
+  ],
+  "classes_ilspy": [
+   "LockerLobbyReturn",
+   "_003C_003Ec__DisplayClass13_0",
+   "_003C_003Ec__DisplayClass14_0",
+   "_003CRoomDoneMonologue_003Ed__16",
+   "_003CSkillOfferTalk_003Ed__13",
+   "_003CTalk_003Ed__14"
+  ],
+  "class_header_diff": [],
+  "methods_override": 26,
+  "methods_base": 26,
+  "methods_ilspy": 26,
+  "fields_override": 31,
+  "fields_base": 31,
+  "fields_ilspy": 31,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "LockerMiniGame/TimerGauge.cs": {
+  "task": "tam22",
+  "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+  "bytes": 5849,
+  "lines": 190,
+  "base_bytes": 18196,
+  "base_lines": 649,
+  "raw_lines": 649,
+  "ilspy_path": "C:\\taming\\ilspy_all\\LockerMiniGame\\TimerGauge.cs",
+  "ilspy_lines": 652,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 4,
+  "suspicious": {},
+  "classes_override": [
+   "TimerGauge"
+  ],
+  "classes_base": [
+   "TimerGauge"
+  ],
+  "classes_ilspy": [
+   "TimerGauge"
+  ],
+  "class_header_diff": [],
+  "methods_override": 3,
+  "methods_base": 3,
+  "methods_ilspy": 3,
+  "fields_override": 7,
+  "fields_base": 7,
+  "fields_ilspy": 7,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "M1Massage.cs": {
+  "task": "tam22",
+  "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+  "bytes": 17396,
+  "lines": 644,
+  "base_bytes": 55790,
+  "base_lines": 1955,
+  "raw_lines": 1955,
+  "ilspy_path": "C:\\taming\\ilspy_all\\M1Massage.cs",
+  "ilspy_lines": 1977,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 9,
+  "hypothesis_any": 9,
+  "has_recovered_header": true,
+  "rva_refs": 34,
+  "suspicious": {
+   "placeholder": 2
+  },
+  "classes_override": [
+   "M1Massage",
+   "M1Action"
+  ],
+  "classes_base": [
+   "M1Massage",
+   "M1Action",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass38_0",
+   "_003C_003Ec__DisplayClass52_0",
+   "_003CClimaxRoutine_003Ed__43",
+   "_003CEnd_003Ed__44",
+   "_003CLimitRoutine_003Ed__42",
+   "_003CPlayRoutine_003Ed__40",
+   "_003CUndress_003Ed__45"
+  ],
+  "classes_ilspy": [
+   "M1Massage",
+   "M1Action",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass38_0",
+   "_003C_003Ec__DisplayClass52_0",
+   "_003CClimaxRoutine_003Ed__43",
+   "_003CEnd_003Ed__44",
+   "_003CLimitRoutine_003Ed__42",
+   "_003CPlayRoutine_003Ed__40",
+   "_003CUndress_003Ed__45"
+  ],
+  "class_header_diff": [],
+  "methods_override": 21,
+  "methods_base": 51,
+  "methods_ilspy": 51,
+  "fields_override": 24,
+  "fields_base": 49,
+  "fields_ilspy": 50,
+  "missing_methods_vs_base": [
+   "M1Massage..ctor",
+   "_003C_003Ec..ctor",
+   "_003C_003Ec._003CClimaxRoutine_003Eb__43_0"
+  ],
+  "missing_methods_vs_ilspy": [
+   "M1Massage..ctor",
+   "_003C_003Ec..ctor",
+   "_003C_003Ec._003CClimaxRoutine_003Eb__43_0"
+  ],
+  "missing_fields_vs_base": [
+   "_003C_003Ec._003C_003E9",
+   "_003C_003Ec._003C_003E9__43_0"
+  ],
+  "missing_fields_vs_ilspy": [
+   "_003C_003Ec._003C_003E9",
+   "_003C_003Ec._003C_003E9__43_0"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": [
+   "class_missing_vs_base:_003C_003Ec",
+   "class_missing_vs_ilspy:_003C_003Ec"
+  ]
+ },
+ "MRouteMassage.cs": {
+  "task": "tam22",
+  "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+  "bytes": 18128,
+  "lines": 467,
+  "base_bytes": 43547,
+  "base_lines": 1407,
+  "raw_lines": 1407,
+  "ilspy_path": "C:\\taming\\ilspy_all\\MRouteMassage.cs",
+  "ilspy_lines": 1458,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 6,
+  "hypothesis_any": 6,
+  "has_recovered_header": true,
+  "rva_refs": 36,
+  "suspicious": {},
+  "classes_override": [
+   "MRouteMassage"
+  ],
+  "classes_base": [
+   "MRouteMassage",
+   "_003C_003Ec__DisplayClass47_0",
+   "_003C_003Ec__DisplayClass47_1",
+   "_003CPlaySequence_003Ed__47",
+   "_003CRebelRoutine_003Ed__51"
+  ],
+  "classes_ilspy": [
+   "MRouteMassage",
+   "_003C_003Ec__DisplayClass47_0",
+   "_003C_003Ec__DisplayClass47_1",
+   "_003CPlaySequence_003Ed__47",
+   "_003CRebelRoutine_003Ed__51"
+  ],
+  "class_header_diff": [],
+  "methods_override": 9,
+  "methods_base": 22,
+  "methods_ilspy": 22,
+  "fields_override": 35,
+  "fields_base": 57,
+  "fields_ilspy": 58,
+  "missing_methods_vs_base": [
+   "MRouteMassage..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "MRouteMassage..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "MapManager.cs": {
+  "task": "tam22",
+  "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+  "bytes": 23393,
+  "lines": 822,
+  "base_bytes": 38848,
+  "base_lines": 1423,
+  "raw_lines": 1423,
+  "ilspy_path": "C:\\taming\\ilspy_all\\MapManager.cs",
+  "ilspy_lines": 1536,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 22,
+  "hypothesis_any": 22,
+  "has_recovered_header": true,
+  "rva_refs": 42,
+  "suspicious": {
+   "NotSupportedException": 2,
+   "placeholder": 2
+  },
+  "classes_override": [
+   "MapManager",
+   "_003CMoveCoroutine_003Ed__74"
+  ],
+  "classes_base": [
+   "MapManager",
+   "_003CMoveCoroutine_003Ed__74"
+  ],
+  "classes_ilspy": [
+   "MapManager",
+   "_003CMoveCoroutine_003Ed__74"
+  ],
+  "class_header_diff": [],
+  "methods_override": 22,
+  "methods_base": 22,
+  "methods_ilspy": 22,
+  "fields_override": 81,
+  "fields_base": 81,
+  "fields_ilspy": 81,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [
+   "MapManager.m_Arrived"
+  ],
+  "missing_fields_vs_ilspy": [
+   "MapManager.m_Arrived"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "MapManager..ctor",
+    "override_trivial": "empty",
+    "override_body": "",
+    "ilspy_body": "_ = 3280371712L; landryRoom = (Vector2)3274244096L; _ = 3286204416L; ((MonoBehaviour)this)._002Ector();",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "_ = 3280371712L; landryRoom = (Vector2)3274244096L; _ = 3286204416L; base._002Ector();"
+   },
+   {
+    "key": "_003CMoveCoroutine_003Ed__74.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [
+   "MapManager.Arrived"
+  ],
+  "missing_properties_vs_base": [
+   "MapManager.Arrived"
+  ],
+  "notes": []
+ },
+ "MassageGaugeUI.cs": {
+  "task": "tam23",
+  "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+  "bytes": 19726,
+  "lines": 692,
+  "base_bytes": 39064,
+  "base_lines": 1663,
+  "raw_lines": 1663,
+  "ilspy_path": "C:\\taming\\ilspy_all\\MassageGaugeUI.cs",
+  "ilspy_lines": 1696,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 14,
+  "hypothesis_any": 14,
+  "has_recovered_header": true,
+  "rva_refs": 31,
+  "suspicious": {},
+  "classes_override": [
+   "MassageGaugeUI"
+  ],
+  "classes_base": [
+   "MassageGaugeUI",
+   "_003CAnimateSleepFill_003Ed__59",
+   "_003CFadeText_003Ed__58",
+   "_003CLevelGaugeRoutine_003Ed__52",
+   "_003CRelaxationCrossRoutine_003Ed__47",
+   "_003CSwapRelaxationLabel_003Ed__56"
+  ],
+  "classes_ilspy": [
+   "MassageGaugeUI",
+   "_003CAnimateSleepFill_003Ed__59",
+   "_003CFadeText_003Ed__58",
+   "_003CLevelGaugeRoutine_003Ed__52",
+   "_003CRelaxationCrossRoutine_003Ed__47",
+   "_003CSwapRelaxationLabel_003Ed__56"
+  ],
+  "class_header_diff": [],
+  "methods_override": 22,
+  "methods_base": 47,
+  "methods_ilspy": 47,
+  "fields_override": 30,
+  "fields_base": 67,
+  "fields_ilspy": 68,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "MassageModeUI.cs": {
+  "task": "tam22",
+  "sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+  "bytes": 8349,
+  "lines": 322,
+  "base_bytes": 16534,
+  "base_lines": 585,
+  "raw_lines": 585,
+  "ilspy_path": "C:\\taming\\ilspy_all\\MassageModeUI.cs",
+  "ilspy_lines": 661,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 10,
+  "suspicious": {},
+  "classes_override": [
+   "MassageModeUI",
+   "Layout",
+   "Move"
+  ],
+  "classes_base": [
+   "MassageModeUI",
+   "Layout",
+   "Move",
+   "_003C_003Ec__DisplayClass25_0"
+  ],
+  "classes_ilspy": [
+   "MassageModeUI",
+   "Layout",
+   "Move",
+   "_003C_003Ec__DisplayClass25_0"
+  ],
+  "class_header_diff": [],
+  "methods_override": 11,
+  "methods_base": 13,
+  "methods_ilspy": 13,
+  "fields_override": 15,
+  "fields_base": 16,
+  "fields_ilspy": 18,
+  "missing_methods_vs_base": [
+   "MassageModeUI..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "MassageModeUI..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "MassageRejection.cs": {
+  "task": "tam23",
+  "sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+  "bytes": 5793,
+  "lines": 209,
+  "base_bytes": 13959,
+  "base_lines": 563,
+  "raw_lines": 563,
+  "ilspy_path": "C:\\taming\\ilspy_all\\MassageRejection.cs",
+  "ilspy_lines": 563,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 8,
+  "hypothesis_any": 8,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "MassageRejection"
+  ],
+  "classes_base": [
+   "MassageRejection"
+  ],
+  "classes_ilspy": [
+   "MassageRejection"
+  ],
+  "class_header_diff": [],
+  "methods_override": 8,
+  "methods_base": 8,
+  "methods_ilspy": 8,
+  "fields_override": 1,
+  "fields_base": 1,
+  "fields_ilspy": 1,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "ModeRuleHint.cs": {
+  "task": "tam22",
+  "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+  "bytes": 10306,
+  "lines": 315,
+  "base_bytes": 35935,
+  "base_lines": 1090,
+  "raw_lines": 1090,
+  "ilspy_path": "C:\\taming\\ilspy_all\\ModeRuleHint.cs",
+  "ilspy_lines": 1145,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 10,
+  "hypothesis_any": 10,
+  "has_recovered_header": true,
+  "rva_refs": 12,
+  "suspicious": {},
+  "classes_override": [
+   "ModeRuleHint"
+  ],
+  "classes_base": [
+   "ModeRuleHint"
+  ],
+  "classes_ilspy": [
+   "ModeRuleHint"
+  ],
+  "class_header_diff": [],
+  "methods_override": 10,
+  "methods_base": 11,
+  "methods_ilspy": 11,
+  "fields_override": 16,
+  "fields_base": 16,
+  "fields_ilspy": 16,
+  "missing_methods_vs_base": [
+   "ModeRuleHint..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "ModeRuleHint..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "OrderSlotDrag.cs": {
+  "task": "tam22",
+  "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+  "bytes": 5730,
+  "lines": 166,
+  "base_bytes": 22804,
+  "base_lines": 678,
+  "raw_lines": 678,
+  "ilspy_path": "C:\\taming\\ilspy_all\\OrderSlotDrag.cs",
+  "ilspy_lines": 685,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 7,
+  "suspicious": {},
+  "classes_override": [
+   "OrderSlotDrag"
+  ],
+  "classes_base": [
+   "OrderSlotDrag"
+  ],
+  "classes_ilspy": [
+   "OrderSlotDrag"
+  ],
+  "class_header_diff": [
+   {
+    "type": "OrderSlotDrag",
+    "base": "class OrderSlotDrag : MonoBehaviour, IBeginDragHandler, IEventSystemHandler, IDragHandler, IEndDragHandler",
+    "override": "class OrderSlotDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler"
+   },
+   {
+    "type": "OrderSlotDrag",
+    "ilspy": "class OrderSlotDrag : MonoBehaviour, IBeginDragHandler, IEventSystemHandler, IDragHandler, IEndDragHandler",
+    "override": "class OrderSlotDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler"
+   }
+  ],
+  "methods_override": 6,
+  "methods_base": 7,
+  "methods_ilspy": 7,
+  "fields_override": 5,
+  "fields_base": 5,
+  "fields_ilspy": 5,
+  "missing_methods_vs_base": [
+   "OrderSlotDrag..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "OrderSlotDrag..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "PainFlash.cs": {
+  "task": "tam23",
+  "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+  "bytes": 11410,
+  "lines": 347,
+  "base_bytes": 17140,
+  "base_lines": 614,
+  "raw_lines": 614,
+  "ilspy_path": "C:\\taming\\ilspy_all\\PainFlash.cs",
+  "ilspy_lines": 659,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 9,
+  "hypothesis_any": 9,
+  "has_recovered_header": true,
+  "rva_refs": 12,
+  "suspicious": {
+   "NotSupportedException": 1
+  },
+  "classes_override": [
+   "PainFlash",
+   "_003CRun_003Ed__12"
+  ],
+  "classes_base": [
+   "PainFlash",
+   "_003CRun_003Ed__12"
+  ],
+  "classes_ilspy": [
+   "PainFlash",
+   "_003CRun_003Ed__12"
+  ],
+  "class_header_diff": [],
+  "methods_override": 14,
+  "methods_base": 14,
+  "methods_ilspy": 14,
+  "fields_override": 14,
+  "fields_base": 14,
+  "fields_ilspy": 14,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CRun_003Ed__12.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "PlaybackSpeedButton.cs": {
+  "task": "tam20",
+  "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+  "bytes": 14364,
+  "lines": 425,
+  "base_bytes": 41494,
+  "base_lines": 1234,
+  "raw_lines": 1234,
+  "ilspy_path": "C:\\taming\\ilspy_all\\PlaybackSpeedButton.cs",
+  "ilspy_lines": 1362,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 15,
+  "hypothesis_any": 15,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {
+   "placeholder": 2
+  },
+  "classes_override": [
+   "PlaybackSpeedButton"
+  ],
+  "classes_base": [
+   "PlaybackSpeedButton"
+  ],
+  "classes_ilspy": [
+   "PlaybackSpeedButton"
+  ],
+  "class_header_diff": [],
+  "methods_override": 15,
+  "methods_base": 15,
+  "methods_ilspy": 15,
+  "fields_override": 17,
+  "fields_base": 17,
+  "fields_ilspy": 17,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "PlaybackSpeedButton..ctor#2",
+    "override_trivial": "empty",
+    "override_body": "",
+    "ilspy_body": "Color val = default; DarkBrown = val; Beige = val; Gold = val;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Color color = default; DarkBrown = color; Beige = color; Gold = color;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "PoseChangeTalk.cs": {
+  "task": "tam23",
+  "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+  "bytes": 10474,
+  "lines": 328,
+  "base_bytes": 10680,
+  "base_lines": 331,
+  "raw_lines": 799,
+  "ilspy_path": "C:\\taming\\ilspy_all\\PoseChangeTalk.cs",
+  "ilspy_lines": 814,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 5,
+  "hypothesis_any": 5,
+  "has_recovered_header": true,
+  "rva_refs": 16,
+  "suspicious": {},
+  "classes_override": [
+   "PoseChangeTalk"
+  ],
+  "classes_base": [
+   "PoseChangeTalk"
+  ],
+  "classes_ilspy": [
+   "PoseChangeTalk",
+   "_003CSay_003Ed__14",
+   "_003CTalkRoutine_003Ed__8",
+   "_003CTowelOffer_003Ed__9"
+  ],
+  "class_header_diff": [],
+  "methods_override": 10,
+  "methods_base": 10,
+  "methods_ilspy": 25,
+  "fields_override": 1,
+  "fields_base": 1,
+  "fields_ilspy": 23,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Reception/Controllers/DanaAssShakeVisual.cs": {
+  "task": "tam23",
+  "sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+  "bytes": 5174,
+  "lines": 185,
+  "base_bytes": 12821,
+  "base_lines": 480,
+  "raw_lines": 480,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Reception.Controllers\\DanaAssShakeVisual.cs",
+  "ilspy_lines": 500,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 5,
+  "hypothesis_any": 5,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "DanaAssShakeVisual"
+  ],
+  "classes_base": [
+   "DanaAssShakeVisual",
+   "_003CAlternateLoop_003Ed__9"
+  ],
+  "classes_ilspy": [
+   "DanaAssShakeVisual",
+   "_003CAlternateLoop_003Ed__9"
+  ],
+  "class_header_diff": [],
+  "methods_override": 7,
+  "methods_base": 12,
+  "methods_ilspy": 12,
+  "fields_override": 3,
+  "fields_base": 10,
+  "fields_ilspy": 11,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Reception/Controllers/DanaExpressionRotator.cs": {
+  "task": "tam23",
+  "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+  "bytes": 4885,
+  "lines": 128,
+  "base_bytes": 9607,
+  "base_lines": 266,
+  "raw_lines": 266,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Reception.Controllers\\DanaExpressionRotator.cs",
+  "ilspy_lines": 265,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 4,
+  "hypothesis_any": 4,
+  "has_recovered_header": true,
+  "rva_refs": 3,
+  "suspicious": {},
+  "classes_override": [
+   "DanaExpressionRotator"
+  ],
+  "classes_base": [
+   "DanaExpressionRotator"
+  ],
+  "classes_ilspy": [
+   "DanaExpressionRotator"
+  ],
+  "class_header_diff": [],
+  "methods_override": 2,
+  "methods_base": 2,
+  "methods_ilspy": 2,
+  "fields_override": 5,
+  "fields_base": 5,
+  "fields_ilspy": 5,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Reception/Controllers/GameStateManager.cs": {
+  "task": "tam23",
+  "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+  "bytes": 21239,
+  "lines": 635,
+  "base_bytes": 28977,
+  "base_lines": 1002,
+  "raw_lines": 1002,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Reception.Controllers\\GameStateManager.cs",
+  "ilspy_lines": 1031,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 14,
+  "hypothesis_any": 14,
+  "has_recovered_header": true,
+  "rva_refs": 19,
+  "suspicious": {},
+  "classes_override": [
+   "GameStateManager",
+   "_003C_003Ec"
+  ],
+  "classes_base": [
+   "GameStateManager",
+   "_003C_003Ec"
+  ],
+  "classes_ilspy": [
+   "GameStateManager",
+   "_003C_003Ec"
+  ],
+  "class_header_diff": [],
+  "methods_override": 19,
+  "methods_base": 19,
+  "methods_ilspy": 19,
+  "fields_override": 5,
+  "fields_base": 5,
+  "fields_ilspy": 7,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Reception/Controllers/GuestRoutineController.cs": {
+  "task": "tam23",
+  "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+  "bytes": 25092,
+  "lines": 867,
+  "base_bytes": 39437,
+  "base_lines": 1486,
+  "raw_lines": 1486,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Reception.Controllers\\GuestRoutineController.cs",
+  "ilspy_lines": 1504,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 27,
+  "hypothesis_any": 27,
+  "has_recovered_header": true,
+  "rva_refs": 23,
+  "suspicious": {},
+  "classes_override": [
+   "GuestRoutineController"
+  ],
+  "classes_base": [
+   "GuestRoutineController",
+   "_003C_003Ec__DisplayClass20_0",
+   "_003CDanaResponseSequenceCoroutine_003Ed__25",
+   "_003CShowMyDickChoiceDelayedCoroutine_003Ed__20"
+  ],
+  "classes_ilspy": [
+   "GuestRoutineController",
+   "_003C_003Ec__DisplayClass20_0",
+   "_003CDanaResponseSequenceCoroutine_003Ed__25",
+   "_003CShowMyDickChoiceDelayedCoroutine_003Ed__20"
+  ],
+  "class_header_diff": [],
+  "methods_override": 21,
+  "methods_base": 32,
+  "methods_ilspy": 32,
+  "fields_override": 3,
+  "fields_base": 15,
+  "fields_ilspy": 16,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Reception/Controllers/PlayerController.cs": {
+  "task": "tam22",
+  "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+  "bytes": 13654,
+  "lines": 506,
+  "base_bytes": 37437,
+  "base_lines": 1208,
+  "raw_lines": 1208,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Reception.Controllers\\PlayerController.cs",
+  "ilspy_lines": 1258,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 2,
+  "hypothesis_any": 2,
+  "has_recovered_header": true,
+  "rva_refs": 24,
+  "suspicious": {},
+  "classes_override": [
+   "PlayerController"
+  ],
+  "classes_base": [
+   "PlayerController"
+  ],
+  "classes_ilspy": [
+   "PlayerController"
+  ],
+  "class_header_diff": [],
+  "methods_override": 17,
+  "methods_base": 17,
+  "methods_ilspy": 17,
+  "fields_override": 8,
+  "fields_base": 7,
+  "fields_ilspy": 10,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Reception/Controllers/TouchRefuseCoverRules.cs": {
+  "task": "tam23",
+  "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+  "bytes": 5566,
+  "lines": 195,
+  "base_bytes": 11304,
+  "base_lines": 419,
+  "raw_lines": 419,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Reception.Controllers\\TouchRefuseCoverRules.cs",
+  "ilspy_lines": 418,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 7,
+  "hypothesis_any": 7,
+  "has_recovered_header": true,
+  "rva_refs": 5,
+  "suspicious": {},
+  "classes_override": [
+   "TouchRefuseCoverRules"
+  ],
+  "classes_base": [
+   "TouchRefuseCoverRules"
+  ],
+  "classes_ilspy": [
+   "TouchRefuseCoverRules"
+  ],
+  "class_header_diff": [],
+  "methods_override": 6,
+  "methods_base": 4,
+  "methods_ilspy": 4,
+  "fields_override": 0,
+  "fields_base": 0,
+  "fields_ilspy": 0,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Reception/Data/GameState.cs": {
+  "task": "tam23",
+  "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+  "bytes": 11917,
+  "lines": 616,
+  "base_bytes": 15316,
+  "base_lines": 766,
+  "raw_lines": 766,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Reception.Data\\GameState.cs",
+  "ilspy_lines": 765,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 4,
+  "hypothesis_any": 4,
+  "has_recovered_header": false,
+  "rva_refs": 2,
+  "suspicious": {},
+  "classes_override": [
+   "GameState"
+  ],
+  "classes_base": [
+   "GameState"
+  ],
+  "classes_ilspy": [
+   "GameState"
+  ],
+  "class_header_diff": [],
+  "methods_override": 18,
+  "methods_base": 18,
+  "methods_ilspy": 18,
+  "fields_override": 80,
+  "fields_base": 80,
+  "fields_ilspy": 80,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "Reception/UI/ObedienceLevelHint.cs": {
+  "task": "tam22",
+  "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+  "bytes": 9197,
+  "lines": 347,
+  "base_bytes": 35221,
+  "base_lines": 1161,
+  "raw_lines": 1161,
+  "ilspy_path": "C:\\taming\\ilspy_all\\Reception.UI\\ObedienceLevelHint.cs",
+  "ilspy_lines": 1169,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 16,
+  "suspicious": {},
+  "classes_override": [
+   "ObedienceLevelHint"
+  ],
+  "classes_base": [
+   "ObedienceLevelHint"
+  ],
+  "classes_ilspy": [
+   "ObedienceLevelHint"
+  ],
+  "class_header_diff": [],
+  "methods_override": 13,
+  "methods_base": 12,
+  "methods_ilspy": 12,
+  "fields_override": 8,
+  "fields_base": 8,
+  "fields_ilspy": 8,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "SaveLoadPanel.cs": {
+  "task": "tam23",
+  "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+  "bytes": 5011,
+  "lines": 259,
+  "base_bytes": 14106,
+  "base_lines": 576,
+  "raw_lines": 576,
+  "ilspy_path": "C:\\taming\\ilspy_all\\SaveLoadPanel.cs",
+  "ilspy_lines": 593,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 0,
+  "hypothesis_any": 0,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "SaveLoadPanel"
+  ],
+  "classes_base": [
+   "SaveLoadPanel"
+  ],
+  "classes_ilspy": [
+   "SaveLoadPanel"
+  ],
+  "class_header_diff": [],
+  "methods_override": 12,
+  "methods_base": 13,
+  "methods_ilspy": 13,
+  "fields_override": 20,
+  "fields_base": 20,
+  "fields_ilspy": 20,
+  "missing_methods_vs_base": [
+   "SaveLoadPanel..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "SaveLoadPanel..ctor"
+  ],
+  "missing_fields_vs_base": [
+   "SaveLoadPanel.m_Saved"
+  ],
+  "missing_fields_vs_ilspy": [
+   "SaveLoadPanel.m_Saved"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [
+   "SaveLoadPanel.Saved"
+  ],
+  "missing_properties_vs_base": [
+   "SaveLoadPanel.Saved"
+  ],
+  "notes": []
+ },
+ "SaveSlot.cs": {
+  "task": "tam23",
+  "sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+  "bytes": 14682,
+  "lines": 429,
+  "base_bytes": 14490,
+  "base_lines": 602,
+  "raw_lines": 602,
+  "ilspy_path": "C:\\taming\\ilspy_all\\SaveSlot.cs",
+  "ilspy_lines": 651,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 18,
+  "hypothesis_any": 18,
+  "has_recovered_header": true,
+  "rva_refs": 14,
+  "suspicious": {
+   "NotSupportedException": 2
+  },
+  "classes_override": [
+   "SaveSlot",
+   "StatRow",
+   "_003CShakeRoutine_003Ed__39"
+  ],
+  "classes_base": [
+   "SaveSlot",
+   "StatRow",
+   "_003CShakeRoutine_003Ed__39"
+  ],
+  "classes_ilspy": [
+   "SaveSlot",
+   "StatRow",
+   "_003CShakeRoutine_003Ed__39"
+  ],
+  "class_header_diff": [],
+  "methods_override": 17,
+  "methods_base": 17,
+  "methods_ilspy": 17,
+  "fields_override": 26,
+  "fields_base": 26,
+  "fields_ilspy": 29,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CShakeRoutine_003Ed__39.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "StatusPageBuilder.cs": {
+  "task": "tam22",
+  "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+  "bytes": 21278,
+  "lines": 614,
+  "base_bytes": 40743,
+  "base_lines": 1103,
+  "raw_lines": 1103,
+  "ilspy_path": "C:\\taming\\ilspy_all\\StatusPageBuilder.cs",
+  "ilspy_lines": 1188,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 11,
+  "hypothesis_any": 11,
+  "has_recovered_header": true,
+  "rva_refs": 8,
+  "suspicious": {},
+  "classes_override": [
+   "StatusPageBuilder"
+  ],
+  "classes_base": [
+   "StatusPageBuilder"
+  ],
+  "classes_ilspy": [
+   "StatusPageBuilder"
+  ],
+  "class_header_diff": [],
+  "methods_override": 7,
+  "methods_base": 8,
+  "methods_ilspy": 8,
+  "fields_override": 10,
+  "fields_base": 10,
+  "fields_ilspy": 10,
+  "missing_methods_vs_base": [
+   "StatusPageBuilder..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "StatusPageBuilder..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "SubPoseTogglePill.cs": {
+  "task": "tam22",
+  "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+  "bytes": 14410,
+  "lines": 397,
+  "base_bytes": 30671,
+  "base_lines": 913,
+  "raw_lines": 913,
+  "ilspy_path": "C:\\taming\\ilspy_all\\SubPoseTogglePill.cs",
+  "ilspy_lines": 996,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 18,
+  "hypothesis_any": 18,
+  "has_recovered_header": true,
+  "rva_refs": 17,
+  "suspicious": {},
+  "classes_override": [
+   "SubPoseTogglePill"
+  ],
+  "classes_base": [
+   "SubPoseTogglePill"
+  ],
+  "classes_ilspy": [
+   "SubPoseTogglePill"
+  ],
+  "class_header_diff": [],
+  "methods_override": 11,
+  "methods_base": 11,
+  "methods_ilspy": 11,
+  "fields_override": 15,
+  "fields_base": 15,
+  "fields_ilspy": 15,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "TMPro/Examples/Benchmark01_UGUI.cs": {
+  "task": "tam23",
+  "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+  "bytes": 4440,
+  "lines": 170,
+  "base_bytes": 12480,
+  "base_lines": 356,
+  "raw_lines": 356,
+  "ilspy_path": "C:\\taming\\ilspy_all\\TMPro.Examples\\Benchmark01_UGUI.cs",
+  "ilspy_lines": 348,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 2,
+  "hypothesis_any": 2,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {
+   "NotSupportedException": 1
+  },
+  "classes_override": [
+   "Benchmark01_UGUI",
+   "_003CStart_003Ed__10"
+  ],
+  "classes_base": [
+   "Benchmark01_UGUI",
+   "_003CStart_003Ed__10"
+  ],
+  "classes_ilspy": [
+   "Benchmark01_UGUI",
+   "_003CStart_003Ed__10"
+  ],
+  "class_header_diff": [],
+  "methods_override": 6,
+  "methods_base": 6,
+  "methods_ilspy": 6,
+  "fields_override": 14,
+  "fields_base": 14,
+  "fields_ilspy": 14,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CStart_003Ed__10.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "TMPro/Examples/TMP_TextSelector_A.cs": {
+  "task": "tam23",
+  "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+  "bytes": 4067,
+  "lines": 114,
+  "base_bytes": 13553,
+  "base_lines": 296,
+  "raw_lines": 296,
+  "ilspy_path": "C:\\taming\\ilspy_all\\TMPro.Examples\\TMP_TextSelector_A.cs",
+  "ilspy_lines": 330,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "TMP_TextSelector_A"
+  ],
+  "classes_base": [
+   "TMP_TextSelector_A"
+  ],
+  "classes_ilspy": [
+   "TMP_TextSelector_A"
+  ],
+  "class_header_diff": [],
+  "methods_override": 5,
+  "methods_base": 5,
+  "methods_ilspy": 5,
+  "fields_override": 6,
+  "fields_base": 6,
+  "fields_ilspy": 6,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "TipToast.cs": {
+  "task": "tam23",
+  "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+  "bytes": 3588,
+  "lines": 156,
+  "base_bytes": 13024,
+  "base_lines": 510,
+  "raw_lines": 510,
+  "ilspy_path": "C:\\taming\\ilspy_all\\TipToast.cs",
+  "ilspy_lines": 507,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 3,
+  "hypothesis_any": 3,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {
+   "NotSupportedException": 1
+  },
+  "classes_override": [
+   "TipToast"
+  ],
+  "classes_base": [
+   "TipToast",
+   "_003CShowRoutine_003Ed__15",
+   "_003CWaitThenShow_003Ed__14"
+  ],
+  "classes_ilspy": [
+   "TipToast",
+   "_003CShowRoutine_003Ed__15",
+   "_003CWaitThenShow_003Ed__14"
+  ],
+  "class_header_diff": [],
+  "methods_override": 5,
+  "methods_base": 15,
+  "methods_ilspy": 15,
+  "fields_override": 7,
+  "fields_base": 17,
+  "fields_ilspy": 17,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Legal/CreditsMenu.cs": {
+  "task": "tam20",
+  "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+  "bytes": 21898,
+  "lines": 791,
+  "base_bytes": 66154,
+  "base_lines": 2240,
+  "raw_lines": 2240,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Legal\\CreditsMenu.cs",
+  "ilspy_lines": 2310,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 18,
+  "hypothesis_any": 18,
+  "has_recovered_header": true,
+  "rva_refs": 1,
+  "suspicious": {
+   "placeholder": 5
+  },
+  "classes_override": [
+   "CreditsMenu"
+  ],
+  "classes_base": [
+   "CreditsMenu",
+   "_003CParseCsv_003Ed__43"
+  ],
+  "classes_ilspy": [
+   "CreditsMenu",
+   "_003CParseCsv_003Ed__43"
+  ],
+  "class_header_diff": [],
+  "methods_override": 22,
+  "methods_base": 30,
+  "methods_ilspy": 30,
+  "fields_override": 21,
+  "fields_base": 29,
+  "fields_ilspy": 29,
+  "missing_methods_vs_base": [
+   "CreditsMenu..ctor#2"
+  ],
+  "missing_methods_vs_ilspy": [
+   "CreditsMenu..ctor#2"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Legal/LicenseMenu.cs": {
+  "task": "tam23",
+  "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+  "bytes": 7077,
+  "lines": 303,
+  "base_bytes": 11996,
+  "base_lines": 522,
+  "raw_lines": 522,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Legal\\LicenseMenu.cs",
+  "ilspy_lines": 547,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 5,
+  "hypothesis_any": 5,
+  "has_recovered_header": true,
+  "rva_refs": 10,
+  "suspicious": {},
+  "classes_override": [
+   "LicenseMenu"
+  ],
+  "classes_base": [
+   "LicenseMenu"
+  ],
+  "classes_ilspy": [
+   "LicenseMenu"
+  ],
+  "class_header_diff": [],
+  "methods_override": 9,
+  "methods_base": 9,
+  "methods_ilspy": 9,
+  "fields_override": 18,
+  "fields_base": 18,
+  "fields_ilspy": 18,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/AnalPulse.cs": {
+  "task": "tam22",
+  "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+  "bytes": 9245,
+  "lines": 348,
+  "base_bytes": 19328,
+  "base_lines": 665,
+  "raw_lines": 665,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\AnalPulse.cs",
+  "ilspy_lines": 683,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 4,
+  "hypothesis_any": 4,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "AnalPulse",
+   "Shape"
+  ],
+  "classes_base": [
+   "AnalPulse",
+   "Shape"
+  ],
+  "classes_ilspy": [
+   "AnalPulse",
+   "Shape"
+  ],
+  "class_header_diff": [],
+  "methods_override": 10,
+  "methods_base": 10,
+  "methods_ilspy": 10,
+  "fields_override": 25,
+  "fields_base": 25,
+  "fields_ilspy": 25,
+  "missing_methods_vs_base": [
+   "AnalPulse..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "AnalPulse..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/ChatTable.cs": {
+  "task": "tam22",
+  "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+  "bytes": 6266,
+  "lines": 277,
+  "base_bytes": 22756,
+  "base_lines": 761,
+  "raw_lines": 761,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\ChatTable.cs",
+  "ilspy_lines": 760,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 2,
+  "hypothesis_any": 2,
+  "has_recovered_header": false,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "ChatTable",
+   "Pick"
+  ],
+  "classes_base": [
+   "ChatTable",
+   "Pick",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass6_0"
+  ],
+  "classes_ilspy": [
+   "ChatTable",
+   "Pick",
+   "_003C_003Ec",
+   "_003C_003Ec__DisplayClass6_0"
+  ],
+  "class_header_diff": [],
+  "methods_override": 4,
+  "methods_base": 8,
+  "methods_ilspy": 8,
+  "fields_override": 8,
+  "fields_base": 10,
+  "fields_ilspy": 10,
+  "missing_methods_vs_base": [
+   "_003C_003Ec..ctor",
+   "_003C_003Ec._003C_002Ecctor_003Eb__9_0",
+   "_003C_003Ec._003C_002Ecctor_003Eb__9_1"
+  ],
+  "missing_methods_vs_ilspy": [
+   "_003C_003Ec..ctor",
+   "_003C_003Ec._003C_002Ecctor_003Eb__9_0",
+   "_003C_003Ec._003C_002Ecctor_003Eb__9_1"
+  ],
+  "missing_fields_vs_base": [
+   "_003C_003Ec._003C_003E9"
+  ],
+  "missing_fields_vs_ilspy": [
+   "_003C_003Ec._003C_003E9"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": [
+   "class_missing_vs_base:_003C_003Ec",
+   "class_missing_vs_ilspy:_003C_003Ec"
+  ]
+ },
+ "WRMY/Lobby/ChoiceOverlay.cs": {
+  "task": "tam20",
+  "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+  "bytes": 10972,
+  "lines": 312,
+  "base_bytes": 54217,
+  "base_lines": 1530,
+  "raw_lines": 1530,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\ChoiceOverlay.cs",
+  "ilspy_lines": 1541,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 14,
+  "hypothesis_any": 14,
+  "has_recovered_header": true,
+  "rva_refs": 2,
+  "suspicious": {
+   "placeholder": 1
+  },
+  "classes_override": [
+   "ChoiceOverlay"
+  ],
+  "classes_base": [
+   "ChoiceOverlay",
+   "_003C_003Ec__DisplayClass12_0",
+   "_003C_003Ec__DisplayClass12_1",
+   "_003CFade_003Ed__14"
+  ],
+  "classes_ilspy": [
+   "ChoiceOverlay",
+   "_003C_003Ec__DisplayClass12_0",
+   "_003C_003Ec__DisplayClass12_1",
+   "_003CFade_003Ed__14"
+  ],
+  "class_header_diff": [],
+  "methods_override": 2,
+  "methods_base": 10,
+  "methods_ilspy": 10,
+  "fields_override": 12,
+  "fields_base": 22,
+  "fields_ilspy": 22,
+  "missing_methods_vs_base": [
+   "ChoiceOverlay.Show",
+   "ChoiceOverlay..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "ChoiceOverlay.Show",
+   "ChoiceOverlay..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/DanaLaundryDay.cs": {
+  "task": "tam22",
+  "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+  "bytes": 12208,
+  "lines": 486,
+  "base_bytes": 19618,
+  "base_lines": 772,
+  "raw_lines": 772,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\DanaLaundryDay.cs",
+  "ilspy_lines": 775,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 30,
+  "suspicious": {},
+  "classes_override": [
+   "DanaLaundryDay"
+  ],
+  "classes_base": [
+   "DanaLaundryDay",
+   "_003CTalkRoutine_003Ed__39"
+  ],
+  "classes_ilspy": [
+   "DanaLaundryDay",
+   "_003CTalkRoutine_003Ed__39"
+  ],
+  "class_header_diff": [],
+  "methods_override": 21,
+  "methods_base": 26,
+  "methods_ilspy": 26,
+  "fields_override": 17,
+  "fields_base": 20,
+  "fields_ilspy": 20,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/EroUnlocks.cs": {
+  "task": "tam22",
+  "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+  "bytes": 10720,
+  "lines": 438,
+  "base_bytes": 17499,
+  "base_lines": 679,
+  "raw_lines": 679,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\EroUnlocks.cs",
+  "ilspy_lines": 689,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 1,
+  "hypothesis_any": 1,
+  "has_recovered_header": true,
+  "rva_refs": 22,
+  "suspicious": {
+   "placeholder": 1
+  },
+  "classes_override": [
+   "EroUnlocks",
+   "MassageWatcher"
+  ],
+  "classes_base": [
+   "EroUnlocks",
+   "MassageWatcher",
+   "_003CLobbyArrived_003Ed__34"
+  ],
+  "classes_ilspy": [
+   "EroUnlocks",
+   "MassageWatcher",
+   "_003CLobbyArrived_003Ed__34"
+  ],
+  "class_header_diff": [],
+  "methods_override": 16,
+  "methods_base": 21,
+  "methods_ilspy": 21,
+  "fields_override": 15,
+  "fields_base": 17,
+  "fields_ilspy": 17,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [
+   "EroUnlocks.m_Changed"
+  ],
+  "missing_fields_vs_ilspy": [
+   "EroUnlocks.m_Changed"
+  ],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [
+   "EroUnlocks.Changed"
+  ],
+  "missing_properties_vs_base": [
+   "EroUnlocks.Changed"
+  ],
+  "notes": []
+ },
+ "WRMY/Lobby/FertilityIcon.cs": {
+  "task": "tam22",
+  "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+  "bytes": 6094,
+  "lines": 228,
+  "base_bytes": 20574,
+  "base_lines": 766,
+  "raw_lines": 766,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\FertilityIcon.cs",
+  "ilspy_lines": 800,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 7,
+  "hypothesis_any": 7,
+  "has_recovered_header": true,
+  "rva_refs": 2,
+  "suspicious": {
+   "placeholder": 2
+  },
+  "classes_override": [
+   "FertilityIcon"
+  ],
+  "classes_base": [
+   "FertilityIcon",
+   "_003CShake_003Ed__21"
+  ],
+  "classes_ilspy": [
+   "FertilityIcon",
+   "_003CShake_003Ed__21"
+  ],
+  "class_header_diff": [],
+  "methods_override": 8,
+  "methods_base": 14,
+  "methods_ilspy": 14,
+  "fields_override": 15,
+  "fields_base": 19,
+  "fields_ilspy": 19,
+  "missing_methods_vs_base": [
+   "FertilityIcon..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "FertilityIcon..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/FertilityPulse.cs": {
+  "task": "tam23",
+  "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+  "bytes": 6549,
+  "lines": 220,
+  "base_bytes": 18246,
+  "base_lines": 605,
+  "raw_lines": 605,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\FertilityPulse.cs",
+  "ilspy_lines": 623,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 5,
+  "hypothesis_any": 5,
+  "has_recovered_header": true,
+  "rva_refs": 5,
+  "suspicious": {},
+  "classes_override": [
+   "FertilityPulse"
+  ],
+  "classes_base": [
+   "FertilityPulse"
+  ],
+  "classes_ilspy": [
+   "FertilityPulse"
+  ],
+  "class_header_diff": [],
+  "methods_override": 7,
+  "methods_base": 7,
+  "methods_ilspy": 7,
+  "fields_override": 11,
+  "fields_base": 11,
+  "fields_ilspy": 11,
+  "missing_methods_vs_base": [
+   "FertilityPulse..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "FertilityPulse..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/HStatus.cs": {
+  "task": "tam22",
+  "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+  "bytes": 17213,
+  "lines": 621,
+  "base_bytes": 52550,
+  "base_lines": 1827,
+  "raw_lines": 1827,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\HStatus.cs",
+  "ilspy_lines": 1826,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 5,
+  "hypothesis_any": 5,
+  "has_recovered_header": true,
+  "rva_refs": 20,
+  "suspicious": {
+   "placeholder": 1
+  },
+  "classes_override": [
+   "HStatus",
+   "Contact",
+   "LifeEvent"
+  ],
+  "classes_base": [
+   "HStatus",
+   "Contact",
+   "LifeEvent",
+   "_003CReadCsv_003Ed__38",
+   "_003CSplitList_003Ed__39"
+  ],
+  "classes_ilspy": [
+   "HStatus",
+   "Contact",
+   "LifeEvent",
+   "_003CReadCsv_003Ed__38",
+   "_003CSplitList_003Ed__39"
+  ],
+  "class_header_diff": [],
+  "methods_override": 13,
+  "methods_base": 27,
+  "methods_ilspy": 27,
+  "fields_override": 25,
+  "fields_base": 40,
+  "fields_ilspy": 40,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/LobbyEasterEggs.cs": {
+  "task": "tam23",
+  "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+  "bytes": 17888,
+  "lines": 641,
+  "base_bytes": 17892,
+  "base_lines": 641,
+  "raw_lines": 1326,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\LobbyEasterEggs.cs",
+  "ilspy_lines": 1341,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 2,
+  "hypothesis_any": 2,
+  "has_recovered_header": true,
+  "rva_refs": 27,
+  "suspicious": {
+   "stub": 1
+  },
+  "classes_override": [
+   "LobbyEasterEggs"
+  ],
+  "classes_base": [
+   "LobbyEasterEggs"
+  ],
+  "classes_ilspy": [
+   "LobbyEasterEggs",
+   "_003CBreak_003Ed__62",
+   "_003CFlicker_003Ed__52",
+   "_003CWobbleRoutine_003Ed__61"
+  ],
+  "class_header_diff": [],
+  "methods_override": 21,
+  "methods_base": 21,
+  "methods_ilspy": 37,
+  "fields_override": 40,
+  "fields_base": 40,
+  "fields_ilspy": 55,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [
+   "LobbyEasterEggs..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/MapClickGuard.cs": {
+  "task": "tam23",
+  "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+  "bytes": 4093,
+  "lines": 124,
+  "base_bytes": 7588,
+  "base_lines": 238,
+  "raw_lines": 238,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\MapClickGuard.cs",
+  "ilspy_lines": 247,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 7,
+  "hypothesis_any": 7,
+  "has_recovered_header": true,
+  "rva_refs": 6,
+  "suspicious": {
+   "placeholder": 1
+  },
+  "classes_override": [
+   "MapClickGuard"
+  ],
+  "classes_base": [
+   "MapClickGuard"
+  ],
+  "classes_ilspy": [
+   "MapClickGuard"
+  ],
+  "class_header_diff": [],
+  "methods_override": 4,
+  "methods_base": 4,
+  "methods_ilspy": 4,
+  "fields_override": 3,
+  "fields_base": 3,
+  "fields_ilspy": 3,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/MeasureDatabasePage.cs": {
+  "task": "tam21",
+  "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+  "bytes": 25015,
+  "lines": 760,
+  "base_bytes": 52740,
+  "base_lines": 1784,
+  "raw_lines": 1784,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\MeasureDatabasePage.cs",
+  "ilspy_lines": 1824,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 21,
+  "hypothesis_any": 21,
+  "has_recovered_header": true,
+  "rva_refs": 25,
+  "suspicious": {},
+  "classes_override": [
+   "MeasureDatabasePage",
+   "Card",
+   "_003CShakeRoutine_003Ed__49"
+  ],
+  "classes_base": [
+   "MeasureDatabasePage",
+   "Card",
+   "_003CShakeRoutine_003Ed__49"
+  ],
+  "classes_ilspy": [
+   "MeasureDatabasePage",
+   "Card",
+   "_003CShakeRoutine_003Ed__49"
+  ],
+  "class_header_diff": [],
+  "methods_override": 28,
+  "methods_base": 28,
+  "methods_ilspy": 28,
+  "fields_override": 50,
+  "fields_base": 50,
+  "fields_ilspy": 50,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "MeasureDatabasePage..ctor#2",
+    "override_trivial": "empty",
+    "override_body": "",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); ClipRect = (Rect)0; nint num = (nint)typeof(MeasureDatabasePage); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); nint num2 = 0; FirstCard = (Vector2)1113587712; _ = 1130561536; Color val = default; Navy = val; Purple = val; Pink = val; Cream = val; Cpp2ILHelpers.Note",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); ClipRect = (Rect)0; nint num = (nint)typeof(MeasureDatabasePage); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); nint num2 = 0; FirstCard = (Vector2)1113587712; _ = 11"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/MeasureDetailPage.cs": {
+  "task": "tam16",
+  "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+  "bytes": 45738,
+  "lines": 1456,
+  "base_bytes": 165655,
+  "base_lines": 4482,
+  "raw_lines": 4482,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\MeasureDetailPage.cs",
+  "ilspy_lines": 4640,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 33,
+  "hypothesis_any": 33,
+  "has_recovered_header": false,
+  "rva_refs": 2,
+  "suspicious": {},
+  "classes_override": [
+   "MeasureDetailPage",
+   "Marker",
+   "_003C_003Ec__DisplayClass75_0"
+  ],
+  "classes_base": [
+   "MeasureDetailPage",
+   "Marker",
+   "_003C_003Ec__DisplayClass75_0"
+  ],
+  "classes_ilspy": [
+   "MeasureDetailPage",
+   "Marker",
+   "_003C_003Ec__DisplayClass75_0"
+  ],
+  "class_header_diff": [],
+  "methods_override": 39,
+  "methods_base": 39,
+  "methods_ilspy": 39,
+  "fields_override": 56,
+  "fields_base": 56,
+  "fields_ilspy": 56,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/OpeningStageScript.cs": {
+  "task": "tam17",
+  "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+  "bytes": 76762,
+  "lines": 3097,
+  "base_bytes": 173458,
+  "base_lines": 5607,
+  "raw_lines": 5607,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\OpeningStageScript.cs",
+  "ilspy_lines": 5691,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 35,
+  "hypothesis_any": 35,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {
+   "NotSupportedException": 22
+  },
+  "classes_override": [
+   "OpeningStageScript",
+   "Row",
+   "StageSound",
+   "_003CFade_003Ed__10",
+   "_003C_003Ec__DisplayClass1_0",
+   "_003CApplyWear_003Ed__13",
+   "_003CBoxShake_003Ed__43",
+   "_003CFadeDark_003Ed__28",
+   "_003CFadeWear_003Ed__14",
+   "_003CJolt_003Ed__9",
+   "_003CLater_003Ed__2",
+   "_003CShake_003Ed__47",
+   "_003CSway_003Ed__7",
+   "_003CWhoosh_003Ed__4",
+   "_003CZoom_003Ed__8"
+  ],
+  "classes_base": [
+   "OpeningStageScript",
+   "Row",
+   "StageSound",
+   "_003CFade_003Ed__10",
+   "_003C_003Ec__DisplayClass1_0",
+   "_003CApplyWear_003Ed__13",
+   "_003CBoxShake_003Ed__43",
+   "_003CFadeDark_003Ed__28",
+   "_003CFadeWear_003Ed__14",
+   "_003CJolt_003Ed__9",
+   "_003CLater_003Ed__2",
+   "_003CShake_003Ed__47",
+   "_003CSway_003Ed__7",
+   "_003CWhoosh_003Ed__4",
+   "_003CZoom_003Ed__8"
+  ],
+  "classes_ilspy": [
+   "OpeningStageScript",
+   "Row",
+   "StageSound",
+   "_003CFade_003Ed__10",
+   "_003C_003Ec__DisplayClass1_0",
+   "_003CApplyWear_003Ed__13",
+   "_003CBoxShake_003Ed__43",
+   "_003CFadeDark_003Ed__28",
+   "_003CFadeWear_003Ed__14",
+   "_003CJolt_003Ed__9",
+   "_003CLater_003Ed__2",
+   "_003CShake_003Ed__47",
+   "_003CSway_003Ed__7",
+   "_003CWhoosh_003Ed__4",
+   "_003CZoom_003Ed__8"
+  ],
+  "class_header_diff": [],
+  "methods_override": 107,
+  "methods_base": 107,
+  "methods_ilspy": 107,
+  "fields_override": 126,
+  "fields_base": 126,
+  "fields_ilspy": 126,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [
+   {
+    "key": "_003CFade_003Ed__10.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CApplyWear_003Ed__13.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CBoxShake_003Ed__43.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CFadeDark_003Ed__28.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CFadeWear_003Ed__14.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CJolt_003Ed__9.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CLater_003Ed__2.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CShake_003Ed__47.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CSway_003Ed__7.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CWhoosh_003Ed__4.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   },
+   {
+    "key": "_003CZoom_003Ed__8.Reset",
+    "override_trivial": "throw_stub:throw new NotSupportedException();",
+    "override_body": "throw new NotSupportedException();",
+    "ilspy_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;",
+    "ilspy_trivial": "normal",
+    "base_trivial": "normal",
+    "base_body": "Cpp2ILHelpers.NoteDecompilerIssue(\" \"); NotSupportedException ex = new NotSupportedException(); Cpp2ILHelpers.NoteDecompilerIssue(\" \"); throw ex;"
+   }
+  ],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/SecretCodeWindow.cs": {
+  "task": "tam20",
+  "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+  "bytes": 13175,
+  "lines": 388,
+  "base_bytes": 56410,
+  "base_lines": 1706,
+  "raw_lines": 1706,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\SecretCodeWindow.cs",
+  "ilspy_lines": 1778,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 11,
+  "hypothesis_any": 11,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {
+   "placeholder": 1
+  },
+  "classes_override": [
+   "SecretCodeWindow"
+  ],
+  "classes_base": [
+   "SecretCodeWindow",
+   "_003CFade_003Ed__34",
+   "_003CShakeThenClose_003Ed__32",
+   "_003CShowMessageThenClose_003Ed__31"
+  ],
+  "classes_ilspy": [
+   "SecretCodeWindow",
+   "_003CFade_003Ed__34",
+   "_003CShakeThenClose_003Ed__32",
+   "_003CShowMessageThenClose_003Ed__31"
+  ],
+  "class_header_diff": [],
+  "methods_override": 16,
+  "methods_base": 32,
+  "methods_ilspy": 32,
+  "fields_override": 23,
+  "fields_base": 40,
+  "fields_ilspy": 40,
+  "missing_methods_vs_base": [
+   "SecretCodeWindow..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "SecretCodeWindow..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/SensitivityPage.cs": {
+  "task": "tam21",
+  "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+  "bytes": 18730,
+  "lines": 575,
+  "base_bytes": 43292,
+  "base_lines": 1488,
+  "raw_lines": 1488,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\SensitivityPage.cs",
+  "ilspy_lines": 1504,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 10,
+  "hypothesis_any": 10,
+  "has_recovered_header": true,
+  "rva_refs": 17,
+  "suspicious": {
+   "placeholder": 1
+  },
+  "classes_override": [
+   "SensitivityPage"
+  ],
+  "classes_base": [
+   "SensitivityPage"
+  ],
+  "classes_ilspy": [
+   "SensitivityPage"
+  ],
+  "class_header_diff": [],
+  "methods_override": 15,
+  "methods_base": 15,
+  "methods_ilspy": 15,
+  "fields_override": 35,
+  "fields_base": 35,
+  "fields_ilspy": 35,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/SpeakerFocus.cs": {
+  "task": "tam22",
+  "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+  "bytes": 12506,
+  "lines": 426,
+  "base_bytes": 32960,
+  "base_lines": 1031,
+  "raw_lines": 1031,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\SpeakerFocus.cs",
+  "ilspy_lines": 1065,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 2,
+  "hypothesis_any": 2,
+  "has_recovered_header": true,
+  "rva_refs": 19,
+  "suspicious": {
+   "placeholder": 2
+  },
+  "classes_override": [
+   "SpeakerFocus",
+   "Actor"
+  ],
+  "classes_base": [
+   "SpeakerFocus",
+   "Actor"
+  ],
+  "classes_ilspy": [
+   "SpeakerFocus",
+   "Actor"
+  ],
+  "class_header_diff": [],
+  "methods_override": 16,
+  "methods_base": 18,
+  "methods_ilspy": 18,
+  "fields_override": 24,
+  "fields_base": 24,
+  "fields_ilspy": 24,
+  "missing_methods_vs_base": [
+   "SpeakerFocus..ctor",
+   "SpeakerFocus..ctor#2"
+  ],
+  "missing_methods_vs_ilspy": [
+   "SpeakerFocus..ctor",
+   "SpeakerFocus..ctor#2"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/StandingFace.cs": {
+  "task": "tam22",
+  "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+  "bytes": 9012,
+  "lines": 310,
+  "base_bytes": 35103,
+  "base_lines": 1184,
+  "raw_lines": 1184,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\StandingFace.cs",
+  "ilspy_lines": 1210,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 2,
+  "hypothesis_any": 2,
+  "has_recovered_header": true,
+  "rva_refs": 14,
+  "suspicious": {},
+  "classes_override": [
+   "StandingFace"
+  ],
+  "classes_base": [
+   "StandingFace",
+   "_003CBlinkLoop_003Ed__14",
+   "_003CPop_003Ed__25"
+  ],
+  "classes_ilspy": [
+   "StandingFace",
+   "_003CBlinkLoop_003Ed__14",
+   "_003CPop_003Ed__25"
+  ],
+  "class_header_diff": [],
+  "methods_override": 9,
+  "methods_base": 19,
+  "methods_ilspy": 19,
+  "fields_override": 17,
+  "fields_base": 30,
+  "fields_ilspy": 30,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Lobby/StartButtonGlow.cs": {
+  "task": "tam22",
+  "sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+  "bytes": 8964,
+  "lines": 272,
+  "base_bytes": 24611,
+  "base_lines": 814,
+  "raw_lines": 814,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Lobby\\StartButtonGlow.cs",
+  "ilspy_lines": 828,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 11,
+  "hypothesis_any": 11,
+  "has_recovered_header": true,
+  "rva_refs": 10,
+  "suspicious": {},
+  "classes_override": [
+   "StartButtonGlow"
+  ],
+  "classes_base": [
+   "StartButtonGlow"
+  ],
+  "classes_ilspy": [
+   "StartButtonGlow"
+  ],
+  "class_header_diff": [],
+  "methods_override": 7,
+  "methods_base": 7,
+  "methods_ilspy": 7,
+  "fields_override": 12,
+  "fields_base": 12,
+  "fields_ilspy": 12,
+  "missing_methods_vs_base": [],
+  "missing_methods_vs_ilspy": [],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Opening/OpeningCuts.cs": {
+  "task": "tam20",
+  "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+  "bytes": 19507,
+  "lines": 768,
+  "base_bytes": 91228,
+  "base_lines": 2767,
+  "raw_lines": 2767,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Opening\\OpeningCuts.cs",
+  "ilspy_lines": 2842,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 10,
+  "hypothesis_any": 10,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {},
+  "classes_override": [
+   "OpeningCuts",
+   "Heart"
+  ],
+  "classes_base": [
+   "OpeningCuts",
+   "Heart",
+   "_003CArinIn_003Ed__42",
+   "_003CCanHit_003Ed__39",
+   "_003CFadeBgm_003Ed__50",
+   "_003CFadeGroup_003Ed__48",
+   "_003CFadeImage_003Ed__49",
+   "_003COffInOrder_003Ed__41",
+   "_003CPopIn_003Ed__47",
+   "_003CShake_003Ed__40"
+  ],
+  "classes_ilspy": [
+   "OpeningCuts",
+   "Heart",
+   "_003CArinIn_003Ed__42",
+   "_003CCanHit_003Ed__39",
+   "_003CFadeBgm_003Ed__50",
+   "_003CFadeGroup_003Ed__48",
+   "_003CFadeImage_003Ed__49",
+   "_003COffInOrder_003Ed__41",
+   "_003CPopIn_003Ed__47",
+   "_003CShake_003Ed__40"
+  ],
+  "class_header_diff": [],
+  "methods_override": 26,
+  "methods_base": 69,
+  "methods_ilspy": 69,
+  "fields_override": 44,
+  "fields_base": 100,
+  "fields_ilspy": 100,
+  "missing_methods_vs_base": [
+   "OpeningCuts..ctor",
+   "OpeningCuts..ctor#2"
+  ],
+  "missing_methods_vs_ilspy": [
+   "OpeningCuts..ctor",
+   "OpeningCuts..ctor#2"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ },
+ "WRMY/Opening/PlayerNameEntry.cs": {
+  "task": "tam17",
+  "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+  "bytes": 21112,
+  "lines": 525,
+  "base_bytes": 115894,
+  "base_lines": 2384,
+  "raw_lines": 2384,
+  "ilspy_path": "C:\\taming\\ilspy_all\\WRMY.Opening\\PlayerNameEntry.cs",
+  "ilspy_lines": 2548,
+  "markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "markers_total": 0,
+  "hard_markers": 0,
+  "hypothesis_lines": 15,
+  "hypothesis_any": 15,
+  "has_recovered_header": true,
+  "rva_refs": 0,
+  "suspicious": {
+   "placeholder": 8,
+   "Placeholder": 4
+  },
+  "classes_override": [
+   "PlayerNameEntry"
+  ],
+  "classes_base": [
+   "PlayerNameEntry",
+   "_003C_003Ec__DisplayClass13_0",
+   "_003CRun_003Ed__13"
+  ],
+  "classes_ilspy": [
+   "PlayerNameEntry",
+   "_003C_003Ec__DisplayClass13_0",
+   "_003CRun_003Ed__13"
+  ],
+  "class_header_diff": [],
+  "methods_override": 12,
+  "methods_base": 21,
+  "methods_ilspy": 21,
+  "fields_override": 19,
+  "fields_base": 23,
+  "fields_ilspy": 23,
+  "missing_methods_vs_base": [
+   "PlayerNameEntry..ctor"
+  ],
+  "missing_methods_vs_ilspy": [
+   "PlayerNameEntry..ctor"
+  ],
+  "missing_fields_vs_base": [],
+  "missing_fields_vs_ilspy": [],
+  "missing_serialized_vs_base": [],
+  "missing_serialized_vs_ilspy": [],
+  "trivial_stubs": [],
+  "missing_properties_vs_ilspy": [],
+  "missing_properties_vs_base": [],
+  "notes": []
+ }
+}
