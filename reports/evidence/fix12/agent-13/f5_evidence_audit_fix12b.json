@@ -1,0 +1,62 @@
+{
+  "schema": "fix12.agent58.f5_evidence_audit.v1",
+  "generated_by": "tools/gameplay/fix12_f5_evidence_audit.py",
+  "repo_root_relative_inputs": true,
+  "summary": {
+    "checks": 154,
+    "passed": 154,
+    "failed": 0,
+    "skipped_sections": [],
+    "verdict": "PASS"
+  },
+  "sections": {
+    "wb_gameover_bytecode_lift": {
+      "status": "passed",
+      "checks": 66,
+      "passed": 66,
+      "failed": 0,
+      "failures": [],
+      "package_sha256": "24034d0b6b10f59b1dc5c3571c5178451036dae5863787b73d56c9185a06db66"
+    },
+    "gameover_kismet_agent23": {
+      "status": "passed",
+      "checks": 49,
+      "passed": 49,
+      "failed": 0,
+      "failures": [],
+      "assets_checked": 6,
+      "raw_probe_sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed",
+      "verification": {
+        "pinned_statement_rules_checked": 142,
+        "all_tokens_verified": true,
+        "functions_entries_checked": 23,
+        "loaded_assets": 9,
+        "failed_assets": 0
+      },
+      "provenance": "worktree:original_kismet_lifecycle_evidence.json",
+      "sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae"
+    },
+    "candidate_implementation": {
+      "status": "passed",
+      "checks": 33,
+      "passed": 33,
+      "failed": 0,
+      "failures": [],
+      "file": "src/gameplay/main_game_session.cpp",
+      "sha256": "a26c5064bbe49637b6bc4824399e1ea0257a116423ffbdaf69fe896740ce3d06"
+    },
+    "candidate_tests": {
+      "status": "passed",
+      "checks": 6,
+      "passed": 6,
+      "failed": 0,
+      "failures": [],
+      "file": "tests/gameplay/test_main_game_session_results.cpp",
+      "sha256": "69f3b76456ffe1bbaee00658a863ff60a9072e636975fe5782b117e86f31f1d5"
+    }
+  },
+  "notes": [
+    "Static audit of committed original-asset extractions plus candidate source/tests.",
+    "Does not replace runtime probe/ctest execution or console capture; see reports/evidence/fix12/agent-58/f5_verification.json."
+  ]
+}

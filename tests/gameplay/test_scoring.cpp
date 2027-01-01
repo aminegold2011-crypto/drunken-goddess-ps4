@@ -1283,19 +1283,37 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(win.known_script);
   DG_CHECK(win.runs_add_coin_battle_win);
   DG_CHECK(win.runs_hide_coin_ui);
+  DG_CHECK_EQ(win.hide_coin_ui_count, 1);
+  // CS_Battle_Win: HideCoinUI @53 runs BEFORE HideOverkillBonus @54.
+  DG_CHECK_EQ(win.hide_coin_ui_after_overkill_count, 0);
   DG_CHECK(win.runs_show_overkill_bonus);
+  // ShowOverkillBonus is nested behind the decoded FamOverkill If; the
+  // top-level HideOverkillBonus command (authentic export 54) is separate.
+  DG_CHECK(win.runs_hide_overkill_bonus);
   DG_CHECK(win.runs_show_level_up);
   DG_CHECK(win.runs_start_search_mode);
   DG_CHECK(win.start_search_mode_win);
   DG_CHECK(win.coin_award_unresolved);
   DG_CHECK(!win.direct_script_coin_amount);
+  // CS_Battle_Win AddCoinBattleWin is root-level @26 (outside the
+  // FamOverkill If_9 branch), so it runs even without overkill.
+  DG_CHECK(!win.add_coin_battle_win_requires_overkill);
+  DG_CHECK(battle_coin_flow_runs_add_coin(win, 0));
 
   BattleCoinFlowPlan draw = plan_battle_coin_flow("CS_Battle_Draw");
   DG_CHECK(draw.known_script);
   DG_CHECK(draw.runs_add_coin_battle_win);
   DG_CHECK(draw.runs_hide_coin_ui);
+  DG_CHECK_EQ(draw.hide_coin_ui_count, 1);
+  // CS_Battle_Draw has no HideOverkillBonus; its single HideCoinUI @30
+  // precedes RestartMainGame @45.
+  DG_CHECK_EQ(draw.hide_coin_ui_after_overkill_count, 0);
   DG_CHECK(draw.runs_restart_main_game);
+  DG_CHECK(!draw.runs_show_overkill_bonus);
+  DG_CHECK(!draw.runs_hide_overkill_bonus);
   DG_CHECK(draw.coin_award_unresolved);
+  DG_CHECK(!draw.add_coin_battle_win_requires_overkill);
+  DG_CHECK(battle_coin_flow_runs_add_coin(draw, 0));
 
   BattleCoinFlowPlan lose = plan_battle_coin_flow("CS_Battle_Lose");
   DG_CHECK(lose.known_script);
@@ -1308,17 +1326,37 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(event010.known_script);
   DG_CHECK(event010.runs_add_coin_battle_win);
   DG_CHECK(event010.runs_hide_coin_ui);
+  // CS_EVENT_010_00 executes HideCoinUI twice: export 35 @exec index 20
+  // (after AddCoinBattleWin @8) and export 36 @exec index 41 (after
+  // HideOverkillBonus @21, before ShowLevelUp @44).
+  DG_CHECK_EQ(event010.hide_coin_ui_count, 2);
+  // The second HideCoinUI (export 36 @41) runs AFTER HideOverkillBonus @21
+  // and before ShowLevelUp @44; the first (@20) runs before HideOverkillBonus.
+  DG_CHECK_EQ(event010.hide_coin_ui_after_overkill_count, 1);
   DG_CHECK(event010.runs_show_overkill_bonus);
+  // CS_EVENT_010_00 export order has HideOverkillBonus at index 21.
+  DG_CHECK(event010.runs_hide_overkill_bonus);
   DG_CHECK(event010.runs_show_level_up);
   DG_CHECK(event010.runs_start_search_mode);
   DG_CHECK(event010.start_search_mode_win);
   DG_CHECK(event010.coin_award_unresolved);
+  // CS_EVENT_010_00 AddCoinBattleWin is root-level @8 (outside If_1).
+  DG_CHECK(!event010.add_coin_battle_win_requires_overkill);
+  DG_CHECK(battle_coin_flow_runs_add_coin(event010, 0));
 
   BattleCoinFlowPlan event110 = plan_battle_coin_flow("CS_EVENT_110_00");
   DG_CHECK(event110.known_script);
   DG_CHECK(event110.runs_add_coin_battle_win);
   DG_CHECK(event110.runs_show_overkill_bonus);
+  // CS_EVENT_110_00 decoded order has ShowOverkillBonus_0 but no
+  // HideOverkillBonus export, so the hide flag must stay false.
+  DG_CHECK(!event110.runs_hide_overkill_bonus);
   DG_CHECK(event110.coin_award_unresolved);
+  // If_1 FamOverkill @7 -> Jump_0 Label_2 includes ShowOverkillBonus @39 and
+  // AddCoinBattleWin @40; the false path Jump_1 @22 -> Label_3 @48 skips both.
+  DG_CHECK(event110.add_coin_battle_win_requires_overkill);
+  DG_CHECK(!battle_coin_flow_runs_add_coin(event110, 0));
+  DG_CHECK(battle_coin_flow_runs_add_coin(event110, 12));
 
   BattleCoinFlowPlan event000 = plan_battle_coin_flow("CS_EVENT_000_00");
   DG_CHECK(event000.known_script);
@@ -1329,6 +1367,12 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   BattleCoinFlowPlan silver = plan_battle_coin_flow("CS_Search_GetKey_Silver");
   DG_CHECK(gold.known_script && gold.runs_hide_coin_ui && !gold.coin_award_unresolved);
   DG_CHECK(silver.known_script && silver.runs_hide_coin_ui && !silver.coin_award_unresolved);
+  DG_CHECK_EQ(gold.hide_coin_ui_count, 1);
+  DG_CHECK_EQ(silver.hide_coin_ui_count, 1);
+  DG_CHECK_EQ(gold.hide_coin_ui_after_overkill_count, 0);
+  DG_CHECK_EQ(silver.hide_coin_ui_after_overkill_count, 0);
+  DG_CHECK_EQ(lose.hide_coin_ui_count, 0);
+  DG_CHECK_EQ(lose.hide_coin_ui_after_overkill_count, 0);
 
   BattleCoinFlowPlan from_lose = plan_battle_coin_flow("CS_Search_StartFromLose");
   DG_CHECK(from_lose.known_script);
@@ -1455,6 +1499,35 @@ DG_TEST(deck_bonus_overkill_and_board_score) {
   DG_CHECK_EQ(at.excess, 10);
   DG_CHECK(at.overkill);
   DG_CHECK(at.resolved);
+
+  // Original IsFamOverkill 0x144df26b0 returns false when the live player
+  // DrinkerStatus byte[+0x120] is set (0x144df273c cmp byte ptr [rdx+0x120],0
+  // -> dl=1 -> 0x144df2763 test dl,dl; jne false). This is the BustBoth /
+  // BustPlayer case: the player is busted even though Fam overflow >= margin.
+  OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
+  DG_CHECK_EQ(busted.excess, 10);
+  DG_CHECK_EQ(busted.reference_margin, 10);
+  DG_CHECK(!busted.overkill);
+  DG_CHECK(busted.resolved);
+  // Boundary vector B45 shape: Fam 20/10 (excess 10 == margin 10) with
+  // player_status.byte_0x120=1 -> false; with byte_0x120=0 -> true.
+  DG_CHECK(!evaluate_overkill(20, 10, ScoringHooks{}, true).overkill);
+  DG_CHECK(evaluate_overkill(20, 10, ScoringHooks{}, false).overkill);
+  // CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill @0x144ded350, so a
+  // busted player drops +OverkillCoinPerAlcohol(5)*excess: 2*42 = 84 instead
+  // of 2*42 + 5*12 = 144.
+  VictoryCoinInput busted_input;
+  busted_input.alcohol_score = 42;
+  busted_input.game_level_index = 2;
+  busted_input.player_level = 5;
+  busted_input.overkill_excess = 12;
+  busted_input.difficulty = Difficulty::Hard;
+  busted_input.player_busted = true;
+  VictoryCoinReward busted_reward =
+      evaluate_victory_coin_reward(busted_input);
+  DG_CHECK(busted_reward.resolved);
+  DG_CHECK_EQ(busted_reward.coins_before_multipliers, 84);
+  DG_CHECK_EQ(busted_reward.coins, 84);
 
   bool predicate_seen = false;
   ScoringHooks overkill_hooks;
@@ -2147,6 +2220,56 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
       }
     }
   }
+}
+
+DG_TEST(growth_transition_initial_level_params_old_equals_new) {
+  const ScoringCatalog& catalog = default_catalog();
+  GrowthTransitionInput input;
+  input.difficulty = Difficulty::Normal;
+  input.total_xp_before = 0;
+  input.player_level_before = 1;
+  input.run_alcohol_consumed = 10;
+  GrowthTransitionResult plain = simulate_growth_transition(catalog, input);
+  DG_CHECK(plain.ok);
+  DG_CHECK(plain.level_up_diffs.empty());
+  DG_CHECK_EQ(plain.status_items.size(), static_cast<std::size_t>(4));
+  int equal_rows = 0;
+  for (const StatusUpItem& item : plain.status_items) {
+    // Original MakeLevelParamsFromRow 0x144e03bd0 (flag 0) emits all four
+    // descriptors with OldValue == NewValue (recovered H4/U04).
+    DG_CHECK_EQ(item.old_value, item.new_value);
+    DG_CHECK(!item.arrow_visible);
+    DG_CHECK(!item.new_visible);
+  }
+  for (const ScoringEvent& event : plain.events) {
+    if (event.type == EventType::StatusUpEqual) {
+      ++equal_rows;
+    }
+  }
+  DG_CHECK_EQ(equal_rows, 4);
+  DG_CHECK(!has_type(plain.events, EventType::StatusUpChanged));
+  check_events_registered(plain.events);
+
+  // Level-up diffs still use MakeLevelUpParamDiff (flag 1) changed-only rows
+  // and update the existing map items to old -> new with arrow/new visible.
+  GrowthTransitionInput levelup = input;
+  levelup.total_xp_before = 28;
+  levelup.run_alcohol_consumed = 2;
+  GrowthTransitionResult up = simulate_growth_transition(catalog, levelup);
+  DG_CHECK(up.ok);
+  DG_CHECK_EQ(up.level_up_diffs.size(), static_cast<std::size_t>(2));
+  DG_CHECK(has_type(up.events, EventType::StatusUpChanged));
+  bool saw_alcohol = false;
+  for (const StatusUpItem& item : up.status_items) {
+    if (item.category == "SYS_05BTN_MNU_020") {
+      saw_alcohol = true;
+      DG_CHECK_EQ(item.old_value, 15);
+      DG_CHECK_EQ(item.new_value, 16);
+      DG_CHECK(item.arrow_visible);
+      DG_CHECK(item.new_visible);
+    }
+  }
+  DG_CHECK(saw_alcohol);
 }
 
 int main() { return run_gameplay_test_suite("dg_scoring"); }

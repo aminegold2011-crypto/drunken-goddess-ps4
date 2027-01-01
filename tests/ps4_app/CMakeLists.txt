@@ -161,3 +161,54 @@ endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_window_fallback_tests COMMAND dg_ps4_window_fallback_tests)
 endif()
+
+# fix12 helper agent-51: P03-C overkill condition bridge regression test
+# (decoded FamOverkill branches + session bridge + RuntimeEngine launch path).
+add_executable(dg_fix12_agent51_overkill_bridge_tests
+  test_fix12_agent51_overkill_bridge.cpp
+)
+target_link_libraries(dg_fix12_agent51_overkill_bridge_tests PRIVATE
+  dg_ps4_app
+  dg_gameplay_session
+  dg_ui
+  dg_warnings
+)
+target_compile_features(dg_fix12_agent51_overkill_bridge_tests PRIVATE cxx_std_17)
+set_target_properties(dg_fix12_agent51_overkill_bridge_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_fix12_agent51_overkill_bridge_tests PRIVATE
+  DG_FIX12_AGENT51_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_fix12_agent51_overkill_bridge_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_fix12_agent51_overkill_bridge_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_fix12_agent51_overkill_bridge_tests COMMAND dg_fix12_agent51_overkill_bridge_tests)
+endif()
+
+# fix12 helper agent-9: saved-progress -> session bridge regression test
+# (BCS_SaveGame.bHasWonAgainstFam / AchievedEndingIDs through the GVAS codec,
+# ProfileSave mirror and RuntimeEngine launch/Continue/New Game paths).
+add_executable(dg_fix12_agent9_saved_progress_bridge_tests
+  test_fix12_agent9_saved_progress_bridge.cpp
+)
+target_link_libraries(dg_fix12_agent9_saved_progress_bridge_tests PRIVATE
+  dg_ps4_app
+  dg_gameplay_session
+  dg_ui
+  dg_warnings
+)
+target_compile_features(dg_fix12_agent9_saved_progress_bridge_tests PRIVATE cxx_std_17)
+set_target_properties(dg_fix12_agent9_saved_progress_bridge_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_fix12_agent9_saved_progress_bridge_tests PRIVATE
+  DG_FIX12_AGENT9_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_fix12_agent9_saved_progress_bridge_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_fix12_agent9_saved_progress_bridge_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_fix12_agent9_saved_progress_bridge_tests COMMAND dg_fix12_agent9_saved_progress_bridge_tests)
+endif()

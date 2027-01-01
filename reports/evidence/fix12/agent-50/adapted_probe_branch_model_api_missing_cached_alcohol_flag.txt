@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\dgps4-a50\work\fix12-a50\adapted\reports\evidence\fix03\par03_probe43_fix03b.py", line 929, in <module>
+    main()
+  File "C:\dgps4-a50\work\fix12-a50\adapted\reports\evidence\fix03\par03_probe43_fix03b.py", line 888, in main
+    probe_apply_level_row(e)
+  File "C:\dgps4-a50\work\fix12-a50\adapted\reports\evidence\fix03\par03_probe43_fix03b.py", line 441, in probe_apply_level_row
+    run("row6_full_f1ec0_flag0", alc=10, flag=0, f1ec=0, f1e8=7, f240=35, row=6)
+  File "C:\dgps4-a50\work\fix12-a50\adapted\reports\evidence\fix03\par03_probe43_fix03b.py", line 413, in run
+    ps = M.PlayerState(alcohol_max=alc, lp=0, max_lp=0, trick_count=0, hand_limit=0,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: PlayerState.__init__() got an unexpected keyword argument 'cached_alcohol_flag'
