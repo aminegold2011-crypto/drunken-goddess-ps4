@@ -55,6 +55,13 @@ Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93
 | P93-29 | a50 | **Original-game exe/data debug + reviewer.** Use Ghidra/objdump/original cache to inspect boot/entry/data expectations; cross-review agent-51/p93 code+patch claims vs original; report concrete bugs/mismatches/fixes. |
 | P93-30 | a20 | **Reserved — minimal/fresh agent-20 test RDP** (REA MCP + skills, empty workspace, prompt `test`, no restore/checkpoint; user policy). Not relied on for p93 deliverables; no board work. |
 
+### p93 follow-up rows (helpers who finished earlier p95 rows and rotated to p93)
+| Row | Agent | Concrete subtask + required evidence |
+|---|---|---|
+| P93-31 | a21 | **Final-build/artifact audit on a30/a51 candidate.** Independent audit of the active final v2.1 build artifacts (ELF be81fbd2, 7 shaders, 3 boot pins, staging, hashes) and blockers; cross-check gate claims; push report/evidence on `agent-21/help-p93`. |
+| P93-32 | a46 | **Executed host crash-fix proof.** Build/run `dg_boot_slice_cli` against interim 318-extra staging (expect AssetMissing/fail) vs corrected 321-extra tree (expect boot PASS); compare against original boot/entry needs; push commands/outputs on `agent-46/help-p93`. |
+| P93-33 | a47 | **p20 golden/trace debug + fix.** Diagnose stale p20 golden (`3dc12fa8` fresh vs `8b579471` pin; lines 724/728/732 differ incl. GameData.sav); compare save-load/trace behavior vs original, establish correct reproducible golden/evidence on final tree, coordinate with p95; push on `agent-47/help-p93`. |
+
 ## p95 — Final release gate + truthful signoff (owner agent-2)
 
 ### Squad D — Gate, Truth, Blocker Closure, Docs (Lead: a36)
@@ -97,6 +104,9 @@ Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93
 | P95-28 | a19 | **Original-frame capture + frame comparison (with a34).** Capture real original frames; compare candidate frames vs original; report concrete mismatch list/fixes. |
 | P95-29 | a8 | **Story/audio/video/save-load parity debug.** Verify 14-cue trace, audio/video decode/sync and save-load behavior vs original media/runtime; flag stubs/black frames/regressions. |
 | P95-30 | a1 | **Original-game logic cross-review.** Compare integrated recovered logic/config/data to original exe pseudocode/xrefs and cooked data; review p95 candidate code claims; report concrete mismatches/fixes. |
+
+## Rotation log
+- **a21, a46, a47** delivered their original p95 helper rows (candidate audit round-4, p88 UI/screenshot parity audit, p20 trace finding) and were auto-rejoined on p93; reassigned to **P93-31, P93-32, P93-33** above. p95 retains 26 active helper rows; squad leads D/E/F and owner a2 cover any gap.
 
 ## Reporting cadence
 - Helpers: post one status line when starting and after each concrete result; use `helper-progress`; finish with `helper-done` and branch evidence.
