@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 577,
-                "ticks": 32,
+                "entries": 598,
+                "ticks": 153,
                 "visited_states": 15,
-                "trace_hash": "5b6a5a16e2842be3",
+                "trace_hash": "84d8b725fc947348",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 577)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 598)
         self.assertEqual(
             metrics["search"],
             {
@@ -318,11 +318,12 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        # Local ticks +11 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
-        # in the bar_round step stream, one extra p16 search-level event, and
-        # +9 F1/F2 result-flow rows with the LP-residual line (566 -> 577).
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 606)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 608)
+        # fix12a integration (a47): decoded body-before-completed + HideCoinUI x2
+        # interleave + saved-progress bridge; the bar_round stage is 598 entries
+        # / 153 ticks / 84d8b725fc947348 (was 597 / a6ce4727d645f155 before a47),
+        # which shifts the local save/load ticks by +1 (626/628 -> 627/629).
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 627)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 629)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)

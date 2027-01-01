@@ -27,6 +27,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "dg/event_runtime/condition_providers.hpp"
@@ -92,14 +93,18 @@ public:
         // dg::event_runtime::make_runtime_state() (game_level=1,
         // challenge_bgm_level=1, battle/phase/progress flags at defaults).
         std::shared_ptr<dg::event_runtime::RuntimeState> condition_state;
-        // fix12 helper agent-55: optional recovered Blueprint host context
-        // for the BP_ChobiCommand_*_C classes (VmConfig::bp_*). Defaults are
-        // the isolated zero-widget / zero-reward context.
-        int bp_main_game_widget_count = 0;
-        bool bp_select_glass_guide_valid = true;
-        bool bp_world_subsystem_available = true;
-        bool bp_game_instance_subsystem_available = true;
-        int64_t bp_victory_coin_reward = 0;
+        // fix12 agent-6: optional shared recovered retry-save state
+        // (BCS_MainGameSubsystem retry bytes, see retry_save_state.h). When
+        // set, every RetryFrom*OnRetry command emitted by an executed script is
+        // applied to this state in emission order.
+        std::shared_ptr<RetrySaveState> retry_state;
+        // Host input for byte[copy+0x280] written by 0x144e20ec0 during
+        // RetryFromSearchOnRetry 0x144e0fd00 (active search snapshot flag).
+        bool retry_search_snapshot_flag_280 = false;
+        // Mirror the runtime event router: RetryFrom* commands set
+        // RuntimeState.battle.after_retry=true; apply_battle_start_bonus
+        // clears it (port model, see reports/helpers/fix12-agent-6.md).
+        bool apply_retry_events_to_conditions = true;
     };
 
     struct Call {
@@ -120,6 +125,12 @@ public:
         host_evaluator_ = std::move(evaluator);
     }
 
+    // fix12 agent-6: bind the shared retry-save state after construction (used
+    // by run_full_round_scenario once the SessionContext exists).
+    void set_retry_state(std::shared_ptr<RetrySaveState> state) {
+        retry_state_ = std::move(state);
+    }
+
     // Runtime state read by the default BCS_ChobiCondition_* evaluator.
     // Callers (session/playthrough/runtime_engine) can seed it from the live
     // session (game_level, fam_table_level, fam_overkill, current_phase, ...)
@@ -134,6 +145,12 @@ public:
     void run_script(std::string_view script_id, bool async, ScriptDone done) override;
     void run_script(const ScriptRequest& request, ScriptDone done,
                     ScriptDone on_aborted) override;
+    // Full invocation with distinct OnFailed continuation (a54 BustPlayer:
+    // 8DE OnFailed@41 no-op, 6F6C OnFailed@349 -> K2_EndAbility@368). A
+    // missing or faulted script is a failure (on_failed, else on_aborted, else
+    // done); an unfinished non-faulted script takes on_aborted (else done).
+    void run_script(const ScriptRequest& request, ScriptDone done,
+                    ScriptDone on_aborted, ScriptDone on_failed) override;
     void pump() override;
     bool has_pending() const override { return !pending_.empty(); }
     // Completes deferred async scripts through their OnAborted continuation
@@ -157,10 +174,15 @@ private:
     };
 
     ScriptExecution execute(const ScriptRequest& request) const;
+    // fix12 agent-6: applies emitted RetryFrom*OnRetry commands to
+    // retry_state_ and mirrors RuntimeSaveService's after_retry flag.
+    void apply_retry_command_events(
+        const std::vector<dg::story::OutputEvent>& events) const;
 
     std::shared_ptr<const dg::story::ScriptLibrary> library_;
     Options options_;
     std::shared_ptr<dg::event_runtime::RuntimeState> condition_state_;
+    std::shared_ptr<RetrySaveState> retry_state_;
     HostEvaluator host_evaluator_;
     std::vector<Call> calls_;
     std::vector<ScriptExecution> executions_;

@@ -78,7 +78,9 @@ TEST_CASE("playthrough.compose_full_flow") {
     CHECK(result.records > 500);
     CHECK(result.body_records + 2 == result.records);
     CHECK_EQ(result.final_screen, std::string("load"));
-    CHECK(result.final_tick >= 2674);
+    // a13 fix12: bar_round grew 32 -> 153 ticks (BustPlayer WaitDelay 2.0), so
+    // the later stages shift by +121 (final tick 2674 -> 2795).
+    CHECK(result.final_tick >= 2795);
     CHECK(has_screen(result.screens, "boot"));
     CHECK(has_screen(result.screens, "title"));
     CHECK(has_screen(result.screens, "menu"));
@@ -130,14 +132,29 @@ TEST_CASE("playthrough.compose_full_flow") {
                     const auto* counters = rec.find("counters");
                     CHECK(counters != nullptr);
                     if (counters != nullptr) {
-                        // fix12 F2 (agent-25): T26 runs a single async
-                        // CS_Battle_Win (fam_won=false), not the old
-                        // CS_EVENT_010_00 + CS_Battle_Win pair, so the
-                        // CS_EVENT_010_00 cues (bgm130 + me002) drop out.
-                        CHECK_EQ(counters->get_number("audio_cue_records", 0), 12.0);
+                        // fix12 F2 with corrected MarkFamWon polarity
+                        // (0x144e0d530 returns TRUE on the fresh save): T26
+                        // runs a single async CS_EVENT_010_00, not the old
+                        // CS_EVENT_010_00 + CS_Battle_Win pair.
+                        CHECK_EQ(counters->get_number("audio_cue_records", 0), 13.0);
                         CHECK_EQ(counters->get_number("audio_cue_bgm", 0), 4.0);
-                        CHECK_EQ(counters->get_number("audio_cue_one_shot", 0), 8.0);
+                        CHECK_EQ(counters->get_number("audio_cue_one_shot", 0), 9.0);
                         CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 4.0);
+                        // fix12 helper agent-50 (corrected F2 tree): T26 runs
+                        // one async CS_EVENT_010_00 (56 session scripts, 59
+                        // commands incl. W1 +2). On the integrated fix12a tree
+                        // (decoded body-before-completed + HideCoinUI x2
+                        // interleaved with HideOverkillBonus + saved-progress
+                        // bridge) the full-round trace has 598 entries / 153
+                        // ticks / hash 84d8b725fc947348.
+                        CHECK_EQ(counters->get_number("script_executions", 0), 56.0);
+                        CHECK_EQ(counters->get_number("script_commands_executed", 0),
+                                 974.0);
+                        CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 598.0);
+                        CHECK_EQ(counters->get_number("session_ticks", 0), 153.0);
+                        CHECK_EQ(counters->get_string("session_trace_hash", ""),
+                                 std::string("84d8b725fc947348"));
                     }
                 }
             } else if (type == "save") {
@@ -166,14 +183,16 @@ TEST_CASE("playthrough.compose_full_flow") {
         CHECK_EQ(save_records, 8);
         CHECK_EQ(save_digest_records, 6);
         CHECK(state_records >= 10);
-        CHECK_EQ(audio_records, 12);
+        CHECK_EQ(audio_records, 13);
         // Real recovered cue values from analysis/parity/p20_av_cue_table.json.
+        // CS_EVENT_010_00's decoded script cues bgm130 + me002 are present
+        // again because corrected F2 selects CS_EVENT_010_00 on the first win.
         CHECK_EQ(audio_by_cue["bgm/bgm010"], 1);
         CHECK_EQ(audio_by_cue["se/ArtNext"], 2);
         CHECK_EQ(audio_by_cue["bgm/bgm070"], 1);
         CHECK_EQ(audio_by_cue["se/CloseBarDoor"], 1);
         CHECK_EQ(audio_by_cue["se/JustLocked"], 1);
-        CHECK_EQ(audio_by_cue.count("me/me002"), static_cast<std::size_t>(0));
+        CHECK_EQ(audio_by_cue["me/me002"], 1);
         CHECK_EQ(audio_by_cue["bgm/bgm130"], 1);
         CHECK_EQ(audio_by_cue["me/me004"], 2);
         CHECK_EQ(audio_by_cue["se/Playerlimit"], 1);

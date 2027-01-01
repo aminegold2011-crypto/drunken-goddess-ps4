@@ -128,26 +128,46 @@ struct RuntimeEngineStatus {
   int gameplay_se_plays = 0;
   int gameplay_dialogue_events = 0;
   int gameplay_wait_events = 0;
-  // fix12 helper agent-55: decoded CS_Battle_Win/CS_Battle_Draw result UI
-  // commands applied to story_state.presentation by the R2-3 event routing
-  // (BP host context main_game_widget_count=1 for the main-game scripts).
-  int gameplay_overkill_bonus_shows = 0;
-  int gameplay_overkill_bonus_hides = 0;
-  bool gameplay_overkill_bonus_visible = false;
-  int gameplay_level_up_shows = 0;
-  bool gameplay_level_up_visible = false;
-  int gameplay_coin_ui_pops = 0;
-  int gameplay_coin_ui_hides = 0;
-  bool gameplay_coin_ui_visible = false;
-  int gameplay_add_coin_battle_win_commands = 0;
-  int gameplay_add_coin_battle_win_latent_resumes = 0;
-  int gameplay_coin_reward_total = 0;
-  int gameplay_widget_actions_skipped = 0;
   // P03-C: recovered g02/p07 overkill pushed into RuntimeState.battle through
   // RuntimeGameplayService::apply_battle_overkill on every Cheer evaluation.
   std::uint64_t gameplay_overkill_evaluations = 0;
   std::uint64_t gameplay_overkill_true_count = 0;
   bool gameplay_fam_overkill = false;
+  // fix12 helper agent-9 F2/F7 saved-progress bridge: launch_gameplay seeds the
+  // session MemoryProgressService from the loaded save/profile
+  // (BCS_SaveGame.bHasWonAgainstFam [save+0x1b8] -> fam_won,
+  // AchievedEndingIDs [save+0x168] -> achieved_endings). New Game resets
+  // bHasWonAgainstFam to false via start_new_game_with_difficulty semantics.
+  bool gameplay_progress_seeded_from_save = false;
+  bool gameplay_saved_has_won_against_fam = false;
+  int gameplay_saved_achieved_ending_count = 0;
+  // fix12 helper agent-17 round 3 write-back: after the round, the recovered
+  // MarkFamWon/AchieveEnding results are merged into the save mirror and
+  // persisted (profile.sav) so Continue sees the progressed saved state.
+  // gameplay_saved_has_won_against_fam/achieved_ending_count above remain the
+  // pre-round seeded values; these fields report the post-round saved state.
+  bool gameplay_progress_written_back = false;
+  bool gameplay_persisted_has_won_against_fam = false;
+  int gameplay_persisted_achieved_ending_count = 0;
+  // fix12 helper agent-12: decoded result-script bar-board state applied from
+  // routed tilt_board / remove_all_glasses events (RuntimeState.board).
+  // TiltBoard Reset=false saves the baseline once then tilts (0x144e428b0);
+  // Reset=true restores/clears only when a baseline is saved (0x144e42f40).
+  int gameplay_board_tilt_commands = 0;
+  int gameplay_board_tilt_baseline_saves = 0;
+  int gameplay_board_tilt_reset_commands = 0;
+  int gameplay_board_tilt_resets_applied = 0;
+  int gameplay_board_tilt_reset_noops = 0;
+  bool gameplay_board_baseline_saved = false;
+  bool gameplay_board_tilted = false;
+  int gameplay_remove_all_glasses_commands = 0;
+  // ShowBoard 0x144d74790 / HideBoard 0x144d72f90 (ctors default Speed 1.0f).
+  int gameplay_board_show_commands = 0;
+  int gameplay_board_hide_commands = 0;
+  bool gameplay_board_visibility_known = false;
+  bool gameplay_board_visible = false;
+  double gameplay_board_last_show_speed = 0.0;
+  double gameplay_board_last_hide_speed = 0.0;
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;

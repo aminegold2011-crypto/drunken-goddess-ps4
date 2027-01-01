@@ -1,0 +1,12 @@
+exe file=PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 match=True image_base=0x140000000
+named_entries=7/7
+byte_anchors=115/115
+call_checks=19/19
+pdata_chunks=9/9
+xrefs=10/10
+writer_scan=CHECKED(10/10 funcs)
+writer_sites=35 decoy_writes=15 outcome_rows=16 outcome_counts={"": 8, "From=Continue?": 2, "From=NewGame?": 6}
+probe_canonical_sha256=bf93827b978bdce753f385891ccabf839c34c194dc2bb692143ea198e2d9e2e9
+wrote repo\reports\evidence\fix12\agent-40\retry_writers_probe.json bytes=79921 sha256=0f55aab7ef85077eee2a2ad38cefa45990c81353c64adf698bd6a64aa98f34ff
+wrote repo\reports\evidence\fix12\agent-40\retry_writers_disasm.txt bytes=121981 sha256=bfecbb2ea1fdd9c96ca6447b4968f018a639518274dbb069eefc1b4557b8745d
+PASS: named_entries=7/7 byte_anchors=115/115 call_checks=19/19 pdata_chunks=9/9 xrefs=10/10 writer_scan=CHECKED(10/10)

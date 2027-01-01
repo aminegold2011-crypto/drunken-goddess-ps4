@@ -122,7 +122,11 @@ DG_TEST(fix12_bridge_routes_gameover_ending_events_to_runtime_state) {
     DG_CHECK_EQ(state.presentation.ending_image_path,
                 std::string("/Game/Bacchus/Art/UI/Ending/Thumbnail/"
                             "T_ENDING_000.T_ENDING_000"));
+    // fix12 helper agent-49 round 4: ShowEnding FadeSeconds (0.3) stays in
+    // ending_fade_seconds; HideEnding's decoded FadeSeconds (0.3) is stored
+    // separately in ending_hide_fade_seconds and never overwrites the show fade.
     DG_CHECK_NEAR(state.presentation.ending_fade_seconds, 0.3, 1e-6);
+    DG_CHECK_NEAR(state.presentation.ending_hide_fade_seconds, 0.3, 1e-6);
     DG_CHECK_NEAR(state.presentation.ending_keep_back_seconds, 0.2, 1e-6);
     DG_CHECK_EQ(state.presentation.fade_ins, 1);
     DG_CHECK(!state.presentation.faded_out);
@@ -225,8 +229,7 @@ DG_TEST(fix12_bridge_routes_battle_lose_to_runtime_services) {
 }
 
 // Full-round session scenario (same rand/market seed as the runtime engine
-// launch_gameplay path) with all 56 executions (fix12 F2) routed through the
-// bridge.
+// launch_gameplay path) with all 57 executions routed through the bridge.
 DG_TEST(fix12_bridge_routes_full_round_scenario_events) {
     const auto library = bundle_library();
     DG_CHECK(library != nullptr);
@@ -235,7 +238,9 @@ DG_TEST(fix12_bridge_routes_full_round_scenario_events) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
-    DG_CHECK(round.ticks == 32ULL);
+    // a13 fix12 BustPlayer F3/F4: the recovered Start CoinFlip -> OnPressed ->
+    // WaitDelay(2.0) chain advances the deterministic round from 32 to 153.
+    DG_CHECK(round.ticks == 153ULL);
     DG_CHECK(!runner->executions().empty());
 
     int execution_events = 0;
@@ -299,6 +304,54 @@ DG_TEST(fix12_bridge_routes_full_round_scenario_events) {
     DG_CHECK_EQ(state.dialogue.wait_events, summary.count_category("wait"));
 }
 
+// fix12 helper agent-49 (R2-3 residual from agent-20 review): the full-round
+// decoded script flow achieves ending 1 exactly once (CS_Battle_GameOver), so
+// the deduplicated RuntimeSaveService record counter equals 1. A repeated
+// achieve_ending(1) event is still dispatched and counted as a raw event but
+// adds no new save entry and does not increment new_endings_recorded().
+DG_TEST(fix12_bridge_full_round_endings_recorded_is_deduplicated) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    const ScenarioResult round = run_full_round_scenario(20261229, runner);
+    // Tick-count / trace-hash pins belong to the full-round session tests; on
+    // the fix12d base the recovered F3/F4 BustPlayer coin-flip chain makes the
+    // scenario 153 ticks (was 32 on the earlier bf31797d base where r4 was
+    // written). Keep this dedup test tick-agnostic.
+    DG_CHECK(round.ticks > 0ULL);
+    const gsearch::Catalog& catalog = gsearch::default_catalog();
+    er::RuntimeState state = er::make_runtime_state(&catalog);
+    er::EventRouter router;
+    router.bind_runtime_services(state, &catalog);
+    const StoryEventRouteSummary summary =
+        route_script_events(runner->executions(), router);
+    const er::RuntimeSaveService* save = router.runtime_save();
+    DG_CHECK(save != nullptr);
+    if (save == nullptr) {
+        return;
+    }
+    DG_CHECK(summary.count_kind("achieve_ending") >= 1);
+    DG_CHECK_EQ(save->count_kind("achieve_ending"),
+                summary.count_kind("achieve_ending"));
+    DG_CHECK_EQ(save->new_endings_recorded(), 1);
+    DG_CHECK(contains(state.profile.achieved_ending_ids, "1"));
+    const std::size_t achieved_before = state.profile.achieved_ending_ids.size();
+    const std::size_t search_before = state.search.endings_achieved.size();
+
+    story::OutputEvent duplicate;
+    duplicate.kind = "achieve_ending";
+    duplicate.payload.set("ending_id", 1);
+    DG_CHECK(router.dispatch(duplicate) == er::RouteCategory::Save);
+    DG_CHECK_EQ(save->count_kind("achieve_ending"),
+                summary.count_kind("achieve_ending") + 1);
+    DG_CHECK_EQ(save->new_endings_recorded(), 1);
+    DG_CHECK_EQ(state.profile.achieved_ending_ids.size(), achieved_before);
+    DG_CHECK_EQ(state.search.endings_achieved.size(), search_before);
+}
+
 // Decoded BCS_ChobiCommand_Dialogue payload carrying a string-table key and
 // Auto flag (CS_Battle_Glass_Wait_Select).
 DG_TEST(fix12_bridge_routes_dialogue_text_key_and_auto) {
@@ -329,168 +382,104 @@ DG_TEST(fix12_bridge_routes_dialogue_text_key_and_auto) {
     DG_CHECK(state.dialogue.last_auto);
 }
 
-// fix12 helper agent-55: decoded CS_Battle_Win result UI commands mutate
-// RuntimePresentationState instead of being recorded-only. The revisited
-// command flow (decoded event_scripts):
-//   ShowOverkillBonus@25 (overkill Then) -> AddCoinBattleWin@26
-//   (PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward))
-//   -> HideCoinUI@53 (OutCoinUI) -> HideOverkillBonus@54 -> ShowLevelUp@60
-//   -> StartSearchMode@66/79/92.
-// The BP commands only invoke their widget actions when the host context
-// reports the WB_MainGame_C widget; the isolated default context (0 widgets)
-// reproduces the ArrayGetOutOfBounds / WidgetActionSkipped path, while the
-// main-game context (1 widget) performs Pop/Out CoinUI and the latent AddCoin.
-DG_TEST(fix12_bridge_routes_battle_win_result_ui_commands_to_state) {
+// fix12 P03-C (agent-5 B_BP_BYTECODE): the typed bp_* events emitted by
+// ScriptVm::handle_bp_command must reach RuntimePresentationService through
+// the decoded-EventScript bridge. This runs the real decoded scripts so the
+// payload keys are produced by ScriptVm::emit_bp_event, not hand-written test
+// JSON (which the event_router unit test covers).
+DG_TEST(fix12_bridge_routes_bp_commands_to_presentation_state) {
     const auto library = bundle_library();
     DG_CHECK(library != nullptr);
     if (library == nullptr) {
         return;
     }
-    const gsearch::Catalog& catalog = gsearch::default_catalog();
 
-    // 1) Isolated default host context (bp_main_game_widget_count = 0).
+    // CS_EVENT_010_00: AddCoinBattleWin + 2 x HideCoinUI (default VM context:
+    // no WB_MainGame_C widgets, reward 0).
     {
         StoryScriptRunner runner(library);
-        runner.condition_state().battle.fam_overkill = true;
-        runner.run_script("CS_Battle_Win", false, [] {});
+        runner.run_script("CS_EVENT_010_00", false, [] {});
         const ScriptExecution* execution =
-            runner.last_execution("CS_Battle_Win");
+            runner.last_execution("CS_EVENT_010_00");
         DG_CHECK(execution != nullptr);
-        if (execution == nullptr) {
-            return;
-        }
-        DG_CHECK(execution->finished);
-        DG_CHECK(!execution->faulted);
-        er::RuntimeState state = er::make_runtime_state(&catalog);
-        er::EventRouter router;
-        router.bind_runtime_services(state, &catalog);
-        const StoryEventRouteSummary summary =
-            route_script_events(*execution, router);
-        DG_CHECK_EQ(summary.unrouted_events, 0);
-        DG_CHECK_EQ(summary.count_kind("bp_addcoinbattlewin"), 2);
-        DG_CHECK_EQ(summary.count_kind("bp_hidecoinui"), 1);
-        DG_CHECK_EQ(summary.count_kind("show_overkill_bonus"), 1);
-        DG_CHECK_EQ(summary.count_kind("hide_overkill_bonus"), 1);
-        DG_CHECK_EQ(summary.count_kind("show_level_up"), 1);
-        DG_CHECK(summary.count_kind("start_search_mode") >= 1);
+        if (execution != nullptr) {
+            DG_CHECK(execution->finished && !execution->faulted);
+            const gsearch::Catalog& catalog = gsearch::default_catalog();
+            er::RuntimeState state = er::make_runtime_state(&catalog);
+            er::EventRouter router;
+            router.bind_runtime_services(state, &catalog);
+            const StoryEventRouteSummary summary =
+                route_script_events(*execution, router);
+            DG_CHECK_EQ(summary.unrouted_events, 0);
+            DG_CHECK_EQ(summary.routed_events, summary.typed_command_events);
 
-        // Typed UI commands always apply their state transitions.
-        DG_CHECK_EQ(state.presentation.overkill_bonus_shows, 1);
-        DG_CHECK_EQ(state.presentation.overkill_bonus_hides, 1);
-        DG_CHECK(!state.presentation.overkill_bonus_visible);
-        DG_CHECK_EQ(state.presentation.overkill_bonus_text_key,
-                    std::string("SYS_05BTN_ING_070"));
-        DG_CHECK_EQ(state.presentation.level_up_shows, 1);
-        DG_CHECK(state.presentation.level_up_visible);
-        // Flow command StartSearchMode@66/79/92 starts search mode.
-        DG_CHECK(state.search.search_active);
-        DG_CHECK(state.profile.search.in_progress);
-        // BP widget commands stay on the isolated no-widget path.
-        DG_CHECK_EQ(state.presentation.add_coin_battle_win_commands, 1);
-        DG_CHECK_EQ(state.presentation.add_coin_battle_win_latent_resumes, 1);
-        DG_CHECK_EQ(state.presentation.coin_ui_pops, 0);
-        DG_CHECK_EQ(state.presentation.coin_ui_hides, 0);
-        DG_CHECK_EQ(state.presentation.widget_actions_skipped, 2);
+            const int add_coin_events =
+                summary.count_kind("bp_addcoinbattlewin");
+            const int hide_coin_events = summary.count_kind("bp_hidecoinui");
+            DG_CHECK(add_coin_events >= 2);  // sync + latent resume
+            DG_CHECK_EQ(hide_coin_events, 2);
+            DG_CHECK_EQ(summary.count_kind("bp_showselectglassguide"), 0);
+            DG_CHECK_EQ(summary.count_kind("bp_hideselectglassguide"), 0);
+
+            // Default context: Array_Get(FoundWidgets,0) out of bounds -> Pop
+            // Coin UI skipped; Delay(0.5) still scheduled and resumed once
+            // per AddCoinBattleWin command (reward 0, AddCoin(0) invoked).
+            DG_CHECK_EQ(state.presentation.coin_ui_pops, 0);
+            DG_CHECK(!state.presentation.coin_ui_visible);
+            DG_CHECK_EQ(state.presentation.coin_ui_out_skips, 2);
+            DG_CHECK_EQ(state.presentation.coin_ui_outs, 0);
+            DG_CHECK(!state.presentation.victory_coin_pending);
+            DG_CHECK_NEAR(state.presentation.victory_coin_delay_seconds, 0.5,
+                          1e-9);
+            DG_CHECK_EQ(state.presentation.victory_coin_resumes,
+                        add_coin_events / 2);
+            DG_CHECK_EQ(state.presentation.victory_coin_reward_computes,
+                        add_coin_events / 2);
+            DG_CHECK_EQ(state.presentation.victory_coin_add_invocations,
+                        add_coin_events / 2);
+            DG_CHECK_EQ(state.presentation.last_victory_coin_reward,
+                        static_cast<std::int64_t>(0));
+            DG_CHECK_EQ(state.presentation.victory_coin_reward_total,
+                        static_cast<std::int64_t>(0));
+            DG_CHECK(router.runtime_presentation() != nullptr);
+            DG_CHECK_EQ(router.runtime_presentation()
+                            ->count_kind("bp_addcoinbattlewin"),
+                        add_coin_events);
+            DG_CHECK_EQ(router.runtime_presentation()->count_kind("bp_hidecoinui"),
+                        hide_coin_events);
+        }
     }
 
-    // 2) Main-game host context (WB_MainGame_C present): the recovered BP
-    //    widget actions and the latent CalcVictoryCoinReward/AddCoin run.
+    // CS_EVENT_230_00: ShowSelectGlassGuide + HideSelectGlassGuide (default
+    // VM context: no widgets -> both guarded paths skip StartIn/StartOut).
     {
-        StoryScriptRunner::Options options;
-        options.bp_main_game_widget_count = 1;
-        StoryScriptRunner runner(library, options);
-        runner.condition_state().battle.fam_overkill = true;
-        runner.run_script("CS_Battle_Win", false, [] {});
+        StoryScriptRunner runner(library);
+        runner.run_script("CS_EVENT_230_00", false, [] {});
         const ScriptExecution* execution =
-            runner.last_execution("CS_Battle_Win");
+            runner.last_execution("CS_EVENT_230_00");
         DG_CHECK(execution != nullptr);
-        if (execution == nullptr) {
-            return;
+        if (execution != nullptr) {
+            DG_CHECK(execution->finished && !execution->faulted);
+            const gsearch::Catalog& catalog = gsearch::default_catalog();
+            er::RuntimeState state = er::make_runtime_state(&catalog);
+            er::EventRouter router;
+            router.bind_runtime_services(state, &catalog);
+            const StoryEventRouteSummary summary =
+                route_script_events(*execution, router);
+            DG_CHECK_EQ(summary.unrouted_events, 0);
+            const int show_events =
+                summary.count_kind("bp_showselectglassguide");
+            const int hide_events =
+                summary.count_kind("bp_hideselectglassguide");
+            DG_CHECK(show_events >= 1);
+            DG_CHECK(hide_events >= 1);
+            DG_CHECK_EQ(state.presentation.select_glass_guide_shows, 0);
+            DG_CHECK_EQ(state.presentation.select_glass_guide_hides, 0);
+            DG_CHECK_EQ(state.presentation.select_glass_guide_skips,
+                        show_events + hide_events);
+            DG_CHECK(!state.presentation.select_glass_guide_visible);
         }
-        er::RuntimeState state = er::make_runtime_state(&catalog);
-        er::EventRouter router;
-        router.bind_runtime_services(state, &catalog);
-        const StoryEventRouteSummary summary =
-            route_script_events(*execution, router);
-        DG_CHECK_EQ(summary.unrouted_events, 0);
-        DG_CHECK_EQ(state.presentation.add_coin_battle_win_commands, 1);
-        DG_CHECK_EQ(state.presentation.add_coin_battle_win_latent_resumes, 1);
-        DG_CHECK_EQ(state.presentation.coin_ui_pops, 1);
-        DG_CHECK_EQ(state.presentation.coin_ui_hides, 1);
-        DG_CHECK(!state.presentation.coin_ui_visible);
-        DG_CHECK_NEAR(state.presentation.coin_ui_delay_seconds, 0.5, 1e-9);
-        DG_CHECK_EQ(state.presentation.widget_actions_skipped, 0);
-        // No reward supplied -> CalcVictoryCoinReward returns 0 and AddCoin(0).
-        DG_CHECK_EQ(state.presentation.coin_reward_last, 0);
-        DG_CHECK_EQ(state.presentation.coin_reward_total, 0);
-        // AddCoin(reward) is a progress mutation, not a presentation one;
-        // RuntimeState coins are not changed by the isolated VM host context.
-        DG_CHECK_EQ(state.profile.coins, 0);
     }
-
-    // 3) Synthetic host reward (seam test only; the real CalcVictoryCoinReward
-    //    value is owned by the session F1/F2 scoring path): AddCoin(reward)
-    //    flows through the latent resume into the routed state.
-    {
-        StoryScriptRunner::Options options;
-        options.bp_main_game_widget_count = 1;
-        options.bp_victory_coin_reward = 123;
-        StoryScriptRunner runner(library, options);
-        runner.run_script("CS_Battle_Win", false, [] {});
-        const ScriptExecution* execution =
-            runner.last_execution("CS_Battle_Win");
-        DG_CHECK(execution != nullptr);
-        if (execution == nullptr) {
-            return;
-        }
-        er::RuntimeState state = er::make_runtime_state(&catalog);
-        er::EventRouter router;
-        router.bind_runtime_services(state, &catalog);
-        const StoryEventRouteSummary summary =
-            route_script_events(*execution, router);
-        DG_CHECK_EQ(summary.count_kind("bp_addcoinbattlewin"), 2);
-        DG_CHECK_EQ(state.presentation.coin_reward_last, 123);
-        DG_CHECK_EQ(state.presentation.coin_reward_total, 123);
-    }
-}
-
-// fix12 helper agent-55: the other two recovered BP widget commands
-// (Show/HideSelectGlassGuide_C; used by CS_Search_BarDrink and several event
-// scripts) apply their StartIn/StartOut widget state through the same
-// RuntimePresentationService path. Synthetic payloads exercise both the
-// widget-present and isolated no-widget branches.
-DG_TEST(fix12_bridge_select_glass_guide_events_apply_widget_state) {
-    const gsearch::Catalog& catalog = gsearch::default_catalog();
-    er::RuntimeState state = er::make_runtime_state(&catalog);
-    er::EventRouter router;
-    router.bind_runtime_services(state, &catalog);
-
-    story::OutputEvent show;
-    show.kind = "bp_showselectglassguide";
-    show.payload.set("widget_action_invoked", true);
-    DG_CHECK(router.dispatch(show) == er::RouteCategory::Ui);
-    DG_CHECK(state.presentation.select_glass_guide_visible);
-    DG_CHECK_EQ(state.presentation.select_glass_guide_shows, 1);
-    DG_CHECK_EQ(state.presentation.select_glass_guide_hides, 0);
-    DG_CHECK_EQ(state.presentation.widget_actions_skipped, 0);
-
-    story::OutputEvent hide;
-    hide.kind = "bp_hideselectglassguide";
-    hide.payload.set("widget_action_invoked", true);
-    DG_CHECK(router.dispatch(hide) == er::RouteCategory::Ui);
-    DG_CHECK(!state.presentation.select_glass_guide_visible);
-    DG_CHECK_EQ(state.presentation.select_glass_guide_shows, 1);
-    DG_CHECK_EQ(state.presentation.select_glass_guide_hides, 1);
-    DG_CHECK_EQ(state.presentation.widget_actions_skipped, 0);
-
-    // Isolated context (no WB_MainGame_C widget): no state change, skipped++.
-    story::OutputEvent show_skipped;
-    show_skipped.kind = "bp_showselectglassguide";
-    show_skipped.payload.set("widget_action_invoked", false);
-    DG_CHECK(router.dispatch(show_skipped) == er::RouteCategory::Ui);
-    DG_CHECK(!state.presentation.select_glass_guide_visible);
-    DG_CHECK_EQ(state.presentation.select_glass_guide_shows, 1);
-    DG_CHECK_EQ(state.presentation.widget_actions_skipped, 1);
 }
 
 int main() { return run_gameplay_test_suite("dg_story_event_bridge"); }

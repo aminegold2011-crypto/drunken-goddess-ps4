@@ -56,11 +56,16 @@ using bh::detail::Sha256;
 using Obj = std::map<std::string, JVal>;
 
 constexpr long long kBaseMenu = 2550;    // harness prefix ends at 2549
-constexpr long long kBaseBar = 2570;     // r15 session ticks 1..32 -> 2571..2602
-constexpr long long kBaseSearch = 2610;
-constexpr long long kBaseResult = 2630;
-constexpr long long kBaseSave = 2650;
-constexpr long long kBaseLoad = 2670;
+constexpr long long kBaseBar = 2570;     // r15 session tick N -> kBaseBar + N
+// Later stage bases are derived from the bar_round end tick (kBaseBar +
+// round.ticks) so the 2.0 s BustPlayer WaitDelay ticks (or any future session
+// tick growth) never overlap the fixed search/result/save/load stages. The
+// original offsets (session 32 ticks -> search 2610, result 2630, save 2650,
+// load 2670) are preserved: +8, +20, +20, +20.
+constexpr long long kBarToSearchGap = 8;
+constexpr long long kSearchToResultGap = 20;
+constexpr long long kResultToSaveGap = 20;
+constexpr long long kSaveToLoadGap = 20;
 
 // Canonical screen id order from tools/parity/schema.py.
 const std::vector<std::string>& canonical_screens() {
@@ -780,6 +785,15 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
             }
         }
     }
+    // a13 fix12: derive later stage tick bases from the actual bar_round end
+    // tick (r15 session ticks grew 32 -> 153 with the recovered BustPlayer
+    // Start CoinFlip -> OnPressed -> WaitDelay(2.0) chain; fixed 2610/2630/
+    // 2650/2670 bases would make the trace non-monotonic).
+    const long long bar_end_tick = kBaseBar + static_cast<long long>(round.ticks);
+    const long long kBaseSearch = bar_end_tick + kBarToSearchGap;
+    const long long kBaseResult = kBaseSearch + kSearchToResultGap;
+    const long long kBaseSave = kBaseResult + kResultToSaveGap;
+    const long long kBaseLoad = kBaseSave + kSaveToLoadGap;
     result.session_entries = static_cast<int>(round.trace.size());
     result.session_ticks = static_cast<int>(round.ticks);
     result.counters["session_entries"] = static_cast<long long>(round.trace.size());
@@ -811,8 +825,14 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
         static_cast<long long>(play_route.lifecycle_events);
     result.counters["script_events_control"] =
         static_cast<long long>(play_route.control_events);
+    // Deduplicated newly saved endings (see RuntimeSaveService::
+    // new_endings_recorded); script_events_* and edge event counts above stay
+    // raw routed event counts.
     result.counters["script_endings_recorded"] =
-        static_cast<long long>(play_route.count_kind("achieve_ending"));
+        static_cast<long long>(play_router.runtime_save() != nullptr
+                                   ? play_router.runtime_save()
+                                         ->new_endings_recorded()
+                                   : play_route.count_kind("achieve_ending"));
     result.counters["script_ending_shows"] =
         static_cast<long long>(play_route.count_kind("show_ending"));
     result.counters["script_ending_hides"] =

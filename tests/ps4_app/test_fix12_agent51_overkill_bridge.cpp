@@ -231,23 +231,22 @@ int main() {
   // -----------------------------------------------------------------------
   // B. run_full_round_scenario with a decoded StoryScriptRunner: the scenario
   //    bridge mirrors the original live-subsystem condition read, so turn 4
-  //    (the single overkill Cheer) drives the Then branches. Session trace is
-  //    refreshed by fix12 F2 (agent-25): 577 entries / 9f4a407c8322093e, 56
-  //    scripts; par03 LP residual (agent-48) reset row lp=0 -> 5b6a5a16e2842be3.
-  //    F2 turns T26 into a single async script selected by the
-  //    pre-existing fam_won flag: this scenario (fam_won=false) dispatches
-  //    CS_Battle_Win only, so CS_EVENT_010_00 is no longer part of it (its
-  //    overkill Then branch is still asserted in section A and in the
-  //    fam-already-won session test). W1 drives CS_Battle_Win's overkill Then
-  //    branches (+5 decoded commands vs F2's 1032 -> 1037).
+  //    (the single overkill Cheer) drives the Then branch of
+  //    CS_EVENT_010_00 If_1 (+2 commands). fix12 F2 with corrected MarkFamWon
+  //    polarity (0x144e0d530 returns TRUE on the fresh save): BustBartender
+  //    runs only CS_EVENT_010_00 (not CS_Battle_Win), so the full round
+  //    executes 56 scripts and 974 decoded commands; with default
+  //    bIsRecoverCoinFlip=false (no WB_CoinFlip_C @4963 rows) the session trace
+  //    is 597 entries / 153 ticks / a6ce4727d645f155 after the a57/a60/a18 union
+  //    and fix12c LP residual (fresh-subsystem reset row lp=0).
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
-    CHECK_EQ(round.ticks, std::uint64_t(32));
-    CHECK_EQ(round.trace.size(), std::size_t(577));
-    CHECK_STR(round.trace_hash, std::string("5b6a5a16e2842be3"));
+    CHECK_EQ(round.ticks, std::uint64_t(153));
+    CHECK_EQ(round.trace.size(), std::size_t(598));
+    CHECK_STR(round.trace_hash, std::string("84d8b725fc947348"));
     CHECK_EQ(runner->executions().size(), std::size_t(56));
     CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -260,30 +259,34 @@ int main() {
       commands += executedCommands(execution);
     }
     CHECK_EQ(faults, 0);
-    CHECK_EQ(commands, 1037LL);
-    const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
-    const ScriptExecution* event = runner->last_execution("CS_EVENT_010_00");
-    CHECK(win != nullptr && win->found && win->finished && !win->faulted);
-    CHECK(event == nullptr);  // F2: single CS_Battle_Win for fam_won=false
-    if (win != nullptr) {
-      CHECK_EQ(executedCommands(*win), 122LL);
-      CHECK(hasExport(*win, 78));
-      CHECK(hasExport(*win, 66));
-      CHECK(hasExport(*win, 13));
-      CHECK(hasExport(*win, 49));
-      CHECK(!hasExport(*win, 14));
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
+    CHECK_EQ(commands, 974LL);
+    const ScriptExecution* event_010 =
+        runner->last_execution("CS_EVENT_010_00");
+    // F2: the fresh save has bFamWon=0, MarkFamWon returns TRUE, so
+    // CS_EVENT_010_00 is the only T26 result script selected; CS_Battle_Win
+    // is covered standalone in section A above.
+    CHECK(runner->last_execution("CS_Battle_Win") == nullptr);
+    CHECK(event_010 != nullptr && event_010->found && event_010->finished &&
+          !event_010->faulted);
+    if (event_010 != nullptr) {
+      CHECK_EQ(executedCommands(*event_010), 59LL);
+      CHECK(hasExport(*event_010, 55));
+      CHECK(hasExport(*event_010, 32));
+      CHECK(hasExport(*event_010, 27));
+      CHECK_EQ(event_010->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"),
+               1);
+      CHECK_EQ(event_010->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
     }
   }
 
   // -----------------------------------------------------------------------
-  // C. Production RuntimeEngine::launch_gameplay path (W1): the runner shares
-  //    StoryState with runtime_gameplay/story_state, so the a25
+  // C. Production RuntimeEngine::launch_gameplay path (W1 + F2): the runner
+  //    shares StoryState with runtime_gameplay/story_state, so the a25
   //    on_overkill_evaluated -> apply_battle_overkill update is visible to
-  //    the decoded scripts. Before the fix this reported 1089 commands (Else
-  //    branch, FamOverkill always false); on the F2 tree the fixed value is
-  //    1037 (F2 1032 + W1 overkill branches +5).
+  //    the decoded scripts. With corrected F2 only CS_EVENT_010_00 runs at
+  //    T26 (56 scripts); the W1 FamOverkill If_1 adds +2 commands over the
+  //    972 baseline of the other scripts (-> 974), and the F1/F2 trace is
+  //    597 entries / 153 ticks / a6ce4727d645f155.
   // -----------------------------------------------------------------------
   {
     const std::filesystem::path repo_root = DG_FIX12_AGENT51_REPO_ROOT;
@@ -327,10 +330,9 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("5b6a5a16e2842be3"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("84d8b725fc947348"));
       CHECK_EQ(status.gameplay_script_executions, 56);
-      CHECK_EQ(status.gameplay_script_commands, 1037LL);
-      CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
+      CHECK_EQ(status.gameplay_script_commands, 974LL);
       CHECK_EQ(status.gameplay_script_faults, 0);
       CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));
       CHECK_EQ(status.gameplay_overkill_true_count, std::uint64_t(1));

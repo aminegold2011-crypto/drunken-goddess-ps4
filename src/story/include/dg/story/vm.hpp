@@ -115,20 +115,6 @@ struct VmConfig {
   // the r02/r14 smoke traces unchanged; the trace harness surfaces unknown
   // command counts/classes and supports --strict-unknown for audits.
   bool strict_unknown_commands = false;
-  // fix12 helper agent-55: recovered Blueprint host context for the four
-  // BP_ChobiCommand_*_C controller classes (AddCoinBattleWin_C, HideCoinUI_C,
-  // HideSelectGlassGuide_C, ShowSelectGlassGuide_C; Kismet programs in
-  // recovered_core_handlers.cpp). Defaults model the isolated runtime with
-  // no WB_MainGame_C widgets, a valid SelectGlassGuide object, available
-  // subsystems and a zero victory-coin reward. Callers that know the live
-  // host context (for example the main-game result scripts, where the
-  // WB_MainGame_C HUD widget exists and CalcVictoryCoinReward has a real
-  // value) supply it here instead of the zero-widget default.
-  int bp_main_game_widget_count = 0;
-  bool bp_select_glass_guide_valid = true;
-  bool bp_world_subsystem_available = true;
-  bool bp_game_instance_subsystem_available = true;
-  int64_t bp_victory_coin_reward = 0;
 };
 
 class ScriptVm {

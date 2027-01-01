@@ -181,11 +181,46 @@ StoryScriptRunner::StoryScriptRunner(
 
 StoryScriptRunner::StoryScriptRunner(
     std::shared_ptr<const dg::story::ScriptLibrary> library, Options options)
-    : library_(std::move(library)), options_(options) {
+    : library_(std::move(library)),
+      options_(options),
+      retry_state_(options_.retry_state) {
     condition_state_ = options_.condition_state
                            ? options_.condition_state
                            : std::make_shared<dg::event_runtime::RuntimeState>(
                                  dg::event_runtime::make_runtime_state());
+}
+
+void StoryScriptRunner::apply_retry_command_events(
+    const std::vector<dg::story::OutputEvent>& events) const {
+    const bool mirror_conditions = options_.apply_retry_events_to_conditions;
+    for (const dg::story::OutputEvent& event : events) {
+        if (event.kind == "retry_from_last_battle_on_retry") {
+            if (retry_state_) {
+                retry_state_->retry_from_last_battle_on_retry();
+            }
+            if (mirror_conditions) {
+                condition_state_->battle.after_retry = true;
+            }
+        } else if (event.kind == "retry_from_previous_search_on_retry") {
+            if (retry_state_) {
+                retry_state_->retry_from_previous_search_on_retry();
+            }
+            if (mirror_conditions) {
+                condition_state_->battle.after_retry = true;
+            }
+        } else if (event.kind == "retry_from_search_on_retry") {
+            if (retry_state_) {
+                retry_state_->retry_from_search_on_retry(
+                    options_.retry_search_snapshot_flag_280);
+            }
+            if (mirror_conditions) {
+                condition_state_->battle.after_retry = true;
+            }
+        } else if (event.kind == "apply_battle_start_bonus" &&
+                   mirror_conditions) {
+            condition_state_->battle.after_retry = false;
+        }
+    }
 }
 
 void StoryScriptRunner::run_script(std::string_view script_id, bool async,
@@ -198,6 +233,12 @@ void StoryScriptRunner::run_script(std::string_view script_id, bool async,
 
 void StoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done,
                                    ScriptDone on_aborted) {
+    // Legacy 2-callback invocation: failure falls back to OnAborted (or done).
+    run_script(request, std::move(done), std::move(on_aborted), {});
+}
+
+void StoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done,
+                                   ScriptDone on_aborted, ScriptDone on_failed) {
     calls_.push_back(Call{request.script_id, request.async, request.args});
     executions_.push_back(execute(request));
     const bool succeeded = executions_.back().found &&
@@ -218,12 +259,19 @@ void StoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done
     // A missing, faulted or unfinished script must never fire OnCompleted
     // (BustPlayer T23 gates GameOver on the RunScriptAsync(CS_EVENT_020_00)
     // OnCompleted/OnAborted pair; CS_Battle_Lose/CS_Battle_GameOver handlers
-    // likewise distinguish completion from failure). Route the failure to the
-    // OnAborted callback, or to `done` when the caller supplied no separate
-    // abort handler, and record the script in aborted() rather than
-    // completed().
+    // likewise distinguish completion from failure).
+    //   * missing or faulted script -> OnFailed (a54: 8DE OnFailed@41 no-op,
+    //     6F6C OnFailed@349 -> K2_EndAbility@368); fallback to OnAborted, then
+    //     `done` when the caller supplied no distinct OnFailed callback.
+    //   * executed without fault but not Finished (step budget exhausted) ->
+    //     OnAborted (F8 test fix12_story_runner_unfinished_script_aborts_t23),
+    //     fallback to `done`.
+    // The script is recorded in aborted() rather than completed().
     aborted_.push_back(request.script_id);
-    if (on_aborted) {
+    const bool script_missing_or_faulted = !executions_.back().found || executions_.back().faulted;
+    if (script_missing_or_faulted && on_failed) {
+        on_failed();
+    } else if (on_aborted) {
         on_aborted();
     } else if (done) {
         done();
@@ -295,13 +343,6 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
     dg::story::VmConfig config;
     config.random_seed = options_.random_seed;
     config.strict_unknown_commands = options_.strict_unknown_commands;
-    config.bp_main_game_widget_count = options_.bp_main_game_widget_count;
-    config.bp_select_glass_guide_valid = options_.bp_select_glass_guide_valid;
-    config.bp_world_subsystem_available =
-        options_.bp_world_subsystem_available;
-    config.bp_game_instance_subsystem_available =
-        options_.bp_game_instance_subsystem_available;
-    config.bp_victory_coin_reward = options_.bp_victory_coin_reward;
     dg::story::ScriptVm vm(*library_, config);
 
     // CBS_ScriptArgs.Ints are the values read by CBS_Condition_ArgInt (Key)
@@ -354,6 +395,7 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
         execution.events = vm.events();
         execution.diagnostics = vm.diagnostics();
         execution.last_error = vm.last_error();
+        apply_retry_command_events(execution.events);
         return execution;
     }
 
@@ -394,6 +436,7 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
     execution.executed_commands = vm.executed_command_count();
     execution.unknown_commands = vm.unknown_command_count();
     execution.events = vm.events();
+    apply_retry_command_events(execution.events);
     execution.diagnostics = vm.diagnostics();
     if (execution.last_error.empty()) {
         execution.last_error = vm.last_error();

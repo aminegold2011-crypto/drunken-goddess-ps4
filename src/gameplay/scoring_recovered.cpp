@@ -339,6 +339,39 @@ Rule::Rule() {
   }
 }
 
+namespace {
+
+// Numeric JSON override value: numbers, bools, and "nan"/"inf"/"-inf" strings
+// (the vector corpus encodes non-finite floats as strings to stay strict JSON).
+bool rule_override_number(const JsonValue& v, double& out) {
+  if (v.is_number()) {
+    out = v.as_number();
+    return true;
+  }
+  if (v.is_bool()) {
+    out = v.as_bool() ? 1.0 : 0.0;
+    return true;
+  }
+  if (v.is_string()) {
+    const std::string& s = v.as_string();
+    if (s == "nan") {
+      out = std::numeric_limits<double>::quiet_NaN();
+      return true;
+    }
+    if (s == "inf") {
+      out = std::numeric_limits<double>::infinity();
+      return true;
+    }
+    if (s == "-inf") {
+      out = -std::numeric_limits<double>::infinity();
+      return true;
+    }
+  }
+  return false;
+}
+
+}  // namespace
+
 Rule::Rule(const JsonValue& overrides) : Rule() {
   if (overrides.is_null()) return;
   if (!overrides.is_object()) {
@@ -352,11 +385,8 @@ Rule::Rule(const JsonValue& overrides) : Rule() {
         for (const auto& mkv : v.as_object()) {
           const auto it = modifier_float_offsets_map().find(mkv.first);
           if (it != modifier_float_offsets_map().end()) {
-            const double val = mkv.second.is_number()
-                                   ? mkv.second.as_number()
-                                   : (mkv.second.is_bool()
-                                          ? (mkv.second.as_bool() ? 1.0 : 0.0)
-                                          : 0.0);
+            double val = 0.0;
+            rule_override_number(mkv.second, val);
             float_modifiers[mkv.first] = val;
             values[0x40 + it->second] = val;
           }
@@ -365,12 +395,11 @@ Rule::Rule(const JsonValue& overrides) : Rule() {
       continue;
     }
     double val = 0.0;
-    if (v.is_number()) {
-      val = v.as_number();
-    } else if (v.is_bool()) {
-      val = v.as_bool() ? 1.0 : 0.0;
-    } else if (!v.is_null()) {
-      throw std::runtime_error("Rule override value must be numeric: " + key);
+    if (!rule_override_number(v, val)) {
+      if (!v.is_null()) {
+        throw std::runtime_error("Rule override value must be numeric: " + key);
+      }
+      val = 0.0;
     }
     if (key.size() > 2 && key[0] == '0' &&
         (key[1] == 'x' || key[1] == 'X')) {
@@ -618,6 +647,9 @@ JsonValue PlayerState::as_json() const {
   o["current_game_level"] = jint(current_game_level);
   o["run_alcohol_consumed"] = jint(run_alcohol_consumed);
   o["broadcast_flag"] = jint(broadcast_flag);
+  o["cached_alcohol_flag"] = jint(cached_alcohol_flag);
+  o["cached_alcohol"] = jint(cached_alcohol);
+  o["alcohol_max_base"] = jint(alcohol_max_base);
   return jobj(std::move(o));
 }
 
@@ -674,7 +706,7 @@ std::vector<long long> get_cumulative_xp_table(
     const Rule* rule) {
   std::vector<long long> out;
   if (rows == nullptr) return out;
-  const bool hard = difficulty == 1;
+  const bool hard = (static_cast<int>(difficulty) & 0xFF) == 1;  // movzx r8b
   const long long max_level = max_player_level(rows, rule);
   long long acc = 0;
   for (long long i = 1; i <= max_level; ++i) {
@@ -691,24 +723,40 @@ std::vector<long long> get_cumulative_xp_table(
 
 long long effective_total_xp(long long total_xp, long long difficulty,
                              const Rule* rule) {
+  // 0x144e07f17 movzx ebx, dl. 0x144e07f57 call qword ptr [rip+0x1aea9b3]
+  // -> IAT 0x1468f2910 = api-ms-win-crt-math-l1-1-0.dll!_finite(double(m));
+  // 0x144e07f5d test eax,eax; je 0x144e07f69 replaces non-finite values
+  // (+inf, -inf, NaN) with 1.0f (0x146926338). Otherwise 0x144e07f61 xorps
+  // xmm0,xmm0; comiss xmm6,xmm0; jae keeps finite values >= 0.0 (-0.0
+  // included); negative finite values fall through to 1.0f.
+  const int diff = static_cast<int>(difficulty) & 0xFF;
   double m = 1.0;
-  if (difficulty == 1 && rule != nullptr) m = rule->xp_multiplier();
+  if (diff == 1 && rule != nullptr) m = rule->xp_multiplier();
   m = f32_finite_nonneg_or_one(m);
-  const long long raw = total_xp >= 0 ? total_xp : 0;
-  return floor_clamp_i32(static_cast<double>(raw) * m);
+  const double raw = total_xp >= 0 ? static_cast<double>(total_xp) : 0.0;
+  const double prod = raw * m;  // double(raw) * cvtps2pd(m); 0 * +inf = NaN
+  // 0x144e07f91 roundpd floor; minsd(_, 2147483647.0) returns src on NaN and
+  // caps +inf; maxsd(_, 0.0); cvttsd2si.
+  if (std::isnan(prod) || std::isinf(prod) ||
+      prod >= static_cast<double>(kIntMax)) {
+    return kIntMax;
+  }
+  if (prod <= 0.0) return 0;
+  return static_cast<long long>(std::floor(prod));
 }
 
 long long calc_level_for_xp(long long xp, long long difficulty,
                             const std::vector<PlayerLevelRow>* rows,
                             const Rule* rule) {
   if (rows == nullptr) return 1;
+  const int diff = static_cast<int>(difficulty) & 0xFF;  // movzx r8b
   const long long max_level = max_player_level(rows, rule);
   long long acc = 0;
   for (long long i = 1; i <= max_level; ++i) {
     const PlayerLevelRow* row = get_level_row(rows, i);
     if (row == nullptr) break;
     const long long inc =
-        (difficulty == 1 && row->xp_to_this_level_hard >= 0)
+        (diff == 1 && row->xp_to_this_level_hard >= 0)
             ? row->xp_to_this_level_hard
             : row->xp_to_this_level;
     acc += inc;
@@ -717,20 +765,55 @@ long long calc_level_for_xp(long long xp, long long difficulty,
   return max_level;
 }
 
+long long calc_cached_alcohol(const PlayerState& state, const Rule* rule,
+                              long long progress_2b0, long long progress_248) {
+  // 0x144e07e80: int64 sum = sext32[+0x240] + sext32[+0x23c] + optional
+  // sext32[progress+0x2b0] + sext32[progress+0x248]; cap = s32[rule+0xf8] or
+  // INT_MAX, negative cap -> 0; result = max(0, min(sum, cap)).
+  long long total = static_cast<long long>(s32(state.alcohol_max_base)) +
+                    s32(state.alcohol_max);
+  total += static_cast<long long>(s32(progress_2b0)) + s32(progress_248);
+  long long cap = rule != nullptr
+                      ? static_cast<long long>(s32(rule->max_alcohol_max()))
+                      : static_cast<long long>(kIntMax);
+  if (cap < 0) cap = 0;
+  if (total > cap) total = cap;
+  return total > 0 ? total : 0;
+}
+
 void apply_level_row(PlayerState& state, const PlayerLevelRow& row,
-                     const Rule* rule) {
-  const long long cap = rule != nullptr ? rule->max_alcohol_max() : kIntMax;
+                     const Rule* rule, long long progress_2b0,
+                     long long progress_248) {
+  // 0x144e05e50 ApplyLevelRow.
+  const long long cap = rule != nullptr
+                            ? static_cast<long long>(s32(rule->max_alcohol_max()))
+                            : static_cast<long long>(kIntMax);
   const long long new_alcohol_max =
-      std::max(0LL, std::min(cap, row.alcohol_max));
+      std::max(0LL, std::min(cap, static_cast<long long>(row.alcohol_max)));
   if (state.alcohol_max != new_alcohol_max) {
-    const long long old = state.alcohol_max;
     state.alcohol_max = new_alcohol_max;
-    state.events.push_back(event2("alcohol_max_changed",
-                                  pair_num(old, new_alcohol_max)));
+    if (state.broadcast_flag == 0) {
+      state.broadcast_flag = 1;
+      state.events.push_back(event2("one_shot_flag_broadcast", jbool(true)));
+    }
+  }
+  if (state.cached_alcohol_flag == 0) {
+    const long long old_cached = state.cached_alcohol;
+    const long long new_cached =
+        calc_cached_alcohol(state, rule, progress_2b0, progress_248);
+    if (old_cached != new_cached) {
+      state.cached_alcohol = new_cached;
+      state.events.push_back(
+          event2("cached_alcohol_changed", pair_num(old_cached, new_cached)));
+    }
   }
   state.max_lp = row.lp;
   state.lp = row.lp;
   state.trick_count = std::max(0LL, std::min(5LL, row.trick_count));
+  if (state.broadcast_flag == 0) {
+    state.broadcast_flag = 1;
+    state.events.push_back(event2("one_shot_flag_broadcast", jbool(true)));
+  }
   state.hand_limit = std::max(0LL, row.hand_limit);
   state.soul_capacity = row.soul_capacity;
   state.soul_variety = row.soul_variety;
@@ -914,7 +997,9 @@ int add_coin_helper(PlayerState& state, long long edx, const Rule* rule,
   if (old > 0 && new_coin == 0) {
     JsonValue::Object o;
     o["fname_va"] = jint(0x14793CBD8LL);
-    o["value"] = jint(0);
+    // 0x144e128c6 mov r8d,1 (AddSaveStat value); SetCoin wrapper
+    // 0x144e12810 also sets r8b=1.
+    o["value"] = jint(1);
     state.events.push_back(event2("COIN_ZERO", jobj(std::move(o))));
   }
   if (broadcast_gain && new_coin > old) {
@@ -1053,7 +1138,9 @@ DrinkDeckBonus calc_drink_deck_bonus(const JsonValue& components, double mult_a,
       if (is_special != nullptr && !is_special->is_null()) {
         special_v = to_ll(is_special);
       }
-      if (special_v != 0) ++special;
+      // 0x144deceb6 cmp byte ptr [rsi+0x48], 0: only the low 8 bits count
+      // (256/512/0x10000 -> 0, 257 -> 1).
+      if ((special_v & 0xFF) != 0) ++special;
       counts[alc] += 1;
     }
   }

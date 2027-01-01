@@ -1,0 +1,69 @@
+# fix12d — F7 endings / Ending_01 WB_Ending_Kari flow, WB_GameOver Retry/Title, ShowEnding/HideEnding fades + dedup endings counters, T29 legacy hooks
+
+## Summary
+
+Owner agent-60, branch `agent-60/fix12d` (base `c73d1677` = `agent-20/fix12`; code head `d5f5df9b`, this report/evidence commit on top). All four slice-D requirements are implemented on the branch and verified on host against the original shipping executable (`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, 151,393,064 B, re-fetched via `python bin\ps4-fetch.py ensure`).
+
+- (1) F7 Ending_01 / WB_Ending_Kari flow: localized message `D7C4F3C04187C6B2839848BE2A35306E`, one synchronous `CS_Battle_GameOver` call on the state-machine clock (decoded `ShowEnding`/fade 0.50/bgm 0.30/`Wait(2.0)`+`WaitNext`/`HideEnding` once at tick 127), decoded `AchieveEnding(1)`, direct `WB_GameOver` show, `WB_Ending_Kari` hide; no `GameOver` state transition and no second/async `CS_Battle_GameOver` replay.
+- (2) `WB_GameOver` On Retry (G10) / On Title (G11) stay live in `Ending_01`, `Ending_02` and `GameOverState` through one shared `handle_wb_gameover_navigation` handler; navigating away clears queued decoded ending effects (no stale `hide_widget WB_Ending` in the next run) and preserves F2 `fam_won` polarity (Retry resets, Title keeps).
+- (3) `ShowEnding` fade (`+0xd8` 0.5 s) and `HideEnding` fade/keep-back (`+0x98`/`+0x9c`) are separate properties; `AchieveEnding` dedups both ending arrays before append (`0x144e051a0`).
+- (4) Legacy T29 `MainGameSession::enter_ending` test hook and its `ending_trigger ... T29 blocked_reclassified` trace row are removed; tests push `Ending_01`/`Ending_02`/`Ending` via `enter_state`.
+
+Helpers whose verified work is on this branch: a50 (`dfe93b3e`, `44e5afe3`), a11 (`a3e4b39f`), a49 (`85e0c238`, `78cc11b1`), a36 optional trace-text alignment (folded into `d5f5df9b`), a35 independent cross-review.
+
+## Findings
+
+- **T29 runtime duplicate is gone and verified**: `run_ending_family` (`src/gameplay/main_game_session.cpp`) invokes `CS_Battle_GameOver` synchronously once; `Ending01State`/`Ending02State::handle_game_event` route `kGameOverRetry`/`kGameOverTitle` to `handle_wb_gameover_navigation`; no `request_replace(GameOverState)` and no T28 transition row exist on the ending path (a36 probe checks single sync call, no GameOver entry, GameOverState keeps its own legitimate async script).
+- **T29 literal cleanup in this slice**: removed `MainGameSession::enter_ending` (`main_game_session.h/.cpp`), its `ending_trigger` trace emit, and updated all 11 test call sites (6 in `tests/gameplay/test_main_game_session_results.cpp`, 5 in `tests/gameplay/test_story_script_runner.cpp`) plus `docs/gameplay/session_controller.md`. `enter_state(machine, StateIndex::Ending_01/Ending_02/Ending)` is now the only host seam, and the tests assert `ending_trigger` is NOT emitted.
+- **T28/T29 rows kept as evidence data, not hooks**: `transition_specs()` T28/T29 rows remain because they are pinned as recovered analysis data by `analysis/gameplay/bar_state_machine_recovered.json`, `tests/gameplay/test_main_game_session_evidence.cpp` (42 rows = 39 confirmed / 1 partial / 1 blocked / 1 hypothesized) and Python p15/p16 tests. The T29 row is `BlockedReclassified` with its evidence string updated to state the legacy hook was removed; the T28 row text now describes the direct WB_GameOver widget hook (no GameOver state transition, no second `CS_Battle_GameOver`).
+- **Legacy UI mapping retained intentionally**: `src/ui/screens/screen_manager.cpp:1853-1865` `ending_kari_finished -> game_over` is the standalone r13/p18 UI overlay model of WB_Ending_Kari -> WB_GameOver (the T28 widget choreography), not a gameplay state-machine hook and not a `CS_Battle_GameOver` caller. It is pinned across `analysis/ui/**` (`flow_33`, r13 registry, p18 flow bindings/audits), `tools/ui/build_p18_flow_bindings.py`, UI tests, `docs/architecture/ui_screens.md:84,191` and `docs/ui/recovered_ui_flow.md:251`. Removing/re-keying it is cross-cutting UI/r13/p18 work and out of this gameplay slice; no a17/a32/a33 T29 removal patch had been pushed to a `help-fix12d` branch at delivery time.
+- **a36 trace-text alignment applied** (`d5f5df9b`): `GameOverState` now delegates to `handle_wb_gameover_navigation` after its F5 gating (script_flow_done/choice_shown/skip), emitting the same rich `gameover_retry`/`gameover_title` strings (`fade_out_delay=... fade_out_choice=... K@...`). Full-round trace is unchanged; a36 independent probe goes from 31/33 to **33/33**.
+- **Residuals (truthful, not fixed here)**:
+  - Ending_02 still suppresses inherited `CS_Battle_GameOver` decoded effects (achieved=[2], no END_HEADING_BAD overlay, sync call record kept) instead of the original `CS_EVENT_100_00` + `ShowGrowthScreen` flow (Q2). Helper a17 is implementing that on a separate branch on top of `78cc11b1`; not part of this slice.
+  - WB_Ending_Kari `Delay(5.0)` before `AchieveEnding -> WB_GameOver -> RemoveFromParent` is still collapsed to tick 1 (a11/a35/a36 residual); `WaitNext` is a host 0.1 s step and HideEnding/SetBGMVolume durations are not modeled as ramps.
+  - PS4 console execution is PENDING; live original-runtime capture is BLOCKED (no capture harness in this run).
+- **Stale pins are inherited, tree is trace-neutral**: 6 ctest tests and 12 session checks fail only on inherited stale r15/p20 pins (`32/576/3a80607ffc002bcb/4e4b5d9d06901372/748/589`) that already failed on base `c73d1677`; a36 reported the same. Actual values below are identical to base (fix12d adds no trace rows). `agent-20/fix12` already carries fix12c pins (`04cb1fcf`) on its own tree; the final merged tree must run the pin refresh once.
+
+## Changes
+
+Commits on `agent-60/fix12d` after `c73d1677`:
+
+| Commit | Author | Content |
+| --- | --- | --- |
+| `dfe93b3e` | a50 r2 | WB_GameOver On Retry/On Title preserved in Ending_01/02 via shared handler + regression test |
+| `a3e4b39f` | a11 | F7 residuals: decoded ending effects on state-machine clock (Wait/WaitNext, `set_bgm_volume`), Ending_02 suppression, tests |
+| `85e0c238` | a49 r4 | Separate ShowEnding/HideEnding fade properties + deduplicated endings counters from RuntimeSaveService, tests/evidence |
+| `44e5afe3` | a50 | Clear queued decoded ending effects on Retry/Title exits + F7/F2 polarity assertions |
+| `78cc11b1` | a49 | Tick-agnostic bridge dedup test, `tools/parity/fix12d_agent49_ending_fade_dedup_exe.py` + evidence + helper report |
+| `d5f5df9b` | a60 | Remove legacy T29 `enter_ending` hook/trace row, update tests/docs, fold a36 trace-text alignment |
+
+Files touched vs `c73d1677` (source/tests/tools/docs): `src/gameplay/main_game_session.cpp`, `src/gameplay/main_game_session.h`, `src/event_runtime/include/dg/event_runtime/condition_providers.hpp`, `src/event_runtime/include/dg/event_runtime/event_router.hpp`, `src/event_runtime/src/event_router.cpp`, `src/playthrough/playthrough.cpp`, `src/ps4_app/runtime_engine.cpp`, `tests/event_runtime/test_event_router.cpp`, `tests/gameplay/test_main_game_session_results.cpp`, `tests/gameplay/test_story_event_bridge.cpp`, `tests/gameplay/test_story_script_runner.cpp`, `tests/ps4_app/test_runtime_engine.cpp`, `tools/parity/fix12d_agent49_ending_fade_dedup_exe.py`, `docs/gameplay/session_controller.md`; evidence/report additions under `reports/helpers/fix12d-agent-49.md`, `reports/evidence/fix12d/agent-49/**`, `reports/evidence/fix12d/agent-60/**` (this run's logs + adapted probe sources).
+
+## Verification
+
+All commands run on `d5f5df9b` (`C:\dgps4-a60`, build dir `work\build-fix12d`). Evidence copied to `reports/evidence/fix12d/agent-60/`.
+
+- **Build**: `cmake -G Ninja -S repo -B work\build-fix12d -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON -DDG_CXX_STANDARD=20 -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe`; `cmake --build work\build-fix12d -j 8` -> EXIT=0 (final run: `ninja: no work to do`, binaries match committed tree).
+- **ctest**: `ctest --test-dir work\build-fix12d --output-on-failure -j 8` -> **195/201 passed, 6 failed** (all inherited stale-pin: #137 `gameplay.session_controller`, #185 `dg_ps4_runtime_real_flow_tests`, #186 `dg_ps4_runtime_engine_tests`, #190 `dg_fix12_agent51_overkill_bridge_tests`, #199 `dg_playthrough_tests`, #200 `dg_playthrough_cli`).
+- **Session binary**: `.\work\build-fix12d\bin\dg_gameplay_session_tests.exe` -> **52/54 tests passed, 12 failed checks** (only stale r15 pins 32/576/`3a80607ffc002bcb`/seed `4e4b5d9d06901372`); all F7/F2/F5 tests PASS.
+- **Bridge tests**: `dg_story_event_bridge_tests.exe` 5/5 passed, 0 failed checks; `dg_fix12_agent20_r23_bridge_tests.exe` 3/3 passed, 0 failed checks.
+- **Trace (trace-neutral)**: `dg_gameplay_session_trace.exe full_round --seed 20261229` -> 597 entries / 153 ticks / hash `d4693f732f73531a`; `--seed 12345` -> 597 / 153 / `d0bde3b8aeb579cc`.
+- **Playthrough x2**: `dg_playthrough.exe --repo-root C:\dgps4-a60\repo --out work\final-playN --save-dir work\final-playN\save` -> both `ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7`; `trace.jsonl` 106,311 B each, identical sha256.
+- **Probes (rebuilt against `d5f5df9b`, legacy `enter_ending` calls adapted to `enter_state`)**:
+  - a36 independent probe: **33/33 checks passed, 0 failed** (was 31/33 on `78cc11b1`; only trace-text checks differed).
+  - a23 lifecycle probe v2: **61/61 checks passed** (summary `{"checks": 61, "passed": 61, "failed": 0}`; F7 6/6, F5 8/8, F1/F2 47/47).
+  - a11 timing probe: Ending_01 tick-1 `WB_Ending` show/heading `END_HEADING_BAD`/name `END_000`/`END_000_VOICE`/camera_fade 0.50/bgm_volume 0.30/`WB_GameOver` show, `achieved=[1]`, `hide_widget WB_Ending` once at tick 127; Ending_02 `achieved=[2]`, no END_HEADING_BAD overlay, 6 presentation events; GameOverState tick 127 hide, 9 events.
+- **Original-exe audits** (exe sha256 `9c657b78...` verified):
+  - `python tools\parity\fix12d_agent49_ending_fade_dedup_exe.py --exe <exe>` -> **22/22 checks passed**, RESULT: PASS.
+  - `python tools\gameplay\verify_av_cues_exe.py --exe <exe>` -> **42/42 commands, 386 checks total, 0 failed, 130 ctor fields verified**, RESULT: PASS.
+  - `python tools\gameplay\p15_agent34_ending_closure.py --check --exe <exe> --verify-exe` -> check OK `states=22 next_links=10 imports=54 ending_scripts=11 exe=verified`, self_digest `sha256:d6fdbdba3e3d554d89018107840971a2ecc85a9705d660f49ab50e74d85fe540`.
+  - `python tools\parity\fix12_script_command_spec.py --repo . --exe <exe>` -> `anchors_ok=23/23 classes_ok=57/57 script_checks=81/81 exe_checks=7/7`, `PASS: 81 script checks, 7 exe checks`, spec canonical sha256 `9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3`.
+- **Independent cross-review**: a35 report on `origin/agent-35/help-fix12d` @`30570fc5` (a23 61/61, timing PASS, exe checks); a36 report on `origin/agent-36/help-fix12d` @`d966bf48` (`reports/helpers/fix12d-agent-36.md`, independently verified `78cc11b1` and the same preview; the two trace-text deltas it found are fixed in `d5f5df9b` and its probe now passes 33/33 against this head). a49/a50/a11 helper reports on their branches (`agent-49/help-fix12d`, `agent-50/help-fix12d` @`9b5ed58c`/`4eb2e871`, `agent-11/help-fix12d` @`b8ea82f7`).
+
+## Handoff / Next steps
+
+- **Integrator a20**: merge/cherry-pick `agent-60/fix12d` (final tip is the commit containing this report on top of `d5f5df9b`; base `c73d1677`). Your `agent-20/fix12` head has advanced past `c73d1677` (e.g. `f6a226f7` with a6 retry-save state machine: `ResetProgressForNewGame` sets LP=0, `retry_state` flags/trace in `GameOverState`, and fix12c `04cb1fcf` pins). Expect conflicts in `main_game_session.cpp` and the F7 nav tests: keep a6's `retry_state` projection inside the shared `handle_wb_gameover_navigation` and update LP expectations to the a6 DT-row value; keep a50's `pending_script_effects.clear()` at all four nav exits.
+- **Pins/goldens (refresh once on the final merged tree)**: actuals on this tree are r15 597 entries / 153 ticks / `d4693f732f73531a` (seed 12345: 597 / 153 / `d0bde3b8aeb579cc`); p20 playthrough 769 records / 767 body / final_tick 2795 / 106,311 B / sha256 `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7`; `p20_trace_golden.json` committed golden is stale (748 / 102,233 B / `b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc`); `p20_agent47` pin expects `session.entries` 589 vs actual 597. Either take fix12c pins (`04cb1fcf`) or run `tools/parity/fix12_pin_consistency_audit.py --refresh` once (a14 tool on a20's tree) and regenerate the p20 golden; do not blindly copy these numbers if later merges change the trace.
+- **Optional follow-up**: helper a17's Ending_02 `CS_EVENT_100_00`/`ShowGrowthScreen` slice (separate branch on top of `78cc11b1`, not included here) addresses the Q2 residual; the WB_Ending_Kari `Delay(5.0)` collapse and host-0.1 s `WaitNext` remain documented approximations. T28/T29 evidence rows and the r13/p18 UI `ending_kari_finished` overlay mapping are intentionally retained as data/UI-model (see Findings) — do not treat them as gameplay hooks.
+- **Blocked/PENDING**: PS4 console execution PENDING; live original-runtime capture BLOCKED (no harness). All PASS statements above are host/static only.
+- **Re-verification**: ping agent-36/agent-49 with the final merged SHA for an exact-head rerun. Evidence: `reports/evidence/fix12d/agent-60/` (`ctest-summary.txt`, `session-tests-summary.txt`, `bridge-tests-summary.txt`, `trace-summary.txt`, `playthrough-summary.txt`, `probes-summary.txt`, `probe-a23-lifecycle-v2.json`, `exe-audit-*.txt`, `probes/*.cpp`).

@@ -1,0 +1,3008 @@
+{
+ "vectors": [
+  {
+   "id": "004:effective_total_xp:normal_37_mult1.5",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "005:effective_total_xp:hard_37_mult1.5",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "006:effective_total_xp:hard_37_mult1.5_below1",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 0.5
+     }
+    }
+   }
+  },
+  {
+   "id": "007:effective_total_xp:hard_posinf_37",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": "inf"
+     }
+    }
+   }
+  },
+  {
+   "id": "008:effective_total_xp:hard_posinf_0",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 0,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": "inf"
+     }
+    }
+   }
+  },
+  {
+   "id": "009:effective_total_xp:hard_posinf_neg5",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": -5,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": "inf"
+     }
+    }
+   }
+  },
+  {
+   "id": "010:effective_total_xp:hard_neginf_37",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": "-inf"
+     }
+    }
+   }
+  },
+  {
+   "id": "011:effective_total_xp:hard_nan_37",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": "nan"
+     }
+    }
+   }
+  },
+  {
+   "id": "012:effective_total_xp:hard_neg2_37",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": -2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "013:effective_total_xp:hard_negzero_37",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": -0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "014:effective_total_xp:hard_zero_37",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "015:effective_total_xp:hard_huge_100",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 100,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 3e+38
+     }
+    }
+   }
+  },
+  {
+   "id": "016:effective_total_xp:difficulty_0x101_hard_lowbyte",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 257,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "017:effective_total_xp:difficulty_0xFFFFFF01_lowbyte",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": -255,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "018:effective_total_xp:difficulty_7_not_hard",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 7,
+    "total_xp": 37,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "019:effective_total_xp:negative_total_normal",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": -5,
+    "rule": {}
+   }
+  },
+  {
+   "id": "020:effective_total_xp:intmax_normal",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": 2147483647,
+    "rule": {}
+   }
+  },
+  {
+   "id": "021:effective_total_xp:intmax_hard_mult2",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 1,
+    "total_xp": 2147483647,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "022:effective_total_xp:intmin_normal",
+   "runner": "effective_total_xp",
+   "inputs": {
+    "difficulty": 0,
+    "total_xp": -2147483648,
+    "rule": {}
+   }
+  },
+  {
+   "id": "023:effective_total_xp_thunk_0x144e0ad70:thunk_saved_normal:get_difficulty",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 1,
+     "difficulty": 0
+    },
+    "rule": {
+     "0x120": 5,
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "024:effective_total_xp_thunk_0x144e0ad70:thunk_saved_hard:get_difficulty",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 1,
+     "difficulty": 1
+    },
+    "rule": {
+     "0x120": 5,
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "025:effective_total_xp_thunk_0x144e0ad70:thunk_final_level_forces_hard:get_difficulty",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 0
+    },
+    "rule": {
+     "0x120": 5,
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "026:effective_total_xp_thunk_0x144e0ad70:thunk_final_saved_2_normal:get_difficulty",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 2
+    },
+    "rule": {
+     "0x120": 5,
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "027:effective_total_xp_thunk_0x144e0ad70:thunk_game_level_count_1_not_forced:get_difficulty",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 0
+    },
+    "rule": {
+     "0x120": 1,
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "028:get_difficulty:saved0",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 1,
+     "difficulty": 0
+    },
+    "rule": {
+     "0x120": 5
+    }
+   }
+  },
+  {
+   "id": "029:get_difficulty:saved1",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 1,
+     "difficulty": 1
+    },
+    "rule": {
+     "0x120": 5
+    }
+   }
+  },
+  {
+   "id": "030:get_difficulty:saved2_byte",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 1,
+     "difficulty": 2
+    },
+    "rule": {
+     "0x120": 5
+    }
+   }
+  },
+  {
+   "id": "031:get_difficulty:saved255_byte",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 1,
+     "difficulty": 255
+    },
+    "rule": {
+     "0x120": 5
+    }
+   }
+  },
+  {
+   "id": "032:get_difficulty:final_gamelevel_forces_hard",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 0
+    },
+    "rule": {
+     "0x120": 5
+    }
+   }
+  },
+  {
+   "id": "033:get_difficulty:final_saved1",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 1
+    },
+    "rule": {
+     "0x120": 5
+    }
+   }
+  },
+  {
+   "id": "034:get_difficulty:glc1_not_forced",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 0
+    },
+    "rule": {
+     "0x120": 1
+    }
+   }
+  },
+  {
+   "id": "035:get_difficulty:null_rule_saved1",
+   "runner": "get_difficulty",
+   "inputs": {
+    "state": {
+     "current_game_level": 5,
+     "difficulty": 1
+    },
+    "rule": "null"
+   }
+  },
+  {
+   "id": "036:calc_level_for_xp:normal_boundaries_xp0",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 0,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "037:calc_level_for_xp:normal_boundaries_xp29",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 29,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "038:calc_level_for_xp:normal_boundaries_xp30",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "039:calc_level_for_xp:normal_boundaries_xp62",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 62,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "040:calc_level_for_xp:normal_boundaries_xp63",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 63,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "041:calc_level_for_xp:normal_boundaries_xp100",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 100,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "042:calc_level_for_xp:normal_boundaries_xp1371",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 1371,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "043:calc_level_for_xp:normal_boundaries_xp1372",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 1372,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "044:calc_level_for_xp:normal_boundaries_xp100000",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 100000,
+    "difficulty": 0
+   }
+  },
+  {
+   "id": "045:calc_level_for_xp:hard_boundaries_xp0",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 0,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "046:calc_level_for_xp:hard_boundaries_xp32",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 32,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "047:calc_level_for_xp:hard_boundaries_xp33",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 33,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "048:calc_level_for_xp:hard_boundaries_xp70",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 70,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "049:calc_level_for_xp:hard_boundaries_xp71",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 71,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "050:calc_level_for_xp:hard_boundaries_xp115",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 115,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "051:calc_level_for_xp:hard_boundaries_xp1933",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 1933,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "052:calc_level_for_xp:hard_boundaries_xp1934",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 1934,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "053:calc_level_for_xp:hard_boundaries_xp100000",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 100000,
+    "difficulty": 1
+   }
+  },
+  {
+   "id": "054:calc_level_for_xp:difficulty_0x101_xp30",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 257,
+    "rule": {}
+   }
+  },
+  {
+   "id": "055:calc_level_for_xp:difficulty_7_xp30",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 7,
+    "rule": {}
+   }
+  },
+  {
+   "id": "056:calc_level_for_xp:override5_xp30",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 0,
+    "rule": {
+     "0x180": 5
+    }
+   }
+  },
+  {
+   "id": "057:calc_level_for_xp:override5_hard_xp30",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 30,
+    "difficulty": 1,
+    "rule": {
+     "0x180": 5
+    }
+   }
+  },
+  {
+   "id": "058:calc_level_for_xp:rows_null",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 100,
+    "difficulty": 0,
+    "rows": "null"
+   }
+  },
+  {
+   "id": "059:calc_level_for_xp:synthetic_hardneg_xp65",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 65,
+    "difficulty": 1,
+    "rows": [
+     {
+      "XPToThisLevel": 0,
+      "XPToThisLevelHard": 0,
+      "AlcoholMax": 15,
+      "TrickCount": 0,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 30,
+      "XPToThisLevelHard": 33,
+      "AlcoholMax": 16,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 0,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 33,
+      "XPToThisLevelHard": -1,
+      "AlcoholMax": 17,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 37,
+      "XPToThisLevelHard": 44,
+      "AlcoholMax": 18,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 41,
+      "XPToThisLevelHard": 50,
+      "AlcoholMax": 19,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 4,
+      "SoulVariety": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": "060:calc_level_for_xp:synthetic_hardneg_xp70",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 70,
+    "difficulty": 1,
+    "rows": [
+     {
+      "XPToThisLevel": 0,
+      "XPToThisLevelHard": 0,
+      "AlcoholMax": 15,
+      "TrickCount": 0,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 30,
+      "XPToThisLevelHard": 33,
+      "AlcoholMax": 16,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 0,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 33,
+      "XPToThisLevelHard": -1,
+      "AlcoholMax": 17,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 37,
+      "XPToThisLevelHard": 44,
+      "AlcoholMax": 18,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 41,
+      "XPToThisLevelHard": 50,
+      "AlcoholMax": 19,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 4,
+      "SoulVariety": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": "061:calc_level_for_xp:synthetic_hardneg_xp71",
+   "runner": "calc_level_for_xp",
+   "inputs": {
+    "xp": 71,
+    "difficulty": 1,
+    "rows": [
+     {
+      "XPToThisLevel": 0,
+      "XPToThisLevelHard": 0,
+      "AlcoholMax": 15,
+      "TrickCount": 0,
+      "HandLimit": 2,
+      "LP": 0,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 30,
+      "XPToThisLevelHard": 33,
+      "AlcoholMax": 16,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 0,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 33,
+      "XPToThisLevelHard": -1,
+      "AlcoholMax": 17,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 37,
+      "XPToThisLevelHard": 44,
+      "AlcoholMax": 18,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 3,
+      "SoulVariety": 7
+     },
+     {
+      "XPToThisLevel": 41,
+      "XPToThisLevelHard": 50,
+      "AlcoholMax": 19,
+      "TrickCount": 0,
+      "HandLimit": 3,
+      "LP": 1,
+      "SoulCapacity": 4,
+      "SoulVariety": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": "062:get_cumulative_xp_table:real_normal",
+   "runner": "cumulative_xp_table",
+   "inputs": {
+    "difficulty": 0,
+    "rule": {}
+   }
+  },
+  {
+   "id": "063:get_cumulative_xp_table:real_hard",
+   "runner": "cumulative_xp_table",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {}
+   }
+  },
+  {
+   "id": "064:get_cumulative_xp_table:real_invalid7",
+   "runner": "cumulative_xp_table",
+   "inputs": {
+    "difficulty": 7,
+    "rule": {}
+   }
+  },
+  {
+   "id": "065:get_cumulative_xp_table:difficulty_0x101_hard_lowbyte",
+   "runner": "cumulative_xp_table",
+   "inputs": {
+    "difficulty": 257,
+    "rule": {}
+   }
+  },
+  {
+   "id": "066:get_cumulative_xp_table:real_hard_override5",
+   "runner": "cumulative_xp_table",
+   "inputs": {
+    "difficulty": 1,
+    "rule": {
+     "0x180": 5
+    }
+   }
+  },
+  {
+   "id": "067:get_cumulative_xp_table:real_override99",
+   "runner": "cumulative_xp_table",
+   "inputs": {
+    "difficulty": 0,
+    "rule": {
+     "0x180": 99
+    }
+   }
+  },
+  {
+   "id": "068:get_difficulty_preview:start",
+   "runner": "get_difficulty_preview",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300
+    },
+    "rule": {}
+   }
+  },
+  {
+   "id": "069:get_difficulty_preview:xp100_lvl4",
+   "runner": "get_difficulty_preview",
+   "inputs": {
+    "difficulty": 0,
+    "state": {
+     "total_xp": 100,
+     "level": 1,
+     "coin": 123
+    },
+    "rule": {}
+   }
+  },
+  {
+   "id": "070:get_difficulty_preview:hard_xp33_lvl2",
+   "runner": "get_difficulty_preview",
+   "inputs": {
+    "difficulty": 1,
+    "state": {
+     "total_xp": 33,
+     "level": 1,
+     "coin": 50
+    },
+    "rule": {}
+   }
+  },
+  {
+   "id": "071:get_difficulty_preview:difficulty_0x101",
+   "runner": "get_difficulty_preview",
+   "inputs": {
+    "difficulty": 257,
+    "state": {
+     "total_xp": 30,
+     "level": 1,
+     "coin": 50
+    },
+    "rule": {}
+   }
+  },
+  {
+   "id": "072:get_difficulty_preview:posinf_mult",
+   "runner": "get_difficulty_preview",
+   "inputs": {
+    "difficulty": 1,
+    "state": {
+     "total_xp": 37,
+     "level": 1,
+     "coin": 50
+    },
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": "inf"
+     }
+    }
+   }
+  },
+  {
+   "id": "073:get_difficulty_preview:hard_xp70_mult1.5",
+   "runner": "get_difficulty_preview",
+   "inputs": {
+    "difficulty": 1,
+    "state": {
+     "total_xp": 70,
+     "level": 1,
+     "coin": 50
+    },
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "074:apply_level_row:row6_full_f1ec0_flag0",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 7,
+     "alcohol_max_base": 35
+    },
+    "rule": {},
+    "row_index": 6
+   }
+  },
+  {
+   "id": "075:apply_level_row:exe_broadcast_flag_set",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "rule": {},
+    "row_index": 6
+   }
+  },
+  {
+   "id": "076:apply_level_row:exe_cached_1e8_update",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 7,
+     "alcohol_max_base": 35
+    },
+    "rule": {},
+    "row_index": 6
+   }
+  },
+  {
+   "id": "077:apply_level_row:alcohol_unchanged_still_sets_flag_broadcast",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 20,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "rule": {},
+    "row_index": 6
+   }
+  },
+  {
+   "id": "078:apply_level_row:flag1_calc_cached_unchanged",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 55,
+     "alcohol_max_base": 35
+    },
+    "rule": {},
+    "row_index": 6
+   }
+  },
+  {
+   "id": "079:apply_level_row:flag1_cached_changes_only_a0",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 10,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 7,
+     "alcohol_max_base": 35
+    },
+    "rule": {},
+    "row_index": 6
+   }
+  },
+  {
+   "id": "080:apply_level_row:synthetic_caps_row_fields",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 0,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "rule": {
+     "0xf8": 99
+    },
+    "row": {
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0,
+     "AlcoholMax": 150,
+     "TrickCount": 9,
+     "HandLimit": -2,
+     "LP": 5,
+     "SoulCapacity": 3,
+     "SoulVariety": 4
+    }
+   }
+  },
+  {
+   "id": "081:apply_level_row:synthetic_null_rule_caps",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 0,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "rule": "null",
+    "row": {
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0,
+     "AlcoholMax": 150,
+     "TrickCount": 9,
+     "HandLimit": -2,
+     "LP": 5,
+     "SoulCapacity": 3,
+     "SoulVariety": 4
+    }
+   }
+  },
+  {
+   "id": "082:apply_level_row:synthetic_caps_row_fields_flag0_f1ec0",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 0,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 5,
+     "alcohol_max_base": 10
+    },
+    "rule": {
+     "0xf8": 99
+    },
+    "row": {
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0,
+     "AlcoholMax": 150,
+     "TrickCount": 9,
+     "HandLimit": -2,
+     "LP": 5,
+     "SoulCapacity": 3,
+     "SoulVariety": 4
+    }
+   }
+  },
+  {
+   "id": "083:apply_level_row:synthetic_null_rule_flag1_f1ec0",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 12,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 5,
+     "alcohol_max_base": 10
+    },
+    "rule": "null",
+    "row": {
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0,
+     "AlcoholMax": 150,
+     "TrickCount": 9,
+     "HandLimit": -2,
+     "LP": 5,
+     "SoulCapacity": 3,
+     "SoulVariety": 4
+    }
+   }
+  },
+  {
+   "id": "084:apply_level_row:row1_f1ec0_flag0",
+   "runner": "apply_level_row",
+   "inputs": {
+    "state": {
+     "alcohol_max": 0,
+     "lp": 0,
+     "max_lp": 0,
+     "trick_count": 0,
+     "hand_limit": 0,
+     "soul_capacity": 0,
+     "soul_variety": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "rule": {},
+    "row": {
+     "XPToThisLevel": 0,
+     "XPToThisLevelHard": 0,
+     "AlcoholMax": 15,
+     "TrickCount": 0,
+     "HandLimit": 2,
+     "LP": 0,
+     "SoulCapacity": 3,
+     "SoulVariety": 7
+    }
+   }
+  },
+  {
+   "id": "085:add_battle_xp:xp50_level2_broadcast_sequence",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 50,
+    "rule": {}
+   }
+  },
+  {
+   "id": "086:add_battle_xp:xp150_level5_lp_gain_broadcast_sequence",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 150,
+    "rule": {}
+   }
+  },
+  {
+   "id": "087:add_battle_xp:xp50_flag_already1",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 50,
+    "rule": {}
+   }
+  },
+  {
+   "id": "088:add_battle_xp:huge_xp_saturate_broadcast_sequence",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 2000000000,
+    "rule": {}
+   }
+  },
+  {
+   "id": "089:add_battle_xp:hard_mult1.5_broadcast_sequence",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 25,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 1,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 10,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "090:add_battle_xp:final_level_forces_hard_broadcast_sequence",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 24,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 5,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 10,
+    "rule": {}
+   }
+  },
+  {
+   "id": "091:add_battle_xp:posinf_mult_hard_broadcast_sequence",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 37,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 1,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 10,
+    "rule": {
+     "modifiers": {
+      "XPMultiplier": "inf"
+     }
+    }
+   }
+  },
+  {
+   "id": "092:add_battle_xp:levelup_with_1ec0_a0_extra_broadcast_sequence",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 50,
+    "rule": {}
+   }
+  },
+  {
+   "id": "093:add_battle_xp:no_levelup_flag_0",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 5,
+    "rule": {}
+   }
+  },
+  {
+   "id": "094:add_battle_xp:earlyout_amount0_run7",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 7,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 0,
+    "rule": {}
+   }
+  },
+  {
+   "id": "095:add_battle_xp:earlyout_amount0_run0",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 0,
+    "rule": {}
+   }
+  },
+  {
+   "id": "096:add_battle_xp:earlyout_amount0_run7_flag1",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 7,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 0,
+    "rule": {}
+   }
+  },
+  {
+   "id": "097:add_battle_xp:earlyout_negative_amount_run7",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 7,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": -5,
+    "rule": {}
+   }
+  },
+  {
+   "id": "098:add_battle_xp:earlyout_table_null_xp50_run7",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 7,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 50,
+    "rule": {},
+    "rows": "null"
+   }
+  },
+  {
+   "id": "099:add_battle_xp:earlyout_table_null_xp50_run0",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 50,
+    "rule": {},
+    "rows": "null"
+   }
+  },
+  {
+   "id": "100:add_battle_xp:rows_nonnull_control",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 50,
+    "rule": {}
+   }
+  },
+  {
+   "id": "101:add_battle_xp:levelup_with_1ec0_cached_old7_base35_flag0",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 7,
+     "alcohol_max_base": 35
+    },
+    "amount": 50,
+    "rule": {}
+   }
+  },
+  {
+   "id": "102:add_battle_xp:levelup_flag1_f1ec0_cached_old7_base35",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 0,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 1,
+     "cached_alcohol_flag": 0,
+     "cached_alcohol": 7,
+     "alcohol_max_base": 35
+    },
+    "amount": 50,
+    "rule": {}
+   }
+  },
+  {
+   "id": "103:add_battle_xp:saturate_exact_intmax",
+   "runner": "add_battle_xp",
+   "inputs": {
+    "state": {
+     "total_xp": 2147483640,
+     "level": 1,
+     "coin": 300,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 15,
+     "difficulty": 0,
+     "current_game_level": 1,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 0,
+     "cached_alcohol_flag": 1,
+     "cached_alcohol": 0,
+     "alcohol_max_base": 0
+    },
+    "amount": 100,
+    "rule": {}
+   }
+  },
+  {
+   "id": "104:apply_coin_gained_multiplier:reward_0",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 0,
+    "mult_a": 2.0,
+    "mult_b": 3.0
+   }
+  },
+  {
+   "id": "105:apply_coin_gained_multiplier:reward_neg5",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": -5,
+    "mult_a": 2.0,
+    "mult_b": 3.0
+   }
+  },
+  {
+   "id": "106:apply_coin_gained_multiplier:reward_intmin",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": -2147483648,
+    "mult_a": 2.0,
+    "mult_b": 3.0
+   }
+  },
+  {
+   "id": "107:apply_coin_gained_multiplier:reward10_1_1",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 10,
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "108:apply_coin_gained_multiplier:reward10_1.5_2",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 10,
+    "mult_a": 1.5,
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "109:apply_coin_gained_multiplier:reward37_0.333_2.5",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 37,
+    "mult_a": 0.333,
+    "mult_b": 2.5
+   }
+  },
+  {
+   "id": "110:apply_coin_gained_multiplier:posinf_a",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 10,
+    "mult_a": "inf",
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "111:apply_coin_gained_multiplier:neginf_a",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 10,
+    "mult_a": "-inf",
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "112:apply_coin_gained_multiplier:nan_a",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 10,
+    "mult_a": "nan",
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "113:apply_coin_gained_multiplier:neg_a",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 10,
+    "mult_a": -3.0,
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "114:apply_coin_gained_multiplier:zero_a",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 10,
+    "mult_a": 0.0,
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "115:apply_coin_gained_multiplier:negzero_a",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 10,
+    "mult_a": -0.0,
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "116:apply_coin_gained_multiplier:tiny_a_subnormal",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 1,
+    "mult_a": 1.401298464e-45,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "117:apply_coin_gained_multiplier:reward_intmax_2_2",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 2147483647,
+    "mult_a": 2.0,
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "118:apply_coin_gained_multiplier:reward1_huge_b",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 1,
+    "mult_a": 1.0,
+    "mult_b": 3e+38
+   }
+  },
+  {
+   "id": "119:apply_coin_gained_multiplier:reward_intmax_tiny",
+   "runner": "apply_coin_gained_multiplier",
+   "inputs": {
+    "reward": 2147483647,
+    "mult_a": 1.401298464e-45,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "120:get_excess_alcohol:150_100",
+   "runner": "get_excess_alcohol",
+   "inputs": {
+    "fam": {
+     "alcohol": 150,
+     "alcohol_max": 100
+    }
+   }
+  },
+  {
+   "id": "121:get_excess_alcohol:100_150",
+   "runner": "get_excess_alcohol",
+   "inputs": {
+    "fam": {
+     "alcohol": 100,
+     "alcohol_max": 150
+    }
+   }
+  },
+  {
+   "id": "122:get_excess_alcohol:neg5_neg10",
+   "runner": "get_excess_alcohol",
+   "inputs": {
+    "fam": {
+     "alcohol": -5,
+     "alcohol_max": -10
+    }
+   }
+  },
+  {
+   "id": "123:get_excess_alcohol:intmax_neg1_wrap",
+   "runner": "get_excess_alcohol",
+   "inputs": {
+    "fam": {
+     "alcohol": 2147483647,
+     "alcohol_max": -1
+    }
+   }
+  },
+  {
+   "id": "124:get_excess_alcohol:intmin_1_wrap",
+   "runner": "get_excess_alcohol",
+   "inputs": {
+    "fam": {
+     "alcohol": -2147483648,
+     "alcohol_max": 1
+    }
+   }
+  },
+  {
+   "id": "125:get_excess_alcohol:equal",
+   "runner": "get_excess_alcohol",
+   "inputs": {
+    "fam": {
+     "alcohol": 42,
+     "alcohol_max": 42
+    }
+   }
+  },
+  {
+   "id": "126:is_fam_overkill:excess_eq_margin10",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 110,
+     "alcohol_max": 100
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {}
+   }
+  },
+  {
+   "id": "127:is_fam_overkill:excess_9",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 109,
+     "alcohol_max": 100
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {}
+   }
+  },
+  {
+   "id": "128:is_fam_overkill:byte120_nonzero",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 200,
+     "alcohol_max": 100
+    },
+    "player_status": {
+     "byte_0x120": 1
+    },
+    "rule": {}
+   }
+  },
+  {
+   "id": "129:is_fam_overkill:rule_margin15",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 114,
+     "alcohol_max": 100
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xec": 15
+    }
+   }
+  },
+  {
+   "id": "130:is_fam_overkill:rule_margin_neg_clamped1",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 101,
+     "alcohol_max": 100
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xec": -5
+    }
+   }
+  },
+  {
+   "id": "131:is_fam_overkill:rule_margin0_clamped1",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 100,
+     "alcohol_max": 100
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {
+     "0xec": 0
+    }
+   }
+  },
+  {
+   "id": "132:is_fam_overkill:fam_missing",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": null,
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": {}
+   }
+  },
+  {
+   "id": "133:is_fam_overkill:player_missing",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 200,
+     "alcohol_max": 100
+    },
+    "player_status": null,
+    "rule": {}
+   }
+  },
+  {
+   "id": "134:is_fam_overkill:rule_null_margin10",
+   "runner": "is_fam_overkill",
+   "inputs": {
+    "fam": {
+     "alcohol": 110,
+     "alcohol_max": 100
+    },
+    "player_status": {
+     "byte_0x120": 0
+    },
+    "rule": "null"
+   }
+  },
+  {
+   "id": "135:calc_victory_coin_reward:empty_all_level_fallback",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": null,
+    "player": null,
+    "level_multiplier": null,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": null
+   }
+  },
+  {
+   "id": "136:calc_victory_coin_reward:fam10_player5_level2",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 5
+    },
+    "level_multiplier": 2,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "137:calc_victory_coin_reward:fam10_player5_level_fallback",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 5
+    },
+    "level_multiplier": null,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "138:calc_victory_coin_reward:fam10_player5_partial_fallback",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 5
+    },
+    "level_multiplier": null,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "139:calc_victory_coin_reward:level_0",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 5
+    },
+    "level_multiplier": 0,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "140:calc_victory_coin_reward:level_neg3_clamp0",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 5
+    },
+    "level_multiplier": -3,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "141:calc_victory_coin_reward:overkill_true_rule",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 115,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 20
+    },
+    "level_multiplier": 2,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "142:calc_victory_coin_reward:overkill_edge_excess9",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 109,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 20
+    },
+    "level_multiplier": 2,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "143:calc_victory_coin_reward:overkill_blocked_byte120",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 115,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 20
+    },
+    "level_multiplier": 2,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 1
+    }
+   }
+  },
+  {
+   "id": "144:calc_victory_coin_reward:overkill_null_rule",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 115,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 20
+    },
+    "level_multiplier": 2,
+    "rule": "null",
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "145:calc_victory_coin_reward:overkill_rule_neg_margin_per",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 115,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 20
+    },
+    "level_multiplier": 2,
+    "rule": {
+     "0xec": -5,
+     "0xf0": -2
+    },
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "146:calc_victory_coin_reward:overkill_rule_big_margin",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 115,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 20
+    },
+    "level_multiplier": 2,
+    "rule": {
+     "0xec": 15,
+     "0xf0": 7
+    },
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "147:calc_victory_coin_reward:mult_1.5_2.0",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 5
+    },
+    "level_multiplier": 2,
+    "rule": {},
+    "mult_a": 1.5,
+    "mult_b": 2.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "148:calc_victory_coin_reward:mult_posinf_fallback",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 10,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": 5
+    },
+    "level_multiplier": 2,
+    "rule": {},
+    "mult_a": "inf",
+    "mult_b": 2.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "149:calc_victory_coin_reward:negative_alcohol",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": -10,
+     "alcohol_max": 100
+    },
+    "player": {
+     "alcohol": -5
+    },
+    "level_multiplier": 1,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "150:calc_victory_coin_reward:overflow_alc_sum_int32",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 2147483647,
+     "alcohol_max": 2147483647
+    },
+    "player": {
+     "alcohol": 2147483647
+    },
+    "level_multiplier": 2147483647,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "151:calc_victory_coin_reward:overflow_base_clamp_intmax",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": {
+     "alcohol": 1000000000,
+     "alcohol_max": 2000000000
+    },
+    "player": {
+     "alcohol": 1000000000
+    },
+    "level_multiplier": 3,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "152:calc_victory_coin_reward:fam_missing_player20",
+   "runner": "calc_victory_coin_reward",
+   "inputs": {
+    "fam": null,
+    "player": {
+     "alcohol": 20
+    },
+    "level_multiplier": 2,
+    "rule": {},
+    "mult_a": 1.0,
+    "mult_b": 1.0,
+    "player_status": {
+     "byte_0x120": 0
+    }
+   }
+  },
+  {
+   "id": "153:add_coin_helper:old100_to_50_gain",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 100,
+     "broadcast_flag": 0
+    },
+    "delta": -50,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "154:add_coin_helper:old100_to_0_coin_zero",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 100,
+     "broadcast_flag": 0
+    },
+    "delta": -100,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "155:add_coin_helper:old0_to_50_coin_earned",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 0,
+     "broadcast_flag": 0
+    },
+    "delta": 50,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "156:add_coin_helper:old50_to_80_nogain",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 50,
+     "broadcast_flag": 0
+    },
+    "delta": 30,
+    "broadcast_gain": false,
+    "rule": {}
+   }
+  },
+  {
+   "id": "157:add_coin_helper:noop_equal",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 50,
+     "broadcast_flag": 0
+    },
+    "delta": 0,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "158:add_coin_helper:old0_neg5_noop",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 0,
+     "broadcast_flag": 0
+    },
+    "delta": -5,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "159:add_coin_helper:old500_to_2000_cap999",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 500,
+     "broadcast_flag": 0
+    },
+    "delta": 1500,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "160:add_coin_helper:old999_to_2000_noop",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 999,
+     "broadcast_flag": 0
+    },
+    "delta": 1001,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "161:add_coin_helper:old0_to_0_noop",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 0,
+     "broadcast_flag": 0
+    },
+    "delta": 0,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "162:add_coin_helper:old100_neg10_to_0_coin_zero",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 100,
+     "broadcast_flag": 0
+    },
+    "delta": -110,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "163:add_coin_helper:rule_null_large_gain",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 100,
+     "broadcast_flag": 0
+    },
+    "delta": 1999999900,
+    "broadcast_gain": true,
+    "rule": "null"
+   }
+  },
+  {
+   "id": "164:add_coin_helper:flag_already1_no_oneshot",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 100,
+     "broadcast_flag": 1
+    },
+    "delta": -50,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "165:add_coin_helper:custom_cap100_old90_to150",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 90,
+     "broadcast_flag": 0
+    },
+    "delta": 60,
+    "broadcast_gain": true,
+    "rule": {
+     "0xe4": 100
+    }
+   }
+  },
+  {
+   "id": "166:add_coin_helper:old2147483647_to_intmax",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 2147483647,
+     "broadcast_flag": 0
+    },
+    "delta": 0,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "167:add_coin_helper:old0_to_neg10_noop_return",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 0,
+     "broadcast_flag": 0
+    },
+    "delta": -10,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "168:add_coin_helper:old0_to_intmin_noop_return",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 0,
+     "broadcast_flag": 0
+    },
+    "delta": -2147483648,
+    "broadcast_gain": true,
+    "rule": {}
+   }
+  },
+  {
+   "id": "169:add_coin_helper:old0_cap100_to_neg5_noop_return",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 0,
+     "broadcast_flag": 0
+    },
+    "delta": -5,
+    "broadcast_gain": true,
+    "rule": {
+     "0xe4": 100
+    }
+   }
+  },
+  {
+   "id": "170:add_coin_helper:old0_neg_cap100_to_5_noop_return",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 0,
+     "broadcast_flag": 0
+    },
+    "delta": 5,
+    "broadcast_gain": true,
+    "rule": {
+     "0xe4": -100
+    }
+   }
+  },
+  {
+   "id": "171:add_coin_helper:old50_neg_cap_to_0_store",
+   "runner": "add_coin",
+   "inputs": {
+    "state": {
+     "coin": 50,
+     "broadcast_flag": 0
+    },
+    "delta": -45,
+    "broadcast_gain": true,
+    "rule": {
+     "0xe4": -100
+    }
+   }
+  },
+  {
+   "id": "172:set_coin_wrapper:set_50_gain",
+   "runner": "set_coin",
+   "inputs": {
+    "state": {
+     "coin": 10
+    },
+    "value": 50,
+    "rule": {}
+   }
+  },
+  {
+   "id": "173:set_coin_wrapper:set_0_from_300_coin_zero",
+   "runner": "set_coin",
+   "inputs": {
+    "state": {
+     "coin": 300
+    },
+    "value": 0,
+    "rule": {}
+   }
+  },
+  {
+   "id": "174:set_coin_wrapper:set_neg5_clamp0",
+   "runner": "set_coin",
+   "inputs": {
+    "state": {
+     "coin": 50
+    },
+    "value": -5,
+    "rule": {}
+   }
+  },
+  {
+   "id": "175:set_coin_wrapper:set_cap_override",
+   "runner": "set_coin",
+   "inputs": {
+    "state": {
+     "coin": 900
+    },
+    "value": 5000,
+    "rule": {
+     "0xe4": 100
+    }
+   }
+  },
+  {
+   "id": "176:calc_drink_deck_bonus:empty",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "177:calc_drink_deck_bonus:single",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10,
+      "is_special": 0
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "178:calc_drink_deck_bonus:pair_equal",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "179:calc_drink_deck_bonus:triple_equal",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "180:calc_drink_deck_bonus:pair_odd_base_trunc",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 1
+     },
+     {
+      "alcohol": 1
+     },
+     {
+      "alcohol": 4
+     },
+     {
+      "alcohol": 0,
+      "is_special": 1
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "181:calc_drink_deck_bonus:pair_equal_special",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 5,
+      "is_special": 1
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "182:calc_drink_deck_bonus:quadruple_no_scale",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "183:calc_drink_deck_bonus:two_pairs_same2",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 20
+     },
+     {
+      "alcohol": 20
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "184:calc_drink_deck_bonus:null_component",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     null,
+     {
+      "alcohol": 10
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "185:calc_drink_deck_bonus:negative_pair",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": -10
+     },
+     {
+      "alcohol": -10
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "186:calc_drink_deck_bonus:zero_pair",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 0
+     },
+     {
+      "alcohol": 0
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "187:calc_drink_deck_bonus:special_mix_same2",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 1,
+      "is_special": 1
+     },
+     {
+      "alcohol": 2,
+      "is_special": 1
+     },
+     {
+      "alcohol": 2
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "188:calc_drink_deck_bonus:mult_1.5_2",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     }
+    ],
+    "mult_a": 1.5,
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "189:calc_drink_deck_bonus:mult_posinf_a_fallback",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     }
+    ],
+    "mult_a": "inf",
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "190:calc_drink_deck_bonus:mult_neg_a_fallback",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     }
+    ],
+    "mult_a": -2.0,
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "191:calc_drink_deck_bonus:mult_zero_a",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 10
+     }
+    ],
+    "mult_a": 0.0,
+    "mult_b": 2.0
+   }
+  },
+  {
+   "id": "192:calc_drink_deck_bonus:huge_bonus_clamp",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 1000000
+     },
+     {
+      "alcohol": 1000000
+     }
+    ],
+    "mult_a": 3e+38,
+    "mult_b": 3e+38
+   }
+  },
+  {
+   "id": "193:calc_drink_deck_bonus:sum_wrap_pair",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 2147483647
+     },
+     {
+      "alcohol": 2147483647
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "194:calc_drink_deck_bonus:sum_wrap_single",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 2147483647
+     },
+     {
+      "alcohol": 1
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "195:calc_drink_deck_bonus:special_byte_255",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 20,
+      "is_special": 255
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  },
+  {
+   "id": "196:calc_drink_deck_bonus:special_raw_256_byte0",
+   "runner": "calc_drink_deck_bonus",
+   "inputs": {
+    "components": [
+     {
+      "alcohol": 10
+     },
+     {
+      "alcohol": 20,
+      "is_special": 256
+     }
+    ],
+    "mult_a": 1.0,
+    "mult_b": 1.0
+   }
+  }
+ ]
+}
