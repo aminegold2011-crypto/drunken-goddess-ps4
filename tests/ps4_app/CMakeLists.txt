@@ -155,12 +155,12 @@ target_link_libraries(dg_ps4_movie_command_routing_tests PRIVATE
   dg_warnings
 )
 target_include_directories(dg_ps4_movie_command_routing_tests PRIVATE
-  "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
+  "\/../runtime"
 )
 target_compile_features(dg_ps4_movie_command_routing_tests PRIVATE cxx_std_17)
 set_target_properties(dg_ps4_movie_command_routing_tests PROPERTIES CXX_EXTENSIONS OFF)
 target_compile_definitions(dg_ps4_movie_command_routing_tests PRIVATE
-  DG_MOVIE_ROUTING_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+  DG_MOVIE_ROUTING_TEST_REPO_ROOT="\/../.."
 )
 if(MSVC)
   target_compile_options(dg_ps4_movie_command_routing_tests PRIVATE /W4 /utf-8)
@@ -186,12 +186,12 @@ target_link_libraries(dg_boot_logo_av_integration_tests PRIVATE
   dg_warnings
 )
 target_include_directories(dg_boot_logo_av_integration_tests PRIVATE
-  "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
+  "\/../runtime"
 )
 target_compile_features(dg_boot_logo_av_integration_tests PRIVATE cxx_std_17)
 set_target_properties(dg_boot_logo_av_integration_tests PROPERTIES CXX_EXTENSIONS OFF)
 target_compile_definitions(dg_boot_logo_av_integration_tests PRIVATE
-  DG_BOOT_LOGO_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+  DG_BOOT_LOGO_TEST_REPO_ROOT="\/../.."
 )
 if(MSVC)
   target_compile_options(dg_boot_logo_av_integration_tests PRIVATE /W4 /utf-8)
@@ -200,6 +200,38 @@ else()
 endif()
 if(NOT DG_TARGET_PS4)
   add_test(NAME dg_boot_logo_av_integration_tests COMMAND dg_boot_logo_av_integration_tests)
+endif()
+
+# fix05 helper review (agent-48): end-to-end A/V playback parity harness on the
+# merged tree (Ps4VideoPresenter + VideoService + MovieAudioPlayback +
+# Ps4AudioOutClock + OpenH264 decode hook + RuntimeEngine boot logo path) with
+# the real original shipping movies. Env-gated by DG_VIDEO_ORIGINAL_DIR and
+# DG_FIX05_AV_PARITY_DIR (FFmpeg goldens from
+# tools/video/fix05_agent48_av_parity.py) so default CTest runs skip cleanly
+# without originals.
+add_executable(dg_fix05_av_parity_tests fix05_av_parity_tests.cpp)
+target_link_libraries(dg_fix05_av_parity_tests PRIVATE
+  dg_ps4_app
+  dg_ui
+  dg_render
+  dg_video_runtime
+  dg_warnings
+)
+target_include_directories(dg_fix05_av_parity_tests PRIVATE
+  "\/../runtime"
+)
+target_compile_features(dg_fix05_av_parity_tests PRIVATE cxx_std_17)
+set_target_properties(dg_fix05_av_parity_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_fix05_av_parity_tests PRIVATE
+  DG_BOOT_LOGO_TEST_REPO_ROOT="\/../.."
+)
+if(MSVC)
+  target_compile_options(dg_fix05_av_parity_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_fix05_av_parity_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_fix05_av_parity_tests COMMAND dg_fix05_av_parity_tests)
 endif()
 
 # p91 host entry-flow test: drives RuntimeEngine through the same per-frame
