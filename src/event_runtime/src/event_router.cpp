@@ -445,7 +445,7 @@ RouteCategory EventRouter::dispatch(const story::OutputEvent& event) {
   switch (category) {
     case RouteCategory::Dialogue:
     case RouteCategory::Wait:
-      if (dialogue_ == nullptr) {
+      if (dialogue_ == nullptr || !dialogue_->accepts_dialogue_event(event)) {
         mark_unrouted();
       } else {
         dialogue_->on_dialogue_event(event);
@@ -490,7 +490,8 @@ RouteCategory EventRouter::dispatch(const story::OutputEvent& event) {
     case RouteCategory::Movie:
     case RouteCategory::System:
     case RouteCategory::Ui:
-      if (presentation_ == nullptr) {
+      if (presentation_ == nullptr ||
+          !presentation_->accepts_presentation_event(category, event)) {
         mark_unrouted();
       } else {
         presentation_->on_presentation_event(category, event);
