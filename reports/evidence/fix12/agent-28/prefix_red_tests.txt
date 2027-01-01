@@ -1,0 +1,131 @@
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:462: std::string(rig.machine.top_name()) == std::string("BustBoth") (got PlayDrinkToBoard vs BustBoth)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:463: ctx.active_state == StateIndex::BustBoth
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:464: runner->aborted().size() == static_cast<std::size_t>(1) (got 3 vs 1)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:470: trace_has(ctx, "script_abort_handler", "BustBoth", "K2_EndAbility @10")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:472: !trace_has(ctx, "script_command", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:473: !trace_has(ctx, "victory_coin", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:474: !trace_has(ctx, "add_coin", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:475: !trace_has(ctx, "restart_main_game", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:476: !has_transition(ctx, "T27")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:480: !rig.presentation->has("hide_widget", "WB_MainGame")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:489: std::string(rig.machine.top_name()) == std::string("BustBartender") (got ChoiseSkillItem vs BustBartender)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:491: ctx.active_state == StateIndex::BustBartender
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:498: trace_has(ctx, "script_abort_handler", "BustBartender", "PopExecutionFlow")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:501: !trace_has(ctx, "script_command", "BustBartender")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:502: trace_count(ctx, "victory_coin", "BustBartender") == 0 (got 1 vs 0)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:503: trace_count(ctx, "add_coin", "BustBartender") == 0 (got 1 vs 0)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:504: !trace_has(ctx, "wait_delay", "BustBartender")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:505: !trace_has(ctx, "coin_ui", "BustBartender")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:506: !has_transition(ctx, "T26")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:508: ctx.last_bust_transition.empty()
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:510: !rig.presentation->has("hide_widget", "WB_MainGame")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1485: top_name(rig) == std::string("BustBoth") (got PlayDrinkToBoard vs BustBoth)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1486: done.active_state == StateIndex::BustBoth
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1488: trace_has(done, "script_abort_handler", "BustBoth", "K2_EndAbility @10")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1491: !trace_has(done, "script_command", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1492: !trace_has(done, "victory_coin", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1493: !trace_has(done, "add_coin", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1494: !trace_has(done, "restart_main_game", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1495: !trace_has(done, "start_game_phase", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1496: !trace_has(done, "transition", "BustBoth")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1497: rig.progress->coin() == coin_before_abort (got 128 vs 5)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1498: rig.progress->coin() == 5 (got 128 vs 5)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1499: done.last_coin_delta == 0 (got 123 vs 0)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1502: !rig.presentation->has("hide_widget", "WB_MainGame")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1506: rig.scripts->completed().empty()
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1679: top_name(rig) == std::string("BustBartender") (got ChoiseSkillItem vs BustBartender)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1680: done.active_state == StateIndex::BustBartender
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1682: trace_has(done, "script_abort_handler", "BustBartender", "PopExecutionFlow")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1685: !trace_has(done, "script_command", "BustBartender")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1686: trace_count(done, "victory_coin", "BustBartender") == 0 (got 1 vs 0)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1687: trace_count(done, "add_coin", "BustBartender") == 0 (got 1 vs 0)
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1688: !trace_has(done, "wait_delay", "BustBartender")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1689: !trace_has(done, "coin_ui", "BustBartender")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1690: !trace_has(done, "send_event", "BustBartender", "Turn.End")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1691: !trace_has(done, "transition", "BustBartender")
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1695: done.last_bust_transition.empty()
+    FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_results.cpp:1696: !rig.presentation->has("hide_widget", "WB_MainGame")
+Running 41 dg_gameplay_session tests
+[ RUN  ] fix12_story_runner_executes_battle_lose_with_remain_life_args
+[  OK  ] fix12_story_runner_executes_battle_lose_with_remain_life_args
+[ RUN  ] fix12_story_runner_executes_event_020_and_game_over
+[  OK  ] fix12_story_runner_executes_event_020_and_game_over
+[ RUN  ] fix12_bust_player_story_runner_args_and_t25
+[  OK  ] fix12_bust_player_story_runner_args_and_t25
+[ RUN  ] fix12_bust_player_t23_waits_for_on_completed_and_on_aborted
+[  OK  ] fix12_bust_player_t23_waits_for_on_completed_and_on_aborted
+[ RUN  ] fix12_result_scripts_missing_fault_routes_to_abort_without_commands
+[ FAIL ] fix12_result_scripts_missing_fault_routes_to_abort_without_commands (21 failed checks)
+[ RUN  ] fix12_bust_player_rng_coin_flip_deterministic_and_overridable
+[  OK  ] fix12_bust_player_rng_coin_flip_deterministic_and_overridable
+[ RUN  ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner
+[  OK  ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner
+[ RUN  ] fix12_story_runner_evaluates_conditions_from_runtime_state
+[  OK  ] fix12_story_runner_evaluates_conditions_from_runtime_state
+[ RUN  ] r15_full_round_scenario_golden
+[  OK  ] r15_full_round_scenario_golden
+[ RUN  ] r15_reduce_alcohol_primary_and_secondary_flow
+[  OK  ] r15_reduce_alcohol_primary_and_secondary_flow
+[ RUN  ] r15_custom_deck_and_first_cheers
+[  OK  ] r15_custom_deck_and_first_cheers
+[ RUN  ] r15_coin_flip_branches
+[  OK  ] r15_coin_flip_branches
+[ RUN  ] r15_cheer_bust_routing_player
+[  OK  ] r15_cheer_bust_routing_player
+[ RUN  ] r15_cheer_bust_routing_bartender_and_both
+[  OK  ] r15_cheer_bust_routing_bartender_and_both
+[ RUN  ] r15_bust_player_decision_branches
+[  OK  ] r15_bust_player_decision_branches
+[ RUN  ] r15_game_over_growth_and_navigation
+[  OK  ] r15_game_over_growth_and_navigation
+[ RUN  ] r15_progress_add_battle_xp_recovered_semantics
+[  OK  ] r15_progress_add_battle_xp_recovered_semantics
+[ RUN  ] r15_ending_family_flows
+[  OK  ] r15_ending_family_flows
+[ RUN  ] r15_pause_menu_block_and_open
+[  OK  ] r15_pause_menu_block_and_open
+[ RUN  ] p86_recovered_victory_coin_default_in_session
+[  OK  ] p86_recovered_victory_coin_default_in_session
+[ RUN  ] fix12_cheer_overkill_wiring_states_hooks_and_observer
+[  OK  ] fix12_cheer_overkill_wiring_states_hooks_and_observer
+[ RUN  ] fix12_bust_both_draw_coin_flow_deferred
+[ FAIL ] fix12_bust_both_draw_coin_flow_deferred (14 failed checks)
+[ RUN  ] fix12_bustbartender_result_lifecycle_and_script_choice
+[ FAIL ] fix12_bustbartender_result_lifecycle_and_script_choice (12 failed checks)
+[ RUN  ] r15_map_entry_new_game_sync_and_trace
+[  OK  ] r15_map_entry_new_game_sync_and_trace
+[ RUN  ] r15_map_entry_new_game_deferred_async
+[  OK  ] r15_map_entry_new_game_deferred_async
+[ RUN  ] r15_map_entry_continue_and_direct_branches
+[  OK  ] r15_map_entry_continue_and_direct_branches
+[ RUN  ] r15_install_and_enter_state_entrypoints
+[  OK  ] r15_install_and_enter_state_entrypoints
+[ RUN  ] r15_play_drink_to_board_cancel_reroll_accept
+[  OK  ] r15_play_drink_to_board_cancel_reroll_accept
+[ RUN  ] r15_trick_card_and_glass_selection
+[  OK  ] r15_trick_card_and_glass_selection
+[ RUN  ] r15_select_glass_bartender_branches
+[  OK  ] r15_select_glass_bartender_branches
+[ RUN  ] r15_selected_glass_both_turn_end_and_cheer_pop
+[  OK  ] r15_selected_glass_both_turn_end_and_cheer_pop
+[ RUN  ] r15_suggest_change_rules_paths
+[  OK  ] r15_suggest_change_rules_paths
+[ RUN  ] r15_draw_card_and_choice_skill_item
+[  OK  ] r15_draw_card_and_choice_skill_item
+[ RUN  ] r15_evidence_state_table_matches_b05_json
+[  OK  ] r15_evidence_state_table_matches_b05_json
+[ RUN  ] r15_evidence_transition_table_matches_b05_json
+[  OK  ] r15_evidence_transition_table_matches_b05_json
+[ RUN  ] r15_names_enums_and_state_factories
+[  OK  ] r15_names_enums_and_state_factories
+[ RUN  ] r15_map_entry_option_parser
+[  OK  ] r15_map_entry_option_parser
+[ RUN  ] r15_memory_services
+[  OK  ] r15_memory_services
+[ RUN  ] r15_default_policies_and_rig_merge
+[  OK  ] r15_default_policies_and_rig_merge
+[ RUN  ] r15_title_handoff_helpers
+[  OK  ] r15_title_handoff_helpers
+[ RUN  ] r15_trace_format_and_hash
+[  OK  ] r15_trace_format_and_hash
+Summary: 38/41 tests passed, 47 failed checks
