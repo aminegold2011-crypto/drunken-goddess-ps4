@@ -1,0 +1,249 @@
+{
+  "schema": "dgps4.p93.agent24.staging-payload-audit/1",
+  "generated_utc": "2027-01-01T00:24:29Z",
+  "tool": "tools/ps4/p93/agent24/audit_staging_payload_agent24.py",
+  "mode": "extract",
+  "root": "C:\\dgps4-a30\\work\\p93_a59_final\\build\\package-work\\extract\\uroot",
+  "contract": {
+    "path": "C:\\dgps4-a30\\work\\p93\\agent24_audit\\contract_default.json",
+    "sha256": "e463c1da73f4491739115d10bf5e654bb13f8876a72cc63fc937eecc5a75f716",
+    "schema": "dgps4.p93.agent24.staging-payload-contract/2"
+  },
+  "validator": "C:\\dgps4-a30\\work\\p93\\agent24_audit\\validate_sb.py",
+  "pass": true,
+  "summary": {
+    "checks_total": 32,
+    "checks_passed": 32,
+    "checks_failed": 0,
+    "files_total": 422,
+    "expected_required_files": 421,
+    "generated_allowed_present": [
+      "sce_sys/keystone"
+    ],
+    "extras_present": 321,
+    "extras_expected": 321,
+    "extras_total_bytes": 191388946,
+    "extras_expected_bytes": 191388946,
+    "asset_core_present": 96,
+    "asset_core_expected": 96,
+    "assets_total_bytes": 2564321471,
+    "assets_expected_bytes": 2564321471,
+    "movies_loose_ok": 85,
+    "movies_bundle_ok": 85,
+    "movies_expected": 85,
+    "movie_bytes_loose": 118386369,
+    "movie_bytes_bundle": 118386369,
+    "boot_files_ok": 3,
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "manifest_bytes": 292017,
+    "manifest_copies_identical": true,
+    "manifest_classification": "known-regenerated",
+    "shader_manifest_info": {
+      "expected_contract_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "expected_contract_lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "target": "base",
+      "gnm_target_mode": 1,
+      "entries": 7,
+      "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "lf_bytes": 2954,
+      "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "crlf_bytes": 3059,
+      "matched_variant": "CRLF",
+      "lf_expected_ok": true
+    },
+    "assets_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "packs_ok": 10,
+    "packs_expected": 10,
+    "elapsed_seconds": 10.0
+  },
+  "checks": [
+    {
+      "id": "inventory.symlinks",
+      "ok": true,
+      "detail": "symlinks/junctions=0 (must be 0)"
+    },
+    {
+      "id": "inventory.nonregular",
+      "ok": true,
+      "detail": "non-regular files=0 (must be 0)"
+    },
+    {
+      "id": "inventory.missing",
+      "ok": true,
+      "detail": "missing expected files=0 (expected 421)"
+    },
+    {
+      "id": "inventory.unexpected",
+      "ok": true,
+      "detail": "unexpected files=0 (allowed=422)"
+    },
+    {
+      "id": "inventory.total_files",
+      "ok": true,
+      "detail": "total files=422 expected=422 (required=421 + allowed_generated_present=1)"
+    },
+    {
+      "id": "extras.inventory",
+      "ok": true,
+      "detail": "extras present=321/321 prefix_counts={'analysis': 184, 'assets': 8, 'data': 43, 'movies': 86}"
+    },
+    {
+      "id": "inventory.asset_core",
+      "ok": true,
+      "detail": "asset core files present=96/96 (1 manifest + 10 packs + 85 bundle videos)"
+    },
+    {
+      "id": "core.required_present",
+      "ok": true,
+      "detail": "core app files present=4/4 mode=extract allowed_generated_present=['sce_sys/keystone']"
+    },
+    {
+      "id": "manifest.copies_present",
+      "ok": true,
+      "detail": "manifest copies present=3/3"
+    },
+    {
+      "id": "manifest.copies_identical",
+      "ok": true,
+      "detail": "distinct (bytes,sha256) among 3 copies=1"
+    },
+    {
+      "id": "manifest.not_stale_action",
+      "ok": true,
+      "detail": "uniform720 semantics / stale action-policy rejection"
+    },
+    {
+      "id": "manifest.schema_policy",
+      "ok": true,
+      "detail": "schema/policy/required keys ok"
+    },
+    {
+      "id": "manifest.source_manifest",
+      "ok": true,
+      "detail": "source_manifest pins match"
+    },
+    {
+      "id": "manifest.summary",
+      "ok": true,
+      "detail": "summary invariants match"
+    },
+    {
+      "id": "manifest.videos_semantics",
+      "ok": true,
+      "detail": "video entries audited=85 field mismatches=0"
+    },
+    {
+      "id": "manifest.pack_digest",
+      "ok": true,
+      "detail": "recomputed pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa expected=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "id": "manifest.payload_bytes",
+      "ok": true,
+      "detail": "sum(video output bytes)=118386369 expected=118386369 summary.output_bytes=118386369"
+    },
+    {
+      "id": "manifest.parsed",
+      "ok": true,
+      "detail": "primary=analysis/video/prepared_movies_manifest.json bytes=292017 sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f classification=known-regenerated"
+    },
+    {
+      "id": "extras.payloads",
+      "ok": true,
+      "detail": "extras payload pins matched=321/321 mismatches=0"
+    },
+    {
+      "id": "extras.total_bytes",
+      "ok": true,
+      "detail": "extras actual bytes=191388946 expected=191388946"
+    },
+    {
+      "id": "extras.boot_files",
+      "ok": true,
+      "detail": "boot files matching pins=3/3"
+    },
+    {
+      "id": "movies.loose_payloads",
+      "ok": true,
+      "detail": "loose movies ok=85/85 bytes=118386369 expected_bytes=118386369"
+    },
+    {
+      "id": "movies.bundle_payloads",
+      "ok": true,
+      "detail": "bundle movies ok=85/85 bytes=118386369 expected_bytes=118386369"
+    },
+    {
+      "id": "movies.total_bytes",
+      "ok": true,
+      "detail": "loose+bundle actual=236772738 expected=236772738"
+    },
+    {
+      "id": "shaders.files",
+      "ok": true,
+      "detail": "shader files matching pins=7/7"
+    },
+    {
+      "id": "shaders.validate_sb",
+      "ok": true,
+      "detail": "validate_sb parsed=7/7 errors=0"
+    },
+    {
+      "id": "shaders.manifest",
+      "ok": true,
+      "detail": "regenerated manifest lf_sha=456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073 crlf_sha=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 expected=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 matched=CRLF"
+    },
+    {
+      "id": "assets.manifest_file",
+      "ok": true,
+      "detail": "assets/manifest.json bytes=1131680 sha256=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953 expected=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    },
+    {
+      "id": "assets.manifest_semantics",
+      "ok": true,
+      "detail": "asset manifest packs/entries semantic mismatches=0"
+    },
+    {
+      "id": "assets.packs",
+      "ok": true,
+      "detail": "packs matching pins=10/10 bytes=2444803422 expected_bytes=2444803422"
+    },
+    {
+      "id": "assets.total_bytes",
+      "ok": true,
+      "detail": "asset core bytes(manifest+packs+bundle videos)=2564321471 expected=2564321471"
+    },
+    {
+      "id": "core.files_nonempty",
+      "ok": true,
+      "detail": "core required files non-empty=4/4"
+    }
+  ],
+  "diffs": {
+    "core.files_info": [
+      {
+        "path": "eboot.bin",
+        "present": true,
+        "bytes": 6786192,
+        "sha256": "75457076f277c82b21415879c6d7fe49c24879d586d97316d5db11254c000436"
+      },
+      {
+        "path": "sce_sys/about/right.sprx",
+        "present": true,
+        "bytes": 102864,
+        "sha256": "e3416f9c6152276b494982baf7b65ebcd8052274ffc42f95a776318022842b64"
+      },
+      {
+        "path": "sce_module/libc.prx",
+        "present": true,
+        "bytes": 52800,
+        "sha256": "39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6"
+      },
+      {
+        "path": "sce_module/libSceFios2.prx",
+        "present": true,
+        "bytes": 52816,
+        "sha256": "3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01"
+      }
+    ]
+  }
+}

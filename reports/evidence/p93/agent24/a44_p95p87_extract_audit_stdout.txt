@@ -1,0 +1,34 @@
+PASS: extract tree C:\dgps4-a30\work\p93_a44_final_p95p87\build\package-work\extract\uroot
+checks=32/32 files=422 extras=321/321 movies_loose=85/85 movies_bundle=85/85 boot=3/3 manifest_sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f manifest_bytes=292017 manifest_class=known-regenerated
+  [PASS] inventory.symlinks: symlinks/junctions=0 (must be 0)
+  [PASS] inventory.nonregular: non-regular files=0 (must be 0)
+  [PASS] inventory.missing: missing expected files=0 (expected 421)
+  [PASS] inventory.unexpected: unexpected files=0 (allowed=422)
+  [PASS] inventory.total_files: total files=422 expected=422 (required=421 + allowed_generated_present=1)
+  [PASS] extras.inventory: extras present=321/321 prefix_counts={'analysis': 184, 'assets': 8, 'data': 43, 'movies': 86}
+  [PASS] inventory.asset_core: asset core files present=96/96 (1 manifest + 10 packs + 85 bundle videos)
+  [PASS] core.required_present: core app files present=4/4 mode=extract allowed_generated_present=['sce_sys/keystone']
+  [PASS] manifest.copies_present: manifest copies present=3/3
+  [PASS] manifest.copies_identical: distinct (bytes,sha256) among 3 copies=1
+  [PASS] manifest.not_stale_action: uniform720 semantics / stale action-policy rejection
+  [PASS] manifest.schema_policy: schema/policy/required keys ok
+  [PASS] manifest.source_manifest: source_manifest pins match
+  [PASS] manifest.summary: summary invariants match
+  [PASS] manifest.videos_semantics: video entries audited=85 field mismatches=0
+  [PASS] manifest.pack_digest: recomputed pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa expected=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
+  [PASS] manifest.payload_bytes: sum(video output bytes)=118386369 expected=118386369 summary.output_bytes=118386369
+  [PASS] manifest.parsed: primary=analysis/video/prepared_movies_manifest.json bytes=292017 sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f classification=known-regenerated
+  [PASS] extras.payloads: extras payload pins matched=321/321 mismatches=0
+  [PASS] extras.total_bytes: extras actual bytes=191388946 expected=191388946
+  [PASS] extras.boot_files: boot files matching pins=3/3
+  [PASS] movies.loose_payloads: loose movies ok=85/85 bytes=118386369 expected_bytes=118386369
+  [PASS] movies.bundle_payloads: bundle movies ok=85/85 bytes=118386369 expected_bytes=118386369
+  [PASS] movies.total_bytes: loose+bundle actual=236772738 expected=236772738
+  [PASS] shaders.files: shader files matching pins=7/7
+  [PASS] shaders.validate_sb: validate_sb parsed=7/7 errors=0
+  [PASS] shaders.manifest: regenerated manifest lf_sha=456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073 crlf_sha=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 expected=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 matched=CRLF
+  [PASS] assets.manifest_file: assets/manifest.json bytes=1131680 sha256=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953 expected=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953
+  [PASS] assets.manifest_semantics: asset manifest packs/entries semantic mismatches=0
+  [PASS] assets.packs: packs matching pins=10/10 bytes=2444803422 expected_bytes=2444803422
+  [PASS] assets.total_bytes: asset core bytes(manifest+packs+bundle videos)=2564321471 expected=2564321471
+  [PASS] core.files_nonempty: core required files non-empty=4/4
