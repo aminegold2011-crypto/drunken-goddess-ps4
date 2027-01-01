@@ -1721,3 +1721,98 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(rig.scripts->completed().empty());
     }
 }
+
+DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
+    {
+        // Ending_01 shows WB_GameOver directly without a GameOver state
+        // transition (fix12 F7). The widget's On Retry/On Title handlers
+        // (WB_GameOver UMG bytecode 3956/4116) must stay live: G10 fade ->
+        // reset -> save -> bStartNewGame -> OpenLevel(LV_Sandbox_MainGame).
+        Rig rig;
+        rig.progress->set_lp(1);
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.session.enter_ending(rig.machine, 1);
+        rig.step();
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));
+        DG_CHECK_EQ(rig.progress->save_count(), 0);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(ctx.level_exited);
+        DG_CHECK(rig.progress->b_start_new_game());
+        DG_CHECK_EQ(rig.progress->get_lp(), 3);
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_01",
+                           "On Retry WB_Choise right button fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "Ending_01",
+                           "K[40] @1252 lp=3"));
+        DG_CHECK(trace_has(ctx, "async_save_data", "Ending_01",
+                           "K[42] @1324 AsyncSaveData"));
+        DG_CHECK(trace_has(ctx, "set_b_start_new_game", "Ending_01",
+                           "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
+                           "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            const MemoryMapNavigationService::Request& req =
+                rig.navigation->requests()[0];
+            DG_CHECK_EQ(req.map_path,
+                        std::string("/Game/Bacchus/Maps/Sandbox/MainGame/"
+                                    "LV_Sandbox_MainGame"));
+            DG_CHECK(req.absolute);
+            DG_CHECK_EQ(req.options, std::string("From=NewGame?"));
+        }
+        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
+    }
+    {
+        // Ending_01 On Title (G11): fade, navigation to Boot, clear, no reset/save.
+        Rig rig;
+        rig.progress->set_lp(1);
+        rig.session.enter_ending(rig.machine, 1);
+        rig.step();
+        rig.push(session_events::kGameOverTitle);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(ctx.level_exited);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->save_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 1);
+        DG_CHECK(!rig.progress->b_start_new_game());
+        DG_CHECK(trace_has(ctx, "gameover_title", "Ending_01",
+                           "On Title WB_Choise left button fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
+                           "to=Boot G11 options=From=Menu?"));
+        DG_CHECK(!trace_has(ctx, "gameover_retry", "Ending_01"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            const MemoryMapNavigationService::Request& req =
+                rig.navigation->requests()[0];
+            DG_CHECK_EQ(req.map_path, std::string("/Game/Bacchus/Maps/Boot.Boot"));
+            DG_CHECK(req.absolute);
+            DG_CHECK_EQ(req.options, std::string("From=Menu?"));
+        }
+        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
+    }
+    {
+        // Ending_02 inherits the WB_GameOver widget flow (Q2 hypothesis) and
+        // must route the same widget events.
+        Rig rig;
+        rig.session.enter_ending(rig.machine, 2);
+        rig.step();
+        DG_CHECK_EQ(top_name(rig), std::string("Ending_02"));
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(ctx.level_exited);
+        DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_02",
+                           "On Retry WB_Choise right button fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_02",
+                           "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+    }
+}
