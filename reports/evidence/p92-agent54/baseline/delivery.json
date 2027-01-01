@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "label": "baseline-20ad5406",
+  "generated_utc": "2026-12-30T17:26:40Z",
+  "artifacts_dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p92-baseline-artifacts",
+  "tree": {
+    "head": "20ad5406c69a530dd7d48cb55086854796d623eb",
+    "branch": "HEAD",
+    "subject": "wip(p28): integrate wave-5 runtime modules, helper slices, real-flow telemetry + GNM presenter",
+    "status_short": []
+  },
+  "artifacts": {
+    "elf": {
+      "name": "drunken_goddess.elf",
+      "bytes": 4418088,
+      "sha256": "abc48516240509c0c35aa314f74b06286d8d395c4983f439eceda750075ce17d"
+    },
+    "oelf": {
+      "name": "drunken_goddess.oelf",
+      "bytes": 4538696,
+      "sha256": "c4965728b2be09e3660197942c7e26d6f42ea699146d25ed1e7e378883e8a82b"
+    },
+    "eboot": {
+      "name": "drunken_goddess.eboot.bin",
+      "bytes": 3325024,
+      "sha256": "376cbb4e35837e4659d2520a7393335daf39ac77be39b1868d9afb7130e92f87"
+    },
+    "pkg": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 6619136,
+      "sha256": "e2434b911a8b8001519b38121feb3884d51599d487ca20aae2085a9b9b2d4c5c"
+    }
+  },
+  "build_info": {
+    "openorbis_version": "unknown",
+    "openorbis_sha256": "unknown",
+    "toolchain_root": "/c/Users/RDP/AppData/Local/Temp/opencode/p92-toolchain/extract/OpenOrbis/PS4Toolchain",
+    "host": "MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64",
+    "platform_tools": "windows",
+    "compiler": "clang version 20.1.8",
+    "linker": "LLD 20.1.8 (compatible with GNU linkers)",
+    "cmake": "cmake version 3.31.6",
+    "cmake_generator": "Ninja",
+    "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+    "title_id": "DGOD00001",
+    "title": "Drunken Goddess Reflux",
+    "version": "1.00",
+    "pkgtool_compat_libdir": "none",
+    "dotnet_roll_forward": "Major",
+    "dotnet_globalization_invariant": "1",
+    "render_ps4_gnm": "ON",
+    "gnm_backend": "opengnm",
+    "psbc_bytes": "91384437",
+    "psbc_sha256": "b962a086bbe9ef466c93918a61ecc1ccf8ac5dbbc6be91b74f8567d1dc572dcf",
+    "libopengnm_bytes": "440932",
+    "libopengnm_sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "shader_sb_count": "7",
+    "shaders_console_path": "/app0/assets/shaders",
+    "elf_bytes": "4418088",
+    "elf_sha256": "abc48516240509c0c35aa314f74b06286d8d395c4983f439eceda750075ce17d",
+    "oelf_bytes": "4538696",
+    "oelf_sha256": "c4965728b2be09e3660197942c7e26d6f42ea699146d25ed1e7e378883e8a82b",
+    "eboot_bytes": "3325024",
+    "eboot_sha256": "376cbb4e35837e4659d2520a7393335daf39ac77be39b1868d9afb7130e92f87",
+    "pkg_bytes": "6619136",
+    "pkg_sha256": "e2434b911a8b8001519b38121feb3884d51599d487ca20aae2085a9b9b2d4c5c",
+    "pkg_validate_ok_checks": "28",
+    "packaging": "ok"
+  },
+  "sha256sums": {
+    "entries": 21,
+    "mismatches": [],
+    "missing_files": [],
+    "unlisted_core": []
+  },
+  "shaders": {
+    "manifest_entries": 7,
+    "staged_sb": 7,
+    "errors": []
+  },
+  "package": {
+    "ok_lines": 28,
+    "fail_lines": 0,
+    "reported": "28"
+  },
+  "gnm_build": {
+    "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p92-logs\\baseline-gnm-build.log",
+    "gnm_enabled_marker": true,
+    "shader_manifest_mentioned": true,
+    "complete_line": true,
+    "pkg_checks_reported": 28
+  },
+  "host": {
+    "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p92-logs\\baseline-host-build.log",
+    "ctest_total": 162,
+    "ctest_failed": 0,
+    "build_failed_marker": false,
+    "exit_marker_zero": false,
+    "all_passed": true
+  },
+  "checks": [
+    {
+      "name": "core_files_present",
+      "ok": true,
+      "detail": "present=8 missing=none"
+    },
+    {
+      "name": "sha256sums_integrity",
+      "ok": true,
+      "detail": "entries=21 mismatches=0 missing=0 unlisted_core=none"
+    },
+    {
+      "name": "build_info_matches_artifacts",
+      "ok": true,
+      "detail": "errors=none"
+    },
+    {
+      "name": "shaders_manifest_verified",
+      "ok": true,
+      "detail": "manifest_sb=7 staged_sb=7 errors=none"
+    },
+    {
+      "name": "pkg_validate_clean",
+      "ok": true,
+      "detail": "ok_lines=28 fail_lines=0 build_info_reported=28"
+    },
+    {
+      "name": "gnm_build_log_complete",
+      "ok": true,
+      "detail": "gnm_marker=True complete=True pkg_checks=28"
+    },
+    {
+      "name": "host_ctest_all_passed",
+      "ok": true,
+      "detail": "ctest=162 failed=0 build_failed_marker=False"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "total": 7,
+    "ok": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "contract": "dg-parity-scenarios",
+  "version": 1,
+  "description": "Built-in deterministic host replay scenarios for tools/parity/replay.py. Every scenario emits a synthetic dg-parity-trace-v1 JSONL trace (source=host, synthetic=true); none is an original-game capture or parity-qualified golden.",
+  "scenarios": [
+    {
+      "name": "ds4_boot_to_settings",
+      "description": "Full boot flow with DS4 input (cross, sticks, trigger, l1, options, dpad, circle) through title, gameplay score, pause, settings and back.",
+      "script": "scenarios/ds4_boot_to_settings.script",
+      "ticks": 220,
+      "flags": [],
+      "seed": 0,
+      "rng_probe": 0,
+      "width": 160,
+      "height": 90,
+      "backend": "software"
+    },
+    {
+      "name": "keyboard_fast_flow",
+      "description": "Keyboard-only fast flow (skip boot flow/splash) through title, gameplay score, pause, settings, back to gameplay and cancel.",
+      "script": "scenarios/keyboard_fast_flow.script",
+      "ticks": 44,
+      "flags": [
+        "--skip-boot-flow",
+        "--skip-splash"
+      ],
+      "seed": 0,
+      "rng_probe": 0,
+      "width": 160,
+      "height": 90,
+      "backend": "software"
+    },
+    {
+      "name": "rng_probe_seed42",
+      "description": "Tick-0 RNG plumbing probe: 3 pre-roll draws from DeterministicRng(42) on stream parity_probe (schema/plumbing only, not gameplay RNG).",
+      "script": "scenarios/rng_probe_seed42.script",
+      "ticks": 8,
+      "flags": [
+        "--skip-boot-flow",
+        "--skip-splash"
+      ],
+      "seed": 42,
+      "rng_probe": 3,
+      "width": 160,
+      "height": 90,
+      "backend": "software"
+    }
+  ]
+}

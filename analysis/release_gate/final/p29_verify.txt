@@ -1,0 +1,13 @@
+p29 independent verification (agent-19 (p85 S6)) repo=C:\dgps4-a2\repo
+  git head=21941ba2f35a branch=agent-2/p85 commits_ahead_main=26
+[PASS    ] p29_report: reports/tasks/p29.md (15973 bytes) has all required headings, no unchecked boxes
+[PASS    ] selftests: 2 passed, 0 failed, 2 skipped
+           - SKIP marker_selftest: script absent from tree (p82 not merged)
+           - SKIP device_markers_validate_spec: script absent from tree (p82 not merged)
+[PASS    ] evaluator_truth: 4 passed, 0 failed, 1 skipped
+           - SKIP p82_synthetic_markers_evaluate_pass: scripts/ps4/device/device_markers.py absent from candidate tree
+[PASS    ] emitter_contract: 12 passed, 0 failed
+[PENDING ] docs_stale_contract: 15 resolved, 0 p29-owned staleness failures, 1 shared-owner pending
+           - PENDING STALE-16 scripts/ps4/device/device_run.py: stale text still present at scripts/ps4/device/device_run.py:57 (owners p29,p30,p31)
+[PASS    ] signoff_truth: 12 gate rows present and all PENDING; sign-off record remains an unfilled template
+OVERALL: PASS_WITH_PENDING (exit 0) summary={'PASS': 5, 'FAIL': 0, 'PENDING': 1, 'SKIP': 0, 'BLOCKED': 0}
