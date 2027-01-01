@@ -1,0 +1,94 @@
+{
+  "schema": "dgps4.p95.agent59.elf_scan.v1",
+  "elfs": {
+    "canonical_a1b86d9f": {
+      "path": "C:\\dgps4-a59\\work\\p93\\local_verify\\drunken_goddess.elf",
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "bytes": 8561560,
+      "host_git_shader_path": 0,
+      "host_git_win_path": 0,
+      "nul_app0_shader": 1,
+      "any_app0_shader": 1,
+      "wels_create_decoder": 0,
+      "runtime_engine": 101,
+      "run_console_commands_check_cli": 1,
+      "console_commands_check_token": 3,
+      "simulate_fatal_token": 5,
+      "p87_agent43_token": 42
+    },
+    "interim_bad_be81fbd2": {
+      "path": "C:\\dgps4-a59\\work\\p93\\elf\\drunken_goddess.elf",
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "bytes": 8424520,
+      "host_git_shader_path": 1,
+      "host_git_win_path": 0,
+      "nul_app0_shader": 0,
+      "any_app0_shader": 1,
+      "wels_create_decoder": 0,
+      "runtime_engine": 101,
+      "run_console_commands_check_cli": 1,
+      "console_commands_check_token": 3,
+      "simulate_fatal_token": 5,
+      "p87_agent43_token": 0
+    },
+    "interim_bad_d6942f9a": {
+      "path": "C:\\dgps4-a59\\work\\p93\\ellf_a45\\p92_final.elf",
+      "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+      "bytes": 7950664,
+      "host_git_shader_path": 1,
+      "host_git_win_path": 0,
+      "nul_app0_shader": 0,
+      "any_app0_shader": 1,
+      "wels_create_decoder": 0,
+      "runtime_engine": 101,
+      "run_console_commands_check_cli": 0,
+      "console_commands_check_token": 0,
+      "simulate_fatal_token": 0,
+      "p87_agent43_token": 0
+    },
+    "fixed_f5f288ed": {
+      "path": "C:\\dgps4-a59\\work\\p93\\ellf_a45\\drunken_goddess_f5f288ed.elf",
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "bytes": 8424520,
+      "host_git_shader_path": 0,
+      "host_git_win_path": 0,
+      "nul_app0_shader": 1,
+      "any_app0_shader": 1,
+      "wels_create_decoder": 0,
+      "runtime_engine": 101,
+      "run_console_commands_check_cli": 1,
+      "console_commands_check_token": 3,
+      "simulate_fatal_token": 5,
+      "p87_agent43_token": 0
+    }
+  },
+  "canonical_uroot_pins": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "canonical_uroot_file_count": 422,
+  "canonical_uroot_manifests_370f53cf": {
+    "analysis/video/prepared_movies_manifest.json": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "assets/prepared_movies_manifest.json": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "movies/prepared_movies_manifest.json": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    }
+  }
+}

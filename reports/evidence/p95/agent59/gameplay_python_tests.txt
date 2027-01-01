@@ -1,0 +1,49 @@
+......FFF............F
+======================================================================
+FAIL: test_envelopes_and_source_hashes (tests.assets.test_compile_gameplay_data.CompileOutputTests.test_envelopes_and_source_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a59\work\p95_a59\final\tests\assets\test_compile_gameplay_data.py", line 317, in test_envelopes_and_source_hashes
+    self.assertEqual(
+AssertionError: '1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56' != '6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad'
+- 1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56
++ 6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad
+
+
+======================================================================
+FAIL: test_fragment_entries_match_payloads_and_index (tests.assets.test_compile_gameplay_data.CompileOutputTests.test_fragment_entries_match_payloads_and_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a59\work\p95_a59\final\tests\assets\test_compile_gameplay_data.py", line 476, in test_fragment_entries_match_payloads_and_index
+    self.assertEqual(
+AssertionError: '75ca8457adcf32e06b1794930dfa8e55057b66b631db1f74af3395ae40aa0dc2' != 'd1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c'
+- 75ca8457adcf32e06b1794930dfa8e55057b66b631db1f74af3395ae40aa0dc2
++ d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c
+
+
+======================================================================
+FAIL: test_index_matches_payloads_and_sources (tests.assets.test_compile_gameplay_data.CompileOutputTests.test_index_matches_payloads_and_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a59\work\p95_a59\final\tests\assets\test_compile_gameplay_data.py", line 407, in test_index_matches_payloads_and_sources
+    self.assertEqual(
+AssertionError: 'ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb' != '7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686'
+- ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb
++ 7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686
+
+
+======================================================================
+FAIL: test_build_manifest_with_real_payloads (tests.assets.test_compile_gameplay_data.FragmentAndManifestTests.test_build_manifest_with_real_payloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a59\work\p95_a59\final\tests\assets\test_compile_gameplay_data.py", line 1325, in test_build_manifest_with_real_payloads
+    self.assertEqual(packs["core"]["sha256"], "970696114aba65d7d79d39b3543eda42976eacd34191375c940bdf0195052417")
+AssertionError: '72a839363965d100886120751bfdeabdb1c383dc792155445262cd0b43bc0d6f' != '970696114aba65d7d79d39b3543eda42976eacd34191375c940bdf0195052417'
+- 72a839363965d100886120751bfdeabdb1c383dc792155445262cd0b43bc0d6f
++ 970696114aba65d7d79d39b3543eda42976eacd34191375c940bdf0195052417
+
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.292s
+
+FAILED (failures=4)

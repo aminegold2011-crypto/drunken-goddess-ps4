@@ -1,0 +1,146 @@
+{
+  "schema": "dgps4.p95.agent59.doc_audit_summary.v1",
+  "source": "analysis/release_gate/final/doc_audit_agent8.json on candidate 9d753efb (bundle produced on audited tree)",
+  "audited_tree": {
+    "date": "2027-01-01T00:24:47Z",
+    "sha": "94027af5084321f2433b57ffec64243fc76af6ca",
+    "subject": "p95 helper agent-10: harden merged p87 slice (bust flow test, dynamic playthrough trace count, refreshed wiring pins)"
+  },
+  "summary": {
+    "blockers": [
+      "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (94027af); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+      "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+      "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence)."
+    ],
+    "checks": {
+      "all_audited_docs_present": true,
+      "all_markdown_links_resolve": true,
+      "device_testing_on_console_all_pending": true,
+      "gap_register_internally_consistent": true,
+      "no_unresolved_64hex_hashes": true,
+      "register_artifacts_all_match": true,
+      "signoff_12_gates_all_pending_consistent": true,
+      "wave5_deliverables_merged_on_tree": false
+    },
+    "device_testing_non_pending_rows": 0,
+    "device_testing_rows": 10,
+    "doc_64hex_external_or_drift_note": 47,
+    "doc_64hex_historical_archive": 0,
+    "doc_64hex_historical_artifact": 0,
+    "doc_64hex_matched_repo": 27,
+    "doc_64hex_occurrences": 74,
+    "doc_64hex_unresolved": 0,
+    "gap_register_all_checks_pass": true,
+    "gap_register_base_commit_distance": 282,
+    "markdown_links_checked": 405,
+    "markdown_links_missing": 0,
+    "p_task_reports_on_tree": 52,
+    "register_artifacts_ok": "15/15",
+    "release_gaps_historical_archive_detected": true,
+    "release_gaps_historical_archive_range": [
+      3,
+      797
+    ],
+    "release_gaps_md_table_matches": "15/15",
+    "release_ready": false,
+    "signoff_by_status": {
+      "PENDING": 12
+    },
+    "signoff_table_rows": 12,
+    "stale_claim_archived_hits_ignored": 2,
+    "stale_claim_hits": 0,
+    "stale_claim_hits_by_severity": {
+      "high": 0,
+      "low": 0,
+      "medium": 0
+    },
+    "verdict": "BLOCKED_NOT_RELEASE_READY"
+  },
+  "checks": {
+    "all_audited_docs_present": true,
+    "all_markdown_links_resolve": true,
+    "device_testing_on_console_all_pending": true,
+    "gap_register_internally_consistent": true,
+    "no_unresolved_64hex_hashes": true,
+    "register_artifacts_all_match": true,
+    "signoff_12_gates_all_pending_consistent": true,
+    "wave5_deliverables_merged_on_tree": false
+  },
+  "signoff_table": {
+    "any_pass_without_console_evidence": false,
+    "by_status": {
+      "PENDING": 12
+    },
+    "consistent_with_register": true,
+    "gate_numbers_1_to_12": true,
+    "register_counts": {
+      "pass": 0,
+      "pending": 12,
+      "total": 12
+    },
+    "rows": [
+      {
+        "gate": "Boot / startup milestones (`boot`)",
+        "n": 1,
+        "status": "PENDING"
+      },
+      {
+        "gate": "GNM first-light (`gnm_firstlight`)",
+        "n": 2,
+        "status": "PENDING"
+      },
+      {
+        "gate": "2D UI first render (`ui_2d`)",
+        "n": 3,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Audio output (`audio`)",
+        "n": 4,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Video playback (`video`)",
+        "n": 5,
+        "status": "PENDING"
+      },
+      {
+        "gate": "DualShock 4 input (`pad`)",
+        "n": 6,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Saves (`saves`)",
+        "n": 7,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Telemetry and fatal path (`telemetry_fatal`)",
+        "n": 8,
+        "status": "PENDING"
+      },
+      {
+        "gate": "On-console CLI commands (`console_commands`)",
+        "n": 9,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Console and workstation cleanup (`cleanup`)",
+        "n": 10,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Evidence manifest",
+        "n": 11,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Workflow evaluation",
+        "n": 12,
+        "status": "PENDING"
+      }
+    ],
+    "table_rows": 12
+  },
+  "note": "The agent-10 refresh ran doc_claim_audit_agent8 on tree 94027af5. Gate expects root RELEASE_NOTES.md; candidate tree 9d753efb contains docs/RELEASE_NOTES.md instead."
+}
