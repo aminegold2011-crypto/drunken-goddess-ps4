@@ -1,0 +1,211 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_LetterBox",
+  "file": "Bacchus/Art/UI/Common/WB_LetterBox.uasset",
+  "asset_name": "WB_LetterBox",
+  "counts": {
+    "exports": 8,
+    "widgets": 3,
+    "widgets_reachable": 3,
+    "slot_exports": 2,
+    "widget_slots": 2,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_LetterBox_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_LetterBox_C",
+    "class_export_index": 6,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_LetterBox_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 7,
+    "root_widget_export": "CanvasPanel_25",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_LetterBox_C",
+    "default_class_object_export_index": 5,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "CanvasPanel_25",
+  "widgets": [
+    {
+      "path": "CanvasPanel_25",
+      "name": "CanvasPanel_25",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_25/Belt_Up",
+        "CanvasPanel_25/Belt_Down"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "CanvasPanel_25/Belt_Up",
+      "name": "Belt_Up",
+      "export_index": 4,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_25",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 150.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0,
+          "hex": "000000"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_25/Belt_Down",
+      "name": "Belt_Down",
+      "export_index": 3,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_25",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 150.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 1.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0,
+          "hex": "000000"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
