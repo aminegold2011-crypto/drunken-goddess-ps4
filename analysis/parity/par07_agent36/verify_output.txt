@@ -1,0 +1,74 @@
+[PASS] exe.identity: size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+[PASS] pe.sections: .text va=0x1000 roff=0x600 ; .pdata va=0x8b74000 roff=0x87f6600 rsize=0x53fc00
+[PASS] class.pp_name: wide string @0x147919bd0 = 'BCS_PlayerProgressSubsystem'
+[PASS] class.mg_name: wide string @0x147915e60 = 'BCS_MainGameSubsystem'
+[PASS] class.script_path: wide string @0x1478458c0 = '/Script/Bacchus'
+[PASS] class.pp_reg_name_ref: lea @0x144cfba8e -> 0x147919bd0
+[PASS] class.pp_reg_ctor_ref: lea @0x144cfbaaf -> 0x144d0f5c0
+[PASS] class.pp_size: 0x144cfbadd bytes=c744242010050000 -> mov dword [rsp+0x20],0x510
+[PASS] class.pp_thunk_to_ctor: thunk jmp @0x144d0f5ce -> 0x144d11460
+[PASS] class.mg_reg_name_ref: lea @0x144d01c2e -> 0x147915e60
+[PASS] class.mg_reg_ctor_ref: lea @0x144d01c4f -> 0x144d0f260
+[PASS] class.mg_size: 0x144d01c7d bytes=c7442420c8060000 -> mov dword [rsp+0x20],0x6c8
+[PASS] class.mg_thunk_to_ctor: thunk jmp @0x144d0f26e -> 0x144d10d50
+[PASS] ctor.mg_price_scale_1f: 0x144d110c4 bytes=c7839c0300000000803f -> mov dword [rbx+0x39c],0x3f800000
+[PASS] ctor.pp_level_index_1: 0x144d11474 bytes=c7839c01000001000000 -> mov dword [rbx+0x19c],1
+[PASS] reset1.price_scale_1f: 0x144df8687 bytes=c7879c0300000000803f -> mov dword [rdi+0x39c],0x3f800000 (fn 0x144df841a-0x144df8be5)
+[PASS] reset1.epoch_cache_reset: 0x144df8a2b bytes=c7876c060000ffffffff -> mov dword [rdi+0x66c],-1
+[PASS] reset2.price_scale_1f: 0x144defdfa bytes=c7879c0300000000803f -> mov dword [rdi+0x39c],0x3f800000 (fn 0x144defce4-0x144deffe7)
+[PASS] load.get_reroll_cost: 0x144df0cad bytes=f30f10bf9c030000 -> movss xmm7,[rdi+0x39c]
+[PASS] load.get_fam_rule_change_cost: 0x144df1516 bytes=f30f108b9c030000 -> movss xmm1,[rbx+0x39c]
+[PASS] load.fam_rule_change_cost_branch2: 0x144df1592 bytes=f30f10bb9c030000 -> movss xmm7,[rbx+0x39c]
+[PASS] get_reroll_cost.entry: 0x144df0c30 bytes=48895c2408 -> mov [rsp+8],rbx
+[PASS] get_reroll_cost.base_call: call @0x144df0c53 -> 0x144df0f90
+[PASS] get_reroll_cost.difficulty_mult_load: 0x144df0c9e bytes=f30f107034 -> movss xmm6,[rax+0x34]
+[PASS] get_reroll_cost.scaler_tail: jmp @0x144df0d1f -> 0x144decd20 (cost scaler)
+[PASS] get_reroll_cost.single_caller: direct E8 callers: ['0x144d1ea66']
+[PASS] wrapper.call_get_reroll_cost: 0x144d1ea66 bytes=e8c5210d00 -> call 0x144df0c30
+[PASS] wrapper.out_store_no_post_multiply: 0x144d1ea6b..ret bytes=488b5c2430488b6c24408906488b7424484883c4205fc3 (ends mov [rsi],eax; ...; ret)
+[PASS] pay_fam_rule_change_cost.call_cost: 0x144df331b bytes=e8e0e0ffff -> call 0x144df1400 (GetFamRuleChangeCost)
+[PASS] pay_fam_rule_change_cost.coin_read: 0x144df3333 bytes=4c638038020000 -> movsxd r8,[rax+0x238]
+[PASS] pay_fam_rule_change_cost.coin_apply: 0x144df3360 bytes=e8abf40100 -> call 0x144e12810
+[PASS] pay_fam_rule_change_cost.change_count_inc: 0x144df3365 bytes=ff8378060000 -> inc dword [rbx+0x678]
+[PASS] probe.always_false: 0x144480680 bytes=32c0c3cc -> xor al,al; ret; int3
+[PASS] string.DrinkRerollCostMultiplier: file offset 0x78a3870 = 'DrinkRerollCostMultiplier'
+[PASS] string.FamRuleChangeCostMultiplier: file offset 0x78a3988 = 'FamRuleChangeCostMultiplier'
+[PASS] string.TrickUseCoinCostMultiplier: file offset 0x78a39a8 = 'TrickUseCoinCostMultiplier'
+[PASS] nostring.PriceScale.ascii: occurrences=0
+[PASS] nostring.priceScale.ascii: occurrences=0
+[PASS] nostring.PriceScale.utf16: occurrences=0
+[PASS] nostring.priceScale.utf16: occurrences=0
+[PASS] candidate.pin.src/gameplay/main_game_session.cpp: sha256=86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f
+[PASS] candidate.pin.src/gameplay/main_game_session.h: sha256=cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024
+[PASS] candidate.pin.src/gameplay/p16_agent37_fam_session.cpp: sha256=e0ff323a9bc6c6a099d664cf686e0bb6ce6bdeaf505bee6b6bfe84bc034b3097
+[PASS] candidate.pin.src/gameplay/p87_agent43_fam_level_state.h: sha256=19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f
+[PASS] candidate.pin.src/gameplay/p87_agent43_fam_level_state.cpp: sha256=e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7
+[PASS] candidate.pin.analysis/gameplay/extracted/data/game_levels.json: sha256=d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705
+[PASS] candidate.session.no_pay_fam_rule_change_cost: occurrences in main_game_session.cpp=0
+[PASS] candidate.session.no_check_level_advance: occurrences in main_game_session.cpp=0
+[PASS] candidate.session.spend_cost_lines: fam_session_spend_cost in main_game_session.cpp lines=[842, 853, 2180]
+[PASS] candidate.session.price_scale_from_ctx: st.price_scale = ctx.price_scale at line [787]
+[PASS] candidate.src.pay_fam_only_definition: pay_fam_rule_change_cost hits=['src/gameplay/p87_agent43_fam_level_state.cpp:498', 'src/gameplay/p87_agent43_fam_level_state.h:265']
+[PASS] candidate.src.no_ctx_game_level_index_writes: ctx.game_level_index = hits=[]
+[PASS] candidate.src.no_ctx_price_scale_writes: ctx.price_scale = hits=[]
+[PASS] crossreview.sha256: sha256=11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab
+[PASS] crossreview.counts: pass=14 warn=2 fail=0 total=16 verdict=PASS warns=['code.level_advance_and_rule_change_cost_wiring', 'code.reroll_cost_rule_multiplier_layer']
+-- full-scan: functions >=0x144000000 with 0x39c/0x398 pattern=827, strong-row candidates=8
+   fn 0x14421a1a0-0x14421ab2b strong=['0x670', '0x674', '0x678', '0x688', '0x690', '0x698', '0x6a0', '0x6a8', '0x6b0']
+      0x14421a4a2: mov      qword ptr [rbx + 0x398], rdi (disp=0x398 size=8)
+   fn 0x1444407f0-0x144442428 strong=['0x670', '0x678', '0x680', '0x688', '0x690', '0x698', '0x6a0', '0x6a8', '0x6b0']
+      0x1444411d6: mov      qword ptr [rbx + 0x398], rax (disp=0x398 size=8)
+   fn 0x144cf0830-0x144cf0b1c strong=['0x670', '0x678']
+      0x144cf08ce: mov      qword ptr [rbx + 0x398], rdi (disp=0x398 size=8)
+   fn 0x144d10d50-0x144d1139b strong=['0x66c', '0x670', '0x674', '0x678', '0x680', '0x688', '0x690', '0x694', '0x698', '0x6a0', '0x6a8', '0x6ac', '0x6b0', '0x6b4']
+      0x144d110c4: mov      dword ptr [rbx + 0x39c], 0x3f800000 (disp=0x39c size=4)
+   fn 0x144df841a-0x144df8be5 strong=['0x66c', '0x670', '0x674', '0x678', '0x698', '0x6a0', '0x6a8', '0x6ac', '0x6b0', '0x6b4']
+      0x144df8687: mov      dword ptr [rdi + 0x39c], 0x3f800000 (disp=0x39c size=4)
+   fn 0x144e3eef0-0x144e3fe24 strong=['0x670', '0x678', '0x680', '0x688', '0x6a8', '0x6ac', '0x6b0']
+      0x144e3f14d: mov      dword ptr [rdi + 0x39c], 0x1e (disp=0x39c size=4)
+   fn 0x1459caba0-0x1459cb286 strong=['0x670', '0x698', '0x6a0', '0x6a8', '0x6b0']
+      0x1459caefe: mov      qword ptr [rcx + 0x398], rdx (disp=0x398 size=8)
+   fn 0x145ae2990-0x145ae335e strong=['0x670', '0x678', '0x680', '0x688', '0x690', '0x698']
+      0x145ae2cd1: mov      qword ptr [rbx + 0x39c], rsi (disp=0x39c size=8)
+[PASS] fullscan.mg_1f_writers_only: MainGameSubsystem +0x39c writers found in strong rows=['0x144d110c4', '0x144df8687'] ; strong-row covering stores=8
+SUMMARY: 56 PASS / 0 FAIL / 56 checks

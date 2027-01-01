@@ -1,0 +1,153 @@
+{
+  "schema": "dgps4.par07.agent36.native_evidence/1",
+  "agent": "agent-36",
+  "task": "par07",
+  "slice": "P07-E progression / unlock / economy (independent verification)",
+  "date": "2027-01-01",
+  "pins": {
+    "candidate_commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exe_size": 151393064,
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "helper_branch_base_main": "b2ebf335",
+    "owner_report_branch_head": "d86b33a4",
+    "owner_report_sha256": "ff5b3cbd129f15ef509106ebe3d002a249c535e98cb5ca26bf26e2c1376a8764",
+    "candidate_files_sha256": {
+      "src/gameplay/main_game_session.cpp": "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f",
+      "src/gameplay/main_game_session.h": "cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024",
+      "src/gameplay/p16_agent37_fam_session.cpp": "e0ff323a9bc6c6a099d664cf686e0bb6ce6bdeaf505bee6b6bfe84bc034b3097",
+      "src/gameplay/p87_agent43_fam_level_state.h": "19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f",
+      "src/gameplay/p87_agent43_fam_level_state.cpp": "e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7",
+      "analysis/gameplay/extracted/data/game_levels.json": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+    }
+  },
+  "class_identity": {
+    "method": "registration functions -> UTF-16LE FName string refs -> ctor thunk -> ctor; class size immediate passed to UClass registration helper 0x1413ec640; vtables read from .rdata",
+    "BCS_PlayerProgressSubsystem": {
+      "registration_fn": "0x144cfba40",
+      "name_va": "0x147919bd0",
+      "name": "BCS_PlayerProgressSubsystem",
+      "script_path": "/Script/Bacchus",
+      "ctor_thunk": "0x144d0f5c0",
+      "ctor": "0x144d11460",
+      "ctor_size_bytes": 1218,
+      "class_size": "0x510",
+      "class_size_insn_va": "0x144cfbadd",
+      "vtable": "0x14790b3c0",
+      "ctor_field_witnesses": {
+        "+0x19c": "0x144d11474 mov dword [rbx+0x19c], 1"
+      }
+    },
+    "BCS_MainGameSubsystem": {
+      "registration_fn": "0x144d01be0",
+      "name_va": "0x147915e60",
+      "name": "BCS_MainGameSubsystem",
+      "script_path": "/Script/Bacchus",
+      "ctor_thunk": "0x144d0f260",
+      "ctor": "0x144d10d50",
+      "ctor_size_bytes": 1611,
+      "class_size": "0x6c8",
+      "class_size_insn_va": "0x144d01c7d",
+      "vtable": "0x14790b678",
+      "ctor_field_witnesses": {
+        "+0x37c": "epoch cache/state",
+        "+0x39c": "0x144d110c4 mov dword [rbx+0x39c], 0x3f800000 (priceScale = 1.0f)",
+        "+0x66c": "0x144d1131c mov dword [rbx+0x66c], -1 (reroll epoch cache)",
+        "+0x670": "0x144d11326 mov dword [rbx+0x670], 0 (reroll cached max)",
+        "+0x674": "0x144d1132c mov dword [rbx+0x674], -1 (change epoch cache)",
+        "+0x678": "0x144d11336 mov dword [rbx+0x678], 0 (change count)",
+        "+0x680": "selected item (qword)",
+        "+0x688": "selected partner (qword)",
+        "+0x690": "selected_is_combo (byte)",
+        "+0x694": "selected combo cost (-1)"
+      }
+    },
+    "attribution_erratum": "p87_agent43_fam_level_state.h labels these offsets 'Ctx+...' and fam_runtime_recovered.json state_layout lists price_scale(+0x39c), epoch(+0x37c), reroll cache(+0x66c/+0x670), selection(+0x680/+0x688/+0x690/+0x694) and change state(+0x674/+0x678) under BCS_PlayerProgressSubsystem. Native registration/ctors show they belong to BCS_MainGameSubsystem (class size 0x6c8, vtable 0x14790b678, ctor 0x144d10d50); BCS_PlayerProgressSubsystem (0x510, vtable 0x14790b3c0, ctor 0x144d11460) owns +0x19c=1 (game level index) and +0x274 (round index). The flat p87 LevelRuntimeState merges fields of both classes; values are fine but the provenance label is wrong."
+  },
+  "price_scale_offset_0x39c": {
+    "owner_class": "BCS_MainGameSubsystem",
+    "writes_found": [
+      {
+        "va": "0x144d110c4",
+        "fn": "0x144d10d50-0x144d1139b (BCS_MainGameSubsystem ctor)",
+        "bytes": "c7839c0300000000803f",
+        "imm_float": 1.0,
+        "role": "constructor initialization"
+      },
+      {
+        "va": "0x144df8687",
+        "fn": "0x144df841a-0x144df8be5 (MainGameSubsystem reset/init #1; same fn resets +0x66c=-1/+0x670=0/+0x674=-1/+0x678=0 at 0x144df8a2b..0x144df8a46 and +0x398/+0x3a0=1.0f)",
+        "bytes": "c7879c0300000000803f",
+        "imm_float": 1.0,
+        "role": "reset/init"
+      },
+      {
+        "va": "0x144defdfa",
+        "fn": "0x144defce4-0x144deffe7 (MainGameSubsystem reset/init #2; writes +0x398=1.0f at 0x144defde2 and +0x3a0=1.0f at 0x144defdec)",
+        "bytes": "c7879c0300000000803f",
+        "imm_float": 1.0,
+        "role": "reset/init"
+      }
+    ],
+    "conclusion": "Every located direct writer to BCS_MainGameSubsystem+0x39c stores 1.0f in the shipping build; no direct store of a non-1.0 value was found. Reads are float priceScale inputs to GetRerollCost (0x144df0cad), GetFamRuleChangeCost (0x144df1516 and branch 0x144df1592), GetTrickUseCoinCost (0x144df1ba4) and other MainGameSubsystem helpers.",
+    "no_reflection_name": "ASCII and UTF-16LE 'PriceScale'/'priceScale' occur 0 times in the exe; only difficulty property names DrinkRerollCostMultiplier (file off 0x78a3870), FamRuleChangeCostMultiplier (0x78a3988), TrickUseCoinCostMultiplier (0x78a39a8) exist.",
+    "scan_coverage": "Aligned .pdata-start disassembly over all 827 functions >=0x144000000 containing raw 0x39c/0x398 pattern (require capstone for --full-scan); 8 functions carry >=2 strong MainGameSubsystem cache/selection fields and a non-stack store covering +0x39c: ctor 0x144d110c4 (1.0f), reset 0x144df8687 (1.0f), and 6 unrelated classes (fn 0x14421a1a0, 0x1444407f0, 0x144cf0830, 0x144e3eef0, 0x1459caba0, 0x145ae2990) with their own vtables/ctors (e.g. 0x144e3eef0 is a ctor writing a large constants table +0x2a8..+0x3ac including +0x39c=30).",
+    "limitations": "This is direct-displacement evidence. Indirect/computed-offset writes (e.g. a generic reflection setter) and the native implementation of BCS_FamSkillAbility_MultiplyCostCoin (string at file off 0x78b2702) were not located, so a runtime write to +0x39c via the ability is not strictly excluded; neither is any such writer backed by a direct instruction."
+  },
+  "get_reroll_cost": {
+    "fn": "0x144df0c30-0x144df0d24 (244 bytes)",
+    "steps": [
+      "0x144df0c53 call 0x144df0f90 -> round base cost (GetRoundCostBase path: override +0xc else level+0x50, default 10)",
+      "0x144df0c58..0x144df0c87 epoch cache +0x37c/+0x66c/+0x670",
+      "0x144df0c8c..0x144df0ca5 difficulty modifiers via 0x144df17e0/0x144e0ab30, movss xmm6,[rax+0x34] = DrinkRerollCostMultiplier",
+      "0x144df0cad movss xmm7,[rdi+0x39c] = priceScale",
+      "0x144df0cb8..0x144df0cd1 free reroll count via 0x144df1a10/0x144e2da80",
+      "0x144df0cf1..0x144df0d1f compute int64 count*base then tail jmp 0x144decd20 (cost scaler with priceScale and difficulty multiplier)"
+    ],
+    "single_direct_caller": "0x144d1ea66 in fn 0x144d1e9f0-0x144d1ea82 (E8 rel32 scan of .text; no other E8 callers)",
+    "caller_post_processing": "0x144d1ea6b..0x144d1ea82 loads callee-saved regs, executes 0x144d1ea75 mov [rsi],eax (out int32*), restores stack and returns. No multiply/add/ability call on the cost after GetRerollCost returns.",
+    "implication": "Native GetRerollCost output already includes the cost scaler (priceScale + difficulty DrinkRerollCostMultiplier); the wrapper does not apply any MultiplyCostCoin x2/x3 factor."
+  },
+  "fam_rule_change_cost": {
+    "get_fn": "0x144df1400-0x144df153c (316 bytes)",
+    "get_reads_price_scale": "0x144df1516 movss xmm1,[rbx+0x39c] (and 0x144df1592 movss xmm7,[rbx+0x39c] in fn 0x144df153c-0x144df1628)",
+    "get_uses_difficulty": "0x144df14f3 movss xmm6,[rax+0x38] = FamRuleChangeCostMultiplier",
+    "pay_fn": "0x144df3310-0x144df3484 (372 bytes)",
+    "pay_steps": [
+      "0x144df331b call 0x144df1400 (GetFamRuleChangeCost)",
+      "0x144df3333 movsxd r8,[rax+0x238] (coin balance read)",
+      "0x144df3360 call 0x144e12810 (coin add/delta clamped)",
+      "0x144df3365 inc dword [rbx+0x678] (change count incremented even when cost <= 0)"
+    ],
+    "implication": "Native T13-style rule-change payment deducts the quote from GetFamRuleChangeCost (which already applies priceScale and difficulty +0x38) via one coin helper; no extra coin-multiplier overlay is applied in the payment path."
+  },
+  "port_evidence_candidate_2c594d42": {
+    "handle_reroll_quote": "src/gameplay/main_game_session.cpp:839-842 calls fam_level::preview_reroll_cost(rt, ordinal) then fam_session_a37::fam_session_spend_cost(quote.cost, ctx.active_fam_rule_id)",
+    "handle_reroll_charge": "src/gameplay/main_game_session.cpp:850-855 calls fam_level::get_reroll_cost(rt, ordinal), then applies fam_session_spend_cost(applied.cost, ctx.active_fam_rule_id) again before add_coin(-charged)",
+    "recovered_next_reroll_cost": "src/gameplay/main_game_session.cpp:2174-2181 preview via p87 then fam_session_spend_cost(quote.cost, context.active_fam_rule_id)",
+    "spend_cost_helper": "src/gameplay/p16_agent37_fam_session.cpp:108-113 multiplies base_cost by fam_session_rule_coin_multiplier(active_fam_rule_id) through fam_cost_scaler (rule 0001 x2, rule 0002 x3)",
+    "price_scale_flow": "SessionContext::price_scale default 1.0f (main_game_session.h:602); copied to LevelRuntimeState at main_game_session.cpp:787; no writer to ctx.price_scale anywhere in src (regex ctx.price_scale = hits=[])",
+    "progression_gap": "ctx.game_level_index initialized 1 (main_game_session.h:565); no assignment to ctx.game_level_index in src (regex hits=[]); pay_fam_rule_change_cost only defined at p87_agent43_fam_level_state.cpp:498 and declared at .h:265 (never called); check_level_advance absent from main_game_session.cpp and only wired in event_runtime condition provider",
+    "tests_assert_overlay": "tests/gameplay/p16_agent37_fam_session_test.cpp:442-455 expects rule 0001 (MultiplyCostCoin 2.0) to turn RerollCost=10 into 20 on the live session reroll path"
+  },
+  "crossreview_reproduction": {
+    "tool": "tools/gameplay/p95_agent1_original_crossreview.py (candidate 2c594d42)",
+    "json_sha256": "11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab",
+    "counts": {"pass": 14, "warn": 2, "fail": 0, "total": 16},
+    "verdict": "PASS",
+    "warnings": [
+      "code.level_advance_and_rule_change_cost_wiring",
+      "code.reroll_cost_rule_multiplier_layer"
+    ]
+  },
+  "findings_status": {
+    "WARN1_level_advance_and_rule_change_cost_wiring": "CONFIRMED (independent source + byte evidence); OPEN; partial cover fix06 (agent-28), needs dedicated P07-E follow-up task on latest candidate",
+    "WARN2_reroll_cost_rule_multiplier_layer": "REFINED/CONFIRMED: priceScale(+0x39c) belongs to BCS_MainGameSubsystem and only 1.0f direct writers exist; ctx.price_scale=1.0f is faithful; port's extra fam_session_spend_cost overlay on top of p87 GetRerollCost is unbacked by native GetRerollCost/wrapper/pay paths. Treat as OPEN mismatch unless MultiplyCostCoin native application is located. Route to follow-up/fix (not fix06 scope)."
+  },
+  "verification": {
+    "script": "analysis/parity/par07_agent36/verify_par07_agent36.py",
+    "output": "analysis/parity/par07_agent36/verify_output.txt",
+    "summary": "56 PASS / 0 FAIL / 56 checks (with --full-scan, capstone)",
+    "console": "BLOCKED / PENDING (no PS4 hardware run; all conclusions are exe static bytes + candidate source)"
+  }
+}
