@@ -704,6 +704,7 @@ DG_TEST(r15_memory_services) {
         MemoryPresentationService pres;
         pres.show_widget("W");
         pres.hide_widget("H");
+        pres.out_coin_ui("WB_MainGame");
         pres.set_text("T", "V");
         pres.play_audio("A");
         pres.play_sequence("S");
@@ -717,9 +718,11 @@ DG_TEST(r15_memory_services) {
         dialog.use_money = false;
         dialog.retry_text_resolved = true;
         pres.show_choice_dialog(dialog);
-        DG_CHECK_EQ(pres.events().size(), static_cast<std::size_t>(10));
+        DG_CHECK_EQ(pres.events().size(), static_cast<std::size_t>(11));
         DG_CHECK_EQ(pres.count("show_widget"), 1);
         DG_CHECK_EQ(pres.count("hide_widget"), 1);
+        DG_CHECK_EQ(pres.count("out_coin_ui"), 1);
+        DG_CHECK(pres.has("out_coin_ui", "WB_MainGame"));
         DG_CHECK_EQ(pres.count("sequence"), 1);
         DG_CHECK(pres.has("set_text", "T=V"));
         DG_CHECK(pres.has("audio", "A"));

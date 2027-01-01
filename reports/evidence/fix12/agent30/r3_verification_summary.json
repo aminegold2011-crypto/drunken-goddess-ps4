@@ -1,0 +1,105 @@
+{
+  "schema": "fix12.agent30.r3_verification_summary.v1",
+  "branch": "agent-30/help-fix12",
+  "base_integrated_commit": "f973d763cdde046ce8fd9a06f5629e1fdbba4517",
+  "change": "Replace PresentationService::call_widget_function(widget,function) with dedicated out_coin_ui(widget) sink required by decoded BP_ChobiCommand_HideCoinUI_C (@208 Out Coin UI virtual) and agent-23 probe v2; MemoryPresentationService records (\"out_coin_ui\", widget).",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9C657B7870BDF0CB08D55B69C1507CF6ADCF12938B225BD1109D7616CC5AA082"
+  },
+  "original_kismet_evidence": {
+    "BP_ChobiCommand_HideCoinUI_C": "Execute @279 -> @264; GetAllWidgetsOfClass(WB_MainGame_C) @25; Array_IsNotEmpty guard @139; Array_Get(0) @153; EX_Context EX_LocalVirtualFunction VirtualFunctionName=\"Out Coin UI\" @208; FinishExecute @10; no RemoveFromParent/visibility refs, hides_wb_maingame_widget_directly=false",
+    "WB_MainGame_Out_Coin_UI": "entry @15 calls WB_Coin.End (Out Coin UI offset 15, Pop Coin UI entry @60 calls WB_Coin.Start)",
+    "source": "origin/agent-23/help-fix12:reports/evidence/fix12/agent-23/original_f1_f2_command_blueprints.json (exe-derived ubergraph statements)"
+  },
+  "build": {
+    "command": "cmake --build C:/dgps4-a30/work/build-a30-fix12 -j 8",
+    "targets": 667,
+    "exit": 0
+  },
+  "ctest": {
+    "command": "ctest --test-dir work/build-a30-fix12 -j 8",
+    "result": "100% tests passed, 0 tests failed out of 201"
+  },
+  "r15_full_round_trace": {
+    "entries": 576,
+    "ticks": 32,
+    "hash": "3a80607ffc002bcb",
+    "bytes": 34823,
+    "sha256": "081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e",
+    "matches_committed_pin": true,
+    "note": "normalized CRLF->LF fresh run output equals committed analysis/gameplay/r15_full_round_trace.txt byte-for-byte"
+  },
+  "p20_playthrough": {
+    "records": 748,
+    "body_records": 746,
+    "bytes": 102233,
+    "sha256": "b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc",
+    "matches_committed_pin": true,
+    "final_tick": 2674,
+    "final_screen": "load",
+    "validate": "PASS",
+    "check_golden": "PASS",
+    "p20_agent47_scoring_flow_audit": "79/79 PASS"
+  },
+  "p07_validate_exe": {
+    "result": "OVERALL PASS",
+    "data": "5/5",
+    "vectors": "414/414",
+    "dossier": "30/30 (resolved=18 partial=12 blocked=0)",
+    "constants": "111/111",
+    "exe": "88/88 fingerprints + 14/14 data_checks PASS",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "fix12_script_command_spec": {
+    "command": "--skip-exe",
+    "script_checks": "81/81",
+    "exe_checks": "0/0 skipped",
+    "spec_canonical_sha256": "e0b38ab08613db958f0aabc12a68b6c77181b73812d4198d2f5d83f21d62c32f"
+  },
+  "fix12_condition_default_probe": {
+    "command": "--skip-exe",
+    "offline_checks": "11/11"
+  },
+  "parity_unittests": {
+    "tests": 77,
+    "result": "OK (skipped=2)"
+  },
+  "par03_boundary_audit": {
+    "script_source": "origin/agent-15/help-fix12:tools/parity/par03_boundary_audit.py",
+    "vectors_source": "origin/agent-15/help-fix12:analysis/parity/par03_boundary_vectors.json",
+    "harness": "work/build-a30-fix12/bin/dg_p16_agent5_scoring_conformance.exe",
+    "boundary": "171/171 pass (0 fail)",
+    "defect_probes_fixed": "0/7",
+    "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN",
+    "note": "fix03/agent-15 branch not merged into this branch; known-defect probes remain open as expected"
+  },
+  "a23_lifecycle_probe_v2": {
+    "script_source": "origin/agent-23/help-fix12:tools/gameplay/fix12_lifecycle_probe/run_probe.ps1 + fix12_lifecycle_probe.cpp",
+    "runner_shims": "mark_fam_won_signature=bool out_coin_ui_sink=yes",
+    "total": 61,
+    "passed": 55,
+    "failed": 6,
+    "scenarios": {
+      "f1_f7_bustboth_t27": "11/11",
+      "f2_bustbartender_t26": "18/18",
+      "f2_bustbartender_t26_fam_already_won": "18/18",
+      "f5_gameover": "6/8 (out-of-slice: a18 F5 growth_is_level_up_only writer not in this tree base)",
+      "f7_ending_01": "2/6 (out-of-slice: a60 F7 extra GameOver script/state scope not in this tree base)"
+    },
+    "failures": [
+      "f5_gameover wb_gameover_absent_before_completion (count=1)",
+      "f5_gameover growth_absent_before_completion (xp=1 dialog=1 save=1)",
+      "f7_ending_01 ending_script_once (calls=2)",
+      "f7_ending_01 ending_script_sync (sync=1 async=1)",
+      "f7_ending_01 ending_wb_gameover_shown_once (count=2)",
+      "f7_ending_01 ending_no_gameover_state_transition (top=GameOver transition=yes)"
+    ],
+    "probe_json_sha256": "f123c9c943e31cc41ae5cc6011a42f6a340c4b1903aa8b8a9537fc7b0ede91ac"
+  },
+  "not_claimed": [
+    "PS4 console hardware run/PASS (PENDING)",
+    "F2 double-award multiplicity BLOCKED on live-original runtime capture",
+    "F5/F7 out-of-slice fixes owned by a18/a57/a60/a35"
+  ]
+}

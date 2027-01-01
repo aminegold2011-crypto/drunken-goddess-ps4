@@ -364,9 +364,9 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
             DG_CHECK(!rig.search_mode->calls().front().arg_b);
         }
         DG_CHECK(rig.presentation->has("show_widget", "WB_OverkillBonus"));
-        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
-        // function, not hiding the WB_MainGame widget itself.
-        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame_C.Out Coin UI() via the
+        // out_coin_ui("WB_MainGame") sink, not hiding the widget itself.
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("hide_widget", "WB_OverkillBonus"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_LevelUpOk"));
@@ -439,9 +439,9 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(trace_has(ctx, "add_coin", "BustBoth"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBoth", "HideCoinUI"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBoth", "RestartMainGame"));
-        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
-        // function, not hiding the WB_MainGame widget itself.
-        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame_C.Out Coin UI() via the
+        // out_coin_ui("WB_MainGame") sink, not hiding the widget itself.
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_Ending_Kari"));
         DG_CHECK(trace_has(ctx, "restart_main_game", "BustBoth",
@@ -1415,7 +1415,7 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK(!trace_has(ctx, "start_game_phase", "BustBoth"));
         DG_CHECK(!trace_has(ctx, "victory_coin", "BustBoth"));
         DG_CHECK(!trace_has(ctx, "add_coin", "BustBoth"));
-        DG_CHECK(!rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_Ending_Kari"));
         DG_CHECK(ctx.last_bust_transition.empty());
@@ -1437,9 +1437,9 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
                            "amount=1600 coin=5->1605"));
         DG_CHECK(trace_has(done, "script_command", "BustBoth", "HideCoinUI"));
         DG_CHECK(trace_has(done, "script_command", "BustBoth", "RestartMainGame"));
-        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
-        // function, not hiding the WB_MainGame widget itself.
-        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame_C.Out Coin UI() via the
+        // out_coin_ui("WB_MainGame") sink, not hiding the widget itself.
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("coin_display", "old=5 new=1605"));
         // CurveFloat_WinItemDrop @3758 belongs to the Start Select Reward Item
@@ -1541,7 +1541,7 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(!trace_has(ctx, "victory_coin", "BustBartender"));
         DG_CHECK(!trace_has(ctx, "add_coin", "BustBartender"));
         DG_CHECK(!trace_has(ctx, "transition", "BustBartender"));
-        DG_CHECK(!rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
 
         // Completion runs the decoded CS_EVENT_010_00 commands, the coin-UI
@@ -1574,9 +1574,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
             DG_CHECK(!rig.search_mode->calls().front().arg_b);
         }
         DG_CHECK(rig.presentation->has("show_widget", "WB_OverkillBonus"));
-        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
-        // function, not hiding the WB_MainGame widget itself.
-        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame_C.Out Coin UI() via the
+        // out_coin_ui("WB_MainGame") sink, not hiding the widget itself.
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("hide_widget", "WB_OverkillBonus"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_LevelUpOk"));
@@ -1644,9 +1644,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(done, "transition", "BustBartender",
                            "to=ChoiseSkillItem T26"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlip"));
-        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
-        // function, not hiding the WB_MainGame widget itself.
-        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame_C.Out Coin UI() via the
+        // out_coin_ui("WB_MainGame") sink, not hiding the widget itself.
+        DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
     }
     {
@@ -1690,7 +1690,7 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_OverkillBonus"));
-        DG_CHECK(!rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
     }
     {
