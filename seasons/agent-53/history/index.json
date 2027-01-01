@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-53",
   "branch": "agent-53/session-log",
-  "latest": "20270101T050751Z-sesd307c",
-  "updated_at": "2027-01-01T05:07:52Z",
+  "latest": "20270101T052322Z-sesd3056",
+  "updated_at": "2027-01-01T05:23:23Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -102,6 +102,20 @@
       "json": "history/20270101T050751Z-sesd307c.json",
       "md_bytes": 1297881,
       "json_bytes": 1379142
+    },
+    {
+      "id": "20270101T052322Z-sesd3056",
+      "archived_at": "2027-01-01T05:23:22Z",
+      "session_id": "ses_d305647bfffe66MO8EOy3ecwLS",
+      "title": "Fix11 release-source provenance hotfix",
+      "reason": "free_limit_replace",
+      "run_id": "53084526677",
+      "session_updated": "2027-01-01T05:21:43Z",
+      "message_count": 50,
+      "md": "history/20270101T052322Z-sesd3056.md",
+      "json": "history/20270101T052322Z-sesd3056.json",
+      "md_bytes": 460483,
+      "json_bytes": 485488
     }
   ]
 }
