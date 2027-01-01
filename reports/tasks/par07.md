@@ -550,15 +550,25 @@ pinned candidate `2c594d42`):
    path writes correct values.
 
 Fix-as-found board pointers (queue added by integrator 2027-01-01, `origin/main`
-`b2ebf335`): P07-A/P07-B PS4 persistence format mismatch -> **fix10** (claimed a30,
-"PS4 movie/audio codec parity: legacy DGRS vs host BCS mismatch (par07)") and
-**fix06** (claimed a28, remove synthetic/memory-service gameplay path + resolve 46
-unresolved mechanics, covers BCS-on-PS4 wiring); P07-C stale golden + original
-per-tick parity -> **fix08** (claimed a10, "Fix p20 playthrough trace golden drift
-and original per-tick parity gap (P06-A)"); P07-E level-advance/rule-change wiring
--> **fix06** (unresolved mechanics) plus a P07-E follow-up; P07-D tolerant loader /
-legacy scan / corrupt quarantine has **no dedicated fixNN yet** -> owner flags it
-for the integrator/next fix slot. All are **OPEN** at report time.
+`b2ebf335`; checked with `fleet-board.py show` in this session):
+- P07-A/P07-B PS4 save persistence format mismatch (DGRS vs original
+  GVAS/INI on `drunken_goddess`): **no correctly-scoped fixNN exists yet**.
+  Board `fix10` (claimed a30) title says "PS4 movie/audio codec parity: legacy
+  DGRS vs host BCS mismatch (par07)" and its brief scopes it to original
+  audio/movie cue payloads and `drunken_goddess` movie/audio decode, **not**
+  save-file persistence; `fix06` (claimed a28) is the PS4 synthetic/memory
+  gameplay path + 46 unresolved mechanics, which overlaps real BCS-on-PS4
+  runtime wiring but is not a save-format fix. Owner flags this board scoping
+  mismatch for the integrator and asks for a dedicated PS4 BCS save-persistence
+  fix task (owner report + evidence ready on `agent-34/par07` @ `af585ca5`).
+- P07-C stale p20 golden + original per-tick parity -> **fix08** (claimed a10)
+  matches scope ("Fix p20 playthrough trace golden drift and original per-tick
+  parity gap (P06-A)").
+- P07-D tolerant loader / legacy scan / corrupt quarantine -> **no dedicated
+  fixNN yet**; flagged for the integrator/next fix slot.
+- P07-E level-advance/rule-change/price-scale wiring -> partially covered by
+  **fix06** (unresolved mechanics) but needs a P07-E follow-up task.
+All are **OPEN** at report time.
 
 ### Helper coverage
 
@@ -588,7 +598,8 @@ reports live on their own branches (not merged into `agent-34/par07`).
   delivered helper reports (a24/a37/a44) into P07-A/P07-B/P07-C and Helper coverage.
 - No fix was applied to the pinned candidate by this owner for the mismatches
   above; each row records the exact fix scope / blocker and fix-task pointer
-  (fix10/fix06/fix08; P07-D flagged without a dedicated fixNN yet).
+  (fix08 matches P07-C; fix10/fix06 scope mismatch flagged for P07-A/P07-B;
+  P07-D and PS4 save persistence need dedicated fixNN tasks).
 - Evidence artifacts kept outside git in `C:\dgps4-a34\work\`: build/test logs
   (`build-cand-*.log`, `save-tests.log`, `par07_*.log`), p20 runs
   (`par07_p20_run1`, `par07_p20_run2`, `par07_p20_oldrun`), decoded GameData
@@ -641,8 +652,9 @@ All commands run from `C:\dgps4-a34\work\cand-p95` (pinned commit
 
 ## Handoff / Next steps
 
-1. **PS4 persistence parity (P07-A/P07-B, blocker for release; fix10 a30 +
-   fix06 a28):** make the PS4
+1. **PS4 persistence parity (P07-A/P07-B, blocker for release; needs a dedicated
+   save-persistence fix task - fix10 a30 is scoped to movie/audio DGRS only,
+   fix06 a28 is gameplay path/mechanics):** make the PS4
    target (`ps4_entry.cpp`/`RuntimeEngine`) use the recovered BCS GVAS/INI layer
    or implement BCS-compatible serializers in `dg_ps4_app`: slot files
    `GameData.sav`, `SystemData.sav`, `ChallengeData.sav` + `GameUserSettings.ini`
@@ -669,7 +681,7 @@ All commands run from `C:\dgps4-a34\work\cand-p95` (pinned commit
    policy for host BCS corrupt SystemData (currently overwrites without backup;
    legacy service quarantines `.corrupt`/recovers `.bak`), and align trailing-dot/
    space slot validation between C++ and Python.
-4. **Progression/economy wiring (P07-E; fix06 a28 + follow-up):** wire p87 `check_level_advance`/
+4. **Progression/economy wiring (P07-E; fix06 a28 partially + needs P07-E follow-up):** wire p87 `check_level_advance`/
    `pay_fam_rule_change_cost` (and level transitions) into
    `main_game_session.cpp`/`ps4_app`/`playthrough` so `game_level_index` can reach
    levels 2-5 and T13 charges rule-change cost; upreport native `priceScale(+0x39c)`
