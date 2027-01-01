@@ -1,0 +1,6 @@
+wrote C:\dgps4-a55\work\a55_audits\a19.json
+decoded CS_EVENT_010_00: overkill=true ['ShowOverkillBonus', 'AddCoinBattleWin', 'HideCoinUI', 'HideOverkillBonus', 'HideCoinUI', 'ShowLevelUp', 'StartSearchMode'] | overkill=false ['AddCoinBattleWin', 'HideCoinUI', 'HideOverkillBonus', 'HideCoinUI', 'ShowLevelUp', 'StartSearchMode']
+decoded CS_Battle_Win: overkill=true ['ShowOverkillBonus', 'AddCoinBattleWin', 'HideCoinUI', 'HideOverkillBonus', 'ShowLevelUp', 'StartSearchMode'] | overkill=false ['AddCoinBattleWin', 'HideCoinUI', 'HideOverkillBonus', 'ShowLevelUp', 'StartSearchMode']
+decoded CS_Battle_Draw: overkill=true ['AddCoinBattleWin', 'HideCoinUI', 'RestartMainGame'] | overkill=false ['AddCoinBattleWin', 'HideCoinUI', 'RestartMainGame']
+PASS CS_EVENT_010_00@BustBartender seq=362 overkill=True commands_before_script_completed=True
+PASS: 1 result-script run(s), 7 checks, 0 mismatches (trace hash 84d8b725fc947348)

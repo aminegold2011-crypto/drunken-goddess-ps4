@@ -1,0 +1,94 @@
+{
+  "schema": "dgps4.fix12-agent55-truth-audit/1",
+  "helper": "agent-55",
+  "task": "fix12",
+  "row": "P95-10 truth/evidence + strict placeholder audit",
+  "audited_owner_head": "e4803e4d",
+  "audited_owner_tree": "091af13f91d753428a09b00cd41cfd1307001521",
+  "audited_owner_report": "reports/tasks/fix12.md",
+  "original_exe": {
+    "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "bytes": 151393064,
+    "image_base": "0x140000000",
+    "verification": "Get-FileHash after scp from agent-54; matches owner/audit expected sha256"
+  },
+  "independent_build": {
+    "host": "Windows RDP C:/dgps4-a55",
+    "compiler": "MinGW g++ 15.2.0",
+    "cmake": "4.5.0",
+    "generator": "Ninja, Release, tests ON",
+    "build_dir": "C:/dgps4-a55/work/build-a55-owner",
+    "source_worktree": "C:/dgps4-a55/work/wt-a55-owner",
+    "baseline_build_rc": 0,
+    "postpatch_incremental_rc": 0
+  },
+  "owner_claims_reproduced": [
+    {"claim": "ctest 206/206 passed", "independent": "100% tests passed out of 206 (ctest.txt)", "status": "REPRODUCED"},
+    {"claim": "session tests 71/71", "independent": "72/72 tests passed, 0 failed checks after adding a1 regression test (owner tree pre-patch was 71/71)", "status": "REPRODUCED_PLUS_1"},
+    {"claim": "pin consistency PASS 54 pins, 0 stale/missing, 3 artifacts", "independent": "verdict=PASS, pins: 54 checked, 0 stale/missing; r15 20261229 598/153 84d8b725fc947348; r15 12345 598/153 e8295db5d337a882; p20 770/768/106429 B a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 (pin_audit.txt)", "status": "REPRODUCED"},
+    {"claim": "par03 boundary 171/171, 178 checks, 7/7 defect probes", "independent": "vectors=171 checks=178 boundary=171/171 defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS (par03_boundary.txt)", "status": "REPRODUCED"},
+    {"claim": "par03 independent exe audit 216/216", "independent": "checks=216 passed=216 failed=0 verdict=PASS (par03_exe.txt)", "status": "REPRODUCED"},
+    {"claim": "p07 validate OVERALL PASS, 476/476 vectors", "independent": "data 5/5, vectors 476/476 units=30, dossier 30/30, constants 111/111, exe 88/88 + data_checks 14/14, OVERALL PASS (p07.txt)", "status": "REPRODUCED"},
+    {"claim": "p16/a43 probe MATCH 197, 5 register residuals, MISMATCHES empty", "independent": "probe_summary {'MATCH': 197}, vector_count 198, mismatch_reasons/register_residuals 5, 0 mismatches (p16_a43_conformance.json)", "status": "REPRODUCED"},
+    {"claim": "p20 trace validate + golden PASS a079ce1b, 770 records, 106429 B", "independent": "PASS sha256=a079ce1b... bytes=106429 records=770; check-golden PASS (p20_trace_validate.txt, p20_check_golden.txt); run_parity VALID 770 records 12 screens (p20_run_parity_validate.txt)", "status": "REPRODUCED"},
+    {"claim": "dg_playthrough x2 identical + determinism runs=3", "independent": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b... (both runs); determinism runs=3 identical=true (p20_dg_playthrough_run1/2.txt, p20_determinism.txt)", "status": "REPRODUCED"},
+    {"claim": "agent-31 acceptance PASS runs_completed/determinism/acceptance_all_runs", "independent": "pass=true; checks runs_completed=true, determinism=true, acceptance_all_runs=true; identical sha a079ce1b... x2 (p20_agent31_full_run_acceptance.json)", "status": "REPRODUCED"},
+    {"claim": "agent-9 host integration PASS checks=10", "independent": "PASS checks=10 failed=[] skipped=[] gaps=[] sha256=a079ce1b... records=770 (p20_agent9_host_integration.txt)", "status": "REPRODUCED"},
+    {"claim": "agent-47 scoring flow 79/79 PASS", "independent": "checks passed: 79/79 RESULT: PASS (p20_agent47_scoring_flow_audit.txt)", "status": "REPRODUCED"},
+    {"claim": "agent-35 acceptance verdict PASS", "independent": "verdict PASS; HOWEVER the audit JSON records 8 gaps (1 high, 4 medium, 3 low) not mentioned in owner report verification table - see truth_audit_findings", "status": "REPRODUCED_WITH_OMITTED_GAPS"},
+    {"claim": "reference flow 818 records 146463 B e11f4bbe, runs=2 deterministic, 63/63 checks", "independent": "records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed (p20_agent21_reference_flow.txt)", "status": "REPRODUCED"},
+    {"claim": "AV cue table OK 5c38fa85 25213 B", "independent": "OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213 (p20_av_cue_table_check.txt)", "status": "REPRODUCED"},
+    {"claim": "parity python tests 410 OK skipped=4", "independent": "Ran 410 tests, OK (skipped=4), exit 0 (unittest_parity.txt)", "status": "REPRODUCED"},
+    {"claim": "helper audits a16 40/40, a28 45/45, a52 42/42, a53 36/36, a56 26/26, a57 7/7 + 17/17 + 8/8, a6 93/93 + retry PASS, a49 72/72, a9 26/26, a19 7/7, a37 59/59, a54 27/27 + 20/20 digest 791a876c", "independent": "a16 40/0; a28 45/45; a52 42/42; a53 36/36; a56 26/26; a57 event 7/7, branch 17/17, exe 8/8; a6 coin 93/93, retry 100/100 byte 17/17 call 2/2 jmp 23/23 model PASS; a49 72/72; a9 26/26 full; a19 7/7; a37 59/59; a54 witnesses 27/27 invariants 20/20 digest 791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c", "status": "REPRODUCED"},
+    {"claim": "lifecycle probe 61/61", "independent": "fix12_lifecycle_probe checks=61 passed=61 failed=0 (lifecycle_probe_final.json/.txt)", "status": "REPRODUCED"},
+    {"claim": "duplicate DG tests 144 files 466 tests 0 duplicates", "independent": "144 files / 467 tests / 0 duplicates after adding a1 regression test (owner tree pre-patch 466); RESULT PASS (duplicate.txt)", "status": "REPRODUCED_PLUS_1"}
+  ],
+  "confirmed_gaps_on_owner_head": [
+    {
+      "id": "GAP-1-a1-restart-reset",
+      "summary": "BustBoth T27 RestartMainGame did not reset actor status mirrors (agent-1 95606468 / agent-52 f40f0beb gap)",
+      "source_evidence": "main_game_session.cpp:2924-2930 cleared glasses only; carried player/fam_intoxication 17/17, last_*_busted true, overkill_excess, battle_alcohol_score across restart",
+      "original_exe_evidence": "RestartMainGame 0x144df5ed0 loops actor slots {+0xb0,+0xb8}; mov byte ptr [rax+0x120], 0 @0x144df5f36; call 0x144dab010(status,0,0) @0x144df5f49 (sets current +0x124 = max(0,edx) = 0, prev +0x128 = 0); independent disasm in original_exe_disasm_windows_a55.txt",
+      "prepatch_a1_audit": {"checks": 31, "passed": 23, "failed": 8, "rc": 1, "failing": ["player_intoxication reset", "fam_intoxication reset", "last_player_busted reset", "last_fam_busted reset", "overkill_excess reset", "battle_alcohol_score reset", "all six mirrors before T27 flag", "regression test present"]},
+      "postpatch_a1_audit": {"checks": 38, "passed": 38, "failed": 0, "rc": 0},
+      "postpatch_runtime_evidence": "session test fix12a_agent1_bust_both_restart_resets_actor_alcohol_and_bust_flags asserts 0/0 alcohol, cleared bust flags/overkill/score after restart, coin 62 awarded pre-restart, next Cheer safe (1/14, 1/6, no bust) - session summary 72/72"
+    },
+    {
+      "id": "GAP-2-a8-story-eol-check",
+      "summary": "Story bundle schema LF/CRLF check missing; compile_story.py --check fails on clean owner tree (agent-8 4dbe1b6f gap)",
+      "source_evidence": "tools/assets/compile_story.py and docs/gameplay/story_bundle.md at e4803e4d are pre-image blobs 4dbe1b6f^ (73467a99 / 60818737); tests/assets/test_compile_story_eol_check.py absent",
+      "prepatch_compile_story_check": {"rc": 1, "ok": false, "scripts": 126, "bundle_sha256": "1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257", "index_sha256": "b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a", "mismatches": "bundle/index expected 07185bc0.../b587603b..."},
+      "postpatch_compile_story_check": {"rc": 0, "ok": true, "scripts": 126, "bundle_sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70", "index_sha256": "b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8", "schema_sha256_worktree": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2", "schema_sha256_used": "553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad", "schema_eol_equivalent": true, "schema_eol_variant": "lf->crlf", "mismatches": []},
+      "postpatch_eol_tests": "Ran 4 tests in 11.647s OK (rc 0)",
+      "restored_blobs_match_4dbe1b6f": {"tools/assets/compile_story.py": "0cfc452682ff597f311b0eeadcb83f2fbec4a316", "tests/assets/test_compile_story_eol_check.py": "53f7e7104cd61a2fb01da6d0ab3e7584c0820036", "docs/gameplay/story_bundle.md": "035daed8528e2b4dc685a27591cf9b046a7a0910"}
+    }
+  ],
+  "placeholder_audit": {
+    "wave5_strict_gate": {"tool": "tools/ci/check_wave5_no_placeholders.py --root . --strict", "rc": 0, "summary": {"status": "PASS", "blockers": 0, "warnings": 0, "findings": 0, "rules_triggered": "0/10", "files_scanned": 300, "strict": true}},
+    "legacy_placeholder_scan_gate": {"tool": "tools/qa/placeholder_scan.py --root . --gate --summary-only", "rc": 1, "verdict": "FAIL", "baseline_findings": 554, "current_findings": 543, "files": 669, "new": 58, "stale": 69, "config": "matched", "suppressed_benign": 136, "prepatch_vs_postpatch": "byte-identical output", "assessment": "pre-existing baseline-ratchet drift (stale baseline entries + new findings from helper-integrated code), not introduced by the agent-55 patch; owner report does not claim this gate passed, wave5 strict gate passes clean"},
+    "strict_scan_observations": ["no placeholder/stub tokens added by agent-55 patch", "new C++ code is the six-mirror reset only", "new Python audit/test files are deterministic text"]
+  },
+  "truth_audit_findings": [
+    "Owner report verification table values reproduce independently on the patched tree (different host: g++ 15.2.0 / CMake 4.5.0 vs owner g++ 14.2.0 / CMake 3.31.6); no fabricated pass observed.",
+    "Owner tree e4803e4d + report omitted two confirmed defects reported by agent-49 round 6: agent-1 T27 RestartMainGame actor-status reset (GAP-1) and agent-8 story bundle EOL check (GAP-2, compile_story.py --check exits 1 on clean checkout). Both are closed by the agent-55 patch commits on top of e4803e4d.",
+    "Owner report row 'agent-35 acceptance audit verdict PASS' is accurate for the verdict but omits the 8 documented audit gaps: eventscript_vm_not_linked (high), post_title_stages_have_no_input_records (medium), hand_authored_stage_transitions (medium), audio_cue_semantics_scope (medium), original_golden_gate_status (medium), growth_transition_inputs (low), save_format_p73_host_payload (low), docs_honesty_keywords (low). These are p20 scope limitations, not fix12 regressions.",
+    "Owner reports 71/71 session tests and 466 duplicate-scan tests; agent-55 adds one regression test so these become 72/72 and 144 files/467 tests/0 duplicates - no duplicate names.",
+    "Legacy tools/qa/placeholder_scan.py --gate fails identically before and after the patch (pre-existing baseline drift); wave5 strict gate is clean PASS."
+  ],
+  "blocked_residuals_unchanged": ["B_RUNTIME_CAPTURE", "B_BP_BYTECODE", "B_RETRY_OPTION_BYTES", "B_SHOW_GROWTH_LEFT", "PS4 hardware acceptance 0/12"],
+  "patch": {
+    "base": "e4803e4d",
+    "files": [
+      "src/gameplay/main_game_session.cpp",
+      "tests/gameplay/test_main_game_session_results.cpp",
+      "tests/assets/test_compile_story_eol_check.py",
+      "tools/assets/compile_story.py",
+      "docs/gameplay/story_bundle.md",
+      "tools/gameplay/fix12a_agent1_restart_reset_audit.py",
+      "reports/evidence/fix12/agent-55/*",
+      "reports/helpers/fix12-agent-55.md"
+    ],
+    "placed_on_branch": "agent-55/help-fix12"
+  }
+}
