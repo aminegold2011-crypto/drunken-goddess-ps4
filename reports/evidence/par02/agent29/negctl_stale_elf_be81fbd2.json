@@ -1,0 +1,1752 @@
+{
+  "schema": "dgps4.par02.agent29.p02d-embedding-audit/1",
+  "generated_utc": "2027-01-01T02:25:15Z",
+  "tool": "tools/parity/agent29/verify_p02d_embedding.py",
+  "verdict": "FAIL",
+  "summary": {
+    "total": 51,
+    "passed": 41,
+    "failed": 10
+  },
+  "failed_checks": [
+    "elf.bytes",
+    "elf.sha256",
+    "elf.shader_default_token",
+    "elf.host_tokens",
+    "eboot.fself_ehdr_sce_transform",
+    "eboot.entry1_matches_elf_text",
+    "eboot.entry3_matches_elf_relro",
+    "eboot.entry5_vs_elf_delta",
+    "eboot.pt_load_coverage",
+    "oelf.derivation_delta"
+  ],
+  "inputs": {
+    "pkg": "D:\\par02_a29\\canonical_c1d9a22a.pkg",
+    "pkg_bytes": 2784952320,
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "uroot": "D:\\par02_a29\\extract_c1d9a22a\\uroot",
+    "elf": "C:\\dgps4-a29\\work\\p93_a29\\elf\\drunken_goddess_ef7_mangled_BAD.elf",
+    "elf_bytes": 8424520,
+    "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "oelf": "D:\\par02_a29\\drunken_goddess_a1b86d9f.oelf",
+    "oelf_bytes": 8797320,
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "shader_manifest": "D:\\par02_a29\\shader_manifest_pin_8cfd506e.json",
+    "shader_dir": "D:\\par02_a29\\extract_c1d9a22a\\uroot\\assets\\shaders"
+  },
+  "declared_pins": {
+    "declared_by": {
+      "final_delivery": "origin/agent-51/p93@d8d0a25f:reports/evidence/p93/final_delivery.json",
+      "build_info": "origin/agent-51/p93@d8d0a25f:reports/evidence/p93/release_metadata/build-info.txt",
+      "package_report": "origin/agent-51/p93@d8d0a25f:reports/evidence/p93/release_metadata/package-report.json",
+      "shader_manifest_lf": "5ad3c14a:reports/evidence/p92/shader-manifest.json",
+      "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "release_tag": "ps4-fake-pkg-v2.1",
+      "candidate_p95_head": "2c594d427ecd8ce812937b0572227aa940326d69"
+    },
+    "pkg": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "md5": "2ff15c6578807a96f54cb398f18ca41a",
+      "magic": "7f434e54"
+    },
+    "eboot": {
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "magic": "4f153d1d"
+    },
+    "oelf": {
+      "bytes": 8797320,
+      "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+    },
+    "elf": {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    "shader_manifest": {
+      "sha256_crlf": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "bytes_crlf": 3059,
+      "sha256_lf": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "bytes_lf": 2954,
+      "lf_git_blob": "aa35beeebebe04d46a52792973b3bd05d1489f1f",
+      "schema": 1,
+      "target": "base",
+      "gnm_target_mode": 1
+    },
+    "prepared_movies_manifest": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "paths": [
+        "assets/prepared_movies_manifest.json",
+        "analysis/video/prepared_movies_manifest.json",
+        "movies/prepared_movies_manifest.json"
+      ]
+    },
+    "bundle_manifest": {
+      "path": "assets/manifest.json",
+      "bytes": 1131680,
+      "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    },
+    "uroot_expected_file_count": 422
+  },
+  "source_pins": {
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "glsl_pins": {
+      "clear.frag.glsl": {
+        "ok": true,
+        "bytes": 430,
+        "sha256": "21318695330b5be840d8c48c210bd877220857bd79eacf1664134ef4173c5791",
+        "blob": "588174487703d1dec382c50b08dd85869d0c4f14"
+      },
+      "dg_2d.frag.glsl": {
+        "ok": true,
+        "bytes": 615,
+        "sha256": "79e1135d7c657cac4a9824df34bcedaba9a6fcefef1951a0cac2db0cb33d63e4",
+        "blob": "dc8803ed2dae49df5b76a48e6b01d4256f620336"
+      },
+      "dg_2d.vert.glsl": {
+        "ok": true,
+        "bytes": 1092,
+        "sha256": "fe2a40fd20e6a204af387342cf9b294f917e73a26cb11f6cf93e350b620a1c01",
+        "blob": "cdaaa032e1eceb0c59284e5068d8ef555ddae058"
+      },
+      "dg_scene3d.frag.glsl": {
+        "ok": true,
+        "bytes": 1496,
+        "sha256": "92c9523e377cfe80bdd9f2fb7ff6ba9f581abf0c98308157e276354bf95c9b8e",
+        "blob": "316c4a45c11239f3c5762499cfd4258f9e05c0eb"
+      },
+      "dg_scene3d.vert.glsl": {
+        "ok": true,
+        "bytes": 2478,
+        "sha256": "7c6532a6d5a034496b8df61abc2ded567a318a121ead64db935f4f53d4c6b50c",
+        "blob": "6a29538dd82327db1f8d8782e35b33e6b90d7565"
+      },
+      "tri_static.frag.glsl": {
+        "ok": true,
+        "bytes": 262,
+        "sha256": "8f9c2464aa5da4270e5dd228b87f030cd5ba769f49321532a5f316962951d3f0",
+        "blob": "0bef703fbf76ee3b3e39805d301f3af1aca8e269"
+      },
+      "tri_static.vert.glsl": {
+        "ok": true,
+        "bytes": 712,
+        "sha256": "540a38e574f6a728dd76feab6a5b5d1ff60cebf9c9bd1bdf28505b2e4c1a58bd",
+        "blob": "c324f5c599e63fff4476b12b25b69601054e8707"
+      },
+      "triangle.frag.glsl": {
+        "ok": true,
+        "bytes": 287,
+        "sha256": "f97b7f82b7c6158f948b848548facc1520132d91e9e6f8d4eb4a66739d44971d",
+        "blob": "384046bcb9087ace0346ec1567f104afa74f26cc"
+      },
+      "triangle.vert.glsl": {
+        "ok": true,
+        "bytes": 462,
+        "sha256": "4d3630cc2d8bae4659f1778901d3fdc920aa02e6497b6fa8d65dac2ff9f98b25",
+        "blob": "b94624121875a1cc8c816641be72abf9710aacc3"
+      },
+      "ui.frag.glsl": {
+        "ok": true,
+        "bytes": 380,
+        "sha256": "5e73ba11874be1709c5f03f14b2d5e6fa7060ddd5bf49a59e24af2f8c0166ad5",
+        "blob": "3bf30dfc5e06c70b5cd92bcc7e5caaf75184aa0a"
+      },
+      "ui.vert.glsl": {
+        "ok": true,
+        "bytes": 903,
+        "sha256": "5d7aebd79eec0f8818357252d0ffdda0752621fd12569159be1ad5199ed47c91",
+        "blob": "8ceba6f106f9fe90c94b720e1d65593e279932cc"
+      }
+    },
+    "candidate_ref": "origin/agent-2/p95",
+    "candidate_head": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "candidate_glsl_blobs": {
+      "clear.frag.glsl": {
+        "ok": true,
+        "blob": "588174487703d1dec382c50b08dd85869d0c4f14"
+      },
+      "dg_2d.frag.glsl": {
+        "ok": true,
+        "blob": "dc8803ed2dae49df5b76a48e6b01d4256f620336"
+      },
+      "dg_2d.vert.glsl": {
+        "ok": true,
+        "blob": "cdaaa032e1eceb0c59284e5068d8ef555ddae058"
+      },
+      "dg_scene3d.frag.glsl": {
+        "ok": true,
+        "blob": "316c4a45c11239f3c5762499cfd4258f9e05c0eb"
+      },
+      "dg_scene3d.vert.glsl": {
+        "ok": true,
+        "blob": "6a29538dd82327db1f8d8782e35b33e6b90d7565"
+      },
+      "tri_static.frag.glsl": {
+        "ok": true,
+        "blob": "0bef703fbf76ee3b3e39805d301f3af1aca8e269"
+      },
+      "tri_static.vert.glsl": {
+        "ok": true,
+        "blob": "c324f5c599e63fff4476b12b25b69601054e8707"
+      },
+      "triangle.frag.glsl": {
+        "ok": true,
+        "blob": "384046bcb9087ace0346ec1567f104afa74f26cc"
+      },
+      "triangle.vert.glsl": {
+        "ok": true,
+        "blob": "b94624121875a1cc8c816641be72abf9710aacc3"
+      },
+      "ui.frag.glsl": {
+        "ok": true,
+        "blob": "3bf30dfc5e06c70b5cd92bcc7e5caaf75184aa0a"
+      },
+      "ui.vert.glsl": {
+        "ok": true,
+        "blob": "8ceba6f106f9fe90c94b720e1d65593e279932cc"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "pkg.exists",
+      "title": "PKG exists",
+      "ok": true,
+      "expected": null,
+      "actual": "D:\\par02_a29\\canonical_c1d9a22a.pkg",
+      "detail": ""
+    },
+    {
+      "id": "pkg.bytes",
+      "title": "PKG byte size",
+      "ok": true,
+      "expected": 2784952320,
+      "actual": 2784952320,
+      "detail": ""
+    },
+    {
+      "id": "pkg.sha256",
+      "title": "PKG sha256",
+      "ok": true,
+      "expected": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "actual": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "detail": ""
+    },
+    {
+      "id": "pkg.md5",
+      "title": "PKG md5",
+      "ok": true,
+      "expected": "2ff15c6578807a96f54cb398f18ca41a",
+      "actual": "2ff15c6578807a96f54cb398f18ca41a",
+      "detail": ""
+    },
+    {
+      "id": "pkg.magic",
+      "title": "PKG magic",
+      "ok": true,
+      "expected": "7f434e54",
+      "actual": "7f434e54",
+      "detail": ""
+    },
+    {
+      "id": "uroot.file_count",
+      "title": "Extracted uroot file count",
+      "ok": true,
+      "expected": 422,
+      "actual": 422,
+      "detail": ""
+    },
+    {
+      "id": "eboot.present",
+      "title": "eboot.bin extracted",
+      "ok": true,
+      "expected": null,
+      "actual": "eboot.bin",
+      "detail": ""
+    },
+    {
+      "id": "eboot.bytes",
+      "title": "eboot.bin byte size",
+      "ok": true,
+      "expected": 6904240,
+      "actual": 6904240,
+      "detail": ""
+    },
+    {
+      "id": "eboot.sha256",
+      "title": "eboot.bin sha256",
+      "ok": true,
+      "expected": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "actual": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "detail": ""
+    },
+    {
+      "id": "eboot.magic",
+      "title": "eboot.bin FSElf magic",
+      "ok": true,
+      "expected": "4f153d1d",
+      "actual": "4f153d1d",
+      "detail": ""
+    },
+    {
+      "id": "elf.present",
+      "title": "linker ELF artifact present",
+      "ok": true,
+      "expected": "C:\\dgps4-a29\\work\\p93_a29\\elf\\drunken_goddess_ef7_mangled_BAD.elf",
+      "actual": "C:\\dgps4-a29\\work\\p93_a29\\elf\\drunken_goddess_ef7_mangled_BAD.elf",
+      "detail": ""
+    },
+    {
+      "id": "elf.bytes",
+      "title": "linker ELF byte size",
+      "ok": false,
+      "expected": 8561560,
+      "actual": 8424520,
+      "detail": ""
+    },
+    {
+      "id": "elf.sha256",
+      "title": "linker ELF sha256",
+      "ok": false,
+      "expected": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "actual": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "detail": ""
+    },
+    {
+      "id": "elf.header",
+      "title": "ELF header (ELF64 LE x86-64 ET_DYN, 9 phdrs)",
+      "ok": true,
+      "expected": {
+        "e_machine": 62,
+        "e_type": 3,
+        "e_phnum": 9
+      },
+      "actual": {
+        "e_ident_osabi": 0,
+        "e_type": 3,
+        "e_machine": 62,
+        "e_entry": 759384,
+        "e_phnum": 9
+      },
+      "detail": ""
+    },
+    {
+      "id": "elf.shader_default_token",
+      "title": "ELF shader default token /app0/assets/shaders is unique and NUL-wrapped",
+      "ok": false,
+      "expected": {
+        "count": 1,
+        "nul_wrapped": true
+      },
+      "actual": {
+        "count": 1,
+        "nul_wrapped": false,
+        "hits": [
+          {
+            "offset": 5443652,
+            "before": 116,
+            "after": 0
+          }
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "elf.host_tokens",
+      "title": "ELF has zero forbidden host path tokens",
+      "ok": false,
+      "expected": {
+        "C:/Program Files": 0,
+        "C:\\Program Files": 0,
+        "Program Files/Git": 0,
+        "C:/": 0,
+        "C:\\": 0,
+        "dgps4-a": 0,
+        "dgps4-cache": 0
+      },
+      "actual": {
+        "C:/Program Files": 1,
+        "C:\\Program Files": 0,
+        "Program Files/Git": 1,
+        "C:/": 1,
+        "C:\\": 0,
+        "dgps4-a": 0,
+        "dgps4-cache": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "oelf.present",
+      "title": "oelf artifact present",
+      "ok": true,
+      "expected": "D:\\par02_a29\\drunken_goddess_a1b86d9f.oelf",
+      "actual": "D:\\par02_a29\\drunken_goddess_a1b86d9f.oelf",
+      "detail": ""
+    },
+    {
+      "id": "oelf.bytes",
+      "title": "oelf byte size",
+      "ok": true,
+      "expected": 8797320,
+      "actual": 8797320,
+      "detail": ""
+    },
+    {
+      "id": "oelf.sha256",
+      "title": "oelf sha256",
+      "ok": true,
+      "expected": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "actual": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "detail": ""
+    },
+    {
+      "id": "oelf.sce_header",
+      "title": "oelf has SCE Orbis ELF identity (OSABI=9, e_type=0xfe10, 9 phdrs)",
+      "ok": true,
+      "expected": {
+        "osabi": 9,
+        "e_type": "0xfe10",
+        "phnum": 9
+      },
+      "actual": {
+        "osabi": 9,
+        "e_type": "0xfe10",
+        "phnum": 9
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.fself_file_size",
+      "title": "FSElf header file_size field equals actual eboot size",
+      "ok": true,
+      "expected": 6904240,
+      "actual": 6904240,
+      "detail": ""
+    },
+    {
+      "id": "eboot.fself_entry_count",
+      "title": "FSElf has 8 segment entries",
+      "ok": true,
+      "expected": 8,
+      "actual": 8,
+      "detail": ""
+    },
+    {
+      "id": "eboot.fself_entries_contiguous",
+      "title": "FSElf entries lie in-bounds, contiguous from 0x7a0, covering file except zero 8-byte pad",
+      "ok": true,
+      "expected": {
+        "first_offset": "0x7a0",
+        "entry_count": 8
+      },
+      "actual": [
+        {
+          "index": 0,
+          "raw0": "0x0000000000110004",
+          "offset": "0x7a0",
+          "size": "0x31a0",
+          "size2": 12704
+        },
+        {
+          "index": 1,
+          "raw0": "0x0000000000002804",
+          "offset": "0x3940",
+          "size": "0x634000",
+          "size2": 6504448
+        },
+        {
+          "index": 2,
+          "raw0": "0x0000000000310004",
+          "offset": "0x637940",
+          "size": "0x120",
+          "size2": 288
+        },
+        {
+          "index": 3,
+          "raw0": "0x0000000000102804",
+          "offset": "0x637a60",
+          "size": "0x24000",
+          "size2": 147456
+        },
+        {
+          "index": 4,
+          "raw0": "0x0000000000510004",
+          "offset": "0x65ba60",
+          "size": "0x20",
+          "size2": 32
+        },
+        {
+          "index": 5,
+          "raw0": "0x0000000000202804",
+          "offset": "0x65ba80",
+          "size": "0x458",
+          "size2": 1112
+        },
+        {
+          "index": 6,
+          "raw0": "0x0000000000710004",
+          "offset": "0x65bee0",
+          "size": "0x1e0",
+          "size2": 480
+        },
+        {
+          "index": 7,
+          "raw0": "0x0000000000802804",
+          "offset": "0x65c0c0",
+          "size": "0x398f0",
+          "size2": 235760
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "id": "eboot.fself_zero_blocks",
+      "title": "FSElf entries 0/2/4/6 and 8-byte pad are all-zero blocks",
+      "ok": true,
+      "expected": true,
+      "actual": {
+        "zero_entries": true,
+        "pad8_zero": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.fself_ehdr_phdrs_match_oelf",
+      "title": "FSElf embedded ELF header + 9 program headers byte-equal oelf[0:0x238]",
+      "ok": true,
+      "expected": true,
+      "actual": {
+        "ehdr_equal": true,
+        "phdrs_equal": true
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.fself_ehdr_sce_transform",
+      "title": "Embedded ELF header equals linker ELF header except OSABI 0->9 and e_type 3->0xfe10",
+      "ok": false,
+      "expected": {
+        "diff_positions": [
+          7,
+          16,
+          17
+        ],
+        "osabi": 9,
+        "e_type": "0xfe10"
+      },
+      "actual": {
+        "diff_positions": [
+          7,
+          16,
+          17,
+          24,
+          25,
+          40,
+          41,
+          42,
+          60,
+          62
+        ],
+        "values": [
+          [
+            9,
+            0
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            254,
+            0
+          ],
+          [
+            152,
+            88
+          ],
+          [
+            155,
+            150
+          ],
+          [
+            24,
+            72
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            130,
+            128
+          ],
+          [
+            50,
+            44
+          ],
+          [
+            48,
+            42
+          ]
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.entry1_matches_elf_text",
+      "title": "FSElf entry1 (0x634000 B @ 0x3940) == ELF[0x4000:0x638000] == oelf slice",
+      "ok": false,
+      "expected": "ELF[0x4000:0x638000]",
+      "actual": {
+        "sha256": "54bcec59ddeca91b4cb78dc99410722a424da4ab58296d7308fcda4d32c23079",
+        "bytes": 6504448
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.entry3_matches_elf_relro",
+      "title": "FSElf entry3 (0x24000 B @ 0x637a60) == ELF[0x638000:0x65c000] == oelf slice",
+      "ok": false,
+      "expected": "ELF[0x638000:0x65c000]",
+      "actual": {
+        "sha256": "5cbbcd56edce4db081c411c3c0996436a9e4d9500023ef1b204a8cffd6bf7bc4",
+        "bytes": 147456
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.entry5_matches_oelf_process_param",
+      "title": "FSElf entry5 (0x458 B @ 0x65ba80) == oelf[0x65c000:0x65c458]",
+      "ok": true,
+      "expected": "oelf[0x65c000:0x65c458]",
+      "actual": {
+        "sha256": "41e251afc501c301d8209ab0ff7d7dfbca6301b8622bb64c1bf53fbc727f2ae5",
+        "bytes": 1112
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.entry5_vs_elf_delta",
+      "title": "FSElf entry5 differs from ELF slice only in the 4-byte .data.sce_process_param patch",
+      "ok": false,
+      "expected": {
+        "diff_offsets_in_slice": [
+          "0x10",
+          "0x11",
+          "0x12",
+          "0x13"
+        ]
+      },
+      "actual": {
+        "diff_offsets_in_slice": [
+          "0x0",
+          "0x8",
+          "0x9",
+          "0xa",
+          "0xb",
+          "0xc",
+          "0xe",
+          "0x10",
+          "0x11",
+          "0x12",
+          "0x13",
+          "0x18",
+          "0x20",
+          "0x21",
+          "0x22",
+          "0x24",
+          "0x26",
+          "0x28",
+          "0x29",
+          "0x2a",
+          "0x30",
+          "0x38",
+          "0x39",
+          "0x3a",
+          "0x3c",
+          "0x3e",
+          "0x3f",
+          "0x40",
+          "0x41",
+          "0x42",
+          "0x48",
+          "0x50",
+          "0x51",
+          "0x52",
+          "0x54",
+          "0x56",
+          "0x57",
+          "0x58",
+          "0x59",
+          "0x5a",
+          "0x60",
+          "0x68",
+          "0x69",
+          "0x6a",
+          "0x6c",
+          "0x6d",
+          "0x6e",
+          "0x70",
+          "0x71",
+          "0x72",
+          "0x78",
+          "0x79",
+          "0x7a",
+          "0x7b",
+          "0x7c",
+          "0x7d",
+          "0x7e",
+          "0x7f",
+          "0x80",
+          "0x81",
+          "0x82",
+          "0x84",
+          "0x85",
+          "0x86",
+          "0x88",
+          "0x89",
+          "0x8a",
+          "0x90",
+          "0x98",
+          "0x99",
+          "0x9a",
+          "0x9c",
+          "0x9d",
+          "0x9e",
+          "0xa0",
+          "0xa1",
+          "0xa2",
+          "0xa8",
+          "0xb0",
+          "0xb1",
+          "0xb2",
+          "0xb4",
+          "0xb5",
+          "0xb6",
+          "0xb8",
+          "0xb9",
+          "0xba",
+          "0xc0",
+          "0xc8",
+          "0xc9",
+          "0xca",
+          "0xcc",
+          "0xcd",
+          "0xce",
+          "0xcf",
+          "0xd0",
+          "0xd1",
+          "0xd2",
+          "0xd8",
+          "0xe0",
+          "0xe1",
+          "0xe2",
+          "0xe4",
+          "0xe5",
+          "0xe6",
+          "0xe7",
+          "0xe8",
+          "0xe9",
+          "0xea",
+          "0xf0",
+          "0xf4",
+          "0xf8",
+          "0xf9",
+          "0xfa",
+          "0xfc",
+          "0xfd",
+          "0xfe",
+          "0x100",
+          "0x101",
+          "0x102",
+          "0x108",
+          "0x110",
+          "0x111",
+          "0x112",
+          "0x114",
+          "0x115",
+          "0x116",
+          "0x118",
+          "0x119",
+          "0x11a",
+          "0x120",
+          "0x128",
+          "0x129",
+          "0x12a",
+          "0x12c",
+          "0x12d",
+          "0x12e",
+          "0x130",
+          "0x131",
+          "0x132",
+          "0x138",
+          "0x140",
+          "0x141",
+          "0x142",
+          "0x144",
+          "0x145",
+          "0x146",
+          "0x148",
+          "0x149",
+          "0x14a",
+          "0x150",
+          "0x158",
+          "0x159",
+          "0x15a",
+          "0x15c",
+          "0x15d",
+          "0x15e",
+          "0x160",
+          "0x161",
+          "0x162",
+          "0x168",
+          "0x170",
+          "0x171",
+          "0x172",
+          "0x174",
+          "0x175",
+          "0x176",
+          "0x178",
+          "0x179",
+          "0x17a",
+          "0x180",
+          "0x188",
+          "0x189",
+          "0x18a",
+          "0x18c",
+          "0x18d",
+          "0x18e",
+          "0x190",
+          "0x191",
+          "0x192",
+          "0x198",
+          "0x1a0",
+          "0x1a1",
+          "0x1a2",
+          "0x1a4",
+          "0x1a5",
+          "0x1a6",
+          "0x1a8",
+          "0x1a9",
+          "0x1aa",
+          "0x1b0",
+          "0x1b8",
+          "0x1b9",
+          "0x1ba",
+          "0x1bc",
+          "0x1bd",
+          "0x1be",
+          "0x1c0",
+          "0x1c1",
+          "0x1c2",
+          "0x1c8",
+          "0x1d0",
+          "0x1d1",
+          "0x1d2",
+          "0x1d4",
+          "0x1d5",
+          "0x1d6",
+          "0x1d8",
+          "0x1d9",
+          "0x1da",
+          "0x1e0",
+          "0x1e8",
+          "0x1e9",
+          "0x1ea",
+          "0x1ec",
+          "0x1ed",
+          "0x1ee",
+          "0x1f0",
+          "0x1f1",
+          "0x1f2",
+          "0x1f8",
+          "0x200",
+          "0x201",
+          "0x202",
+          "0x204",
+          "0x205",
+          "0x206",
+          "0x207",
+          "0x208",
+          "0x209",
+          "0x20a",
+          "0x20b",
+          "0x210",
+          "0x218",
+          "0x219",
+          "0x21a",
+          "0x21c",
+          "0x21d",
+          "0x21e",
+          "0x220",
+          "0x221",
+          "0x222",
+          "0x228",
+          "0x230",
+          "0x231",
+          "0x232",
+          "0x234",
+          "0x235",
+          "0x236",
+          "0x238",
+          "0x239",
+          "0x23a",
+          "0x240",
+          "0x248",
+          "0x249",
+          "0x24a",
+          "0x24c",
+          "0x24d",
+          "0x24e",
+          "0x250",
+          "0x251",
+          "0x252",
+          "0x258",
+          "0x260",
+          "0x261",
+          "0x262",
+          "0x264",
+          "0x265",
+          "0x266",
+          "0x268",
+          "0x269",
+          "0x26a",
+          "0x270",
+          "0x278",
+          "0x279",
+          "0x27a",
+          "0x27c",
+          "0x27d",
+          "0x27e",
+          "0x280",
+          "0x281",
+          "0x282",
+          "0x288",
+          "0x290",
+          "0x291",
+          "0x292",
+          "0x294",
+          "0x295",
+          "0x296",
+          "0x299",
+          "0x29a",
+          "0x2a0",
+          "0x2a8",
+          "0x2a9",
+          "0x2aa",
+          "0x2ac",
+          "0x2ad",
+          "0x2ae",
+          "0x2b0",
+          "0x2b1",
+          "0x2b2",
+          "0x2b8",
+          "0x2c0",
+          "0x2c1",
+          "0x2c2",
+          "0x2c4",
+          "0x2c5",
+          "0x2c6",
+          "0x2c8",
+          "0x2c9",
+          "0x2ca",
+          "0x2d0",
+          "0x2d8",
+          "0x2d9",
+          "0x2da",
+          "0x2dc",
+          "0x2dd",
+          "0x2de",
+          "0x2df",
+          "0x2e0",
+          "0x2e1",
+          "0x2e2",
+          "0x2e8",
+          "0x2f0",
+          "0x2f1",
+          "0x2f2",
+          "0x2f4",
+          "0x2f5",
+          "0x2f6",
+          "0x2f7",
+          "0x2f8",
+          "0x2f9",
+          "0x2fa",
+          "0x300",
+          "0x308",
+          "0x309",
+          "0x30a",
+          "0x30c",
+          "0x30d",
+          "0x30e",
+          "0x311",
+          "0x312",
+          "0x318",
+          "0x320",
+          "0x321",
+          "0x322",
+          "0x324",
+          "0x325",
+          "0x326",
+          "0x328",
+          "0x329",
+          "0x32a",
+          "0x330",
+          "0x338",
+          "0x339",
+          "0x33a",
+          "0x33c",
+          "0x33d",
+          "0x33e",
+          "0x340",
+          "0x341",
+          "0x342",
+          "0x348",
+          "0x350",
+          "0x351",
+          "0x352",
+          "0x354",
+          "0x355",
+          "0x356",
+          "0x357",
+          "0x358",
+          "0x359",
+          "0x35a",
+          "0x360",
+          "0x368",
+          "0x369",
+          "0x36a",
+          "0x36c",
+          "0x36d",
+          "0x36e",
+          "0x36f",
+          "0x370",
+          "0x371",
+          "0x372",
+          "0x378",
+          "0x380",
+          "0x381",
+          "0x382",
+          "0x384",
+          "0x386",
+          "0x387",
+          "0x398",
+          "0x399",
+          "0x39a",
+          "0x39c",
+          "0x39e",
+          "0x39f",
+          "0x3b0",
+          "0x3b1",
+          "0x3b2",
+          "0x3b6",
+          "0x3b8",
+          "0x3b9",
+          "0x3ba",
+          "0x3c8",
+          "0x3c9",
+          "0x3ca",
+          "0x3ce",
+          "0x3d0",
+          "0x3d1",
+          "0x3d2",
+          "0x3e0",
+          "0x3e1",
+          "0x3e2",
+          "0x3e4",
+          "0x3e5",
+          "0x3e6",
+          "0x3e7",
+          "0x3e8",
+          "0x3e9",
+          "0x3ea",
+          "0x3f8",
+          "0x3f9",
+          "0x3fa",
+          "0x3fe",
+          "0x400",
+          "0x401",
+          "0x402",
+          "0x410",
+          "0x411",
+          "0x412",
+          "0x416",
+          "0x418",
+          "0x419",
+          "0x41a",
+          "0x428",
+          "0x429",
+          "0x42a",
+          "0x42e",
+          "0x430",
+          "0x431",
+          "0x432",
+          "0x440",
+          "0x441",
+          "0x442",
+          "0x446",
+          "0x448",
+          "0x449",
+          "0x44a",
+          "0x450"
+        ]
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.entry7_matches_oelf_tail",
+      "title": "FSElf entry7 (0x398f0 B @ 0x65c0c0) == oelf appended SCE metadata [0x82a398:]",
+      "ok": true,
+      "expected": {
+        "offset": "0x82a398",
+        "bytes": 235760
+      },
+      "actual": {
+        "bytes": 235760,
+        "sha256": "7c72077f80f629125640550f49a06b648c40d060615dfa852c5354c59345a251"
+      },
+      "detail": ""
+    },
+    {
+      "id": "eboot.oelf_sha_field",
+      "title": "FSElf header field @0x380 equals oelf sha256 pin",
+      "ok": true,
+      "expected": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "actual": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "detail": ""
+    },
+    {
+      "id": "eboot.pt_load_coverage",
+      "title": "All ELF PT_LOAD file bytes are embedded; only 4 patched bytes differ (expanded to oelf)",
+      "ok": false,
+      "expected": {
+        "pt_load_segments": 4,
+        "uncovered_bytes": 0,
+        "differing_offsets": [
+          "0x65c010",
+          "0x65c011",
+          "0x65c012",
+          "0x65c013"
+        ]
+      },
+      "actual": {
+        "pt_load_segments": 4,
+        "uncovered_bytes": 0,
+        "differing_offsets": [
+          "0x4030",
+          "0x4031",
+          "0x404a",
+          "0x404b",
+          "0x404c",
+          "0x4055",
+          "0x405f",
+          "0x4066",
+          "0x407d",
+          "0x4082",
+          "0x4083",
+          "0x40a3",
+          "0x40ab",
+          "0x40ac",
+          "0x40c7",
+          "0x40ce"
+        ],
+        "differing_count": 6064377
+      },
+      "detail": ""
+    },
+    {
+      "id": "oelf.derivation_delta",
+      "title": "oelf == ELF + 0x398f0 appended SCE metadata",
+      "ok": false,
+      "expected": {
+        "suffix_bytes": 235760
+      },
+      "actual": {
+        "suffix_bytes": 372800
+      },
+      "detail": ""
+    },
+    {
+      "id": "manifest.present",
+      "title": "Shader manifest file present",
+      "ok": true,
+      "expected": "D:\\par02_a29\\shader_manifest_pin_8cfd506e.json",
+      "actual": "D:\\par02_a29\\shader_manifest_pin_8cfd506e.json",
+      "detail": ""
+    },
+    {
+      "id": "manifest.digests",
+      "title": "Shader manifest LF/CRLF canonical digests match declared pins (8cfd506e / 456d857f)",
+      "ok": true,
+      "expected": {
+        "sha256_crlf": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "bytes_crlf": 3059,
+        "sha256_lf": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "bytes_lf": 2954,
+        "lf_git_blob": "aa35beeebebe04d46a52792973b3bd05d1489f1f"
+      },
+      "actual": {
+        "raw_bytes": 3059,
+        "raw_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "lf_bytes": 2954,
+        "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "lf_git_blob": "aa35beeebebe04d46a52792973b3bd05d1489f1f",
+        "crlf_bytes": 3059,
+        "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+      },
+      "detail": ""
+    },
+    {
+      "id": "manifest.entries",
+      "title": "Shader manifest entries exactly match declared per-shader pins",
+      "ok": true,
+      "expected": {
+        "shader_count": 7,
+        "schema": 1,
+        "target": "base",
+        "gnm_target_mode": 1
+      },
+      "actual": {
+        "shader_count": 7,
+        "top_ok": true,
+        "field_mismatches": {}
+      },
+      "detail": ""
+    },
+    {
+      "id": "shaders.file_set",
+      "title": "Extracted assets/shaders contains exactly the 7 pinned .sb files",
+      "ok": true,
+      "expected": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb",
+        "dg_scene3d.frag.sb",
+        "dg_scene3d.vert.sb",
+        "tri_static.frag.sb",
+        "tri_static.vert.sb"
+      ],
+      "actual": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb",
+        "dg_scene3d.frag.sb",
+        "dg_scene3d.vert.sb",
+        "tri_static.frag.sb",
+        "tri_static.vert.sb"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "shader.clear.frag.sb",
+      "title": "clear.frag.sb size/sha256 + PSSL/GNM/OrbShdr/CRC + manifest metadata",
+      "ok": true,
+      "expected": {
+        "size": 240,
+        "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+        "gnm_type": 2,
+        "gnm_target": 1,
+        "crc32": "0xeb175efc",
+        "manifest_entry": {
+          "size": 240,
+          "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+          "pssl_version": "0.4",
+          "pssl_codesize": 176,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 68,
+          "orbshdr_offset": 184,
+          "num_input_usage_slots": 1,
+          "shader_hash": "16e03e8c383d5214",
+          "crc32": "0xeb175efc"
+        }
+      },
+      "actual": {
+        "actual": {
+          "size": 240,
+          "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+          "pssl_version": "0.4",
+          "pssl_codesize": 176,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 68,
+          "orbshdr_offset": 184,
+          "num_input_usage_slots": 1,
+          "shader_hash": "16e03e8c383d5214",
+          "crc32": "0xeb175efc"
+        },
+        "field_mismatches": {},
+        "manifest_mismatches": {}
+      },
+      "detail": ""
+    },
+    {
+      "id": "shader.dg_2d.frag.sb",
+      "title": "dg_2d.frag.sb size/sha256 + PSSL/GNM/OrbShdr/CRC + manifest metadata",
+      "ok": true,
+      "expected": {
+        "size": 340,
+        "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+        "gnm_type": 2,
+        "gnm_target": 1,
+        "crc32": "0x1fd77411",
+        "manifest_entry": {
+          "size": 340,
+          "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+          "pssl_version": "0.4",
+          "pssl_codesize": 276,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 164,
+          "orbshdr_offset": 284,
+          "num_input_usage_slots": 1,
+          "shader_hash": "8bf38db5495caf35",
+          "crc32": "0x1fd77411"
+        }
+      },
+      "actual": {
+        "actual": {
+          "size": 340,
+          "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+          "pssl_version": "0.4",
+          "pssl_codesize": 276,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 164,
+          "orbshdr_offset": 284,
+          "num_input_usage_slots": 1,
+          "shader_hash": "8bf38db5495caf35",
+          "crc32": "0x1fd77411"
+        },
+        "field_mismatches": {},
+        "manifest_mismatches": {}
+      },
+      "detail": ""
+    },
+    {
+      "id": "shader.dg_2d.vert.sb",
+      "title": "dg_2d.vert.sb size/sha256 + PSSL/GNM/OrbShdr/CRC + manifest metadata",
+      "ok": true,
+      "expected": {
+        "size": 228,
+        "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+        "gnm_type": 1,
+        "gnm_target": 1,
+        "crc32": "0xe5383e57",
+        "manifest_entry": {
+          "size": 228,
+          "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+          "pssl_version": "0.4",
+          "pssl_codesize": 164,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 60,
+          "orbshdr_offset": 172,
+          "num_input_usage_slots": 1,
+          "shader_hash": "0653987e8a64f2ac",
+          "crc32": "0xe5383e57"
+        }
+      },
+      "actual": {
+        "actual": {
+          "size": 228,
+          "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+          "pssl_version": "0.4",
+          "pssl_codesize": 164,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 60,
+          "orbshdr_offset": 172,
+          "num_input_usage_slots": 1,
+          "shader_hash": "0653987e8a64f2ac",
+          "crc32": "0xe5383e57"
+        },
+        "field_mismatches": {},
+        "manifest_mismatches": {}
+      },
+      "detail": ""
+    },
+    {
+      "id": "shader.dg_scene3d.frag.sb",
+      "title": "dg_scene3d.frag.sb size/sha256 + PSSL/GNM/OrbShdr/CRC + manifest metadata",
+      "ok": true,
+      "expected": {
+        "size": 384,
+        "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+        "gnm_type": 2,
+        "gnm_target": 1,
+        "crc32": "0x169ca031",
+        "manifest_entry": {
+          "size": 384,
+          "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+          "pssl_version": "0.4",
+          "pssl_codesize": 320,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 208,
+          "orbshdr_offset": 328,
+          "num_input_usage_slots": 1,
+          "shader_hash": "748066a31dcc64d2",
+          "crc32": "0x169ca031"
+        }
+      },
+      "actual": {
+        "actual": {
+          "size": 384,
+          "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+          "pssl_version": "0.4",
+          "pssl_codesize": 320,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 208,
+          "orbshdr_offset": 328,
+          "num_input_usage_slots": 1,
+          "shader_hash": "748066a31dcc64d2",
+          "crc32": "0x169ca031"
+        },
+        "field_mismatches": {},
+        "manifest_mismatches": {}
+      },
+      "detail": ""
+    },
+    {
+      "id": "shader.dg_scene3d.vert.sb",
+      "title": "dg_scene3d.vert.sb size/sha256 + PSSL/GNM/OrbShdr/CRC + manifest metadata",
+      "ok": true,
+      "expected": {
+        "size": 308,
+        "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+        "gnm_type": 1,
+        "gnm_target": 1,
+        "crc32": "0x6fd7c30e",
+        "manifest_entry": {
+          "size": 308,
+          "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+          "pssl_version": "0.4",
+          "pssl_codesize": 244,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 116,
+          "orbshdr_offset": 252,
+          "num_input_usage_slots": 2,
+          "shader_hash": "5adff09a4e03aae2",
+          "crc32": "0x6fd7c30e"
+        }
+      },
+      "actual": {
+        "actual": {
+          "size": 308,
+          "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+          "pssl_version": "0.4",
+          "pssl_codesize": 244,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 116,
+          "orbshdr_offset": 252,
+          "num_input_usage_slots": 2,
+          "shader_hash": "5adff09a4e03aae2",
+          "crc32": "0x6fd7c30e"
+        },
+        "field_mismatches": {},
+        "manifest_mismatches": {}
+      },
+      "detail": ""
+    },
+    {
+      "id": "shader.tri_static.frag.sb",
+      "title": "tri_static.frag.sb size/sha256 + PSSL/GNM/OrbShdr/CRC + manifest metadata",
+      "ok": true,
+      "expected": {
+        "size": 248,
+        "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+        "gnm_type": 2,
+        "gnm_target": 1,
+        "crc32": "0x05ed0bb7",
+        "manifest_entry": {
+          "size": 248,
+          "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+          "pssl_version": "0.4",
+          "pssl_codesize": 184,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 76,
+          "orbshdr_offset": 192,
+          "num_input_usage_slots": 0,
+          "shader_hash": "c9073741bde58f9b",
+          "crc32": "0x05ed0bb7"
+        }
+      },
+      "actual": {
+        "actual": {
+          "size": 248,
+          "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+          "pssl_version": "0.4",
+          "pssl_codesize": 184,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 76,
+          "orbshdr_offset": 192,
+          "num_input_usage_slots": 0,
+          "shader_hash": "c9073741bde58f9b",
+          "crc32": "0x05ed0bb7"
+        },
+        "field_mismatches": {},
+        "manifest_mismatches": {}
+      },
+      "detail": ""
+    },
+    {
+      "id": "shader.tri_static.vert.sb",
+      "title": "tri_static.vert.sb size/sha256 + PSSL/GNM/OrbShdr/CRC + manifest metadata",
+      "ok": true,
+      "expected": {
+        "size": 304,
+        "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+        "gnm_type": 1,
+        "gnm_target": 1,
+        "crc32": "0x95bb75e0",
+        "manifest_entry": {
+          "size": 304,
+          "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+          "pssl_version": "0.4",
+          "pssl_codesize": 240,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 152,
+          "orbshdr_offset": 248,
+          "num_input_usage_slots": 0,
+          "shader_hash": "5cad813525cc96d8",
+          "crc32": "0x95bb75e0"
+        }
+      },
+      "actual": {
+        "actual": {
+          "size": 304,
+          "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+          "pssl_version": "0.4",
+          "pssl_codesize": 240,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 152,
+          "orbshdr_offset": 248,
+          "num_input_usage_slots": 0,
+          "shader_hash": "5cad813525cc96d8",
+          "crc32": "0x95bb75e0"
+        },
+        "field_mismatches": {},
+        "manifest_mismatches": {}
+      },
+      "detail": ""
+    },
+    {
+      "id": "bundle.prepared_movies_manifest",
+      "title": "3 copies of prepared_movies_manifest.json match 370f53cf pin",
+      "ok": true,
+      "expected": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "copies": [
+          "assets/prepared_movies_manifest.json",
+          "analysis/video/prepared_movies_manifest.json",
+          "movies/prepared_movies_manifest.json"
+        ]
+      },
+      "actual": {
+        "assets/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "ok": true
+        },
+        "analysis/video/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "ok": true
+        },
+        "movies/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "ok": true
+        }
+      },
+      "detail": ""
+    },
+    {
+      "id": "bundle.manifest_json",
+      "title": "assets/manifest.json matches e74af7a2 bundle manifest pin",
+      "ok": true,
+      "expected": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "actual": {
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "detail": ""
+    },
+    {
+      "id": "source.commit_resolves",
+      "title": "Declared source commit 5ad3c14a resolves to pinned full sha",
+      "ok": true,
+      "expected": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "actual": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "detail": ""
+    },
+    {
+      "id": "source.glsl_pins",
+      "title": "All 11 GLSL sources at 5ad3c14a match pinned blob/sha256/bytes",
+      "ok": true,
+      "expected": {
+        "files": 11,
+        "dir": "src/render/ps4/shaders"
+      },
+      "actual": {
+        "clear.frag.glsl": {
+          "ok": true,
+          "bytes": 430,
+          "sha256": "21318695330b5be840d8c48c210bd877220857bd79eacf1664134ef4173c5791",
+          "blob": "588174487703d1dec382c50b08dd85869d0c4f14"
+        },
+        "dg_2d.frag.glsl": {
+          "ok": true,
+          "bytes": 615,
+          "sha256": "79e1135d7c657cac4a9824df34bcedaba9a6fcefef1951a0cac2db0cb33d63e4",
+          "blob": "dc8803ed2dae49df5b76a48e6b01d4256f620336"
+        },
+        "dg_2d.vert.glsl": {
+          "ok": true,
+          "bytes": 1092,
+          "sha256": "fe2a40fd20e6a204af387342cf9b294f917e73a26cb11f6cf93e350b620a1c01",
+          "blob": "cdaaa032e1eceb0c59284e5068d8ef555ddae058"
+        },
+        "dg_scene3d.frag.glsl": {
+          "ok": true,
+          "bytes": 1496,
+          "sha256": "92c9523e377cfe80bdd9f2fb7ff6ba9f581abf0c98308157e276354bf95c9b8e",
+          "blob": "316c4a45c11239f3c5762499cfd4258f9e05c0eb"
+        },
+        "dg_scene3d.vert.glsl": {
+          "ok": true,
+          "bytes": 2478,
+          "sha256": "7c6532a6d5a034496b8df61abc2ded567a318a121ead64db935f4f53d4c6b50c",
+          "blob": "6a29538dd82327db1f8d8782e35b33e6b90d7565"
+        },
+        "tri_static.frag.glsl": {
+          "ok": true,
+          "bytes": 262,
+          "sha256": "8f9c2464aa5da4270e5dd228b87f030cd5ba769f49321532a5f316962951d3f0",
+          "blob": "0bef703fbf76ee3b3e39805d301f3af1aca8e269"
+        },
+        "tri_static.vert.glsl": {
+          "ok": true,
+          "bytes": 712,
+          "sha256": "540a38e574f6a728dd76feab6a5b5d1ff60cebf9c9bd1bdf28505b2e4c1a58bd",
+          "blob": "c324f5c599e63fff4476b12b25b69601054e8707"
+        },
+        "triangle.frag.glsl": {
+          "ok": true,
+          "bytes": 287,
+          "sha256": "f97b7f82b7c6158f948b848548facc1520132d91e9e6f8d4eb4a66739d44971d",
+          "blob": "384046bcb9087ace0346ec1567f104afa74f26cc"
+        },
+        "triangle.vert.glsl": {
+          "ok": true,
+          "bytes": 462,
+          "sha256": "4d3630cc2d8bae4659f1778901d3fdc920aa02e6497b6fa8d65dac2ff9f98b25",
+          "blob": "b94624121875a1cc8c816641be72abf9710aacc3"
+        },
+        "ui.frag.glsl": {
+          "ok": true,
+          "bytes": 380,
+          "sha256": "5e73ba11874be1709c5f03f14b2d5e6fa7060ddd5bf49a59e24af2f8c0166ad5",
+          "blob": "3bf30dfc5e06c70b5cd92bcc7e5caaf75184aa0a"
+        },
+        "ui.vert.glsl": {
+          "ok": true,
+          "bytes": 903,
+          "sha256": "5d7aebd79eec0f8818357252d0ffdda0752621fd12569159be1ad5199ed47c91",
+          "blob": "8ceba6f106f9fe90c94b720e1d65593e279932cc"
+        }
+      },
+      "detail": ""
+    },
+    {
+      "id": "source.manifest_blob",
+      "title": "shader-manifest.json LF at 5ad3c14a matches pinned blob/sha256/bytes",
+      "ok": true,
+      "expected": {
+        "bytes": 2954,
+        "sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "blob": "aa35beeebebe04d46a52792973b3bd05d1489f1f"
+      },
+      "actual": {
+        "bytes": 2954,
+        "sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "blob": "aa35beeebebe04d46a52792973b3bd05d1489f1f"
+      },
+      "detail": ""
+    },
+    {
+      "id": "source.candidate_shader_blobs_current",
+      "title": "origin/agent-2/p95 head has byte-identical GLSL blobs to 5ad3c14a",
+      "ok": true,
+      "expected": {
+        "candidate_ref": "origin/agent-2/p95",
+        "expected_head": "2c594d427ecd8ce812937b0572227aa940326d69",
+        "files": 11
+      },
+      "actual": {
+        "resolved_head": "2c594d427ecd8ce812937b0572227aa940326d69",
+        "files": {
+          "clear.frag.glsl": {
+            "ok": true,
+            "blob": "588174487703d1dec382c50b08dd85869d0c4f14"
+          },
+          "dg_2d.frag.glsl": {
+            "ok": true,
+            "blob": "dc8803ed2dae49df5b76a48e6b01d4256f620336"
+          },
+          "dg_2d.vert.glsl": {
+            "ok": true,
+            "blob": "cdaaa032e1eceb0c59284e5068d8ef555ddae058"
+          },
+          "dg_scene3d.frag.glsl": {
+            "ok": true,
+            "blob": "316c4a45c11239f3c5762499cfd4258f9e05c0eb"
+          },
+          "dg_scene3d.vert.glsl": {
+            "ok": true,
+            "blob": "6a29538dd82327db1f8d8782e35b33e6b90d7565"
+          },
+          "tri_static.frag.glsl": {
+            "ok": true,
+            "blob": "0bef703fbf76ee3b3e39805d301f3af1aca8e269"
+          },
+          "tri_static.vert.glsl": {
+            "ok": true,
+            "blob": "c324f5c599e63fff4476b12b25b69601054e8707"
+          },
+          "triangle.frag.glsl": {
+            "ok": true,
+            "blob": "384046bcb9087ace0346ec1567f104afa74f26cc"
+          },
+          "triangle.vert.glsl": {
+            "ok": true,
+            "blob": "b94624121875a1cc8c816641be72abf9710aacc3"
+          },
+          "ui.frag.glsl": {
+            "ok": true,
+            "blob": "3bf30dfc5e06c70b5cd92bcc7e5caaf75184aa0a"
+          },
+          "ui.vert.glsl": {
+            "ok": true,
+            "blob": "8ceba6f106f9fe90c94b720e1d65593e279932cc"
+          }
+        }
+      },
+      "detail": ""
+    }
+  ]
+}
