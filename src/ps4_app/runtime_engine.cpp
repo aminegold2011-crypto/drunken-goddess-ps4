@@ -839,6 +839,18 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState
       // (instead of the events being stored only as per-execution data).
       if (event_router && story_state) {
+        // fix12 helper agent-27 (matches agent-2 r4 finding): RuntimeSaveService
+        // is owned by the shared EventRouter for the whole engine session, so
+        // new_endings_recorded() is a lifetime counter. Snapshot it before
+        // routing THIS launch's script events so gameplay_endings_recorded is
+        // a per-launch delta like the other gameplay_* status fields. Every
+        // launch re-dispatches achieve_ending(1); original AchieveEnding
+        // 0x144e051a0 dedups ids already present in the profile, so later
+        // launches record 0 new endings rather than repeating the lifetime 1.
+        const dg::event_runtime::RuntimeSaveService* runtime_save =
+            event_router->runtime_save();
+        const int endings_recorded_before =
+            runtime_save != nullptr ? runtime_save->new_endings_recorded() : 0;
         const dg::gameplay::session::StoryEventRouteSummary routed =
             dg::gameplay::session::route_script_events(
                 script_runner->executions(), *event_router);
@@ -846,14 +858,12 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_script_events_routed = routed.routed_events;
         status.gameplay_script_events_unrouted = routed.unrouted_events;
         // Record deduplicated newly achieved endings from RuntimeSaveService
-        // (repeated achieve_ending ids / ids already in the loaded save are
-        // not counted again; routed.count_kind("achieve_ending") is the raw
-        // dispatched event count).
-        const dg::event_runtime::RuntimeSaveService* runtime_save =
-            event_router->runtime_save();
+        // for this launch (repeated achieve_ending ids / ids already in the
+        // loaded save are not counted again; routed.count_kind("achieve_ending")
+        // is the raw dispatched event count).
         status.gameplay_endings_recorded =
             runtime_save != nullptr
-                ? runtime_save->new_endings_recorded()
+                ? runtime_save->new_endings_recorded() - endings_recorded_before
                 : routed.count_kind("achieve_ending");
         status.gameplay_ending_shows = routed.count_kind("show_ending");
         status.gameplay_ending_hides = routed.count_kind("hide_ending");
