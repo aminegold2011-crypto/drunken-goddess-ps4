@@ -26,12 +26,12 @@
   },
   "candidate": {
     "binary": {
-      "bytes": 6665281,
+      "bytes": 6731930,
       "path": "dg_playthrough.exe",
-      "sha256": "36200e3f5e231deefb71c90d5cb128f672ee52e745ca15682abc2d6e696f1503"
+      "sha256": "547cf6ce52c595919adb29ee3483c8d37d752441e623dc3cd6809b0eb934296a"
     },
     "docs_keywords": {
-      "docs_bytes": 25626,
+      "docs_bytes": 25977,
       "keywords": {
         "audio_cues": {
           "found": [
@@ -124,30 +124,15 @@
       }
     },
     "git": {
-      "branch": "agent-22/fix12c",
-      "head": "522ffa4918f0028902af8d2697e45ef2c3e83862",
+      "branch": "a20-merge-tmp",
+      "head": "183a064619fb27dc333ba391fdc75b7403c2d3a2",
       "status_porcelain": [
-        "M analysis/gameplay/r15_full_round_trace.txt",
-        " M analysis/parity/p20_agent21_reference_flow_evidence.json",
-        " M analysis/parity/p20_full_playthrough.trace.jsonl",
-        " M analysis/parity/p20_trace_golden.json",
+        "M analysis/parity/p20_agent21_reference_flow_evidence.json",
+        " M analysis/parity/p20_agent31_full_run_acceptance.json",
         " M docs/gameplay/session_controller.md",
         " M docs/parity_playthrough.md",
-        " M tests/gameplay/CMakeLists.txt",
-        " M tests/gameplay/test_main_game_session_evidence.cpp",
-        " M tests/gameplay/test_main_game_session_scenario.cpp",
-        " M tests/gameplay/test_story_script_runner.cpp",
-        " M tests/parity/test_p20_agent21_reference_flow.py",
-        " M tests/parity/test_p20_agent47_scoring_flow_audit.py",
-        " M tests/playthrough/CMakeLists.txt",
-        " M tests/playthrough/test_playthrough.cpp",
-        " M tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
-        " M tests/ps4_app/test_runtime_engine.cpp",
-        " M tests/ps4_app/test_runtime_real_flow.cpp",
-        " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
         " M tools/parity/p20_agent47_scoring_flow_audit.py",
-        "?? reports/evidence/fix12/agent22c/",
-        "?? tools/parity/fix12_agent22c_retry_witness_ledger.py"
+        "?? reports/evidence/fix12/agent-20/"
       ]
     },
     "golden_manifest": {
@@ -198,9 +183,9 @@
         "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
       },
       "docs": {
-        "bytes": 25626,
+        "bytes": 25977,
         "path": "docs/parity_playthrough.md",
-        "sha256": "d1f71f7eab0d072117cf01b55cc33729978ee1706c2d56bede91c20066989121"
+        "sha256": "156405471cc1191ef55284b2dd1a8c13bd2dc40d066eca397b14ff0debdc10ca"
       },
       "golden_manifest": {
         "bytes": 10278,
@@ -223,19 +208,19 @@
         "sha256": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f"
       },
       "playthrough_source": {
-        "bytes": 73809,
+        "bytes": 74191,
         "path": "src/playthrough/playthrough.cpp",
-        "sha256": "586f84a4ecf78f57e7963ed0c70bef1efadc6b719a4e9726ef59a44cc04828bf"
+        "sha256": "854c55712bdfc2f22ed4e4501a829421164ae51cd6e2203e21e79254258bd0a8"
       },
       "playthrough_tests": {
-        "bytes": 10766,
+        "bytes": 10965,
         "path": "tests/playthrough/test_playthrough.cpp",
-        "sha256": "57d412c0f5a012dfd1ec48411ea888d288ea90679bccb2f8edc28fcec082a59d"
+        "sha256": "169dcffa96124ebc524d595a06861b94809b880962d74843c0be50fa4dd6f522"
       },
       "reference_trace": {
-        "bytes": 106311,
+        "bytes": 106429,
         "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
-        "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
       },
       "task_report": {
         "bytes": 13663,
@@ -245,7 +230,7 @@
       "trace_golden": {
         "bytes": 2624,
         "path": "analysis/parity/p20_trace_golden.json",
-        "sha256": "734a32b10917646555c58264f38dff470428b826bfcc93d9fa1b2fc94f206437"
+        "sha256": "7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107"
       },
       "video_inventory": {
         "bytes": 491557,
@@ -260,7 +245,7 @@
       "ok": true
     },
     "docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=25626 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=25977 (min 900)",
       "ok": true
     },
     "runner_source": {
@@ -330,7 +315,7 @@
       "all_growth_events": [
         {
           "data": {
-            "seq": 583,
+            "seq": 584,
             "state": "GameOver"
           },
           "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
@@ -476,11 +461,11 @@
       "ok": true
     },
     "deliverables.docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=25626 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=25977 (min 900)",
       "ok": true
     },
     "deliverables.reference_trace_and_golden": {
-      "detail": "reference_trace_sha=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 trace_sha=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 golden_sha=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 golden_error=None",
+      "detail": "reference_trace_sha=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace_sha=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 golden_sha=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 golden_error=None",
       "ok": true
     },
     "deliverables.runner_source": {
@@ -508,7 +493,7 @@
       "ok": true
     },
     "run.deterministic": {
-      "detail": "rc1=0 rc2=0 bytes1=106311 bytes2=106311 sha1=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 same=True",
+      "detail": "rc1=0 rc2=0 bytes1=106429 bytes2=106429 sha1=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 same=True",
       "ok": true
     },
     "trace.audio_cues_resolve": {
@@ -528,7 +513,7 @@
       "ok": true
     },
     "trace.cue_types": {
-      "detail": "counts={'input': 39, 'event': 595, 'audio': 13, 'video': 2, 'ui': 32, 'save': 8} missing=[]",
+      "detail": "counts={'input': 39, 'event': 596, 'audio': 13, 'video': 2, 'ui': 32, 'save': 8} missing=[]",
       "ok": true
     },
     "trace.header_and_summary": {
@@ -591,19 +576,19 @@
       },
       "summary.json": {
         "bytes": 2716,
-        "sha256": "c800fbc9e039bb9e0dd3e726d95c6ee24d55c6fb5ed65b10936ef90e1300ac8a"
+        "sha256": "f0293a908c8eba45df047c39f98ea5368625c1c2dcb7a7598ff2105bac783c5f"
       },
       "trace.jsonl": {
-        "bytes": 106311,
-        "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+        "bytes": 106429,
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
       }
     },
-    "run1_stdout": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 trace=run1\\trace.jsonl",
-    "run1_trace_bytes": 106311,
-    "run1_trace_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
-    "run2_stdout": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 trace=run2\\trace.jsonl",
-    "run2_trace_bytes": 106311,
-    "run2_trace_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
+    "run1_stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=run1\\trace.jsonl",
+    "run1_trace_bytes": 106429,
+    "run1_trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "run2_stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=run2\\trace.jsonl",
+    "run2_trace_bytes": 106429,
+    "run2_trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
     "trace_paths": [
       "run1/trace.jsonl",
       "run2/trace.jsonl"
@@ -846,11 +831,11 @@
       "unresolved_in_av_cue_table": [],
       "unresolved_in_manifest": []
     },
-    "bytes": 106311,
+    "bytes": 106429,
     "canonical_errors": [],
     "cues": {
       "audio": 13,
-      "event": 595,
+      "event": 596,
       "input": 39,
       "save": 8,
       "ui": 32,
@@ -860,7 +845,7 @@
     "growth_events": [
       {
         "data": {
-          "seq": 583,
+          "seq": 584,
           "state": "GameOver"
         },
         "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
@@ -923,10 +908,10 @@
     "monotonic_ticks": true,
     "p14_schema_errors": [],
     "p14_schema_ok": true,
-    "records": 769,
+    "records": 770,
     "records_by_type": {
       "audio": 13,
-      "event": 595,
+      "event": 596,
       "header": 1,
       "input": 39,
       "save": 8,
@@ -1070,7 +1055,7 @@
         }
       ]
     },
-    "schema_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
+    "schema_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
     "score_records": [
       {
         "delta": 1600,
@@ -1148,7 +1133,7 @@
       }
     },
     "session_xp_events": 2,
-    "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
+    "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
     "stage_replace_states": [
       {
         "from": "title",
@@ -1208,12 +1193,12 @@
         "audio_cue_records": 13,
         "audio_cue_scripts": 4,
         "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
-        "body_records": 767,
+        "body_records": 768,
         "boot_harness_records": 108,
         "boot_harness_ticks": 2550,
         "final_tick": 2795,
         "menu_bound": 27,
-        "records": 769,
+        "records": 770,
         "result_bound": 37,
         "result_status_rows": 4,
         "save_profile_bytes": 4623,
@@ -1244,11 +1229,11 @@
         "search_log_hash": "6851bd110e522968",
         "search_log_hash_low32": 240265576,
         "search_rabbit_coin": 50,
-        "session_entries": 597,
+        "session_entries": 598,
         "session_score_records": 1,
         "session_states": 15,
         "session_ticks": 153,
-        "session_trace_hash": "a6ce4727d645f155"
+        "session_trace_hash": "84d8b725fc947348"
       },
       "final_screen": "load",
       "result": "ok",

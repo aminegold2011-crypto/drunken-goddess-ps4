@@ -2825,7 +2825,7 @@ public:
                          "PopExecutionFlow (no continuation)");
         };
         ctx.run_script(script_id, true, on_script_completed, ScriptRunArgs{},
-                       on_script_aborted, {}, execute_script_body);
+                       on_script_aborted, ScriptDone{}, execute_script_body);
     }
 };
 
@@ -2924,7 +2924,7 @@ public:
                      "K2_EndAbility @10 (no script commands)");
         };
         ctx.run_script("CS_Battle_Draw", true, on_script_completed, ScriptRunArgs{},
-                       on_script_aborted, {}, execute_script_body);
+                       on_script_aborted, ScriptDone{}, execute_script_body);
     }
 };
 

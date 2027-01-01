@@ -8,8 +8,8 @@ against the recovered p86 evidence:
   recovered Normal preview values (alcohol_max 15, lp 0, initial_hand 0,
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
-  the current merged p95+fix12 pins (597 entries, 153 ticks, trace hash
-  a6ce4727d645f155; seed 12345 => 597 entries / 581e1b878bc2cfbb). This is the
+  the current merged p95+fix12+fix12a pins (598 entries, 153 ticks, trace hash
+  84d8b725fc947348; seed 12345 => 598 entries / e8295db5d337a882). This is the
   a57+a13+a60+a18 union plus the fix12 F1/F2 polarity/gate union and fix12c
   par03 LP residual (a16 + a49 R2-1/R2-2 + a25 P03-C + a22 + a13 BustPlayer
   F3/F4 + a60 F7 Ending_01 + a18 F5 GameOver + F1/F2 + LP=0 reset row):
@@ -24,7 +24,8 @@ against the recovered p86 evidence:
   gates WB_GameOver/growth on RunScriptAsync(CS_Battle_GameOver) completion
   and adds 13 GameOver lifecycle rows (+13 -> 589 / 571eb369dfbe3c52), then
   the fix12 F1/F2 polarity/gate union (+8) and fix12c par03 LP residual
-  refresh the hash -> 597 / a6ce4727d645f155. Pass
+  refresh the hash -> 597 / a6ce4727d645f155; the fix12a slices + final owner
+  refresh -> 598 / 84d8b725fc947348 (seed 12345 598 / e8295db5d337a882). Pass
   ``--session-trace-hash`` only when auditing an older trace against its own
   golden.
 * BustBartender victory coin reward: p86 removed the synthetic
@@ -502,7 +503,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
         help="expected r15 session trace hash (default: current merged "
-             "fix12c golden a6ce4727d645f155; pass an older golden "
+             "84d8b725fc947348; pass an older golden "
              "such as 571eb369dfbe3c52, 1f78bbcd77032a08 or f142f4eacaa64e57 "
              "only when auditing that older trace)")
     args = parser.parse_args(argv)
