@@ -1,0 +1,58 @@
+# tam10 / agent-51 compile verification excerpt
+# tool: python C:\taming\tools\compile_real.py --src <tree> --log <log> --json <json> (Roslyn, 388 sources, 167 refs)
+
+## before_raw_pass5  src=C:\taming\combined
+rc=1 sources=388 refs=167 errors=13968 files_with_errors=139 files_zero_error=249 zero_error_zero_markers=226 markers_total=27540
+
+## baseline_work  src=C:\taming\work
+rc=1 sources=388 refs=167 errors=13391 files_with_errors=129 files_zero_error=259 zero_error_zero_markers=236 markers_total=26524
+
+## ver_a51_overlay  src=C:\taming\ver_a51
+rc=1 sources=388 refs=167 errors=13391 files_with_errors=129 files_zero_error=259 zero_error_zero_markers=236 markers_total=26524
+
+## per-file before (combined) -> after (ver_a51) [errors/markers]
+MTimingBar.cs: 278/357 -> 0/0
+Reception/Controllers/OrderMenuBuilder.cs: 3/29 -> 0/0
+Reception/Controllers/CommandRegistry.cs: 46/186 -> 0/0
+LockerMiniGame/WomenRoomGate.cs: 42/77 -> 0/0
+Reception/Controllers/DanaController.cs: 45/57 -> 0/0
+Reception/UI/CommandBox.cs: 70/144 -> 0/0
+ActionOrderManager.cs: 264/400 -> 264/400
+CharacterInteractionMenu.cs: 71/103 -> 0/0
+ArinIdleTalk.cs: 5/34 -> 0/0
+ConfirmWindowManager.cs: 8/6 -> 0/0
+Reception/Utils/DanaVoiceManager.cs: 9/23 -> 0/0
+Reception/Data/CommandDefinition.cs: 0/2 -> 0/2
+
+## sample raw compiler error lines BEFORE (combined log)
+-- MTimingBar.cs: 294 error lines; first 3:
+C:\taming\combined\MTimingBar.cs(421,17): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\combined\MTimingBar.cs(451,49): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+C:\taming\combined\MTimingBar.cs(456,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+-- Reception/Controllers/CommandRegistry.cs: 48 error lines; first 3:
+C:\taming\combined\Reception\Controllers\CommandRegistry.cs(97,26): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')
+C:\taming\combined\Reception\Controllers\CommandRegistry.cs(97,17): error CS0030: Cannot convert type 'object*' to 'object'
+C:\taming\combined\Reception\Controllers\CommandRegistry.cs(98,147): error CS1503: Argument 2: cannot convert from 'int' to 'System.IntPtr'
+-- CharacterInteractionMenu.cs: 75 error lines; first 3:
+C:\taming\combined\CharacterInteractionMenu.cs(115,35): error CS0030: Cannot convert type 'long' to 'UnityEngine.Vector2'
+C:\taming\combined\CharacterInteractionMenu.cs(274,8): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\combined\CharacterInteractionMenu.cs(277,81): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+
+## AFTER (ver_a51 log): compiler error lines mentioning each target file
+MTimingBar.cs: 0
+Reception/Controllers/OrderMenuBuilder.cs: 0
+Reception/Controllers/CommandRegistry.cs: 0
+LockerMiniGame/WomenRoomGate.cs: 0
+Reception/Controllers/DanaController.cs: 0
+Reception/UI/CommandBox.cs: 0
+ActionOrderManager.cs: 264
+CharacterInteractionMenu.cs: 0
+ArinIdleTalk.cs: 0
+ConfirmWindowManager.cs: 0
+Reception/Utils/DanaVoiceManager.cs: 0
+Reception/Data/CommandDefinition.cs: 0
+
+## ActionOrderManager (a11, not a51) still dirty in ver_a51: 264 error lines; first 3:
+C:\taming\ver_a51\ActionOrderManager.cs(1240,17): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\ver_a51\ActionOrderManager.cs(1243,11): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\ver_a51\ActionOrderManager.cs(1266,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'

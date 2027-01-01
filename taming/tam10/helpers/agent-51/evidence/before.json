@@ -1,0 +1,125 @@
+{
+  "description": "C:\\taming\\combined (raw pass5 tree, no overrides) compiled with compile_real.py",
+  "totals": {
+    "compiler_rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226,
+    "markers_total": 27540
+  },
+  "per_file": {
+    "ArinIdleTalk.cs": {
+      "errors": 5,
+      "markers": 34
+    },
+    "ConfirmWindowManager.cs": {
+      "errors": 8,
+      "markers": 6
+    },
+    "Reception/Utils/DanaVoiceManager.cs": {
+      "errors": 9,
+      "markers": 23
+    },
+    "CharacterInteractionMenu.cs": {
+      "errors": 71,
+      "markers": 103
+    },
+    "MTimingBar.cs": {
+      "errors": 278,
+      "markers": 357
+    },
+    "Reception/Controllers/CommandRegistry.cs": {
+      "errors": 46,
+      "markers": 186
+    },
+    "LockerMiniGame/WomenRoomGate.cs": {
+      "errors": 42,
+      "markers": 77
+    },
+    "Reception/Controllers/DanaController.cs": {
+      "errors": 45,
+      "markers": 57
+    },
+    "Reception/UI/CommandBox.cs": {
+      "errors": 70,
+      "markers": 144
+    },
+    "Reception/Controllers/OrderMenuBuilder.cs": {
+      "errors": 3,
+      "markers": 29
+    },
+    "ActionOrderManager.cs": {
+      "errors": 264,
+      "markers": 400
+    },
+    "Reception/Data/CommandDefinition.cs": {
+      "errors": 0,
+      "markers": 2
+    }
+  },
+  "top_remaining_markers": [
+    [
+      "Reception/Controllers/CommandExecutor.cs",
+      1480
+    ],
+    [
+      "ArinRequest.cs",
+      873
+    ],
+    [
+      "LockerMiniGame/ChangingRoomManager.cs",
+      825
+    ],
+    [
+      "WRMY/Lobby/MeasureDetailPage.cs",
+      717
+    ],
+    [
+      "DemoShowcase.cs",
+      679
+    ],
+    [
+      "TargetManager.cs",
+      672
+    ],
+    [
+      "MassageTutorial.cs",
+      639
+    ],
+    [
+      "WRMY/Lobby/OpeningStageScript.cs",
+      627
+    ],
+    [
+      "Reception/Controllers/ExpressionResolver.cs",
+      543
+    ],
+    [
+      "LockerMiniGame/LockerGameManager.cs",
+      536
+    ],
+    [
+      "ActionListPanel.cs",
+      534
+    ],
+    [
+      "Lobby/DateSkip/CalendarGridUI.cs",
+      476
+    ],
+    [
+      "FacePartTransitions.cs",
+      446
+    ],
+    [
+      "TooltipPanel.cs",
+      440
+    ],
+    [
+      "WRMY/Lobby/HStatusPage.cs",
+      413
+    ]
+  ]
+}

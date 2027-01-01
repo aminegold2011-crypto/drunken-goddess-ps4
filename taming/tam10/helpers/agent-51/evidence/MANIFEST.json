@@ -1,0 +1,473 @@
+{
+  "helper": "agent-51",
+  "task": "tam10",
+  "schema": "tam10-review-manifest-v1",
+  "kind": "independent IL cross-review + adversarial compile verification (no source edits)",
+  "branch": "agent-51/help-tam10",
+  "generated_by_tool": {
+    "compile_real.py_sha256": "101a38303a8f81ca349fdee1a0266b06362cbecda771893ddf6b567691f378f7",
+    "recovered_dll_sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d",
+    "ilspycmd": "11.3.0.10298",
+    "dotnet": "11.0.101"
+  },
+  "totals": {
+    "work_baseline": {
+      "path": "C:\\taming\\work",
+      "totals": {
+        "compiler_rc": 1,
+        "sources": 388,
+        "refs": 167,
+        "errors": 13391,
+        "files_with_errors": 129,
+        "files_zero_error": 259,
+        "files_zero_error_zero_markers": 236,
+        "markers_total": 26524
+      }
+    },
+    "combined_raw": {
+      "path": "C:\\taming\\combined",
+      "totals": {
+        "compiler_rc": 1,
+        "sources": 388,
+        "refs": 167,
+        "errors": 13968,
+        "files_with_errors": 139,
+        "files_zero_error": 249,
+        "files_zero_error_zero_markers": 226,
+        "markers_total": 27540
+      }
+    },
+    "ver_a51_overlay": {
+      "path": "C:\\taming\\ver_a51",
+      "totals": {
+        "compiler_rc": 1,
+        "sources": 388,
+        "refs": 167,
+        "errors": 13391,
+        "files_with_errors": 129,
+        "files_zero_error": 259,
+        "files_zero_error_zero_markers": 236,
+        "markers_total": 26524
+      }
+    }
+  },
+  "invariants": {
+    "errors_removed_by_10_overrides": 577,
+    "errors_removed_sum_targets": 577,
+    "markers_removed_by_10_overrides": 1016,
+    "markers_removed_sum_targets": 1016,
+    "work_equals_ver_a51_per_file": true,
+    "changed_files_between_combined_and_ver_exactly_the_10_overrides": [
+      "ArinIdleTalk.cs",
+      "CharacterInteractionMenu.cs",
+      "ConfirmWindowManager.cs",
+      "LockerMiniGame/WomenRoomGate.cs",
+      "MTimingBar.cs",
+      "Reception/Controllers/CommandRegistry.cs",
+      "Reception/Controllers/DanaController.cs",
+      "Reception/Controllers/OrderMenuBuilder.cs",
+      "Reception/UI/CommandBox.cs",
+      "Reception/Utils/DanaVoiceManager.cs"
+    ],
+    "only_action_order_manager_dirty_in_work": [
+      "ActionOrderManager.cs"
+    ]
+  },
+  "reviewed_files": [
+    {
+      "label": "ArinIdleTalk.cs",
+      "rel": "ArinIdleTalk.cs",
+      "work_path": "C:\\taming\\work\\ArinIdleTalk.cs",
+      "work_sha256_crlf": "254ad6dd58d03bfaf653523510555d89c9fe7a792905c00dc072c1f0300cca6f",
+      "work_bytes": 2696,
+      "work_normalized_lf_sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+      "work_normalized_lf_bytes": 2571,
+      "lines": 125,
+      "combined": {
+        "errors": 5,
+        "markers": 34
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -5,
+      "delta_markers": -34,
+      "branch": {
+        "ref": "origin/agent-45/help-tam02",
+        "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+        "branch_sha256_lf": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+        "branch_bytes_lf": 2571,
+        "content_identical_lf_normalized": true
+      },
+      "verdict": "PASS with documented Cpp2IL-damage hypotheses (MoveNext/countNag/RageReaction match IL; CanTalk heavily damaged)"
+    },
+    {
+      "label": "ConfirmWindowManager.cs",
+      "rel": "ConfirmWindowManager.cs",
+      "work_path": "C:\\taming\\work\\ConfirmWindowManager.cs",
+      "work_sha256_crlf": "cff2bb574a2f0a565817df9efb54db744e19c7620339f9b19e2d1d584b2bae83",
+      "work_bytes": 5053,
+      "work_normalized_lf_sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+      "work_normalized_lf_bytes": 4872,
+      "lines": 181,
+      "combined": {
+        "errors": 8,
+        "markers": 6
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -8,
+      "delta_markers": -6,
+      "branch": {
+        "ref": "origin/agent-18/help-tam02",
+        "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+        "branch_sha256_lf": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+        "branch_bytes_lf": 4872,
+        "content_identical_lf_normalized": true
+      },
+      "verdict": "PASS with explicit b__11_1 / EnterNightMode callback hypothesis"
+    },
+    {
+      "label": "DanaVoiceManager.cs",
+      "rel": "Reception/Utils/DanaVoiceManager.cs",
+      "work_path": "C:\\taming\\work\\Reception\\Utils\\DanaVoiceManager.cs",
+      "work_sha256_crlf": "9902404a22861c5fdfad0a0ce802139a3eb869522a66bb542118ea2a4d103b63",
+      "work_bytes": 3945,
+      "work_normalized_lf_sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+      "work_normalized_lf_bytes": 3767,
+      "lines": 178,
+      "combined": {
+        "errors": 9,
+        "markers": 23
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -9,
+      "delta_markers": -23,
+      "branch": {
+        "ref": "origin/agent-39/help-tam02",
+        "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+        "branch_sha256_lf": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+        "branch_bytes_lf": 3767,
+        "content_identical_lf_normalized": true
+      },
+      "verdict": ""
+    },
+    {
+      "label": "CharacterInteractionMenu.cs",
+      "rel": "CharacterInteractionMenu.cs",
+      "work_path": "C:\\taming\\work\\CharacterInteractionMenu.cs",
+      "work_sha256_crlf": "6a14d1f6e4b56256f73683e9487c1e23f2cd77058ee632ca0f274902ef57943a",
+      "work_bytes": 12609,
+      "work_normalized_lf_sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+      "work_normalized_lf_bytes": 12098,
+      "lines": 511,
+      "combined": {
+        "errors": 71,
+        "markers": 103
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -71,
+      "delta_markers": -103,
+      "branch": {
+        "ref": "origin/agent-26/help-tam02",
+        "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+        "branch_sha256_lf": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+        "branch_bytes_lf": 12098,
+        "content_identical_lf_normalized": true
+      },
+      "verdict": "PASS (all 35 IL methods mapped; typed OnChat_Arin switch corroborated by DialogueTrigger.Chat_Arin)"
+    },
+    {
+      "label": "MTimingBar.cs",
+      "rel": "MTimingBar.cs",
+      "work_path": "C:\\taming\\work\\MTimingBar.cs",
+      "work_sha256_crlf": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+      "work_bytes": 11032,
+      "work_normalized_lf_sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+      "work_normalized_lf_bytes": 11032,
+      "lines": 400,
+      "combined": {
+        "errors": 278,
+        "markers": 357
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -278,
+      "delta_markers": -357,
+      "branch": {
+        "ref": "origin/agent-34/help-tam10",
+        "path": "taming/tam10/helpers/agent-34/Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+        "branch_sha256_lf": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+        "branch_bytes_lf": 11032,
+        "content_identical_lf_normalized": true
+      },
+      "verdict": "PASS with documented inferred Mathf easing / rect layout / colors (a34 NOTES)"
+    },
+    {
+      "label": "CommandRegistry.cs",
+      "rel": "Reception/Controllers/CommandRegistry.cs",
+      "work_path": "C:\\taming\\work\\Reception\\Controllers\\CommandRegistry.cs",
+      "work_sha256_crlf": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+      "work_bytes": 10365,
+      "work_normalized_lf_sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+      "work_normalized_lf_bytes": 10365,
+      "lines": 219,
+      "combined": {
+        "errors": 46,
+        "markers": 186
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -46,
+      "delta_markers": -186,
+      "branch": {
+        "ref": "origin/agent-27/help-tam10",
+        "path": "taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandRegistry.cs",
+        "branch_sha256_lf": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+        "branch_bytes_lf": 10365,
+        "content_identical_lf_normalized": true
+      },
+      "verdict": ""
+    },
+    {
+      "label": "WomenRoomGate.cs",
+      "rel": "LockerMiniGame/WomenRoomGate.cs",
+      "work_path": "C:\\taming\\work\\LockerMiniGame\\WomenRoomGate.cs",
+      "work_sha256_crlf": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+      "work_bytes": 16878,
+      "work_normalized_lf_sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+      "work_normalized_lf_bytes": 16878,
+      "lines": 634,
+      "combined": {
+        "errors": 42,
+        "markers": 77
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -42,
+      "delta_markers": -77,
+      "branch": {
+        "ref": "origin/agent-27/help-tam10",
+        "path": "taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/LockerMiniGame/WomenRoomGate.cs",
+        "branch_sha256_lf": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+        "branch_bytes_lf": 16878,
+        "content_identical_lf_normalized": true
+      },
+      "verdict": ""
+    },
+    {
+      "label": "DanaController.cs",
+      "rel": "Reception/Controllers/DanaController.cs",
+      "work_path": "C:\\taming\\work\\Reception\\Controllers\\DanaController.cs",
+      "work_sha256_crlf": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+      "work_bytes": 25651,
+      "work_normalized_lf_sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+      "work_normalized_lf_bytes": 25651,
+      "lines": 1114,
+      "combined": {
+        "errors": 45,
+        "markers": 57
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -45,
+      "delta_markers": -57,
+      "branch": {
+        "ref": "origin/agent-20/help-tam10",
+        "path": "taming/tam10/helpers/agent-20/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaController.cs",
+        "branch_sha256_lf": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+        "branch_bytes_lf": 25651,
+        "content_identical_lf_normalized": true
+      },
+      "verdict": ""
+    },
+    {
+      "label": "CommandBox.cs",
+      "rel": "Reception/UI/CommandBox.cs",
+      "work_path": "C:\\taming\\work\\Reception\\UI\\CommandBox.cs",
+      "work_sha256_crlf": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+      "work_bytes": 19701,
+      "work_normalized_lf_sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+      "work_normalized_lf_bytes": 19701,
+      "lines": 791,
+      "combined": {
+        "errors": 70,
+        "markers": 144
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -70,
+      "delta_markers": -144,
+      "verdict": ""
+    },
+    {
+      "label": "OrderMenuBuilder.cs",
+      "rel": "Reception/Controllers/OrderMenuBuilder.cs",
+      "work_path": "C:\\taming\\work\\Reception\\Controllers\\OrderMenuBuilder.cs",
+      "work_sha256_crlf": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+      "work_bytes": 9524,
+      "work_normalized_lf_sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+      "work_normalized_lf_bytes": 9524,
+      "lines": 317,
+      "combined": {
+        "errors": 3,
+        "markers": 29
+      },
+      "work": {
+        "errors": 0,
+        "markers": 0
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 0
+      },
+      "delta_errors": -3,
+      "delta_markers": -29,
+      "verdict": ""
+    },
+    {
+      "label": "ActionOrderManager.cs",
+      "rel": "ActionOrderManager.cs",
+      "work_path": "C:\\taming\\work\\ActionOrderManager.cs",
+      "work_sha256_crlf": "8319bb2cefeb67f652758e6724ac1c8629398186802be97bb387b6849d12461b",
+      "work_bytes": 112172,
+      "work_normalized_lf_sha256": "8319bb2cefeb67f652758e6724ac1c8629398186802be97bb387b6849d12461b",
+      "work_normalized_lf_bytes": 112172,
+      "lines": 4023,
+      "combined": {
+        "errors": 264,
+        "markers": 400
+      },
+      "work": {
+        "errors": 264,
+        "markers": 400
+      },
+      "ver_a51": {
+        "errors": 264,
+        "markers": 400
+      },
+      "delta_errors": 0,
+      "delta_markers": 0,
+      "verdict": "NOT REVIEWED (a11/a6 scope); still dirty 264 err / 400 markers"
+    },
+    {
+      "label": "CommandDefinition.cs",
+      "rel": "Reception/Data/CommandDefinition.cs",
+      "work_path": "C:\\taming\\work\\Reception\\Data\\CommandDefinition.cs",
+      "work_sha256_crlf": "3ef74cd02e13b3aa63f24b4569ace6d20db0896a5e0b216f765737a2af46d1aa",
+      "work_bytes": 1026,
+      "work_normalized_lf_sha256": "3ef74cd02e13b3aa63f24b4569ace6d20db0896a5e0b216f765737a2af46d1aa",
+      "work_normalized_lf_bytes": 1026,
+      "lines": 51,
+      "combined": {
+        "errors": 0,
+        "markers": 2
+      },
+      "work": {
+        "errors": 0,
+        "markers": 2
+      },
+      "ver_a51": {
+        "errors": 0,
+        "markers": 2
+      },
+      "delta_errors": 0,
+      "delta_markers": 0,
+      "verdict": ""
+    }
+  ],
+  "evidence_files": [
+    {
+      "name": "IL_REVIEW.md",
+      "sha256": "cc3d8e70b0c28734ac2ad86b1c353c81f916d87cec6dde76416de9d3c58c1410",
+      "bytes": 21985
+    },
+    {
+      "name": "NOTES.md",
+      "sha256": "91448f0c339ef51fc822787b4e19b148f4a184a47833713038ac7f9402f6f24a",
+      "bytes": 6464
+    },
+    {
+      "name": "after.json",
+      "sha256": "fff2698b9c9919fe2fd366ce36f4a0c758b3c6bf9ecd559d839ee88788441bf3",
+      "bytes": 2421
+    },
+    {
+      "name": "before.json",
+      "sha256": "771dab94942431905145c2a67aef5ffae94f4020a757a142cc5282a875bb15ac",
+      "bytes": 2427
+    },
+    {
+      "name": "compile_excerpt.txt",
+      "sha256": "ca314f07d03645ad019794b04a61deb7e45ced35a553895f933d6c8937d3ba75",
+      "bytes": 3856
+    },
+    {
+      "name": "verification.json",
+      "sha256": "039a2f0aa9554de67d941c472100b68644f4466c5ec9431c325e8a2938c5da61",
+      "bytes": 14144
+    }
+  ],
+  "key_findings": [
+    "OrderMenuBuilder.cs AddPoseTransitions/AddIfAllowed/IsPoseAllowed switch arms are IL-lost (native jump tables 0x18047F69C/0x18047FBE4/0x1804803A8 unavailable without original GameAssembly.dll); override bodies are hypotheses and omit order.B_to_B1_voluntary/order.B1_to_B_voluntary/order.B_decline_blowjob",
+    "CommandDefinition.cs ctor ignores costSeconds/reaction/isLewd (damaged IL reproduced faithfully); with current CommandRegistry all commands get costSeconds=0/reaction=null/isLewd=false; recommended ctor assignments documented",
+    "Independent compile: combined 13968/27540 -> ver_a51 13391/26524; delta -577 errors/-1016 markers exactly the 10 clean override files; work per-file identical to ver_a51; ActionOrderManager still 264 err/400 markers",
+    "tam02 override hash discrepancies are CRLF-only: work files LF-normalized identical to origin/agent-45, -18, -39, -26 branches",
+    "OrderMenuBuilder.cs and CommandBox.cs exist only in local work tree (no origin branch at review time)"
+  ]
+}
