@@ -1,0 +1,154 @@
+{
+ "schema": "tam23-slice-verify/1",
+ "label": "r3_overrides3",
+ "override_root": "C:\\dgps4-a46\\work\\tam23_r3\\r3_overrides",
+ "applied_files": [
+  "BraPeekSlider.cs",
+  "LockerMiniGame/ArinStandingLook.cs",
+  "LockerMiniGame/LockerLobbyReturn.cs"
+ ],
+ "skipped_extra_files": [],
+ "baseline_applied_counts": {
+  "baseline_wave3": 388
+ },
+ "before": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "errors": 12811,
+  "files_with_errors": 108,
+  "files_zero_error": 280,
+  "files_zero_error_zero_markers": 278,
+  "markers_total": 23370,
+  "hard_markers_total": 0
+ },
+ "total_delta": {
+  "errors": -38,
+  "markers": -126
+ },
+ "targets": {
+  "BraPeekSlider.cs": {
+   "sha256_override": "11c08c65ac88f194aca766f0992afe6d1b7cde3f5ba2906f06942a1685966b76",
+   "sha256_baseline": "87dcc98da7ea1fd6e03b4d4d7a07dae7e34ad3cf16607539ac238a8fc54875fd",
+   "bytes": 15522,
+   "lines": 571,
+   "before_errors": 16,
+   "after_errors": 0,
+   "delta_errors": -16,
+   "before_markers": 57,
+   "after_markers": 0,
+   "delta_markers": -57,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "11c08c65ac88f194aca766f0992afe6d1b7cde3f5ba2906f06942a1685966b76",
+    "bytes": 15522,
+    "lines": 571,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 1,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 13,
+    "active_markers": 0
+   }
+  },
+  "LockerMiniGame/ArinStandingLook.cs": {
+   "sha256_override": "8a0e78f39242c913012d6121e4a3ba58ae274e5602f10ba1a1de0794b05ebec1",
+   "sha256_baseline": "f3744be230bee88c659efc31d40174d584ab8801113fbf5669c73ee6f415345b",
+   "bytes": 7444,
+   "lines": 262,
+   "before_errors": 12,
+   "after_errors": 0,
+   "delta_errors": -12,
+   "before_markers": 32,
+   "after_markers": 0,
+   "delta_markers": -32,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "8a0e78f39242c913012d6121e4a3ba58ae274e5602f10ba1a1de0794b05ebec1",
+    "bytes": 7444,
+    "lines": 262,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 7,
+    "active_markers": 0
+   }
+  },
+  "LockerMiniGame/LockerLobbyReturn.cs": {
+   "sha256_override": "68815e1bdf3a544f790a436059afbbaeccede20a9ffce4d1b896616f85397fb9",
+   "sha256_baseline": "ade2a0df1c54fa460e1501452d19a070cab68c7c179f551dc9a1f6d0a3871f98",
+   "bytes": 18669,
+   "lines": 621,
+   "before_errors": 10,
+   "after_errors": 0,
+   "delta_errors": -10,
+   "before_markers": 37,
+   "after_markers": 0,
+   "delta_markers": -37,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "68815e1bdf3a544f790a436059afbbaeccede20a9ffce4d1b896616f85397fb9",
+    "bytes": 18669,
+    "lines": 621,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 6,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 8,
+    "active_markers": 0
+   }
+  }
+ },
+ "non_target_changes": [],
+ "non_target_marker_changes": [],
+ "regressions": [],
+ "marker_regressions": [],
+ "hard_regressions": [],
+ "conservation": {
+  "target_delta_errors": -38,
+  "non_target_delta_errors": 0,
+  "total_delta_errors": -38,
+  "conserved": true
+ },
+ "all_targets_clean": true,
+ "zero_regressions": true
+}

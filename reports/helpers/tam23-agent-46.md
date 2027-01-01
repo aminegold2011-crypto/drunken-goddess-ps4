@@ -82,3 +82,174 @@ All commands run from `C:\dgps4-a46` on the final file:
 - Override is ready for owner a56 to merge into the cluster-I pool: path `taming/tam23/helpers/agent-46/Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestRoutineController.cs`.
 - Stateful QA (in-Unity runtime test) is not available on this headless RDP; orchestration logic was verified by Roslyn compile + raw-IL semantics only. The 7 HYPOTHESIS items above are the only non-literal reconstructions; if an in-game trace contradicts `PlayerActionSequencer.IsBusy`, `DanaVoiceManager.Instance`, or the `1-{0}` slot key, revisit those tagged sites first.
 - Cluster-I remaining files after this override: baseline 110 files with errors overall; owner pool_v6 + this override leave only the other assigned tail files for a48/a54.
+
+---
+
+# Round 3 — deep raw-IL audit of 6 post-pool_v5 files + 3 refined overrides
+
+Date: 2026-01-01. Branch `agent-46/help-tam23`. Round-2 delivery is the commit
+above (`9df20812`); this round adds an independent raw-IL audit
+(`ilspycmd -il -t <Type>`) of the six pool_v8 files that a53's round-2 audit did
+not deep-audit, plus three refined full-file overrides under
+`taming/tam23/helpers/agent-46/round3/`.
+
+## Round 3 Summary
+
+Audited files: `BraPeekSlider.cs`, `LockerMiniGame/ArinStandingLook.cs`,
+`LockerMiniGame/LockerLobbyReturn.cs`,
+`Reception/Controllers/TouchRefuseCoverRules.cs`, `WRMY/Legal/LicenseMenu.cs`,
+`WRMY/Lobby/MapClickGuard.cs`.
+
+Verdicts:
+
+| File | Verdict | Baseline e/mk | After e/mk | HYP | Action |
+|---|---|---|---|---|---|
+| `LockerMiniGame/LockerLobbyReturn.cs` | FIXED (4 saved-local/register-tracking defects) | 10 / 37 | 0 / 0 | 8 | new override delivered |
+| `LockerMiniGame/ArinStandingLook.cs` | PASS + annotation/fidelity fixes | 12 / 32 | 0 / 0 | 7 | refined override delivered |
+| `BraPeekSlider.cs` | PASS + annotation fixes | 16 / 57 | 0 / 0 | 13 | refined override delivered |
+| `Reception/Controllers/TouchRefuseCoverRules.cs` | PASS (no defect) | 2 / 48 | 0 / 0 | 7 | pool_v8 retained |
+| `WRMY/Legal/LicenseMenu.cs` | PASS (no defect) | 19 / 33 | 0 / 0 | 5 | pool_v8 retained |
+| `WRMY/Lobby/MapClickGuard.cs` | PASS (no defect) | 13 / 35 | 0 / 0 | 7 | pool_v8 retained |
+
+Full per-file evidence, raw-IL RVAs/offsets and HYPOTHESIS ledgers are in
+`taming/tam23/helpers/agent-46/round3/evidence/round3_audit.md`.
+
+## Round 3 Findings
+
+1. **LockerLobbyReturn.cs — confirmed defects (Cpp2IL register-tracking artifacts).**
+   - `Start` (RVA 0x1388fc): IL_0005 writes `LockerFlow.Pending = None` and the
+     lifted code then re-reads the static at IL_003c/005a, IL_04e1, IL_0318,
+     IL_039e and IL_040f. Taken literally every outcome branch is dead: no
+     `lockerResult`/`lockerClearStage` write, no cleared cutscene, no
+     `RoomDoneMonologue`, no `SkillOfferTalk`. Original captured the pre-clear
+     value in a register; restored via saved `LockerReturn pending =
+     LockerFlow.Pending;` (tagged HYPOTHESIS with raw IL offsets).
+   - `Start` player-snap block (IL_0255-IL_0295): IL zeroes `fadeDuration`, calls
+     `ShowPlayer(playerKey)`, then re-loads the already-zeroed field to
+     "restore" it. Fixed with saved `float fadeDuration`.
+   - `SnapMap` (RVA 0x139150): `moveDuration` zeroed then re-read from the field
+     after `MoveTo(mapName)`; fixed with saved `float moveDuration`.
+   - `SnapPlayer` (RVA 0x139378): same `fadeDuration` zero/re-read pattern; fixed
+     with saved `float fadeDuration`.
+   - Declared IL-loss blockers kept visible: `SkillOfferTalk` d__13.MoveNext
+     jump-table loss (fail-closed `return false`), `Start` lost call
+     `@1803EDCE0` (HYP `RefreshPlacement()`), `Start` lost construction
+     `@1803F2F90` (HYP `PlayClearedSequence()`, matched against genuine
+     `LockerCutscene.cs:1371`), `RowSprite` lost `@1812BF240` (HYP preserved
+     reflection contract). `RoomDoneMonologue.MoveNext`, `Talk.MoveNext` and
+     `RowSprite` were verified against raw IL.
+
+2. **ArinStandingLook.cs — PASS, annotation/fidelity override.**
+   - Raw IL confirms `SeasonOutfit` month ranges (3-5→1, 6-8→2, 9-11→3, else 4;
+     null DataManager/nowPlayer→2), `ApplyDaily` order, `ApplyGown` 8 toggles,
+     `SetHat`/`SetMask` `Show(field, on)`, `Show`, ctor defaults
+     (`outfits = new Sprite[4]`, `sunglassesOutfit = 2`, defaults 1/1/1).
+   - Fixed: `Child` had an extra `if (transform != null)` guard not in the raw IL
+     (raw IL dereferences `base.transform.Find(name)` and has a synthetic
+     `newobj NRE; ret` exit for null transform) — guard removed, return-null
+     child path and lost `stind.ref` restore documented with raw IL offsets.
+   - Annotated: `ResetFace` passes two never-assigned bool locals (loc4/loc5) as
+     `false, false` — now tagged HYPOTHESIS. Refined HYP comments for `ApplyGown`
+     lost tail (`Invalid instruction: 828 ... Jump target not found in method:
+     0x1804A5D80`, synthetic NRE throw) and `SetSunglasses` full body loss (RVA
+     0x2667, 11 bytes, only decompiler-issue note + ret; `Show(sunglasses, on)`
+     inferred by symmetry with SetHat/SetMask).
+
+3. **BraPeekSlider.cs — PASS, annotation-only override.**
+   - Raw IL 2777 non-blank lines / 23 methods. `Update` really calls
+     `Refresh(true)` (ILSpy's `?.Refresh()` is misleading);
+     `UpdateWarningVisual` reads `SleepCutController::stirDangerShown` directly
+     (equivalent to `Instance.IsStirDanger`); `OnPointerUp` sign masks fold to
+     `currentStep > 0`; `OnEnable`/`Apply` RoundToInt mapping, `Awake`,
+     `OnDisable`, ctor defaults verified.
+   - Added missing HYPOTHESIS tags: `Activity` `slider.value + 1f` (raw IL adds
+     unassigned loc 3 after storing `get_value()` in loc 4), `OnPointerUp`
+     `float from = slider.value` (early-return test and penalty multiply read
+     unassigned loc 1 aliasing the value in loc 3), `ApplyStep` three
+     `String::Format` templates (`panty{0}`, `{0}_{1}`, `{0}_wet_{1}`) whose
+     `il2cpp_value_box` arguments were lost (recovered as `step` / `wetLevel`).
+
+4. **TouchRefuseCoverRules.cs — PASS (no change).** Raw IL 1171 lines, 4 methods:
+   `GetRefuseCoverArm` branch-by-branch, `GetBaseCoverForCategory` (lost jump
+   table → `AssCover` HYP, `cat > 5` → null), `TryCombineCover` A/A1 and C arms,
+   masturbation `BoobPlayCover`/`MankoPlayCover`/`NipplePlay_AssCover` arms and
+   post-combine top/C branches all match pool_v8 override; null-state synthetic
+   NRE → `return null` is the only declared HYP.
+
+5. **LicenseMenu.cs — PASS (no change).** All 10 methods checked against raw IL
+   and ILSpy: `get_Language`, `Awake` (`m_OnClick.AddListener` = `onClick`),
+   `Update`, `Refresh` (605-line body: PlayerPrefs → `_lang`,
+   `LockerTexts.Get(labelKey)`, buttonLabel, SetSprite x2, buttonScales
+   guards/selection, Vector3 scale math HYP, `openButton.transform` RectTransform
+   type test with unresolved `@18032B9E0` early-return path HYP, sizeDelta *
+   scale HYP, titleText, ApplyFont x3, panel activeSelf → FillBody), `Open`,
+   `Close`, `SetSprite`, `FillBody`, `ApplyFont` (`_lang == 4` simplified font
+   path, `_styles` memo, fontStyle restore), ctor (5-element arrays,
+   `buttonScales` InitializeArray `F603F94B...` = 5×1f confirmed by ILSpy,
+   `labelKey = "legal.button"`, `_lang = -1`).
+
+6. **MapClickGuard.cs — PASS (no change).** Raw IL 731 lines, 6 methods; object
+   initializer throw paths and `Get()` null/instance paths match; 7 HYP declared.
+
+## Round 3 Changes
+
+Added under `taming/tam23/helpers/agent-46/round3/`:
+- `Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerLobbyReturn.cs` — 18669 B,
+  621 lines, sha256 `68815e1bdf3a544f790a436059afbbaeccede20a9ffce4d1b896616f85397fb9`,
+  8 HYPOTHESIS tags, replaces pool_v8 `e4cdf3ea...` (saved-local fixes).
+- `Assets/Scripts/Assembly-CSharp/LockerMiniGame/ArinStandingLook.cs` — 7444 B,
+  262 lines, sha256 `8a0e78f39242c913012d6121e4a3ba58ae274e5602f10ba1a1de0794b05ebec1`,
+  7 HYPOTHESIS tags, replaces pool_v8 `24ce689d...`.
+- `Assets/Scripts/Assembly-CSharp/BraPeekSlider.cs` — 15522 B, 571 lines, sha256
+  `11c08c65ac88f194aca766f0992afe6d1b7cde3f5ba2906f06942a1685966b76`, 13
+  HYPOTHESIS tags, replaces pool_v8 `e0817644...`.
+- `evidence/round3_audit.md` — per-file audit report, raw-IL RVAs/offsets,
+  verdicts, HYPOTHESIS ledger, hashes.
+- `evidence/r3_overrides3.json` — isolated compile verify of the 3 overrides.
+- `evidence/r3_combined_final.json` — combined 36-file round-3 pool verify.
+- `reports/helpers/tam23-agent-46.md` — this Round 3 section.
+
+Pool_v8 overrides for `TouchRefuseCoverRules.cs` (`2b532d1d...`),
+`LicenseMenu.cs` (`f3282c3e...`) and `MapClickGuard.cs` (`445e28d3...`) were
+audited and left unchanged. No other repo files touched.
+
+## Round 3 Verification
+
+1. `work/tam23_r3/tools/verify_slice.py --label r3_overrides3 --override-root
+   work/tam23_r3/r3_overrides` (baseline `C:\taming\baseline_wave3`, 388 sources,
+   Roslyn csc 10.0.405):
+   - before: 12849 errors / 111 files_with_errors / 277 zero_error / 271
+     zero_error_zero_markers / 23496 markers / 0 hard
+   - after: 12811 errors / 108 / 280 / 278 / 23370 / 0 hard
+   - target delta -38 errors / -126 markers; conserved true; all_targets_clean
+     true; zero_regressions true; regressions `[]`; non_target_changes `[]`;
+     non_target_marker_changes `[]`; hard_regressions `[]`.
+   - per file: BraPeekSlider 16/57→0/0 (13 HYP), ArinStandingLook 12/32→0/0
+     (7 HYP), LockerLobbyReturn 10/37→0/0 (8 HYP).
+2. `verify_slice.py --label r3_combined_final --override-root
+   work/tam23_r3/combined_r3` (36-file round-3 reference pool = pool_v8 @
+   `42177b84` + round-2 `GuestRoutineController.cs` + the 3 round-3 overrides):
+   - before 12849 / 111 / 277 / 271 / 23496 / 0 hard → after 12125 / 75 / 313 /
+     307 / 21750 / 0 hard; target delta -669 errors / -1746 markers; non-target
+     -55 errors across the 7 expected consumers (`ArinRequest -2`,
+     `FaceController -2`, `LockerMiniGame/ArinLobbyFlow -10`,
+     `MassageTutorial -18`, `PartCondition -12`, `RageReaction -9`,
+     `SleepCutController -2`); total -724 conserved; all_targets_clean true;
+     zero_regressions true; no marker/hard regressions.
+3. Marker scan on the 3 delivered overrides: `//IL_` 0, `NoteDecompilerIssue` 0,
+   `Method not found @` 0, hard markers 0; all 3 `clean_0e_0mk: true` in both
+   verify JSONs.
+
+## Round 3 Handoff / Next steps
+
+- Owner a56/a50: merge the 3 overrides from
+  `taming/tam23/helpers/agent-46/round3/Assets/Scripts/Assembly-CSharp/...` over
+  the corresponding pool_v8 files (LockerLobbyReturn, ArinStandingLook,
+  BraPeekSlider). `TouchRefuseCoverRules.cs`, `LicenseMenu.cs` and
+  `MapClickGuard.cs` need no change.
+- Remaining HYPOTHESIS/IL-loss items are listed per file in
+  `round3/evidence/round3_audit.md`; the only fail-closed behavior is
+  `LockerLobbyReturn.SkillOfferTalk` d__13.MoveNext (`return false`), because its
+  six-state jump table is unrecoverable from the available Assembly-CSharp IL.
+- Stateful in-Unity QA was not run on this headless RDP; verification is Roslyn
+  compile + raw-IL branch matching.
