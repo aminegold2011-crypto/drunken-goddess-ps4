@@ -32,6 +32,7 @@
 #include "input/raw_input.hpp"
 #include "runtime/video_service.h"
 #include "ps4_app/boot_logo_video_backend.h"
+#include "ps4_app/movie_presentation_service.h"
 #include "ui/flow/ui_flow_runtime.h"
 #include "ui/real/dg_texture_library.h"
 #include "ui/real/font_atlas_runtime.h"
@@ -128,6 +129,10 @@ struct RuntimeEngine::Impl {
   dg::event_runtime::ConditionEvaluator condition_evaluator;
   std::unique_ptr<dg::event_runtime::EventRouter> event_router;
   std::unique_ptr<dg::event_runtime::RuntimeAdapter> story_adapter;
+  // fix05 (agent-39): routes recovered movie commands / movie waits to the
+  // single VideoService; installed on event_router as PresentationService and
+  // DialogueService when the story runtime is enabled.
+  std::unique_ptr<MoviePresentationService> movie_service;
 
   // Gameplay / search runtime.
   const dg::gameplay::search::Catalog* search_catalog = nullptr;
@@ -258,6 +263,14 @@ struct RuntimeEngine::Impl {
   bool open_save_load(std::string* error);
   bool run_full_flow(std::string* error);
   bool run_story_script(std::string_view script_or_alias, std::string* error);
+  // Story run policy: timers/choices/advance auto-resolve, external waits
+  // (wait_fullscreen_movie, wait_pick_key_items, ...) really suspend until the
+  // owning service resolves them.
+  dg::event_runtime::ScriptRunPolicy story_run_policy() const;
+  // Copies router/movie counters into status.
+  void sync_story_router_status();
+  // Invoked by movie_service.tick() when a wait_fullscreen_movie resolves.
+  void resume_story_after_movie_wait();
   bool render_overlay(dg::ui::RenderSink& sink, std::string* error);
 
   void teardown_modules();
@@ -292,6 +305,12 @@ void RuntimeEngine::Impl::FrameStepper::tick(Impl& owner, double dt) {
   if (owner.cue_controller.isLoaded()) {
     const std::vector<dg::audio::CueEvent> cue_events = owner.cue_controller.takeEvents();
     (void)cue_events;
+  }
+  // fix05 (agent-39): advance fullscreen-movie waits and resume the story VM
+  // when a WaitFullscreenMovie completes.
+  if (owner.movie_service) {
+    owner.movie_service->tick(dt);
+    owner.sync_story_router_status();
   }
 }
 
@@ -555,6 +574,20 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
     }
   }
 
+  // ---- Movie command routing (fix05, agent-39): recovered story movie
+  // commands and movie waits drive the single VideoService ----
+  if (config.enable_story && event_router && story_vm) {
+    movie_service = std::make_unique<MoviePresentationService>(
+        video_service, config.shared_video_preload);
+    movie_service->setResumeExternalCallback(
+        [this]() { resume_story_after_movie_wait(); });
+    // Raw pointers: event_router is reset before movie_service in
+    // teardown_modules().
+    event_router->set_presentation_service(movie_service.get());
+    event_router->set_dialogue_service(movie_service.get());
+    status.movie_routing_enabled = true;
+  }
+
   // ---- Input: per-frame InputManager over an idle raw frame ----
   if (config.enable_input) {
     input_manager = std::make_unique<dg::input::InputManager>();
@@ -634,6 +667,7 @@ void RuntimeEngine::Impl::teardown_modules() {
   last_overlay_sink = nullptr;
   story_adapter.reset();
   event_router.reset();
+  movie_service.reset();
   story_vm.reset();
   story_library.reset();
   story_state.reset();
@@ -947,17 +981,98 @@ bool RuntimeEngine::Impl::run_full_flow(std::string* error) {
   return true;
 }
 
+dg::event_runtime::ScriptRunPolicy RuntimeEngine::Impl::story_run_policy()
+    const {
+  dg::event_runtime::ScriptRunPolicy policy;
+  // fix05 (agent-39): external waits are real waits. Previously the default
+  // auto_resume_external=true silently resumed wait_fullscreen_movie (and the
+  // other recovered external waits) in the same run without waiting for the
+  // movie. The movie service resolves wait_fullscreen_movie from tick().
+  policy.auto_resume_external = false;
+  return policy;
+}
+
+void RuntimeEngine::Impl::sync_story_router_status() {
+  if (event_router) {
+    const dg::event_runtime::RouterStats& router_stats =
+        event_router->stats();
+    status.story_router_routed_events =
+        static_cast<std::uint64_t>(router_stats.routed_events);
+    status.story_router_unrouted_events =
+        static_cast<std::uint64_t>(router_stats.unrouted_events);
+  }
+  if (story_vm) {
+    status.story_waiting_external =
+        story_vm->status() == dg::story::VmStatus::WaitingExternal;
+    status.story_wait_reason =
+        status.story_waiting_external ? story_vm->wait_reason() : std::string();
+  }
+  if (movie_service) {
+    const MovieCommandStats& movie_stats = movie_service->stats();
+    status.movie_commands_handled = movie_stats.commands_handled;
+    status.movie_play_commands = movie_stats.play_movie +
+                                 movie_stats.play_fullscreen_movie +
+                                 movie_stats.play_skill_movie;
+    status.movie_preloads_ok = movie_stats.preloads_ok;
+    status.movie_plays_started = movie_stats.plays_started;
+    status.movie_play_failures = movie_stats.play_failures;
+    status.movie_stops = movie_stats.stops;
+    status.movie_pauses = movie_stats.pauses;
+    status.movie_waits_armed = movie_stats.waits_armed;
+    status.movie_waits_resolved = movie_stats.waits_resolved;
+    status.movie_wait_pending = movie_service->waitPending();
+    status.movie_fullscreen_active = movie_service->fullscreenMovieActive();
+    status.movie_last_key = movie_stats.last_movie_key;
+    status.movie_last_error = movie_stats.last_error;
+  }
+}
+
+void RuntimeEngine::Impl::resume_story_after_movie_wait() {
+  if (!story_vm || !story_adapter || !event_router) {
+    return;
+  }
+  if (story_vm->status() != dg::story::VmStatus::WaitingExternal) {
+    return;
+  }
+  if (story_vm->wait_reason() != "wait_fullscreen_movie") {
+    return;
+  }
+  const int events_before = event_router->stats().total_events;
+  story_vm->resume_external();
+  const dg::event_runtime::ScriptRunReport report =
+      dg::event_runtime::drive_vm_to_completion(*story_vm,
+                                                story_run_policy());
+  ++status.story_movie_wait_resumes;
+  status.story_events_routed += static_cast<std::uint64_t>(
+      std::max(0, event_router->stats().total_events - events_before));
+  // drive_vm_to_completion does not populate ScriptRunReport::finished
+  // (RuntimeAdapter::run_script does); read the VM status directly.
+  if (story_vm->finished()) {
+    ++status.story_scripts_finished;
+  }
+  if (report.faulted || !report.last_error.empty()) {
+    status.story_last_error =
+        report.last_error.empty()
+            ? "script run faulted after movie wait"
+            : report.last_error;
+  }
+  sync_story_router_status();
+}
+
 bool RuntimeEngine::Impl::run_story_script(std::string_view script_or_alias,
                                            std::string* error) {
   if (!status.story_loaded || !story_adapter) {
     return fail(error, "story runtime is not loaded");
   }
-  dg::event_runtime::ScriptRunPolicy policy;
   const dg::event_runtime::ScriptRunReport report =
-      story_adapter->run_script(script_or_alias, policy);
+      story_adapter->run_script(script_or_alias, story_run_policy());
   ++status.story_scripts_run;
+  if (report.finished != 0) {
+    ++status.story_scripts_finished;
+  }
   status.story_last_script.assign(script_or_alias.data(), script_or_alias.size());
   status.story_events_routed += static_cast<std::uint64_t>(report.events_routed);
+  sync_story_router_status();
   if (report.faulted || !report.last_error.empty()) {
     status.story_last_error =
         report.last_error.empty() ? "script run faulted" : report.last_error;

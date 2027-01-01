@@ -116,6 +116,33 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_boot_logo_video_tests COMMAND dg_ps4_boot_logo_video_tests)
 endif()
 
+# fix05 helper agent-39: production movie command routing
+# (MoviePresentationService -> single VideoService) + truthful router
+# capability filter + recovered comic movie aliases + env-gated real
+# original movie decode through recovered EventScript scripts.
+add_executable(dg_ps4_movie_command_routing_tests test_movie_command_routing.cpp)
+target_link_libraries(dg_ps4_movie_command_routing_tests PRIVATE
+  dg_ps4_app
+  dg_ui
+  dg_warnings
+)
+target_include_directories(dg_ps4_movie_command_routing_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
+)
+target_compile_features(dg_ps4_movie_command_routing_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_movie_command_routing_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_ps4_movie_command_routing_tests PRIVATE
+  DG_MOVIE_ROUTING_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_ps4_movie_command_routing_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_movie_command_routing_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_movie_command_routing_tests COMMAND dg_ps4_movie_command_routing_tests)
+endif()
+
 # p91 host entry-flow test: drives RuntimeEngine through the same per-frame
 # recovered sequence as ps4_entry.cpp (boot/title from start(), one transition
 # per presented frame, 9/9 states) with the observer bound to a real

@@ -105,6 +105,14 @@ class DialogueService {
   virtual ~DialogueService() = default;
   // Categories: Dialogue, Wait.
   virtual void on_dialogue_event(const story::OutputEvent& event) = 0;
+  // Optional capability filter (fix05): return false when this service does
+  // not handle the event. The router then counts it as unrouted
+  // (unrouted_events / unrouted_by_category / unhandled_kinds) instead of
+  // claiming it was handled. Recording/mock services keep the default true.
+  virtual bool accepts_dialogue_event(
+      const story::OutputEvent& /*event*/) const {
+    return true;
+  }
 };
 
 class AudioService {
@@ -121,6 +129,13 @@ class PresentationService {
   // Movie, System, Ui (and any future presentation category routed here).
   virtual void on_presentation_event(RouteCategory category,
                                      const story::OutputEvent& event) = 0;
+  // Optional capability filter (fix05): see DialogueService. A service that
+  // only drives some presentation categories (for example movie commands)
+  // returns false for the others so they stay truthfully counted as unrouted.
+  virtual bool accepts_presentation_event(
+      RouteCategory /*category*/, const story::OutputEvent& /*event*/) const {
+    return true;
+  }
 };
 
 class GameplayService {
