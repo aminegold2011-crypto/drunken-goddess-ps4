@@ -15,17 +15,17 @@
   "files_zero_error": 249,
   "files_zero_error_zero_markers": 226
  },
- "integrated_8": {
+ "integrated_10": {
   "sources": 388,
   "refs": 167,
-  "errors": 13804,
-  "files_with_errors": 133,
-  "files_zero_error": 255,
-  "files_zero_error_zero_markers": 233
+  "errors": 13762,
+  "files_with_errors": 131,
+  "files_zero_error": 257,
+  "files_zero_error_zero_markers": 235
  },
- "integrated_8_regressions": [],
- "integrated_8_marker_regressions": [],
- "integrated_8_per_target": [
+ "integrated_10_regressions": [],
+ "integrated_10_marker_regressions": [],
+ "integrated_10_per_target": [
   {
    "target": "GambleRoulette.cs",
    "errors": "2->0",
@@ -65,6 +65,16 @@
    "target": "WRMY/Lobby/LobbyEasterEggs.cs",
    "errors": "52->0",
    "markers": "119->0"
+  },
+  {
+   "target": "WRMY/VersionLabel.cs",
+   "errors": "32->0",
+   "markers": "47->0"
+  },
+  {
+   "target": "PoseChangeTalk.cs",
+   "errors": "10->0",
+   "markers": "53->0"
   }
  ],
  "standalone_overlay_checks": {
@@ -115,7 +125,23 @@
    "files_with_errors": 138,
    "files_zero_error": 250,
    "files_zero_error_zero_markers": 227
+  },
+  "pc2": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13958,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
+  },
+  "vl1": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13936,
+   "files_with_errors": 138,
+   "files_zero_error": 250,
+   "files_zero_error_zero_markers": 227
   }
  },
- "standalone_note": "a37two = GambleRoulette+LockerHotspot; hearts2 = HeartGauge+StatusHeartsUI (must merge as a pair; HeartGauge alone against baseline StatusHeartsUI regresses 2 CS0122); the other four are single-file overlays. All 0 regressions and 0 marker regressions."
+ "standalone_note": "a37two = GambleRoulette+LockerHotspot; hearts2 = HeartGauge+StatusHeartsUI (must merge as a pair; HeartGauge alone against baseline StatusHeartsUI regresses 2 CS0122); hint1/eggs1/touch1/lockcut1/pc2/vl1 are single-file overlays. All 0 regressions and 0 marker regressions."
 }

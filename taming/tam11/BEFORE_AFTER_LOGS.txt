@@ -1,0 +1,300 @@
+tam11 per-file before/after compiler-log excerpts
+Harness: C:\taming\tools\compile_real.py (Roslyn csc 4.14.0-3.26064.1, 388 sources, 167 refs)
+Full logs are out_base.log (2,166,640 B) and out_combo10.log (2,213,344 B) on the owner RDP; not committed.
+
+=== run out_pc2.json ===
+BASE: {"rc": 1, "sources": 388, "refs": 167, "errors": 13968, "files_with_errors": 139, "files_zero_error": 249, "files_zero_error_zero_markers": 226}
+NEW : {"rc": 1, "sources": 388, "refs": 167, "errors": 13958, "files_with_errors": 138, "files_zero_error": 250, "files_zero_error_zero_markers": 227}
+regressions: []
+marker_regressions: []
+  GambleRoulette.cs                             err   2->2   markers  20->20 
+  LockerMiniGame/LockerHotspot.cs               err   0->0   markers   0->0  
+  LockerMiniGame/LockerCutscene.cs              err  32->32  markers 127->127
+  Reception/Controllers/TouchMenuBuilder.cs     err   2->2   markers   8->8  
+  Reception/UI/HeartGauge.cs                    err   1->1   markers  12->12 
+  Reception/UI/StatusHeartsUI.cs                err   0->0   markers  40->40 
+  WRMY/Lobby/HintTooltip.cs                     err  75->75  markers 167->167
+  WRMY/Lobby/LobbyEasterEggs.cs                 err  52->52  markers 119->119
+  WRMY/VersionLabel.cs                          err  32->32  markers  47->47 
+  PoseChangeTalk.cs                             err  10->0   markers  53->0  
+
+=== run out_vl1.json ===
+BASE: {"rc": 1, "sources": 388, "refs": 167, "errors": 13968, "files_with_errors": 139, "files_zero_error": 249, "files_zero_error_zero_markers": 226}
+NEW : {"rc": 1, "sources": 388, "refs": 167, "errors": 13936, "files_with_errors": 138, "files_zero_error": 250, "files_zero_error_zero_markers": 227}
+regressions: []
+marker_regressions: []
+  GambleRoulette.cs                             err   2->2   markers  20->20 
+  LockerMiniGame/LockerHotspot.cs               err   0->0   markers   0->0  
+  LockerMiniGame/LockerCutscene.cs              err  32->32  markers 127->127
+  Reception/Controllers/TouchMenuBuilder.cs     err   2->2   markers   8->8  
+  Reception/UI/HeartGauge.cs                    err   1->1   markers  12->12 
+  Reception/UI/StatusHeartsUI.cs                err   0->0   markers  40->40 
+  WRMY/Lobby/HintTooltip.cs                     err  75->75  markers 167->167
+  WRMY/Lobby/LobbyEasterEggs.cs                 err  52->52  markers 119->119
+  WRMY/VersionLabel.cs                          err  32->0   markers  47->0  
+  PoseChangeTalk.cs                             err  10->10  markers  53->53 
+
+=== run out_combo10.json ===
+BASE: {"rc": 1, "sources": 388, "refs": 167, "errors": 13968, "files_with_errors": 139, "files_zero_error": 249, "files_zero_error_zero_markers": 226}
+NEW : {"rc": 1, "sources": 388, "refs": 167, "errors": 13762, "files_with_errors": 131, "files_zero_error": 257, "files_zero_error_zero_markers": 235}
+regressions: []
+marker_regressions: []
+  GambleRoulette.cs                             err   2->0   markers  20->0  
+  LockerMiniGame/LockerHotspot.cs               err   0->0   markers   0->0  
+  LockerMiniGame/LockerCutscene.cs              err  32->0   markers 127->0  
+  Reception/Controllers/TouchMenuBuilder.cs     err   2->0   markers   8->0  
+  Reception/UI/HeartGauge.cs                    err   1->0   markers  12->0  
+  Reception/UI/StatusHeartsUI.cs                err   0->0   markers  40->0  
+  WRMY/Lobby/HintTooltip.cs                     err  75->0   markers 167->0  
+  WRMY/Lobby/LobbyEasterEggs.cs                 err  52->0   markers 119->0  
+  WRMY/VersionLabel.cs                          err  32->0   markers  47->0  
+  PoseChangeTalk.cs                             err  10->0   markers  53->0  
+
+=== per-target baseline compile errors (from out_base.log) ===
+--- GambleRoulette.cs: 2 baseline error line(s)
+  combined\GambleRoulette.cs(282,20): error CS0030: Cannot convert type 'float' to 'UnityEngine.Color'
+  combined\GambleRoulette.cs(95,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+
+--- LockerMiniGame/LockerHotspot.cs: 0 baseline error line(s)
+
+--- LockerMiniGame/LockerCutscene.cs: 32 baseline error line(s)
+  combined\LockerMiniGame\LockerCutscene.cs(1314,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\LockerMiniGame\LockerCutscene.cs(1323,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\LockerMiniGame\LockerCutscene.cs(1414,28): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Vector3'
+  combined\LockerMiniGame\LockerCutscene.cs(1421,29): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Vector3'
+  combined\LockerMiniGame\LockerCutscene.cs(1432,37): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  combined\LockerMiniGame\LockerCutscene.cs(1433,21): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  combined\LockerMiniGame\LockerCutscene.cs(1435,18): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+  combined\LockerMiniGame\LockerCutscene.cs(1437,18): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+  combined\LockerMiniGame\LockerCutscene.cs(1441,5): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+  combined\LockerMiniGame\LockerCutscene.cs(1447,24): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Color'
+  combined\LockerMiniGame\LockerCutscene.cs(1485,18): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+  combined\LockerMiniGame\LockerCutscene.cs(1526,17): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+  combined\LockerMiniGame\LockerCutscene.cs(1535,14): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+  combined\LockerMiniGame\LockerCutscene.cs(1010,27): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+  combined\LockerMiniGame\LockerCutscene.cs(1039,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\LockerMiniGame\LockerCutscene.cs(1067,18): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+  combined\LockerMiniGame\LockerCutscene.cs(898,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\LockerMiniGame\LockerCutscene.cs(749,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\LockerMiniGame\LockerCutscene.cs(475,35): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Vector3'
+  combined\LockerMiniGame\LockerCutscene.cs(491,24): error CS0030: Cannot convert type 'UnityEngine.Vector3' to 'float'
+  combined\LockerMiniGame\LockerCutscene.cs(492,36): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Vector3'
+  combined\LockerMiniGame\LockerCutscene.cs(551,19): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\LockerMiniGame\LockerCutscene.cs(563,19): error CS0030: Cannot convert type 'UnityEngine.Vector3' to 'float'
+  combined\LockerMiniGame\LockerCutscene.cs(566,21): error CS0030: Cannot convert type 'UnityEngine.Vector3' to 'float'
+  combined\LockerMiniGame\LockerCutscene.cs(571,13): error CS0030: Cannot convert type 'nint' to 'LockerMiniGame.LockerCutscene._003CCut1To2Routine_003Ed__42'
+  combined\LockerMiniGame\LockerCutscene.cs(574,38): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Vector3'
+  combined\LockerMiniGame\LockerCutscene.cs(582,22): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\LockerMiniGame\LockerCutscene.cs(596,21): error CS0030: Cannot convert type 'UnityEngine.Vector3' to 'float'
+  combined\LockerMiniGame\LockerCutscene.cs(599,17): error CS0030: Cannot convert type 'UnityEngine.Vector3' to 'float'
+  combined\LockerMiniGame\LockerCutscene.cs(605,15): error CS0030: Cannot convert type 'nint' to 'LockerMiniGame.LockerCutscene._003CCut1To2Routine_003Ed__42'
+  combined\LockerMiniGame\LockerCutscene.cs(608,40): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Vector3'
+  combined\LockerMiniGame\LockerCutscene.cs(200,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+
+--- Reception/Controllers/TouchMenuBuilder.cs: 2 baseline error line(s)
+  combined\Reception\Controllers\TouchMenuBuilder.cs(22,11): error CS0030: Cannot convert type 'long' to 'System.Collections.Generic.List<Reception.Data.MenuEntry>'
+  combined\Reception\Controllers\TouchMenuBuilder.cs(102,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+
+--- Reception/UI/HeartGauge.cs: 1 baseline error line(s)
+  combined\Reception\UI\HeartGauge.cs(67,17): error CS0019: Operator '+' cannot be applied to operands of type 'HeartGauge' and 'int'
+
+--- Reception/UI/StatusHeartsUI.cs: 0 baseline error line(s)
+
+--- WRMY/Lobby/HintTooltip.cs: 75 baseline error line(s)
+  combined\WRMY\Lobby\HintTooltip.cs(109,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(115,19): error CS0019: Operator '+' cannot be applied to operands of type 'int' and 'object'
+  combined\WRMY\Lobby\HintTooltip.cs(116,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'Vector2'
+  combined\WRMY\Lobby\HintTooltip.cs(117,30): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+  combined\WRMY\Lobby\HintTooltip.cs(118,143): error CS1510: A ref or out value must be an assignable variable
+  combined\WRMY\Lobby\HintTooltip.cs(121,12): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'Vector2'
+  combined\WRMY\Lobby\HintTooltip.cs(124,19): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'object'
+  combined\WRMY\Lobby\HintTooltip.cs(125,9): error CS0019: Operator '>' cannot be applied to operands of type 'Vector2' and 'object'
+  combined\WRMY\Lobby\HintTooltip.cs(130,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+  combined\WRMY\Lobby\HintTooltip.cs(131,13): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+  combined\WRMY\Lobby\HintTooltip.cs(133,30): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+  combined\WRMY\Lobby\HintTooltip.cs(134,25): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+  combined\WRMY\Lobby\HintTooltip.cs(136,72): error CS1510: A ref or out value must be an assignable variable
+  combined\WRMY\Lobby\HintTooltip.cs(136,292): error CS1510: A ref or out value must be an assignable variable
+  combined\WRMY\Lobby\HintTooltip.cs(139,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'Vector2'
+  combined\WRMY\Lobby\HintTooltip.cs(141,9): error CS0019: Operator '>' cannot be applied to operands of type 'UIntPtr' and 'UIntPtr'
+  combined\WRMY\Lobby\HintTooltip.cs(141,152): error CS0019: Operator '>' cannot be applied to operands of type 'UIntPtr' and 'UIntPtr'
+  combined\WRMY\Lobby\HintTooltip.cs(226,49): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\HintTooltip.cs(242,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(244,14): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(250,21): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(256,13): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+  combined\WRMY\Lobby\HintTooltip.cs(262,52): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\HintTooltip.cs(268,19): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(270,15): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(276,22): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(282,14): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+  combined\WRMY\Lobby\HintTooltip.cs(299,15): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(308,16): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(311,21): error CS1061: 'CanvasScaler' does not contain a definition for 'm_UiScaleMode' and no accessible extension method 'm_UiScaleMode' accepting a first argument of type 'CanvasScaler' could be found (are you missing a using directive or an assembly reference?)
+  combined\WRMY\Lobby\HintTooltip.cs(368,57): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\HintTooltip.cs(383,25): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(385,21): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(396,28): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(402,20): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+  combined\WRMY\Lobby\HintTooltip.cs(414,59): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\HintTooltip.cs(420,26): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(422,22): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(433,29): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(439,21): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+  combined\WRMY\Lobby\HintTooltip.cs(452,26): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(461,21): error CS0030: Cannot convert type 'nint' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(549,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.RectTransform'
+  combined\WRMY\Lobby\HintTooltip.cs(551,21): error CS0030: Cannot convert type 'int' to 'UnityEngine.RectTransform'
+  combined\WRMY\Lobby\HintTooltip.cs(558,27): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(566,28): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(577,29): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(582,33): error CS0030: Cannot convert type 'UnityEngine.Color' to 'UnityEngine.Vector2'
+  combined\WRMY\Lobby\HintTooltip.cs(584,42): error CS0030: Cannot convert type 'UnityEngine.Vector2*' to 'UnityEngine.Color'
+  combined\WRMY\Lobby\HintTooltip.cs(585,35): error CS0030: Cannot convert type 'UnityEngine.UI.Image' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(587,32): error CS0030: Cannot convert type 'int' to 'System.Type[]'
+  combined\WRMY\Lobby\HintTooltip.cs(590,69): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\HintTooltip.cs(602,37): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(604,33): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(613,40): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(619,32): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+  combined\WRMY\Lobby\HintTooltip.cs(629,71): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\HintTooltip.cs(635,39): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(637,34): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(646,41): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(652,33): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\Lobby\HintTooltip.cs(697,41): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(724,36): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\HintTooltip.cs(734,39): error CS0030: Cannot convert type 'UnityEngine.Color' to 'UnityEngine.Vector2'
+  combined\WRMY\Lobby\HintTooltip.cs(735,48): error CS0030: Cannot convert type 'UnityEngine.Vector2*' to 'UnityEngine.Color'
+  combined\WRMY\Lobby\HintTooltip.cs(739,42): error CS0030: Cannot convert type 'UnityEngine.UI.Text' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(741,38): error CS0030: Cannot convert type 'int' to 'System.Type[]'
+  combined\WRMY\Lobby\HintTooltip.cs(866,27): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+  combined\WRMY\Lobby\HintTooltip.cs(876,22): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+  combined\WRMY\Lobby\HintTooltip.cs(877,8): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+  combined\WRMY\Lobby\HintTooltip.cs(887,7): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+  combined\WRMY\Lobby\HintTooltip.cs(888,7): error CS0019: Operator '+=' cannot be applied to operands of type 'object' and 'int'
+  combined\WRMY\Lobby\HintTooltip.cs(893,50): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Rect'
+  combined\WRMY\Lobby\HintTooltip.cs(908,15): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\WRMY\Lobby\HintTooltip.cs(911,19): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+
+--- WRMY/Lobby/LobbyEasterEggs.cs: 52 baseline error line(s)
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(554,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(571,13): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(579,16): error CS0030: Cannot convert type 'int' to 'UnityEngine.GameObject'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(583,19): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(606,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(671,67): error CS0030: Cannot convert type 'UnityEngine.Rect*' to 'UnityEngine.Rect'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(674,65): error CS0030: Cannot convert type 'UnityEngine.Rect*' to 'UnityEngine.Rect'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(744,59): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Rect'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(821,33): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Vector3'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(822,23): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Color'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(862,16): error CS0019: Operator '^' cannot be applied to operands of type 'int' and 'object'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(908,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(909,19): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(910,11): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(920,10): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(923,12): error CS0030: Cannot convert type 'int' to 'UnityEngine.GameObject'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(951,14): error CS0030: Cannot convert type 'PlayerData' to 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(959,18): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(960,18): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(962,11): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(99,50): error CS1061: 'Delegate' does not contain a definition for 'invoke_impl' and no accessible extension method 'invoke_impl' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?)
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(100,45): error CS1061: 'Delegate' does not contain a definition for 'method' and no accessible extension method 'method' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?)
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(101,50): error CS1061: 'Delegate' does not contain a definition for 'method_code' and no accessible extension method 'method_code' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?)
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(130,39): error CS0030: Cannot convert type 'int' to 'UnityEngine.Coroutine'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(138,10): error CS0030: Cannot convert type 'int' to 'UnityEngine.Transform'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(138,40): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Quaternion'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(142,36): error CS0030: Cannot convert type 'int' to 'UnityEngine.AudioClip'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(174,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1113,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1139,49): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1142,42): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1149,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1151,14): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1156,13): error CS0030: Cannot convert type 'int' to 'string'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1157,26): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1162,13): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1173,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1176,25): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1181,13): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1184,26): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1194,14): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1264,21): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1311,14): error CS0030: Cannot convert type 'int' to 'UnityEngine.Rect'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1313,13): error CS0030: Cannot convert type 'int' to 'UnityEngine.Rect'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1314,15): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1317,14): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(1320,17): error CS0030: Cannot convert type 'int' to 'UnityEngine.Rect'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(390,48): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Vector3'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(393,50): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Quaternion'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(402,48): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Quaternion'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(407,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\WRMY\Lobby\LobbyEasterEggs.cs(275,20): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+
+--- WRMY/VersionLabel.cs: 32 baseline error line(s)
+  combined\WRMY\VersionLabel.cs(23,119): error CS0234: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?)
+  combined\WRMY\VersionLabel.cs(23,89): error CS0123: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>'
+  combined\WRMY\VersionLabel.cs(25,120): error CS0234: The type or namespace name 'Int32Enum' does not exist in the namespace 'System' (are you missing an assembly reference?)
+  combined\WRMY\VersionLabel.cs(25,90): error CS0123: No overload for 'OnSceneLoaded' matches delegate 'UnityAction<Scene, Int32Enum>'
+  combined\WRMY\VersionLabel.cs(82,54): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+  combined\WRMY\VersionLabel.cs(98,28): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+  combined\WRMY\VersionLabel.cs(116,55): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+  combined\WRMY\VersionLabel.cs(158,16): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\VersionLabel.cs(160,37): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\VersionLabel.cs(165,28): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\VersionLabel.cs(170,35): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\VersionLabel.cs(175,36): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\VersionLabel.cs(182,22): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\VersionLabel.cs(190,5): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+  combined\WRMY\VersionLabel.cs(216,19): error CS0030: Cannot convert type 'UnityEngine.Color' to 'System.Type[]'
+  combined\WRMY\VersionLabel.cs(217,29): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+  combined\WRMY\VersionLabel.cs(237,50): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\VersionLabel.cs(247,18): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\VersionLabel.cs(249,13): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+  combined\WRMY\VersionLabel.cs(260,14): error CS0029: Cannot implicitly convert type 'System.Type' to 'System.Exception'
+  combined\WRMY\VersionLabel.cs(266,53): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+  combined\WRMY\VersionLabel.cs(269,20): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+  combined\WRMY\VersionLabel.cs(282,15): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+  combined\WRMY\VersionLabel.cs(313,22): error CS0030: Cannot convert type 'System.Type' to 'nint'
+  combined\WRMY\VersionLabel.cs(328,16): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+  combined\WRMY\VersionLabel.cs(333,23): error CS0030: Cannot convert type 'UnityEngine.UI.Text' to 'nint'
+  combined\WRMY\VersionLabel.cs(337,29): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+  combined\WRMY\VersionLabel.cs(341,23): error CS0030: Cannot convert type 'UnityEngine.UI.Text' to 'nint'
+  combined\WRMY\VersionLabel.cs(343,19): error CS0030: Cannot convert type 'int' to 'System.Type[]'
+  combined\WRMY\VersionLabel.cs(348,17): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+  combined\WRMY\VersionLabel.cs(421,15): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+  combined\WRMY\VersionLabel.cs(423,18): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+
+--- PoseChangeTalk.cs: 10 baseline error line(s)
+  combined\PoseChangeTalk.cs(579,16): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\PoseChangeTalk.cs(617,16): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\PoseChangeTalk.cs(772,4): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+  combined\PoseChangeTalk.cs(781,22): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+  combined\PoseChangeTalk.cs(195,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+  combined\PoseChangeTalk.cs(198,21): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+  combined\PoseChangeTalk.cs(271,48): error CS0030: Cannot convert type 'int' to 'string'
+  combined\PoseChangeTalk.cs(304,7): error CS0272: The property or indexer 'RageReaction.IsPlaying' cannot be used in this context because the set accessor is inaccessible
+  combined\PoseChangeTalk.cs(384,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+  combined\PoseChangeTalk.cs(102,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+
+=== per-target after compile errors/warnings (from out_combo10.log) ===
+--- GambleRoulette.cs: 0 after line(s) (errors or warnings)
+
+--- LockerMiniGame/LockerHotspot.cs: 0 after line(s) (errors or warnings)
+
+--- LockerMiniGame/LockerCutscene.cs: 0 after line(s) (errors or warnings)
+
+--- Reception/Controllers/TouchMenuBuilder.cs: 0 after line(s) (errors or warnings)
+
+--- Reception/UI/HeartGauge.cs: 0 after line(s) (errors or warnings)
+
+--- Reception/UI/StatusHeartsUI.cs: 0 after line(s) (errors or warnings)
+
+--- WRMY/Lobby/HintTooltip.cs: 0 after line(s) (errors or warnings)
+
+--- WRMY/Lobby/LobbyEasterEggs.cs: 0 after line(s) (errors or warnings)
+
+--- WRMY/VersionLabel.cs: 0 after line(s) (errors or warnings)
+
+--- PoseChangeTalk.cs: 0 after line(s) (errors or warnings)
+

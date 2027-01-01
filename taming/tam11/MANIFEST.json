@@ -13,13 +13,13 @@
   "files_zero_error": 249,
   "files_zero_error_zero_markers": 226
  },
- "integrated_8_summary": {
+ "integrated_10_summary": {
   "sources": 388,
   "refs": 167,
-  "errors": 13804,
-  "files_with_errors": 133,
-  "files_zero_error": 255,
-  "files_zero_error_zero_markers": 233
+  "errors": 13762,
+  "files_with_errors": 131,
+  "files_zero_error": 257,
+  "files_zero_error_zero_markers": 235
  },
  "regressions": [],
  "marker_regressions": [],
@@ -127,6 +127,32 @@
    "status": "clean_zero_error_zero_marker",
    "attribution": "owner agent-18 (676b2f8f + bcb6b6e8 + agent-42 SetUpPot patch + HYPOTHESIS labels)",
    "notes": "FlickerSteps from FieldRVA 0x23b0 {0.07,0.06,0.12,0.05,0.22,0.08,0.06}; PotBase (1196,1450) from cctor immediates; SetUpPot has NO CreateOutline/PotOutline (fixed per IL 0x15bcfc); loc-15 Vector2 substitutions HYPOTHESIS; LampBox/PotBox/SparkleBox native statics + ToLocal stub UNRECOVERED"
+  },
+  {
+   "target": "WRMY/VersionLabel.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/VersionLabel.cs",
+   "bytes": 8080,
+   "sha256": "e4aeef7de80d23cdb2dbf12b8c3f5e73da0b4a875208cf2f560c73463f069989",
+   "baseline_errors": 32,
+   "after_errors": 0,
+   "baseline_markers": 47,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "owner agent-18 (independent reconstruction; agent-10 claim never pushed)",
+   "notes": "Boot/OnSceneLoaded/AddStartMenu/AddDesktop/Find/Create/OnEnable/Refresh control flow + literals from IL (RVA 0x1452d0..0x146180); uninitialised Color locals + .cctor colors HYPOTHESIS (StartInk/StartShadow/TaskbarInk from agent-36 hypotheses, NOT runtime-verified); shared Vector2 locals HYPOTHESIS Vector2.zero; scene filter @181BBCFA0 HYPOTHESIS Scene inequality; two native +2A8/+2D0 loads and @1829A6D04 no-op UNRECOVERED; 'Demo' literal always appends ' Demo' per IL"
+  },
+  {
+   "target": "PoseChangeTalk.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/PoseChangeTalk.cs",
+   "bytes": 10680,
+   "sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+   "baseline_errors": 10,
+   "after_errors": 0,
+   "baseline_markers": 53,
+   "after_markers": 0,
+   "status": "clean_zero_error_zero_marker",
+   "attribution": "owner agent-18 (independent reconstruction; agent-10 claim never pushed)",
+   "notes": "Say/TalkRoutine iterator bodies, ReplyPrefix, RoutePrefix, IsUncomfortable, Awake/OnDestroy from IL (RVA 0x88d1c..0x89700, 0x1d17a8, 0x1d1a20); BeginTalk used for private IsPlaying setter (RVA 0x8b0c0 equivalence); Pick probe index HYPOTHESIS (return 1-based recovered); ask key pose_change_ask_{nextPose} HYPOTHESIS (lost boxed operand); TryPlay IsPlaying guard HYPOTHESIS for lost +20 load; LineFormat second arg ArinRequest.CancelledOrderParts HYPOTHESIS (lost +188 load); TowelOffer MoveNext RVA 0x1d23a4 only dispatch shell (jump table lost) UNRECOVERED yield break"
   }
  ]
 }
