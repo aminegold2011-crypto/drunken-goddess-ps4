@@ -715,7 +715,8 @@ std::vector<long long> get_cumulative_xp_table(
     const long long inc =
         (hard && row->xp_to_this_level_hard >= 0) ? row->xp_to_this_level_hard
                                                   : row->xp_to_this_level;
-    acc += inc;
+    // 0x144e0a828 add edi, ecx (int32 wrap); 0x144e0a84e stores the dword.
+    acc = s32(acc + inc);
     out.push_back(acc);
   }
   return out;
@@ -750,6 +751,8 @@ long long calc_level_for_xp(long long xp, long long difficulty,
   if (rows == nullptr) return 1;
   const int diff = static_cast<int>(difficulty) & 0xFF;  // movzx r8b
   const long long max_level = max_player_level(rows, rule);
+  // xp is the stored int32 argument (0x144e080c5 compares [rsp+0x88] with esi).
+  xp = s32(xp);
   long long acc = 0;
   for (long long i = 1; i <= max_level; ++i) {
     const PlayerLevelRow* row = get_level_row(rows, i);
@@ -758,7 +761,8 @@ long long calc_level_for_xp(long long xp, long long difficulty,
         (diff == 1 && row->xp_to_this_level_hard >= 0)
             ? row->xp_to_this_level_hard
             : row->xp_to_this_level;
-    acc += inc;
+    // 0x144e080c3 add esi, eax (int32 wrap); 0x144e080c5 cmp/jl signed 32-bit.
+    acc = s32(acc + inc);
     if (xp < acc) return std::max(1LL, i - 1);
   }
   return max_level;
@@ -911,16 +915,21 @@ BattleXpResult add_battle_xp(PlayerState& state, long long amount,
   const bool leveled = new_level > old_level;
   if (leveled) {
     const PlayerLevelRow* old_row = get_level_row(rows, old_level);
-    const long long old_lp = state.lp;
+    const long long old_lp = s32(state.lp);  // r8d = [state+0x244]
     state.level = new_level;
     const PlayerLevelRow* new_row = get_level_row(rows, new_level);
     if (new_row != nullptr) {
-      const long long old_max_lp = state.max_lp;
+      const long long old_max_lp = s32(state.max_lp);  // ebx = [state+0x248]
       apply_level_row(state, *new_row, rule);
-      const long long new_max_lp = state.max_lp;
-      const long long gain = std::max(0LL, new_max_lp - old_max_lp);
-      const long long lp =
-          std::max(0LL, std::min(new_max_lp, old_lp + gain));
+      const long long new_max_lp = s32(state.max_lp);  // edx after ApplyLevelRow
+      // 0x144e05691 sub eax, ebx; 0x144e05693 cmovs eax, 0 (wrap then floor).
+      const long long gain =
+          std::max(0LL, static_cast<long long>(s32(new_max_lp - old_max_lp)));
+      // 0x144e05697 add eax, r8d (wrap); 0x144e0569a cmp/cmovl signed min with
+      // new_max_lp; 0x144e056a2 test/cmovg floor at 0.
+      long long lp = s32(old_lp + gain);
+      lp = std::min(lp, new_max_lp);
+      if (lp < 0) lp = 0;
       if (lp != old_lp) {
         state.events.push_back(event2("lp_changed", pair_num(old_lp, lp)));
       }
@@ -971,10 +980,14 @@ std::array<long long, 12> get_difficulty_preview(
   if (row1 == nullptr) return out;
   const long long base_alc =
       std::max(0LL, std::min(cap, row1->alcohol_max));
-  out[8] = std::max(0LL, out[4] - base_alc);
-  out[9] = std::max(0LL, out[5] - row1->lp);
-  out[10] = std::max(0LL, out[6] - row1->trick_count);
-  out[11] = std::max(0LL, out[7] - std::max(0LL, row1->hand_limit));
+  // 32-bit sub + cmovs (0x144e0acc6/0x144e0accb, 0x144e0acce/0x144e0acd5,
+  // 0x144e0acde/0x144e0ace2, 0x144e0acf1/0x144e0acf3): wrap first, then
+  // replace a negative sign bit with 0.
+  out[8] = std::max(0LL, static_cast<long long>(s32(out[4] - base_alc)));
+  out[9] = std::max(0LL, static_cast<long long>(s32(out[5] - row1->lp)));
+  out[10] = std::max(0LL, static_cast<long long>(s32(out[6] - row1->trick_count)));
+  out[11] = std::max(
+      0LL, static_cast<long long>(s32(out[7] - std::max(0LL, row1->hand_limit))));
   return out;
 }
 

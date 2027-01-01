@@ -225,6 +225,88 @@ int main() {
               "+9,223,372,036,854,775,807",
           "signed text int64 max comma group");
   }
+  {
+    // Agent-13 round 3: int32 wrap points verified against the shipping exe via
+    // Unicorn differential (reports/evidence/fix03/agent13_round3/).
+    namespace rec = dg::gameplay::scoring::recovered;
+    auto mkrow = [](long long xp, long long lp, long long trick, long long hand) {
+      rec::PlayerLevelRow r;
+      r.xp_to_this_level = xp;
+      r.xp_to_this_level_hard = xp;
+      r.alcohol_max = 10;
+      r.lp = lp;
+      r.trick_count = trick;
+      r.hand_limit = hand;
+      return r;
+    };
+    // GetCumulativeXPTable 0x144e0a828 add edi,ecx / 0x144e0a84e stores dword.
+    const std::vector<rec::PlayerLevelRow> cum_rows{
+        mkrow(1933, 0, 0, 0),
+        mkrow(std::numeric_limits<int>::max(), 0, 0, 0),
+        mkrow(32, 0, 0, 0)};
+    const auto table = rec::get_cumulative_xp_table(&cum_rows, 0, nullptr);
+    check(table.size() == 3 && table[0] == 1933 && table[1] == -2147481716LL &&
+              table[2] == -2147481684LL,
+          "cumulative XP accumulator wraps int32 (exe [1933,-2147481716,-2147481684])");
+    // CalcLevelForXP 0x144e080c3 add esi,eax / 0x144e080c5 cmp dword,esi; jl.
+    const std::vector<rec::PlayerLevelRow> cl_neg{
+        mkrow(std::numeric_limits<int>::min(), 0, 0, 0),
+        mkrow(-1, 0, 0, 0)};
+    check(rec::calc_level_for_xp(-1, 0, &cl_neg, nullptr) == 1,
+          "calc level negative XP accumulator wrap returns 1");
+    const std::vector<rec::PlayerLevelRow> cl_pos{
+        mkrow(std::numeric_limits<int>::max(), 0, 0, 0),
+        mkrow(1, 0, 0, 0)};
+    check(rec::calc_level_for_xp(std::numeric_limits<int>::max(), 0, &cl_pos,
+                                 nullptr) == 2,
+          "calc level positive XP accumulator wrap returns 2");
+    // GetDifficultyPreview 0x144e0acce/acde sub+cmovs: wrap int32, then <0 -> 0.
+    const std::vector<rec::PlayerLevelRow> pv_neg{
+        mkrow(1, std::numeric_limits<int>::min(), 0, 0),
+        mkrow(1000, 0, 0, 0)};
+    rec::PlayerState pstate;
+    pstate.total_xp = 2000;
+    pstate.level = 1;
+    pstate.coin = 0;
+    const auto pv1 = rec::get_difficulty_preview(pstate, 0, &pv_neg, nullptr);
+    check(pv1[5] == 0 && pv1[9] == 0,
+          "preview LP delta INT_MIN wrap stays 0 (exe [..,9]=0)");
+    const std::vector<rec::PlayerLevelRow> pv_pos{
+        mkrow(1, 1, 0, 0),
+        mkrow(1000, std::numeric_limits<int>::min(), 0, 0)};
+    const auto pv2 = rec::get_difficulty_preview(pstate, 0, &pv_pos, nullptr);
+    check(pv2[5] == std::numeric_limits<int>::min() && pv2[9] == 2147483647LL,
+          "preview LP delta 0-INT_MIN wraps to INT_MAX positive");
+    const std::vector<rec::PlayerLevelRow> pv_trick{
+        mkrow(1, 0, 1, 0),
+        mkrow(1000, 0, std::numeric_limits<int>::min(), 0)};
+    const auto pv3 = rec::get_difficulty_preview(pstate, 0, &pv_trick, nullptr);
+    check(pv3[6] == std::numeric_limits<int>::min() && pv3[10] == 2147483647LL,
+          "preview TrickCount delta 0-INT_MIN wraps to INT_MAX positive");
+    // AddBattleXP 0x144e05691 sub/cmovs + 0x144e05697 add + 0x144e0569a cmovl.
+    const std::vector<rec::PlayerLevelRow> xp_rows{
+        mkrow(1, 0, 0, 0), mkrow(1000, 1, 0, 0)};
+    rec::PlayerState s1;
+    s1.total_xp = 0;
+    s1.level = 1;
+    s1.lp = 0;
+    s1.max_lp = std::numeric_limits<int>::min();
+    s1.broadcast_flag = 1;
+    s1.cached_alcohol_flag = 1;
+    rec::add_battle_xp(s1, 2000, &xp_rows, nullptr);
+    check(s1.lp == 0 && s1.max_lp == 1,
+          "add battle XP gain INT_MIN max wraps negative -> 0 (no LP change)");
+    rec::PlayerState s2;
+    s2.total_xp = 0;
+    s2.level = 1;
+    s2.lp = std::numeric_limits<int>::max();
+    s2.max_lp = 0;
+    s2.broadcast_flag = 1;
+    s2.cached_alcohol_flag = 1;
+    rec::add_battle_xp(s2, 2000, &xp_rows, nullptr);
+    check(s2.lp == 0 && s2.max_lp == 1,
+          "add battle XP old LP INT_MAX + gain wraps negative -> 0");
+  }
 
   std::printf("scoring recovered conformance vectors: %llu/%llu matched (%llu failed)\n",
               static_cast<unsigned long long>(passed),

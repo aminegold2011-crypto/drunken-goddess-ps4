@@ -892,6 +892,8 @@ def get_cumulative_xp_table(
     Prefix sums over level rows 1..GetMaxPlayerLevel(); per-row Hard value is
     used only when difficulty==Hard and row.XPToThisLevelHard >= 0.  If a row is
     missing the loop stops early (partial table).  ShippingDemoFlag forces Normal.
+    The accumulator is int32: 0x144e0a828 ``add edi, ecx`` (32-bit wrap) and
+    0x144e0a84e ``mov dword ptr [rax+rcx*4], edi`` stores the wrapped value.
     """
     out: List[int] = []
     if rows is None:
@@ -907,7 +909,7 @@ def get_cumulative_xp_table(
             inc = row["XPToThisLevelHard"]
         else:
             inc = row["XPToThisLevel"]
-        acc += inc
+        acc = s32(acc + s32(inc))
         out.append(acc)
     return out
 
@@ -951,10 +953,13 @@ def calc_level_for_xp(
     Returns 1 if there is no DataTable.  Otherwise sums the per-row XP column
     directly (not GetCumulativeXPTable!) for rows 1..max_level and returns
     max(1, i-1) at the first i where xp < accumulated sum; max_level if the loop
-    finishes (or a row is missing).
+    finishes (or a row is missing).  Both xp and the accumulator are int32:
+    0x144e080c3 ``add esi, eax`` wraps, and 0x144e080c5 ``cmp [rsp+0x88], esi;
+    jl`` is a signed 32-bit comparison against the stored xp dword.
     """
     if rows is None:
         return 1
+    xp = s32(int(xp))
     diff = int(difficulty) & 0xFF  # movzx r8b
     max_level = max_player_level(rows, rule)
     acc = 0
@@ -966,7 +971,7 @@ def calc_level_for_xp(
             inc = row["XPToThisLevelHard"]
         else:
             inc = row["XPToThisLevel"]
-        acc += inc
+        acc = s32(acc + s32(inc))
         if xp < acc:
             return max(1, i - 1)
     return max_level
@@ -1156,15 +1161,22 @@ def add_battle_xp(
     leveled = new_level > old_level
     if leveled:
         old_row = get_level_row(rows, old_level)
-        old_lp = state.lp
+        old_lp = s32(state.lp)
         state.level = new_level
         new_row = get_level_row(rows, new_level)
         if new_row is not None:
-            old_max_lp = state.max_lp
+            old_max_lp = s32(state.max_lp)
             apply_level_row(state, new_row, rule)
-            new_max_lp = state.max_lp
-            gain = max(0, new_max_lp - old_max_lp)
-            lp = max(0, min(new_max_lp, old_lp + gain))
+            new_max_lp = s32(state.max_lp)
+            # 0x144e05691 sub eax, ebx; cmovs (0x144e05693) -> int32 wrap,
+            # negative -> 0.  0x144e05697 add eax, r8d wraps old_lp + gain;
+            # 0x144e0569a cmp/cmovl takes signed min with new_max_lp (edx);
+            # 0x144e056a2 test/cmovg floors negatives at 0.
+            gain = max(0, s32(new_max_lp - old_max_lp))
+            lp = s32(s32(old_lp) + gain)
+            lp = min(lp, new_max_lp)
+            if lp < 0:
+                lp = 0
             if lp != old_lp:
                 state.events.append(("lp_changed", (old_lp, lp)))
             state.lp = lp
@@ -1199,9 +1211,15 @@ def get_difficulty_preview(
     [5] LP              = row.LP (raw)
     [6] TrickCount      = row.TrickCount (raw, NOT clamped to 5; observed at 0x144e0ac8f)
     [7] HandLimit       = max(0, row.HandLimit)
-    [8..11] Bonuses     = max(0, preview[4..7] - corresponding level-1 row value)
+    [8..11] Bonuses     = max(0, s32(preview[4..7] - level-1 row value))
                            (for AlcoholMax the level-1 row value is itself capped/clamped;
-                            HandLimit level-1 is clamped >=0; LP/Trick raw)
+                            HandLimit level-1 is clamped >=0; LP/Trick raw).
+                           The exe computes each delta with a 32-bit ``sub``
+                           followed by ``cmovs`` (0x144e0acc6/0x144e0accb,
+                           0x144e0acce/0x144e0acd5, 0x144e0acde/0x144e0ace2,
+                           0x144e0acf1/0x144e0acf3): the difference wraps to
+                           int32 first and is then replaced by 0 when its sign
+                           bit is set.
     If the preview or level-1 row is null, remaining fields are 0.
     """
     difficulty = int(difficulty) & 0xFF  # movzx esi, r8b at 0x144e0abd0
@@ -1227,10 +1245,10 @@ def get_difficulty_preview(
     if row1 is None:
         return out
     base_alc = max(0, min(cap, row1["AlcoholMax"]))
-    out[8] = max(0, out[4] - base_alc)
-    out[9] = max(0, out[5] - row1["LP"])
-    out[10] = max(0, out[6] - row1["TrickCount"])
-    out[11] = max(0, out[7] - max(0, row1["HandLimit"]))
+    out[8] = max(0, s32(out[4] - base_alc))
+    out[9] = max(0, s32(out[5] - row1["LP"]))
+    out[10] = max(0, s32(out[6] - row1["TrickCount"]))
+    out[11] = max(0, s32(out[7] - max(0, row1["HandLimit"])))
     return out
 
 
