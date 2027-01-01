@@ -1,0 +1,1286 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "id": "exe_sha256",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": 151393064,
+        "size": 151393064
+      },
+      "id": "exe_size",
+      "ok": true
+    },
+    {
+      "detail": {
+        "image_base": "0x140000000"
+      },
+      "id": "image_base",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bytes": "817c245047564153",
+        "ops": "dword ptr [rsp + 0x50], 0x53415647",
+        "va": "0x142890283"
+      },
+      "id": "loader_magic_cmp",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cmp": "dword ptr [rsp + 0x54], 3",
+        "jl": "0x142890308",
+        "target": "0x142890308"
+      },
+      "id": "loader_fv_lt3",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cmp": "dword ptr [rsp + 0x54], 2",
+        "jl": "0x142890426",
+        "target": "0x142890426"
+      },
+      "id": "loader_fv_lt2",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cmp_sites": [
+          "0x1428902f1",
+          "0x1428903ad"
+        ],
+        "note": "both signed lower-bound compares; no ==3 / upper bound"
+      },
+      "id": "loader_only_two_fv_cmps",
+      "ok": true
+    },
+    {
+      "detail": {
+        "call_sites": [
+          "0x142877d0c"
+        ]
+      },
+      "id": "loader_xref_single",
+      "ok": true
+    },
+    {
+      "detail": {
+        "ops": "0x14131acf0",
+        "va": "0x1461b10c3"
+      },
+      "id": "builder_env_call",
+      "ok": true
+    },
+    {
+      "detail": {
+        "leas": [
+          {
+            "rip": "0x147e4d1e0",
+            "va": "0x1461b10cc"
+          },
+          {
+            "rip": "0x146922a20",
+            "va": "0x1461b10d3"
+          },
+          {
+            "rip": "0x146939da8",
+            "va": "0x1461b10fc"
+          },
+          {
+            "rip": "0x1474c7ad0",
+            "va": "0x1461b1112"
+          },
+          {
+            "rip": "0x14793b368",
+            "va": "0x1461b112a"
+          },
+          {
+            "rip": "0x147936a30",
+            "va": "0x1461b113c"
+          }
+        ]
+      },
+      "id": "builder_segment_lea_targets",
+      "ok": true
+    },
+    {
+      "detail": {
+        "call_va": "0x1461b114e",
+        "r8d": "r8d, 5"
+      },
+      "id": "builder_join5",
+      "ok": true
+    },
+    {
+      "detail": {
+        "call": "0x1411756b0",
+        "lea_va": "0x1461b1156",
+        "literal": "0x147e4d210"
+      },
+      "id": "builder_slot_format",
+      "ok": true
+    },
+    {
+      "detail": {
+        "call_va": "0x1461b11a1",
+        "r8d": "r8d, 2"
+      },
+      "id": "builder_join2",
+      "ok": true
+    },
+    {
+      "detail": {
+        "guard": "0x148b37c88",
+        "lock_fn": "0x1467caa68"
+      },
+      "id": "builder_guard_lock_global",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cmp_va": "0x1461b1221",
+        "target": "0x148b37c88"
+      },
+      "id": "builder_guard_state_cmp",
+      "ok": true
+    },
+    {
+      "detail": {
+        "ops": "0x1461b0cf0",
+        "va": "0x1461b1246"
+      },
+      "id": "builder_scan_call",
+      "ok": true
+    },
+    {
+      "detail": {
+        "arg0": "&[rbp-0x61] active/new root (filled by join5 at 0x1461b114e)",
+        "arg1": "&[rbp-0x51] LOCALAPPDATA (filled by env call at 0x1461b10c3)",
+        "arg2": "&[rbp-0x41] DrunkenGoddessReflux literal holder (0x147e4d1e0)"
+      },
+      "id": "builder_scan_args_newroot_first",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bytes": "88052c6a9802",
+        "target": "0x148b37c84",
+        "va": "0x1461b1252"
+      },
+      "id": "builder_store_cached_result",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "mov rax, qword ptr [rdx + 0x118]",
+            "ok": true,
+            "va": "0x1461b0d2f"
+          },
+          {
+            "found": "call rax",
+            "ok": true,
+            "va": "0x1461b0d4b"
+          },
+          {
+            "found": "test al, al",
+            "ok": true,
+            "va": "0x1461b0d4d"
+          },
+          {
+            "found": "jne 0x1461b106d",
+            "ok": true,
+            "va": "0x1461b0d4f"
+          }
+        ],
+        "meaning": "if active/new root directory already exists -> jump to return (no scan)"
+      },
+      "id": "scan_active_root_exists_gate",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "mov r8d, 5",
+            "ok": true,
+            "va": "0x1461b0dde"
+          },
+          {
+            "found": "call 0x1412c6290",
+            "ok": true,
+            "va": "0x1461b0df0"
+          },
+          {
+            "found": "call qword ptr [rax + 0x118]",
+            "ok": true,
+            "va": "0x1461b0e08"
+          },
+          {
+            "found": "test al, al",
+            "ok": true,
+            "va": "0x1461b0e0e"
+          },
+          {
+            "found": "je 0x1461b104e",
+            "ok": true,
+            "va": "0x1461b0e10"
+          }
+        ],
+        "meaning": "legacy root = LOCALAPPDATA + .. + LocalLow + AllianceArts + DrunkenGoddessReflux; missing -> return"
+      },
+      "id": "scan_legacy_root_join5",
+      "ok": true
+    },
+    {
+      "detail": {
+        "leas": [
+          {
+            "rip": "0x146939da8",
+            "va": "0x1461b0d95"
+          },
+          {
+            "rip": "0x1474c7ad0",
+            "va": "0x1461b0da0"
+          },
+          {
+            "rip": "0x14793b368",
+            "va": "0x1461b0dab"
+          }
+        ]
+      },
+      "id": "scan_legacy_segment_literals",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "mov r8, qword ptr [rax + 0x200]",
+            "ok": true,
+            "va": "0x1461b0e24"
+          },
+          {
+            "found": "call r8",
+            "ok": true,
+            "va": "0x1461b0e3f"
+          },
+          {
+            "found": "test al, al",
+            "ok": true,
+            "va": "0x1461b0e42"
+          },
+          {
+            "found": "je 0x1461b1046",
+            "ok": true,
+            "va": "0x1461b0e44"
+          }
+        ],
+        "meaning": "CreateDirectoryTree(active root); failure -> cleanup (no delete call)"
+      },
+      "id": "scan_create_tree_gate",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "lea rax, [rip + 0xeaec55]",
+            "ok": true,
+            "va": "0x1461b0e74"
+          },
+          {
+            "found": "mov qword ptr [rbp - 0x70], rax",
+            "ok": true,
+            "va": "0x1461b0e7b"
+          },
+          {
+            "found": "mov dword ptr [rbp - 0x68], 5",
+            "ok": true,
+            "va": "0x1461b0e64"
+          },
+          {
+            "found": "call 0x1412c6290",
+            "ok": true,
+            "va": "0x1461b0ea5"
+          },
+          {
+            "found": "call rbx",
+            "ok": true,
+            "va": "0x1461b0ec7"
+          }
+        ],
+        "meaning": "legacy_root + '*.sav' -> FindFiles(vtable+0x78 of IFileManager 0x1411b0700)",
+        "pattern_literal": "0x14705fad0"
+      },
+      "id": "scan_wildcard_pattern_join",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "call 0x1412c6290",
+            "ok": true,
+            "va": "0x1461b0f4c"
+          },
+          {
+            "found": "call 0x1412c6290",
+            "ok": true,
+            "va": "0x1461b0f95"
+          }
+        ],
+        "meaning": "join2(active_root, filename) -> [rsp+0x50]; join2(filesystem_legacy_root, filename) -> [rbp-0x80]"
+      },
+      "id": "scan_loop_join_pair",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "cmp dword ptr [rbp - 0x78], r13d",
+            "ok": true,
+            "va": "0x1461b0f9a"
+          },
+          {
+            "found": "mov rax, qword ptr [r14]",
+            "ok": true,
+            "va": "0x1461b0fa1"
+          },
+          {
+            "found": "cmovne r8, qword ptr [rbp - 0x80]",
+            "ok": true,
+            "va": "0x1461b0fa7"
+          },
+          {
+            "found": "cmp dword ptr [rsp + 0x58], r13d",
+            "ok": true,
+            "va": "0x1461b0faf"
+          },
+          {
+            "found": "mov byte ptr [rsp + 0x20], r13b",
+            "ok": true,
+            "va": "0x1461b0fb4"
+          },
+          {
+            "found": "cmovne rdx, qword ptr [rsp + 0x50]",
+            "ok": true,
+            "va": "0x1461b0fb9"
+          },
+          {
+            "found": "xor r9d, r9d",
+            "ok": true,
+            "va": "0x1461b0fbf"
+          },
+          {
+            "found": "call qword ptr [rax + 0x208]",
+            "ok": true,
+            "va": "0x1461b0fc2"
+          }
+        ],
+        "meaning": "rcx=platform file object, rdx=active/new path (dst), r8=legacy path (src), r9b=0, stack byte=0"
+      },
+      "id": "scan_copy_call_and_arg_order",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "lea r13d, [rdi + 1]",
+            "ok": true,
+            "va": "0x1461b0fcd"
+          },
+          {
+            "found": "test al, al",
+            "ok": true,
+            "va": "0x1461b0fd1"
+          },
+          {
+            "found": "cmovne r13d, edi",
+            "ok": true,
+            "va": "0x1461b0fd3"
+          },
+          {
+            "found": "test r13d, r13d",
+            "ok": true,
+            "va": "0x1461b0ffc"
+          },
+          {
+            "found": "jle 0x1461b1021",
+            "ok": true,
+            "va": "0x1461b0fff"
+          }
+        ],
+        "meaning": "r13d counts copy FAILURES: success (al=1) keeps old value; false increments; zero failures skips cleanup"
+      },
+      "id": "scan_failure_counter_polarity",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "mov rax, qword ptr [r14]",
+            "ok": true,
+            "va": "0x1461b1001"
+          },
+          {
+            "found": "mov r8, qword ptr [rax + 0x1f8]",
+            "ok": true,
+            "va": "0x1461b1004"
+          },
+          {
+            "found": "mov rax, qword ptr [r12]",
+            "ok": true,
+            "va": "0x1461b100b"
+          },
+          {
+            "found": "cmp dword ptr [rax + 8], 0",
+            "ok": true,
+            "va": "0x1461b100f"
+          },
+          {
+            "found": "mov r15, qword ptr [rax]",
+            "ok": true,
+            "va": "0x1461b1015"
+          },
+          {
+            "found": "mov rdx, r15",
+            "ok": true,
+            "va": "0x1461b1018"
+          },
+          {
+            "found": "mov rcx, r14",
+            "ok": true,
+            "va": "0x1461b101b"
+          },
+          {
+            "found": "call r8",
+            "ok": true,
+            "va": "0x1461b101e"
+          }
+        ],
+        "meaning": "on any copy failure delete directory rdx = [r12] string = first arg = active/NEW root (same [r12] used at 0x1461b0d36 and 0x1461b0e2b)"
+      },
+      "id": "scan_failure_deletes_active_root",
+      "ok": true
+    },
+    {
+      "detail": {
+        "items": [
+          {
+            "found": "mov al, 1",
+            "ok": true,
+            "va": "0x1461b106d"
+          },
+          {
+            "found": "mov rcx, qword ptr [rbp - 0x10]",
+            "ok": true,
+            "va": "0x1461b106f"
+          },
+          {
+            "found": "call 0x1467ca450",
+            "ok": true,
+            "va": "0x1461b1076"
+          }
+        ],
+        "meaning": "every exit path converges on 0x1461b106d mov al,1"
+      },
+      "id": "scan_always_returns_true",
+      "ok": true
+    },
+    {
+      "detail": {
+        "r12 = rcx (arg0) at 0x1461b0d12; [r12] used for exists/create_tree/join/delete": [
+          {
+            "ins": "mov r12, rcx",
+            "va": "0x1461b0d12"
+          },
+          {
+            "ins": "mov rdx, qword ptr [r12]",
+            "va": "0x1461b0d36"
+          },
+          {
+            "ins": "mov rax, qword ptr [r12]",
+            "va": "0x1461b0e2b"
+          },
+          {
+            "ins": "mov rcx, qword ptr [r12]",
+            "va": "0x1461b0f51"
+          },
+          {
+            "ins": "mov rax, qword ptr [r12]",
+            "va": "0x1461b100b"
+          }
+        ]
+      },
+      "id": "scan_r12_is_first_arg_active_root",
+      "ok": true
+    },
+    {
+      "detail": {
+        "call_sites": [
+          "0x1461b1246"
+        ]
+      },
+      "id": "scan_xref_single",
+      "ok": true
+    },
+    {
+      "detail": {
+        "targets": [
+          "0x141159940",
+          "0x1411b0700",
+          "0x1411c4430",
+          "0x1411c4810",
+          "0x1411c81b0",
+          "0x1412c6290",
+          "0x1467ca450",
+          "0x1467d65fb"
+        ]
+      },
+      "id": "scan_direct_calls_no_loader",
+      "ok": true
+    },
+    {
+      "detail": {
+        "note": "no call to GVAS loader 0x142890130 or LoadGameFromSlot helper 0x1428905b0; filename-level copy only"
+      },
+      "id": "scan_no_gvas_parse",
+      "ok": true
+    },
+    {
+      "detail": {
+        "slots": {
+          "+0x110": {
+            "actual": "0x141325710",
+            "expected": "0x141325710",
+            "ok": true
+          },
+          "+0x118": {
+            "actual": "0x1413190c0",
+            "expected": "0x1413190c0",
+            "ok": true
+          },
+          "+0x128": {
+            "actual": "0x141318af0",
+            "expected": "0x141318af0",
+            "ok": true
+          },
+          "+0x140": {
+            "actual": "0x141321ba0",
+            "expected": "0x141321ba0",
+            "ok": true
+          },
+          "+0x1f8": {
+            "actual": "0x141190710",
+            "expected": "0x141190710",
+            "ok": true
+          },
+          "+0x200": {
+            "actual": "0x1411906c0",
+            "expected": "0x1411906c0",
+            "ok": true
+          },
+          "+0x208": {
+            "actual": "0x14118f3c0",
+            "expected": "0x14118f3c0",
+            "ok": true
+          },
+          "+0x78": {
+            "actual": "0x141319680",
+            "expected": "0x141319680",
+            "ok": true
+          },
+          "+0xe8": {
+            "actual": "0x141325370",
+            "expected": "0x141325370",
+            "ok": true
+          }
+        },
+        "vtable": "0x1469670c8"
+      },
+      "id": "platform_vtable_slots",
+      "ok": true
+    },
+    {
+      "detail": {
+        "direct_call_targets": [
+          "0x1411c4430",
+          "0x1411cdb90"
+        ],
+        "import_calls": [],
+        "meaning": "OpenRead(src,+0xe8) -> OpenWrite(dst,+0x110) -> loop read(+0x20)/write(+0x30) <=1MiB -> returns remaining==0; no delete/rename",
+        "sequence": [
+          {
+            "found": "call qword ptr [rax + 0xe8]",
+            "ok": true,
+            "va": "0x14118f3df"
+          },
+          {
+            "found": "call qword ptr [rax + 0x110]",
+            "ok": true,
+            "va": "0x14118f422"
+          },
+          {
+            "found": "call qword ptr [rax + 0x50]",
+            "ok": true,
+            "va": "0x14118f472"
+          },
+          {
+            "found": "mov eax, 0x100000",
+            "ok": true,
+            "va": "0x14118f483"
+          },
+          {
+            "found": "cmp rsi, rax",
+            "ok": true,
+            "va": "0x14118f48b"
+          },
+          {
+            "found": "cmovg r15, rax",
+            "ok": true,
+            "va": "0x14118f48e"
+          },
+          {
+            "found": "call r9",
+            "ok": true,
+            "va": "0x14118f4ba"
+          },
+          {
+            "found": "call qword ptr [rax + 0x30]",
+            "ok": true,
+            "va": "0x14118f4cd"
+          },
+          {
+            "found": "sete sil",
+            "ok": true,
+            "va": "0x14118f4e4"
+          },
+          {
+            "found": "movzx eax, sil",
+            "ok": true,
+            "va": "0x14118f51e"
+          }
+        ]
+      },
+      "id": "copy_fn_0x14118f3c0",
+      "ok": true
+    },
+    {
+      "detail": {
+        "direct_call_targets": [
+          "0x14131c5a0",
+          "0x141329320"
+        ],
+        "meaning": "enumerate dir (+0x140), RemoveDirectoryW (+0x128), re-check DirectoryExists (+0x118); direct calls are last-error/sleep helpers only",
+        "sequence": [
+          {
+            "found": "call qword ptr [rax + 0x140]",
+            "ok": true,
+            "va": "0x141190746"
+          },
+          {
+            "found": "call qword ptr [rax + 0x128]",
+            "ok": true,
+            "va": "0x141190757"
+          },
+          {
+            "found": "call qword ptr [rax + 0x118]",
+            "ok": true,
+            "va": "0x14119077a"
+          }
+        ]
+      },
+      "id": "delete_dir_fn_0x141190710",
+      "ok": true
+    },
+    {
+      "detail": {
+        "imports": [
+          {
+            "name": "GetFileAttributesW",
+            "va": "0x1413191e8"
+          },
+          {
+            "name": "GetCurrentProcess",
+            "va": "0x1413192a0"
+          },
+          {
+            "name": "TerminateProcess",
+            "va": "0x1413192ae"
+          },
+          {
+            "name": "ShellExecuteExW",
+            "va": "0x14131931d"
+          },
+          {
+            "name": "WaitForSingleObject",
+            "va": "0x141319334"
+          },
+          {
+            "name": "GetExitCodeProcess",
+            "va": "0x14131934a"
+          },
+          {
+            "name": "CloseHandle",
+            "va": "0x141319358"
+          },
+          {
+            "name": "GetModuleFileNameW",
+            "va": "0x1413193be"
+          }
+        ]
+      },
+      "id": "exists_fn_uses_getfileattributesw",
+      "ok": true
+    },
+    {
+      "detail": {
+        "imports": [
+          {
+            "name": "RemoveDirectoryW",
+            "va": "0x141318bd8"
+          },
+          {
+            "name": "GetLastError",
+            "va": "0x141318be8"
+          },
+          {
+            "name": "SetLastError",
+            "va": "0x141318c0b"
+          }
+        ]
+      },
+      "id": "remove_dir_fn_uses_removedirectoryw",
+      "ok": true
+    },
+    {
+      "detail": {
+        "literals": {
+          "AllianceArts": {
+            "expected": "AllianceArts",
+            "ok": true,
+            "va": "0x14793b368"
+          },
+          "DrunkenGoddessReflux": {
+            "expected": "DrunkenGoddessReflux",
+            "ok": true,
+            "va": "0x147e4d1e0"
+          },
+          "LOCALAPPDATA": {
+            "expected": "LOCALAPPDATA",
+            "ok": true,
+            "va": "0x1474c7a78"
+          },
+          "LocalLow": {
+            "expected": "LocalLow",
+            "ok": true,
+            "va": "0x1474c7ad0"
+          },
+          "PUKEY_GODDESS_SHOT_TRICK": {
+            "expected": "PUKEY_GODDESS_SHOT_TRICK",
+            "ok": true,
+            "va": "0x147936a30"
+          },
+          "dotdot": {
+            "expected": "..",
+            "ok": true,
+            "va": "0x146939da8"
+          },
+          "sav_wildcard": {
+            "expected": "*.sav",
+            "ok": true,
+            "va": "0x14705fad0"
+          },
+          "slot_fmt": {
+            "expected": "%s.sav",
+            "ok": true,
+            "va": "0x147e4d210"
+          }
+        }
+      },
+      "id": "string_literals_utf16",
+      "ok": true
+    },
+    {
+      "detail": {
+        "ascii_occurrences": 0,
+        "utf16le_occurrences": 0
+      },
+      "id": "no_dgrs_string_in_exe",
+      "ok": true
+    },
+    {
+      "detail": {
+        "file": "src/save/src/gvas.cpp",
+        "hpp_tolerant_api": false,
+        "line": 910,
+        "note": "original accepts FileVersion >= 3 (no upper bound/equality)",
+        "sha256": "67a36d346132380087bcb34b7a7ca91c0a1b182144879c1fa1af8a5e610ae0a3"
+      },
+      "id": "port_gvas_strict_file_version_eq3",
+      "ok": true
+    },
+    {
+      "detail": {
+        "file": "src/save/src/bcs_paths.cpp",
+        "host_legacy_line": 82,
+        "ps4_sets_legacy_root": false,
+        "sha256": "f64152a9413b0416defa9ad9e2863bf457a7e36381b47ef385ca4fb274efff2e"
+      },
+      "id": "port_bcs_ps4_legacy_root_empty",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bcs_legacy_symbol_files": [
+          "src/save/include/dg/save/bcs_paths.hpp",
+          "src/save/src/bcs_paths.cpp"
+        ],
+        "consumer_files": [],
+        "note": "no production caller of bcs_paths_for_ps4/legacy_save_root outside the definition files; no *.sav legacy scan implementation"
+      },
+      "id": "port_no_legacy_scan_consumer_or_ps4_caller",
+      "ok": true
+    },
+    {
+      "detail": {
+        "file": "src/ps4_app/runtime_engine.cpp",
+        "mentions_bcs": false,
+        "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37",
+        "uses_persistence_service": true
+      },
+      "id": "port_ps4_runtime_on_legacy_dgrs",
+      "ok": true
+    },
+    {
+      "detail": {
+        "guards": [
+          {
+            "file": "src/save/src/bcs_save.cpp",
+            "line": 1058
+          },
+          {
+            "file": "src/save/src/bcs_save.cpp",
+            "line": 1074
+          },
+          {
+            "file": "src/save/src/bcs_save.cpp",
+            "line": 1198
+          },
+          {
+            "file": "src/save/src/bcs_save.cpp",
+            "line": 1214
+          },
+          {
+            "file": "src/runtime/bcs_runtime.cpp",
+            "line": 182
+          }
+        ],
+        "header_line": 50,
+        "note": "port rejects SaveDataVersion > 3; live original GameData.sav capture (agent-39 par06) stores SaveDataVersion=19"
+      },
+      "id": "port_bcs_savedataversion_cap",
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 44,
+  "checks_total": 44,
+  "evidence": {
+    "candidate_base_hint": "origin/agent-2/p95 a520f1f1",
+    "exe": {
+      "image_base": "0x140000000",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "size": 151393064
+    },
+    "legacy_scan": {
+      "call_sites": [
+        "0x1461b1246"
+      ],
+      "direct_call_targets": [
+        "0x141159940",
+        "0x1411b0700",
+        "0x1411c4430",
+        "0x1411c4810",
+        "0x1411c81b0",
+        "0x1412c6290",
+        "0x1467ca450",
+        "0x1467d65fb"
+      ],
+      "entry": "0x1461b0cf0",
+      "semantics": {
+        "active_root_exists": "returns true immediately (0x1461b0d4f jne 0x1461b106d)",
+        "corrects_agent46": [
+          "agent-46 'moves it via +0x208' is wrong: +0x208 is 0x14118f3c0 stream copy (OpenRead/OpenWrite/chunk copy), source left in place",
+          "agent-46 'when moved_count > 0 calls +0x1f8 (delete legacy dir)' is wrong: counter is failures (success keeps old value, failure increments) and +0x1f8 is called with the ACTIVE/new root to roll back partial copies"
+        ],
+        "create_tree_failure": "cleanup, returns true (0x1461b0e44 je 0x1461b1046)",
+        "failure_counter": "r13d incremented when copy returns false (0x1461b0fcd..0x1461b0fd3)",
+        "legacy_root_missing": "returns true (0x1461b0e10 je 0x1461b104e)",
+        "on_any_failure": "delete ACTIVE root directory via slot +0x1f8 (rdx=[r12] active root) at 0x1461b101e; legacy root untouched",
+        "on_success": "legacy directory and files are left in place; only the copied files exist in active root",
+        "per_file_action": "copy legacy_root/<name> (src r8) -> active_root/<name> (dst rdx) via vtable slot +0x208; returns true only if all bytes written",
+        "return_value": "always true (0x1461b106d mov al,1)"
+      }
+    },
+    "loader": {
+      "call_sites": [
+        "0x142877d0c"
+      ],
+      "entry": "0x142890130",
+      "fv_cmp_sites": [
+        "0x1428902f1",
+        "0x1428903ad"
+      ],
+      "fv_cmps": [
+        {
+          "branch": "jl 0x142890308 (signed)",
+          "cmp": "cmp dword ptr [rsp + 0x54], 3",
+          "va": "0x1428902f1"
+        },
+        {
+          "branch": "jl 0x142890426 (signed)",
+          "cmp": "cmp dword ptr [rsp + 0x54], 2",
+          "va": "0x1428903ad"
+        }
+      ],
+      "magic_cmp": {
+        "imm": "0x53415647",
+        "va": "0x142890283"
+      },
+      "policy": "FileVersion >= 3 takes the v3 header path with no upper bound; no UE4/UE5 floor compare"
+    },
+    "path_builder": {
+      "cached_result_global": "0x148b37c84",
+      "entry": "0x1461b1090",
+      "env_getter": "0x14131acf0",
+      "guard_state_global": "0x148b37c88",
+      "join2_call": "0x1461b11a1",
+      "join5_call": "0x1461b114e",
+      "join_fn": "0x1412c6290",
+      "result": "scan returns bool (always true); stored to byte [0x148b37c84]; guard state [0x148b37c88] compared to -1",
+      "scan_args": [
+        {
+          "points_to": "&[rbp-0x61] active/new root FString",
+          "slot": "[rbp-0x79]"
+        },
+        {
+          "points_to": "&[rbp-0x51] LOCALAPPDATA FString",
+          "slot": "[rbp-0x71]"
+        },
+        {
+          "points_to": "&[rbp-0x41] DrunkenGoddessReflux FString",
+          "slot": "[rbp-0x69]"
+        }
+      ],
+      "scan_call": "0x1461b1246 -> 0x1461b0cf0",
+      "slot_format": "0x1411756b0 at 0x1461b1161 with rdx=0x147e4d210 (%s.sav)"
+    },
+    "port_files_sha256": {
+      "src/ps4_app/runtime_engine.cpp": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37",
+      "src/runtime/bcs_runtime.cpp": "a79ccd784c8f060a15f871ae1ff4e25fe5551ab26c26109f7e9aa40ba7aabdd3",
+      "src/save/include/dg/save/bcs_save.hpp": "ad34a41e10a5eb768f2687748bbcbabe74047c8d6cded7d53e3019a593b96e9c",
+      "src/save/include/dg/save/gvas.hpp": "e95a9e4c0a6e5e1c08111ed0ed8e9e0696600352c0cca952f9db0d8faf0abed5",
+      "src/save/src/bcs_paths.cpp": "f64152a9413b0416defa9ad9e2863bf457a7e36381b47ef385ca4fb274efff2e",
+      "src/save/src/bcs_save.cpp": "41cc89ad942d3ede48e46b19adfb933a4ca5f99c23cd7e518baf4c7f1043d536",
+      "src/save/src/gvas.cpp": "67a36d346132380087bcb34b7a7ca91c0a1b182144879c1fa1af8a5e610ae0a3"
+    },
+    "port_state": {
+      "all_bcs_legacy_symbol_refs": [
+        {
+          "file": "src/save/include/dg/save/bcs_paths.hpp",
+          "needle": "legacy_save_root"
+        },
+        {
+          "file": "src/save/include/dg/save/bcs_paths.hpp",
+          "needle": "bcs_paths_for_ps4"
+        },
+        {
+          "file": "src/save/src/bcs_paths.cpp",
+          "needle": "legacy_save_root"
+        },
+        {
+          "file": "src/save/src/bcs_paths.cpp",
+          "needle": "bcs_paths_for_ps4"
+        },
+        {
+          "file": "src/save/src/bcs_paths.cpp",
+          "needle": "bcs_paths_for_ps4"
+        }
+      ],
+      "bcs_legacy_symbol_files": [
+        "src/save/include/dg/save/bcs_paths.hpp",
+        "src/save/src/bcs_paths.cpp"
+      ],
+      "bcs_paths_host_legacy_line": 82,
+      "bcs_paths_ps4_sets_legacy_root": false,
+      "gvas_cpp_line": 910,
+      "gvas_cpp_strict_eq3": true,
+      "gvas_hpp_tolerant_api": false,
+      "kCurrentBcsSaveDataVersion_line": 50,
+      "legacy_scan_consumer_files": [],
+      "ps4_runtime_mentions_bcs": false,
+      "ps4_runtime_uses_persistence_service": true,
+      "savedataversion_upper_bound_guards": [
+        {
+          "file": "src/save/src/bcs_save.cpp",
+          "line": 1058
+        },
+        {
+          "file": "src/save/src/bcs_save.cpp",
+          "line": 1074
+        },
+        {
+          "file": "src/save/src/bcs_save.cpp",
+          "line": 1198
+        },
+        {
+          "file": "src/save/src/bcs_save.cpp",
+          "line": 1214
+        },
+        {
+          "file": "src/runtime/bcs_runtime.cpp",
+          "line": 182
+        }
+      ]
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "size": 110033920,
+        "va": "0x140001000"
+      },
+      {
+        "name": ".rdata",
+        "size": 30649856,
+        "va": "0x1468f1000"
+      },
+      {
+        "name": ".data",
+        "size": 5535976,
+        "va": "0x14862c000"
+      },
+      {
+        "name": ".pdata",
+        "size": 5504000,
+        "va": "0x148b74000"
+      },
+      {
+        "name": ".msvcjmc",
+        "size": 512,
+        "va": "0x1490b4000"
+      },
+      {
+        "name": "_RDATA",
+        "size": 382464,
+        "va": "0x1490b5000"
+      },
+      {
+        "name": ".rsrc",
+        "size": 575488,
+        "va": "0x149113000"
+      },
+      {
+        "name": ".reloc",
+        "size": 2348032,
+        "va": "0x1491a0000"
+      }
+    ],
+    "strings": {
+      "dgrs_ascii": 0,
+      "dgrs_utf16le": 0,
+      "literals": {
+        "AllianceArts": {
+          "expected": "AllianceArts",
+          "ok": true,
+          "va": "0x14793b368"
+        },
+        "DrunkenGoddessReflux": {
+          "expected": "DrunkenGoddessReflux",
+          "ok": true,
+          "va": "0x147e4d1e0"
+        },
+        "LOCALAPPDATA": {
+          "expected": "LOCALAPPDATA",
+          "ok": true,
+          "va": "0x1474c7a78"
+        },
+        "LocalLow": {
+          "expected": "LocalLow",
+          "ok": true,
+          "va": "0x1474c7ad0"
+        },
+        "PUKEY_GODDESS_SHOT_TRICK": {
+          "expected": "PUKEY_GODDESS_SHOT_TRICK",
+          "ok": true,
+          "va": "0x147936a30"
+        },
+        "dotdot": {
+          "expected": "..",
+          "ok": true,
+          "va": "0x146939da8"
+        },
+        "sav_wildcard": {
+          "expected": "*.sav",
+          "ok": true,
+          "va": "0x14705fad0"
+        },
+        "slot_fmt": {
+          "expected": "%s.sav",
+          "ok": true,
+          "va": "0x147e4d210"
+        }
+      }
+    },
+    "vtable": {
+      "slot_0x1f8_delete_dir_fn": {
+        "fn": "0x141190710",
+        "sequence": [
+          {
+            "found": "call qword ptr [rax + 0x140]",
+            "ok": true,
+            "va": "0x141190746"
+          },
+          {
+            "found": "call qword ptr [rax + 0x128]",
+            "ok": true,
+            "va": "0x141190757"
+          },
+          {
+            "found": "call qword ptr [rax + 0x118]",
+            "ok": true,
+            "va": "0x14119077a"
+          }
+        ],
+        "verdict": "recursive directory delete (used on ACTIVE root on copy failure)"
+      },
+      "slot_0x208_copy_fn": {
+        "direct_call_targets": [
+          "0x1411c4430",
+          "0x1411cdb90"
+        ],
+        "fn": "0x14118f3c0",
+        "sequence": [
+          {
+            "found": "call qword ptr [rax + 0xe8]",
+            "ok": true,
+            "va": "0x14118f3df"
+          },
+          {
+            "found": "call qword ptr [rax + 0x110]",
+            "ok": true,
+            "va": "0x14118f422"
+          },
+          {
+            "found": "call qword ptr [rax + 0x50]",
+            "ok": true,
+            "va": "0x14118f472"
+          },
+          {
+            "found": "mov eax, 0x100000",
+            "ok": true,
+            "va": "0x14118f483"
+          },
+          {
+            "found": "cmp rsi, rax",
+            "ok": true,
+            "va": "0x14118f48b"
+          },
+          {
+            "found": "cmovg r15, rax",
+            "ok": true,
+            "va": "0x14118f48e"
+          },
+          {
+            "found": "call r9",
+            "ok": true,
+            "va": "0x14118f4ba"
+          },
+          {
+            "found": "call qword ptr [rax + 0x30]",
+            "ok": true,
+            "va": "0x14118f4cd"
+          },
+          {
+            "found": "sete sil",
+            "ok": true,
+            "va": "0x14118f4e4"
+          },
+          {
+            "found": "movzx eax, sil",
+            "ok": true,
+            "va": "0x14118f51e"
+          }
+        ],
+        "verdict": "stream copy (not move/rename/delete)"
+      },
+      "slots": {
+        "+0x110": {
+          "actual": "0x141325710",
+          "expected": "0x141325710",
+          "ok": true
+        },
+        "+0x118": {
+          "actual": "0x1413190c0",
+          "expected": "0x1413190c0",
+          "ok": true
+        },
+        "+0x128": {
+          "actual": "0x141318af0",
+          "expected": "0x141318af0",
+          "ok": true
+        },
+        "+0x140": {
+          "actual": "0x141321ba0",
+          "expected": "0x141321ba0",
+          "ok": true
+        },
+        "+0x1f8": {
+          "actual": "0x141190710",
+          "expected": "0x141190710",
+          "ok": true
+        },
+        "+0x200": {
+          "actual": "0x1411906c0",
+          "expected": "0x1411906c0",
+          "ok": true
+        },
+        "+0x208": {
+          "actual": "0x14118f3c0",
+          "expected": "0x14118f3c0",
+          "ok": true
+        },
+        "+0x78": {
+          "actual": "0x141319680",
+          "expected": "0x141319680",
+          "ok": true
+        },
+        "+0xe8": {
+          "actual": "0x141325370",
+          "expected": "0x141325370",
+          "ok": true
+        }
+      },
+      "vtable": "0x1469670c8"
+    }
+  },
+  "exe": {
+    "image_base": "0x140000000",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "generator": "tools/rev/fix10_agent19_legacy_scan_probe.py",
+  "schema": "dgps4.fix10.agent19.legacy_scan_probe.v1"
+}
