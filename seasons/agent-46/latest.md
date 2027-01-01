@@ -4,8 +4,8 @@
 - Title: Tam24 wave-3 Roslyn audit
 - Directory: `C:/dgps4-a46`
 - Session updated: 2027-01-01T20:00:25Z
-- Exported: 2027-01-01T20:01:40Z
-- Reason: task_complete:tam24
+- Exported: 2027-01-01T20:05:40Z
+- Reason: no_assignable_work
 - Run: 53186860434
 - Messages: 143 (assistant=133, compaction=3, idle=1, synthetic=5, user=1)
 - Repo archive: `seasons/agent-46/latest.md` + `seasons/agent-46/history/` (previous seasons; branch `agent-46/session-log`)
