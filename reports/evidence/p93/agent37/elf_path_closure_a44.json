@@ -1,0 +1,4135 @@
+{
+ "all_controls_behaved": true,
+ "elfs": {
+  "drunken_goddess.elf": {
+   "app0_literals": [
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x5592b6"
+     ],
+     "resolution": {
+      "bytes": 2564615540,
+      "children": 104,
+      "kind": "dir",
+      "path": "assets"
+     },
+     "token": "/app0/assets"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x548470"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "assets/prepared_movies_manifest.json"
+     },
+     "token": "/app0/assets/prepared_movies_manifest.json"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x5459b5"
+     ],
+     "resolution": {
+      "bytes": 2052,
+      "children": 7,
+      "kind": "dir",
+      "path": "assets/shaders"
+     },
+     "token": "/app0/assets/shaders"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x516930"
+     ],
+     "resolution": {
+      "bytes": 6904240,
+      "kind": "file",
+      "path": "eboot.bin"
+     },
+     "token": "/app0/eboot.bin"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x50d632"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "movies/prepared_movies_manifest.json"
+     },
+     "token": "/app0/movies/prepared_movies_manifest.json"
+    },
+    {
+     "class": "optional_fallback_probe_missing",
+     "offsets": [
+      "0x521247"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "prepared_movies_manifest.json"
+     },
+     "token": "/app0/prepared_movies_manifest.json"
+    }
+   ],
+   "bytes": 8561560,
+   "cstring_count": 34039,
+   "host_path_leak_count": 0,
+   "host_path_leaks": {},
+   "name": "drunken_goddess.elf",
+   "relative_literals": [
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x54a891"
+     ],
+     "resolution": {
+      "bytes": 49283072,
+      "children": 47,
+      "kind": "dir",
+      "path": "analysis/fonts/atlas"
+     },
+     "token": "analysis/fonts/atlas"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x510bf8"
+     ],
+     "resolution": {
+      "bytes": 51827,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_coverage.json"
+     },
+     "token": "analysis/fonts/font_atlas_coverage.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x553158"
+     ],
+     "resolution": {
+      "bytes": 4096679,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_manifest.json"
+     },
+     "token": "analysis/fonts/font_atlas_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55bbbe"
+     ],
+     "resolution": {
+      "bytes": 119926,
+      "kind": "file",
+      "path": "analysis/gameplay/blueprint_probe.json"
+     },
+     "token": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x532a8f"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/event_scripts_decoded.json"
+     },
+     "token": "analysis/gameplay/event_scripts_decoded.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x54946c"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/audio/cues.json"
+     },
+     "token": "analysis/gameplay/extracted/audio/cues.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5440b2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/deck_templates.json"
+     },
+     "token": "analysis/gameplay/extracted/data/deck_templates.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x54402d"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/drinks.json"
+     },
+     "token": "analysis/gameplay/extracted/data/drinks.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x55c442"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/fam_skills.json"
+     },
+     "token": "analysis/gameplay/extracted/data/fam_skills.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x524ff4",
+      "0x53c9f2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/game_levels.json"
+     },
+     "token": "analysis/gameplay/extracted/data/game_levels.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x53c9f2",
+      "0x53e93a",
+      "0x55a681"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/key_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/key_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x50ef3e",
+      "0x521f5e",
+      "0x53c9f2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/main_game_rule.json"
+     },
+     "token": "analysis/gameplay/extracted/data/main_game_rule.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5115b3",
+      "0x52d53b",
+      "0x53c9f2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/skill_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x53cd1c"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/souls.json"
+     },
+     "token": "analysis/gameplay/extracted/data/souls.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52ccbf",
+      "0x53c33a",
+      "0x53c9f2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/tables/dt_playerlevelstatus.json"
+     },
+     "token": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5072f9"
+     ],
+     "resolution": {
+      "bytes": 8457,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/event_scripts/title.json"
+     },
+     "token": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x555934"
+     ],
+     "resolution": {
+      "bytes": 1503018,
+      "children": 18,
+      "kind": "dir",
+      "path": "analysis/gameplay/extracted/text"
+     },
+     "token": "analysis/gameplay/extracted/text"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x508022"
+     ],
+     "resolution": {
+      "bytes": 4813,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_drink.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x51aa5e"
+     ],
+     "resolution": {
+      "bytes": 14940,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_endingcall.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50e942"
+     ],
+     "resolution": {
+      "bytes": 40828,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_famrule.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x52a505"
+     ],
+     "resolution": {
+      "bytes": 25734,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_help.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55f339"
+     ],
+     "resolution": {
+      "bytes": 110136,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_trick.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55a57c"
+     ],
+     "resolution": {
+      "bytes": 98405,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_ui.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5374cf"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring.json"
+     },
+     "token": "analysis/gameplay/scoring.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52a9c6"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring_recovered.json"
+     },
+     "token": "analysis/gameplay/scoring_recovered.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x530573"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/search_rules_recovered.json"
+     },
+     "token": "analysis/gameplay/search_rules_recovered.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x534a8b"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/skill_items.json"
+     },
+     "token": "analysis/gameplay/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x55670b"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/state_machine.json"
+     },
+     "token": "analysis/gameplay/state_machine.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5432eb"
+     ],
+     "resolution": {
+      "bytes": 3475630,
+      "kind": "file",
+      "path": "analysis/gameplay/story_bundle.json"
+     },
+     "token": "analysis/gameplay/story_bundle.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x54620a"
+     ],
+     "resolution": {
+      "bytes": 34993,
+      "kind": "file",
+      "path": "analysis/ui/inputs/p44/ui_nav_rules.json"
+     },
+     "token": "analysis/ui/inputs/p44/ui_nav_rules.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x53b1bc"
+     ],
+     "resolution": {
+      "bytes": 3316801,
+      "children": 104,
+      "kind": "dir",
+      "path": "analysis/ui/layouts"
+     },
+     "token": "analysis/ui/layouts"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x533fb3"
+     ],
+     "resolution": {
+      "bytes": 3049782,
+      "children": 97,
+      "kind": "dir",
+      "path": "analysis/ui/layouts/widgets/bacchus/art/ui"
+     },
+     "token": "analysis/ui/layouts/widgets/Bacchus/Art/UI/"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x55354d"
+     ],
+     "resolution": {
+      "bytes": 351038,
+      "children": 2,
+      "kind": "dir",
+      "path": "analysis/ui/runtime"
+     },
+     "token": "analysis/ui/runtime/"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x553180"
+     ],
+     "resolution": {
+      "bytes": 294157,
+      "kind": "file",
+      "path": "analysis/ui/runtime/p18_flow_bindings.json"
+     },
+     "token": "analysis/ui/runtime/p18_flow_bindings.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50d801"
+     ],
+     "resolution": {
+      "bytes": 56881,
+      "kind": "file",
+      "path": "analysis/ui/runtime/ui_texture_index.json"
+     },
+     "token": "analysis/ui/runtime/ui_texture_index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55bfc7"
+     ],
+     "resolution": {
+      "bytes": 1085431,
+      "kind": "file",
+      "path": "analysis/ui/widget_inventory.json"
+     },
+     "token": "analysis/ui/widget_inventory.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5142de"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "analysis/video/prepared_movies_manifest.json"
+     },
+     "token": "analysis/video/prepared_movies_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x51715d"
+     ],
+     "resolution": {
+      "bytes": 491557,
+      "kind": "file",
+      "path": "analysis/video/video_inventory.json"
+     },
+     "token": "analysis/video/video_inventory.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x553923"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "data/cdo-only"
+     },
+     "token": "data/CDO-only"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x526a9b"
+     ],
+     "resolution": {
+      "bytes": 125487,
+      "kind": "file",
+      "path": "data/audio/audio_cue_manifest.json"
+     },
+     "token": "data/audio/audio_cue_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x524081"
+     ],
+     "resolution": {
+      "bytes": 43321,
+      "kind": "file",
+      "path": "data/config/boot_config.json"
+     },
+     "token": "data/config/boot_config.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5402e8"
+     ],
+     "resolution": {
+      "bytes": 24281,
+      "kind": "file",
+      "path": "data/localization/index.json"
+     },
+     "token": "data/localization/index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x526da1",
+      "0x52c6f7"
+     ],
+     "resolution": {
+      "bytes": 1489004,
+      "kind": "file",
+      "path": "data/localization/localization.json"
+     },
+     "token": "data/localization/localization.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x53403c"
+     ],
+     "resolution": {
+      "bytes": 249590,
+      "kind": "file",
+      "path": "data/ui/font_cmap_ranges.json"
+     },
+     "token": "data/ui/font_cmap_ranges.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x53ac08"
+     ],
+     "resolution": {
+      "bytes": 57142,
+      "kind": "file",
+      "path": "data/ui/font_manifest.json"
+     },
+     "token": "data/ui/font_manifest.json"
+    }
+   ],
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "shader_dir_token": {
+    "exact_nul_wrapped_/app0/assets/shaders": 1,
+    "expected": 1,
+    "ok": true,
+    "shader_path_mentions": [
+     {
+      "offset": "0x5459b5",
+      "text": "/app0/assets/shaders"
+     }
+    ]
+   },
+   "summary": {
+    "app0_literals": 6,
+    "app0_optional_fallbacks": 1,
+    "app0_present": 5,
+    "relative_literals": 45,
+    "relative_present": 28,
+    "relative_provenance_metadata": 17,
+    "relative_unresolved": 0,
+    "writable_runtime_literals": 1
+   },
+   "toolchain_debug_paths": {
+    "count": 4,
+    "sample": [
+     {
+      "offset": "0x52bf7f",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+     },
+     {
+      "offset": "0x533baa",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+     },
+     {
+      "offset": "0x536062",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+     },
+     {
+      "offset": "0x54829e",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "violations": [],
+   "writable_runtime_literals": [
+    {
+     "offsets": [
+      "0x53d381"
+     ],
+     "token": "/data/drunken-goddess-reflux"
+    }
+   ]
+  },
+  "elf_950c7ed0.elf": {
+   "app0_literals": [
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x5567b0"
+     ],
+     "resolution": {
+      "bytes": 2564615540,
+      "children": 104,
+      "kind": "dir",
+      "path": "assets"
+     },
+     "token": "/app0/assets"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x545a2a"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "assets/prepared_movies_manifest.json"
+     },
+     "token": "/app0/assets/prepared_movies_manifest.json"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x542f6f"
+     ],
+     "resolution": {
+      "bytes": 2052,
+      "children": 7,
+      "kind": "dir",
+      "path": "assets/shaders"
+     },
+     "token": "/app0/assets/shaders"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x513bdb"
+     ],
+     "resolution": {
+      "bytes": 6904240,
+      "kind": "file",
+      "path": "eboot.bin"
+     },
+     "token": "/app0/eboot.bin"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x50a8f3"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "movies/prepared_movies_manifest.json"
+     },
+     "token": "/app0/movies/prepared_movies_manifest.json"
+    },
+    {
+     "class": "optional_fallback_probe_missing",
+     "offsets": [
+      "0x51e66a"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "prepared_movies_manifest.json"
+     },
+     "token": "/app0/prepared_movies_manifest.json"
+    }
+   ],
+   "bytes": 8539832,
+   "cstring_count": 34611,
+   "host_path_leak_count": 0,
+   "host_path_leaks": {},
+   "name": "elf_950c7ed0.elf",
+   "relative_literals": [
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x547e43"
+     ],
+     "resolution": {
+      "bytes": 49283072,
+      "children": 47,
+      "kind": "dir",
+      "path": "analysis/fonts/atlas"
+     },
+     "token": "analysis/fonts/atlas"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50deb2"
+     ],
+     "resolution": {
+      "bytes": 51827,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_coverage.json"
+     },
+     "token": "analysis/fonts/font_atlas_coverage.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x550664"
+     ],
+     "resolution": {
+      "bytes": 4096679,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_manifest.json"
+     },
+     "token": "analysis/fonts/font_atlas_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5590b8"
+     ],
+     "resolution": {
+      "bytes": 119926,
+      "kind": "file",
+      "path": "analysis/gameplay/blueprint_probe.json"
+     },
+     "token": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52fe68"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/event_scripts_decoded.json"
+     },
+     "token": "analysis/gameplay/event_scripts_decoded.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x546a1e"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/audio/cues.json"
+     },
+     "token": "analysis/gameplay/extracted/audio/cues.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x54166c"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/deck_templates.json"
+     },
+     "token": "analysis/gameplay/extracted/data/deck_templates.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5415e7"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/drinks.json"
+     },
+     "token": "analysis/gameplay/extracted/data/drinks.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x559927"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/fam_skills.json"
+     },
+     "token": "analysis/gameplay/extracted/data/fam_skills.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x522453",
+      "0x539fbe"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/game_levels.json"
+     },
+     "token": "analysis/gameplay/extracted/data/game_levels.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x539fbe",
+      "0x53bf06",
+      "0x557b7b"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/key_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/key_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x50c1f8",
+      "0x51f381",
+      "0x539fbe"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/main_game_rule.json"
+     },
+     "token": "analysis/gameplay/extracted/data/main_game_rule.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x50e86d",
+      "0x52a914",
+      "0x539fbe"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/skill_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x53a2e8"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/souls.json"
+     },
+     "token": "analysis/gameplay/extracted/data/souls.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52a11e",
+      "0x539906",
+      "0x539fbe"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/tables/dt_playerlevelstatus.json"
+     },
+     "token": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5045a9"
+     ],
+     "resolution": {
+      "bytes": 8457,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/event_scripts/title.json"
+     },
+     "token": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x552e2e"
+     ],
+     "resolution": {
+      "bytes": 1503018,
+      "children": 18,
+      "kind": "dir",
+      "path": "analysis/gameplay/extracted/text"
+     },
+     "token": "analysis/gameplay/extracted/text"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5052d2"
+     ],
+     "resolution": {
+      "bytes": 4813,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_drink.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x517e81"
+     ],
+     "resolution": {
+      "bytes": 14940,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_endingcall.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50bbfc"
+     ],
+     "resolution": {
+      "bytes": 40828,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_famrule.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x527964"
+     ],
+     "resolution": {
+      "bytes": 25734,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_help.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55c81e"
+     ],
+     "resolution": {
+      "bytes": 110136,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_trick.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x557a76"
+     ],
+     "resolution": {
+      "bytes": 98405,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_ui.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x534a9b"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring.json"
+     },
+     "token": "analysis/gameplay/scoring.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x527e25"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring_recovered.json"
+     },
+     "token": "analysis/gameplay/scoring_recovered.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52d94c"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/search_rules_recovered.json"
+     },
+     "token": "analysis/gameplay/search_rules_recovered.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x531e64"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/skill_items.json"
+     },
+     "token": "analysis/gameplay/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x553c05"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/state_machine.json"
+     },
+     "token": "analysis/gameplay/state_machine.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5408a5"
+     ],
+     "resolution": {
+      "bytes": 3475630,
+      "kind": "file",
+      "path": "analysis/gameplay/story_bundle.json"
+     },
+     "token": "analysis/gameplay/story_bundle.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5437c4"
+     ],
+     "resolution": {
+      "bytes": 34993,
+      "kind": "file",
+      "path": "analysis/ui/inputs/p44/ui_nav_rules.json"
+     },
+     "token": "analysis/ui/inputs/p44/ui_nav_rules.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x538788"
+     ],
+     "resolution": {
+      "bytes": 3316801,
+      "children": 104,
+      "kind": "dir",
+      "path": "analysis/ui/layouts"
+     },
+     "token": "analysis/ui/layouts"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x53138c"
+     ],
+     "resolution": {
+      "bytes": 3049782,
+      "children": 97,
+      "kind": "dir",
+      "path": "analysis/ui/layouts/widgets/bacchus/art/ui"
+     },
+     "token": "analysis/ui/layouts/widgets/Bacchus/Art/UI/"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x550a59"
+     ],
+     "resolution": {
+      "bytes": 351038,
+      "children": 2,
+      "kind": "dir",
+      "path": "analysis/ui/runtime"
+     },
+     "token": "analysis/ui/runtime/"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55068c"
+     ],
+     "resolution": {
+      "bytes": 294157,
+      "kind": "file",
+      "path": "analysis/ui/runtime/p18_flow_bindings.json"
+     },
+     "token": "analysis/ui/runtime/p18_flow_bindings.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50aac2"
+     ],
+     "resolution": {
+      "bytes": 56881,
+      "kind": "file",
+      "path": "analysis/ui/runtime/ui_texture_index.json"
+     },
+     "token": "analysis/ui/runtime/ui_texture_index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5594c1"
+     ],
+     "resolution": {
+      "bytes": 1085431,
+      "kind": "file",
+      "path": "analysis/ui/widget_inventory.json"
+     },
+     "token": "analysis/ui/widget_inventory.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x511540"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "analysis/video/prepared_movies_manifest.json"
+     },
+     "token": "analysis/video/prepared_movies_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x514408"
+     ],
+     "resolution": {
+      "bytes": 491557,
+      "kind": "file",
+      "path": "analysis/video/video_inventory.json"
+     },
+     "token": "analysis/video/video_inventory.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x550e2f"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "data/cdo-only"
+     },
+     "token": "data/CDO-only"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x523efa"
+     ],
+     "resolution": {
+      "bytes": 125487,
+      "kind": "file",
+      "path": "data/audio/audio_cue_manifest.json"
+     },
+     "token": "data/audio/audio_cue_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x52159c"
+     ],
+     "resolution": {
+      "bytes": 43321,
+      "kind": "file",
+      "path": "data/config/boot_config.json"
+     },
+     "token": "data/config/boot_config.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x53d8b4"
+     ],
+     "resolution": {
+      "bytes": 24281,
+      "kind": "file",
+      "path": "data/localization/index.json"
+     },
+     "token": "data/localization/index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x524200",
+      "0x529b56"
+     ],
+     "resolution": {
+      "bytes": 1489004,
+      "kind": "file",
+      "path": "data/localization/localization.json"
+     },
+     "token": "data/localization/localization.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x531415"
+     ],
+     "resolution": {
+      "bytes": 249590,
+      "kind": "file",
+      "path": "data/ui/font_cmap_ranges.json"
+     },
+     "token": "data/ui/font_cmap_ranges.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5381d4"
+     ],
+     "resolution": {
+      "bytes": 57142,
+      "kind": "file",
+      "path": "data/ui/font_manifest.json"
+     },
+     "token": "data/ui/font_manifest.json"
+    }
+   ],
+   "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+   "shader_dir_token": {
+    "exact_nul_wrapped_/app0/assets/shaders": 1,
+    "expected": 1,
+    "ok": true,
+    "shader_path_mentions": [
+     {
+      "offset": "0x542f6f",
+      "text": "/app0/assets/shaders"
+     }
+    ]
+   },
+   "summary": {
+    "app0_literals": 6,
+    "app0_optional_fallbacks": 1,
+    "app0_present": 5,
+    "relative_literals": 45,
+    "relative_present": 28,
+    "relative_provenance_metadata": 17,
+    "relative_unresolved": 0,
+    "writable_runtime_literals": 1
+   },
+   "toolchain_debug_paths": {
+    "count": 4,
+    "sample": [
+     {
+      "offset": "0x5293de",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+     },
+     {
+      "offset": "0x530f83",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+     },
+     {
+      "offset": "0x53362e",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+     },
+     {
+      "offset": "0x545858",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "violations": [],
+   "writable_runtime_literals": [
+    {
+     "offsets": [
+      "0x53a94d"
+     ],
+     "token": "/data/drunken-goddess-reflux"
+    }
+   ]
+  },
+  "elf_a1b86d9f.elf": {
+   "app0_literals": [
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x5592b6"
+     ],
+     "resolution": {
+      "bytes": 2564615540,
+      "children": 104,
+      "kind": "dir",
+      "path": "assets"
+     },
+     "token": "/app0/assets"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x548470"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "assets/prepared_movies_manifest.json"
+     },
+     "token": "/app0/assets/prepared_movies_manifest.json"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x5459b5"
+     ],
+     "resolution": {
+      "bytes": 2052,
+      "children": 7,
+      "kind": "dir",
+      "path": "assets/shaders"
+     },
+     "token": "/app0/assets/shaders"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x516930"
+     ],
+     "resolution": {
+      "bytes": 6904240,
+      "kind": "file",
+      "path": "eboot.bin"
+     },
+     "token": "/app0/eboot.bin"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x50d632"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "movies/prepared_movies_manifest.json"
+     },
+     "token": "/app0/movies/prepared_movies_manifest.json"
+    },
+    {
+     "class": "optional_fallback_probe_missing",
+     "offsets": [
+      "0x521247"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "prepared_movies_manifest.json"
+     },
+     "token": "/app0/prepared_movies_manifest.json"
+    }
+   ],
+   "bytes": 8561560,
+   "cstring_count": 34039,
+   "host_path_leak_count": 0,
+   "host_path_leaks": {},
+   "name": "elf_a1b86d9f.elf",
+   "relative_literals": [
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x54a891"
+     ],
+     "resolution": {
+      "bytes": 49283072,
+      "children": 47,
+      "kind": "dir",
+      "path": "analysis/fonts/atlas"
+     },
+     "token": "analysis/fonts/atlas"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x510bf8"
+     ],
+     "resolution": {
+      "bytes": 51827,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_coverage.json"
+     },
+     "token": "analysis/fonts/font_atlas_coverage.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x553158"
+     ],
+     "resolution": {
+      "bytes": 4096679,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_manifest.json"
+     },
+     "token": "analysis/fonts/font_atlas_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55bbbe"
+     ],
+     "resolution": {
+      "bytes": 119926,
+      "kind": "file",
+      "path": "analysis/gameplay/blueprint_probe.json"
+     },
+     "token": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x532a8f"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/event_scripts_decoded.json"
+     },
+     "token": "analysis/gameplay/event_scripts_decoded.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x54946c"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/audio/cues.json"
+     },
+     "token": "analysis/gameplay/extracted/audio/cues.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5440b2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/deck_templates.json"
+     },
+     "token": "analysis/gameplay/extracted/data/deck_templates.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x54402d"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/drinks.json"
+     },
+     "token": "analysis/gameplay/extracted/data/drinks.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x55c442"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/fam_skills.json"
+     },
+     "token": "analysis/gameplay/extracted/data/fam_skills.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x524ff4",
+      "0x53c9f2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/game_levels.json"
+     },
+     "token": "analysis/gameplay/extracted/data/game_levels.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x53c9f2",
+      "0x53e93a",
+      "0x55a681"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/key_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/key_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x50ef3e",
+      "0x521f5e",
+      "0x53c9f2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/main_game_rule.json"
+     },
+     "token": "analysis/gameplay/extracted/data/main_game_rule.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5115b3",
+      "0x52d53b",
+      "0x53c9f2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/skill_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x53cd1c"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/souls.json"
+     },
+     "token": "analysis/gameplay/extracted/data/souls.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52ccbf",
+      "0x53c33a",
+      "0x53c9f2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/tables/dt_playerlevelstatus.json"
+     },
+     "token": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5072f9"
+     ],
+     "resolution": {
+      "bytes": 8457,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/event_scripts/title.json"
+     },
+     "token": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x555934"
+     ],
+     "resolution": {
+      "bytes": 1503018,
+      "children": 18,
+      "kind": "dir",
+      "path": "analysis/gameplay/extracted/text"
+     },
+     "token": "analysis/gameplay/extracted/text"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x508022"
+     ],
+     "resolution": {
+      "bytes": 4813,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_drink.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x51aa5e"
+     ],
+     "resolution": {
+      "bytes": 14940,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_endingcall.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50e942"
+     ],
+     "resolution": {
+      "bytes": 40828,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_famrule.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x52a505"
+     ],
+     "resolution": {
+      "bytes": 25734,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_help.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55f339"
+     ],
+     "resolution": {
+      "bytes": 110136,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_trick.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55a57c"
+     ],
+     "resolution": {
+      "bytes": 98405,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_ui.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5374cf"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring.json"
+     },
+     "token": "analysis/gameplay/scoring.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52a9c6"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring_recovered.json"
+     },
+     "token": "analysis/gameplay/scoring_recovered.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x530573"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/search_rules_recovered.json"
+     },
+     "token": "analysis/gameplay/search_rules_recovered.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x534a8b"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/skill_items.json"
+     },
+     "token": "analysis/gameplay/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x55670b"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/state_machine.json"
+     },
+     "token": "analysis/gameplay/state_machine.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5432eb"
+     ],
+     "resolution": {
+      "bytes": 3475630,
+      "kind": "file",
+      "path": "analysis/gameplay/story_bundle.json"
+     },
+     "token": "analysis/gameplay/story_bundle.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x54620a"
+     ],
+     "resolution": {
+      "bytes": 34993,
+      "kind": "file",
+      "path": "analysis/ui/inputs/p44/ui_nav_rules.json"
+     },
+     "token": "analysis/ui/inputs/p44/ui_nav_rules.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x53b1bc"
+     ],
+     "resolution": {
+      "bytes": 3316801,
+      "children": 104,
+      "kind": "dir",
+      "path": "analysis/ui/layouts"
+     },
+     "token": "analysis/ui/layouts"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x533fb3"
+     ],
+     "resolution": {
+      "bytes": 3049782,
+      "children": 97,
+      "kind": "dir",
+      "path": "analysis/ui/layouts/widgets/bacchus/art/ui"
+     },
+     "token": "analysis/ui/layouts/widgets/Bacchus/Art/UI/"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x55354d"
+     ],
+     "resolution": {
+      "bytes": 351038,
+      "children": 2,
+      "kind": "dir",
+      "path": "analysis/ui/runtime"
+     },
+     "token": "analysis/ui/runtime/"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x553180"
+     ],
+     "resolution": {
+      "bytes": 294157,
+      "kind": "file",
+      "path": "analysis/ui/runtime/p18_flow_bindings.json"
+     },
+     "token": "analysis/ui/runtime/p18_flow_bindings.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50d801"
+     ],
+     "resolution": {
+      "bytes": 56881,
+      "kind": "file",
+      "path": "analysis/ui/runtime/ui_texture_index.json"
+     },
+     "token": "analysis/ui/runtime/ui_texture_index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x55bfc7"
+     ],
+     "resolution": {
+      "bytes": 1085431,
+      "kind": "file",
+      "path": "analysis/ui/widget_inventory.json"
+     },
+     "token": "analysis/ui/widget_inventory.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5142de"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "analysis/video/prepared_movies_manifest.json"
+     },
+     "token": "analysis/video/prepared_movies_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x51715d"
+     ],
+     "resolution": {
+      "bytes": 491557,
+      "kind": "file",
+      "path": "analysis/video/video_inventory.json"
+     },
+     "token": "analysis/video/video_inventory.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x553923"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "data/cdo-only"
+     },
+     "token": "data/CDO-only"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x526a9b"
+     ],
+     "resolution": {
+      "bytes": 125487,
+      "kind": "file",
+      "path": "data/audio/audio_cue_manifest.json"
+     },
+     "token": "data/audio/audio_cue_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x524081"
+     ],
+     "resolution": {
+      "bytes": 43321,
+      "kind": "file",
+      "path": "data/config/boot_config.json"
+     },
+     "token": "data/config/boot_config.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5402e8"
+     ],
+     "resolution": {
+      "bytes": 24281,
+      "kind": "file",
+      "path": "data/localization/index.json"
+     },
+     "token": "data/localization/index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x526da1",
+      "0x52c6f7"
+     ],
+     "resolution": {
+      "bytes": 1489004,
+      "kind": "file",
+      "path": "data/localization/localization.json"
+     },
+     "token": "data/localization/localization.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x53403c"
+     ],
+     "resolution": {
+      "bytes": 249590,
+      "kind": "file",
+      "path": "data/ui/font_cmap_ranges.json"
+     },
+     "token": "data/ui/font_cmap_ranges.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x53ac08"
+     ],
+     "resolution": {
+      "bytes": 57142,
+      "kind": "file",
+      "path": "data/ui/font_manifest.json"
+     },
+     "token": "data/ui/font_manifest.json"
+    }
+   ],
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "shader_dir_token": {
+    "exact_nul_wrapped_/app0/assets/shaders": 1,
+    "expected": 1,
+    "ok": true,
+    "shader_path_mentions": [
+     {
+      "offset": "0x5459b5",
+      "text": "/app0/assets/shaders"
+     }
+    ]
+   },
+   "summary": {
+    "app0_literals": 6,
+    "app0_optional_fallbacks": 1,
+    "app0_present": 5,
+    "relative_literals": 45,
+    "relative_present": 28,
+    "relative_provenance_metadata": 17,
+    "relative_unresolved": 0,
+    "writable_runtime_literals": 1
+   },
+   "toolchain_debug_paths": {
+    "count": 4,
+    "sample": [
+     {
+      "offset": "0x52bf7f",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+     },
+     {
+      "offset": "0x533baa",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+     },
+     {
+      "offset": "0x536062",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+     },
+     {
+      "offset": "0x54829e",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "violations": [],
+   "writable_runtime_literals": [
+    {
+     "offsets": [
+      "0x53d381"
+     ],
+     "token": "/data/drunken-goddess-reflux"
+    }
+   ]
+  },
+  "elf_be81fbd2.elf": {
+   "app0_literals": [
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x546ba5"
+     ],
+     "resolution": {
+      "bytes": 2564615540,
+      "children": 104,
+      "kind": "dir",
+      "path": "assets"
+     },
+     "token": "/app0/assets"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x536478"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "assets/prepared_movies_manifest.json"
+     },
+     "token": "/app0/assets/prepared_movies_manifest.json"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x531030"
+     ],
+     "resolution": {
+      "bytes": 2052,
+      "children": 7,
+      "kind": "dir",
+      "path": "assets/shaders"
+     },
+     "token": "/app0/assets/shaders"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x50628e"
+     ],
+     "resolution": {
+      "bytes": 6904240,
+      "kind": "file",
+      "path": "eboot.bin"
+     },
+     "token": "/app0/eboot.bin"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x4fd55e"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "movies/prepared_movies_manifest.json"
+     },
+     "token": "/app0/movies/prepared_movies_manifest.json"
+    },
+    {
+     "class": "optional_fallback_probe_missing",
+     "offsets": [
+      "0x510c6e"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "prepared_movies_manifest.json"
+     },
+     "token": "/app0/prepared_movies_manifest.json"
+    }
+   ],
+   "bytes": 8424520,
+   "cstring_count": 33284,
+   "host_path_leak_count": 2,
+   "host_path_leaks": {
+    "program_files": [
+     {
+      "offset": "0x531030",
+      "text": "C:/Program Files/Git/app0/assets/shaders"
+     }
+    ],
+    "windows_drive_slash": [
+     {
+      "offset": "0x531030",
+      "text": "C:/Program Files/Git/app0/assets/shaders"
+     }
+    ]
+   },
+   "name": "elf_be81fbd2.elf",
+   "relative_literals": [
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x5385ea"
+     ],
+     "resolution": {
+      "bytes": 49283072,
+      "children": 47,
+      "kind": "dir",
+      "path": "analysis/fonts/atlas"
+     },
+     "token": "analysis/fonts/atlas"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x500a3d"
+     ],
+     "resolution": {
+      "bytes": 51827,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_coverage.json"
+     },
+     "token": "analysis/fonts/font_atlas_coverage.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x540b3d"
+     ],
+     "resolution": {
+      "bytes": 4096679,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_manifest.json"
+     },
+     "token": "analysis/fonts/font_atlas_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5492fa"
+     ],
+     "resolution": {
+      "bytes": 119926,
+      "kind": "file",
+      "path": "analysis/gameplay/blueprint_probe.json"
+     },
+     "token": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x537352"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/audio/cues.json"
+     },
+     "token": "analysis/gameplay/extracted/audio/cues.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x532251"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/deck_templates.json"
+     },
+     "token": "analysis/gameplay/extracted/data/deck_templates.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5321cc"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/drinks.json"
+     },
+     "token": "analysis/gameplay/extracted/data/drinks.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x549ac8"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/fam_skills.json"
+     },
+     "token": "analysis/gameplay/extracted/data/fam_skills.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5146ff",
+      "0x52aeb8"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/game_levels.json"
+     },
+     "token": "analysis/gameplay/extracted/data/game_levels.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52aeb8",
+      "0x52cc50",
+      "0x547e56"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/key_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/key_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4fee07",
+      "0x5118e3",
+      "0x52aeb8"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/main_game_rule.json"
+     },
+     "token": "analysis/gameplay/extracted/data/main_game_rule.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x50136a",
+      "0x51c49d",
+      "0x52aeb8"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/skill_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52b1e2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/souls.json"
+     },
+     "token": "analysis/gameplay/extracted/data/souls.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x51bc81",
+      "0x52a92c",
+      "0x52aeb8"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/tables/dt_playerlevelstatus.json"
+     },
+     "token": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4f713d"
+     ],
+     "resolution": {
+      "bytes": 8457,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/event_scripts/title.json"
+     },
+     "token": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x54343a"
+     ],
+     "resolution": {
+      "bytes": 1503018,
+      "children": 18,
+      "kind": "dir",
+      "path": "analysis/gameplay/extracted/text"
+     },
+     "token": "analysis/gameplay/extracted/text"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4f7d4e"
+     ],
+     "resolution": {
+      "bytes": 4813,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_drink.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50a4ce"
+     ],
+     "resolution": {
+      "bytes": 14940,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_endingcall.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4fe80b"
+     ],
+     "resolution": {
+      "bytes": 40828,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_famrule.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x519961"
+     ],
+     "resolution": {
+      "bytes": 25734,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_help.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x54c47b"
+     ],
+     "resolution": {
+      "bytes": 110136,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_trick.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x547da4"
+     ],
+     "resolution": {
+      "bytes": 98405,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_ui.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x525d05"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring.json"
+     },
+     "token": "analysis/gameplay/scoring.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x519ea5"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring_recovered.json"
+     },
+     "token": "analysis/gameplay/scoring_recovered.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x522ff3"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/skill_items.json"
+     },
+     "token": "analysis/gameplay/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x544081"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/state_machine.json"
+     },
+     "token": "analysis/gameplay/state_machine.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5315e3"
+     ],
+     "resolution": {
+      "bytes": 3475630,
+      "kind": "file",
+      "path": "analysis/gameplay/story_bundle.json"
+     },
+     "token": "analysis/gameplay/story_bundle.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5341f9"
+     ],
+     "resolution": {
+      "bytes": 34993,
+      "kind": "file",
+      "path": "analysis/ui/inputs/p44/ui_nav_rules.json"
+     },
+     "token": "analysis/ui/inputs/p44/ui_nav_rules.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x5299cf"
+     ],
+     "resolution": {
+      "bytes": 3316801,
+      "children": 104,
+      "kind": "dir",
+      "path": "analysis/ui/layouts"
+     },
+     "token": "analysis/ui/layouts"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x522566"
+     ],
+     "resolution": {
+      "bytes": 3049782,
+      "children": 97,
+      "kind": "dir",
+      "path": "analysis/ui/layouts/widgets/bacchus/art/ui"
+     },
+     "token": "analysis/ui/layouts/widgets/Bacchus/Art/UI/"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x540f32"
+     ],
+     "resolution": {
+      "bytes": 351038,
+      "children": 2,
+      "kind": "dir",
+      "path": "analysis/ui/runtime"
+     },
+     "token": "analysis/ui/runtime/"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x540b65"
+     ],
+     "resolution": {
+      "bytes": 294157,
+      "kind": "file",
+      "path": "analysis/ui/runtime/p18_flow_bindings.json"
+     },
+     "token": "analysis/ui/runtime/p18_flow_bindings.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4fd72d"
+     ],
+     "resolution": {
+      "bytes": 56881,
+      "kind": "file",
+      "path": "analysis/ui/runtime/ui_texture_index.json"
+     },
+     "token": "analysis/ui/runtime/ui_texture_index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x549703"
+     ],
+     "resolution": {
+      "bytes": 1085431,
+      "kind": "file",
+      "path": "analysis/ui/widget_inventory.json"
+     },
+     "token": "analysis/ui/widget_inventory.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x503da8"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "analysis/video/prepared_movies_manifest.json"
+     },
+     "token": "analysis/video/prepared_movies_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x506a5d"
+     ],
+     "resolution": {
+      "bytes": 491557,
+      "kind": "file",
+      "path": "analysis/video/video_inventory.json"
+     },
+     "token": "analysis/video/video_inventory.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5412a1"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "data/cdo-only"
+     },
+     "token": "data/CDO-only"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x515e9f"
+     ],
+     "resolution": {
+      "bytes": 125487,
+      "kind": "file",
+      "path": "data/audio/audio_cue_manifest.json"
+     },
+     "token": "data/audio/audio_cue_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x513968"
+     ],
+     "resolution": {
+      "bytes": 43321,
+      "kind": "file",
+      "path": "data/config/boot_config.json"
+     },
+     "token": "data/config/boot_config.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x52e6c6"
+     ],
+     "resolution": {
+      "bytes": 24281,
+      "kind": "file",
+      "path": "data/localization/index.json"
+     },
+     "token": "data/localization/index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5161a5"
+     ],
+     "resolution": {
+      "bytes": 1489004,
+      "kind": "file",
+      "path": "data/localization/localization.json"
+     },
+     "token": "data/localization/localization.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5225ef"
+     ],
+     "resolution": {
+      "bytes": 249590,
+      "kind": "file",
+      "path": "data/ui/font_cmap_ranges.json"
+     },
+     "token": "data/ui/font_cmap_ranges.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x52941b"
+     ],
+     "resolution": {
+      "bytes": 57142,
+      "kind": "file",
+      "path": "data/ui/font_manifest.json"
+     },
+     "token": "data/ui/font_manifest.json"
+    }
+   ],
+   "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+   "shader_dir_token": {
+    "exact_nul_wrapped_/app0/assets/shaders": 0,
+    "expected": 1,
+    "ok": false,
+    "shader_path_mentions": [
+     {
+      "offset": "0x531030",
+      "text": "C:/Program Files/Git/app0/assets/shaders"
+     }
+    ]
+   },
+   "summary": {
+    "app0_literals": 6,
+    "app0_optional_fallbacks": 1,
+    "app0_present": 5,
+    "relative_literals": 43,
+    "relative_present": 28,
+    "relative_provenance_metadata": 15,
+    "relative_unresolved": 0,
+    "writable_runtime_literals": 1
+   },
+   "toolchain_debug_paths": {
+    "count": 4,
+    "sample": [
+     {
+      "offset": "0x51b068",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+     },
+     {
+      "offset": "0x52217e",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+     },
+     {
+      "offset": "0x52494f",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+     },
+     {
+      "offset": "0x5362a6",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+     }
+    ]
+   },
+   "verdict": "FAIL",
+   "violations": [
+    "host_path_leaks=2",
+    "shader_dir_token_count=0(expected 1)"
+   ],
+   "writable_runtime_literals": [
+    {
+     "offsets": [
+      "0x52b71d"
+     ],
+     "token": "/data/drunken-goddess-reflux"
+    }
+   ]
+  },
+  "elf_f5f288ed.elf": {
+   "app0_literals": [
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x546c41"
+     ],
+     "resolution": {
+      "bytes": 2564615540,
+      "children": 104,
+      "kind": "dir",
+      "path": "assets"
+     },
+     "token": "/app0/assets"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x536514"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "assets/prepared_movies_manifest.json"
+     },
+     "token": "/app0/assets/prepared_movies_manifest.json"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x533a62"
+     ],
+     "resolution": {
+      "bytes": 2052,
+      "children": 7,
+      "kind": "dir",
+      "path": "assets/shaders"
+     },
+     "token": "/app0/assets/shaders"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x50633e"
+     ],
+     "resolution": {
+      "bytes": 6904240,
+      "kind": "file",
+      "path": "eboot.bin"
+     },
+     "token": "/app0/eboot.bin"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x4fd60e"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "movies/prepared_movies_manifest.json"
+     },
+     "token": "/app0/movies/prepared_movies_manifest.json"
+    },
+    {
+     "class": "optional_fallback_probe_missing",
+     "offsets": [
+      "0x510d1e"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "prepared_movies_manifest.json"
+     },
+     "token": "/app0/prepared_movies_manifest.json"
+    }
+   ],
+   "bytes": 8424520,
+   "cstring_count": 33316,
+   "host_path_leak_count": 0,
+   "host_path_leaks": {},
+   "name": "elf_f5f288ed.elf",
+   "relative_literals": [
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x538686"
+     ],
+     "resolution": {
+      "bytes": 49283072,
+      "children": 47,
+      "kind": "dir",
+      "path": "analysis/fonts/atlas"
+     },
+     "token": "analysis/fonts/atlas"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x500aed"
+     ],
+     "resolution": {
+      "bytes": 51827,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_coverage.json"
+     },
+     "token": "analysis/fonts/font_atlas_coverage.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x540bd9"
+     ],
+     "resolution": {
+      "bytes": 4096679,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_manifest.json"
+     },
+     "token": "analysis/fonts/font_atlas_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x549396"
+     ],
+     "resolution": {
+      "bytes": 119926,
+      "kind": "file",
+      "path": "analysis/gameplay/blueprint_probe.json"
+     },
+     "token": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5373ee"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/audio/cues.json"
+     },
+     "token": "analysis/gameplay/extracted/audio/cues.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5322d8"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/deck_templates.json"
+     },
+     "token": "analysis/gameplay/extracted/data/deck_templates.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x532253"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/drinks.json"
+     },
+     "token": "analysis/gameplay/extracted/data/drinks.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x549b64"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/fam_skills.json"
+     },
+     "token": "analysis/gameplay/extracted/data/fam_skills.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5147af",
+      "0x52af68"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/game_levels.json"
+     },
+     "token": "analysis/gameplay/extracted/data/game_levels.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52af68",
+      "0x52cd00",
+      "0x547ef2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/key_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/key_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4feeb7",
+      "0x511993",
+      "0x52af68"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/main_game_rule.json"
+     },
+     "token": "analysis/gameplay/extracted/data/main_game_rule.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x50141a",
+      "0x51c54d",
+      "0x52af68"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/skill_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x52b292"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/souls.json"
+     },
+     "token": "analysis/gameplay/extracted/data/souls.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x51bd31",
+      "0x52a9dc",
+      "0x52af68"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/tables/dt_playerlevelstatus.json"
+     },
+     "token": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4f71ed"
+     ],
+     "resolution": {
+      "bytes": 8457,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/event_scripts/title.json"
+     },
+     "token": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x5434d6"
+     ],
+     "resolution": {
+      "bytes": 1503018,
+      "children": 18,
+      "kind": "dir",
+      "path": "analysis/gameplay/extracted/text"
+     },
+     "token": "analysis/gameplay/extracted/text"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4f7dfe"
+     ],
+     "resolution": {
+      "bytes": 4813,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_drink.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x50a57e"
+     ],
+     "resolution": {
+      "bytes": 14940,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_endingcall.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4fe8bb"
+     ],
+     "resolution": {
+      "bytes": 40828,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_famrule.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x519a11"
+     ],
+     "resolution": {
+      "bytes": 25734,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_help.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x54c517"
+     ],
+     "resolution": {
+      "bytes": 110136,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_trick.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x547e40"
+     ],
+     "resolution": {
+      "bytes": 98405,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_ui.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x525db5"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring.json"
+     },
+     "token": "analysis/gameplay/scoring.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x519f55"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring_recovered.json"
+     },
+     "token": "analysis/gameplay/scoring_recovered.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x5230a3"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/skill_items.json"
+     },
+     "token": "analysis/gameplay/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x54411d"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/state_machine.json"
+     },
+     "token": "analysis/gameplay/state_machine.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x53166a"
+     ],
+     "resolution": {
+      "bytes": 3475630,
+      "kind": "file",
+      "path": "analysis/gameplay/story_bundle.json"
+     },
+     "token": "analysis/gameplay/story_bundle.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x534295"
+     ],
+     "resolution": {
+      "bytes": 34993,
+      "kind": "file",
+      "path": "analysis/ui/inputs/p44/ui_nav_rules.json"
+     },
+     "token": "analysis/ui/inputs/p44/ui_nav_rules.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x529a7f"
+     ],
+     "resolution": {
+      "bytes": 3316801,
+      "children": 104,
+      "kind": "dir",
+      "path": "analysis/ui/layouts"
+     },
+     "token": "analysis/ui/layouts"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x522616"
+     ],
+     "resolution": {
+      "bytes": 3049782,
+      "children": 97,
+      "kind": "dir",
+      "path": "analysis/ui/layouts/widgets/bacchus/art/ui"
+     },
+     "token": "analysis/ui/layouts/widgets/Bacchus/Art/UI/"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x540fce"
+     ],
+     "resolution": {
+      "bytes": 351038,
+      "children": 2,
+      "kind": "dir",
+      "path": "analysis/ui/runtime"
+     },
+     "token": "analysis/ui/runtime/"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x540c01"
+     ],
+     "resolution": {
+      "bytes": 294157,
+      "kind": "file",
+      "path": "analysis/ui/runtime/p18_flow_bindings.json"
+     },
+     "token": "analysis/ui/runtime/p18_flow_bindings.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4fd7dd"
+     ],
+     "resolution": {
+      "bytes": 56881,
+      "kind": "file",
+      "path": "analysis/ui/runtime/ui_texture_index.json"
+     },
+     "token": "analysis/ui/runtime/ui_texture_index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x54979f"
+     ],
+     "resolution": {
+      "bytes": 1085431,
+      "kind": "file",
+      "path": "analysis/ui/widget_inventory.json"
+     },
+     "token": "analysis/ui/widget_inventory.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x503e58"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "analysis/video/prepared_movies_manifest.json"
+     },
+     "token": "analysis/video/prepared_movies_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x506b0d"
+     ],
+     "resolution": {
+      "bytes": 491557,
+      "kind": "file",
+      "path": "analysis/video/video_inventory.json"
+     },
+     "token": "analysis/video/video_inventory.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x54133d"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "data/cdo-only"
+     },
+     "token": "data/CDO-only"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x515f4f"
+     ],
+     "resolution": {
+      "bytes": 125487,
+      "kind": "file",
+      "path": "data/audio/audio_cue_manifest.json"
+     },
+     "token": "data/audio/audio_cue_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x513a18"
+     ],
+     "resolution": {
+      "bytes": 43321,
+      "kind": "file",
+      "path": "data/config/boot_config.json"
+     },
+     "token": "data/config/boot_config.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x52e776"
+     ],
+     "resolution": {
+      "bytes": 24281,
+      "kind": "file",
+      "path": "data/localization/index.json"
+     },
+     "token": "data/localization/index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x516255"
+     ],
+     "resolution": {
+      "bytes": 1489004,
+      "kind": "file",
+      "path": "data/localization/localization.json"
+     },
+     "token": "data/localization/localization.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x52269f"
+     ],
+     "resolution": {
+      "bytes": 249590,
+      "kind": "file",
+      "path": "data/ui/font_cmap_ranges.json"
+     },
+     "token": "data/ui/font_cmap_ranges.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x5294cb"
+     ],
+     "resolution": {
+      "bytes": 57142,
+      "kind": "file",
+      "path": "data/ui/font_manifest.json"
+     },
+     "token": "data/ui/font_manifest.json"
+    }
+   ],
+   "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+   "shader_dir_token": {
+    "exact_nul_wrapped_/app0/assets/shaders": 1,
+    "expected": 1,
+    "ok": true,
+    "shader_path_mentions": [
+     {
+      "offset": "0x533a62",
+      "text": "/app0/assets/shaders"
+     }
+    ]
+   },
+   "summary": {
+    "app0_literals": 6,
+    "app0_optional_fallbacks": 1,
+    "app0_present": 5,
+    "relative_literals": 43,
+    "relative_present": 28,
+    "relative_provenance_metadata": 15,
+    "relative_unresolved": 0,
+    "writable_runtime_literals": 1
+   },
+   "toolchain_debug_paths": {
+    "count": 4,
+    "sample": [
+     {
+      "offset": "0x51b118",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+     },
+     {
+      "offset": "0x52222e",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+     },
+     {
+      "offset": "0x5249ff",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+     },
+     {
+      "offset": "0x536342",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "violations": [],
+   "writable_runtime_literals": [
+    {
+     "offsets": [
+      "0x52b7cd"
+     ],
+     "token": "/data/drunken-goddess-reflux"
+    }
+   ]
+  },
+  "elf_interim.elf": {
+   "app0_literals": [
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x4eb7ec"
+     ],
+     "resolution": {
+      "bytes": 2564615540,
+      "children": 104,
+      "kind": "dir",
+      "path": "assets"
+     },
+     "token": "/app0/assets"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x4dd2f4"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "assets/prepared_movies_manifest.json"
+     },
+     "token": "/app0/assets/prepared_movies_manifest.json"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x4d892b"
+     ],
+     "resolution": {
+      "bytes": 2052,
+      "children": 7,
+      "kind": "dir",
+      "path": "assets/shaders"
+     },
+     "token": "/app0/assets/shaders"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x4b7345"
+     ],
+     "resolution": {
+      "bytes": 6904240,
+      "kind": "file",
+      "path": "eboot.bin"
+     },
+     "token": "/app0/eboot.bin"
+    },
+    {
+     "class": "app0_literal",
+     "offsets": [
+      "0x4b0330"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "movies/prepared_movies_manifest.json"
+     },
+     "token": "/app0/movies/prepared_movies_manifest.json"
+    },
+    {
+     "class": "optional_fallback_probe_missing",
+     "offsets": [
+      "0x4bc34f"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "prepared_movies_manifest.json"
+     },
+     "token": "/app0/prepared_movies_manifest.json"
+    }
+   ],
+   "bytes": 7950664,
+   "cstring_count": 31517,
+   "host_path_leak_count": 2,
+   "host_path_leaks": {
+    "program_files": [
+     {
+      "offset": "0x4d892b",
+      "text": "C:/Program Files/Git/app0/assets/shaders"
+     }
+    ],
+    "windows_drive_slash": [
+     {
+      "offset": "0x4d892b",
+      "text": "C:/Program Files/Git/app0/assets/shaders"
+     }
+    ]
+   },
+   "name": "elf_interim.elf",
+   "relative_literals": [
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x4df168"
+     ],
+     "resolution": {
+      "bytes": 49283072,
+      "children": 47,
+      "kind": "dir",
+      "path": "analysis/fonts/atlas"
+     },
+     "token": "analysis/fonts/atlas"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4b3045"
+     ],
+     "resolution": {
+      "bytes": 51827,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_coverage.json"
+     },
+     "token": "analysis/fonts/font_atlas_coverage.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4e71a1"
+     ],
+     "resolution": {
+      "bytes": 4096679,
+      "kind": "file",
+      "path": "analysis/fonts/font_atlas_manifest.json"
+     },
+     "token": "analysis/fonts/font_atlas_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4ed962"
+     ],
+     "resolution": {
+      "bytes": 119926,
+      "kind": "file",
+      "path": "analysis/gameplay/blueprint_probe.json"
+     },
+     "token": "analysis/gameplay/blueprint_probe.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4ddef4"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/audio/cues.json"
+     },
+     "token": "analysis/gameplay/extracted/audio/cues.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4d9a8d"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/deck_templates.json"
+     },
+     "token": "analysis/gameplay/extracted/data/deck_templates.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4d9a08"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/drinks.json"
+     },
+     "token": "analysis/gameplay/extracted/data/drinks.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4ee130"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/fam_skills.json"
+     },
+     "token": "analysis/gameplay/extracted/data/fam_skills.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4bf77c"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/game_levels.json"
+     },
+     "token": "analysis/gameplay/extracted/data/game_levels.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4d5c4c",
+      "0x4ec59c"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/key_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/key_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4b1732",
+      "0x4bcdfb"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/main_game_rule.json"
+     },
+     "token": "analysis/gameplay/extracted/data/main_game_rule.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4b38e7",
+      "0x4c66b7"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/skill_items.json"
+     },
+     "token": "analysis/gameplay/extracted/data/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4d4167"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/souls.json"
+     },
+     "token": "analysis/gameplay/extracted/data/souls.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4c61d2",
+      "0x4d3be2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/extracted/data/tables/dt_playerlevelstatus.json"
+     },
+     "token": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4ab3e9"
+     ],
+     "resolution": {
+      "bytes": 8457,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/event_scripts/title.json"
+     },
+     "token": "analysis/gameplay/extracted/event_scripts/title.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x4e9720"
+     ],
+     "resolution": {
+      "bytes": 1503018,
+      "children": 18,
+      "kind": "dir",
+      "path": "analysis/gameplay/extracted/text"
+     },
+     "token": "analysis/gameplay/extracted/text"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4abfb5"
+     ],
+     "resolution": {
+      "bytes": 4813,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_drink.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4bb1b4"
+     ],
+     "resolution": {
+      "bytes": 14940,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_endingcall.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4b12db"
+     ],
+     "resolution": {
+      "bytes": 40828,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_famrule.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4c3ec0"
+     ],
+     "resolution": {
+      "bytes": 25734,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_help.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4f0532"
+     ],
+     "resolution": {
+      "bytes": 110136,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_trick.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4ec4ea"
+     ],
+     "resolution": {
+      "bytes": 98405,
+      "kind": "file",
+      "path": "analysis/gameplay/extracted/text/da_localizetextdata_ui.json"
+     },
+     "token": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4cf116"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/scoring.json"
+     },
+     "token": "analysis/gameplay/scoring.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4cc9c2"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/skill_items.json"
+     },
+     "token": "analysis/gameplay/skill_items.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4ea0e1"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "analysis/gameplay/state_machine.json"
+     },
+     "token": "analysis/gameplay/state_machine.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4d8e58"
+     ],
+     "resolution": {
+      "bytes": 3475630,
+      "kind": "file",
+      "path": "analysis/gameplay/story_bundle.json"
+     },
+     "token": "analysis/gameplay/story_bundle.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4db735"
+     ],
+     "resolution": {
+      "bytes": 34993,
+      "kind": "file",
+      "path": "analysis/ui/inputs/p44/ui_nav_rules.json"
+     },
+     "token": "analysis/ui/inputs/p44/ui_nav_rules.json"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x4d2e17"
+     ],
+     "resolution": {
+      "bytes": 3316801,
+      "children": 104,
+      "kind": "dir",
+      "path": "analysis/ui/layouts"
+     },
+     "token": "analysis/ui/layouts"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x4cbfb3"
+     ],
+     "resolution": {
+      "bytes": 3049782,
+      "children": 97,
+      "kind": "dir",
+      "path": "analysis/ui/layouts/widgets/bacchus/art/ui"
+     },
+     "token": "analysis/ui/layouts/widgets/Bacchus/Art/UI/"
+    },
+    {
+     "class": "present_dir",
+     "offsets": [
+      "0x4e7535"
+     ],
+     "resolution": {
+      "bytes": 351038,
+      "children": 2,
+      "kind": "dir",
+      "path": "analysis/ui/runtime"
+     },
+     "token": "analysis/ui/runtime/"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4e71c9"
+     ],
+     "resolution": {
+      "bytes": 294157,
+      "kind": "file",
+      "path": "analysis/ui/runtime/p18_flow_bindings.json"
+     },
+     "token": "analysis/ui/runtime/p18_flow_bindings.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4b02a4"
+     ],
+     "resolution": {
+      "bytes": 56881,
+      "kind": "file",
+      "path": "analysis/ui/runtime/ui_texture_index.json"
+     },
+     "token": "analysis/ui/runtime/ui_texture_index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4edd6b"
+     ],
+     "resolution": {
+      "bytes": 1085431,
+      "kind": "file",
+      "path": "analysis/ui/widget_inventory.json"
+     },
+     "token": "analysis/ui/widget_inventory.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4b5287"
+     ],
+     "resolution": {
+      "bytes": 292017,
+      "kind": "file",
+      "path": "analysis/video/prepared_movies_manifest.json"
+     },
+     "token": "analysis/video/prepared_movies_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4b7ac7"
+     ],
+     "resolution": {
+      "bytes": 491557,
+      "kind": "file",
+      "path": "analysis/video/video_inventory.json"
+     },
+     "token": "analysis/video/video_inventory.json"
+    },
+    {
+     "class": "provenance_metadata_only",
+     "offsets": [
+      "0x4e78a4"
+     ],
+     "resolution": {
+      "kind": "missing",
+      "path": "data/cdo-only"
+     },
+     "token": "data/CDO-only"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4c0ec1"
+     ],
+     "resolution": {
+      "bytes": 125487,
+      "kind": "file",
+      "path": "data/audio/audio_cue_manifest.json"
+     },
+     "token": "data/audio/audio_cue_manifest.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4bed31"
+     ],
+     "resolution": {
+      "bytes": 43321,
+      "kind": "file",
+      "path": "data/config/boot_config.json"
+     },
+     "token": "data/config/boot_config.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4d7439"
+     ],
+     "resolution": {
+      "bytes": 24281,
+      "kind": "file",
+      "path": "data/localization/index.json"
+     },
+     "token": "data/localization/index.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4c116a"
+     ],
+     "resolution": {
+      "bytes": 1489004,
+      "kind": "file",
+      "path": "data/localization/localization.json"
+     },
+     "token": "data/localization/localization.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4cc03c"
+     ],
+     "resolution": {
+      "bytes": 249590,
+      "kind": "file",
+      "path": "data/ui/font_cmap_ranges.json"
+     },
+     "token": "data/ui/font_cmap_ranges.json"
+    },
+    {
+     "class": "present_file",
+     "offsets": [
+      "0x4d28a6"
+     ],
+     "resolution": {
+      "bytes": 57142,
+      "kind": "file",
+      "path": "data/ui/font_manifest.json"
+     },
+     "token": "data/ui/font_manifest.json"
+    }
+   ],
+   "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+   "shader_dir_token": {
+    "exact_nul_wrapped_/app0/assets/shaders": 0,
+    "expected": 1,
+    "ok": false,
+    "shader_path_mentions": [
+     {
+      "offset": "0x4d892b",
+      "text": "C:/Program Files/Git/app0/assets/shaders"
+     }
+    ]
+   },
+   "summary": {
+    "app0_literals": 6,
+    "app0_optional_fallbacks": 1,
+    "app0_present": 5,
+    "relative_literals": 42,
+    "relative_present": 28,
+    "relative_provenance_metadata": 14,
+    "relative_unresolved": 0,
+    "writable_runtime_literals": 1
+   },
+   "toolchain_debug_paths": {
+    "count": 4,
+    "sample": [
+     {
+      "offset": "0x4c566f",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+     },
+     {
+      "offset": "0x4cbc5e",
+      "text": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+     },
+     {
+      "offset": "0x4ce0e1",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+     },
+     {
+      "offset": "0x4dd154",
+      "text": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+     }
+    ]
+   },
+   "verdict": "FAIL",
+   "violations": [
+    "host_path_leaks=2",
+    "shader_dir_token_count=0(expected 1)"
+   ],
+   "writable_runtime_literals": [
+    {
+     "offsets": [
+      "0x4d47d1"
+     ],
+     "token": "/data/drunken-goddess-reflux"
+    }
+   ]
+  }
+ },
+ "manifest_closure": {
+  "asset_manifest": {
+   "bad_pack_refs": [],
+   "build_id": "game-bundle-v2",
+   "bytes": 1131680,
+   "entries": 2681,
+   "entry_unique_paths": 2681,
+   "loose_bytes": 118386369,
+   "loose_missing": [],
+   "loose_ok": 85,
+   "loose_size_mismatch": [],
+   "ok": true,
+   "packed_bytes": 2443052766,
+   "packed_entries": 2596,
+   "packs_declared": 10,
+   "packs_missing": [],
+   "packs_ok": 10,
+   "packs_size_mismatch": [],
+   "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+   "storage_counts": {
+    "loose": 85,
+    "pack": 2596
+   }
+  },
+  "font_atlas_manifest": {
+   "bytes": 4096679,
+   "declared_pages": 47,
+   "ok": true,
+   "ok_pages": 47,
+   "page_count": 47,
+   "problems": [],
+   "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+  },
+  "manifest_dir": "work\\p93_a37\\uroot_key",
+  "ok": true,
+  "prepared_movies_manifest": {
+   "bytes": 292017,
+   "declared": 85,
+   "ok": true,
+   "ok_videos": 85,
+   "policy": "uniform720",
+   "problems": [],
+   "schema": "dgps4.prepared-movies.v1",
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "summary_output_bytes": 118386369
+  },
+  "present": true
+ },
+ "negative_controls": {
+  "elf_be81fbd2.elf": {
+   "expected": "FAIL",
+   "ok": true,
+   "verdict": "FAIL"
+  },
+  "elf_interim.elf": {
+   "expected": "FAIL",
+   "ok": true,
+   "verdict": "FAIL"
+  }
+ },
+ "overall_ok": true,
+ "required_inputs": {
+  "checked": 284,
+  "groups": {
+   "asset_mount": {
+    "bytes": 2445935102,
+    "checked": 11,
+    "missing": [],
+    "present": 11
+   },
+   "audio": {
+    "bytes": 657742,
+    "checked": 2,
+    "missing": [],
+    "present": 2
+   },
+   "boot_pins": {
+    "bytes": 619940,
+    "checked": 3,
+    "missing": [],
+    "present": 3
+   },
+   "config": {
+    "bytes": 799933,
+    "checked": 7,
+    "missing": [],
+    "present": 7
+   },
+   "fonts": {
+    "bytes": 53738310,
+    "checked": 51,
+    "missing": [],
+    "present": 51
+   },
+   "loader": {
+    "bytes": 6904240,
+    "checked": 1,
+    "missing": [],
+    "present": 1
+   },
+   "movies": {
+    "bytes": 238140346,
+    "checked": 174,
+    "missing": [],
+    "present": 174
+   },
+   "shaders": {
+    "bytes": 2052,
+    "checked": 7,
+    "missing": [],
+    "present": 7
+   },
+   "story": {
+    "bytes": 3489424,
+    "checked": 2,
+    "missing": [],
+    "present": 2
+   },
+   "ui": {
+    "bytes": 4697115,
+    "checked": 26,
+    "missing": [],
+    "present": 26
+   }
+  },
+  "missing": [],
+  "ok": true,
+  "present": 284
+ },
+ "schema": "dgps4.p93.agent37.elf-path-closure/1",
+ "uroot_bytes": 2762823233,
+ "uroot_files": 422,
+ "uroot_list": "C:\\dgps4-a37\\work\\p93_a37\\uroot_a44_files.txt"
+}
