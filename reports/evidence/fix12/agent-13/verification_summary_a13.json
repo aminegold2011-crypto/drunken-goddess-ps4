@@ -1,0 +1,57 @@
+{
+  "agent": "agent-13",
+  "task": "fix12",
+  "role": "helper",
+  "branch": "agent-13/help-fix12",
+  "base": "7602f502 (origin/agent-57/help-fix12)",
+  "slice": "BustPlayer F3/F4 async coin flip + explicit K2_EndAbility + real CS_Battle_Lose/CS_EVENT_020_00 completion routing (agent-54 CFG 791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c)",
+  "goldens": {
+    "r15_full_round": {
+      "entries": 576,
+      "ticks": 153,
+      "trace_hash": "59cf0e5d7ee1cf6e",
+      "seed_12345_hash": "703b4651f574a8a0",
+      "file_bytes": 34797,
+      "file_sha256": "1f2b3307a4179c2cec49e376b359db9def8ac7ce7ddd3200a46d98aa49fd69fd",
+      "pre_a13": {"entries": 568, "ticks": 32, "trace_hash": "aa251774ca587d40", "seed_12345_hash": "11582cb9482299e1"}
+    },
+    "p20_full_playthrough": {
+      "records": 749,
+      "body_records": 747,
+      "final_tick": 2795,
+      "file_bytes": 102188,
+      "file_sha256": "2e91704b8769901881209d1d5d93afbce672459f138f0b37a4b955f6a903ca3a",
+      "golden_sha256": "dbc422f9df8a7d199e889f25f382dc049e52d1ef29fe1b1f90b99b30686e8deb",
+      "stage_tick_bases": {"bar_round": 2570, "search": 2731, "result": 2751, "save": 2771, "load": 2791}
+    },
+    "p20_reference_flow": {
+      "records": 796,
+      "bytes": 140861,
+      "sha256": "7046d29ea20960b7d48643bd921f43849ff8cc2792e8103bf56719f4302021b4",
+      "oracle_checks": 63,
+      "oracle_passed": 63,
+      "deterministic_runs": 2
+    }
+  },
+  "commands": [
+    {"cmd": "cmake -S repo -B work/build-a13-bust -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe", "result": "configure ok"},
+    {"cmd": "cmake --build work/build-a13-bust -j 8", "result": "rc=0"},
+    {"cmd": "work/build-a13-bust/bin/dg_gameplay_session_tests.exe", "result": "40/40 tests passed, 0 failed checks"},
+    {"cmd": "ctest --test-dir work/build-a13-bust --output-on-failure -j 8", "result": "100% tests passed, 0 tests failed out of 201"},
+    {"cmd": "dg_gameplay_session_trace.exe full_round", "result": "576 entries, 153 ticks, hash 59cf0e5d7ee1cf6e, 34797 bytes LF, sha256 1f2b3307a4179c2cec49e376b359db9def8ac7ce7ddd3200a46d98aa49fd69fd"},
+    {"cmd": "dg_playthrough.exe --repo-root repo --out work/a13_p20_run1 --trace work/a13_p20_run1/trace.jsonl --summary work/a13_p20_run1/summary.json", "result": "ok=1 records=749 body_records=747 final_tick=2795 final_screen=load sha256=2e91704b8769901881209d1d5d93afbce672459f138f0b37a4b955f6a903ca3a (run2 identical)"},
+    {"cmd": "python tools/parity/p20_trace_tool.py validate --trace analysis/parity/p20_full_playthrough.trace.jsonl", "result": "PASS records=749 bytes=102188"},
+    {"cmd": "python tools/parity/p20_trace_tool.py check-golden --trace analysis/parity/p20_full_playthrough.trace.jsonl --golden analysis/parity/p20_trace_golden.json", "result": "PASS golden=p20.full_playthrough trace_sha256=2e91704b..."},
+    {"cmd": "python tools/parity/run_parity.py validate --trace analysis/parity/p20_full_playthrough.trace.jsonl", "result": "VALID records=749 source=port scenario=p20.full_playthrough"},
+    {"cmd": "python tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl", "result": "checks passed: 79/79, RESULT: PASS"},
+    {"cmd": "python -m unittest discover -s repo/tests/parity -p test_p20*.py", "result": "Ran 150 tests, OK (skipped=1)"},
+    {"cmd": "DG_P20_21_BUILD_DIR=work/build-a13-bust python -X utf8 -m unittest tests.parity.test_p20_agent21_reference_flow -v", "result": "Ran 16 tests, OK; reference_flow records=796 bytes=140861 sha256=7046d29e... runs=2 deterministic=true checks=63 passed"},
+    {"cmd": "python -m unittest discover -s repo/tests/parity -p test_fix12_agent54_bust_player_cfg.py", "result": "Ran 9 tests, OK"},
+    {"cmd": "python work/a13_par03/par03_boundary_audit.py --harness work/build-a13-bust/bin/dg_p16_agent5_scoring_conformance.exe --vectors work/a13_par03/par03_boundary_vectors.json --out work/a13_par03/par03_boundary_audit_a13.json", "result": "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=0/7 open=7 verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN (fix03 not merged on this base)"}
+  ],
+  "blocked": [
+    "Live original runtime capture / PS4 console (RandomBool equivalence, external Start CoinFlip caller, F1/F2 double-award): B_RUNTIME_CAPTURE",
+    "par03_independent_exe_audit.py: original exe absent on this RDP (C:\\dgps4-cache\\original missing); static a54/a23 evidence used",
+    "fix03 7 defect probes (M1/M2/M3/M5/M6) remain open on this base; fix03 is a separate task branch not merged here"
+  ]
+}

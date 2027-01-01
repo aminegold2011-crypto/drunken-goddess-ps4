@@ -153,7 +153,7 @@ foreach(marker
     "telemetry: MILESTONE name=process_start seq=1"
     "telemetry: MILESTONE name=platform_ready seq=2"
     "app: drunken_goddess 0.1.0 starting"
-    "app: runtime skeleton ready (no game content loaded)"
+    "app: runtime session ticks=120 final_state="
     "app: startup complete"
     "telemetry: MILESTONE name=startup_complete seq=3")
   assert_contains("${cli_file}" "${marker}" "cli telemetry file")

@@ -1,0 +1,31 @@
+{
+  "schema": "dgps4.p31_console_reachability.v1",
+  "started_at": "2026-12-30T14:13:19Z",
+  "finished_at": "2026-12-30T14:13:42Z",
+  "duration_s": 23.49,
+  "cidrs": [
+    "10.1.0.0/20",
+    "172.27.112.0/20"
+  ],
+  "ports": [
+    2121,
+    9090,
+    3232,
+    744
+  ],
+  "local_ips": [
+    "10.1.0.122",
+    "100.116.58.66",
+    "172.27.112.1"
+  ],
+  "skipped_interfaces": [
+    "100.116.58.66/32 (host route)"
+  ],
+  "hosts_scanned": 8186,
+  "connect_attempts": 32744,
+  "timeout_s": 0.35,
+  "concurrency": 512,
+  "method": "TCP connect-only; no bytes sent; no authentication attempted",
+  "open_endpoints": [],
+  "console_reachable": false
+}

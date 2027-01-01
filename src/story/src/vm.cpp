@@ -5,11 +5,17 @@
 #include <utility>
 
 #include "dg/story/command_handlers.hpp"
+#include "dg/story/recovered_core_handlers.hpp"
 
 namespace dg {
 namespace story {
 
 namespace {
+
+// Native float32 0x38000100 materialized in double precision: the per-tick
+// roll scale shared by CBS_Condition_Random (0x14448f6a0) and
+// CBS_Command_Random (0x14448e6b0).
+constexpr double kRandomRollScale = 3.0518509447574615e-05;
 
 enum class CompareOp {
   Equal,
@@ -26,15 +32,6 @@ std::string_view after_colon(std::string_view text) {
     return text;
   }
   return text.substr(pos + 1);
-}
-
-std::string_view chobi_short_name(std::string_view class_name) {
-  constexpr std::string_view prefix = "BCS_ChobiCondition_";
-  if (class_name.size() > prefix.size() &&
-      class_name.substr(0, prefix.size()) == prefix) {
-    return class_name.substr(prefix.size());
-  }
-  return class_name;
 }
 
 bool parse_compare_op(const Export& condition, CompareOp& op,
@@ -87,23 +84,35 @@ bool compare_int(int64_t lhs, CompareOp op, int64_t rhs) {
   return false;
 }
 
-template <typename Map>
-bool lookup_string_or_short(const Map& map, const std::string& full_key,
-                            std::string_view short_key,
-                            typename Map::mapped_type& out) {
-  auto it = map.find(full_key);
-  if (it != map.end()) {
-    out = it->second;
-    return true;
+bool compare_with_condition_op(const Export& condition, int64_t actual,
+                               int64_t expected) {
+  CompareOp op = CompareOp::Equal;
+  std::string op_error;
+  if (!parse_compare_op(condition, op, op_error)) {
+    return false;
   }
-  if (short_key != std::string_view(full_key)) {
-    it = map.find(std::string(short_key));
-    if (it != map.end()) {
-      out = it->second;
-      return true;
-    }
+  return compare_int(actual, op, expected);
+}
+
+// ArgTag/ResultTag: Tag if present, else Value, else "None".
+std::string condition_tag_value(const Export& condition) {
+  if (condition.has_property("Tag")) {
+    return property_string(condition, "Tag");
   }
-  return false;
+  if (condition.has_property("Value")) {
+    return property_string(condition, "Value");
+  }
+  return "None";
+}
+
+double clamp_unit(double value) {
+  if (!(value > 0.0)) {
+    return 0.0;
+  }
+  if (value > 1.0) {
+    return 1.0;
+  }
+  return value;
 }
 
 Json make_base_payload(const Export& export_value) {
@@ -119,6 +128,23 @@ void copy_property(Json& payload, const Export& export_value,
   if (value != nullptr) {
     payload.set(std::string(target_key), *value);
   }
+}
+
+// p09 event kinds for the 4 BlueprintImplementedEvent command classes.
+const char* bp_event_kind_for_class(std::string_view class_name) {
+  if (class_name == "BP_ChobiCommand_AddCoinBattleWin_C") {
+    return "bp_addcoinbattlewin";
+  }
+  if (class_name == "BP_ChobiCommand_HideCoinUI_C") {
+    return "bp_hidecoinui";
+  }
+  if (class_name == "BP_ChobiCommand_HideSelectGlassGuide_C") {
+    return "bp_hideselectglassguide";
+  }
+  if (class_name == "BP_ChobiCommand_ShowSelectGlassGuide_C") {
+    return "bp_showselectglassguide";
+  }
+  return "bp_command";
 }
 
 }  // namespace
@@ -144,52 +170,78 @@ bool evaluate_condition(const Export& condition, const ConditionContext& context
   }
   std::string local_error;
   bool result = false;
-  bool handled = false;
   const std::string& cls = condition.class_name;
 
-  if (cls == "CBS_Condition_ArgBool") {
+  if (cls == "CBS_Condition_Bool") {
+    // Native 0x14448f650: movzx eax, byte [rcx+0x38]; ret. Value (raw bool)
+    // is the serialized field; bValue is the legacy alias used by older data.
+    const Json* value = condition.property("Value");
+    if (value == nullptr) {
+      value = condition.property("bValue");
+    }
+    if (value != nullptr && value->is_bool()) {
+      result = value->as_bool();
+    } else if (value != nullptr && value->is_integer()) {
+      result = value->as_int() != 0;
+    }
+  } else if (cls == "CBS_Condition_ArgBool") {
     const std::string key = property_string(condition, "Key");
     const auto it = context.bools.find(key);
     if (it == context.bools.end()) {
+      // Missing key falls back to the "<unknown>" sentinel and returns false.
       local_error = "ArgBool key not set: " + key;
       result = false;
     } else {
       result = it->second;
     }
-    handled = true;
   } else if (cls == "CBS_Condition_ArgInt") {
     const std::string key = property_string(condition, "Key");
     const auto it = context.ints.find(key);
+    int64_t actual = 0;
     if (it == context.ints.end()) {
+      // Missing key resolves the sentinel integer 0; the comparison still runs.
       local_error = "ArgInt key not set: " + key;
-      result = false;
     } else {
-      CompareOp op = CompareOp::Equal;
-      std::string op_error;
-      if (!parse_compare_op(condition, op, op_error)) {
-        local_error = op_error;
-        result = false;
-      } else {
-        const int64_t expected = property_int(condition, "Value", 0);
-        result = compare_int(it->second, op, expected);
-      }
+      actual = it->second;
     }
-    handled = true;
+    result = compare_with_condition_op(condition, actual,
+                                       property_int(condition, "Value", 0));
   } else if (cls == "CBS_Condition_ResultIndex") {
-    CompareOp op = CompareOp::Equal;
-    std::string op_error;
-    if (!parse_compare_op(condition, op, op_error)) {
-      local_error = op_error;
-      result = false;
+    result = compare_with_condition_op(condition, context.result_index,
+                                       property_int(condition, "Value", 1));
+  } else if (cls == "CBS_Condition_ResultTag") {
+    result = context.result_tag == condition_tag_value(condition);
+  } else if (cls == "CBS_Condition_ArgTag") {
+    const std::string key = property_string(condition, "Key");
+    const std::string expected = condition_tag_value(condition);
+    const auto it = context.strings.find(key);
+    if (it == context.strings.end()) {
+      // Recovered note: absent tag returns inverted bool (!(expected == None)).
+      result = !(expected == "None");
     } else {
-      // Inferred one-based option index default: WaitChoice result N matches
-      // cases with Value omitted (=1), 2, ... N against WaitChoice counts.
-      const int64_t expected = property_int(condition, "Value", 1);
-      result = compare_int(context.result_index, op, expected);
+      result = it->second == expected;
     }
-    handled = true;
+  } else if (cls == "CBS_Condition_Random") {
+    double probability = 0.5;
+    if (condition.has_property("Probability")) {
+      probability = property_number(condition, "Probability", 0.5);
+    } else if (condition.has_property("Value")) {
+      probability = property_number(condition, "Value", 0.5);
+    }
+    probability = clamp_unit(probability);
+    const uint32_t rand15 =
+        context.random15 ? (context.random15() & 0x7fffu) : 0u;
+    const double roll =
+        clamp_unit(static_cast<double>(rand15) * kRandomRollScale);
+    result = roll < probability;
+  } else if (cls == "BCS_ChobiCondition_DemoBuild") {
+    // Native 0x144d90f80 decodes the DemoBuild argument and then tail-jumps
+    // to the 3-byte `xor al,al; ret` leaf 0x144480680: always false.
+    result = false;
   } else {
-    // Host override for Chobi (or any custom) condition predicates.
+    // Remaining BCS Chobi conditions are host-provided game predicates; the
+    // callback returns the raw predicate and bNegate is applied below.
+    bool handled = false;
     if (context.evaluator) {
       const std::optional<bool> overridden =
           context.evaluator(cls, condition.properties);
@@ -198,54 +250,9 @@ bool evaluate_condition(const Export& condition, const ConditionContext& context
         handled = true;
       }
     }
-    if (!handled &&
-        (cls.rfind("BCS_ChobiCondition_", 0) == 0 ||
-         cls.find("Condition") != std::string::npos)) {
-      const std::string_view short_name = chobi_short_name(cls);
-      bool value = false;
-      if (lookup_string_or_short(context.bools, cls, short_name, value)) {
-        result = value;
-        handled = true;
-      } else {
-        const Json* value_property = condition.property("Value");
-        const Json* op_property = condition.property("Op");
-        if (value_property != nullptr && value_property->is_string()) {
-          std::string actual;
-          if (lookup_string_or_short(context.strings, cls, short_name,
-                                     actual)) {
-            const std::string expected = value_property->as_string();
-            result = (actual == expected) ||
-                     (after_colon(actual) == after_colon(expected));
-            handled = true;
-          } else {
-            local_error = "condition string input not set: " + cls;
-          }
-        } else {
-          int64_t actual_int = 0;
-          if (lookup_string_or_short(context.ints, cls, short_name,
-                                     actual_int)) {
-            if (value_property != nullptr || op_property != nullptr) {
-              CompareOp op = CompareOp::Equal;
-              std::string op_error;
-              if (!parse_compare_op(condition, op, op_error)) {
-                local_error = op_error;
-                result = false;
-              } else {
-                const int64_t expected = property_int(condition, "Value", 0);
-                result = compare_int(actual_int, op, expected);
-              }
-            } else {
-              result = (actual_int != 0);
-            }
-            handled = true;
-          } else {
-            local_error = "condition int/bool input not set: " + cls;
-          }
-        }
-      }
-    }
     if (!handled) {
-      if (local_error.empty()) {
+      result = false;
+      if (cls.rfind("BCS_ChobiCondition_", 0) != 0) {
         local_error = "unknown condition class: " + cls;
       }
     }
@@ -263,6 +270,9 @@ bool evaluate_condition(const Export& condition, const ConditionContext& context
 ScriptVm::ScriptVm(const ScriptLibrary& library, VmConfig config)
     : library_(&library), config_(config) {
   rng_state_ = config_.random_seed;
+  conditions_.random15 = [this]() {
+    return static_cast<uint32_t>(next_random() & 0x7fffu);
+  };
 }
 
 void ScriptVm::set_event_sink(EventSink sink) { sink_ = std::move(sink); }
@@ -280,10 +290,15 @@ bool ScriptVm::start(std::string_view script_path_or_alias) {
   waiting_tag_.clear();
   wait_reason_.clear();
   conditions_.result_index = 0;
+  conditions_.random15 = [this]() {
+    return static_cast<uint32_t>(next_random() & 0x7fffu);
+  };
   rng_state_ = config_.random_seed;
   next_event_sequence_ = 1;
   executed_commands_ = 0;
+  unknown_commands_ = 0;
   current_export_ = nullptr;
+  pending_timer_event_ = nullptr;
 
   if (script == nullptr) {
     status_ = VmStatus::Fault;
@@ -330,6 +345,11 @@ VmStatus ScriptVm::step(double dt_seconds) {
     wait_reason_.clear();
     choice_count_ = 0;
     waiting_tag_.clear();
+    if (pending_timer_event_) {
+      std::function<void()> callback = std::move(pending_timer_event_);
+      pending_timer_event_ = nullptr;
+      callback();
+    }
   }
   if (status_ != VmStatus::Running) {
     return status_;
@@ -676,6 +696,9 @@ ScriptVm::Flow ScriptVm::dispatch(const Export& export_value) {
   if (cls == "BCS_ChobiCommand_StartSearchMode") {
     return handle_start_search_mode(export_value);
   }
+  if (recovered::find_bp_program(cls) != nullptr) {
+    return handle_bp_command(export_value);
+  }
   if (const CommandHandlerSpec* handler = find_command_handler(cls);
       handler != nullptr) {
     if (handler->typed) {
@@ -687,6 +710,9 @@ ScriptVm::Flow ScriptVm::dispatch(const Export& export_value) {
 }
 
 ScriptVm::Flow ScriptVm::handle_if(const Export& export_value) {
+  // Recovered 0x14448e340: empty Conditions evaluate true; otherwise AND over
+  // the condition exports. The handler always pushes a nested frame for the
+  // chosen branch (ThenCommands / ElseCommands) and returns 1 (AL=1).
   bool condition_result = true;
   evaluate_condition_refs(property_refs(export_value, "Conditions"),
                           condition_result);
@@ -698,32 +724,32 @@ ScriptVm::Flow ScriptVm::handle_if(const Export& export_value) {
   if (script != nullptr) {
     std::vector<int> commands = property_refs(
         export_value, condition_result ? "ThenCommands" : "ElseCommands");
-    if (!commands.empty()) {
-      push_commands_frame(script, std::move(commands), false);
-    }
+    push_commands_frame(script, std::move(commands), false);
   }
   return Flow::Continue;
 }
 
 ScriptVm::Flow ScriptVm::handle_case(const Export& export_value) {
-  bool condition_result = true;
-  evaluate_condition_refs(property_refs(export_value, "Conditions"),
-                          condition_result);
-  if (condition_result) {
-    std::vector<int> commands = property_refs(export_value, "Commands");
-    const Script* script = current_frame_script();
-    if (script != nullptr && !commands.empty()) {
-      push_commands_frame(script, std::move(commands), false);
-    }
+  // Shared Execute 0x14448e150 (CBS_Command_Case): frame_push on FName
+  // "Commands" unconditionally, returns 1. Evaluates no Conditions; Switch
+  // 0x14448f070 evaluated the Case's Conditions before selecting it.
+  const recovered::CommandsFrameRequest request =
+      recovered::execute_case_or_weight(export_value);
+  const Script* script = current_frame_script();
+  if (script != nullptr) {
+    push_commands_frame(script, request.commands, false);
   }
   return Flow::Continue;
 }
 
 ScriptVm::Flow ScriptVm::handle_weight(const Export& export_value) {
-  std::vector<int> commands = property_refs(export_value, "Commands");
+  // Shared Execute 0x14448e150 (CBS_Command_Weight): frame_push on FName
+  // "Commands" unconditionally, returns 1. Reads no Weight value here.
+  const recovered::CommandsFrameRequest request =
+      recovered::execute_case_or_weight(export_value);
   const Script* script = current_frame_script();
-  if (script != nullptr && !commands.empty()) {
-    push_commands_frame(script, std::move(commands), false);
+  if (script != nullptr) {
+    push_commands_frame(script, request.commands, false);
   }
   return Flow::Continue;
 }
@@ -733,7 +759,6 @@ ScriptVm::Flow ScriptVm::handle_switch(const Export& export_value) {
   const std::vector<int> cases = property_refs(export_value, "Cases");
   int selected_index = -1;
   int selected_export = -1;
-  std::vector<int> selected_commands;
   if (script != nullptr) {
     for (std::size_t i = 0; i < cases.size(); ++i) {
       const Export* case_export = script->find_export(cases[i]);
@@ -742,13 +767,14 @@ ScriptVm::Flow ScriptVm::handle_switch(const Export& export_value) {
                        std::to_string(cases[i]));
         continue;
       }
+      // switch_case_match 0x14448e290: AND over the Case's Conditions; a
+      // Case with an empty Conditions array matches immediately.
       bool matched = true;
       evaluate_condition_refs(property_refs(*case_export, "Conditions"),
                               matched);
       if (matched) {
         selected_index = static_cast<int>(i);
         selected_export = cases[i];
-        selected_commands = property_refs(*case_export, "Commands");
         break;
       }
     }
@@ -761,8 +787,11 @@ ScriptVm::Flow ScriptVm::handle_switch(const Export& export_value) {
   payload.set("selected_export_index",
               Json(static_cast<int64_t>(selected_export)));
   emit_command_event("switch", export_value, std::move(payload));
-  if (script != nullptr && !selected_commands.empty()) {
-    push_commands_frame(script, std::move(selected_commands), false);
+  if (script != nullptr && selected_export >= 0) {
+    // SelectedCase frame holds the Case export; the Case handler then pushes
+    // its Commands frame (shared Execute 0x14448e150).
+    std::vector<int> selected_case = {selected_export};
+    push_commands_frame(script, std::move(selected_case), false);
   }
   return Flow::Continue;
 }
@@ -771,195 +800,155 @@ ScriptVm::Flow ScriptVm::handle_random(const Export& export_value) {
   const Script* script = current_frame_script();
   const std::vector<int> candidates =
       property_refs(export_value, "Candidates");
-  int selected_index = -1;
-  int selected_export = -1;
-  double selected_weight = 0.0;
-  bool uniform_fallback = false;
   const std::size_t count = candidates.size();
 
-  if (count > 0) {
-    std::vector<double> weights;
-    weights.reserve(count);
-    double total = 0.0;
-    for (int candidate_ref : candidates) {
-      const Export* weight_export =
-          script != nullptr ? script->find_export(candidate_ref) : nullptr;
-      double weight = weight_export != nullptr
-                          ? property_number(*weight_export, "Weight", 0.0)
-                          : 0.0;
-      if (!(weight > 0.0)) {
-        weight = 0.0;
-      }
-      weights.push_back(weight);
-      total += weight;
-    }
-    if (total > 0.0) {
-      const double roll = uniform01() * total;
-      double cumulative = 0.0;
-      selected_index = static_cast<int>(count) - 1;
-      for (std::size_t i = 0; i < count; ++i) {
-        cumulative += weights[i];
-        if (roll < cumulative) {
-          selected_index = static_cast<int>(i);
-          break;
-        }
-      }
-    } else {
-      // All serialized Weight values in the decoded b04 library are 0.0;
-      // fall back to deterministic uniform selection.
-      uniform_fallback = true;
-      selected_index =
-          static_cast<int>(next_random() % static_cast<uint64_t>(count));
-    }
-    selected_export = candidates[static_cast<std::size_t>(selected_index)];
-    selected_weight = weights[static_cast<std::size_t>(selected_index)];
-  } else {
-    add_diagnostic("Random command has no candidates: " + export_value.name);
+  recovered::RandomSelection selection;
+  if (script != nullptr) {
+    selection = recovered::execute_random(
+        export_value, *script, static_cast<uint32_t>(next_random()));
   }
 
   Json payload = make_base_payload(export_value);
   payload.set("candidate_count", Json(static_cast<int64_t>(count)));
-  payload.set("selected_index", Json(static_cast<int64_t>(selected_index)));
+  if (count == 0) {
+    add_diagnostic("Random command has no candidates: " + export_value.name);
+  }
+  payload.set("selected",
+              Json(selection.selected));
+  payload.set("selected_index",
+              Json(static_cast<int64_t>(selection.selected_ordinal)));
   payload.set("selected_export_index",
-              Json(static_cast<int64_t>(selected_export)));
-  payload.set("weight", Json(selected_weight));
-  payload.set("uniform_fallback", Json(uniform_fallback));
+              Json(static_cast<int64_t>(selection.selected_export_index)));
+  payload.set("weight", Json(selection.selected_weight));
+  payload.set("total_weight", Json(selection.total_weight));
+  payload.set("rand15", Json(static_cast<int64_t>(selection.rand15)));
+  payload.set("roll", Json(selection.roll));
+  payload.set("roll_clamped", Json(selection.roll_clamped));
   emit_command_event("random", export_value, std::move(payload));
 
-  if (script != nullptr && selected_export >= 0) {
-    const Export* weight_export = script->find_export(selected_export);
-    if (weight_export != nullptr) {
-      std::vector<int> commands =
-          property_refs(*weight_export, "Commands");
-      if (!commands.empty()) {
-        push_commands_frame(script, std::move(commands), false);
-      }
-    }
+  if (script != nullptr && selection.selected && selection.frame_pushed) {
+    // Execute 0x14448e6b0 appends the selected Weight command to
+    // SelectedCandidate and frame_push(cmd, FName "SelectedCandidate"). The
+    // Weight handler (shared Execute 0x14448e150) then pushes its Commands.
+    push_commands_frame(script, selection.frame_commands, false);
   }
   return Flow::Continue;
 }
 
 ScriptVm::Flow ScriptVm::handle_run_script(const Export& export_value) {
-  const Script* script = current_frame_script();
-  const std::string script_path =
-      instanced_property_summary(export_value, "Script");
-  const Script* target =
-      (library_ != nullptr && !script_path.empty())
-          ? library_->find(script_path)
-          : nullptr;
-  std::vector<int> sub_commands =
-      property_refs(export_value, "SubCommands");
-  Json payload = make_base_payload(export_value);
-  payload.set("script_path", Json(script_path));
-  payload.set("resolved", Json(target != nullptr));
-
-  if (target != nullptr) {
-    std::size_t depth = 0;
-    for (const Frame& frame : frames_) {
-      if (frame.top_level) {
-        ++depth;
-      }
+  const std::string raw_path = recovered::run_script_raw_target_path(export_value);
+  std::vector<std::string> call_chain;
+  call_chain.reserve(frames_.size());
+  for (const Frame& frame : frames_) {
+    if (frame.script != nullptr) {
+      call_chain.push_back(frame.script->asset_path);
     }
-    if (depth >= config_.max_call_depth) {
-      emit_command_event("run_script", export_value, std::move(payload));
-      fault("RunScript call depth exceeded");
+  }
+  const recovered::RunScriptState state =
+      recovered::run_script_state(std::move(call_chain),
+                                  config_.max_call_depth);
+  recovered::RunScriptDecision decision;
+  if (library_ != nullptr) {
+    decision = recovered::evaluate_run_script(export_value, *library_, state);
+  } else {
+    recovered::RunScriptState copy = state;
+    decision = recovered::evaluate_run_script(
+        export_value, copy, recovered::RunScriptResolver{});
+  }
+
+  Json payload = make_base_payload(export_value);
+  payload.set("script_path", Json(raw_path));
+  payload.set("status", Json(recovered::run_script_status_name(decision.status)));
+  payload.set("target_asset_path", Json(decision.target_asset_path));
+  payload.set("target_export_name", Json(decision.target_export_name));
+  payload.set("resolved", Json(decision.status == recovered::RunScriptStatus::Resolved));
+  payload.set("frame_pushed", Json(decision.frame_pushed));
+  payload.set("execute_return", Json(decision.execute_return));
+  if (!decision.diagnostic.empty()) {
+    payload.set("diagnostic", Json(decision.diagnostic));
+  }
+
+  if (decision.status != recovered::RunScriptStatus::Resolved) {
+    emit_command_event("run_script", export_value, std::move(payload));
+    // Recovered 0x14448eb60: log the exact diagnostic, return 0 and push NO
+    // frame; pump post_exec advances the containing frame.
+    add_diagnostic(decision.diagnostic);
+    if (config_.stop_on_missing_script) {
+      fault(decision.diagnostic);
       return Flow::Stop;
     }
-    payload.set("target_asset_path", Json(target->asset_path));
-    emit_command_event("run_script", export_value, std::move(payload));
-    if (script != nullptr && !sub_commands.empty()) {
-      push_commands_frame(script, std::move(sub_commands), false);
-    }
-    Frame frame;
-    frame.script = target;
-    frame.commands = target->execution_order;
-    frame.pc = 0;
-    frame.top_level = true;
-    frames_.push_back(std::move(frame));
-    Json::Object started;
-    started["script_path"] = Json(target->asset_path);
-    started["root_export_index"] = Json(target->root_export_index);
-    emit_event("script_started", target->asset_path, nullptr,
-               Json(std::move(started)));
     return Flow::Continue;
   }
 
+  const Script* target =
+      library_ != nullptr
+          ? recovered::find_script_exact(*library_, decision.target_asset_path)
+          : nullptr;
+  if (target == nullptr) {
+    // Defensive: a Compiled decision always resolves to an exact library
+    // script through make_library_run_script_target.
+    payload.set("resolved", Json(false));
+    emit_command_event("run_script", export_value, std::move(payload));
+    add_diagnostic(recovered::kRunScriptDiagnosticAssetUnresolved);
+    return Flow::Continue;
+  }
+  payload.set("asset_version", Json(static_cast<int64_t>(decision.asset_version)));
   emit_command_event("run_script", export_value, std::move(payload));
-  add_diagnostic("RunScript target not found: " + script_path);
-  if (script != nullptr && !sub_commands.empty()) {
-    push_commands_frame(script, std::move(sub_commands), false);
-  }
-  if (config_.stop_on_missing_script) {
-    fault("RunScript target not found: " + script_path);
-    return Flow::Stop;
-  }
+
+  Frame frame;
+  frame.script = target;
+  frame.commands = decision.sub_commands;
+  frame.pc = 0;
+  frame.top_level = true;
+  frames_.push_back(std::move(frame));
+  Json::Object started;
+  started["script_path"] = Json(target->asset_path);
+  started["root_export_index"] = Json(target->root_export_index);
+  emit_event("script_started", target->asset_path, nullptr,
+             Json(std::move(started)));
   return Flow::Continue;
 }
 
 ScriptVm::Flow ScriptVm::handle_jump(const Export& export_value) {
   const Script* script = current_frame_script();
-  const std::string label = property_string(export_value, "Label");
-  int target_index = -1;
-  const Json* target_path = export_value.property("TargetPath");
-  if (target_path != nullptr && target_path->is_array() &&
-      !target_path->as_array().empty()) {
-    const Json& last = target_path->as_array().back();
-    if (last.is_object()) {
-      const Json* index_value = last.find("Index");
-      if (index_value != nullptr && index_value->is_integer()) {
-        target_index = static_cast<int>(index_value->as_int());
-      }
-    }
+  if (script == nullptr) {
+    return Flow::Continue;
   }
-  if (script != nullptr &&
-      (target_index < 0 ||
-       target_index >= static_cast<int>(script->execution_order.size()))) {
-    target_index = -1;
-    for (std::size_t i = 0; i < script->execution_order.size(); ++i) {
-      const Export* candidate =
-          script->find_export(script->execution_order[i]);
-      if (candidate != nullptr &&
-          candidate->class_name == "CBS_Command_Label" &&
-          property_string(*candidate, "Name") == label) {
-        target_index = static_cast<int>(i);
-        break;
-      }
-    }
-  }
-  const bool resolved =
-      script != nullptr && target_index >= 0 &&
-      target_index < static_cast<int>(script->execution_order.size());
+  // Register + post_exec jump handler modelled by recovered::resolve_jump.
+  const recovered::JumpExecuteResult exec =
+      recovered::execute_jump(export_value, true);
+  const recovered::JumpResolution resolution =
+      recovered::resolve_jump(export_value, *script, true);
   Json payload = make_base_payload(export_value);
-  payload.set("label", Json(label));
-  payload.set("target_index", Json(static_cast<int64_t>(target_index)));
-  payload.set("resolved", Json(resolved));
-  if (!resolved) {
-    emit_command_event("jump", export_value, std::move(payload));
-    add_diagnostic("Jump target not found: " + label);
-    return Flow::Continue;
-  }
-
-  int top_frame = -1;
-  for (std::size_t i = frames_.size(); i-- > 0;) {
-    if (frames_[i].top_level) {
-      top_frame = static_cast<int>(i);
-      break;
-    }
-  }
-  bool backward = property_bool(export_value, "bBackward", false);
-  if (top_frame >= 0 &&
-      target_index < static_cast<int>(frames_[static_cast<std::size_t>(top_frame)].pc)) {
-    backward = true;
-  }
-  payload.set("backward", Json(backward));
+  payload.set("label", Json(resolution.jump.label));
+  payload.set("registered", Json(exec.registered));
+  payload.set("resolved", Json(resolution.resolved));
+  payload.set("target_execution_index",
+              Json(static_cast<int64_t>(resolution.target_execution_index)));
+  payload.set("target_export_index",
+              Json(static_cast<int64_t>(resolution.target_export_index)));
+  payload.set("target_index",
+              Json(static_cast<int64_t>(resolution.resolved
+                                            ? resolution.root_cursor
+                                            : resolution.target_execution_index)));
+  payload.set("root_cursor", Json(static_cast<int64_t>(resolution.root_cursor)));
+  payload.set("backward", Json(resolution.backward));
   emit_command_event("jump", export_value, std::move(payload));
-  if (top_frame < 0) {
-    add_diagnostic("Jump outside top-level frame");
+
+  if (!resolution.resolved) {
+    add_diagnostic("Jump target not found: " + resolution.jump.label);
     return Flow::Continue;
   }
-  frames_.resize(static_cast<std::size_t>(top_frame) + 1);
-  frames_[static_cast<std::size_t>(top_frame)].pc =
-      static_cast<std::size_t>(target_index);
+  // jump_handler 0x144488c50 unwinds nested frames and callbacks, then
+  // installs the relocated root frame for the current script's root Commands.
+  Frame relocated;
+  relocated.script = script;
+  relocated.commands = resolution.root_commands;
+  relocated.pc = static_cast<std::size_t>(resolution.root_cursor);
+  relocated.top_level = true;
+  frames_.clear();
+  frames_.push_back(std::move(relocated));
+  current_export_ = nullptr;
   return Flow::Continue;
 }
 
@@ -1066,18 +1055,25 @@ ScriptVm::Flow ScriptVm::handle_wait_event(const Export& export_value) {
 
 ScriptVm::Flow ScriptVm::handle_wait_seconds(const Export& export_value,
                                              const char* kind) {
-  double seconds = property_number(export_value, "Seconds", 0.0);
-  if (!(seconds > 0.0)) {
-    const double max_wait =
-        property_number(export_value, "MaxWaitSeconds", 0.0);
-    if (max_wait > 0.0) {
-      seconds = max_wait;
-    }
-  }
+  // Recovered CBS_Command_Wait Execute 0x14448f1f0 / wait_helper 0x144486710
+  // reads only the float32 Seconds field (cmd+0x80, ctor default 0.0f).
+  // WaitScriptTime / WaitMovieTime likewise serialize Seconds; no wait
+  // handler ever reads the latent wait-cap field. execute_wait enforces the
+  // recovered float32 narrowing, negative clamp and aborting zeroing.
+  const recovered::WaitExecution execution =
+      recovered::execute_wait(export_value, true, false);
   Json payload = make_base_payload(export_value);
-  payload.set("seconds", Json(seconds));
+  payload.set("category", Json("wait"));
+  payload.set("seconds", Json(static_cast<double>(execution.seconds)));
+  payload.set("scheduled_delay", Json(execution.scheduled_delay));
+  payload.set("execute_return", Json(execution.execute_return));
+  payload.set("wait_flag_set", Json(execution.wait_flag_set));
+  payload.set("timer_scheduled", Json(execution.timer_scheduled));
+  payload.set("clamped_negative", Json(execution.clamped_negative));
+  payload.set("forced_zero_by_aborting", Json(execution.forced_zero_by_aborting));
+  payload.set("reads_only_seconds", Json(true));
   emit_command_event(kind, export_value, std::move(payload));
-  return enter_timer_wait(seconds);
+  return enter_timer_wait(execution.scheduled_delay);
 }
 
 ScriptVm::Flow ScriptVm::handle_external(const Export& export_value,
@@ -1195,6 +1191,186 @@ ScriptVm::Flow ScriptVm::handle_start_search_mode(const Export& export_value) {
   return Flow::Continue;
 }
 
+void ScriptVm::emit_bp_event(const Export& export_value,
+                             const recovered::BpExecutionResult& result,
+                             const recovered::BpExecutionContext& context,
+                             bool latent_stage) {
+  const recovered::BpProgram* program = result.program;
+  const bool include_latent_fields = latent_stage || result.completes_synchronously;
+  const bool latent_pending = !latent_stage && result.latent_delay_scheduled &&
+                              !result.completes_synchronously &&
+                              result.latent_resume_ran;
+
+  Json payload = make_base_payload(export_value);
+  payload.set("category", Json("ui"));
+  if (program != nullptr) {
+    payload.set("program_package", Json(program->package_short));
+    payload.set("entry_offset",
+                Json(static_cast<int64_t>(program->entry_offset)));
+    payload.set("ubergraph_expr_count",
+                Json(static_cast<int64_t>(program->ubergraph_expr_count)));
+    payload.set("parent_execute_call", Json(program->parent_execute_call));
+    payload.set("finish_call", Json(program->finish_call));
+    payload.set("widget_class", Json(program->widget_class));
+    payload.set("select_glass_property", Json(program->select_glass_property));
+    Json::Array call_sequence;
+    for (const char* step : program->call_sequence) {
+      call_sequence.push_back(Json(step != nullptr ? step : ""));
+    }
+    payload.set("call_sequence", Json(std::move(call_sequence)));
+    Json::Array program_steps;
+    for (const recovered::BpStep& step : program->steps) {
+      Json::Object entry;
+      entry["pc"] = Json(static_cast<int64_t>(step.pc));
+      entry["op"] = Json(step.op != nullptr ? step.op : "");
+      entry["latent_resume"] = Json(step.latent_resume);
+      program_steps.push_back(Json(std::move(entry)));
+    }
+    payload.set("program_steps", Json(std::move(program_steps)));
+  }
+
+  payload.set("execute_return", Json(result.execute_return));
+  payload.set("completes_synchronously", Json(result.completes_synchronously));
+  payload.set("parent_execute_called", Json(result.parent_execute_called));
+  payload.set("parent_finish_execute_called",
+              Json(result.parent_finish_execute_called));
+  payload.set("array_is_not_empty_guarded",
+              Json(result.array_is_not_empty_guarded));
+  payload.set("array_is_not_empty", Json(result.array_is_not_empty));
+  payload.set("array_get_unguarded", Json(result.array_get_unguarded));
+  payload.set("array_get_out_of_bounds", Json(result.array_get_out_of_bounds));
+  payload.set("widget_action_invoked", Json(result.widget_action_invoked));
+  payload.set("widget_action",
+              Json(recovered::bp_widget_action_name(result.widget_action)));
+  payload.set("widget_action_id",
+              Json(static_cast<int64_t>(
+                  static_cast<int>(result.widget_action))));
+  payload.set("select_glass_property_read",
+              Json(result.select_glass_property_read));
+  payload.set("select_glass_property_valid",
+              Json(result.select_glass_property_valid));
+  payload.set("latent_delay_scheduled", Json(result.latent_delay_scheduled));
+  payload.set("delay_seconds", Json(result.delay_seconds));
+  payload.set("delay_linkage", Json(static_cast<int64_t>(result.delay_linkage)));
+  payload.set("latent_resume_pending", Json(latent_pending));
+  payload.set("latent_resume_ran", Json(latent_stage));
+  payload.set("latent_resume_pc",
+              Json(static_cast<int64_t>(
+                  (latent_stage || latent_pending) ? result.latent_resume_pc
+                                                   : -1)));
+  payload.set("world_subsystem_resolved",
+              Json(include_latent_fields ? result.world_subsystem_resolved
+                                         : false));
+  payload.set("game_instance_subsystem_resolved",
+              Json(include_latent_fields
+                       ? result.game_instance_subsystem_resolved
+                       : false));
+  payload.set("reward_computed",
+              Json(include_latent_fields ? result.reward_computed : false));
+  payload.set("reward",
+              Json(include_latent_fields ? result.reward : int64_t{0}));
+  payload.set("add_coin_invoked",
+              Json(include_latent_fields ? result.add_coin_invoked : false));
+  payload.set("coin_balance_delta",
+              Json(include_latent_fields ? result.coin_balance_delta
+                                         : int64_t{0}));
+
+  Json::Array executed_pcs;
+  const std::vector<int>& pc_list =
+      latent_stage ? result.latent_pcs : result.executed_pcs;
+  for (int pc : pc_list) {
+    executed_pcs.push_back(Json(static_cast<int64_t>(pc)));
+  }
+  payload.set("executed_pcs", Json(std::move(executed_pcs)));
+
+  Json::Array latent_pcs;
+  if (latent_stage) {
+    for (int pc : result.latent_pcs) {
+      latent_pcs.push_back(Json(static_cast<int64_t>(pc)));
+    }
+  }
+  payload.set("latent_pcs", Json(std::move(latent_pcs)));
+
+  Json::Array scheduled_latent_pcs;
+  if (!latent_stage && latent_pending) {
+    for (int pc : result.latent_pcs) {
+      scheduled_latent_pcs.push_back(Json(static_cast<int64_t>(pc)));
+    }
+  }
+  payload.set("scheduled_latent_pcs", Json(std::move(scheduled_latent_pcs)));
+
+  Json::Array steps;
+  for (const recovered::BpEvent& event : result.events) {
+    if (event.latent_resume != latent_stage) {
+      continue;
+    }
+    Json::Object entry;
+    entry["kind"] = Json(recovered::bp_event_kind_name(event.kind));
+    entry["pc"] = Json(static_cast<int64_t>(event.pc));
+    entry["latent_resume"] = Json(event.latent_resume);
+    entry["detail"] = Json(event.detail);
+    steps.push_back(Json(std::move(entry)));
+  }
+  payload.set("step_count", Json(static_cast<int64_t>(steps.size())));
+  payload.set("steps", Json(std::move(steps)));
+
+  Json::Object host_context;
+  host_context["main_game_widget_count"] =
+      Json(static_cast<int64_t>(context.main_game_widget_count));
+  host_context["select_glass_guide_valid"] =
+      Json(context.select_glass_guide_valid);
+  host_context["world_subsystem_available"] =
+      Json(context.world_subsystem_available);
+  host_context["game_instance_subsystem_available"] =
+      Json(context.game_instance_subsystem_available);
+  host_context["victory_coin_reward"] = Json(context.victory_coin_reward);
+  payload.set("host_context", Json(std::move(host_context)));
+
+  emit_command_event(bp_event_kind_for_class(export_value.class_name),
+                     export_value, std::move(payload));
+}
+
+ScriptVm::Flow ScriptVm::handle_bp_command(const Export& export_value) {
+  const std::string& cls = export_value.class_name;
+  const recovered::BpProgram* program = recovered::find_bp_program(cls);
+  if (program == nullptr) {
+    return handle_generic(export_value);
+  }
+  // Host context defaults model the isolated runtime with no WB_MainGame_C
+  // widgets, valid SelectGlassGuide object, available subsystems and a zero
+  // victory-coin reward. execute_bp_program then models the exact decoded
+  // Kismet step sequence and event decisions for that context.
+  const recovered::BpExecutionContext context;
+  const recovered::BpExecutionResult result =
+      recovered::execute_bp_program(cls, context);
+  if (!result.known_class) {
+    add_diagnostic("BP program unavailable for " + cls);
+    return handle_generic(export_value);
+  }
+  // Synchronous Execute path (all 4 classes call Parent Execute, enumerate
+  // widgets, take the guarded/unguarded branch and call Pop/Out/StartIn/
+  // StartOut when the target widget exists). AddCoinBattleWin then suspends
+  // on KismetSystemLibrary:Delay(0.5) at pc 346 and resumes at linkage pc 26.
+  emit_bp_event(export_value, result, context, false);
+  if (result.latent_delay_scheduled && !result.completes_synchronously &&
+      result.latent_resume_ran) {
+    const Export* export_ptr = &export_value;
+    const recovered::BpExecutionContext context_copy = context;
+    const recovered::BpExecutionResult result_copy = result;
+    pending_timer_event_ = [this, export_ptr, result_copy, context_copy]() {
+      emit_bp_event(*export_ptr, result_copy, context_copy, true);
+    };
+    const Flow flow = enter_timer_wait(result.delay_seconds);
+    if (flow == Flow::Continue) {
+      std::function<void()> callback = std::move(pending_timer_event_);
+      pending_timer_event_ = nullptr;
+      callback();
+    }
+    return flow;
+  }
+  return Flow::Continue;
+}
+
 ScriptVm::Flow ScriptVm::handle_typed_command(
     const Export& export_value, const CommandHandlerSpec& handler) {
   Json payload = make_base_payload(export_value);
@@ -1255,13 +1431,22 @@ ScriptVm::Flow ScriptVm::apply_wait_if_requested(const Export& export_value) {
 
 ScriptVm::Flow ScriptVm::handle_generic(const Export& export_value,
                                         const CommandHandlerSpec* spec) {
+  ++unknown_commands_;
   Json payload = make_base_payload(export_value);
-  if (spec != nullptr) {
-    payload.set("category", Json(spec->category));
-    payload.set("schema_mapped", Json(false));
-    payload.set("unknown_reason", Json(spec->reason));
-  }
+  // Explicit unknown-command contract (task p70): every generic event carries
+  // category/schema_mapped/unknown_reason, both for the 4 catalogued
+  // BP_ChobiCommand_*_C classes (spec != nullptr) and for unlisted classes.
+  payload.set("category", Json(spec != nullptr ? spec->category : "unknown"));
+  payload.set("schema_mapped", Json(false));
+  payload.set("unknown_reason",
+              Json(spec != nullptr
+                       ? std::string(spec->reason)
+                       : std::string("command class not in decoded handler catalog")));
   emit_command_event("command", export_value, std::move(payload));
+  if (config_.strict_unknown_commands) {
+    fault("unknown command class: " + export_value.class_name);
+    return Flow::Stop;
+  }
   return apply_wait_if_requested(export_value);
 }
 

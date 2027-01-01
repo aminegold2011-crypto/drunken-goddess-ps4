@@ -1,0 +1,29 @@
+{
+  "description": "p89 audit-only port replay probe: dg_runtime host driven by the curated keyboard input ticks of original golden p49.boot_title (ENTER@43536, SPACE@98124), 102399 ticks at tick_rate=1000, null render backend. NOT a gate golden; header source=port.",
+  "extra_args": [
+    "--backend=null"
+  ],
+  "height": 90,
+  "id": "p89.port.p49_boot_title",
+  "producer": "dg-runtime",
+  "scenario": "p89_port_p49_boot_title",
+  "schema": "dg-parity-replay-v1",
+  "screens": [
+    "boot",
+    "title",
+    "gameplay"
+  ],
+  "script_lines": [
+    "idle 43536",
+    "keys enter",
+    "keys none",
+    "idle 54586",
+    "keys space",
+    "keys none",
+    "idle 4273"
+  ],
+  "tick_rate": 1000,
+  "ticks": 102399,
+  "timeout_s": 120,
+  "width": 160
+}

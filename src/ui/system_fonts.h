@@ -1,8 +1,9 @@
 // Host-side system font discovery for tests and the sample renderer.
 //
-// Tests/demos never bundle or require original game fonts: they use a
-// system-installed TrueType font when available (override with DG_UI_FONT_*)
-// and the embedded 5x7 bitmap fallback otherwise.
+// Tests/demos never bundle or require original game fonts: they use
+// system-installed TrueType/OpenType fonts (override with DG_UI_FONT_*).
+// There is no embedded fallback font: callers that get an empty font set must
+// report the missing fonts explicitly instead of drawing substitute glyphs.
 #pragma once
 
 #include <string>

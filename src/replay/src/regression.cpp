@@ -12,12 +12,12 @@
 #include <vector>
 
 #include "core/game_loop.h"
-#include "core/placeholder_states.h"
 #include "core/state_machine.h"
 #include "dg/replay/harness.hpp"
 #include "dg/replay/player.hpp"
 #include "dg/replay/replay_codec.hpp"
 #include "dg/replay/sha256.hpp"
+#include "gameplay/boot_sequence.h"
 #include "text/json_lite.h"
 
 #ifdef DG_REPLAY_HAVE_AVSYNC
@@ -478,21 +478,21 @@ GoldenEntryResult verify_replay_entry(const GoldenManifest& manifest, const Gold
     }
 
     if (!entry.regenerate.empty()) {
-        if (entry.regenerate != "placeholder_demo") {
+        if (entry.regenerate != kBootFlowScenario) {
             result.live_record_ok = false;
             result.failures.push_back("unsupported regenerate mode '" + entry.regenerate + "'");
         } else {
-            DemoRecordResult live = record_placeholder_demo(entry.scenario);
+            BootFlowRecordResult live = record_boot_flow_scenario(entry.scenario);
             if (!live.ok) {
                 result.live_record_ok = false;
-                result.failures.push_back("live placeholder demo recording failed: " + live.error);
+                result.failures.push_back("live boot flow recording failed: " + live.error);
             } else {
                 const std::string live_json = encode_replay_json(live.data);
                 if (live_json != text_value) {
                     result.live_record_ok = false;
                     result.failures.push_back(
                         "committed replay JSON is not byte-identical to live "
-                        "record_placeholder_demo output");
+                        "record_boot_flow_scenario output");
                 }
                 if (live.live_trace_hash != entry.expected_hash) {
                     result.live_record_ok = false;
@@ -504,7 +504,7 @@ GoldenEntryResult verify_replay_entry(const GoldenManifest& manifest, const Gold
         }
     }
 
-    ReplayRunResult run = run_placeholder_replay_data(data);
+    ReplayRunResult run = run_boot_flow_replay_data(data);
     result.actual_hash = run.actual_hash;
     result.replay_metrics = run.metrics;
     if (capture_output) {
@@ -547,7 +547,7 @@ GoldenEntryResult verify_replay_entry(const GoldenManifest& manifest, const Gold
             const std::string json_a = encode_replay_json(data, &json_error_a);
             const std::string json_b = encode_replay_json(binary_loaded.data, &json_error_b);
             const std::vector<std::uint8_t> binary_b = encode_replay_binary(binary_loaded.data);
-            const ReplayRunResult binary_run = run_placeholder_replay_data(binary_loaded.data);
+            const ReplayRunResult binary_run = run_boot_flow_replay_data(binary_loaded.data);
             if (json_a.empty() || json_b.empty() || json_a != json_b) {
                 result.failures.push_back(
                     "binary roundtrip changed replay JSON (json encode errors: '" +
@@ -662,19 +662,20 @@ public:
 
 } // namespace
 
-ReplayRunResult run_placeholder_replay_data(const ReplayData& data) {
+ReplayRunResult run_boot_flow_replay_data(const ReplayData& data) {
     ReplayRunResult result;
     result.expected_hash = data.header.expected_trace_hash;
-    auto ctx = std::make_shared<core::placeholder::PlaceholderContext>();
     core::StateMachine machine;
-    core::placeholder::install_placeholder_boot(machine, ctx);
-    ReplayPlayer player(data, machine);
+    auto flow = std::make_unique<gameplay::boot::BootFlow>();
+    flow->install(machine);
+    ReplayPlayer player(data, machine, boot_flow_input_bridge);
     if (!player.ok()) {
         result.error = player.error();
         return result;
     }
 
     const bool played = player.play();
+    (void)flow;
     result.actual_hash = player.trace_hash();
     result.hash_matches = player.hash_matches();
     result.trace_text = player.trace().text();
@@ -965,9 +966,10 @@ GoldenLoadResult parse_golden_manifest(std::string_view text_value,
             }
             entry.input = input_value;
             if (has_regenerate) {
-                if (regenerate_value != "placeholder_demo") {
+                if (regenerate_value != kBootFlowScenario) {
                     result.error = ctx + ": unsupported regenerate mode '" +
-                                   regenerate_value + "' (expected 'placeholder_demo')";
+                                   regenerate_value + "' (expected '" +
+                                   std::string(kBootFlowScenario) + "')";
                     return result;
                 }
                 entry.regenerate = regenerate_value;
@@ -1119,10 +1121,10 @@ GoldenUpdateSummary update_golden_corpus(const std::string& manifest_path,
             }
             ReplayData data;
             std::string canonical_json;
-            if (entry.regenerate == "placeholder_demo") {
-                DemoRecordResult recorded = record_placeholder_demo(entry.scenario);
+            if (entry.regenerate == kBootFlowScenario) {
+                BootFlowRecordResult recorded = record_boot_flow_scenario(entry.scenario);
                 if (!recorded.ok) {
-                    summary.error = entry_ctx + "live placeholder demo recording failed: " +
+                    summary.error = entry_ctx + "live boot flow recording failed: " +
                                     recorded.error;
                     return summary;
                 }
@@ -1146,12 +1148,12 @@ GoldenUpdateSummary update_golden_corpus(const std::string& manifest_path,
                 data = std::move(decoded.data);
             }
 
-            ReplayRunResult run = run_placeholder_replay_data(data);
+            ReplayRunResult run = run_boot_flow_replay_data(data);
             if (!run.ok) {
                 summary.error = entry_ctx + "replay failed: " + run.error;
                 return summary;
             }
-            if (entry.regenerate == "placeholder_demo") {
+            if (entry.regenerate == kBootFlowScenario) {
                 const std::string& live_hash = data.header.expected_trace_hash;
                 if (!live_hash.empty() && live_hash != run.actual_hash) {
                     summary.error = entry_ctx +

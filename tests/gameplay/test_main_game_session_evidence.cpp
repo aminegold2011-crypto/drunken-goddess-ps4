@@ -304,6 +304,10 @@ DG_TEST(r15_evidence_transition_table_matches_b05_json) {
     int confirmed = 0;
     int mixed = 0;
     int hypothesized = 0;
+    int spec_confirmed = 0;
+    int spec_partial = 0;
+    int spec_blocked = 0;
+    int spec_dev = 0;
     std::set<std::string> ids;
     const std::size_t count =
         array.size() < transition_specs().size() ? array.size() : transition_specs().size();
@@ -313,6 +317,9 @@ DG_TEST(r15_evidence_transition_table_matches_b05_json) {
         DG_CHECK_EQ(std::string(spec.id), must_str(jt, "id"));
         DG_CHECK_EQ(std::string(spec.from), must_str(jt, "from"));
         DG_CHECK_EQ(std::string(spec.to), must_str(jt, "to"));
+        // trigger/condition/evidence remain the immutable b05 evidence text
+        // (analysis/gameplay/state_machine.json is p05-provenance pinned);
+        // the recovered p05 status lives in spec.confidence/hook.
         DG_CHECK_EQ(std::string(spec.trigger), must_str(jt, "trigger"));
         DG_CHECK_EQ(std::string(spec.condition), must_str(jt, "condition"));
         DG_CHECK_EQ(std::string(spec.evidence), joined_evidence(jt));
@@ -321,22 +328,43 @@ DG_TEST(r15_evidence_transition_table_matches_b05_json) {
         DG_CHECK(ids.insert(std::string(spec.id)).second);
 
         const std::string confidence = must_str(jt, "confidence");
-        TransitionConfidence expected = TransitionConfidence::Hypothesized;
+        TransitionConfidence b05_expected = TransitionConfidence::Hypothesized;
         if (confidence == "confirmed") {
-            expected = TransitionConfidence::Confirmed;
+            b05_expected = TransitionConfidence::Confirmed;
             ++confirmed;
         } else if (confidence == "hypothesized") {
-            expected = TransitionConfidence::Hypothesized;
+            b05_expected = TransitionConfidence::Hypothesized;
             ++hypothesized;
         } else if (confidence.find("confirmed") != std::string::npos &&
                    confidence.find("hypothesized") != std::string::npos) {
-            expected = TransitionConfidence::ConfirmedCallHypothesizedCondition;
+            b05_expected = TransitionConfidence::ConfirmedCallHypothesizedCondition;
             ++mixed;
         } else {
             dg::test::report_failure(__FILE__, __LINE__,
                                      std::string("unexpected confidence: ") + confidence);
         }
+        // p05 recovered statuses supersede the b05 confidence for 12 rows.
+        TransitionConfidence expected = b05_expected;
+        const std::string id(spec.id);
+        if (id == "T12") {
+            expected = TransitionConfidence::ConfirmedCallPartialGuard;
+        } else if (id == "T29") {
+            expected = TransitionConfidence::BlockedReclassified;
+        } else if (id == "G13") {
+            expected = TransitionConfidence::ConfirmedDevPath;
+        } else if (id == "T06" || id == "T08" || id == "T10" || id == "T19" ||
+                   id == "T23" || id == "T24" || id == "T25" || id == "T27" ||
+                   id == "G09") {
+            expected = TransitionConfidence::Confirmed;
+        }
         DG_CHECK(spec.confidence == expected);
+        switch (spec.confidence) {
+        case TransitionConfidence::Confirmed: ++spec_confirmed; break;
+        case TransitionConfidence::ConfirmedCallPartialGuard: ++spec_partial; break;
+        case TransitionConfidence::BlockedReclassified: ++spec_blocked; break;
+        case TransitionConfidence::ConfirmedDevPath: ++spec_dev; break;
+        default: break;
+        }
         DG_CHECK(spec.from_state == state_index_from_id(spec.from));
         DG_CHECK(spec.to_state == state_index_from_id(spec.to));
 
@@ -352,6 +380,11 @@ DG_TEST(r15_evidence_transition_table_matches_b05_json) {
     DG_CHECK_EQ(confirmed, 31);
     DG_CHECK_EQ(mixed, 5);
     DG_CHECK_EQ(hypothesized, 6);
+    // p05 recovered status counts (39/1/1/1).
+    DG_CHECK_EQ(spec_confirmed, 39);
+    DG_CHECK_EQ(spec_partial, 1);
+    DG_CHECK_EQ(spec_blocked, 1);
+    DG_CHECK_EQ(spec_dev, 1);
     DG_CHECK(find_transition("NOPE") == nullptr);
     DG_CHECK(find_transition("T20") != nullptr);
     if (find_transition("T20") != nullptr) {
@@ -360,7 +393,11 @@ DG_TEST(r15_evidence_transition_table_matches_b05_json) {
     }
     if (find_transition("T24") != nullptr) {
         DG_CHECK(find_transition("T24")->to_state == StateIndex::Count);
-        DG_CHECK(find_transition("T24")->hook == "policy.bust_player_decision + SearchModeService::start");
+        DG_CHECK_EQ(std::string(find_transition("T24")->hook),
+                    std::string("EqualEqual_IntInt(GetLP,0)==false -> "
+                                "RunScriptAsync(CS_Battle_Lose) -> CoinFlipResult=false -> "
+                                "SearchModeService::start(false,false)@3867 -> "
+                                "K2_EndAbility@1988"));
     }
     if (find_transition("T17") != nullptr) {
         DG_CHECK(find_transition("T17")->from_state == StateIndex::FirstCheers);
@@ -428,6 +465,15 @@ DG_TEST(r15_names_enums_and_state_factories) {
         std::string("confirmed_call/hypothesized_condition"));
     DG_CHECK_EQ(std::string(transition_confidence_name(TransitionConfidence::Hypothesized)),
                 std::string("hypothesized"));
+    DG_CHECK_EQ(std::string(transition_confidence_name(
+                    TransitionConfidence::ConfirmedCallPartialGuard)),
+                std::string("confirmed_call_partial_guard"));
+    DG_CHECK_EQ(std::string(transition_confidence_name(
+                    TransitionConfidence::BlockedReclassified)),
+                std::string("blocked_reclassified"));
+    DG_CHECK_EQ(std::string(transition_confidence_name(
+                    TransitionConfidence::ConfirmedDevPath)),
+                std::string("confirmed_dev_path"));
 
     DG_CHECK_EQ(std::string(map_entry_mode_name(MapEntryMode::NewGame)),
                 std::string("NewGame"));
@@ -484,6 +530,51 @@ DG_TEST(r15_names_enums_and_state_factories) {
     DG_CHECK_EQ(std::string(event_type_name(session_events::kGameOverTitle)),
                 std::string("GameOver.Title"));
     DG_CHECK_EQ(std::string(event_type_name(session_events::kReroll)), std::string("Reroll"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kCoinFlipPressed)),
+                std::string("BustPlayer.CoinFlip.Pressed"));
+    // Cross-branch event-id uniqueness guard (a57 integration review): session
+    // events must not alias each other or the reused core menu events. 1022 is
+    // intentionally unused here (reserved for F5 kGameOverSkipGrowth), so the
+    // coin-flip press lives at 1023.
+    {
+        const dg::core::EventType ids[] = {
+            session_events::kShuffleStart,
+            session_events::kShuffleEnd,
+            session_events::kSkillMovieEnd,
+            session_events::kGlassSelected,
+            session_events::kGlassSelectedFam,
+            session_events::kGlassReturnToDeck,
+            session_events::kTurnEnd,
+            session_events::kDrank,
+            session_events::kCoinFlipFinish,
+            session_events::kCoolOffFinish,
+            session_events::kSkillItemHovered,
+            session_events::kSkillItemUnHovered,
+            session_events::kSkillItemSelected,
+            session_events::kInputNext,
+            session_events::kInputDown,
+            session_events::kInputUp,
+            session_events::kInputRight,
+            session_events::kInputLeft,
+            session_events::kInputInteract,
+            session_events::kGameOverRetry,
+            session_events::kGameOverTitle,
+            session_events::kReroll,
+            session_events::kCoinFlipPressed,
+            session_events::kConfirm,
+            session_events::kCancel,
+            session_events::kPause,
+            session_events::kQuit,
+        };
+        constexpr std::size_t count = sizeof(ids) / sizeof(ids[0]);
+        for (std::size_t i = 0; i < count; ++i) {
+            for (std::size_t j = i + 1; j < count; ++j) {
+                DG_CHECK(ids[i] != ids[j]);
+            }
+        }
+        DG_CHECK_EQ(session_events::kCoinFlipPressed,
+                    static_cast<dg::core::EventType>(1023));
+    }
     DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kAppQuit)),
                 std::string("App.Quit"));
     DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kMenuConfirm)),
@@ -614,7 +705,11 @@ DG_TEST(r15_memory_services) {
 
         progress.set_lp(1);
         progress.set_run_alcohol_consumed(9);
-        progress.mark_fam_won();
+        // Original 0x144e0d530: first MarkFamWon sets bFamWon (+0x1b8) and
+        // returns TRUE; a second call sees it set and returns FALSE.
+        DG_CHECK(progress.mark_fam_won());
+        DG_CHECK(progress.fam_won());
+        DG_CHECK(!progress.mark_fam_won());
         progress.reset_progress_for_new_game();
         DG_CHECK_EQ(progress.get_lp(), 4);
         DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
@@ -708,51 +803,136 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     SessionContext ctx;
     ctx.progress = progress;
     const SessionPolicies policies = default_session_policies();
-    DG_CHECK(policies.should_launch_cheer && policies.should_launch_cheer(ctx));
-    DG_CHECK(policies.player_glass_reselect && !policies.player_glass_reselect(ctx));
-    DG_CHECK(policies.both_glass_selected && policies.both_glass_selected(ctx));
-    DG_CHECK(policies.coin_flip_bartender_first && !policies.coin_flip_bartender_first(ctx));
+    // Three documented advisory seams remain, plus the F6-recovered G10
+    // retry_open_level_options default (still overridable) and the observer;
+    // the six recovered b05 policies were removed in p15.
     DG_CHECK(policies.suggest_rules_fast_path && !policies.suggest_rules_fast_path(ctx));
     DG_CHECK(policies.accept_fam_rule_suggestion &&
              policies.accept_fam_rule_suggestion(ctx, 1));
     DG_CHECK(policies.accept_fam_rule_suggestion &&
              !policies.accept_fam_rule_suggestion(ctx, 0));
+    // p07 U16 GetRetryOpenLevelOptions: non-challenge default is From=NewGame?;
+    // challenge mode resolves to empty.
     DG_CHECK(policies.retry_open_level_options &&
-             policies.retry_open_level_options(ctx).empty());
+             policies.retry_open_level_options(ctx) == "From=NewGame?");
+    ctx.challenge_choice_only = true;
+    DG_CHECK(policies.retry_open_level_options(ctx).empty());
+    ctx.challenge_choice_only = false;
+    // F6 (agent-22): full 32-row truth table from the original Shipping exe
+    // bytes (tools/parity/fix12_agent22_retry_open_level_options.py):
+    // subsystem_present, challenge(+0x3f0==1), continue(+0x1b7), +0x1d4, +0x1b5
+    // -> From=NewGame? 17, From=Continue? 4, "" 11.
+    {
+        SessionContext rctx;
+        int count_new = 0;
+        int count_continue = 0;
+        int count_empty = 0;
+        for (int mask = 0; mask < 32; ++mask) {
+            rctx.retry_has_game_instance = true;
+            rctx.retry_subsystem_present = (mask & 0x10) != 0;
+            rctx.retry_challenge_flag_3f0 = (mask & 0x08) ? 1 : 0;
+            rctx.retry_continue_flag_1b7 = (mask & 0x04) != 0;
+            rctx.retry_block_flag_1d4 = (mask & 0x02) != 0;
+            rctx.retry_block_flag_1b5 = (mask & 0x01) != 0;
+            rctx.retry_demo_build = false;
+            rctx.challenge_choice_only = false;
+            const std::string out = policies.retry_open_level_options(rctx);
+            if (out == "From=NewGame?") {
+                ++count_new;
+            } else if (out == "From=Continue?") {
+                ++count_continue;
+            } else if (out.empty()) {
+                ++count_empty;
+            } else {
+                DG_CHECK(false);
+            }
+        }
+        DG_CHECK_EQ(count_new, 17);
+        DG_CHECK_EQ(count_continue, 4);
+        DG_CHECK_EQ(count_empty, 11);
+    }
+    {
+        // F6 precedence edge cases from the original impl bytes.
+        DG_CHECK_EQ(ctx.retry_has_game_instance, true);
+        DG_CHECK_EQ(ctx.retry_subsystem_present, true);
+        DG_CHECK_EQ(ctx.retry_challenge_flag_3f0, 0);
+        DG_CHECK(!ctx.retry_continue_flag_1b7);
+        DG_CHECK(!ctx.retry_block_flag_1d4);
+        DG_CHECK(!ctx.retry_block_flag_1b5);
+        DG_CHECK(!ctx.retry_demo_build);
+        SessionContext rctx;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // ChallengeCheck 0x144e0c370 cmp byte [rbx+0x3f0],1: only exactly 1.
+        rctx.retry_challenge_flag_3f0 = 2;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        rctx.retry_challenge_flag_3f0 = 1;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        // Challenge beats continue (+0x1b7) and block bytes (+0x1d4/+0x1b5).
+        rctx.retry_continue_flag_1b7 = true;
+        rctx.retry_block_flag_1d4 = true;
+        rctx.retry_block_flag_1b5 = true;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        // Continue (+0x1b7) is checked before block bytes +0x1d4/+0x1b5.
+        rctx.retry_challenge_flag_3f0 = 0;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=Continue?"));
+        // Block bytes alone resolve to the empty option string.
+        rctx.retry_continue_flag_1b7 = false;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        rctx.retry_block_flag_1d4 = false;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        rctx.retry_block_flag_1b5 = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // Missing GI or subsystem short-circuits to From=NewGame?.
+        rctx.retry_challenge_flag_3f0 = 1;
+        rctx.retry_continue_flag_1b7 = true;
+        rctx.retry_has_game_instance = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        rctx.retry_has_game_instance = true;
+        rctx.retry_subsystem_present = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // ShippingDemoFlag 0x144480680 is false in Shipping; when modelled
+        // true (demo build) ChallengeCheck is bypassed -> NewGame path here.
+        rctx.retry_subsystem_present = true;
+        rctx.retry_continue_flag_1b7 = false;
+        rctx.retry_demo_build = true;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // bChallengeChoiceOnly forces the challenge path (+0x3f0 treated as 1).
+        rctx.retry_demo_build = false;
+        rctx.retry_challenge_flag_3f0 = 0;
+        rctx.challenge_choice_only = true;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+    }
     DG_CHECK(policies.retry_text_override_key && policies.retry_text_override_key(ctx).empty());
-    DG_CHECK(!policies.start_game_phase);
+    DG_CHECK(policies.retry_text_hidden && !policies.retry_text_hidden(ctx));
     DG_CHECK(!policies.on_state_entered);
 
-    progress->set_lp(0);
-    DG_CHECK(policies.bust_player_decision(ctx) == BustPlayerDecision::GameOver);
-    progress->set_lp(1);
-    ctx.bust_player_search_mode = false;
-    DG_CHECK(policies.bust_player_decision(ctx) == BustPlayerDecision::ChoiceSkillItem);
-    ctx.bust_player_search_mode = true;
-    DG_CHECK(policies.bust_player_decision(ctx) == BustPlayerDecision::SearchMode);
-
-    SessionContext no_progress;
-    DG_CHECK(policies.bust_player_decision(no_progress) ==
-             BustPlayerDecision::ChoiceSkillItem);
-    no_progress.bust_player_search_mode = true;
-    DG_CHECK(policies.bust_player_decision(no_progress) == BustPlayerDecision::SearchMode);
+    // Recovered deterministic twister/RNG/handler inputs default to the
+    // standard T05 / T07 / T18 / T25 branches.
+    DG_CHECK(!ctx.glass_twice_player_tag);
+    DG_CHECK(!ctx.glass_skip_player_tag);
+    DG_CHECK(!ctx.glass_twice_fam_tag);
+    DG_CHECK(ctx.glass_is_selected_by_player_and_bartender);
+    DG_CHECK_EQ(ctx.coin_flip_rand_result, 6);
+    DG_CHECK(!ctx.coin_flip_fix_result_front);
+    // fix12 F4: WB_CoinFlipResult.CoinFlipResult comes from RandomBool()
+    // (ctx.rng) unless the host fixes it with bust_coin_flip_fix_result.
+    DG_CHECK(!ctx.bust_coin_flip_fix_result);
+    DG_CHECK(!ctx.bust_coin_flip_result);
+    DG_CHECK(!ctx.start_game_phase_finished_opening);
 
     SessionDependencies deps;
-    deps.policies.should_launch_cheer = [](const SessionContext&) { return false; };
+    deps.policies.suggest_rules_fast_path = [](const SessionContext&) { return true; };
     Rig rig(std::move(deps));
     const SessionPolicies& merged = rig.ctx().policies;
-    DG_CHECK(merged.should_launch_cheer && !merged.should_launch_cheer(rig.ctx()));
-    DG_CHECK(merged.player_glass_reselect && !merged.player_glass_reselect(rig.ctx()));
-    DG_CHECK(merged.both_glass_selected && merged.both_glass_selected(rig.ctx()));
-    DG_CHECK(merged.coin_flip_bartender_first &&
-             !merged.coin_flip_bartender_first(rig.ctx()));
-    DG_CHECK(merged.suggest_rules_fast_path && !merged.suggest_rules_fast_path(rig.ctx()));
+    DG_CHECK(merged.suggest_rules_fast_path && merged.suggest_rules_fast_path(rig.ctx()));
     DG_CHECK(merged.accept_fam_rule_suggestion &&
              merged.accept_fam_rule_suggestion(rig.ctx(), 1));
     DG_CHECK(merged.retry_open_level_options &&
-             merged.retry_open_level_options(rig.ctx()).empty());
+             merged.retry_open_level_options(rig.ctx()) == "From=NewGame?");
     DG_CHECK(merged.retry_text_override_key &&
              merged.retry_text_override_key(rig.ctx()).empty());
+    DG_CHECK(merged.retry_text_hidden && !merged.retry_text_hidden(rig.ctx()));
+    DG_CHECK(!merged.on_state_entered);
     DG_CHECK_EQ(rig.ctx().rng_seed, 20261229ULL);
     DG_CHECK_EQ(rig.progress->get_lp(), 3);
     DG_CHECK(!rig.ctx().unlocked_drinks.empty());
