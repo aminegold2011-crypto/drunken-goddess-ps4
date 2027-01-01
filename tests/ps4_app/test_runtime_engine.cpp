@@ -190,17 +190,21 @@ int main() {
   CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(32));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
-  // fix12 F8: launch_gameplay ran the 57 session scripts through
-  // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
-  CHECK_STR(status.gameplay_trace_hash, std::string("0518e3a233655d38"));
-  CHECK_EQ(status.gameplay_script_executions, 57);
+  // fix12 F8 + F2 (agent-25): launch_gameplay ran the 56 session scripts
+  // through StoryScriptRunner over the loaded decoded story bundle (126
+  // scripts). T26 now runs a single async CS_Battle_Win (fam_won=false)
+  // instead of the old CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56), and
+  // the F1/F2 result flow produces the 577-entry trace 9f4a407c8322093e.
+  CHECK_STR(status.gameplay_trace_hash, std::string("9f4a407c8322093e"));
+  CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
   // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
-  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130) and the
-  // scenario executes 1089 decoded commands (previously 1012 with every
-  // non-RemainLife condition hard-false).
-  CHECK_EQ(status.gameplay_script_commands, 1089LL);
+  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130). With F2
+  // only CS_Battle_Win runs at T26 (CS_EVENT_010_00's 57 commands drop out):
+  // 1089 -> 1032 decoded commands on this tree (+5 -> 1037 when the W1
+  // FamOverkill condition_state bridge from agent-51 is merged).
+  CHECK_EQ(status.gameplay_script_commands, 1032LL);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // P03-C: each Cheer forwarded its recovered overkill evaluation into the
   // event-runtime RuntimeState via RuntimeGameplayService::apply_battle_overkill.

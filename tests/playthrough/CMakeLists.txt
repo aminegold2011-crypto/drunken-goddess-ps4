@@ -26,6 +26,6 @@ if(NOT DG_TARGET_PS4)
             --summary "${CMAKE_CURRENT_BINARY_DIR}/cli_out/summary.json"
   )
   set_tests_properties(dg_playthrough_cli PROPERTIES
-    PASS_REGULAR_EXPRESSION "ok=1 records=735 body_records=733 .* final_screen=load"
+    PASS_REGULAR_EXPRESSION "ok=1 records=748 body_records=746 .* final_screen=load"
   )
 endif()

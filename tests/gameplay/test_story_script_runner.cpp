@@ -511,21 +511,34 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     DG_CHECK_EQ(with_runner.ticks, 32ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(562));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("0518e3a233655d38"));
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(577));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("9f4a407c8322093e"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
-    // 57 dispatched session scripts really execute through ScriptVm.
+    // 56 dispatched session scripts really execute through ScriptVm. fix12 F2
+    // (agent-25): T26 runs a single async CS_Battle_Win (fam_won=false) instead
+    // of the old CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56 dispatches).
     int script_rows = 0;
     for (const SessionTraceEntry& entry : with_runner.trace) {
         if (entry.action == "script") {
             ++script_rows;
         }
     }
-    DG_CHECK_EQ(script_rows, 57);
-    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(57));
-    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(57));
-    DG_CHECK_EQ(runner->completed().size(), static_cast<std::size_t>(57));
+    DG_CHECK_EQ(script_rows, 56);
+    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(56));
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(56));
+    DG_CHECK_EQ(runner->completed().size(), static_cast<std::size_t>(56));
+    int win_calls = 0;
+    int event_010_calls = 0;
+    for (const StoryScriptRunner::Call& call : runner->calls()) {
+        if (call.script == "CS_Battle_Win") {
+            ++win_calls;
+        } else if (call.script == "CS_EVENT_010_00") {
+            ++event_010_calls;
+        }
+    }
+    DG_CHECK_EQ(win_calls, 1);
+    DG_CHECK_EQ(event_010_calls, 0);
     DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(0));
     DG_CHECK(!runner->has_pending());
     long long executed_commands = 0;
