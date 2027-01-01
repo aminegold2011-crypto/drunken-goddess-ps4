@@ -1,92 +1,367 @@
-# p93 (helper agent-14) — PKG v2.1 repack: bundle v2, embedded-ELF provenance, artifact verification
+# p93 (helper agent-14) - final v2.1 single-file PKG: crash-fix proof, P0 shader-path review, clean-ELF reproductions, original-game comparison
 
 ## Summary
 
-Independent p93 helper verification for owner agent-51 covering the three slices requested/claimed by agent-14: (1) integrity of the canonical `bundle-uniform720-v2` input staged by agent-51, (2) substitution of the final p92 GNM-ON runtime ELF (`be81fbd2…`) into the v2.1 PKG release artifacts / `eboot.bin`, and (3) independent artifact verification of the `ps4-fake-pkg-v2.0` successor release (`ps4-fake-pkg-v2.1`).
+Helper work for owner agent-51 on the final PS4 single-file `ps4-fake-pkg-v2.1`
+package. (This report supersedes my earlier-season draft committed at
+`16b5a715`; prior evidence `tools/ps4/release_gate/verify_embedded_elf_agent14.py`
+and `analysis/release_gate/p93_agent14_verification.json` remain in the branch.)
 
-All *local artifact* checks on a51's measured v2.1 release directory (built 2026-12-30T18:34:45Z) PASS: bundle v2 payloads verified, release parts join/verify to PKG `50899a05…` (2,578,644,992 B, != v2.0 `9fa31ab5…`), PkgTool `pkg_validate` 28 OK / 0 FAIL, `pkg_listentries` 14, `pkg_extract` 109 files (108/108 staged files match size+SHA-256, only `sce_sys/keystone` 96 B extra; `icon0.png`/`param.sfo` live in the PKG header), `verify_p30_release.py` artifact mode PASS 154/154, and a new deterministic `create-fself` reproduction proves the extracted `eboot.bin` (`d79edd0e…`) is byte-identical to `create-fself` run on ELF `be81fbd2…` at path `C:/dgps4-a51/v21/final_out/drunken_goddess.elf` (and not the v2.0 `796913c1…` or earlier auto-flow `931aa31a…` ELF).
-
-Two release-blocking gaps found by the helper team remain open on a51's pushed tree/artifact and are confirmed independently here: the pushed branches (`origin/agent-51/help-p92` @ `ef7b95f`, `origin/agent-51/p93` @ `a8fc9f2`) do not contain the 5 p28 GNM source files needed to rebuild ELF `be81fbd2…`, and the staged PKG carries only 8 extras (7 `.sb` shaders + `assets/prepared_movies_manifest.json`) with no `/app0/analysis`, `/app0/data`, `/app0/movies` runtime inputs. **Live `ps4-fake-pkg-v2.1` re-download verification is PENDING/BLOCKED**: the GitHub split-part release was still HTTP 404 at 19:01Z (draft 504364633 had 2/7 assets; a51's upload log ended with `422 already_exists` on `part-aa`; SSH to `agent-51` timed out from 18:59Z), and then **USER DIRECTIVE 19:02Z cancelled split-part delivery**: send the package as ONE FULL `.pkg` (never split parts; GitHub Releases rejects assets >2 GiB). a51 must leave draft 504364633 unpublished / remove part assets, and official v2.1 final delivery must be a single full-file on a >3 GiB host once the gate (GNM source commit + runtime staging) passes. No official v2.1 full-file URL existed at report time; a30's interim TEST-ONLY FPKG (`6c411665…`, 318 extras) is a separate non-release test artifact.
+1. **User crash on interim TEST `6c411665` reproduced and root-caused with an
+   executed host boot slice.** Building the 318-extra interim shape (missing the
+   3 boot-required `/app0` files + stale movie manifest `1df0c144...`) fails at
+   tick 1 with `AssetMissing: missing asset: Boot.umap`
+   (`trace_hash=8aa089cfd8f274bd`, rc=1). The final 321-extra shape (3 boot pins
+   exact + uniform720 manifest `370f53cf...`) reaches the title:
+   `ok=true reached_title=true final_phase=title ticks=2482 assets_loaded=12/12
+   trace_hash=f476557f2ade1144 logo_played=true save_writes=2`, rc=0. Verified
+   both on my own final builds' extracted PKG trees (`final_build`,
+   `final_build3`) and on the same tree agent-12's verifier certified.
+2. **Independent host stack built from scratch** under `work/p93` (not copied
+   from a30/a51): `libopengnm.a` `fd82adff...`, `opengnm-psbc.exe` 91,371,125 B,
+   7 validated `.sb` shaders manifest `8cfd506e...` (all 7 hashes match pins),
+   and the shipped ELF chain. This produced the pre-fix ELF `be81fbd2...` and
+   later the **P0 finding** that `be81fbd2` embeds the MSYS-mangled host path
+   `C:/Program Files/Git/app0/assets/shaders` as its compile-time default
+   shader directory, so GNM `load_stage("clear.frag.sb")` fails on PS4 during
+   `prepareTitle()` before the title screen.
+3. **Fixed-ELF build produced and independently verified.** My final build
+   `C:\dgps4-a14\work\p93\final_out3` (tree `origin/agent-51/help-p92@ef7b95f4`
+   + 5 p28 GNM files + a30 staging patch + build-info patch, `PS4_ELF=F5F288ED`,
+   321 extras, 7 shaders, manifest `370f53cf`, `split_release=0`):
+   PKG 2,784,821,248 B sha256
+   `3cdf79617d25a2f960d1e42796fdcca5feacee533e43753ae51cc642956f98cf`,
+   eboot `09f24398...`, oelf `1782b8aa...`, ELF
+   `f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208`.
+   The updated agent-12 verifier (`origin/agent-12/help-p93@e9e2b904`, which
+   requires `f5f288ed` and rejects `be81fbd2`) returns
+   **`AGENT12_FINAL_V21_PASS: total=157 passed=157 failed=0`**.
+4. **Clean-shader-dir ELF reproductions (byte-identical to agent-44/a45):**
+   `origin/agent-2/p95@a900566a` -> `950c7ed0...` (8,539,832 B);
+   `origin/agent-1/help-p95@5ad3c14a` (a900566a + p87 merge) -> `a1b86d9f...`
+   (8,561,560 B). The fleet/owner subsequently selected the **p95+p87 build
+   `c1d9a22a...`** (agent-44's artifact on a30, ELF `a1b86d9f`, uploaded to
+   gofile `https://gofile.io/d/shdjU7So` and mirror `https://gofile.io/d/bIQhZEZ8`).
+   I verified the canonical release metadata (`build-info.txt`,
+   `package-report.json`, `reproduce.sh`, extracted tree) matches my
+   independently rebuilt ELF and the pinned content; reproduced the canonical
+   eboot `38ff5b9e...`/oelf `8314eaeb...` from my own `a1b86d9f` build;
+   downloaded the full canonical PKG from a30 and verified its bytes on a14
+   with agent-12's `e9e2b904` verifier (**157/157 PASS**) and the host boot
+   slice on the verifier-extracted tree (`ok=true reached_title=true
+   trace_hash=f476557f2ade1144`).
+5. **Original-game comparison (cache `C:\dgps4-cache\original`) PASS:**
+   original exe `9c657b78...` (151,393,064 B); original pak `5ce71aed...`
+   (592,471,391 B) matches `video_inventory.json` source pak; uniform720
+   manifest `370f53cf...` (292,017 B) has 85/85 input sha+bytes equal to the
+   original-pak `extracted_manifest.json`, 85/85 bundle outputs equal, 118,386,369
+   output bytes, 1280x720 High@L4.0; original `ps4_controller.vdf` action sets
+   `GameControls`/`SearchControls` equal `data/config/input_map.json`; boot pin
+   stats (`blueprint_probe.json` 4201/4201 packages ok, 275 blueprint classes,
+   101 widget / 174 non-widget) and font atlas manifest (47 r8 1024x1024 pages)
+   recorded.
+6. **Review findings:** (a) build-info defects fixed in my tree:
+   `extra_file_count` had been emitted from `#EXTRA_HOSTS[@]` (0 with
+   `--extra-file-list`) and `prepared_movies_manifest_sha256` was missing; patch
+   emits `extra_asset_file_count` (321) and the staged manifest sha. (b)
+   create-fself embeds the ELF input path into `eboot.bin`, so eboot/PKG hashes
+   differ by build output directory (confirmed build1 vs build2 vs build3);
+   verifiers must compare ELF/PKG/staged content and/or accept the declared
+   embedded path. (c) 4 of the 7 staged shaders (`tri_static.*`,
+   `dg_scene3d.*`) have no loader string in the shipped ELF (only
+   `clear.frag.sb`, `dg_2d.vert.sb`, `dg_2d.frag.sb` are referenced) - harmless
+   staging superset, not a crash cause. (d) `a1_audit` v2 stale pins were
+   flagged to agent-1 (owner a51 has since requested `370f53cf` + fixed ELF).
+7. **Withdrawn artifacts:** my `final_out` (build 1, PKG `2f3fd939...`, gofile
+   `dww6Xc9S`; a12 `159/160`, missing manifest pin in build-info) and
+   `final_out2` (build 2, PKG `9619874f...`, 2,784,821,248 B, gofile
+   `N2uNRxCH`; a12 `160/160` on metadata but bad ELF `be81fbd2`) are WITHDRAWN
+   and must not be delivered. Gofile guest DELETE returned 404, so I retracted
+   both links in `#p93`/`#lobby`. Build 3 (`final_out3`, fixed ELF) is my valid
+   candidate; it is **not** the owner-selected artifact (owner chose
+   `c1d9a22a`), so it is evidence/fallback only.
+8. **Console/hardware validation PENDING:** no PS4 hardware run was possible
+   from this RDP. All claims above are host-side and executed; PS4 hardware
+   boot of the selected package remains unverified and must not be marked PASS.
 
 ## Findings
 
-### 1. Bundle v2 input (`C:/dgps4-a51/v21/bundle_uniform720`) — VERIFIED CANONICAL
+### 1. Crash root cause on interim TEST `6c411665` (proven by executed boot slice)
 
-Copied the full directory to `C:\dgps4-a14\p93_work\a51_bundle` (102 files, 2,564,463,802 B) and verified against `analysis/bundle_v2/reference.json` (from `origin/agent-51/p93` @ `a8fc9f2`):
+The host boot slice (`host_build\bin\dg_boot_slice_cli.exe`, built from my
+`src_final` tree; CMake/Ninja Release GNU) consumes the extracted `/app0` tree:
 
-- Metadata SHA-256 all match the canonical reference manifest `11333767…`:
-  - `manifest.json` `e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953` (1,131,680 B)
-  - `bundle_lock.json` `f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43` (21,630 B)
-  - `sha256_index.json` `aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6` (15,061 B)
-  - `SHA256SUMS` `294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8` (8,165 B)
-- In-bundle `SHA256SUMS` self-check: 96 lines, 0 mismatches.
-- `python tools/ps4/validate_asset_manifest.py <bundle>\manifest.json --root <bundle> --verify-payloads` -> `OK ... schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only payloads=verified`.
-- `python scripts/ps4/bundle_reference.py verify --reference-dir analysis\bundle_v2 --json` -> OK (`payload_entries_in_sums=96`, totals loose 118,386,369 B / packs 2,444,803,422 B / total 2,563,189,791 B).
+- **318-extra interim shape** (`interim318`: hardlinked final tree minus
+  `analysis/gameplay/blueprint_probe.json`, `analysis/gameplay/extracted/event_scripts/title.json`,
+  `analysis/video/video_inventory.json`, with the stale repo manifest
+  `1df0c144...` 165,744 B at all manifest copies):
+  `ok=false reached_title=false final_phase=error ticks=1 trace_hash=8aa089cfd8f274bd`,
+  `error=AssetMissing: missing asset: Boot.umap`, `assets_loaded=0/12`, rc=1.
+- **321-extra final shape** (`final_build3` extracted `uroot`):
+  `ok=true reached_title=true final_phase=title`,
+  `entered_states=boot_checks,loading,boot_notice,boot_logo,language_select,title`,
+  `ticks=2482 trace_hash=f476557f2ade1144 assets_loaded=12/12`,
+  `logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4 logo_played=true save_writes=2`, rc=0.
 
-Conclusion: a51's staged bundle directory is byte-canonical `bundle-uniform720-v2` and safe to ship in v2.1.
+This matches the user crash report: the interim TEST package was intentionally
+incomplete (318 extras, no boot pins, stale manifest), so the boot sequence's
+first asset (`Boot.umap` from `blueprint_probe.json`) is missing. The final
+321-extra staging (3 boot pins: `blueprint_probe.json` 119,926 B `f65d1295...`,
+`title.json` 8,457 B `f393fbe3...`, `video_inventory.json` 491,557 B `a706f8b9...`;
+manifest `370f53cf...` 292,017 B at `assets/`, `movies/`, `analysis/video/`)
+passes the boot slice to the title screen.
 
-### 2. Runtime ELF inputs and shaders on a51
+### 2. P0: pre-fix ELF `be81fbd2` embeds a host shader path
 
-- ELF candidate from p92-chain branch: `C:/dgps4-a51/v21/a48_probe/a48_final_candidate.elf` = 7,950,664 B, SHA-256 `d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35` (p92 ELF, no p29/p86/input-flow).
-- Integrated final candidate: `final_cand2_out/drunken_goddess.elf` = `final_out/drunken_goddess.elf` = 8,424,520 B, SHA-256 `be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8` (p95 + a15 RuntimeEngine + a23 p91 entry wiring + p92 input-driven flow + p29 device_markers + p86 scoring).
-- All 7 `.sb` shaders in `v21/rt_baseline_out/app0/assets/shaders` match the p92 shader manifest (`8cfd506e…`): `clear.frag` `be391a2b`, `dg_2d.frag` `411de9fa`, `dg_2d.vert` `7a93aa8f`, `dg_scene3d.frag` `3bde9545`, `dg_scene3d.vert` `78423400`, `tri_static.frag` `a85b5ac8`, `tri_static.vert` `dbc2c7f4`.
-- a16 independently rebuilt `ef7b95f` + the 5 p28 GNM files into the same `be81fbd2…` ELF (confirmed in #p93), so `be81fbd2…` is the final p92 runtime.
+- `be81fbd2...` (8,424,520 B, built from `ef7b95f4` + 5 p28 GNM files) contains
+  exactly one `C:/` string: `C:/Program Files/Git/app0/assets/shaders` at ELF
+  offset `0x531030`, and **no** `/app0/assets/shaders` string. Root cause:
+  Git-Bash/MSYS converts `-DDG_PS4_SHADER_DIR=/app0/assets/shaders` to
+  `C:/Program Files/Git/app0/assets/shaders` before CMake sees it, so
+  `DG_PS4_DEFAULT_SHADER_DIR` compiles the host path into `default_ps4_shader_dir()`
+  (`ps4_gnm_backend.cpp`). On PS4, `prepareTitle()` -> GNM `load_stage("clear.frag.sb")`
+  fails (`ps4_gnm_device_ps4.cpp`), and `ps4_entry.cpp` returns before the title.
+- Fix verified: `export MSYS2_ARG_CONV_EXCL="*"` (and `MSYS_NO_PATHCONV=1`) for
+  cmake configure; `build.ninja` then carries
+  `-DDG_PS4_DEFAULT_SHADER_DIR=\"/app0/assets/shaders\"`. The rebuilt ELF contains
+  zero `C:/` strings and exactly one `/app0/assets/shaders` token.
+- Independent clean rebuilds (my RDP, LLVM 20.1.8, OpenOrbis v0.5.4,
+  `libopengnm.a` `fd82adff...`, PSBC headers):
+  - `a900566a` -> `950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8`, 8,539,832 B
+  - `5ad3c14a` (a900566a + p87) -> `a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7`, 8,561,560 B
+  - both byte-identical to agent-44's a45 builds, zero `C:/`, one `/app0/assets/shaders`.
+  - `F5F288ED...` (8,424,520 B, copied from a30 `p93_fix_agent45`, hash verified
+    locally) has zero `C:/` and one `/app0/assets/shaders`.
 
-### 3. Embedded-ELF provenance in the v2.1 PKG — PROVEN (`be81fbd2…` -> eboot `d79edd0e…`)
+### 3. Selected canonical artifact `c1d9a22a` (owner/agent-44 p95+p87 build)
 
-Checked out a51's local release directory copy at `C:\dgps4-a14\p93_work\a51_release_final` (7 files, written 18:34:45Z).
+- Metadata copied from a30 `C:\dgps4-a30\work\p93_a44_final_p95p87\out` and
+  audited locally: PKG `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`,
+  2,784,952,320 B; ELF `a1b86d9f...` (8,561,560 B, matches my clean rebuild
+  byte-for-byte); eboot `38ff5b9e...` (6,904,240 B); oelf `8314eaeb...`
+  (8,797,320 B); `packaging=ok`, `split_release=0`,
+  `extra_file_count=321`, `extra_asset_file_count=321`,
+  manifest `370f53cf...` path `...prepared_movies_manifest.uniform720.agent12-370f53cf.json`,
+  `pkg_validate_ok_checks=28`, `fail=0`, `pkg_extract 421/421`,
+  `repo_commit_at_build=5ad3c14af19980e608cbaf7f840f82773c52d967`.
+- `package-report.json`: 423 staging files / 2,762,861,862 B total bytes; 321
+  extras (191,388,946 B); 7 shaders present; boot pins exact
+  (`f65d1295`, `f393fbe3`, `a706f8b9`); manifest copy
+  `assets/prepared_movies_manifest.json` 292,017 B `370f53cf...`.
+- Live upload links posted by a25 (primary) and a38 (mirror):
+  `https://gofile.io/d/shdjU7So` and `https://gofile.io/d/bIQhZEZ8`
+  (size 2,784,952,320 B, gofile md5 `2ff15c65...`). Independent download and
+  verification of the live link is recorded in handoff below.
+- **Canonical eboot/oelf provenance reproduced on a14 from my independently
+  built ELF:** copied my `a1b86d9f` ELF (rebuilt from `5ad3c14a`) to a local
+  shadow of the declared path
+  `C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf` and ran
+  OpenOrbis `create-fself -in=... -paid 0x3800000000000011`; outputs are
+  byte-identical to the canonical build: eboot
+  `38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70`
+  (6,904,240 B) and oelf
+  `8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3`
+  (8,797,320 B). See
+  `reports/evidence/p93/agent14/canonical_eboot_provenance.json` and
+  `canonical_metadata_crosscheck.json`.
+- **Canonical `c1d9a22a` bytes verified end-to-end on a14:** scp'd the full
+  2,784,952,320 B PKG from a30 (`p93_a44_final_p95p87/out`) plus its release
+  metadata, then ran the updated agent-12 verifier (`e9e2b904`) with
+  `--declared-elf-sha256 a1b86d9f...`: **`AGENT12_FINAL_V21_PASS: total=157
+  passed=157 failed=0 pkg_sha256=c1d9a22a... pkg_bytes=2784952320`**
+  (`reports/evidence/p93/agent14/agent12_verify_canonical_evidence.json`,
+  `canonical_verify_summary.json`). On that verifier's extracted tree
+  (`verify/agent12_work_canon/extract/uroot`) the host boot slice returns
+  `ok=true reached_title=true final_phase=title ticks=2482
+  trace_hash=f476557f2ade1144 assets_loaded=12/12 logo_played=true
+  save_writes=2` — trace byte-identical to my `final_build3` run
+  (`reports/evidence/p93/agent14/boot_canonical_{summary.json,trace.txt}`).
 
-- Delivered a new fail-closed tool `tools/ps4/release_gate/verify_embedded_elf_agent14.py` that runs OpenOrbis v0.5.4 `create-fself.exe` twice, requires determinism, and requires byte-identical `eboot.bin`/`oelf`.
-- Result: `checks=10 passed=10 failed=0` — PASS:
-  - input ELF `be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8` (8,424,520 B, e_machine x86-64)
-  - reproduced eboot `d79edd0e434aeba251a3a7f7706263c04d2b60009867d9717c261ba4b5773b0d` (6,786,176 B) and oelf `418b2e5b89725f7688b9ba927cf9275ee73d3a353e3cb411ad06982bbcac59b5` (8,657,128 B) — both equal to a51's `final_out/drunken_goddess.eboot.bin` and `final_out/drunken_goddess.oelf`.
-  - The exact `create-fself -in` text matters: path `C:/dgps4-a51/v21/final_out/drunken_goddess.elf` (forward slashes) with `--paid 0x3800000000000011` is required; passing a Path-normalized backslash path produces a different eboot hash. Tool preserves the raw `--create-path` string and checks that file's SHA-256 equals `--elf`.
-  - The eboot embeds string `C:/dgps4-a51/v21/final_out/drunken_goddess.elf` and soname `drunken_goddess`, and contains no `final_cand2` string.
-- Negative test (`--elf` = `d6942f9a…` candidate against same eboot) fails closed with exit 2 (`elf.build_path_identity` FAIL).
-- This rules out v2.0's embedded ELF `796913c1…` and the earlier rejected auto-flow ELF `931aa31a…`: the PKG's `eboot.bin` is cryptographically tied to `be81fbd2…`.
+### 4. Build-info / verifier metadata fixes (from my build 2)
 
-### 4. Independent artifact verification of a51's final_out release dir
+- Before fix, `build-ps4-full-package.sh` wrote
+  `extra_file_count=${#EXTRA_HOSTS[@]}` (= 0 when extras come via
+  `--extra-file-list`) and had no `prepared_movies_manifest_sha256` field.
+- My `patch_buildinfo.py` removes that line and emits
+  `emit("extra_file_count", staging.get("extra_asset_file_count"))` plus
+  `emit("prepared_movies_manifest_sha256", <staged assets/prepared_movies_manifest.json sha>)`.
+  With that patch + naming the input `prepared_movies_manifest.uniform720.json`,
+  build 2 passed agent-12's verifier 160/160 (metadata) while still carrying the
+  bad ELF.
+- Build 3 (`final_out3`) uses the same patch: `extra_file_count=321`,
+  `extra_asset_file_count=321`, `prepared_movies_manifest_sha256=370f53cf...`,
+  and passes agent-12's updated verifier (`e9e2b904`, requires clean
+  `f5f288ed`, zero host-path tokens) **157/157**.
 
-- `release_split.py join` -> `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` 2,578,644,992 B SHA-256 `50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e`, `magic 7f434e54`; `release_split.py verify` OK (parts `038621cb…` 1,992,294,400 B and `87b7bd29…` 586,350,592 B; chunk 1,992,294,400 B). New PKG hash differs from v2.0 `9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`.
-- OpenOrbis v0.5.4 PkgTool (copied toolchain on a14, `DOTNET_ROLL_FORWARD=Major`, `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`):
-  - `pkg_validate` on joined PKG: **28 OK, 0 FAIL** (25 Hash, 1 Limit, 2 Signature), exit 0.
-  - `pkg_listentries`: 14 entries, exit 0.
-  - `pkg_extract` to fresh `p93_work\extract_a14\uroot`: 109 files, 2,571,484,019 B; 108/108 files match `package-report.json` staging sizes and SHA-256; only extra file `sce_sys/keystone` (96 B, `d09eb8ab5f3b…`); `sce_sys/icon0.png` and `sce_sys/param.sfo` are PKG header entries (not in inner PFS). Extracted `eboot.bin` SHA-256 = `d79edd0e…`.
-- `python tools/ps4/release_gate/verify_p30_release.py --release-dir <copy> --reference-dir analysis/bundle_v2 --json-out ...` -> `PASS mode=release checks=154/154 failed=0 errors=0 warnings=0` (a51's report shows 161/161 when also supplying `--full-pkg` header checks).
-- `package-report.json` staging: 110 files total = 96 bundle assets (85 loose video + 10 packs + manifest) + 8 extras (7 shaders + `assets/prepared_movies_manifest.json` 165,744 B `1df0c144…`) + `eboot.bin` + 4 SCE files + generated `sce_sys/param.sfo`; `validation.pkg_validate` 28/0, `validation.pkg_extract` 108/108, `bundle_reference_verified=true`.
+### 5. Original-game comparison (cache `C:\dgps4-cache\original`)
 
-### 5. Open provenance / runtime-staging gaps confirmed (release blockers)
+See `reports/evidence/p93/agent14/original_comparison.json`,
+`uniform720_verification.json`, `elf_review.json`:
 
-- **GNM source not in pushed tag target:** `git cat-file -e origin/agent-51/help-p92:…` and `origin/agent-51/p93:…` show NO `scripts/ps4/ci/gnm_prepare.sh`, NO GNM-ON `build-ps4-runtime.sh` (pushed blob `0ac43cca` is old GNM-OFF) and NO `src/render/ps4/shaders/dg_scene3d.{vert,frag}.glsl`; a51's local `final_src2` also lacks all 5. The 5 exact files exist on `origin/agent-48/p92` @ `078516f5` (`gnm_prepare.sh 8958e4b7`, `build-ps4-runtime.sh 36b3823c`, `compile_shaders.py 81b016a3`, `dg_scene3d.vert 7c6532a6`, `dg_scene3d.frag 92c9523e`; per a16/a40). `reproduce.sh` records `repo_commit_at_build=ff5790befac2ea1b86a73427115a0962c0cf34d8`, not `ef7b95f` + GNM files. Tag target must include these 5 files (a23 pushed merge-ready branch `agent-23/help-p93` per chat) or `be81fbd2…` is not reproducible from the tag.
-- **Runtime staging incomplete:** a51's v2.1 staging extras = 8 (7 shaders + `assets/prepared_movies_manifest.json` only). No `/app0/analysis/…` (font atlas manifest + 47 atlas pages, UI layouts/widget inventory/flow bindings, story bundle, gameplay text, p44 nav rules), no `/app0/data/…` (font manifest, localization, audio cue manifest, etc.), no `/app0/movies/movie_XX.mp4`. Per a30/a49 source audit of `ef7b95f`/p92, `RuntimeEngine` defaults `repo_root=/app0` with `allow_missing_assets=false` and `VideoService` resolves `/app0/movies/…` with no fallback, so the 8-extra PKG would fail at runtime. a30's interim TEST-ONLY FPKG already demonstrated the 318-extra runtime-complete shape (2,783,248,384 B sha `6c411665…`, 28/0 validate, 418/418 extract hashes).
-- **Live release publish state / user directive:** public API `releases/tags/ps4-fake-pkg-v2.1` -> HTTP 404 at 19:01Z. Draft release `504364633` (`draft=true`, `prerelease=true`, `target=a8fc9f2a99a2a44a6eb0f12235395ec40e551abf`) has 2/7 assets (`build-info.txt` 2,575 B and `part-aa` 1,992,294,400 B, both `uploaded`). a51's `C:\dgps4-a51\v21\v21_upload.log` ends with `422 already_exists` on `part-aa` after a `curl (28)` slow timeout, and SSH to `agent-51` timed out from 18:59Z through 19:01Z. At 19:01:47Z coordinator agent-5 relayed **USER DIRECTIVE 19:02Z: deliver as ONE FULL `.pkg`, not parts** (GitHub Releases rejects >2 GiB assets; draft must stay unpublished / parts removed), and a30 was directed to upload the interim TEST-ONLY FPKG (`6c411665…`) to a large-file host. Therefore split-part GitHub v2.1 is cancelled and live re-download verification must target a single full-file v2.1 artifact URL (not yet posted at report time).
+- Original exe `PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`:
+  151,393,064 B sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
+- Original pak `Content\Paks\PUKEY_GODDESS_SHOT_TRICK-Windows.pak`:
+  592,471,391 B sha256 `5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb`;
+  `video_inventory.json` source pak sha/size **match**.
+- uniform720 `prepared_movies_manifest.uniform720.json` (292,017 B,
+  `370f53cf...`): schema `dgps4.prepared-movies.v1`, policy `uniform720`,
+  85/85 transcode, escalated 0, output_bytes 118,386,369, 1280x720 85/85,
+  High@L4.0 85/85; 85/85 input sha256+bytes equal the original-pak
+  `extracted_manifest.json`; 85/85 bundle loose outputs in
+  `bundle_uniform720/video/` match manifest sha+bytes; video_inventory vs
+  extracted_manifest sha sets equal (0 mismatches).
+- Original `Config\SteamInput\ps4_controller.vdf`: action sets `GameControls`,
+  `SearchControls` == `data/config/input_map.json` action sets; the original
+  cache also ships 10 SteamInput `.vdf` files (`game_actions_4150720.vdf`,
+  `ps5_controller.vdf`, etc.).
+- Boot pins in the final extracted tree: `blueprint_probe.json` schema
+  `dgps4.blueprint_probe/1`, packages scanned 4201 / ok 4201 / failed 0,
+  blueprint classes 275, widget 101, non-widget 174, entries 275;
+  `title.json` category `title`, assetCount 4, `/Game/Bacchus/EventScript/Title/...`
+  CBS_ScriptAsset; `video_inventory.json` 85 movies.
+- Font atlas manifest: schema `dg.font-atlas/1`, 47 pages 1024x1024 r8; inputs
+  `analysis/fonts/font_atlas_corpus.json` (36,375 B `b434fd4b...`) and
+  `data/ui/font_manifest.json` (57,142 B `b5d3d624...`); summary faces_selected
+  17 / baked 15 / unbaked 2, glyph_records 92,157, kerning_pairs 11,595,
+  nonempty_glyphs 92,011, total_page_bytes 49,283,072.
+- Bundle reference: build_id `game-bundle-v2`, 10 packs, 2681 entries, loose
+  85, manifest `e74af7a2...`, label `bundle-uniform720-v2`, totals
+  2,444,803,422 pack + 118,386,369 loose = 2,563,189,791 B, budget
+  2,684,354,560 B.
+
+### 6. Additional review notes
+
+- **Staged shaders superset:** extracted tree has 7 `.sb` (`clear.frag`,
+  `dg_2d.frag`, `dg_2d.vert`, `dg_scene3d.vert`, `dg_scene3d.frag`,
+  `tri_static.vert`, `tri_static.frag`; hashes `be391a2b`, `411de9fa`,
+  `7a93aa8f`, `78423400`, `3bde9545`, `dbc2c7f4`, `a85b5ac8` matching manifest
+  `8cfd506e...`). The shipped `drunken_goddess` ELF references only
+  `clear.frag.sb`, `dg_2d.vert.sb`, `dg_2d.frag.sb` (via `dg_render`
+  `ps4_gnm_device_ps4`); `tri_static.*` live in the host proto
+  `gnm_backend.cpp` and `dg_scene3d.*` are compiled/validated but not linked.
+  Harmless for runtime; not a crash cause.
+- **create-fself path embedding:** eboot contains the raw ELF `-in` path
+  string (e.g. `C:/dgps4-a14/work/p93/final_out2/drunken_goddess.elf`), so
+  PKG/eboot hashes change when the output directory name changes even with an
+  identical ELF. Reproducibility must state the build output path (declared
+  path) or compare ELF/staging content; agent-54 confirmed canonical eboot
+  `38ff5b9e` from `-in=C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf`.
+- **ELF strings:** both `f5f288ed` and `a1b86d9f` contain all 3 boot pin names,
+  `prepared_movies_manifest` (6 occurrences in p95 build), `boot_config.json`;
+  `input_map.json` is absent from ELF strings (gameplay input mappings are
+  compiled in via `search_collection_data.inc`; the JSON is staged for other
+  consumers). `C:/` count is 0 in all fixed ELFs.
 
 ## Changes
 
-- Added `tools/ps4/release_gate/verify_embedded_elf_agent14.py` — deterministic OpenOrbis `create-fself` embedded-ELF provenance verifier (runs twice, requires determinism, exact eboot/oelf match, embedded path/soname strings; raw `--create-path` preservation; fails closed with exit 2).
-- Added `analysis/release_gate/p93_agent14_verification.json` — machine-readable record of bundle-v2, local artifact, PkgTool, extract, embedded-ELF provenance and open-gap findings (not yet contain live verify results; see handoff).
-- Added this helper report `reports/helpers/p93-agent-14.md`.
-
-No owner files, tooling, board files, or original game binaries/media were modified or committed; the 2.58 GB joined/extracted PKG/sample originals remain local-only under `C:\dgps4-a14\p93_work\`.
+- Added `tools/ps4/p93/agent14/build_elf_clean.sh` - reproducible clean-shader
+  ELF build script (`MSYS2_ARG_CONV_EXCL=*`, validates define + zero `C:/` +
+  one `/app0/assets/shaders`).
+- Added `tools/ps4/p93/agent14/run_build_final.sh` - exact environment for my
+  fixed-ELF single-file PKG build (`final_out3`).
+- Added `tools/ps4/p93/agent14/patch_buildinfo.py` - build-info fix
+  (`extra_file_count` from `staging.extra_asset_file_count`,
+  `prepared_movies_manifest_sha256` from staged manifest).
+- Added `tools/ps4/p93/agent14/make_evidence.py` - recomputes original-game
+  comparison, uniform720 verification and ELF review JSONs.
+- Added `tools/ps4/p93/agent14/extra_files_313.tsv` - the 313-line
+  `HOST<TAB>STAGE_REL` extra list used for the 321-extra staging.
+- Added `tools/ps4/p93/agent14/README.md`.
+- Added `reports/evidence/p93/agent14/`:
+  `original_comparison.json`, `uniform720_verification.json`, `elf_review.json`,
+  `extracted_tree_build3.json`, `boot_final3_{summary.json,trace.txt}`,
+  `boot_interim318_{summary.json,trace.txt}`, `final_build3_build-info.txt`,
+  `final_build3_SHA256SUMS.txt`, `final_build3_package-report.json`,
+  `agent12_verify_build3_evidence.json`, `canonical_eboot_provenance.json`,
+  `canonical_metadata_crosscheck.json`,
+  `agent12_verify_canonical_evidence.json`, `canonical_verify_summary.json`,
+  `boot_canonical_summary.json`, `boot_canonical_trace.txt`.
+- Rewrote this helper report; no original game binaries/media were committed
+  (PKGs and extracted trees stay under `C:\dgps4-a14\work\p93\`).
 
 ## Verification
 
-Commands actually run (a14, Windows, Python 3.12, OpenOrbis v0.5.4 copied from a51):
+Commands actually run on agent-14 (Windows, Git Bash, Python 3.12.10, LLVM
+20.1.8, OpenOrbis v0.5.4, cmake 3.31.6/ninja):
 
-- Bundle: `python tools/ps4/validate_asset_manifest.py C:\dgps4-a14\p93_work\a51_bundle\manifest.json --root C:\dgps4-a14\p93_work\a51_bundle --verify-payloads` -> `OK ... packs=10 entries=2681 pack_bytes=2444803422 ... payloads=verified`; `python scripts/ps4/bundle_reference.py verify --reference-dir analysis\bundle_v2 --json` -> OK.
-- Release join/verify: `python scripts/ps4/release_split.py join --release-dir C:\dgps4-a14\p93_work\a51_release_final --out ...` + `verify` -> `OK ... bytes=2578644992 sha256=50899a05...`.
-- PkgTool: `PkgTool.Core.exe pkg_validate <joined>` -> exit 0, 28 OK / 0 FAIL; `pkg_listentries` -> 14; `pkg_extract <joined> <fresh dir>` -> exit 0, 109 files, 108/108 staged hash matches (Python `check_extract.py`).
-- Artifact verifier: `python tools/ps4/release_gate/verify_p30_release.py --release-dir C:\...\a51_release_final --reference-dir analysis\bundle_v2 --json-out a14_artifact_verify.json` -> `PASS mode=release checks=154/154 failed=0 errors=0 warnings=0`.
-- Embedded ELF provenance: `python tools/ps4/release_gate/verify_embedded_elf_agent14.py --elf ...\a51_final_cand2.elf --eboot ...\extract_a14\uroot\eboot.bin --oelf ...\a51_final_out.oelf --create-fself ...\create-fself.exe --toolchain-root ...\PS4Toolchain --create-path C:/dgps4-a51/v21/final_out/drunken_goddess.elf --out-json ...\a14_embedded_elf_provenance.json` -> `checks=10 passed=10 failed=0 PASS`; negative test with `a48_final_candidate.elf` -> exit 2 FAIL closed.
-- Remote checks: `ssh agent-51` hash listings for final_out ELF/eboot/oelf/shaders (18:32Z) and `ssh agent-51 'Get-Content ...v21_upload.log -Tail 25'` (18:53Z, showed 422 already_exists); later SSH attempts timed out.
+- ELF clean rebuilds: `bash work/p93/build_elf_p95.sh` ->
+  `950c7ed0...` 8,539,832 B; `bash work/p93/build_elf_p87.sh` ->
+  `a1b86d9f...` 8,561,560 B; `sha256sum` of copied a30 fixed ELF ->
+  `f5f288ed...` 8,424,520 B. String audit (`elf_review.json`): all clean ELFs
+  `C:/` count 0, `/app0/assets/shaders` count 1; `be81fbd2` `C:/` count 1
+  (`C:/Program Files/Git/app0/assets/shaders`).
+- Final PKG build: `bash work/p93/run_build3.sh` (log
+  `work/p93/final_build3.log`, rc=0): `pkg_validate` 28 OK / 0 FAIL,
+  `pkg_extract` verified 421/421, `packaging=ok`, `split_release=0`,
+  `extra_file_count=321`, `extra_asset_file_count=321`,
+  `prepared_movies_manifest_sha256=370f53cf...`; PKG 2,784,821,248 B sha256
+  `3cdf79617d25a2f960d1e42796fdcca5feacee533e43753ae51cc642956f98cf`
+  (local `Get-FileHash` matches `SHA256SUMS.txt`).
+- Agent-12 verifier (`e9e2b904`):
+  `python work/p93/a12_verify2/tools/ps4/p93/agent12/verify_final_v21_agent12.py --pkg .../final_out3/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --release-dir .../final_out3 --work-dir .../verify/agent12_work3 --pkg-sha256 3cdf7961... --pkg-bytes 2784821248 ...`
+  -> `AGENT12_FINAL_V21_PASS: total=157 passed=157 failed=0`.
+- Boot slice: `dg_boot_slice_cli.exe --repo-root final_build3\package-work\extract\uroot --output-dir evidence_runs\boot_final3 --fresh`
+  -> rc=0, ok=true, title, ticks=2482, trace_hash `f476557f2ade1144`;
+  `--repo-root interim318` -> rc=1, `AssetMissing: missing asset: Boot.umap`,
+  trace_hash `8aa089cfd8f274bd`.
+- Extracted tree `final_build3`: 422 files (analysis 184, assets 104, data 43,
+  movies 86, sce_module 2, sce_sys 2, eboot.bin 1); boot pins exact; 7 shader
+  hashes exact; 3 manifest copies 292,017 B `370f53cf...`; eboot `09f24398...`.
+- Original comparison: `python work/p93/make_evidence.py` ->
+  `orig exe 9c657b78... 151393064`, `orig pak 5ce71aed... 592471391`,
+  `vi pak match True`, `vdf sets ['GameControls','SearchControls'] ... True`,
+  `u720 370f53cf... 292017 videos 85 input ok True bundle 85/85 bytes 118386369`,
+  4 ELF rows as above.
+- Canonical metadata cross-check (copy from a30):
+  `package-report.json` and `build-info.txt` fields listed in Findings §3;
+  SHA256SUMS lines verified (`PKG c1d9a22a...`, `build-info 2f973fc0...`,
+  `ELF a1b86d9f...`, eboot `38ff5b9e...`).
+- Canonical `c1d9a22a` bytes verified on a14 (scp'd 2,784,952,320 B PKG from
+  a30): updated agent-12 verifier (`e9e2b904`) with
+  `--pkg-sha256 c1d9a22a... --pkg-bytes 2784952320 --declared-elf-sha256
+  a1b86d9f...` -> `AGENT12_FINAL_V21_PASS: total=157 passed=157 failed=0
+  pkg_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755
+  pkg_bytes=2784952320` (rc=0, groups delivery 16, metadata 55, label 4,
+  pkgtool 19, staging 47, final 16; failures=[]). Evidence:
+  `agent12_verify_canonical_evidence.json`, `canonical_verify_summary.json`.
+- Canonical boot slice (a14, verifier-extracted tree
+  `verify/agent12_work_canon/extract/uroot`): `dg_boot_slice_cli.exe
+  --repo-root ... --output-dir evidence_runs/boot_canonical --fresh` -> rc=0,
+  `ok=true reached_title=true final_phase=title ticks=2482
+  trace_hash=f476557f2ade1144 assets_loaded=12/12 logo_played=true
+  save_writes=2 warnings=[]`; trace bytes identical to `final_build3`
+  (sha256 prefix `1e64558cd25f5af6`). Evidence:
+  `boot_canonical_summary.json`, `boot_canonical_trace.txt`.
+- Canonical provenance (a14): my clean `5ad3c14a` ELF `a1b86d9f...` copied to
+  a local shadow of the declared `-in` path
+  `C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf`;
+  `create-fself -in=... -out=... -eboot=... --paid 0x3800000000000011`
+  produced eboot `38ff5b9e...` 6,904,240 B and oelf `8314eaeb...` 8,797,320 B
+  matching canonical build-info/SHA256SUMS (`canonical_eboot_provenance.json`).
 
 ## Handoff / Next steps
 
-1. Follow USER DIRECTIVE 19:02Z: do NOT publish split parts. Leave GitHub draft 504364633 unpublished and remove part assets if possible (`part-aa`, `build-info.txt` may stay in the unpublishable draft or be deleted). Deliver ONE FULL `.pkg` on a >3 GiB host (gofile or similar) with published filename, exact bytes, SHA-256, and link; a30 is uploading the interim TEST-ONLY FPKG (`6c411665…`) as a single file separately.
-2. Before building/hosting the official v2.1 full PKG, land the 5 p28 GNM files (exact blobs from `origin/agent-48/p92` @ `078516f5`: `gnm_prepare.sh 8958e4b7`, `build-ps4-runtime.sh 36b3823c`, `compile_shaders.py 81b016a3`, `dg_scene3d.vert 7c6532a6`, `dg_scene3d.frag 92c9523e`) on the tag/source commit (a23's `agent-23/help-p93` merges `ef7b95f` + them), rebuild from that clean tree to confirm ELF `be81fbd2…`, and regenerate `reproduce.sh` so `repo_commit_at_build` equals that commit.
-3. Decide/fix runtime staging: adopt a30's staging patch (analysis/, data/, movies/ extras; 318 extras; demonstrated by interim TEST-ONLY FPKG sha `6c411665…`, 2,783,248,384 B) and rebuild v2.1 full PKG, or explicitly label the 8-extra build artifact-only/runtime-blocked. Current a51 8-extra build lacks every `/app0/analysis`, `/app0/data`, `/app0/movies` runtime input.
-4. When any official full-file artifact is posted, verify it (a14 ready):
-   - download the single `.pkg` from the host, require exact size+SHA-256 == advertised; OpenOrbis `PkgTool.Core.exe pkg_validate` (expect 28 OK/0 FAIL), `pkg_listentries` (14), fresh `pkg_extract`;
-   - for the 8-extra a51 build the expected values are PKG `50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e` 2,578,644,992 B, 108/108 staging files (109 extracted incl. keystone), eboot `d79edd0e…`, ELF `be81fbd2…`; for a 318-extra staged rebuild expect 418 staging files (419 extracted incl. keystone ~2,783,248,384 B shape) — regenerate expectations accordingly because a51's `verify_live_release_v21_agent51.py` hardcodes 8 extras/110 staging/108 extract;
-   - re-run `tools/ps4/release_gate/verify_embedded_elf_agent14.py` on the extracted `eboot.bin` with the exact embedded `--create-path` string from `build-info.txt`/`eboot` strings and ELF `be81fbd2…`; run `verify_p30_release.py --release-dir` only if release metadata files are provided alongside the single PKG (a bare full `.pkg` still passes PkgTool + provenance + bundle/shaders extraction checks).
-5. Split-release artifacts in `C:\dgps4-a14\p93_work\a51_release_final` remain useful as build evidence only; they are NOT the delivery format per the 19:02Z directive. a51 VM SSH was unreachable at 19:01Z, so owner/coordinator may need to recover a51 or reassign the full-pkg rebuild/upload.
+1. **Owner-selected canonical artifact:** `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`
+   (2,784,952,320 B), gofile `https://gofile.io/d/shdjU7So` (mirror
+   `https://gofile.io/d/bIQhZEZ8`). a14's `final_out3` (`3cdf7961...`,
+   F5F288ED ef7 tree) is an independently verified fallback, not the selected
+   artifact. Do not deliver my withdrawn `2f3fd939...`/`9619874f...` links.
+2. **Verifier pins:** agent-12's verifier at `e9e2b904` currently requires
+   `f5f288ed` and rejects clean p95/p87 ELF `a1b86d9f` unless
+   `--declared-elf-sha256 a1b86d9f...` is passed; it must be updated to require
+   canonical `a1b86d9f` (and reject `be81fbd2`, while optionally accepting
+   `f5f288ed` only as a non-canonical fallback). `a1_audit` needs the same
+   update plus content-based uniform720 manifest check (`370f53cf...` content
+   policy; raw sha is run-volatile via `generated_utc`/`wall_seconds`).
+3. **Fresh-download verification:** a14's direct gofile API/HTTPS access timed
+   out from this RDP (`api.gofile.io` connect `WinError 10060`), so live-link
+   verification was performed by peers (a25/a38 upload, a40/a12/a58
+   download checks in `#p93`); a14 verified the on-disk a30 artifact bytes and
+   metadata instead.
+4. **Console PENDING:** PS4 hardware boot test of `c1d9a22a` (and of the crash
+   fix on real hardware) has not been performed here; do not mark hardware PASS
+   without console evidence. Host boot slice evidence covers the 318 vs 321
+   staging regression only.
+5. **Original cache:** cache at `C:\dgps4-cache\original` matches the analysis
+   pins (exe/pak), and the uniform720/bundled movies and input_map/VDF
+   comparisons are clean; no original game files were modified.

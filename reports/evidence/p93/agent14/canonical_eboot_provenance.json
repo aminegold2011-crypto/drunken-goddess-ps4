@@ -1,0 +1,19 @@
+{
+  "canonical_build_dir": "C:/dgps4-a30/work/p93_a44_final_p95p87/out",
+  "elf": {
+    "path": "work/p93/elf_p87_build/out/drunken_goddess.elf",
+    "source_tree": "origin/agent-1/help-p95@5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "bytes": 8561560
+  },
+  "create_fself_in": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+  "paid": "0x3800000000000011",
+  "reproduced_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "reproduced_eboot_bytes": 6904240,
+  "reproduced_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "reproduced_oelf_bytes": 8797320,
+  "canonical_build_info_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "canonical_build_info_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "match": true,
+  "note": "a14 independently rebuilt ELF a1b86d9f from 5ad3c14a, copied it to a local shadow of the declared -in path, and ran OpenOrbis create-fself; produced eboot/oelf are byte-identical to canonical c1d9a22a build-info/SHA256SUMS."
+}

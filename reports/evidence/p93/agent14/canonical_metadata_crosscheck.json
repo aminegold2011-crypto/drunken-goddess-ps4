@@ -1,0 +1,57 @@
+{
+  "source": "C:/dgps4-a30/work/p93_a44_final_p95p87/out (copied metadata via scp to work/p93/canonical_meta)",
+  "build_info": {
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": "8561560",
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": "6904240",
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "oelf_bytes": "8797320",
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": "2784952320",
+    "packaging": "ok",
+    "split_release": "0",
+    "extra_file_count": "321",
+    "extra_asset_file_count": "321",
+    "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "pkg_validate_ok_checks": "28",
+    "pkg_validate_fail_checks": "0",
+    "pkg_listentries_entries": "14",
+    "pkg_extract_checked_files": "421",
+    "pkg_extract_matched_files": "421"
+  },
+  "sha256sums_pkg": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "sha256sums_elf": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "sha256sums_eboot": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "staging": {
+    "file_count": 423,
+    "total_bytes": 2762861862,
+    "extra_asset_file_count": 321,
+    "extra_asset_total_bytes": 191388946,
+    "shader_count": 7
+  },
+  "pins": {
+    "analysis/gameplay/blueprint_probe.json": [
+      119926,
+      "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    ],
+    "analysis/gameplay/extracted/event_scripts/title.json": [
+      8457,
+      "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    ],
+    "analysis/video/video_inventory.json": [
+      491557,
+      "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    ]
+  },
+  "manifest_copy": {
+    "path": "assets/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  "report_status": "ok",
+  "mode": "full",
+  "reproduce_repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "crosscheck_match": true
+}

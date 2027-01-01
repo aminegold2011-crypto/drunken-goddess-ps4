@@ -1,0 +1,72 @@
+{
+  "manifest_path": "C:\\dgps4-a14\\work\\p93\\uniform720\\prepared_movies_manifest.uniform720.json",
+  "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "manifest_bytes": 292017,
+  "schema": "dgps4.prepared-movies.v1",
+  "policy": "uniform720",
+  "videos": 85,
+  "summary": {
+    "inputs": 85,
+    "outputs": 85,
+    "passed": 85,
+    "failed": 0,
+    "actions": {
+      "transcode": 85
+    },
+    "escalated": 0,
+    "input_audio_tracks": 84,
+    "input_bytes": 484012981,
+    "output_bytes": 118386369,
+    "output_ratio": 0.244593,
+    "input_duration_seconds": 354.18329,
+    "output_duration_seconds": 354.183332,
+    "output_resolutions": {
+      "1280x720": 85
+    },
+    "output_video_profiles": {
+      "High@L4.0": 85
+    },
+    "checks": {
+      "probe_ok": 85,
+      "faststart_ok": 85,
+      "decode_ok": 85,
+      "frames_ok": 85,
+      "fps_ok": 85,
+      "duration_ok": 85,
+      "audio_ok": 85,
+      "no_ctts_ok": 85
+    },
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+    "wall_seconds": 14.341
+  },
+  "input_vs_extracted_manifest": {
+    "checked": 85,
+    "bad": [],
+    "ok": true
+  },
+  "video_inventory_vs_extracted_manifest": {
+    "checked": 85,
+    "mismatches": [],
+    "unique_sha_sets_equal": true
+  },
+  "bundle_outputs_vs_manifest": {
+    "checked": 85,
+    "ok": 85,
+    "bad": [],
+    "total_output_bytes": 118386369
+  },
+  "resolutions": {
+    "1280x720": 85
+  },
+  "profiles": {
+    "High@4.0": 85
+  },
+  "bundle_v2": {
+    "build_id": "game-bundle-v2",
+    "packs": 10,
+    "entries": 2681,
+    "label": null,
+    "manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+  }
+}

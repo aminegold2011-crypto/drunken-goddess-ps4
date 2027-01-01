@@ -1,0 +1,63 @@
+{
+  "tool": "tools/ps4/p93/agent12/verify_final_v21_agent12.py @ origin/agent-12/help-p93 e9e2b904",
+  "pkg": {
+    "path_local_copy": "C:/dgps4-a14/work/p93/canonical_c1d9a22a/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "bytes": 2784952320,
+    "source": "scp from agent-30:C:/dgps4-a30/work/p93_a44_final_p95p87/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  "release_dir": "C:/dgps4-a14/work/p93/canonical_meta (copied from agent-30 .../p93_a44_final_p95p87/out)",
+  "verdict": "PASS",
+  "summary": {
+    "total": 157,
+    "passed": 157,
+    "failed": 0,
+    "by_group": {
+      "delivery": {
+        "passed": 16,
+        "failed": 0
+      },
+      "metadata": {
+        "passed": 55,
+        "failed": 0
+      },
+      "label": {
+        "passed": 4,
+        "failed": 0
+      },
+      "pkgtool": {
+        "passed": 19,
+        "failed": 0
+      },
+      "staging": {
+        "passed": 47,
+        "failed": 0
+      },
+      "final": {
+        "passed": 16,
+        "failed": 0
+      }
+    }
+  },
+  "failures": [],
+  "identity": {
+    "pkg_path": "C:\\dgps4-a14\\work\\p93\\canonical_c1d9a22a\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "pkg_filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "magic": "7f434e54",
+    "hash_seconds": 14.109,
+    "extras_bytes": 191388946
+  },
+  "final_identity": {
+    "report_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "report_elf_bytes": 8561560,
+    "report_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "report_eboot_bytes": 6904240,
+    "report_oelf_sha256": null,
+    "elf_label": "declared final ELF (CLI --declared-elf-sha256)",
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+  },
+  "command": "python work/p93/a12_verify2/tools/ps4/p93/agent12/verify_final_v21_agent12.py --pkg C:/dgps4-a14/work/p93/canonical_c1d9a22a/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --release-dir C:/dgps4-a14/work/p93/canonical_meta --work-dir C:/dgps4-a14/work/p93/verify/agent12_work_canon --pkg-sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 --pkg-bytes 2784952320 --declared-elf-sha256 a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 --pkgtool .../PkgTool.Core.exe --create-fself .../create-fself.exe --toolchain-root .../PS4Toolchain --bundle-v2-manifest .../ref_bundle_v2/analysis/bundle_v2/manifest.json --output .../verify/agent12_canonical_evidence.json",
+  "note": "declared-elf-sha256 a1b86d9f... passed because this verifier revision (e9e2b904) pins F5F288ED by default; the ELF hash and content are verified by the tool and are the canonical p95+p87 clean ELF."
+}

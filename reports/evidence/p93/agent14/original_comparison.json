@@ -1,0 +1,90 @@
+{
+  "original_root": "C:\\dgps4-cache\\original",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "original_pak": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "bytes": 592471391,
+    "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "boot_pins_in_final_tree": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "video_inventory_vs_original_pak": {
+    "recorded_pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "recorded_pak_size": 592471391,
+    "original_pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "original_pak_size": 592471391,
+    "match": true
+  },
+  "input_map_vs_original_ps4_vdf": {
+    "original_vdf": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Config\\SteamInput\\ps4_controller.vdf",
+    "original_vdf_action_sets": [
+      "GameControls",
+      "SearchControls"
+    ],
+    "data_input_map_action_sets": [
+      "GameControls",
+      "SearchControls"
+    ],
+    "match": true
+  },
+  "blueprint_probe": {
+    "schema": "dgps4.blueprint_probe/1",
+    "paks_dir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks",
+    "packages_scanned": 4201,
+    "packages_ok": 4201,
+    "packages_failed": 0,
+    "blueprint_classes": 275,
+    "widget_classes": 101,
+    "non_widget_classes": 174,
+    "entries": 275
+  },
+  "title_asset": {
+    "keys": [
+      "assetCount",
+      "assets",
+      "category"
+    ],
+    "category": "title",
+    "assetCount": 4,
+    "asset_paths": [
+      "CS_Title_Continue",
+      "CS_Title_Exit",
+      "CS_Title_NewGame",
+      "CS_Title_Settings"
+    ]
+  },
+  "font_atlas_manifest": {
+    "schema": "dg.font-atlas/1",
+    "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+    "bytes": 4096679,
+    "pages": 47,
+    "summary": {
+      "atlas_mib": 47.0,
+      "faces_baked": 15,
+      "faces_selected": 17,
+      "faces_unbaked": 2,
+      "glyph_records": 92157,
+      "kerning_pairs": 11595,
+      "nonempty_glyphs": 92011,
+      "pages": 47,
+      "size_records": 145,
+      "total_page_bytes": 49283072
+    }
+  }
+}
