@@ -1,0 +1,12 @@
+# owner committed snapshot (1bbc3ca5) local rebuild, 85 originals
+ps4_aac_decoder_contract: FDK-AAC wrapper compiles in; open/close/error paths OK
+[ OK ] ps4_aac_decoder_contract
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4 aac-lc 48000/2 aus=52 dur_frames=52000 delay=1024 edit=0 peak=0 rms=0 hash64=65f1b509c0659983 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4 no-audio-track OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-movie: PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=0 peak=32768 rms=13462 hash64=e744a402548cecd6 OK
+aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e elapsed_ms=1561
+[ OK ] ps4_aac_original_movies
+PASS 1625 checks
+aac-movie-lines: total=85 OK=85 FAIL=0

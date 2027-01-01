@@ -1,0 +1,57 @@
+# fix05 agent-53 round 2 — independent verification of owner's committed AAC build scripts
+# Owner branch: agent-44/fix05 @ 973c6bec (AAC commit 1bbc3ca5)
+# Run on agent-53, 2027-01-01.
+
+[1] Pinned upstream archive check (offline hash vs GitHub)
+  URL downloaded: https://github.com/mstorsjo/fdk-aac/archive/refs/tags/v2.0.3.tar.gz
+  bytes:          2518649
+  sha256:         e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78
+  pinned in scripts/ps4/ci/fetch-aac-ci.sh (AAC_SHA256): e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78
+  => MATCH
+
+[2] Syntax / hygiene
+  bash -n scripts/ps4/ci/fetch-aac-ci.sh  -> exit 0
+  bash -n scripts/ps4/ci/build-aac.sh      -> exit 0
+  python -m py_compile scripts/ps4/ci/build_aac.py -> exit 0
+  git ls-files -s (owner repo): build-aac.sh, build_aac.py, fetch-aac-ci.sh are 100644
+    (same mode as existing build-openh264.sh; call via `bash`/`python3` in CI).
+
+[3] fetch-aac-ci.sh local-tarball path (network-independent branch)
+  AAC_TARBALL=<downloaded v2.0.3 tar.gz> AAC_SRC=<tmp>/fdk-src bash fetch-aac-ci.sh
+  output:
+    [aac-ci] using local tarball .../fdk-aac-v2.0.3.tar.gz
+    [aac-ci] archive sha256 verified: e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2ff178d6a3a78
+    [aac-ci] installed FDK-AAC v2.0.3 at .../fdk-src
+  extracted tree contains libAACdec/src/aacdecoder_lib.cpp and marker .dgps4-fdk-aac-ci.
+
+[4] build_aac.py --variant host from the freshly extracted tree
+  cmd: python scripts/ps4/ci/build_aac.py --variant host --src <tmp>/fdk-src \
+         --out-dir <tmp>/host-build --cxx C:\mingw64\bin\g++.exe --jobs 8
+  output:
+    [build_aac] variant=host compiler=C:\mingw64\bin\g++.exe archiver=C:\Program Files\LLVM\bin\llvm-ar.EXE sources=100
+    [build_aac] built ...\host-build\libdg_aac.a (1287050 bytes, sha256=553636ed88dde75dc214d61b8ae801626905727b3572e489aeb39d1df5a22ed9)
+  A host test binary linked against this newly built archive reproduced exactly:
+    aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0
+      access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e
+    PASS 1625 checks (owner committed test snapshot, 85 originals)
+
+[5] Owner's prebuilt host archive copied from agent-44 (work/fix05/aac-build/host/libdg_aac.a)
+  bytes 1287050, sha256 1471471327449797a34acff7b5bd201167040d1372045bc9caaecdb0bfa12654
+  (same size as fresh build; different archive sha256 likely due to build-time
+  path/tool differences in owner's earlier build; linked tests produce identical
+  PCM hashes: originals hash64=57d6d32059f9047e, prepared3 hash64=aa7230b517382cd8)
+
+[6] Orbis archive copied from agent-44 (work/fix05/aac-build/orbis/libdg_aac.a)
+  bytes 1384316, sha256 010ab0366eb210b05f76138e7dae6254f5fc8c8d0eb9254be213e889c6061a71
+  defines aacDecoder_Open / ConfigRaw / Fill / DecodeFrame / Close / GetStreamInfo
+  (+ 1614 defined symbols); only external unresolved symbols are 30 libc/std
+  functions (malloc/free/memcpy/.../frexpf/ldexpf/fopen...). No pthread symbols.
+  NOT yet linked into the PS4 runtime ELF (see round2_elf_aac_absence.txt).
+
+[7] Build script omissions for production closure (owner action)
+  `grep -nE 'AAC|aac|fdk' scripts/ps4/ci/build-ps4-runtime.sh
+   scripts/ps4/ci/build-ps4-full-package.sh .github/workflows/build-ps4.yml`
+  returns no lines in owner repo @ 973c6bec (scripts hashes:
+  build-ps4-runtime.sh 82E76ED7EB91, build-ps4-full-package.sh CCAD726B9BE0,
+  build-ps4.yml 33198FDA467D). DG_VIDEO_ENABLE_AAC is therefore still OFF in
+  production builds -> packaged runtime uses the stub AAC path.

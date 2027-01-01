@@ -1,0 +1,24 @@
+ELF drunken_goddess.elf bytes 9093360 sha256 d411aab3d7954ec16d875e38b63ffe6b10a92ddc14457eb0d8a286312c2860cc
+  string ps4-openh264-software-decode       count=1
+  string createPs4OpenH264DecodeHook        count=2
+  string WelsCreateDecoder                  count=2
+  string ps4OpenH264HookCompiled            count=1
+  string aacDecoder_Open                    count=0
+  string aacDecoder_ConfigRaw               count=0
+  string aacDecoder_DecodeFrame             count=0
+  string aacDecoder_Close                   count=0
+  string ps4_aac_decoder_contract           count=0
+  string aac_decoder.cpp                    count=0
+  string AacDecoder                         count=0
+  string FDK-AAC                            count=0
+  defined symbol check:
+    createPs4OpenH264DecodeHook      hits=1 _ZN2dg5video27createPs4OpenH264DecodeHookEv
+    ps4OpenH264HookCompiled          hits=1 _ZN2dg5video23ps4OpenH264HookCompiledEv
+    WelsCreateDecoder                hits=1 WelsCreateDecoder
+    WelsDecodeBs                     hits=1 WelsDecodeBs
+    aacDecoder_Open                  hits=0
+    aacDecoder_DecodeFrame           hits=0
+    AacDecoder                       hits=0
+  undefined AAC/Wels refs: []
+AAC_ORBIS_LIB libdg_aac_orbis.a bytes 1384316 sha256 010ab0366eb210b05f76138e7dae6254f5fc8c8d0eb9254be213e889c6061a71
+  defined aacDecoder_*: ['_Z18aacDecoder_drcInitP8CDrcInfo', '_Z19aacDecoder_drcApplyP8CDrcInfoPvP22CAacDecoderChannelInfoP15CDrcChannelDataPiiii', '_Z19aacDecoder_drcResetP8CDrcInfo', '_Z20aacDecoder_drcEpilogP8CDrcInfoP13FDK_BITSTREAMPP28CAacDecoderStaticChannelInfohPhi', '_Z20aacDecoder_drcPrologP8CDrcInfoP13FDK_BITSTREAMPP28CAacDecoderStaticChannelInfohPhi', '_Z21aacDecoder_drcDisableP8CDrcInfo', '_Z21aacDecoder_drcGetInfoP8CDrcInfoPaS1_', '_Z22aacDecoder_drcSetParamP8CDrcInfo16AACDEC_DRC_PARAMi', '_Z25aacDecoder_drcMarkPayloadP8CDrcInfoP13FDK_BITSTREAM23AACDEC_DRC_PAYLOAD_TYPE', '_Z29aacDecoder_drcInitChannelDataP15CDrcChannelData', '_ZL27aacDecoder_drcExtractAndMapP8CDrcInfoP13FDK_BITSTREAMPP28CAacDecoderStaticChannelInfohPhi', '_ZL31aacDecoder_drcParameterHandlingP8CDrcInfoiaa', '_ZL33aacDecoder_ParseExplicitMpsAndSbrP20AAC_DECODER_INSTANCEP13FDK_BITSTREAM14MP4_ELEMENT_IDiiPKi', '_ZL22aacDecoder_SbrCallbackPvP13FDK_BITSTREAMiii17AUDIO_OBJECT_TYPE14MP4_ELEMENT_IDihhhPhi', '_ZL22aacDecoder_SscCallbackPvP13FDK_BITSTREAM17AUDIO_OBJECT_TYPEiiiiiihPh', '_ZL25aacDecoder_ConfigCallbackPvPK21CSAudioSpecificConfighPh', '_ZL25aacDecoder_UniDrcCallbackPvP13FDK_BITSTREAMiiii17AUDIO_OBJECT_TYPE', '_ZL26aacDecoder_FreeMemCallbackPvPK21CSAudioSpecificConfig', '_ZL28aacDecoder_setMetadataExpiryP20AAC_DECODER_INSTANCEi', '_ZL32aacDecoder_CtrlCFGChangeCallbackPvPK14CCtrlCFGChange', 'aacDecoder_AncDataGet', 'aacDecoder_AncDataInit', 'aacDecoder_Close', 'aacDecoder_ConfigRaw', 'aacDecoder_DecodeFrame', 'aacDecoder_Fill', 'aacDecoder_GetFreeBytes', 'aacDecoder_GetLibInfo', 'aacDecoder_GetStreamInfo', 'aacDecoder_Open', 'aacDecoder_RawISOBMFFData', 'aacDecoder_SetParam']

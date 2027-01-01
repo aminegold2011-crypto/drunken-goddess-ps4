@@ -1,0 +1,3 @@
+after_config sampleRate=0 channels=0 frameSize=0 outputDelay=0 accessUnits=1902
+after_all_aus decoded_frames=1902 errors=0 stream sampleRate=48000 channels=2 frameSize=1024 outputDelay=1024
+flush calls=64 rc_ok=64 rc_other=0 zero_frame_calls=64 nonzero_frame_calls=0 claimed_frames=65536 nonzero_samples=0

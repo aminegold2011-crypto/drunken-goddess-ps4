@@ -1,0 +1,10 @@
+# owner committed snapshot + round2_owner_snapshot_flush_test.patch, prepared movie_00/01/68
+ps4_aac_decoder_contract: FDK-AAC wrapper compiles in; open/close/error paths OK
+[ OK ] ps4_aac_decoder_contract
+aac-movie: movie_00.mp4 aac-lc 48000/2 aus=52 dur_frames=52000 delay=1024 edit=1024 peak=0 rms=0 hash64=65f1b509c0659983 OK
+aac-movie: movie_01.mp4 aac-lc 48000/2 aus=111 dur_frames=112000 delay=1024 edit=1024 peak=0 rms=0 hash64=a2d00c698de50b83 OK
+aac-movie: movie_68.mp4 aac-lc 48000/2 aus=1902 dur_frames=1946000 delay=1024 edit=1024 peak=32768 rms=13385 hash64=b0ce52ee0aa98ed8 OK
+aac-prepared-movies: movies=3 with_audio=3 without_audio=0 non_lc=0 failed=0 access_units=2065 pcm_frames=2110000 hash64=aa7230b517382cd8 elapsed_ms=171
+[ OK ] ps4_aac_original_movies
+PASS 73 checks
+aac-movie-lines: total=3 OK=3 FAIL=0

@@ -1,0 +1,44 @@
+{
+ "owner_repo_head_on_agent44": "973c6bec",
+ "owner_aac_commit": "1bbc3ca5",
+ "owner_snapshot_sha256": {
+  "src/video/aac_decoder.cpp": "239ae9f2a85251456137389922d37c0ab3aed76f7380e80056868e20bf4bb3e3",
+  "src/video/aac_decoder.h": "2a90700e516a23006834d4f4830c7912b85a91028065dfbc6dd291c1958427d8",
+  "tests/video/aac_decode_tests.cpp": "fbf4de92fc9198dc0a4c7b13292ec73fbf0d39864f3a1d72cf34e3958919f38d",
+  "src/video/mp4_demuxer.cpp": "81a293063191493070d9309bd3c643557a9990f1ae20b2c5dca4f10f06449402",
+  "src/video/mp4_demuxer.h": "07d403ae710c4467a89403425a46f9482b96ac8c29eae064fd8b12eed3a319fd",
+  "src/video/ps4_openh264_hook.cpp": "7fcdb6e59b33eb669dfde50cd70d5087404162a72a8d5cc32c0279d167fc9549"
+ },
+ "owner_snapshot_git_blob": {
+  "src/video/aac_decoder.cpp": "797225d253380f36628b2f39fc45a7ba507c210d",
+  "src/video/aac_decoder.h": "2341cdde9ab11fadd67d30ad744897fd73503534",
+  "tests/video/aac_decode_tests.cpp": "a5d8c39337907f0e563154eb34274298f9407851",
+  "src/video/mp4_demuxer.cpp": "218dd17",
+  "src/video/mp4_demuxer.h": "141c6017b1722d028409e87ed8461fd4d7bef612",
+  "src/video/ps4_openh264_hook.cpp": "8509b82418e55294a0fae28396f645496a69548e"
+ },
+ "patched_sha256": {
+  "src/video/aac_decoder.cpp": "143bccba9c969c247cc929cfcbf0c5444b625cbaf2b9f9c155ae6f2a3bb83b3c",
+  "src/video/aac_decoder.h": "b5a434bc8589760521534ac507a2b13a54de7c83fb3d8280675a7baf8a0635d3",
+  "tests/video/aac_decode_tests.cpp": "455a12766d0b763c85e0c4d54c60ca0a942777d5740f7b3b4b7a3e41f675d0c0"
+ },
+ "patch_sha256": "0cac3fee03459198bd31f5b202a4d0061abad446105d54a306d594afed2d812d",
+ "patch_apply_check": "OK (git apply --check on fresh copies of owner snapshot)",
+ "patch_stat": "3 files changed, 43 insertions(+), 35 deletions(-)",
+ "owner_snapshot_originals": "PASS 1625 checks; aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e",
+ "owner_snapshot_prepared3": "PASS 70 checks; aac-prepared-movies: movies=3 with_audio=3 without_audio=0 non_lc=0 failed=0 access_units=2065 pcm_frames=2110000 hash64=aa7230b517382cd8",
+ "patched_snapshot_originals": "PASS 1630 checks; aac-original-movies: ... failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e",
+ "patched_snapshot_prepared3": "PASS 73 checks; aac-prepared-movies: ... failed=0 access_units=2065 pcm_frames=2110000 hash64=aa7230b517382cd8",
+ "hook_probe": {
+  "movie": "Event/T_EVENT_010_090.mp4",
+  "width": 1320,
+  "height": 600,
+  "fps": 24,
+  "frames": 26,
+  "frames_identical_to_ffmpeg": 25,
+  "frame5_diff_bytes": 28,
+  "frame5_bytes": 1188000,
+  "frame0_sha256": "e0a5318664d3fb0d931217afa5063bdea528ce043ad4043e1281bea714448f17",
+  "frame25_sha256": "4410e2216447b6ad4d4a2ec952a44babb4c9a4509070cfbf1b4f2f609c67a598"
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "originals_total": 85,
+ "originals_with_audio": 84,
+ "originals_without_audio": [
+  "T_FAM_RULE_CUTIN.mp4"
+ ],
+ "old_total_presented_frames_mdhd": 17041408,
+ "new_total_presented_frames_tkhd_elst": 16916800,
+ "delta_frames_total": 124608,
+ "delta_frames_min": 1056,
+ "delta_frames_max": 2000,
+ "mdhd_ne_presentation_count": 84,
+ "elst_segment_equals_tkhd_count": 84,
+ "elst_single_entry_count": 84,
+ "tkhd_vs_elst_seconds_mismatch_count": 0,
+ "sample_tracks": [
+  {
+   "file": "T_PRERENDER_OP_EN.mp4",
+   "mvhd_timescale": 90000,
+   "tkhd_duration": 3648750,
+   "elst_segment_duration": 3648750,
+   "elst_media_time": 0,
+   "mdhd_timescale": 48000,
+   "mdhd_duration": 1947648,
+   "old_presented_frames": 1947648,
+   "fixed_presented_frames": 1946000,
+   "duration_seconds": 40.541666666666664
+  },
+  {
+   "file": "T_PRERENDER_OP_JP.mp4",
+   "mvhd_timescale": 90000,
+   "tkhd_duration": 3648750,
+   "elst_segment_duration": 3648750,
+   "elst_media_time": 0,
+   "mdhd_timescale": 48000,
+   "mdhd_duration": 1947648,
+   "old_presented_frames": 1947648,
+   "fixed_presented_frames": 1946000,
+   "duration_seconds": 40.541666666666664
+  },
+  {
+   "file": "T_PRERENDER_OP_SC.mp4",
+   "mvhd_timescale": 90000,
+   "tkhd_duration": 3648750,
+   "elst_segment_duration": 3648750,
+   "elst_media_time": 0,
+   "mdhd_timescale": 48000,
+   "mdhd_duration": 1947648,
+   "old_presented_frames": 1947648,
+   "fixed_presented_frames": 1946000,
+   "duration_seconds": 40.541666666666664
+  },
+  {
+   "file": "T_EVENT_010_090.mp4",
+   "mvhd_timescale": 90000,
+   "tkhd_duration": 97500,
+   "elst_segment_duration": 97500,
+   "elst_media_time": 0,
+   "mdhd_timescale": 48000,
+   "mdhd_duration": 53248,
+   "old_presented_frames": 53248,
+   "fixed_presented_frames": 52000,
+   "duration_seconds": 1.0833333333333333
+  },
+  {
+   "file": "T_EVENT_030_030.mp4",
+   "mvhd_timescale": 90000,
+   "tkhd_duration": 210000,
+   "elst_segment_duration": 210000,
+   "elst_media_time": 0,
+   "mdhd_timescale": 48000,
+   "mdhd_duration": 113664,
+   "old_presented_frames": 113664,
+   "fixed_presented_frames": 112000,
+   "duration_seconds": 2.3333333333333335
+  }
+ ],
+ "prepared": [
+  {
+   "file": "movie_00.mp4",
+   "mvhd_timescale": 48000,
+   "tkhd_duration": 52000,
+   "elst_segment_duration": 52000,
+   "elst_media_time": 1024,
+   "mdhd_duration": 53248,
+   "old_presented_frames": 53248,
+   "fixed_presented_frames": 52000,
+   "duration_seconds": 1.0833333333333333
+  },
+  {
+   "file": "movie_01.mp4",
+   "mvhd_timescale": 48000,
+   "tkhd_duration": 112000,
+   "elst_segment_duration": 112000,
+   "elst_media_time": 1024,
+   "mdhd_duration": 113664,
+   "old_presented_frames": 113664,
+   "fixed_presented_frames": 112000,
+   "duration_seconds": 2.3333333333333335
+  },
+  {
+   "file": "movie_68.mp4",
+   "mvhd_timescale": 48000,
+   "tkhd_duration": 1946000,
+   "elst_segment_duration": 1946000,
+   "elst_media_time": 1024,
+   "mdhd_duration": 1947648,
+   "old_presented_frames": 1947648,
+   "fixed_presented_frames": 1946000,
+   "duration_seconds": 40.541666666666664
+  }
+ ]
+}
