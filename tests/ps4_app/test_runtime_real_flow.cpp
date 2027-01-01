@@ -374,7 +374,7 @@ int main() {
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
   // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
   // flow with corrected MarkFamWon polarity and default bIsRecoverCoinFlip
-  // gate): 598 trace entries, 153 ticks, hash c187ff5fc44a2794 (a57/a60/a18
+  // gate): 598 trace entries, 153 ticks, hash 84d8b725fc947348 (a57/a60/a18
   // union + fix12c LP residual reset row lp=0). fix12 F1/F2
   // rebuilds T26/T27 from the original
   // Kismet and decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace:
