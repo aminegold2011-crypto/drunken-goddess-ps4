@@ -292,11 +292,12 @@ def build_analysis() -> dict:
          "tolerant_host": "preserved verbatim + reported in unknown_fields"},
         {"situation": "unknown enum member, sentinel EBCS_MAX, or missing 'Enum::' prefix",
          "original_loader": "not probed", "strict_host": "VALIDATION_FAILED", "tolerant_host": "VALIDATION_FAILED"},
-        {"situation": "SaveDataVersion > 3 (e.g. 4)", "original_loader": "not probed",
-         "strict_host": "UNSUPPORTED_VERSION (generic parse still succeeds)",
-         "tolerant_host": "UNSUPPORTED_VERSION (generic parse still succeeds)"},
+        {"situation": "SaveDataVersion > 3 (e.g. 4, live 19)",
+         "original_loader": "no probed refusal; live original writer emits GameData SaveDataVersion=19 and SystemData=1 (agent-39 captures, re-verified by fix10 agents 33/43)",
+         "strict_host": "accepted, value preserved verbatim on re-save",
+         "tolerant_host": "accepted, value preserved verbatim on re-save"},
         {"situation": "SaveDataVersion < 0", "original_loader": "not probed",
-         "strict_host": "VALIDATION_FAILED", "tolerant_host": "VALIDATION_FAILED"},
+         "strict_host": "VALIDATION_FAILED (host sanity check)", "tolerant_host": "VALIDATION_FAILED (host sanity check)"},
         {"situation": "map first i32 (removed-key count) != 0", "original_loader": "not probed",
          "strict_host": "PARSE_ERROR (layout not recovered)", "tolerant_host": "PARSE_ERROR"},
         {"situation": "duplicate map key", "original_loader": "not probed",
@@ -547,10 +548,12 @@ def build_analysis() -> dict:
         "validation_policy": {
             "strict_policy": {"name": "DEFAULT_POLICY", "file_version": "exactly 3",
                               "ue4_min": 522, "ue5_min": 1018, "custom_version_format": 3,
-                              "max_file_version_sanity": 64},
+                              "max_file_version_sanity": 64,
+                              "save_data_version": "any int32 >= 0 (no cap; preserved on save)"},
             "tolerant_policy": {"name": "ORIGINAL_TOLERANT_POLICY", "file_version": ">= 3, no upper bound",
                                 "ue4_min": None, "ue5_min": None, "custom_version_format": 3,
                                 "max_file_version_sanity": None,
+                                "save_data_version": "any int32 >= 0 (no cap; preserved on save)",
                                 "note": "mirrors observed original-loader acceptance (v4, UE4 523, UE5 1019)"},
             "rows": policy_rows,
             "error_codes": list(C.ERROR_CODES),
@@ -671,6 +674,10 @@ def build_analysis() -> dict:
                 "BCS_GameUserSettings (18)",
                 "GameUserSettings.ini captures: section [/Script/Bacchus.BCS_GameUserSettings] with "
                 "the 16 observed keys and TextSpeedType=EBCS_TextSpeedType_* spelling",
+                "live original captures (agent-39 par06, re-verified byte-exact by fix10 agents "
+                "33/43): GameData_live.sav SaveDataVersion=19 (2190 B, 29699fef...); "
+                "SystemData.sav SaveDataVersion=1 CultureName=en (1866 B, 7f28e230...); "
+                "fresh-save SystemData writer output is byte-identical to that capture",
             ],
         },
         "open_items": open_items,
@@ -682,7 +689,7 @@ def build_analysis() -> dict:
                 "python tools/gameplay/validate_save_format.py",
             ],
             "expected": "generator: 20 vectors + manifest.json, pinned spec hashes 11/11 match; "
-                        "unittest: 73 tests OK; analysis check: sha256 matches; validator: OK",
+                        "unittest: 74 tests OK; analysis check: sha256 matches; validator: OK",
         },
     }
     return analysis

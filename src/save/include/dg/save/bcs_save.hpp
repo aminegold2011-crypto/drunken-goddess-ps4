@@ -21,7 +21,9 @@
 // Unknown properties (a newer/forward field inside an otherwise supported
 // SaveDataVersion) are preserved verbatim and reported explicitly; unknown
 // enum values are refused with ErrorCode::ValidationFailed.  SaveDataVersion
-// newer than 3 is refused with ErrorCode::UnsupportedVersion.
+// is accepted for any int32 >= 0 with no upper bound (the live original writer
+// emits 19 for BCS_SaveGame and 1 for BCS_SystemSaveGame); negative values are
+// refused with ErrorCode::ValidationFailed.
 #pragma once
 
 #include <cstdint>
@@ -45,9 +47,21 @@ constexpr const char* kBcsSearchSavedRabbitAssignmentStruct =
     "BCS_SearchSavedRabbitAssignment";
 constexpr const char* kBcsScriptPackage = "/Script/Bacchus";
 
-// Highest SaveDataVersion understood by this host codec (real captures carry
-// SaveDataVersion=3; the class default is 0).  Newer versions are refused.
+// Historical clean-room schema version kept for the playthrough trace golden
+// (tests/playthrough/test_playthrough.cpp expects SystemData 1869 B /
+// "en-US").  The live original writer emits SaveDataVersion=19 for
+// BCS_SaveGame and 1 for BCS_SystemSaveGame (see below); loaders accept any
+// SaveDataVersion >= 0 and preserve the stored value verbatim.
 constexpr int32_t kCurrentBcsSaveDataVersion = 3;
+
+// Live original writer values recovered for fix10:
+//   * BCS_SaveGame: the sync writer (VA 0x144e0608a) stores 19 at object+0x28;
+//     live GameData captures carry SaveDataVersion=19 (2,190 B).
+//   * BCS_SystemSaveGame: live SystemData captures carry SaveDataVersion=1,
+//     CultureName="en" (1,866 B, sha256 7f28e2308ec9...c67bcb0).
+constexpr int32_t kFreshBcsSaveGameDataVersion = 19;
+constexpr int32_t kFreshBcsSystemSaveDataVersion = 1;
+constexpr const char* kFreshBcsSystemCulture = "en";
 
 // EBCS_Difficulty members (mappings_misc.txt: 0=Normal, 1=Hard).
 enum class BcsDifficulty : int32_t {
@@ -337,6 +351,15 @@ struct BcsGameUserSettingsFile {
     std::vector<std::string> unknown_fields;
 };
 
+// Default loaders use the original shipping loader's container policy
+// (GvasParseOptions::tolerant_version, VA 0x142890130): GVAS FileVersion >= 3
+// is accepted and parsed with the recovered v3 layout (no package-version
+// floor, no upper bound), SaveDataVersion >= 0 is accepted with no upper bound
+// (the live original writer emits 19 for BCS_SaveGame and 1 for
+// BCS_SystemSaveGame), and the loaded header/version are preserved verbatim so
+// load -> save is byte-exact.  The strict container parser remains available
+// through parse_gvas(bytes) with default options; magic, CustomVersionFormat,
+// class name, sizes, trailer and typed field validation are always enforced.
 Result<BcsSaveGameFile> load_bcs_savegame_file(std::string_view bytes);
 Result<std::string> save_bcs_savegame_file(const BcsSaveGameFile& file);
 
@@ -360,6 +383,19 @@ Result<BcsGameUserSettings> load_bcs_game_user_settings(
 Result<std::string> save_bcs_game_user_settings(
     const BcsGameUserSettings& settings,
     const std::vector<GvasProperty>& extra_properties = {});
+
+// Explicit tolerant aliases (identical to the default loaders above).
+Result<BcsSaveGameFile> load_bcs_savegame_file_tolerant(std::string_view bytes);
+Result<BcsSystemSaveFile> load_bcs_system_save_file_tolerant(std::string_view bytes);
+Result<BcsGameUserSettingsFile> load_bcs_game_user_settings_file_tolerant(
+    std::string_view bytes);
+
+Result<BcsSaveGame> load_bcs_savegame_tolerant(
+    std::string_view bytes, std::vector<std::string>* unknown_fields = nullptr);
+Result<BcsSystemSaveGame> load_bcs_system_savegame_tolerant(
+    std::string_view bytes, std::vector<std::string>* unknown_fields = nullptr);
+Result<BcsGameUserSettings> load_bcs_game_user_settings_tolerant(
+    std::string_view bytes, std::vector<std::string>* unknown_fields = nullptr);
 
 }  // namespace save
 }  // namespace dg

@@ -105,8 +105,9 @@ SPEC_PROVENANCE: dict[str, tuple[str, str]] = {
     ),
     "bcs_savegame_future_data_version.sav": (
         "synthetic",
-        "BCS_SaveGame SaveDataVersion=4; generic parse OK, typed load refuses "
-        "UNSUPPORTED_VERSION (matches 0 captures)",
+        "BCS_SaveGame SaveDataVersion=4; generic and typed round-trip OK and "
+        "the value is preserved (no host cap; live original writer emits "
+        "GameData v19, SystemData v1; matches 0 captures)",
     ),
     "bcs_savegame_file_version4.sav": (
         "synthetic",
@@ -184,16 +185,11 @@ def build_vectors() -> dict[str, tuple[bytes, str, str]]:
     tf.header.file_version = 4
     add("bcs_savegame_file_version4.sav", C.save_typed(tf), *SPEC_PROVENANCE["bcs_savegame_file_version4.sav"])
 
-    # SaveDataVersion=4 is refused by the typed writer, so build it generically.
-    future_default_header = C.default_header(C.CLASS_SAVEGAME)
-    future_doc = C.GvasDocument(
-        header=future_default_header,
-        class_leading_byte=0,
-        properties=[C.GvasProperty.make("SaveDataVersion", C.DESC_INT, 0x00, struct.pack("<i", 4))],
-        trailer=b"\x00\x00\x00\x00",
-    )
+    # SaveDataVersion=4 is accepted by the typed writer (no host cap) and
+    # preserved; the bytes stay identical to the pinned generic construction.
+    future = _set_values(C.CLASS_SAVEGAME, SaveDataVersion=4)
     add("bcs_savegame_future_data_version.sav",
-        C.serialize_gvas(future_doc), *SPEC_PROVENANCE["bcs_savegame_future_data_version.sav"])
+        C.save_typed(future), *SPEC_PROVENANCE["bcs_savegame_future_data_version.sav"])
 
     scalars = _set_values(
         C.CLASS_SAVEGAME,

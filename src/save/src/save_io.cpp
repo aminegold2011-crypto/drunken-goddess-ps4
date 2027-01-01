@@ -1,9 +1,11 @@
 #include "dg/save/save_io.hpp"
 
+#include <algorithm>
 #include <cerrno>
 #include <climits>
 #include <cstdio>
 #include <cstring>
+#include <vector>
 
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -14,6 +16,7 @@
 #endif
 #include <windows.h>
 #else
+#include <dirent.h>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -55,6 +58,19 @@ bool utf8_to_wide(const std::string& s, std::wstring& out) {
 
 std::string win_error(const std::string& what, DWORD code) {
     return what + " (Win32 error " + std::to_string(static_cast<unsigned long>(code)) + ")";
+}
+
+bool wide_to_utf8(const std::wstring& w, std::string& out) {
+    out.clear();
+    if (w.empty()) return true;
+    if (w.size() > static_cast<size_t>(INT_MAX)) return false;
+    int needed = WideCharToMultiByte(CP_UTF8, 0, w.data(), static_cast<int>(w.size()),
+                                     nullptr, 0, nullptr, nullptr);
+    if (needed <= 0) return false;
+    out.resize(static_cast<size_t>(needed));
+    int written = WideCharToMultiByte(CP_UTF8, 0, w.data(), static_cast<int>(w.size()),
+                                      &out[0], needed, nullptr, nullptr);
+    return written == needed;
 }
 
 DirState query_directory(const std::string& dir, std::string& detail) {
@@ -469,6 +485,164 @@ std::string join_path(const std::string& base, const std::string& child) {
     if (base_slash && child_slash) return base + child.substr(1);
     if (!base_slash && !child_slash) return base + "/" + child;
     return base + child;
+}
+
+bool directory_exists(const std::string& path) {
+    if (path.empty()) return false;
+#ifdef _WIN32
+    std::wstring wpath;
+    if (!utf8_to_wide(path, wpath)) return false;
+    DWORD attrs = GetFileAttributesW(wpath.c_str());
+    return attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_DIRECTORY) != 0;
+#else
+    struct stat st;
+    return ::stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode);
+#endif
+}
+
+DirectoryListResult list_directory(const std::string& dir) {
+    DirectoryListResult result;
+    if (dir.empty()) {
+        result.code = ErrorCode::NotFound;
+        result.detail = "empty directory path";
+        return result;
+    }
+#ifdef _WIN32
+    std::wstring wdir;
+    if (!utf8_to_wide(dir, wdir)) {
+        result.code = ErrorCode::IoError;
+        result.detail = "path is not valid UTF-8: " + dir;
+        return result;
+    }
+    DWORD attrs = GetFileAttributesW(wdir.c_str());
+    if (attrs == INVALID_FILE_ATTRIBUTES) {
+        DWORD e = GetLastError();
+        if (e == ERROR_FILE_NOT_FOUND || e == ERROR_PATH_NOT_FOUND || e == ERROR_DIRECTORY) {
+            result.code = ErrorCode::NotFound;
+            result.detail = "directory not found: " + dir;
+        } else {
+            result.code = ErrorCode::IoError;
+            result.detail = win_error("GetFileAttributesW failed: " + dir, e);
+        }
+        return result;
+    }
+    if ((attrs & FILE_ATTRIBUTE_DIRECTORY) == 0) {
+        result.code = ErrorCode::NotFound;
+        result.detail = "path exists and is not a directory: " + dir;
+        return result;
+    }
+    std::wstring pattern = wdir;
+    if (!pattern.empty() && pattern.back() != L'/' && pattern.back() != L'\\') {
+        pattern.push_back(L'\\');
+    }
+    pattern.push_back(L'*');
+    WIN32_FIND_DATAW data;
+    HANDLE h = FindFirstFileW(pattern.c_str(), &data);
+    if (h == INVALID_HANDLE_VALUE) {
+        DWORD e = GetLastError();
+        if (e == ERROR_FILE_NOT_FOUND || e == ERROR_PATH_NOT_FOUND || e == ERROR_DIRECTORY) {
+            // Empty directory: FindFirstFileW reports ERROR_FILE_NOT_FOUND.
+            result.code = ErrorCode::Ok;
+            return result;
+        }
+        result.code = ErrorCode::IoError;
+        result.detail = win_error("FindFirstFileW failed: " + dir, e);
+        return result;
+    }
+    do {
+        std::string name;
+        if (!wide_to_utf8(data.cFileName, name)) continue;
+        if (name == "." || name == "..") continue;
+        result.names.push_back(std::move(name));
+    } while (FindNextFileW(h, &data));
+    DWORD last = GetLastError();
+    FindClose(h);
+    if (last != ERROR_NO_MORE_FILES) {
+        result.names.clear();
+        result.code = ErrorCode::IoError;
+        result.detail = win_error("FindNextFileW failed: " + dir, last);
+        return result;
+    }
+    std::sort(result.names.begin(), result.names.end());
+    result.code = ErrorCode::Ok;
+    return result;
+#else
+    struct stat st;
+    if (::stat(dir.c_str(), &st) != 0) {
+        int e = errno;
+        if (e == ENOENT || e == ENOTDIR) {
+            result.code = ErrorCode::NotFound;
+            result.detail = "directory not found: " + dir;
+        } else {
+            result.code = ErrorCode::IoError;
+            result.detail = posix_error("stat failed: " + dir, e);
+        }
+        return result;
+    }
+    if (!S_ISDIR(st.st_mode)) {
+        result.code = ErrorCode::NotFound;
+        result.detail = "path exists and is not a directory: " + dir;
+        return result;
+    }
+    DIR* d = ::opendir(dir.c_str());
+    if (d == nullptr) {
+        int e = errno;
+        if (e == ENOENT || e == ENOTDIR) {
+            result.code = ErrorCode::NotFound;
+            result.detail = "directory not found: " + dir;
+        } else {
+            result.code = ErrorCode::IoError;
+            result.detail = posix_error("opendir failed: " + dir, e);
+        }
+        return result;
+    }
+    errno = 0;
+    while (struct dirent* entry = ::readdir(d)) {
+        std::string name(entry->d_name);
+        if (name == "." || name == "..") continue;
+        result.names.push_back(std::move(name));
+        errno = 0;
+    }
+    int read_err = errno;
+    ::closedir(d);
+    if (read_err != 0) {
+        result.names.clear();
+        result.code = ErrorCode::IoError;
+        result.detail = posix_error("readdir failed: " + dir, read_err);
+        return result;
+    }
+    std::sort(result.names.begin(), result.names.end());
+    result.code = ErrorCode::Ok;
+    return result;
+#endif
+}
+
+Result<void> remove_directory(const std::string& dir) {
+    if (dir.empty()) {
+        return Result<void>::failure(ErrorCode::IoError, "remove_directory: empty path");
+    }
+#ifdef _WIN32
+    std::wstring wdir;
+    if (!utf8_to_wide(dir, wdir)) {
+        return Result<void>::failure(ErrorCode::IoError,
+                                     "remove_directory: path is not valid UTF-8");
+    }
+    if (RemoveDirectoryW(wdir.c_str())) return Result<void>::success();
+    DWORD e = GetLastError();
+    if (e == ERROR_FILE_NOT_FOUND || e == ERROR_PATH_NOT_FOUND) {
+        return Result<void>::success();
+    }
+    // ERROR_DIR_NOT_EMPTY (145), ERROR_DIRECTORY (267) and access errors are
+    // genuine failures; callers expect non-empty directories to be IoError.
+    return Result<void>::failure(ErrorCode::IoError,
+                                 win_error("RemoveDirectoryW failed: " + dir, e));
+#else
+    if (::rmdir(dir.c_str()) == 0) return Result<void>::success();
+    int e = errno;
+    if (e == ENOENT || e == ENOTDIR) return Result<void>::success();
+    return Result<void>::failure(ErrorCode::IoError,
+                                 posix_error("rmdir failed: " + dir, e));
+#endif
 }
 
 }  // namespace save

@@ -91,6 +91,15 @@ ENGINE_CHANGELIST = 58902052  # 0x0382c624
 ENGINE_BRANCH = "++UE5+Release-5.8"
 CUSTOM_VERSION_FORMAT = 3
 
+# SaveDataVersion values written by the live original game (captured from the
+# shipping exe on Windows, agent-39 par06 evidence, re-verified byte-exact by
+# fix10 agents 33/43): GameData -> 19; SystemData -> 1 with CultureName "en".
+# The class/CDO default stays 0 (the pinned zero-property default fixtures omit
+# the property); these are the values a fresh save carries when written.
+FRESH_SAVE_DATA_VERSION_GAME = 19
+FRESH_SAVE_DATA_VERSION_SYSTEM = 1
+FRESH_SYSTEM_CULTURE = "en"
+
 # Exact 83-entry custom version table captured from the writer output
 # (header bytes 0x038..0x6b3 of the default capture; header serializer
 # 0x1428a2480 -> FCustomVersionContainer serializer 0x1412fb1f0).
@@ -303,7 +312,9 @@ class LoadPolicy:
     UE5Version >= 1018.  strict=False mirrors the original loader's observed
     tolerance: FileVersion >= 3 is parsed with the same layout and package
     versions are not rejected (probe31 observed v4, UE4 523 and UE5 1019
-    accepted; no upper bound exists in 0x142890130).
+    accepted; no upper bound exists in 0x142890130).  ``SaveDataVersion`` is
+    typed game data, not a header field: neither policy caps it (see
+    ``_validate_save_data_version``).
     """
 
     strict: bool = True
@@ -1436,16 +1447,21 @@ class TypedFile:
 
 
 def _validate_save_data_version(schema: StructSchema, values: dict[str, Any]) -> None:
+    """Validate the typed ``SaveDataVersion`` property (no upper cap).
+
+    The former host cap of 3 contradicted original evidence: the original GVAS
+    loader (0x142890130) only compares ``FileVersion`` against lower bounds
+    (``< 3`` / ``< 2``), and the live original writer emits ``SaveDataVersion``
+    19 for GameData and 1 for SystemData (agent-39 captures, re-verified by
+    fix10 agents 33/43).  Any int32 >= 0 is accepted on load and save and is
+    preserved verbatim on re-save.  Negative or non-int values stay
+    ``VALIDATION_FAILED`` as host sanity validation (not originally probed).
+    """
     if schema.name not in ("BCS_SaveGame", "BCS_SystemSaveGame"):
         return
     v = values["SaveDataVersion"]
     if isinstance(v, bool) or not isinstance(v, int):
         raise _validation(f"{schema.name}.SaveDataVersion must be int")
-    if v > 3:
-        raise CodecError(
-            "UNSUPPORTED_VERSION",
-            f"{schema.name}.SaveDataVersion {v} is newer than supported 3",
-        )
     if v < 0:
         raise _validation(f"{schema.name}.SaveDataVersion {v} is negative")
 
@@ -1506,8 +1522,32 @@ def new_typed_file(class_name: str = CLASS_SAVEGAME) -> TypedFile:
     )
 
 
+def new_fresh_save_file(class_name: str = CLASS_SAVEGAME) -> TypedFile:
+    """Create a fresh save carrying the live original writer values.
+
+    GameData is saved with ``SaveDataVersion=19``; SystemData with
+    ``SaveDataVersion=1`` and ``CultureName="en"`` (agent-39 live original
+    captures, re-verified by fix10 agents 33/43).  All other fields stay at
+    their recovered class (CDO) defaults.  The SystemData result serializes
+    byte-identically to the live original ``SystemData.sav`` capture
+    (1866 bytes, sha256 7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0).
+    """
+    if class_name not in (CLASS_SAVEGAME, CLASS_SYSTEM_SAVEGAME):
+        raise _validation(
+            "fresh save class must be "
+            f"{CLASS_SAVEGAME} or {CLASS_SYSTEM_SAVEGAME}, got {class_name!r}"
+        )
+    tf = new_typed_file(class_name)
+    if class_name == CLASS_SAVEGAME:
+        tf.values["SaveDataVersion"] = FRESH_SAVE_DATA_VERSION_GAME
+    else:
+        tf.values["SaveDataVersion"] = FRESH_SAVE_DATA_VERSION_SYSTEM
+        tf.values["CultureName"] = FRESH_SYSTEM_CULTURE
+    return tf
+
+
 def save_typed(tf: TypedFile) -> bytes:
-    """Serialize a typed save; validates all values and recovered version policy."""
+    """Serialize a typed save; validates all values and preserves SaveDataVersion."""
     if tf.class_name not in SCHEMAS_BY_CLASS:
         raise _mismatch(f"unrecognized save class {tf.class_name!r}")
     schema = SCHEMAS_BY_CLASS[tf.class_name]

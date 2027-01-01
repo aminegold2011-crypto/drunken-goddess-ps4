@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <string>
+#include <vector>
 
 #include "dg/save/error.hpp"
 
@@ -14,6 +15,14 @@ namespace save {
 struct FileReadResult {
     ErrorCode code = ErrorCode::Ok;
     std::string bytes;
+    std::string detail;
+
+    bool ok() const { return code == ErrorCode::Ok; }
+};
+
+struct DirectoryListResult {
+    ErrorCode code = ErrorCode::Ok;
+    std::vector<std::string> names;  // sorted ascending, excludes "." and ".."
     std::string detail;
 
     bool ok() const { return code == ErrorCode::Ok; }
@@ -36,6 +45,19 @@ Result<void> rename_replace(const std::string& from, const std::string& to);
 Result<void> remove_file(const std::string& path);
 
 bool path_exists(const std::string& path);
+
+// True only when `path` exists and is a directory (missing paths and regular
+// files return false).
+bool directory_exists(const std::string& path);
+
+// Lists the entries directly inside `dir` (sorted ascending, excluding "."
+// and "..").  A missing directory or a regular file returns
+// ErrorCode::NotFound; other OS errors return ErrorCode::IoError.
+DirectoryListResult list_directory(const std::string& dir);
+
+// Removes an empty directory.  A missing directory is treated as success; a
+// non-empty directory returns ErrorCode::IoError.
+Result<void> remove_directory(const std::string& dir);
 
 // Joins base and child with a single '/' (no normalization beyond the join).
 std::string join_path(const std::string& base, const std::string& child);
