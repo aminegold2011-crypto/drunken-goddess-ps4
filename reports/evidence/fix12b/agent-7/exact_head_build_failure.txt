@@ -1,0 +1,3 @@
+FAILED: [code=1] tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj 
+C:/dgps4-a7/work/wt_a7_head/tests/test_harness.h:60:34: error: redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion'
+C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_story_script_runner.cpp:604:9: error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'

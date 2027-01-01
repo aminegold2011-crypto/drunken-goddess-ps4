@@ -1,0 +1,326 @@
+{
+  "base": "c73d1677",
+  "build": {
+    "dir": "C:/dgps4-a7/work/build_a7_exact",
+    "final_incremental_rebuild_on_1ea063f7": {
+      "rc": 0
+    },
+    "fresh_from_40c8da8b_plus_test_dedup": {
+      "rc": 0,
+      "steps": 667
+    },
+    "generator": "Ninja Release, g++ 14.2.0 (MinGW-Builds x86_64-posix-seh-rev2), cmake 3.31.6, ninja 1.13.2",
+    "noop_recheck": "ninja: no work to do."
+  },
+  "head": "1ea063f7aa87a5b5e5d80b530395ee380f9b9cd0",
+  "mutation_audit": {
+    "build_error": 0,
+    "combined_killed_ids": [
+      "F3_onfailed_8de_routes_gameover",
+      "F3_onaborted_8de_noop",
+      "F3_lp0_sync_transition",
+      "F3_lose_args_dropped",
+      "F3_lose_args_wrong_value",
+      "F3_lose_args_wrong_key",
+      "F4_oncompleted_6f6c_noop",
+      "F4_onfailed_6f6c_noop",
+      "F4_onaborted_6f6c_ends",
+      "F3_coin_delay_same_tick",
+      "F3_coin_no_widget",
+      "F3_coin_invert_result",
+      "F3_t25_wrong_target",
+      "F3_t24_search_mode_flags",
+      "F3_bust_rereads_lp",
+      "G_onfailed_noop",
+      "G_onaborted_noop",
+      "G_choice_shown_gate_removed",
+      "G_skip_no_snap",
+      "G_pause_cond_lt",
+      "G_pause_never_finishes",
+      "G_skip_available_not_set",
+      "G_statusup_initial_old_zero",
+      "G_challenge_branch_off",
+      "G_add_battle_xp_skipped",
+      "G_async_save_skipped",
+      "G_levelup_only_off",
+      "G_choice_shown_not_set",
+      "G_retry_no_reset",
+      "G_title_resets_progress",
+      "G_start_new_game_inverted",
+      "S_initial_old_zero"
+    ],
+    "corrected_mutant_json": {
+      "bytes": 4493,
+      "sha256": "02978fa60a7f7701b2d44457a84b78c03454134ec2300e0404e5992cb49f52bc"
+    },
+    "corrected_mutant_note": "F3_t25_wrong_target rerun on clean 1ea063f7 with StateIndex::DrawCard -> KILLED (2 failing checks)",
+    "first_run_json": {
+      "bytes": 123818,
+      "sha256": "4adc1787f6db735a7d27dfe0ed54cd92cd8205ddf0a28207d53f443e60590abd"
+    },
+    "first_run_note": "38 mutants, 31 KILLED, 6 SURVIVED, 1 BUILD_ERROR (F3_t25_wrong_target mutant used non-existent StateIndex::SearchMode; mutant definition bug, not a candidate finding)",
+    "killed": 32,
+    "survived": 6,
+    "survivors": [
+      {
+        "fail_lines": [
+          "[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[ RUN  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+          "[  OK  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion"
+        ],
+        "file": "src/gameplay/main_game_session.cpp",
+        "id": "F3_bust_doonce_removed",
+        "note": "Bust DoOnce @567..@837 must block a second GameOver grant",
+        "status": "SURVIVED",
+        "target": "dg_gameplay_session_tests",
+        "test_rc": 0
+      },
+      {
+        "fail_lines": [
+          "[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[ RUN  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+          "[  OK  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion"
+        ],
+        "file": "src/gameplay/main_game_session.cpp",
+        "id": "G_oneshot_removed",
+        "note": "shared completion must be one-shot across callbacks",
+        "status": "SURVIVED",
+        "target": "dg_gameplay_session_tests",
+        "test_rc": 0
+      },
+      {
+        "fail_lines": [
+          "[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[ RUN  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+          "[  OK  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion"
+        ],
+        "file": "src/gameplay/main_game_session.cpp",
+        "id": "G_script_gate_removed",
+        "note": "WB_GameOver inputs cannot fire before CS_Battle_GameOver completes",
+        "status": "SURVIVED",
+        "target": "dg_gameplay_session_tests",
+        "test_rc": 0
+      },
+      {
+        "fail_lines": [
+          "[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[ RUN  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+          "[  OK  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion"
+        ],
+        "file": "src/gameplay/main_game_session.cpp",
+        "id": "G_skip_available_guard_removed",
+        "note": "SkipGrowth must be rejected while skip_available=false",
+        "status": "SURVIVED",
+        "target": "dg_gameplay_session_tests",
+        "test_rc": 0
+      },
+      {
+        "fail_lines": [
+          "[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[ RUN  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+          "[  OK  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion"
+        ],
+        "file": "src/gameplay/main_game_session.cpp",
+        "id": "G_skip_finished_guard_only",
+        "note": "second SkipGrowth after finish must be ignored",
+        "status": "SURVIVED",
+        "target": "dg_gameplay_session_tests",
+        "test_rc": 0
+      },
+      {
+        "fail_lines": [
+          "[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed",
+          "[ RUN  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+          "[  OK  ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion"
+        ],
+        "file": "src/gameplay/main_game_session.cpp",
+        "id": "G_pause_anchor_removed",
+        "note": "a21 fix: pause window anchored at completion tick, not entry",
+        "status": "SURVIVED",
+        "target": "dg_gameplay_session_tests",
+        "test_rc": 0
+      }
+    ],
+    "total_mutants": 38
+  },
+  "original_inputs": {
+    "exe": {
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "fresh_gauge_probe": {
+      "bytes": 171259,
+      "sha256": "d696a9418054827ff7844ea1a79e3f49df556eaca726d8600661dcc5bb719550"
+    },
+    "fresh_state_probe": {
+      "bytes": 668996,
+      "sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed"
+    },
+    "probe_coinflip_related": {
+      "bytes": 574528,
+      "sha256": "cbea7eb48f4a5a1379b9ecf5b38c2e9aded56623f6cd5e42ea1858e5d72ee470"
+    },
+    "scan_refs_coinflip": {
+      "bytes": 22362,
+      "sha256": "1d6e75b70ce8c74a4661a42ee192d31ffe1523c83958af079272abec9d02f527"
+    }
+  },
+  "previous_commit": {
+    "fix": "1ea063f7 removes the duplicate 45-line block; test file sha256 a141b893f5a3d7f532a8089cabdcbe2d306584d41dc521aa7a7afb2878892bc4",
+    "fresh_build": "FAILED: tests/gameplay/test_story_script_runner.cpp defines DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) twice (lines 559-602 and 604-647, identical 44-line body); g++ 14.2.0 redefinition at 604",
+    "sha": "40c8da8bf3f1548e02076b4cd139afc46f1b2d5f"
+  },
+  "results": {
+    "a54_cfg_committed_probe": {
+      "digest": "791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c",
+      "invariants": "20/20",
+      "json": {
+        "bytes": 100606,
+        "sha256": "13541e091ff4e42e1f68ca0094dcfa889d954a5476984890ada04b52e8e723fb"
+      },
+      "witnesses": "27/27"
+    },
+    "a54_cfg_fresh_probe": {
+      "failed": [
+        "INV-01-probe-pins (probe metadata only; fresh raw probe lacks pinned file hashes)"
+      ],
+      "invariants": "19/20",
+      "witnesses": "27/27"
+    },
+    "a7_original_kismet_checks": {
+      "exe": {
+        "bytes": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "inputs": {
+        "gauge_probe": {
+          "bytes": 171259,
+          "sha256": "d696a9418054827ff7844ea1a79e3f49df556eaca726d8600661dcc5bb719550"
+        },
+        "state_probe": {
+          "bytes": 668996,
+          "sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed"
+        }
+      },
+      "json": {
+        "bytes": 106601,
+        "sha256": "25218aea55e34097fc8e27c1d6b2a8442e169b0b1e8cdeb9adf3161abc3b0c08"
+      },
+      "passed": 193,
+      "total": 193,
+      "verdict": "PASS"
+    },
+    "ctest": {
+      "failed": 0,
+      "log": {
+        "bytes": 31558,
+        "sha256": "6ddf0a291bbf05f1cfb3eef4622131bcad90a8578711814e00a715cad2e16844"
+      },
+      "passed": 201,
+      "rc": 0
+    },
+    "f5_evidence_audit": {
+      "failed": 0,
+      "json": {
+        "bytes": 1982,
+        "sha256": "01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537"
+      },
+      "passed": 154,
+      "verdict": "PASS"
+    },
+    "gameplay_session_tests": {
+      "log": {
+        "bytes": 5790,
+        "sha256": "17124062e6506b301635399dec0c1ab029994df2b214852b33361f0585cfb9b7"
+      },
+      "rc": 0,
+      "summary": "53/53"
+    },
+    "lifecycle_probe_v2": {
+      "byte_identical_to_owner_evidence": true,
+      "failed": 0,
+      "json": {
+        "bytes": 31950,
+        "sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711"
+      },
+      "passed": 61,
+      "rc": 0
+    },
+    "p20_agent21_reference_flow": {
+      "bytes": 146282,
+      "checks": "63/63",
+      "deterministic": true,
+      "evidence_equals_committed": true,
+      "records": 817,
+      "runs": 2,
+      "sha256": "6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125"
+    },
+    "p20_agent31_acceptance": {
+      "identical": true,
+      "json": {
+        "bytes": 10048,
+        "sha256": "ed55c6664ca8b55f519bdaece3429aa4033b2bbe7281a94d1753a09ed8184dde"
+      },
+      "result": "PASS",
+      "runs": 2
+    },
+    "p20_agent9_host_integration": {
+      "checks": "10/10",
+      "failed": 0,
+      "json": {
+        "bytes": 28144,
+        "sha256": "2dab869b049affe8e249439452a80e72a9354687f56cf82cb5a6b2fc237a60e1"
+      },
+      "trace_sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"
+    },
+    "p20_playthrough": {
+      "agent47_audit": "79/79 PASS",
+      "body_records": 767,
+      "check_golden": "PASS",
+      "final_screen": "load",
+      "final_tick": 2795,
+      "ok": 1,
+      "records": 769,
+      "trace_bytes": 106311,
+      "trace_identical_to_committed": true,
+      "trace_sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "validate": "PASS"
+    },
+    "parity_unittests": {
+      "test_fix12": "28 tests OK",
+      "test_p20": "150 tests OK (skipped=1)"
+    },
+    "r15_full_round": {
+      "entries": 597,
+      "identical_to_committed": true,
+      "lf_normalized_sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+      "seed12345_hash": "d0bde3b8aeb579cc",
+      "ticks": 153,
+      "trace_hash": "d4693f732f73531a"
+    },
+    "scoring_tests": {
+      "log": {
+        "bytes": 1771,
+        "sha256": "d6182689ce69d9c0fe73931a4e0e531981259b8e177d370c03c003d8546e9dc9"
+      },
+      "rc": 0,
+      "summary": "18/18"
+    }
+  },
+  "schema": "dgps4.fix12b_agent7.exact_head_verification/1",
+  "tool_versions": {
+    "cmake": "3.31.6",
+    "dotnet": "11.0.101",
+    "g++": "14.2.0",
+    "git": "2.56.1.windows.2",
+    "ninja": "1.13.2",
+    "python": "3.12.10"
+  },
+  "worktree_clean_after": true
+}

@@ -1,0 +1,39 @@
+{
+  "head": "1ea063f7aa87a5b5e5d80b530395ee380f9b9cd0",
+  "results": [
+    {
+      "build_seconds": 15.3,
+      "exe": "dg_gameplay_session_tests.exe",
+      "fail_lines": [
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_story_script_runner.cpp:361: std::string(rig.machine.top_name()) == std::string(\"ChoiseSkillItem\") (got PlayDrinkToBoard vs ChoiseSkillItem)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_story_script_runner.cpp:378: runner->calls().size() == static_cast<std::size_t>(1) (got 4 vs 1)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_story_script_runner.cpp:691: with_runner.trace.size() == static_cast<std::size_t>(597) (got 599 vs 597)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_story_script_runner.cpp:692: with_runner.trace_hash == std::string(\"d4693f732f73531a\") (got 4d420621fbf478d9 vs d4693f732f73531a)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(597) (got 599 vs 597)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(597) (got 599 vs 597)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_main_game_session_scenario.cpp:100: first.trace_hash == std::string(\"d4693f732f73531a\") (got 4d420621fbf478d9 vs d4693f732f73531a)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_main_game_session_scenario.cpp:113: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_main_game_session_scenario.cpp:133: transition_occurrences(first, item.first) == item.second (got 4 vs 3)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_main_game_session_scenario.cpp:133: transition_occurrences(first, item.first) == item.second (got 1 vs 2)",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_main_game_session_scenario.cpp:188: scenario_has(first, \"transition\", \"BustPlayer\", \"to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End\")",
+        "    FAIL C:/dgps4-a7/work/wt_a7_head/tests/gameplay/test_main_game_session_scenario.cpp:211: other_seed.trace.size() == static_cast<std::size_t>(597) (got 599 vs 597)"
+      ],
+      "file": "src/gameplay/main_game_session.cpp",
+      "id": "F3_t25_wrong_target",
+      "note": "T25 true coin -> ChoiseSkillItem after Turn.End",
+      "output_tail": "game_deferred_async\n[ RUN  ] r15_map_entry_continue_and_direct_branches\n[  OK  ] r15_map_entry_continue_and_direct_branches\n[ RUN  ] r15_install_and_enter_state_entrypoints\n[  OK  ] r15_install_and_enter_state_entrypoints\n[ RUN  ] r15_play_drink_to_board_cancel_reroll_accept\n[  OK  ] r15_play_drink_to_board_cancel_reroll_accept\n[ RUN  ] r15_trick_card_and_glass_selection\n[  OK  ] r15_trick_card_and_glass_selection\n[ RUN  ] r15_select_glass_bartender_branches\n[  OK  ] r15_select_glass_bartender_branches\n[ RUN  ] r15_selected_glass_both_turn_end_and_cheer_pop\n[  OK  ] r15_selected_glass_both_turn_end_and_cheer_pop\n[ RUN  ] r15_suggest_change_rules_paths\n[  OK  ] r15_suggest_change_rules_paths\n[ RUN  ] r15_draw_card_and_choice_skill_item\n[  OK  ] r15_draw_card_and_choice_skill_item\n[ RUN  ] r15_evidence_state_table_matches_b05_json\n[  OK  ] r15_evidence_state_table_matches_b05_json\n[ RUN  ] r15_evidence_transition_table_matches_b05_json\n[  OK  ] r15_evidence_transition_table_matches_b05_json\n[ RUN  ] r15_names_enums_and_state_factories\n[  OK  ] r15_names_enums_and_state_factories\n[ RUN  ] r15_map_entry_option_parser\n[  OK  ] r15_map_entry_option_parser\n[ RUN  ] r15_memory_services\n[  OK  ] r15_memory_services\n[ RUN  ] r15_default_policies_and_rig_merge\n[  OK  ] r15_default_policies_and_rig_merge\n[ RUN  ] r15_title_handoff_helpers\n[  OK  ] r15_title_handoff_helpers\n[ RUN  ] r15_trace_format_and_hash\n[  OK  ] r15_trace_format_and_hash\nSummary: 48/53 tests passed, 21 failed checks\n",
+      "status": "KILLED",
+      "target": "dg_gameplay_session_tests",
+      "test_rc": 1,
+      "test_seconds": 0.1
+    }
+  ],
+  "schema": "dgps4.fix12b_agent7.mutation_audit/1",
+  "summary": {
+    "build_error": 0,
+    "killed": 1,
+    "survived": 0,
+    "total": 1
+  },
+  "worktree_dirty_files_at_start": []
+}

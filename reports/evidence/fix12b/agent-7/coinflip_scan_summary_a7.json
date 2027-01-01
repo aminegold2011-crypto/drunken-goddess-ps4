@@ -1,0 +1,61 @@
+{
+  "exe": {
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "exe_coinflip_strings": [
+    "GetCoinFlipFlipbook",
+    "GetCoinFlipResultTexture",
+    "PreloadCoinFlipAssets",
+    "ReleaseCoinFlipAssets",
+    "CoinFlipWidgetClass",
+    "CoinFlipResultWidgetClass",
+    "EBCS_CoinFlipAnimation::Default",
+    "EBCS_CoinFlipAnimation::Level100",
+    "EBCS_CoinFlipAnimation::Level50",
+    "EBCS_CoinFlipAnimation::Level25",
+    "EBCS_CoinFlipAnimation::LevelOther",
+    "EBCS_CoinFlipAnimation",
+    "bIsRecoverCoinFlip",
+    "bWonCoinFlip",
+    "Bacchus.MainGame.State.CoinFlip",
+    "Bacchus.SkillEffect.CoinFlip.FixResult.Front",
+    "Bacchus.SkillEffect.CoinFlip.FixResult.Back",
+    "Bacchus.SkillEffect.CoinFlip.FixResult.DrankAlcoholStrong",
+    "Bacchus.Event.CoinFlip.Start",
+    "Bacchus.Event.CoinFlip.Finish"
+  ],
+  "exe_occurrences": {
+    "Bacchus.Event.CoinFlip": 2,
+    "Bacchus.MainGame.State.CoinFlip": 1,
+    "CoinFlip": 20,
+    "Start CoinFlip": 0,
+    "StartCoinFlip": 0,
+    "WB_CoinFlip": 0
+  },
+  "findings": {
+    "BustBartender_ubergraph_local_call_Start_CoinFlip_offset": 6153,
+    "BustPlayer_ubergraph_has_local_Start_CoinFlip_call": false,
+    "CoinFlip_state_Start_CoinFlip_wrapper_entry": 2251,
+    "CoinFlip_state_creates_WB_CoinFlip_offset": 924,
+    "SkillEffect_SelectGlass_ChangeDrinkByCoinflip_creates_WB_CoinFlip_offset": 886,
+    "other_packages_referencing_Start_CoinFlip_by_name": []
+  },
+  "probe_coinflip_related": {
+    "bytes": 574528,
+    "sha256": "cbea7eb48f4a5a1379b9ecf5b38c2e9aded56623f6cd5e42ea1858e5d72ee470"
+  },
+  "scan_refs": {
+    "matching_packages": 48,
+    "packages_failed": 0,
+    "packages_scanned": 3672,
+    "packages_with_start_coinflip_name": [
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset"
+    ],
+    "regex": "StartCoinFlip|Start CoinFlip|CoinFlip",
+    "scan_json_sha256": "1d6e75b70ce8c74a4661a42ee192d31ffe1523c83958af079272abec9d02f527"
+  },
+  "schema": "dgps4.fix12b_agent7.coinflip_refscan/1"
+}
