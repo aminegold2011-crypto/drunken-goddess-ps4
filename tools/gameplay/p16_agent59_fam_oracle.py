@@ -371,8 +371,10 @@ def run_reroll_cost(a: dict) -> dict:
     base = max(int(a["base_cost"]), 0)
     count = max(int(a["change_count"]), 0)
     if int(a["cache_epoch"]) == int(a["current_epoch"]) and count >= int(a["cached_max"]):
+        # Native 0x144df0c30 jge path (0x144df0c77) skips both cache stores:
+        # +0x670 cached max stays unchanged (p87 agent-11 D1 erratum).
         delta = count - int(a["cached_max"])
-        new_max = max(int(a["cached_max"]), count)
+        new_max = int(a["cached_max"])
     else:
         delta = 0
         new_max = count

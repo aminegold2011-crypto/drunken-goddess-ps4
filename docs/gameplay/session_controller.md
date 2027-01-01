@@ -53,9 +53,9 @@ or asset was consulted; no original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`559` trace entries, `32` ticks, hash `1b08c7f87df23b21`, other seed `2e1c9e514393f1cd`) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`560` trace entries, `32` ticks, hash `be9a6e1aeb039f74`, other seed `59fceb22cffdb6e5`; p87 adds the `level_runtime` line and recovered FamAlcoholMax denominators) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Retained **legacy r15** reference trace (547 entries, hash `ae59211c19d6af4e`, 31,960 bytes LF); current p15 golden is asserted by `test_main_game_session_scenario.cpp` |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed merged reference trace (560 entries, 32 ticks, hash `be9a6e1aeb039f74`, 33,305 bytes LF, SHA-256 `67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2`) |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -108,6 +108,19 @@ Map entry (`MapEntryState::on_enter`):
 `start_game_phase_started`, `level_exited`, `menu_blocked`, `running_scripts`,
 `reroll_cost/reroll_count`, selections, intoxication/max, results, `last_*`)
 and the ordered trace (`SessionTraceEntry{tick, sequence, action, state, detail}`).
+p87 recovered level-data mirrors added to `SessionContext`: `level_epoch`,
+`reroll_epoch_cache`, `reroll_cached_max`, `free_reroll_base`,
+`free_reroll_bonus`, `price_scale`, `level_fam_alcohol_max`,
+`level_round_count`, `hard_modifiers_active`; `StartState`,
+`PlayDrinkToBoard` and `CustomDeck` refresh `fam_alcohol_max`, `reroll_cost`
+(`GetCurrentFamAlcoholMax` `0x144df0df0`, `GetRoundCostBase` `0x144de6ab0`)
+from the cooked `DA_GameLevel_01..05` round rows via
+`p87_agent43_fam_level_state.{h,cpp}`. `fam_alcohol_max` defaults to the
+recovered L1R1 value 6 (Hard/final level applies the recovered x1.5 modifier).
+`reroll_cost` is the recovered base cost for the current level/round; the
+charged cost comes from `GetRerollCost` `0x144df0c30` (D1 epoch cache, free
+rerolls, difficulty multiplier) scaled by the active Fam rule
+`MultiplyCostCoin` multiplier (`fam_session_spend_cost`).
 
 Recovered branch inputs used by the p05 state handlers are plain context
 fields with deterministic defaults: `glass_twice_player_tag=false`,
@@ -155,8 +168,8 @@ parity.
 
 | # | State | Phase | Current handler behavior |
 | ---: | --- | --- | --- |
-| 1 | `Start` | `main_game_entry` | `WB_MainGame`, `round_index += 1`, max alcohol 14, `bIsEventScene`, `GA_MainGame_UpdateDrunkEffect`; `CS_Battle_Start` sync; T01 replace to `PlayDrinkToBoard` (CDO Next). |
-| 2 | `PlayDrinkToBoard` | `main_game_turn` | Tag `.State.PlayDrinkToBoard`, `RerollCost=10`; `CS_Battle_Bottle_Wait_Select`; Accept runs `CS_Battle_Bottle_Confirm` and T02; Cancel runs `CS_Battle_Bottle_Cancel`; Reroll charges 10 (rejects when short, `reroll`/`reroll_rejected`). |
+| 1 | `Start` | `main_game_entry` | `WB_MainGame`, `round_index += 1`, player max alcohol 14, `bIsEventScene`, recovered level refresh (`fam_alcohol_max` from `GetCurrentFamAlcoholMax`, `reroll_cost` from `GetRoundCostBase`, `level_runtime` trace; L1R1 FamAlcoholMax 6), `GA_MainGame_UpdateDrunkEffect`; `CS_Battle_Start` sync; T01 replace to `PlayDrinkToBoard` (CDO Next). |
+| 2 | `PlayDrinkToBoard` | `main_game_turn` | Tag `.State.PlayDrinkToBoard`, `RerollCost` from recovered `GetRoundCostBase` (`ctx.reroll_cost`, 10 at L1R1; spec value 10); prepares the `GetRerollCost` D1 epoch-cache baseline; `CS_Battle_Bottle_Wait_Select`; Accept runs `CS_Battle_Bottle_Confirm` and T02; Cancel runs `CS_Battle_Bottle_Cancel`; Reroll charges recovered `GetRerollCost` + active Fam rule `MultiplyCostCoin` multiplier (rejects when short without advancing the native epoch cache; `reroll`/`reroll_rejected`). |
 | 3 | `ShuffleDrinksOnBoard` | `main_game_turn` | Sends `Shuffle.Start`/`Shuffle.End`; builds 3 board glasses via `bar::build_turn_glasses` using recovered U01 (`Alcohol >= 4`); T03 replace to `SelectTrickCard`. |
 | 4 | `SelectTrickCard` | `main_game_turn` | Tag `.State.SelectTrickCard`, `StatusCheckPhase=CardSelect`; `CS_Battle_Trick_Wait_Select`; `Input.Next`/Confirm -> `CS_Battle_Trick_Select_End`, sends `Skill.Movie.End`, selects trick id, T04. |
 | 5 | `SelectGlassPlayer` | `main_game_turn` | Tags `.State.PlayerSelectGlass` + `.Camera.Mode.Near`, `StatusCheckPhase=GlassSelect`; `CS_Battle_Glass_Wait_Select`, `GA_Fam_WaitPlayerAction`; waits `Glass.Selected`, runs `CS_Battle_Glass_Selected`, broadcasts. T06 guard `glass_twice_player_tag && !glass_skip_player_tag` (`HasGameplayTag(Twice.Player) @1753`, `Level=1`) -> self replace T06 + `b_is_reverse_glass_select=true`; else T05 replace `SelectGlassBartender`. |
@@ -166,7 +179,7 @@ parity.
 | 9 | `SuggestChangeRules` | `main_game_turn` | Policy `suggest_rules_fast_path` selects T12 (resets `fam_rule_gauge`/`trigger_due`/`forced_next_turn`, `K[9]`/`K[10]`) or T13 host main path (`Fam_Idle` sequence, `bar::select_fam_rule` with deterministic RNG, `CS_Battle_FamRule_CutIn`, `CS_Battle_FamRule_Suggest`, `accept_fam_rule_suggestion` -> `bar::apply_fam_rule_activation`, host-assumed gauge reset, `AddCurrentTurn`, `CoolOff.Finish`, T13). Both replace `PlayDrinkToBoard`. Advisory seam: agent-36 decoded the Kismet predicate `BooleanOR(IsFamRuleGaugeFull(), ForceSuggest)` and noted host fast/main labels are an approximation pending fold; native helper bodies/ForceSuggest writer remain open. |
 | 10 | `ChoiseSkillItem` | `main_game_reward` | Shows `WB_MainGame_SelectSkillItem`, `setup_skill_item_options`; `total_tp == 0` -> host default 1 + `start_select_skill_item` (`K[80]/K[81]`, exact native value unresolved); waits Hovered/Selected. Selected records `activate_skill` (ActiveSkills=true) T14 `K[124]`; Confirm records break `K[129]` T14; both replace `SuggestChangeRules`. |
 | 11 | `ReduceAlcohol` | `main_game_turn` | Secondary flow only when `b_is_finished_1st_cheer`: `current_turn += 1` and broadcast `CoolOff.Finish` (`K[15]`/`K[17]`), else records skip; immediate T15 replace `PlayDrinkToBoard` (`K[1] @10`). |
-| 12 | `CustomDeck` | `main_game_turn` | `RerollCost=10`; `SetupDrinkDeck` via `bar::build_turn_glasses`; handles Reroll (10 coins); T16 replace `1stCheers`. |
+| 12 | `CustomDeck` | `main_game_turn` | `RerollCost` from recovered `GetRoundCostBase`; `SetupDrinkDeck` via `bar::build_turn_glasses`; handles Reroll with the same recovered `GetRerollCost` D1 spend path; T16 replace `1stCheers`. |
 | 13 | `1stCheers` | `main_game_first_round` | Tag `.Camera.Mode.Near`; shuffle deck/add glass/`WB_PlayerAnimation`, `CurrentIndex=-1`; waits `Glass.Selected` or `Menu.Confirm` (default slot 0/drink 10), sets `first_cheers_index` and `b_is_finished_1st_cheer=true`; T17 replace `SelectGlassBartender`. |
 | 14 | `CoinFlip` | `main_game_turn` | Tag `.State.CoinFlip`; presentation `WB_CoinFlip`/`WB_CoinFlipResult`/`Start CoinFlip`, broadcasts `CoinFlip.Finish`; `rand = fix_result_front ? 6 : coin_flip_rand_result`; `rand < 4` -> T19 `SelectGlassBartender`, else T18 `SelectGlassPlayer`. |
 | 15 | `Cheer` | `main_game_turn` | `bBlocksGameMenu=true`; `CS_Battle_Cheers`, `CS_Battle_Judge_Start`; resolves both drinks via p04 bar rules (`resolve_glass_intoxication`, `evaluate_femme_blessing`, `apply_intoxication_delta`, `advance_fam_rule_gauge`); broadcasts `Glass.ReturnToDeck`/`Drank`, sets `b_is_finished_1st_cheer=true`; Busted selector T20/T21/T22; if safe records `cheer_safe` and pops to caller. |
@@ -311,39 +324,46 @@ remaining, BustPlayer T23 with LP 0) -> GameOver -> Retry G10 clear. The host
 scenario policy takes T12 fast path when `cheer_count % 3 != 0`, forcing T13
 main path after the third Cheer; the host victory-coin hook supplies 100 coins.
 
-Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
+Reference command from repo root (merged p95+p87 build dir
+`C:\dgps4-a57\work\build-p95-a57`):
 
 ```powershell
-..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
+..\work\build-p95-a57\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed p15 output (LF bytes, header `scenario=full_round` + 559 entries +
-trailers):
+Observed merged p95+p87 output (LF bytes, header `scenario=full_round` + 560
+entries + trailers):
 
 | Metric | Value |
 | --- | --- |
-| Trace entries | 559 (`format_trace` lines) |
+| Trace entries | 560 (`format_trace` lines; 564 file lines incl. header/trailers) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `1b08c7f87df23b21` |
-| CLI file size / SHA-256 | 33,225 bytes / `f5cfea99ff775c53d9d9c9e2c70563dcf8ef7406bff31c0d2e94f293a87d080f` |
-| Seed 12345 hash | `2e1c9e514393f1cd` (same 559 entries/32 ticks, different text/hash) |
+| Trace hash (FNV-1a 64) | `be9a6e1aeb039f74` |
+| CLI file size / SHA-256 | 33,305 bytes / `67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2` |
+| Seed 12345 hash | `59fceb22cffdb6e5` (same 560 entries/32 ticks, different text/hash; file 33,305 bytes SHA-256 `f6f61231a14508c0b1504b080050b701679d7255d33ca2e57db0c05d611084f2`) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
+| p87 level marker | `10|1|level_runtime|Start|level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false` (shifts all later sequence numbers by +1) |
 
-`analysis/gameplay/r15_full_round_trace.txt` remains the older r15 golden
-(547 entries, hash `ae59211c19d6af4e`) for historical comparison; do not use it
-for p15 behavior checks.
+`analysis/gameplay/r15_full_round_trace.txt` is the committed merged reference
+trace (560 entries, hash `be9a6e1aeb039f74`, SHA-256
+`67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2`); the pre-p87
+p95 base was 559 entries / `f142f4eacaa64e57`, and p87 alone was 548 entries /
+`2971ef4ce91368bd`.
 
 ## 10. Tests and verification
 
-- `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
-- Session target `dg_gameplay_session_tests`: **28/28** tests; evidence,
-  flow, results, and scenario golden with 559 entries/32 ticks/hash
-  `1b08c7f87df23b21`, seed sensitivity, all 57 transition counts.
+- `ctest --test-dir C:\dgps4-a57\work\build-p95-a57 -j 4`: **198/198 passed**
+  (full host suite after the p87 merge; pre-p87 p95 base was 197/197).
+- Session target `dg_gameplay_session_tests`: **29/29** tests; evidence,
+  flow, results, and scenario golden with 560 entries/32 ticks/hash
+  `be9a6e1aeb039f74`, seed sensitivity (`59fceb22cffdb6e5`), all 57 transition
+  counts.
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,
-  `dg_native_script_effects_tests` **17/17**, `dg_bar_rules_tests` **19/19**,
-  `dg_bar_runtime_tests` **7/7**.
+  `dg_native_script_effects_tests` **17/17**, `dg_bar_rules_tests` **19/19**
+  (17 unresolved register entries incl. p87 U13), `dg_bar_runtime_tests`
+  **7/7**.
 - p05 artifact validator: `bar-state-machine validate: checks=870 failures=0
   transitions=42 vectors=46/46 cites=153 anchors=30 scripts=29 commands=774`
   + `PASS`; `tests/gameplay/test_bar_state_machine.py` 32 tests PASS.
@@ -412,12 +432,16 @@ for p15 behavior checks.
   `0x142978a40`, `0x144df2400`/`0x144df8000`, `0x144484390`, etc.) remain
   unnamed; behavior is modeled at the event level in Q6/Q8 modules.
 
-### p04 resolved/partial/blocked register (16 unresolved)
+### p04 resolved/partial/blocked register (17 unresolved)
 
-8 resolved units (U01, U02, U10, U11, U13, U15, U22, U23) have no RuleHooks
-seam. Remaining: partial U03, U04, U05, U06, U07, U08, U09, U12, U14, U18,
-U19, U20, U21, U24; blocked U16 (Search modes 4/5, SelfDestruct 0003,
-disabled 0005/0016) and U17 (buff tick timing/AutoRemoveRemainTurn). See
+7 resolved units (U01, U02, U10, U11, U15, U22, U23) have no RuleHooks
+seam; legacy U13 DRINKER-SET-CURRENT is resolved and no longer listed, while
+the p87 merge reuses U13 for the **Intoxication floor clamp** (clamp >= 0 after
+each delta vs only after bust checks). Remaining: partial U03, U04, U05, U06,
+U07, U08, U09, U12 (p87 resolved the 0001 x2 / 0002 x3 gauge multiplier via
+`0x144dd4630`; per-glass cadence/reset remain open), U13, U14, U18, U19, U20,
+U21, U24; blocked U16 (Search modes 4/5, SelfDestruct 0003, disabled
+0005/0016) and U17 (buff tick timing/AutoRemoveRemainTurn). See
 `bar_rules_refactor.md`, `bar_rules_recovered.md`, and the helper reports
 (agent-25 U19, agent-46 U24, agent-45 U03, agent-30 U09, etc.) for per-unit
 next probes; 13 exported helper functions are intentionally not yet wired into

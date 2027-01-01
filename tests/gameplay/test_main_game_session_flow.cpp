@@ -441,23 +441,28 @@ DG_TEST(r15_select_glass_bartender_branches) {
         Rig rig;
         rig.enter(StateIndex::SelectGlassBartender);
         DG_CHECK(rig.ctx().fam_glass_slot == -1);
-        rig.push_payload(session_events::kGlassSelectedFam, GlassSelection{2, 40});
+        // p87: recovered L1R1 FamAlcoholMax is 6; drink 40 (strong, alcohol 9)
+        // busts the Fam (118/6 in the full-round trace). Use weak drink 10
+        // (alcohol 1) to exercise the safe Cheer pop path.
+        rig.push_payload(session_events::kGlassSelectedFam, GlassSelection{2, 10});
         rig.step();
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("SelectedGlassBoth"));
         DG_CHECK(ctx.active_state == StateIndex::SelectedGlassBoth);
         DG_CHECK_EQ(ctx.fam_glass_slot, 2);
-        DG_CHECK_EQ(ctx.fam_drink_id, 40);
+        DG_CHECK_EQ(ctx.fam_drink_id, 10);
         DG_CHECK(ctx.fam_glass_selected);
         DG_CHECK_EQ(ctx.both_glass_slot, 2);
+        DG_CHECK_EQ(ctx.fam_intoxication, 1);
+        DG_CHECK_EQ(ctx.fam_alcohol_max, 6);
         DG_CHECK(ctx.cheer_launched);
         DG_CHECK(ctx.cheer_safe);
         DG_CHECK_EQ(ctx.cheer_count, 1);
         DG_CHECK(ctx.waiting_for_turn_end);
         DG_CHECK(trace_has(ctx, "glass_selected_fam", "SelectGlassBartender",
-                           "slot=2 drink=40"));
+                           "slot=2 drink=10"));
         DG_CHECK(trace_has(ctx, "send_event", "SelectGlassBartender",
-                           "Glass.Selected.Fam slot=2 drink=40"));
+                           "Glass.Selected.Fam slot=2 drink=10"));
         DG_CHECK(trace_has(ctx, "transition", "SelectGlassBartender",
                            "to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true"));
         DG_CHECK(trace_has(ctx, "enter", "SelectedGlassBoth"));
@@ -560,8 +565,9 @@ DG_TEST(r15_selected_glass_both_turn_end_and_cheer_pop) {
         DG_CHECK(trace_has(ctx, "script", "Cheer", "CS_Battle_Judge_Start sync"));
         DG_CHECK(trace_has(ctx, "drink", "Cheer",
                            "actor=Player drink=10 delta=1 outcome=Safe intoxication=1/14"));
+        // p87: default fam_alcohol_max = recovered L1R1 FamAlcoholMax (6).
         DG_CHECK(trace_has(ctx, "drink", "Cheer",
-                           "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14"));
+                           "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6"));
         DG_CHECK(trace_has(ctx, "fam_rule_gauge", "Cheer",
                            "progress=1 trigger_due=false forced_next_turn=false"));
         DG_CHECK(trace_has(ctx, "send_event", "Cheer", "Glass.ReturnToDeck"));

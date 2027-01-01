@@ -2,7 +2,7 @@
  "schema": "dgps4.p16-agent15-fam-vectors.v1",
  "source": "analysis/gameplay/fam_runtime_recovered.json",
  "source_schema": "dgps4.fam-runtime-recovered.v1",
- "source_sha256": "86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70",
+ "source_sha256": "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8",
  "model": "tools/gameplay/fam_runtime_model.py",
  "group_counts": {
   "eligibility": 13,
@@ -1528,7 +1528,7 @@
     "reroll_mult": 1.0,
     "expected_cost": 10,
     "expected_epoch": 1,
-    "expected_max": 1
+    "expected_max": 0
    },
    {
     "base_cost": 10,
@@ -1541,7 +1541,7 @@
     "reroll_mult": 1.0,
     "expected_cost": 0,
     "expected_epoch": 1,
-    "expected_max": 2
+    "expected_max": 1
    },
    {
     "base_cost": 20,
@@ -1554,7 +1554,7 @@
     "reroll_mult": 1.5,
     "expected_cost": 15,
     "expected_epoch": 5,
-    "expected_max": 3
+    "expected_max": 2
    },
    {
     "base_cost": 20,

@@ -1638,13 +1638,11 @@ const std::vector<EvidenceRef>& evidence_table() {
        "the 0006 Fam-intoxication halving implementation/rounding is not traced; isolated in "
        "U04 via RuleHooks::fam_activation_halve (default before/2)."},
       {"FAM-GAUGE",
-       "LOC-HELP HELP_040 + LOC-FAMRULE SYS_01RUL_01_01/02_01 + FAM-GAUGE-NATIVE",
-       "advance_fam_rule_gauge(): threshold 3 glasses, 0001 doubles progress, 0002 next turn; "
-       "proven gauge max/carry helpers in FAM-GAUGE-NATIVE",
-       Confidence::Medium,
-       "Threshold 3 comes from HELP_040 ('every 3 glasses she drinks') and matches default "
-       "gauge_max=3 (0x144deb110); step/remainder/trigger boundaries and rule 0001 caller are "
-       "isolated in U12. Proven gauge carry/max/combo helpers are exported separately."},
+       "DATA-FAM MultiplyGlassAlcohol + 0x144dd4630/0x144df7260/0x144df2fa0 + LOC-HELP HELP_040",
+       "advance_fam_rule_gauge(): threshold 3 glasses, gauge step scaled by MultiplyGlassAlcohol magnitude (0001 x2, 0002 x3), 0002 next turn",
+       Confidence::High,
+       "Native handler 0x144dd4630 installs +0x638 = round(2*mag+0.5)>>1 (min 1) and weak ptr +0x63c; "
+       "0x144df2fa0 multiplies non-null drinks by +0x638. Threshold 3 is GetFamRuleGaugeMax fallback."},
       {"FAM-GAUGE-NATIVE",
        "shipping exe BCS_MainGameSubsystem::AddFamRuleGauge 0x144deb110 (wrapper 0x144d1b7f0), "
        "SetFamRuleGaugeClamped 0x144df71f0, GetFamRuleGaugeMax 0x144df1660 (wrapper "
@@ -1654,9 +1652,9 @@ const std::vector<EvidenceRef>& evidence_table() {
        "0x7fffffff); gauge' = clamp(min(total,max),0,max)(0x144df71f0). Combo: itemA null -> 0; "
        "partner = itemB if itemB != 0 && itemB != itemA else 0.",
        Confidence::Confirmed,
-       "Implemented as fam_gauge_max(), fam_gauge_add(), fam_combo_partner(). Remaining U12: "
-       "per-glass gauge step call sites, rule 0001 doubling, ResetFamRuleGauge 0x144df5cd0, "
-       "effect activation 0x144dcefc0 and cost helper lookups."},
+       "Implemented as fam_gauge_max(), fam_gauge_add(), fam_combo_partner(); p87 resolves the "
+       "rule 0001/0002 gauge multiplier (0x144dd4630). Remaining U12: per-glass call cadence, "
+       "ResetFamRuleGauge 0x144df5cd0, effect activation 0x144dcefc0 and cost helper lookups."},
       {"BLESSING-FORMULA",
        "shipping exe BCS_MainGameSubsystem::GetBlessedAlcohol 0x144df0bb0 (wrapper 0x144d1e5a0), "
        "GetDrinkBlessingCount 0x144df1060 (wrapper 0x144d1f240), BCS_DrinkDataAsset::"
@@ -1700,8 +1698,7 @@ const std::vector<EvidenceRef>& evidence_table() {
        "overflow >= threshold && other.byte[+0x120]==0.",
        Confidence::Confirmed,
        "Implemented as is_fam_overkill(). OverkillOnly BP effect (class getter 0x144ce6f00), "
-       "Last Call comparator and FamAlcoholMaxMultiplier application remain U21."},
-      {"FAM-COINS",
+       "Last Call comparator and FamAlcoholMaxMultiplier application remain U21."},      {"FAM-COINS",
        "LOC-FAMRULE SYS_01RUL_01_00/02_00 + DATA-FAM magnitudes",
        "adjust_coin_amount(): 0001 x2, 0002 x3, others x1",
        Confidence::High,
@@ -1974,19 +1971,28 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "overflow'=clamp(total-max,0,INT_MAX); gauge'=clamp(min(total,max),0,max)), "
        "GetFamRuleGaugeMax 0x144df1660 (rule item ? max(item+0x1f8,1) : 3), combo partner "
        "0x144deb9f0, blessing formulas 0x144df0bb0/0x144cf78f0 and RoundScaledCost 0x144decd20. "
-       "Remaining: per-glass gauge step call sites/turn boundary, rule 0001 x2 caller, reset "
-       "behavior (ResetFamRuleGauge 0x144df5cd0), blessing-count writer and cost helper inputs.",
-       "advance_fam_rule_gauge() applies the proven fam_gauge_add() clamp/overflow math with "
-       "step (0001 ? 2 : 1) * glasses and threshold 3, then passes the reference result to "
-       "RuleHooks::fam_rule_trigger. blessing_multiplier() is used by the U10 bartender base "
-       "consumer; fam_combo_partner(), blessed_alcohol(), blessing_apply_step(), gauge_reset(), "
-       "fam_gauge_max() and round_scaled_cost() remain exported helpers for their callers.",
-       "Trace GA_MainGameState_* gauge updates (FamGauge / FemmeRuleCount), callers of "
-       "AddFamRuleGauge 0x144deb110 / ApplyFamSkillCombo 0x144deb9f0 / SetFamDrinkBlessing "
-       "0x144df71b0 and the Double/Triple rule ability hooks. Provisional p08 chat leads to "
-       "verify: OnBartenderDrinkedForFamRuleGauge 0x144df2fa0, "
+       "Remaining: per-glass gauge step call cadence/turn boundary, reset behavior "
+       "(ResetFamRuleGauge 0x144df5cd0), blessing-count writer and cost helper inputs.",
+       "p87 resolved the gauge multiplier from native 0x144dd4630 MultiplyGlassAlcohol: "
+       "gauge_multiplier = round(2*mag+0.5)>>1 (0001 -> 2, 0002 -> 3), scaled into the "
+       "non-null Fam drink count by 0x144df2fa0. advance_fam_rule_gauge() applies the proven "
+       "fam_gauge_add() clamp/overflow math with step = gauge_multiplier * glasses and "
+       "threshold 3, then passes the reference result to RuleHooks::fam_rule_trigger. "
+       "blessing_multiplier() is used by the U10 bartender base consumer; fam_combo_partner(), "
+       "blessed_alcohol(), blessing_apply_step(), gauge_reset(), fam_gauge_max() and "
+       "round_scaled_cost() remain exported helpers for their callers.",
+       "Trace GA_MainGameState_* gauge updates (FamGauge / FemmeRuleCount), per-glass vs "
+       "per-turn cadence and callers of AddFamRuleGauge 0x144deb110 / ApplyFamSkillCombo "
+       "0x144deb9f0 / SetFamDrinkBlessing 0x144df71b0. Provisional p08 chat leads to verify: "
        "OnBartenderDrinkedForBlessing 0x144df2f20, IsFamRuleGaugeFull 0x144df2790.",
        {"FAM-GAUGE", "FAM-GAUGE-NATIVE", "BLESSING-FORMULA", "COST-ROUND"}},
+      {"U13", "Intoxication floor clamp",
+       "Whether intoxication is clamped at 0 immediately after each delta (Water -3, Cool Off "
+       "-8, Demon's Decree) or only after bust checks is not traced.",
+       "Reference clamps new intoxication to >= 0 before bust evaluation; replaceable via "
+       "RuleHooks::clamp_intoxication.",
+       "Disassemble the intoxication add function in BCS_MainGameSubsystem for Clamp/Min calls.",
+       {"BUST", "GLASS-DELTA"}},
       {"U14", "Glass sampling from the filtered option pool",
        "The pattern counts (StrongDrinkCount/WeakDrinkCount) are typed, but sampling with vs "
        "without replacement, weighting by BottleOption weight, and slot ordering in the "
@@ -2432,8 +2438,8 @@ FamGaugeResult advance_fam_rule_gauge(const RulesCatalog& catalog, int progress_
                                       int glasses_drunk_by_fam, int active_fam_rule_id,
                                       const RuleHooks& hooks) {
   // Proven default gauge max when no Fam rule item override is present
-  // (GetFamRuleGaugeMax 0x144df1660 -> 3). Per-glass step, rule 0001 x2 caller
-  // and turn-level remainder carry remain caller policy (U12), isolated by
+  // (GetFamRuleGaugeMax 0x144df1660 -> 3). Per-glass cadence and turn-level
+  // remainder carry remain caller policy (U12), isolated by
   // RuleHooks::fam_rule_trigger; the native clamped gauge/carry math is the
   // recovered AddFamRuleGauge 0x144deb110 via fam_gauge_add().
   const int kFamGaugeThreshold = fam_gauge_max(false, 0);
@@ -2441,10 +2447,13 @@ FamGaugeResult advance_fam_rule_gauge(const RulesCatalog& catalog, int progress_
   const int clamped_before = std::max(0, progress_before);
   const int glasses = std::max(0, glasses_drunk_by_fam);
   const FamRuleBehavior behavior = describe_fam_rule(catalog, active_fam_rule_id);
-  const int step_multiplier = behavior.valid && behavior.doubles_gauge_progress ? 2 : 1;
+  // 0x144dd4630 MultiplyGlassAlcohol handler installs the gauge multiplier
+  // (+0x638) from the shipped EventMagnitude (0001 -> 2, 0002 -> 3); the
+  // drink-gauge handler 0x144df2fa0 scales the non-null drinks count by it.
+  const int step_multiplier =
+      behavior.valid && behavior.abv_multiplier > 0 ? behavior.abv_multiplier : 1;
   const FamGaugeAddResult added =
       fam_gauge_add(clamped_before, 0, glasses * step_multiplier, kFamGaugeThreshold);
-
   FamGaugeOutput reference;
   reference.trigger_due =
       added.gauge >= kFamGaugeThreshold || added.overflow > 0;

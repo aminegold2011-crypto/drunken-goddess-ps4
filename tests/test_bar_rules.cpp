@@ -410,7 +410,10 @@ DG_TEST(bar_rules_evidence_and_transitions) {
   DG_CHECK(find_evidence("NOT-A-RULE") == nullptr);
 
   const auto& unresolved = unresolved_mechanics();
-  DG_CHECK_EQ(unresolved.size(), 16u);
+  // p87 merge adds U13 "Intoxication floor clamp" on top of the p95 16-entry
+  // unresolved register (p87 resolved the gauge multiplier under U12 and kept
+  // the remaining gauge policy entries).
+  DG_CHECK_EQ(unresolved.size(), 17u);
   for (std::size_t i = 0; i < unresolved.size(); ++i) {
     const UnresolvedMechanic& item = unresolved[i];
     DG_CHECK(!item.id.empty());
@@ -435,7 +438,9 @@ DG_TEST(bar_rules_evidence_and_transitions) {
   DG_CHECK(find_unresolved("U22") == nullptr);  // resolved: rank payload defaults
   DG_CHECK(find_unresolved("U23") == nullptr);  // resolved: LEVEL
   DG_CHECK(find_unresolved("U11") == nullptr);  // resolved: FEMME-TRIGGER
-  DG_CHECK(find_unresolved("U13") == nullptr);  // resolved: DRINKER-SET-CURRENT
+  DG_CHECK(find_unresolved("U12") != nullptr);  // Fam rule gauge policy (multiplier resolved)
+  DG_CHECK(find_unresolved("U13") != nullptr);  // p87: Intoxication floor clamp
+  DG_CHECK_EQ(find_unresolved("U13")->title, std::string("Intoxication floor clamp"));
   DG_CHECK(find_unresolved("U99") == nullptr);
 
   // Hook/proof register: 9 active blocked hooks + 6 removed proven hooks.
@@ -1014,12 +1019,22 @@ DG_TEST(bar_rules_fam_gauge_coins_activation) {
   DG_CHECK_EQ(g.events[1].a, 1);
   DG_CHECK_EQ(g.events[1].b, 3);
 
-  // Rule 0002 marks "trigger next turn" and does not alter the normal step.
+  // Rule 0002 marks "trigger next turn" and ships MultiplyGlassAlcohol 3.0:
+  // native 0x144dd4630 installs gauge multiplier 3, 0x144df2fa0 scales drinks.
   g = advance_fam_rule_gauge(catalog, 0, 1, 2, no_hooks);
-  DG_CHECK_EQ(g.progress_after, 1);
-  DG_CHECK(!g.trigger_due);
+  DG_CHECK_EQ(g.progress_after, 0);  // 0 + 1*3 = 3 -> trigger, carry 0
+  DG_CHECK(g.trigger_due);
   DG_CHECK(g.forced_next_turn);
-  DG_CHECK_EQ(g.events.size(), 1u);
+  DG_REQUIRE(g.events.size() == 2u);
+  DG_CHECK_EQ(g.events[0].a, 0);
+  DG_CHECK_EQ(g.events[0].b, 1);
+  DG_CHECK_EQ(g.events[0].c, 1);
+  DG_CHECK_EQ(g.events[1].a, 0);
+  DG_CHECK_EQ(g.events[1].b, 3);
+  g = advance_fam_rule_gauge(catalog, 0, 2, 2, no_hooks);
+  DG_CHECK_EQ(g.progress_after, 3);  // 0 + 2*3 = 6 -> trigger, carry 3
+  DG_CHECK(g.trigger_due);
+  DG_CHECK(g.forced_next_turn);
   g = advance_fam_rule_gauge(catalog, 0, 1, 14, no_hooks);
   DG_CHECK(!g.forced_next_turn);
   DG_CHECK_EQ(g.progress_after, 1);

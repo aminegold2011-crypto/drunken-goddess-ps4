@@ -371,10 +371,11 @@ int main() {
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
   CHECK(round.ticks == 32);
-  // p95 base golden (p20 recovered bar rules/state machine + p86 scoring):
-  // 559 trace entries, 32 ticks, hash 18ab32864d7c9869. The older p28 base
-  // produced 547 entries; p95's newer main_game_session is the real tree.
-  CHECK(round.trace.size() == 559);
+  // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring +
+  // p87 recovered level/round/cost state): 560 trace entries, 32 ticks, hash
+  // be9a6e1aeb039f74 (p87 adds the Start level_runtime line; the pre-p87 p95
+  // base had 559 entries and hash f142f4eacaa64e57).
+  CHECK(round.trace.size() == 560);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

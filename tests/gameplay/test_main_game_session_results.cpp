@@ -243,8 +243,10 @@ DG_TEST(r15_cheer_bust_routing_player) {
 
     DG_CHECK(trace_has(ctx, "drink", "Cheer",
                        "actor=Player drink=40 delta=9 outcome=Busted intoxication=17/14"));
+    // p87: SessionContext default fam_alcohol_max is the recovered L1R1
+    // GetCurrentFamAlcoholMax value (6), not the clean-room 14.
     DG_CHECK(trace_has(ctx, "drink", "Cheer",
-                       "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14"));
+                       "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6"));
     DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
                        "isBustedPlayer=true isBustedBartender=false"));
     DG_CHECK(trace_has(ctx, "transition", "Cheer",
@@ -291,8 +293,9 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK_EQ(ctx.fam_intoxication, 17);
         DG_CHECK(trace_has(ctx, "drink", "Cheer",
                            "actor=Player drink=10 delta=1 outcome=Safe intoxication=1/14"));
+        // p87: default fam_alcohol_max = recovered L1R1 FamAlcoholMax (6).
         DG_CHECK(trace_has(ctx, "drink", "Cheer",
-                           "actor=Fam drink=40 delta=9 outcome=Busted intoxication=17/14"));
+                           "actor=Fam drink=40 delta=9 outcome=Busted intoxication=17/6"));
         DG_CHECK(trace_has(ctx, "transition", "Cheer",
                            "to=BustBartender T21 (K2Node_Select Busted)"));
         DG_CHECK(trace_has(ctx, "enter", "BustBartender"));

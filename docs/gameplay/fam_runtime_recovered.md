@@ -20,9 +20,9 @@ Evidence levels used in this document and in the JSON:
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `analysis/gameplay/fam_runtime_recovered.json` (`dgps4.fam-runtime-recovered.v1`) | 136,997 | `86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70` |
-| `analysis/gameplay/fam_runtime_probe.json` (`dgps4.fam-recovery-probe.v1`) | 112,744 | `2d9c8ad80a831f9ed47a473b3598084594f9050d48761edeedb1ddd9d3f321b1` |
-| `tools/gameplay/fam_runtime_model.py` (stdlib reference model) | 21,087 | `be985f23071a3879119b6982264244a1595c03b8be3ff11c04a39a1a4cfffaef` |
+| `analysis/gameplay/fam_runtime_recovered.json` (`dgps4.fam-runtime-recovered.v1`) | 137,106 | `cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8` |
+| `analysis/gameplay/fam_runtime_probe.json` (`dgps4.fam-recovery-probe.v1`) | 112,744 | `093f2e7ecafb2114be39c332cc0d5afdb0ce761aeca984296e6704caee621007` |
+| `tools/gameplay/fam_runtime_model.py` (stdlib reference model) | 21,229 | `3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b` |
 | `tools/gameplay/fam_recovery_probe.py` (stdlib probe + test runner) | 94,044 | `88acfc75a5628a276e6249e69a14ee17280651184ffe32fdcc005c7cc171a323` |
 
 Original executable metadata (confirmed by raw PE parse):
@@ -190,8 +190,14 @@ INT32_MAX)`, then `Set(min(total,max))`. `Reset` carries
 `min(max, overflow)` into gauge and subtracts it from overflow when gauge is
 full and overflow > 0; otherwise clears overflow and sets gauge 0.
 `OnBartenderDrinkedForFamRuleGauge` counts non-null drinks in the input TArray,
-multiplies by `+0x638` when flag `+0x63c`/`SharedFlagGet 0x141505fd0` is set,
-and adds the gain.
+multiplies by `+0x638` when the weak item pointer `+0x63c` resolves
+(`SharedFlagGet 0x141505fd0`), and adds the gain. The
+`BCS_FamSkillAbility_MultiplyGlassAlcohol` handler `0x144dd4630` computes
+`max(cvtss2si(2 * float(EventMagnitude) + 0.5f) >> 1, 1)` and calls
+`0x144df7260` to install that multiplier at `+0x638` plus the weak pointer at
+`+0x63c`; `DA_FamSkillItem_0001`/`0002` ship magnitudes 2.0/3.0, so rule 0001
+doubles and rule 0002 triples the gauge gain (the latter also triggers next
+turn by caller policy).
 
 ### 4.8 Femme blessing — `0x144df1060`, `0x144df0bb0`, `0x144dec630`, `0x144df71b0`, `0x144dedd40`, `0x144df2f20`, flag `0x141505fd0`
 
@@ -239,8 +245,10 @@ combo lookup; value = `max(cost,0)`. Otherwise
 `CostScaler(value, priceScale, FamRuleChangeCostMultiplier)` (the multiplier is
 the float32 field at difficulty `+0x38`, fallback 1.0f). `GetRerollCost` uses
 epoch-tagged cached max count: when epoch matches and `count >= cachedMax`,
-delta = `count - cachedMax`, new max = `max(cachedMax, count)`; otherwise delta
-= 0 and new max = count; effective = `max(delta - max(freeCount,0), 0)`,
+delta = `count - cachedMax` and both cache fields stay unchanged (the `jge`
+at `0x144df0c77` skips the stores at `0x144df0c79/0x144df0c81`; erratum D1 from
+p87 agent-11); otherwise delta = 0 and cache epoch/max become current/count;
+effective = `max(delta - max(freeCount,0), 0)`,
 scaled with `DrinkRerollCostMultiplier` (difficulty `+0x34`, fallback 1.0f).
 `GetCurrentFamAlcoholMax` (`0x144df0df0`) returns 12 when the subsystem
 (`0x144df17e0`) or skill context (`0x144e0a880`) is null; otherwise it multiplies
@@ -263,8 +271,11 @@ Both evaluators tail-jump to the `ECBS_CompareOp` comparator:
 `Value=None (byte +0x39=0)`; `FamTrickCutInEvaluate` computes LHS from the
 active-skill category combiner and compares against RHS (null subsystem path
 uses LHS 0). `FamTableLevelEvaluate` compares current table level (resolved by
-`0x144e0b900 → 0x144e0add0`: round `FamTableLevel` override if > 0 else level
-index, end-game clamped to 4) against RHS; null world/subsystem path returns
+`0x144e0b900 → 0x144e0add0`: `0x144e0b900` returns 4 when round
+`InternalLevel` (+0x0) >= 2 and exceeds `[Ctx+0x1d8]`, else tail-jumps to
+`0x144e0add0` which uses round `FamTableLevel` (+0x4) override if > 0 else
+level index, end-game clamped to 4; erratum D2 from p87 agent-11) against RHS;
+null world/subsystem path returns
 false.
 
 `CS_Battle_FamRule_CutIn` (b17 manifest 604/604 checks) flow:
@@ -424,9 +435,9 @@ recovered rules are static native/data evidence plus deterministic model tests.
 `python tools/gameplay/fam_recovery_probe.py` result:
 
 - `checks=530/530 failed=0`; committed report bytes 112,744, sha256
-  `2d9c8ad80a831f9ed47a473b3598084594f9050d48761edeedb1ddd9d3f321b1`.
-- `native functions=73 bytes=22050 wrappers=33 class_table=109 vas_mapped=154`.
+  `093f2e7ecafb2114be39c332cc0d5afdb0ce761aeca984296e6704caee621007`.
+- `native functions=73 bytes=22050 wrappers=33 class_table=109 vas_mapped=158`.
 - `data sources=11 gaps=20 blockers=10 cutins=9`.
-- `vectors=136/136 groups=14`, `recovered_sha256=86e603aac6f08e456c4cb07d07b152d1d7ec55aeabe93b5f65b2ea8eb6760d70`.
+- `vectors=136/136 groups=14`, `recovered_sha256=cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8`.
 - Two consecutive `--write` runs produce byte-identical reports; default mode
   compares against the committed report and fails if stale.

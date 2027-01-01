@@ -126,6 +126,7 @@ if(TARGET dg_core_state AND TARGET dg_video AND TARGET dg_render
     fam_manifest.cpp
     fam_runtime.cpp
     fam_skill_runtime.cpp
+    p87_agent43_fam_level_state.cpp
   )
   add_library(dg::gameplay::fam ALIAS dg_fam_runtime)
 
