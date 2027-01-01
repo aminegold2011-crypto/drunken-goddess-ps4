@@ -21,3 +21,6 @@ data/**/*.json text eol=lf
 
 # Agent-52 Q3 scan JSON is SHA-256 pinned to its CRLF generation bytes (reports/helpers/p15-agent-52.md).
 analysis/rev/p15_agent52_q3_scan.json -text
+# uniform720 prepared movie manifest is SHA-256 pinned (370f53cf..., 292017 B) to its
+# CRLF generation bytes shipped in the final v2.1 package; keep exact bytes.
+analysis/video/prepared_movies_manifest.json -text -eol
