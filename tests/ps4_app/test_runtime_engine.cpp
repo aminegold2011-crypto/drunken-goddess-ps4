@@ -190,6 +190,12 @@ int main() {
   CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(32));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
+  // fix12 F8: launch_gameplay ran the 57 session scripts through
+  // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
+  CHECK_STR(status.gameplay_trace_hash, std::string("0518e3a233655d38"));
+  CHECK_EQ(status.gameplay_script_executions, 57);
+  CHECK_EQ(status.gameplay_script_commands, 1012LL);
+  CHECK_EQ(status.gameplay_script_faults, 0);
   CHECK(status.search_started);
   CHECK_STR(status.search_last_result, std::string("win"));
   CHECK(status.search_events > 0);

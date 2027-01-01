@@ -103,6 +103,12 @@ struct RuntimeEngineStatus {
   std::uint64_t gameplay_round_ticks = 0;
   std::size_t gameplay_visited_states = 0;
   std::string gameplay_trace_hash;
+  // fix12 F8: decoded EventScript executions performed by StoryScriptRunner
+  // while driving the full-round session scenario (0 when the story bundle is
+  // absent and the record-only memory runner is used).
+  int gameplay_script_executions = 0;
+  long long gameplay_script_commands = 0;
+  int gameplay_script_faults = 0;
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;

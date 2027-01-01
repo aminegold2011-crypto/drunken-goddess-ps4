@@ -28,6 +28,7 @@
 #include "dg/story/vm.hpp"
 #include "gameplay/main_game_session.h"
 #include "gameplay/search_runtime.h"
+#include "gameplay/story_script_runner.h"
 #include "input/input_manager.hpp"
 #include "input/raw_input.hpp"
 #include "runtime/video_service.h"
@@ -729,8 +730,33 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     return false;
   }
   if (config.enable_gameplay) {
-    const dg::gameplay::session::ScenarioResult round =
-        dg::gameplay::session::run_full_round_scenario();
+    // fix12 F8: execute the recovered decoded EventScripts (commands and
+    // CBS_ScriptArgs) through StoryScriptRunner when the story bundle is
+    // loaded; keep the memory runner only when story loading is disabled or
+    // the bundle is absent (allow_missing_assets).
+    dg::gameplay::session::ScenarioResult round;
+    if (story_library) {
+      std::shared_ptr<const dg::story::ScriptLibrary> library(
+          story_library.get(), [](const dg::story::ScriptLibrary*) {});
+      auto script_runner =
+          std::make_shared<dg::gameplay::session::StoryScriptRunner>(std::move(library));
+      round = dg::gameplay::session::run_full_round_scenario(20261229, script_runner);
+      status.gameplay_script_executions =
+          static_cast<int>(script_runner->executions().size());
+      int faults = 0;
+      long long commands = 0;
+      for (const dg::gameplay::session::ScriptExecution& execution :
+           script_runner->executions()) {
+        commands += static_cast<long long>(execution.executed_commands);
+        if (!execution.found || !execution.finished || execution.faulted) {
+          ++faults;
+        }
+      }
+      status.gameplay_script_commands = commands;
+      status.gameplay_script_faults = faults;
+    } else {
+      round = dg::gameplay::session::run_full_round_scenario();
+    }
     status.gameplay_round_ran = true;
     status.gameplay_round_ticks = round.ticks;
     status.gameplay_visited_states = round.visited_states.size();

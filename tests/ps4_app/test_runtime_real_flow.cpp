@@ -371,11 +371,13 @@ int main() {
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
   CHECK(round.ticks == 32);
-  // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring +
-  // p87 level runtime): 560 trace entries, 32 ticks, hash be9a6e1aeb039f74
-  // (the pre-p87 p95 candidate produced 559 entries; p87 adds the Start-state
-  // level_runtime trace line and recovered L1R1 FamAlcoholMax=6).
-  CHECK(round.trace.size() == 560);
+  // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
+  // scoring + p87 level runtime + fix12 BustPlayer CS_Battle_Lose RemainLife
+  // args and WB_CoinFlip/WaitDelay lines): 562 trace entries, 32 ticks, hash
+  // 0518e3a233655d38 (the pre-p87 p95 candidate produced 559 entries; p87 adds
+  // the Start-state level_runtime trace line and recovered L1R1
+  // FamAlcoholMax=6; fix12 adds 2 BustPlayer lines to the 560-entry golden).
+  CHECK(round.trace.size() == 562);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

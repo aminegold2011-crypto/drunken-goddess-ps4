@@ -780,7 +780,10 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     DG_CHECK(ctx.glass_is_selected_by_player_and_bartender);
     DG_CHECK_EQ(ctx.coin_flip_rand_result, 6);
     DG_CHECK(!ctx.coin_flip_fix_result_front);
-    DG_CHECK(ctx.bust_coin_flip_result);
+    // fix12 F4: WB_CoinFlipResult.CoinFlipResult comes from RandomBool()
+    // (ctx.rng) unless the host fixes it with bust_coin_flip_fix_result.
+    DG_CHECK(!ctx.bust_coin_flip_fix_result);
+    DG_CHECK(!ctx.bust_coin_flip_result);
     DG_CHECK(!ctx.start_game_phase_finished_opening);
 
     SessionDependencies deps;
