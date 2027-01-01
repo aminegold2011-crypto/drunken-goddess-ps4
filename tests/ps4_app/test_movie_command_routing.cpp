@@ -633,6 +633,8 @@ std::string findOriginalMovie(const std::filesystem::path& base,
       base / movie.filename,
       base / "Content" / "Bacchus" / "Movie" / movie.relpath,
       base / "Bacchus" / "Movie" / movie.relpath,
+      base / "PUKEY_GODDESS_SHOT_TRICK" / "Content" / "Bacchus" / "Movie" /
+          movie.relpath,
   };
   for (const auto& candidate : candidates) {
     if (std::filesystem::exists(candidate)) {
