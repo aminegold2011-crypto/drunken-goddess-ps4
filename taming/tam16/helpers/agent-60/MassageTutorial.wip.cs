@@ -144,31 +144,11 @@ public class MassageTutorial : MonoBehaviour
 			MassageTutorial massageTutorial = _003C_003E4__this;
 			if (_003C_003E4__this != null)
 			{
+				// NOTE: lifted IL had List<T>.Add inlined in the lambda body; canonical lambda lives in <>c.<GuideRoutine>b__81_11.
 				Func<List<RectTransform>> auto = _003C_003Ec._003C_003E9__81_11;
-				if (_003C_003Ec._003C_003E9__81_11 == null)
+				if (auto == null)
 				{
-					auto = (_003C_003Ec._003C_003E9__81_11 = () =>
-					{
-						List<RectTransform> list = new List<RectTransform>();
-						RectTransform visibleMemo = ArinRequest.Instance.VisibleMemo;
-						int version = list._version + 1;
-						list._version = version;
-						RectTransform[] items = list._items;
-						if (list._size >= items.Length)
-						{
-							((List<object>)(object)list).AddWithResize((object)visibleMemo);
-							return list;
-						}
-						int size = list._size + 1;
-						list._size = size;
-						if (list._size < items.Length)
-						{
-							int num = default;
-							items[num] = visibleMemo;
-							return list;
-						}
-						throw new IndexOutOfRangeException();
-					});
+					auto = (_003C_003Ec._003C_003E9__81_11 = _003C_003Ec._003C_003E9._003CGuideRoutine_003Eb__81_11);
 				}
 				return Area(massageTutorial.orderArea, auto);
 			}
@@ -230,35 +210,23 @@ public class MassageTutorial : MonoBehaviour
 
 		internal bool _003CGuideRoutine_003Eb__2()
 		{
-			bool flag = (Object)(object)order != (Object)null;
-			if (!flag)
+			if (!((Object)(object)order != (Object)null))
 			{
-				return flag;
+				return false;
 			}
-			if (order != null)
+			if (order == null)
 			{
-				List<string> selectedParts = order.GetSelectedParts();
-				Predicate<string> match = _003C_003E9__14;
-				if (_003C_003E9__14 == null)
-				{
-					match = (_003C_003E9__14 = (Predicate<object>)((string p) => p == firstPart));
-				}
-				if (selectedParts != null)
-				{
-					List<object> list = ((List<object>)(object)selectedParts).FindAll((Predicate<object>)match);
-					if (list != null)
-					{
-						object obj = list._size - 3;
-						int num = list._size ^ 3;
-						int num2 = list._size ^ obj;
-						int num3 = num & num2;
-						bool flag2 = num3 < 0;
-						bool flag3 = (nint)obj < 0;
-						return flag3 == flag2;
-					}
-				}
+				throw new NullReferenceException();
 			}
-			throw new NullReferenceException();
+			List<string> selectedParts = order.GetSelectedParts();
+			Predicate<string> match = _003C_003E9__14;
+			if (match == null)
+			{
+				match = (_003C_003E9__14 = (string p) => p == firstPart);
+			}
+			// HYPOTHESIS: lifted signed-compare bit trick ((size ^ 3) & (size ^ (size - 3))) < 0 == ((size - 3) < 0)
+			// decodes as Count >= 3 (checked true for size 3, 5; false for 0, 2); FindAll target type is List<string>.
+			return selectedParts.FindAll(match).Count >= 3;
 		}
 
 		internal bool _003CGuideRoutine_003Eb__14(string p)
@@ -650,82 +618,63 @@ public class MassageTutorial : MonoBehaviour
 		private bool MoveNext()
 		{
 			MassageTutorial massageTutorial = _003C_003E4__this;
-			bool flag = _003C_003E1__state == 0;
-			if (!flag)
+			switch (_003C_003E1__state)
 			{
-				object obj = _003C_003E1__state - 1;
-				if (!flag)
-				{
-					if ((nint)obj != 1)
-					{
-						goto IL_02a3;
-					}
-					_003C_003E1__state = -1;
-					if (_003C_003E4__this == null)
-					{
-						goto IL_02a9;
-					}
-				}
-				else
-				{
-					_003C_003E1__state = -1;
-					if (_003C_003E4__this == null)
-					{
-						goto IL_02a9;
-					}
-					massageTutorial.clicked = false;
-				}
-				if (!massageTutorial.clicked && !massageTutorial.skipRequested)
-				{
-					_003C_003E2__current = null;
-					_003C_003E1__state = 2;
-					return true;
-				}
-			}
-			else
-			{
+			case 0:
 				_003C_003E1__state = -1;
-				if (_003C_003E4__this == null)
+				if (massageTutorial == null)
 				{
-					goto IL_02a9;
+					throw new NullReferenceException();
 				}
-				if (!massageTutorial.skipRequested)
+				if (massageTutorial.skipRequested)
 				{
-					Func<List<RectTransform>> func = rects;
-					List<RectTransform> list = default;
-					if (rects != null)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: v220.invoke_impl (System.IntPtr) (should have been resolved before IL gen)");
-					}
-					else
-					{
-						list = null;
-					}
-					if (rects == null || (list != null && list._size != 0))
-					{
-						_003C_003E4__this.SetHole(list);
-						string newTitleKey = key + "_title";
-						string text = key + "_body";
-						string newBodyKey = default;
-						bool interactive = default;
-						_003C_003E4__this.ShowCard(step, total, newTitleKey, newBodyKey, interactive);
-						if (massageTutorial.blocker != null)
-						{
-							massageTutorial.blocker.SetActive(true);
-							massageTutorial.clicked = false;
-							WaitForSeconds val = new WaitForSeconds(0.25f);
-							_003C_003E2__current = val;
-							_003C_003E1__state = 1;
-							return true;
-						}
-						goto IL_02a9;
-					}
+					return false;
 				}
+				// NOTE: lifted IL had unresolved delegate invoke ("Indirect call: v220.invoke_impl"); reconstructed as rects?.Invoke().
+				List<RectTransform> list = rects?.Invoke();
+				if (list == null || list.Count == 0)
+				{
+					return false;
+				}
+				massageTutorial.SetHole(list);
+				// HYPOTHESIS: lifted IL builds key + "_title"/"_body" (stloc 24/25) but passes unassigned slots loc26/loc27 to ShowCard;
+				// reconstructed as (body, false): ClickStep shows the non-interactive hint (ApplyTexts: interactiveHint=false => "click").
+				massageTutorial.ShowCard(step, total, key + "_title", key + "_body", false);
+				massageTutorial.blocker.SetActive(true);
+				massageTutorial.clicked = false;
+				_003C_003E2__current = new WaitForSeconds(0.25f);
+				_003C_003E1__state = 1;
+				return true;
+			case 1:
+				_003C_003E1__state = -1;
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				massageTutorial.clicked = false;
+				break;
+			case 2:
+				_003C_003E1__state = -1;
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				break;
+			default:
+				return false;
 			}
-			goto IL_02a3;
-			IL_02a9:
-			throw new NullReferenceException();
-			IL_02a3:
+			// NOTE: state-machine dispatch compare in lifted IL is scrambled (state 1/2 both compared against 1);
+			// states 1 (WaitForSeconds resume) and 2 (yield return null resume) decoded from IL blocks IL_0076 and IL_0043.
+			while (!massageTutorial.clicked)
+			{
+				if (massageTutorial.skipRequested)
+				{
+					return false;
+				}
+				_003C_003E2__current = null;
+				_003C_003E1__state = 2;
+				return true;
+			}
 			return false;
 		}
 
@@ -882,160 +831,148 @@ public class MassageTutorial : MonoBehaviour
 
 		private bool MoveNext()
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A72D9]");
-			if ((nint)0 == 0)
-			{
-				_ = 1;
-			}
 			MassageTutorial massageTutorial = _003C_003E4__this;
-			bool flag = _003C_003E1__state == 0;
-			if (!flag)
+			switch (_003C_003E1__state)
 			{
-				object obj = _003C_003E1__state - 1;
-				if (!flag)
+			case 0:
+				_003C_003E1__state = -1;
+				if (massageTutorial == null)
 				{
-					object obj2 = obj - 1;
-					if (!flag)
-					{
-						if ((nint)obj2 != 1)
-						{
-							goto IL_046d;
-						}
-						_003C_003E1__state = -1;
-						goto IL_04b2;
-					}
-					Func<List<RectTransform>> func = rects;
-					_003C_003E1__state = -1;
-					if (rects != null)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: v147.invoke_impl (System.IntPtr) (should have been resolved before IL gen)");
-						if (_003C_003E4__this != null)
-						{
-							List<RectTransform> hole = default;
-							_003C_003E4__this.SetHole(hole);
-							if (massageTutorial.card != null)
-							{
-								Rect rect = massageTutorial.card.rect;
-								Vector2 anchoredPosition = _003C_003E4__this.CardPosition(rect, rect.size);
-								massageTutorial.card.anchoredPosition = anchoredPosition;
-								string text = null;
-								int num = 0;
-								goto IL_04b2;
-							}
-						}
-					}
+					throw new NullReferenceException();
+				}
+				if (massageTutorial.skipRequested)
+				{
+					return false;
+				}
+				if (done == null)
+				{
+					throw new NullReferenceException();
+				}
+				// NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18]");
+				// the test right after is "if (result != 0) return false" (IL_03fc..IL_0412), i.e. stop when done() is true.
+				if (done())
+				{
+					return false;
+				}
+				if (massageTutorial.blocker == null)
+				{
+					throw new NullReferenceException();
+				}
+				massageTutorial.blocker.SetActive(false);
+				_003C_003E2__current = null;
+				_003C_003E1__state = 1;
+				return true;
+			case 1:
+			{
+				_003C_003E1__state = -1;
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				if (rects == null)
+				{
+					throw new NullReferenceException();
+				}
+				// NOTE: lifted IL had unresolved delegate invoke ("Indirect call: v147.invoke_impl"); reconstructed as rects().
+				List<RectTransform> list = rects();
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				massageTutorial.SetHole(list);
+				if (massageTutorial.card == null)
+				{
+					throw new NullReferenceException();
+				}
+				Rect rect = massageTutorial.card.rect;
+				Vector2 anchoredPosition = massageTutorial.CardPosition(rect, rect.size);
+				massageTutorial.card.anchoredPosition = anchoredPosition;
+				break;
+			}
+			case 2:
+			{
+				_003C_003E1__state = -1;
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				if (rects == null)
+				{
+					throw new NullReferenceException();
+				}
+				// NOTE: lifted IL had unresolved delegate invoke ("Indirect call: v59.invoke_impl"); reconstructed as rects().
+				List<RectTransform> list2 = rects();
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				massageTutorial.SetHole(list2);
+				// HYPOTHESIS: lifted IL passes unassigned slots loc39/loc40 for body/interactive to ShowCard;
+				// reconstructed as (key + "_body", false) by symmetry with ClickStep/GuideTip (non-interactive hint).
+				massageTutorial.ShowCard(step, total, key + "_title", key + "_body", false);
+				int num;
+				if (phase != null)
+				{
+					// NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18]").
+					num = phase();
 				}
 				else
 				{
-					Func<List<RectTransform>> func2 = rects;
-					_003C_003E1__state = -1;
-					if (rects != null)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)");
-						if (_003C_003E4__this != null)
-						{
-							List<RectTransform> hole2 = default;
-							_003C_003E4__this.SetHole(hole2);
-							string text2 = key + "_title";
-							string text3 = key + "_body";
-							string newBodyKey = default;
-							bool interactive = default;
-							_003C_003E4__this.ShowCard(step, total, text2, newBodyKey, interactive);
-							int num2 = default;
-							if (phase != null)
-							{
-								Func<int> func3 = phase;
-								Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)");
-							}
-							else
-							{
-								num2 = 0;
-							}
-							_003ClastPhase_003E5__2 = num2;
-							string text = text2;
-							int num = total;
-							goto IL_04b2;
-						}
-					}
+					num = 0;
 				}
+				_003ClastPhase_003E5__2 = num;
+				break;
 			}
-			else
-			{
+			case 3:
 				_003C_003E1__state = -1;
-				if (_003C_003E4__this != null)
-				{
-					if (massageTutorial.skipRequested)
-					{
-						goto IL_046d;
-					}
-					Func<bool> func4 = done;
-					if (done != null)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)");
-						object obj4 = default;
-						if (obj4 != null)
-						{
-							goto IL_046d;
-						}
-						if (massageTutorial.blocker != null)
-						{
-							massageTutorial.blocker.SetActive(false);
-							_003C_003E2__current = null;
-							_003C_003E1__state = 1;
-							goto IL_0524;
-						}
-					}
-				}
+				break;
+			default:
+				return false;
 			}
-			goto IL_047b;
-			IL_046d:
-			return false;
-			IL_047b:
-			throw new NullReferenceException();
-			IL_0524:
-			return true;
-			IL_04b2:
-			Func<bool> func5 = done;
-			if (done != null)
+			// NOTE: lifted IL state dispatch compares state-1 twice (scrambled); states 1, 2 and 3 decoded from IL
+			// blocks IL_00a1 (re-hole + CardPosition), IL_0186 (re-hole + ShowCard + lastPhase) and IL_008d (loop).
+			while (true)
 			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v154 @ rcx_v13 (System.Func`1<System.Boolean>)+18] (should have been resolved before IL gen)");
-				object obj5 = default;
-				if (obj5 == null)
+				if (done == null)
 				{
-					if (_003C_003E4__this == null)
-					{
-						goto IL_047b;
-					}
-					if ((massageTutorial.skipRequested ? 1 : 0) == (nint)obj5)
-					{
-						int num3;
-						if (phase != null)
-						{
-							Func<int> func6 = phase;
-							Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18] (should have been resolved before IL gen)");
-							int num4 = default;
-							num3 = num4;
-						}
-						else
-						{
-							num3 = 0;
-						}
-						_003C_003E2__current = null;
-						if (num3 == _003ClastPhase_003E5__2)
-						{
-							_003C_003E1__state = 3;
-						}
-						else
-						{
-							_003ClastPhase_003E5__2 = num3;
-							_003C_003E1__state = 2;
-						}
-						goto IL_0524;
-					}
+					throw new NullReferenceException();
 				}
-				goto IL_046d;
+				// NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v154 @ rcx_v13 ...]"); the test right after is
+				// "if (result != 0) return false" (IL_029b..IL_02b1), i.e. stop when done() is true.
+				if (done())
+				{
+					return false;
+				}
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				if (massageTutorial.skipRequested)
+				{
+					return false;
+				}
+				int num2;
+				if (phase != null)
+				{
+					// NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18]").
+					num2 = phase();
+				}
+				else
+				{
+					num2 = 0;
+				}
+				_003C_003E2__current = null;
+				if (num2 != _003ClastPhase_003E5__2)
+				{
+					_003ClastPhase_003E5__2 = num2;
+					_003C_003E1__state = 2;
+				}
+				else
+				{
+					_003C_003E1__state = 3;
+				}
+				return true;
 			}
-			goto IL_047b;
 		}
 
 		bool IEnumerator.MoveNext()
@@ -1462,207 +1399,79 @@ public class MassageTutorial : MonoBehaviour
 		private bool MoveNext()
 		{
 			MassageTutorial massageTutorial = _003C_003E4__this;
-			bool flag = _003C_003E1__state == 0;
-			if (!flag)
+			switch (_003C_003E1__state)
 			{
-				nint num = _003C_003E1__state - 1;
-				if (!flag)
-				{
-					if (num != 1)
-					{
-						goto IL_0040;
-					}
-					_003C_003E1__state = -1;
-					bool flag2 = _003C_003E4__this == null;
-					nint num2 = 4;
-					num = (nint)typeof(object[]);
-					if (flag2)
-					{
-						goto IL_0643;
-					}
-				}
-				else
-				{
-					_003C_003E1__state = -1;
-					if (_003C_003E4__this == null)
-					{
-						goto IL_0643;
-					}
-					massageTutorial.clicked = false;
-				}
-				if (!massageTutorial.clicked)
-				{
-					_003C_003E2__current = null;
-					_003C_003E1__state = 2;
-					return true;
-				}
-				goto IL_0040;
-			}
-			_003C_003E1__state = -1;
-			object[] array;
-			object obj13 = default;
-			if (_003C_003E4__this != null)
+			case 0:
 			{
-				List<RectTransform> list2;
+				_003C_003E1__state = -1;
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				List<RectTransform> list2 = null;
 				if (!massageTutorial.skipRequested && !Seen(key))
 				{
-					nint num3 = (nint)rects;
-					bool flag3 = rects == null;
-					nint num = _003C_003E1__state;
-					if (flag3)
+					// NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18]");
+					// reconstructed as rects?.Invoke() (the null-check on rects right before is intact in IL).
+					List<RectTransform> list = rects?.Invoke();
+					if (list != null && list.Count != 0)
 					{
-						goto IL_0643;
+						MarkSeen(key);
+						string text = key.Replace("massage_", "");
+						massageTutorial.SetHole(list);
+						// HYPOTHESIS: lifted IL computes key.Replace("massage_","") + "_title" (loc49) and + "_body" (loc50)
+						// but passes unassigned slots loc58/loc59 to ShowCard; reconstructed as (body, false) by symmetry
+						// with the other guide steps (non-interactive click hint).
+						massageTutorial.ShowCard(0, 0, text + "_title", text + "_body", false);
+						if (massageTutorial.skipButton == null)
+						{
+							throw new NullReferenceException();
+						}
+						massageTutorial.skipButton.SetActive(false);
+						if (massageTutorial.blocker == null)
+						{
+							throw new NullReferenceException();
+						}
+						massageTutorial.blocker.SetActive(true);
+						_003C_003E2__current = new WaitForSeconds(0.25f);
+						_003C_003E1__state = 1;
+						return true;
 					}
-					Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18] (should have been resolved before IL gen)");
-					List<RectTransform> list = default;
-					bool flag4 = list == null;
 					list2 = list;
-					if (!flag4)
-					{
-						bool flag5 = list._size == 0;
-						list2 = list;
-						if (!flag5)
-						{
-							MarkSeen(key);
-							bool flag6 = key == null;
-							nint num2 = unchecked((nint)null);
-							num = (nint)rects;
-							if (!flag6)
-							{
-								string text = key.Replace("massage_", "");
-								_003C_003E4__this.SetHole(list);
-								string newTitleKey = text + "_title";
-								string text2 = text + "_body";
-								string newBodyKey = default;
-								bool interactive = default;
-								_003C_003E4__this.ShowCard(0, 0, newTitleKey, newBodyKey, interactive);
-								bool flag7 = massageTutorial.skipButton == null;
-								num2 = unchecked((nint)null);
-								num = (nint)key;
-								if (!flag7)
-								{
-									massageTutorial.skipButton.SetActive(false);
-									bool flag8 = massageTutorial.blocker == null;
-									num2 = unchecked((nint)null);
-									num = (nint)massageTutorial.skipButton;
-									if (!flag8)
-									{
-										massageTutorial.blocker.SetActive(true);
-										WaitForSeconds val = new WaitForSeconds(0.25f);
-										_003C_003E2__current = val;
-										_003C_003E1__state = 1;
-										return true;
-									}
-								}
-							}
-							goto IL_0643;
-						}
-					}
 				}
-				else
-				{
-					list2 = null;
-				}
-				array = new object[4];
-				if (key != null)
-				{
-					nint num4 = (nint)array;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v507 @ rdx_v35 (Il2CppClass<System.Object[]>)+40]");
-					nint num2 = 0;
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-					object obj = default;
-					bool flag9 = obj == null;
-					nint num = (nint)key;
-					if (flag9)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-						object obj2 = default;
-						throw obj2;
-					}
-				}
-				if (array.Length > 0)
-				{
-					array[0] = key;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-					object obj3 = default;
-					if (obj3 != null)
-					{
-						nint num5 = (nint)array;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v702 @ rdx_v33 (Il2CppClass<System.Object[]>)+40]");
-						object obj4 = 0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-						object obj5 = default;
-						bool flag10 = obj5 == null;
-						object obj6 = obj3;
-						if (flag10)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-							object obj7 = default;
-							throw obj7;
-						}
-					}
-					if (array.Length > 1)
-					{
-						array[1] = obj3;
-						bool flag11 = Seen(key);
-						Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-						object obj8 = default;
-						if (obj8 != null)
-						{
-							nint num6 = (nint)array;
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v794 @ rdx_v31 (Il2CppClass<System.Object[]>)+40]");
-							object obj9 = 0;
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-							object obj10 = default;
-							bool flag12 = obj10 == null;
-							object obj11 = obj8;
-							if (flag12)
-							{
-								Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-								object obj12 = default;
-								throw obj12;
-							}
-						}
-						if (array.Length > 2)
-						{
-							array[2] = obj8;
-							if (list2 == null)
-							{
-								Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-								if (obj13 == null)
-								{
-									goto IL_05d0;
-								}
-							}
-							nint num7 = (nint)array;
-							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v854 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]");
-							object obj14 = 0;
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-							object obj15 = default;
-							bool flag13 = obj15 == null;
-							object obj16 = obj13;
-							if (!flag13)
-							{
-								goto IL_05d0;
-							}
-							Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-							object obj17 = default;
-							throw obj17;
-						}
-					}
-				}
-				throw new IndexOutOfRangeException();
+				// HYPOTHESIS: lifted IL boxes the four log arguments through lost "il2cpp_value_box" calls and
+				// "Method not found @18032B9C0/@18032C370"; the format string and String.Format(string, object[]) are intact.
+				// Reconstructed argument order from the IL: key, skipRequested, Seen(key), (list2 != null ? (object)list2.Count : "null").
+				UnityEngine.Debug.Log(string.Format("[MassageTutorial] {0} after guide skipped (skip={1}, seen={2}, targets={3})", key, massageTutorial.skipRequested, Seen(key), (list2 != null) ? ((object)list2.Count) : "null"));
+				return false;
 			}
-			goto IL_0643;
-			IL_0040:
+			case 1:
+				_003C_003E1__state = -1;
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				massageTutorial.clicked = false;
+				break;
+			case 2:
+				_003C_003E1__state = -1;
+				if (massageTutorial == null)
+				{
+					throw new NullReferenceException();
+				}
+				break;
+			default:
+				return false;
+			}
+			// NOTE: lifted IL state dispatch compares state-1 twice (scrambled); states 1 (WaitForSeconds resume) and
+			// 2 (yield return null resume) decoded from IL blocks IL_0076 and IL_0098.
+			while (!massageTutorial.clicked)
+			{
+				_003C_003E2__current = null;
+				_003C_003E1__state = 2;
+				return true;
+			}
 			return false;
-			IL_05d0:
-			array[3] = obj13;
-			string text3 = string.Format("[MassageTutorial] {0} after guide skipped (skip={1}, seen={2}, targets={3})", array);
-			Debug.Log((object)text3);
-			return false;
-			IL_0643:
-			throw new NullReferenceException();
 		}
 
 		bool IEnumerator.MoveNext()
@@ -2171,36 +1980,13 @@ public class MassageTutorial : MonoBehaviour
 		PlayerData nowPlayer2 = instance2.nowPlayer;
 		bool flag = !forceGuide;
 		startM = nowPlayer2.m;
-		object obj2 = 0;
-		Predicate<object> predicate = null;
-		nint num = 0;
 		if (!flag)
 		{
-			DataManager instance3 = DataManager.instance;
-			PlayerData nowPlayer3 = instance3.nowPlayer;
-			Predicate<object> predicate2 = (Predicate<object>)_003C_003Ec._003C_003E9__79_0;
-			bool flag2 = _003C_003Ec._003C_003E9__79_0 != null;
-			obj2 = 0;
-			if (!flag2)
-			{
-				predicate2 = (Predicate<object>)(_003C_003Ec._003C_003E9__79_0 = (Predicate<object>)((string k) =>
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A72C2]");
-					if ((nint)0 == 0)
-					{
-						_ = 1;
-					}
-					if (k == null)
-					{
-						throw new NullReferenceException();
-					}
-					return k.StartsWith("massage_");
-				}));
-				obj2 = 0;
-			}
-			int num2 = ((List<object>)(object)nowPlayer3.seenTutorials).RemoveAll(predicate2);
-			predicate = predicate2;
-			num = 0;
+			// NOTE: lifted IL inlined the <Start>b__79_0 lambda at the call site and typed the delegate Predicate<object>;
+			// IL field is Predicate<string> <>c::<>9__79_0 and seenTutorials is List<string>. Reconstructed as cached static delegate.
+			PlayerData nowPlayer3 = DataManager.instance.nowPlayer;
+			Predicate<string> predicate2 = _003C_003Ec._003C_003E9__79_0 ?? (_003C_003Ec._003C_003E9__79_0 = _003C_003Ec._003C_003E9._003CStart_003Eb__79_0);
+			nowPlayer3.seenTutorials.RemoveAll(predicate2);
 		}
 		if (skipGuideInEditor)
 		{
@@ -2243,24 +2029,10 @@ public class MassageTutorial : MonoBehaviour
 		}
 		DataManager instance = DataManager.instance;
 		PlayerData nowPlayer = instance.nowPlayer;
-		Predicate<object> match = (Predicate<object>)_003C_003Ec._003C_003E9__80_0;
-		if (_003C_003Ec._003C_003E9__80_0 == null)
-		{
-			match = (Predicate<object>)(_003C_003Ec._003C_003E9__80_0 = (Predicate<object>)((string k) =>
-			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A72C3]");
-				if ((nint)0 == 0)
-				{
-					_ = 1;
-				}
-				if (k == null)
-				{
-					throw new NullReferenceException();
-				}
-				return k.StartsWith("massage_");
-			}));
-		}
-		int num = ((List<object>)(object)nowPlayer.seenTutorials).RemoveAll(match);
+		// NOTE: lifted IL inlined the <Replay>b__80_0 lambda at the call site and typed the delegate Predicate<object>;
+		// IL field is Predicate<string> <>c::<>9__80_0 and seenTutorials is List<string>. Reconstructed as cached static delegate.
+		Predicate<string> match = _003C_003Ec._003C_003E9__80_0 ?? (_003C_003Ec._003C_003E9__80_0 = _003C_003Ec._003C_003E9._003CReplay_003Eb__80_0);
+		nowPlayer.seenTutorials.RemoveAll(match);
 		queuedTips.Clear();
 		tipQueue.Clear();
 		guidePending = true;
@@ -2307,7 +2079,8 @@ public class MassageTutorial : MonoBehaviour
 		ArinRequest arinRequest = ArinRequest.Instance;
 		if (ArinRequest.Instance != null)
 		{
-			arinRequest.fixedOrder = null;
+			// NOTE: ArinRequest.fixedOrder is private; public SetFixedOrder(null) is the IL stfld fixedOrder=null equivalent.
+			arinRequest.SetFixedOrder(null);
 		}
 		ordersReleased = true;
 		guidePending = false;
@@ -2322,32 +2095,32 @@ public class MassageTutorial : MonoBehaviour
 	[IteratorStateMachine(typeof(_003CClickStep_003Ed__85))]
 	private IEnumerator ClickStep(int step, int total, string key, Func<List<RectTransform>> rects)
 	{
+		// NOTE: lifted IL (MassageTutorial::ClickStep IL_0030) loads uninitialised local loc5 instead of ldarg rects;
+		// the state machine field must receive the argument.
 		_003CClickStep_003Ed__85 obj = new _003CClickStep_003Ed__85(0);
 		obj._003C_003E1__state = 0;
 		obj._003C_003E4__this = this;
 		obj.step = step;
 		obj.total = total;
 		obj.key = key;
-		Func<List<RectTransform>> rects2 = default;
-		obj.rects = rects2;
+		obj.rects = rects;
 		return obj;
 	}
 
 	[IteratorStateMachine(typeof(_003CDoStep_003Ed__86))]
 	private IEnumerator DoStep(int step, int total, string key, Func<List<RectTransform>> rects, Func<bool> done, Func<int> phase = null)
 	{
+		// NOTE: lifted IL (MassageTutorial::DoStep IL_0030/IL_0042/IL_004f) loads uninitialised locals loc5/loc6/loc7
+		// instead of ldarg rects/done/phase; the state machine fields must receive the arguments.
 		_003CDoStep_003Ed__86 obj = new _003CDoStep_003Ed__86(0);
 		obj._003C_003E1__state = 0;
 		obj._003C_003E4__this = this;
 		obj.step = step;
 		obj.total = total;
 		obj.key = key;
-		Func<List<RectTransform>> rects2 = default;
-		obj.rects = rects2;
-		Func<bool> done2 = default;
-		obj.done = done2;
-		Func<int> phase2 = default;
-		obj.phase = phase2;
+		obj.rects = rects;
+		obj.done = done;
+		obj.phase = phase;
 		return obj;
 	}
 
@@ -2385,7 +2158,7 @@ public class MassageTutorial : MonoBehaviour
 		if (!tipShowing)
 		{
 			Queue<TipDef> val2 = tipQueue;
-			if (val2._size > 0 && IsCalm())
+			if (val2.Count > 0 && IsCalm())
 			{
 				object tip = ((Queue<object>)(object)tipQueue).Dequeue();
 				_003CTipRoutine_003Ed__91 obj = new _003CTipRoutine_003Ed__91(0);
@@ -2437,7 +2210,7 @@ public class MassageTutorial : MonoBehaviour
 				});
 			}
 			List<RectTransform> list = PartRects(match);
-			if (list._size > 0)
+			if (list.Count > 0)
 			{
 				Func<List<RectTransform>> rects2 = StiffRects;
 				QueueTip("massage_tip_stiff", rects2);
@@ -2463,7 +2236,7 @@ public class MassageTutorial : MonoBehaviour
 				});
 			}
 			List<RectTransform> list2 = PartRects(match2);
-			if (list2._size > 0)
+			if (list2.Count > 0)
 			{
 				Func<List<RectTransform>> rects3 = PainRects;
 				QueueTip("massage_tip_pain", rects3);
@@ -2519,9 +2292,8 @@ public class MassageTutorial : MonoBehaviour
 	{
 		if (!guidePending && tipsReady && !Seen("massage_tip_pain") && (Object)(object)PartCondition.Instance != (Object)null)
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180502750");
-			PartCondition partCondition = default;
-			if (partCondition.IsInPain(part))
+			// HYPOTHESIS: lifted IL had "Method not found @180502750" for the second PartCondition.Instance getter right before IsInPain(part).
+			if (PartCondition.Instance.IsInPain(part))
 			{
 				Func<List<RectTransform>> rects = PainRects;
 				QueueTip("massage_tip_pain", rects);
@@ -2700,25 +2472,11 @@ public class MassageTutorial : MonoBehaviour
 
 	private static void MarkSeen(string key)
 	{
-		DataManager instance = DataManager.instance;
-		PlayerData nowPlayer = instance.nowPlayer;
-		List<object> seenTutorials = (List<object>)(object)nowPlayer.seenTutorials;
-		if (!((List<object>)(object)nowPlayer.seenTutorials).Contains((object)key))
+		PlayerData nowPlayer = DataManager.instance.nowPlayer;
+		if (!nowPlayer.seenTutorials.Contains(key))
 		{
-			int version = seenTutorials._version + 1;
-			seenTutorials._version = version;
-			object[] items = seenTutorials._items;
-			if (seenTutorials._size >= items.Length)
-			{
-				((List<object>)(object)nowPlayer.seenTutorials).AddWithResize((object)key);
-			}
-			else
-			{
-				int size = seenTutorials._size + 1;
-				seenTutorials._size = size;
-				int num = default;
-				items[num] = key;
-			}
+			// NOTE: lifted IL had List<string>.Add inlined (_version/_items/_size/AddWithResize); equivalent to List<string>.Add.
+			nowPlayer.seenTutorials.Add(key);
 			DataManager.instance.AutoSave();
 		}
 	}
@@ -2728,20 +2486,12 @@ public class MassageTutorial : MonoBehaviour
 		if ((Object)(object)area != (Object)null)
 		{
 			List<RectTransform> list = new List<RectTransform>();
-			if (list != null)
-			{
-				list.Add(area);
-				return list;
-			}
+			list.Add(area);
+			return list;
 		}
-		else if (auto != null)
-		{
-			IntPtr invoke_impl = ((Delegate)auto).invoke_impl;
-			IntPtr method = ((Delegate)auto).method;
-			IntPtr method_code = ((Delegate)auto).method_code;
-			Cpp2ILHelpers.NoteDecompilerIssue("Indirect jump: v79 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)");
-		}
-		throw new NullReferenceException();
+		// HYPOTHESIS: lifted IL had unresolved delegate-invoke internals ("Indirect jump: v79 @ rax_v6") on the auto path;
+		// reconstructed as the delegate invocation auto() (null auto throws NullReferenceException as in lifted IL).
+		return auto();
 	}
 
 	private static List<RectTransform> GaugeRects()
@@ -2793,56 +2543,12 @@ public class MassageTutorial : MonoBehaviour
 			}
 			area = massageTutorial.arousalArea;
 		}
+		// NOTE: lifted IL re-expanded the lambda body inline with inaccessible MassageGaugeUI fields;
+		// canonical cached lambda is <>c.<ArousalRects>b__98_0 (uses public GetArousalRects(), HYPOTHESIS-equivalent).
 		Func<List<RectTransform>> auto = _003C_003Ec._003C_003E9__98_0;
-		if (_003C_003Ec._003C_003E9__98_0 == null)
+		if (auto == null)
 		{
-			auto = (_003C_003Ec._003C_003E9__98_0 = () =>
-			{
-				if (!((Object)(object)MassageGaugeUI.Instance != (Object)null))
-				{
-					return new List<RectTransform>();
-				}
-				MassageGaugeUI massageGaugeUI = MassageGaugeUI.Instance;
-				List<RectTransform> list;
-				if (MassageGaugeUI.Instance != null)
-				{
-					list = new List<RectTransform>();
-					if (!((Object)(object)massageGaugeUI.arousalGauge != (Object)null))
-					{
-						goto IL_0124;
-					}
-					if (massageGaugeUI.arousalGauge != null)
-					{
-						Transform transform = ((Component)massageGaugeUI.arousalGauge).transform;
-						if (list != null)
-						{
-							bool flag = transform == null;
-							RectTransform val = null;
-							if (!flag)
-							{
-								bool flag2 = (object)((object)transform).GetType() != typeof(RectTransform);
-								val = null;
-								if (!flag2)
-								{
-									val = (RectTransform)(object)transform;
-								}
-								if (val == null)
-								{
-									Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
-									goto IL_0188;
-								}
-							}
-							list.Add(val);
-							goto IL_0124;
-						}
-					}
-				}
-				goto IL_0188;
-				IL_0188:
-				throw new NullReferenceException();
-				IL_0124:
-				return list;
-			});
+			auto = (_003C_003Ec._003C_003E9__98_0 = _003C_003Ec._003C_003E9._003CArousalRects_003Eb__98_0);
 		}
 		return Area(area, auto);
 	}
@@ -2863,55 +2569,12 @@ public class MassageTutorial : MonoBehaviour
 			}
 			area = massageTutorial.bondArea;
 		}
+		// NOTE: lifted IL re-expanded the lambda body inline with inaccessible MassageGaugeUI fields;
+		// canonical cached lambda is <>c.<BondRects>b__99_0 (uses public GetStatRects(), HYPOTHESIS-equivalent).
 		Func<List<RectTransform>> auto = _003C_003Ec._003C_003E9__99_0;
-		if (_003C_003Ec._003C_003E9__99_0 == null)
+		if (auto == null)
 		{
-			auto = (_003C_003Ec._003C_003E9__99_0 = () =>
-			{
-				if (!((Object)(object)MassageGaugeUI.Instance != (Object)null))
-				{
-					return new List<RectTransform>();
-				}
-				MassageGaugeUI massageGaugeUI = MassageGaugeUI.Instance;
-				List<RectTransform> list;
-				if (MassageGaugeUI.Instance != null)
-				{
-					list = new List<RectTransform>();
-					if (!((Object)(object)massageGaugeUI.affectionLevelText != (Object)null))
-					{
-						goto IL_00cb;
-					}
-					if (massageGaugeUI.affectionLevelText != null)
-					{
-						RectTransform rectTransform = massageGaugeUI.affectionLevelText.rectTransform;
-						if (list != null)
-						{
-							list.Add(rectTransform);
-							goto IL_00cb;
-						}
-					}
-				}
-				goto IL_0173;
-				IL_0173:
-				throw new NullReferenceException();
-				IL_00cb:
-				if (!((Object)(object)massageGaugeUI.rageText != (Object)null))
-				{
-					goto IL_015a;
-				}
-				if (massageGaugeUI.rageText != null)
-				{
-					RectTransform rectTransform2 = massageGaugeUI.rageText.rectTransform;
-					if (list != null)
-					{
-						list.Add(rectTransform2);
-						goto IL_015a;
-					}
-				}
-				goto IL_0173;
-				IL_015a:
-				return list;
-			});
+			auto = (_003C_003Ec._003C_003E9__99_0 = _003C_003Ec._003C_003E9._003CBondRects_003Eb__99_0);
 		}
 		return Area(area, auto);
 	}
@@ -2976,35 +2639,22 @@ public class MassageTutorial : MonoBehaviour
 	{
 		TargetManager[] array = Object.FindObjectsByType<TargetManager>((FindObjectsSortMode)0);
 		string text = null;
-		string text2 = null;
-		string text3 = null;
-		while (true)
+		for (int i = 0; i < array.Length; i++)
 		{
-			if ((nint)text3 < array.Length)
+			TargetManager targetManager = array[i];
+			if (targetManager.isActiveAndEnabled && targetManager.partKey != except)
 			{
-				if ((nint)text2 >= array.Length)
+				if (targetManager.partKey == wanted)
 				{
-					break;
+					return wanted;
 				}
-				TargetManager targetManager = array[(object)text2];
-				if (((Behaviour)array[(object)text2]).isActiveAndEnabled && targetManager.partKey != except)
+				if (text == null)
 				{
-					if (!(targetManager.partKey != wanted))
-					{
-						return wanted;
-					}
-					if (text == null)
-					{
-						text = targetManager.partKey;
-					}
+					text = targetManager.partKey;
 				}
-				text2++;
-				text3 = text2;
-				continue;
 			}
-			return text;
 		}
-		throw new IndexOutOfRangeException();
+		return text;
 	}
 
 	private static List<RectTransform> ListRects()
@@ -3195,111 +2845,30 @@ public class MassageTutorial : MonoBehaviour
 	{
 		List<RectTransform> list = new List<RectTransform>();
 		UIManager uIManager = Object.FindFirstObjectByType<UIManager>();
-		object obj;
-		Object val;
 		if ((Object)(object)uIManager != (Object)null)
 		{
-			bool flag = uIManager == null;
-			obj = 0;
-			val = (Object)(object)uIManager;
-			if (flag)
-			{
-				goto IL_0206;
-			}
 			RectTransform nextRect = uIManager.NextRect;
 			if ((Object)(object)nextRect != (Object)null)
 			{
-				RectTransform nextRect2 = uIManager.NextRect;
-				bool flag2 = list == null;
-				obj = 0;
-				val = (Object)(object)uIManager;
-				if (flag2)
-				{
-					goto IL_0206;
-				}
-				list.Add(nextRect2);
+				list.Add(nextRect);
 			}
 		}
 		TimeGaugeUI timeGaugeUI = Object.FindFirstObjectByType<TimeGaugeUI>();
-		if (!((Object)(object)timeGaugeUI != (Object)null))
+		if ((Object)(object)timeGaugeUI != (Object)null)
 		{
-			goto IL_0201;
+			// HYPOTHESIS: lifted IL had exact-type guard + unresolved cast helper ("Method not found @18032B9E0");
+			// reconstructed as transform 'as RectTransform' (same pattern as GetGaugeRects/PartRects).
+			list.Add(((Component)timeGaugeUI).transform as RectTransform);
 		}
-		bool flag3 = timeGaugeUI == null;
-		obj = 0;
-		val = (Object)(object)timeGaugeUI;
-		NullReferenceException ex;
-		if (!flag3)
-		{
-			Transform transform = ((Component)timeGaugeUI).transform;
-			bool flag4 = list == null;
-			obj = 0;
-			val = (Object)(object)timeGaugeUI;
-			if (!flag4)
-			{
-				bool flag5 = transform == null;
-				RectTransform val2 = null;
-				if (!flag5)
-				{
-					bool flag6 = (object)((object)transform).GetType() != typeof(RectTransform);
-					val2 = null;
-					if (!flag6)
-					{
-						val2 = (RectTransform)(object)transform;
-					}
-					bool flag7 = val2 == null;
-					obj = 0;
-					ex = (NullReferenceException)(object)transform;
-					val = (Object)(object)typeof(RectTransform);
-					if (flag7)
-					{
-						goto IL_0260;
-					}
-				}
-				list.Add(val2);
-				goto IL_0201;
-			}
-		}
-		goto IL_0206;
-		IL_0206:
-		ex = new NullReferenceException();
-		goto IL_0260;
-		IL_0201:
 		return list;
-		IL_0260:
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
-		List<RectTransform> result = default;
-		return result;
 	}
 
 	private static List<RectTransform> PainRects()
 	{
-		nint num = (nint)typeof(_003C_003Ec);
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v44 @ rcx_v3 (Il2CppClass<MassageTutorial+<>c>)+B8]");
-		nint num2 = 0;
-		bool flag = _003C_003Ec._003C_003E9__113_0 != null;
-		List<RectTransform> result = (List<RectTransform>)num2;
-		if (!flag)
-		{
-			Func<string, bool> func = (string p) =>
-			{
-				bool flag2 = (Object)(object)PartCondition.Instance != (Object)null;
-				if (!flag2)
-				{
-					return flag2;
-				}
-				if (PartCondition.Instance == null)
-				{
-					throw new NullReferenceException();
-				}
-				return PartCondition.Instance.IsInPain(p);
-			};
-			_003C_003Ec._003C_003E9__113_0 = func;
-			List<RectTransform> list = default;
-			result = list;
-		}
-		Cpp2ILHelpers.NoteDecompilerIssue("Invalid instruction: 90 Invalid \"Jump target not found in method: 0x180589560\"");
-		return result;
+		// HYPOTHESIS: lifted IL loses the tail after caching the predicate ("Invalid instruction: 90 ... 0x180589560");
+		// reconstructed by symmetry with the intact StiffRects() as PartRects(<PainRects>b__113_0 predicate).
+		Func<string, bool> match = _003C_003Ec._003C_003E9__113_0 ?? (_003C_003Ec._003C_003E9__113_0 = _003C_003Ec._003C_003E9._003CPainRects_003Eb__113_0);
+		return PartRects(match);
 	}
 
 	private static List<RectTransform> StiffRects()
@@ -3328,92 +2897,37 @@ public class MassageTutorial : MonoBehaviour
 	{
 		List<RectTransform> list = new List<RectTransform>();
 		TargetManager[] array = Object.FindObjectsByType<TargetManager>((FindObjectsSortMode)0);
-		bool flag = array == null;
-		Behaviour val = null;
-		Behaviour val2 = null;
-		Behaviour item = null;
-		if (flag)
+		if (array == null)
 		{
-			goto IL_0289;
+			throw new NullReferenceException();
 		}
-		object obj = default;
-		NullReferenceException ex;
-		while (true)
+		for (int i = 0; i < array.Length; i++)
 		{
-			if ((nint)val2 < array.Length)
+			TargetManager targetManager = array[i];
+			if (targetManager == null)
 			{
-				if ((nint)val >= array.Length)
-				{
-					break;
-				}
-				TargetManager targetManager = array[(object)val];
-				bool flag2 = array[(object)val] == null;
-				item = val2;
-				if (!flag2)
-				{
-					if (!((Behaviour)array[(object)val]).isActiveAndEnabled)
-					{
-						goto IL_0269;
-					}
-					bool flag3 = match == null;
-					item = (Behaviour)(object)array[(object)val];
-					if (!flag3)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [match @ rcx (System.Func`2<System.String, System.Boolean>)+18] (should have been resolved before IL gen)");
-						if (obj == null)
-						{
-							goto IL_0269;
-						}
-						Transform transform = ((Component)array[(object)val]).transform;
-						bool flag4 = list == null;
-						item = (Behaviour)(object)array[(object)val];
-						if (!flag4)
-						{
-							bool flag5 = transform == null;
-							RectTransform val3 = null;
-							if (!flag5)
-							{
-								bool flag6 = (object)((object)transform).GetType() != typeof(RectTransform);
-								val3 = null;
-								if (!flag6)
-								{
-									val3 = (RectTransform)(object)transform;
-								}
-								bool flag7 = val3 == null;
-								ex = (NullReferenceException)(object)transform;
-								item = (Behaviour)(object)typeof(RectTransform);
-								if (flag7)
-								{
-									goto IL_02e9;
-								}
-							}
-							list.Add(val3);
-							RectTransform labelRect = array[(object)val].LabelRect;
-							if ((Object)(object)labelRect != (Object)null)
-							{
-								RectTransform labelRect2 = array[(object)val].LabelRect;
-								list.Add(labelRect2);
-							}
-							goto IL_0269;
-						}
-					}
-				}
-				goto IL_0289;
+				throw new NullReferenceException();
 			}
-			return list;
-			IL_0269:
-			val = (Behaviour)(object)(val + 1);
-			val2 = val;
+			if (!targetManager.isActiveAndEnabled)
+			{
+				continue;
+			}
+			// HYPOTHESIS: lifted IL has an unresolved indirect delegate call (match @ rcx +18) with lost argument/result;
+			// reconstructed as match(targetManager.partKey) (all callers pass part-key predicates).
+			if (match(targetManager.partKey))
+			{
+				Transform transform = targetManager.transform;
+				// HYPOTHESIS: lifted exact-type guard (GetType() == typeof(RectTransform)) reconstructed as 'as RectTransform'.
+				RectTransform rectTransform = transform as RectTransform;
+				list.Add(rectTransform);
+				RectTransform labelRect = targetManager.LabelRect;
+				if ((Object)(object)labelRect != (Object)null)
+				{
+					list.Add(labelRect);
+				}
+			}
 		}
-		goto IL_02a7;
-		IL_02e9:
-		((List<RectTransform>)(object)ex).Add((RectTransform)(object)item);
-		goto IL_02a7;
-		IL_0289:
-		ex = new NullReferenceException();
-		goto IL_02e9;
-		IL_02a7:
-		throw new IndexOutOfRangeException();
+		return list;
 	}
 
 	private void BuildUI()
@@ -4301,18 +3815,14 @@ public class MassageTutorial : MonoBehaviour
 	private void ShowCard(int step, int total, string newTitleKey, string newBodyKey, bool interactive)
 	{
 		titleKey = newTitleKey;
-		string text = default;
-		bodyKey = text;
-		bool flag = default;
-		interactiveHint = flag;
+		bodyKey = newBodyKey;
+		interactiveHint = interactive;
 		string text2;
 		if (step > 0 && total > 0)
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-			Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-			object arg = default;
-			object arg2 = default;
-			text2 = $"{arg} / {arg2}";
+			// HYPOTHESIS: lifted IL loses both int boxing calls ("Unknown call target operand: il2cpp_value_box");
+			// format string "{0} / {1}" and String.Format(string, object, object) are intact.
+			text2 = string.Format("{0} / {1}", step, total);
 		}
 		else
 		{
@@ -4737,7 +4247,7 @@ public class MassageTutorial : MonoBehaviour
 	private void SetHole(List<RectTransform> targets)
 	{
 		float num;
-		if (targets != null && targets._size > 0)
+		if (targets != null && targets.Count > 0)
 		{
 			Rect val = ScreenBounds(targets);
 			num = val.xMin;
@@ -5173,209 +4683,49 @@ public class MassageTutorial : MonoBehaviour
 
 	private static Image CreateImage(Transform parent, string name, Color color, bool raycast)
 	{
-		Type[] array = new Type[2];
-		Type typeFromHandle = typeof(RectTransform);
-		bool flag = array == null;
-		bool flag2 = raycast;
-		string text = null;
-		RuntimeTypeHandle runtimeTypeHandle = (RuntimeTypeHandle)typeof(RectTransform);
-		if (!flag)
-		{
-			if ((object)typeFromHandle != null)
-			{
-				nint num = (nint)array;
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v155 @ rdx_v22 (Il2CppClass<System.Type[]>)+40]");
-				text = (string)0;
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-				object obj = default;
-				bool flag3 = obj == null;
-				flag2 = raycast;
-				runtimeTypeHandle = (RuntimeTypeHandle)typeFromHandle;
-				if (flag3)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-					Type type = default;
-					throw type;
-				}
-			}
-			if (array.Length > 0)
-			{
-				array[0] = typeFromHandle;
-				Type typeFromHandle2 = typeof(Image);
-				if ((object)typeFromHandle2 != null)
-				{
-					nint num2 = (nint)array;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v318 @ rdx_v20 (Il2CppClass<System.Type[]>)+40]");
-					object obj2 = 0;
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-					object obj3 = default;
-					bool flag4 = obj3 == null;
-					flag2 = raycast;
-					Type type2 = typeFromHandle2;
-					if (flag4)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-						object obj4 = default;
-						throw obj4;
-					}
-				}
-				if (array.Length > 1)
-				{
-					array[1] = typeFromHandle2;
-					GameObject val = new GameObject(name, array);
-					bool flag5 = val == null;
-					Color val2 = (Color)array;
-					flag2 = false;
-					text = name;
-					runtimeTypeHandle = (RuntimeTypeHandle)val;
-					if (!flag5)
-					{
-						Transform transform = val.transform;
-						bool flag6 = transform == null;
-						val2 = (Color)array;
-						flag2 = false;
-						text = null;
-						runtimeTypeHandle = (RuntimeTypeHandle)val;
-						if (!flag6)
-						{
-							transform.SetParent(parent, false);
-							Image component = val.GetComponent<Image>();
-							bool flag7 = component == null;
-							val2 = (Color)0;
-							flag2 = false;
-							text = (string)0;
-							runtimeTypeHandle = (RuntimeTypeHandle)val;
-							if (!flag7)
-							{
-								object obj5 = default;
-								((Graphic)component).color = color;
-								((Graphic)component).raycastTarget = raycast;
-								return component;
-							}
-						}
-					}
-					goto IL_02c5;
-				}
-			}
-			throw new IndexOutOfRangeException();
-		}
-		goto IL_02c5;
-		IL_02c5:
-		throw new NullReferenceException();
+		// NOTE: lifted IL expands the params Type[] of GameObject(string, params Type[]) into a Type[2] array with
+		// unresolved stelem helpers (Method not found @18032B9C0/@18032C370, Unmanaged memory load v155/v318);
+		// the real call sequence is intact: GameObject(name, Type[]) -> transform.SetParent(parent, false) ->
+		// GetComponent<Image>() -> color = color -> raycastTarget = raycast -> return.
+		GameObject gameObject = new GameObject(name, typeof(RectTransform), typeof(Image));
+		Transform transform = gameObject.transform;
+		transform.SetParent(parent, false);
+		Image image = gameObject.GetComponent<Image>();
+		image.color = color;
+		image.raycastTarget = raycast;
+		return image;
 	}
 
 	private static Text CreateText(Transform parent, string name, int size, Color color, TextAnchor alignment)
 	{
-		Type[] array = new Type[2];
-		Type typeFromHandle = typeof(RectTransform);
-		bool flag = array == null;
-		int num = size;
-		string text = null;
-		RuntimeTypeHandle runtimeTypeHandle = (RuntimeTypeHandle)typeof(RectTransform);
-		if (!flag)
+		// NOTE: lifted IL expands the params Type[] of GameObject(string, params Type[]) into a Type[2] array with
+		// unresolved stelem helpers (Method not found @18032B9C0/@18032C370, Unmanaged memory load v159/v337);
+		// the real call sequence is intact: GameObject(name, Type[]) -> SetParent(parent, false) -> GetComponent<Text>()
+		// -> fontSize/color/alignment/supportRichText/raycastTarget/horizontalOverflow/verticalOverflow/font -> return.
+		GameObject gameObject = new GameObject(name, typeof(RectTransform), typeof(Text));
+		Transform transform = gameObject.transform;
+		transform.SetParent(parent, false);
+		Text text = gameObject.GetComponent<Text>();
+		text.fontSize = size;
+		text.color = color;
+		text.alignment = alignment;
+		text.supportRichText = true;
+		text.raycastTarget = false;
+		text.horizontalOverflow = HorizontalWrapMode.Wrap;
+		text.verticalOverflow = VerticalWrapMode.Overflow;
+		Font currentFont = LanguageManager.GetCurrentFont();
+		if ((Object)(object)currentFont == (Object)null)
 		{
-			if ((object)typeFromHandle != null)
-			{
-				nint num2 = (nint)array;
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v159 @ rdx_v31 (Il2CppClass<System.Type[]>)+40]");
-				text = (string)0;
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-				object obj = default;
-				bool flag2 = obj == null;
-				num = size;
-				runtimeTypeHandle = (RuntimeTypeHandle)typeFromHandle;
-				if (flag2)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-					Type type = default;
-					throw type;
-				}
-			}
-			if (array.Length > 0)
-			{
-				array[0] = typeFromHandle;
-				Type typeFromHandle2 = typeof(Text);
-				if ((object)typeFromHandle2 != null)
-				{
-					nint num3 = (nint)array;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v337 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]");
-					object obj2 = 0;
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-					object obj3 = default;
-					bool flag3 = obj3 == null;
-					num = size;
-					Type type2 = typeFromHandle2;
-					if (flag3)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-						object obj4 = default;
-						throw obj4;
-					}
-				}
-				if (array.Length > 1)
-				{
-					array[1] = typeFromHandle2;
-					GameObject val = new GameObject(name, array);
-					bool flag4 = val == null;
-					num = (int)array;
-					Color val2 = (Color)0;
-					text = name;
-					runtimeTypeHandle = (RuntimeTypeHandle)val;
-					if (!flag4)
-					{
-						Transform transform = val.transform;
-						bool flag5 = transform == null;
-						num = (int)array;
-						val2 = (Color)0;
-						text = null;
-						runtimeTypeHandle = (RuntimeTypeHandle)val;
-						if (!flag5)
-						{
-							transform.SetParent(parent, false);
-							Text component = val.GetComponent<Text>();
-							bool flag6 = component == null;
-							num = 0;
-							val2 = (Color)0;
-							text = (string)0;
-							runtimeTypeHandle = (RuntimeTypeHandle)val;
-							if (!flag6)
-							{
-								component.fontSize = size;
-								object obj5 = default;
-								((Graphic)component).color = color;
-								TextAnchor alignment2 = default;
-								component.alignment = alignment;
-								component.supportRichText = true;
-								((Graphic)component).raycastTarget = false;
-								component.horizontalOverflow = (HorizontalWrapMode)0;
-								component.verticalOverflow = (VerticalWrapMode)1;
-								Font currentFont = LanguageManager.GetCurrentFont();
-								bool flag7 = (Object)(object)currentFont == (Object)null;
-								Font font = currentFont;
-								if (flag7)
-								{
-									Font builtinResource = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-									font = builtinResource;
-								}
-								component.font = font;
-								return component;
-							}
-						}
-					}
-					goto IL_0361;
-				}
-			}
-			throw new IndexOutOfRangeException();
+			currentFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 		}
-		goto IL_0361;
-		IL_0361:
-		throw new NullReferenceException();
+		text.font = currentFont;
+		return text;
 	}
 
 	public MassageTutorial()
 	{
 		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [181F45A80]");
-		dimColor = (Color)0;
+		dimColor = default(Color); // HYPOTHESIS: lifted IL stores an int constant for the ctor Color; exact RGBA not recoverable from lifted IL
 		_ = 4095483690L;
 		startDelay = 0.8f;
 		tipDelay = 0.6f;

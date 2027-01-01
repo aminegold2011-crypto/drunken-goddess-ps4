@@ -1,0 +1,39 @@
+49: // HYPOTHESIS: lifted unmanaged metadata load 1829A72C2 reconstructed as the "massage_" prefix literal.
+55: // HYPOTHESIS: lifted unmanaged metadata load 1829A72C3 reconstructed as the "massage_" prefix literal.
+68: // HYPOTHESIS: lifted IL inlined MassageGaugeUI field access; equivalent public API is GetArousalRects().
+78: // HYPOTHESIS: lifted IL inlined MassageGaugeUI field access; equivalent public API is GetStatRects().
+147: // NOTE: lifted IL had List<T>.Add inlined in the lambda body; canonical lambda lives in <>c.<GuideRoutine>b__81_11.
+227: // HYPOTHESIS: lifted signed-compare bit trick ((size ^ 3) & (size ^ (size - 3))) < 0 == ((size - 3) < 0)
+633: // NOTE: lifted IL had unresolved delegate invoke ("Indirect call: v220.invoke_impl"); reconstructed as rects?.Invoke().
+640: // HYPOTHESIS: lifted IL builds key + "_title"/"_body" (stloc 24/25) but passes unassigned slots loc26/loc27 to ShowCard;
+666: // NOTE: state-machine dispatch compare in lifted IL is scrambled (state 1/2 both compared against 1);
+851: // NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v152 @ rcx_v7 (System.Func`1<System.Boolean>)+18]");
+876: // NOTE: lifted IL had unresolved delegate invoke ("Indirect call: v147.invoke_impl"); reconstructed as rects().
+903: // NOTE: lifted IL had unresolved delegate invoke ("Indirect call: v59.invoke_impl"); reconstructed as rects().
+910: // HYPOTHESIS: lifted IL passes unassigned slots loc39/loc40 for body/interactive to ShowCard;
+916: // NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v537 @ rcx_v29 (System.Func`1<System.Int32>)+18]").
+932: // NOTE: lifted IL state dispatch compares state-1 twice (scrambled); states 1, 2 and 3 decoded from IL
+940: // NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v154 @ rcx_v13 ...]"); the test right after is
+957: // NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v561 @ rcx_v19 (System.Func`1<System.Int32>)+18]").
+1414: // NOTE: lifted IL had unresolved delegate invoke ("Indirect call: [v140 @ rcx_v38 (Il2CppClass<System.Object[]>)+18]");
+1422: // HYPOTHESIS: lifted IL computes key.Replace("massage_","") + "_title" (loc49) and + "_body" (loc50)
+1442: // HYPOTHESIS: lifted IL boxes the four log arguments through lost "il2cpp_value_box" calls and
+1466: // NOTE: lifted IL state dispatch compares state-1 twice (scrambled); states 1 (WaitForSeconds resume) and
+1985: // NOTE: lifted IL inlined the <Start>b__79_0 lambda at the call site and typed the delegate Predicate<object>;
+2032: // NOTE: lifted IL inlined the <Replay>b__80_0 lambda at the call site and typed the delegate Predicate<object>;
+2082: // NOTE: ArinRequest.fixedOrder is private; public SetFixedOrder(null) is the IL stfld fixedOrder=null equivalent.
+2098: // NOTE: lifted IL (MassageTutorial::ClickStep IL_0030) loads uninitialised local loc5 instead of ldarg rects;
+2113: // NOTE: lifted IL (MassageTutorial::DoStep IL_0030/IL_0042/IL_004f) loads uninitialised locals loc5/loc6/loc7
+2295: // HYPOTHESIS: lifted IL had "Method not found @180502750" for the second PartCondition.Instance getter right before IsInPain(part).
+2478: // NOTE: lifted IL had List<string>.Add inlined (_version/_items/_size/AddWithResize); equivalent to List<string>.Add.
+2492: // HYPOTHESIS: lifted IL had unresolved delegate-invoke internals ("Indirect jump: v79 @ rax_v6") on the auto path;
+2546: // NOTE: lifted IL re-expanded the lambda body inline with inaccessible MassageGaugeUI fields;
+2572: // NOTE: lifted IL re-expanded the lambda body inline with inaccessible MassageGaugeUI fields;
+2859: // HYPOTHESIS: lifted IL had exact-type guard + unresolved cast helper ("Method not found @18032B9E0");
+2868: // HYPOTHESIS: lifted IL loses the tail after caching the predicate ("Invalid instruction: 90 ... 0x180589560");
+2915: // HYPOTHESIS: lifted IL has an unresolved indirect delegate call (match @ rcx +18) with lost argument/result;
+2920: // HYPOTHESIS: lifted exact-type guard (GetType() == typeof(RectTransform)) reconstructed as 'as RectTransform'.
+3823: // HYPOTHESIS: lifted IL loses both int boxing calls ("Unknown call target operand: il2cpp_value_box");
+4686: // NOTE: lifted IL expands the params Type[] of GameObject(string, params Type[]) into a Type[2] array with
+4701: // NOTE: lifted IL expands the params Type[] of GameObject(string, params Type[]) into a Type[2] array with
+4728: dimColor = default(Color); // HYPOTHESIS: lifted IL stores an int constant for the ctor Color; exact RGBA not recoverable from lifted IL

@@ -1,0 +1,27 @@
+{
+ "base_total_errors": 12849,
+ "cand_total_errors": 12576,
+ "tree_delta": -273,
+ "base_files_with_errors": 111,
+ "cand_files_with_errors": 111,
+ "base_files_zero_error": 277,
+ "cand_files_zero_error": 277,
+ "sources": 388,
+ "refs": 271,
+ "per_file_error_diffs": {
+  "MassageTutorial.cs": {
+   "base": 420,
+   "cand": 147,
+   "delta": -273
+  }
+ },
+ "per_file_marker_diffs": {
+  "MassageTutorial.cs": {
+   "base": 639,
+   "cand": 173,
+   "delta": -466
+  }
+ },
+ "regressions_other_files": {},
+ "regressions_other_files_markers": {}
+}

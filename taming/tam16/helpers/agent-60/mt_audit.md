@@ -5,7 +5,7 @@
 - baseline_wave3: 166704 B / 5939 lines sha256 `5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c` markers=639 (//IL_=361, ND=194, MNF=84)
 - raw388: 166704 B / 5939 lines sha256 `5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c` markers=639 (//IL_=361, ND=194, MNF=84)
 - ilspy_all: 192005 B / 6221 lines sha256 `177df2d834ef5cf5b9387847a22a8498a158632fdab8e2337f72089f0b9d7256` markers=893 (//IL_=615, ND=194, MNF=84)
-- candidate: 143856 B / 5411 lines sha256 `91647dee7946af1675df5faad867f83c74b8ff8c0ae917a0156a7309cad5f22d` markers=234 (//IL_=0, ND=171, MNF=63)
+- candidate: 130492 B / 4758 lines sha256 `563d81b4b6ad173348dacb44577b37fe8b830eb2f532a3409ef277ab5fe4002f` markers=173 (//IL_=0, ND=124, MNF=49)
 
 ## IL inventory
 
