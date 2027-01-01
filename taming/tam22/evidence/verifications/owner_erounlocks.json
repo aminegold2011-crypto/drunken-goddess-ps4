@@ -1,0 +1,43 @@
+{
+ "name": "owner_erounlocks",
+ "targets": [
+  {
+   "path": "WRMY/Lobby/EroUnlocks.cs",
+   "override_file": "overrides\\EroUnlocks.cs",
+   "override_sha256": "aa3ac090c52a7ec4f18c25c1ff4e4887e2d175d6b00d27312f7d4c56c900cfcf",
+   "baseline_file_sha256": "5fb9061922d6c1020c922b26953b1cd61c0935c7a428b5d3887e8b30bde929f4",
+   "baseline_file_markers": 62,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 11157,
+   "before_errors": 44,
+   "after_errors": 0,
+   "before_markers": 62,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -44,
+   "markers_delta": -62
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12805,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23434,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
