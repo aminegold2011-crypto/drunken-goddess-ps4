@@ -125,19 +125,9 @@
       }
     },
     "git": {
-      "branch": "a22-int",
-      "head": "517d365d30be1522538294cfdd32e3d6732072ec",
-      "status_porcelain": [
-        "M analysis/parity/p20_agent31_full_run_acceptance.json",
-        " M analysis/parity/p20_agent35_acceptance_audit.json",
-        " M analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
-        " M analysis/parity/p20_agent9_host_integration.json",
-        " M analysis/parity/p20_full_playthrough.trace.jsonl",
-        " M analysis/parity/p20_trace_golden.json",
-        " M docs/gameplay/session_controller.md",
-        " M docs/parity_playthrough.md",
-        " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py"
-      ]
+      "branch": "agent-22/help-fix12",
+      "head": "0536cfef3d0956860db19d42e9a13bdedfb20643",
+      "status_porcelain": []
     },
     "golden_manifest": {
       "entries_total": 9,
