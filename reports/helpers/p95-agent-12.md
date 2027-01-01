@@ -274,14 +274,17 @@ sha256 recorded from actual outputs.
      --repo-root C:\dgps4-a12\work\p95_2c59_wt --label owner-2c594d42 ...`
      -> `overall=INCONSISTENT_BLOCKED truthfulness=INCONSISTENT
      acceptance=BLOCKED release_ready=False`, checks 9/27, findings=5,
-     advisories=3, blockers=10 (rc=3); evidence sha256 `676612f3...`.
+     advisories=3, blockers=10 (rc=3); committed evidence sha256
+     `5b0f9eed1d9710c0531cd17545544c8215e41473e568e91347d4f6e746ce314a`.
    - Same tool `--repo-root C:\dgps4-a12\work\p95_merge_2c59_d8d0_wt --label
      merge-2cf1f275 ...` -> `INCONSISTENT_BLOCKED`, checks 11/27, findings=5,
-     advisories=3, blockers=8 (rc=3); evidence sha256 `addbd923...`.
+     advisories=3, blockers=8 (rc=3); committed evidence sha256
+     `26db7e090bbd16f937dd360282e7c33f1e3b251cef318dc0a4ae2ffcaec86a20`.
    - Negative control: gate JSON with verdict forced to `RELEASE_READY` /
      exit 0 / release_ready true while 12 console gates PENDING -> T01 finding
      (plus expected findings/blockers), 6 findings, 9 blockers, rc=3;
-     evidence `audit_negctl_fake_pass_gate.json` sha256 `1feb6d62...`.
+     evidence `audit_negctl_fake_pass_gate.json` committed sha256
+     `d441ce2dbabf9babbf0f17e7df2f1501bf47c939f9fdfef74e21827864150c98`.
 5. Clean host build/tests on `2c594d42`: `pwsh -NoProfile -ExecutionPolicy
    Bypass -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20
    -Generator Ninja -BuildDir C:\dgps4-a12\work\p95_agent12_build_2c59` ->
@@ -297,8 +300,11 @@ sha256 recorded from actual outputs.
    --release-dir ... --reference-dir analysis/bundle_v2 --full-pkg ...
    --expected-sha256 c1d9a22a... --json-out
    C:\dgps4-a12\work\p30_agent12_v21_verify.json` -> `PASS mode=release
-   checks=160/160 failed=0 errors=0 warnings=0` (rc=0), saved JSON sha256
-   `72d82e76...`. The canonical 2.78 GB PKG is not on this host's disk now, so
+   checks=160/160 failed=0 errors=0 warnings=0` (rc=0), saved JSON
+   `reports/evidence/p95/agent12/p30_v21_canonical_verify_agent12.json`
+   committed sha256
+   `d89a42d236667e4f4e49d3bf0a90aa160aaab074fa549b97e9c96a43e3048bd1`.
+   The canonical 2.78 GB PKG is not on this host's disk now, so
    fresh-download/extract facts are owner/peer evidence
    (`analysis/release_gate/p95_owner/official_verify.json`, 63/63 PASS).
 
