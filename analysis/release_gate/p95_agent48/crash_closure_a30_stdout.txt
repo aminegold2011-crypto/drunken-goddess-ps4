@@ -1,0 +1,40 @@
+Warning: Permanently added 'agent-30' (ED25519) to the list of known hosts.
+CRASH_CLOSURE verdict=PASS checks=38 failed=0 []
+  [PASS] final.boot_pin::analysis/gameplay/blueprint_probe.json: bytes=119926 sha256=f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9 expected=119926/f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9
+  [PASS] final.boot_pin::analysis/gameplay/extracted/event_scripts/title.json: bytes=8457 sha256=f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d expected=8457/f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d
+  [PASS] final.boot_pin::analysis/video/video_inventory.json: bytes=491557 sha256=a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 expected=491557/a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817
+  [PASS] final.manifest::movies/prepared_movies_manifest.json: bytes=292017 sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f expected=292017/370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+  [PASS] final.manifest::assets/prepared_movies_manifest.json: bytes=292017 sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f expected=292017/370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+  [PASS] final.manifest::analysis/video/prepared_movies_manifest.json: bytes=292017 sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f expected=292017/370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+  [PASS] final.manifest.schema: schema=dgps4.prepared-movies.v1 policy=uniform720 videos=85
+  [PASS] final.manifest.summary: inputs=85 outputs=85 passed=85 failed=0 output_bytes=118386369 input_bytes=484012981
+  [PASS] final.movies.movies_dir: videos=85 bad=0 [] output_bytes=118386369
+  [PASS] final.movies.assets_video_dir: bad=0 []
+  [PASS] final.movies.uniform720: bad_uniform=[] n=85
+  [PASS] final.manifest.pack_digest: recomputed=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa declared=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa expected=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
+  [PASS] final.movies.dir_listing: movies_mp4=85 assets_video_mp4=85 exact_names=True
+  [PASS] final.eboot.hygiene: bytes=6904240 sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 mangled=0 program_files=0 nul_shader=1 c_slash=1 dgps4_a=1 metadata_benign=True metadata=['C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf'] app0_refs=17
+  [PASS] final.elf.hygiene: bytes=8561560 sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 mangled=0 c_slash=0 nul_shader=1 app0_refs=17
+  [PASS] interim.boot_absent::analysis/gameplay/blueprint_probe.json: exists=False (must be absent)
+  [PASS] interim.boot_absent::analysis/gameplay/extracted/event_scripts/title.json: exists=False (must be absent)
+  [PASS] interim.boot_absent::analysis/video/video_inventory.json: exists=False (must be absent)
+  [PASS] interim.stale_manifest::movies/prepared_movies_manifest.json: bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab expected_prefix=1df0c144
+  [PASS] interim.stale_manifest::assets/prepared_movies_manifest.json: bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab expected_prefix=1df0c144
+  [PASS] interim.stale_manifest::analysis/video/prepared_movies_manifest.json: bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab expected_prefix=1df0c144
+  [PASS] interim.stale_manifest_policy: policy=action videos=85 actions={'copy': 18, 'transcode': 66, 'remux_faststart': 1}
+  [PASS] interim.manifest_payload_mismatch: videos=85 missing=0 sha_mismatch=19 bytes_mismatch=19
+  [PASS] interim.eboot.mangled_shader_dir: bytes=6372928 sha256=7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f mangled_host_shader=1 program_files=1 nul_shader=0 c_slash=2
+  [PASS] interim.report.identity: sha256=6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191 bytes=2783248384 extras=318 status=ok
+  [PASS] interim.report.boot_pins_not_in_extras: listed_staged=418 extras=318 boot_in_staged=[]
+  [PASS] interim.report.stale_manifest_sha: entry={'bytes': 165744, 'kind': 'extra', 'method': 'hardlink', 'path': 'assets/prepared_movies_manifest.json', 'sha256': '1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab'}
+  [PASS] interim.report.elf_eboot: elf=d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35 eboot=7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f
+  [PASS] interim.disk_matches_report: on_disk=415 (incl keystone=True) checked=414 bad=[]
+  [PASS] interim.keystone_present: keystone_present=True
+  [PASS] diff.only_final: count=3 files=['analysis/gameplay/blueprint_probe.json', 'analysis/gameplay/extracted/event_scripts/title.json', 'analysis/video/video_inventory.json'] expected=['analysis/gameplay/blueprint_probe.json', 'analysis/gameplay/extracted/event_scripts/title.json', 'analysis/video/video_inventory.json'] basis=interim_report_staging_files
+  [PASS] diff.only_interim: count=0 files=[]
+  [PASS] slice.final: exit=0 ok=true reached_title=true final_phase=title ticks=2482 trace_hash=f476557f2ade1144 assets_loaded=12/12 error_code= error=
+  [PASS] slice.interim: exit=1 ok=false reached_title=false ticks=1 error_code=AssetMissing error=AssetMissing: missing asset: Boot.umap
+  [PASS] matrix.A_318_only: exit=1 ok=false reached_title=false ticks=1 error_code=AssetMissing error=AssetMissing: missing asset: Boot.umap
+  [PASS] matrix.B_plus_blueprint_probe: exit=1 ok=false reached_title=false ticks=1 error_code=AssetMissing error=AssetMissing: missing asset: CS_Title_NewGame
+  [PASS] matrix.C_plus_title_json: exit=1 ok=false reached_title=false ticks=48 error_code=MediaPlaybackFailed error=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: D:/p95_a48/matrix/case/analysis/video/video_inventory.json
+  [PASS] matrix.D_plus_video_inventory: exit=0 ok=true reached_title=true final_phase=title ticks=2482 trace_hash=f476557f2ade1144 assets_loaded=12/12 error_code= error=

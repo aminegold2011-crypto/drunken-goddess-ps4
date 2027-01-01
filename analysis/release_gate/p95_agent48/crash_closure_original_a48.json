@@ -1,0 +1,70 @@
+{
+  "schema": "dgps4.p95.agent48.crash-closure/1",
+  "generated_utc": "2027-01-01T01:33:53Z",
+  "cli": {
+    "path": "C:\\Windows\\System32\\cmd.exe",
+    "bytes": 331776,
+    "sha256": "90d120880614e1e2a94067baad1454b09e2be7a9da51b71e33c247077d9f9538"
+  },
+  "inputs": {
+    "interim_uroot": "D:\\p95_a48\\final_meta",
+    "final_uroot": "D:\\p95_a48\\final_meta"
+  },
+  "original": {
+    "pak": {
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "bytes": 592471391
+    },
+    "PUKEY_GODDESS_SHOT_TRICK.exe": {
+      "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a",
+      "bytes": 736048,
+      "role": "bootstrap_launcher"
+    },
+    "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "bytes": 151393064,
+      "role": "shipping_exe"
+    },
+    "original_movies_dir": "D:\\p95_a48\\orig_movies",
+    "original_movies": {
+      "count": 85,
+      "matched_manifest_inputs": 85,
+      "bytes": 484012981
+    }
+  },
+  "generated_utc_end": "2027-01-01T01:33:56Z",
+  "verdict": "PASS",
+  "failed": [],
+  "checks": [
+    {
+      "id": "original.pak_identity",
+      "ok": true,
+      "detail": "bytes=592471391 sha256=5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb expected=592471391/5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    {
+      "id": "original.exe::shipping",
+      "ok": true,
+      "detail": "bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 expected_prefix=9c657b78"
+    },
+    {
+      "id": "original.manifest_inputs_vs_inventory",
+      "ok": true,
+      "detail": "inventory_movies=85 matched=85 bad=0 [] bytes=484012981 summary=85/484012981"
+    },
+    {
+      "id": "original.extracted_movies_vs_manifest_inputs",
+      "ok": true,
+      "detail": "extracted_mp4=85 matched=85 bad=0 [] bytes=484012981"
+    },
+    {
+      "id": "original.title_index_record",
+      "ok": true,
+      "detail": "record={'category': 'event_scripts', 'recordCount': 4, 'bytes': 8457, 'sha256': 'f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d'}"
+    },
+    {
+      "id": "original.blueprint_probe_provenance",
+      "ok": true,
+      "detail": "schema=dgps4.blueprint_probe/1 packages_scanned=4201 packages_ok=4201 paks_dir=C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks"
+    }
+  ]
+}

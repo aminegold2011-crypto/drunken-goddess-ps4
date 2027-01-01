@@ -1,0 +1,2601 @@
+{
+  "pak": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "size_bytes": 592471391,
+    "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "footer": {
+    "magic": "0x5A6F12E1",
+    "version": 12,
+    "footer_offset": 592471187,
+    "footer_size": 204,
+    "index_offset": 592148378,
+    "index_size": 76402,
+    "index_sha1": "09ba62b5289b7ac4907090467b4700026bd48fb8",
+    "compression_method_slots": [
+      "Oodle",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "compression_methods": [
+      "Oodle"
+    ]
+  },
+  "primary_index": {
+    "mount_point": "../../../",
+    "num_entries": 4633,
+    "path_hash_seed": "0x000000000c0d6196",
+    "path_hash_index": {
+      "offset": 592224780,
+      "size": 135227,
+      "sha1": "04d959a109c42b18b2ce320f46f7472a3cad238c"
+    },
+    "full_directory_index": {
+      "offset": 592360007,
+      "size": 111163,
+      "sha1": "8a159ea7d150c24889be3403f485458ba17017a8"
+    },
+    "encoded_entries_offset": 110,
+    "encoded_entries_size": 76288
+  },
+  "directory_entry_count": 4633,
+  "video_entries_by_extension": {
+    ".mp4": 85
+  },
+  "mp4_count": 85,
+  "mp4_total_bytes": 484012981,
+  "movies": [
+    {
+      "name": "T_EVENT_010_090",
+      "category": "Event",
+      "relative_path": "Event/T_EVENT_010_090.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_EVENT_010_090.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+      "encoded_entry_offset_in_index": 74824,
+      "encoded_entry_offset_in_file": 592223312,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 107800576,
+      "data_offset": 107800629,
+      "data_size": 1265876,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_EVENT_030_030",
+      "category": "Event",
+      "relative_path": "Event/T_EVENT_030_030.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_EVENT_030_030.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_030_030.mp4",
+      "encoded_entry_offset_in_index": 74836,
+      "encoded_entry_offset_in_file": 592223324,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 109068288,
+      "data_offset": 109068341,
+      "data_size": 2474057,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "f2a1a415c49a8fa374258dfad5b0347a6622282258c2b10c7a1caa2e22acc04e",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_CORRIDO",
+      "category": "Event",
+      "relative_path": "Event/T_PRERENDER_CORRIDO.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_PRERENDER_CORRIDO.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_CORRIDO.mp4",
+      "encoded_entry_offset_in_index": 74848,
+      "encoded_entry_offset_in_file": 592223336,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 111544320,
+      "data_offset": 111544373,
+      "data_size": 6482153,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_DOOR_OPEN",
+      "category": "Event",
+      "relative_path": "Event/T_PRERENDER_DOOR_OPEN.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_PRERENDER_DOOR_OPEN.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_DOOR_OPEN.mp4",
+      "encoded_entry_offset_in_index": 74860,
+      "encoded_entry_offset_in_file": 592223348,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 118028288,
+      "data_offset": 118028341,
+      "data_size": 3223201,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "a5c596a9afea5a39257bd16f2add8b0bfb05121419f7ce87eedd17e761d73bcc",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_PAINFUL",
+      "category": "Event",
+      "relative_path": "Event/T_PRERENDER_PAINFUL.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_PRERENDER_PAINFUL.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PAINFUL.mp4",
+      "encoded_entry_offset_in_index": 74872,
+      "encoded_entry_offset_in_file": 592223360,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 121251840,
+      "data_offset": 121251893,
+      "data_size": 21125210,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "1340b9d7fbf1937bc780cc4709266b699ba4a1d9e5315a9da69cf27a1c1b2cc4",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_PUKEY",
+      "category": "Event",
+      "relative_path": "Event/T_PRERENDER_PUKEY.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_PRERENDER_PUKEY.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PUKEY.mp4",
+      "encoded_entry_offset_in_index": 74884,
+      "encoded_entry_offset_in_file": 592223372,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 142379008,
+      "data_offset": 142379061,
+      "data_size": 4305618,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "c53ab00dba65f1510b19f4580cc343e9ddf3451c00c564aafd367f60ad5d7717",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_PUKEY_CORRIDO",
+      "category": "Event",
+      "relative_path": "Event/T_PRERENDER_PUKEY_CORRIDO.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_PRERENDER_PUKEY_CORRIDO.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO.mp4",
+      "encoded_entry_offset_in_index": 74896,
+      "encoded_entry_offset_in_file": 592223384,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 146685952,
+      "data_offset": 146686005,
+      "data_size": 4628199,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_TITLE",
+      "category": "Event",
+      "relative_path": "Event/T_PRERENDER_TITLE.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_PRERENDER_TITLE.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TITLE.mp4",
+      "encoded_entry_offset_in_index": 74908,
+      "encoded_entry_offset_in_file": 592223396,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 151314432,
+      "data_offset": 151314485,
+      "data_size": 3344485,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_TOILET_STAIRS",
+      "category": "Event",
+      "relative_path": "Event/T_PRERENDER_TOILET_STAIRS.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_PRERENDER_TOILET_STAIRS.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS.mp4",
+      "encoded_entry_offset_in_index": 74920,
+      "encoded_entry_offset_in_file": 592223408,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 154660864,
+      "data_offset": 154660917,
+      "data_size": 8685704,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "05781f159ea251257ec5e1e9b38f2c5264acf8ab35832f99ccefdc1af6888351",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+      "category": "Event",
+      "relative_path": "Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_PRERENDER_TOILET_STAIRS_DEATH.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4",
+      "encoded_entry_offset_in_index": 74932,
+      "encoded_entry_offset_in_file": 592223420,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 163348480,
+      "data_offset": 163348533,
+      "data_size": 15337586,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_SPECIALART_000",
+      "category": "Event",
+      "relative_path": "Event/T_SPECIALART_000.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_SPECIALART_000.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_000.mp4",
+      "encoded_entry_offset_in_index": 74944,
+      "encoded_entry_offset_in_file": 592223432,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 178688000,
+      "data_offset": 178688053,
+      "data_size": 6974345,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_SPECIALART_010",
+      "category": "Event",
+      "relative_path": "Event/T_SPECIALART_010.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_SPECIALART_010.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_010.mp4",
+      "encoded_entry_offset_in_index": 74956,
+      "encoded_entry_offset_in_file": 592223444,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 185663488,
+      "data_offset": 185663541,
+      "data_size": 11856031,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "beb0d990c87c7f88661cc75b7b2e37adeb640210919fa5e875d166b69db332c9",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_SPECIALART_020",
+      "category": "Event",
+      "relative_path": "Event/T_SPECIALART_020.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_SPECIALART_020.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_020.mp4",
+      "encoded_entry_offset_in_index": 74968,
+      "encoded_entry_offset_in_file": 592223456,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 197521408,
+      "data_offset": 197521461,
+      "data_size": 11255570,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "cb4b068a8b886f09a56cb8ef6ec5f49c32ec060ed40bb015fc6c0273325ed3e6",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_SPECIALART_030",
+      "category": "Event",
+      "relative_path": "Event/T_SPECIALART_030.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Event\\T_SPECIALART_030.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_SPECIALART_030.mp4",
+      "encoded_entry_offset_in_index": 74980,
+      "encoded_entry_offset_in_file": 592223468,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 208777216,
+      "data_offset": 208777269,
+      "data_size": 13557218,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "0325a1b54d84ca001fae7d7870f25f4f0e5523361a3f4b9dc54a1f00231ab5e7",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_01",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_01/T_FAM_STANDBY_A_TYPEA_01.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_01\\T_FAM_STANDBY_A_TYPEA_01.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_01/T_FAM_STANDBY_A_TYPEA_01.mp4",
+      "encoded_entry_offset_in_index": 74992,
+      "encoded_entry_offset_in_file": 592223480,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 222334976,
+      "data_offset": 222335029,
+      "data_size": 1173679,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "c77b64ebd81599fdf07ed79bc882a9ba220524251fcc00e083448c8a9cc632ed",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_02",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_02/T_FAM_STANDBY_A_TYPEA_02.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_02\\T_FAM_STANDBY_A_TYPEA_02.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_02/T_FAM_STANDBY_A_TYPEA_02.mp4",
+      "encoded_entry_offset_in_index": 75004,
+      "encoded_entry_offset_in_file": 592223492,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 223510528,
+      "data_offset": 223510581,
+      "data_size": 1159096,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "712aa5a0bb424fed6dff69be674c2daac3603bd558a1ed2c46e712c0eeef584b",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_03",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_03/T_FAM_STANDBY_A_TYPEA_03.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_03\\T_FAM_STANDBY_A_TYPEA_03.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_03/T_FAM_STANDBY_A_TYPEA_03.mp4",
+      "encoded_entry_offset_in_index": 75016,
+      "encoded_entry_offset_in_file": 592223504,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 224669696,
+      "data_offset": 224669749,
+      "data_size": 1171285,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "5fb7627a7a7e55b16e00fce00ce4042704ebe5ffaa7ec6f84691815ba695c4b5",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_04",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_04/T_FAM_STANDBY_A_TYPEA_04.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_04\\T_FAM_STANDBY_A_TYPEA_04.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_04/T_FAM_STANDBY_A_TYPEA_04.mp4",
+      "encoded_entry_offset_in_index": 75028,
+      "encoded_entry_offset_in_file": 592223516,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 225841152,
+      "data_offset": 225841205,
+      "data_size": 1177780,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "a206a26248aca9d319adf0a31e3031dab1c3db04c29641143a95c769b7546414",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_05",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_05/T_FAM_STANDBY_A_TYPEA_05.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_05\\T_FAM_STANDBY_A_TYPEA_05.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_05/T_FAM_STANDBY_A_TYPEA_05.mp4",
+      "encoded_entry_offset_in_index": 75040,
+      "encoded_entry_offset_in_file": 592223528,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 227020800,
+      "data_offset": 227020853,
+      "data_size": 1163532,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "3db242294c66b1c257a5f64e604d0c417f8ace22bc2ad788b6f60c05612f028f",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_06",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_06/T_FAM_STANDBY_A_TYPEA_06.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_06\\T_FAM_STANDBY_A_TYPEA_06.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_06/T_FAM_STANDBY_A_TYPEA_06.mp4",
+      "encoded_entry_offset_in_index": 75052,
+      "encoded_entry_offset_in_file": 592223540,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 228186112,
+      "data_offset": 228186165,
+      "data_size": 1154477,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "6382c2179cab7aca2462783e67aff6926a22691e86234796e4a9817b8b71e7c0",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_07",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_07/T_FAM_STANDBY_A_TYPEA_07.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_07\\T_FAM_STANDBY_A_TYPEA_07.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_07/T_FAM_STANDBY_A_TYPEA_07.mp4",
+      "encoded_entry_offset_in_index": 75064,
+      "encoded_entry_offset_in_file": 592223552,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 229341184,
+      "data_offset": 229341237,
+      "data_size": 1175997,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "16807239bcbaf6be2f980153cadde498333eb3ee8027a9059d824d7b2f361173",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_08",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_08/T_FAM_STANDBY_A_TYPEA_08.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_08\\T_FAM_STANDBY_A_TYPEA_08.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_08/T_FAM_STANDBY_A_TYPEA_08.mp4",
+      "encoded_entry_offset_in_index": 75076,
+      "encoded_entry_offset_in_file": 592223564,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 230518784,
+      "data_offset": 230518837,
+      "data_size": 1153131,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "feb3d96ce6bc100b949e8a5ef5656a42d3b93c1e76ba3f0a2cad67abd78ef5a0",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_09",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_09/T_FAM_STANDBY_A_TYPEA_09.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_09\\T_FAM_STANDBY_A_TYPEA_09.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_09/T_FAM_STANDBY_A_TYPEA_09.mp4",
+      "encoded_entry_offset_in_index": 75088,
+      "encoded_entry_offset_in_file": 592223576,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 231673856,
+      "data_offset": 231673909,
+      "data_size": 1172375,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "3a52f824a11631b9ec060e6e92cb7fef58b27405d73d378eddcdab55fe4c6a53",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_10",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_10/T_FAM_STANDBY_A_TYPEA_10.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_10\\T_FAM_STANDBY_A_TYPEA_10.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_10/T_FAM_STANDBY_A_TYPEA_10.mp4",
+      "encoded_entry_offset_in_index": 75100,
+      "encoded_entry_offset_in_file": 592223588,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 232847360,
+      "data_offset": 232847413,
+      "data_size": 1163172,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "8adf64d37391d9cbf624c67cae28128dff681386f048143b8ef169b4ead69ef3",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_11",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_11/T_FAM_STANDBY_A_TYPEA_11.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_11\\T_FAM_STANDBY_A_TYPEA_11.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_11/T_FAM_STANDBY_A_TYPEA_11.mp4",
+      "encoded_entry_offset_in_index": 75112,
+      "encoded_entry_offset_in_file": 592223600,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 234010624,
+      "data_offset": 234010677,
+      "data_size": 1173026,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "af1cb7cafd478d926ae305a2de7f73b1a8703c588836e1842edb24eb6272e895",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_12",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_12/T_FAM_STANDBY_A_TYPEA_12.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_12\\T_FAM_STANDBY_A_TYPEA_12.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_12/T_FAM_STANDBY_A_TYPEA_12.mp4",
+      "encoded_entry_offset_in_index": 75124,
+      "encoded_entry_offset_in_file": 592223612,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 235184128,
+      "data_offset": 235184181,
+      "data_size": 1159482,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "1a526e63742e14280740be0849ad0f063905eeaf6fe94522fd27edde06cadde7",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_13",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_13/T_FAM_STANDBY_A_TYPEA_13.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_13\\T_FAM_STANDBY_A_TYPEA_13.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_13/T_FAM_STANDBY_A_TYPEA_13.mp4",
+      "encoded_entry_offset_in_index": 75136,
+      "encoded_entry_offset_in_file": 592223624,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 236345344,
+      "data_offset": 236345397,
+      "data_size": 1164650,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "32c6b798b5d3d4e25a45c285beb9f3c72c1170fe55eda30f816a6fc20d4914d0",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_14",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_14/T_FAM_STANDBY_A_TYPEA_14.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_14\\T_FAM_STANDBY_A_TYPEA_14.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_14/T_FAM_STANDBY_A_TYPEA_14.mp4",
+      "encoded_entry_offset_in_index": 75148,
+      "encoded_entry_offset_in_file": 592223636,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 237510656,
+      "data_offset": 237510709,
+      "data_size": 1165009,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "6847ded76f0e4ddc681f5a438386474308b615c0f8b4f0a9d77d43ad0576335e",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_15",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_15/T_FAM_STANDBY_A_TYPEA_15.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_15\\T_FAM_STANDBY_A_TYPEA_15.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_15/T_FAM_STANDBY_A_TYPEA_15.mp4",
+      "encoded_entry_offset_in_index": 75160,
+      "encoded_entry_offset_in_file": 592223648,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 238675968,
+      "data_offset": 238676021,
+      "data_size": 1153097,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "b158f87f2012b52e7bc7bc490d37d3b90cc217e919a323166426aacf5e7270fe",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_CLOSE",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_CLOSED/T_FAM_STANDBY_A_TYPEA_CLOSE.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_CLOSED\\T_FAM_STANDBY_A_TYPEA_CLOSE.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_CLOSED/T_FAM_STANDBY_A_TYPEA_CLOSE.mp4",
+      "encoded_entry_offset_in_index": 75172,
+      "encoded_entry_offset_in_file": 592223660,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 239831040,
+      "data_offset": 239831093,
+      "data_size": 119088,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "17b30a96ab8f9c8be579d5c3898568c3016e600568b8380e321d1cca2c43b887",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEA_MABATAKI",
+      "category": "Fam",
+      "relative_path": "Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_MABATAKI/T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\STANDBY_A_TYPEA_20261014\\T_FAM_STANDBY_A_TYPEA_MABATAKI\\T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/STANDBY_A_TYPEA_20261014/T_FAM_STANDBY_A_TYPEA_MABATAKI/T_FAM_STANDBY_A_TYPEA_MABATAKI.mp4",
+      "encoded_entry_offset_in_index": 75184,
+      "encoded_entry_offset_in_file": 592223672,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 239951872,
+      "data_offset": 239951925,
+      "data_size": 1224923,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "6e6e557340fda60ded6d0ec7635881f0d0b9ca26b8eff38176911fac215422b3",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_BOW_A",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_BOW_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_BOW_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_BOW_A.mp4",
+      "encoded_entry_offset_in_index": 75196,
+      "encoded_entry_offset_in_file": 592223684,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 241178624,
+      "data_offset": 241178677,
+      "data_size": 1337362,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "42b292570dba8ed3664143f6a87f84f7f9d69f36887d70105a215ad14e30ee5b",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEA",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_CHEERS_A_TYPEA.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_CHEERS_A_TYPEA.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEA.mp4",
+      "encoded_entry_offset_in_index": 75208,
+      "encoded_entry_offset_in_file": 592223696,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 242518016,
+      "data_offset": 242518069,
+      "data_size": 872272,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "a88c02d55c54de1ab9bca417d79ec77bd3e84386e58d08adddef8a68ec39f331",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEA_Still",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_CHEERS_A_TYPEA_Still.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_CHEERS_A_TYPEA_Still.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEA_Still.mp4",
+      "encoded_entry_offset_in_index": 75220,
+      "encoded_entry_offset_in_file": 592223708,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 243390464,
+      "data_offset": 243390517,
+      "data_size": 167588,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "2a28e738437ea39148df265239034e9d9606282e924cca81ffe7bf46868517bb",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEB",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_CHEERS_A_TYPEB.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_CHEERS_A_TYPEB.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEB.mp4",
+      "encoded_entry_offset_in_index": 75232,
+      "encoded_entry_offset_in_file": 592223720,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 243558400,
+      "data_offset": 243558453,
+      "data_size": 1694745,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "8569671be825334532f68ac3a2fdae95fcb1cabb0e108d6c2894c519acc937cc",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEC_01",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_CHEERS_A_TYPEC_01.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_CHEERS_A_TYPEC_01.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEC_01.mp4",
+      "encoded_entry_offset_in_index": 75244,
+      "encoded_entry_offset_in_file": 592223732,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 245254144,
+      "data_offset": 245254197,
+      "data_size": 736539,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "39408cbabea623a08bdbf479ea0fa20df4595279e001834c3b3b4ea676296252",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_CHEERS_A_TYPEC_02",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_CHEERS_A_TYPEC_02.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_CHEERS_A_TYPEC_02.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_CHEERS_A_TYPEC_02.mp4",
+      "encoded_entry_offset_in_index": 75256,
+      "encoded_entry_offset_in_file": 592223744,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 245991424,
+      "data_offset": 245991477,
+      "data_size": 2168780,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "744596e0f823c507e2606ee7454d4baa83d7b2f612297c569b103a69189236f3",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_DRINK_A_KEY",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_DRINK_A_KEY.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_DRINK_A_KEY.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_KEY.mp4",
+      "encoded_entry_offset_in_index": 75268,
+      "encoded_entry_offset_in_file": 592223756,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 248162304,
+      "data_offset": 248162357,
+      "data_size": 1745972,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "59ea48dd7ed1aee49947b074c3c7dfa1c713d98f73816e1e953c77ff032dbf60",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_DRINK_A_TYPEA_01",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_DRINK_A_TYPEA_01.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_DRINK_A_TYPEA_01.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEA_01.mp4",
+      "encoded_entry_offset_in_index": 75280,
+      "encoded_entry_offset_in_file": 592223768,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 249909248,
+      "data_offset": 249909301,
+      "data_size": 1665921,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "8774ff1e404065ee8c629aa94dafd0ab46c52ae5c08b8b97477d77e887fa382b",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_DRINK_A_TYPEA_02",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_DRINK_A_TYPEA_02.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_DRINK_A_TYPEA_02.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEA_02.mp4",
+      "encoded_entry_offset_in_index": 75292,
+      "encoded_entry_offset_in_file": 592223780,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 251576320,
+      "data_offset": 251576373,
+      "data_size": 3004057,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "0e2d0940d804cb224689e716f714352b48edf74318aa32b2c51c157525ac26e2",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_DRINK_A_TYPEC_01",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_DRINK_A_TYPEC_01.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_DRINK_A_TYPEC_01.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEC_01.mp4",
+      "encoded_entry_offset_in_index": 75304,
+      "encoded_entry_offset_in_file": 592223792,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 254580736,
+      "data_offset": 254580789,
+      "data_size": 2141252,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "d7405d8f010600f106c149807281db5dd65b4858690e29c95cf7563909b262cf",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_DRINK_A_TYPEC_02",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_DRINK_A_TYPEC_02.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_DRINK_A_TYPEC_02.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_A_TYPEC_02.mp4",
+      "encoded_entry_offset_in_index": 75316,
+      "encoded_entry_offset_in_file": 592223804,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 256722944,
+      "data_offset": 256722997,
+      "data_size": 4298431,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "6771c1e090c5ae4bfc1c699240aa325c083389fe338404c9e3b2ace99d50b24d",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_DRINK_B_TYPEA_01",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_DRINK_B_TYPEA_01.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_DRINK_B_TYPEA_01.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_B_TYPEA_01.mp4",
+      "encoded_entry_offset_in_index": 75328,
+      "encoded_entry_offset_in_file": 592223816,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 261021696,
+      "data_offset": 261021749,
+      "data_size": 1632619,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "eb7adb8881b8b7bf28a4a0e8eb69ca00253f47dc29768192714be810356de29a",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_DRINK_B_TYPEA_02",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_DRINK_B_TYPEA_02.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_DRINK_B_TYPEA_02.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_DRINK_B_TYPEA_02.mp4",
+      "encoded_entry_offset_in_index": 75340,
+      "encoded_entry_offset_in_file": 592223828,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 262656000,
+      "data_offset": 262656053,
+      "data_size": 3339472,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "70384216a55a1fa97af40c4ee635f2353c6d1557177910931eb70490ed633929",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_PUKE_A_03",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_PUKE_A_03.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_PUKE_A_03.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_03.mp4",
+      "encoded_entry_offset_in_index": 75352,
+      "encoded_entry_offset_in_file": 592223840,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 265996288,
+      "data_offset": 265996341,
+      "data_size": 801813,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "3c9dba5e4e8649fb62936592d9371b63e8cbb6e531cb757e28882e083b17f75b",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_PUKE_A_04",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_PUKE_A_04.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_PUKE_A_04.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_04.mp4",
+      "encoded_entry_offset_in_index": 75364,
+      "encoded_entry_offset_in_file": 592223852,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 266799104,
+      "data_offset": 266799157,
+      "data_size": 5667964,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "3a70791d9f99ea7a4a966014cef5054b0d0c6dd6847aab8aa543b5ffc93dc04f",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_PUKE_A_05",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_PUKE_A_05.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_PUKE_A_05.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_05.mp4",
+      "encoded_entry_offset_in_index": 75376,
+      "encoded_entry_offset_in_file": 592223864,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 272467968,
+      "data_offset": 272468021,
+      "data_size": 1397664,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "513c5bed017805d902978691736f1389d69b4dc31cd89d501becdb0a4f26b4c0",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_PUKE_A_06",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_PUKE_A_06.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_PUKE_A_06.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_PUKE_A_06.mp4",
+      "encoded_entry_offset_in_index": 75388,
+      "encoded_entry_offset_in_file": 592223876,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 273866752,
+      "data_offset": 273866805,
+      "data_size": 6652345,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "6afe502c1bd64b13fa3e075e8f9f30897cb13dc0704519da7bcda9c2fd5b477a",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_RESULT_A_TYPEA_02",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_RESULT_A_TYPEA_02.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_RESULT_A_TYPEA_02.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEA_02.mp4",
+      "encoded_entry_offset_in_index": 75400,
+      "encoded_entry_offset_in_file": 592223888,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 280520704,
+      "data_offset": 280520757,
+      "data_size": 657395,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "5a88cc69cd871a0362537ef8ecbe5fbae70b7d4b737c588456b55e84c00b92bd",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_RESULT_A_TYPEB_02",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_RESULT_A_TYPEB_02.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_RESULT_A_TYPEB_02.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEB_02.mp4",
+      "encoded_entry_offset_in_index": 75412,
+      "encoded_entry_offset_in_file": 592223900,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 281180160,
+      "data_offset": 281180213,
+      "data_size": 662842,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "41645e1d015a57ddbe405441c05576ec45f5d50e19712c5af463f6419cc2b8ce",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_RESULT_A_TYPEC",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_RESULT_A_TYPEC.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_RESULT_A_TYPEC.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RESULT_A_TYPEC.mp4",
+      "encoded_entry_offset_in_index": 75424,
+      "encoded_entry_offset_in_file": 592223912,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 281843712,
+      "data_offset": 281843765,
+      "data_size": 1248177,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "095e44872a298e704f4e9fb33511654ad62543b78ae866ad9034fcd2c37fcfc7",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_RULE_CUTIN",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_RULE_CUTIN.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_RULE_CUTIN.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4",
+      "encoded_entry_offset_in_index": 75436,
+      "encoded_entry_offset_in_file": 592223924,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 283092992,
+      "data_offset": 283093045,
+      "data_size": 653707,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp41",
+          "isom"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_SHUFFLE_A_TYPEB",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_SHUFFLE_A_TYPEB.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_SHUFFLE_A_TYPEB.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SHUFFLE_A_TYPEB.mp4",
+      "encoded_entry_offset_in_index": 75448,
+      "encoded_entry_offset_in_file": 592223936,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 283748352,
+      "data_offset": 283748405,
+      "data_size": 386738,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "4dbe4eb3af2cea12b2513877dae5e3a98adf890f02094dbf4fb08efbdd17b671",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEB",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_STANDBY_A_TYPEB.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB.mp4",
+      "encoded_entry_offset_in_index": 75460,
+      "encoded_entry_offset_in_file": 592223948,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 284135424,
+      "data_offset": 284135477,
+      "data_size": 969718,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "44ea0ca393b451ae0cc982f2d0420a8c4f545d6396858628ebbce03df7acbf39",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEB_02",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_STANDBY_A_TYPEB_02.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_STANDBY_A_TYPEB_02.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEB_02.mp4",
+      "encoded_entry_offset_in_index": 75472,
+      "encoded_entry_offset_in_file": 592223960,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 285106176,
+      "data_offset": 285106229,
+      "data_size": 616555,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "a1ed7ff216484ef40310b819bd916663a215ec0c124a29127e521f353183631a",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_01",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_01.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_STANDBY_A_TYPEC_01.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_01.mp4",
+      "encoded_entry_offset_in_index": 75484,
+      "encoded_entry_offset_in_file": 592223972,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 285724672,
+      "data_offset": 285724725,
+      "data_size": 181107,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "3d593767e357f879e62d237103d6cd12418b8ed5c26d549960ef40d5fac2e9a4",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_03",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_03.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_STANDBY_A_TYPEC_03.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_03.mp4",
+      "encoded_entry_offset_in_index": 75496,
+      "encoded_entry_offset_in_file": 592223984,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 285906944,
+      "data_offset": 285906997,
+      "data_size": 240028,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "1ab84de1f6a5b087b90cea949ba39ffee851d27058f9f21b84accd9f50f4cf6a",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_04",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_04.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_STANDBY_A_TYPEC_04.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_04.mp4",
+      "encoded_entry_offset_in_index": 75508,
+      "encoded_entry_offset_in_file": 592223996,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 286148608,
+      "data_offset": 286148661,
+      "data_size": 1458898,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "5231e9d746a703b7083590a3050088c8c60e2fafdc70456c4e33bb6b2fdb9c89",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_05",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_05.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_STANDBY_A_TYPEC_05.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_05.mp4",
+      "encoded_entry_offset_in_index": 75520,
+      "encoded_entry_offset_in_file": 592224008,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 287608832,
+      "data_offset": 287608885,
+      "data_size": 283240,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "b03ad888834b99a5f03d4a3fa5fdef47537b9d47c8141b1968b1f4cc5b66845d",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_06",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_06.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_STANDBY_A_TYPEC_06.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_06.mp4",
+      "encoded_entry_offset_in_index": 75532,
+      "encoded_entry_offset_in_file": 592224020,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 287893504,
+      "data_offset": 287893557,
+      "data_size": 226454,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "afbd447ee9a35be3d18b24176c191299e4bd22714c9f46a9e861098f83828f2f",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_STANDBY_A_TYPEC_07",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_STANDBY_A_TYPEC_07.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+      "encoded_entry_offset_in_index": 75544,
+      "encoded_entry_offset_in_file": 592224032,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 288120832,
+      "data_offset": 288120885,
+      "data_size": 445146,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_SUGGEST_A_TYPEA",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_SUGGEST_A_TYPEA.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_SUGGEST_A_TYPEA.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEA.mp4",
+      "encoded_entry_offset_in_index": 75556,
+      "encoded_entry_offset_in_file": 592224044,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 288567296,
+      "data_offset": 288567349,
+      "data_size": 709064,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "d524beb303ccfd04515a1fc4359d1364e22aa1dd545e3bf2b7a138987822070a",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_SUGGEST_A_TYPEB",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_SUGGEST_A_TYPEB.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_SUGGEST_A_TYPEB.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEB.mp4",
+      "encoded_entry_offset_in_index": 75568,
+      "encoded_entry_offset_in_file": 592224056,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 289277952,
+      "data_offset": 289278005,
+      "data_size": 703331,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "ac0b8899b035db4d5cfc0c45537453a451f559a1f27ab090b6bebfc9d45773db",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_SUGGEST_A_TYPEC",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_SUGGEST_A_TYPEC.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_SUGGEST_A_TYPEC.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_SUGGEST_A_TYPEC.mp4",
+      "encoded_entry_offset_in_index": 75580,
+      "encoded_entry_offset_in_file": 592224068,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 289982464,
+      "data_offset": 289982517,
+      "data_size": 724570,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "2ae894c2eac8229d55550e971a094c6cd4893e5277b915dfe8fc896bf64ab1ad",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_WIN_A_TYPEB",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_WIN_A_TYPEB.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_WIN_A_TYPEB.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_WIN_A_TYPEB.mp4",
+      "encoded_entry_offset_in_index": 75592,
+      "encoded_entry_offset_in_file": 592224080,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 290707456,
+      "data_offset": 290707509,
+      "data_size": 596718,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "ea65e16e4970bb07ec9b63b5f0ee4b80330f55c3f7b9097df2b089acdfbc9c59",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_YES_A_TYPEA",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_YES_A_TYPEA.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_YES_A_TYPEA.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEA.mp4",
+      "encoded_entry_offset_in_index": 75604,
+      "encoded_entry_offset_in_file": 592224092,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 291305472,
+      "data_offset": 291305525,
+      "data_size": 505347,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "de40e2c7e154a76cbc826eb31e6aab7235521dfe39063968bb94e2a3c4328dd9",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_YES_A_TYPEB",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_YES_A_TYPEB.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_YES_A_TYPEB.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEB.mp4",
+      "encoded_entry_offset_in_index": 75616,
+      "encoded_entry_offset_in_file": 592224104,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 291811328,
+      "data_offset": 291811381,
+      "data_size": 503078,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "fc51cc76f9c265b7a8bb714aeef00e92258c2a0b9cca3d67ee838d717c7c90e2",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_FAM_YES_A_TYPEC",
+      "category": "Fam",
+      "relative_path": "Fam/T_FAM_YES_A_TYPEC.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Fam\\T_FAM_YES_A_TYPEC.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_YES_A_TYPEC.mp4",
+      "encoded_entry_offset_in_index": 75628,
+      "encoded_entry_offset_in_file": 592224116,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 292315136,
+      "data_offset": 292315189,
+      "data_size": 511319,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "a7b9ed01332bb415ec736465e79f870dcb902d8ce0106ec6dad0a3e8bfd64fe7",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_OP_EN",
+      "category": "Logo",
+      "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Logo\\T_PRERENDER_OP_EN.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "encoded_entry_offset_in_index": 75640,
+      "encoded_entry_offset_in_file": 592224128,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 292827136,
+      "data_offset": 292827189,
+      "data_size": 83715183,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_OP_JP",
+      "category": "Logo",
+      "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Logo\\T_PRERENDER_OP_JP.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4",
+      "encoded_entry_offset_in_index": 75652,
+      "encoded_entry_offset_in_file": 592224140,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 376543232,
+      "data_offset": 376543285,
+      "data_size": 83685215,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_OP_SC",
+      "category": "Logo",
+      "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Logo\\T_PRERENDER_OP_SC.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4",
+      "encoded_entry_offset_in_index": 75664,
+      "encoded_entry_offset_in_file": 592224152,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 460228608,
+      "data_offset": 460228661,
+      "data_size": 53918832,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_BELL_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_BELL_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_BELL_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_BELL_A.mp4",
+      "encoded_entry_offset_in_index": 75676,
+      "encoded_entry_offset_in_file": 592224164,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 514148352,
+      "data_offset": 514148405,
+      "data_size": 4152010,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "291c38577da441e919aca6f76e971ce93cfdb8ae29c437689c9e5f8b066ced04",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_BLOODVOMIT_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_BLOODVOMIT_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_BLOODVOMIT_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A.mp4",
+      "encoded_entry_offset_in_index": 75688,
+      "encoded_entry_offset_in_file": 592224176,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 518301696,
+      "data_offset": 518301749,
+      "data_size": 1718512,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "37360541f9bbad9d4b4218812f23fdff7a41800fd7e0c9dc4c7bde6da2941948",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_COINTOSS_A_01",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_COINTOSS_A_01.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_COINTOSS_A_01.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_COINTOSS_A_01.mp4",
+      "encoded_entry_offset_in_index": 75700,
+      "encoded_entry_offset_in_file": 592224188,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 520022016,
+      "data_offset": 520022069,
+      "data_size": 1544395,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "5714769d2890cb96f8b148c799b8ae3183b044cd855c68fe8b8a90987a1e3aaa",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_DOPING_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_DOPING_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_DOPING_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_DOPING_A.mp4",
+      "encoded_entry_offset_in_index": 75712,
+      "encoded_entry_offset_in_file": 592224200,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 521568256,
+      "data_offset": 521568309,
+      "data_size": 3583731,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "e9ca76c8e5f60cd445f6d478fa90e372c5c131fac65222e9ca6e69efde4db87d",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_HAMMER_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_HAMMER_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_HAMMER_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_HAMMER_A.mp4",
+      "encoded_entry_offset_in_index": 75724,
+      "encoded_entry_offset_in_file": 592224212,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 525152256,
+      "data_offset": 525152309,
+      "data_size": 2949340,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "364720e8caf67f046e1f4752bcf1fd0194a60b94e14c49fb1bf660506b6fc5b5",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_ICEPICK_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_ICEPICK_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_ICEPICK_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_ICEPICK_A.mp4",
+      "encoded_entry_offset_in_index": 75736,
+      "encoded_entry_offset_in_file": 592224224,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 528103424,
+      "data_offset": 528103477,
+      "data_size": 3158951,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "85df1c6510dd74af8474d73ccdca6d1da4b59cdfe46d60368f91ac948c6e1538",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_LIGHTER_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_LIGHTER_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_LIGHTER_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_LIGHTER_A.mp4",
+      "encoded_entry_offset_in_index": 75748,
+      "encoded_entry_offset_in_file": 592224236,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 531263488,
+      "data_offset": 531263541,
+      "data_size": 3855999,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "5381c2562da23afabe61af9ba8fa0ad46cacf7253429c19f500d7cba6c913455",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_PRAY_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_PRAY_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_PRAY_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PRAY_A.mp4",
+      "encoded_entry_offset_in_index": 75760,
+      "encoded_entry_offset_in_file": 592224248,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 535119872,
+      "data_offset": 535119925,
+      "data_size": 5277344,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "662158c2c55f3909ade4c1a9cb4294ad35167cee86a84b63c1c3e2184dd9d990",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_PRAY_SOUL_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_PRAY_SOUL_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_PRAY_SOUL_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PRAY_SOUL_A.mp4",
+      "encoded_entry_offset_in_index": 75772,
+      "encoded_entry_offset_in_file": 592224260,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 540397568,
+      "data_offset": 540397621,
+      "data_size": 4340857,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "dd2eabd41324c7f250d3bb143668d0b8a425355d6340034edf441aae56a68f14",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_PUKEYKISS_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_PUKEYKISS_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_PUKEYKISS_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A.mp4",
+      "encoded_entry_offset_in_index": 75784,
+      "encoded_entry_offset_in_file": 592224272,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 544739328,
+      "data_offset": 544739381,
+      "data_size": 13224699,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "e61e76d50eb8a04a90a7112c4eb8414617a6ec57aba0bad12ebf19082079493b",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_RESETSHOT_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_RESETSHOT_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_RESETSHOT_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_RESETSHOT_A.mp4",
+      "encoded_entry_offset_in_index": 75796,
+      "encoded_entry_offset_in_file": 592224284,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 557965312,
+      "data_offset": 557965365,
+      "data_size": 4355082,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "357a18d0d3ebbe4b490f7abcb24ac17c8340986d36ba0b9c01565b428ab35835",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PLAYER_TWOHAND_A",
+      "category": "Player",
+      "relative_path": "Player/T_PLAYER_TWOHAND_A.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PLAYER_TWOHAND_A.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PLAYER_TWOHAND_A.mp4",
+      "encoded_entry_offset_in_index": 75808,
+      "encoded_entry_offset_in_file": 592224296,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 562321408,
+      "data_offset": 562321461,
+      "data_size": 5650481,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "be4a5dea7ff653b0b483643de677b3a37bdcf8c2931ce7298cd64997ee01fe55",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_CRIME",
+      "category": "Player",
+      "relative_path": "Player/T_PRERENDER_CRIME.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PRERENDER_CRIME.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PRERENDER_CRIME.mp4",
+      "encoded_entry_offset_in_index": 75820,
+      "encoded_entry_offset_in_file": 592224308,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 567973888,
+      "data_offset": 567973941,
+      "data_size": 11957809,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    },
+    {
+      "name": "T_PRERENDER_PUNISHMENT",
+      "category": "Player",
+      "relative_path": "Player/T_PRERENDER_PUNISHMENT.mp4",
+      "extracted_path": "D:\\p95_a48\\orig_movies\\Player\\T_PRERENDER_PUNISHMENT.mp4",
+      "pak_path_relative_to_mount": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT.mp4",
+      "encoded_entry_offset_in_index": 75832,
+      "encoded_entry_offset_in_file": 592224320,
+      "encoded_entry_bits": "0xE0000000",
+      "entry_header_offset": 579932160,
+      "data_offset": 579932213,
+      "data_size": 11977261,
+      "compression": "none",
+      "encrypted": false,
+      "sha256": "2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98",
+      "ftyp_box": {
+        "size": 24,
+        "major_brand": "mp42",
+        "minor_version": 0,
+        "compatible_brands": [
+          "mp42",
+          "mp41"
+        ]
+      },
+      "local_header_verified": {
+        "size": 53,
+        "compression_raw": 0,
+        "flags": 0
+      }
+    }
+  ]
+}
