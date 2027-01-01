@@ -1,0 +1,404 @@
+{
+  "modes": {
+    "fixture": {
+      "bundle": {
+        "build_id": "ps4-fixture-bundle-v1",
+        "counts": {
+          "entries": 18,
+          "loose_entries": 1,
+          "loose_hashes_verified": 1,
+          "packed_entries": 17,
+          "packs": 9
+        },
+        "manifest_sha256": "0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca",
+        "reference_verified": null,
+        "totals": {
+          "budget_bytes": 2684354560,
+          "budget_compliant": true,
+          "budget_headroom": 2684336563,
+          "loose_bytes": 1503,
+          "pack_bytes": 16494,
+          "total_bytes": 17997
+        }
+      },
+      "copied_files": {
+        "fixture-bundle.log": {
+          "bytes": 3512,
+          "sha256": "74dcbeb54df9d70ea01fa8f1d0e8b0d266f07f8cec8e09814ffbe1e563296d8e"
+        },
+        "full-package.pkg-build.txt": {
+          "bytes": 5350,
+          "sha256": "b17c14d51f65192f86d6f9f45145c0fa9df6a53a713fd7620324b4ddb9eb2521"
+        },
+        "icon.log": {
+          "bytes": 170,
+          "sha256": "edee2490b9c969260a9a3f4a1bc6290ed867b2aa6ef60fbcd391e855fa6f7623"
+        },
+        "manifest-validator.log": {
+          "bytes": 245,
+          "sha256": "be55a94eadb0c4020af1af40c635d75bfd881bdd18d8b86f03108dc59c9572d7"
+        },
+        "package-report.json": {
+          "bytes": 22744,
+          "sha256": "75d93056abb031c58e60e0221ae7475c32af5cd8c88272b9789eed687b022c54"
+        },
+        "pkg-extract.log": {
+          "bytes": 1812,
+          "sha256": "8badbf841aa9d2af661b7a137e0d0e9a20a583d4f06ec0b2cc299640dfb6e575"
+        },
+        "pkg-listentries.txt": {
+          "bytes": 842,
+          "sha256": "26aac80c267da2ac5f3f9b66c9ce54107678748e9839fd1b5b9068b0d4437227"
+        }
+      },
+      "extracted": {
+        "assets_count": 10,
+        "assets_video_count": 0,
+        "file_count": 16,
+        "has_movies_manifest": false,
+        "movie_relpaths": [
+          "movies/intro.mp4"
+        ],
+        "movies_count": 1
+      },
+      "package": {
+        "bytes": 6619136,
+        "gp4_bytes": 2380,
+        "gp4_sha256": "b11e9c5656c993dcb6662916c526549af8f2f680c3721b103b9a2f9b727a6a8c",
+        "magic": "7f434e54",
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "pkg_listentries": {
+          "entries": 14,
+          "has_icon0_png": true,
+          "has_param_sfo": true,
+          "log": "pkg-listentries.txt",
+          "log_sha256": "26aac80c267da2ac5f3f9b66c9ce54107678748e9839fd1b5b9068b0d4437227"
+        },
+        "pkg_validate": {
+          "exit_code": 0,
+          "fail_checks": 0,
+          "log": "full-package.pkg-build.txt",
+          "log_sha256": "b17c14d51f65192f86d6f9f45145c0fa9df6a53a713fd7620324b4ddb9eb2521",
+          "ok_checks": 28,
+          "ok_types": {
+            "Hash": 25,
+            "Limit": 1,
+            "Signature": 2
+          }
+        },
+        "sha256": "7e7af77e11cb18914a508c01e80cf78a79c365a284547cb3c266d7e6cc77f193"
+      },
+      "report_generated_utc": "2026-01-01T00:00:00Z",
+      "report_mode": "fixture",
+      "report_schema": "dg.ps4-package-report/1",
+      "report_status": "ok",
+      "staging": {
+        "asset_file_count": 10,
+        "asset_total_bytes": 24763,
+        "assets_video_duplicate_count": 0,
+        "first_movies": [
+          {
+            "bytes": 1503,
+            "path": "movies/intro.mp4",
+            "sha256": "d8b80998325f5f577d3151f570124fb9a9cbf5bb8a8728a0b081638f869090fd"
+          }
+        ],
+        "last_movies": [
+          {
+            "bytes": 1503,
+            "path": "movies/intro.mp4",
+            "sha256": "d8b80998325f5f577d3151f570124fb9a9cbf5bb8a8728a0b081638f869090fd"
+          }
+        ],
+        "methods": {
+          "copy": 0,
+          "hardlink": 11
+        },
+        "movie_file_count": 1,
+        "movie_layout": "single-/app0/movies",
+        "movie_total_bytes": 1503,
+        "prepared_movies_manifest": null,
+        "records_total": 11,
+        "stage_file_count": 17,
+        "stage_total_bytes": 274526
+      },
+      "validation": {
+        "bundle_manifest": {
+          "exit_code": 0,
+          "line": "OK C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle\\manifest.json: schema=dg.asset-manifest/1 packs=9 entries=18 pack_bytes=16494 validator=builtin-only root_checked=C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\fixture-bundle payloads=verified",
+          "script": "C:\\dgps4-a1\\repo\\tools\\ps4\\validate_asset_manifest.py",
+          "verify_payloads": true
+        },
+        "pkg_extract": {
+          "checked_files": 15,
+          "exit_code": 0,
+          "extract_dir": "C:\\dgps4-a1\\work\\fix09\\pkg-fixture-work\\extract",
+          "extract_removed": false,
+          "log": "pkg-extract.log",
+          "log_sha256": "8badbf841aa9d2af661b7a137e0d0e9a20a583d4f06ec0b2cc299640dfb6e575",
+          "matched_files": 15,
+          "mismatches": [],
+          "movies_files_checked": 1,
+          "movies_files_matched": 1,
+          "root": "uroot"
+        }
+      }
+    },
+    "full": {
+      "bundle": {
+        "build_id": "game-bundle-v1",
+        "counts": {
+          "entries": 102,
+          "loose_entries": 85,
+          "loose_hashes_verified": 85,
+          "packed_entries": 17,
+          "packs": 9
+        },
+        "manifest_sha256": "31160f19c61778b7cf94bbe54e4175de718b88db202cbd08f1f504a55b1d2ef1",
+        "reference_verified": null,
+        "totals": {
+          "budget_bytes": 2684354560,
+          "budget_compliant": true,
+          "budget_headroom": 2565951697,
+          "loose_bytes": 118386369,
+          "pack_bytes": 16494,
+          "total_bytes": 118402863
+        }
+      },
+      "copied_files": {
+        "full-package.pkg-build.txt": {
+          "bytes": 7053,
+          "sha256": "67cb6f27e1f592e37b86d071fd48f781ed5e511629050de1d5dda76055140478"
+        },
+        "icon.log": {
+          "bytes": 167,
+          "sha256": "71507eb038bea5631fdb94209ec60f43ada2193b4d634457b10782fda287cb83"
+        },
+        "manifest-validator.log": {
+          "bytes": 206,
+          "sha256": "8cb169628e2dc4d8617dfd947f0b9e90b78e26453fd78e2f08b7bf3f22dc667f"
+        },
+        "package-report.json": {
+          "bytes": 89637,
+          "sha256": "a5f6fc2387dc9791d2138e0a4990ff09e3e36fd6b70cf494035c4cb24d1f7eeb"
+        },
+        "pkg-extract.log": {
+          "bytes": 10389,
+          "sha256": "3088104d8087962d8cc4a014a25c9047ebc10c62d3cfccde78d5230ce188c713"
+        },
+        "pkg-listentries.txt": {
+          "bytes": 842,
+          "sha256": "29267dea268689570f35ab0847824e769c75c8b80f4c45485b2e890261d29cb9"
+        }
+      },
+      "extracted": {
+        "assets_count": 10,
+        "assets_video_count": 0,
+        "file_count": 101,
+        "has_movies_manifest": true,
+        "movie_relpaths": [
+          "movies/movie_00.mp4",
+          "movies/movie_01.mp4",
+          "movies/movie_02.mp4",
+          "movies/movie_03.mp4",
+          "movies/movie_04.mp4",
+          "movies/movie_05.mp4",
+          "movies/movie_06.mp4",
+          "movies/movie_07.mp4",
+          "movies/movie_08.mp4",
+          "movies/movie_09.mp4",
+          "movies/movie_10.mp4",
+          "movies/movie_11.mp4",
+          "movies/movie_12.mp4",
+          "movies/movie_13.mp4",
+          "movies/movie_14.mp4",
+          "movies/movie_15.mp4",
+          "movies/movie_16.mp4",
+          "movies/movie_17.mp4",
+          "movies/movie_18.mp4",
+          "movies/movie_19.mp4",
+          "movies/movie_20.mp4",
+          "movies/movie_21.mp4",
+          "movies/movie_22.mp4",
+          "movies/movie_23.mp4",
+          "movies/movie_24.mp4",
+          "movies/movie_25.mp4",
+          "movies/movie_26.mp4",
+          "movies/movie_27.mp4",
+          "movies/movie_28.mp4",
+          "movies/movie_29.mp4",
+          "movies/movie_30.mp4",
+          "movies/movie_31.mp4",
+          "movies/movie_32.mp4",
+          "movies/movie_33.mp4",
+          "movies/movie_34.mp4",
+          "movies/movie_35.mp4",
+          "movies/movie_36.mp4",
+          "movies/movie_37.mp4",
+          "movies/movie_38.mp4",
+          "movies/movie_39.mp4",
+          "movies/movie_40.mp4",
+          "movies/movie_41.mp4",
+          "movies/movie_42.mp4",
+          "movies/movie_43.mp4",
+          "movies/movie_44.mp4",
+          "movies/movie_45.mp4",
+          "movies/movie_46.mp4",
+          "movies/movie_47.mp4",
+          "movies/movie_48.mp4",
+          "movies/movie_49.mp4",
+          "movies/movie_50.mp4",
+          "movies/movie_51.mp4",
+          "movies/movie_52.mp4",
+          "movies/movie_53.mp4",
+          "movies/movie_54.mp4",
+          "movies/movie_55.mp4",
+          "movies/movie_56.mp4",
+          "movies/movie_57.mp4",
+          "movies/movie_58.mp4",
+          "movies/movie_59.mp4",
+          "movies/movie_60.mp4",
+          "movies/movie_61.mp4",
+          "movies/movie_62.mp4",
+          "movies/movie_63.mp4",
+          "movies/movie_64.mp4",
+          "movies/movie_65.mp4",
+          "movies/movie_66.mp4",
+          "movies/movie_67.mp4",
+          "movies/movie_68.mp4",
+          "movies/movie_69.mp4",
+          "movies/movie_70.mp4",
+          "movies/movie_71.mp4",
+          "movies/movie_72.mp4",
+          "movies/movie_73.mp4",
+          "movies/movie_74.mp4",
+          "movies/movie_75.mp4",
+          "movies/movie_76.mp4",
+          "movies/movie_77.mp4",
+          "movies/movie_78.mp4",
+          "movies/movie_79.mp4",
+          "movies/movie_80.mp4",
+          "movies/movie_81.mp4",
+          "movies/movie_82.mp4",
+          "movies/movie_83.mp4",
+          "movies/movie_84.mp4",
+          "movies/prepared_movies_manifest.json"
+        ],
+        "movies_count": 86
+      },
+      "package": {
+        "bytes": 124321792,
+        "gp4_bytes": 8795,
+        "gp4_sha256": "d41dae4d6176b28300669ac66d99b4f8c5f491a97dba94cade12f8479ec57363",
+        "magic": "7f434e54",
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "pkg_listentries": {
+          "entries": 14,
+          "has_icon0_png": true,
+          "has_param_sfo": true,
+          "log": "pkg-listentries.txt",
+          "log_sha256": "29267dea268689570f35ab0847824e769c75c8b80f4c45485b2e890261d29cb9"
+        },
+        "pkg_validate": {
+          "exit_code": 0,
+          "fail_checks": 0,
+          "log": "full-package.pkg-build.txt",
+          "log_sha256": "67cb6f27e1f592e37b86d071fd48f781ed5e511629050de1d5dda76055140478",
+          "ok_checks": 28,
+          "ok_types": {
+            "Hash": 25,
+            "Limit": 1,
+            "Signature": 2
+          }
+        },
+        "sha256": "eaa167b2bc59a458936b4c8b5c34bc36647dd8dca5d97ca705c8474d671b1118"
+      },
+      "report_generated_utc": "2026-01-01T00:00:00Z",
+      "report_mode": "full",
+      "report_schema": "dg.ps4-package-report/1",
+      "report_status": "ok",
+      "staging": {
+        "asset_file_count": 10,
+        "asset_total_bytes": 57785,
+        "assets_video_duplicate_count": 0,
+        "first_movies": [
+          {
+            "bytes": 129552,
+            "path": "movies/movie_00.mp4",
+            "sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275"
+          },
+          {
+            "bytes": 331536,
+            "path": "movies/movie_01.mp4",
+            "sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42"
+          },
+          {
+            "bytes": 452830,
+            "path": "movies/movie_02.mp4",
+            "sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3"
+          }
+        ],
+        "last_movies": [
+          {
+            "bytes": 2360270,
+            "path": "movies/movie_83.mp4",
+            "sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd"
+          },
+          {
+            "bytes": 3415819,
+            "path": "movies/movie_84.mp4",
+            "sha256": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74"
+          },
+          {
+            "bytes": 292017,
+            "path": "movies/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        ],
+        "methods": {
+          "copy": 0,
+          "hardlink": 96
+        },
+        "movie_file_count": 86,
+        "movie_layout": "single-/app0/movies",
+        "movie_total_bytes": 118678386,
+        "prepared_movies_manifest": {
+          "bytes": 292017,
+          "escalated": 0,
+          "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+          "path": "movies/prepared_movies_manifest.json",
+          "policy": "uniform720",
+          "schema": "dgps4.prepared-movies.v1",
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "total_output_bytes": 118386369,
+          "video_count": 85
+        },
+        "records_total": 96,
+        "stage_file_count": 102,
+        "stage_total_bytes": 118984431
+      },
+      "validation": {
+        "bundle_manifest": {
+          "exit_code": 0,
+          "line": "OK C:\\dgps4-a1\\work\\fix09\\full-bundle\\manifest.json: schema=dg.asset-manifest/1 packs=9 entries=102 pack_bytes=16494 validator=builtin-only root_checked=C:\\dgps4-a1\\work\\fix09\\full-bundle payloads=verified",
+          "script": "C:\\dgps4-a1\\repo\\tools\\ps4\\validate_asset_manifest.py",
+          "verify_payloads": true
+        },
+        "pkg_extract": {
+          "checked_files": 100,
+          "exit_code": 0,
+          "extract_dir": "C:\\dgps4-a1\\work\\fix09\\pkg-full-work\\extract",
+          "extract_removed": false,
+          "log": "pkg-extract.log",
+          "log_sha256": "3088104d8087962d8cc4a014a25c9047ebc10c62d3cfccde78d5230ce188c713",
+          "matched_files": 100,
+          "mismatches": [],
+          "movies_files_checked": 86,
+          "movies_files_matched": 86,
+          "root": "uroot"
+        }
+      }
+    }
+  },
+  "schema": "fix09.package-full-evidence/1"
+}

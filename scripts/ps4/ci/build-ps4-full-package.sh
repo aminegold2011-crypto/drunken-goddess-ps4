@@ -376,6 +376,14 @@ if [[ "$HAVE_EBOOT" == 1 ]]; then
 fi
 if [[ "$MODE" == full ]]; then
     PKG_ARGS+=(--bundle-dir "$(native "$BUNDLE_DIR")")
+    # Single /app0/movies layout: package_full.py stages loose video/* payloads
+    # as movies/* and validates/stages the prepared manifest once at
+    # movies/prepared_movies_manifest.json (default: committed canonical manifest).
+    if [[ -n "${PS4_PREPARED_MOVIES_MANIFEST:-}" ]]; then
+        [[ -f "$PS4_PREPARED_MOVIES_MANIFEST" ]] \
+            || die "PS4_PREPARED_MOVIES_MANIFEST='$PS4_PREPARED_MOVIES_MANIFEST' not found"
+        PKG_ARGS+=(--prepared-movies-manifest "$(native "$PS4_PREPARED_MOVIES_MANIFEST")")
+    fi
 fi
 if [[ "$DRY_RUN" == 1 ]]; then
     # With only an ELF input package_full.py records the planned create-fself step.
@@ -543,6 +551,13 @@ emit("pkg_validate_fail_checks", pv.get("fail_checks"))
 emit("pkg_listentries_entries", pl.get("entries"))
 emit("pkg_extract_checked_files", extract.get("checked_files"))
 emit("pkg_extract_matched_files", extract.get("matched_files"))
+emit("pkg_extract_movies_files", extract.get("movies_files_checked"))
+staging = report.get("staging") or {}
+emit("staging_movie_layout", staging.get("movie_layout"))
+emit("staging_asset_file_count", staging.get("asset_file_count"))
+emit("staging_asset_total_bytes", staging.get("asset_total_bytes"))
+emit("staging_movie_file_count", staging.get("movie_file_count"))
+emit("staging_movie_total_bytes", staging.get("movie_total_bytes"))
 PY
     fi
 } > "$OUT_DIR/build-info.txt"

@@ -138,6 +138,14 @@ struct ConvertedLogoMediaInfo {
     std::string audio_codec;
     bool metadata_verified = false;
     bool payload_present = false;
+    // fix09: canonical prepared movie staged at /app0/movies/movie_68..70.mp4,
+    // cross-checked against analysis/video/prepared_movies_manifest.json.
+    bool prepared_verified = false;
+    std::string prepared_app0_path;
+    std::uint64_t prepared_bytes = 0;
+    std::string prepared_sha256;
+    int prepared_width = 0;
+    int prepared_height = 0;
     std::string detail;
 };
 

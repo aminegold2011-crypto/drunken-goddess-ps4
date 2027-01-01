@@ -2,8 +2,8 @@
   "schema": "dg.asset-fragment/1",
   "producer": "x10-video/1.0",
   "source_root": "C:/dgps4-cache/analysis/video_prepared_720",
-  "generated_utc": "2026-12-29T12:51:32Z",
-  "notes": "x10 prepared PS4 movie pack, uniform720 policy variant: all 85 loose MP4 payloads (1280x720 H.264/AAC) from the e10 pipeline. 118,386,369 raw bytes total, alternative to the action-policy video_fragment.json (376,766,973 raw bytes); use to stay under the 2.5 GiB bundle budget. Payloads live in the cache (C:/dgps4-cache/analysis/video_prepared_720) and are never committed. Asset path video/movie_XX.mp4 maps to /app0/assets/video/movie_XX.mp4.",
+  "generated_utc": "2026-12-31T23:57:58Z",
+  "notes": "x10 prepared PS4 movie pack (uniform720 policy): all 85 loose MP4 payloads are 1280x720 H.264 High@L4.0 with AAC-LC audio matching analysis/video/prepared_movies_manifest.json and the canonical package payloads. Payloads live in the cache and are never committed. Asset path video/movie_XX.mp4 maps to /app0/movies/movie_XX.mp4 (single canonical movie layout; no /app0/assets/video duplicate); source is relative to source_root and can be overridden with build_manifest.py --source-root DIR.",
   "entries": [
     {
       "path": "video/movie_00.mp4",

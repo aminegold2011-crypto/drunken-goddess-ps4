@@ -37,7 +37,7 @@
       "residency": "resident",
       "schema": "dg.config.boot_config/1",
       "schema_file": "schemas/config/boot_config.schema.json",
-      "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+      "sha256": "7b163c8db9ffb2b4586cc64c665e35e8272dd0aeed81614710c33afd63e8d8d0"
     },
     {
       "asset_path": "data/config/save_schema",
@@ -59,7 +59,7 @@
       "residency": "ondemand",
       "schema": "dg.config.replay_version/1",
       "schema_file": "schemas/config/replay_version.schema.json",
-      "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+      "sha256": "5c0aec9cf9f6e7ec070d692ab0725c5203365c63cae34fda3c0524fe531d3c71"
     }
   ],
   "fragment": "analysis/config/config_fragment.json",
@@ -68,9 +68,9 @@
   "schema": "dg.config.index/1",
   "sources": [
     {
-      "bytes": 6583,
+      "bytes": 9891,
       "path": "CMakeLists.txt",
-      "sha256": "2429d2cfa145945ccb7dc7f7713eaad5d5e03f4541c696de6ba4a00a80af59cc"
+      "sha256": "a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6"
     },
     {
       "bytes": 19523,
@@ -108,9 +108,9 @@
       "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
     },
     {
-      "bytes": 18886,
+      "bytes": 19193,
       "path": "docs/replay_format.md",
-      "sha256": "f4f9684d03587c93c54ff210108ed9a9483b376e20f3e0cb8c2f3716abcd41a5"
+      "sha256": "32476d499848705015b530cf3dfc82a342a9b1765c2190d1918331daa043108f"
     },
     {
       "bytes": 7135,
@@ -118,9 +118,9 @@
       "sha256": "127ee7266a553014893bf8529c769b062d0b1b8c42f186913672e9162b4a6b86"
     },
     {
-      "bytes": 52332,
+      "bytes": 54403,
       "path": "src/gameplay/boot_sequence.cpp",
-      "sha256": "0d7556e084634623b7140f21868a5e86075c29fcb9ceb45b28e3a7d65357310c"
+      "sha256": "ffe3587dbc44ca9bce50b2a48ded11af4f240d49afbbe4ebc9fa872ef2b7fe78"
     },
     {
       "bytes": 19435,
