@@ -1,0 +1,4768 @@
+{
+ "schema": "dgps4.fam-runtime-recovered.v1",
+ "generator": "tools/gameplay/fam_recovery_probe.py (source/exe/data/vector verification) + tools/gameplay/fam_runtime_model.py (executable reference model)",
+ "source_exe": {
+  "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "image_base": "0x140000000",
+  "bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "source_files": {
+  "analysis/gameplay/fam_runtime_manifest.json": {
+   "bytes": 159754,
+   "sha256": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d"
+  },
+  "analysis/gameplay/fam_animations.json": {
+   "bytes": 3088333,
+   "sha256": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c"
+  },
+  "analysis/gameplay/extracted/data/fam_skills.json": {
+   "bytes": 26190,
+   "sha256": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6"
+  },
+  "analysis/gameplay/extracted/data/fam_trick_cutin.json": {
+   "bytes": 1553,
+   "sha256": "414a2244833bf89dc05ed33bfcd5c37dea5174b7642fa507adb14daf3db85dc2"
+  },
+  "analysis/gameplay/extracted/data/fam_skill_deck.json": {
+   "bytes": 1196,
+   "sha256": "defc51da415345c4d08204a247230f299af4452983bfec37d7a25e33f317df43"
+  },
+  "analysis/gameplay/extracted/data/main_game_rule.json": {
+   "bytes": 4912,
+   "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7"
+  },
+  "analysis/gameplay/extracted/data/game_levels.json": {
+   "bytes": 31339,
+   "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+  },
+  "analysis/gameplay/extracted/data/drinks.json": {
+   "bytes": 8848,
+   "sha256": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e"
+  },
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json": {
+   "bytes": 40828,
+   "sha256": "3cd3d8ee8277aa3c5345e6c9894bbe69482ce3a0b45ecd159925064be6ef686d"
+  },
+  "analysis/gameplay/event_scripts_decoded.json": {
+   "bytes": 3447156,
+   "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+  },
+  "analysis/gameplay/classes.json": {
+   "bytes": 1370392,
+   "sha256": "1eaae5b1b572f6af8754ac15df00aec944e850d3719b5c56dd2ac0bb40b21b36"
+  }
+ },
+ "sources_b17": {
+  "manifest_schema": "dgps4.fam-runtime.v1",
+  "manifest_bytes": 159754,
+  "manifest_sha256": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d",
+  "fam_animations_bytes": 3088333,
+  "fam_animations_sha256": "08ccdad2772c1af42df1886e4bf0f14226be2003a6ed883b9a8e5c3353ed3e7c",
+  "fam_animations_validation": 604,
+  "fam_animations_passed": 604,
+  "gap_count": 20
+ },
+ "class_resolution_constants": {
+  "BCS_PlayerProgressSubsystem_string": "0x147919bd0",
+  "BCS_PlayerProgressSubsystem_class_const": "0x144cfba40",
+  "BCS_FamSkillItemDataAsset_string": "0x147901658",
+  "BCS_FamSkillItemDataAsset_class_const": "0x144cfc2d0",
+  "BCS_GameLevelDataAsset_string": "0x1479039b0",
+  "BCS_GameLevelDataAsset_class_const": "0x144d0c0f0",
+  "BCS_PlayerProgressSubsystem_resolver_helper": "0x144cff6e0",
+  "native_class_table_functions": 109,
+  "native_class_table": "0x147915790",
+  "native_class_registration": "0x144d01be0"
+ },
+ "state_layout": {
+  "BCS_PlayerProgressSubsystem": {
+   "epoch": "0x37c",
+   "level_index": "0x19c",
+   "round_index_0_based": "0x274",
+   "coin_balance": "0x238",
+   "price_scale": "0x39c",
+   "unlocked_drinks_TArray": "0x2e0/0x2e8 (ptr/count)",
+   "active_primary_skill": "0x2b0",
+   "active_skills_TArray": "0x2b8/0x2c0 (ptr/count)",
+   "selected_item": "0x680",
+   "selected_partner": "0x688",
+   "selected_is_combo": "0x690",
+   "selected_combo_cost": "0x694",
+   "selector_cache": "0x698 item, 0x6a0 partner, 0x6a8 is_combo, 0x6ac cost, 0x6b0 valid, 0x6b4 epoch",
+   "change_count": "0x678",
+   "change_epoch_cache": "0x674",
+   "reroll_epoch_cache": "0x66c",
+   "reroll_max_count_cache": "0x670",
+   "gauge": "0x630",
+   "gauge_overflow": "0x634",
+   "gauge_delegate": "0x98",
+   "gauge_gain_multiplier": "0x638",
+   "gauge_gain_flag": "0x63c",
+   "blessing_flag": "0x460",
+   "blessing_counts_TMap": "0x178",
+   "blessing_drink_containers": "0xd8 buckets, 0xc8/0xd0, 0x1f0/0x1f8, 0x3f8/0x400, 0x1e8->0x310/0x318",
+   "trick_use_coin_cost_base": "0x484",
+   "femme_accumulator": "0x644",
+   "game_manager_ptr": "0x2d0",
+   "drink_ctx_ptr": "0xb0"
+  },
+  "BCS_FamSkillItemDataAsset": {
+   "bIsEnabled": "0x30 (assets serialize false only for 0005/0010/0016; absent = enabled default)",
+   "SkillItemID": "+0x34",
+   "RequiredUnlockedSpecialDrinkCount": "0x138",
+   "RequiredUnlockedDrinks_TArray": "0x140/0x148 stride 0x28",
+   "RequiredFamAlcoholPercent": "0x150",
+   "CutInCategory": "0x154"
+  },
+  "BCS_DrinkDataAsset": {
+   "bIsEnabled": "0x30",
+   "DrinkID": "0x34",
+   "bIsSpecial": "0x48",
+   "bDrawOnlyByTransform": "0x49",
+   "Alcohol": "0x4c",
+   "AppliedBlessingCount": "0xac",
+   "flags_for_blessing_skip": "0x0c & 0x10200000",
+   "skip_applied": "0x2f0",
+   "owner": "0x20",
+   "drinker_fields": "0x120/0x124/0x12c",
+   "drink_id_owner": "0x34/0x20"
+  },
+  "BCS_DifficultyModifiers": {
+   "FamSkillWeightMultipliers": "0x00 stride 0x30 (float +0x28)",
+   "FamSkillsIgnoringFamAlcoholCondition": "0x10 ptr / 0x18 count stride 0x28",
+   "FamSkillComboWeightMultipliers": "0x20",
+   "DrinkRerollCostMultiplier": "0x34",
+   "FamRuleChangeCostMultiplier": "0x38",
+   "TrickUseCoinCostMultiplier": "0x3c",
+   "FamAlcoholMaxMultiplier": "0x48",
+   "default_static": "0x14874f600"
+  },
+  "BCS_GameLevelDataAsset": {
+   "Rounds": "0x30 ptr / 0x38 count stride 0x10 {InternalLevel+0, FamTableLevel+4, FamAlcoholMax+8, RerollCostBaseOverride+0xc}",
+   "RerollCostBase": "0x50",
+   "FamSkillItems": "0x138/0x140 stride 0x38",
+   "FamSkillComboBaseChance": "0x148",
+   "RandomFamSkillPairCostPercent": "0x14c",
+   "FamSkillCombos": "0x150/0x158 stride 0x68"
+  },
+  "BCS_WeightedFamSkillItem": {
+   "skill_item_softptr": "+0x00",
+   "Weight": "+0x28",
+   "WeightScaling": "+0x2c",
+   "ChangeCost": "+0x30"
+  },
+  "BCS_WeightedFamSkillCombo": {
+   "bRandomPair": "+0x00",
+   "SkillItem": "+0x08",
+   "PartnerSkillItem": "+0x30",
+   "Weight": "+0x58",
+   "WeightScaling": "+0x5c",
+   "ChangeCost": "+0x60"
+  },
+  "BCS_GameLevelRoundData": {
+   "InternalLevel": "+0x0",
+   "FamTableLevel": "+0x4",
+   "FamAlcoholMax": "+0x8",
+   "RerollCostBaseOverride": "+0xc"
+  },
+  "GameManager": {
+   "DifficultyModifiers": "+0x40",
+   "GameLevels": "0x118 ptr / 0x120 count stride 0x28",
+   "gauge_max": "+0x1f8 default 3",
+   "fallback_FamSkillItems": "0x1c0/0x1c8 stride 0x28",
+   "hard_flag": "+0x254"
+  }
+ },
+ "functions": [
+  {
+   "va": "0x144df1650",
+   "name": "GetFamRuleGauge",
+   "semantics": "Returns int32 subsystem+0x630 (current gauge).",
+   "args": "no args beyond this",
+   "returns": "__int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df1660",
+   "name": "GetFamRuleGaugeMax",
+   "semantics": "max([this+0x2d0]+0x1f8 if ctx exists else 3, 1).",
+   "args": "this",
+   "returns": "int32 >=1",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df2790",
+   "name": "IsFamRuleGaugeFull",
+   "semantics": "gauge(+0x630) >= GetFamRuleGaugeMax().",
+   "args": "this",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df71f0",
+   "name": "SetFamRuleGauge",
+   "semantics": "Clamps value to [0,max] and stores +0x630; if changed broadcasts delegate at this+0x98 with struct {gauge,max}.",
+   "args": "this, edx=value",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144deb110",
+   "name": "AddFamRuleGauge",
+   "semantics": "If delta<=0 return. total=gauge(+0x630)+overflow(+0x634)+delta; overflow'=clamp(total-max,0,INT_MAX); calls SetFamRuleGauge(min(total,max)).",
+   "args": "this, edx=delta",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df5cd0",
+   "name": "ResetFamRuleGauge",
+   "semantics": "If gauge>=max && overflow>0: carry=min(max,overflow), overflow-=carry, SetGauge(carry). Else overflow=0, SetGauge(0).",
+   "args": "this",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df2fa0",
+   "name": "OnBartenderDrinkedForFamRuleGauge",
+   "semantics": "Counts non-null drinks in TArray; multiplier = (flag(+0x63c) via 0x141505fd0 ? [+0x638] : 1); gain=clamp(nonnull*mult); if gain>0: total=gauge+overflow+gain, overflow'=clamp(total-max,0,INT_MAX), SetGauge(min(total,max)). Frees input array.",
+   "args": "this, rdx=TArray<drink*>",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df0df0",
+   "name": "GetCurrentFamAlcoholMax",
+   "semantics": "Resolves subsystem (0x144df17e0) and skill context (0x144e0a880); returns 12 if either is null. round index = [subsystem+0x274]+1; round = 0x144de6b00(skillctx, roundIndex) (no null check in native); base int32 = [round+0x8]. difficulty = 0x144e0ab30(subsystem); mult float = difficulty[+0x48] (no null check); if !_finite((double)mult) or mult<0 ->1.0f (0x146926338). xmm1=(double(mult)+double(mult))*(double)base via cvtps2pd/addsd/cvtdq2pd/mulsd; xmm1-=0.5; rax=cvtsd2si(xmm1) (int64 RNE, out-of-range -> INT64_MIN); sar rax,1; if rax<1 ->1 else eax=low32(rax).",
+   "args": "this",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df1060",
+   "name": "GetDrinkBlessingCount",
+   "semantics": "Looks up TMap<int32,int32> at this+0x178 by DrinkID; returns count or 0.",
+   "args": "this, edx=drink_id",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df0bb0",
+   "name": "GetBlessedAlcohol",
+   "semantics": "count=GetDrinkBlessingCount(drink.DrinkID); shift=clamp(min(count,16)-drink.AppliedBlessingCount(+0xac),0,16); base=int32 drink.Alcohol(+0x4c); double in 32-bit wrapping shift times (no 99 clamp); return int32.",
+   "args": "this, rdx=drink",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dec630",
+   "name": "BlessDrinkByDrinkID",
+   "semantics": "If TMap[+0x178] count(id)>=16 return 0. Increment count. Walk drink containers (+0xd8 buckets, +0xc8/+0xd0, +0x1f0/+0x1f8, +0x3f8/+0x400, and [this+0x1e8]+0x310/+0x318 if present); matching drink DrinkID(+0x34)==id, owner(+0x20)==this, flags(+0x0c)&0x10200000==0, +0x2f0==0; cap=min(newCount,16); if Applied(+0xac)<cap: double Alcohol(+0x4c) (cap-old) times, clamp each step to [-99,99] (signed), store Applied=cap; count updated. Return updated count.",
+   "args": "this, edx=drink_id",
+   "returns": "int32 updated drinks",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df2f20",
+   "name": "OnBartenderDrinkedForBlessing",
+   "semantics": "If IsFamDrinkBlessingActive(this+0x460) then for each non-null drink in TArray call BlessDrinkByDrinkID(this, drink.DrinkID); frees array.",
+   "args": "this, rdx=TArray<drink*>",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df71b0",
+   "name": "SetFamDrinkBlessing",
+   "semantics": "Sets blessing flag/reference at subsystem+0x460 via shared-ptr helper.",
+   "args": "this, rdx=ref/owner ptr",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dedd40",
+   "name": "ClearFamDrinkBlessing",
+   "semantics": "If flag active at this+0x460 and stored pointer equals rdx (or inactive), stores null at this+0x460.",
+   "args": "this, rdx=expected ptr",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x141505fd0",
+   "name": "SharedFlagGet",
+   "semantics": "Generic predicate/flag getter used with this+0x460 (blessing active) and this+0x63c (gauge multiplier gate).",
+   "args": "ptr to field",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dcda50",
+   "name": "IsFamSkillItemEligibleOuter",
+   "semantics": "Calls inner 0x144dce0f0; if false return false. If ignoreAlcoholCondition || RequiredFamAlcoholPercent(+0x150)<=0 return true. If famAlcoholMax<=0 false. Else return famAlcohol*100 >= reqPct*famAlcoholMax (64-bit).",
+   "args": "item, unlockedDrinks, famAlcohol, famAlcoholMax, ignoreAlcoholCondition",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dce0f0",
+   "name": "IsFamSkillItemEligibleInner",
+   "semantics": "If RequiredUnlockedSpecialDrinkCount(+0x138)<=0 && RequiredUnlockedDrinks count(+0x148)==0 true. If reqSpecial>0: count distinct DrinkID of unlocked drinks where enabled(+0x30) && bIsSpecial(+0x48) && !bDrawOnlyByTransform(+0x49); count<reqSpecial false. For each RequiredUnlockedDrinks soft ptr (stride 0x28 at +0x140): resolve to BCS_DrinkDataAsset and require an unlocked drink with same DrinkID(+0x34); missing false.",
+   "args": "item, unlockedDrinks",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144ded240",
+   "name": "WeightScaling",
+   "semantics": "mode 0 -> 1.0f; mode 1 -> clamp(float(famAlcohol)/float(famAlcoholMax),0,1) (0 if max<=0); mode 2 -> (max>0 && famAlcohol*2>=max)?2.0f:1.0f; else 1.0f.",
+   "args": "cl=mode, edx=famAlcohol, r8d=famAlcoholMax",
+   "returns": "float",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df6270",
+   "name": "SelectRandomFamSkillItemImpl",
+   "semantics": "Ctx=0x144df17e0; diff=0x144e0ab30 or default 0x144de61c0; unlocked=subsys+0x2e0/+0x2e8; famAlcohol=[drinkCtx+0x340]+0x124, max=+0x12c; level=0x144e0aec0(Ctx,0x144e0add0(Ctx)). Build eligible single list from level.FamSkillItems (+0x138/+0x140 stride 0x38): Weight(+0x28) finite>0, resolve soft ptr 0x144df2960 enabled(+0x30), eligible 0x144dcda50 ignore=0x144de6360(diff,item), weight=Weight*WeightScaling(+0x2c); store {item, weight}. Combo attempt if force flag (arg5) OR (singles nonempty && level.FamSkillCombos count(+0x158)>0 && chance>0 && rand15/32768 < chance) where chance=clamp(ComboBaseChance(+0x148),0,1)*clamp(famAlcohol/max,0,1). Try combo 0x144df35a0; on success return item=result.item (scratch), partner=result.partner, isCombo=true, comboCost(+0x694). Else weighted pick singles 0x144df3e30(diff, rng=0 -> rand()&0x7fff); returns null if no list. If no level: fallback list [this+0x2d0]+0x1c0/+0x1c8 stride 0x28 soft ptrs, class BCS_FamSkillItemDataAsset, enabled, eligible, weight 1.0f.",
+   "args": "this, rdx=outPartner, r8=outIsCombo, r9=outComboCost, arg5=forceCombo/noPartnerPolicy",
+   "returns": "rax=primary item; outPartner/outIsCombo/outComboCost",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df35a0",
+   "name": "SelectFamSkillCombo",
+   "semantics": "Iterates level.FamSkillCombos (+0x150 count +0x158 stride 0x68). For each: scale Weight(+0x58) by WeightScaling(+0x5c) (same mode table); skip non-finite/<=0. If bRandomPair(+0x00): requires >=2 singles, appends special entry, random draw later picks two singles via 0x144df3e30 (up to 32 attempts, compatibility predicate 0x144ded3f0; retries weighted selection with entry removed if allowed, else failure). Non-random: resolve item soft ptr +0x8 enabled/eligible, optional partner soft ptr +0x30 enabled/eligible/distinct; if arg7(force flag) skip partnerless combos; weight *= item multipliers 0x144de6270 for both items and combo multiplier 0x144de6230(item,partner). Store local entries stride 0x28 {index,item,partner,randomPair,cost,weightA,weightB}. Weighted pick 0x144df3e30 over entries. Outputs item, partner, and cost: non-random cost=combo.ChangeCost(+0x60); random-pair cost = floor((cost(item)+cost(partner))*RandomFamSkillPairCostPercent(+0x14c)/100), clamped, where missing costs resolve via 0x144df0840 and clamp negatives to 0.",
+   "args": "level, singles, unlockedDrinks, famAlcohol, arg5 famAlcoholMax, arg6 diff, arg7 force/noPartner, arg8 outItem, arg9 outPartner, arg10 outCost, arg11 rngState",
+   "returns": "bool; outItem/outPartner/outCost",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df3e30",
+   "name": "WeightedPick",
+   "semantics": "List entries stride 0x10 {object*, float weight(+0x8)}. For each entry: rawSum+=weight; eff=weight*0x144de6270(diff,item); effSum+=eff; store eff. If effSum>0 use eff weights else if rawSum>0 use raw weights else fail. Roll: if rngState ptr non-null use state=[state+4]; s=(s*0xbb38435+0x3619636b) mod 2^32; f=bits((s>>9)|0x3f800000)-1.0f; roll=f*total. Else roll=(rand()&0x7fff)*(1/32768)*total. Walk cumulative, pick first with roll<=cum.",
+   "args": "list, diff, r8=rngStateOrNull",
+   "returns": "rax=picked object or null",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df6c00",
+   "name": "SelectRandomFamSkillItem",
+   "semantics": "Wrapper with epoch cache (+0x698 item,+0x6a0 partner,+0x6a8 isCombo,+0x6ac cost,+0x6b0 valid,+0x6b4 epoch). If valid && epoch(+0x6b4)==currentEpoch(+0x37c) && cached item!=null: copy cache to current (+0x680..+0x694), clear cache, return it. Else call 0x144df6270(this,&item,&isCombo,&partner,arg5=0), store current fields (+0x680 item,+0x688 partner,+0x690 isCombo,+0x694 comboCost), return primary.",
+   "args": "this",
+   "returns": "item*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df0ed0",
+   "name": "GetCurrentFamSkills",
+   "semantics": "Copies active skill TArray (+0x2b8 ptr,+0x2c0 count) into out TArray (returns out ptr).",
+   "args": "this, rdx=out TArray",
+   "returns": "out TArray*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144deb9c0",
+   "name": "ApplyFamSkill",
+   "semantics": "If item!=null && item==[this+0x680] -> ApplyFamSkillCombo(this,item,[this+0x688]); else ApplyFamSkillCombo(this,item,0). Non-null item is still passed when not selected.",
+   "args": "this, rdx=item",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144deb9f0",
+   "name": "ApplyFamSkillCombo",
+   "semantics": "Always clears selection cache (+0x6b0=0,+0x698=0,+0x6a0=0,+0x6a8=0,+0x6ac=-1,+0x6b4=-1). If item==null return (does not clear +0x2b0/+0x2b8). partner = (r8!=item ? r8 : 0). Calls 0x144dedb30(this) (pre-activation hook, not fully decoded). Stores primary +0x2b0=item; appends item then non-null partner to active TArray +0x2b8/+0x2c0. Scope guard 0x144dd0a40; for each active item calls activate 0x144dcef70(item, this+0xb8, true); scope guard 0x144dd0a60.",
+   "args": "this, rdx=item, r8=partner",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dcef70",
+   "name": "ActivateFamSkillItem",
+   "semantics": "rank=0x144dce5f0(owner,item); tail-call 0x144dcefc0(owner,item,flag=1,rank).",
+   "args": "owner, item, flag",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dce5f0",
+   "name": "CalculateFamSkillRank",
+   "semantics": "If owner/world/progress missing return 0. maxRank=0x144e0b7f0(progress,item+0x34) (max rank index; cap=min(v,3)); current famAlcohol=[[[owner+0xb0]+0x340]+0x124]; for rank cap..1: threshold from 0x144dcfc10(item,&buf,famAlcoholMax) using owner floats +0x47c/+0x488 and 0x144dce9d0(owner,item); return highest rank whose threshold<=famAlcohol; else 0.",
+   "args": "owner,item",
+   "returns": "int rank 0..3",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dcefc0",
+   "name": "ApplyFamSkillRankEffects",
+   "semantics": "Allocates/sets up to 0x60-byte effect context, resolves item's rank effect records via 0x144dcfb80/0x144d37810 and queues effect callbacks/activation handlers. Exact per-effect gameplay handlers are outside p08 (BCS_SkillEffect_ActivateDirectorAbility_Fam calls FamAbilityClass; GA_FamSkillEffect_* Blueprints are not decompiled).",
+   "args": "owner,item,flag,rank",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dce340",
+   "name": "ComputeCutInCategory",
+   "semantics": "Collects CutInCategory byte (+0x154) of first up to 2 non-null items in active TArray (+0x2b8). If >=2 non-null and exactly one of first two bytes is 0 -> return 0. Else sort pair (lo,hi): (0,0)->0,(0,1)->1,(0,2)->2,(0,3)->3; (1,1)->4,(1,2)->5,(1,3)->6,(1,>3)->6; (2,2)->7,(2,>=3)->8; lo>=3->9; unknown 0 single->0, c>3 single->0.",
+   "args": "this, activeSkills TArray",
+   "returns": "uint8 EBCS_FamTrickCutIn",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d91720",
+   "name": "FamTableLevelEvaluate",
+   "semantics": "world=vtable+0x170 -> [+0x228] -> resolve BCS_PlayerProgressSubsystem (class string 0x144cfba40) from GI+0x100 via 0x142f072e0 -> 0x144e0b900(Ctx) current table level (int32); compare with dword [this+0x3c] using op byte [this+0x38] via 0x14448d300 (32-bit). Null world/subsystem -> false.",
+   "args": "condition this",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d91840",
+   "name": "FamTrickCutInEvaluate",
+   "semantics": "0x144d56780 -> 0x144d56ca0 -> 0x144df0ed0(activeSkills) -> 0x144dce340 category; LHS=computed category (0 if null subsystem); compare with byte RHS [this+0x39] using op byte [this+0x38] via 0x144d61630 (64-bit); null subsystem still evaluates 0 vs RHS.",
+   "args": "condition this",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d61630",
+   "name": "CompareOp64",
+   "semantics": "Jump table on op byte cl (0..5): Eq,Ne,Lt,Le,Gt,Ge signed 64-bit rdx vs r8; op>5 false.",
+   "args": "op, lhs, rhs",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x14448d300",
+   "name": "CompareOp32",
+   "semantics": "Same jump table on op cl (0..5) with signed 32-bit edx vs r8d; op>5 false.",
+   "args": "op, lhs, rhs",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df1400",
+   "name": "GetFamRuleChangeCost",
+   "semantics": "If epoch(+0x674)!=currentEpoch(+0x37c): reset changeCount(+0x678)=0 and selection cache. level=0x144e0aec0(Ctx,0x144e0add0(Ctx)). If (isCombo(+0x690)||partner(+0x688)!=null) && level && level.ComboCount(+0x158)!=0: cost=[+0x694] (cached combo cost); if -1: cost=0x144df0940(level,currentItem,partner) else lookup. Return scaler(max(cost,0), priceScale(+0x39c), diffMods.FamRuleChangeCostMultiplier(+0x38)). Else: base=0x144de6ab0(level, levelIndex) default 10 (Rounds[levelIndex-1].RerollCostBaseOverride>0 else level.RerollCostBase) ; cost=scaler(max(changeCount+1,0)*max(base,0), priceScale, diffMult).",
+   "args": "this",
+   "returns": "int32 cost",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df3310",
+   "name": "PayFamRuleChangeCost",
+   "semantics": "cost=GetFamRuleChangeCost(this). If cost>0 and Ctx exists: coins=Ctx+0x238; coins'=clamp64(coins-cost, INT_MIN, INT_MAX); 0x144e12810(Ctx, coins'). Increment changeCount(+0x678). Call selector 0x144df6270(this,&item,&isCombo,&partner, arg5=(partner(+0x688)!=0)); cache result at +0x698..+0x6b4 (+0x6b4=epoch,+0x6b0=1) and copy to current (+0x680..+0x694). Return cost.",
+   "args": "this",
+   "returns": "int32 cost charged",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df0840",
+   "name": "GetSingleChangeCost",
+   "semantics": "Iterates level.FamSkillCombos non-random (bRandomPair==0) and returns combo.ChangeCost(+0x60) for first matching primary item; -1 if none.",
+   "args": "level, item",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df0940",
+   "name": "GetComboChangeCost",
+   "semantics": "Matches level.FamSkillCombos item(+0x8)==item && partner(+0x30)==partner (and non-random) and returns ChangeCost(+0x60); -1 if none.",
+   "args": "level, item, partner",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144decd20",
+   "name": "CostScaler",
+   "semantics": "Inputs xmm0=double value, xmm1=float b=priceScale, xmm2=float c=multiplier (cvtss2sd widens b/c). Non-finite or negative b ->1.0f; non-finite or negative c ->1.0f (both fallbacks load 0x146926338 = 1.0f). result=floor((double(b)*value)*double(c)); roundpd floor; minsd 0x14695a190=2147483647.0; maxsd 0.0; cvttsd2si int32. No 600000000 cap.",
+   "args": "xmm0 value, xmm1 b, xmm2 c",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df0c30",
+   "name": "GetRerollCost",
+   "semantics": "base=0x144df0f90(this) (0x144df0f90: level=0x144e0a880(Ctx), roundIdx=Ctx[+0x274]+1, base=0x144de6ab0(level,roundIdx) or 10, clamp>=0). count=max(edx,0). Epoch cache +0x66c/+0x670: if epoch matches and count>=cachedMax: delta=count-cachedMax, no cache store (+0x66c/+0x670 unchanged; jge at 0x144df0c77 skips stores at 0x144df0c79/0x144df0c81); else delta=0,cachedMax=count,epoch=currentEpoch(+0x37c). free=max(0, 0x144e2da80(0x144df1a10(this))). effective=max(delta-free,0). Return scaler(effective*base, priceScale(+0x39c), diffMods.DrinkRerollCostMultiplier(+0x34)).",
+   "args": "this, edx=changeCount",
+   "returns": "int32 cost",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144e2da80",
+   "name": "GetFreeRerollBonus",
+   "semantics": "Returns [progress+0x2b4]+[progress+0x24c] (int32 add).",
+   "args": "progress subsystem",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df16c0",
+   "name": "GetFreeChangeCountPerTurn",
+   "semantics": "Returns max(0, 0x144e2da80(0x144df1a10(this))).",
+   "args": "this",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df1b70",
+   "name": "GetTrickUseCoinCost",
+   "semantics": "base=[this+0x484]; if base<=0 return 0; mult=diffMods?diffMods.TrickUseCoinCostMultiplier(+0x3c):1.0f; return scaler(base, priceScale(+0x39c), mult).",
+   "args": "this",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df1ac0",
+   "name": "GetSuggestedFamSkillPartner",
+   "semantics": "Returns [this+0x688] current partner item pointer.",
+   "args": "this",
+   "returns": "item*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df1ad0",
+   "name": "GetCurrentOrSuggestedSkills",
+   "semantics": "Clears out TArray; appends current item [this+0x680] and partner [this+0x688] (if distinct non-null). Returns out.",
+   "args": "this, rdx=out TArray",
+   "returns": "out TArray*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df17e0",
+   "name": "GetSubsystemCtx",
+   "semantics": "world=0x142f07690(this); rdi=[world+0x228]; nullptr -> null; resolves BCS_PlayerProgressSubsystem through class 0x144cfba40 and 0x142f072e0(gi+0x100).",
+   "args": "object with world",
+   "returns": "BCS_PlayerProgressSubsystem* or null",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df1a10",
+   "name": "GetPlayerProgressFromObject",
+   "semantics": "world=0x142f07690(this); world+0x228 -> class 0x144cff6e0 -> 0x142f072e0(gi+0x100); null if missing.",
+   "args": "object",
+   "returns": "PlayerProgress subsystem*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144de6ab0",
+   "name": "GetRoundCostBase",
+   "semantics": "level.Rounds(+0x30 count+0x38 stride 0x10): if count==0 returns static default round +0xc; else index=clamp(edx,1,count)-1; value=round.RerollCostBaseOverride(+0xc); if value<=0 value=level.RerollCostBase(+0x50); return value.",
+   "args": "level, edx=round/level index",
+   "returns": "int32",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144de6b00",
+   "name": "GetRoundData",
+   "semantics": "Returns &level.Rounds[clamp(edx,1,count)-1] or static default round if count==0.",
+   "args": "level, edx=round index",
+   "returns": "round*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144e0a880",
+   "name": "GetCurrentGameLevel",
+   "semantics": "edx=[Ctx+0x19c]; tail 0x144e0aec0(Ctx,edx).",
+   "args": "Ctx",
+   "returns": "BCS_GameLevelDataAsset*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144e0add0",
+   "name": "GetCurrentFamTableLevel",
+   "semantics": "If special end-game branch (level index==last && roundIdx+1==[Ctx+0x1dc] && flag[+0x1e0]) return 4. Else level=0x144e0aec0(Ctx,[Ctx+0x19c]); if level: round=0x144de6b00(level,[Ctx+0x274]+1); if round.FamTableLevel(+4)>0 return it. Return [Ctx+0x19c] level index.",
+   "args": "Ctx",
+   "returns": "int32 table level",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144e0b900",
+   "name": "ResolveCurrentFamTableLevel",
+   "semantics": "If 0x144480680(Ctx) true return 0x144e0add0. If no manager or [manager+0x120]<=1 or [Ctx+0x19c]!=[manager+0x120] or [Ctx+0x274]+1==[Ctx+0x1dc] return 0x144e0add0. level=0x144e0aec0(Ctx); if level: round=0x144de6b00(level,[Ctx+0x274]+1); if round.InternalLevel(+0)>=2 && >[Ctx+0x1d8] return 4 (mov ecx,[rax] at 0x144e0b96f reads +0x0). Else 0x144e0add0.",
+   "args": "Ctx",
+   "returns": "int32 table level",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144e0aec0",
+   "name": "ResolveGameLevelByIndex",
+   "semantics": "index=edx-1; if !ctx or manager null or index<0 or index>=[manager+0x120] return null; entry=&manager.GameLevels[index] (stride 0x28 at +0x118); resolve object, class-check BCS_GameLevelDataAsset string 0x144d0c0f0; return or null.",
+   "args": "Ctx, edx=1-based index",
+   "returns": "GameLevel* or null",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144de61c0",
+   "name": "GetDefaultDifficultyModifiers",
+   "semantics": "Returns static default DifficultyModifiers struct 0x14874f600.",
+   "args": "none",
+   "returns": "const DifficultyModifiers*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144e0ab30",
+   "name": "GetActiveDifficultyModifiers",
+   "semantics": "Returns [Ctx+0x2d0].DifficultyModifiers(+0x40) only under hard-modifier conditions, else default 0x144de61c0.",
+   "args": "Ctx",
+   "returns": "DifficultyModifiers*",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144de6360",
+   "name": "IsFamSkillIgnoringAlcoholCondition",
+   "semantics": "Scans DifficultyModifiers.FamSkillsIgnoringFamAlcoholCondition (+0x10 ptr,+0x18 count stride 0x28) for item pointer; returns bool.",
+   "args": "diff, item",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144de6270",
+   "name": "GetItemWeightMultiplier",
+   "semantics": "Scans DifficultyModifiers.FamSkillWeightMultipliers (+0x00 stride 0x30, float +0x28) for item; returns multiplier or 1.0f.",
+   "args": "diff, item",
+   "returns": "float",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144de6230",
+   "name": "GetComboWeightMultiplier",
+   "semantics": "Scans DifficultyModifiers.FamSkillComboWeightMultipliers (+0x20) for item+partner combo; returns multiplier or 1.0f.",
+   "args": "diff, item, partner",
+   "returns": "float",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144df2960",
+   "name": "ResolveFamSkillItemSoftPtr",
+   "semantics": "Resolves TSoftObjectPtr to UObject and class-checks BCS_FamSkillItemDataAsset (class string 0x144cfc2d0); null if invalid.",
+   "args": "soft ptr",
+   "returns": "BCS_FamSkillItemDataAsset* or null",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144ded3f0",
+   "name": "RandomPairCompatibilityPredicate",
+   "semantics": "Builds two hash sets via 0x144dcdc30 and tests non-empty intersection; used by random-pair selection loop (up to 32 attempts). Exact semantic meaning of compared item property is not yet named.",
+   "args": "itemA, itemB",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dd55f0",
+   "name": "ApplyPlayerMaxDownUnlessStronger",
+   "semantics": "Rule 0017 effect implementation. Validates object/epoch (+0x37c vs +0x4fc); mode0 accumulates famAcc(+0x504), mode1 playerAcc(+0x500) (int32 clamp), sets flags +0x508/+0x509, returns early if latch +0x50a already set, latch +0x50a when both; once both flags are set, calls 0x144deb260(subsystem, [obj+0x4e8]) only when playerAcc<=famAcc (strict greater-than jump skips iff playerAcc>famAcc; tie inclusive); if mode==0 && drinker[+0x120]==0 && drinker[+0x124]>=drinker[+0x12c] call 0x144da9860 (Bust). Mode wrappers 0x144dd5090 mode0 / 0x144dd50a0 mode1; subsystem wrappers 0x144cf92b0/0x144cf96d0.",
+   "args": "this, edx=mode, r8d=amount?",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144deb260",
+   "name": "FemmeAccumulatorApply",
+   "semantics": "If edx<=0 return. Adds edx to [subsys+0x644] clamped INT_MAX; if subsys[+0xb0] && [+0xb0]+0x340: v=0x144e0a180(Ctx); w=max(v-[subsys+0x644],0); 0x144daafa0([+0xb0]+0x340, w).",
+   "args": "subsystem, edx=amount",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144dd2a20",
+   "name": "LockRandomTrickType",
+   "semantics": "Rule 0012 effect impl (wrapper 0x144cf83a0). Uses locked id [obj+0x528] (skip if -1) and target object +0x52c; resolves subsystem via vtable+0x170 -> 0x144d49b10; list=0x144e0a9e0; collects items with [item+0x130]==0, 0x144dd00d0(item) true, [item+0x34]!=lockedID; 0x144df74b0(subsys,list,true); removes matching entries from +0x518 list via 0x144b0b300.",
+   "args": "obj",
+   "returns": "void",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d235b0",
+   "name": "BuildEligibilityArgsAndCheck",
+   "semantics": "Builds eligibility arguments from subsystem and calls 0x144dce0f0 (inner eligibility) for a requested item/context.",
+   "args": "this/context",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6c2b0",
+   "name": "PlayFamTrickCutIn::Execute",
+   "semantics": "Resolves DA_FamTrickCutIn at +0x98 via 0x144484390; category = 0x144dce340(0x144df0ed0 active skills); calls descriptor builder 0x144dce450(asset,&desc,category); playback 0x144d58ca0(subsystem,&desc,this,[asset+0x78],&out); registers callback via 0x144d6be80; always returns false.",
+   "args": "command context",
+   "returns": "bool false (async command)",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6c8e0",
+   "name": "PreloadFamTrickCutIn::Execute",
+   "semantics": "Resolves DA_FamTrickCutIn; builds desc via 0x144dce450 using current/suggested skills 0x144df1ad0+category; calls preload 0x144d590d0; always returns false.",
+   "args": "command context",
+   "returns": "bool false",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6bde0",
+   "name": "PlayFamFlipbook::Execute",
+   "semantics": "Resolves session/objects via 0x144d6bd30, calls 0x144cf5940(session, a, b, byte[+0xb8]); always returns false.",
+   "args": "command context",
+   "returns": "bool false",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6c540",
+   "name": "PlaySearchFamAnim::Execute",
+   "semantics": "Gates execution on 0x144d573c0(context); also handles PlayFamAnim variant dispatch.",
+   "args": "command context",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6a3b0",
+   "name": "PlayFamAnim::Execute",
+   "semantics": "Resolves/creates animation object from +0x98, stores at +0xb8; calls vtable+0x2e8; sets +0xc0=1, +0xc1=bLoop; computes/stores durations at +0xac/+0xb0/+0xa8; registers fields on object +0xb8; calls vtable+0x2a0. Shared by PlayFamAnimNoVoice / PlayFamAnimKeepCamera / PlayFamAnim.",
+   "args": "command context",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6c720",
+   "name": "PreloadFamAnim::Execute",
+   "semantics": "Loads object at +0xa8 via 0x144db02b0; requires byte[+0xa0]; sets +0xb0=1; registers field and vtable+0x2a0; clears previous via 0x144d6c610.",
+   "args": "command context",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6a5d0",
+   "name": "PlayFamAnimNoVoice::Handle",
+   "semantics": "Handler wrapper chain entry registered at 0x144cdbb40.",
+   "args": "command",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6b0a0",
+   "name": "PlayFamAnimKeepCamera::Handle",
+   "semantics": "Handler wrapper chain entry registered at 0x144cdbb80.",
+   "args": "command",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6a610",
+   "name": "PlayFamAnimNoVoice?::Handle2",
+   "semantics": "Handler wrapper chain entry registered at 0x144cdbd60.",
+   "args": "command",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  },
+  {
+   "va": "0x144d6c830",
+   "name": "PlayFamAnim?::Handle3",
+   "semantics": "Handler wrapper chain entry registered at 0x144cdbcb0.",
+   "args": "command",
+   "returns": "bool",
+   "confidence": "confirmed_by_disassembly"
+  }
+ ],
+ "wrapper_map": [
+  {
+   "wrapper_va": "0x144d1b7f0",
+   "name": "AddFamRuleGauge",
+   "impl_va": "0x144deb110"
+  },
+  {
+   "wrapper_va": "0x144d279a0",
+   "name": "SelectRandomFamSkillItem",
+   "impl_va": "0x144df6c00"
+  },
+  {
+   "wrapper_va": "0x144d1f740",
+   "name": "GetFamRuleChangeCost",
+   "impl_va": "0x144df1400"
+  },
+  {
+   "wrapper_va": "0x144d26100",
+   "name": "PayFamRuleChangeCost",
+   "impl_va": "0x144df3310"
+  },
+  {
+   "wrapper_va": "0x144d1f770",
+   "name": "GetFamRuleGauge",
+   "impl_va": "0x144df1650"
+  },
+  {
+   "wrapper_va": "0x144d1f7a0",
+   "name": "GetFamRuleGaugeMax",
+   "impl_va": "0x144df1660"
+  },
+  {
+   "wrapper_va": "0x144d239a0",
+   "name": "IsFamRuleGaugeFull",
+   "impl_va": "0x144df2790"
+  },
+  {
+   "wrapper_va": "0x144d273a0",
+   "name": "ResetFamRuleGauge",
+   "impl_va": "0x144df5cd0"
+  },
+  {
+   "wrapper_va": "0x144d23930",
+   "name": "IsFamDrinkBlessingActive",
+   "impl_va": "0x141505fd0"
+  },
+  {
+   "wrapper_va": "0x144d1d540",
+   "name": "ClearFamDrinkBlessing",
+   "impl_va": "0x144dedd40"
+  },
+  {
+   "wrapper_va": "0x144d286e0",
+   "name": "SetFamDrinkBlessing",
+   "impl_va": "0x144df71b0"
+  },
+  {
+   "wrapper_va": "0x144d1c610",
+   "name": "BlessDrinkByDrinkID",
+   "impl_va": "0x144dec630"
+  },
+  {
+   "wrapper_va": "0x144d1e5a0",
+   "name": "GetBlessedAlcohol",
+   "impl_va": "0x144df0bb0"
+  },
+  {
+   "wrapper_va": "0x144d1f240",
+   "name": "GetDrinkBlessingCount",
+   "impl_va": "0x144df1060"
+  },
+  {
+   "wrapper_va": "0x144d1bf50",
+   "name": "ApplyFamSkill",
+   "impl_va": "0x144deb9c0"
+  },
+  {
+   "wrapper_va": "0x144d1bfe0",
+   "name": "ApplyFamSkillCombo",
+   "impl_va": "0x144deb9f0"
+  },
+  {
+   "wrapper_va": "0x144d1ec20",
+   "name": "GetCurrentFamAlcoholMax",
+   "impl_va": "0x144df0df0"
+  },
+  {
+   "wrapper_va": "0x144d1f860",
+   "name": "GetFreeChangeCountPerTurn",
+   "impl_va": "0x144df16c0"
+  },
+  {
+   "wrapper_va": "0x144d21940",
+   "name": "GetSuggestedFamSkillPartner",
+   "impl_va": "0x144df1ac0"
+  },
+  {
+   "wrapper_va": "0x144d21c80",
+   "name": "GetTrickUseCoinCost",
+   "impl_va": "0x144df1b70"
+  },
+  {
+   "wrapper_va": "0x144d1e9f0",
+   "name": "GetCoinChangeFamRuleCost",
+   "impl_va": "0x144df0c30"
+  },
+  {
+   "wrapper_va": "0x144d1ec50",
+   "name": "GetCurrentFamSkills",
+   "impl_va": "0x144df0ed0"
+  },
+  {
+   "wrapper_va": "0x144d24f40",
+   "name": "OnBartenderDrinkedForFamRuleGauge",
+   "impl_va": "0x144df2fa0"
+  },
+  {
+   "wrapper_va": "0x144d24e30",
+   "name": "OnBartenderDrinkedForBlessing",
+   "impl_va": "0x144df2f20"
+  },
+  {
+   "wrapper_va": "0x144cf92b0",
+   "name": "Famme? mode0 wrapper A",
+   "impl_va": "0x144dd55f0"
+  },
+  {
+   "wrapper_va": "0x144cf96d0",
+   "name": "Famme? mode1 wrapper B",
+   "impl_va": "0x144dd55f0"
+  },
+  {
+   "wrapper_va": "0x144cf83a0",
+   "name": "LockRandomTrickType",
+   "impl_va": "0x144dd2a20"
+  },
+  {
+   "wrapper_va": "0x144dd5090",
+   "name": "ApplyPlayerMaxDownUnlessStronger mode0",
+   "impl_va": "0x144dd55f0"
+  },
+  {
+   "wrapper_va": "0x144dd50a0",
+   "name": "ApplyPlayerMaxDownUnlessStronger mode1",
+   "impl_va": "0x144dd55f0"
+  },
+  {
+   "wrapper_va": "0x144cdbb40",
+   "name": "PlayFamAnimNoVoice handler",
+   "impl_va": "0x144d6a5d0"
+  },
+  {
+   "wrapper_va": "0x144cdbb80",
+   "name": "PlayFamAnimKeepCamera handler",
+   "impl_va": "0x144d6b0a0"
+  },
+  {
+   "wrapper_va": "0x144cdbd60",
+   "name": "PlayFamAnim handler C",
+   "impl_va": "0x144d6a610"
+  },
+  {
+   "wrapper_va": "0x144cdbcb0",
+   "name": "PlayFamAnim handler D",
+   "impl_va": "0x144d6c830"
+  }
+ ],
+ "runtime_model": {
+  "eligibility": {
+   "outer": "0x144dcda50",
+   "inner": "0x144dce0f0",
+   "rule": "outer: inner && (ignoreAlcohol || reqPct<=0 || famAlcohol*100 >= reqPct*famAlcoholMax); inner: special count distinct DrinkID among enabled special non-drawOnly drinks >= reqSpecial, and every RequiredUnlockedDrinks soft-ptr DrinkID present in unlocked drinks",
+   "selector_gate": "item[+0x30] enabled must be non-zero before eligibility"
+  },
+  "weight_scaling": {
+   "va": "0x144ded240",
+   "modes": {
+    "0": "1.0",
+    "1": "clamp(famAlcohol/famAlcoholMax,0,1)",
+    "2": "famAlcohol*2>=famAlcoholMax && max>0 ? 2.0 : 1.0",
+    "other": "1.0"
+   },
+   "constants": {
+    "1.0f": "0x146926338",
+    "2.0f": "0x146952df8"
+   }
+  },
+  "weighted_picker": {
+   "va": "0x144df3e30",
+   "rule": "weight_eff=weight*itemWeightMultiplier; use scaled weights if sum>0 else raw weights if sum>0; RNG either state=(state*0xbb38435+0x3619636b)>>9 bits->[1,2)-1 or (rand()&0x7fff)/32768; pick first cumulative>=roll"
+  },
+  "selector": {
+   "impl": "0x144df6270",
+   "wrapper": "0x144df6c00",
+   "combo_va": "0x144df35a0",
+   "combo_chance": "level[+0x148] * clamp(famAlcohol/famAlcoholMax,0,1); attempt when random < chance or force flag",
+   "combo_weight": "Weight[+0x58]*WeightScaling[+0x5c]*itemMult[item]*itemMult[partner]*comboMult(item,partner)",
+   "random_pair": "bRandomPair[+0x00] requires >=2 eligible singles; attempts up to 32 pair draws via 0x144df3e30 + compatibility 0x144ded3f0; cost=floor((costA+costB)*RandomFamSkillPairCostPercent[+0x14c]/100) clamped",
+   "cache": "0x698..0x6b4 epoch-tagged; consumed by wrapper / PayFamRuleChangeCost"
+  },
+  "cutin_category_combiner": {
+   "va": "0x144dce340",
+   "rule": "collect first <=2 non-null item CutInCategory(+0x154); if 2 items and exactly one is 0 ->0; sort (lo,hi): (0,0)->0 (0,1)->1 (0,2)->2 (0,3)->3 (1,1)->4 (1,2)->5 (1,3)->6 (1,>3)->6 (2,2)->7 (2,>3)->8 lo>=3->9; single 0->0, single c>3->0"
+  },
+  "activation": {
+   "ApplyFamSkill": "0x144deb9c0",
+   "ApplyFamSkillCombo": "0x144deb9f0",
+   "activate": "0x144dcef70",
+   "rank": "0x144dce5f0",
+   "rank_max_cap": 3,
+   "effect_dispatch": "0x144dcefc0",
+   "rule": "ApplyFamSkill passes current partner only when item==selected[+0x680]; ApplyFamSkillCombo clears selection cache, returns if item null, appends item + partner to active TArray[+0x2b8] and calls rank+effect dispatch per active item"
+  },
+  "gauge": {
+   "get": "0x144df1650",
+   "max": "0x144df1660",
+   "isfull": "0x144df2790",
+   "set": "0x144df71f0",
+   "add": "0x144deb110",
+   "reset": "0x144df5cd0",
+   "drink_callback": "0x144df2fa0",
+   "rule": "max=max(ctx?ctx[+0x1f8]:3,1); add totals gauge+overflow+delta, overflow=clamp(total-max), gauge=min(total,max); reset carries min(max,overflow) into gauge and subtracts it from overflow else clears"
+  },
+  "blessing": {
+   "count": "0x144df1060",
+   "blessed_alcohol": "0x144df0bb0",
+   "bless_by_id": "0x144dec630",
+   "drink_callback": "0x144df2f20",
+   "set_flag": "0x144df71b0",
+   "clear_flag": "0x144dedd40",
+   "rule": "TMap +0x178 count per DrinkID max 16; each application doubles Alcohol(+0x4c) per step clamped [-99,99] and records Applied(+0xac); GetBlessedAlcohol doubles raw Alcohol by clamp(min(count,16)-applied,0,16) in 32-bit wrapping without clamp"
+  },
+  "femme": {
+   "impl": "0x144dd55f0",
+   "mode0": "0x144dd5090",
+   "mode1": "0x144dd50a0",
+   "accumulator_helper": "0x144deb260",
+   "rule": "epoch-reset per +0x37c/+0x4fc (clears accumulators/flags/latch); return if latch +0x50a already set; mode1 adds to playerAcc +0x500 and sets +0x508, mode0 adds to famAcc +0x504 and sets +0x509; when both flags are set, latch +0x50a and call 0x144deb260(subsystem, [obj+0x4e8]) only when playerAcc<=famAcc (strict greater-than jump skips iff playerAcc>famAcc; tie inclusive); mode0 may call Bust 0x144da9860 if drinker[+0x120]==0 && drinker[+0x124]>=drinker[+0x12c]; exact amount/flags require runtime trace"
+  },
+  "lock_random_trick_type": {
+   "impl": "0x144dd2a20",
+   "wrapper": "0x144cf83a0",
+   "rule": "Rule 0012 effect: collect tricks with [item+0x130]==0, predicate 0x144dd00d0 true, trick id [item+0x34]!=lockedID; call 0x144df74b0(subsys,list,true); remove matches from +0x518"
+  },
+  "costs": {
+   "scaler": "0x144decd20",
+   "change_cost": "0x144df1400",
+   "pay_change_cost": "0x144df3310",
+   "single_lookup": "0x144df0840",
+   "combo_lookup": "0x144df0940",
+   "reroll": "0x144df0c30",
+   "reroll_base": "0x144df0f90",
+   "round_cost": "0x144de6ab0",
+   "free_count": "0x144df16c0/0x144e2da80",
+   "trick_use": "0x144df1b70",
+   "rule": "scaler 0x144decd20: value=double, priceScale/changeMult/rerollMult are float32; invalid b/c fallback=1.0f (both load 0x146926338); result=floor((double(b)*value)*double(c)) clamped [0,2147483647] (0x14695a190, not 600000000); change cost: selected combo uses cached/lookup combo cost, otherwise scaler((changeCount+1)*base, priceScale, FamRuleChangeCostMultiplier); reroll uses delta=max(count-cachedMax,0)-free and base from RerollCostBaseOverride/Base, scaler(..., DrinkRerollCostMultiplier)"
+  },
+  "alcohol_max": {
+   "va": "0x144df0df0",
+   "rule": "0x144df0df0: missing subsystem/skill context -> 12; base=int32 round.FamAlcoholMax; mult=DifficultyModifiers[+0x48] (non-finite/negative ->1.0f); returns max(1, cvtsd2si_rne((2*double(mult))*double(base)-0.5)>>1) truncated to low int32 (floor for normal values, wraps on int32 overflow); DA_GameLevel Rounds carry FamAlcoholMax values"
+  },
+  "cutin_conditions": {
+   "FamTrickCutIn": "0x144d91840",
+   "FamTableLevel": "0x144d91720",
+   "compare64": "0x144d61630",
+   "compare32": "0x14448d300",
+   "ops": "0 Eq,1 Ne,2 Lt,3 Le,4 Gt,5 Ge, else false",
+   "default_condition": "op=0(Equal), FamTrickCutIn rhs=0(None), FamTableLevel rhs=4"
+  },
+  "script_flow": {
+   "suggest_script": {
+    "root": "PreloadFamTrickCutIn(DA_FamTrickCutIn)",
+    "first_dialogue": "BATTLE_F-TRICK_FIRST_000",
+    "combo_dialogue": "PartnerFamSkillID>=1 -> Random 10 COMBO keys; else Switch FamSkillID 1..9,11..19 (no case 10), Random 2 keys per case",
+    "note": "case 10 absent; rule 0010 disabled/unnamed"
+   },
+   "cutin_script": {
+    "entry_wait": 0.33,
+    "entry_if": "If FamTrickCutIn(default Eq None) then PlayFullscreenMovie T_FAM_RULE_CUTIN (chroma_key=true, wait=false) else Switch {Bottle/Rule/Card -> PlaySE FemmeTrick_*; default -> FamTableLevel>=4 ? FemmeTrick_Combo2 : FemmeTrick_Combo1} then PlayFamTrickCutIn(DA_FamTrickCutIn)",
+    "trailing_if": "FamTableLevel==4 -> PlayFamAnim(DA_FamAnim_Idle_C_06_Loop, wait=false)"
+   }
+  }
+ },
+ "rule_0010": {
+  "status": "resolved_disabled_placeholder",
+  "asset": "DA_FamSkillItem_0010",
+  "evidence": {
+   "bIsEnabled": false,
+   "cutin_category": null,
+   "skill_effects_count": 0,
+   "effect_objects_count": 0,
+   "item_name_key": "SYS_01RUL_10_00",
+   "missing_localization_keys": [
+    "SYS_01RUL_10_00",
+    "SYS_01RUL_10_01"
+   ],
+   "localization_entry_count": 38,
+   "in_main_game_rule_fam_list": false,
+   "main_game_rule_fam_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "in_suggest_switch_cases": false,
+   "selector_gate": "selectors skip item when byte[+0x30]==0; Suggest switch has cases 1..9,11..19 only; no ability class in effect list",
+   "suggest_switch_fam_skill_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  "behavior": "Rule 0010 cannot be selected or activated in shipping data: disabled flag, no cut-in category, empty rank-0 effect list, no localization text, omitted from DA_MainGameRule.FamSkillItemDataAssets and from CS_Battle_FamRule_Suggest switch. Must not be aliased to rule 0018 (which is enabled with SealRandomTricks and category None).",
+  "next_probe": "None required for shipping build; editor-only history not in cache."
+ },
+ "legacy_placeholders": {
+  "DA_FamSkillItem_0005": {
+   "b_is_enabled": false,
+   "cutin_category": null,
+   "required_unlocked_special_drink_count": 1,
+   "effects": [
+    "GA_FamSkillEffect_InfernoSeven_C"
+   ],
+   "in_main_game_rule_list": true,
+   "localization_present": true,
+   "status": "disabled_placeholder_retained_in_assets",
+   "behavior": "Selector/ApplyFamSkill wrapper gate on enabled byte +0x30; disabled in normal selection. Suggest switch still has case 5 dialogue keys."
+  },
+  "DA_FamSkillItem_0016": {
+   "b_is_enabled": false,
+   "cutin_category": "Card",
+   "effects": [
+    "BCS_FamSkillAbility_BlindShuffleTricks"
+   ],
+   "in_main_game_rule_list": true,
+   "localization_present": true,
+   "status": "disabled_placeholder_native_ability_class_registered",
+   "behavior": "Disabled selector gate; ability class still present in native class registry (classes.json)."
+  },
+  "DA_FamSkillItem_0018": {
+   "b_is_enabled": true,
+   "cutin_category": null,
+   "effects": [
+    "BCS_FamSkillAbility_SealRandomTricks"
+   ],
+   "in_main_game_rule_list": true,
+   "localization_present": true,
+   "status": "enabled_no_cutin_category",
+   "behavior": "Valid rule; combiner maps single None category to 0 so cut-in branch is fullscreen/no-trick unless paired."
+  },
+  "DA_FamSkillItem_0006": {
+   "b_is_enabled": true,
+   "cutin_category": "Bottle",
+   "required_fam_alcohol_percent": 50,
+   "required_unlocked_drinks": [
+    "DA_Drink_0120"
+   ],
+   "effects": [
+    "GA_FamSkillEffect_Astakila_C"
+   ],
+   "hard_modifier_ignore_alcohol_condition": true,
+   "hard_modifier_combo_weight_multiplier": 2.0,
+   "behavior": "Requires DA_Drink_0120 unlocked and >=50% fam alcohol; hard modifier adds item 0006 to FamSkillsIgnoringFamAlcoholCondition and gives combo multiplier 2.0."
+  },
+  "DA_Drink_0120": {
+   "drink_id": 120,
+   "b_is_special": true,
+   "b_draw_only_by_transform": true,
+   "alcohol": 1,
+   "behavior": "Does not count toward RequiredUnlockedSpecialDrinkCount because bDrawOnlyByTransform excludes it, but satisfies RequiredUnlockedDrinks for rule 0006 via DrinkID."
+  },
+  "deck_template": {
+   "asset": "DA_FamSkillItem_Deck",
+   "slots": 20,
+   "populated": 0
+  }
+ },
+ "data_evidence": {
+  "fam_skills": [
+   {
+    "name": "DA_FamSkillItem_0001",
+    "skill_item_id": 1,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Rule",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_01_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_MultiplyGlassAlcohol",
+      "event_magnitude": 2.0
+     },
+     {
+      "ability_class": "BCS_FamSkillAbility_MultiplyCostCoin",
+      "event_magnitude": 2.0
+     }
+    ],
+    "effect_object_count": 2
+   },
+   {
+    "name": "DA_FamSkillItem_0002",
+    "skill_item_id": 2,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Rule",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_02_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_MultiplyGlassAlcohol",
+      "event_magnitude": 3.0
+     },
+     {
+      "ability_class": "BCS_FamSkillAbility_MultiplyCostCoin",
+      "event_magnitude": 3.0
+     }
+    ],
+    "effect_object_count": 2
+   },
+   {
+    "name": "DA_FamSkillItem_0003",
+    "skill_item_id": 3,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Bottle",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_03_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_Chaser_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0004",
+    "skill_item_id": 4,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Bottle",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_04_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_HellSpiritus_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0005",
+    "skill_item_id": 5,
+    "b_is_enabled_serialized": false,
+    "cutin_category": null,
+    "required_unlocked_special_drink_count": 1,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_05_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_InfernoSeven_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0006",
+    "skill_item_id": 6,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Bottle",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [
+     "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0120"
+    ],
+    "required_fam_alcohol_percent": 50,
+    "item_name_key": "SYS_01RUL_06_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_Astakila_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0007",
+    "skill_item_id": 7,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Card",
+    "required_unlocked_special_drink_count": 2,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_07_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_ChangeAllTricksRandom",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0008",
+    "skill_item_id": 8,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Bottle",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_08_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_SuddenDeath_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0009",
+    "skill_item_id": 9,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Card",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_09_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_BrainFog_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0010",
+    "skill_item_id": 10,
+    "b_is_enabled_serialized": false,
+    "cutin_category": null,
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_10_00",
+    "effects": [],
+    "effect_object_count": 0
+   },
+   {
+    "name": "DA_FamSkillItem_0011",
+    "skill_item_id": 11,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Bottle",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_11_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_Armageddon_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0012",
+    "skill_item_id": 12,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Card",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_12_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_LockRandomTrickType",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0013",
+    "skill_item_id": 13,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Rule",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_13_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_FamDrinkReducesAlcohol",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0014",
+    "skill_item_id": 14,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Rule",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_14_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_OverkillOnlyFinish",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0015",
+    "skill_item_id": 15,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Card",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_15_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_Hangover_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0016",
+    "skill_item_id": 16,
+    "b_is_enabled_serialized": false,
+    "cutin_category": "EBCS_FamTrickCategory::Card",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_16_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_BlindShuffleTricks",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0017",
+    "skill_item_id": 17,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Rule",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_17_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_PlayerMaxDownUnlessStronger",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0018",
+    "skill_item_id": 18,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": null,
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_18_00",
+    "effects": [
+     {
+      "ability_class": "BCS_FamSkillAbility_SealRandomTricks",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   },
+   {
+    "name": "DA_FamSkillItem_0019",
+    "skill_item_id": 19,
+    "b_is_enabled_serialized": "default_true",
+    "cutin_category": "EBCS_FamTrickCategory::Rule",
+    "required_unlocked_special_drink_count": 0,
+    "required_unlocked_drinks": [],
+    "required_fam_alcohol_percent": 0,
+    "item_name_key": "SYS_01RUL_19_00",
+    "effects": [
+     {
+      "ability_class": "GA_FamSkillEffect_TrickTax_C",
+      "event_magnitude": null
+     }
+    ],
+    "effect_object_count": 1
+   }
+  ],
+  "localization": {
+   "entry_count": 38,
+   "keys": [
+    "SYS_01RUL_PV_00",
+    "SYS_01RUL_PV_01",
+    "SYS_01RUL_01_00",
+    "SYS_01RUL_01_01",
+    "SYS_01RUL_02_00",
+    "SYS_01RUL_02_01",
+    "SYS_01RUL_03_00",
+    "SYS_01RUL_03_01",
+    "SYS_01RUL_04_00",
+    "SYS_01RUL_04_01",
+    "SYS_01RUL_05_00",
+    "SYS_01RUL_05_01",
+    "SYS_01RUL_06_00",
+    "SYS_01RUL_06_01",
+    "SYS_01RUL_07_00",
+    "SYS_01RUL_07_01",
+    "SYS_01RUL_08_00",
+    "SYS_01RUL_08_01",
+    "SYS_01RUL_09_00",
+    "SYS_01RUL_09_01",
+    "SYS_01RUL_11_00",
+    "SYS_01RUL_11_01",
+    "SYS_01RUL_12_00",
+    "SYS_01RUL_12_01",
+    "SYS_01RUL_13_00",
+    "SYS_01RUL_13_01",
+    "SYS_01RUL_14_00",
+    "SYS_01RUL_14_01",
+    "SYS_01RUL_15_00",
+    "SYS_01RUL_15_01",
+    "SYS_01RUL_16_00",
+    "SYS_01RUL_16_01",
+    "SYS_01RUL_17_00",
+    "SYS_01RUL_17_01",
+    "SYS_01RUL_18_00",
+    "SYS_01RUL_18_01",
+    "SYS_01RUL_19_00",
+    "SYS_01RUL_19_01"
+   ],
+   "missing_rule_0010_keys": [
+    "SYS_01RUL_10_00",
+    "SYS_01RUL_10_01"
+   ]
+  },
+  "main_game_rule": {
+   "fam_skill_item_data_assets_count": 18,
+   "fam_skill_item_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "initial_alcohol_max": 14,
+   "hard_modifiers": {
+    "FamSkillsIgnoringFamAlcoholCondition": [
+     {
+      "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0006"
+     }
+    ],
+    "FamSkillComboWeightMultipliers": [
+     {
+      "SkillItem": {
+       "asset": "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0006"
+      },
+      "Multiplier": 2.0
+     }
+    ],
+    "FamAlcoholMaxMultiplier": 1.5
+   },
+   "game_levels": [
+    "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_01",
+    "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_02",
+    "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_03",
+    "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_04",
+    "/Game/Bacchus/Gameplay/MainGame/Level/DA_GameLevel_05"
+   ]
+  },
+  "game_levels": [
+   {
+    "name": "DA_GameLevel_01",
+    "level_index": 1,
+    "reroll_cost_base": 10,
+    "fam_skill_combo_base_chance": 0.0,
+    "fam_skill_items_count": 5,
+    "fam_skill_item_ids": [
+     1,
+     3,
+     4,
+     5,
+     7
+    ],
+    "fam_skill_combos_count": 0,
+    "random_pair_combos": 0,
+    "rounds": [
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 6,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 12,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 18,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "random_fam_skill_pair_cost_percent": 100
+   },
+   {
+    "name": "DA_GameLevel_02",
+    "level_index": 2,
+    "reroll_cost_base": 20,
+    "fam_skill_combo_base_chance": 0.4,
+    "fam_skill_items_count": 7,
+    "fam_skill_item_ids": [
+     1,
+     3,
+     8,
+     19,
+     9,
+     5,
+     7
+    ],
+    "fam_skill_combos_count": 6,
+    "random_pair_combos": 1,
+    "rounds": [
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 36,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 42,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 48,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "random_fam_skill_pair_cost_percent": 100
+   },
+   {
+    "name": "DA_GameLevel_03",
+    "level_index": 3,
+    "reroll_cost_base": 30,
+    "fam_skill_combo_base_chance": 0.7,
+    "fam_skill_items_count": 11,
+    "fam_skill_item_ids": [
+     2,
+     8,
+     9,
+     11,
+     12,
+     19,
+     13,
+     6,
+     14,
+     5,
+     7
+    ],
+    "fam_skill_combos_count": 9,
+    "random_pair_combos": 1,
+    "rounds": [
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 66,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 72,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 78,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "random_fam_skill_pair_cost_percent": 100
+   },
+   {
+    "name": "DA_GameLevel_04",
+    "level_index": 4,
+    "reroll_cost_base": 40,
+    "fam_skill_combo_base_chance": 1.0,
+    "fam_skill_items_count": 14,
+    "fam_skill_item_ids": [
+     2,
+     8,
+     9,
+     11,
+     12,
+     19,
+     13,
+     14,
+     15,
+     16,
+     6,
+     17,
+     5,
+     7
+    ],
+    "fam_skill_combos_count": 15,
+    "random_pair_combos": 1,
+    "rounds": [
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 108,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 138,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 0,
+      "FamTableLevel": 0,
+      "FamAlcoholMax": 168,
+      "RerollCostBaseOverride": 0
+     }
+    ],
+    "random_fam_skill_pair_cost_percent": 100
+   },
+   {
+    "name": "DA_GameLevel_05",
+    "level_index": 5,
+    "reroll_cost_base": 50,
+    "fam_skill_combo_base_chance": 0.0,
+    "fam_skill_items_count": 14,
+    "fam_skill_item_ids": [
+     2,
+     8,
+     9,
+     11,
+     12,
+     19,
+     13,
+     14,
+     15,
+     16,
+     6,
+     17,
+     5,
+     7
+    ],
+    "fam_skill_combos_count": 0,
+    "random_pair_combos": 0,
+    "rounds": [
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 6,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 7,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 8,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 9,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 10,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 11,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 12,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 1,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 13,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 23,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 24,
+      "RerollCostBaseOverride": 0
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 25,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 26,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 27,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 28,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 29,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 30,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 2,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 31,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 42,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 43,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 44,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 45,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 46,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 47,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 48,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 49,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 3,
+      "FamTableLevel": 1,
+      "FamAlcoholMax": 50,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 62,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 63,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 64,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 65,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 66,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 67,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 68,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 69,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 4,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 70,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 83,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 84,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 85,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 86,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 87,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 88,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 89,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 90,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 5,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 91,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 105,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 106,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 107,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 108,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 109,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 110,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 111,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 112,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 6,
+      "FamTableLevel": 2,
+      "FamAlcoholMax": 113,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 128,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 129,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 130,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 131,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 132,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 133,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 134,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 135,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 7,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 136,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 152,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 153,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 154,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 155,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 156,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 157,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 158,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 159,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 8,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 160,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 177,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 178,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 179,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 180,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 181,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 182,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 183,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 184,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 9,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 185,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 203,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 204,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 205,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 206,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 207,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 208,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 209,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 210,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 10,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 211,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 230,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 231,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 232,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 233,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 234,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 235,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 236,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 237,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 11,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 238,
+      "RerollCostBaseOverride": 60
+     },
+     {
+      "InternalLevel": 12,
+      "FamTableLevel": 3,
+      "FamAlcoholMax": 258,
+      "RerollCostBaseOverride": 60
+     }
+    ],
+    "random_fam_skill_pair_cost_percent": 100
+   }
+  ],
+  "fam_trick_cutin": [
+   {
+    "key": "EBCS_FamTrickCutIn::Bottle",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/PF_FAM_TRICK_TYPE-BOTTLE"
+   },
+   {
+    "key": "EBCS_FamTrickCutIn::Rule",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/PF_FAM_TRICK_TYPE-RULE"
+   },
+   {
+    "key": "EBCS_FamTrickCutIn::Card",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/PF_FAM_TRICK_TYPE-CARD"
+   },
+   {
+    "key": "EBCS_FamTrickCutIn::BottleBottle",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-BOTTLE-BOTTLE"
+   },
+   {
+    "key": "EBCS_FamTrickCutIn::BottleRule",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-BOTTLE-RULE"
+   },
+   {
+    "key": "EBCS_FamTrickCutIn::BottleCard",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-BOTTLE-CARD"
+   },
+   {
+    "key": "EBCS_FamTrickCutIn::RuleRule",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-RULE-RULE"
+   },
+   {
+    "key": "EBCS_FamTrickCutIn::RuleCard",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-RULE-CARD"
+   },
+   {
+    "key": "EBCS_FamTrickCutIn::CardCard",
+    "asset": "/Game/Bacchus/Art/Character/Fam/Animation/T_FAM_TRICK/DOUBLE/PF_FAM_TRICK_TYPE-CARD-CARD"
+   }
+  ],
+  "fam_skill_deck": {
+   "slots": 20,
+   "null_slots": 20
+  },
+  "drinks": [
+   {
+    "name": "DA_Drink_0010",
+    "drink_id": 10,
+    "alcohol": 1,
+    "bIsSpecial": false,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0020",
+    "drink_id": 20,
+    "alcohol": 5,
+    "bIsSpecial": false,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0030",
+    "drink_id": 30,
+    "alcohol": -3,
+    "bIsSpecial": false,
+    "bDrawOnlyByTransform": true
+   },
+   {
+    "name": "DA_Drink_0040",
+    "drink_id": 40,
+    "alcohol": 9,
+    "bIsSpecial": false,
+    "bDrawOnlyByTransform": true
+   },
+   {
+    "name": "DA_Drink_0050",
+    "drink_id": 50,
+    "alcohol": 1,
+    "bIsSpecial": true,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0060",
+    "drink_id": 60,
+    "alcohol": 1,
+    "bIsSpecial": true,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0070",
+    "drink_id": 70,
+    "alcohol": 1,
+    "bIsSpecial": true,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0080",
+    "drink_id": 80,
+    "alcohol": 5,
+    "bIsSpecial": true,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0090",
+    "drink_id": 90,
+    "alcohol": 5,
+    "bIsSpecial": true,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0100",
+    "drink_id": 100,
+    "alcohol": 5,
+    "bIsSpecial": true,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0110",
+    "drink_id": 110,
+    "alcohol": 5,
+    "bIsSpecial": true,
+    "bDrawOnlyByTransform": false
+   },
+   {
+    "name": "DA_Drink_0120",
+    "drink_id": 120,
+    "alcohol": 1,
+    "bIsSpecial": true,
+    "bDrawOnlyByTransform": true
+   }
+  ]
+ },
+ "manifest_gaps": [
+  {
+   "index": 1,
+   "manifest_text": "Blueprint function bodies/bytecode (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are not decompiled; condition defaults and predicates are confirmed from native C++ constructors/evaluators, but gameplay callers and Blueprint graph logic are inferred from serialized defaults, component graphs and SCS nodes.",
+   "status": "blocked_blueprint_bodies",
+   "resolution": "Native condition defaults/evaluators, selection and cut-in command handlers are recovered from the exe; Blueprint graph/bytecode bodies (BP_BT0000, GA_MainGame_*, animation object BPs, widgets) are still not decompiled.",
+   "evidence": [
+    "0x144d91720",
+    "0x144d91840",
+    "0x144d6a3b0",
+    "0x144df6270"
+   ],
+   "remaining": "Gameplay callers in cooked Blueprint bytecode and widget logic remain inferred, not executed.",
+   "next_probe": "Dump cooked Blueprint bytecode (IoStore package -> Ubergraph/function bytecode) or instrument PC/PS4 runtime; identify BP_BT0000/GA_MainGame_* function bodies."
+  },
+  {
+   "index": 2,
+   "manifest_text": "MediaPlayer/PaperZD/PaperFlipbook C++ runtime behavior lives in engine/plugin code and is inferred from serialized properties and observed references, not executed on a PS4.",
+   "status": "blocked_engine_plugin",
+   "resolution": "Fam command handlers call into engine/plugin helpers (0x144cf5940 flipbook session, 0x144d58ca0/0x144d590d0 cut-in playback, vtable +0x2e8/+0x2a0 animation object) but MediaPlayer/PaperZD/PaperFlipbook C++/runtime execution on PS4 is unverified.",
+   "evidence": [
+    "0x144d6bde0",
+    "0x144cf5940",
+    "0x144d6c2b0",
+    "0x144d58ca0",
+    "0x144d6a3b0"
+   ],
+   "remaining": "Engine plugin internals and PS4 runtime execution not observed.",
+   "next_probe": "Trace 0x144cf5940 and MediaPlayer/PaperZD engine functions or run on PS4; compare frame timing."
+  },
+  {
+   "index": 3,
+   "manifest_text": "Chooser evaluation is implemented from serialized rows/column settings and GameplayTag containment semantics in tools/gameplay/fam_chooser_eval.py; it passes its 143 self-test vectors but is not executed by the Unreal runtime on PS4.",
+   "status": "partial_self_test_only",
+   "resolution": "Chooser evaluation stays at b17 self-test (143 vectors); p08 did not isolate a native exe chooser evaluator path.",
+   "evidence": [
+    "tools/gameplay/fam_chooser_eval.py",
+    "analysis/gameplay/fam_animations.json"
+   ],
+   "remaining": "Chooser is not executed inside Unreal/PS4 runtime.",
+   "next_probe": "Locate native chooser evaluation xrefs or execute CT_MovieSource_Fam_V3 on PS4 and compare 143 vectors."
+  },
+  {
+   "index": 4,
+   "manifest_text": "Raw audio payloads are not included; only SoundWave metadata durations and EventScript PlaySE name references are reported, and Voice clip selection inside the dialogue/voice system is not decoded.",
+   "status": "blocked_audio_payload",
+   "resolution": "Cut-in SE names and play points are recovered from CS_Battle_FamRule_CutIn (FemmeTrick_Bottle/Rule/Card/Combo1/Combo2); raw audio payloads are excluded from git and voice-clip selection in the dialogue system is not decoded.",
+   "evidence": [
+    "analysis/gameplay/fam_animations.json:scripts.cutin_script",
+    "0x144d6c2b0"
+   ],
+   "remaining": "No Audio payload in repo; voice selection logic unknown.",
+   "next_probe": "Extract Wave/SoundCue assets and decode the dialogue/Voice subsystem xrefs; add PS4 audio playback test."
+  },
+  {
+   "index": 5,
+   "manifest_text": "Cooked template DA_FamSkillItem_Deck has 20 empty slots; runtime deck composition is not present in the asset and remains unresolved.",
+   "status": "blocked_deck_template",
+   "resolution": "Cooked DA_FamSkillItem_Deck has 20 null DeckItems (NeedRoundCount=0). Runtime selection uses GameLevel FamSkillItems/FamSkillCombos and active list +0x2b8 populated by ApplyFamSkillCombo, not the deck template.",
+   "evidence": [
+    "analysis/gameplay/extracted/data/fam_skill_deck.json",
+    "0x144df6270",
+    "0x144deb9f0"
+   ],
+   "remaining": "Deck population source not found in cooked asset; possibly editor template.",
+   "next_probe": "Find xrefs to BCS_SkillItemDeckDataAsset/FamSkillItem_Deck and trace any runtime deck construction/save fields."
+  },
+  {
+   "index": 6,
+   "manifest_text": "Runtime inputs to the cut-in conditions (the computed EBCS_FamTrickCutIn value from up to two item categories and the current FamTableLevel) are identified from native evaluator helpers but not traced through every gameplay caller/save-data path.",
+   "status": "partially_resolved_callers",
+   "resolution": "Condition inputs are now exact: computed category = combine(GetCurrentFamSkills(+0x2b8,+0x2c0) item+0x154) via 0x144dce340; FamTableLevel = 0x144e0b900 -> 0x144e0add0 (round FamTableLevel override else level index, end-game 4). Still not traced through every caller/save-data path.",
+   "evidence": [
+    "0x144d91840",
+    "0x144dce340",
+    "0x144df0ed0",
+    "0x144d91720",
+    "0x144e0b900",
+    "0x144e0add0"
+   ],
+   "remaining": "Caller timing that raises the cut-in request and save persistence of table level/active skills not traced.",
+   "next_probe": "Xref callers of cut-in request/PlayFamTrickCutIn and inspect save fields for level/round/active Fam skills."
+  },
+  {
+   "index": 7,
+   "manifest_text": "The CS_EVENT_060_00 RunScript target is absent from the full cooked Windows package set and is recorded as a dead reference; any editor-only or removed script content cannot be recovered from the shipping build.",
+   "status": "resolved_dead_in_shipping",
+   "resolution": "CS_EVENT_060_00 is absent from the full cooked shipping package set; p59 established DemoBuild is always false in shipping and T_SRS_G_NoGradient is present instead. It must not be aliased to EVENT_060_01.",
+   "evidence": [
+    "reports/tasks/p59.md",
+    "analysis/gameplay/fam_animations.json:scripts.run_script_targets_unresolved"
+   ],
+   "remaining": "Editor-only/removed script cannot be recovered from shipping build.",
+   "next_probe": "None for shipping build; any recovery would require an editor/older build not present in cache."
+  },
+  {
+   "index": 8,
+   "manifest_text": "Blueprint function bodies/bytecode are not decompiled; animation playback and cut-in flow are inferred from serialized properties and the CS_Battle_FamRule_CutIn command tree, not executed from cooked Blueprints.",
+   "status": "partially_resolved_handlers",
+   "resolution": "Native command Execute handlers for PlayFamTrickCutIn, PreloadFamTrickCutIn, PlayFamFlipbook, PlaySearchFamAnim, PlayFamAnim/NoVoice/KeepCamera, PreloadFamAnim are recovered (VAs in functions[]); Blade/BP graph bodies are still not decompiled.",
+   "evidence": [
+    "0x144d6c2b0",
+    "0x144d6c8e0",
+    "0x144d6bde0",
+    "0x144d6c540",
+    "0x144d6a3b0",
+    "0x144d6c720"
+   ],
+   "remaining": "Cooked Blueprint function bodies for animation objects remain undecoded.",
+   "next_probe": "Same as gap 1: dump BP bytecode for animation object BPs and inspect vtable +0x2e8/+0x2a0 targets."
+  },
+  {
+   "index": 9,
+   "manifest_text": "BCS_ChobiCondition_FamTrickCutIn on the CS_Battle_FamRule_CutIn entry If serializes no properties; b17 native ctor/evaluator analysis confirmed defaults Op=Equal, Value=None -> predicate computed_trick == None, so ThenCommands (fullscreen movie) is the no-trick branch and ElseCommands (in-scene DA_FamTrickCutIn flipbook) is the non-None-trick branch. The runtime still requires FamTrickCutInRequest::cutin_movie_branch (true = movie/no-trick branch, false = in-scene cut-in branch) because gameplay callers computing the trick enum are not decompiled.",
+   "status": "resolved_native_default_callers_partial",
+   "resolution": "Defaults confirmed from native ctor/evaluator: op byte +0x38=0 (Equal), RHS byte +0x39=0 (None); evaluator 0x144d91840 computes LHS=combine(active categories) and uses 0x144d61630. Hence true when computed==None(0): ThenCommands plays fullscreen movie; ElseCommands runs switch + PlayFamTrickCutIn. Cut-in request trigger caller still untraced (see gap 6).",
+   "evidence": [
+    "0x144d91840",
+    "0x144dce340",
+    "0x144d61630",
+    "BCS_ChobiCondition_FamTrickCutIn"
+   ],
+   "remaining": "Who computes/raises FamTrickCutInRequest and whether UI requests override the predicate remain uncertain.",
+   "next_probe": "Trace xrefs to FamTrickCutInRequest or the script command trigger; inspect UI cut-in requester."
+  },
+  {
+   "index": 10,
+   "manifest_text": "The trailing CS_Battle_FamRule_CutIn root If stores BCS_ChobiCondition_FamTableLevel Value=4 with no Op; b17 native ctor analysis confirmed the default Op=Equal, so the predicate is current table level == 4. The runtime default matches and remains replaceable through FamTrickCutInRequest::trailing_level_predicate.",
+   "status": "resolved",
+   "resolution": "Trailing root If default op=Equal(+0x38=0) with Value=4 at +0x3c; evaluator 0x144d91720 resolves current table level via 0x144d91720->0x144e0b900 and compares with 0x14448d300. Equivalent to tableLevel==4, then plays DA_FamAnim_Idle_C_06_Loop wait=false.",
+   "evidence": [
+    "0x144d91720",
+    "0x144e0b900",
+    "0x144e0add0",
+    "0x14448d300",
+    "0x144d6a3b0"
+   ],
+   "remaining": "Only runtime/PS4 execution of the trailing PlayFamAnim remains as general engine blocker.",
+   "next_probe": "Verify trailing idle trigger on a level-4 runtime trace/PS4 test."
+  },
+  {
+   "index": 11,
+   "manifest_text": "23 of 62 media-backed animation DAs use Loop=UseMediaPlayerSetting and MP_MainGame_Fam_00/01 serialize no Loop property; the runtime default for those assets is loop=false with loop_source=media_player_setting_unresolved, overridable per play.",
+   "status": "blocked_engine_loop_default",
+   "resolution": "PlayFamAnim handler stores loop flag at +0xc1 and flags at +0xc0/+0xb0, but 23/62 media-backed animation DAs use Loop=UseMediaPlayerSetting and MP_MainGame_Fam_00/01 serialize no Loop property; default loop cannot be read from data or native handler alone.",
+   "evidence": [
+    "0x144d6a3b0",
+    "analysis/gameplay/fam_runtime_manifest.json:animations[].loop_raw=UseMediaPlayerSetting"
+   ],
+   "remaining": "Engine MediaPlayer loop default/stream behavior unresolved for those 23 assets.",
+   "next_probe": "Inspect MP_MainGame_Fam_00/01 cooked media player assets and engine loop default; trace playback flags on PC/PS4; expose per-play override (already present in b17 runtime)."
+  },
+  {
+   "index": 12,
+   "manifest_text": "Curve keyframes are decoded in fam_animations.json playback.curve_vectors (6 curve assets, 13 FRichCurveKey records) but are not yet evaluated by the runtime; BP_FamAnim_Timeline_C and DisplayTransform values are carried as data modifiers only.",
+   "status": "blocked_curve_runtime",
+   "resolution": "Curve assets/keys are decoded in b17 fam_animations.json playback.curve_vectors (6 assets, 13 keys); native/BP evaluation for BP_FamAnim_Timeline_C and DisplayTransform values was not recovered.",
+   "evidence": [
+    "analysis/gameplay/fam_animations.json:playback.curve_vectors"
+   ],
+   "remaining": "Curve keyframe evaluation/liveness still data-only.",
+   "next_probe": "Locate FRichCurve evaluation callers/xrefs in animation object Blueprint and verify sampled values at t=0..end."
+  },
+  {
+   "index": 13,
+   "manifest_text": "PaperFlipbook sprite/texture pixel payloads are not embedded here; flipbook frame timing/run mapping is data-driven and pixels are resolved by texture name through FamFlipbookTimeline::texture_at() (decoded game textures are assembled later).",
+   "status": "resolved_routing_pixels_external",
+   "resolution": "PlayFamFlipbook Execute 0x144d6bde0 resolves/sessions the flipbook via 0x144d6bd30/0x144cf5940; frame timing/runs are in b17 manifest. Raw sprite/texture pixels are asset payloads handled separately (not embedded as analysis JSON).",
+   "evidence": [
+    "0x144d6bde0",
+    "0x144cf5940",
+    "analysis/gameplay/fam_runtime_manifest.json:flipbooks"
+   ],
+   "remaining": "Pixel payload assembly (158 sprites/186 textures) remains asset-pipeline work, not runtime semantics.",
+   "next_probe": "Export decoded textures/sprites to PS4 texture assets and verify flipbook frame mapping against b17 runs."
+  },
+  {
+   "index": 14,
+   "manifest_text": "Fullscreen cut-in movie T_FAM_RULE_CUTIN is emitted as a FullscreenMovie request (chroma_key=true, wait=false); the sequence runtime does not own a separate fullscreen movie layer, though the movie is playable through d11 via FamCharacterRuntime::open_media_player().",
+   "status": "blocked_movie_layer",
+   "resolution": "Script branch for T_FAM_RULE_CUTIN is exact (fullscreen_movie, chroma_key=true, wait=false, then-branch when computed category==None). Native fullscreen movie layer/command handler was not isolated in p08.",
+   "evidence": [
+    "analysis/gameplay/fam_runtime_manifest.json:trick.fullscreen_movie",
+    "CS_Battle_FamRule_CutIn"
+   ],
+   "remaining": "Fullscreen movie command implementation/layer ownership not traced.",
+   "next_probe": "Xref T_FAM_RULE_CUTIN and PlayFullscreenMovie command handler; verify chroma-key movie path on PS4/d11."
+  },
+  {
+   "index": 15,
+   "manifest_text": "Audio payloads are not extracted; trick cut-in sound selection emits SoundCue names only (FemmeTrick_Bottle/Rule/Card/Combo1/Combo2).",
+   "status": "blocked_audio_payload",
+   "resolution": "Cut-in SoundCue selection mapped: single Bottle/Rule/Card -> FemmeTrick_Bottle/Rule/Card; combo -> FamTableLevel>=4 ? FemmeTrick_Combo2 : FemmeTrick_Combo1. Payloads not extracted.",
+   "evidence": [
+    "analysis/gameplay/fam_runtime_manifest.json:trick.single_sounds",
+    "CS_Battle_FamRule_CutIn"
+   ],
+   "remaining": "SoundCue/Wave payloads absent; PS4 audio decode pending.",
+   "next_probe": "Extract audio assets and validate SoundCue playback on PS4."
+  },
+  {
+   "index": 16,
+   "manifest_text": "Chooser row evaluation is implemented and self-tested in tools/gameplay/fam_chooser_eval.py (143 vectors), but the PS4 sequence runtime carries ordered phase DA lists from CT_MovieSource_Fam_V3 and does not execute the evaluator itself.",
+   "status": "partial_self_test_only",
+   "resolution": "Same as gap 3: chooser rows/phase mapping data recovered; evaluator self-tested (143 vectors) but not executed by PS4/Unreal runtime.",
+   "evidence": [
+    "tools/gameplay/fam_chooser_eval.py",
+    "analysis/gameplay/fam_runtime_manifest.json:chooser"
+   ],
+   "remaining": "Runtime execution not demonstrated.",
+   "next_probe": "Execute chooser on PS4/PC and compare results with 143 vectors."
+  },
+  {
+   "index": 17,
+   "manifest_text": "DA_FamSkillItem_Deck has 20 empty slots in the cooked asset; runtime deck composition is absent.",
+   "status": "blocked_deck_template",
+   "resolution": "Duplicate of gap 5: DA_FamSkillItem_Deck cooked asset has 20 empty slots; runtime selection path uses GameLevel lists, not this deck.",
+   "evidence": [
+    "analysis/gameplay/extracted/data/fam_skill_deck.json"
+   ],
+   "remaining": "Deck population source unknown.",
+   "next_probe": "Trace BCS_SkillItemDeckDataAsset usage or confirm template-only asset via xrefs."
+  },
+  {
+   "index": 18,
+   "manifest_text": "Character rig BP_BT0000 component transforms, mouth-table clip names and DrinkerStatus thresholds (AlcoholMax=15, LevelUpThreshold=5, offset max=2) are carried as serialized defaults; Blueprint construction scripts, lip-sync sampling and DrinkerStatus transitions are not decoded.",
+   "status": "blocked_blueprint_rig",
+   "resolution": "PlayFamAnim handler manipulates animation object +0xa8/+0xb8/+0xac/+0xb0/+0xc0/+0xc1 and calls vtable +0x2e8/+0x2a0, but BP_BT0000 rig construction, mouth/lipsync sampling and DrinkerStatus transitions are not decoded.",
+   "evidence": [
+    "0x144d6a3b0",
+    "0x144d6c720",
+    "analysis/gameplay/fam_runtime_manifest.json:characters"
+   ],
+   "remaining": "Rig/lipsync/DrinkerStatus runtime logic absent.",
+   "next_probe": "Dump BP_BT0000/DrinkerStatus functions and mouth-table playback callers; extract component transforms from BP bytecode."
+  },
+  {
+   "index": 19,
+   "manifest_text": "PlayFamAnimNoVoice, PlayFamAnimKeepCamera and PreloadFamAnim command parameter semantics are not decoded; requests carry them as metadata flags (`no_voice`, `keep_camera`, `tag`) without inventing behaviour.",
+   "status": "resolved_native_handlers",
+   "resolution": "PlayFamAnimNoVoice/KeepCamera/PreloadFamAnim native Execute handlers recovered: 0x144d6a3b0 shares PlayFamAnim flow (resolve/create +0x98, store +0xb8, call vtable+0x2e8, set +0xc0=1, +0xc1=bLoop, duration +0xac/+0xb0/+0xa8, register on +0xb8, call vtable+0x2a0); handlers at 0x144d6a5d0/0x144d6b0a0/0x144d6a610/0x144d6c830; Preload 0x144d6c720 loads +0xa8 via 0x144db02b0, requires byte+0xa0, sets +0xb0=1, clears prior via 0x144d6c610. Field names provisional; engine playback remains gap 2.",
+   "evidence": [
+    "0x144d6a3b0",
+    "0x144d6c720",
+    "0x144db02b0",
+    "0x144d6c610",
+    "0x144d6a5d0",
+    "0x144d6b0a0",
+    "0x144d6a610",
+    "0x144d6c830"
+   ],
+   "remaining": "Blueprint object internals and PS4 playback not executed.",
+   "next_probe": "Map vtable +0x2e8/+0x2a0 targets to object classes and validate animation command fields on runtime trace."
+  },
+  {
+   "index": 20,
+   "manifest_text": "Blocking in-scene cut-in playback (42 frames at 24 fps = 1.75 s) before the trailing FamTableLevel check and idle loop is a deterministic reconstruction: the command tree does not serialize a wait flag on PlayFamTrickCutIn and Blueprint execution order is not decoded.",
+   "status": "partially_resolved_async_playback",
+   "resolution": "PlayFamTrickCutIn Execute 0x144d6c2b0 resolved: computes category from active skills, builds descriptor via 0x144dce450, starts playback via 0x144d58ca0 and registers callback 0x144d6be80, returning false immediately; PlayFamFlipbook 0x144d6bde0 calls 0x144cf5940. In-scene flipbook data is 42 frames @24fps = 1.75s, but blocking versus async sequencing in the script/BP runtime was not observed.",
+   "evidence": [
+    "0x144d6c2b0",
+    "0x144d58ca0",
+    "0x144d6be80",
+    "0x144d6bde0",
+    "0x144cf5940"
+   ],
+   "remaining": "Whether the script waits for callback/1.75s completion before trailing level check is runtime-dependent and unobserved.",
+   "next_probe": "Inspect callback 0x144d6be80 and sequence/command scheduler wait semantics; trace on PC/PS4 timestamping trailing idle after cut-in."
+  }
+ ],
+ "b17_trigger_map": [
+  {
+   "trigger": "CS_Battle_FamRule_CutIn entry Wait 0.33s",
+   "kind": "script_wait",
+   "recovered": "EventScript timeline wait (no dedicated native Fam function); cutin flow scheduled after 0.33s",
+   "evidence": [
+    "fam_runtime_manifest.json:trick.entry_wait_seconds=0.33",
+    "CS_Battle_FamRule_CutIn"
+   ]
+  },
+  {
+   "trigger": "Entry If BCS_ChobiCondition_FamTrickCutIn serialized defaults (Op=Equal, Value=None, bNegate=false)",
+   "kind": "cutin_condition",
+   "recovered_va": [
+    "0x144d91840",
+    "0x144dce340",
+    "0x144df0ed0",
+    "0x144d61630"
+   ],
+   "behavior": "computed_category = combine(active skill categories up to 2); compare_op(op=0, computed, rhs=0) -> true iff no category (None=0). ThenCommands fullscreen movie; ElseCommands in-scene cut-ins."
+  },
+  {
+   "trigger": "ThenCommands PlayFullscreenMovie T_FAM_RULE_CUTIN (chroma_key=true, wait=false)",
+   "kind": "movie",
+   "recovered_va": [],
+   "status": "blocked",
+   "behavior": "EventScript command syntax recovered; native fullscreen movie layer handler not traced in p08.",
+   "next_probe": "xrefs to T_FAM_RULE_CUTIN / fullscreen movie command handler in exe"
+  },
+  {
+   "trigger": "Else Switch FamTrickCutIn -> PlaySE FemmeTrick_Bottle/Rule/Card/Combo1/Combo2",
+   "kind": "audio",
+   "recovered_va": [],
+   "status": "blocked_payload",
+   "behavior": "exact SoundCue names selected by computed category (single Bottle/Rule/Card; combo uses FamTableLevel>=4 -> Combo2 else Combo1). Audio payloads not included in repo.",
+   "next_probe": "extract SoundCue/Wave payloads and decode PS4 audio"
+  },
+  {
+   "trigger": "PlayFamTrickCutIn DA_FamTrickCutIn (in-scene cut-in)",
+   "kind": "command",
+   "recovered_va": [
+    "0x144d6c2b0",
+    "0x144484390",
+    "0x144dce450",
+    "0x144d58ca0",
+    "0x144d6be80"
+   ],
+   "behavior": "Execute resolves DA at +0x98, computes category via active skills, builds descriptor, starts session playback 0x144d58ca0, registers callback 0x144d6be80, returns false (async)."
+  },
+  {
+   "trigger": "PreloadFamTrickCutIn",
+   "kind": "command",
+   "recovered_va": [
+    "0x144d6c8e0",
+    "0x144df1ad0",
+    "0x144dce450",
+    "0x144d590d0"
+   ],
+   "behavior": "Execute resolves DA, builds descriptor from current/suggested skills and preloads via 0x144d590d0, returns false."
+  },
+  {
+   "trigger": "PlayFamFlipbook PF_FAM_TRICK_TYPE-*",
+   "kind": "command",
+   "recovered_va": [
+    "0x144d6bde0",
+    "0x144d6bd30",
+    "0x144cf5940"
+   ],
+   "behavior": "Execute resolves flipbook/session via 0x144d6bd30 and calls session 0x144cf5940(session,a,b,byte[+0xb8]); returns false."
+  },
+  {
+   "trigger": "PlaySearchFamAnim",
+   "kind": "command",
+   "recovered_va": [
+    "0x144d6c540",
+    "0x144d573c0"
+   ],
+   "behavior": "Execute gates on 0x144d573c0(context) and dispatches animation playback."
+  },
+  {
+   "trigger": "PlayFamAnim / PlayFamAnimNoVoice / PlayFamAnimKeepCamera",
+   "kind": "command",
+   "recovered_va": [
+    "0x144d6a3b0",
+    "0x144cdbb40",
+    "0x144cdbb80",
+    "0x144cdbd60",
+    "0x144cdbcb0",
+    "0x144d6a5d0",
+    "0x144d6b0a0",
+    "0x144d6a610",
+    "0x144d6c830"
+   ],
+   "behavior": "Execute resolves/creates animation object +0x98, stores +0xb8, calls vtable+0x2e8, sets +0xc0=1/+0xc1=bLoop, duration fields +0xac/+0xb0/+0xa8, registers field and vtable+0x2a0."
+  },
+  {
+   "trigger": "PreloadFamAnim",
+   "kind": "command",
+   "recovered_va": [
+    "0x144d6c720",
+    "0x144db02b0",
+    "0x144d6c610"
+   ],
+   "behavior": "Execute loads object at +0xa8 via 0x144db02b0, requires byte+0xa0, sets +0xb0=1, registers; clears prior via 0x144d6c610."
+  },
+  {
+   "trigger": "Trailing If BCS_ChobiCondition_FamTableLevel Value=4 (default Op=Equal) -> PlayFamAnim DA_FamAnim_Idle_C_06_Loop (wait=false)",
+   "kind": "cutin_condition",
+   "recovered_va": [
+    "0x144d91720",
+    "0x144e0b900",
+    "0x144e0add0",
+    "0x144e0aec0",
+    "0x144de6b00",
+    "0x14448d300",
+    "0x144d6a3b0"
+   ],
+   "behavior": "FamTableLevel = round.FamTableLevel(+4) override if >0 else level index, with end-game clamped to 4; compare == 4 triggers trailing idle animation command."
+  },
+  {
+   "trigger": "CT_MovieSource_Fam_V3 chooser evaluation",
+   "kind": "chooser",
+   "recovered_va": [],
+   "status": "blocked_runtime_execution",
+   "behavior": "b17 self-test implements 143 chooser vectors; engine chooser not executed on PS4 and native exe evaluation path not isolated in p08."
+  },
+  {
+   "trigger": "Media-backed animation Loop=UseMediaPlayerSetting",
+   "kind": "media",
+   "recovered_va": [
+    "0x144d6a3b0"
+   ],
+   "status": "partially_resolved",
+   "behavior": "PlayFamAnim handler writes loop flag +0xc1 and duration fields; engine MediaPlayer default for MP_MainGame_Fam_00/01 not serialized, 23/62 assets unresolved."
+  },
+  {
+   "trigger": "Flipbook cut-in assets PF_FAM_TRICK_TYPE-* (42 frames @24fps = 1.75s)",
+   "kind": "flipbook",
+   "recovered_va": [
+    "0x144d6bde0",
+    "0x144cf5940"
+   ],
+   "behavior": "Native execution path calls flipbook session; pixel/texture payloads are external texture assets (b17 counts 158 sprites / 186 textures).",
+   "status": "partially_resolved"
+  },
+  {
+   "trigger": "Fam skill selection/activation (trick.skill_items, levels FamSkillItems/FamSkillCombos)",
+   "kind": "skill_runtime",
+   "recovered_va": [
+    "0x144df6c00",
+    "0x144df6270",
+    "0x144df35a0",
+    "0x144df3e30",
+    "0x144deb9c0",
+    "0x144deb9f0",
+    "0x144dcef70",
+    "0x144dce5f0",
+    "0x144dcefc0"
+   ],
+   "behavior": "Eligibility/weights/selector/combo/cache/apply/rank/effect dispatch recovered; individual GA_FamSkillEffect_* Blueprint bodies remain undecoded."
+  },
+  {
+   "trigger": "DA_FamSkillItem_Deck (20 empty slots)",
+   "kind": "deck",
+   "recovered_va": [],
+   "status": "blocked",
+   "behavior": "Template asset is empty; selectable pool comes from GameLevel FamSkillItems/FamSkillCombos and learned/active list from ApplyFamSkillCombo. Deck population source not found.",
+   "next_probe": "xref BCS_SkillItemDeckDataAsset / find runtime deck builder or confirm unused template"
+  }
+ ],
+ "test_vectors": {
+  "eligibility": [
+   {
+    "item_name": "plain",
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": []
+    },
+    "unlocked_drinks": [],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 0,
+    "ignore": false,
+    "expected": true
+   },
+   {
+    "item_name": "req_special_1",
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": []
+    },
+    "unlocked_drinks": [
+     {
+      "drink_id": 10,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 12,
+    "ignore": false,
+    "expected": true
+   },
+   {
+    "item_name": "req_special_1",
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": []
+    },
+    "unlocked_drinks": [
+     {
+      "drink_id": 120,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     },
+     {
+      "drink_id": 30,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": true
+     }
+    ],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 12,
+    "ignore": false,
+    "expected": false
+   },
+   {
+    "item_name": "req_special_2",
+    "item": {
+     "required_unlocked_special_drink_count": 2,
+     "required_unlocked_drink_ids": []
+    },
+    "unlocked_drinks": [
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 12,
+    "ignore": false,
+    "expected": true
+   },
+   {
+    "item_name": "req_special_2",
+    "item": {
+     "required_unlocked_special_drink_count": 2,
+     "required_unlocked_drink_ids": []
+    },
+    "unlocked_drinks": [
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 30,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": true
+     }
+    ],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 12,
+    "ignore": false,
+    "expected": false
+   },
+   {
+    "item_name": "req_alcohol_50",
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "unlocked_drinks": [],
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 12,
+    "ignore": false,
+    "expected": false
+   },
+   {
+    "item_name": "req_alcohol_50",
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "unlocked_drinks": [],
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "ignore": false,
+    "expected": true
+   },
+   {
+    "item_name": "req_alcohol_50",
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "unlocked_drinks": [],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 0,
+    "ignore": false,
+    "expected": false
+   },
+   {
+    "item_name": "req_alcohol_50",
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "unlocked_drinks": [],
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 12,
+    "ignore": true,
+    "expected": true
+   },
+   {
+    "item_name": "req_drink_120",
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [
+      120
+     ]
+    },
+    "unlocked_drinks": [
+     {
+      "drink_id": 10,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 120,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     },
+     {
+      "drink_id": 30,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": true
+     }
+    ],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 0,
+    "ignore": false,
+    "expected": true
+   },
+   {
+    "item_name": "req_drink_120",
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [
+      120
+     ]
+    },
+    "unlocked_drinks": [
+     {
+      "drink_id": 10,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 0,
+    "ignore": false,
+    "expected": false
+   },
+   {
+    "item_name": "req_both",
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": [
+      120
+     ],
+     "required_fam_alcohol_percent": 50
+    },
+    "unlocked_drinks": [
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 120,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     }
+    ],
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "ignore": false,
+    "expected": true
+   },
+   {
+    "item_name": "req_both",
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": [
+      120
+     ],
+     "required_fam_alcohol_percent": 50
+    },
+    "unlocked_drinks": [
+     {
+      "drink_id": 10,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 120,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     }
+    ],
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "ignore": false,
+    "expected": false
+   }
+  ],
+  "weight_scaling": [
+   {
+    "mode": 0,
+    "alcohol": 0,
+    "max": 12,
+    "expected": 1.0
+   },
+   {
+    "mode": 1,
+    "alcohol": 0,
+    "max": 12,
+    "expected": 0.0
+   },
+   {
+    "mode": 1,
+    "alcohol": 6,
+    "max": 12,
+    "expected": 0.5
+   },
+   {
+    "mode": 1,
+    "alcohol": 12,
+    "max": 12,
+    "expected": 1.0
+   },
+   {
+    "mode": 1,
+    "alcohol": 15,
+    "max": 12,
+    "expected": 1.0
+   },
+   {
+    "mode": 1,
+    "alcohol": 6,
+    "max": 0,
+    "expected": 0.0
+   },
+   {
+    "mode": 2,
+    "alcohol": 5,
+    "max": 12,
+    "expected": 1.0
+   },
+   {
+    "mode": 2,
+    "alcohol": 6,
+    "max": 12,
+    "expected": 2.0
+   },
+   {
+    "mode": 2,
+    "alcohol": 6,
+    "max": 0,
+    "expected": 1.0
+   },
+   {
+    "mode": 3,
+    "alcohol": 6,
+    "max": 12,
+    "expected": 1.0
+   }
+  ],
+  "combine_categories": [
+   {
+    "categories": [],
+    "expected": 0
+   },
+   {
+    "categories": [
+     2
+    ],
+    "expected": 2
+   },
+   {
+    "categories": [
+     1
+    ],
+    "expected": 1
+   },
+   {
+    "categories": [
+     3
+    ],
+    "expected": 3
+   },
+   {
+    "categories": [
+     0
+    ],
+    "expected": 0
+   },
+   {
+    "categories": [
+     1,
+     2
+    ],
+    "expected": 5
+   },
+   {
+    "categories": [
+     2,
+     1
+    ],
+    "expected": 5
+   },
+   {
+    "categories": [
+     0,
+     1
+    ],
+    "expected": 0
+   },
+   {
+    "categories": [
+     1,
+     0
+    ],
+    "expected": 0
+   },
+   {
+    "categories": [
+     1,
+     1
+    ],
+    "expected": 4
+   },
+   {
+    "categories": [
+     1,
+     2
+    ],
+    "expected": 5
+   },
+   {
+    "categories": [
+     1,
+     3
+    ],
+    "expected": 6
+   },
+   {
+    "categories": [
+     2,
+     2
+    ],
+    "expected": 7
+   },
+   {
+    "categories": [
+     2,
+     3
+    ],
+    "expected": 8
+   },
+   {
+    "categories": [
+     3,
+     3
+    ],
+    "expected": 9
+   },
+   {
+    "categories": [
+     0,
+     0
+    ],
+    "expected": 0
+   },
+   {
+    "categories": [
+     4
+    ],
+    "expected": 0
+   },
+   {
+    "categories": [
+     1,
+     4
+    ],
+    "expected": 6
+   },
+   {
+    "categories": [
+     2,
+     4
+    ],
+    "expected": 8
+   },
+   {
+    "categories": [
+     3,
+     4
+    ],
+    "expected": 9
+   },
+   {
+    "categories": [
+     null,
+     2
+    ],
+    "expected": 2
+   },
+   {
+    "categories": [
+     null,
+     null
+    ],
+    "expected": 0
+   },
+   {
+    "categories": [
+     1,
+     2,
+     3
+    ],
+    "expected": 5
+   }
+  ],
+  "compare_op": [
+   {
+    "op": 0,
+    "lhs": 0,
+    "rhs": 0,
+    "expected": true
+   },
+   {
+    "op": 0,
+    "lhs": 1,
+    "rhs": 2,
+    "expected": false
+   },
+   {
+    "op": 0,
+    "lhs": 2,
+    "rhs": 2,
+    "expected": true
+   },
+   {
+    "op": 0,
+    "lhs": 3,
+    "rhs": 1,
+    "expected": false
+   },
+   {
+    "op": 1,
+    "lhs": 0,
+    "rhs": 0,
+    "expected": false
+   },
+   {
+    "op": 1,
+    "lhs": 1,
+    "rhs": 2,
+    "expected": true
+   },
+   {
+    "op": 1,
+    "lhs": 2,
+    "rhs": 2,
+    "expected": false
+   },
+   {
+    "op": 1,
+    "lhs": 3,
+    "rhs": 1,
+    "expected": true
+   },
+   {
+    "op": 2,
+    "lhs": 0,
+    "rhs": 0,
+    "expected": false
+   },
+   {
+    "op": 2,
+    "lhs": 1,
+    "rhs": 2,
+    "expected": true
+   },
+   {
+    "op": 2,
+    "lhs": 2,
+    "rhs": 2,
+    "expected": false
+   },
+   {
+    "op": 2,
+    "lhs": 3,
+    "rhs": 1,
+    "expected": false
+   },
+   {
+    "op": 3,
+    "lhs": 0,
+    "rhs": 0,
+    "expected": true
+   },
+   {
+    "op": 3,
+    "lhs": 1,
+    "rhs": 2,
+    "expected": true
+   },
+   {
+    "op": 3,
+    "lhs": 2,
+    "rhs": 2,
+    "expected": true
+   },
+   {
+    "op": 3,
+    "lhs": 3,
+    "rhs": 1,
+    "expected": false
+   },
+   {
+    "op": 4,
+    "lhs": 0,
+    "rhs": 0,
+    "expected": false
+   },
+   {
+    "op": 4,
+    "lhs": 1,
+    "rhs": 2,
+    "expected": false
+   },
+   {
+    "op": 4,
+    "lhs": 2,
+    "rhs": 2,
+    "expected": false
+   },
+   {
+    "op": 4,
+    "lhs": 3,
+    "rhs": 1,
+    "expected": true
+   },
+   {
+    "op": 5,
+    "lhs": 0,
+    "rhs": 0,
+    "expected": true
+   },
+   {
+    "op": 5,
+    "lhs": 1,
+    "rhs": 2,
+    "expected": false
+   },
+   {
+    "op": 5,
+    "lhs": 2,
+    "rhs": 2,
+    "expected": true
+   },
+   {
+    "op": 5,
+    "lhs": 3,
+    "rhs": 1,
+    "expected": true
+   },
+   {
+    "op": 6,
+    "lhs": 0,
+    "rhs": 0,
+    "expected": false
+   },
+   {
+    "op": 6,
+    "lhs": 1,
+    "rhs": 2,
+    "expected": false
+   },
+   {
+    "op": 6,
+    "lhs": 2,
+    "rhs": 2,
+    "expected": false
+   },
+   {
+    "op": 6,
+    "lhs": 3,
+    "rhs": 1,
+    "expected": false
+   }
+  ],
+  "cutin_evaluate": [
+   {
+    "category": 0,
+    "op": 0,
+    "rhs": 0,
+    "expected": true,
+    "branch": "fullscreen_movie"
+   },
+   {
+    "category": 1,
+    "op": 0,
+    "rhs": 0,
+    "expected": false,
+    "branch": "in_scene_cutin"
+   },
+   {
+    "category": 5,
+    "op": 0,
+    "rhs": 0,
+    "expected": false,
+    "branch": "in_scene_cutin"
+   },
+   {
+    "category": 4,
+    "op": 1,
+    "rhs": 0,
+    "expected": true,
+    "branch": "in_scene_cutin"
+   },
+   {
+    "category": 3,
+    "op": 5,
+    "rhs": 3,
+    "expected": true,
+    "branch": "in_scene_cutin"
+   }
+  ],
+  "table_level_evaluate": [
+   {
+    "level": 4,
+    "op": 0,
+    "rhs": 4,
+    "valid": true,
+    "expected": true
+   },
+   {
+    "level": 3,
+    "op": 0,
+    "rhs": 4,
+    "valid": true,
+    "expected": false
+   },
+   {
+    "level": 5,
+    "op": 4,
+    "rhs": 4,
+    "valid": true,
+    "expected": true
+   },
+   {
+    "level": 2,
+    "op": 2,
+    "rhs": 4,
+    "valid": true,
+    "expected": true
+   },
+   {
+    "level": 4,
+    "op": 0,
+    "rhs": 4,
+    "valid": false,
+    "expected": false
+   }
+  ],
+  "weighted_pick": [
+   {
+    "items": [
+     "A",
+     "B",
+     "C"
+    ],
+    "raw_weights": [
+     1.0,
+     2.0,
+     1.0
+    ],
+    "diff_multipliers": {
+     "A": 1.0,
+     "B": 1.0,
+     "C": 1.0
+    },
+    "rng_state": 0,
+    "expected_item": "A",
+    "expected_state": 907633515
+   },
+   {
+    "items": [
+     "A",
+     "B",
+     "C"
+    ],
+    "raw_weights": [
+     1.0,
+     2.0,
+     1.0
+    ],
+    "diff_multipliers": {
+     "A": 1.0,
+     "B": 1.0,
+     "C": 1.0
+    },
+    "rng_state": 1,
+    "expected_item": "B",
+    "expected_state": 1103947680
+   },
+   {
+    "items": [
+     "A",
+     "B",
+     "C"
+    ],
+    "raw_weights": [
+     1.0,
+     2.0,
+     1.0
+    ],
+    "diff_multipliers": {
+     "A": 1.0,
+     "B": 1.0,
+     "C": 1.0
+    },
+    "rng_state": 305419896,
+    "expected_item": "B",
+    "expected_state": -1788007869
+   },
+   {
+    "items": [
+     "A",
+     "B",
+     "C"
+    ],
+    "raw_weights": [
+     1.0,
+     2.0,
+     1.0
+    ],
+    "diff_multipliers": {
+     "A": 1.0,
+     "B": 1.0,
+     "C": 1.0
+    },
+    "rng_state": 3735928559,
+    "expected_item": "B",
+    "expected_state": -1398659354
+   },
+   {
+    "items": [
+     "A",
+     "B",
+     "C"
+    ],
+    "raw_weights": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "diff_multipliers": {
+     "A": 2.0,
+     "B": 0.5,
+     "C": 3.0
+    },
+    "rng_state": 195948557,
+    "expected_item": "C",
+    "expected_state": -1191589348
+   },
+   {
+    "items": [
+     "A",
+     "B",
+     "C"
+    ],
+    "raw_weights": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "diff_multipliers": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "rng_state": 123,
+    "expected_item": "C",
+    "expected_state": -715527966
+   },
+   {
+    "items": [
+     "A",
+     "B",
+     "C"
+    ],
+    "raw_weights": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "diff_multipliers": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "rng_state": 456,
+    "expected_item": null,
+    "expected_state": 456
+   }
+  ],
+  "gauge": [
+   {
+    "initial": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     [
+      "add",
+      2
+     ],
+     [
+      "add",
+      2
+     ],
+     [
+      "add",
+      2
+     ],
+     [
+      "reset"
+     ],
+     [
+      "reset"
+     ]
+    ],
+    "trace": [
+     {
+      "gauge": 2,
+      "overflow": 0,
+      "broadcasts": 1
+     },
+     {
+      "gauge": 3,
+      "overflow": 1,
+      "broadcasts": 2
+     },
+     {
+      "gauge": 3,
+      "overflow": 3,
+      "broadcasts": 2
+     },
+     {
+      "gauge": 3,
+      "overflow": 0,
+      "broadcasts": 2
+     },
+     {
+      "gauge": 0,
+      "overflow": 0,
+      "broadcasts": 3
+     }
+    ]
+   },
+   {
+    "initial": {
+     "gauge": 2,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     [
+      "add",
+      5
+     ],
+     [
+      "reset"
+     ]
+    ],
+    "trace": [
+     {
+      "gauge": 3,
+      "overflow": 4,
+      "broadcasts": 1
+     },
+     {
+      "gauge": 3,
+      "overflow": 1,
+      "broadcasts": 1
+     }
+    ]
+   },
+   {
+    "initial": {
+     "gauge": 0,
+     "overflow": 5,
+     "max_field": 3
+    },
+    "ops": [
+     [
+      "is_full"
+     ]
+    ],
+    "trace": [
+     {
+      "gauge": 0,
+      "overflow": 5,
+      "broadcasts": 0
+     }
+    ],
+    "is_full": false,
+    "expected": [
+     false
+    ]
+   },
+   {
+    "initial": {
+     "gauge": 3,
+     "overflow": 2,
+     "max_field": 3
+    },
+    "ops": [
+     [
+      "reset"
+     ]
+    ],
+    "trace": [
+     {
+      "gauge": 2,
+      "overflow": 0,
+      "broadcasts": 1
+     }
+    ]
+   },
+   {
+    "initial": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 0
+    },
+    "ops": [
+     [
+      "add",
+      1
+     ]
+    ],
+    "trace": [
+     {
+      "gauge": 1,
+      "overflow": 0,
+      "broadcasts": 1
+     }
+    ]
+   },
+   {
+    "initial": {
+     "gauge": 1,
+     "overflow": 0,
+     "max_field": 4
+    },
+    "ops": [
+     [
+      "set",
+      9
+     ],
+     [
+      "set",
+      -2
+     ],
+     [
+      "set",
+      0
+     ]
+    ],
+    "trace": [
+     {
+      "gauge": 4,
+      "overflow": 0,
+      "broadcasts": 1
+     },
+     {
+      "gauge": 0,
+      "overflow": 0,
+      "broadcasts": 2
+     },
+     {
+      "gauge": 0,
+      "overflow": 0,
+      "broadcasts": 2
+     }
+    ]
+   }
+  ],
+  "blessing": [
+   {
+    "counts_init": {},
+    "drink_id": 50,
+    "drinks_init": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 0,
+      "flags": 0,
+      "skip_applied": false
+     }
+    ],
+    "expected_updated": 1,
+    "expected_counts": {
+     "50": 1
+    },
+    "expected_drinks": [
+     {
+      "drink_id": 50,
+      "alcohol": 6,
+      "applied_blessing_count": 1,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ]
+   },
+   {
+    "counts_init": {
+     "50": 1
+    },
+    "drink_id": 50,
+    "drinks_init": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 1,
+      "flags": 0,
+      "skip_applied": false
+     },
+     {
+      "drink_id": 60,
+      "alcohol": 4,
+      "applied_blessing_count": 0,
+      "flags": 0,
+      "skip_applied": false
+     }
+    ],
+    "expected_updated": 1,
+    "expected_counts": {
+     "50": 2
+    },
+    "expected_drinks": [
+     {
+      "drink_id": 50,
+      "alcohol": 6,
+      "applied_blessing_count": 2,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     },
+     {
+      "drink_id": 60,
+      "alcohol": 4,
+      "applied_blessing_count": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ]
+   },
+   {
+    "counts_init": {
+     "50": 15
+    },
+    "drink_id": 50,
+    "drinks_init": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 15,
+      "flags": 0,
+      "skip_applied": false
+     }
+    ],
+    "expected_updated": 1,
+    "expected_counts": {
+     "50": 16
+    },
+    "expected_drinks": [
+     {
+      "drink_id": 50,
+      "alcohol": 6,
+      "applied_blessing_count": 16,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ]
+   },
+   {
+    "counts_init": {
+     "50": 16
+    },
+    "drink_id": 50,
+    "drinks_init": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 16,
+      "flags": 0,
+      "skip_applied": false
+     }
+    ],
+    "expected_updated": 0,
+    "expected_counts": {
+     "50": 16
+    },
+    "expected_drinks": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 16,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ]
+   },
+   {
+    "counts_init": {
+     "50": 3
+    },
+    "drink_id": 50,
+    "drinks_init": [
+     {
+      "drink_id": 50,
+      "alcohol": 50,
+      "applied_blessing_count": 1,
+      "flags": 0,
+      "skip_applied": false
+     }
+    ],
+    "expected_updated": 1,
+    "expected_counts": {
+     "50": 4
+    },
+    "expected_drinks": [
+     {
+      "drink_id": 50,
+      "alcohol": 99,
+      "applied_blessing_count": 4,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ]
+   },
+   {
+    "counts_init": {
+     "50": 2
+    },
+    "drink_id": 50,
+    "drinks_init": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 0,
+      "flags": 270532608,
+      "skip_applied": false
+     }
+    ],
+    "expected_updated": 0,
+    "expected_counts": {
+     "50": 3
+    },
+    "expected_drinks": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 0,
+      "flags": 270532608,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ]
+   },
+   {
+    "counts_init": {
+     "50": 2
+    },
+    "drink_id": 50,
+    "drinks_init": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 0,
+      "flags": 0,
+      "skip_applied": true
+     }
+    ],
+    "expected_updated": 0,
+    "expected_counts": {
+     "50": 3
+    },
+    "expected_drinks": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 0,
+      "flags": 0,
+      "skip_applied": true,
+      "owner_id": 7
+     }
+    ]
+   },
+   {
+    "counts_init": {
+     "50": 2
+    },
+    "drink_id": 50,
+    "drinks_init": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 99
+     }
+    ],
+    "expected_updated": 0,
+    "expected_counts": {
+     "50": 3
+    },
+    "expected_drinks": [
+     {
+      "drink_id": 50,
+      "alcohol": 3,
+      "applied_blessing_count": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 99
+     }
+    ]
+   }
+  ],
+  "blessed_alcohol": [
+   {
+    "counts": {},
+    "drink": {
+     "drink_id": 50,
+     "alcohol": 5,
+     "applied_blessing_count": 0
+    },
+    "expected": 5
+   },
+   {
+    "counts": {
+     "50": 3
+    },
+    "drink": {
+     "drink_id": 50,
+     "alcohol": 5,
+     "applied_blessing_count": 1
+    },
+    "expected": 20
+   },
+   {
+    "counts": {
+     "50": 3
+    },
+    "drink": {
+     "drink_id": 50,
+     "alcohol": 50,
+     "applied_blessing_count": 0
+    },
+    "expected": 400
+   },
+   {
+    "counts": {
+     "50": 20
+    },
+    "drink": {
+     "drink_id": 50,
+     "alcohol": -3,
+     "applied_blessing_count": 17
+    },
+    "expected": -3
+   }
+  ],
+  "cost_scaler": [
+   {
+    "value": 100,
+    "b": 1.0,
+    "c": 1.0,
+    "expected": 100
+   },
+   {
+    "value": 100,
+    "b": 0.5,
+    "c": 1.0,
+    "expected": 50
+   },
+   {
+    "value": 100,
+    "b": 1.0,
+    "c": 0.9,
+    "expected": 89
+   },
+   {
+    "value": 10,
+    "b": 0.0,
+    "c": 1.0,
+    "expected": 0
+   },
+   {
+    "value": 10,
+    "b": -1.0,
+    "c": 1.0,
+    "expected": 10
+   },
+   {
+    "value": 10,
+    "b": null,
+    "c": null,
+    "expected": 10
+   },
+   {
+    "value": 1000,
+    "b": 1.0,
+    "c": 0.333,
+    "expected": 333
+   },
+   {
+    "value": 0,
+    "b": 1.0,
+    "c": 1.0,
+    "expected": 0
+   },
+   {
+    "value": 1000000000,
+    "b": 1.0,
+    "c": 1.0,
+    "expected": 1000000000
+   }
+  ],
+  "change_cost": [
+   {
+    "has_combo_or_partner": true,
+    "combo_cost_cached": 210,
+    "level_has_combos": true,
+    "combo_cost_lookup": -1,
+    "change_count": 0,
+    "base_change_cost": 10,
+    "price_scale": 1.0,
+    "fam_rule_change_mult": 1.0,
+    "expected": 210
+   },
+   {
+    "has_combo_or_partner": true,
+    "combo_cost_cached": -1,
+    "level_has_combos": true,
+    "combo_cost_lookup": 350,
+    "change_count": 3,
+    "base_change_cost": 10,
+    "price_scale": 1.0,
+    "fam_rule_change_mult": 1.0,
+    "expected": 350
+   },
+   {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": 210,
+    "level_has_combos": true,
+    "combo_cost_lookup": 210,
+    "change_count": 0,
+    "base_change_cost": 10,
+    "price_scale": 1.0,
+    "fam_rule_change_mult": 1.0,
+    "expected": 10
+   },
+   {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": -1,
+    "level_has_combos": true,
+    "combo_cost_lookup": -1,
+    "change_count": 2,
+    "base_change_cost": 20,
+    "price_scale": 0.5,
+    "fam_rule_change_mult": 1.5,
+    "expected": 45
+   },
+   {
+    "has_combo_or_partner": true,
+    "combo_cost_cached": -5,
+    "level_has_combos": true,
+    "combo_cost_lookup": -1,
+    "change_count": 0,
+    "base_change_cost": 10,
+    "price_scale": 1.0,
+    "fam_rule_change_mult": 1.0,
+    "expected": 0
+   }
+  ],
+  "reroll_cost": [
+   {
+    "base_cost": 10,
+    "change_count": 0,
+    "cache_epoch": 0,
+    "current_epoch": 1,
+    "cached_max": 0,
+    "free_count": 0,
+    "price_scale": 1.0,
+    "reroll_mult": 1.0,
+    "expected_cost": 0,
+    "expected_epoch": 1,
+ "expected_max": 0
+   },
+   {
+    "base_cost": 10,
+    "change_count": 1,
+    "cache_epoch": 1,
+    "current_epoch": 1,
+    "cached_max": 0,
+    "free_count": 0,
+    "price_scale": 1.0,
+    "reroll_mult": 1.0,
+    "expected_cost": 10,
+    "expected_epoch": 1,
+ "expected_max": 0
+   },
+   {
+    "base_cost": 10,
+    "change_count": 2,
+    "cache_epoch": 1,
+    "current_epoch": 1,
+    "cached_max": 1,
+    "free_count": 1,
+    "price_scale": 1.0,
+    "reroll_mult": 1.0,
+    "expected_cost": 0,
+    "expected_epoch": 1,
+ "expected_max": 1
+   },
+   {
+    "base_cost": 20,
+    "change_count": 3,
+    "cache_epoch": 5,
+    "current_epoch": 5,
+    "cached_max": 2,
+    "free_count": 0,
+    "price_scale": 0.5,
+    "reroll_mult": 1.5,
+    "expected_cost": 15,
+    "expected_epoch": 5,
+ "expected_max": 2
+   },
+   {
+    "base_cost": 20,
+    "change_count": 1,
+    "cache_epoch": 5,
+    "current_epoch": 5,
+    "cached_max": 2,
+    "free_count": 0,
+    "price_scale": 1.0,
+    "reroll_mult": 1.0,
+    "expected_cost": 0,
+    "expected_epoch": 5,
+ "expected_max": 1
+   },
+   {
+    "base_cost": 20,
+    "change_count": 2,
+    "cache_epoch": 4,
+    "current_epoch": 5,
+    "cached_max": 10,
+    "free_count": 0,
+    "price_scale": 1.0,
+    "reroll_mult": 1.0,
+    "expected_cost": 0,
+    "expected_epoch": 5,
+ "expected_max": 2
+   }
+  ],
+  "selector": [
+   {
+    "name": "single_rand0",
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 32767,
+     "rand15_single": 0
+    },
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": {},
+     "combo_weight_mult": {},
+     "combo_chance": 0.0
+    },
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "random_pair_combo": false,
+    "expected": {
+     "item_id": 1,
+     "partner_id": null,
+     "is_combo": false,
+     "combo_cost": -1
+    }
+   },
+   {
+    "name": "single_rand_high",
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 32767,
+     "rand15_single": 30000
+    },
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": {},
+     "combo_weight_mult": {},
+     "combo_chance": 0.0
+    },
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "random_pair_combo": false,
+    "expected": {
+     "item_id": 6,
+     "partner_id": null,
+     "is_combo": false,
+     "combo_cost": -1
+    }
+   },
+   {
+    "name": "combo_forced",
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    },
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": {},
+     "combo_weight_mult": {},
+     "combo_chance": 0.4
+    },
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "random_pair_combo": false,
+    "expected": {
+     "item_id": 1,
+     "partner_id": 3,
+     "is_combo": true,
+     "combo_cost": 210
+    }
+   },
+   {
+    "name": "combo_chance_success",
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 100,
+     "rand15_single": 0
+    },
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": {},
+     "combo_weight_mult": {},
+     "combo_chance": 0.4
+    },
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "random_pair_combo": false,
+    "expected": {
+     "item_id": 1,
+     "partner_id": 3,
+     "is_combo": true,
+     "combo_cost": 210
+    }
+   },
+   {
+    "name": "combo_chance_fail",
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 30000,
+     "rand15_single": 0
+    },
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": {},
+     "combo_weight_mult": {},
+     "combo_chance": 0.4
+    },
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "random_pair_combo": false,
+    "expected": {
+     "item_id": 1,
+     "partner_id": null,
+     "is_combo": false,
+     "combo_cost": -1
+    }
+   },
+   {
+    "name": "hard_ignore_alcohol",
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 32767,
+     "rand15_single": 0
+    },
+    "diff": {
+     "ignore_ids": [
+      6
+     ],
+     "item_weight_mult": {},
+     "combo_weight_mult": {},
+     "combo_chance": 0.0
+    },
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "random_pair_combo": false,
+    "expected": {
+     "item_id": 1,
+     "partner_id": null,
+     "is_combo": false,
+     "combo_cost": -1
+    }
+   },
+   {
+    "name": "random_pair_combo",
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    },
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": {},
+     "combo_weight_mult": {},
+     "combo_chance": 0.4
+    },
+    "fam_alcohol": 6,
+    "fam_alcohol_max": 12,
+    "random_pair_combo": true,
+    "expected": {
+     "item_id": 1,
+     "partner_id": null,
+     "is_combo": false,
+     "combo_cost": -1
+    }
+   }
+  ]
+ },
+ "open_blockers": [
+  {
+   "id": "blueprint_bodies",
+   "gap_indices": [
+    1,
+    8
+   ],
+   "detail": "Cooked Blueprint bytecode for BP_BT0000, GA_MainGame_*, GA_FamSkillEffect_*, animation object BPs and widgets not decompiled; only serialized data and native C++ handlers recovered.",
+   "next_probe": "Dump IoStore package bytecode or trace PC/PS4 runtime."
+  },
+  {
+   "id": "engine_media_flipbook",
+   "gap_indices": [
+    2
+   ],
+   "detail": "MediaPlayer/PaperZD/PaperFlipbook runtime and PS4 execution not verified.",
+   "next_probe": "Trace engine helpers 0x144cf5940/0x144d58ca0/0x144d590d0 and vtable +0x2e8/+0x2a0; run PS4 test."
+  },
+  {
+   "id": "chooser_execution",
+   "gap_indices": [
+    3,
+    16
+   ],
+   "detail": "Chooser evaluator self-tests pass (143 b17 vectors) but is not executed in Unreal/PS4 runtime.",
+   "next_probe": "Execute CT_MovieSource_Fam_V3 on PS4 and compare."
+  },
+  {
+   "id": "audio_voice",
+   "gap_indices": [
+    4,
+    15
+   ],
+   "detail": "Raw audio payloads absent; dialogue/Voice selection not decoded.",
+   "next_probe": "Extract SoundCue/Wave assets and decode voice subsystem."
+  },
+  {
+   "id": "deck_source",
+   "gap_indices": [
+    5,
+    17
+   ],
+   "detail": "DA_FamSkillItem_Deck has 20 empty slots; runtime deck population source unknown.",
+   "next_probe": "Trace BCS_SkillItemDeckDataAsset users."
+  },
+  {
+   "id": "callers_save",
+   "gap_indices": [
+    6,
+    9
+   ],
+   "detail": "Cut-in request trigger/caller and save persistence of active skills/table level not traced.",
+   "next_probe": "Xref cut-in request/PlayFamTrickCutIn callers and save fields."
+  },
+  {
+   "id": "periodic_animation_loop_curves",
+   "gap_indices": [
+    11,
+    12
+   ],
+   "detail": "23/62 media-backed DAs with UseMediaPlayerSetting and curve keyframe evaluation remain unresolved.",
+   "next_probe": "Inspect MP_MainGame_Fam_00/01 and FRichCurve xrefs."
+  },
+  {
+   "id": "fullscreen_movie_layer",
+   "gap_indices": [
+    14
+   ],
+   "detail": "Native PlayFullscreenMovie/T_FAM_RULE_CUTIN fullscreen layer handler and chroma-key ownership not isolated in p08.",
+   "next_probe": "Xref PlayFullscreenMovie command handler and T_FAM_RULE_CUTIN; verify chroma-key path on PS4/d11."
+  },
+  {
+   "id": "blueprint_rig_lipsync",
+   "gap_indices": [
+    18
+   ],
+   "detail": "BP_BT0000 rig construction, mouth/lip-sync sampling and DrinkerStatus transitions not decoded.",
+   "next_probe": "Dump BP_BT0000/DrinkerStatus functions and mouth-table playback callers."
+  },
+  {
+   "id": "blocking_timing",
+   "gap_indices": [
+    20
+   ],
+   "detail": "In-scene cut-in PlayFamTrickCutIn returns false and registers callback; 1.75s blocking semantics vs async sequencing not observed.",
+   "next_probe": "Trace callback 0x144d6be80 and sequence scheduler on runtime."
+  }
+ ]
+}

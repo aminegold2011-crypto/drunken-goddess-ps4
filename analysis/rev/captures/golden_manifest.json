@@ -1,0 +1,2360 @@
+{
+ "schema": "dgps4.golden_manifest/1",
+ "task": "p02",
+ "trace_schema": "dgps4.capture_trace/1",
+ "session": {
+  "host": "runnervm4wwbs",
+  "session_id": "2",
+  "user": "runneradmin",
+  "screen": [
+   1024,
+   768
+  ],
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_bytes": 151393064,
+  "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+  "renderer": "D3D11 WARP (Microsoft Hyper-V Video adapter, no GPU)",
+  "client_size": [
+   960,
+   540
+  ],
+  "trace_schema": "dgps4.capture_trace/1",
+  "raw_trace": "work/p02/out/trace.jsonl",
+  "raw_shots": 162,
+  "not_committed_note": "117 of the 162 raw screenshots are not committed to keep the branch compact; the full raw session remains on the capture runner and every committed record keeps its original trace seq/file."
+ },
+ "trace": {
+  "file": "trace.jsonl",
+  "sha256": "7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9",
+  "bytes": 305293,
+  "record_count": 1292,
+  "record_type_counts": {
+   "ctl_step": 339,
+   "input": 122,
+   "process_launch": 1,
+   "process_terminated": 1,
+   "screenshot": 162,
+   "session_start": 2,
+   "step_begin": 331,
+   "step_end": 331,
+   "step_result": 1,
+   "window_found": 1,
+   "window_positioned": 1
+  },
+  "first_ts_utc": "2026-12-30T01:03:13.853Z",
+  "last_ts_utc": "2026-12-30T02:07:37.705Z"
+ },
+ "env_file": "env.json",
+ "env": {
+  "schema": "dgps4.capture_env/1",
+  "captured_utc": "2026-12-30T01:03:13.615Z",
+  "host": "runnervm4wwbs",
+  "windows": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+  "pid": 5420,
+  "session_id": "2",
+  "user": "runneradmin",
+  "screen": [
+   1024,
+   768
+  ],
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_bytes": 151393064,
+  "game_args": "-windowed -ResX=960 -ResY=540 -d3d11 -AllowSoftwareRendering -nosplash",
+  "input_mode": "auto",
+  "trace_schema": "dgps4.capture_trace/1",
+  "max_shot_bytes": 1048576,
+  "agent_argv": [
+   "C:\\dgps4-a6\\repo\\tools\\rev\\capture\\dg_capture_interactive.py",
+   "--out",
+   "C:\\dgps4-a6\\work\\p02\\out",
+   "--ctl",
+   "C:\\dgps4-a6\\work\\p02\\ctl"
+  ]
+ },
+ "segments": [
+  {
+   "id": "boot_title",
+   "title": "Boot, logo video, language select, title screen",
+   "capture_count": 6,
+   "files": [
+    "shots/001_probe_01.png",
+    "shots/002_probe_02.png",
+    "shots/003_after_lang_confirm.png",
+    "shots/004_after_splash_wait.png",
+    "shots/005_after_splash_wait2.png",
+    "shots/006_video_05.png"
+   ]
+  },
+  {
+   "id": "title_settings",
+   "title": "Title Settings: General / Sound / Language",
+   "capture_count": 2,
+   "files": [
+    "shots/010_settings_from_title.png",
+    "shots/012_settings_language.png"
+   ]
+  },
+  {
+   "id": "newgame_intro",
+   "title": "New Game: difficulty, event-scene cutscene, Fam Soule intro, bar tutorial",
+   "capture_count": 5,
+   "files": [
+    "shots/014_after_newgame_click.png",
+    "shots/018_story_a1.png",
+    "shots/021_after_skip_story.png",
+    "shots/030_walk_03.png",
+    "shots/043_event_drink_a.png"
+   ]
+  },
+  {
+   "id": "bar_round",
+   "title": "Bar round gameplay: turn UI, deck/hand, Change, Lock In, drink choice, bust/puke",
+   "capture_count": 6,
+   "files": [
+    "shots/057_bar_idle_1.png",
+    "shots/058_bar_viewhand.png",
+    "shots/082_drink_viewstatus.png",
+    "shots/086_drink_choose_mid.png",
+    "shots/094_turn2_viewhand.png",
+    "shots/107_puke_wait1.png"
+   ]
+  },
+  {
+   "id": "result_screen",
+   "title": "Post-round result: level mechanic dialog and LEVEL result screen",
+   "capture_count": 2,
+   "files": [
+    "shots/118_after_fade.png",
+    "shots/121_after_level_ok2.png"
+   ]
+  },
+  {
+   "id": "pause_settings",
+   "title": "In-game pause menu, in-game Settings, return-to-title confirm",
+   "capture_count": 3,
+   "files": [
+    "shots/127_ingame_pause4.png",
+    "shots/129_ingame_settings2.png",
+    "shots/137_to_title_dlg_b.png"
+   ]
+  },
+  {
+   "id": "save_load",
+   "title": "Save/load: autosave toast, title Continue enabled, Continue load, Drunken Deception",
+   "capture_count": 4,
+   "files": [
+    "shots/139_title_after_save_b.png",
+    "shots/141_continue_load2.png",
+    "shots/142_continue_load3.png",
+    "shots/144_deception_click_b.png"
+   ]
+  },
+  {
+   "id": "search_mode",
+   "title": "Search branch: first-person exploration, Fam talk, Search bar drink",
+   "capture_count": 4,
+   "files": [
+    "shots/149_explore_w3.png",
+    "shots/152_search_talk_d1.png",
+    "shots/157_search_talk_c4.png",
+    "shots/162_search_bar_choose5.png"
+   ]
+  }
+ ],
+ "curated_screenshots": [
+  {
+   "order": 1,
+   "file": "shots/001_probe_01.png",
+   "segment": "boot_title",
+   "description": "Initial frame right after launch: pure black (game still starting; ~30 s until first drawn screen on WARP)",
+   "tag": "probe_01",
+   "trace_seq": 8,
+   "ts_utc": "2026-12-30T01:03:45.771Z",
+   "t_ms": 32399,
+   "width": 960,
+   "height": 540,
+   "bytes": 1586,
+   "sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+   "frame_sha256": "7b1fcc441fd6c2518b2a0f818b1982eba6287d23712be4a8c7c51e4b281f719b",
+   "stats": {
+    "mean_luma": 0.0,
+    "std_luma": 0.0,
+    "lit_ratio": 0.0,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 0,
+    "records": []
+   }
+  },
+  {
+   "order": 2,
+   "file": "shots/002_probe_02.png",
+   "segment": "boot_title",
+   "description": "Language select on first launch (15 language buttons, Confirm)",
+   "tag": "probe_02",
+   "trace_seq": 16,
+   "ts_utc": "2026-12-30T01:04:50.193Z",
+   "t_ms": 96823,
+   "width": 960,
+   "height": 540,
+   "bytes": 58166,
+   "sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95",
+   "frame_sha256": "56157290646e4a248da58a132539e14e4e03c4d5ce86bd4cd07e6142c142c62c",
+   "stats": {
+    "mean_luma": 7.634,
+    "std_luma": 31.26,
+    "lit_ratio": 0.06893,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 0,
+    "records": []
+   }
+  },
+  {
+   "order": 3,
+   "file": "shots/003_after_lang_confirm.png",
+   "segment": "boot_title",
+   "description": "Boot logo video frame 1: Alliance Arts splash with in-frame Skip button",
+   "tag": "after_lang_confirm",
+   "trace_seq": 28,
+   "ts_utc": "2026-12-30T01:05:36.382Z",
+   "t_ms": 143010,
+   "width": 960,
+   "height": 540,
+   "bytes": 69415,
+   "sha256": "ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829",
+   "frame_sha256": "3c05b11005a406a17315e342724b792289adcbd9fa1106b93af8974514535d58",
+   "stats": {
+    "mean_luma": 249.416,
+    "std_luma": 24.899,
+    "lit_ratio": 1.0,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 20,
+      "ts_utc": "2026-12-30T01:05:29.896Z",
+      "t_ms": 136524,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 120,
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 24,
+      "ts_utc": "2026-12-30T01:05:32.067Z",
+      "t_ms": 138695,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 120,
+      "mode": "sendinput",
+      "wait_ms": 2500
+     }
+    ]
+   }
+  },
+  {
+   "order": 4,
+   "file": "shots/004_after_splash_wait.png",
+   "segment": "boot_title",
+   "description": "Boot logo video frame 2: A Request from Hell's Bar (Anatomical liver artwork) with Skip button",
+   "tag": "after_splash_wait",
+   "trace_seq": 35,
+   "ts_utc": "2026-12-30T01:06:17.129Z",
+   "t_ms": 183758,
+   "width": 960,
+   "height": 540,
+   "bytes": 700732,
+   "sha256": "79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f",
+   "frame_sha256": "209a8f6897addc39c19eeb4145be3118cc32610a906bdd465e231901d5c3edd2",
+   "stats": {
+    "mean_luma": 61.28,
+    "std_luma": 59.416,
+    "lit_ratio": 0.58114,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 0,
+    "records": []
+   }
+  },
+  {
+   "order": 5,
+   "file": "shots/005_after_splash_wait2.png",
+   "segment": "boot_title",
+   "description": "Boot logo video frame 3: Drunken Goddess Reflux title logo with Skip button",
+   "tag": "after_splash_wait2",
+   "trace_seq": 42,
+   "ts_utc": "2026-12-30T01:06:23.736Z",
+   "t_ms": 190364,
+   "width": 960,
+   "height": 540,
+   "bytes": 478457,
+   "sha256": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6",
+   "frame_sha256": "7a41d11953a2d94a6e3ba605aec17cb2bb7ee1c701a230f968e67084faa1b0db",
+   "stats": {
+    "mean_luma": 23.795,
+    "std_luma": 30.018,
+    "lit_ratio": 0.1911,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 0,
+    "records": []
+   }
+  },
+  {
+   "order": 6,
+   "file": "shots/006_video_05.png",
+   "segment": "boot_title",
+   "description": "Title screen main menu (Ver.1.0.2): New Game, Continue (disabled), Settings, Quit Game, Delete Save Data (disabled)",
+   "tag": "video_05",
+   "trace_seq": 49,
+   "ts_utc": "2026-12-30T01:07:13.926Z",
+   "t_ms": 240554,
+   "width": 960,
+   "height": 540,
+   "bytes": 543313,
+   "sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
+   "frame_sha256": "ebc4abda41c6ba461370abe8820fcdb65e1448f223a1019a37080338dca64b01",
+   "stats": {
+    "mean_luma": 39.038,
+    "std_luma": 34.186,
+    "lit_ratio": 0.64988,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 0,
+    "records": []
+   }
+  },
+  {
+   "order": 7,
+   "file": "shots/010_settings_from_title.png",
+   "segment": "title_settings",
+   "description": "Title Settings -> General Settings tab (Graphics Quality LOW, Display BORDERLESS, Resolution 960x720, Frame Rate 30FPS, Special Effects On, Text Speed Normal, Camera Sensitivity 30, Invert Camera Off, Exploration FOV 80, Movement Speed 100%, Keyboard QWERTY)",
+   "tag": "settings_from_title",
+   "trace_seq": 78,
+   "ts_utc": "2026-12-30T01:08:33.117Z",
+   "t_ms": 319745,
+   "width": 960,
+   "height": 540,
+   "bytes": 351579,
+   "sha256": "2caae3dc1d0bef80d9aecdc765f21937298de64fcb4a63acd78dc487a1662faa",
+   "frame_sha256": "1fa7d27365cf408115f758dd039a7641f9cd80503d3b27122a69ffdd52375b80",
+   "stats": {
+    "mean_luma": 34.507,
+    "std_luma": 45.605,
+    "lit_ratio": 0.42664,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 74,
+      "ts_utc": "2026-12-30T01:08:28.124Z",
+      "t_ms": 314767,
+      "action": "mouse",
+      "x": 479,
+      "y": 387,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     }
+    ]
+   }
+  },
+  {
+   "order": 8,
+   "file": "shots/012_settings_language.png",
+   "segment": "title_settings",
+   "description": "Title Settings -> Language Settings tab (15 languages; English selected)",
+   "tag": "settings_language",
+   "trace_seq": 94,
+   "ts_utc": "2026-12-30T01:09:15.155Z",
+   "t_ms": 361784,
+   "width": 960,
+   "height": 540,
+   "bytes": 406912,
+   "sha256": "1912b7ed80a5b3efde27ce688624f2d8d336dc62682977e78137651858e7f980",
+   "frame_sha256": "0b3903149be18e6bf3aae64fa9962fc2c2602dd36f0046f04e7ed23d21792290",
+   "stats": {
+    "mean_luma": 40.888,
+    "std_luma": 39.643,
+    "lit_ratio": 0.59152,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 82,
+      "ts_utc": "2026-12-30T01:09:04.525Z",
+      "t_ms": 351154,
+      "action": "mouse",
+      "x": 479,
+      "y": 157,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 90,
+      "ts_utc": "2026-12-30T01:09:08.856Z",
+      "t_ms": 355484,
+      "action": "mouse",
+      "x": 744,
+      "y": 157,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     }
+    ]
+   }
+  },
+  {
+   "order": 9,
+   "file": "shots/014_after_newgame_click.png",
+   "segment": "newgame_intro",
+   "description": "New Game -> difficulty select (Straight selected, Strong option, Confirm/Back; starting stats 100, LEVEL 1/20, 0/30, Max Intoxication 15, Lives 0, Starting Hand Size 0, Max Hand Size 2)",
+   "tag": "after_newgame_click",
+   "trace_seq": 110,
+   "ts_utc": "2026-12-30T01:10:34.103Z",
+   "t_ms": 440732,
+   "width": 960,
+   "height": 540,
+   "bytes": 415002,
+   "sha256": "053695d08f28d139df418db50fa69cf38f1473631b04df27884a2d6a876a8d4a",
+   "frame_sha256": "c11238d69022edc41a8a6ecc461ad32d675c0a48b455a1a3b9cab4a0cbbe9477",
+   "stats": {
+    "mean_luma": 34.494,
+    "std_luma": 43.201,
+    "lit_ratio": 0.48253,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 98,
+      "ts_utc": "2026-12-30T01:09:17.456Z",
+      "t_ms": 364084,
+      "action": "mouse",
+      "x": 811,
+      "y": 449,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     },
+     {
+      "seq": 106,
+      "ts_utc": "2026-12-30T01:10:28.727Z",
+      "t_ms": 435357,
+      "action": "mouse",
+      "x": 479,
+      "y": 322,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 3000
+     }
+    ]
+   }
+  },
+  {
+   "order": 10,
+   "file": "shots/018_story_a1.png",
+   "segment": "newgame_intro",
+   "description": "Event-scene cutscene: black quote screen with typewriter text (Abandon all despair, ye who e...) and Skip button",
+   "tag": "story_a1",
+   "trace_seq": 140,
+   "ts_utc": "2026-12-30T01:12:12.279Z",
+   "t_ms": 538924,
+   "width": 960,
+   "height": 540,
+   "bytes": 321842,
+   "sha256": "1cb2d76348315f49d6b2b80952f3c1638a94e16d7402e462238441730f6a715d",
+   "frame_sha256": "c19d1ac7d5ea210b714c15d80f233e0f2507d48097e7b4ad66315f9e3d650962",
+   "stats": {
+    "mean_luma": 21.76,
+    "std_luma": 32.395,
+    "lit_ratio": 0.30778,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 121,
+      "ts_utc": "2026-12-30T01:11:39.794Z",
+      "t_ms": 506422,
+      "action": "mouse",
+      "x": 461,
+      "y": 425,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 3500
+     },
+     {
+      "seq": 136,
+      "ts_utc": "2026-12-30T01:12:08.924Z",
+      "t_ms": 535552,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     }
+    ]
+   }
+  },
+  {
+   "order": 11,
+   "file": "shots/021_after_skip_story.png",
+   "segment": "newgame_intro",
+   "description": "Event-scene dialogue with character CG and typewriter text + Skip button",
+   "tag": "after_skip_story",
+   "trace_seq": 164,
+   "ts_utc": "2026-12-30T01:12:37.575Z",
+   "t_ms": 564203,
+   "width": 960,
+   "height": 540,
+   "bytes": 112072,
+   "sha256": "1409dc1080bab05096595f5fe9875fd01422dd5e5a42ff1e969f7ef565d629d5",
+   "frame_sha256": "25674c442f1c99baeb80a05dd9531cc561466c4b5498eb01cc80939f9bd07581",
+   "stats": {
+    "mean_luma": 8.868,
+    "std_luma": 28.615,
+    "lit_ratio": 0.09313,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 3,
+    "records": [
+     {
+      "seq": 144,
+      "ts_utc": "2026-12-30T01:12:12.545Z",
+      "t_ms": 539173,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     },
+     {
+      "seq": 152,
+      "ts_utc": "2026-12-30T01:12:16.155Z",
+      "t_ms": 542783,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     },
+     {
+      "seq": 160,
+      "ts_utc": "2026-12-30T01:12:33.329Z",
+      "t_ms": 559957,
+      "action": "mouse",
+      "x": 815,
+      "y": 441,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 3000
+     }
+    ]
+   }
+  },
+  {
+   "order": 12,
+   "file": "shots/030_walk_03.png",
+   "segment": "newgame_intro",
+   "description": "Fam Soule intro dialogue (demon of drink) in the bar",
+   "tag": "walk_03",
+   "trace_seq": 228,
+   "ts_utc": "2026-12-30T01:14:50.794Z",
+   "t_ms": 697422,
+   "width": 960,
+   "height": 540,
+   "bytes": 841169,
+   "sha256": "6c702838fbdf4a4164d6dc038a7a7805c448271bfa8a4ecae3a4ff7fa2d93800",
+   "frame_sha256": "afd4693b9c78608f8798acb1173cde5e02b7dc09e3f924fba6e28dba85c30f4f",
+   "stats": {
+    "mean_luma": 62.512,
+    "std_luma": 56.353,
+    "lit_ratio": 0.66741,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 7,
+    "records": [
+     {
+      "seq": 175,
+      "ts_utc": "2026-12-30T01:12:54.016Z",
+      "t_ms": 580645,
+      "action": "mouse",
+      "x": 479,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 4000
+     },
+     {
+      "seq": 190,
+      "ts_utc": "2026-12-30T01:13:23.733Z",
+      "t_ms": 610362,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 198,
+      "ts_utc": "2026-12-30T01:13:28.768Z",
+      "t_ms": 615396,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 206,
+      "ts_utc": "2026-12-30T01:13:33.842Z",
+      "t_ms": 620470,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 213,
+      "ts_utc": "2026-12-30T01:14:07.700Z",
+      "t_ms": 654328,
+      "action": "hold",
+      "key": "W",
+      "vk": 87,
+      "scan": 17,
+      "hold_ms": 1800,
+      "mode": "sendinput"
+     },
+     {
+      "seq": 219,
+      "ts_utc": "2026-12-30T01:14:12.829Z",
+      "t_ms": 659499,
+      "action": "hold",
+      "key": "W",
+      "vk": 87,
+      "scan": 17,
+      "hold_ms": 1500,
+      "mode": "sendinput"
+     },
+     {
+      "seq": 225,
+      "ts_utc": "2026-12-30T01:14:46.837Z",
+      "t_ms": 693466,
+      "action": "hold",
+      "key": "W",
+      "vk": 87,
+      "scan": 17,
+      "hold_ms": 1600,
+      "mode": "sendinput"
+     }
+    ]
+   }
+  },
+  {
+   "order": 13,
+   "file": "shots/043_event_drink_a.png",
+   "segment": "newgame_intro",
+   "description": "Bar tutorial drink event: Femme holds a glass, Choose button under the bar",
+   "tag": "event_drink_a",
+   "trace_seq": 327,
+   "ts_utc": "2026-12-30T01:17:53.420Z",
+   "t_ms": 880048,
+   "width": 960,
+   "height": 540,
+   "bytes": 526346,
+   "sha256": "8410e2b4c3460919061a0c158262c29be58717d1de050b763d7e2710e75bf012",
+   "frame_sha256": "cf63422f5f2a471156869985a5bc7a4dbcd31cce0b47dfc3115929aa6a1e8dc9",
+   "stats": {
+    "mean_luma": 53.918,
+    "std_luma": 63.134,
+    "lit_ratio": 0.56516,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 10,
+    "records": [
+     {
+      "seq": 231,
+      "ts_utc": "2026-12-30T01:14:52.503Z",
+      "t_ms": 699132,
+      "action": "hold",
+      "key": "W",
+      "vk": 87,
+      "scan": 17,
+      "hold_ms": 1600,
+      "mode": "sendinput"
+     },
+     {
+      "seq": 238,
+      "ts_utc": "2026-12-30T01:15:29.641Z",
+      "t_ms": 736269,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 246,
+      "ts_utc": "2026-12-30T01:15:35.487Z",
+      "t_ms": 742121,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 254,
+      "ts_utc": "2026-12-30T01:15:40.830Z",
+      "t_ms": 747459,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 262,
+      "ts_utc": "2026-12-30T01:15:44.721Z",
+      "t_ms": 751349,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 270,
+      "ts_utc": "2026-12-30T01:16:07.457Z",
+      "t_ms": 774085,
+      "action": "mouse",
+      "x": 479,
+      "y": 479,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2200
+     },
+     {
+      "seq": 285,
+      "ts_utc": "2026-12-30T01:16:36.017Z",
+      "t_ms": 802645,
+      "action": "mouse",
+      "x": 479,
+      "y": 360,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 293,
+      "ts_utc": "2026-12-30T01:16:41.376Z",
+      "t_ms": 808004,
+      "action": "mouse",
+      "x": 479,
+      "y": 290,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 308,
+      "ts_utc": "2026-12-30T01:17:14.345Z",
+      "t_ms": 840976,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     },
+     {
+      "seq": 316,
+      "ts_utc": "2026-12-30T01:17:18.473Z",
+      "t_ms": 845102,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     }
+    ]
+   }
+  },
+  {
+   "order": 14,
+   "file": "shots/057_bar_idle_1.png",
+   "segment": "bar_round",
+   "description": "Bar round Level 1 Round 1 TURN 1: Fam Soule on swing with 3 bottles (5 1 1), FEMME 0/6 vs YOU 0/15 scoreboard, Challenge Bonus panel (Base Score 7, Type Bonus x1.5, House Special 0, +10), Change (pink, bottom-left), View Hand, Lock In (bottom-right)",
+   "tag": "bar_idle_1",
+   "trace_seq": 465,
+   "ts_utc": "2026-12-30T01:22:30.676Z",
+   "t_ms": 1157304,
+   "width": 960,
+   "height": 540,
+   "bytes": 718784,
+   "sha256": "d60cbdb9dd69fc0286256bc49845b799efe33178846e99170f217855d34e3b10",
+   "frame_sha256": "5e8dd52e898d74d5ac02d78ececba27087734fc96bf9f473c00afb39adf926fe",
+   "stats": {
+    "mean_luma": 67.746,
+    "std_luma": 66.431,
+    "lit_ratio": 0.6831,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 16,
+    "records": [
+     {
+      "seq": 338,
+      "ts_utc": "2026-12-30T01:18:19.770Z",
+      "t_ms": 906398,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 342,
+      "ts_utc": "2026-12-30T01:18:21.507Z",
+      "t_ms": 908135,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 346,
+      "ts_utc": "2026-12-30T01:18:23.329Z",
+      "t_ms": 909961,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 354,
+      "ts_utc": "2026-12-30T01:18:26.983Z",
+      "t_ms": 913612,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 358,
+      "ts_utc": "2026-12-30T01:18:28.816Z",
+      "t_ms": 915445,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 362,
+      "ts_utc": "2026-12-30T01:18:30.529Z",
+      "t_ms": 917158,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 370,
+      "ts_utc": "2026-12-30T01:18:56.049Z",
+      "t_ms": 942677,
+      "action": "mouse",
+      "x": 815,
+      "y": 441,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 385,
+      "ts_utc": "2026-12-30T01:19:26.976Z",
+      "t_ms": 973635,
+      "action": "mouse",
+      "x": 479,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 3000
+     },
+     {
+      "seq": 400,
+      "ts_utc": "2026-12-30T01:20:37.641Z",
+      "t_ms": 1044270,
+      "action": "mouse",
+      "x": 110,
+      "y": 447,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2800
+     },
+     {
+      "seq": 415,
+      "ts_utc": "2026-12-30T01:21:11.620Z",
+      "t_ms": 1078248,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1400
+     },
+     {
+      "seq": 419,
+      "ts_utc": "2026-12-30T01:21:13.328Z",
+      "t_ms": 1079956,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1400
+     },
+     {
+      "seq": 423,
+      "ts_utc": "2026-12-30T01:21:15.029Z",
+      "t_ms": 1081657,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1400
+     },
+     {
+      "seq": 431,
+      "ts_utc": "2026-12-30T01:21:18.773Z",
+      "t_ms": 1085401,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1400
+     },
+     {
+      "seq": 435,
+      "ts_utc": "2026-12-30T01:21:20.584Z",
+      "t_ms": 1087213,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1400
+     },
+     {
+      "seq": 439,
+      "ts_utc": "2026-12-30T01:21:22.262Z",
+      "t_ms": 1088900,
+      "action": "mouse",
+      "x": 480,
+      "y": 480,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1400
+     },
+     {
+      "seq": 447,
+      "ts_utc": "2026-12-30T01:21:52.922Z",
+      "t_ms": 1119550,
+      "action": "mouse",
+      "x": 479,
+      "y": 363,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     }
+    ]
+   }
+  },
+  {
+   "order": 15,
+   "file": "shots/058_bar_viewhand.png",
+   "segment": "bar_round",
+   "description": "Bar round: View Hand overlay showing face-down hand/deck cards over the table",
+   "tag": "bar_viewhand",
+   "trace_seq": 473,
+   "ts_utc": "2026-12-30T01:22:34.199Z",
+   "t_ms": 1160827,
+   "width": 960,
+   "height": 540,
+   "bytes": 713353,
+   "sha256": "df1e5abd02bf3abda99a76abdb6ad4e79abddeadaa540ab7b49995939f2d72cb",
+   "frame_sha256": "089a563ee2d7ae6192e3112d9cb8c55e1af45363099870bac9f4f9a55d62fd6d",
+   "stats": {
+    "mean_luma": 68.177,
+    "std_luma": 67.259,
+    "lit_ratio": 0.67198,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 469,
+      "ts_utc": "2026-12-30T01:22:30.901Z",
+      "t_ms": 1157529,
+      "action": "mouse",
+      "x": 855,
+      "y": 265,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     }
+    ]
+   }
+  },
+  {
+   "order": 16,
+   "file": "shots/082_drink_viewstatus.png",
+   "segment": "bar_round",
+   "description": "Drink choice screen: 3 glasses marked with ? and View Status button at right",
+   "tag": "drink_viewstatus",
+   "trace_seq": 661,
+   "ts_utc": "2026-12-30T01:29:46.845Z",
+   "t_ms": 1593475,
+   "width": 960,
+   "height": 540,
+   "bytes": 779416,
+   "sha256": "6fc106f78f80f074877ed34dac6503cc4838bd0081e1d1e408c777848b019492",
+   "frame_sha256": "825dc4276da2b63538ce7b332b15da00940d59bbaaa7e3f37eb412b40c293e14",
+   "stats": {
+    "mean_luma": 51.355,
+    "std_luma": 54.078,
+    "lit_ratio": 0.60693,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 20,
+    "records": [
+     {
+      "seq": 477,
+      "ts_utc": "2026-12-30T01:23:01.014Z",
+      "t_ms": 1187642,
+      "action": "mouse",
+      "x": 680,
+      "y": 323,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 485,
+      "ts_utc": "2026-12-30T01:23:05.479Z",
+      "t_ms": 1192107,
+      "action": "mouse",
+      "x": 110,
+      "y": 432,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 493,
+      "ts_utc": "2026-12-30T01:23:51.493Z",
+      "t_ms": 1238121,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 100,
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 501,
+      "ts_utc": "2026-12-30T01:23:55.818Z",
+      "t_ms": 1242447,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 509,
+      "ts_utc": "2026-12-30T01:24:28.551Z",
+      "t_ms": 1275179,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1200
+     },
+     {
+      "seq": 517,
+      "ts_utc": "2026-12-30T01:24:31.962Z",
+      "t_ms": 1278590,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1200
+     },
+     {
+      "seq": 525,
+      "ts_utc": "2026-12-30T01:24:35.624Z",
+      "t_ms": 1282252,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1200
+     },
+     {
+      "seq": 533,
+      "ts_utc": "2026-12-30T01:24:39.066Z",
+      "t_ms": 1285694,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1200
+     },
+     {
+      "seq": 541,
+      "ts_utc": "2026-12-30T01:25:21.319Z",
+      "t_ms": 1327948,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 549,
+      "ts_utc": "2026-12-30T01:25:25.605Z",
+      "t_ms": 1332234,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 557,
+      "ts_utc": "2026-12-30T01:25:29.537Z",
+      "t_ms": 1336165,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 565,
+      "ts_utc": "2026-12-30T01:25:33.471Z",
+      "t_ms": 1340099,
+      "action": "key",
+      "key": "ENTER",
+      "vk": 13,
+      "scan": 28,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 573,
+      "ts_utc": "2026-12-30T01:26:10.115Z",
+      "t_ms": 1376743,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 581,
+      "ts_utc": "2026-12-30T01:26:14.148Z",
+      "t_ms": 1380776,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 589,
+      "ts_utc": "2026-12-30T01:26:18.608Z",
+      "t_ms": 1385236,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 604,
+      "ts_utc": "2026-12-30T01:27:06.069Z",
+      "t_ms": 1432697,
+      "action": "mouse",
+      "x": 150,
+      "y": 200,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     },
+     {
+      "seq": 612,
+      "ts_utc": "2026-12-30T01:27:10.271Z",
+      "t_ms": 1436899,
+      "action": "key",
+      "key": "SPACE",
+      "vk": 32,
+      "scan": 57,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 2000
+     },
+     {
+      "seq": 627,
+      "ts_utc": "2026-12-30T01:27:58.040Z",
+      "t_ms": 1484669,
+      "action": "mouse",
+      "x": 870,
+      "y": 441,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 642,
+      "ts_utc": "2026-12-30T01:28:44.100Z",
+      "t_ms": 1530731,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 657,
+      "ts_utc": "2026-12-30T01:29:42.760Z",
+      "t_ms": 1589389,
+      "action": "mouse",
+      "x": 872,
+      "y": 307,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     }
+    ]
+   }
+  },
+  {
+   "order": 17,
+   "file": "shots/086_drink_choose_mid.png",
+   "segment": "bar_round",
+   "description": "Drink choice close-up: three pink glasses with ? icons, Choose button, FEMME 0/6 vs YOU 0/15 board",
+   "tag": "drink_choose_mid",
+   "trace_seq": 693,
+   "ts_utc": "2026-12-30T01:31:30.706Z",
+   "t_ms": 1697335,
+   "width": 960,
+   "height": 540,
+   "bytes": 748877,
+   "sha256": "1a74a2e13eff49accaedfaea8c9bad9752813c5d0bb935cdf531d42ac77849f0",
+   "frame_sha256": "a7ef620288d45ed0b96196caedb7eb809794c8b665cabc792b41c2cdf7ee9bd6",
+   "stats": {
+    "mean_luma": 54.497,
+    "std_luma": 60.147,
+    "lit_ratio": 0.54581,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 4,
+    "records": [
+     {
+      "seq": 665,
+      "ts_utc": "2026-12-30T01:30:25.746Z",
+      "t_ms": 1632375,
+      "action": "mouse",
+      "x": 480,
+      "y": 365,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 673,
+      "ts_utc": "2026-12-30T01:30:30.731Z",
+      "t_ms": 1637359,
+      "action": "mouse",
+      "x": 480,
+      "y": 285,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 681,
+      "ts_utc": "2026-12-30T01:31:20.439Z",
+      "t_ms": 1687067,
+      "action": "mouse",
+      "x": 806,
+      "y": 494,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 689,
+      "ts_utc": "2026-12-30T01:31:26.245Z",
+      "t_ms": 1692874,
+      "action": "mouse",
+      "x": 480,
+      "y": 360,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     }
+    ]
+   }
+  },
+  {
+   "order": 18,
+   "file": "shots/094_turn2_viewhand.png",
+   "segment": "bar_round",
+   "description": "Turn 2 View Hand: revealed deck/skill card Drunken Deception (face-up card art at bottom), FEMME 1/6 vs YOU 1/15",
+   "tag": "turn2_viewhand",
+   "trace_seq": 756,
+   "ts_utc": "2026-12-30T01:35:08.127Z",
+   "t_ms": 1914755,
+   "width": 960,
+   "height": 540,
+   "bytes": 844983,
+   "sha256": "51e97806681f2e8f8a065d2b3ec989f4929eeb75e7efde64e178a4b4642a9afa",
+   "frame_sha256": "dac25bc469577818eef5805236cdc60739f289746c31fbb28c37f5dec3f7c1f3",
+   "stats": {
+    "mean_luma": 55.604,
+    "std_luma": 58.966,
+    "lit_ratio": 0.58461,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 4,
+    "records": [
+     {
+      "seq": 697,
+      "ts_utc": "2026-12-30T01:32:13.924Z",
+      "t_ms": 1740552,
+      "action": "mouse",
+      "x": 480,
+      "y": 285,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 712,
+      "ts_utc": "2026-12-30T01:33:14.435Z",
+      "t_ms": 1801064,
+      "action": "mouse",
+      "x": 480,
+      "y": 360,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1200
+     },
+     {
+      "seq": 716,
+      "ts_utc": "2026-12-30T01:33:16.154Z",
+      "t_ms": 1802790,
+      "action": "mouse",
+      "x": 480,
+      "y": 479,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 752,
+      "ts_utc": "2026-12-30T01:35:04.207Z",
+      "t_ms": 1910835,
+      "action": "mouse",
+      "x": 860,
+      "y": 265,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     }
+    ]
+   }
+  },
+  {
+   "order": 19,
+   "file": "shots/107_puke_wait1.png",
+   "segment": "bar_round",
+   "description": "Bust / puke sequence after over-drinking (turn 3)",
+   "tag": "puke_wait1",
+   "trace_seq": 854,
+   "ts_utc": "2026-12-30T01:41:55.891Z",
+   "t_ms": 2322519,
+   "width": 960,
+   "height": 540,
+   "bytes": 783336,
+   "sha256": "ce90a552471d99bae05f7d343055614f1224e33a62021180d744289dc9c8642e",
+   "frame_sha256": "068c33f035d0f1b1b148640a2f2e341781bca2ddf650d8188d7dc573147ee745",
+   "stats": {
+    "mean_luma": 53.884,
+    "std_luma": 60.857,
+    "lit_ratio": 0.54052,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 7,
+    "records": [
+     {
+      "seq": 767,
+      "ts_utc": "2026-12-30T01:35:48.036Z",
+      "t_ms": 1954664,
+      "action": "mouse",
+      "x": 812,
+      "y": 449,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 782,
+      "ts_utc": "2026-12-30T01:36:26.108Z",
+      "t_ms": 1992736,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 797,
+      "ts_utc": "2026-12-30T01:37:37.656Z",
+      "t_ms": 2064284,
+      "action": "mouse",
+      "x": 860,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 805,
+      "ts_utc": "2026-12-30T01:38:38.422Z",
+      "t_ms": 2125057,
+      "action": "mouse",
+      "x": 480,
+      "y": 245,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1500
+     },
+     {
+      "seq": 813,
+      "ts_utc": "2026-12-30T01:38:43.151Z",
+      "t_ms": 2129779,
+      "action": "mouse",
+      "x": 865,
+      "y": 415,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 821,
+      "ts_utc": "2026-12-30T01:39:42.557Z",
+      "t_ms": 2189186,
+      "action": "mouse",
+      "x": 480,
+      "y": 355,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1200
+     },
+     {
+      "seq": 829,
+      "ts_utc": "2026-12-30T01:39:46.537Z",
+      "t_ms": 2193166,
+      "action": "mouse",
+      "x": 480,
+      "y": 479,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 3000
+     }
+    ]
+   }
+  },
+  {
+   "order": 20,
+   "file": "shots/118_after_fade.png",
+   "segment": "result_screen",
+   "description": "Post-round level mechanic tutorial dialog: The Intoxication you build up from drinking is your experience... OK/LEVEL",
+   "tag": "after_fade",
+   "trace_seq": 952,
+   "ts_utc": "2026-12-30T01:46:31.481Z",
+   "t_ms": 2598109,
+   "width": 960,
+   "height": 540,
+   "bytes": 174067,
+   "sha256": "61ec609e7319d26db5d8e887beb1929e22680f3003d2b9635d33dc169eae6d98",
+   "frame_sha256": "315b745093fb41f526446073b7fe48a32aae63d6bfcde8ee11e861bb2b6df1ba",
+   "stats": {
+    "mean_luma": 12.164,
+    "std_luma": 32.607,
+    "lit_ratio": 0.12387,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 12,
+    "records": [
+     {
+      "seq": 858,
+      "ts_utc": "2026-12-30T01:41:56.326Z",
+      "t_ms": 2322954,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 866,
+      "ts_utc": "2026-12-30T01:42:37.520Z",
+      "t_ms": 2364149,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 874,
+      "ts_utc": "2026-12-30T01:42:40.671Z",
+      "t_ms": 2367299,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 882,
+      "ts_utc": "2026-12-30T01:42:44.710Z",
+      "t_ms": 2371338,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 890,
+      "ts_utc": "2026-12-30T01:42:49.172Z",
+      "t_ms": 2375800,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1800
+     },
+     {
+      "seq": 898,
+      "ts_utc": "2026-12-30T01:43:58.093Z",
+      "t_ms": 2444721,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2200
+     },
+     {
+      "seq": 913,
+      "ts_utc": "2026-12-30T01:45:14.742Z",
+      "t_ms": 2521371,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 917,
+      "ts_utc": "2026-12-30T01:45:16.855Z",
+      "t_ms": 2523484,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 925,
+      "ts_utc": "2026-12-30T01:45:22.808Z",
+      "t_ms": 2529436,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 929,
+      "ts_utc": "2026-12-30T01:45:24.846Z",
+      "t_ms": 2531475,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 937,
+      "ts_utc": "2026-12-30T01:45:29.085Z",
+      "t_ms": 2535713,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 941,
+      "ts_utc": "2026-12-30T01:45:31.134Z",
+      "t_ms": 2537776,
+      "action": "mouse",
+      "x": 480,
+      "y": 430,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     }
+    ]
+   }
+  },
+  {
+   "order": 21,
+   "file": "shots/121_after_level_ok2.png",
+   "segment": "result_screen",
+   "description": "Result / LEVEL screen: LEVEL 1/20, 6/30 progress, Max Intoxication 15, Starting Hand Size 00, Max Hand Size 02, Lives (number of candles) 00, OK button",
+   "tag": "after_level_ok2",
+   "trace_seq": 974,
+   "ts_utc": "2026-12-30T01:47:35.675Z",
+   "t_ms": 2662304,
+   "width": 960,
+   "height": 540,
+   "bytes": 225631,
+   "sha256": "f3c64c477abfc2ab846bb71a0a3d648e80fc32e6096da4e188a20f1c04c69683",
+   "frame_sha256": "c45716dc4e19222adcf708473b1bb27a383f1fc3829d062362bbc2b17b1b15e9",
+   "stats": {
+    "mean_luma": 17.114,
+    "std_luma": 31.199,
+    "lit_ratio": 0.26858,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 963,
+      "ts_utc": "2026-12-30T01:47:28.427Z",
+      "t_ms": 2655055,
+      "action": "mouse",
+      "x": 479,
+      "y": 361,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     }
+    ]
+   }
+  },
+  {
+   "order": 22,
+   "file": "shots/127_ingame_pause4.png",
+   "segment": "pause_settings",
+   "description": "In-game pause menu: Drunken Deception, Settings, Title Screen, Quit Game, Back; stats 84, 6/30, LEVEL 1, Level 1 Round 2",
+   "tag": "ingame_pause4",
+   "trace_seq": 1018,
+   "ts_utc": "2026-12-30T01:49:46.459Z",
+   "t_ms": 2793087,
+   "width": 960,
+   "height": 540,
+   "bytes": 424939,
+   "sha256": "adb42c5c3869806f4c76e5765707fc5c0858ab899732843c238d25637a4e47d3",
+   "frame_sha256": "5e69096fa0c7bbd1bd97928e2c9314f302fe339cada92a85d9cf90a5e8334a18",
+   "stats": {
+    "mean_luma": 40.713,
+    "std_luma": 44.106,
+    "lit_ratio": 0.57154,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 978,
+      "ts_utc": "2026-12-30T01:48:40.483Z",
+      "t_ms": 2727111,
+      "action": "mouse",
+      "x": 479,
+      "y": 367,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 993,
+      "ts_utc": "2026-12-30T01:49:18.104Z",
+      "t_ms": 2764732,
+      "action": "key",
+      "key": "ESC",
+      "vk": 27,
+      "scan": 1,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 1500
+     }
+    ]
+   }
+  },
+  {
+   "order": 23,
+   "file": "shots/129_ingame_settings2.png",
+   "segment": "pause_settings",
+   "description": "In-game Settings -> General Settings tab (same options as title settings)",
+   "tag": "ingame_settings2",
+   "trace_seq": 1033,
+   "ts_utc": "2026-12-30T01:50:08.090Z",
+   "t_ms": 2814719,
+   "width": 960,
+   "height": 540,
+   "bytes": 364141,
+   "sha256": "ce47b5be797a127ad1a9c89e902e170f1002c1b3198f4d02a4c167b02e58b612",
+   "frame_sha256": "e3323caa6d5cd7ac7e4d118f25c55d1c34589ac341571deaecdbf8f28e5cf264",
+   "stats": {
+    "mean_luma": 34.258,
+    "std_luma": 45.3,
+    "lit_ratio": 0.42791,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 1022,
+      "ts_utc": "2026-12-30T01:50:00.508Z",
+      "t_ms": 2807136,
+      "action": "mouse",
+      "x": 640,
+      "y": 263,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2200
+     }
+    ]
+   }
+  },
+  {
+   "order": 24,
+   "file": "shots/137_to_title_dlg_b.png",
+   "segment": "pause_settings",
+   "description": "Return to title screen? confirmation: 'The current round will not be saved.' YES / NO",
+   "tag": "to_title_dlg_b",
+   "trace_seq": 1095,
+   "ts_utc": "2026-12-30T01:54:12.083Z",
+   "t_ms": 3058711,
+   "width": 960,
+   "height": 540,
+   "bytes": 175469,
+   "sha256": "7ebafdd1e276025ddfc72ec6758be4091b0d61db326500f1bc184e67d8099adf",
+   "frame_sha256": "28661543ef8cff0c9e4a28d26f9e40ccf11ca8374481e6e841864476cf263508",
+   "stats": {
+    "mean_luma": 12.267,
+    "std_luma": 31.422,
+    "lit_ratio": 0.11106,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 6,
+    "records": [
+     {
+      "seq": 1037,
+      "ts_utc": "2026-12-30T01:50:23.166Z",
+      "t_ms": 2829794,
+      "action": "mouse",
+      "x": 480,
+      "y": 155,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 1045,
+      "ts_utc": "2026-12-30T01:50:26.722Z",
+      "t_ms": 2833350,
+      "action": "mouse",
+      "x": 750,
+      "y": 155,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 1053,
+      "ts_utc": "2026-12-30T01:50:30.640Z",
+      "t_ms": 2837268,
+      "action": "mouse",
+      "x": 810,
+      "y": 450,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 1061,
+      "ts_utc": "2026-12-30T01:50:52.767Z",
+      "t_ms": 2859395,
+      "action": "mouse",
+      "x": 810,
+      "y": 450,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 1076,
+      "ts_utc": "2026-12-30T01:53:58.230Z",
+      "t_ms": 3044858,
+      "action": "key",
+      "key": "ESC",
+      "vk": 27,
+      "scan": 1,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 3000
+     },
+     {
+      "seq": 1084,
+      "ts_utc": "2026-12-30T01:54:03.400Z",
+      "t_ms": 3050038,
+      "action": "mouse",
+      "x": 640,
+      "y": 322,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 3000
+     }
+    ]
+   }
+  },
+  {
+   "order": 25,
+   "file": "shots/139_title_after_save_b.png",
+   "segment": "save_load",
+   "description": "Title screen after autosave: Continue button now enabled (magenta) and Delete Save Data enabled",
+   "tag": "title_after_save_b",
+   "trace_seq": 1110,
+   "ts_utc": "2026-12-30T01:54:53.843Z",
+   "t_ms": 3100471,
+   "width": 960,
+   "height": 540,
+   "bytes": 498047,
+   "sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002",
+   "frame_sha256": "73f49394b9c27812b26aab00e99f4c914459e4ae52518559d513eb3e183b174f",
+   "stats": {
+    "mean_luma": 39.987,
+    "std_luma": 35.078,
+    "lit_ratio": 0.66468,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 1099,
+      "ts_utc": "2026-12-30T01:54:42.273Z",
+      "t_ms": 3088901,
+      "action": "mouse",
+      "x": 479,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 4000
+     }
+    ]
+   }
+  },
+  {
+   "order": 26,
+   "file": "shots/141_continue_load2.png",
+   "segment": "save_load",
+   "description": "Continue -> load in progress: black frame with Autosave Complete toast",
+   "tag": "continue_load2",
+   "trace_seq": 1125,
+   "ts_utc": "2026-12-30T01:56:29.886Z",
+   "t_ms": 3196514,
+   "width": 960,
+   "height": 540,
+   "bytes": 5862,
+   "sha256": "e07308bca93fe7edb5ec59814675e66d8343700358f96c4294f2916c85ea97ed",
+   "frame_sha256": "3eba11707772e780be9e09a8b01337601d221eeaf08855996c3d6b42a58dc350",
+   "stats": {
+    "mean_luma": 1.86,
+    "std_luma": 20.255,
+    "lit_ratio": 0.00863,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 1114,
+      "ts_utc": "2026-12-30T01:56:21.865Z",
+      "t_ms": 3188493,
+      "action": "mouse",
+      "x": 479,
+      "y": 356,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 3000
+     }
+    ]
+   }
+  },
+  {
+   "order": 27,
+   "file": "shots/142_continue_load3.png",
+   "segment": "save_load",
+   "description": "Continue -> loaded save: back in the bar, banner Level 1 Round 2",
+   "tag": "continue_load3",
+   "trace_seq": 1132,
+   "ts_utc": "2026-12-30T01:56:35.216Z",
+   "t_ms": 3201844,
+   "width": 960,
+   "height": 540,
+   "bytes": 701637,
+   "sha256": "a162abb702c35f38d84456f1f3679c37f9583977f811c29939c574e01937f9e5",
+   "frame_sha256": "f4e74ec99cc6ec328fe113fb00645d8a5a6fc4d883cc06a6a809ed04c53dd8ed",
+   "stats": {
+    "mean_luma": 38.913,
+    "std_luma": 50.39,
+    "lit_ratio": 0.42546,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 0,
+    "records": []
+   }
+  },
+  {
+   "order": 28,
+   "file": "shots/144_deception_click_b.png",
+   "segment": "save_load",
+   "description": "Drunken Deception collection screen (from pause menu): 3 revealed skill cards + face-down cards",
+   "tag": "deception_click_b",
+   "trace_seq": 1154,
+   "ts_utc": "2026-12-30T01:57:59.489Z",
+   "t_ms": 3286117,
+   "width": 960,
+   "height": 540,
+   "bytes": 492066,
+   "sha256": "7b8e3eb13266dc648f7966478ba82f72214cc039d31f8273c376469b32775772",
+   "frame_sha256": "b5a8223bc177636afc346006508b8aeac869e70647e7137a64b7291ef9e6f299",
+   "stats": {
+    "mean_luma": 36.799,
+    "std_luma": 28.024,
+    "lit_ratio": 0.58946,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 2,
+    "records": [
+     {
+      "seq": 1139,
+      "ts_utc": "2026-12-30T01:57:47.798Z",
+      "t_ms": 3274444,
+      "action": "key",
+      "key": "ESC",
+      "vk": 27,
+      "scan": 1,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 3200
+     },
+     {
+      "seq": 1143,
+      "ts_utc": "2026-12-30T01:57:51.410Z",
+      "t_ms": 3278039,
+      "action": "mouse",
+      "x": 640,
+      "y": 205,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     }
+    ]
+   }
+  },
+  {
+   "order": 29,
+   "file": "shots/149_explore_w3.png",
+   "segment": "search_mode",
+   "description": "Search mode exploration: first-person walk (W) to Fam Soule, prompt [E] Talk visible",
+   "tag": "explore_w3",
+   "trace_seq": 1188,
+   "ts_utc": "2026-12-30T01:59:03.908Z",
+   "t_ms": 3350537,
+   "width": 960,
+   "height": 540,
+   "bytes": 756566,
+   "sha256": "51cd61fa9f645a4b5809169d844e2462ad2e2beabedc05d5d56a06f570f383c5",
+   "frame_sha256": "86842a3c1934d81ecf48e2948ae7550d32aa8653fc45c30ba4f450a73223a379",
+   "stats": {
+    "mean_luma": 44.755,
+    "std_luma": 55.803,
+    "lit_ratio": 0.46662,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 5,
+    "records": [
+     {
+      "seq": 1158,
+      "ts_utc": "2026-12-30T01:58:19.966Z",
+      "t_ms": 3306594,
+      "action": "mouse",
+      "x": 810,
+      "y": 450,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 1165,
+      "ts_utc": "2026-12-30T01:58:25.795Z",
+      "t_ms": 3312425,
+      "action": "hold",
+      "key": "W",
+      "vk": 87,
+      "scan": 17,
+      "hold_ms": 1500,
+      "mode": "sendinput"
+     },
+     {
+      "seq": 1172,
+      "ts_utc": "2026-12-30T01:58:48.672Z",
+      "t_ms": 3335300,
+      "action": "key",
+      "key": "ESC",
+      "vk": 27,
+      "scan": 1,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 3000
+     },
+     {
+      "seq": 1179,
+      "ts_utc": "2026-12-30T01:58:55.986Z",
+      "t_ms": 3342620,
+      "action": "hold",
+      "key": "W",
+      "vk": 87,
+      "scan": 17,
+      "hold_ms": 2200,
+      "mode": "sendinput"
+     },
+     {
+      "seq": 1185,
+      "ts_utc": "2026-12-30T01:59:01.011Z",
+      "t_ms": 3347639,
+      "action": "hold",
+      "key": "W",
+      "vk": 87,
+      "scan": 17,
+      "hold_ms": 2200,
+      "mode": "sendinput"
+     }
+    ]
+   }
+  },
+  {
+   "order": 30,
+   "file": "shots/152_search_talk_d1.png",
+   "segment": "search_mode",
+   "description": "Search mode Fam talk dialogue after pressing E (Hurry, let's do it. Hearts racing, he...)",
+   "tag": "search_talk_d1",
+   "trace_seq": 1210,
+   "ts_utc": "2026-12-30T02:00:09.917Z",
+   "t_ms": 3416545,
+   "width": 960,
+   "height": 540,
+   "bytes": 739768,
+   "sha256": "c10788a53cbc3f99aa0bf9a9e8c1cb028ce0299b0d2fdabaef466249e640a15d",
+   "frame_sha256": "1df045b05c07f58019a617f0b0007439ea2062aee0ec01135bb5f2601d6972bc",
+   "stats": {
+    "mean_luma": 71.918,
+    "std_luma": 67.285,
+    "lit_ratio": 0.58851,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 1,
+    "records": [
+     {
+      "seq": 1192,
+      "ts_utc": "2026-12-30T01:59:32.384Z",
+      "t_ms": 3379012,
+      "action": "key",
+      "key": "E",
+      "vk": 69,
+      "scan": 18,
+      "hold_ms": 90,
+      "mode": "sendinput",
+      "wait_ms": 2000
+     }
+    ]
+   }
+  },
+  {
+   "order": 31,
+   "file": "shots/157_search_talk_c4.png",
+   "segment": "search_mode",
+   "description": "Search mode bar drink (One Drink, One Chat): Fam holds a glass, second glass on bar marked ?, Choose button, FEMME 0/6 vs YOU 0/15",
+   "tag": "search_talk_c4",
+   "trace_seq": 1249,
+   "ts_utc": "2026-12-30T02:00:57.279Z",
+   "t_ms": 3463908,
+   "width": 960,
+   "height": 540,
+   "bytes": 697084,
+   "sha256": "249d2e67f5604632f76e0ce4c082c9f7ccfec5e184792c665fb1dc3bd7f3811d",
+   "frame_sha256": "a69d1e7197898b77edc8ec869a4dfba1aa5ceb8cb36dc37ffa7de3baeff3882e",
+   "stats": {
+    "mean_luma": 46.444,
+    "std_luma": 48.122,
+    "lit_ratio": 0.63468,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 4,
+    "records": [
+     {
+      "seq": 1221,
+      "ts_utc": "2026-12-30T02:00:44.155Z",
+      "t_ms": 3450783,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 1229,
+      "ts_utc": "2026-12-30T02:00:48.241Z",
+      "t_ms": 3454869,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 1237,
+      "ts_utc": "2026-12-30T02:00:51.185Z",
+      "t_ms": 3457813,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     },
+     {
+      "seq": 1245,
+      "ts_utc": "2026-12-30T02:00:53.589Z",
+      "t_ms": 3460217,
+      "action": "mouse",
+      "x": 480,
+      "y": 300,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 1600
+     }
+    ]
+   }
+  },
+  {
+   "order": 32,
+   "file": "shots/162_search_bar_choose5.png",
+   "segment": "search_mode",
+   "description": "Search mode bar drink result: 'That's the stuff!' and scoreboard FEMME 0 vs YOU 0 with crossed-out drink icon",
+   "tag": "search_bar_choose5",
+   "trace_seq": 1289,
+   "ts_utc": "2026-12-30T02:02:06.139Z",
+   "t_ms": 3532767,
+   "width": 960,
+   "height": 540,
+   "bytes": 696379,
+   "sha256": "4140f374801b0ec8597f3480eb01399f93b814d49066efb86e42db2b56d8f3cb",
+   "frame_sha256": "345313c60115b6ef717af2b94d525981ec7a27367c19021edb29864a46c4ec9f",
+   "stats": {
+    "mean_luma": 72.298,
+    "std_luma": 64.63,
+    "lit_ratio": 0.71199,
+    "sample_step": 2
+   },
+   "inputs_since_previous_curated": {
+    "count": 5,
+    "records": [
+     {
+      "seq": 1253,
+      "ts_utc": "2026-12-30T02:01:17.518Z",
+      "t_ms": 3484146,
+      "action": "mouse",
+      "x": 479,
+      "y": 476,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2200
+     },
+     {
+      "seq": 1261,
+      "ts_utc": "2026-12-30T02:01:22.364Z",
+      "t_ms": 3488993,
+      "action": "mouse",
+      "x": 479,
+      "y": 380,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2000
+     },
+     {
+      "seq": 1269,
+      "ts_utc": "2026-12-30T02:01:27.096Z",
+      "t_ms": 3493725,
+      "action": "mouse",
+      "x": 479,
+      "y": 476,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 1277,
+      "ts_utc": "2026-12-30T02:01:56.629Z",
+      "t_ms": 3523257,
+      "action": "mouse",
+      "x": 479,
+      "y": 476,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     },
+     {
+      "seq": 1285,
+      "ts_utc": "2026-12-30T02:02:01.474Z",
+      "t_ms": 3528103,
+      "action": "mouse",
+      "x": 479,
+      "y": 476,
+      "button": "left",
+      "mode": "sendinput",
+      "wait_ms": 2500
+     }
+    ]
+   }
+  }
+ ],
+ "curated_total_bytes": 15366996,
+ "curation_source": "golden_curation.json",
+ "raw_shot_count": 162,
+ "curated_shot_count": 32,
+ "not_committed_note": "117 of the 162 raw screenshots are not committed to keep the branch compact; the full raw session remains on the capture runner and every committed record keeps its original trace seq/file."
+}

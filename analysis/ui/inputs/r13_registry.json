@@ -1,0 +1,612 @@
+{
+ "schema": "dgps4.r13_registry/1",
+ "source": "r13 docs/architecture/ui_screens.md + src/ui/screens/ui_bindings.cpp (extracted registry); screen/control/facing semantics are r13 baseline",
+ "functional_screens": [
+  {
+   "id": "boot",
+   "kind": "root",
+   "primary_packages": [
+    "WB_Boot"
+   ],
+   "auxiliary_packages": [],
+   "controls": [],
+   "description": "Boot logo/attention overlay; boot_finished event enters title."
+  },
+  {
+   "id": "language_select",
+   "kind": "modal",
+   "primary_packages": [
+    "WB_LanguageSelect"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "confirm",
+     "raw": "confirm"
+    }
+   ],
+   "description": "First-run prompt; language_select_requested pushes it, Confirm sets language_confirmed."
+  },
+  {
+   "id": "title",
+   "kind": "root",
+   "primary_packages": [
+    "WB_Title"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "new_game",
+     "raw": "new_game"
+    },
+    {
+     "id": "continue",
+     "raw": "continue (guard has_save)"
+    },
+    {
+     "id": "challenge",
+     "raw": "challenge (guard+visibility challenge_unlocked)"
+    },
+    {
+     "id": "setting",
+     "raw": "setting"
+    },
+    {
+     "id": "exit",
+     "raw": "exit"
+    },
+    {
+     "id": "discord",
+     "raw": "discord"
+    },
+    {
+     "id": "twitter",
+     "raw": "twitter"
+    },
+    {
+     "id": "issue",
+     "raw": "issue"
+    },
+    {
+     "id": "credits",
+     "raw": "credits"
+    },
+    {
+     "id": "stream_guide",
+     "raw": "stream_guide"
+    },
+    {
+     "id": "delete_save",
+     "raw": "delete_save"
+    }
+   ],
+   "description": "Main menu; localized labels from WB_Title texts; 4 external URL actions."
+  },
+  {
+   "id": "credits",
+   "kind": "modal",
+   "primary_packages": [
+    "WB_Credits"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "back",
+     "raw": "back"
+    },
+    {
+     "id": "scroll_up",
+     "raw": "scroll_up (non-focusable)"
+    },
+    {
+     "id": "scroll_down",
+     "raw": "scroll_down (non-focusable)"
+    }
+   ],
+   "description": "Scrollable credits panel opened from title."
+  },
+  {
+   "id": "difficulty_select",
+   "kind": "modal",
+   "primary_packages": [
+    "WB_DifficultySelect"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "card_normal",
+     "raw": "card_normal"
+    },
+    {
+     "id": "card_hard",
+     "raw": "card_hard"
+    },
+    {
+     "id": "yes",
+     "raw": "yes (guard difficulty_selected)"
+    },
+    {
+     "id": "no",
+     "raw": "no"
+    }
+   ],
+   "description": "Modal with Card_Normal / Card_Hard and Yes/No footer."
+  },
+  {
+   "id": "settings",
+   "kind": "modal",
+   "primary_packages": [
+    "WB_Setting"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "tab_basic",
+     "raw": "tab_basic"
+    },
+    {
+     "id": "tab_sound",
+     "raw": "tab_sound"
+    },
+    {
+     "id": "tab_language",
+     "raw": "tab_language"
+    },
+    {
+     "id": "reset_defaults",
+     "raw": "reset_defaults"
+    },
+    {
+     "id": "15",
+     "raw": "15 row_* (11 basic + 4 sound)"
+    },
+    {
+     "id": "decide",
+     "raw": "decide"
+    },
+    {
+     "id": "back",
+     "raw": "back"
+    }
+   ],
+   "description": "Tabbed settings modal backed by BCS_SettingMenuWidget + BCS_ViewModel_Setting."
+  },
+  {
+   "id": "settings_confirm",
+   "kind": "modal",
+   "primary_packages": [
+    "WB_Setting_Confirm"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "yes",
+     "raw": "yes"
+    },
+    {
+     "id": "no",
+     "raw": "no"
+    }
+   ],
+   "description": "Reused confirm dialog (BCS_SettingConfirmDialog / BCS_SettingConfirmDialog::SubmitAnswer)."
+  },
+  {
+   "id": "main_hud",
+   "kind": "root",
+   "primary_packages": [
+    "WB_MainGame"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "open_game_menu",
+     "raw": "open_game_menu (non-focusable)"
+    }
+   ],
+   "description": "In-game HUD; open game menu blocked while blocks_game_menu."
+  },
+  {
+   "id": "game_menu",
+   "kind": "overlay",
+   "primary_packages": [
+    "WB_GameMenu"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "trick_list",
+     "raw": "trick_list"
+    },
+    {
+     "id": "setting",
+     "raw": "setting"
+    },
+    {
+     "id": "title_button",
+     "raw": "title_button"
+    },
+    {
+     "id": "quit_button",
+     "raw": "quit_button"
+    },
+    {
+     "id": "back",
+     "raw": "back"
+    }
+   ],
+   "description": "Pause menu; default focus trick_list; labels from UI table."
+  },
+  {
+   "id": "game_menu_quit",
+   "kind": "overlay",
+   "primary_packages": [
+    "WB_GameMenu_QuitDialogue"
+   ],
+   "auxiliary_packages": [],
+   "controls": [],
+   "description": "Cooked 2-widget wrapper (Root/CanvasPanel + WB_MainGame_DialogueText at top=150); non-interactive."
+  },
+  {
+   "id": "trick_list",
+   "kind": "overlay",
+   "primary_packages": [
+    "WB_TrickList"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "back",
+     "raw": "back"
+    }
+   ],
+   "description": "Trick list overlay; single focusable Back."
+  },
+  {
+   "id": "game_over",
+   "kind": "overlay",
+   "primary_packages": [
+    "WB_GameOver"
+   ],
+   "auxiliary_packages": [
+    "WB_Choise"
+   ],
+   "controls": [
+    {
+     "id": "skip",
+     "raw": "skip (non-focusable)"
+    },
+    {
+     "id": "title_screen",
+     "raw": "title_screen"
+    },
+    {
+     "id": "retry",
+     "raw": "retry"
+    }
+   ],
+   "description": "Game-over screen; WB_Choise is created at runtime (Create @2771, AddToPlayerScreen @3275)."
+  },
+  {
+   "id": "ending",
+   "kind": "overlay",
+   "primary_packages": [
+    "WB_Ending"
+   ],
+   "auxiliary_packages": [],
+   "controls": [],
+   "description": "Ending_02; ending_finished -> title (policy)."
+  },
+  {
+   "id": "ending_kari",
+   "kind": "overlay",
+   "primary_packages": [
+    "WB_Ending_Kari"
+   ],
+   "auxiliary_packages": [],
+   "controls": [],
+   "description": "Ending_01; WB_Ending_Kari creates WB_GameOver_C @45 and adds to player screen @98."
+  },
+  {
+   "id": "choice",
+   "kind": "modal",
+   "primary_packages": [
+    "WB_Choise"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "left",
+     "raw": "left"
+    },
+    {
+     "id": "right",
+     "raw": "right"
+    }
+   ],
+   "description": "In-game or game-over choice dialog; labels from state overrides else WB_Choise CDO literals."
+  },
+  {
+   "id": "choice_simple",
+   "kind": "modal",
+   "primary_packages": [
+    "WB_ChoiseSimple"
+   ],
+   "auxiliary_packages": [
+    "WB_ChoiseSimpleButton"
+   ],
+   "controls": [
+    {
+     "id": "option",
+     "raw": "option"
+    },
+    {
+     "id": "new_game",
+     "raw": "new_game"
+    }
+   ],
+   "description": "Challenge continue/choice dialog using auxiliary template button."
+  },
+  {
+   "id": "tips",
+   "kind": "modal",
+   "primary_packages": [
+    "WB_TipsList"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "back",
+     "raw": "back"
+    },
+    {
+     "id": "prev_page",
+     "raw": "prev_page"
+    },
+    {
+     "id": "next_page",
+     "raw": "next_page"
+    }
+   ],
+   "description": "Tips list opened by CS_Search_Tips / BCS_ChobiCommand_ShowTipsList -> WB_TipsList_C."
+  },
+  {
+   "id": "comic",
+   "kind": "overlay",
+   "primary_packages": [
+    "WB_ComicEvent"
+   ],
+   "auxiliary_packages": [],
+   "controls": [
+    {
+     "id": "skip",
+     "raw": "skip (non-focusable)"
+    }
+   ],
+   "description": "Comic viewer; skip handled by BCS_ChobiComicSkipSubsystem."
+  }
+ ],
+ "flows": [
+  {
+   "trigger": "boot_finished",
+   "result": "replace_root title",
+   "evidence": "confirmed boot -> title flow (state_machine G01)",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "language_select_requested",
+   "result": "push language_select; Confirm sets language_confirmed=true and pops (or replaces root if root)",
+   "evidence": "first-run entry inferred; WB_LanguageSelect layout + SYS_05BTN_SET_051",
+   "status": "partial"
+  },
+  {
+   "trigger": "title.new_game (no save)",
+   "result": "push difficulty_select",
+   "evidence": "policy branch; WB_Title OpenDifficultySelect(WB_DifficultySelect_C,120) @2475",
+   "status": "partial"
+  },
+  {
+   "trigger": "title.new_game (has_save)",
+   "result": "push settings_confirm context new_game key SYS_05BTN_TTL_080; Yes -> difficulty_select, No -> title",
+   "evidence": "native OpenConfirmDialog 0x144e3b0a0 + WB_Title OpenConfirmDialog call @2428; message override by request",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "title.continue",
+   "result": "challenge save -> push choice_simple context challenge_continue; else replace_root main_hud From=Continue? entry=continue",
+   "evidence": "WB_Title G03/G04 + challenge handlers (GetChallengeContinueLabel, PrepareChallengeContinueFromTitle)",
+   "status": "partial"
+  },
+  {
+   "trigger": "title.challenge",
+   "result": "replace_root main_hud with challenge_map_options (default empty), entry=challenge, event=challenge",
+   "evidence": "GetChallengeStartMapOptions/StartChallengeFromTitle present; option strings not statically extracted",
+   "status": "partial"
+  },
+  {
+   "trigger": "title.setting",
+   "result": "push settings",
+   "evidence": "OpenSettingMenu 0x144dc0e80 / RunSettingMenuScript 0x144dc1620",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "title.exit",
+   "result": "push confirm context exit key SYS_05BTN_TTL_090; Yes sets quit_requested=true, trace quit verb QuitGame, pops",
+   "evidence": "WB_Title OpenConfirmDialog @6696; OpenConfirmDialog native 0x144e3b0a0",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "title.delete_save",
+   "result": "push confirm context delete_save key SYS_05BTN_TTL_071; Yes clears has_save/has_challenge_save and pops",
+   "evidence": "WB_Title OpenConfirmDialog @6912 with DeleteSaveConfirmMessage",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "title.discord/twitter/issue/stream_guide",
+   "result": "LaunchURL external URL; r13 baseline traces external_url_unresolved (now resolution table provides all 4 URLs)",
+   "evidence": "WB_Title ExecuteUbergraph LaunchURL calls @6743/@6809/@6848/@8716",
+   "status": "resolved_by_p10"
+  },
+  {
+   "trigger": "title.credits",
+   "result": "push credits; Back pops; scroll state 0..N",
+   "evidence": "WB_Title OpenCreditsDialog @8276 -> native 0x144e3b270",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "difficulty.card_normal/card_hard",
+   "result": "set difficulty, difficulty_selected=true; Yes -> main_hud From=NewGame? entry=new_game trace level_start; no pops",
+   "evidence": "Card_Hard default EBCS_Difficulty::Hard, Card_Normal none (Normal); SelectDifficulty 0x144e5d900 sets +0x5f0 and card flags",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "settings.tabs",
+   "result": "set settings_page, switch runtime UINavSwitcher page, refresh focus",
+   "evidence": "BCS_SettingMenuWidget::GetCurrentTab 0x144e77cb0 clamps 0..2; HandleTabClicked 0x144e78750; WB_Setting tab layout keys SYS_05BTN_SET_010..012",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "settings.rows",
+   "result": "cycle option index (r13 baseline toggled 0/1); value text from ViewModel",
+   "evidence": "BCS_ViewModel_Setting 26 funcs: GetOptionTexts 0x144e96200 jump table (14 items), GetValueText 0x144e96f30 (%d%% for item 15), option lists for resolution/text speed/framerate/window mode",
+   "status": "resolved_by_p10"
+  },
+  {
+   "trigger": "settings.reset_defaults",
+   "result": "ResetTabToDefaults on current tab (r13 baseline reset all 15 rows to 0)",
+   "evidence": "BCS_SettingMenuWidget::ResetCurrentTabToDefaults 0x144e7aed0 -> ViewModel::ResetTabToDefaults 0x144e97a60",
+   "status": "resolved_by_p10"
+  },
+  {
+   "trigger": "settings.decide",
+   "result": "push confirm context settings key SYS_05BTN_SET_060; Yes calls Commit/apply and closes; No calls Discard",
+   "evidence": "Decide 0x144d1d860->0x144e77a60 -> ViewModel::Commit 0x144e95880; confirm handler 0x144e78080 calls Commit if dl!=0 else Discard 0x144e95d20 then sets +0x650=1; SubmitAnswer 0x144e7b4d0",
+   "status": "resolved_by_p10"
+  },
+  {
+   "trigger": "main_hud.open_game_menu",
+   "result": "if blocks_game_menu reject game_menu_blocked; else push game_menu",
+   "evidence": "BCS_UserSettingsSubsystem Add/RemoveGameMenuBlock 0x144dbcac0/0x144dc1250; CanOpenGameMenu 0x144dbd420; BCS_GameMenuOpenButton 0x144d226f0->0x144e5dcd0 -> OpenGameMenu 0x144dc0aa0",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "game_menu.trick_list/setting",
+   "result": "OpenTrickList -> WB_TrickList; setting -> OpenSettingMenu",
+   "evidence": "BCS_GameMenuWidget::OpenTrickList 0x144e60d70; OpenSettingMenu 0x144dc0e80",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "game_menu.title_button",
+   "result": "confirm game_menu_title key SYS_05BTN_MNU_040; Yes replaces root title",
+   "evidence": "WB_GameMenu defaults ConfirmDialogClass=WB_Setting_Confirm_C, QuitScript=CS_Menu_Exit, ConfirmTitleMessage=SYS_05BTN_MNU_040; native OpenConfirmDialog",
+   "status": "partial"
+  },
+  {
+   "trigger": "game_menu.quit_button",
+   "result": "confirm game_menu_quit key SYS_05BTN_MNU_041; Yes quit_requested=true, pops",
+   "evidence": "WB_GameMenu defaults ConfirmQuitMessage=SYS_05BTN_MNU_041, QuitDialogueWidgetClass=WB_GameMenu_QuitDialogue_C; exact button->handler binding not serialized",
+   "status": "partial"
+  },
+  {
+   "trigger": "game_menu.back",
+   "result": "pop",
+   "evidence": "r13 policy; UINavWidget OnReturn/OnPrevious functions exist in native manifest",
+   "status": "partial"
+  },
+  {
+   "trigger": "game_over_triggered",
+   "result": "push game_over, clear game_over_choice",
+   "evidence": "state_machine G10/G11; WB_GameOver graph",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "game_over_choice_ready",
+   "result": "set game_over_choice=true, focus title_screen in auxiliary WB_Choise",
+   "evidence": "WB_GameOver @2771 Create WB_Choise_C, @3275 AddToPlayerScreen(0)",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "game_over.skip",
+   "result": "first reveals choice; later trace choice_already_revealed",
+   "evidence": "WB_GameOver @2385/@2423 collapse VerticalBox_67/SkipButton; exact timer skip inferred",
+   "status": "partial"
+  },
+  {
+   "trigger": "game_over.retry",
+   "result": "trace retry reset_progress=true; replace_root main_hud with retry_open_level_options entry=retry",
+   "evidence": "WB_GameOver retry label ResolveRetryButtonText(SYS_05BTN_TTL_000); retry level options unresolved",
+   "status": "partial"
+  },
+  {
+   "trigger": "game_over.title_screen",
+   "result": "trace OpenLevel Boot/From=Menu?; replace_root title",
+   "evidence": "WB_GameOver sets Text_Left=SYS_05BTN_END_000 (Title Screen); level target policy",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "choice_requested",
+   "result": "push choice, reset choice_outcome",
+   "evidence": "BCS_MenuRootWidget::OpenChoiceDialog 0x144e3ae00; WB_Choise layout",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "choice.left/right",
+   "result": "set choice_outcome, pop",
+   "evidence": "BCS_MenuRootWidget::HandleChoiceDialogResult 0x144e39df0; WB_Choise OnPressed graph",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "challenge_choice_requested / title.continue challenge",
+   "result": "push choice_simple, reset context/outcome",
+   "evidence": "WB_Title OpenChoiceDialog(WB_ChoiseSimple_C,...ChallengeChoice,120) @4695; native 0x144e3ae00",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "choice_simple.option",
+   "result": "set choice_outcome=option, pop; challenge_continue -> main_hud From=Continue? entry=continue; challenge_choice -> main_hud challenge_map_options; trace level_start",
+   "evidence": "WB_Title challenge handlers + r13 routing policy",
+   "status": "partial"
+  },
+  {
+   "trigger": "choice_simple.new_game",
+   "result": "set choice_outcome=new_game, pop, run Title New Game flow",
+   "evidence": "inferred route from WB_Title challenge new-game handlers (StartChallengeNewGame/OpenConfirmDialog ChallengeNewGame)",
+   "status": "partial"
+  },
+  {
+   "trigger": "ending_requested / ending_kari_requested",
+   "result": "push ending (Ending_02) / ending_kari (Ending_01)",
+   "evidence": "GA_MainGameState_Ending/Ending_01 present; trigger conditions unresolved; WB_Ending_Kari creates GameOver @45",
+   "status": "partial"
+  },
+  {
+   "trigger": "ending_kari_finished",
+   "result": "pop ending_kari, push game_over",
+   "evidence": "confirmed T28; WB_Ending_Kari @15 RemoveFromParent, @45 Create WB_GameOver_C, @98 AddToPlayerScreen(0)",
+   "status": "confirmed"
+  },
+  {
+   "trigger": "ending_finished",
+   "result": "replace_root title, clear in-game flags, trace policy=return_to_title",
+   "evidence": "policy; WB_Ending has no buttons",
+   "status": "partial"
+  },
+  {
+   "trigger": "tip_requested",
+   "result": "push tips with tips_page=0; next/prev wrap; Back pops",
+   "evidence": "CS_Search_Tips -> BCS_ChobiCommand_ShowTipsList(WidgetClass=WB_TipsList_C); BCS_TipsListWidget::OnReadClosed 0x144e94080; layout defaults EntriesPerPage=18, ColumnCount=3, TipsData=DA_Tips",
+   "status": "resolved_by_p10"
+  },
+  {
+   "trigger": "comic_requested",
+   "result": "push comic, comic_skip_armed=false; skip -> native skip subsystem",
+   "evidence": "Chobi commands StartComic/StartComicNoSkip/EndComic; BCS_ChobiComicSkipSubsystem CanSkip 0x144d55d60 / RequestSkip 0x144d56180 (byte +0x60=1, SE Skip, world call 0x14448aef0(...,1)) / NotifyComicStarted 0x144d560c0 / NotifyComicEnded 0x144d56080",
+   "status": "partial"
+  },
+  {
+   "trigger": "comic_finished",
+   "result": "pop comic (requires active comic)",
+   "evidence": "BCS_ChobiComicSkipSubsystem::NotifyComicEnded 0x144d56080; WB_ComicEvent @1119 RemoveFromParent",
+   "status": "partial"
+  }
+ ]
+}

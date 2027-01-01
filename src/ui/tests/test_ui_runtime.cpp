@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "test_framework.h"
+#include "test_helpers.h"
 #include "ui/runtime/ui_json.h"
 #include "ui/runtime/ui_screen_renderer.h"
 #include "ui/runtime/ui_screen_runtime.h"
@@ -25,6 +26,17 @@ bool load_syn(ScreenRuntime& rt, const std::string& json, std::string* err = nul
         *err = local;
     }
     return ok;
+}
+
+// Real sfnt face for tests that measure or draw text; there is no bitmap
+// fallback in the text stack.
+void add_primary_font(ScreenRuntime& rt)
+{
+    const std::shared_ptr<FontFace> face = testhelpers::load_primary();
+    CHECK(face != nullptr);
+    if (face) {
+        rt.fonts().add_face(face, "primary");
+    }
 }
 
 UIRect rect_of(const ScreenRuntime& rt, const char* path)
@@ -63,6 +75,19 @@ void check_rgb(const Rgba& c, int r, int g, int b, int eps = 2)
     CHECK_NEAR(static_cast<int>(c.b), b, eps);
     CHECK_EQ(static_cast<int>(c.a), 255);
 }
+
+class TestBrushTextureSource : public BrushTextureSource {
+public:
+    std::string key;
+    TextureId texture = kInvalidTexture;
+
+    TextureId resolve_brush_texture(const Brush& brush) override
+    {
+        const std::string& k =
+            !brush.resource_path.empty() ? brush.resource_path : brush.resource_name;
+        return k == key ? texture : kInvalidTexture;
+    }
+};
 
 const char* kCanvasScreen = R"json(
 {
@@ -185,6 +210,7 @@ TEST_CASE("r06_synthetic_schema_errors")
 TEST_CASE("r06_canvas_anchors_zorder_and_view_transform")
 {
     ScreenRuntime rt;
+    add_primary_font(rt);
     std::string err;
     CHECK_MSG(load_syn(rt, kCanvasScreen, &err), err);
 
@@ -645,6 +671,7 @@ TEST_CASE("r06_pointer_clicks_and_bubbling")
        "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[100,300,100,100],"alignment":[0,0]}}
     ]}})json";
     ScreenRuntime rt;
+    add_primary_font(rt);
     std::string err;
     CHECK_MSG(load_syn(rt, json, &err), err);
 
@@ -741,6 +768,7 @@ TEST_CASE("r06_text_measure_override_and_wrap")
                "alignment":[0,0],"auto_size":true}}
     ]}})json";
     ScreenRuntime rt;
+    add_primary_font(rt);
     std::string err;
     CHECK_MSG(load_syn(rt, json, &err), err);
     const int t1 = rt.find_node("Root/T1");
@@ -797,6 +825,7 @@ TEST_CASE("r06_screen_renderer_pixels_and_determinism")
        "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[120,70,60,25],"alignment":[0,0]}}
     ]}})json";
     ScreenRuntime rt;
+    add_primary_font(rt);
     std::string err;
     CHECK_MSG(load_syn(rt, json, &err), err);
     CHECK_EQ(rt.find_node("Root/Btn"), 8);  // 7 children before Btn -> index 8
@@ -812,7 +841,8 @@ TEST_CASE("r06_screen_renderer_pixels_and_determinism")
     CHECK_EQ(st.focus_outlines, static_cast<uint32_t>(1));
     CHECK_GE(st.text_blocks, static_cast<uint32_t>(1));
     CHECK_GT(st.text_quads, static_cast<uint32_t>(0));
-    CHECK_EQ(st.placeholder_quads, static_cast<uint32_t>(0));
+    CHECK_EQ(st.texture_quads, static_cast<uint32_t>(0));
+    CHECK_EQ(st.unresolved_brushes, static_cast<uint32_t>(0));
 
     // Base background and alpha-blended overlay.
     check_rgb(pixel_at(sink, 10, 92), 0x20, 0x40, 0x60, 0);
@@ -885,6 +915,7 @@ TEST_CASE("r06_screen_renderer_pixels_and_determinism")
     const uint64_t hash_a = sink.fnv1a64();
 
     ScreenRuntime rt2;
+    add_primary_font(rt2);
     CHECK_MSG(load_syn(rt2, json, &err), err);
     CHECK(rt2.focus_first());
     SoftwareQuadSink sink2(200, 100, 0x101018FF);
@@ -895,12 +926,12 @@ TEST_CASE("r06_screen_renderer_pixels_and_determinism")
     rt2.release_textures(sink2);
 }
 
-TEST_CASE("r06_renderer_placeholders_and_text_colors")
+TEST_CASE("r06_renderer_unresolved_resource_brushes_and_text_colors")
 {
     const char* json = R"json(
-    {"schema":"dgps4.ui_screen/1","name":"placeholder","design_size":[64,64],
+    {"schema":"dgps4.ui_screen/1","name":"resource_brush","design_size":[64,64],
      "root":{"type":"CanvasPanel","name":"Root","visibility":"SelfHitTestInvisible","children":[
-      {"type":"Image","name":"Img","brush":"/Game/Test/T_PlaceholderA",
+      {"type":"Image","name":"Img","brush":"/Game/Test/T_ResourceA",
        "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[0,0,64,64],"alignment":[0,0]}},
       {"type":"Button","name":"Btn","focusable":true,"on_click":"b",
        "text_colors":{"default":"#FFFFFFFF","navigated":"#FF0000FF"},
@@ -910,20 +941,24 @@ TEST_CASE("r06_renderer_placeholders_and_text_colors")
                     "slot":{"class":"ButtonSlot"}}]}
     ]}})json";
     ScreenRuntime rt;
+    add_primary_font(rt);
     std::string err;
     CHECK_MSG(load_syn(rt, json, &err), err);
     rt.set_viewport(64.0f, 64.0f);
     CHECK(rt.focus_first());
     CHECK_EQ(rt.model().nodes[static_cast<std::size_t>(rt.focused())].path, std::string("Root/Btn"));
 
-    SoftwareQuadSink sink(64, 64, 0x000000FF);
+    SoftwareQuadSink sink(64, 64, 0x102030FF);
     ScreenRenderer renderer(sink);
     RenderOptions opts;
     opts.draw_focus_outline = false;
     CHECK(renderer.render(rt, opts));
-    CHECK_EQ(renderer.stats().placeholder_quads, static_cast<uint32_t>(1));
-    const uint64_t hash_focused = sink.fnv1a64();
+    CHECK_EQ(renderer.stats().unresolved_brushes, static_cast<uint32_t>(1));
+    CHECK_EQ(renderer.stats().texture_quads, static_cast<uint32_t>(0));
+    // A resource brush without a decoded texture is left undrawn.
     const Rgba focused_px = pixel_at(sink, 5, 5);
+    check_rgb(focused_px, 0x10, 0x20, 0x30, 0);
+    const uint64_t hash_focused = sink.fnv1a64();
     const auto count_matching = [&sink](int rmin, int rmax, int gmin, int gmax, int bmin,
                                         int bmax) {
         int count = 0;
@@ -940,25 +975,28 @@ TEST_CASE("r06_renderer_placeholders_and_text_colors")
     };
     CHECK_GT(count_matching(200, 255, 0, 40, 0, 40), 0);  // navigated red text
 
-    // Different resource path -> different deterministic placeholder color.
+    // A different unresolved resource path is also undrawn: pixels are never
+    // derived from resource names.
     std::string json_b = json;
-    const std::string from = "/Game/Test/T_PlaceholderA";
-    json_b.replace(json_b.find(from), from.size(), "/Game/Test/T_PlaceholderB");
+    const std::string from = "/Game/Test/T_ResourceA";
+    json_b.replace(json_b.find(from), from.size(), "/Game/Test/T_ResourceB");
     ScreenRuntime rt_b;
+    add_primary_font(rt_b);
     CHECK_MSG(load_syn(rt_b, json_b, &err), err);
     rt_b.set_viewport(64.0f, 64.0f);
-    SoftwareQuadSink sink_b(64, 64, 0x000000FF);
+    SoftwareQuadSink sink_b(64, 64, 0x102030FF);
     ScreenRenderer renderer_b(sink_b);
     CHECK(renderer_b.render(rt_b, opts));
+    CHECK_EQ(renderer_b.stats().unresolved_brushes, static_cast<uint32_t>(1));
     const Rgba other_px = pixel_at(sink_b, 5, 5);
-    CHECK(!(focused_px.r == other_px.r && focused_px.g == other_px.g &&
-            focused_px.b == other_px.b));
+    CHECK(other_px.r == focused_px.r && other_px.g == focused_px.g &&
+          other_px.b == focused_px.b);
 
     // Without focus the button shows TextDefaultColor (white); hovering switches
     // to TextNavigatedColor again and reproduces the focused render exactly
     // because focus outlines are disabled in this test.
     CHECK(rt.clear_focus());
-    sink.clear(0x000000FF);
+    sink.clear(0x102030FF);
     CHECK(renderer.render(rt, opts));
     const uint64_t hash_default = sink.fnv1a64();
     CHECK_NE(hash_focused, hash_default);
@@ -967,9 +1005,54 @@ TEST_CASE("r06_renderer_placeholders_and_text_colors")
 
     rt.pointer_move(32.0f, 50.0f);
     CHECK_EQ(rt.hovered(), rt.find_node("Root/Btn"));
-    sink.clear(0x000000FF);
+    sink.clear(0x102030FF);
     CHECK(renderer.render(rt, opts));
     CHECK_EQ(sink.fnv1a64(), hash_focused);
     rt.release_textures(sink);
     rt_b.release_textures(sink_b);
+}
+
+TEST_CASE("r06_renderer_resource_brush_uses_decoded_texture")
+{
+    const char* json = R"json(
+    {"schema":"dgps4.ui_screen/1","name":"textured_brush","design_size":[64,64],
+     "root":{"type":"CanvasPanel","name":"Root","visibility":"SelfHitTestInvisible","children":[
+      {"type":"Image","name":"Img",
+       "brush":{"ResourceObject":{"name":"T_ResourceA","path":"/Game/Test/T_ResourceA"},"tint":"#FF0000FF"},
+       "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[8,8,32,24],"alignment":[0,0]}},
+      {"type":"Image","name":"Missing","brush":"/Game/Test/T_Missing",
+       "slot":{"class":"CanvasPanelSlot","anchors":[0,0,0,0],"offsets":[48,48,16,16],"alignment":[0,0]}}
+    ]}})json";
+    ScreenRuntime rt;
+    std::string err;
+    CHECK_MSG(load_syn(rt, json, &err), err);
+    rt.set_viewport(64.0f, 64.0f);
+
+    SoftwareQuadSink sink(64, 64, 0x000000FF);
+    const uint8_t white_px[16] = {255, 255, 255, 255, 255, 255, 255, 255,
+                                  255, 255, 255, 255, 255, 255, 255, 255};
+    const TextureId texture = sink.create_rgba_texture(2, 2, white_px);
+    CHECK(texture != kInvalidTexture);
+    TestBrushTextureSource source;
+    source.key = "/Game/Test/T_ResourceA";
+    source.texture = texture;
+
+    ScreenRenderer renderer(sink, &source);
+    CHECK(renderer.render(rt));
+    const RenderStats st = renderer.stats();
+    CHECK_EQ(st.texture_quads, static_cast<uint32_t>(1));
+    CHECK_EQ(st.unresolved_brushes, static_cast<uint32_t>(1));
+    // Decoded white texture multiplied by the brush tint (#FF0000FF).
+    check_rgb(pixel_at(sink, 12, 12), 255, 0, 0, 0);
+    // The unresolved resource brush has no decoded texture and stays undrawn.
+    check_rgb(pixel_at(sink, 52, 52), 0, 0, 0, 0);
+
+    // Without a texture source both resource brushes are unresolved.
+    sink.clear(0x000000FF);
+    renderer.set_brush_textures(nullptr);
+    CHECK(renderer.render(rt));
+    CHECK_EQ(renderer.stats().texture_quads, static_cast<uint32_t>(0));
+    CHECK_EQ(renderer.stats().unresolved_brushes, static_cast<uint32_t>(2));
+    check_rgb(pixel_at(sink, 12, 12), 0, 0, 0, 0);
+    sink.destroy_texture(texture);
 }

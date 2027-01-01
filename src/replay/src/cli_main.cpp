@@ -126,7 +126,7 @@ int cmd_record(const Args& args) {
             return 2;
         }
     }
-    DemoRecordResult recorded = record_placeholder_demo(args.scenario);
+    BootFlowRecordResult recorded = record_boot_flow_scenario(args.scenario);
     if (!recorded.ok) {
         std::cerr << "error: record failed: " << recorded.error << "\n";
         return 1;
@@ -164,7 +164,7 @@ int cmd_replay(const Args& args) {
         std::cerr << "error: malformed replay: " << loaded.error << "\n";
         return 1;
     }
-    DemoReplayResult replayed = replay_placeholder_demo(loaded.data);
+    BootFlowReplayResult replayed = replay_boot_flow_scenario(loaded.data);
     if (!replayed.trace_text.empty() && !args.trace_out.empty() &&
         !write_text_file(args.trace_out, replayed.trace_text)) {
         std::cerr << "error: cannot write trace file: " << args.trace_out << "\n";

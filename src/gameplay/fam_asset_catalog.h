@@ -1,4 +1,4 @@
-// r19 Fam integration asset catalog (clean-room).
+// r19 Fam integration asset catalog (manifest-driven over extracted data).
 //
 // Joins the compiled manifests produced by the upstream kits into one
 // validated, read-only catalog consumed by the headless Fam runtime host:

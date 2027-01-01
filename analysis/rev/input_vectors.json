@@ -1,0 +1,1015 @@
+{
+ "schema": "dgps4-input-vectors-v1",
+ "task": "p46",
+ "agent": "agent-47",
+ "generated_utc": "2026-12-30",
+ "scope": {
+  "format": "DGRP v1 (project-defined host deterministic replay; NOT original game replay)",
+  "source_of_truth": [
+   "docs/replay_format.md",
+   "data/config/replay_version.json",
+   "src/replay/**"
+  ],
+  "verifier": "tools/rev/verify_input_dossier.py",
+  "original_replay_note": "Shipping exe contains generic UE ReplaySubsystem/DemoNetDriver/LocalFileNetworkReplayStreaming machinery; no game-specific replay config/action/caller was found (see input_functions.json replay_semantics)."
+ },
+ "format_contract": {
+  "magic_ascii": "DGRP",
+  "magic_hex": "44475250",
+  "version": 1,
+  "reserved": 0,
+  "end_magic_hex": "44475250454e4400",
+  "endianness": "little-endian",
+  "json_root_keys_exact": [
+   "format",
+   "version",
+   "scenario",
+   "config",
+   "expected_trace_hash",
+   "frames"
+  ],
+  "event_kind_ids": {
+   "keyboard": 1,
+   "gamepad": 2,
+   "action_set": 3,
+   "logical": 4,
+   "core_event": 5
+  },
+  "action_set_order": [
+   "GameControls",
+   "SearchControls"
+  ],
+  "logical_action_order": [
+   "Up",
+   "Down",
+   "Left",
+   "Right",
+   "Confirm",
+   "Cancel",
+   "Menu",
+   "TabLeft",
+   "TabRight",
+   "CameraStick",
+   "MoveStick"
+  ],
+  "logical_flags_bits": {
+   "held": 1,
+   "just_pressed": 2,
+   "just_released": 4,
+   "repeated": 8
+  },
+  "limits": {
+   "max_frames": 1000000,
+   "max_events_per_frame": 4096,
+   "max_scenario_length": 128,
+   "max_core_event_payload": 32
+  },
+  "body_crc32": "standard CRC-32 (zlib.crc32, poly 0xEDB88320) over body bytes only"
+ },
+ "golden": {
+  "id": "p46_golden_boot_flow",
+  "json_path": "tests/replay/golden/boot_flow.replay.json",
+  "json_bytes": 19977,
+  "json_sha256": "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1",
+  "binary_bytes": 4067,
+  "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+  "scenario": "boot_flow",
+  "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+  "frames": 69,
+  "events": 109,
+  "event_counts": {
+   "keyboard": 40,
+   "gamepad": 3,
+   "action_set": 2,
+   "logical": 64,
+   "core_event": 0
+  },
+  "paused_frames": 2,
+  "manifest_path": "tests/replay/golden/manifest.json",
+  "manifest_sha256": "d7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1",
+  "manifest_expected_metrics": {
+   "frames": 69,
+   "events": 109,
+   "ticks": 94,
+   "events_dispatched": 19,
+   "transitions": 7,
+   "renders": 62,
+   "quit": 1,
+   "stack_empty": 1
+  },
+  "cli_replay_expected": {
+   "exit_code": 0,
+   "stdout_lines": [
+    "actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+    "expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+    "scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1",
+    "replay ok hash_match=yes"
+   ]
+  }
+ },
+ "pause_vector": {
+  "id": "p46_pause_frames",
+  "json_path": "analysis/rev/vectors/p46_pause_frames.replay.json",
+  "json_bytes": 706,
+  "json_sha256": "618269ff0046dc128c161057168b0ec1cb7e27e78c20af68cdb6463c0969b87d",
+  "binary_bytes": 233,
+  "binary_sha256": "ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
+  "scenario": "p46_pause_frames",
+  "expected_trace_hash": "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33",
+  "frames": [
+   {
+    "index": 0,
+    "t_ns": 0,
+    "real_dt": 0.016,
+    "paused": true,
+    "events": 0
+   },
+   {
+    "index": 1,
+    "t_ns": 16000000,
+    "real_dt": 0.016,
+    "paused": false,
+    "events": 0
+   },
+   {
+    "index": 2,
+    "t_ns": 32000000,
+    "real_dt": 0.033,
+    "paused": true,
+    "events": 0
+   },
+   {
+    "index": 3,
+    "t_ns": 65000000,
+    "real_dt": 0.033,
+    "paused": false,
+    "events": 0
+   }
+  ],
+  "expected": {
+   "frames": 4,
+   "ticks": 2,
+   "events": 0,
+   "transitions": 2,
+   "renders": 1,
+   "quit": 0,
+   "stack_empty": 0,
+   "paused_frames_do_not_advance": true
+  },
+  "cli_replay_expected": {
+   "exit_code": 0,
+   "stdout_lines": [
+    "actual_trace_hash=d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33",
+    "expected_trace_hash=d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33",
+    "scenario=p46_pause_frames frames=4 ticks=2 events=0 transitions=2 renders=1 quit=0 stack_empty=0",
+    "replay ok hash_match=yes"
+   ]
+  }
+ },
+ "negative_codec_cases": [
+  {
+   "name": "binary_version_2",
+   "kind": "binary",
+   "mutation": "u16 version at offset 4 set to 2",
+   "expected_decoder_error": "unsupported version 2",
+   "cli_exit_code": 1,
+   "cli_error_contains": "unsupported version 2"
+  },
+  {
+   "name": "binary_reserved_nonzero",
+   "kind": "binary",
+   "mutation": "u16 reserved at offset 6 set to 1",
+   "expected_decoder_error": "header reserved field must be 0",
+   "cli_exit_code": 1,
+   "cli_error_contains": "header reserved field must be 0"
+  },
+  {
+   "name": "binary_bad_crc",
+   "kind": "binary",
+   "mutation": "flip last byte of body_crc32 (byte before 8-byte end marker)",
+   "expected_decoder_error": "body CRC-32 mismatch",
+   "cli_exit_code": 1,
+   "cli_error_contains": "body CRC-32 mismatch"
+  },
+  {
+   "name": "binary_bad_end_marker",
+   "kind": "binary",
+   "mutation": "replace final NUL of DGRPEND\\0 with 'X'",
+   "expected_decoder_error": "missing or corrupt end marker",
+   "cli_exit_code": 1,
+   "cli_error_contains": "missing or corrupt end marker"
+  },
+  {
+   "name": "binary_trailing_bytes",
+   "kind": "binary",
+   "mutation": "append one 0x00 byte after end marker",
+   "expected_decoder_error": "trailing bytes after end marker",
+   "cli_exit_code": 1,
+   "cli_error_contains": "trailing bytes after end marker"
+  },
+  {
+   "name": "binary_bad_magic",
+   "kind": "binary",
+   "mutation": "first byte 'D' -> 'X'",
+   "expected_decoder_error": "binary: bad magic",
+   "cli_exit_code": 1,
+   "cli_error_contains": "json at offset 0",
+   "note": "CLI autodetect treats non-DGRP bytes as JSON, so CLI error differs from strict binary decoder error; both reject."
+  },
+  {
+   "name": "binary_truncated_header",
+   "kind": "binary",
+   "mutation": "truncate to 40 bytes",
+   "expected_decoder_error": "truncated",
+   "cli_exit_code": 1,
+   "cli_error_contains": "truncated header"
+  },
+  {
+   "name": "binary_truncated_body",
+   "kind": "binary",
+   "mutation": "truncate last 4 bytes (partial end marker)",
+   "expected_decoder_error": "truncated",
+   "cli_exit_code": 1,
+   "cli_error_contains": "truncated body"
+  },
+  {
+   "name": "binary_unknown_frame_flag",
+   "kind": "binary",
+   "mutation": "set frame 0 flags byte to 3 and recompute body CRC",
+   "expected_decoder_error": "unknown frame flag bits",
+   "cli_exit_code": 1,
+   "cli_error_contains": "unknown frame flag bits"
+  },
+  {
+   "name": "json_version_2",
+   "kind": "json",
+   "mutation": "root version 1 -> 2",
+   "expected_decoder_error": "unsupported version 2",
+   "cli_exit_code": 1,
+   "cli_error_contains": "unsupported version 2"
+  },
+  {
+   "name": "json_wrong_root_keys",
+   "kind": "json",
+   "mutation": "add extra root key 'extra'",
+   "expected_decoder_error": "wrong number of keys",
+   "cli_exit_code": 1,
+   "cli_error_contains": "wrong number of keys"
+  },
+  {
+   "name": "json_core_event_type_0",
+   "kind": "json",
+   "mutation": "frame 0 event becomes core_event type 0",
+   "expected_decoder_error": "core event type 0 is invalid",
+   "cli_exit_code": 1,
+   "cli_error_contains": "core event type 0 is invalid"
+  },
+  {
+   "name": "json_tampered_scenario_hash_mismatch",
+   "kind": "json",
+   "mutation": "scenario p46_pause_frames -> p46_pause_framez (valid format, trace hash mismatch)",
+   "expected_decoder_error": null,
+   "cli_exit_code": 1,
+   "cli_error_contains": "trace hash mismatch",
+   "cli_stdout_contains": "replay failed hash_match=no"
+  },
+  {
+   "name": "json_bad_expected_hash_format",
+   "kind": "json",
+   "mutation": "expected_trace_hash -> 'abc'",
+   "expected_decoder_error": "expected_trace_hash",
+   "cli_exit_code": 1,
+   "cli_error_contains": "expected_trace_hash"
+  }
+ ],
+ "repeat_fixtures": {
+  "source": "UINavPCComponent::Tick (0x144cb3780) chain timer semantics: wait 0.5f, repeat 0.15f, f32 add/subtract remainder",
+  "thresholds_hex": {
+   "InputHeldWaitTime": "0x3f000000",
+   "NavigationChainFrequency": "0x3e19999a"
+  },
+  "thresholds_float32": {
+   "InputHeldWaitTime": 0.5,
+   "NavigationChainFrequency": 0.15000000596046448
+  },
+  "algorithm": [
+   "dt = float32(dt_input)",
+   "state=1, timer=0.0f",
+   "each tick: if state==1: timer=f32(timer+dt); if timer>=0.5f: record fire phase=1 with before=timer, after=f32(timer-0.5f); timer=after; state=2",
+   "each tick: elif state==2: timer=f32(timer+dt); if timer>=0.15f: record fire phase=2 with before=timer, after=f32(timer-0.15f); timer=after"
+  ],
+  "cases": [
+   {
+    "dt": 0.016666666666666666,
+    "dt_f32_hex": "0x3c888889",
+    "dt_f32": 0.01666666753590107,
+    "ticks": 120,
+    "fires": [
+     {
+      "tick": 29,
+      "phase": 1,
+      "timer_before_hex": "0x3f000003",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 38,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 47,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 56,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 65,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 74,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 83,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 92,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 101,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 110,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     },
+     {
+      "tick": 119,
+      "phase": 2,
+      "timer_before_hex": "0x3e1999a6",
+      "timer_after_hex": "0x34400000"
+     }
+    ],
+    "fire_count": 11,
+    "final_state": 2,
+    "final_timer_hex": "0x34400000",
+    "fires_sha256": "694fcc3f9345993dc5aa2c2b8d5f7aa8ecaf11e15da14da5b71b2182fd9cf610"
+   },
+   {
+    "dt": 0.02,
+    "dt_f32_hex": "0x3ca3d70a",
+    "dt_f32": 0.019999999552965164,
+    "ticks": 120,
+    "fires": [
+     {
+      "tick": 24,
+      "phase": 1,
+      "timer_before_hex": "0x3f000001",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 32,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d70d",
+      "timer_after_hex": "0x3c23d730"
+     },
+     {
+      "tick": 39,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999b",
+      "timer_after_hex": "0x32800000"
+     },
+     {
+      "tick": 47,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d70a",
+      "timer_after_hex": "0x3c23d700"
+     },
+     {
+      "tick": 55,
+      "phase": 2,
+      "timer_before_hex": "0x3e2e1479",
+      "timer_after_hex": "0x3ca3d6f8"
+     },
+     {
+      "tick": 62,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d707",
+      "timer_after_hex": "0x3c23d6d0"
+     },
+     {
+      "tick": 70,
+      "phase": 2,
+      "timer_before_hex": "0x3e2e1476",
+      "timer_after_hex": "0x3ca3d6e0"
+     },
+     {
+      "tick": 77,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d704",
+      "timer_after_hex": "0x3c23d6a0"
+     },
+     {
+      "tick": 85,
+      "phase": 2,
+      "timer_before_hex": "0x3e2e1473",
+      "timer_after_hex": "0x3ca3d6c8"
+     },
+     {
+      "tick": 92,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d701",
+      "timer_after_hex": "0x3c23d670"
+     },
+     {
+      "tick": 100,
+      "phase": 2,
+      "timer_before_hex": "0x3e2e1470",
+      "timer_after_hex": "0x3ca3d6b0"
+     },
+     {
+      "tick": 107,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d6fe",
+      "timer_after_hex": "0x3c23d640"
+     },
+     {
+      "tick": 115,
+      "phase": 2,
+      "timer_before_hex": "0x3e2e146d",
+      "timer_after_hex": "0x3ca3d698"
+     }
+    ],
+    "fire_count": 13,
+    "final_state": 2,
+    "final_timer_hex": "0x3dccccb0",
+    "fires_sha256": "7327bf2fe4ab590a0c134049bf65dcbc3b4716ce1de24d5d69cfb74a8db3cf40"
+   },
+   {
+    "dt": 0.01,
+    "dt_f32_hex": "0x3c23d70a",
+    "dt_f32": 0.009999999776482582,
+    "ticks": 120,
+    "fires": [
+     {
+      "tick": 50,
+      "phase": 1,
+      "timer_before_hex": "0x3f028f59",
+      "timer_after_hex": "0x3c23d640"
+     },
+     {
+      "tick": 65,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d6fe",
+      "timer_after_hex": "0x3c23d640"
+     },
+     {
+      "tick": 80,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d6fe",
+      "timer_after_hex": "0x3c23d640"
+     },
+     {
+      "tick": 95,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d6fe",
+      "timer_after_hex": "0x3c23d640"
+     },
+     {
+      "tick": 110,
+      "phase": 2,
+      "timer_before_hex": "0x3e23d6fe",
+      "timer_after_hex": "0x3c23d640"
+     }
+    ],
+    "fire_count": 5,
+    "final_state": 2,
+    "final_timer_hex": "0x3dccccb2",
+    "fires_sha256": "94c3e45ee06b9056c08dc2a80c51518e1003f7a00a8d0114b889b047a10ac9a8"
+   },
+   {
+    "dt": 0.03333333333333333,
+    "dt_f32_hex": "0x3d088889",
+    "dt_f32": 0.03333333507180214,
+    "ticks": 120,
+    "fires": [
+     {
+      "tick": 14,
+      "phase": 1,
+      "timer_before_hex": "0x3f000000",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 19,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 23,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 28,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 32,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 37,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 41,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 46,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 50,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 55,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 59,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 64,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 68,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 73,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 77,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 82,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 86,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 91,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 95,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 100,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 104,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 109,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     },
+     {
+      "tick": 113,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999a",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 118,
+      "phase": 2,
+      "timer_before_hex": "0x3e2aaaab",
+      "timer_after_hex": "0x3c888888"
+     }
+    ],
+    "fire_count": 24,
+    "final_state": 2,
+    "final_timer_hex": "0x3d4ccccd",
+    "fires_sha256": "14c5aba5966bc8914375295e28a51abee75b02501e33e5175ec84d42fabc6e6c"
+   },
+   {
+    "dt": 0.05,
+    "dt_f32_hex": "0x3d4ccccd",
+    "dt_f32": 0.05000000074505806,
+    "ticks": 40,
+    "fires": [
+     {
+      "tick": 9,
+      "phase": 1,
+      "timer_before_hex": "0x3f000001",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 12,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 15,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 18,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 21,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 24,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 27,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 30,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 33,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 36,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     },
+     {
+      "tick": 39,
+      "phase": 2,
+      "timer_before_hex": "0x3e19999e",
+      "timer_after_hex": "0x33800000"
+     }
+    ],
+    "fire_count": 11,
+    "final_state": 2,
+    "final_timer_hex": "0x33800000",
+    "fires_sha256": "54ab4ad60e856831e66c862e194f00090cab27c2222613e5526c7a62e237fe3c"
+   },
+   {
+    "dt": 0.5,
+    "dt_f32_hex": "0x3f000000",
+    "dt_f32": 0.5,
+    "ticks": 12,
+    "fires": [
+     {
+      "tick": 0,
+      "phase": 1,
+      "timer_before_hex": "0x3f000000",
+      "timer_after_hex": "0x00000000"
+     },
+     {
+      "tick": 1,
+      "phase": 2,
+      "timer_before_hex": "0x3f000000",
+      "timer_after_hex": "0x3eb33333"
+     },
+     {
+      "tick": 2,
+      "phase": 2,
+      "timer_before_hex": "0x3f59999a",
+      "timer_after_hex": "0x3f333334"
+     },
+     {
+      "tick": 3,
+      "phase": 2,
+      "timer_before_hex": "0x3f99999a",
+      "timer_after_hex": "0x3f866667"
+     },
+     {
+      "tick": 4,
+      "phase": 2,
+      "timer_before_hex": "0x3fc66667",
+      "timer_after_hex": "0x3fb33334"
+     },
+     {
+      "tick": 5,
+      "phase": 2,
+      "timer_before_hex": "0x3ff33334",
+      "timer_after_hex": "0x3fe00001"
+     },
+     {
+      "tick": 6,
+      "phase": 2,
+      "timer_before_hex": "0x40100000",
+      "timer_after_hex": "0x40066666"
+     },
+     {
+      "tick": 7,
+      "phase": 2,
+      "timer_before_hex": "0x40266666",
+      "timer_after_hex": "0x401ccccc"
+     },
+     {
+      "tick": 8,
+      "phase": 2,
+      "timer_before_hex": "0x403ccccc",
+      "timer_after_hex": "0x40333332"
+     },
+     {
+      "tick": 9,
+      "phase": 2,
+      "timer_before_hex": "0x40533332",
+      "timer_after_hex": "0x40499998"
+     },
+     {
+      "tick": 10,
+      "phase": 2,
+      "timer_before_hex": "0x40699998",
+      "timer_after_hex": "0x405ffffe"
+     },
+     {
+      "tick": 11,
+      "phase": 2,
+      "timer_before_hex": "0x407ffffe",
+      "timer_after_hex": "0x40766664"
+     }
+    ],
+    "fire_count": 12,
+    "final_state": 2,
+    "final_timer_hex": "0x40766664",
+    "fires_sha256": "b65f698560ddb578de6274d96b09dbd6d1180f38b18f18c647a5e9797bc793e0"
+   },
+   {
+    "dt": 0.15,
+    "dt_f32_hex": "0x3e19999a",
+    "dt_f32": 0.15000000596046448,
+    "ticks": 30,
+    "fires": [
+     {
+      "tick": 3,
+      "phase": 1,
+      "timer_before_hex": "0x3f19999a",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 4,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 5,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 6,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 7,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 8,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 9,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 10,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 11,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 12,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 13,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 14,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 15,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 16,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 17,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 18,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 19,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 20,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 21,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 22,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 23,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 24,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 25,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 26,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 27,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 28,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     },
+     {
+      "tick": 29,
+      "phase": 2,
+      "timer_before_hex": "0x3e800001",
+      "timer_after_hex": "0x3dccccd0"
+     }
+    ],
+    "fire_count": 27,
+    "final_state": 2,
+    "final_timer_hex": "0x3dccccd0",
+    "fires_sha256": "96ec19b953d9e0b2bbe220371d97a1dd4120a3a9f7e78909c479cd3f902771f3"
+   }
+  ]
+ },
+ "validation_checks": [
+  "Golden JSON exact root keys, version 1, scenario, config and frame limits",
+  "Golden encoder produces exact 4067-byte binary with sha256 ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+  "Pause vector encoder produces exact 233-byte binary with sha256 ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
+  "Decoder round-trips both binaries byte-for-byte; CRC-32 over body only",
+  "Negative binary/JSON mutations rejected with stated diagnostics",
+  "Repeat fixtures independently recomputed with Python struct float32 and compared tick-by-tick and by fires_sha256",
+  "Optional CLI replay (dg_replay.exe) matches expected stdout lines and exits 0 on valid vectors, exits 1 on negative vectors"
+ ]
+}
