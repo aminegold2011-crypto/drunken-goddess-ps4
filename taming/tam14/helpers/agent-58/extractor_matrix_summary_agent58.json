@@ -1,0 +1,431 @@
+{
+ "urp_original": {
+  "dll": "Unity.RenderPipelines.Universal.Runtime.dll",
+  "rc": 1,
+  "stderr": "",
+  "stdout": "System.NullReferenceException: Object reference not set to an instance of an object.\n   at ApiUpdater.MovedFromOptimizer.Program.CollectMovedFromTypeNamesFromAssembly(String assemblyPath, StreamWriter outputFile, IAPIUpdaterListener logger)\n   at ApiUpdater.MovedFromOptimizer.Program.RealMain(String",
+  "mvfrm_bytes": 99,
+  "mvfrm_sha256": "2f023eb94533d8ffb94cc5356337caac05fba63aea2091eb63fd83ce26381958"
+ },
+ "urp_patched": {
+  "dll": "Unity.RenderPipelines.Universal.Runtime.dll",
+  "rc": 0,
+  "stderr": "",
+  "stdout": "",
+  "mvfrm_bytes": 133,
+  "mvfrm_sha256": "c10bac0b2a2d130fc66b2f4ee740dbf9ac2451411fa83f29cce37d65e998eadd"
+ },
+ "prepared_plugins_24": {
+  "original": [
+   {
+    "dll": "DOTween.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "System.Runtime.CompilerServices.Unsafe.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.2D.Animation.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 146,
+    "mvfrm_sha256": "fa37c4d61a7ca0658f22d02c17358cd0c473e623def5f1eb9c3671c8f9cc18e2"
+   },
+   {
+    "dll": "Unity.2D.Common.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.2D.SpriteShape.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Burst.Unsafe.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Burst.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Collections.LowLevel.ILSupport.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Collections.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 109,
+    "mvfrm_sha256": "93ee967f5c424452073304ce36fef2ea3358de99a31e833dc32e04790d9a487f"
+   },
+   {
+    "dll": "Unity.InputSystem.ForUI.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.InputSystem.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.InternalAPIEngineBridge.001.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Mathematics.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.RenderPipelines.Core.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 649,
+    "mvfrm_sha256": "d1b0920226dc4c7c141fb44ebf406a896a0b7bfc7d9efbebb3f56a56b0ed94f5"
+   },
+   {
+    "dll": "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 147,
+    "mvfrm_sha256": "9ee84994759c81500bce6a383d910348d420ec6f0c63b92a5b3f916147baaba7"
+   },
+   {
+    "dll": "Unity.RenderPipelines.Universal.Runtime.dll",
+    "rc": 1,
+    "stderr": "",
+    "stdout": "System.NullReferenceException: Object reference not set to an instance of an object.\n   at ApiUpdater.MovedFromOptimizer.Program.CollectMovedFromTypeNamesFromAssembly(String assemblyPath, StreamWriter outputFile, IAPIUpdaterListener logger)\n   at ApiUpdater.MovedFromOptimizer.Program.RealMain(String",
+    "mvfrm_bytes": 99,
+    "mvfrm_sha256": "2f023eb94533d8ffb94cc5356337caac05fba63aea2091eb63fd83ce26381958"
+   },
+   {
+    "dll": "Unity.TextMeshPro.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "UnityEngine.UI.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "__Generated.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "spine-csharp.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "spine-unity.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "patched": [
+   {
+    "dll": "DOTween.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "System.Runtime.CompilerServices.Unsafe.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.2D.Animation.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 146,
+    "mvfrm_sha256": "fa37c4d61a7ca0658f22d02c17358cd0c473e623def5f1eb9c3671c8f9cc18e2"
+   },
+   {
+    "dll": "Unity.2D.Common.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.2D.SpriteShape.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Burst.Unsafe.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Burst.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Collections.LowLevel.ILSupport.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Collections.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 109,
+    "mvfrm_sha256": "93ee967f5c424452073304ce36fef2ea3358de99a31e833dc32e04790d9a487f"
+   },
+   {
+    "dll": "Unity.InputSystem.ForUI.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.InputSystem.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.InternalAPIEngineBridge.001.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.Mathematics.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.RenderPipelines.Core.Runtime.Shared.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.RenderPipelines.Core.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 649,
+    "mvfrm_sha256": "d1b0920226dc4c7c141fb44ebf406a896a0b7bfc7d9efbebb3f56a56b0ed94f5"
+   },
+   {
+    "dll": "Unity.RenderPipelines.GPUDriven.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 147,
+    "mvfrm_sha256": "9ee84994759c81500bce6a383d910348d420ec6f0c63b92a5b3f916147baaba7"
+   },
+   {
+    "dll": "Unity.RenderPipelines.Universal.Runtime.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 133,
+    "mvfrm_sha256": "c10bac0b2a2d130fc66b2f4ee740dbf9ac2451411fa83f29cce37d65e998eadd"
+   },
+   {
+    "dll": "Unity.TextMeshPro.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "UnityEngine.UI.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "__Generated.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "spine-csharp.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "dll": "spine-unity.dll",
+    "rc": 0,
+    "stderr": "",
+    "stdout": "",
+    "mvfrm_bytes": 0,
+    "mvfrm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ]
+ },
+ "official_managed_unity": {
+  "tested": 125,
+  "ok": 125,
+  "fails": [],
+  "blob_pattern_hits": [
+   [
+    "UnityEditor.CoreModule.dll",
+    1
+   ],
+   [
+    "UnityEngine.AnimationModule.dll",
+    1
+   ],
+   [
+    "UnityEngine.CoreModule.dll",
+    1
+   ],
+   [
+    "UnityEngine.PhysicsModule.dll",
+    1
+   ]
+  ]
+ }
+}

@@ -1,0 +1,424 @@
+{
+ "schema": "tam14-helper-agent58-verification/1",
+ "checked_at_utc": "2027-01-01T13:00:24Z",
+ "mdgr_commit": {
+  "repo": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-IOS",
+  "branch": "tam12/candidate",
+  "commit": "92e9bda107fe740ba9b27ee81cfd00bd13640d3f",
+  "parent": "9370d38b7d9f714b0fa0e3e31e96c19b3db0491d",
+  "overrides_26": {
+   "count": 26,
+   "match": 26,
+   "method": "git cat-file blob origin/agent-59/tam13:taming/overrides/... vs extracted 92e9bda107 tarball files"
+  },
+  "hashes": {
+   "tarball": {
+    "bytes": 3262547,
+    "sha256": "ebbf460c251eac70c533325ec101fe6d16473c3a3da9d7fe7a7101ee49e0db04"
+   },
+   "workflow_92e9bda107": {
+    "path": "C:/dgps4-a58/work/helper58/mdgr_unpatched/.github/workflows/taming-ios.yml",
+    "bytes": 40837,
+    "sha256": "7872460a9f6d6a8ed24750472e0e3a7e078388aa0c456cad8e8cbe012fbc8714"
+   },
+   "prepare_project_92e9bda107": {
+    "path": "C:/dgps4-a58/work/helper58/mdgr_unpatched/scripts/taming/prepare_project.py",
+    "bytes": 13831,
+    "sha256": "10af011ca179a591544e2ed21683058eb9f44a610eac4adc44279bda431ed98a"
+   }
+  },
+  "workflow_flags": {
+   "disable_assembly_updater_occurrences": 2,
+   "disable_assembly_updater_lines": [
+    405,
+    520
+   ],
+   "overlay_revision_default_before": "4",
+   "overlay_revision_default_after": "5",
+   "cache_key": "Library-Taming-iOS-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles(...) }}-ov${{ env.OVERLAY_REVISION }}-v2"
+  }
+ },
+ "patch_verification": {
+  "applies_clean_to_92e9bda107": true,
+  "hashes": {
+   "prepare_project_patched": {
+    "path": "C:/dgps4-a58/work/helper58/mdgr_patched/scripts/taming/prepare_project.py",
+    "bytes": 16545,
+    "sha256": "5e2bfbb92970e6e4983317069816e770a83a71f9fc4ec8fa4f0abbd52f34b6b8"
+   },
+   "taming_ios_yml_patched": {
+    "path": "C:/dgps4-a58/work/helper58/mdgr_patched/.github/workflows/taming-ios.yml",
+    "bytes": 40837,
+    "sha256": "f5bdfa018d8aafd3fbbe31bea9dde668e15a781310cd2c925e83e414d837f116"
+   },
+   "owner_fix_prepare_project_sha256": "5e2bfbb92970e6e4983317069816e770a83a71f9fc4ec8fa4f0abbd52f34b6b8",
+   "owner_fix_workflow_sha256": "f5bdfa018d8aafd3fbbe31bea9dde668e15a781310cd2c925e83e414d837f116",
+   "patch_sha256": "8e3824268796e9757be2aae62b806abb5ed24fe0e8197ff4acff9409166fde6f",
+   "patch_bytes": 5349,
+   "repair_empty_movedfrom_sha256": "b934dc1b4a61be3bd54df444e9026412e45c6f354d2d93a4a1295c07c722fe13",
+   "repair_empty_movedfrom_bytes": 4511,
+   "fix_copies_equal_patched_tree": true
+  },
+  "prepare_tests": {
+   "export_artifact": {
+    "artifact_id": 18248449635,
+    "outer_bytes": 271249542,
+    "outer_sha256": "27edb3c6cf84be5ab8ba8d9a3a7764df2e24d1062baeb7392e5ef108e06db2af",
+    "inner_taming_unity_export_zip_bytes": 268011043,
+    "inner_sha256": "7ea29ccc08cff0dfca9a2a08260c418829b16fd3d8ea6d15fa0b3e1b6d7b5a34"
+   },
+   "unpatched_prepare_log": "Prepared UnityProject: 386 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1\nprepare_project OK: extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False",
+   "patched_prepare_log": "Prepared UnityProject: 386 scripts, 24 plugin DLLs, 9 scenes, Unity 6000.0.85f1\nprepare_project OK: extracted=7194 dropped=5 plugin_metas_patched=24 library_preserved=False",
+   "unpatched_urp_sha256": "061dd3dce9c5f406048034d25ec60278f72066a643ed09ff459e37aea609c8a0",
+   "patched_urp_sha256": "de625845260fed4d16fce27ef65e3893d90c20252c79e504e49d5b23801cfe87",
+   "prepared_scene_checks": {
+    "expected": 9,
+    "enabled_in_EditorBuildSettings": 9,
+    "all_files_exist": true
+   },
+   "projectsettings": {
+    "companyName": "Warumiyo",
+    "productName": "The Taming Massage Parlor - Arin Demo",
+    "bundleVersion": "1.0.0"
+   },
+   "selftests": {
+    "prepare_project_patched": "selftest OK (exit 0)",
+    "repair_empty_movedfrom": "selftest OK (exit 0)"
+   },
+   "standalone_repair_tests": {
+    "already_patched_idempotent": "already-patched ... rc=0 (no change)",
+    "unpatched_copy": "patched ... sha256=de625845... rc=0",
+    "modified_dll_rejected": "ERROR: unexpected sha256 bf8e2d53... rc=1"
+   },
+   "workflow_flags": {
+    "disable_assembly_updater_occurrences": 2,
+    "disable_assembly_updater_lines": [
+     405,
+     520
+    ],
+    "overlay_revision_default_before": "4",
+    "overlay_revision_default_after": "5",
+    "cache_key": "Library-Taming-iOS-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles(...) }}-ov${{ env.OVERLAY_REVISION }}-v2"
+   }
+  }
+ },
+ "diagnostics": {
+  "artifact_id": 18399391750,
+  "artifact_zip": "diag_18399391750.zip",
+  "artifact_zip_bytes": 64252,
+  "artifact_zip_sha256": "470506d378c6e2b66a9646faffd3af50ba6fa78e2a6fc2cc86b3f477dcf2637c",
+  "unity_import_log_bytes": 46025,
+  "unity_import_log_lines": 474,
+  "unity_import_log_sha256": "43cbbd0f9cddbe20c917ebc0c1ce49852ec12c75daa082ca98a743fa0e527a43",
+  "counts": {
+   "ignoring_assembly": 24,
+   "error_131": 0,
+   "not_implemented_exception": 0,
+   "null_reference_exception": 3,
+   "program_cs_line_85": 3,
+   "error_cs_lines": 0,
+   "csc_dll_lines": 0,
+   "compiling_csharp_lines": 0,
+   "tundra_failed_line": [
+    "*** Tundra build failed (10.19 seconds), 160 items updated, 173 evaluated"
+   ],
+   "scripts_have_compiler_errors": 1
+  },
+  "progress": {
+   "items_executed": 160,
+   "items_evaluated": 173,
+   "moved_from_extractor_tasks": 148,
+   "moved_from_extractor_unique_names": 147,
+   "moved_from_extractor_duplicates": {
+    "UnityEditor.iOS.Extensions.Xcode.dll": 2
+   },
+   "moved_from_extractor_duplicate_items": [
+    {
+     "item": 3,
+     "dll": "UnityEditor.iOS.Extensions.Xcode.dll"
+    },
+    {
+     "item": 37,
+     "dll": "UnityEditor.iOS.Extensions.Xcode.dll"
+    }
+   ],
+   "write_text_tasks": 12,
+   "write_text_names": [
+    "Assembly-CSharp-firstpass.UnityAdditionalFile.txt",
+    "Assembly-CSharp-firstpass.rsp2",
+    "Assembly-CSharp-firstpass.dll.mvfrm.rsp",
+    "Assembly-CSharp-firstpass.rsp",
+    "Assembly-CSharp.UnityAdditionalFile.txt",
+    "Assembly-CSharp.rsp2",
+    "Assembly-CSharp.dll.mvfrm.rsp",
+    "Assembly-CSharp.rsp",
+    "Assembly-CSharp-Editor.UnityAdditionalFile.txt",
+    "Assembly-CSharp-Editor.rsp2",
+    "Assembly-CSharp-Editor.dll.mvfrm.rsp",
+    "Assembly-CSharp-Editor.rsp"
+   ],
+   "first_mfe_item": {
+    "item": 1,
+    "dll": "UnityEditor.AccessibilityModule.dll"
+   },
+   "last_mfe_item": {
+    "item": 160,
+    "dll": "Unity.RenderPipelines.Universal.Runtime.dll"
+   },
+   "failure_item": 160,
+   "failure_command": "\"/Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/Tools/netcorerun/netcorerun\" \"/Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/Tools/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll\" \"Library/Bee/artifacts/mvdfrm/Unity.RenderPipelines.Universal.Runtime.dll_F857119572CB24D4.mvfrm\" \"Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll\"",
+   "remaining_items_after_failure": 13
+  }
+ },
+ "extractor_verification": {
+  "extractor_dll_sha256": "38033113cc291633a85d26261e481675b5ae90556653dd86e3cf6b246f1c42df",
+  "extractor_dll_bytes": 18944,
+  "extractor_decompiled_program_sha256": "65e9ee1ed825f79a8d7bb9d213a0b0d7469b75955784ff1426dd0acf1928f8b0",
+  "local_runner": "dotnet 11.0.101 with DOTNET_ROLL_FORWARD=Major (runtimeconfig net6.0) using Unity 6000.0.85f1 ApiUpdater.MovedFromExtractor.dll copied from agent-5",
+  "urp_original": {
+   "dll": "Unity.RenderPipelines.Universal.Runtime.dll",
+   "rc": 1,
+   "stderr": "",
+   "stdout": "System.NullReferenceException: Object reference not set to an instance of an object.\n   at ApiUpdater.MovedFromOptimizer.Program.CollectMovedFromTypeNamesFromAssembly(String assemblyPath, StreamWriter outputFile, IAPIUpdaterListener logger)\n   at ApiUpdater.MovedFromOptimizer.Program.RealMain(String",
+   "mvfrm_bytes": 99,
+   "mvfrm_sha256": "2f023eb94533d8ffb94cc5356337caac05fba63aea2091eb63fd83ce26381958"
+  },
+  "urp_patched": {
+   "dll": "Unity.RenderPipelines.Universal.Runtime.dll",
+   "rc": 0,
+   "stderr": "",
+   "stdout": "",
+   "mvfrm_bytes": 133,
+   "mvfrm_sha256": "c10bac0b2a2d130fc66b2f4ee740dbf9ac2451411fa83f29cce37d65e998eadd"
+  },
+  "prepared_plugins_24": {
+   "tested": 24,
+   "original_failures": [
+    "Unity.RenderPipelines.Universal.Runtime.dll"
+   ],
+   "patched_failures": [],
+   "original_stderr_or_rc_nonzero_other_than_urp": [],
+   "patched_stderr_nonempty": []
+  },
+  "official_managed_unity": {
+   "tested": 125,
+   "ok": 125,
+   "fails": [],
+   "blob_pattern_hits": [
+    [
+     "UnityEditor.CoreModule.dll",
+     1
+    ],
+    [
+     "UnityEngine.AnimationModule.dll",
+     1
+    ],
+    [
+     "UnityEngine.CoreModule.dll",
+     1
+    ],
+    [
+     "UnityEngine.PhysicsModule.dll",
+     1
+    ]
+   ]
+  },
+  "blob_pattern_050100ff0000_in_export_plugins": [
+   "DOTween.dll",
+   "Unity.2D.Animation.Runtime.dll",
+   "Unity.2D.SpriteShape.Runtime.dll",
+   "Unity.RenderPipelines.Core.Runtime.dll",
+   "Unity.RenderPipelines.Universal.2D.Runtime.dll",
+   "Unity.RenderPipelines.Universal.Runtime.dll",
+   "UnityEngine.UI.dll"
+  ],
+  "urp_blob": {
+   "null_blob_hex": "050100ff0000",
+   "empty_blob_hex": "050100000000",
+   "occurrences": 1,
+   "offset": 319533,
+   "ff_byte_offset": 319536,
+   "original_bytes": 335360,
+   "patched_bytes": 335360,
+   "original_sha256": "061dd3dce9c5f406048034d25ec60278f72066a643ed09ff459e37aea609c8a0",
+   "patched_sha256": "de625845260fed4d16fce27ef65e3893d90c20252c79e504e49d5b23801cfe87"
+  }
+ },
+ "overlay_manifest_finding": {
+  "overlay_dir_total_files": 474,
+  "overlay_dir_payload_files": 471,
+  "manifest_overlay_revision": 3,
+  "manifest_listed_files": 447,
+  "manifest_bytes_field": 112808,
+  "tam13_override_count": 26,
+  "tam13_present_in_overlay_dir": 26,
+  "tam13_listed_in_manifest": 2,
+  "tam13_missing_from_manifest": 24,
+  "overlap_manifest_and_tam13": [
+   "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+   "Assets/Scripts/Assembly-CSharp/MeasureManager.cs"
+  ],
+  "manifest_entries_with_stale_sha_vs_dir": 2,
+  "stale_entries": [
+   "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+   "Assets/Scripts/Assembly-CSharp/MeasureManager.cs"
+  ],
+  "runtime_overlay_applied_files": 471,
+  "runtime_overlay_applied_total_bytes": 3853481,
+  "runtime_overlay_deleted": 6,
+  "tam13_paths_applied": 26,
+  "tam13_paths_applied_sha_match": 26,
+  "readme_stale": true,
+  "conclusion": "repo manifest.json/README are stale (rev3/447; omit 24 tam13-only overrides and keep old sha for 2 overlapping files), but apply_taming_overlay applied all 471 payload files; runtime overlay-manifest.json contains all 26 tam13 overrides with matching sha256 in run 53132963988"
+ },
+ "items_161_173_analysis": {
+  "observed": {
+   "items_executed": 160,
+   "items_evaluated": 173,
+   "executed_breakdown": {
+    "MovedFromExtractor": 148,
+    "WriteText": 12
+   },
+   "write_text_items": [
+    {
+     "item": 137,
+     "name": "Assembly-CSharp-firstpass.UnityAdditionalFile.txt"
+    },
+    {
+     "item": 138,
+     "name": "Assembly-CSharp-firstpass.rsp2"
+    },
+    {
+     "item": 139,
+     "name": "Assembly-CSharp-firstpass.dll.mvfrm.rsp"
+    },
+    {
+     "item": 140,
+     "name": "Assembly-CSharp-firstpass.rsp"
+    },
+    {
+     "item": 141,
+     "name": "Assembly-CSharp.UnityAdditionalFile.txt"
+    },
+    {
+     "item": 142,
+     "name": "Assembly-CSharp.rsp2"
+    },
+    {
+     "item": 143,
+     "name": "Assembly-CSharp.dll.mvfrm.rsp"
+    },
+    {
+     "item": 144,
+     "name": "Assembly-CSharp.rsp"
+    },
+    {
+     "item": 153,
+     "name": "Assembly-CSharp-Editor.UnityAdditionalFile.txt"
+    },
+    {
+     "item": 154,
+     "name": "Assembly-CSharp-Editor.rsp2"
+    },
+    {
+     "item": 155,
+     "name": "Assembly-CSharp-Editor.dll.mvfrm.rsp"
+    },
+    {
+     "item": 156,
+     "name": "Assembly-CSharp-Editor.rsp"
+    }
+   ],
+   "failed_item": 160,
+   "failed_task": "MovedFromExtractor Unity.RenderPipelines.Universal.Runtime.dll",
+   "csc_ran": false,
+   "csc_dll_lines_in_log": 0,
+   "compiling_csharp_lines_in_log": 0
+  },
+  "decompiled_builder": {
+   "source": "Unity 6000.0.85f1 Editor/Data/Tools/BuildPipeline/ScriptCompilationBuildProgram.exe (copied from agent-5 Windows Unity install); decompiled with ilspycmd 11.3.0.10298",
+   "per_assembly_tasks": [
+    "4 x WriteText (.UnityAdditionalFile.txt, .rsp2, .dll.mvfrm.rsp, .rsp)",
+    "1 x Csc (dotnet exec csc.dll @asm.rsp @asm.rsp2)",
+    "1 x MovedFromExtractor-Combine (reads @asm.dll.mvfrm.rsp list and concatenates .mvfrm files)",
+    "1 x MovedFromExtractor per distinct Unity* runtime dependency (name.startsWith('Unity'); deduped by exact path)",
+    "2 x CopyFiles via DeployTo (dotnet assembly .dll + .pdb; DotNetAssembly.Paths = [Path, DebugSymbolPath], XmlDocPath null)"
+   ],
+   "global_tasks": {
+    "assemblies_seen_in_log_write_text": [
+     "Assembly-CSharp-firstpass",
+     "Assembly-CSharp",
+     "Assembly-CSharp-Editor"
+    ],
+    "write_text": 12,
+    "csc": 3,
+    "moved_from_extractor_combine": 3,
+    "copy_files": 6,
+    "build_player_data_generator": "0 or 1 (BuildPlayerDataGenerator.Setup adds 1 action when extractTypeDB && inputAssemblies.Any(); extractTypeDB is hardcoded true, inputAssemblies = AssembliesToScanForTypeDB resolved)"
+   }
+  },
+  "budget_arithmetic": {
+   "observed_mfe_tasks_in_items_1_160": 148,
+   "observed_write_text_in_items_1_160": 12,
+   "csc": 3,
+   "combine": 3,
+   "copy_files": 6,
+   "remaining_after_known": 1,
+   "interpretation": "The 13 remaining tasks (161-173) are exactly 3 MovedFromExtractor-Combine + 3 Csc + 6 CopyFiles + 1 more task. That last task is most likely BuildPlayerDataGenerator (registered when AssembliesToScanForTypeDB is non-empty, which the 173 total implies). Alternative: if BuildPlayerDataGenerator was not registered, the 1 extra is a 149th MovedFromExtractor for one not-yet-run Unity* dependency; Tundra logs only executed items so unexecuted nodes cannot be enumerated. Either way item 160 was the 148th of 148 observed MFE items, and no Csc/Combine/Copy/BPDG task executed before Tundra aborted on the first failure."
+  },
+  "notes": [
+   "148 MFE tasks covered 147 distinct DLL names; UnityEditor.iOS.Extensions.Xcode.dll was extracted twice (items 3 and 37) via two different paths/hashes.",
+   "All 24 prepared plugin DLLs were among the 148 MFE items; URP (item 160) was the only failing plugin; 147 MFE items succeeded.",
+   "csc never ran (0 'csc.dll' and 0 'Compiling C#' lines); '0 error CS' in run 53132963988 is NOT evidence of clean compilation.",
+   "With the patched URP DLL, all 24 prepared plugins pass the extractor locally, so the next run should reach Combine -> Csc -> CopyFiles/BPDG -> iOSBuild.PrepareProject."
+  ]
+ },
+ "step15_next_checks_and_blockers": {
+  "workflow_post_checks": [
+   "Unity process exit code must be 0 (step 15 run block: if CODE != 0 -> tail log + fail)",
+   "after exit 0, log must NOT match 'error CS[0-9]+|Scripts have compiler errors' (step 15 L457-461)",
+   "log must contain '[iOSBuild] Verified configured iOS PlayerSettings.' (step 15 L462-466)",
+   "step 15 also kills Unity if log idle >= 900s; samples process at idle >= 90s"
+  ],
+  "prepare_project_execute_method": {
+   "entry": "iOSBuild.PrepareProject (scripts/taming/iOSBuild.cs installed as Assets/Editor/iOSBuild.cs)",
+   "scenes_check": "ValidateBuildScenes: expects 9 enabled EditorBuildSettings scenes, each imported + present on disk (verified locally: 9 enabled, all 9 files exist in prepared project)",
+   "player_settings": "ConfigurePlayer + VerifyConfiguredProjectSettings (~30 assertions: Warumiyo identity, product/version/bundle id/build number/target OS 15.0/DeviceSDK/iPhone+iPad/fullscreen/orientations/IL2CPP/arch 1/Release/stripping Disabled/stripEngineCode false/allowUnsafeCode true/usePlayerLog true/.NET Framework 4.8/Gamma/Metal/auto-signing false/splash settings)",
+   "success_logs": [
+    "[iOSBuild] Project settings prepared.",
+    "[iOSBuild] Verified configured iOS PlayerSettings."
+   ]
+  },
+  "next_blockers_after_movedfrom_fix": [
+   "Real Unity/Roslyn compile errors: tam13 Roslyn harness baseline after 26 overrides was 12,849 errors across 111 files (388 exported sources; 277 zero-error, 275 zero-error+0 markers, 23,496 markers, 0 hard markers). Unity's real 3-assembly csc run (386 Assembly-CSharp scripts + 9 firstpass + Editor script, 24 plugins) will produce the true error set/counts; first real compile failure is the likely next step-15 blocker.",
+   "MovedFromExtractor-Combine x3: reads the rsp file of .mvfrm paths and concatenates them (Program.cs:65-69); should pass once all 148 MFE inputs exist; failed run's 99B partial URP .mvfrm is not cached because Library cache save steps 25-26 were skipped and overlay_revision bumps 4->5.",
+   "iOSBuild.PrepareProject verification/post-check not reached yet: requires compile success + Unity executeMethod; then ~30 PlayerSettings assertions and '[iOSBuild] Verified configured iOS PlayerSettings.' log line; scenes check is pre-satisfied locally (9/9).",
+   "Only after step 15 passes: step 16 error summary runs (always), then mode=build steps 17-23 (iOS player IL2CPP+shaders, Info.plist metadata, archive, IPA package, verify, upload, release)."
+  ],
+  "workflow_watchdogs": {
+   "import_log_idle_kill_seconds": 900,
+   "build_log_idle_kill_seconds": 900,
+   "import_timeout_minutes": 60,
+   "build_timeout_minutes": 120
+  }
+ },
+ "monitoring": {
+  "last_successful_api_read": {
+   "window_utc": "2027-01-01T12:42Z..12:50Z",
+   "branch": "tam12/candidate",
+   "head_sha": "92e9bda107fe740ba9b27ee81cfd00bd13640d3f",
+   "latest_run_id": 53132963988,
+   "latest_run_conclusion": "failure",
+   "latest_run_job": 164533403659,
+   "latest_run_artifacts": {
+    "taming-unity-export": 18248449635,
+    "taming-scripts": 18249781582,
+    "taming-unity-diagnostics-logs-1": 18399391750
+   },
+   "owner_patch_applied": false,
+   "new_commit_or_run_after_92e9bda107": false
+  },
+  "incident_utc": "2027-01-01T12:53Z..12:58Z",
+  "incident_detail": "GitHub API/HTML for https://api.github.com/repos/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-IOS, its branches/runs, and https://api.github.com/users/aminegold1970-bot all return HTTP 404 (authenticated token user is aminegold2011-crypto; aminegold2011-crypto/drunken-goddess-ps4 still returns 200). Cause unknown (account/repo rename, removal, or access change). Cannot confirm whether integrator applied the fix patch after 12:50Z until the repo/account is reachable again."
+ }
+}
