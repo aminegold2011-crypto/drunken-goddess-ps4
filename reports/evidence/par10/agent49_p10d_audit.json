@@ -1,0 +1,1714 @@
+{
+  "schema": "dgps4.par10.agent49.p10d-audit/1",
+  "tool": {
+    "path": "C:\\dgps4-a49\\repo\\tools\\ps4\\par10\\agent49\\audit_p10d_audio.py",
+    "sha256": "64ad7a90b11b3d03a4a2350d166c247e521b19c2984f154e16fe231a98432812"
+  },
+  "generated_utc": "2027-01-01T03:40:48Z",
+  "candidate_root": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95",
+  "pkg_root": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot",
+  "inputs": {
+    "original_extracted_cues": {
+      "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\analysis\\gameplay\\extracted\\audio\\cues.json",
+      "exists": true,
+      "bytes": 666166,
+      "sha256": "85fbebfa17fdcd92491606c4ad59623aa232b61f1535b349238b67e29eed1964"
+    }
+  },
+  "original": {
+    "file": {
+      "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\analysis\\gameplay\\extracted\\audio\\cues.json",
+      "exists": true,
+      "bytes": 666166,
+      "sha256": "85fbebfa17fdcd92491606c4ad59623aa232b61f1535b349238b67e29eed1964"
+    },
+    "assets": 890,
+    "categories": {
+      "bgm": 31,
+      "me": 6,
+      "se": 144,
+      "voice": 709
+    },
+    "bLooping_true": 37,
+    "bLooping_true_by_category": {
+      "bgm": 31,
+      "me": 0,
+      "se": 6,
+      "voice": 0
+    },
+    "non_bgm_loops": [
+      {
+        "asset_id": "se/EVE_END09_SE_NOISE",
+        "asset": "/Game/Bacchus/Audio/SE/EVE_END09_SE_NOISE",
+        "registry_path": "audio/se/eve_end09_se_noise",
+        "duration_seconds": 1.9887084,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      {
+        "asset_id": "se/ExpGauge_Loop",
+        "asset": "/Game/Bacchus/Audio/SE/ExpGauge_Loop",
+        "registry_path": "audio/se/expgauge_loop",
+        "duration_seconds": 0.625,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      {
+        "asset_id": "se/Footstep_Outside",
+        "asset": "/Game/Bacchus/Audio/SE/Footstep_Outside",
+        "registry_path": "audio/se/footstep_outside",
+        "duration_seconds": 8.34375,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      {
+        "asset_id": "se/SoulAura_Loop",
+        "asset": "/Game/Bacchus/Audio/SE/SoulAura_Loop",
+        "registry_path": "audio/se/soulaura_loop",
+        "duration_seconds": 10.666667,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      {
+        "asset_id": "se/T_PRERENDER_PAINFUL",
+        "asset": "/Game/Bacchus/Audio/SE/T_PRERENDER_PAINFUL",
+        "registry_path": "audio/se/t_prerender_painful",
+        "duration_seconds": 10.033334,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      {
+        "asset_id": "se/TextType_SOUL",
+        "asset": "/Game/Bacchus/Audio/SE/TextType_SOUL",
+        "registry_path": "audio/se/texttype_soul",
+        "duration_seconds": 1.508,
+        "channels": 2,
+        "sample_rate": 48000
+      }
+    ],
+    "bLooping_true_keys": [
+      "bgm/bgm010",
+      "bgm/bgm020-1",
+      "bgm/bgm020-2",
+      "bgm/bgm020-4",
+      "bgm/bgm030-1",
+      "bgm/bgm030-2",
+      "bgm/bgm030-4",
+      "bgm/bgm040-1",
+      "bgm/bgm040-2",
+      "bgm/bgm040-4",
+      "bgm/bgm050-1",
+      "bgm/bgm050-2",
+      "bgm/bgm050-4",
+      "bgm/bgm060_1",
+      "bgm/bgm060_2",
+      "bgm/bgm060_4",
+      "bgm/bgm070",
+      "bgm/bgm080",
+      "bgm/bgm090",
+      "bgm/bgm100",
+      "bgm/bgm110",
+      "bgm/bgm120",
+      "bgm/bgm130",
+      "bgm/bgm140",
+      "bgm/bgm150_2",
+      "bgm/bgm160",
+      "bgm/bgm170",
+      "bgm/bgm180",
+      "bgm/bgm190",
+      "bgm/bgm200",
+      "bgm/bgm210",
+      "se/EVE_END09_SE_NOISE",
+      "se/ExpGauge_Loop",
+      "se/Footstep_Outside",
+      "se/SoulAura_Loop",
+      "se/T_PRERENDER_PAINFUL",
+      "se/TextType_SOUL"
+    ]
+  },
+  "port_tables": {
+    "analysis_audio_fragment": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\analysis\\audio\\audio_fragment.json",
+        "exists": true,
+        "bytes": 509104,
+        "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+      },
+      "assets": 890,
+      "loop_true": 33,
+      "loop_true_by_category": {
+        "bgm": 31,
+        "me": 0,
+        "se": 2,
+        "voice": 0
+      },
+      "loop_missing_vs_original": [
+        "se/EVE_END09_SE_NOISE",
+        "se/Footstep_Outside",
+        "se/T_PRERENDER_PAINFUL",
+        "se/TextType_SOUL"
+      ],
+      "loop_extra_vs_original": [],
+      "keys_missing_vs_original": [],
+      "keys_extra_vs_original": [],
+      "producer": "x02-convert-audio/1.0",
+      "raw_size_sum": 988820236
+    },
+    "bundle_v1_manifest": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\analysis\\bundle\\manifest.json",
+        "exists": true,
+        "bytes": 1111625,
+        "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8"
+      },
+      "assets": 890,
+      "loop_true": 33,
+      "loop_true_by_category": {
+        "bgm": 31,
+        "me": 0,
+        "se": 2,
+        "voice": 0
+      },
+      "loop_missing_vs_original": [
+        "se/EVE_END09_SE_NOISE",
+        "se/Footstep_Outside",
+        "se/T_PRERENDER_PAINFUL",
+        "se/TextType_SOUL"
+      ],
+      "loop_extra_vs_original": [],
+      "keys_missing_vs_original": [],
+      "keys_extra_vs_original": [],
+      "total_entries": 2633,
+      "audio_entries": 890,
+      "audio_by_pack": {
+        "audio": 6,
+        "audio_bgm": 31,
+        "audio_se": 144,
+        "audio_voice": 709
+      },
+      "audio_raw_size_sum": 988820236
+    },
+    "bundle_v2_manifest": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\analysis\\bundle_v2\\manifest.json",
+        "exists": true,
+        "bytes": 1131680,
+        "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "assets": 890,
+      "loop_true": 37,
+      "loop_true_by_category": {
+        "bgm": 31,
+        "me": 0,
+        "se": 6,
+        "voice": 0
+      },
+      "loop_missing_vs_original": [],
+      "loop_extra_vs_original": [],
+      "keys_missing_vs_original": [],
+      "keys_extra_vs_original": [],
+      "total_entries": 2681,
+      "audio_entries": 890,
+      "audio_by_pack": {
+        "audio": 6,
+        "audio_bgm": 31,
+        "audio_se": 144,
+        "audio_voice": 709
+      },
+      "audio_raw_size_sum": 988820236
+    },
+    "data_audio_catalog": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\data\\audio\\audio_catalog.json",
+        "exists": true,
+        "bytes": 532255,
+        "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+      },
+      "assets": 890,
+      "loop_true": 33,
+      "loop_true_by_category": {
+        "bgm": 31,
+        "me": 0,
+        "se": 2,
+        "voice": 0
+      },
+      "loop_missing_vs_original": [
+        "se/EVE_END09_SE_NOISE",
+        "se/Footstep_Outside",
+        "se/T_PRERENDER_PAINFUL",
+        "se/TextType_SOUL"
+      ],
+      "loop_extra_vs_original": [],
+      "keys_missing_vs_original": [],
+      "keys_extra_vs_original": [],
+      "generator": null
+    },
+    "data_audio_cue_manifest": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\data\\audio\\audio_cue_manifest.json",
+        "exists": true,
+        "bytes": 125487,
+        "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+      },
+      "assets": 890,
+      "loop_true": 33,
+      "loop_true_by_category": {
+        "bgm": 31,
+        "me": 0,
+        "se": 2,
+        "voice": 0
+      },
+      "loop_missing_vs_original": [
+        "se/EVE_END09_SE_NOISE",
+        "se/Footstep_Outside",
+        "se/T_PRERENDER_PAINFUL",
+        "se/TextType_SOUL"
+      ],
+      "loop_extra_vs_original": [],
+      "keys_missing_vs_original": [],
+      "keys_extra_vs_original": [],
+      "pending_conversion": {
+        "task": "e03",
+        "converted": 0,
+        "pending": 890,
+        "note": "No audio conversion pipeline output exists yet; all wave PCM is supplied at runtime via CueAssetProvider."
+      },
+      "stale_pending_conversion": true
+    },
+    "data_config_audio_cues": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\data\\config\\audio_cues.json",
+        "exists": true,
+        "bytes": 416091,
+        "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+      },
+      "assets": 890,
+      "loop_true": 33,
+      "loop_true_by_category": {
+        "bgm": 31,
+        "me": 0,
+        "se": 2,
+        "voice": 0
+      },
+      "loop_missing_vs_original": [
+        "se/EVE_END09_SE_NOISE",
+        "se/Footstep_Outside",
+        "se/T_PRERENDER_PAINFUL",
+        "se/TextType_SOUL"
+      ],
+      "loop_extra_vs_original": [],
+      "keys_missing_vs_original": [],
+      "keys_extra_vs_original": [],
+      "predicted_pending_x02": 890
+    },
+    "data_gameplay_audio_metadata": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\data\\gameplay\\audio_metadata.json",
+        "exists": true,
+        "bytes": 578734,
+        "sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c"
+      },
+      "assets": 890,
+      "loop_true": 37,
+      "loop_true_by_category": {
+        "bgm": 31,
+        "me": 0,
+        "se": 6,
+        "voice": 0
+      },
+      "loop_missing_vs_original": [],
+      "loop_extra_vs_original": [],
+      "keys_missing_vs_original": [],
+      "keys_extra_vs_original": [],
+      "counts_loopingCues": 37,
+      "counts_soundWaves": 890,
+      "source": {
+        "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+        "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+      }
+    }
+  },
+  "loop_mismatch_detail": [
+    {
+      "asset_id": "se/EVE_END09_SE_NOISE",
+      "original": {
+        "asset": "/Game/Bacchus/Audio/SE/EVE_END09_SE_NOISE",
+        "name": "EVE_END09_SE_NOISE",
+        "category": "se",
+        "bLooping": true,
+        "duration_seconds": 1.9887084,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      "port": {
+        "analysis_audio_fragment": false,
+        "data_audio_catalog": false,
+        "data_audio_cue_manifest": false,
+        "data_config_audio_cues": false,
+        "data_gameplay_audio_metadata": true,
+        "bundle_v1_manifest": false,
+        "bundle_v2_manifest": true
+      },
+      "registry_path": "audio/se/eve_end09_se_noise",
+      "bundle_v2_entry": {
+        "path": "audio/se/eve_end09_se_noise",
+        "pack": "audio_se",
+        "offset": 20913152,
+        "size": 381832,
+        "raw_size": 381832,
+        "sha256": "2ae3c44948804c2c782d97218a9e4a7b9905c592f881d8de886e19555055168d",
+        "residency": "ondemand",
+        "meta": {
+          "channels": 2,
+          "duration_ms": 1989,
+          "loop": true,
+          "sample_format": "s16le",
+          "sample_rate": 48000
+        }
+      },
+      "catalog_entry": {
+        "asset_id": "se/EVE_END09_SE_NOISE",
+        "registry_path": "audio/se/eve_end09_se_noise",
+        "category": "se",
+        "bus": "SFX",
+        "raw_size": 381832,
+        "sha256": "2ae3c44948804c2c782d97218a9e4a7b9905c592f881d8de886e19555055168d",
+        "loop": false,
+        "meta": {
+          "sample_rate": 48000,
+          "channels": 2,
+          "sample_format": "s16le",
+          "duration_ms": 1989,
+          "loop": false
+        }
+      }
+    },
+    {
+      "asset_id": "se/Footstep_Outside",
+      "original": {
+        "asset": "/Game/Bacchus/Audio/SE/Footstep_Outside",
+        "name": "Footstep_Outside",
+        "category": "se",
+        "bLooping": true,
+        "duration_seconds": 8.34375,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      "port": {
+        "analysis_audio_fragment": false,
+        "data_audio_catalog": false,
+        "data_audio_cue_manifest": false,
+        "data_config_audio_cues": false,
+        "data_gameplay_audio_metadata": true,
+        "bundle_v1_manifest": false,
+        "bundle_v2_manifest": true
+      },
+      "registry_path": "audio/se/footstep_outside",
+      "bundle_v2_entry": {
+        "path": "audio/se/footstep_outside",
+        "pack": "audio_se",
+        "offset": 23531008,
+        "size": 1602000,
+        "raw_size": 1602000,
+        "sha256": "00cc199dec5577ef8f8fdeae4c8c747dbd78ece8fb10d7552c64eba343673866",
+        "residency": "ondemand",
+        "meta": {
+          "channels": 2,
+          "duration_ms": 8344,
+          "loop": true,
+          "sample_format": "s16le",
+          "sample_rate": 48000
+        }
+      },
+      "catalog_entry": {
+        "asset_id": "se/Footstep_Outside",
+        "registry_path": "audio/se/footstep_outside",
+        "category": "se",
+        "bus": "SFX",
+        "raw_size": 1602000,
+        "sha256": "00cc199dec5577ef8f8fdeae4c8c747dbd78ece8fb10d7552c64eba343673866",
+        "loop": false,
+        "meta": {
+          "sample_rate": 48000,
+          "channels": 2,
+          "sample_format": "s16le",
+          "duration_ms": 8344,
+          "loop": false
+        }
+      }
+    },
+    {
+      "asset_id": "se/T_PRERENDER_PAINFUL",
+      "original": {
+        "asset": "/Game/Bacchus/Audio/SE/T_PRERENDER_PAINFUL",
+        "name": "T_PRERENDER_PAINFUL",
+        "category": "se",
+        "bLooping": true,
+        "duration_seconds": 10.033334,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      "port": {
+        "analysis_audio_fragment": false,
+        "data_audio_catalog": false,
+        "data_audio_cue_manifest": false,
+        "data_config_audio_cues": false,
+        "data_gameplay_audio_metadata": true,
+        "bundle_v1_manifest": false,
+        "bundle_v2_manifest": true
+      },
+      "registry_path": "audio/se/t_prerender_painful",
+      "bundle_v2_entry": {
+        "path": "audio/se/t_prerender_painful",
+        "pack": "audio_se",
+        "offset": 41896448,
+        "size": 1926400,
+        "raw_size": 1926400,
+        "sha256": "3f5ae16d54b4fc9f2c72285fa93b14748af15841ecac1855818fd08b0012add6",
+        "residency": "ondemand",
+        "meta": {
+          "channels": 2,
+          "duration_ms": 10033,
+          "loop": true,
+          "sample_format": "s16le",
+          "sample_rate": 48000
+        }
+      },
+      "catalog_entry": {
+        "asset_id": "se/T_PRERENDER_PAINFUL",
+        "registry_path": "audio/se/t_prerender_painful",
+        "category": "se",
+        "bus": "SFX",
+        "raw_size": 1926400,
+        "sha256": "3f5ae16d54b4fc9f2c72285fa93b14748af15841ecac1855818fd08b0012add6",
+        "loop": false,
+        "meta": {
+          "sample_rate": 48000,
+          "channels": 2,
+          "sample_format": "s16le",
+          "duration_ms": 10033,
+          "loop": false
+        }
+      }
+    },
+    {
+      "asset_id": "se/TextType_SOUL",
+      "original": {
+        "asset": "/Game/Bacchus/Audio/SE/TextType_SOUL",
+        "name": "TextType_SOUL",
+        "category": "se",
+        "bLooping": true,
+        "duration_seconds": 1.508,
+        "channels": 2,
+        "sample_rate": 48000
+      },
+      "port": {
+        "analysis_audio_fragment": false,
+        "data_audio_catalog": false,
+        "data_audio_cue_manifest": false,
+        "data_config_audio_cues": false,
+        "data_gameplay_audio_metadata": true,
+        "bundle_v1_manifest": false,
+        "bundle_v2_manifest": true
+      },
+      "registry_path": "audio/se/texttype_soul",
+      "bundle_v2_entry": {
+        "path": "audio/se/texttype_soul",
+        "pack": "audio_se",
+        "offset": 48013056,
+        "size": 289536,
+        "raw_size": 289536,
+        "sha256": "021e98ba51f199dc2390e18dd8e8b5c66307bb6e8169301b9aeca3fa434dc2a7",
+        "residency": "ondemand",
+        "meta": {
+          "channels": 2,
+          "duration_ms": 1508,
+          "loop": true,
+          "sample_format": "s16le",
+          "sample_rate": 48000
+        }
+      },
+      "catalog_entry": {
+        "asset_id": "se/TextType_SOUL",
+        "registry_path": "audio/se/texttype_soul",
+        "category": "se",
+        "bus": "SFX",
+        "raw_size": 289536,
+        "sha256": "021e98ba51f199dc2390e18dd8e8b5c66307bb6e8169301b9aeca3fa434dc2a7",
+        "loop": false,
+        "meta": {
+          "sample_rate": 48000,
+          "channels": 2,
+          "sample_format": "s16le",
+          "duration_ms": 1508,
+          "loop": false
+        }
+      }
+    }
+  ],
+  "bundle_v1_vs_v2_audio_diff": {
+    "differing_audio_entries": 4,
+    "detail": [
+      {
+        "path": "audio/se/eve_end09_se_noise",
+        "changed": {
+          "meta.loop": [
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "path": "audio/se/footstep_outside",
+        "changed": {
+          "meta.loop": [
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "path": "audio/se/t_prerender_painful",
+        "changed": {
+          "meta.loop": [
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "path": "audio/se/texttype_soul",
+        "changed": {
+          "meta.loop": [
+            false,
+            true
+          ]
+        }
+      }
+    ]
+  },
+  "root_cause": {
+    "build_cue_manifest_heuristic": {
+      "file": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\tools\\audio\\build_cue_manifest.py",
+      "exists": true,
+      "pattern": "_Loop|flags\\.append\\(\"loop\"\\)|category.*==.*\"bgm\"",
+      "match_count": 2,
+      "truncated": false,
+      "matches": [
+        {
+          "line": 106,
+          "text": "if a[\"category\"] == \"bgm\" or a[\"name\"].endswith(\"_Loop\"):"
+        },
+        {
+          "line": 107,
+          "text": "flags.append(\"loop\")"
+        }
+      ]
+    },
+    "convert_audio_heuristic": {
+      "file": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\tools\\assets\\convert_audio.py",
+      "exists": true,
+      "pattern": "_Loop|loop = cat_lower|\"loop\": \"loop\" in flags",
+      "match_count": 4,
+      "truncated": false,
+      "matches": [
+        {
+          "line": 173,
+          "text": "``bgm/bgm010`` -> ``audio/bgm/bgm010``; ``se/ExpGauge_Loop`` ->"
+        },
+        {
+          "line": 357,
+          "text": "\"loop\": \"loop\" in flags,"
+        },
+        {
+          "line": 381,
+          "text": "# Mirrors g05 build_cue_manifest.py: BGM and *_Loop wave names loop."
+        },
+        {
+          "line": 382,
+          "text": "loop = cat_lower == \"bgm\" or name.endswith(\"_Loop\")"
+        }
+      ]
+    },
+    "build_audio_catalog_loop_checks": {
+      "file": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\tools\\audio\\build_audio_catalog.py",
+      "exists": true,
+      "pattern": "loop mismatch|meta\\.get\\(\"loop\"|manifest_loop",
+      "match_count": 4,
+      "truncated": false,
+      "matches": [
+        {
+          "line": 145,
+          "text": "loop = bool(meta.get(\"loop\", False))"
+        },
+        {
+          "line": 171,
+          "text": "manifest_loop = \"loop\" in (m.get(\"flags\") or [])"
+        },
+        {
+          "line": 172,
+          "text": "if manifest_loop != loop:"
+        },
+        {
+          "line": 173,
+          "text": "fail(f\"asset {asset_id!r}: loop mismatch (x02={loop}, g05={manifest_loop})\")"
+        }
+      ]
+    },
+    "bLooping_references_in_audio_builders": {
+      "build_cue_manifest.py": 0,
+      "convert_audio.py": 0,
+      "build_audio_catalog.py": 0
+    },
+    "analysis_audio_cues_bLooping_occurrences": 0,
+    "analysis_audio_cues": {
+      "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\analysis\\audio\\audio_cues.json",
+      "exists": true,
+      "bytes": 1830326,
+      "sha256": "33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa"
+    }
+  },
+  "runtime_wiring": {
+    "ps4_target_link_lines": [
+      {
+        "line": 27,
+        "text": "add_executable(drunken_goddess)"
+      },
+      {
+        "line": 28,
+        "text": "if(DG_TARGET_PS4)"
+      },
+      {
+        "line": 29,
+        "text": "# s12: PS4 entry point driving the runtime facade + concrete PS4 ports."
+      },
+      {
+        "line": 30,
+        "text": "# Host builds keep the original main.cpp CLI executable."
+      },
+      {
+        "line": 31,
+        "text": "target_sources(drunken_goddess PRIVATE ps4_app/ps4_entry.cpp)"
+      },
+      {
+        "line": 32,
+        "text": "target_link_libraries(drunken_goddess PRIVATE dg_ps4_app dg_core)"
+      },
+      {
+        "line": 33,
+        "text": "else()"
+      },
+      {
+        "line": 34,
+        "text": "target_sources(drunken_goddess PRIVATE main.cpp)"
+      },
+      {
+        "line": 35,
+        "text": "# dg_ps4_app provides the shared device marker helpers (p29) used by the"
+      },
+      {
+        "line": 36,
+        "text": "# host --console-commands-check / --simulate-fatal paths; dg_runtime_app"
+      },
+      {
+        "line": 37,
+        "text": "# drives the real recovered host runtime session in the default run action."
+      },
+      {
+        "line": 38,
+        "text": "target_link_libraries(drunken_goddess PRIVATE dg_core dg_ps4_app dg_runtime_app)"
+      },
+      {
+        "line": 39,
+        "text": "endif()"
+      }
+    ],
+    "ps4_app_cmake_links": {
+      "file": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\src\\ps4_app\\CMakeLists.txt",
+      "exists": true,
+      "pattern": "target_link_libraries|dg_audio|dg_event_runtime|dgpack",
+      "match_count": 7,
+      "truncated": false,
+      "matches": [
+        {
+          "line": 30,
+          "text": "target_link_libraries(dg_ps4_app"
+        },
+        {
+          "line": 39,
+          "text": "dg_event_runtime"
+        },
+        {
+          "line": 42,
+          "text": "dg_audio"
+        },
+        {
+          "line": 45,
+          "text": "dgpack"
+        },
+        {
+          "line": 52,
+          "text": "target_link_libraries(dg_ps4_app PUBLIC"
+        },
+        {
+          "line": 54,
+          "text": "dg_audio"
+        },
+        {
+          "line": 60,
+          "text": "dgpack"
+        }
+      ]
+    },
+    "dg_audio_service_links_in_top_cmake": {
+      "src/CMakeLists.txt": [],
+      "src/ps4_app/CMakeLists.txt": [],
+      "src/runtime/CMakeLists.txt": []
+    },
+    "audio_cmake_target_lines": [
+      {
+        "line": 23,
+        "text": "add_library(dg_audio STATIC"
+      },
+      {
+        "line": 91,
+        "text": "add_library(dg_audio_service STATIC"
+      },
+      {
+        "line": 92,
+        "text": "src/audio_catalog.cpp"
+      },
+      {
+        "line": 93,
+        "text": "src/asset_registry_audio_provider.cpp"
+      },
+      {
+        "line": 94,
+        "text": "src/audio_service.cpp"
+      },
+      {
+        "line": 96,
+        "text": "add_library(dg::audio_service ALIAS dg_audio_service)"
+      },
+      {
+        "line": 97,
+        "text": "target_link_libraries(dg_audio_service PUBLIC dg_audio dgpack dg_text)"
+      },
+      {
+        "line": 98,
+        "text": "target_include_directories(dg_audio_service PUBLIC"
+      },
+      {
+        "line": 102,
+        "text": "target_compile_features(dg_audio_service PUBLIC cxx_std_17)"
+      },
+      {
+        "line": 103,
+        "text": "set_target_properties(dg_audio_service PROPERTIES CXX_EXTENSIONS OFF)"
+      },
+      {
+        "line": 105,
+        "text": "target_compile_options(dg_audio_service PRIVATE /W4 /permissive-)"
+      },
+      {
+        "line": 107,
+        "text": "target_compile_options(dg_audio_service PRIVATE -Wall -Wextra -Wpedantic)"
+      },
+      {
+        "line": 110,
+        "text": "target_compile_definitions(dg_audio_service PRIVATE _CRT_SECURE_NO_WARNINGS)"
+      },
+      {
+        "line": 193,
+        "text": "if(TARGET dg_audio_service AND NOT DG_AUDIO_PS4_TARGET)"
+      },
+      {
+        "line": 195,
+        "text": "add_executable(dg_audio_service_tests tests/test_audio_service.cpp)"
+      },
+      {
+        "line": 196,
+        "text": "target_link_libraries(dg_audio_service_tests PRIVATE dg_audio_service dg_audio dgpack dg_text)"
+      },
+      {
+        "line": 197,
+        "text": "target_compile_features(dg_audio_service_tests PRIVATE cxx_std_17)"
+      },
+      {
+        "line": 198,
+        "text": "set_target_properties(dg_audio_service_tests PROPERTIES CXX_EXTENSIONS OFF)"
+      },
+      {
+        "line": 199,
+        "text": "target_compile_definitions(dg_audio_service_tests PRIVATE"
+      },
+      {
+        "line": 205,
+        "text": "target_compile_options(dg_audio_service_tests PRIVATE /W4 /permissive-)"
+      },
+      {
+        "line": 207,
+        "text": "target_compile_options(dg_audio_service_tests PRIVATE -Wall -Wextra -Wpedantic)"
+      },
+      {
+        "line": 210,
+        "text": "target_compile_definitions(dg_audio_service_tests PRIVATE _CRT_SECURE_NO_WARNINGS)"
+      },
+      {
+        "line": 214,
+        "text": "set(_dg_audio_service_fixture_stamp \"${DG_AUDIO_SERVICE_FIXTURE_DIR}/.stamp\")"
+      },
+      {
+        "line": 216,
+        "text": "OUTPUT \"${_dg_audio_service_fixture_stamp}\""
+      },
+      {
+        "line": 220,
+        "text": "COMMAND \"${CMAKE_COMMAND}\" -E touch \"${_dg_audio_service_fixture_stamp}\""
+      },
+      {
+        "line": 229,
+        "text": "add_custom_target(dg_audio_service_fixture ALL DEPENDS \"${_dg_audio_service_fixture_stamp}\")"
+      },
+      {
+        "line": 230,
+        "text": "add_dependencies(dg_audio_service_tests dg_audio_service_fixture)"
+      },
+      {
+        "line": 232,
+        "text": "add_test(NAME dg_audio_service_tests"
+      },
+      {
+        "line": 233,
+        "text": "COMMAND dg_audio_service_tests --fixture-dir \"${DG_AUDIO_SERVICE_FIXTURE_DIR}\")"
+      }
+    ],
+    "runtime_engine_audio_lines": [
+      {
+        "line": 283,
+        "text": "if (owner.cue_controller.isLoaded()) {"
+      },
+      {
+        "line": 284,
+        "text": "const std::vector<dg::audio::CueEvent> cue_events = owner.cue_controller.takeEvents();"
+      },
+      {
+        "line": 285,
+        "text": "(void)cue_events;"
+      },
+      {
+        "line": 286,
+        "text": "}"
+      },
+      {
+        "line": 488,
+        "text": "// ---- Audio: cue manifest + cue controller over the memory provider ----"
+      },
+      {
+        "line": 489,
+        "text": "if (config.enable_audio) {"
+      },
+      {
+        "line": 490,
+        "text": "const std::string manifest_path ="
+      },
+      {
+        "line": 491,
+        "text": "join_path(config.repo_root, \"data/audio/audio_cue_manifest.json\");"
+      },
+      {
+        "line": 492,
+        "text": "std::string audio_error;"
+      },
+      {
+        "line": 493,
+        "text": "if (!cue_manifest.loadFromFile(manifest_path, &audio_error)) {"
+      },
+      {
+        "line": 494,
+        "text": "if (config.allow_missing_assets) {"
+      },
+      {
+        "line": 495,
+        "text": "note(\"audio: \" + audio_error);"
+      },
+      {
+        "line": 496,
+        "text": "} else {"
+      },
+      {
+        "line": 497,
+        "text": "return fail(error, \"audio manifest load failed: \" + audio_error);"
+      },
+      {
+        "line": 498,
+        "text": "}"
+      },
+      {
+        "line": 499,
+        "text": "} else if (!cue_controller.init(cue_manifest, &cue_provider, &audio_error)) {"
+      },
+      {
+        "line": 500,
+        "text": "if (config.allow_missing_assets) {"
+      },
+      {
+        "line": 501,
+        "text": "note(\"audio controller: \" + audio_error);"
+      },
+      {
+        "line": 502,
+        "text": "} else {"
+      },
+      {
+        "line": 503,
+        "text": "return fail(error, \"audio controller init failed: \" + audio_error);"
+      },
+      {
+        "line": 504,
+        "text": "}"
+      },
+      {
+        "line": 505,
+        "text": "} else {"
+      },
+      {
+        "line": 506,
+        "text": "status.audio_manifest_loaded = true;"
+      },
+      {
+        "line": 507,
+        "text": "status.audio_cue_count = cue_manifest.cues().size();"
+      },
+      {
+        "line": 508,
+        "text": "}"
+      }
+    ],
+    "runtime_engine_play_render_calls": 0,
+    "runtime_engine_cue_events_discarded": true,
+    "putClip_callsites_non_test": 0,
+    "putClip_lines_non_test_total": 2,
+    "ps4_runtime_ports_mixer_lines": [
+      {
+        "line": 102,
+        "text": "std::unique_ptr<dg::audio::Mixer> mixer;"
+      },
+      {
+        "line": 300,
+        "text": "impl_->mixer = std::make_unique<dg::audio::Mixer>("
+      },
+      {
+        "line": 305,
+        "text": "if (!impl_->audio->openWithMixer("
+      },
+      {
+        "line": 307,
+        "text": "impl_->mixer.get(), &audio_error)) {"
+      },
+      {
+        "line": 767,
+        "text": "impl_->mixer.reset();"
+      },
+      {
+        "line": 769,
+        "text": "!impl_->audio_running && impl_->mixer == nullptr;"
+      }
+    ],
+    "ps4_runtime_ports_mixer_feed_calls": 0,
+    "event_router_runtime_audio_service_block": [
+      {
+        "line": 223,
+        "text": "void RuntimeAudioService::on_audio_event(const story::OutputEvent& event) {"
+      },
+      {
+        "line": 224,
+        "text": "  events_.push_back(event);"
+      },
+      {
+        "line": 225,
+        "text": "  if (event.kind == \"set_challenge_bgm_level\") {"
+      },
+      {
+        "line": 226,
+        "text": "    const int level = static_cast<int>(payload_int(event.payload, \"level\", 0));"
+      },
+      {
+        "line": 227,
+        "text": "    state_.search.challenge_bgm_level = level;"
+      },
+      {
+        "line": 228,
+        "text": "    state_.challenge.bgm_game_level = level;"
+      },
+      {
+        "line": 229,
+        "text": "  }"
+      },
+      {
+        "line": 230,
+        "text": "}"
+      },
+      {
+        "line": 231,
+        "text": ""
+      }
+    ],
+    "event_router_audio_service_dispatches_playback": false,
+    "runtime_cmake_runtime_app_guard": {
+      "file": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\src\\runtime\\CMakeLists.txt",
+      "exists": true,
+      "pattern": "if\\(NOT DG_TARGET_PS4",
+      "match_count": 1,
+      "truncated": false,
+      "matches": [
+        {
+          "line": 73,
+          "text": "if(NOT DG_TARGET_PS4 AND _dg_runtime_app_have_deps)"
+        }
+      ]
+    },
+    "runtime_app_audio_refs": {
+      "file": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\src\\runtime\\runtime_app.cpp",
+      "exists": true,
+      "pattern": "AppAudio|app_audio|playUiConfirm|playUiCancel|renderTick",
+      "match_count": 5,
+      "truncated": false,
+      "matches": [
+        {
+          "line": 39,
+          "text": "#include \"runtime/app_audio.h\""
+        },
+        {
+          "line": 732,
+          "text": "AppAudio audio;"
+        },
+        {
+          "line": 1074,
+          "text": "audio.playUiConfirm();"
+        },
+        {
+          "line": 1082,
+          "text": "audio.playUiCancel();"
+        },
+        {
+          "line": 1139,
+          "text": "audio_tick = audio.renderTick(session_dt);"
+        }
+      ]
+    },
+    "audio_service_impl_present_in_src": true,
+    "asset_registry_provider_present_in_src": true
+  },
+  "source_pins": {
+    "candidate_audio_metadata": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\wt_p95\\data\\gameplay\\audio_metadata.json",
+        "exists": true,
+        "bytes": 578734,
+        "sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c"
+      },
+      "source": {
+        "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+        "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+      },
+      "repo_census_sha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+      "repo_extracted_index_sha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56",
+      "census_matches_repo": true,
+      "extracted_index_matches_repo": true
+    },
+    "pkg_audio_metadata": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\data\\gameplay\\audio_metadata.json",
+        "exists": true,
+        "bytes": 578734,
+        "sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+      },
+      "source": {
+        "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+        "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+      },
+      "census_matches_repo": false,
+      "extracted_index_matches_repo": false,
+      "non_source_content_equal_candidate": true,
+      "candidate_sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c",
+      "pkg_sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+    }
+  },
+  "pkg": {
+    "root": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot",
+    "loose_tables": {
+      "assets_manifest": {
+        "pkg": {
+          "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\manifest.json",
+          "exists": true,
+          "bytes": 1131680,
+          "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+        },
+        "candidate_file": "analysis/bundle_v2/manifest.json",
+        "pkg_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "candidate_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "sha_equal_candidate": true,
+        "total_entries": 2681,
+        "audio_entries": 890,
+        "audio_loop_true": 37,
+        "loop_registry_missing_vs_original": [],
+        "loop_registry_extra_vs_original": []
+      },
+      "audio_catalog": {
+        "pkg": {
+          "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\data\\audio\\audio_catalog.json",
+          "exists": true,
+          "bytes": 532255,
+          "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+        },
+        "candidate_file": "data/audio/audio_catalog.json",
+        "pkg_sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92",
+        "candidate_sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92",
+        "sha_equal_candidate": true,
+        "loop_true": 33
+      },
+      "audio_cue_manifest": {
+        "pkg": {
+          "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\data\\audio\\audio_cue_manifest.json",
+          "exists": true,
+          "bytes": 125487,
+          "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+        },
+        "candidate_file": "data/audio/audio_cue_manifest.json",
+        "pkg_sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+        "candidate_sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+        "sha_equal_candidate": true,
+        "loop_flags": 33,
+        "pending_conversion": {
+          "task": "e03",
+          "converted": 0,
+          "pending": 890,
+          "note": "No audio conversion pipeline output exists yet; all wave PCM is supplied at runtime via CueAssetProvider."
+        }
+      },
+      "config_audio_cues": {
+        "pkg": {
+          "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\data\\config\\audio_cues.json",
+          "exists": true,
+          "bytes": 416091,
+          "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+        },
+        "candidate_file": "data/config/audio_cues.json",
+        "pkg_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+        "candidate_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+        "sha_equal_candidate": true,
+        "loop_flags": 33,
+        "predicted_pending_x02": 890
+      },
+      "gameplay_audio_metadata": {
+        "pkg": {
+          "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\data\\gameplay\\audio_metadata.json",
+          "exists": true,
+          "bytes": 578734,
+          "sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+        },
+        "candidate_file": "data/gameplay/audio_metadata.json",
+        "pkg_sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2",
+        "candidate_sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c",
+        "sha_equal_candidate": false
+      }
+    },
+    "audio_payload_stats": {
+      "entries_checked": 890,
+      "raw_bytes_total": 988820236,
+      "min_peak": 3696,
+      "min_nonzero_fraction": 0.112793,
+      "peak_zero_entries": [],
+      "peak_lt_100_entries": [],
+      "by_category": {
+        "bgm": {
+          "entries": 31,
+          "raw_bytes": 566938200,
+          "min_peak": 3866,
+          "min_nonzero_fraction": 0.992676,
+          "peak_zero_entries": 0,
+          "peak_lt_100_entries": 0,
+          "loop_true_entries": 31
+        },
+        "me": {
+          "entries": 6,
+          "raw_bytes": 5059028,
+          "min_peak": 4424,
+          "min_nonzero_fraction": 0.915039,
+          "peak_zero_entries": 0,
+          "peak_lt_100_entries": 0,
+          "loop_true_entries": 0
+        },
+        "se": {
+          "entries": 144,
+          "raw_bytes": 59413116,
+          "min_peak": 3696,
+          "min_nonzero_fraction": 0.112793,
+          "peak_zero_entries": 0,
+          "peak_lt_100_entries": 0,
+          "loop_true_entries": 6
+        },
+        "voice": {
+          "entries": 709,
+          "raw_bytes": 357409892,
+          "min_peak": 8931,
+          "min_nonzero_fraction": 0.192627,
+          "peak_zero_entries": 0,
+          "peak_lt_100_entries": 0,
+          "loop_true_entries": 0
+        }
+      }
+    },
+    "packs": {
+      "core": {
+        "id": "core",
+        "manifest_pack": {
+          "id": "core",
+          "path": "packs/core.dgpack",
+          "kind": "core",
+          "bytes": 952163,
+          "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+          "priority": 0
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\core.dgpack",
+        "exists": true,
+        "bytes": 952163,
+        "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+        "hash_matches_manifest": true,
+        "pack_entries": 6,
+        "manifest_entries_for_pack": 6,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 6,
+        "loop_mismatch_asset_pcm": []
+      },
+      "data": {
+        "id": "data",
+        "manifest_pack": {
+          "id": "data",
+          "path": "packs/data.dgpack",
+          "kind": "data",
+          "bytes": 3393121,
+          "sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+          "priority": 32
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\data.dgpack",
+        "exists": true,
+        "bytes": 3393121,
+        "sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+        "hash_matches_manifest": true,
+        "pack_entries": 371,
+        "manifest_entries_for_pack": 371,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 371,
+        "loop_mismatch_asset_pcm": []
+      },
+      "fonts": {
+        "id": "fonts",
+        "manifest_pack": {
+          "id": "fonts",
+          "path": "packs/fonts.dgpack",
+          "kind": "font",
+          "bytes": 41789450,
+          "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+          "priority": 32
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\fonts.dgpack",
+        "exists": true,
+        "bytes": 41789450,
+        "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+        "hash_matches_manifest": true,
+        "pack_entries": 15,
+        "manifest_entries_for_pack": 15,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 15,
+        "loop_mismatch_asset_pcm": []
+      },
+      "ui": {
+        "id": "ui",
+        "manifest_pack": {
+          "id": "ui",
+          "path": "packs/ui.dgpack",
+          "kind": "ui",
+          "bytes": 92409984,
+          "sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+          "priority": 32
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\ui.dgpack",
+        "exists": true,
+        "bytes": 92409984,
+        "sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+        "hash_matches_manifest": true,
+        "pack_entries": 178,
+        "manifest_entries_for_pack": 178,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 178,
+        "loop_mismatch_asset_pcm": []
+      },
+      "audio": {
+        "id": "audio",
+        "manifest_pack": {
+          "id": "audio",
+          "path": "packs/audio.dgpack",
+          "kind": "audio",
+          "bytes": 5059540,
+          "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+          "priority": 96
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\audio.dgpack",
+        "exists": true,
+        "bytes": 5059540,
+        "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+        "hash_matches_manifest": true,
+        "pack_entries": 6,
+        "manifest_entries_for_pack": 6,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 6,
+        "loop_mismatch_asset_pcm": []
+      },
+      "audio_bgm": {
+        "id": "audio_bgm",
+        "manifest_pack": {
+          "id": "audio_bgm",
+          "path": "packs/audio_bgm.dgpack",
+          "kind": "audio",
+          "bytes": 566989288,
+          "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+          "priority": 96
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\audio_bgm.dgpack",
+        "exists": true,
+        "bytes": 566989288,
+        "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+        "hash_matches_manifest": true,
+        "pack_entries": 31,
+        "manifest_entries_for_pack": 31,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 31,
+        "loop_mismatch_asset_pcm": []
+      },
+      "audio_se": {
+        "id": "audio_se",
+        "manifest_pack": {
+          "id": "audio_se",
+          "path": "packs/audio_se.dgpack",
+          "kind": "audio",
+          "bytes": 59436256,
+          "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+          "priority": 96
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\audio_se.dgpack",
+        "exists": true,
+        "bytes": 59436256,
+        "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+        "hash_matches_manifest": true,
+        "pack_entries": 144,
+        "manifest_entries_for_pack": 144,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 144,
+        "loop_mismatch_asset_pcm": [
+          {
+            "frames": 95458,
+            "duration_ms": 1988.708,
+            "nonzero_fraction": 0.9999,
+            "peak": 14340,
+            "rms": 3912.928,
+            "path": "audio/se/eve_end09_se_noise",
+            "raw_size": 381832,
+            "sha256": "2ae3c44948804c2c782d97218a9e4a7b9905c592f881d8de886e19555055168d",
+            "sha256_matches_manifest": true,
+            "meta": {
+              "sample_rate": 48000,
+              "channels": 2,
+              "duration_ms": 1989,
+              "loop": true
+            }
+          },
+          {
+            "frames": 400500,
+            "duration_ms": 8343.75,
+            "nonzero_fraction": 0.920049,
+            "peak": 11766,
+            "rms": 442.534,
+            "path": "audio/se/footstep_outside",
+            "raw_size": 1602000,
+            "sha256": "00cc199dec5577ef8f8fdeae4c8c747dbd78ece8fb10d7552c64eba343673866",
+            "sha256_matches_manifest": true,
+            "meta": {
+              "sample_rate": 48000,
+              "channels": 2,
+              "duration_ms": 8344,
+              "loop": true
+            }
+          },
+          {
+            "frames": 481600,
+            "duration_ms": 10033.333,
+            "nonzero_fraction": 0.999844,
+            "peak": 11867,
+            "rms": 2869.31,
+            "path": "audio/se/t_prerender_painful",
+            "raw_size": 1926400,
+            "sha256": "3f5ae16d54b4fc9f2c72285fa93b14748af15841ecac1855818fd08b0012add6",
+            "sha256_matches_manifest": true,
+            "meta": {
+              "sample_rate": 48000,
+              "channels": 2,
+              "duration_ms": 10033,
+              "loop": true
+            }
+          },
+          {
+            "frames": 72384,
+            "duration_ms": 1508.0,
+            "nonzero_fraction": 0.998453,
+            "peak": 3858,
+            "rms": 1904.365,
+            "path": "audio/se/texttype_soul",
+            "raw_size": 289536,
+            "sha256": "021e98ba51f199dc2390e18dd8e8b5c66307bb6e8169301b9aeca3fa434dc2a7",
+            "sha256_matches_manifest": true,
+            "meta": {
+              "sample_rate": 48000,
+              "channels": 2,
+              "duration_ms": 1508,
+              "loop": true
+            }
+          }
+        ]
+      },
+      "audio_voice": {
+        "id": "audio_voice",
+        "manifest_pack": {
+          "id": "audio_voice",
+          "path": "packs/audio_voice.dgpack",
+          "kind": "audio",
+          "bytes": 358782048,
+          "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+          "priority": 96
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\audio_voice.dgpack",
+        "exists": true,
+        "bytes": 358782048,
+        "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+        "hash_matches_manifest": true,
+        "pack_entries": 709,
+        "manifest_entries_for_pack": 709,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 709,
+        "loop_mismatch_asset_pcm": []
+      },
+      "textures": {
+        "id": "textures",
+        "manifest_pack": {
+          "id": "textures",
+          "path": "packs/textures.dgpack",
+          "kind": "texture",
+          "bytes": 1064824576,
+          "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+          "priority": 128
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\textures.dgpack",
+        "exists": true,
+        "bytes": 1064824576,
+        "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+        "hash_matches_manifest": true,
+        "pack_entries": 1047,
+        "manifest_entries_for_pack": 1047,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 1047,
+        "loop_mismatch_asset_pcm": []
+      },
+      "misc": {
+        "id": "misc",
+        "manifest_pack": {
+          "id": "misc",
+          "path": "packs/misc.dgpack",
+          "kind": "misc",
+          "bytes": 251166996,
+          "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+          "priority": 160
+        },
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\assets\\packs\\misc.dgpack",
+        "exists": true,
+        "bytes": 251166996,
+        "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+        "hash_matches_manifest": true,
+        "pack_entries": 89,
+        "manifest_entries_for_pack": 89,
+        "missing_in_pack": [],
+        "extra_in_pack": [],
+        "payload_sha256_mismatches": 0,
+        "payload_sha256_mismatch_paths": [],
+        "payload_size_mismatches": 0,
+        "offset_mismatches": 0,
+        "verified_payloads": 89,
+        "loop_mismatch_asset_pcm": []
+      }
+    },
+    "present_pack_ids": [
+      "audio",
+      "audio_bgm",
+      "audio_se",
+      "audio_voice",
+      "core",
+      "data",
+      "fonts",
+      "misc",
+      "textures",
+      "ui"
+    ],
+    "missing_pack_ids": [],
+    "elf_scan": {
+      "file": {
+        "path": "C:\\dgps4-a49\\work\\par10_agent49\\pkg_full_a49\\extract\\uroot\\eboot.bin",
+        "exists": true,
+        "bytes": 6904240,
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      },
+      "patterns": {
+        "expected_in_linked_ps4_app": [
+          "data/audio/audio_cue_manifest.json",
+          "audio controller init failed",
+          "PS4 audio runtime started",
+          "sceAudioOutOpen",
+          "sceAudioOutOutput",
+          "RuntimeAudioService",
+          "MemoryCueAssetProvider"
+        ],
+        "expected_absent_if_audio_service_unlinked": [
+          "audio_catalog",
+          "AssetRegistryCueAssetProvider",
+          "AssetRegistryAudioProvider",
+          "SpscRing capacity must be a power of two",
+          "audio service: catalog/manifest coverage: ",
+          "audio service already initialized",
+          "dg_audio_service",
+          "audio.dgpack"
+        ]
+      },
+      "counts": {
+        "data/audio/audio_cue_manifest.json": 1,
+        "audio controller init failed": 1,
+        "PS4 audio runtime started": 1,
+        "sceAudioOutOpen": 2,
+        "sceAudioOutOutput": 1,
+        "RuntimeAudioService": 1,
+        "MemoryCueAssetProvider": 1,
+        "audio_catalog": 0,
+        "AssetRegistryCueAssetProvider": 0,
+        "AssetRegistryAudioProvider": 0,
+        "SpscRing capacity must be a power of two": 0,
+        "audio service: catalog/manifest coverage: ": 0,
+        "audio service already initialized": 0,
+        "dg_audio_service": 0,
+        "audio.dgpack": 0
+      },
+      "present_all": true,
+      "absent_all": true
+    }
+  },
+  "verdicts": {
+    "row": "P10-D missing/muted/stub audio audit vs original",
+    "overall": "MISMATCH",
+    "asset_key_coverage_all_tables_890": "PASS",
+    "loop_flags_all_tables_match_original_37": "MISMATCH",
+    "runtime_audio_wiring_ps4_production": "MISMATCH",
+    "shipped_pkg_internal_loop_consistency": "MISMATCH",
+    "shipped_pkg_verified_payload_integrity": "PASS",
+    "shipped_pkg_full_pack_coverage": "PASS",
+    "shipped_pkg_audio_payloads_non_silent_890": "PASS",
+    "damaged_or_muted_source_assets_found": false,
+    "placeholder_or_test_tone_audio_found": false,
+    "console_hardware_playback": "BLOCKED (no PS4 hardware run in this audit)"
+  },
+  "mismatches": [
+    {
+      "id": "P10D-M1",
+      "title": "PS4 production app audio path disconnected (silent shell)",
+      "detail": "drunken_goddess PS4 target links dg_ps4_app/dg_core; dg_ps4_app links dg_audio but not dg_audio_service; RuntimeEngine uses MemoryCueAssetProvider with zero putClip callsites and discards cue_controller.takeEvents() into (void); RuntimeAudioService in event_router only records events (handles only set_challenge_bgm_level); ps4_runtime_ports creates Mixer + Ps4AudioRuntime(openWithMixer) with zero mixer feed/render calls; canonical PKG ELF has no audio_catalog/AudioService implementation strings.",
+      "evidence": {
+        "runtime_engine_play_render_calls": 0,
+        "runtime_engine_cue_events_discarded": true,
+        "putClip_callsites_non_test": 0,
+        "ps4_runtime_ports_mixer_feed_calls": 0,
+        "event_router_audio_service_dispatches_playback": false,
+        "elf_present_all": true,
+        "elf_absent_all": true
+      }
+    },
+    {
+      "id": "P10D-M2",
+      "title": "4 original SE loops lose loop flag in catalog/cue manifest/config (33 vs 37); shipped PKG manifest and catalogs disagree",
+      "detail": "Original cues.json properties.bLooping=true on 37 waves (31 BGM + 6 SE). Port catalog, cue manifest and config audio_cues carry 33 loops; bundle v2 manifest / PKG assets manifest carry 37 (only those 4 audio entries differ v1->v2). Heuristic in build_cue_manifest.py (category==bgm or name.endswith('_Loop')) and convert_audio.py ignores bLooping, yielding 31 BGM + ExpGauge_Loop + SoulAura_Loop only.",
+      "assets": [
+        "se/EVE_END09_SE_NOISE",
+        "se/Footstep_Outside",
+        "se/T_PRERENDER_PAINFUL",
+        "se/TextType_SOUL"
+      ]
+    },
+    {
+      "id": "P10D-M3",
+      "title": "Canonical PKG audio_metadata.json carries stale source pins (main copy); p95 fixed them",
+      "detail": "Shipped PKG data/gameplay/audio_metadata.json sha256 c2f3c9e6... equals main copy and has source censusSha256 abc96512.../extractedIndexSha256 6d350bec..., which match neither analysis/gameplay/data_assets.json nor extracted/index.json in the repo (bd61f6a7.../1163b513...). p95 commit 393df311 refreshed only the pins; all 626,180 bytes of content sans source are identical."
+    },
+    {
+      "id": "P10D-M4",
+      "title": "Stale conversion-pending metadata shipped in PKG",
+      "detail": "audio_cue_manifest.json unresolved.pending_conversion still says converted=0,pending=890; config/audio_cues.json carries 890 predicted_pending_x02 x02_link_status entries."
+    }
+  ],
+  "blocked": [
+    {
+      "id": "P10D-B2",
+      "title": "PS4 console audio playback not executed",
+      "detail": "No PS4 hardware/console run is available on this RDP; runtime silence is proven statically from source + shipped ELF strings, not from a console capture."
+    }
+  ]
+}
