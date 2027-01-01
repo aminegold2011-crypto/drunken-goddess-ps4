@@ -1,0 +1,112 @@
+fix05 helper agent-26 — integrated candidate environment and commits
+====================================================================
+Date: 2027-01-01
+Branch: agent-26/help-fix05 (base: owner agent-44 tip 58eb89f8)
+
+Commits on branch (local, pushed by ps4-git.py deliver):
+  1be785bd  integrate agent-43 movie audio playback onto owner 58eb89f8
+            (owner const-demuxer adapter renamed Mp4DemuxerAudioPcmSource;
+             a43 path-based Mp4MovieAudioPcmSource + MovieAudioPlayback +
+             VideoService lifecycle hooks + ps4_runtime_ports openWithCallback
+             audio callback kept)
+  fd70f0ba  integrate agent-33 boot-logo presentation tick (F1) onto
+            58eb89f8 + a43 candidate (boot_logo_video_backend, runtime_engine,
+            ps4_entry, ps4_runtime_ports tickBootVideo + audio callback)
+  <delivery>  tests/ps4_app/test_boot_logo_av_integration.cpp +
+              dg_boot_logo_av_integration_tests target + agent26 evidence/report
+Merged helper commits:
+  a43 a676018f  production movie audio path (Mp4MovieAudioPcmSource +
+                MovieAudioPlayback/mixMovieAudio + service hooks)
+  a33 d78ed761  boot-logo presentation fix + 126-check regression test
+Parent owner tip: 58eb89f8 (fix05: AAC wrapper fixes + Mp4MovieAudioPcmSource
+adapter and tests)
+
+Source merges (git branches)
+  agent-43/help-fix05 @ a676018f (merged in 1be785bd)
+  agent-33/help-fix05 @ d78ed761 (merged in fd70f0ba)
+
+Host toolchain
+  CMake 3.31.6
+  Ninja 1.13.2
+  g++ (MinGW-w64 x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0
+  Python 3.12.10 (extraction/deps scripts)
+  OpenH264 2.6.0 host static lib:
+    work/deps/out/openh264/libdg_openh264.a
+    sha256 00fd18593a951dd62ed62005c4ed98f235ce972c6cbd62f8693ebed46f015a44
+  FDK-AAC 2.0.3 host static lib:
+    work/deps/out/aac/libdg_aac.a
+    sha256 f82d687d633f99254b88c990d26c71003f417ea509eb29ffd81411b2fa55f31c
+
+Configure (work/build-fix05-a26, Release, DG_BUILD_TESTS=ON)
+  cmake -S repo -B work/build-fix05-a26 -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe \
+    -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe \
+    -DDG_BUILD_TESTS=ON -DDG_WARNINGS_AS_ERRORS=OFF \
+    -DDG_RENDER_PS4_GNM=ON -DDG_UI_WITH_D04_RENDERER=ON \
+    -DDG_VIDEO_ENABLE_FFMPEG=OFF \
+    -DDG_VIDEO_ENABLE_OPENH264=ON \
+    -DDG_OPENH264_INCLUDE_DIR=C:/dgps4-a26/work/deps/openh264-2.6.0/codec/api/wels \
+    -DDG_OPENH264_LIBRARY=C:/dgps4-a26/work/deps/out/openh264/libdg_openh264.a \
+    -DDG_VIDEO_ENABLE_AAC=ON \
+    -DDG_AAC_INCLUDE_DIR=C:/dgps4-a26/work/deps/fdk-aac-2.0.3 \
+    -DDG_AAC_LIBRARY=C:/dgps4-a26/work/deps/out/aac/libdg_aac.a
+  cmake --build work/build-fix05-a26 -j 4  -> rc=0 (679/679 steps)
+  Full build log: host_build_merged.log
+
+Original media used (from C:/dgps4-cache/original via
+python bin/ps4-fetch.py ensure + tools/video/extract_videos.py into
+work/fix05_media/originals; never committed)
+  T_PRERENDER_OP_EN.mp4  83,715,183 B
+    sha256 3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423
+    (movies/movie_68.mp4 in prepared manifest, 1920x1080 24fps 973 frames
+     40.541667 s, AAC-LC 48 kHz stereo 1,946,000 presented frames)
+  T_EVENT_010_090.mp4     1,265,876 B
+    sha256 6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d
+    (movies/movie_00.mp4, 1320x600 24fps 26 frames 1.083333 s, ctts,
+     AAC-LC 52,000 presented frames)
+  T_FAM_RULE_CUTIN.mp4      653,707 B
+    sha256 0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604
+    (movies/movie_51.mp4, 1920x1080 24fps 42 frames 1.75 s, no audio track)
+
+Golden PCM anchors (FDK-AAC / Mp4MovieAudioPcmSource, S16LE stereo)
+  Logo  1,946,000 frames sha256
+    ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+  Movie0 52,000 frames sha256
+    6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c
+  Logo frame-0 RGBA8 sha256 (agent-8/agent-33 independent)
+    32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df
+
+Commands run for evidence
+  1. $env:DG_VIDEO_ORIGINAL_DIR='C:\dgps4-a26\work\fix05_media\originals'
+     work\build-fix05-a26\bin\dg_boot_logo_av_integration_tests.exe
+     -> PASS checks=480, exit 0, 48.8 s
+  2. $env:DG_FIX05_LOGO_MP4=<...>\T_PRERENDER_OP_EN.mp4
+     work\build-fix05-a26\bin\dg_ps4_boot_logo_video_tests.exe
+     -> PASS checks=168, real logo presented=973 uploads=973 elapsed 41.7 s
+  3. $env:DG_FIX05_LOGO_MP4=<...>\T_PRERENDER_OP_EN.mp4
+     work\build-fix05-a26\bin\dg_ps4_boot_logo_present_tests.exe
+     -> PASS checks=126, real logo 962 presented / 11 dropped with stalled
+        clock (expected for that a33 case; the audio-driven integration test
+        is the 973/0 proof)
+  4. $env:DG_VIDEO_ORIGINAL_DIR=...
+     ctest -R "boot_logo|movie_audio|video_ps4|video_tests|video_present|\
+runtime_engine|ps4_app_tests|audio_runtime|audio_out|dg_movie_demuxer|\
+dg_video_presentation" --output-on-failure -j 2
+     -> 16/16 passed in 76.10 s
+  5. ctest -j 4 --output-on-failure (full suite, DG_VIDEO_ORIGINAL_DIR and
+     DG_FIX05_LOGO_MP4 set) -> 100% tests passed, 0 tests failed out of 206,
+     Total Test time (real) = 106.90 sec (ctest_all_206.log).
+     Key entries: dg_boot_logo_av_integration_tests 71.56 s PASS,
+     dg_ps4_boot_logo_video_tests 68.08 s PASS,
+     dg_ps4_boot_logo_present_tests 68.09 s PASS,
+     dg_video_ps4_tests 105.80 s PASS,
+     dg_movie_audio_source_tests 4.77 s PASS,
+     dg_movie_demuxer_audio_source_tests 1.10 s PASS,
+     dg_movie_audio_playback_tests 0.40 s PASS,
+     dg_movie_audio_runtime_tests 0.02 s PASS,
+     dg_movie_audio_tests 0.56 s PASS,
+     dg_ps4_video_presentation_tests 0.06 s PASS,
+     dg_ps4_runtime_engine_tests 1.16 s PASS, dg_ps4_app_tests 0.01 s PASS,
+     dg_ps4_audio_out_tests 0.02 s PASS, dg_ps4_audio_runtime_tests 0.09 s PASS,
+     ps4_video_presenter_host 0.01 s PASS.

@@ -171,6 +171,37 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_movie_command_routing_tests COMMAND dg_ps4_movie_command_routing_tests)
 endif()
 
+# fix05 helper review (agent-26): end-to-end A/V boot-logo integration on the
+# integrated candidate (RuntimeEngine + single shared VideoService +
+# Ps4VideoPresentation/Ps4VideoPresenter + OpenH264 + FDK-AAC movie audio +
+# Ps4AudioOutClock driven at 800 frames per 60 Hz tick), plus real movie_00
+# (seek/replay) and no-audio movie_51 through the merged service.
+add_executable(dg_boot_logo_av_integration_tests test_boot_logo_av_integration.cpp)
+target_link_libraries(dg_boot_logo_av_integration_tests PRIVATE
+  dg_ps4_app
+  dg_ui
+  dg_render
+  dg_video_runtime
+  dg_video
+  dg_warnings
+)
+target_include_directories(dg_boot_logo_av_integration_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
+)
+target_compile_features(dg_boot_logo_av_integration_tests PRIVATE cxx_std_17)
+set_target_properties(dg_boot_logo_av_integration_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_boot_logo_av_integration_tests PRIVATE
+  DG_BOOT_LOGO_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_boot_logo_av_integration_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_boot_logo_av_integration_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_boot_logo_av_integration_tests COMMAND dg_boot_logo_av_integration_tests)
+endif()
+
 # p91 host entry-flow test: drives RuntimeEngine through the same per-frame
 # recovered sequence as ps4_entry.cpp (boot/title from start(), one transition
 # per presented frame, 9/9 states) with the observer bound to a real
