@@ -50,6 +50,41 @@ int trace_index(const SessionContext& ctx, std::string_view action,
     return -1;
 }
 
+// fix12a agent-6: collect every matching trace index (ordered) so repeated
+// decoded commands (CS_EVENT_010_00 HideCoinUI x2) can be order-checked.
+std::vector<int> trace_indices(const SessionContext& ctx, std::string_view action,
+                               std::string_view state = {},
+                               std::string_view detail_sub = {}) {
+    std::vector<int> out;
+    for (std::size_t i = 0; i < ctx.trace.size(); ++i) {
+        const SessionTraceEntry& entry = ctx.trace[i];
+        if (entry.action != action) {
+            continue;
+        }
+        if (!state.empty() && entry.state != state) {
+            continue;
+        }
+        if (!detail_sub.empty() &&
+            entry.detail.find(detail_sub) == std::string::npos) {
+            continue;
+        }
+        out.push_back(static_cast<int>(i));
+    }
+    return out;
+}
+
+std::vector<int> presentation_indices(const MemoryPresentationService& presentation,
+                                      std::string_view kind, std::string_view detail) {
+    std::vector<int> out;
+    const auto& events = presentation.events();
+    for (std::size_t i = 0; i < events.size(); ++i) {
+        if (events[i].kind == kind && events[i].detail == detail) {
+            out.push_back(static_cast<int>(i));
+        }
+    }
+    return out;
+}
+
 int find_trace(const SessionContext& ctx, std::string_view action,
                std::string_view detail_sub = {}) {
     for (std::size_t i = 0; i < ctx.trace.size(); ++i) {
@@ -2163,6 +2198,20 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         const int start_idx = trace_index(done, "start_game_phase", "BustBoth");
         const int trans_idx = trace_index(done, "transition", "BustBoth", "to=Start T27");
         DG_CHECK(completed_idx >= 0);
+        // CS_Battle_Draw decoded top-level order (event_scripts_decoded.json):
+        // AddCoinBattleWin @26 -> HideCoinUI @30 -> RestartMainGame @45.
+        const int draw_add_cmd_idx =
+            trace_index(done, "script_command", "BustBoth", "AddCoinBattleWin");
+        const int draw_hide_coin_idx =
+            trace_index(done, "script_command", "BustBoth", "HideCoinUI");
+        const int draw_restart_cmd_idx =
+            trace_index(done, "script_command", "BustBoth", "RestartMainGame");
+        DG_CHECK(draw_add_cmd_idx >= 0);
+        DG_CHECK(draw_hide_coin_idx >= 0);
+        DG_CHECK(draw_restart_cmd_idx >= 0);
+        DG_CHECK(draw_add_cmd_idx < draw_hide_coin_idx);
+        DG_CHECK(draw_hide_coin_idx < draw_restart_cmd_idx);
+        DG_CHECK(draw_restart_cmd_idx < restart_idx);
         DG_CHECK(completed_idx < restart_idx);
         DG_CHECK(restart_idx < start_idx);
         DG_CHECK(start_idx < trans_idx);
@@ -2263,6 +2312,49 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         // CS_EVENT_010_00 executes HideCoinUI twice on its linear path (export
         // 35 @20 + export 36 @41); the session must apply both occurrences.
         DG_CHECK_EQ(trace_count(done, "script_command", "BustBartender", "HideCoinUI"), 2);
+        // Decoded CS_EVENT_010_00 top-level order (event_scripts_decoded.json):
+        // ShowOverkillBonus (nested If_1 @7) -> AddCoinBattleWin @8 ->
+        // HideCoinUI @20 -> HideOverkillBonus @21 -> HideCoinUI @41 ->
+        // ShowLevelUp @44 -> StartSearchMode @46. The second HideCoinUI runs
+        // AFTER HideOverkillBonus, not next to the first one.
+        const int bb_show_over_idx =
+            trace_index(done, "script_command", "BustBartender", "ShowOverkillBonus");
+        const int bb_add_cmd_idx =
+            trace_index(done, "script_command", "BustBartender", "AddCoinBattleWin");
+        const int bb_hide_overkill_idx =
+            trace_index(done, "script_command", "BustBartender", "HideOverkillBonus");
+        const int bb_show_level_idx =
+            trace_index(done, "script_command", "BustBartender", "ShowLevelUp");
+        const int bb_start_search_idx =
+            trace_index(done, "script_command", "BustBartender", "StartSearchMode win=true");
+        const std::vector<int> bb_hide_coin =
+            trace_indices(done, "script_command", "BustBartender", "HideCoinUI");
+        DG_CHECK_EQ(bb_hide_coin.size(), static_cast<std::size_t>(2));
+        if (bb_hide_coin.size() == 2) {
+            DG_CHECK(bb_show_over_idx >= 0 && bb_show_over_idx < bb_add_cmd_idx);
+            DG_CHECK(bb_add_cmd_idx < bb_hide_coin[0]);
+            DG_CHECK(bb_hide_coin[0] < bb_hide_overkill_idx);
+            DG_CHECK(bb_hide_overkill_idx < bb_hide_coin[1]);
+            DG_CHECK(bb_hide_coin[1] < bb_show_level_idx);
+            DG_CHECK(bb_show_level_idx < bb_start_search_idx);
+        }
+        // Same ordering must hold on the presentation sink (two OutCoinUI
+        // calls around the WB_OverkillBonus hide, then WB_LevelUpOk show).
+        const std::vector<int> bb_pres_coin =
+            presentation_indices(*rig.presentation, "out_coin_ui", "WB_MainGame");
+        const std::vector<int> bb_pres_overkill =
+            presentation_indices(*rig.presentation, "hide_widget", "WB_OverkillBonus");
+        const std::vector<int> bb_pres_level =
+            presentation_indices(*rig.presentation, "show_widget", "WB_LevelUpOk");
+        DG_CHECK_EQ(bb_pres_coin.size(), static_cast<std::size_t>(2));
+        DG_CHECK_EQ(bb_pres_overkill.size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(bb_pres_level.size(), static_cast<std::size_t>(1));
+        if (bb_pres_coin.size() == 2 && bb_pres_overkill.size() == 1 &&
+            bb_pres_level.size() == 1) {
+            DG_CHECK(bb_pres_coin[0] < bb_pres_overkill[0]);
+            DG_CHECK(bb_pres_overkill[0] < bb_pres_coin[1]);
+            DG_CHECK(bb_pres_coin[1] < bb_pres_level[0]);
+        }
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "HideOverkillBonus"));
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "ShowLevelUp"));
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "StartSearchMode win=true"));
@@ -2342,6 +2434,23 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "HideCoinUI"));
         // CS_Battle_Win executes HideCoinUI once (export 126 @exec index 53).
         DG_CHECK_EQ(trace_count(done, "script_command", "BustBartender", "HideCoinUI"), 1);
+        // Decoded CS_Battle_Win top-level order: ShowOverkillBonus (nested
+        // If_9 @25) -> AddCoinBattleWin @26 -> HideCoinUI @53 ->
+        // HideOverkillBonus @54 -> ShowLevelUp @60 -> StartSearchMode @66.
+        const int win_add_cmd_idx =
+            trace_index(done, "script_command", "BustBartender", "AddCoinBattleWin");
+        const int win_hide_coin_idx =
+            trace_index(done, "script_command", "BustBartender", "HideCoinUI");
+        const int win_hide_overkill_idx =
+            trace_index(done, "script_command", "BustBartender", "HideOverkillBonus");
+        const int win_show_level_idx =
+            trace_index(done, "script_command", "BustBartender", "ShowLevelUp");
+        const int win_start_search_idx =
+            trace_index(done, "script_command", "BustBartender", "StartSearchMode win=true");
+        DG_CHECK(win_add_cmd_idx >= 0 && win_add_cmd_idx < win_hide_coin_idx);
+        DG_CHECK(win_hide_coin_idx < win_hide_overkill_idx);
+        DG_CHECK(win_hide_overkill_idx < win_show_level_idx);
+        DG_CHECK(win_show_level_idx < win_start_search_idx);
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "StartSearchMode win=true"));
         DG_CHECK(trace_has(done, "transition", "BustBartender",
                            "to=ChoiseSkillItem T26"));

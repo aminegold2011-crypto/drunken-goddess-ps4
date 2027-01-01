@@ -1,0 +1,15 @@
+[ RUN  ] fix12_bust_player_story_runner_args_and_t25
+[  OK  ] fix12_bust_player_story_runner_args_and_t25
+[ RUN  ] fix12_bust_player_t23_waits_for_on_completed_and_on_aborted
+[  OK  ] fix12_bust_player_t23_waits_for_on_completed_and_on_aborted
+[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
+[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
+[ RUN  ] fix12_bust_player_rng_coin_flip_deterministic_and_overridable
+[  OK  ] fix12_bust_player_rng_coin_flip_deterministic_and_overridable
+[ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)
+[ FAIL ] r15_full_round_scenario_golden (6 failed checks)
+[ RUN  ] fix12_bust_both_draw_coin_flow_deferred
+[  OK  ] fix12_bust_both_draw_coin_flow_deferred
+[ RUN  ] fix12_bustbartender_result_lifecycle_and_script_choice
+[  OK  ] fix12_bustbartender_result_lifecycle_and_script_choice
+Summary: 55/57 tests passed, 8 failed checks

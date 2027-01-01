@@ -2403,23 +2403,38 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
     }
     // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
     // and export 36 @41); Win/Draw run it once. Run the decoded occurrence
-    // count so the session trace/presentation matches the decoded script flow.
-    const int hide_coin_ui_runs =
-        plan.hide_coin_ui_count > 0 ? plan.hide_coin_ui_count
-                                    : (plan.runs_hide_coin_ui ? 1 : 0);
-    for (int i = 0; i < hide_coin_ui_runs; ++i) {
+    // count AND placement: occurrences decoded before HideOverkillBonus run
+    // here (Win export 126 @53 -> HideOverkillBonus @54; EVENT_010_00 export
+    // 35 @20 -> HideOverkillBonus @21), and occurrences decoded after
+    // HideOverkillBonus run below (EVENT_010_00 export 36 @41 sits between
+    // HideOverkillBonus @21 and ShowLevelUp @44).
+    auto emit_hide_coin_ui = [&ctx, state, tick]() {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
             // (non-empty guard) and call their local virtual OutCoinUI().
             ctx.presentation->out_coin_ui("WB_MainGame");
         }
+    };
+    const int hide_coin_ui_total =
+        plan.hide_coin_ui_count > 0
+            ? plan.hide_coin_ui_count
+            : (plan.runs_hide_coin_ui ? 1 : 0);
+    const int hide_coin_ui_after =
+        std::max(0, std::min(plan.hide_coin_ui_after_overkill_count,
+                             hide_coin_ui_total));
+    const int hide_coin_ui_before = hide_coin_ui_total - hide_coin_ui_after;
+    for (int i = 0; i < hide_coin_ui_before; ++i) {
+        emit_hide_coin_ui();
     }
     if (plan.runs_hide_overkill_bonus) {
         ctx.record("script_command", state, tick, "HideOverkillBonus");
         if (ctx.presentation) {
             ctx.presentation->hide_widget("WB_OverkillBonus");
         }
+    }
+    for (int i = 0; i < hide_coin_ui_after; ++i) {
+        emit_hide_coin_ui();
     }
     if (plan.runs_show_level_up) {
         ctx.record("script_command", state, tick, "ShowLevelUp");
