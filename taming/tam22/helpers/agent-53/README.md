@@ -91,6 +91,87 @@ Recovered from IL without formula loss (summary; full list in
 - `LoadNames`: warning string, CSV split on `\n`, skip header, strip `\r`, split `,`,
   cast = col 0 trimmed, aliases = remaining cols split on `|` trimmed, alias -> cast map.
 
+## Round 2 - `OptionButtons.cs`
+
+- `Assets/Scripts/Assembly-CSharp/OptionButtons.cs` - **93 -> 0 errors**,
+  **175 -> 0 active markers**, 29,438 bytes, 1,070 lines, sha256
+  `f2b2c0dbc612adb7790bd7aa2febb13e99f65941b8ff7111305d1e4c8d322250`.
+- Identical copies committed at:
+  - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/OptionButtons.cs`
+  - `taming/tam22/helpers/agent-53/Assets/Scripts/Assembly-CSharp/OptionButtons.cs`
+
+Full-tree 388-source Roslyn compile on `baseline_wave3` (271 references): errors
+**12,849 -> 12,756 (-93)**, files_with_errors **111 -> 110**, files_zero_error
+**277 -> 278**, zero-error+zero-marker **271 -> 272 (+1)** strict normalized maps and fresh
+raw harness scalar (owner-ledger convention **275 -> 277** after both agent-53 overrides,
+see count note in `evidence/OptionButtons/verification.json`), active markers
+**23,496 -> 23,321 (-175)**, hard markers **0 -> 0**, **0 regressions in any other file**
+(all 388 per-file error and marker maps diffed), and only `OptionButtons.cs` differs
+between the before/after trees. Per-code error delta matches the baseline `OptionButtons.cs`
+histogram exactly (CS0122 44, CS0030 23, CS0019 7, CS0266 7, CS1061 4, CS0029 3, CS0023 1,
+CS0117 1, CS0165 1, CS0272 1, CS1510 1 = 93); 27/27 conservation checks pass including zero
+parse-error diagnostics in both full-tree logs.
+
+IL source: recovered `Assembly-CSharp.dll` 3,726,848 bytes, sha256
+`7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9`; ilspycmd 11.3.0.10298
+IL dump `C:\taming\work_53\OptionButtons.il.txt` (9,645 lines, 291,431 bytes, sha256
+`2e8c95f116f51a522a7ec1caccecc231e4c6b0a52aa217b28da9cd079e9f5200`); ILSpy 11.3.0.10298
+C# decompile `C:\taming\ilspy_all\OptionButtons.cs` (3,023 lines, 80,423 bytes, sha256
+`9ae7db83de0de77d3310af14a11daed403f1f1c5b4327410d25062fb13918fce`); raw stripped source
+`baseline_wave3\OptionButtons.cs` (2,967 lines, 72,309 bytes, sha256
+`8AC56D966BBC9996057B953E389A119A8DD816A245C82D21F61AE704C1EDC240`; identical to raw388).
+Method RVAs, iterator MoveNext RVAs and display-class lambdas are listed in
+`evidence/OptionButtons/manifest.json` (`il_source.methods` / `iterator_move_next`).
+
+Recovered from IL without body loss (summary; full list in
+`evidence/OptionButtons/manifest.json` `il_recovered`):
+
+- Fields/attributes/defaults including constructor constants: `wakeDozeRelaxation = 95f`
+  field initializer; ctor assigns `wakeGaugeDuration = 1f`, `buttonFadeDuration = 0.25f`,
+  `requestCostSeconds = 20f`, `earlyMaxChance = 50f`, `midRageBelow = 40f`,
+  `midAcceptFrom = 70f`, `lateRouteValue = 100f`, `lateHighArousal = 50f`,
+  `sRouteBraS = 40f`, `sRoutePantyS = 60f`, `relaxationLoss = 10f`,
+  `refusalRelaxationLoss = 5f`, `arousalGain = 15f`, `faceOutOffset = (-700, 0)` (decoded
+  `3291414528` = `0xC42F0000`), `slideOutDuration = 0.35f`, `slideInDuration = 0.5f`,
+  `slideStagger = 0.12f`, `slideHoldDuration = 0.25f`.
+- `TopOn`/`BottomOn`/`RouteKey`/`GetStage`/`GetVisibleButtonRects` (exact
+  `transform.GetType() == typeof(RectTransform)` runtime-type check) / `Awake` /
+  `CreateWakeButton` structure / `Update` / `IsHidden` / `FadeButton` state machine (except
+  comparison mask) / `SetLabel` / `OnWakeButton` / `WakeUp` / `OnClothesButton` /
+  `M1UndressRoutine` / `SRouteRoutine` / `LateRoutine` / `WearRoutine` structure / `Say` /
+  `ShowTip` / `SetClothes` / `ApplyUndressStats` / `SlideSwap` structure and ordering /
+  `Place` skeleton / `Progress` / `EaseIn` / `EaseOut` / `StartleOnCue`.
+- Private cross-file API substitutions: `ClearLine(playerText, false)` +
+  `ClearLine(arinText, false)` -> `ClearLines()`; `ShowLineText(...)` ->
+  `ShowArinText`/`ShowPlayerText`/`ShowArinLine`/`ShowPlayerLine`; `Finish(true)` ->
+  `EndTalk()`; `IsPlaying = true; SetUILocked(true)` -> `BeginTalk()`;
+  `uiManager.faceTransform` -> `uiManager.FaceTransform`; `button.m_OnClick` ->
+  `button.onClick`.
+
+HYPOTHESIS-labelled spots (header ledger, inline comments, manifest `hypothesis_notes`):
+
+- `UndressRoutine`, `EarlyRoutine`, `MidRoutine`, `WakeRoutine` iterator `MoveNext` bodies
+  are absent from the lift (prologues with lost jump targets / indirect jumps). Reconstructed
+  as inferred flows from recovered fields, tooltips, sibling `GambleRoulette.Roll`/`LastSuccess`
+  (present in `baseline_wave3`) and recovered DLL metadata keys (`undress_early_beg_success(_2)`,
+  `undress_early_beg_fail`, `undress_huh`, `undress_intro_first_arin`, `undress_stop_bra_new(_2/_seen)`,
+  `undress_stop_panty`, `undress_tip_early`, `wake_1_arin_1`, `wake_2_arin_1/2/3`,
+  `wake_3_arin_1/2`); no `undress_mid*` keys exist in DLL metadata, so mid wording is inferred.
+- `WearRoutine` boxed `n` in `undress_wear_{n}_{player,arin}` key names (keys
+  `undress_wear_2_arin`, `undress_wear_6_arin`, `undress_wear_{0}_arin`, `_player` in metadata);
+  `SayParts` boxed suffix `n`.
+- `CreateWakeButton` centered `anchoredPosition` midpoint between top/bottom buttons;
+  `SlideSwap` lost `Place` vector arguments, lost home fallback (`MousePositionDebug` artifact
+  -> `Vector2.zero`) and unresolved indirect `swap` delegate call; `Place` =
+  `home + offset * amount`; `FadeButton` `step < Mathf.Abs(delta)` mask;
+  constructor `bodyOutOffset` popped constant `3298983936` decodes to `-1300f` ->
+  `(-1300, 0)`; lifted NRE/IndexOutOfRange `returns` at `TopOn`/`BottomOn`/`RouteKey`/`GetStage`
+  null paths and `GetVisibleButtonRects` loop end replaced by safe defaults/list return.
+
+Evidence (`taming/tam22/evidence/agent-53/OptionButtons/`, mirrored under this drop's
+`evidence/OptionButtons/`): `build_evidence.py`, `compile_before.json`, `compile_after.json`,
+`verification.json`, `manifest.json`, `compile_run.txt`, `baseline_OptionButtons_errors.txt`.
+
 Count note (same convention as agent-47): `compile_real.py` computes
 `files_zero_error_zero_markers` by matching `per_file_errors` keys against tree-relative
 `per_file_markers` keys. In the owner-ledger run the error keys carried a `baseline_w3\`
@@ -99,15 +180,24 @@ zero markers: owner-ledger scalar **275 baseline / 276 after one clean override*
 (271 + 4 / 272 + 4). The fresh compiles in this evidence set were run from
 `C:\dgps4-a53`, so csc emitted absolute paths, `compile_real.py` normalized them to
 tree-relative keys, and the raw scalar matches the strict normalized-map count
-**271 baseline -> 272** (+1 for SpeakerFocus.cs). Evidence records normalized map count,
-raw harness scalar and owner-ledger scalar.
+**271 baseline -> 272** (+1 for SpeakerFocus.cs). The round-2 `OptionButtons.cs` fresh
+compiles also normalized keys: strict maps **271 -> 272** (+1 for OptionButtons.cs alone),
+raw scalar matching; the owner-ledger scalar convention adds the same 4 baseline error files
+with zero markers, so after both agent-53 overrides it would read **277** (strict 273 + 4;
+276 after SpeakerFocus alone). Evidence records normalized map count, raw harness scalar
+and owner-ledger scalar.
 
-Evidence (`taming/tam22/evidence/agent-53/`, mirrored under this drop's `evidence/`):
-`compile_before.json`, `compile_after.json`, `verification.json`, `manifest.json`,
-`compile_run.txt`, `baseline_SpeakerFocus_errors.txt`, `build_evidence.py`.
+Evidence:
+- Round 1 (`taming/tam22/evidence/agent-53/`, mirrored under this drop's `evidence/`):
+  `compile_before.json`, `compile_after.json`, `verification.json`, `manifest.json`,
+  `compile_run.txt`, `baseline_SpeakerFocus_errors.txt`, `build_evidence.py`.
+- Round 2 (`taming/tam22/evidence/agent-53/OptionButtons/`, mirrored under this drop's
+  `evidence/OptionButtons/`): `compile_before.json`, `compile_after.json`,
+  `verification.json`, `manifest.json`, `compile_run.txt`,
+  `baseline_OptionButtons_errors.txt`, `build_evidence.py`.
 
 Helper report: `reports/helpers/tam22-agent-53.md` (copy: `helper-report.md`).
 
-For owner a57: copy the required path under `Assets/Scripts/Assembly-CSharp/` over the
-merged tree's `WRMY/Lobby/SpeakerFocus.cs`; no other files were touched. Only
-`SpeakerFocus.cs` was delivered in this helper slice.
+For owner a57: copy the required paths under `Assets/Scripts/Assembly-CSharp/` over the
+merged tree: `WRMY/Lobby/SpeakerFocus.cs` and `OptionButtons.cs`; both apply cleanly on the
+wave-3 merged baseline with 0 regressions and no other files were touched.

@@ -1,0 +1,212 @@
+{
+ "schema": "tam22-agent-53-roslyn-verification/1",
+ "task": "tam22",
+ "helper": "agent-53",
+ "branch": "agent-53/help-tam22",
+ "date_utc": "2027-01-01",
+ "harness": {
+  "compile_script": "C:\\taming\\tools\\compile_real.py (rebuilt harness copy from agent-57 C:\\taming\\taming_full.tgz; same script as taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "csc_version": "5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)",
+  "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- with tam13 warning suppressions",
+  "refs": "C:\\taming\\unityrefs\\refs2",
+  "refs_count": 271,
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "baseline_tree": "wave-3 merged 388-source baseline (raw388 + fixtures + tam02/09/10/11/12/13 overrides)",
+  "after_tree": "baseline + agent-53 OptionButtons.cs override (only OptionButtons.cs differs; all other 387 sources byte-identical)",
+  "parse_error_codes_checked": [
+   "CS1002",
+   "CS1003",
+   "CS1010",
+   "CS1012",
+   "CS1022",
+   "CS1026",
+   "CS1031",
+   "CS1513",
+   "CS1519",
+   "CS1520",
+   "CS1525",
+   "CS8025"
+  ],
+  "parse_error_diags_before": 0,
+  "parse_error_diags_after": 0,
+  "tree_diff_differing_files": [
+   "OptionButtons.cs"
+  ],
+  "other_387_sources_byte_identical": true
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "before_per_code_top": {
+  "CS0030": 6795,
+  "CS1061": 1463,
+  "CS0019": 1235,
+  "CS0266": 769,
+  "CS0037": 685,
+  "CS0122": 680,
+  "CS0029": 294,
+  "CS0023": 211,
+  "CS0104": 169,
+  "CS0117": 147,
+  "CS1503": 77,
+  "CS1510": 67
+ },
+ "before_target": {
+  "file": "OptionButtons.cs",
+  "errors": 93,
+  "active_markers": 175,
+  "error_codes": {
+   "CS0019": 7,
+   "CS0023": 1,
+   "CS0029": 3,
+   "CS0030": 23,
+   "CS0117": 1,
+   "CS0122": 44,
+   "CS0165": 1,
+   "CS0266": 7,
+   "CS0272": 1,
+   "CS1061": 4,
+   "CS1510": 1
+  },
+  "sha256": "8ac56d966bbc9996057b953e389a119a8dd816a245c82d21f61ae704c1edc240"
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12756,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "markers_total": 23321,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "after_per_code_top": {
+  "CS0030": 6772,
+  "CS1061": 1459,
+  "CS0019": 1228,
+  "CS0266": 762,
+  "CS0037": 685,
+  "CS0122": 636,
+  "CS0029": 291,
+  "CS0023": 210,
+  "CS0104": 169,
+  "CS0117": 146,
+  "CS1503": 77,
+  "CS1510": 66
+ },
+ "after_target": {
+  "file": "OptionButtons.cs",
+  "errors": 0,
+  "active_markers": 0,
+  "hard_markers": 0,
+  "log_diagnostics": 0
+ },
+ "delta": {
+  "errors": -93,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -175,
+  "hard_markers": 0,
+  "target_errors": -93,
+  "target_markers": -175
+ },
+ "per_code_delta": {
+  "CS0019": -7,
+  "CS0023": -1,
+  "CS0029": -3,
+  "CS0030": -23,
+  "CS0117": -1,
+  "CS0122": -44,
+  "CS0165": -1,
+  "CS0266": -7,
+  "CS0272": -1,
+  "CS1061": -4,
+  "CS1510": -1
+ },
+ "per_code_delta_matches_target_before_codes": true,
+ "error_decreases": [
+  [
+   "OptionButtons.cs",
+   93,
+   0
+  ]
+ ],
+ "marker_decreases": [
+  [
+   "OptionButtons.cs",
+   175,
+   0
+  ]
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "zero_error_zero_marker_reconciliation": {
+  "normalized_map_baseline_zero_error_zero_markers": 271,
+  "normalized_map_after_zero_error_zero_markers": 272,
+  "raw_harness_baseline_scalar": 271,
+  "raw_harness_after_scalar": 272,
+  "owner_ledger_baseline_scalar": 275,
+  "owner_ledger_after_scalar": 277,
+  "explanation": "compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger wave-3 baseline run, per_file_errors keys carried a 'baseline_w3\\\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; +1 per clean override: 276 after SpeakerFocus.cs and 277 after both SpeakerFocus.cs + OptionButtons.cs on branch agent-53/help-tam22). Both fresh compiles used for this evidence were run with cwd C:\\dgps4-a53 (not an ancestor of the source trees), so csc emitted absolute paths, compile_real.py normalized them to tree-relative keys, and the raw scalar matches the strict normalized-map count 271 -> 272 (+1 for OptionButtons.cs)."
+ },
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "raw_before_scalar_matches_strict": true,
+   "raw_after_scalar_matches_strict": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "target_zero_errors": true,
+   "target_zero_log_diagnostics": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true,
+   "no_parse_error_diags_before": true,
+   "no_parse_error_diags_after": true,
+   "no_parse_error_diags_in_full_corpus_before": true,
+   "no_parse_error_diags_in_full_corpus_after": true,
+   "only_target_source_differs_between_trees": true,
+   "override_matches_after_tree_target": true,
+   "baseline_target_sha_matches_raw388": true
+  },
+  "all_ok": true
+ },
+ "override": {
+  "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/OptionButtons.cs",
+  "helper_copy": "taming/tam22/helpers/agent-53/Assets/Scripts/Assembly-CSharp/OptionButtons.cs",
+  "bytes": 29438,
+  "lines": 1070,
+  "sha256": "f2b2c0dbc612adb7790bd7aa2febb13e99f65941b8ff7111305d1e4c8d322250",
+  "hypothesis_labels": 10,
+  "active_marker_scan": {},
+  "hard_marker_scan": {}
+ }
+}

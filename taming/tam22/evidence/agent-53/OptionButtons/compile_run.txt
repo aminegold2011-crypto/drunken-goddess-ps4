@@ -1,0 +1,74 @@
+tam22 helper agent-53 - full-tree Roslyn compile evidence (OptionButtons.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\taming\work_53\OptionButtons.il.txt (9,645 lines, 291,431 bytes, sha256 2e8c95f116f51a522a7ec1caccecc231e4c6b0a52aa217b28da9cd079e9f5200)
+  ILSpy C# decompile C:\taming\ilspy_all\OptionButtons.cs (3,023 lines, 80,423 bytes, sha256 9ae7db83de0de77d3310af14a11daed403f1f1c5b4327410d25062fb13918fce)
+  raw stripped source baseline_wave3\OptionButtons.cs for field/method signatures and custom attributes
+    (2,967 lines, 72,309 bytes, sha256 8AC56D966BBC9996057B953E389A119A8DD816A245C82D21F61AE704C1EDC240; identical to raw388)
+  Method RVAs from IL dump comments: TopOn 0x7e9bc, GetVisibleButtonRects 0x7ea3c, BottomOn 0x7ef74,
+    Awake 0x7eff4, CreateWakeButton 0x7f2d8, Update 0x7f880, IsHidden 0x7fd8c, FadeButton 0x7fe44,
+    SetLabel 0x80194, OnWakeButton 0x802bc, WakeRoutine 0x803ac, StartleOnCue 0x803f0, WakeUp 0x80444,
+    OnClothesButton 0x80564, UndressRoutine 0x807c4, M1UndressRoutine 0x80814, EarlyRoutine 0x80864,
+    SayParts 0x808d4, MidRoutine 0x80940, SRouteRoutine 0x809a4, LateRoutine 0x80a14, WearRoutine 0x80a78,
+    GetStage 0x80ac8, RouteKey 0x80be4, Say 0x80ca0, ShowTip 0x80d00, SetClothes 0x80db0,
+    ApplyUndressStats 0x80efc, SlideSwap 0x810cc, Place 0x8111c, Progress 0x81178, EaseIn 0x811fc,
+    EaseOut 0x8121c, .ctor 0x8127c, <Awake>b__42_0 0x81374, <Awake>b__42_1 0x8138c
+  Iterator MoveNext RVAs: Undress 0x1d0560, Early 0x1ce494, Mid 0x1cedf0, SRoute 0x1ceefc, Late 0x1ce5a0,
+    Wear 0x1d0778, Wake 0x1d066c, StartleOnCue 0x1d02c4, SlideSwap 0x1cf98c, Say 0x1cf530,
+    SayParts 0x1cf78c, M1Undress 0x1ce9dc
+
+Candidate file:
+  taming\tam22\overrides\Assets\Scripts\Assembly-CSharp\OptionButtons.cs
+  29438 bytes, 1070 lines
+  SHA-256 f2b2c0dbc612adb7790bd7aa2febb13e99f65941b8ff7111305d1e4c8d322250
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled comment lines: 10
+
+Tree construction:
+  baseline_wave3    = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  work_53/run_ob    = copy of baseline_wave3 with only OptionButtons.cs replaced by the override
+  diff check        = 387 other sources byte-identical (full recursive file hash comparison); differing files = ['OptionButtons.cs']
+
+Commands (run from cwd C:\dgps4-a53):
+  python C:\taming\tools\compile_real.py --src C:\taming\baseline_wave3 --log C:\taming\work_53\baseline_run.log --json C:\taming\work_53\baseline_run.json
+  python C:\taming\tools\compile_real.py --src C:\taming\work_53\run_ob --log C:\taming\work_53\after_ob_final.log --json C:\taming\work_53\after_ob_final.json
+
+Harness output (raw compile_real scalar shown; normalized map counts in Totals):
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12756, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}
+
+Zero-error+zero-marker reconciliation:
+  normalized per-file maps: 271 -> 272 (+1)
+  fresh compile raw harness scalar: 271 -> 272 (+1)
+  owner-ledger scalar convention (+4 baseline error files with zero markers): 275 baseline; 277 after both agent-53 overrides (strict 273 + 4)
+  compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger wave-3 baseline run, per_file_errors keys carried a 'baseline_w3\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; +1 per clean override: 276 after SpeakerFocus.cs and 277 after both SpeakerFocus.cs + OptionButtons.cs on branch agent-53/help-tam22). Both fresh compiles used for this evidence were run with cwd C:\dgps4-a53 (not an ancestor of the source trees), so csc emitted absolute paths, compile_real.py normalized them to tree-relative keys, and the raw scalar matches the strict normalized-map count 271 -> 272 (+1 for OptionButtons.cs).
+
+Per-file check (OptionButtons.cs):
+  before: 93 errors / 175 active markers
+  after:  0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics
+  baseline error codes fixed: CS0019=7, CS0023=1, CS0029=3, CS0030=23, CS0117=1, CS0122=44, CS0165=1, CS0266=7, CS0272=1, CS1061=4, CS1510=1
+  parse-error diagnostics (CS1002/CS1525/etc.): before=0 after=0
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 271 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12756 errors / 110 files_with_errors / 278 files_zero_error / 272 zero-error+zero-marker / 23321 active markers / 0 hard markers
+  delta:  -93 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -175 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['OptionButtons.cs', 93, 0]]
+  marker decreases: [['OptionButtons.cs', 175, 0]]
+
+Conservation checks (27/27 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -7, 'CS0023': -1, 'CS0029': -3, 'CS0030': -23, 'CS0117': -1, 'CS0122': -44, 'CS0165': -1, 'CS0266': -7, 'CS0272': -1, 'CS1061': -4, 'CS1510': -1}
+  target_before_codes={'CS0019': 7, 'CS0023': 1, 'CS0029': 3, 'CS0030': 23, 'CS0117': 1, 'CS0122': 44, 'CS0165': 1, 'CS0266': 7, 'CS0272': 1, 'CS1061': 4, 'CS1510': 1}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}

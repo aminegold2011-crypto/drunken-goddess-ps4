@@ -1,0 +1,97 @@
+Baseline compiler errors for OptionButtons.cs from C:\taming\work_53\baseline_run.log
+total lines: 93
+per code: CS0019=7, CS0023=1, CS0029=3, CS0030=23, CS0117=1, CS0122=44, CS0165=1, CS0266=7, CS0272=1, CS1061=4, CS1510=1
+
+C:\taming\baseline_wave3\OptionButtons.cs(1876,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(1895,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(1945,28): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+C:\taming\baseline_wave3\OptionButtons.cs(1946,14): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\OptionButtons.cs(1953,11): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+C:\taming\baseline_wave3\OptionButtons.cs(1957,11): error CS0030: Cannot convert type 'UnityEngine.UI.Button' to 'nint'
+C:\taming\baseline_wave3\OptionButtons.cs(1962,12): error CS0029: Cannot implicitly convert type 'UnityEngine.UI.Button' to 'System.Exception'
+C:\taming\baseline_wave3\OptionButtons.cs(1981,13): error CS0029: Cannot implicitly convert type 'UnityEngine.UI.Button' to 'System.Exception'
+C:\taming\baseline_wave3\OptionButtons.cs(2000,14): error CS0029: Cannot implicitly convert type 'System.IntPtr' to 'System.Exception'
+C:\taming\baseline_wave3\OptionButtons.cs(2016,21): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\OptionButtons.cs(2020,36): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\OptionButtons.cs(2023,27): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\OptionButtons.cs(2023,15): error CS0030: Cannot convert type 'UnityEngine.UI.Button' to 'nint'
+C:\taming\baseline_wave3\OptionButtons.cs(2026,40): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\OptionButtons.cs(2030,28): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\OptionButtons.cs(2030,16): error CS0030: Cannot convert type 'UnityEngine.UI.Button' to 'nint'
+C:\taming\baseline_wave3\OptionButtons.cs(2037,39): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\OptionButtons.cs(2041,29): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\OptionButtons.cs(2041,17): error CS0030: Cannot convert type 'UnityEngine.UI.Button' to 'nint'
+C:\taming\baseline_wave3\OptionButtons.cs(2056,25): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\OptionButtons.cs(2072,8): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\OptionButtons.cs(2094,11): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\OptionButtons.cs(2103,12): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\OptionButtons.cs(2114,12): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\OptionButtons.cs(2136,25): error CS0030: Cannot convert type 'nint' to 'UnityEngine.Transform'
+C:\taming\baseline_wave3\OptionButtons.cs(2155,13): error CS1061: 'Button' does not contain a definition for 'm_OnClick' and no accessible extension method 'm_OnClick' accepting a first argument of type 'Button' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\OptionButtons.cs(2371,25): error CS0019: Operator '&' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\OptionButtons.cs(2384,26): error CS0019: Operator '&' cannot be applied to operands of type 'object' and 'object'
+C:\taming\baseline_wave3\OptionButtons.cs(2388,27): error CS0019: Operator '&' cannot be applied to operands of type 'bool' and 'object'
+C:\taming\baseline_wave3\OptionButtons.cs(2459,16): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(2505,16): error CS0019: Operator '&' cannot be applied to operands of type 'float' and 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(2506,70): error CS1510: A ref or out value must be an assignable variable
+C:\taming\baseline_wave3\OptionButtons.cs(2572,9): error CS0122: 'OptionButtons._003CWakeRoutine_003Ed__49._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2583,7): error CS0122: 'OptionButtons._003CWakeRoutine_003Ed__49._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2592,7): error CS0122: 'OptionButtons._003CStartleOnCue_003Ed__50._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2646,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\OptionButtons.cs(2650,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\OptionButtons.cs(2654,8): error CS0122: 'OptionButtons._003CM1UndressRoutine_003Ed__54._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2666,9): error CS0122: 'OptionButtons._003CM1UndressRoutine_003Ed__54._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2678,7): error CS0122: 'OptionButtons._003CUndressRoutine_003Ed__53._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2688,7): error CS0122: 'OptionButtons._003CM1UndressRoutine_003Ed__54._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2698,7): error CS0122: 'OptionButtons._003CEarlyRoutine_003Ed__55._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2710,7): error CS0122: 'OptionButtons._003CSayParts_003Ed__56._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2722,7): error CS0122: 'OptionButtons._003CMidRoutine_003Ed__57._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2733,7): error CS0122: 'OptionButtons._003CSRouteRoutine_003Ed__58._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2745,7): error CS0122: 'OptionButtons._003CLateRoutine_003Ed__59._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2756,7): error CS0122: 'OptionButtons._003CWearRoutine_003Ed__60._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2782,10): error CS0030: Cannot convert type 'System.NullReferenceException' to 'OptionButtons.Stage'
+C:\taming\baseline_wave3\OptionButtons.cs(2789,7): error CS0122: 'OptionButtons._003CSay_003Ed__64._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2894,7): error CS0122: 'OptionButtons._003CSlideSwap_003Ed__68._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(2959,19): error CS0030: Cannot convert type 'long' to 'UnityEngine.Vector2'
+C:\taming\baseline_wave3\OptionButtons.cs(2965,8): error CS0117: 'MonoBehaviour' does not contain a definition for '_002Ector'
+C:\taming\baseline_wave3\OptionButtons.cs(1588,25): error CS0122: 'RageReaction.Finish(bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1616,9): error CS0272: The property or indexer 'RageReaction.IsPlaying' cannot be used in this context because the set accessor is inaccessible
+C:\taming\baseline_wave3\OptionButtons.cs(1660,49): error CS0122: 'RageReaction.playerText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1660,25): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1661,49): error CS0122: 'RageReaction.arinText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1661,25): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1677,48): error CS0122: 'RageReaction.playerText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1677,24): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1678,48): error CS0122: 'RageReaction.arinText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1678,24): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1689,28): error CS0122: 'RageReaction.playerText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1697,28): error CS0122: 'RageReaction.arinText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1699,24): error CS0122: 'RageReaction.ShowLineText(Text, string)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1713,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(1284,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(1319,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(1002,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(1038,32): error CS0122: 'UIManager.faceTransform' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(1140,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(1168,32): error CS0165: Use of unassigned local variable 'vector3'
+C:\taming\baseline_wave3\OptionButtons.cs(771,34): error CS0122: 'RageReaction.playerText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(771,11): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(772,34): error CS0122: 'RageReaction.arinText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(772,11): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(796,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(582,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(620,38): error CS0122: 'RageReaction.playerText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(620,15): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(621,38): error CS0122: 'RageReaction.arinText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(621,15): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(627,43): error CS0122: 'RageReaction.arinText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(627,16): error CS0122: 'RageReaction.ShowLineText(Text, string)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(658,41): error CS0122: 'RageReaction.playerText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(658,17): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(659,41): error CS0122: 'RageReaction.arinText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(659,17): error CS0122: 'RageReaction.ClearLine(Text, bool)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(664,45): error CS0122: 'RageReaction.arinText' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(664,18): error CS0122: 'RageReaction.ShowLineText(Text, string)' is inaccessible due to its protection level
+C:\taming\baseline_wave3\OptionButtons.cs(698,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(421,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\OptionButtons.cs(270,17): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
