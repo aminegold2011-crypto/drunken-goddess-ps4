@@ -34,7 +34,7 @@ original game files are committed.
 | 22 `BCS_MainGameStateAbility` states on the d08 `StateMachine` | Yes | `src/gameplay/main_game_session.*` |
 | `LV_Sandbox_MainGame` map-entry flow G06-G08 + G09 gate | Yes | `MapEntryState`, `parse_map_entry_options`, `maybe_start_game_phase` |
 | GameOver growth/save/choice dialog + Retry (G10) / Title (G11) | Yes | `GameOverState`; scoring formulas come from g02 |
-| Ending family `Ending` / `Ending_01` / `Ending_02` (T28/T29 seam) | Yes (host seam) | `MainGameSession::enter_ending`; WB_Ending_Kari widget flow without a GameOver state transition (fix12 F7); decoded ending command effects replay into session services; event-script endings live in `native_script_effects.*` |
+| Ending family `Ending` / `Ending_01` / `Ending_02` (T28/T29 seam) | Yes (host seam) | `MainGameSession::enter_ending`; event-script endings live in `native_script_effects.*` |
 | Pause / `WB_GameMenu` gate (`bBlocksGameMenu` on Cheer and DrawCard) | Yes | `SessionStateBase::handle_event`; native menu flow in `game_menu_flow.*` |
 | Script execution (`CS_*` scripts) | No | `ScriptRunner` service seam; r14 adapter plugs in here |
 | Story/script VM | No | r14 owns `src/event_runtime` + `src/runtime` |
@@ -57,12 +57,12 @@ original game files are committed.
 | `src/gameplay/p87_agent43_fam_level_state.{h,cpp}`, `fam_skill_runtime.{h,cpp}`, `p16_agent37_fam_session.{h,cpp}` | p87 recovered level/round runtime mirrors (BCS_PlayerProgressSubsystem / BCS_GameLevelDataAsset), skill runtime, and FAM session (rule 0002 MultiplyGlassAlcohol x3 gauge, blessing/femme/cost hooks) |
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
-| `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family (fix12 F7: localized Ending_01 message, sync CS_Battle_GameOver once, direct WB_GameOver, no GameOver transition, Ending_02 fallback), pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`562` trace entries, `32` ticks, hash `0518e3a233655d38`, other seed `41db792585b3d4c9`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines) |
-| `tests/gameplay/test_story_script_runner.cpp` | fix12 F8 decoded-script runner tests: CS_Battle_Lose RemainLife 1/2/3 switch selection + StartSearchMode(Win=false), CS_EVENT_020_00 nested RunScript timers, CS_Battle_GameOver ending commands (fix12 F7: execution effects applied once to session progress/presentation), BustPlayer T23 pump/abort gating and RNG/fixed coin flip |
-| `tests/gameplay/test_story_event_bridge.cpp` | fix12 R2-3 bridge tests: CS_Battle_GameOver / CS_Battle_Lose / CS_Battle_Glass_Wait_Select decoded event streams routed into RuntimeState ending, fade, audio, dialogue, search and save state; full-round 57-execution bridge summary (`unrouted_events == 0`) |
+| `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`577` trace entries, `32` ticks, hash `5b6a5a16e2842be3`, other seed `be341f8a870b9932`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument, WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines, F1/F2 decoded T26/T27 result flow and the par03 LP residual reset row `lp=0`) |
+| `tests/gameplay/test_story_script_runner.cpp` | fix12 F8 decoded-script runner tests: CS_Battle_Lose RemainLife 1/2/3 switch selection + StartSearchMode(Win=false), CS_EVENT_020_00 nested RunScript timers, CS_Battle_GameOver ending commands, BustPlayer T23 pump/abort gating and RNG/fixed coin flip |
+| `tests/gameplay/test_story_event_bridge.cpp` | fix12 R2-3 bridge tests: CS_Battle_GameOver / CS_Battle_Lose / CS_Battle_Glass_Wait_Select decoded event streams routed into RuntimeState ending, fade, audio, dialogue, search and save state; full-round 56-execution bridge summary (`unrouted_events == 0`) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (562 entries, hash `0518e3a233655d38`, 33,488 bytes LF, SHA-256 `cb9172e4275c6c8fceb994a55127aceee427fc003ffc9aa84f7d931ab7827343`) |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (577 entries, hash `5b6a5a16e2842be3`, 34,833 bytes LF, SHA-256 `771132201964e9c3b3515e5237f73b36faa2f0e8ef7008f48f9fee71d9df2719e`) |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -168,42 +168,6 @@ so d07/r01 keep one mapping.
 
 `event_type_name()` returns the trace tag (unknown ids -> `"Unknown"`).
 
-### 3.4 Ending family and decoded ending command effects (fix12 F7)
-
-`GA_MainGameState_Ending_01` (dead Blueprint asset, CDO `Ending ID=1` /
-`Ending Name=敗北`) and `WB_Ending_Kari` are honored as a UI/widget flow
-without a `GA_MainGameState_GameOver` state transition:
-
-- `Ending_01State` creates/shows `WB_Ending_Kari`, sets `EndingID=1` and the
-  localized message from text key `D7C4F3C04187C6B2839848BE2A35306E`
-  (`アハハハハ！　死は救い！　死は救い！\r\nまったくもって、死は救いだねえ！`,
-  matching the original text table source string; trace rows escape CR/LF).
-- `WB_Ending_Kari` Construct runs `CS_Battle_GameOver` **synchronously, exactly
-  once**, then sets the formatted `'Ending ID {ID}'` text (key
-  `A277EB524F4944BE08AEC28EB59328A1`), records the recovered `Delay(5.0)` and
-  `AchieveEnding(1)`, creates/shows `WB_GameOver` **directly once**, and removes
-  `WB_Ending_Kari` from its parent. The state stays `Ending_01` (depth 1): no
-  `transition to=GameOver`, no `GameOver` enter/growth rows, no second
-  `CS_Battle_GameOver` call. T28 remains a UI/widget evidence row, not a state
-  change.
-- `Ending_02` is a CDO-only package (2 exports, no functions, Q2): it keeps the
-  ending-family widget flow with Ending ID 2, achieved ending 2, and a
-  formatted-ID fallback message (`Ending ID 2`) without a GameOver transition.
-  The `Ending` template (`Ending ID=-1`) is unchanged.
-- `SessionContext::apply_script_execution_effects()` consumes each
-  `StoryScriptRunner` `ScriptExecution.events` stream exactly once (cursor +
-  reentrancy guard, also flushed from `MainGameSession::pump()`), mapping
-  recovered commands to session services: `achieve_ending` ->
-  `ProgressService::achieve_ending(ending_id)` (deduped with the explicit
-  WB_Ending_Kari call), `show_ending` -> `show_widget("WB_Ending")` +
-  `WB_Ending.Heading`/`WB_Ending.Name` text keys + voice-key audio cue,
-  `hide_ending` -> `hide_widget("WB_Ending")`, and `fade_in`/`fade_out` ->
-  `PresentationService::start_camera_fade(duration)`. The hook adds no trace
-  rows, so the full-round memory-runner vs `StoryScriptRunner` trace equality
-  (568 entries, hash `aa251774ca587d40`) is preserved; the R2-3
-  `route_script_events()` EventRouter bridge stays an independent post-hoc
-  projection over `RuntimeState`.
-
 ## 4. State mapping (22 states)
 
 `state_spec(StateIndex)` carries asset path, class path, CDO `StateName` (ja),
@@ -231,12 +195,12 @@ parity.
 | 14 | `CoinFlip` | `main_game_turn` | Tag `.State.CoinFlip`; presentation `WB_CoinFlip`/`WB_CoinFlipResult`/`Start CoinFlip`, broadcasts `CoinFlip.Finish`; `rand = fix_result_front ? 6 : coin_flip_rand_result`; `rand < 4` -> T19 `SelectGlassBartender`, else T18 `SelectGlassPlayer`. |
 | 15 | `Cheer` | `main_game_turn` | `bBlocksGameMenu=true`; `CS_Battle_Cheers`, `CS_Battle_Judge_Start`; resolves both drinks via p04 bar rules (`resolve_glass_intoxication`, `evaluate_femme_blessing`, `apply_intoxication_delta`, `advance_fam_rule_gauge` scaling the gauge step by the active rule's recovered MultiplyGlassAlcohol magnitude: 0001 x2, 0002 x3); broadcasts `Glass.ReturnToDeck`/`Drank`, sets `b_is_finished_1st_cheer=true`; Busted selector T20/T21/T22; if safe records `cheer_safe` and pops to caller. |
 | 16 | `BustPlayer` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_LOSE`; `GetLP == 0` -> T23 `CS_EVENT_020_00` async, waits OnCompleted/OnAborted then `GameOver`; `LP != 0` -> `CS_Battle_Lose` async with `RemainLife=GetLP()`, `WB_CoinFlip -> WB_CoinFlipResult IsFront=RandomBool()` + `WaitDelay(2.0)`, `bust_coin_flip_result`: false -> T24 record SearchMode transition, `SearchModeService::start(false, false)@3867`, `end_ability`, pop; true -> T25 `Shuffle(false)`, restart glasses, broadcast `Turn.End`, replace `ChoiseSkillItem`. |
-| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; `CS_EVENT_010_00` async, `CS_Battle_Win` sync, victory coin via scoring (`evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`), `add_coin`, coin display + `WB_MainGame.Out Coin UI` (decoded `HideCoinUI`, not `hide_widget`; `CurveFloat_WinItemDrop` belongs to `Start Select Reward Item` @7302), `mark_fam_won`, sends `Turn.End`; T26 replace `ChoiseSkillItem`. |
+| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; `CS_EVENT_010_00` async, `CS_Battle_Win` sync, victory coin via scoring (`evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`), `add_coin`, coin display + `CurveFloat_WinItemDrop`, `mark_fam_won`, sends `Turn.End`; T26 replace `ChoiseSkillItem`. |
 | 18 | `BustBoth` | `main_game_result` | Tag `.Camera.Mode.Near`; `CS_Battle_Draw` async (`K[4]`), records recovered restart chain, clears board glasses/slots, sets `start_game_phase_finished_opening=true`, records `StartGamePhase 0x144df8240 -> GA_MainGameState_Start`, T27 replace `Start` (recovered `RestartMainGame` resume; no longer terminal). Legacy `terminal` spec flag remains in b05 parity JSON. |
 | 19 | `GameOver` | `game_over` | `CS_Battle_GameOver` async, `WB_GameOver`; growth via scoring `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; retry label via `retry_text_override_key` (default empty -> scoring reference key), `WB_Choise` left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`. Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !challenge_choice_only`, `retry_open_level_options` (default F6 recovered precedence via `SessionContext::retry_*`: no GI/subsystem -> `From=NewGame?`, challenge (`challenge_choice_only` or `+0x3f0 == 1`) -> `""`, continue `+0x1b7` -> `From=Continue?`, block `+0x1d4`/`+0x1b5` -> `""`, else `From=NewGame?`), `OpenLevel LV_Sandbox_MainGame` (G10), clear. Title event -> fade 0.6, `OpenLevel Boot From=Menu?` (G11), clear. |
 | 20 | `Ending` | `ending` | Template host seam (`Ending ID=-1`): `ending_template`, no successor; entered for unknown ids via `enter_ending`. Event-script endings are Q8 `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11; Blueprint Ending assets have zero external refs and T29 inbound trigger stays blocked. |
-| 21 | `Ending_01` | `ending` | `Ending ID=1` host parity seam: `WB_Ending_Kari` + localized message key `D7C4F3C04187C6B2839848BE2A35306E` (CDO name 敗北), `CS_Battle_GameOver` sync once, `'Ending ID 1'`, `Delay(5.0)`, `AchieveEnding(1)`, direct `WB_GameOver` create/show once, `WB_Ending_Kari` RemoveFromParent; stays `Ending_01` (no T28 state transition). Blueprint asset unreferenced (`B-T29-BLUEPRINT-ENDING-TRIGGER`). |
-| 22 | `Ending_02` | `ending` | `Ending ID=2` CDO-only child of `Ending_C`; host growth-screen/retry-map seam (`resolve_ending_presentation`) + ending-family widget flow with `Ending ID 2` fallback message and achieved ending 2 (no GameOver transition, Q2 hypothesis); Blueprint asset unreferenced. |
+| 21 | `Ending_01` | `ending` | `Ending ID=1` host parity seam: `WB_Ending_Kari`, `CS_Battle_GameOver`, `Delay`, `AchieveEnding(1)`, T28 -> `GameOver`. Blueprint asset unreferenced (`B-T29-BLUEPRINT-ENDING-TRIGGER`). |
+| 22 | `Ending_02` | `ending` | `Ending ID=2` CDO-only child of `Ending_C`; host growth-screen/retry-map seam (`resolve_ending_presentation`), T28 inherited -> `GameOver`; Blueprint asset unreferenced. |
 
 CDO facts cross-checked in tests: `bBlocksGameMenu` true only on `DrawCard`
 and `Cheer`; `bEndsFamSkillOnBegin` true only on `DrawCard`;
@@ -283,7 +247,7 @@ for API compatibility.
 | T25 | BustPlayer -> ChoiseSkillItem | confirmed | LP!=0 K2 coin true -> `Shuffle(false)@3965`, restart glasses `@2504`, `Turn.End@2857`, `ChoiseSkillItem_C@3070`. |
 | T26 | BustBartender -> ChoiseSkillItem | confirmed | `Turn.End` (`K[28] @875`) then `ChoiseSkillItem_C` (`K[30] @1088`). |
 | T27 | BustBoth -> Start (restart) | confirmed | `CS_Battle_Draw` export18 `RestartMainGame_1` -> `CmdRestartMainGame 0x144d735c0` -> `RestartMainGame 0x144df5ed0` -> EndGamePhase -> `StartGamePhase` `0x144df8240`/`0x144dd6b90` -> `GA_MainGameState_Start`; implemented in `BustBothState`. |
-| T28 | Ending_01 -> WB_GameOver (UI) | confirmed (widget hook, no state change) | `WB_Ending_Kari` creates `WB_GameOver` directly after `CS_Battle_GameOver`, Delay(5.0) and `AchieveEnding` (33 exprs); host stays in `Ending_01` (fix12 F7 removed the legacy `to=GameOver` replace and second script run); Ending_02 follows the same widget flow via Q2 seam. |
+| T28 | Ending_01 -> WB_GameOver (UI) | confirmed | `AchieveEnding`, then To GameOver (`WB_Ending_Kari` 33 exprs); used for Ending_02 via Q2 seam. |
 | T29 | Ending trigger -> Ending_01/02 | blocked_reclassified | Blueprint Ending assets have zero external refs; shipped endings are event-script `AchieveEnding`/`ShowEnding` IDs 1..11. Inbound Blueprint trigger remains blocked (`B-T29-BLUEPRINT-ENDING-TRIGGER`); host `enter_ending` is a test-only seam. |
 | G06 | Map -> CS_EVENT_000_00 (NewGame) | confirmed | `From=NewGame?`; OnCompleted clears `bStartNewGame=false` (`LV K[8]-K[39]`). |
 | G07 | Map -> CS_Search_Continue (Continue) | confirmed | `From=Continue?` (`LV K[11]/K[12]/K[31]`). |
@@ -331,7 +295,7 @@ members in `bar_rules.h`, 6 removed), `scoring_hooks.victory_coin_reward`,
 | Interface | Methods | Memory adapter |
 | --- | --- | --- |
 | `ScriptRunner` | `run_script(id, async, done)`, `run_script(ScriptRequest{script_id, async, args}, done, on_aborted)`, `pump()`, `has_pending()` | `MemoryScriptRunner(complete_immediately=true)` records `Call{script, async, args}`, can defer async completion; `StoryScriptRunner` runs the decoded EventScript through `dg::story::ScriptVm` with `CBS_ScriptArgs` and exposes executed command events. Its default host evaluator reads the 38 `BCS_ChobiCondition_*` providers over `condition_state()` (`dg::event_runtime::RuntimeState`, seeded per call by matching `ScriptRunArgs.Ints` keys); `options.evaluate_runtime_conditions=false` restores the always-false fallback. `run_full_round_scenario(seed, runner)`, `dg_playthrough`, `RuntimeEngine::launch_gameplay` and `dg_gameplay_session_trace` wire `StoryScriptRunner` over `analysis/gameplay/story_bundle.json`; the record-only memory runner remains only the unit-test/default fallback |
-| `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `MemoryProgressService` (`ProgressSnapshot`: LP=3 host default, level=1, `current_game_level=1`, difficulty Normal; `add_battle_xp` forwards `current_game_level` so game level 5 forces Hard XP thresholds) |
+| `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `MemoryProgressService` (`ProgressSnapshot`: LP=max_lp=0 default mirroring the original ctor `0x144d11460` @`0x144d11683`, level=1, `current_game_level=1`, difficulty Normal; `reset_progress_for_new_game`/`start_new_game_with_difficulty` recompute level from saved XP/difficulty via `effective_total_xp`/`calc_level_for_xp` and set `lp=max_lp=DT_PlayerLevelStatus row.lp` per `ResetOrTransitionCore 0x144e106f0` -> `ApplyLevelRow 0x144e05e50`; `add_battle_xp` forwards `current_game_level` so game level 5 forces Hard XP thresholds) |
 | `PresentationService` | widget show/hide, text, audio, sequence, camera mode/fade, choice dialog, coin display, draw cards | `MemoryPresentationService` records `Event{kind, detail}` |
 | `SearchModeService` | `start(arg_a, arg_b)` | `MemorySearchModeService` records calls |
 | `MapNavigationService` | `open_level_by_soft_object_ptr(map, absolute, options)` | `MemoryMapNavigationService` records G10/G11 requests |
@@ -380,25 +344,25 @@ Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
 ..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed merged p87+p95+fix12 output (LF bytes, header `scenario=full_round` + 562 entries +
-trailers):
+Observed merged p87+p95+fix12 (F1/F2/W1 + par03 LP residual) output (LF bytes,
+header `scenario=full_round` + 577 entries + trailers):
 
 | Metric | Value |
 | --- | --- |
-| Trace entries | 562 (`format_trace` lines) |
+| Trace entries | 577 (`format_trace` lines) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `0518e3a233655d38` |
-| CLI file size / SHA-256 | 33,488 bytes / `cb9172e4275c6c8fceb994a55127aceee427fc003ffc9aa84f7d931ab7827343` |
-| Seed 12345 hash | `41db792585b3d4c9` (same 562 entries/32 ticks, different text/hash) |
+| Trace hash (FNV-1a 64) | `5b6a5a16e2842be3` |
+| CLI file size / SHA-256 | 34,833 bytes / `771132201964e9c3b3515e5237f73b36faa2f0e8ef7008f48f9fee71d9df2719e` |
+| Seed 12345 hash | `be341f8a870b9932` (same 577 entries/32 ticks, different text/hash; 34,833 bytes / `ce2417c9d8059a5eb56f24624f4558fb64db8bd39712076115ad1baf93ed1a3d`) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
 `analysis/gameplay/r15_full_round_trace.txt` is refreshed from the merged
-p87+p95+fix12 CLI (`dg_gameplay_session_trace full_round`) to the 562-entry golden
-above; the older r15/r15-p87/p95 traces are historical only. With fix12 F8 the
-same run executes the 57 dispatched session scripts through `StoryScriptRunner`
-over the decoded bundle: `script_executions=57`, `script_commands_executed=1089`,
+p87+p95+fix12 CLI (`dg_gameplay_session_trace full_round`) to the 577-entry golden
+above; the older r15/r15-p87/p95 traces are historical only. With fix12 F8/F1/F2
+the same run executes the 56 dispatched session scripts through `StoryScriptRunner`
+over the decoded bundle: `script_executions=56`, `script_commands_executed=1037`,
 `script_faults=0` (reported by `dg_playthrough` and asserted by
 `tests/gameplay/test_story_script_runner.cpp` and
 `tests/ps4_app/test_runtime_engine.cpp`), while stdout remains byte-identical to
@@ -420,10 +384,11 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
 
 ## 10. Tests and verification
 
-- `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
-- Session target `dg_gameplay_session_tests`: **38/38** tests; evidence,
+- `ctest --test-dir work/build_fix12_a48 -j 4`: **200/200 passed** (full host
+  suite, agent-48 LP-residual verification run).
+- Session target `dg_gameplay_session_tests`: **42/42** tests; evidence,
   flow, results, decoded-script runner (fix12 F8), and scenario golden with
-  562 entries/32 ticks/hash `0518e3a233655d38`, seed sensitivity, all 57
+  577 entries/32 ticks/hash `5b6a5a16e2842be3`, seed sensitivity, all 57
   transition counts.
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,
   `dg_native_script_effects_tests` **17/17**, `dg_bar_rules_tests` **19/19**,
@@ -497,12 +462,6 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
 - `B-T29-BLUEPRINT-ENDING-TRIGGER`: remains explicitly blocked (no inbound
   Blueprint trigger found); shipped event-script endings via Q8
   `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11 are implemented/tested.
-  fix12 F7 additionally applies those decoded ending commands end-to-end to
-  session `ProgressService`/`PresentationService` through
-  `SessionContext::apply_script_execution_effects()` when they run under
-  `StoryScriptRunner` (CS_Battle_GameOver verified), and fixes the
-  `Ending_01`/`WB_Ending_Kari` widget flow; live-original/console capture of
-  those visuals remains PENDING.
 - `B-HELPER-SYMBOLS`: engine helper names (`0x144cec630`, `0x142892ed0`,
   `0x142978a40`, `0x144df2400`/`0x144df8000`, `0x144484390`, etc.) remain
   unnamed; behavior is modeled at the event level in Q6/Q8 modules.

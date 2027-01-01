@@ -678,10 +678,25 @@ DG_TEST(r15_memory_services) {
 
     // --- Progress / save mirrors ---
     {
+        // fix12/par03 LP residual: fresh ProgressSnapshot mirrors the original
+        // BCS_PlayerProgressSubsystem ctor 0x144d11460 @0x144d11683
+        // (qword +0x244 = LP=MaxLP=0, level=1, XP=0) and DT row 1 LP=0.
+        // p16_agent10_lp_start_evidence.json B_LP_START.
+        ProgressSnapshot defaults;
+        DG_CHECK_EQ(defaults.lp, 0);
+        DG_CHECK_EQ(defaults.max_lp, 0);
+        DG_CHECK_EQ(defaults.player_level, 1);
+        DG_CHECK_EQ(defaults.total_xp, 0);
+        {
+            MemoryProgressService fresh;
+            DG_CHECK_EQ(fresh.get_lp(), 0);
+            DG_CHECK_EQ(fresh.max_lp(), 0);
+        }
+
         ProgressSnapshot snapshot;
         snapshot.coin = 10;
         snapshot.lp = 2;
-        snapshot.initial_lp = 4;
+        snapshot.max_lp = 3;
         snapshot.run_alcohol_consumed = 7;
         snapshot.fam_won = true;
         snapshot.save_exists = true;
@@ -690,10 +705,15 @@ DG_TEST(r15_memory_services) {
         progress.add_coin(5);
         DG_CHECK_EQ(progress.coin(), 15);
 
+        // StartNewGameWithDifficulty 0x144e13350 -> ResetOrTransitionCore
+        // 0x144e106f0: XP=0 -> CalcLevelForXP(0)=1 -> ApplyLevelRow row 1
+        // LP=0 -> LP=MaxLP=0 (no extra LP write, no initial_lp=3 constant).
         progress.start_new_game_with_difficulty(scoring::Difficulty::Hard);
         DG_CHECK(progress.difficulty() == scoring::Difficulty::Hard);
         DG_CHECK(progress.b_start_new_game());
-        DG_CHECK_EQ(progress.get_lp(), 4);
+        DG_CHECK_EQ(progress.get_lp(), 0);
+        DG_CHECK_EQ(progress.max_lp(), 0);
+        DG_CHECK_EQ(progress.player_level(), 1);
         DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
         DG_CHECK(!progress.fam_won());
         DG_CHECK_EQ(progress.new_game_count(), 1);
@@ -704,6 +724,7 @@ DG_TEST(r15_memory_services) {
         DG_CHECK_EQ(progress.continue_count(), 1);
 
         progress.set_lp(1);
+        progress.set_max_lp(3);
         progress.set_run_alcohol_consumed(9);
         // Original 0x144e0d530: first MarkFamWon sets bFamWon (+0x1b8) and
         // returns TRUE; a second call sees it set and returns FALSE.
@@ -711,7 +732,11 @@ DG_TEST(r15_memory_services) {
         DG_CHECK(progress.fam_won());
         DG_CHECK(!progress.mark_fam_won());
         progress.reset_progress_for_new_game();
-        DG_CHECK_EQ(progress.get_lp(), 4);
+        // ResetProgressForNewGame 0x144d273e0 -> ResetOrTransitionCore reset
+        // path recomputes level from saved XP and applies the row LP.
+        DG_CHECK_EQ(progress.get_lp(), 0);
+        DG_CHECK_EQ(progress.max_lp(), 0);
+        DG_CHECK_EQ(progress.player_level(), 1);
         DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
         DG_CHECK(!progress.fam_won());
         DG_CHECK_EQ(progress.reset_count(), 1);
@@ -937,7 +962,8 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     DG_CHECK(merged.retry_text_hidden && !merged.retry_text_hidden(rig.ctx()));
     DG_CHECK(!merged.on_state_entered);
     DG_CHECK_EQ(rig.ctx().rng_seed, 20261229ULL);
-    DG_CHECK_EQ(rig.progress->get_lp(), 3);
+    // Fresh subsystem ctor 0x144d11460 @0x144d11683: LP(+0x244)=MaxLP(+0x248)=0.
+    DG_CHECK_EQ(rig.progress->get_lp(), 0);
     DG_CHECK(!rig.ctx().unlocked_drinks.empty());
     DG_CHECK(rig.scripts != nullptr);
     DG_CHECK(rig.progress != nullptr);
