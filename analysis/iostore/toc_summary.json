@@ -1,0 +1,904 @@
+{
+  "schema": "dgps4-iostore-toc-summary-v1",
+  "generated_by": {
+    "tool": "dgps4-iostore-utoc-parser",
+    "version": "1.0.0"
+  },
+  "supported_toc_version": 8,
+  "verify_raw_hashes": true,
+  "containers": {
+    "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+      "utoc": "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "ucas": "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "utoc_size": 849459,
+      "ucas_size": 390163568,
+      "header": {
+        "TocMagic": "2d3d3d2d2d3d3d2d2d3d3d2d2d3d3d2d",
+        "Version": 8,
+        "Reserved0": 0,
+        "Reserved1": 0,
+        "TocHeaderSize": 144,
+        "TocEntryCount": 5970,
+        "TocCompressedBlockEntryCount": 24930,
+        "TocCompressedBlockEntrySize": 12,
+        "CompressionMethodNameCount": 1,
+        "CompressionMethodNameLength": 32,
+        "CompressionBlockSize": 65536,
+        "DirectoryIndexSize": 263563,
+        "PartitionCount": 1,
+        "ContainerId": 15669329188437228220,
+        "EncryptionKeyGuid": "00000000000000000000000000000000",
+        "ContainerFlags": 9,
+        "EncryptionMethod": 0,
+        "Reserved4": 0,
+        "TocChunkPerfectHashSeedsCount": 2985,
+        "PartitionSize": 18446744073709551615,
+        "TocChunksWithoutPerfectHashCount": 0,
+        "Reserved7": 0,
+        "Reserved8": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "container_flags_decoded": [
+        "Compressed",
+        "Indexed"
+      ],
+      "header_reserved_values": {
+        "Reserved0": 0,
+        "Reserved1": 0,
+        "Reserved4": 0,
+        "Reserved7": 0,
+        "Reserved8": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "sections": [
+        {
+          "name": "header",
+          "offset": 0,
+          "size": 144,
+          "end": 144
+        },
+        {
+          "name": "chunk_ids",
+          "offset": 144,
+          "size": 71640,
+          "end": 71784,
+          "count": 5970,
+          "element_size": 12
+        },
+        {
+          "name": "chunk_offset_lengths",
+          "offset": 71784,
+          "size": 59700,
+          "end": 131484,
+          "count": 5970,
+          "element_size": 10
+        },
+        {
+          "name": "perfect_hash_seeds",
+          "offset": 131484,
+          "size": 11940,
+          "end": 143424,
+          "count": 2985,
+          "element_size": 4
+        },
+        {
+          "name": "chunks_without_perfect_hash",
+          "offset": 143424,
+          "size": 0,
+          "end": 143424,
+          "count": 0,
+          "element_size": 4
+        },
+        {
+          "name": "compression_blocks",
+          "offset": 143424,
+          "size": 299160,
+          "end": 442584,
+          "count": 24930,
+          "element_size": 12
+        },
+        {
+          "name": "encryption_ivs",
+          "offset": 442584,
+          "size": 0,
+          "end": 442584,
+          "count": 0,
+          "element_size": 12
+        },
+        {
+          "name": "compression_method_names",
+          "offset": 442584,
+          "size": 32,
+          "end": 442616,
+          "count": 1,
+          "element_size": 32
+        },
+        {
+          "name": "directory_index",
+          "offset": 442616,
+          "size": 263563,
+          "end": 706179,
+          "element_size": 1
+        },
+        {
+          "name": "chunk_metadata",
+          "offset": 706179,
+          "size": 143280,
+          "end": 849459,
+          "count": 5970,
+          "element_size": 24
+        }
+      ],
+      "directory_index": {
+        "offset": 442616,
+        "size": 263563,
+        "parsed_by_this_tool": false,
+        "note": "Opaque directory index bytes; package path mapping is task a03."
+      },
+      "compression_methods": [
+        {
+          "index": 0,
+          "name": "None",
+          "raw_hex": ""
+        },
+        {
+          "index": 1,
+          "name": "Oodle",
+          "raw_hex": "4f6f646c65000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "census": {
+        "chunk_count": 5970,
+        "chunk_counts_by_type": {
+          "ExportBundleData": 4201,
+          "BulkData": 1162,
+          "ContainerHeader": 1,
+          "ShaderCodeLibrary": 2,
+          "ShaderCode": 604
+        },
+        "chunk_type_stats": [
+          {
+            "code": 1,
+            "name": "ExportBundleData",
+            "count": 4201,
+            "logical_bytes": 930148641
+          },
+          {
+            "code": 2,
+            "name": "BulkData",
+            "count": 1162,
+            "logical_bytes": 378507436
+          },
+          {
+            "code": 6,
+            "name": "ContainerHeader",
+            "count": 1,
+            "logical_bytes": 150640
+          },
+          {
+            "code": 8,
+            "name": "ShaderCodeLibrary",
+            "count": 2,
+            "logical_bytes": 145184
+          },
+          {
+            "code": 9,
+            "name": "ShaderCode",
+            "count": 604,
+            "logical_bytes": 5408848
+          }
+        ],
+        "total_logical_bytes": 1314360749,
+        "min_chunk_length": 154,
+        "max_chunk_length": 13329725,
+        "metadata_flags_counts": {
+          "0": 1496,
+          "1": 4474
+        },
+        "metadata_flags_decoded": {
+          "0": [],
+          "1": [
+            "Compressed"
+          ]
+        },
+        "chunk_compression_classes": {
+          "compressed_only": 4168,
+          "mixed_raw_and_compressed": 306,
+          "raw_uncompressed": 1496
+        },
+        "chunk_method_sets": {
+          "None+Oodle": 306,
+          "None": 1496,
+          "Oodle": 4168
+        },
+        "chunk_index_values": {
+          "0": 5970
+        },
+        "compression_block_count": 24930,
+        "blocks_by_method": {
+          "0": 1914,
+          "1": 23016
+        },
+        "blocks_by_method_name": {
+          "None": 1914,
+          "Oodle": 23016
+        },
+        "block_compressed_bytes": 386077605,
+        "block_uncompressed_bytes": 1314360749,
+        "compressed_to_uncompressed_ratio": 0.293738,
+        "inter_block_gap_count": 23733,
+        "inter_block_gap_bytes": 4085963,
+        "inter_block_gap_nonzero_bytes": 137997,
+        "inter_block_gap_nonzero_ranges": 23247,
+        "trailing_ucas_bytes_after_last_block": 0,
+        "unreferenced_ucas_bytes_total": 4085963,
+        "trailing_ucas_hex": null,
+        "blocks_aligned_16": 24930,
+        "chunk_first_blocks_aligned_2048": 4602,
+        "first_block_physical_offset": 0,
+        "max_block_physical_end": 390163568
+      },
+      "perfect_hash": {
+        "seed_count": 2985,
+        "nonzero_seeds": 2592,
+        "zero_seeds": 393,
+        "negative_seeds": 797,
+        "chunks_without_perfect_hash_count": 0,
+        "used_buckets": 2592,
+        "resolved": 5970,
+        "unique_slots": 5970,
+        "conflicts": 0,
+        "ok": true
+      },
+      "hash_verification": {
+        "performed": true,
+        "algorithm_for_raw_chunks": "BLAKE3 (first 20 bytes) == FIoHash metadata field",
+        "raw_chunks_checked": 1496,
+        "raw_chunks_matched": 1496,
+        "raw_chunks_mismatched": 0,
+        "raw_bytes_checked": 6713150,
+        "mismatches": [],
+        "compressed_chunks_not_verified": 4474,
+        "reason_compressed_not_verified": "Compressed blocks use Oodle (method index 1); no Oodle decompressor is included in this task (see task a06)."
+      },
+      "validation": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "header_magic",
+            "ok": true,
+            "detail": "magic '-==--==--==--==-' matched"
+          },
+          {
+            "name": "header_version_supported",
+            "ok": true,
+            "detail": "Version=8"
+          },
+          {
+            "name": "header_size_0x90",
+            "ok": true,
+            "detail": "TocHeaderSize=144"
+          },
+          {
+            "name": "section_layout_consumes_file_exactly",
+            "ok": true,
+            "detail": "section end=849459 utoc_size=849459 trailing=0"
+          },
+          {
+            "name": "chunk_id_padding_zero",
+            "ok": true,
+            "detail": "nonzero padding bytes: 0"
+          },
+          {
+            "name": "chunk_ids_unique",
+            "ok": true,
+            "detail": "unique=5970/5970"
+          },
+          {
+            "name": "chunk_types_known",
+            "ok": true,
+            "detail": "unknown/invalid type codes: []"
+          },
+          {
+            "name": "metadata_padding_zero",
+            "ok": true,
+            "detail": "non-zero metadata padding: 0"
+          },
+          {
+            "name": "metadata_flags_known",
+            "ok": true,
+            "detail": "unknown flag bits: []"
+          },
+          {
+            "name": "block_methods_defined",
+            "ok": true,
+            "detail": "block method indices out of range: 0 (defined methods=2)"
+          },
+          {
+            "name": "block_sizes_nonzero",
+            "ok": true,
+            "detail": "zero-sized compressed/uncompressed blocks: 0"
+          },
+          {
+            "name": "ucas_blocks_within_file",
+            "ok": true,
+            "detail": "blocks outside .ucas: 0/24930; max block end=390163568; ucas_size=390163568"
+          },
+          {
+            "name": "ucas_blocks_non_overlapping",
+            "ok": true,
+            "detail": "overlapping blocks by physical offset: 0; inter-block gaps: 23733"
+          },
+          {
+            "name": "chunk_offsets_block_aligned",
+            "ok": true,
+            "detail": "chunk offsets aligned to CompressionBlockSize (65536): 5970/5970"
+          },
+          {
+            "name": "chunk_block_ranges_valid",
+            "ok": true,
+            "detail": "chunks with invalid block range: 0/5970 (block_count=24930)"
+          },
+          {
+            "name": "chunk_lengths_match_block_uncompressed_sums",
+            "ok": true,
+            "detail": "mismatches: 0/5970"
+          },
+          {
+            "name": "blocks_partitioned_exactly_once",
+            "ok": true,
+            "detail": "block_count=24930; unused=0; used_more_than_once=0; total_chunk_block_refs=24930"
+          },
+          {
+            "name": "chunk_compression_flags_consistent",
+            "ok": true,
+            "detail": "inconsistencies between metadata Compressed flag and block method indices: 0"
+          },
+          {
+            "name": "perfect_hash_resolves_all_chunks",
+            "ok": true,
+            "detail": "seeds=2985 resolved=5970/5970 unique_slots=5970 conflicts=0 chunks_without_perfect_hash=0"
+          },
+          {
+            "name": "raw_chunk_fiohash_blake3_160",
+            "ok": true,
+            "detail": "matched=1496/1496 mismatched=0 not_verified_compressed=4474 bytes=6713150"
+          }
+        ],
+        "failures": []
+      },
+      "utoc_sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0",
+      "ucas_sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b",
+      "manifest_file": "chunks_PUKEY_GODDESS_SHOT_TRICK-Windows.json"
+    },
+    "global.utoc": {
+      "utoc": "global.utoc",
+      "ucas": "global.ucas",
+      "utoc_size": 842,
+      "ucas_size": 3485872,
+      "header": {
+        "TocMagic": "2d3d3d2d2d3d3d2d2d3d3d2d2d3d3d2d",
+        "Version": 8,
+        "Reserved0": 0,
+        "Reserved1": 0,
+        "TocHeaderSize": 144,
+        "TocEntryCount": 1,
+        "TocCompressedBlockEntryCount": 54,
+        "TocCompressedBlockEntrySize": 12,
+        "CompressionMethodNameCount": 0,
+        "CompressionMethodNameLength": 32,
+        "CompressionBlockSize": 65536,
+        "DirectoryIndexSize": 0,
+        "PartitionCount": 1,
+        "ContainerId": 18446744073709551615,
+        "EncryptionKeyGuid": "00000000000000000000000000000000",
+        "ContainerFlags": 0,
+        "EncryptionMethod": 0,
+        "Reserved4": 0,
+        "TocChunkPerfectHashSeedsCount": 1,
+        "PartitionSize": 18446744073709551615,
+        "TocChunksWithoutPerfectHashCount": 0,
+        "Reserved7": 0,
+        "Reserved8": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "container_flags_decoded": [],
+      "header_reserved_values": {
+        "Reserved0": 0,
+        "Reserved1": 0,
+        "Reserved4": 0,
+        "Reserved7": 0,
+        "Reserved8": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "sections": [
+        {
+          "name": "header",
+          "offset": 0,
+          "size": 144,
+          "end": 144
+        },
+        {
+          "name": "chunk_ids",
+          "offset": 144,
+          "size": 12,
+          "end": 156,
+          "count": 1,
+          "element_size": 12
+        },
+        {
+          "name": "chunk_offset_lengths",
+          "offset": 156,
+          "size": 10,
+          "end": 166,
+          "count": 1,
+          "element_size": 10
+        },
+        {
+          "name": "perfect_hash_seeds",
+          "offset": 166,
+          "size": 4,
+          "end": 170,
+          "count": 1,
+          "element_size": 4
+        },
+        {
+          "name": "chunks_without_perfect_hash",
+          "offset": 170,
+          "size": 0,
+          "end": 170,
+          "count": 0,
+          "element_size": 4
+        },
+        {
+          "name": "compression_blocks",
+          "offset": 170,
+          "size": 648,
+          "end": 818,
+          "count": 54,
+          "element_size": 12
+        },
+        {
+          "name": "encryption_ivs",
+          "offset": 818,
+          "size": 0,
+          "end": 818,
+          "count": 0,
+          "element_size": 12
+        },
+        {
+          "name": "compression_method_names",
+          "offset": 818,
+          "size": 0,
+          "end": 818,
+          "count": 0,
+          "element_size": 32
+        },
+        {
+          "name": "directory_index",
+          "offset": 818,
+          "size": 0,
+          "end": 818,
+          "element_size": 1
+        },
+        {
+          "name": "chunk_metadata",
+          "offset": 818,
+          "size": 24,
+          "end": 842,
+          "count": 1,
+          "element_size": 24
+        }
+      ],
+      "directory_index": {
+        "offset": 818,
+        "size": 0,
+        "parsed_by_this_tool": false,
+        "note": "Opaque directory index bytes; package path mapping is task a03."
+      },
+      "compression_methods": [
+        {
+          "index": 0,
+          "name": "None",
+          "raw_hex": ""
+        }
+      ],
+      "census": {
+        "chunk_count": 1,
+        "chunk_counts_by_type": {
+          "ScriptObjects": 1
+        },
+        "chunk_type_stats": [
+          {
+            "code": 5,
+            "name": "ScriptObjects",
+            "count": 1,
+            "logical_bytes": 3485858
+          }
+        ],
+        "total_logical_bytes": 3485858,
+        "min_chunk_length": 3485858,
+        "max_chunk_length": 3485858,
+        "metadata_flags_counts": {
+          "0": 1
+        },
+        "metadata_flags_decoded": {
+          "0": []
+        },
+        "chunk_compression_classes": {
+          "raw_uncompressed": 1
+        },
+        "chunk_method_sets": {
+          "None": 1
+        },
+        "chunk_index_values": {
+          "0": 1
+        },
+        "compression_block_count": 54,
+        "blocks_by_method": {
+          "0": 54
+        },
+        "blocks_by_method_name": {
+          "None": 54
+        },
+        "block_compressed_bytes": 3485858,
+        "block_uncompressed_bytes": 3485858,
+        "compressed_to_uncompressed_ratio": 1.0,
+        "inter_block_gap_count": 0,
+        "inter_block_gap_bytes": 0,
+        "inter_block_gap_nonzero_bytes": 0,
+        "inter_block_gap_nonzero_ranges": 0,
+        "trailing_ucas_bytes_after_last_block": 14,
+        "unreferenced_ucas_bytes_total": 14,
+        "trailing_ucas_hex": "fffff0c00080000000000a089881",
+        "blocks_aligned_16": 54,
+        "chunk_first_blocks_aligned_2048": 1,
+        "first_block_physical_offset": 0,
+        "max_block_physical_end": 3485858
+      },
+      "perfect_hash": {
+        "seed_count": 1,
+        "nonzero_seeds": 1,
+        "zero_seeds": 0,
+        "negative_seeds": 1,
+        "chunks_without_perfect_hash_count": 0,
+        "used_buckets": 1,
+        "resolved": 1,
+        "unique_slots": 1,
+        "conflicts": 0,
+        "ok": true
+      },
+      "hash_verification": {
+        "performed": true,
+        "algorithm_for_raw_chunks": "BLAKE3 (first 20 bytes) == FIoHash metadata field",
+        "raw_chunks_checked": 1,
+        "raw_chunks_matched": 1,
+        "raw_chunks_mismatched": 0,
+        "raw_bytes_checked": 3485858,
+        "mismatches": [],
+        "compressed_chunks_not_verified": 0,
+        "reason_compressed_not_verified": "Compressed blocks use Oodle (method index 1); no Oodle decompressor is included in this task (see task a06)."
+      },
+      "validation": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "header_magic",
+            "ok": true,
+            "detail": "magic '-==--==--==--==-' matched"
+          },
+          {
+            "name": "header_version_supported",
+            "ok": true,
+            "detail": "Version=8"
+          },
+          {
+            "name": "header_size_0x90",
+            "ok": true,
+            "detail": "TocHeaderSize=144"
+          },
+          {
+            "name": "section_layout_consumes_file_exactly",
+            "ok": true,
+            "detail": "section end=842 utoc_size=842 trailing=0"
+          },
+          {
+            "name": "chunk_id_padding_zero",
+            "ok": true,
+            "detail": "nonzero padding bytes: 0"
+          },
+          {
+            "name": "chunk_ids_unique",
+            "ok": true,
+            "detail": "unique=1/1"
+          },
+          {
+            "name": "chunk_types_known",
+            "ok": true,
+            "detail": "unknown/invalid type codes: []"
+          },
+          {
+            "name": "metadata_padding_zero",
+            "ok": true,
+            "detail": "non-zero metadata padding: 0"
+          },
+          {
+            "name": "metadata_flags_known",
+            "ok": true,
+            "detail": "unknown flag bits: []"
+          },
+          {
+            "name": "block_methods_defined",
+            "ok": true,
+            "detail": "block method indices out of range: 0 (defined methods=1)"
+          },
+          {
+            "name": "block_sizes_nonzero",
+            "ok": true,
+            "detail": "zero-sized compressed/uncompressed blocks: 0"
+          },
+          {
+            "name": "ucas_blocks_within_file",
+            "ok": true,
+            "detail": "blocks outside .ucas: 0/54; max block end=3485858; ucas_size=3485872"
+          },
+          {
+            "name": "ucas_blocks_non_overlapping",
+            "ok": true,
+            "detail": "overlapping blocks by physical offset: 0; inter-block gaps: 0"
+          },
+          {
+            "name": "chunk_offsets_block_aligned",
+            "ok": true,
+            "detail": "chunk offsets aligned to CompressionBlockSize (65536): 1/1"
+          },
+          {
+            "name": "chunk_block_ranges_valid",
+            "ok": true,
+            "detail": "chunks with invalid block range: 0/1 (block_count=54)"
+          },
+          {
+            "name": "chunk_lengths_match_block_uncompressed_sums",
+            "ok": true,
+            "detail": "mismatches: 0/1"
+          },
+          {
+            "name": "blocks_partitioned_exactly_once",
+            "ok": true,
+            "detail": "block_count=54; unused=0; used_more_than_once=0; total_chunk_block_refs=54"
+          },
+          {
+            "name": "chunk_compression_flags_consistent",
+            "ok": true,
+            "detail": "inconsistencies between metadata Compressed flag and block method indices: 0"
+          },
+          {
+            "name": "perfect_hash_resolves_all_chunks",
+            "ok": true,
+            "detail": "seeds=1 resolved=1/1 unique_slots=1 conflicts=0 chunks_without_perfect_hash=0"
+          },
+          {
+            "name": "raw_chunk_fiohash_blake3_160",
+            "ok": true,
+            "detail": "matched=1/1 mismatched=0 not_verified_compressed=0 bytes=3485858"
+          }
+        ],
+        "failures": []
+      },
+      "utoc_sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada",
+      "ucas_sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412",
+      "manifest_file": "chunks_global.json"
+    }
+  },
+  "combined_census": {
+    "chunk_count": 5971,
+    "chunk_counts_by_type": {
+      "ExportBundleData": 4201,
+      "BulkData": 1162,
+      "ScriptObjects": 1,
+      "ContainerHeader": 1,
+      "ShaderCodeLibrary": 2,
+      "ShaderCode": 604
+    },
+    "compression_methods": [
+      "None",
+      "Oodle"
+    ],
+    "blocks_by_method": {
+      "0": 1968,
+      "1": 23016
+    },
+    "blocks_by_method_name": {
+      "None": 1968,
+      "Oodle": 23016
+    },
+    "all_validations_ok": true
+  },
+  "struct_layout": {
+    "header_fields": [
+      {
+        "name": "TocMagic",
+        "offset": 0,
+        "size": 16,
+        "type": "bytes[16]"
+      },
+      {
+        "name": "Version",
+        "offset": 16,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "Reserved0",
+        "offset": 17,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "Reserved1",
+        "offset": 18,
+        "size": 2,
+        "type": "u16le"
+      },
+      {
+        "name": "TocHeaderSize",
+        "offset": 20,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "TocEntryCount",
+        "offset": 24,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "TocCompressedBlockEntryCount",
+        "offset": 28,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "TocCompressedBlockEntrySize",
+        "offset": 32,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "CompressionMethodNameCount",
+        "offset": 36,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "CompressionMethodNameLength",
+        "offset": 40,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "CompressionBlockSize",
+        "offset": 44,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "DirectoryIndexSize",
+        "offset": 48,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "PartitionCount",
+        "offset": 52,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "ContainerId",
+        "offset": 56,
+        "size": 8,
+        "type": "u64le"
+      },
+      {
+        "name": "EncryptionKeyGuid",
+        "offset": 64,
+        "size": 16,
+        "type": "bytes[16]"
+      },
+      {
+        "name": "ContainerFlags",
+        "offset": 80,
+        "size": 1,
+        "type": "u8 bitmask"
+      },
+      {
+        "name": "EncryptionMethod",
+        "offset": 81,
+        "size": 1,
+        "type": "u8"
+      },
+      {
+        "name": "Reserved4",
+        "offset": 82,
+        "size": 2,
+        "type": "u16le"
+      },
+      {
+        "name": "TocChunkPerfectHashSeedsCount",
+        "offset": 84,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "PartitionSize",
+        "offset": 88,
+        "size": 8,
+        "type": "u64le"
+      },
+      {
+        "name": "TocChunksWithoutPerfectHashCount",
+        "offset": 96,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "Reserved7",
+        "offset": 100,
+        "size": 4,
+        "type": "u32le"
+      },
+      {
+        "name": "Reserved8",
+        "offset": 104,
+        "size": 40,
+        "type": "u64le[5]"
+      }
+    ],
+    "header_size": 144,
+    "section_order": [
+      "header (FIoStoreTocHeader, 0x90 bytes)",
+      "chunk_ids (FIoChunkId[TocEntryCount], 12 bytes each)",
+      "chunk_offset_lengths (FIoOffsetAndLength[TocEntryCount], 10 bytes each: 5-byte BE offset + 5-byte BE length)",
+      "perfect_hash_seeds (int32le[TocChunkPerfectHashSeedsCount])",
+      "chunks_without_perfect_hash (int32le[TocChunksWithoutPerfectHashCount])",
+      "compression_blocks (FIoStoreTocCompressedBlockEntry[TocCompressedBlockEntryCount], 12 bytes each)",
+      "encryption_ivs (12 bytes each, only when EncryptionMethod == AES_CTR; rejected here)",
+      "compression_method_names (CompressionMethodNameCount * CompressionMethodNameLength ASCII, NUL padded; index 0 is implicit None)",
+      "signed_signatures (only when ContainerFlags.Signed; rejected here)",
+      "patch_flags (version >= TocPatchFlags and ContainerFlags.Patch; rejected here)",
+      "directory_index (DirectoryIndexSize bytes when ContainerFlags.Indexed; opaque here, task a03)",
+      "chunk_metadata (FIoStoreTocEntryMeta[TocEntryCount], 24 bytes each)"
+    ],
+    "compression_block_entry": "12 bytes: uint64le A = Offset_CompressedSize, uint32le B = UncompressedSize_CompressionMethodIndex; offset = A & 0xFFFFFFFFFF (40 bits), compressed_size = (A >> 40) & 0xFFFFFF (24 bits), uncompressed_size = B & 0xFFFFFF (24 bits), compression_method_index = (B >> 24) & 0xFF (8 bits). Method index 0 is implicit None/raw; index N maps to compression_method_names[N-1].",
+    "chunk_id": "12 bytes: bytes[0:8] package/chunk id (little-endian uint64), bytes[8:10] chunk index (big-endian/network-order uint16 per public FIoChunkId layout), byte[10] padding (0), byte[11] chunk type (EIoChunkType5). Manifest uses lowercase hex of all 12 raw bytes.",
+    "offset_and_length": "10 bytes: bytes[0:5] big-endian 40-bit offset, bytes[5:10] big-endian 40-bit length. Offset is in the logical block-address space: block_index = offset // CompressionBlockSize (chunks are block-aligned in this build); it is NOT a direct byte offset into the .ucas.",
+    "chunk_metadata": "24 bytes: 20-byte FIoHash (BLAKE3 truncated to first 20 bytes), 1-byte FIoStoreTocEntryMetaFlags (bit0 Compressed, bit1 MemoryMapped), 3 bytes zero padding (version >= 8 ReplaceIoChunkHashWithIoHash)."
+  },
+  "unknowns_and_blockers": [
+    "Oodle decompression (compression method index 1, name 'Oodle') is not implemented in this task; payload bytes and FIoHash of Oodle-compressed chunks are not verified here (task a06).",
+    "FIoHash (20-byte chunk metadata hash) was confirmed to equal BLAKE3(uncompressed chunk bytes)[:20] for every raw/uncompressed chunk when --verify-raw-hashes is used; compressed chunks remain unverified.",
+    "Directory index bytes are recorded (main: 263563 bytes, global: 0 bytes) but not parsed; package path mapping is task a03.",
+    "Any TOC using encryption/signing/patch/on-demand flags, a non-zero EncryptionMethod, a different TOC version, a header size != 0x90, or block entry size != 12 is rejected with an explicit UnsupportedFeature error including parsed header fields instead of guessing."
+  ]
+}
