@@ -1,0 +1,35 @@
+=== p87_agent57_level_cost_native.py --check
+OK analysis/gameplay/p87_agent57_level_cost_native.json byte-identical size=2641758 sha256=287511b79b782ff5d5d3a04589accd5a462a7578ad428dcaf2caef066e2f66f7
+cooked_levels=5 cooked_rounds=111 total_top_level_vectors=1208 reroll_sequences=4 reroll_sequence_steps=18 total_checks=1226
+  cost_scaler: 34
+  round_cost_base: 133
+  round_data: 125
+  alcohol_max: 281
+  reroll_base_cost: 132
+  reroll_cost: 263
+  reroll_cost_sequences: 4
+  rule_change_cost: 236
+rc=0
+=== p87_fam_level_conformance.py
+p87_fam_level_conformance: verified analysis/gameplay/p87_fam_level_conformance.json levels=5 rounds=111 override_rows=89 round_vectors=111 reroll_vectors=132 change_vectors=84 sha256=9107e40a07431b71cc78c9b9947e43d9bdca981ebffd68f83b24b4cdfb12307b bytes=121741
+rc=0
+=== p87_agent43_level_state_vectors.py
+analysis/gameplay/p87_agent43_level_state_vectors.json up to date: 261672 bytes sha256=543df830c51db4b929b5dde712929cdcd957b10ec0077166bad2d3d64bcdf22c
+levels=5 rounds=111 items=51 combos=30 overrides=89
+groups: default_round=1, difficulty_selection=15, level_data=32, round_selection=54, single_lookup=147, combo_lookup=99, alcohol_max=123, table_level=194, reroll_sequences=22, rule_change_sequences=27, hud_snapshots=6
+total vector entries: 720
+rc=0
+=== dg_p87_agent43_level_state_tests.exe
+rule_change_sequences: 27 sequences / 46 steps
+hud_snapshots: 6
+checks=4075 failures=0
+p87 agent-43 level-state test PASSED
+=== p87_agent41_verify.py (tail)
+PASS levels_json.level_present DA_GameLevel_05
+PASS native.alcohol_max.round_vectors_present round_vectors=222
+PASS reroll.d1_nostore d1_cases=1736 bad=0
+p87_agent41_verify: check_calls=9 equal_assertions=140 failed_checks=0 vectors=11744 failed_vectors=0
+=== p16_agent59_fam_conformance --negative-controls (tail)
+{"id":"catalog.cooked_catalog","kind":"catalog","status":"PASS_NATIVE","actual":{"skill_count":19,"drink_count":12,"cutin_count":9,"deck_slots":20,"deck_null_slots":20,"level_count":5,"level_round_counts":[3,3,3,3,99],"enabled_false_ids":[5,10,16],"not_in_main_rule_ids":[10],"not_in_suggest_ids":[10],"suggest_ids":[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19],"fam_skill_item_ids":[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19],"ignore_ids":[6],"combo_weight_multipliers":[[6,"0x40000000"]],"fam_alcohol_max_multiplier_bits":"0x3fc00000","initial_alcohol_max":14,"level2":{"name":"DA_GameLevel_02","level_index":2,"reroll_cost_base":20,"combo_chance_bits":"0x3fd999999999999a","items_count":7,"combos_count":6,"random_pair_combos":1,"random_pair_cost_percent":100},"missing_skill":true,"missing_drink":true,"missing_level":true,"drink_10_alcohol":1,"drink_120_draw_only":true}}
+{"id":"__summary__","vector_count":275,"pass_native":275,"known_open_divergence":0,"unexpected":0,"negative_controls":{"rejected":275,"total":275}}
+rc=0
