@@ -1,0 +1,59 @@
+{
+  "schema": "dgps4.par02.agent54.fresh-session-restore-reverify/v1",
+  "generated_utc": "2027-01-01T03:09:01Z",
+  "package_report": {
+    "path": "C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\package-report.json",
+    "bytes": 272190,
+    "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+  },
+  "staged_entries": 423,
+  "matched": 418,
+  "missing": [
+    {
+      "path": "assets/packs/audio_bgm.dgpack",
+      "bytes": 566989288,
+      "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+      "why": "absent on disk after RDP restore"
+    },
+    {
+      "path": "assets/packs/audio_voice.dgpack",
+      "bytes": 358782048,
+      "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+      "why": "absent on disk after RDP restore"
+    },
+    {
+      "path": "assets/packs/textures.dgpack",
+      "bytes": 1064824576,
+      "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+      "why": "absent on disk after RDP restore"
+    },
+    {
+      "path": "assets/packs/misc.dgpack",
+      "bytes": 251166996,
+      "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+      "why": "absent on disk after RDP restore"
+    }
+  ],
+  "missing_count": 4,
+  "mismatch": [
+    {
+      "path": "sce_sys/param.sfo",
+      "want": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a",
+      "got": "f2d9feb375ac29d17de815b426f2325c1c28d2ffdd0c861a5259d4a6e703af2a"
+    }
+  ],
+  "mismatch_count": 1,
+  "keystone": {
+    "path": "sce_sys/keystone",
+    "bytes": 96,
+    "sha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac"
+  },
+  "canonical_evidence_tree": "C:\\dgps4-a54\\work\\par02_agent54\\extract_c1d9a22a\\uroot",
+  "canonical_evidence_summary": {
+    "passed": 110,
+    "failed": 0,
+    "warnings": 0,
+    "verdict": "PASS"
+  },
+  "verdict": "FAIL"
+}

@@ -364,8 +364,53 @@ python tools\ps4\par02\agent54\compare_original_shaders_agent54.py `
 #    SHA-256 intersection empty
 ```
 
+### Fresh-session re-verification (2027-01-01T03:15Z, agent-54 fresh RDP after free-limit replacement)
+
+On a fresh RDP (session `ses_d30cec41…`, run 53077766766) the checkpoint restored `work\par02_agent54`
+and `work\p93_agent54` but **not** `C:\dgps4-cache` and **not** the 2.78 GB canonical PKG file itself.
+Re-verification of the restored artifacts (no re-download; evidence committed with this report):
+
+- Restored canonical PKG/ELF identities re-hashed: ELF `work\p93_agent54\a44_canonical_small\drunken_goddess.elf`
+  = `a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7` (8,561,560 B); extracted
+  `uroot\eboot.bin` = `38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70` (6,904,240 B);
+  extracted `__entry_param.sfo` = `f2d9feb375ac29d17de815b426f2325c1c28d2ffdd0c861a5259d4a6e703af2a`
+  (1,076 B); `__entry_icon0.png` = `594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e`
+  (38,221 B); `sce_sys/keystone` = `d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac`
+  (96 B). `work\p95_agent54\release_assets\package-report.json` re-hashed (see evidence JSON).
+- **Restore gap (not a candidate defect):** the fresh-RDP checkpoint restored 418 of 422 `uroot` files;
+  the 4 files absent are exactly the 4 large `.dgpack` archives (>100 MB) -
+  `assets/packs/audio_bgm.dgpack` 566,989,288 B, `assets/packs/audio_voice.dgpack` 358,782,048 B,
+  `assets/packs/textures.dgpack` 1,064,824,576 B, `assets/packs/misc.dgpack` 251,166,996 B.
+  The fail-closed auditor run in tree mode on the partial restore returned
+  `FAIL (90 pass / 2 fail)` with exactly `tree.file_count_staged` (required=417 want=423) and
+  `tree.assets_total_104_base_96` (assets=100 base=92 want 104/96) - i.e. it correctly rejects the
+  incomplete tree; all 90 ELF/eboot/shaders/movies/boot/labels/metadata checks still pass
+  (`reports/evidence/par02/agent54/p02d_fresh_session_tree_audit_partial.json`).
+- **Restored-file hash verification vs staged manifest:** `tools/ps4/par02/agent54/reverify_restore_agent54.py`
+  re-hashed every restored file against the 423 `staging.files` entries of `package-report.json`:
+  **418/423 matched (417 uroot files + `sce_sys/icon0.png`), 4 missing (exactly the 4 large packs
+  above), 1 mismatch = `sce_sys/param.sfo`** (`reports/evidence/par02/agent54/p02d_fresh_session_restore_reverify.json`).
+  (The 423 staged entries are the 421 required uroot files + `param.sfo` + `icon0.png`; `keystone`
+  is not staged and was checked separately at 96 B `d09eb8ab…`.)
+- **Independently reproduced `param.sfo` reporting mismatch (also found by a5 P14-C):** the
+  `p95_agent54\release_assets\package-report.json` `staging.files`/`package.sfo` record the
+  pre-PKG-build generated SFO (504 B, sha256 `f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a`)
+  while the actual PKG `PARAM_SFO` entry (extracted `__entry_param.sfo`) is 1,076 B sha256
+  `f2d9feb375ac29d17de815b426f2325c1c28d2ffdd0c861a5259d4a6e703af2a`. This is a **reporting
+  mismatch in package-report.json**, not a PKG byte defect: the canonical PKG is unchanged
+  (`c1d9a22a…`), the extracted SFO carries the right CONTENT_ID/TITLE (`IV0000-DGOD00001_00-DRUNKENGODDESS00`
+  / `Drunken Goddess Reflux`), and the p95 owner/packaging report should record the final SFO
+  entry hash (`f2d9feb3…`, 1,076 B) instead of the generated staging SFO (`f8b6ad25…`, 504 B).
+- `C:\dgps4-cache\original` is absent on the fresh RDP; the original-game evidence JSONs in this
+  report were produced from the original cache in the prior session (02:19-02:43Z) and are committed
+  unchanged; no original-comparison number was re-measured here.
+
 ## Handoff / Next steps
 
+- **p95 owner / integrator (`package-report.json` accuracy):** record the final PKG PARAM_SFO entry
+  (1,076 B `f2d9feb3…`) instead of the 504 B generated staging SFO (`f8b6ad25…`) in
+  `work\p95_agent54\release_assets\package-report.json` (`staging.files` and `package.sfo`); confirmed
+  independently of a5 P14-C in this session.
 - **Owners/integrator (docs & evidence cleanup):** refresh the 6 stale items in the mismatch
   ledger — `docs/ps4/shaders.md` (7 GNM `.sb` / 11 GLSL), `README.md` + legacy 5-shader loops
   in `build-ps4-gnm.sh` / `validate_sb.py`, `reports/evidence/p92/SHA256SUMS.txt` (add the 2
