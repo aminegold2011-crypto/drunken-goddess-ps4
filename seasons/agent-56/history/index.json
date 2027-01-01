@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-56",
   "branch": "agent-56/session-log",
-  "latest": "20270101T144812Z-sesd2e5b",
-  "updated_at": "2027-01-01T14:48:15Z",
+  "latest": "20270101T154907Z-sesd2e36",
+  "updated_at": "2027-01-01T15:49:10Z",
   "seasons": [
     {
       "id": "20261231T134208Z-sesd33a9",
@@ -326,6 +326,20 @@
       "json": "history/20270101T144812Z-sesd2e5b.json",
       "md_bytes": 469970,
       "json_bytes": 513501
+    },
+    {
+      "id": "20270101T154907Z-sesd2e36",
+      "archived_at": "2027-01-01T15:49:07Z",
+      "session_id": "ses_d2e36f413ffeja1H1N8HeRLRol",
+      "title": "tam23 low-error tail and crash",
+      "reason": "free_limit_replace",
+      "run_id": "53154251184",
+      "session_updated": "2027-01-01T15:48:38Z",
+      "message_count": 262,
+      "md": "history/20270101T154907Z-sesd2e36.md",
+      "json": "history/20270101T154907Z-sesd2e36.json",
+      "md_bytes": 1528478,
+      "json_bytes": 1647463
     }
   ]
 }
