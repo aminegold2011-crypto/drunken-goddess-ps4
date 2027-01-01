@@ -1,0 +1,705 @@
+{
+ "checks": {
+  "stale_repo_manifest_sha": {
+   "ok": true,
+   "detail": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "canonical_manifest_sha": {
+   "ok": true,
+   "detail": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  "source_manifest_sha": {
+   "ok": true,
+   "detail": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+  },
+  "canonical_source_manifest_field": {
+   "ok": true,
+   "detail": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+  },
+  "pak_payload_slices_logos": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "EN_bytes_sha": {
+   "ok": true,
+   "detail": "bytes=83715183 sha=3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"
+  },
+  "EN_video_boxes": {
+   "ok": true,
+   "detail": "1920x1080 High@4.2 stts_ts=24000/1000 fps=24/1 frames=973 dur=40.541667 avcC=0164002affe100166764002a sync=33 elst=[{'segment_duration': 3648750, 'media_time': 0, 'media_rate': 1.0}]"
+  },
+  "EN_video_vs_inventory": {
+   "ok": true,
+   "detail": "inv frames=973 dur=40.541667 fps=24/1"
+  },
+  "EN_audio_boxes": {
+   "ok": true,
+   "detail": "mp4a aot=2 profile=LC sr=48000 ch=2 packets=1902 raw_dur=40.576000 elst=[{'segment_duration': 3648750, 'media_time': 0, 'media_rate': 1.0}] eff_dur=40.541666666666664 avg_br=317240 asc=1190"
+  },
+  "EN_audio_vs_inventory": {
+   "ok": true,
+   "detail": "inv packets=1902 profile=LC sr=48000 ch=2 est_dur=40.541667 br=317240"
+  },
+  "EN_faststart_boxes": {
+   "ok": true,
+   "detail": "faststart=True ctts_present=False inv_has_b_frames=0 boxes=['ftyp', 'moov', 'uuid', 'free', 'mdat']"
+  },
+  "EN_boot_config": {
+   "ok": true,
+   "detail": "cfg_video='1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p' parsed='1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p' cfg_audio='AAC-LC 48000 Hz stereo' parsed='AAC-LC 48000 Hz stereo'"
+  },
+  "JP_bytes_sha": {
+   "ok": true,
+   "detail": "bytes=83685215 sha=d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57"
+  },
+  "JP_video_boxes": {
+   "ok": true,
+   "detail": "1920x1080 High@4.2 stts_ts=24000/1000 fps=24/1 frames=973 dur=40.541667 avcC=0164002affe100166764002a sync=33 elst=[{'segment_duration': 3648750, 'media_time': 0, 'media_rate': 1.0}]"
+  },
+  "JP_video_vs_inventory": {
+   "ok": true,
+   "detail": "inv frames=973 dur=40.541667 fps=24/1"
+  },
+  "JP_audio_boxes": {
+   "ok": true,
+   "detail": "mp4a aot=2 profile=LC sr=48000 ch=2 packets=1902 raw_dur=40.576000 elst=[{'segment_duration': 3648750, 'media_time': 0, 'media_rate': 1.0}] eff_dur=40.541666666666664 avg_br=317240 asc=1190"
+  },
+  "JP_audio_vs_inventory": {
+   "ok": true,
+   "detail": "inv packets=1902 profile=LC sr=48000 ch=2 est_dur=40.541667 br=317240"
+  },
+  "JP_faststart_boxes": {
+   "ok": true,
+   "detail": "faststart=True ctts_present=False inv_has_b_frames=0 boxes=['ftyp', 'moov', 'uuid', 'free', 'mdat']"
+  },
+  "JP_boot_config": {
+   "ok": true,
+   "detail": "cfg_video='1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p' parsed='1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p' cfg_audio='AAC-LC 48000 Hz stereo' parsed='AAC-LC 48000 Hz stereo'"
+  },
+  "SC_bytes_sha": {
+   "ok": true,
+   "detail": "bytes=53918832 sha=a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a"
+  },
+  "SC_video_boxes": {
+   "ok": true,
+   "detail": "1920x1080 High@4.2 stts_ts=24000/1000 fps=24/1 frames=973 dur=40.541667 avcC=0164002affe100166764002a sync=33 elst=[{'segment_duration': 3648750, 'media_time': 0, 'media_rate': 1.0}]"
+  },
+  "SC_video_vs_inventory": {
+   "ok": true,
+   "detail": "inv frames=973 dur=40.541667 fps=24/1"
+  },
+  "SC_audio_boxes": {
+   "ok": true,
+   "detail": "mp4a aot=2 profile=LC sr=48000 ch=2 packets=1902 raw_dur=40.576000 elst=[{'segment_duration': 3648750, 'media_time': 0, 'media_rate': 1.0}] eff_dur=40.541666666666664 avg_br=317240 asc=1190"
+  },
+  "SC_audio_vs_inventory": {
+   "ok": true,
+   "detail": "inv packets=1902 profile=LC sr=48000 ch=2 est_dur=40.541667 br=317240"
+  },
+  "SC_faststart_boxes": {
+   "ok": true,
+   "detail": "faststart=True ctts_present=False inv_has_b_frames=0 boxes=['ftyp', 'moov', 'uuid', 'free', 'mdat']"
+  },
+  "SC_boot_config": {
+   "ok": true,
+   "detail": "cfg_video='1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p' parsed='1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p' cfg_audio='AAC-LC 48000 Hz stereo' parsed='AAC-LC 48000 Hz stereo'"
+  },
+  "boot_config_logo_duration": {
+   "ok": true,
+   "detail": "logo_media=40.541667 timing=40.541667"
+  },
+  "logo_duration_vs_frames": {
+   "ok": true,
+   "detail": "973/24=40.541666667 mvhd_EN=40.576000000 (audio raw mdhd=40.576; elst trims to 973/24)"
+  },
+  "logo_variant_mapping": {
+   "ok": true,
+   "detail": "entries=15 mapping={'de': 'EN', 'en': 'EN', 'es-419': 'EN', 'es-ES': 'EN', 'fr': 'EN', 'it': 'EN', 'ja': 'JP', 'ko': 'EN', 'pl': 'EN', 'pt-BR': 'EN', 'ru': 'EN', 'th': 'EN', 'tr': 'EN', 'zh-Hans': 'SC', 'zh-Hant': 'EN'}"
+  },
+  "logo_variant_non_aliases": {
+   "ok": true,
+   "detail": "['zh-Hant', 'zh', 'jp', 'zh-hans-CN', 'ja-JP']"
+  },
+  "canonical_policy": {
+   "ok": true,
+   "detail": "policy=uniform720 videos=85"
+  },
+  "canonical_recipe_tools": {
+   "ok": true,
+   "detail": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "canonical_actions_85_transcode": {
+   "ok": true,
+   "detail": "{'transcode': 85}"
+  },
+  "canonical_inputs_vs_original_inventory": {
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  "canonical_outputs_recipe_geometry": {
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  "canonical_ok_and_verify_flags": {
+   "ok": true,
+   "detail": "bad_ok=[] bad_verify=[]"
+  },
+  "canonical_output_bytes": {
+   "ok": true,
+   "detail": "sum=118386369 summary=118386369"
+  },
+  "canonical_pack_digest": {
+   "ok": true,
+   "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  "canonical_checks_all_true": {
+   "ok": true,
+   "detail": "{'probe_ok': 85, 'faststart_ok': 85, 'decode_ok': 85, 'frames_ok': 85, 'fps_ok': 85, 'duration_ok': 85, 'audio_ok': 85, 'no_ctts_ok': 85}"
+  },
+  "canonical_T_PRERENDER_OP_EN.mp4_timing": {
+   "ok": true,
+   "detail": "{\"index\": 68, \"action\": \"transcode\", \"output_bytes\": 20567661, \"output_sha256\": \"6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05\", \"resolution\": \"1280x720\", \"profile\": \"High\", \"level\": 40, \"fps\": \"24/1\", \"nb_frames\": 973, \"duration\": 40.541667, \"has_ctts\": false, \"faststart\": true, \"audio_codec\": \"aac\", \"audio_profile\": \"LC\", \"audio_sample_rate\": 48000, \"audio_channels\": 2, \"audio_duration\": 40.541667, \"duration_delta_ms\": 0.0, \"top_level_boxes\": [\"ftyp\", \"moov\", \"free\", \"mdat\"]}"
+  },
+  "canonical_T_PRERENDER_OP_JP.mp4_timing": {
+   "ok": true,
+   "detail": "{\"index\": 69, \"action\": \"transcode\", \"output_bytes\": 20693764, \"output_sha256\": \"a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974\", \"resolution\": \"1280x720\", \"profile\": \"High\", \"level\": 40, \"fps\": \"24/1\", \"nb_frames\": 973, \"duration\": 40.541667, \"has_ctts\": false, \"faststart\": true, \"audio_codec\": \"aac\", \"audio_profile\": \"LC\", \"audio_sample_rate\": 48000, \"audio_channels\": 2, \"audio_duration\": 40.541667, \"duration_delta_ms\": 0.0, \"top_level_boxes\": [\"ftyp\", \"moov\", \"free\", \"mdat\"]}"
+  },
+  "canonical_T_PRERENDER_OP_SC.mp4_timing": {
+   "ok": true,
+   "detail": "{\"index\": 70, \"action\": \"transcode\", \"output_bytes\": 20171956, \"output_sha256\": \"bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a\", \"resolution\": \"1280x720\", \"profile\": \"High\", \"level\": 40, \"fps\": \"24/1\", \"nb_frames\": 973, \"duration\": 40.541667, \"has_ctts\": false, \"faststart\": true, \"audio_codec\": \"aac\", \"audio_profile\": \"LC\", \"audio_sample_rate\": 48000, \"audio_channels\": 2, \"audio_duration\": 40.541667, \"duration_delta_ms\": 0.0, \"top_level_boxes\": [\"ftyp\", \"moov\", \"free\", \"mdat\"]}"
+  },
+  "stale_manifest_action_distribution": {
+   "ok": true,
+   "detail": "{'copy': 18, 'transcode': 66, 'remux_faststart': 1}"
+  },
+  "stale_manifest_19_output_mismatches": {
+   "ok": true,
+   "detail": "count=19 indices=[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 51, 68, 69, 70, 83, 84]"
+  },
+  "stale_manifest_logos_claim_original_1080p": {
+   "ok": true,
+   "detail": "[{\"index\": 68, \"filename\": \"T_PRERENDER_OP_EN.mp4\", \"action\": \"copy\", \"declared_output_bytes\": 83715183, \"declared_output_sha256\": \"3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423\", \"declared_output_resolution\": \"1920x1080\", \"declared_output_level\": 42, \"canonical_output_bytes\": 20567661, \"canonical_output_sha256\": \"6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05\"}, {\"index\": 69, \"filename\": \"T_PRERENDER_OP_JP.mp4\", \"action\": \"copy\", \"declared_output_bytes\": 83685215, \"declared_output_sha256\": \"d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57\", \"declared_output_resolution\": \"1920x1080\", \"declared_output_level\": 42, \"canonical_output_bytes\": 20693764, \"canonical_output_sha256\": \"a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974\"}, {\"index\": 70, \"filename\": \"T_PRERENDER_OP_SC.mp4\", \"action\": \"copy\", \"declared_output_bytes\": 53918832, \"declared_output_sha256\": \"a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a\", \"declared_output_resolution\": \"1920x1080\", \"declared_output_level\": 42, \"canonical_output_bytes\": 20171956, \"canonical_output_sha256\": \"bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a\"}]"
+  }
+ },
+ "failures": [],
+ "original_logo_reports": {
+  "EN": {
+   "path": "C:\\dgps4-cache\\analysis\\video\\Logo\\T_PRERENDER_OP_EN.mp4",
+   "bytes": 83715183,
+   "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+   "top_level_boxes": [
+    {
+     "type": "ftyp",
+     "offset": 0,
+     "size": 24
+    },
+    {
+     "type": "moov",
+     "offset": 24,
+     "size": 15839
+    },
+    {
+     "type": "uuid",
+     "offset": 15863,
+     "size": 6293
+    },
+    {
+     "type": "free",
+     "offset": 22156,
+     "size": 3897
+    },
+    {
+     "type": "mdat",
+     "offset": 26053,
+     "size": 83689130
+    }
+   ],
+   "movie_timescale": 90000,
+   "movie_duration_units": 3651840,
+   "duration_seconds": 40.576,
+   "faststart": true,
+   "has_ctts": false,
+   "tracks": [
+    {
+     "handler": "vide",
+     "tkhd_width": 16384.0,
+     "tkhd_height": 1920.0,
+     "mdhd_timescale": 24000,
+     "mdhd_duration_units": 973000,
+     "mdhd_duration_seconds": 40.541666666666664,
+     "stsd_entry_count": 1,
+     "elst": [
+      {
+       "segment_duration": 3648750,
+       "media_time": 0,
+       "media_rate": 1.0
+      }
+     ],
+     "elst_effective_duration_seconds": 40.541666666666664,
+     "codec_fourcc": "avc1",
+     "width": 1920,
+     "height": 1080,
+     "sample_entry_size": 135,
+     "avcC_hex": "0164002affe100166764002a",
+     "avc_profile_idc": 100,
+     "avc_compat": 0,
+     "avc_level_idc": 42,
+     "sps_profile_idc": 22,
+     "sps_level_idc": 100,
+     "profile": "High",
+     "level": 42,
+     "level_name": "4.2",
+     "stts_entries": [
+      [
+       973,
+       1000
+      ]
+     ],
+     "stts_sample_count": 973,
+     "stsz_sample_size": 0,
+     "stsz_sample_count": 973,
+     "fps_raw_num": 24000,
+     "fps_raw_den": 1000,
+     "fps_num": 24,
+     "fps_den": 1,
+     "fps_float": 24.0,
+     "sync_samples": 33
+    },
+    {
+     "handler": "soun",
+     "tkhd_width": 16384.0,
+     "tkhd_height": 0.0,
+     "mdhd_timescale": 48000,
+     "mdhd_duration_units": 1947648,
+     "mdhd_duration_seconds": 40.576,
+     "stsd_entry_count": 1,
+     "elst": [
+      {
+       "segment_duration": 3648750,
+       "media_time": 0,
+       "media_rate": 1.0
+      }
+     ],
+     "elst_effective_duration_seconds": 40.541666666666664,
+     "codec_fourcc": "mp4a",
+     "channels": 2,
+     "sample_size_bits": 16,
+     "sample_rate": 48000.0,
+     "es_flags": 16,
+     "object_type_indication": 64,
+     "avg_bitrate": 317240,
+     "aac_object_type": 2,
+     "aac_sampling_freq_index": 3,
+     "aac_sample_rate": 48000,
+     "aac_channel_config": 2,
+     "asc_hex": "1190",
+     "audio_profile": "LC",
+     "audio_bit_rate_bps": 317240,
+     "stts_entries": [
+      [
+       1902,
+       1024
+      ]
+     ],
+     "stts_sample_count": 1902,
+     "stsz_sample_size": 0,
+     "stsz_sample_count": 1902
+    }
+   ]
+  },
+  "JP": {
+   "path": "C:\\dgps4-cache\\analysis\\video\\Logo\\T_PRERENDER_OP_JP.mp4",
+   "bytes": 83685215,
+   "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+   "top_level_boxes": [
+    {
+     "type": "ftyp",
+     "offset": 0,
+     "size": 24
+    },
+    {
+     "type": "moov",
+     "offset": 24,
+     "size": 15839
+    },
+    {
+     "type": "uuid",
+     "offset": 15863,
+     "size": 6293
+    },
+    {
+     "type": "free",
+     "offset": 22156,
+     "size": 3897
+    },
+    {
+     "type": "mdat",
+     "offset": 26053,
+     "size": 83659162
+    }
+   ],
+   "movie_timescale": 90000,
+   "movie_duration_units": 3651840,
+   "duration_seconds": 40.576,
+   "faststart": true,
+   "has_ctts": false,
+   "tracks": [
+    {
+     "handler": "vide",
+     "tkhd_width": 16384.0,
+     "tkhd_height": 1920.0,
+     "mdhd_timescale": 24000,
+     "mdhd_duration_units": 973000,
+     "mdhd_duration_seconds": 40.541666666666664,
+     "stsd_entry_count": 1,
+     "elst": [
+      {
+       "segment_duration": 3648750,
+       "media_time": 0,
+       "media_rate": 1.0
+      }
+     ],
+     "elst_effective_duration_seconds": 40.541666666666664,
+     "codec_fourcc": "avc1",
+     "width": 1920,
+     "height": 1080,
+     "sample_entry_size": 135,
+     "avcC_hex": "0164002affe100166764002a",
+     "avc_profile_idc": 100,
+     "avc_compat": 0,
+     "avc_level_idc": 42,
+     "sps_profile_idc": 22,
+     "sps_level_idc": 100,
+     "profile": "High",
+     "level": 42,
+     "level_name": "4.2",
+     "stts_entries": [
+      [
+       973,
+       1000
+      ]
+     ],
+     "stts_sample_count": 973,
+     "stsz_sample_size": 0,
+     "stsz_sample_count": 973,
+     "fps_raw_num": 24000,
+     "fps_raw_den": 1000,
+     "fps_num": 24,
+     "fps_den": 1,
+     "fps_float": 24.0,
+     "sync_samples": 33
+    },
+    {
+     "handler": "soun",
+     "tkhd_width": 16384.0,
+     "tkhd_height": 0.0,
+     "mdhd_timescale": 48000,
+     "mdhd_duration_units": 1947648,
+     "mdhd_duration_seconds": 40.576,
+     "stsd_entry_count": 1,
+     "elst": [
+      {
+       "segment_duration": 3648750,
+       "media_time": 0,
+       "media_rate": 1.0
+      }
+     ],
+     "elst_effective_duration_seconds": 40.541666666666664,
+     "codec_fourcc": "mp4a",
+     "channels": 2,
+     "sample_size_bits": 16,
+     "sample_rate": 48000.0,
+     "es_flags": 16,
+     "object_type_indication": 64,
+     "avg_bitrate": 317240,
+     "aac_object_type": 2,
+     "aac_sampling_freq_index": 3,
+     "aac_sample_rate": 48000,
+     "aac_channel_config": 2,
+     "asc_hex": "1190",
+     "audio_profile": "LC",
+     "audio_bit_rate_bps": 317240,
+     "stts_entries": [
+      [
+       1902,
+       1024
+      ]
+     ],
+     "stts_sample_count": 1902,
+     "stsz_sample_size": 0,
+     "stsz_sample_count": 1902
+    }
+   ]
+  },
+  "SC": {
+   "path": "C:\\dgps4-cache\\analysis\\video\\Logo\\T_PRERENDER_OP_SC.mp4",
+   "bytes": 53918832,
+   "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+   "top_level_boxes": [
+    {
+     "type": "ftyp",
+     "offset": 0,
+     "size": 24
+    },
+    {
+     "type": "moov",
+     "offset": 24,
+     "size": 15839
+    },
+    {
+     "type": "uuid",
+     "offset": 15863,
+     "size": 6293
+    },
+    {
+     "type": "free",
+     "offset": 22156,
+     "size": 3897
+    },
+    {
+     "type": "mdat",
+     "offset": 26053,
+     "size": 53892779
+    }
+   ],
+   "movie_timescale": 90000,
+   "movie_duration_units": 3651840,
+   "duration_seconds": 40.576,
+   "faststart": true,
+   "has_ctts": false,
+   "tracks": [
+    {
+     "handler": "vide",
+     "tkhd_width": 16384.0,
+     "tkhd_height": 1920.0,
+     "mdhd_timescale": 24000,
+     "mdhd_duration_units": 973000,
+     "mdhd_duration_seconds": 40.541666666666664,
+     "stsd_entry_count": 1,
+     "elst": [
+      {
+       "segment_duration": 3648750,
+       "media_time": 0,
+       "media_rate": 1.0
+      }
+     ],
+     "elst_effective_duration_seconds": 40.541666666666664,
+     "codec_fourcc": "avc1",
+     "width": 1920,
+     "height": 1080,
+     "sample_entry_size": 135,
+     "avcC_hex": "0164002affe100166764002a",
+     "avc_profile_idc": 100,
+     "avc_compat": 0,
+     "avc_level_idc": 42,
+     "sps_profile_idc": 22,
+     "sps_level_idc": 100,
+     "profile": "High",
+     "level": 42,
+     "level_name": "4.2",
+     "stts_entries": [
+      [
+       973,
+       1000
+      ]
+     ],
+     "stts_sample_count": 973,
+     "stsz_sample_size": 0,
+     "stsz_sample_count": 973,
+     "fps_raw_num": 24000,
+     "fps_raw_den": 1000,
+     "fps_num": 24,
+     "fps_den": 1,
+     "fps_float": 24.0,
+     "sync_samples": 33
+    },
+    {
+     "handler": "soun",
+     "tkhd_width": 16384.0,
+     "tkhd_height": 0.0,
+     "mdhd_timescale": 48000,
+     "mdhd_duration_units": 1947648,
+     "mdhd_duration_seconds": 40.576,
+     "stsd_entry_count": 1,
+     "elst": [
+      {
+       "segment_duration": 3648750,
+       "media_time": 0,
+       "media_rate": 1.0
+      }
+     ],
+     "elst_effective_duration_seconds": 40.541666666666664,
+     "codec_fourcc": "mp4a",
+     "channels": 2,
+     "sample_size_bits": 16,
+     "sample_rate": 48000.0,
+     "es_flags": 16,
+     "object_type_indication": 64,
+     "avg_bitrate": 317240,
+     "aac_object_type": 2,
+     "aac_sampling_freq_index": 3,
+     "aac_sample_rate": 48000,
+     "aac_channel_config": 2,
+     "asc_hex": "1190",
+     "audio_profile": "LC",
+     "audio_bit_rate_bps": 317240,
+     "stts_entries": [
+      [
+       1902,
+       1024
+      ]
+     ],
+     "stts_sample_count": 1902,
+     "stsz_sample_size": 0,
+     "stsz_sample_count": 1902
+    }
+   ]
+  }
+ },
+ "canonical_logo_outputs": {
+  "T_PRERENDER_OP_EN.mp4": {
+   "index": 68,
+   "action": "transcode",
+   "output_bytes": 20567661,
+   "output_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+   "resolution": "1280x720",
+   "profile": "High",
+   "level": 40,
+   "fps": "24/1",
+   "nb_frames": 973,
+   "duration": 40.541667,
+   "has_ctts": false,
+   "faststart": true,
+   "audio_codec": "aac",
+   "audio_profile": "LC",
+   "audio_sample_rate": 48000,
+   "audio_channels": 2,
+   "audio_duration": 40.541667,
+   "duration_delta_ms": 0.0,
+   "top_level_boxes": [
+    "ftyp",
+    "moov",
+    "free",
+    "mdat"
+   ]
+  },
+  "T_PRERENDER_OP_JP.mp4": {
+   "index": 69,
+   "action": "transcode",
+   "output_bytes": 20693764,
+   "output_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+   "resolution": "1280x720",
+   "profile": "High",
+   "level": 40,
+   "fps": "24/1",
+   "nb_frames": 973,
+   "duration": 40.541667,
+   "has_ctts": false,
+   "faststart": true,
+   "audio_codec": "aac",
+   "audio_profile": "LC",
+   "audio_sample_rate": 48000,
+   "audio_channels": 2,
+   "audio_duration": 40.541667,
+   "duration_delta_ms": 0.0,
+   "top_level_boxes": [
+    "ftyp",
+    "moov",
+    "free",
+    "mdat"
+   ]
+  },
+  "T_PRERENDER_OP_SC.mp4": {
+   "index": 70,
+   "action": "transcode",
+   "output_bytes": 20171956,
+   "output_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+   "resolution": "1280x720",
+   "profile": "High",
+   "level": 40,
+   "fps": "24/1",
+   "nb_frames": 973,
+   "duration": 40.541667,
+   "has_ctts": false,
+   "faststart": true,
+   "audio_codec": "aac",
+   "audio_profile": "LC",
+   "audio_sample_rate": 48000,
+   "audio_channels": 2,
+   "audio_duration": 40.541667,
+   "duration_delta_ms": 0.0,
+   "top_level_boxes": [
+    "ftyp",
+    "moov",
+    "free",
+    "mdat"
+   ]
+  }
+ },
+ "stale_logo_claims": [
+  {
+   "index": 68,
+   "filename": "T_PRERENDER_OP_EN.mp4",
+   "action": "copy",
+   "declared_output_bytes": 83715183,
+   "declared_output_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+   "declared_output_resolution": "1920x1080",
+   "declared_output_level": 42,
+   "canonical_output_bytes": 20567661,
+   "canonical_output_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05"
+  },
+  {
+   "index": 69,
+   "filename": "T_PRERENDER_OP_JP.mp4",
+   "action": "copy",
+   "declared_output_bytes": 83685215,
+   "declared_output_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+   "declared_output_resolution": "1920x1080",
+   "declared_output_level": 42,
+   "canonical_output_bytes": 20693764,
+   "canonical_output_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974"
+  },
+  {
+   "index": 70,
+   "filename": "T_PRERENDER_OP_SC.mp4",
+   "action": "copy",
+   "declared_output_bytes": 53918832,
+   "declared_output_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+   "declared_output_resolution": "1920x1080",
+   "declared_output_level": 42,
+   "canonical_output_bytes": 20171956,
+   "canonical_output_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a"
+  }
+ ],
+ "stale_manifest_action_counts": {
+  "copy": 18,
+  "transcode": 66,
+  "remux_faststart": 1
+ },
+ "stale_manifest_mismatch_indices": [
+  0,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  51,
+  68,
+  69,
+  70,
+  83,
+  84
+ ],
+ "summary": {
+  "checks": 45,
+  "passed": 45,
+  "failures": []
+ }
+}
