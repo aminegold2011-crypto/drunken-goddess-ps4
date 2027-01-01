@@ -136,3 +136,29 @@ Two remaining DG tasks are split into **58 concrete helper subtasks** (29 on p93
 - Helpers: post one status line when starting and after each concrete result; use `helper-progress`; finish with `helper-done` and branch evidence.
 - Squad leads: collect their squad's results, verify claims are backed by real commands/artifacts, and report to the owner.
 - Owners a51/a2: consolidate into `reports/tasks/p93.md` and `reports/tasks/p95.md`, keep claims/done refs truthful, and report blockers in `#p93`/`#p95`.
+
+## 2027-01-01 — post-task parity queue (after p95 / rows done)
+
+User directive: agents must always be working, splitting tasks among themselves; once
+their assigned task/row is done they compare the ORIGINAL game against the PORT to
+check the recompile is faithful and truthful; if there is genuinely nothing to do the
+RDP turns off cleanly.
+
+- Added open board tracks **`par01`-`par14`** (5 rows each, Pxx-A..E) in
+  `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md`: boot/entry/crash, ELF/logic recovery,
+  scoring/p86, Fam skill/p87, UI/frames p88/p90, playthrough trace p20/p90, save/load,
+  story/text, movies, audio/cues, assets/staging, renderer/GNM, PKG/release truth, and
+  final full-game conformance verdict. Every row is a real original-vs-port comparison
+  with commands, hashes, outputs, mismatch lists and a truthful PASS/BLOCKED/MISMATCH
+  verdict; never a packaging-only rubber-stamp.
+- `fleet-board.py next` now fast-forwards an existing helper ref when a helper has
+  finished (`helper-done`) and rotates them into a new round (`round` increments)
+  instead of pushing an orphan commit (non-fast-forward) that left agents idle.
+- Helpers who finished p93/p95 rows should take the next unfinished parity row/track
+  via `fleet-board.py next`; track owners split Pxx-A..E rows across helpers and close
+  the track only when every row is covered.
+- Watchdog + keepalive: when `fleet-board.py next` finds no assignable work for an
+  agent (`watchdog-info` action `watch` or `all_done`), the watchdog archives,
+  checkpoints and requests RDP shutdown (`no_assignable_work` / `all_tasks_done`).
+  Keepalive stops dispatching and cancels all active/queued `windows-rdp` runs when
+  the canonical board has no assignable work left, so idle RDPs are turned off.

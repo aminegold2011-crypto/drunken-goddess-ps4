@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-30",
+ "generated": "2027-01-01",
  "wave": "wave1+wave2+wave3+wave4+wave5 (real reverse-engineered port, 60-agent self-organized squads) +taming-recompile-workstream",
  "description": "Drunken Goddess Reflux PS4 port board. Waves 1-4 (a01-rel01) delivered the clean-room analysis/runtime prototype and real asset bundle/fake PKG v1. Wave 5 (p01-p85, see docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md, docs/ps4/fleet_roles.md) is the REAL faithful reverse-engineered port: decompile/recover exact logic from the original UE5.8 shipping exe, use the original assets for real, port 1:1 into the PS4 runtime with real UI/3D/GNM/audio/video/input/save, wire the PS4 entry, rebuild the fake PKG, audit parity/no-placeholder and validate on hardware. 60 RDP agents self-organize into 12 squads, choose roles/tasks, talk via fleet-talk/SSH and have full control of their RDP tools/apps. Tail (p85) = final release gate. Separate workstream tam01-tam06 = Taming Massage Parlor iOS Unity recompile tasks for overflow fleet agents. 2026-12-30 update: remaining whole tasks p16/p20/p28 were split into 13 parallel slices: p16/p86/p87 (search, scoring/result, Fam/skill+level data), p20/p88/p89/p90 (host flow, UI/screenshots parity, original-golden parity, strict no-placeholder), p28/p91/p92/p93/p94/p95 (RuntimeEngine core, ps4_entry wiring+doc, GNM ELF+strict audit, PKG v2.1 repack, docs/claims+evidence audit, final gate rerun). 2026-12-30 update 2: tam02 done (6/6 Taming board tasks); added Taming follow-ups tam07 (integrate tam01-06 into MDRG taming-overrides + Unity CI), tam08-tam11 (remaining Assembly-CSharp error clusters and IL-loss blockers). 2026-12-30 17:20 UTC USER DIRECTIVE: pause all Taming work; all 60 agents reassigned to remaining DG slices. tam07-tam11 deps=[p95]; resume after DG final gate.",
  "tasks": [
@@ -3589,6 +3589,160 @@
    "report": "reports/taming/tam11.md",
    "brief": "PAUSED 2026-12-30 17:20 UTC per user directive: all 60 agents assigned to remaining DG slices; this Taming task resumes after p95. Preserve existing branch work. Taming follow-up from tam02 handoff: resolve IL-loss/truncated-IL blockers and standalone dependency fix: GambleRoulette.cs (Roll coroutine jump table), Reception/Controllers/TouchMenuBuilder.cs (Build invalid jump targets), WRMY/VersionLabel.cs (lost Color constants, 32), WRMY/Lobby/LobbyEasterEggs.cs (52), WRMY/Lobby/HintTooltip.cs (75), PoseChangeTalk.cs (10), and eliminate override-only CS0122 dependencies for LockerMiniGame/LockerHotspot.cs (LockerCutscene._state/State/SetVisible) and Reception/UI/StatusHeartsUI.cs (HeartGauge.shownValue) by fully rebuilding LockerCutscene/HeartGauge or documenting exact evidence. Deliver clean zero-error zero-marker overrides on branch agent-20/tam11 with manifest/evidence; coordinate tam07/tam08-tam10; if original IL is genuinely unrecoverable, document proof and do not fake. Report reports/taming/tam11.md.",
    "acceptance": "Each named file either fixed cleanly (0 errors, 0 markers, standalone safe) or documented with concrete IL/capture evidence as genuinely unrecoverable; per-file before/after logs + manifest hashes committed; no regressions; report reports/taming/tam11.md; no fake pass."
+  },
+  {
+   "id": "par01",
+   "title": "Original-vs-port parity: boot, entry, crash & runtime wiring",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par01.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par01. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par01 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P01-A..E: original boot/entry requirements vs port /app0/launch args/RuntimeEngine wiring; crash-fix proof vs original; 3 boot pins + 321-extra staging negative control; entry wiring trace; startup-to-first-frame trace vs original.) among helpers, verify evidence, consolidate into reports/tasks/par01.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par01, push branch agent-<N>/help-par01 with reports/helpers/par01-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par01 parity report reports/tasks/par01.md pushed on branch agent-<N>/par01 with real original-vs-port comparison for every par01 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par01-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par02",
+   "title": "Original-vs-port parity: ELF/recompile integrity & original logic recovery",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par02.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par02. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par02 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P02-A..E: ELF symbol/function/string coverage vs original exe xrefs/pseudocode; independent ELF rebuild/hash compare; recovered logic instruction/constant review vs original; embedded ELF/7-shader pins + negative control; build pipeline fidelity.) among helpers, verify evidence, consolidate into reports/tasks/par02.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par02, push branch agent-<N>/help-par02 with reports/helpers/par02-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par02 parity report reports/tasks/par02.md pushed on branch agent-<N>/par02 with real original-vs-port comparison for every par02 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par02-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par03",
+   "title": "Original-vs-port parity: scoring, result & session logic (p86)",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par03.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par03. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par03 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P03-A..E: p86 scoring vectors vs original exe logic/tables; coin/score/result/session transitions vs original pseudocode/traces; scoring hook wiring/freshness; boundary cases; independent formula/constants re-derivation vs original.) among helpers, verify evidence, consolidate into reports/tasks/par03.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par03, push branch agent-<N>/help-par03 with reports/helpers/par03-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par03 parity report reports/tasks/par03.md pushed on branch agent-<N>/par03 with real original-vs-port comparison for every par03 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par03-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par04",
+   "title": "Original-vs-port parity: Fam/skill & level-data (p87)",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par04.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par04. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par04 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P04-A..E: p87 runtime vectors vs original; level-data generator outputs vs original cooked data (schema/values/counts/hashes); slice freshness/merge; exhaustive harness/boundaries; generator/transform code review vs original.) among helpers, verify evidence, consolidate into reports/tasks/par04.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par04, push branch agent-<N>/help-par04 with reports/helpers/par04-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par04 parity report reports/tasks/par04.md pushed on branch agent-<N>/par04 with real original-vs-port comparison for every par04 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par04-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par05",
+   "title": "Original-vs-port parity: UI, menus, fonts, screens & frames (p88/p90)",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par05.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par05. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par05 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P05-A..E: p88/p90 UI/screen/font tests + atlas/overlay checks vs original captures; fresh real original frame capture + pixel/diff compare; menu/flow states; no synthetic/reference-only frames or black/stub UI; resolution/scaling parity.) among helpers, verify evidence, consolidate into reports/tasks/par05.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par05, push branch agent-<N>/help-par05 with reports/helpers/par05-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par05 parity report reports/tasks/par05.md pushed on branch agent-<N>/par05 with real original-vs-port comparison for every par05 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par05-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par06",
+   "title": "Original-vs-port parity: playthrough, trace, replay & deterministic state (p20/p90)",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par06.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par06. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par06 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P06-A..E: p20 732-rec trace/golden 8b579471 (or current) vs original/expected; host integration/ctest/acceptance; p90 replay/gameplay deterministic outputs vs original; determinism/save-load trace fresh clone; final-artifact playthrough evidence.) among helpers, verify evidence, consolidate into reports/tasks/par06.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par06, push branch agent-<N>/help-par06 with reports/helpers/par06-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par06 parity report reports/tasks/par06.md pushed on branch agent-<N>/par06 with real original-vs-port comparison for every par06 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par06-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par07",
+   "title": "Original-vs-port parity: save/load & progression persistence",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par07.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par07. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par07 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P07-A..E: original save format/fields vs port schema; save/load round-trip/progression scenarios vs original; p20 GameData.sav/trace lines 724/728/732 explanation/fix; corrupt/missing/legacy save behavior; progression/unlock/economy logic/tables vs original.) among helpers, verify evidence, consolidate into reports/tasks/par07.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par07, push branch agent-<N>/help-par07 with reports/helpers/par07-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par07 parity report reports/tasks/par07.md pushed on branch agent-<N>/par07 with real original-vs-port comparison for every par07 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par07-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par08",
+   "title": "Original-vs-port parity: story, text, localization, endings, credits & gallery",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par08.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par08. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par08 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P08-A..E: event-script runtime vs original scripts/recordings; text/localization/encoding vs original data; endings/credits/gallery flows vs original; story audio/video cue links vs original tables (14-cue trace); story asset presence in bundle.) among helpers, verify evidence, consolidate into reports/tasks/par08.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par08, push branch agent-<N>/help-par08 with reports/helpers/par08-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par08 parity report reports/tasks/par08.md pushed on branch agent-<N>/par08 with real original-vs-port comparison for every par08 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par08-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par09",
+   "title": "Original-vs-port parity: movies, video manifest & playback",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par09.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par09. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par09 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P09-A..E: uniform720 manifest 85/85 pack_digest a670e088 (or current) regenerated vs original media inventory; metadata/streams/decoded samples; playback/decode/sync vs original traces; staging/PKG freshness + stale manifest negative control; sampled frame comparison vs original.) among helpers, verify evidence, consolidate into reports/tasks/par09.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par09, push branch agent-<N>/help-par09 with reports/helpers/par09-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par09 parity report reports/tasks/par09.md pushed on branch agent-<N>/par09 with real original-vs-port comparison for every par09 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par09-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par10",
+   "title": "Original-vs-port parity: audio, cues, decode & sync",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par10.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par10. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par10 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P10-A..E: audio asset/cue inventory vs original tables; decode/playback tests (14-cue trace) vs original; runtime AV sync/cue timing; missing/muted/stub audio audit; extraction/conversion pipeline outputs vs original media.) among helpers, verify evidence, consolidate into reports/tasks/par10.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par10, push branch agent-<N>/help-par10 with reports/helpers/par10-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par10 parity report reports/tasks/par10.md pushed on branch agent-<N>/par10 with real original-vs-port comparison for every par10 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par10-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par11",
+   "title": "Original-vs-port parity: assets, cooked data, bundle & staging",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par11.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par11. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par11 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P11-A..E: staged /app0/bundle content (321 extras/current) vs original-derived manifest; recompute boot/uniform720/staging pins; source tree vs extracted PKG diff; repo hygiene/derived-data reproducibility; asset-family sample audit vs original files.) among helpers, verify evidence, consolidate into reports/tasks/par11.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par11, push branch agent-<N>/help-par11 with reports/helpers/par11-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par11 parity report reports/tasks/par11.md pushed on branch agent-<N>/par11 with real original-vs-port comparison for every par11 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par11-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par12",
+   "title": "Original-vs-port parity: renderer, GNM, shaders & visual output",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par12.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par12. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par12 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P12-A..E: GNM/renderer implementation vs original UE5/WARP reference; 7 shader blobs (8cfd506e/current) pins + negative control; host build/capture frames vs original; original renderer xrefs/pseudocode vs recovered code; color/aspect/tonemap parity.) among helpers, verify evidence, consolidate into reports/tasks/par12.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par12, push branch agent-<N>/help-par12 with reports/helpers/par12-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par12 parity report reports/tasks/par12.md pushed on branch agent-<N>/par12 with real original-vs-port comparison for every par12 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par12-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par13",
+   "title": "Original-vs-port parity: PKG, embedding, delivery & release truth",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par13.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par13. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par13 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P13-A..E: extract/inspect current final/interim PKG (single-file/bytes/sha256/embedded ELF+shaders/labels/extras/boot pins, reject stale); release_gate/release_truth_gate/verify_p30_release/strict placeholder/ctest truth; claims/docs/hash ledger vs real artifacts; blocker closure backed by original comparison; fresh download/mirror verify.) among helpers, verify evidence, consolidate into reports/tasks/par13.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par13, push branch agent-<N>/help-par13 with reports/helpers/par13-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par13 parity report reports/tasks/par13.md pushed on branch agent-<N>/par13 with real original-vs-port comparison for every par13 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par13-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
+  },
+  {
+   "id": "par14",
+   "title": "Original-vs-port parity: full-game conformance sweep & mismatch closure",
+   "area": "ps4",
+   "priority": 30,
+   "deps": [],
+   "mode": "build",
+   "report": "reports/tasks/par14.md",
+   "brief": "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par14. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par14 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P14-A..E: consolidated mismatch ledger from parity tracks/gate; end-to-end host/capture scenario vs original; crash/final-readiness claim check; independent re-run of 3 other-track evidence items; final faithful/truthful recompile verdict with evidence links and go/no-go gaps.) among helpers, verify evidence, consolidate into reports/tasks/par14.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par14, push branch agent-<N>/help-par14 with reports/helpers/par14-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
+   "acceptance": "Track par14 parity report reports/tasks/par14.md pushed on branch agent-<N>/par14 with real original-vs-port comparison for every par14 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par14-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged."
   }
  ]
 }
