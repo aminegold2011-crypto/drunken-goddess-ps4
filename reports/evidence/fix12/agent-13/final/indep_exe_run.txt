@@ -1,0 +1,34 @@
+EXE sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 bytes=151393064
+imagebase=0x140000000 sections=[('.text', '0x1000'), ('.rdata', '0x68f1000'), ('.data', '0x862c000'), ('.pdata', '0x8b74000'), ('.msvcjmc', '0x90b4000'), ('_RDATA', '0x90b5000'), ('.rsrc', '0x9113000'), ('.reloc', '0x91a0000')]
+PASS isfamoverkill_reads_player_status_0x120
+PASS isfamoverkill_busted_gate_branch
+PASS calcvictorycoinreward_calls_isfamoverkill_at_144ded350
+PASS calcvictorycoinreward_overkill_bonus_5x_only_when_isfamoverkill
+PASS markfamwon_reads_save_0x1b8
+PASS markfamwon_writes_save_0x1b8
+PASS markfamwon_returns_flag
+PASS resetprogress_anchor_ret_144e1077f
+PASS resetprogress_anchor_ret_144e10843
+PASS resetprogress_anchor_pre_rebuild_144e10ca4
+PASS resetprogress_anchor_rebuild_144e10ca9
+PASS resetprogress_early_ret_144e1077f_is_ret
+PASS resetprogress_early_ret_144e10843_is_ret
+PASS challenge_tail_called_from_0x144e0e055
+PASS challenge_tail_sets_0x1b8_at_144e0ea8a
+PASS challenge_tail_ecx_one_at_144e0ea58
+PASS setleveluponly_mov_rcx_328_dl_ret
+PASS resolvretrytext_reads_0x340_hide
+PASS resolvretrytext_reads_0x330_override
+PASS resolvretrytext_calls_getempty
+PASS resolvretrytext_calls_isempty
+PASS resolvretrytext_cmovne
+PASS getretryopenleveloptions_exists
+PASS showgrowthscreen_calls_setleveluponly
+PASS showgrowthscreen_calls_setretrytext
+PASS showgrowthscreen_calls_fresh_widget_config_slot_0x2e8
+PASS leftonly_calls_getempty_and_setretrytext
+PASS leftonly_sets_hide_byte_0x340_at_0x144d872d9
+PASS showgrowthscreen_leveluponly_arg_zero
+PASS showlevelup_sets_leveluponly_one
+PASS achieveending_references_0x168
+SUMMARY passed=31/31 failed=0

@@ -1,0 +1,166 @@
+{
+  "schema": "dgps4.fix12-agent13-final-verification/1",
+  "helper": "agent-13",
+  "task": "fix12",
+  "verified_at_utc": "2027-01-01T12:45:00Z",
+  "owner_branch_tip": "e4803e4d575538a8bf11ecc4c0193ae2850bd9c5",
+  "owner_source_tree_claim": "168120a5f6b9ec46497091e4d248b481722fbfdc",
+  "source_tree_check": {
+    "diff_508a1489_to_168120a5_src_tools_tests_cmake": "only tools/parity/fix12_agent37_growth_widget_audit.py (2 lines)",
+    "diff_168120a5_to_e4803e4d_src_tools_tests_cmake": "empty; only analysis/, reports/evidence/, reports/tasks/fix12.md changed",
+    "verdict": "PASS (owner report/evidence-only commits on top of source tree)"
+  },
+  "toolchain": {
+    "cmake": "3.31.6",
+    "ninja": "1.13.2",
+    "compiler": "C:/mingw64/bin/g++.exe (g++ 14.2.0)",
+    "python": "3.12.10",
+    "capstone": "5.0.9",
+    "pefile": "2024.8.26"
+  },
+  "original_exe": {
+    "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "fresh_build": {
+    "configure": "cmake -S C:/dgps4-a13/repo -B C:/dgps4-a13/work/build-a13-final -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe",
+    "build": "cmake --build C:/dgps4-a13/work/build-a13-final -j 8",
+    "targets_built": 675,
+    "rc": 0,
+    "log": "work/a13_final_build.log"
+  },
+  "indep_original_exe_audit": {
+    "script": "reports/evidence/fix12/agent-13/final/indep_exe_check.py",
+    "own_pe_parser_plus_capstone": true,
+    "checks": 31,
+    "passed": 31,
+    "failed": 0,
+    "checks_json": "reports/evidence/fix12/agent-13/final/indep_exe_anchor_checks.json",
+    "disasm": "reports/evidence/fix12/agent-13/final/indep_exe_disasm_anchors.txt",
+    "highlights": [
+      "IsFamOverkill 0x144df26b0: player_busted byte [rdx+0x120] gate @0x144df273c, test dl/dl jne false @0x144df2763/65",
+      "CalcVictoryCoinReward 0x144ded2b0: call IsFamOverkill @0x144ded350; je 0x144ded3a1 @0x144ded357; mov ecx,5 @0x144ded386; imul rcx,rax @0x144ded393; add rcx,rbp @0x144ded397; base-only cvtsi2sd xmm0,rbp @0x144ded3a4",
+      "ResetProgressForNewGame 0x144e106f0: early rets @0x144e1077f and @0x144e10843 before state rebuild @0x144e10ca4/0x144e10ca9",
+      "Challenge tail 0x144e0e970 called from @0x144e0e055; mov ecx,1 @0x144e0ea58; mov byte ptr [rax+0x1b8],cl @0x144e0ea8a",
+      "SetLevelUpOnly 0x144e65f50: mov byte [rcx+0x328],dl; ret",
+      "ResolveRetryButtonText @0x144d872c0: GetEmpty 0x1411ffe80 + SetRetryText 0x144e65f60; ResolveRetryButtonText 0x144d... reads +0x340/+0x330, IsEmpty 0x141205d30, cmovne",
+      "ShowGrowthScreen 0x144d86f30: calls SetLevelUpOnly with xor edx,edx @0x144d870eb/call @0x144d870f7; SetRetryText @0x144d87106",
+      "ShowLevelUp 0x144d890b0: mov dl,1 @0x144d89288 + call @0x144d89294",
+      "ShowGrowthScreenLeftOnly config 0x144d872c0: GetEmpty + SetRetryText + mov byte [rbx+0x340],1 @0x144d872d9",
+      "AchieveEnding 0x144e051a0 references +0x168"
+    ]
+  },
+  "defect_found_and_fixed": {
+    "id": "a13-fix12-final-1",
+    "summary": "tests/gameplay/test_fix12_agent37_growth_widget.cpp DecodedRun stored runner.last_execution(script) from a local StoryScriptRunner destroyed on return -> dangling pointer -> flaky failure; same latent pattern in tests/gameplay/test_fix12_agent12_board_state.cpp",
+    "pre_fix_agent37_sequential": "3 fails / 100 runs",
+    "pre_fix_agent37_ctest": "1 fail / 206 (first ctest run)",
+    "fix": "DecodedRun owns std::unique_ptr<StoryScriptRunner> runner; last_execution() pointer remains valid",
+    "post_fix_agent37_sequential": "0 fails / 200 runs",
+    "post_fix_agent12_sequential": "0 fails / 100 runs",
+    "files": [
+      "tests/gameplay/test_fix12_agent37_growth_widget.cpp",
+      "tests/gameplay/test_fix12_agent12_board_state.cpp"
+    ],
+    "in_owner_tree": false,
+    "note": "helper branch only; owner integrator must take these two test fixes"
+  },
+  "tests": {
+    "ctest_post_fix": "100% tests passed, 0 tests failed out of 206 (work/a13_ctest_run2.txt)",
+    "session_tests": "71/71 tests passed, 0 failed checks",
+    "parity_unittest": "Ran 410 tests in 176.373s, OK (skipped=4)",
+    "duplicate_dg_tests": "files_scanned=144 total_tests=466 distinct_names=466 duplicates=0 RESULT PASS"
+  },
+  "pins": {
+    "pin_audit": "tools/parity/fix12_pin_consistency_audit.py --repo-root . --build-dir work/build-a13-final -> verdict PASS, 54 pins checked, 0 stale/missing, 3 artifacts OK, 10 advisory legacy pin literals",
+    "r15_seed_20261229": {
+      "entries": 598,
+      "ticks": 153,
+      "fnv_hash": "84d8b725fc947348",
+      "bytes": 37580,
+      "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+      "match_owner_claim": true
+    },
+    "r15_seed_12345": {
+      "entries": 598,
+      "ticks": 153,
+      "fnv_hash": "e8295db5d337a882",
+      "bytes": 37580,
+      "sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+      "match_owner_claim": true
+    },
+    "p20_trace": {
+      "records": 770,
+      "body_records": 768,
+      "final_tick": 2795,
+      "final_screen": "load",
+      "bytes": 106429,
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+      "two_fresh_runs_identical": true,
+      "golden_check": "PASS",
+      "determinism_3_runs": "PASS identical=true",
+      "match_owner_claim": true
+    },
+    "p20_golden_json": {
+      "bytes": 2624,
+      "sha256": "7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107",
+      "match_owner_claim": true
+    },
+    "reference_flow": {
+      "records": 818,
+      "bytes": 146463,
+      "sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219",
+      "runs": 2,
+      "deterministic": true,
+      "checks": 63,
+      "evidence_bytes": 7960,
+      "match_owner_claim": true
+    },
+    "session_counters_in_p20_summary": {
+      "session_entries": 598,
+      "session_ticks": 153,
+      "session_trace_hash_note": "84d8b725fc947348 (summary notes + r15 binary output)",
+      "script_executions": 56,
+      "script_commands_executed": 974,
+      "script_faults": 0,
+      "audio_cue_records": 13,
+      "match_owner_claim": true
+    }
+  },
+  "independent_audit_reruns": {
+    "par03_boundary_audit": "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS",
+    "par03_independent_exe_audit": "checks=216 passed=216 failed=0 verdict=PASS (groups fresh_data_hash 24/24, instruction_anchor 32/32, rodata 31/31, source_of_truth 10/10 + others)",
+    "p07_validate": "OVERALL PASS (data 5/5, vectors 476/476, dossier 30/30 resolved=18 partial=12 blocked=0, constants 111/111, exe 88/88 + data_checks 14/14)",
+    "a16_overkill_busted_audit": "passed=40 failed=0 (with --exe original)",
+    "a49_retry_branch_progress_audit": "72/72 passed, VERDICT PASS (with --exe original)",
+    "a28_abort_callback_audit": "passed=45/45",
+    "a37_growth_widget_audit": "59/59 checks passed, 0 failed (with --exe original)",
+    "a52_polarity_bridge_audit": "42 checks, 0 failures, PASS",
+    "a53_f2_markfamwon_polarity_audit": "checked=36 passed=36 failed=0 PASS",
+    "a54_bust_player_cfg": "ALL PASS witnesses=27/27 invariants=20/20 digest=791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c",
+    "a56_restart_audit": "passed=26 failed=0 (with --exe original)",
+    "a57_overkill_exe_audit": "checks_passed=checks_total, verdict PASS",
+    "a57_overkill_branch_audit": "checks_passed=checks_total, verdict PASS",
+    "a57_event_id_audit": "verdict PASS",
+    "a6_coin_flow_order_audit": "93/93 checks PASS",
+    "a6_retry_state_probe": "model_cases 23/23, verdict PASS (with --exe original)",
+    "a9_save_load_f2_f7_audit": "26/26 checks, skipped=0 errors=0",
+    "a9_host_integration_check": "PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b...",
+    "a19_result_command_audit": "1 run, 7 checks, 0 mismatches, trace hash 84d8b725fc947348",
+    "a31_acceptance_run": "PASS (p20 acceptance run, 2 runs) runs_completed/determinism/acceptance_all_runs; golden schema not applicable to p20_trace_golden.json",
+    "a31_check_owner_evidence": "owner reports PASS on p20_agent31_acceptance.txt (reproduced)",
+    "a35_acceptance_audit": "verdict PASS",
+    "a43_cpp_exe_scoring_conformance": "probe 197/197 MATCH; cpp_vs_exe 193 MATCH / 198 vectors; 5 documented add_coin_helper register residuals; MISMATCHES empty",
+    "a47_scoring_flow_audit": "79/79 checks PASS, RESULT PASS",
+    "lifecycle_probe": "summary checks=61 passed=61 failed=0",
+    "av_cue_table_check": "OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+  },
+  "residual_blockers_confirmed": [
+    "B_RUNTIME_CAPTURE (live original/console behavior: RandomBool bit-equivalence, external Start CoinFlip caller, F1/F2 double-award)",
+    "B_BP_BYTECODE",
+    "B_RETRY_OPTION_BYTES",
+    "PS4 console 0/12 (no console hardware evidence)"
+  ],
+  "verdict": "PASS with one test-only defect found and fixed on helper branch (owner tree e4803e4d has flaky dangling-pointer test helpers; owner should merge agent-13 fix before final package)"
+}

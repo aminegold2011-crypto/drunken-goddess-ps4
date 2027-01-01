@@ -133,6 +133,11 @@ bool payload_reset_true(const story::Json& payload) {
 struct DecodedRun {
     std::shared_ptr<er::RuntimeState> state;
     StoryEventRouteSummary summary;
+    // last_execution() returns a pointer into the runner's executions_ vector,
+    // so the runner must outlive the returned DecodedRun (agent-13 fix:
+    // previously the local runner was destroyed on return, leaving the
+    // execution pointer dangling).
+    std::unique_ptr<StoryScriptRunner> runner;
     const ScriptExecution* execution = nullptr;
     bool ran = false;
 };
@@ -149,9 +154,9 @@ DecodedRun run_decoded(const std::shared_ptr<const story::ScriptLibrary>& librar
     run.state->battle.fam_overkill = fam_overkill;
     StoryScriptRunner::Options options;
     options.condition_state = run.state;
-    StoryScriptRunner runner(library, options);
-    runner.run_script(script, false, [] {});
-    run.execution = runner.last_execution(script);
+    run.runner = std::make_unique<StoryScriptRunner>(library, options);
+    run.runner->run_script(script, false, [] {});
+    run.execution = run.runner->last_execution(script);
     er::EventRouter router;
     router.bind_runtime_services(*run.state, &catalog);
     if (run.execution != nullptr) {

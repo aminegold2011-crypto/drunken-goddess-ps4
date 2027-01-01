@@ -1,0 +1,398 @@
+{
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_bytes": 151393064,
+  "checks": [
+    {
+      "name": "isfamoverkill_reads_player_status_0x120",
+      "ok": true,
+      "detail": "(5450442556, 'cmp', 'byte ptr [rdx + 0x120], 0', bytearray(b'\\x80\\xba \\x01\\x00\\x00\\x00'))"
+    },
+    {
+      "name": "isfamoverkill_busted_gate_branch",
+      "ok": true,
+      "detail": {
+        "test": [
+          5450442595,
+          "test",
+          "dl, dl",
+          "bytearray(b'\\x84\\xd2')"
+        ],
+        "jne": [
+          5450442597,
+          "jne",
+          "0x144df2779",
+          "bytearray(b'u\\x12')"
+        ]
+      }
+    },
+    {
+      "name": "calcvictorycoinreward_calls_isfamoverkill_at_144ded350",
+      "ok": true,
+      "detail": "(5450421072, 'call', '0x144df26b0', bytearray(b'\\xe8[S\\x00\\x00'))"
+    },
+    {
+      "name": "calcvictorycoinreward_overkill_bonus_5x_only_when_isfamoverkill",
+      "ok": true,
+      "detail": {
+        "je": [
+          "je",
+          "0x144ded3a1"
+        ],
+        "mov5": [
+          "mov",
+          "ecx, 5"
+        ],
+        "imul": [
+          "imul",
+          "rcx, rax"
+        ],
+        "add": [
+          "add",
+          "rcx, rbp"
+        ],
+        "base_only": [
+          "cvtsi2sd",
+          "xmm0, rbp"
+        ]
+      }
+    },
+    {
+      "name": "markfamwon_reads_save_0x1b8",
+      "ok": true,
+      "detail": "(5450552786, 'cmp', 'byte ptr [rbx + 0x1b8], 0', bytearray(b'\\x80\\xbb\\xb8\\x01\\x00\\x00\\x00'))"
+    },
+    {
+      "name": "markfamwon_writes_save_0x1b8",
+      "ok": true,
+      "detail": "(5450552808, 'mov', 'byte ptr [rbx + 0x1b8], 1')"
+    },
+    {
+      "name": "markfamwon_returns_flag",
+      "ok": true,
+      "detail": [
+        [
+          5450552858,
+          "mov",
+          "al, 1",
+          "bytearray(b'\\xb0\\x01')"
+        ]
+      ]
+    },
+    {
+      "name": "resetprogress_anchor_ret_144e1077f",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "resetprogress_anchor_ret_144e10843",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "resetprogress_anchor_pre_rebuild_144e10ca4",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "resetprogress_anchor_rebuild_144e10ca9",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "resetprogress_early_ret_144e1077f_is_ret",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "resetprogress_early_ret_144e10843_is_ret",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "challenge_tail_called_from_0x144e0e055",
+      "ok": true,
+      "detail": [
+        "0x144e0e055"
+      ]
+    },
+    {
+      "name": "challenge_tail_sets_0x1b8_at_144e0ea8a",
+      "ok": true,
+      "detail": "(5450558090, 'mov', 'byte ptr [rax + 0x1b8], cl')"
+    },
+    {
+      "name": "challenge_tail_ecx_one_at_144e0ea58",
+      "ok": true,
+      "detail": "(5450558040, 'mov', 'ecx, 1')"
+    },
+    {
+      "name": "setleveluponly_mov_rcx_328_dl_ret",
+      "ok": true,
+      "detail": [
+        [
+          5450915664,
+          "mov",
+          "byte ptr [rcx + 0x328], dl",
+          "bytearray(b'\\x88\\x91(\\x03\\x00\\x00')"
+        ],
+        [
+          5450915670,
+          "ret",
+          "",
+          "bytearray(b'\\xc3')"
+        ],
+        [
+          5450915671,
+          "int3",
+          "",
+          "bytearray(b'\\xcc')"
+        ]
+      ]
+    },
+    {
+      "name": "resolvretrytext_reads_0x340_hide",
+      "ok": true,
+      "detail": "(5450915535, 'cmp', 'byte ptr [rcx + 0x340], 0', bytearray(b'\\x80\\xb9@\\x03\\x00\\x00\\x00'))"
+    },
+    {
+      "name": "resolvretrytext_reads_0x330_override",
+      "ok": true,
+      "detail": "(5450915584, 'lea', 'rdi, [rcx + 0x330]', bytearray(b'H\\x8d\\xb90\\x03\\x00\\x00'))"
+    },
+    {
+      "name": "resolvretrytext_calls_getempty",
+      "ok": true,
+      "detail": [
+        [
+          5450915550,
+          "call",
+          "0x1411ffe80"
+        ],
+        [
+          5450915579,
+          "call",
+          "qword ptr [rdx + 8]"
+        ],
+        [
+          5450915594,
+          "call",
+          "0x141205d30"
+        ],
+        [
+          5450915626,
+          "call",
+          "qword ptr [rax + 8]"
+        ]
+      ]
+    },
+    {
+      "name": "resolvretrytext_calls_isempty",
+      "ok": true,
+      "detail": [
+        [
+          5450915550,
+          "call",
+          "0x1411ffe80"
+        ],
+        [
+          5450915579,
+          "call",
+          "qword ptr [rdx + 8]"
+        ],
+        [
+          5450915594,
+          "call",
+          "0x141205d30"
+        ],
+        [
+          5450915626,
+          "call",
+          "qword ptr [rax + 8]"
+        ]
+      ]
+    },
+    {
+      "name": "resolvretrytext_cmovne",
+      "ok": true,
+      "detail": [
+        [
+          5450915608,
+          "cmovne",
+          "rdi, rsi"
+        ]
+      ]
+    },
+    {
+      "name": "getretryopenleveloptions_exists",
+      "ok": true,
+      "detail": {
+        "insns": 110
+      }
+    },
+    {
+      "name": "showgrowthscreen_calls_setleveluponly",
+      "ok": true,
+      "detail": [
+        [
+          5450002679,
+          "call",
+          "0x144e65f50",
+          "bytearray(b'\\xe8T\\xee\\r\\x00')"
+        ]
+      ]
+    },
+    {
+      "name": "showgrowthscreen_calls_setretrytext",
+      "ok": true,
+      "detail": [
+        [
+          5450002694,
+          "call",
+          "0x144e65f60",
+          "bytearray(b'\\xe8U\\xee\\r\\x00')"
+        ]
+      ]
+    },
+    {
+      "name": "showgrowthscreen_calls_fresh_widget_config_slot_0x2e8",
+      "ok": true,
+      "detail": [
+        [
+          5450002708,
+          "call",
+          "qword ptr [rax + 0x2e8]"
+        ]
+      ]
+    },
+    {
+      "name": "leftonly_calls_getempty_and_setretrytext",
+      "ok": true,
+      "detail": [
+        [
+          5450003145,
+          "call",
+          "0x1411ffe80"
+        ],
+        [
+          5450003156,
+          "call",
+          "0x144e65f60"
+        ]
+      ]
+    },
+    {
+      "name": "leftonly_sets_hide_byte_0x340_at_0x144d872d9",
+      "ok": true,
+      "detail": "('mov', 'byte ptr [rbx + 0x340], 1')"
+    },
+    {
+      "name": "showgrowthscreen_leveluponly_arg_zero",
+      "ok": true,
+      "detail": [
+        [
+          5450002644,
+          "jne",
+          "0x144d871cd"
+        ],
+        [
+          5450002650,
+          "cmp",
+          "byte ptr [rip + 0x3b918df], bpl"
+        ],
+        [
+          5450002657,
+          "je",
+          "0x144d870eb"
+        ],
+        [
+          5450002659,
+          "mov",
+          "rcx, rdi"
+        ],
+        [
+          5450002662,
+          "call",
+          "0x14141a2a0"
+        ],
+        [
+          5450002667,
+          "xor",
+          "edx, edx"
+        ],
+        [
+          5450002669,
+          "mov",
+          "qword ptr [rbx + 0xa8], rdi"
+        ],
+        [
+          5450002676,
+          "mov",
+          "rcx, rdi"
+        ]
+      ]
+    },
+    {
+      "name": "showlevelup_sets_leveluponly_one",
+      "ok": true,
+      "detail": {
+        "call": [
+          [
+            5450011284,
+            "call",
+            "0x144e65f50",
+            "bytearray(b'\\xe8\\xb7\\xcc\\r\\x00')"
+          ]
+        ],
+        "prev": [
+          [
+            5450011249,
+            "jne",
+            "0x144d893c1"
+          ],
+          [
+            5450011255,
+            "cmp",
+            "byte ptr [rip + 0x3b8f742], r14b"
+          ],
+          [
+            5450011262,
+            "je",
+            "0x144d89288"
+          ],
+          [
+            5450011264,
+            "mov",
+            "rcx, rsi"
+          ],
+          [
+            5450011267,
+            "call",
+            "0x14141a2a0"
+          ],
+          [
+            5450011272,
+            "mov",
+            "dl, 1"
+          ],
+          [
+            5450011274,
+            "mov",
+            "qword ptr [rbx + 0xa0], rsi"
+          ],
+          [
+            5450011281,
+            "mov",
+            "rcx, rsi"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "achieveending_references_0x168",
+      "ok": true,
+      "detail": "(5450519285, 'add', 'rsi, 0x168', bytearray(b'H\\x81\\xc6h\\x01\\x00\\x00'))"
+    }
+  ],
+  "passed": 31,
+  "total": 31
+}

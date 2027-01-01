@@ -1,0 +1,6 @@
+FAIL (p20 acceptance run, 2 runs)
+  ok: runs_completed
+  ok: determinism
+  ok: acceptance_all_runs
+  FAIL: golden
+  traces: identical=True sha256=['a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77', 'a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77'] bytes=[106429, 106429]
