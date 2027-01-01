@@ -1,0 +1,43 @@
+FFF
+======================================================================
+FAIL: test_host_runtime_and_oracle_match_exe_expectations (tests.parity.test_fix12e_agent24_can_advance.TestCanAdvanceChallengeInt32Wrap.test_host_runtime_and_oracle_match_exe_expectations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a24\work\fix12e_a24\wt_prefix\tests\parity\test_fix12e_agent24_can_advance.py", line 264, in test_host_runtime_and_oracle_match_exe_expectations
+    self.assertEqual(row["host"], case[11], f"{case[0]} host vs exe")
+AssertionError: True != False : win_intmax_wrap host vs exe
+
+======================================================================
+FAIL: test_intmax_minus_one_required_intmax_uses_64bit_sum (tests.parity.test_fix12e_agent24_can_advance.TestCanAdvanceChallengeInt32Wrap.test_intmax_minus_one_required_intmax_uses_64bit_sum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a24\work\fix12e_a24\wt_prefix\tests\parity\test_fix12e_agent24_can_advance.py", line 288, in test_intmax_minus_one_required_intmax_uses_64bit_sum
+    self.assertEqual(
+AssertionError: {'nam[19 chars]us1_sum64', 'host': True, 'runtime': True, 'expected': False} != {'nam[19 chars]us1_sum64', 'host': False, 'runtime': False, 'expected': False}
+  {'expected': False,
+-  'host': True,
+?          ^^^
+
++  'host': False,
+?          ^^^^
+
+   'name': 'win_intmax_minus1_sum64',
+-  'runtime': True}
+?             ^^^
+
++  'runtime': False}
+?             ^^^^
+
+
+======================================================================
+FAIL: test_intmax_win_plus_one_wrap_is_rejected (tests.parity.test_fix12e_agent24_can_advance.TestCanAdvanceChallengeInt32Wrap.test_intmax_win_plus_one_wrap_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a24\work\fix12e_a24\wt_prefix\tests\parity\test_fix12e_agent24_can_advance.py", line 283, in test_intmax_win_plus_one_wrap_is_rejected
+    self.assertFalse(by_name[name]["host"], name)
+AssertionError: True is not false : win_intmax_wrap
+
+----------------------------------------------------------------------
+Ran 3 tests in 12.802s
+
+FAILED (failures=3)

@@ -1532,12 +1532,22 @@ bool native_can_advance_challenge(const NativeChallengePlayer& player,
   if (!find_skip_cost_impl(it->second, rounds, cost)) return false;
   if (cost < 0) return false;
   if (!it->second.enabled) return false;
-  const int win = player.win_count;
-  if (win + 1 < 1) return false;
+  // 0x144e08212..0x144e0821d: 32-bit `inc eax` of win_count then signed
+  // `cmp eax, 1; jl` (INT_MAX wraps to INT_MIN and rejects).  The final gate
+  // at 0x144e08236..0x144e0823f sign-extends the wrapped value and adds N in
+  // 64-bit before comparing against the sign-extended required_wins.
+  const std::uint32_t win_plus_one_bits =
+      static_cast<std::uint32_t>(player.win_count) + 1u;
+  int win_plus_one = 0;
+  std::memcpy(&win_plus_one, &win_plus_one_bits, sizeof(win_plus_one));
+  if (win_plus_one < 1) return false;
   if (rounds <= 0) return false;
   if (player.coins < cost) return false;
   if (it->second.required_wins <= 0) return false;
-  if ((win + 1) + rounds > it->second.required_wins) return false;
+  if (static_cast<long long>(win_plus_one) + static_cast<long long>(rounds) >
+      static_cast<long long>(it->second.required_wins)) {
+    return false;
+  }
   return true;
 }
 

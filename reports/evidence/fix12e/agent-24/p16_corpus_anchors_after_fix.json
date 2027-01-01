@@ -1,0 +1,174 @@
+{
+  "corpus_checks": {
+    "entries": {
+      "p16_agent38_fam_flow": {
+        "bytes": 11299,
+        "records": 77,
+        "sha256": "159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d"
+      },
+      "p16_agent38_scoring_flow": {
+        "bytes": 19664,
+        "records": 169,
+        "sha256": "2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652"
+      },
+      "p16_agent38_search_flow": {
+        "bytes": 10755,
+        "records": 75,
+        "sha256": "71312167b44dfd45a33416897b4fa473622d4196afb14cae76272be414a8f892"
+      }
+    },
+    "fam_reroll_new_cached_max": {
+      "epoch_match_count0_free1": 0,
+      "epoch_match_count1_free1": 0,
+      "epoch_match_count2_free1": 0,
+      "epoch_mismatch_count5_free1": 5
+    },
+    "manifest_sha256": "15fc96119375f5d5e25481e8096702153a78d0ed97e0d711e4fe9e5ca2810d5d",
+    "pass": true,
+    "search_challenge_advances_counter": 1,
+    "search_challenge_rows": [
+      {
+        "case": "cost_mismatch",
+        "coins": 1000,
+        "ok": false,
+        "reason": "cost_mismatch",
+        "win_count": 0
+      },
+      {
+        "case": "skip_5",
+        "coins": 600,
+        "ok": true,
+        "reason": "",
+        "touched_41a": 1,
+        "win_count": 5
+      },
+      {
+        "case": "skip_5_second",
+        "coins": 600,
+        "ok": false,
+        "reason": "exceeds_required_wins",
+        "touched_41a": 1,
+        "win_count": 5
+      }
+    ],
+    "search_challenge_score_rows": 2
+  },
+  "exe": {
+    "anchors": [
+      {
+        "actual_hex": "486396a8000000",
+        "expected_hex": "486396a8000000",
+        "match": true,
+        "meaning": "movsxd rdx, dword [rsi+0xa8] loads required_wins (record+0xa8)",
+        "name": "challenge.required_wins_load",
+        "va": "0x144e1363e"
+      },
+      {
+        "actual_hex": "4963c94803cd483bca7f53",
+        "expected_hex": "4963c94803cd483bca7f53",
+        "match": true,
+        "meaning": "movsxd rcx,r9d (win+1); add rcx,rbp (N); cmp rcx,rdx; jg 0x144e136a7",
+        "name": "challenge.gate_cmp_jg_fail",
+        "va": "0x144e13649"
+      },
+      {
+        "actual_hex": "32c0",
+        "expected_hex": "32c0",
+        "match": true,
+        "meaning": "fail path: xor al,al then epilogue ret; no mutation before this",
+        "name": "challenge.fail_path_returns_false",
+        "va": "0x144e136a7"
+      },
+      {
+        "actual_hex": "418bc02bc7418d3c29898338020000",
+        "expected_hex": "418bc02bc7418d3c29898338020000",
+        "match": true,
+        "meaning": "coin subtraction (sub eax,edi; mov [rbx+0x238],eax) only after gate",
+        "name": "challenge.first_mutation_after_gate",
+        "va": "0x144e13654"
+      },
+      {
+        "actual_hex": "39976c060000750a8b87700600003bd87d0e",
+        "expected_hex": "39976c060000750a8b87700600003bd87d0e",
+        "match": true,
+        "meaning": "cmp [rdi+0x66c],edx; jne store; mov eax,[rdi+0x670]; cmp ebx,eax; jge 0x144df0c87",
+        "name": "reroll.cache_hit_skips_stores",
+        "va": "0x144df0c67"
+      },
+      {
+        "actual_hex": "89976c0600008bc3899f70060000",
+        "expected_hex": "89976c0600008bc3899f70060000",
+        "match": true,
+        "meaning": "stores cached_epoch=current_epoch and cached_max=count only on miss/count<max",
+        "name": "reroll.cache_store_path",
+        "va": "0x144df0c79"
+      },
+      {
+        "actual_hex": "488bcf2bd8",
+        "expected_hex": "488bcf2bd8",
+        "match": true,
+        "meaning": "after merge: sub ebx,eax (delta = count - cached_max on hit; 0 on miss)",
+        "name": "reroll.delta_sub",
+        "va": "0x144df0c87"
+      }
+    ],
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".pdata",
+      ".msvcjmc",
+      "_RDATA",
+      ".rsrc",
+      ".reloc"
+    ],
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "model_checks": {
+    "challenge": {
+      "can_advance_n10": false,
+      "can_advance_n5": true,
+      "first_skip": {
+        "coins": 600,
+        "ok": true,
+        "win_count": 5
+      },
+      "second_skip": {
+        "ok": false,
+        "reason": "exceeds_required_wins"
+      },
+      "state_after_second": {
+        "cleared_1dc": 0,
+        "cleared_1e0": 0,
+        "coins": 600,
+        "level": 3,
+        "touched_41a": 1,
+        "win_count": 5
+      }
+    },
+    "pass": true,
+    "reroll": {
+      "match_count1_free1": {
+        "cost": 0,
+        "new_cached_epoch": 3,
+        "new_cached_max": 0
+      },
+      "match_count2_free1": {
+        "cost": 44,
+        "new_cached_epoch": 3,
+        "new_cached_max": 0
+      },
+      "mismatch_count5_free1": {
+        "cost": 0,
+        "new_cached_epoch": 3,
+        "new_cached_max": 5
+      }
+    }
+  },
+  "note": "static original-exe byte anchors + recovered-model/golden checks; synthetic corpus is not an original runtime capture, no console run",
+  "schema": "fix12-agent36-p16-anchors-v1",
+  "status": "pass",
+  "tool": "fix12_agent36_p16_corpus_anchors"
+}

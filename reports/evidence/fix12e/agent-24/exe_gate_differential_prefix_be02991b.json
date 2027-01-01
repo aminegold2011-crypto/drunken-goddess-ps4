@@ -1,0 +1,128 @@
+{
+  "artifacts": {
+    "tests/parity/test_p16_agent38_gates.py": "555dfda19c22815948d9ad5312418d50467ef3db726276d52b4392d215c41bc3",
+    "tools/gameplay/p06_search_rules_oracle.py": "c9f95caf11647ff20759021e9708e8bbd10386825e60f46c6de95d921c0e8d99",
+    "tools/parity/p16_agent38_host.cpp": "98a09af40a4cd7238dd4faf1751554c2e9002f5b140e2cbe3a8d2833da20b599"
+  },
+  "cases": {
+    "deterministic_random": 300,
+    "fixed_gate_table": 26,
+    "random_seed": 20270101,
+    "total": 326
+  },
+  "comparisons": {
+    "advance_challenge_rounds_0x144e13590": {
+      "host_vs_exe": {
+        "compared": 326,
+        "mismatches": 0
+      },
+      "host_vs_oracle": {
+        "compared": 326,
+        "mismatches": 0
+      },
+      "oracle_vs_exe": {
+        "compared": 326,
+        "mismatches": 0
+      }
+    },
+    "can_advance_challenge_0x144e08170": {
+      "host_vs_exe": {
+        "compared": 326,
+        "mismatches": 6
+      },
+      "host_vs_oracle": {
+        "compared": 326,
+        "mismatches": 6
+      },
+      "oracle_vs_exe": {
+        "compared": 326,
+        "mismatches": 0
+      },
+      "true_results": 44
+    }
+  },
+  "exe": {
+    "advance_va": "0x144e13590",
+    "bytes": 151393064,
+    "get_skip_cost_va_native": "0x144e0a690",
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "mismatch_details": {
+    "can_host_vs_exe": [
+      {
+        "case": "win_intmax",
+        "exe": false,
+        "host": true
+      },
+      {
+        "case": "rnd38",
+        "exe": false,
+        "host": true
+      },
+      {
+        "case": "rnd96",
+        "exe": false,
+        "host": true
+      },
+      {
+        "case": "rnd107",
+        "exe": false,
+        "host": true
+      },
+      {
+        "case": "rnd114",
+        "exe": false,
+        "host": true
+      },
+      {
+        "case": "rnd238",
+        "exe": false,
+        "host": true
+      }
+    ],
+    "can_host_vs_oracle": [
+      {
+        "case": "win_intmax",
+        "host": true,
+        "oracle": false
+      },
+      {
+        "case": "rnd38",
+        "host": true,
+        "oracle": false
+      },
+      {
+        "case": "rnd96",
+        "host": true,
+        "oracle": false
+      },
+      {
+        "case": "rnd107",
+        "host": true,
+        "oracle": false
+      },
+      {
+        "case": "rnd114",
+        "host": true,
+        "oracle": false
+      },
+      {
+        "case": "rnd238",
+        "host": true,
+        "oracle": false
+      }
+    ],
+    "can_oracle_vs_exe": [],
+    "host_vs_exe": [],
+    "host_vs_oracle": [],
+    "oracle_vs_exe": []
+  },
+  "note": "Original exe AdvanceChallengeRounds 0x144e13590 and CanAdvanceChallenge 0x144e08170 emulated with Unicorn; GetSkipCost 0x144e0a690 runs natively from exe bytes; only record lookup 0x144e0aec0, SetLevelWinCount 0x144e12a30, mark-dirty 0x144e0d290 and coin broadcast 0x142302eb0 are hooked. Host helpers compared via compiled p16_agent38_host.cpp harness; variant 3 (null data) is reported false for the host can_advance helper which takes a data reference. Synthetic gate table + seeded random vectors; not a live game capture or console run.",
+  "reject_paths_preserve_1dc_1e0_all": true,
+  "status": "fail",
+  "success_clears_1dc_1e0_all": true,
+  "successful_cases": 31,
+  "tool": "fix12e-agent-24-exe-gate-differential",
+  "unicorn": "2.1.4"
+}

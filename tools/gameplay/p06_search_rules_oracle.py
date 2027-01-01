@@ -595,7 +595,9 @@ def can_advance_challenge(player: dict, data: dict, N: int) -> bool:
     if not rec.get("enabled", False):
         return False
     win = int(player["win_count"])
-    if win + 1 < 1:
+    # 0x144e08212..0x144e0821d: 32-bit inc of win_count; INT_MAX wraps < 1.
+    win_plus_one = _i32(win + 1)
+    if win_plus_one < 1:
         return False
     if int(N) <= 0:
         return False
@@ -604,7 +606,7 @@ def can_advance_challenge(player: dict, data: dict, N: int) -> bool:
     req = int(rec.get("required_wins", 0))
     if req <= 0:
         return False
-    if (win + 1) + int(N) > req:
+    if win_plus_one + int(N) > req:
         return False
     return True
 

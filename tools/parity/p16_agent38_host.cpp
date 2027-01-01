@@ -1624,12 +1624,22 @@ bool can_advance_challenge(const ChallengePlayer& player,
   const int cost = skip_option_cost(record, rounds);
   if (cost < 0) return false;
   if (!record.enabled) return false;
-  const int win = player.win_count;
-  if (win + 1 < 1) return false;
+  // 0x144e08212..0x144e0821d: 32-bit `inc eax` of win_count, then signed
+  // `cmp eax, 1; jl` (INT_MAX wraps to INT_MIN and rejects).  Later
+  // 0x144e08236..0x144e0823f sign-extends that wrapped value and adds N in
+  // 64-bit before comparing against the sign-extended required_wins.
+  const std::uint32_t win_plus_one_bits =
+      static_cast<std::uint32_t>(player.win_count) + 1u;
+  int win_plus_one = 0;
+  std::memcpy(&win_plus_one, &win_plus_one_bits, sizeof(win_plus_one));
+  if (win_plus_one < 1) return false;
   if (rounds <= 0) return false;
   if (player.coins < cost) return false;
   if (record.required_wins <= 0) return false;
-  if ((win + 1) + rounds > record.required_wins) return false;
+  if (static_cast<long long>(win_plus_one) + static_cast<long long>(rounds) >
+      static_cast<long long>(record.required_wins)) {
+    return false;
+  }
   return true;
 }
 

@@ -633,12 +633,12 @@ CanAdvanceChallenge(progress, N):
   cost = GetSkipCost(rec, N); if cost < 0: return false
   if !byte[rec+0x90] (enabled): return false
   win = s32[progress+0x274]
-  if win + 1 < 1: return false
+  if s32(wrap32(win + 1)) < 1: return false  # 32-bit inc; INT_MAX wraps to INT_MIN
   if N <= 0: return false
   if coins[progress+0x238] < cost: return false
   threshold = s32[rec+0xa8]
   if threshold <= 0: return false
-  return (win + 1 + N) <= threshold
+  return int64(s32(wrap32(win + 1))) + int64(N) <= int64(threshold)
 
 AdvanceChallengeRounds(progress, N, costArg):
   if DemoBuild(): return false              # 0x144480680 = xor al,al; ret (dead)
@@ -662,7 +662,11 @@ AdvanceChallengeRounds(progress, N, costArg):
 ```
 
 Gates are checked in the order above; any failure returns false without
-touching the player. `ChallengeCanAdvance5/10` remain separate script
+touching the player. Both CanAdvanceChallenge and AdvanceChallengeRounds use
+the 32-bit `inc` of `win` (INT_MAX rejects) and the 64-bit final sum; the
+fix12e agent-24 audit verified this by Unicorn emulation of 0x144e08170 and
+0x144e13590 against the host/oracle on 326 vectors (reports/evidence/fix12e/
+agent-24/exe_gate_differential.json). `ChallengeCanAdvance5/10` remain separate script
 conditions, but `AdvanceChallengeRounds` does not rely on them: it re-evaluates
 the same conditions inline. `ChallengeMode` requires `[subA+0x2d0] != 0`,
 `cfg+0x120 > 1`, and `currentLevel == cfg+0x120`.
