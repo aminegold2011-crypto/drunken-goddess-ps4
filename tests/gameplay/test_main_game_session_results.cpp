@@ -332,15 +332,17 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
                            "to=BustBartender T21 (K2Node_Select Busted)"));
         DG_CHECK(trace_has(ctx, "enter", "BustBartender"));
         DG_CHECK(trace_has(ctx, "achievement_stat", "BustBartender", "FAM_WIN"));
-        // fix12 F2: default bIsRecoverCoinFlip=false -> Bust @6168 ->
-        // MarkFamWon @4349 -> single async CS_Battle_Win (fam_won=false) ->
-        // decoded CS_Battle_Win commands -> T26. WB_CoinFlip_C @4963 is only
-        // on the bIsRecoverCoinFlip=true Start CoinFlip @6153 path.
-        DG_CHECK(trace_has(ctx, "script", "BustBartender", "CS_Battle_Win async"));
-        DG_CHECK(!trace_has(ctx, "script", "BustBartender", "CS_EVENT_010_00"));
-        DG_CHECK(!rig.scripts->has_call("CS_EVENT_010_00"));
+        // fix12 F2 (polarity fixed from original exe 0x144e0d530): fresh
+        // save bFamWon=0 -> MarkFamWon @4349 sets it and returns TRUE, so
+        // SwitchValue @4546 selects the single async CS_EVENT_010_00.
+        // Default bIsRecoverCoinFlip=false -> Bust @6168; WB_CoinFlip_C @4963
+        // is only on the bIsRecoverCoinFlip=true Start CoinFlip @6153 path.
+        DG_CHECK(trace_has(ctx, "script", "BustBartender", "CS_EVENT_010_00 async"));
+        DG_CHECK(!trace_has(ctx, "script", "BustBartender", "CS_Battle_Win"));
+        DG_CHECK(rig.scripts->has_call("CS_EVENT_010_00"));
+        DG_CHECK(!rig.scripts->has_call("CS_Battle_Win"));
         DG_CHECK(trace_has(ctx, "script_select", "BustBartender",
-                           "MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)"));
+                           "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
         DG_CHECK(!trace_has(ctx, "coin_flip_ui", "BustBartender"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlip"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBartender", "ShowOverkillBonus"));
@@ -355,17 +357,20 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(trace_has(ctx, "script_command", "BustBartender", "ShowLevelUp"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBartender", "StartSearchMode win=true"));
         DG_CHECK(trace_has(ctx, "search_mode_start", "BustBartender",
-                           "SearchModeService::start(true, false) <- CS_Battle_Win StartSearchMode"));
+                           "SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode"));
         DG_CHECK_EQ(rig.search_mode->calls().size(), static_cast<std::size_t>(1));
         if (!rig.search_mode->calls().empty()) {
             DG_CHECK(rig.search_mode->calls().front().arg_a);
             DG_CHECK(!rig.search_mode->calls().front().arg_b);
         }
         DG_CHECK(rig.presentation->has("show_widget", "WB_OverkillBonus"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
+        // function, not hiding the WB_MainGame widget itself.
+        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("hide_widget", "WB_OverkillBonus"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_LevelUpOk"));
-        DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "fam_won=true"));
+        DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "MarkFamWon=true fam_won=true"));
         DG_CHECK(trace_has(ctx, "wait_delay", "BustBartender",
                            "Delay=3.000000 SkipOffset=1367"));
         DG_CHECK(trace_has(ctx, "coin_ui", "BustBartender",
@@ -387,12 +392,12 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK_EQ(trace_count(ctx, "add_coin", "BustBartender"), 1);
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(3));
         const MemoryScriptRunner::Call last = last_script_call(*rig.scripts);
-        DG_CHECK_EQ(last.script, std::string("CS_Battle_Win"));
+        DG_CHECK_EQ(last.script, std::string("CS_EVENT_010_00"));
         DG_CHECK(last.async);
         // Trace ordering witnesses for the recovered lifecycle.
         const int mark_idx = trace_index(ctx, "mark_fam_won", "BustBartender");
-        const int script_idx = trace_index(ctx, "script", "BustBartender", "CS_Battle_Win async");
-        const int completed_idx = trace_index(ctx, "script_completed", "BustBartender", "CS_Battle_Win");
+        const int script_idx = trace_index(ctx, "script", "BustBartender", "CS_EVENT_010_00 async");
+        const int completed_idx = trace_index(ctx, "script_completed", "BustBartender", "CS_EVENT_010_00");
         const int coin_idx = trace_index(ctx, "victory_coin", "BustBartender");
         const int add_idx = trace_index(ctx, "add_coin", "BustBartender");
         const int delay_idx = trace_index(ctx, "wait_delay", "BustBartender", "Delay=3.000000");
@@ -434,7 +439,10 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(trace_has(ctx, "add_coin", "BustBoth"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBoth", "HideCoinUI"));
         DG_CHECK(trace_has(ctx, "script_command", "BustBoth", "RestartMainGame"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
+        // function, not hiding the WB_MainGame widget itself.
+        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_Ending_Kari"));
         DG_CHECK(trace_has(ctx, "restart_main_game", "BustBoth",
                            "RestartMainGame 0x144df5ed0"));
@@ -1407,6 +1415,7 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK(!trace_has(ctx, "start_game_phase", "BustBoth"));
         DG_CHECK(!trace_has(ctx, "victory_coin", "BustBoth"));
         DG_CHECK(!trace_has(ctx, "add_coin", "BustBoth"));
+        DG_CHECK(!rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_Ending_Kari"));
         DG_CHECK(ctx.last_bust_transition.empty());
@@ -1428,7 +1437,10 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
                            "amount=1600 coin=5->1605"));
         DG_CHECK(trace_has(done, "script_command", "BustBoth", "HideCoinUI"));
         DG_CHECK(trace_has(done, "script_command", "BustBoth", "RestartMainGame"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
+        // function, not hiding the WB_MainGame widget itself.
+        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("coin_display", "old=5 new=1605"));
         // CurveFloat_WinItemDrop @3758 belongs to the Start Select Reward Item
         // @7302 subgraph, not CS_Battle_Draw/AddCoinBattleWin.
@@ -1510,17 +1522,17 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         rig.enter(StateIndex::BustBartender);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
-        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_Battle_Win"));
+        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_EVENT_010_00"));
         DG_CHECK(rig.scripts->calls().front().async);
-        DG_CHECK(!rig.scripts->has_call("CS_EVENT_010_00"));
+        DG_CHECK(!rig.scripts->has_call("CS_Battle_Win"));
         DG_CHECK(rig.scripts->pending_count() == 1);
         DG_CHECK(rig.progress->fam_won());
         DG_CHECK_EQ(rig.progress->coin(), 5);
         DG_CHECK_EQ(top_name(rig), std::string("BustBartender"));
         DG_CHECK_EQ(ctx.last_bust_transition, std::string(""));
-        DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "fam_won=true"));
+        DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "MarkFamWon=true fam_won=true"));
         DG_CHECK(trace_has(ctx, "script_select", "BustBartender",
-                           "MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)"));
+                           "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
         // Default bIsRecoverCoinFlip=false: @6117 JumpIfNot -> Bust @6168;
         // the WB_CoinFlip_C @4963 / Start CoinFlip @6153 path is NOT taken.
         DG_CHECK(!trace_has(ctx, "coin_flip_ui", "BustBartender"));
@@ -1529,9 +1541,10 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(!trace_has(ctx, "victory_coin", "BustBartender"));
         DG_CHECK(!trace_has(ctx, "add_coin", "BustBartender"));
         DG_CHECK(!trace_has(ctx, "transition", "BustBartender"));
+        DG_CHECK(!rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
 
-        // Completion runs the decoded CS_Battle_Win commands, the coin-UI
+        // Completion runs the decoded CS_EVENT_010_00 commands, the coin-UI
         // continuation, Turn.End broadcast and T26 exactly once.
         rig.session.pump(rig.machine);
         rig.step(2);
@@ -1554,14 +1567,17 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "ShowLevelUp"));
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "StartSearchMode win=true"));
         DG_CHECK(trace_has(done, "search_mode_start", "BustBartender",
-                           "SearchModeService::start(true, false) <- CS_Battle_Win StartSearchMode"));
+                           "SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode"));
         DG_CHECK_EQ(rig.search_mode->calls().size(), static_cast<std::size_t>(1));
         if (!rig.search_mode->calls().empty()) {
             DG_CHECK(rig.search_mode->calls().front().arg_a);
             DG_CHECK(!rig.search_mode->calls().front().arg_b);
         }
         DG_CHECK(rig.presentation->has("show_widget", "WB_OverkillBonus"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
+        // function, not hiding the WB_MainGame widget itself.
+        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(rig.presentation->has("hide_widget", "WB_OverkillBonus"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_LevelUpOk"));
         DG_CHECK(rig.presentation->has("coin_display", "old=5 new=1605"));
@@ -1575,9 +1591,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
                            "to=ChoiseSkillItem T26"));
         const int mark_idx = trace_index(done, "mark_fam_won", "BustBartender");
         const int script_idx =
-            trace_index(done, "script", "BustBartender", "CS_Battle_Win async");
+            trace_index(done, "script", "BustBartender", "CS_EVENT_010_00 async");
         const int completed_idx =
-            trace_index(done, "script_completed", "BustBartender", "CS_Battle_Win");
+            trace_index(done, "script_completed", "BustBartender", "CS_EVENT_010_00");
         const int coin_idx = trace_index(done, "victory_coin", "BustBartender");
         const int add_idx = trace_index(done, "add_coin", "BustBartender");
         const int delay_idx =
@@ -1595,24 +1611,26 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(!rig.scripts->has_pending());
     }
     {
-        // fam_won already true at entry: SwitchValue selects CS_EVENT_010_00
-        // only; its decoded commands and a single reward still apply.
+        // fam_won already true at entry (repeat win): original MarkFamWon
+        // returns FALSE (bFamWon +0x1b8 already set), so SwitchValue selects
+        // CS_Battle_Win only; its decoded commands and a single reward apply.
         SessionDependencies deps;
         deps.scoring_hooks.victory_coin_reward =
             [](const scoring::VictoryCoinInput&) -> std::optional<int> { return 100; };
         Rig rig(std::move(deps), false);
         rig.progress->set_coin(5);
-        rig.progress->mark_fam_won();
+        DG_CHECK(rig.progress->mark_fam_won());
         rig.enter(StateIndex::BustBartender);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
-        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_EVENT_010_00"));
+        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_Battle_Win"));
         DG_CHECK(rig.scripts->calls().front().async);
-        DG_CHECK(!rig.scripts->has_call("CS_Battle_Win"));
+        DG_CHECK(!rig.scripts->has_call("CS_EVENT_010_00"));
         DG_CHECK(trace_has(ctx, "script_select", "BustBartender",
-                           "MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)"));
+                           "MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)"));
         DG_CHECK_EQ(rig.progress->coin(), 5);
-        DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "fam_won=true"));
+        DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender",
+                           "MarkFamWon=false fam_won=true"));
         rig.session.pump(rig.machine);
         rig.step(2);
         const SessionContext& done = rig.ctx();
@@ -1626,7 +1644,10 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(done, "transition", "BustBartender",
                            "to=ChoiseSkillItem T26"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlip"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_MainGame"));
+        // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
+        // function, not hiding the WB_MainGame widget itself.
+        DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
     }
     {
         // bIsRecoverCoinFlip=true + CoinFlip Result true: K2_ActivateAbility
@@ -1669,12 +1690,14 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
         DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_OverkillBonus"));
+        DG_CHECK(!rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
     }
     {
         // bIsRecoverCoinFlip=true + CoinFlip Result false: OnPressed_Event
         // result false -> @830 localcall Bust (same path as default):
-        // MarkFamWon @4349 -> CS_Battle_Win -> decoded commands -> T26.
+        // MarkFamWon @4349 returns TRUE on the fresh save -> CS_EVENT_010_00
+        // -> decoded commands -> T26.
         Rig rig({}, false);
         rig.progress->set_coin(5);
         rig.ctx().active_fam_rule_id = 1;  // MultiplyCostCoin x2
@@ -1691,13 +1714,14 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(rig.ctx(), "wait_delay", "BustBartender",
                            "WaitDelay=2.000000 IsFront=false"));
         DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
-        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_Battle_Win"));
+        DG_CHECK_EQ(rig.scripts->calls().front().script, std::string("CS_EVENT_010_00"));
         rig.session.pump(rig.machine);
         rig.step(2);
         const SessionContext& done = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
         DG_CHECK_EQ(rig.progress->coin(), 1605);
-        DG_CHECK(trace_has(done, "mark_fam_won", "BustBartender", "fam_won=true"));
+        DG_CHECK(trace_has(done, "mark_fam_won", "BustBartender",
+                           "MarkFamWon=true fam_won=true"));
         const int coin_ui_idx = trace_index(done, "coin_flip_ui", "BustBartender");
         const int mark_idx = trace_index(done, "mark_fam_won", "BustBartender");
         DG_CHECK(coin_ui_idx >= 0 && coin_ui_idx < mark_idx);
@@ -1729,7 +1753,7 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
     }
     {
         // OnAborted shares the same continuation: aborting the deferred
-        // CS_Battle_Win still runs the decoded commands and reaches T26;
+        // CS_EVENT_010_00 still runs the decoded commands and reaches T26;
         // overkill_excess==0 skips ShowOverkillBonus (decoded FamOverkill If).
         Rig rig({}, false);
         rig.progress->set_coin(5);

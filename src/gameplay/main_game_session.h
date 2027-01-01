@@ -456,6 +456,11 @@ public:
     virtual ~PresentationService() = default;
     virtual void show_widget(std::string_view widget) = 0;
     virtual void hide_widget(std::string_view widget) = 0;
+    // Invoke a Blueprint function on an existing widget (e.g. HideCoinUI ->
+    // BP_ChobiCommand_HideCoinUI_C -> WB_MainGame_C.OutCoinUI()). Unlike
+    // hide_widget this does not change the widget's visibility.
+    virtual void call_widget_function(std::string_view widget,
+                                      std::string_view function) = 0;
     virtual void set_text(std::string_view target, std::string_view value) = 0;
     virtual void play_audio(std::string_view cue) = 0;
     virtual void play_sequence(std::string_view sequence) = 0;
@@ -475,6 +480,8 @@ public:
 
     void show_widget(std::string_view widget) override;
     void hide_widget(std::string_view widget) override;
+    void call_widget_function(std::string_view widget,
+                              std::string_view function) override;
     void set_text(std::string_view target, std::string_view value) override;
     void play_audio(std::string_view cue) override;
     void play_sequence(std::string_view sequence) override;

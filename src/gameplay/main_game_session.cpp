@@ -488,6 +488,11 @@ void MemoryPresentationService::hide_widget(std::string_view widget) {
     push("hide_widget", std::string(widget));
 }
 
+void MemoryPresentationService::call_widget_function(std::string_view widget,
+                                                     std::string_view function) {
+    push("widget_function", std::string(widget) + "." + std::string(function));
+}
+
 void MemoryPresentationService::set_text(std::string_view target, std::string_view value) {
     push("set_text", std::string(target) + "=" + std::string(value));
 }
@@ -2046,7 +2051,10 @@ int award_victory_coin(SessionContext& ctx, std::string_view state, std::uint64_
 //     #21 and is absent from CS_EVENT_110_00, hence its own plan flag).
 //   * AddCoinBattleWin -> Pop Coin UI -> Delay(0.5) -> CalcVictoryCoinReward
 //     -> AddCoin(reward) (awarded once, see award_victory_coin).
-//   * HideCoinUI -> hide WB_MainGame (the command enumerates WB_MainGame_C).
+//   * HideCoinUI -> decoded BP_ChobiCommand_HideCoinUI_C bytecode:
+//     GetAllWidgetsOfClass(WB_MainGame_C) -> Array_IsNotEmpty guard ->
+//     OutCoinUI(). It invokes the WB_MainGame widget function OutCoinUI;
+//     it does NOT hide the WB_MainGame widget itself (fix12_script_command_spec).
 //   * ShowLevelUp -> WB_LevelUpOk result dialog.
 //   * StartSearchMode(win) -> SearchModeService::start(win, false).
 void apply_battle_result_script_commands(SessionContext& ctx, std::string_view state,
@@ -2066,7 +2074,9 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
     if (plan.runs_hide_coin_ui) {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
-            ctx.presentation->hide_widget("WB_MainGame");
+            // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
+            // (non-empty guard) and call their local virtual OutCoinUI().
+            ctx.presentation->call_widget_function("WB_MainGame", "OutCoinUI");
         }
     }
     if (plan.runs_hide_overkill_bonus) {
