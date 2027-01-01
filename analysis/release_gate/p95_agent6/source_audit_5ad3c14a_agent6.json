@@ -1,0 +1,630 @@
+{
+  "schema": "dgps4.p93.agent6.runtime-merge-audit/1",
+  "generated_utc": "2027-01-01T00:54:39Z",
+  "verdict": "PASS",
+  "summary": {
+    "total": 39,
+    "passed": 39,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/runtime_engine.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 37888,
+        "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/runtime_engine.h",
+      "ok": true,
+      "detail": {
+        "bytes": 10205,
+        "sha256": "2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/runtime_state_telemetry.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 8184,
+        "sha256": "8cc49e783d7e9fbb2bcc99439666e66c2702ad4f65f249b56c4509f27bc84ab9"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/runtime_state_telemetry.h",
+      "ok": true,
+      "detail": {
+        "bytes": 6459,
+        "sha256": "b8ed635c83f5f7e50e4cb75f661a238fa0ce403f4a61d6cff7f6ff15da19a824"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/replay_runtime_input.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 7000,
+        "sha256": "7bb5f6832abe95229682aaf4c60ce19cde9a004c841afe1f3127f2889871834f"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/replay_runtime_input.hpp",
+      "ok": true,
+      "detail": {
+        "bytes": 3411,
+        "sha256": "5834c25c3ee7272d0e58520c9ef62915f51541c566c1d579a47ef6ec849b00ed"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/runtime_facade.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 3753,
+        "sha256": "2b905fb1e47038ef79da8e2a406a4c208cfd67546a036a9319df70f8aa5d361b"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/runtime_facade.h",
+      "ok": true,
+      "detail": {
+        "bytes": 4803,
+        "sha256": "7cff599ca277c738af4be18ed25ee33dee74a14d5665c676dc0e8abf5f0c5b6c"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/device_markers.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 24368,
+        "sha256": "6aa92f0871bf1ee92d71637f6488917284637ed557f2ca4fa1c498aebc6017c1"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/device_markers.h",
+      "ok": true,
+      "detail": {
+        "bytes": 8398,
+        "sha256": "6eb5a0b579dc7f6c6aca18a72a22b64544b7cf7309c92da3f16cb9f40d85faa9"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/runtime_entry_flow.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 3667,
+        "sha256": "044a12ec41329139d976e779af20610de2d1e44dc80e24f74e985b30146e7b6d"
+      }
+    },
+    {
+      "group": "runtime",
+      "name": "source.src/ps4_app/runtime_entry_flow.h",
+      "ok": true,
+      "detail": {
+        "bytes": 1660,
+        "sha256": "381e828ed064bf68f46dcf951c2926114fbe4bd600efc25ece2791546538caa1"
+      }
+    },
+    {
+      "group": "gnm",
+      "name": "source.src/render/ps4/ps4_gnm_backend.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 20996,
+        "sha256": "8f802d96fc6bf4b272c1fcfcfc8cd28b41c96a2f3a901be89464cf281bed5e99"
+      }
+    },
+    {
+      "group": "gnm",
+      "name": "source.src/render/ps4/ps4_gnm_backend.h",
+      "ok": true,
+      "detail": {
+        "bytes": 1084,
+        "sha256": "b3fc882a6dce9a5e9c671e89205f2efa4f718d13d723da4531e6623c51f62749"
+      }
+    },
+    {
+      "group": "gnm",
+      "name": "source.src/render/ps4/ps4_gnm_device.h",
+      "ok": true,
+      "detail": {
+        "bytes": 14422,
+        "sha256": "29ebea005bff289cdfbfe34ba2f876d2b114270cead790c7b689e883b223b2d5"
+      }
+    },
+    {
+      "group": "gnm",
+      "name": "source.src/render/ps4/ps4_gnm_device_ps4.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 38925,
+        "sha256": "961d984c2531cf9f0f80d7aec746f40eacf0206c3e6868bba2c128e572116e99"
+      }
+    },
+    {
+      "group": "gnm",
+      "name": "source.src/render/ps4/ps4_gnm_device_ps4.h",
+      "ok": true,
+      "detail": {
+        "bytes": 392,
+        "sha256": "6ca2d033e5387240c5c63eb16705cfb28983df28c8e15d484bf9e28dc60377b9"
+      }
+    },
+    {
+      "group": "final_gameplay",
+      "name": "source.src/gameplay/scoring.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 112331,
+        "sha256": "80140c59a9625863c6152668cedc1838a8c2301e26d73ff5ccb14a59e9ed1dfd"
+      }
+    },
+    {
+      "group": "final_gameplay",
+      "name": "source.src/gameplay/scoring.h",
+      "ok": true,
+      "detail": {
+        "bytes": 37127,
+        "sha256": "c1fb02afaf4d9d809358aa7731bd739f7fed9e99e529487f87a0c303ba46721e"
+      }
+    },
+    {
+      "group": "final_gameplay",
+      "name": "source.src/scoring_ui/scoring_ui.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 30738,
+        "sha256": "c25bc12b61564f0298692102d847dce092ebf58cc10100aea648d7e24e7d1d97"
+      }
+    },
+    {
+      "group": "final_gameplay",
+      "name": "source.src/scoring_ui/scoring_ui.h",
+      "ok": true,
+      "detail": {
+        "bytes": 13728,
+        "sha256": "a9cff3e5bbd9c3b5b3733aa73d536a997c2414452f14ef7a6a88ff6d8f43ab05"
+      }
+    },
+    {
+      "group": "final_gameplay",
+      "name": "source.src/scoring_ui/recovered_result_composition.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 22673,
+        "sha256": "2aad77da942c44e46054c126447b0bd9ed91043a2745f423afd06d94cd7c7002"
+      }
+    },
+    {
+      "group": "final_gameplay",
+      "name": "source.src/scoring_ui/recovered_result_composition.h",
+      "ok": true,
+      "detail": {
+        "bytes": 14796,
+        "sha256": "52d9e9283f8051d0d4ad3b617717d5d3cdacefdc577b490e9154e5194a7cf43f"
+      }
+    },
+    {
+      "group": "final_gameplay",
+      "name": "source.main_game_session.pin_final_variant",
+      "ok": true,
+      "detail": {
+        "variant": "p95_p87_5ad3c14a",
+        "detail": {
+          "p95_a900566a": {
+            "src/gameplay/main_game_session.cpp": {
+              "bytes": 150847,
+              "sha256": "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f",
+              "match": false,
+              "expected": {
+                "bytes": 145981,
+                "sha256": "78f879967010d75c148fe5f956e2e90e17f196d5436eae0a9cb67b233e61e87f"
+              }
+            },
+            "src/gameplay/main_game_session.h": {
+              "bytes": 34519,
+              "sha256": "cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024",
+              "match": false,
+              "expected": {
+                "bytes": 32592,
+                "sha256": "39841838ab5f4abf89897e04414ed3f3e0a8b8add36f0e3488b4a6c064ab546a"
+              }
+            }
+          },
+          "p95_p87_5ad3c14a": {
+            "src/gameplay/main_game_session.cpp": {
+              "bytes": 150847,
+              "sha256": "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f",
+              "match": true
+            },
+            "src/gameplay/main_game_session.h": {
+              "bytes": 34519,
+              "sha256": "cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024",
+              "match": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/bar_rules.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 150645,
+        "sha256": "4268960442c66b0528882c2b1c1b1fdf1ebc2ecc0ed0cb0179247b4c9111140d"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/bar_rules.h",
+      "ok": true,
+      "detail": {
+        "bytes": 50311,
+        "sha256": "692fdc83e27cf64f803a93e8e33d74f44c34349d95f3a4da40cdb91a8cc93058"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/fam_skill_runtime.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 28275,
+        "sha256": "7250f83098609a5bb3d7a7050c66dbadef8b63c9b3e2a6b6441ff5e9bc6b2f3b"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/p16_agent37_fam_session.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 5408,
+        "sha256": "e0ff323a9bc6c6a099d664cf686e0bb6ce6bdeaf505bee6b6bfe84bc034b3097"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/p16_agent37_fam_session.h",
+      "ok": true,
+      "detail": {
+        "bytes": 7178,
+        "sha256": "2169e79f19d749f2c1ca57b32c63b7a6fe9eb915c74bd82a83a8b18ee5e772ee"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/p87_agent43_fam_level_state.cpp",
+      "ok": true,
+      "detail": {
+        "bytes": 19463,
+        "sha256": "e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/p87_agent43_fam_level_state.h",
+      "ok": true,
+      "detail": {
+        "bytes": 14867,
+        "sha256": "19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/CMakeLists.txt",
+      "ok": true,
+      "detail": {
+        "bytes": 7810,
+        "sha256": "6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/fam_skill_runtime_data.inc",
+      "ok": true,
+      "detail": {
+        "bytes": 23692,
+        "sha256": "5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65"
+      }
+    },
+    {
+      "group": "p87",
+      "name": "source.src/gameplay/p16_agent12_fam_levels_data.inc",
+      "ok": true,
+      "detail": {
+        "bytes": 6981,
+        "sha256": "86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816"
+      }
+    },
+    {
+      "group": "entry",
+      "name": "source.entry_wiring",
+      "ok": true,
+      "detail": {
+        "variant": "p95_tip_presenter_overlay",
+        "rejected": null,
+        "detail": {
+          "src/ps4_app/ps4_entry.cpp": {
+            "ef7b95f4_p93_integration": {
+              "bytes": 21405,
+              "sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8",
+              "match": false
+            },
+            "p95_tip_presenter_overlay": {
+              "bytes": 21405,
+              "sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8",
+              "match": true
+            }
+          },
+          "src/ps4_app/ps4_runtime_ports.cpp": {
+            "ef7b95f4_p93_integration": {
+              "bytes": 33150,
+              "sha256": "0f8cbf69a1df8c9e482b141dded78af2b28443fead7d2576d1d12d322d980143",
+              "match": false
+            },
+            "p95_tip_presenter_overlay": {
+              "bytes": 33150,
+              "sha256": "0f8cbf69a1df8c9e482b141dded78af2b28443fead7d2576d1d12d322d980143",
+              "match": true
+            }
+          },
+          "src/ps4_app/ps4_runtime_ports.h": {
+            "ef7b95f4_p93_integration": {
+              "bytes": 7964,
+              "sha256": "c7f6e3cba92ece5c91ad24c6b022981fa5247cc34bd63deb469bf4a86c98c0dd",
+              "match": false
+            },
+            "p95_tip_presenter_overlay": {
+              "bytes": 7964,
+              "sha256": "c7f6e3cba92ece5c91ad24c6b022981fa5247cc34bd63deb469bf4a86c98c0dd",
+              "match": true
+            }
+          },
+          "src/ps4_app/CMakeLists.txt": {
+            "ef7b95f4_p93_integration": {
+              "bytes": 2255,
+              "sha256": "91f6bdbccb7dfe4a386237b3e28c4b138241ed702ba3ca719d9fa0656778519b",
+              "match": false
+            },
+            "p95_tip_presenter_overlay": {
+              "bytes": 2255,
+              "sha256": "91f6bdbccb7dfe4a386237b3e28c4b138241ed702ba3ca719d9fa0656778519b",
+              "match": true
+            }
+          },
+          "src/render/ps4/CMakeLists.txt": {
+            "ef7b95f4_p93_integration": {
+              "bytes": 1356,
+              "sha256": "39d5f900313c15dda4a5027f32cfd447224d5dd62b76932b710839e1785b4c3b",
+              "match": false
+            },
+            "p95_tip_presenter_overlay": {
+              "bytes": 1356,
+              "sha256": "39d5f900313c15dda4a5027f32cfd447224d5dd62b76932b710839e1785b4c3b",
+              "match": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "entry",
+      "name": "source.ps4_entry.runtime_engine_wiring",
+      "ok": true,
+      "detail": "dispatchEntryFlowInput+RuntimeEngine+runtime_entry_flow.h required"
+    },
+    {
+      "group": "final_gameplay",
+      "name": "source.main_game_session.no_synthetic_victory_coin_hook",
+      "ok": true,
+      "detail": "no constant victory_coin_reward hook"
+    },
+    {
+      "group": "gnm",
+      "name": "source.gnm_backend.shader_dir_default_macro",
+      "ok": true,
+      "detail": "default_ps4_shader_dir() must read DG_PS4_DEFAULT_SHADER_DIR with no host path"
+    },
+    {
+      "group": "gnm",
+      "name": "source.render_cmake.shader_dir_default",
+      "ok": true,
+      "detail": "CMake default must be set(DG_PS4_SHADER_DIR \"/app0/assets/shaders\" ...)"
+    }
+  ],
+  "observations": [],
+  "evidence": {
+    "mode": "source",
+    "source": {
+      "kind": "git",
+      "repo": "C:\\dgps4-a6\\repo",
+      "ref": "5ad3c14a",
+      "label": "5ad3c14a",
+      "files": {
+        "src/ps4_app/runtime_engine.cpp": {
+          "bytes": 37888,
+          "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37"
+        },
+        "src/ps4_app/runtime_engine.h": {
+          "bytes": 10205,
+          "sha256": "2723233202051927393fcca95cb58bdb98b37b25dcb810ed6d249e05d8357f29"
+        },
+        "src/ps4_app/runtime_state_telemetry.cpp": {
+          "bytes": 8184,
+          "sha256": "8cc49e783d7e9fbb2bcc99439666e66c2702ad4f65f249b56c4509f27bc84ab9"
+        },
+        "src/ps4_app/runtime_state_telemetry.h": {
+          "bytes": 6459,
+          "sha256": "b8ed635c83f5f7e50e4cb75f661a238fa0ce403f4a61d6cff7f6ff15da19a824"
+        },
+        "src/ps4_app/replay_runtime_input.cpp": {
+          "bytes": 7000,
+          "sha256": "7bb5f6832abe95229682aaf4c60ce19cde9a004c841afe1f3127f2889871834f"
+        },
+        "src/ps4_app/replay_runtime_input.hpp": {
+          "bytes": 3411,
+          "sha256": "5834c25c3ee7272d0e58520c9ef62915f51541c566c1d579a47ef6ec849b00ed"
+        },
+        "src/ps4_app/runtime_facade.cpp": {
+          "bytes": 3753,
+          "sha256": "2b905fb1e47038ef79da8e2a406a4c208cfd67546a036a9319df70f8aa5d361b"
+        },
+        "src/ps4_app/runtime_facade.h": {
+          "bytes": 4803,
+          "sha256": "7cff599ca277c738af4be18ed25ee33dee74a14d5665c676dc0e8abf5f0c5b6c"
+        },
+        "src/ps4_app/device_markers.cpp": {
+          "bytes": 24368,
+          "sha256": "6aa92f0871bf1ee92d71637f6488917284637ed557f2ca4fa1c498aebc6017c1"
+        },
+        "src/ps4_app/device_markers.h": {
+          "bytes": 8398,
+          "sha256": "6eb5a0b579dc7f6c6aca18a72a22b64544b7cf7309c92da3f16cb9f40d85faa9"
+        },
+        "src/ps4_app/runtime_entry_flow.cpp": {
+          "bytes": 3667,
+          "sha256": "044a12ec41329139d976e779af20610de2d1e44dc80e24f74e985b30146e7b6d"
+        },
+        "src/ps4_app/runtime_entry_flow.h": {
+          "bytes": 1660,
+          "sha256": "381e828ed064bf68f46dcf951c2926114fbe4bd600efc25ece2791546538caa1"
+        },
+        "src/render/ps4/ps4_gnm_backend.cpp": {
+          "bytes": 20996,
+          "sha256": "8f802d96fc6bf4b272c1fcfcfc8cd28b41c96a2f3a901be89464cf281bed5e99"
+        },
+        "src/render/ps4/ps4_gnm_backend.h": {
+          "bytes": 1084,
+          "sha256": "b3fc882a6dce9a5e9c671e89205f2efa4f718d13d723da4531e6623c51f62749"
+        },
+        "src/render/ps4/ps4_gnm_device.h": {
+          "bytes": 14422,
+          "sha256": "29ebea005bff289cdfbfe34ba2f876d2b114270cead790c7b689e883b223b2d5"
+        },
+        "src/render/ps4/ps4_gnm_device_ps4.cpp": {
+          "bytes": 38925,
+          "sha256": "961d984c2531cf9f0f80d7aec746f40eacf0206c3e6868bba2c128e572116e99"
+        },
+        "src/render/ps4/ps4_gnm_device_ps4.h": {
+          "bytes": 392,
+          "sha256": "6ca2d033e5387240c5c63eb16705cfb28983df28c8e15d484bf9e28dc60377b9"
+        },
+        "src/gameplay/scoring.cpp": {
+          "bytes": 112331,
+          "sha256": "80140c59a9625863c6152668cedc1838a8c2301e26d73ff5ccb14a59e9ed1dfd"
+        },
+        "src/gameplay/scoring.h": {
+          "bytes": 37127,
+          "sha256": "c1fb02afaf4d9d809358aa7731bd739f7fed9e99e529487f87a0c303ba46721e"
+        },
+        "src/scoring_ui/scoring_ui.cpp": {
+          "bytes": 30738,
+          "sha256": "c25bc12b61564f0298692102d847dce092ebf58cc10100aea648d7e24e7d1d97"
+        },
+        "src/scoring_ui/scoring_ui.h": {
+          "bytes": 13728,
+          "sha256": "a9cff3e5bbd9c3b5b3733aa73d536a997c2414452f14ef7a6a88ff6d8f43ab05"
+        },
+        "src/scoring_ui/recovered_result_composition.cpp": {
+          "bytes": 22673,
+          "sha256": "2aad77da942c44e46054c126447b0bd9ed91043a2745f423afd06d94cd7c7002"
+        },
+        "src/scoring_ui/recovered_result_composition.h": {
+          "bytes": 14796,
+          "sha256": "52d9e9283f8051d0d4ad3b617717d5d3cdacefdc577b490e9154e5194a7cf43f"
+        },
+        "src/gameplay/main_game_session.cpp": {
+          "bytes": 150847,
+          "sha256": "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f",
+          "match": false,
+          "expected": {
+            "bytes": 145981,
+            "sha256": "78f879967010d75c148fe5f956e2e90e17f196d5436eae0a9cb67b233e61e87f"
+          }
+        },
+        "src/gameplay/main_game_session.h": {
+          "bytes": 34519,
+          "sha256": "cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024",
+          "match": false,
+          "expected": {
+            "bytes": 32592,
+            "sha256": "39841838ab5f4abf89897e04414ed3f3e0a8b8add36f0e3488b4a6c064ab546a"
+          }
+        },
+        "src/gameplay/bar_rules.cpp": {
+          "bytes": 150645,
+          "sha256": "4268960442c66b0528882c2b1c1b1fdf1ebc2ecc0ed0cb0179247b4c9111140d"
+        },
+        "src/gameplay/bar_rules.h": {
+          "bytes": 50311,
+          "sha256": "692fdc83e27cf64f803a93e8e33d74f44c34349d95f3a4da40cdb91a8cc93058"
+        },
+        "src/gameplay/fam_skill_runtime.cpp": {
+          "bytes": 28275,
+          "sha256": "7250f83098609a5bb3d7a7050c66dbadef8b63c9b3e2a6b6441ff5e9bc6b2f3b"
+        },
+        "src/gameplay/p16_agent37_fam_session.cpp": {
+          "bytes": 5408,
+          "sha256": "e0ff323a9bc6c6a099d664cf686e0bb6ce6bdeaf505bee6b6bfe84bc034b3097"
+        },
+        "src/gameplay/p16_agent37_fam_session.h": {
+          "bytes": 7178,
+          "sha256": "2169e79f19d749f2c1ca57b32c63b7a6fe9eb915c74bd82a83a8b18ee5e772ee"
+        },
+        "src/gameplay/p87_agent43_fam_level_state.cpp": {
+          "bytes": 19463,
+          "sha256": "e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7"
+        },
+        "src/gameplay/p87_agent43_fam_level_state.h": {
+          "bytes": 14867,
+          "sha256": "19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f"
+        },
+        "src/gameplay/CMakeLists.txt": {
+          "bytes": 7810,
+          "sha256": "6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018"
+        },
+        "src/gameplay/fam_skill_runtime_data.inc": {
+          "bytes": 23692,
+          "sha256": "5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65"
+        },
+        "src/gameplay/p16_agent12_fam_levels_data.inc": {
+          "bytes": 6981,
+          "sha256": "86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816"
+        },
+        "src/ps4_app/ps4_entry.cpp": {
+          "bytes": 21405,
+          "sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8"
+        },
+        "src/ps4_app/ps4_runtime_ports.cpp": {
+          "bytes": 33150,
+          "sha256": "0f8cbf69a1df8c9e482b141dded78af2b28443fead7d2576d1d12d322d980143"
+        },
+        "src/ps4_app/ps4_runtime_ports.h": {
+          "bytes": 7964,
+          "sha256": "c7f6e3cba92ece5c91ad24c6b022981fa5247cc34bd63deb469bf4a86c98c0dd"
+        },
+        "src/ps4_app/CMakeLists.txt": {
+          "bytes": 2255,
+          "sha256": "91f6bdbccb7dfe4a386237b3e28c4b138241ed702ba3ca719d9fa0656778519b"
+        },
+        "src/render/ps4/CMakeLists.txt": {
+          "bytes": 1356,
+          "sha256": "39d5f900313c15dda4a5027f32cfd447224d5dd62b76932b710839e1785b4c3b"
+        }
+      },
+      "session_variant": "p95_p87_5ad3c14a",
+      "entry_variant": "p95_tip_presenter_overlay"
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "schema": "dgps4.p95.agent6.independent-gate-rerun/1",
+  "generated_utc": "2027-01-01T02:05:11Z",
+  "candidate_tree": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "candidate_worktree_local_commit": "143652aa316771b96c271503eb528149d2031c87 (local unpushed branch agent-6/local-refresh-5ad3c14a, contains refreshed analysis/release_gate/final)",
+  "refresh": {
+    "tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py --repo-root . --out-dir analysis/release_gate/final --build-dir C:\\dgps4-a6\\work\\build_p95_a6 --tree-label '...'",
+    "exit": 0,
+    "dirty_at_start": false,
+    "post_run_git_status_porcelain_count": 1,
+    "component_status": {
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    },
+    "components_json_sha256": "78692ea2b7ea4e7b5cec9f7460b2f9d758330e90b97683b7fbcab09b1696b415",
+    "refresh_run_sha256": "4f6d3aae94f7e7935019e55a97d0f6160534820f41005975d1f0f0e1d2e3bab5"
+  },
+  "rerun_tool_exit": 0,
+  "overall": {
+    "status": "BLOCKED",
+    "gate_status": "BLOCKED",
+    "gate_returncode": 2,
+    "release_ready": false,
+    "truthful": true,
+    "truthfulness_errors": [],
+    "advisories": []
+  },
+  "release_gate": {
+    "returncode": 2,
+    "status": null,
+    "exit_code": 2,
+    "release_ready": false,
+    "host_checks_passed": false,
+    "blocker_count": 19,
+    "blockers": [
+      "[host_build_tests] p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+      "[host_build_tests] validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'parity-harness-tests', 'placeholder-gate']",
+      "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "[release_artifacts] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+      "[parity_original] parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+      "[parity_original] original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)",
+      "[p28_runtime] entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens",
+      "[p29_device_markers] verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}",
+      "[p30_release] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "[p30_release] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+      "[p30_release] v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)",
+      "[p34_performance] p34 python tests not OK rc=1 failures=1 errors=0",
+      "[docs_claims] 0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+      "[docs_claims] WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (5ad3c14); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+      "[docs_claims] OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+      "[docs_claims] HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+      "[docs_claims] reconcile_release_gaps_agent11.py --check failed rc=1: reconcile_release_gaps_agent11: FAIL (4 error(s)) | ERROR: baseline: docs/RELEASE_GAPS.md bytes drift: pinned 150047, actual 83018 | ERROR: baseline: docs/RELEASE_GAPS.md sha256 drift: pinned 8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06, actual 3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a | ERROR: baseline: docs/ps4/release_signoff.md bytes drift: pinned 14962, actual 12125",
+      "[docs_claims] original-vs-port parity criterion unmet",
+      "[docs_claims] doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+    ],
+    "console_pending": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence_manifest",
+      "workflow_evaluation"
+    ],
+    "component_statuses": {
+      "evidence_integrity": "PASS",
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    }
+  },
+  "commands": [
+    {
+      "name": "release_gate",
+      "display": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out <out>/final_verdict.json --quiet --tree-label 'p95 final candidate 5ad3c14a (a900566a+p87; canonical ELF a1b86d9f / PKG c1d9a22a) agent-6 independent gate rerun 2027-01-01'",
+      "returncode": 2,
+      "duration_s": 0.344
+    },
+    {
+      "name": "release_truth_gate",
+      "display": "python tools/ci/release_truth_gate.py --root . --with-device-selftest --tree-label <label> --json --out <out>/truth_gate.json",
+      "returncode": 3,
+      "duration_s": 24.125
+    },
+    {
+      "name": "verify_p30_release_ref",
+      "display": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out <out>/p30_reference_verify.json",
+      "returncode": 0,
+      "duration_s": 0.187
+    },
+    {
+      "name": "verify_p30_release_artifact",
+      "display": "python tools/ps4/release_gate/verify_p30_release.py --release-dir C:\\dgps4-a6\\work\\p30_stage_single_a6 --json-out <out>/p30_artifact_verify.json",
+      "returncode": 1,
+      "duration_s": 3.141
+    },
+    {
+      "name": "check_wave5_no_placeholders_strict",
+      "display": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out <out>/wave5_no_placeholders.json",
+      "returncode": 0,
+      "duration_s": 0.64
+    },
+    {
+      "name": "ctest",
+      "display": "ctest --test-dir C:\\dgps4-a6\\work\\build_p95_a6 --output-on-failure -j 4",
+      "returncode": 0,
+      "duration_s": 34.828
+    }
+  ],
+  "truth_gate": {
+    "returncode": 3,
+    "verdict": {
+      "status": "pending",
+      "exit_code": 3,
+      "release_ready": false,
+      "release_signed_off": false,
+      "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+      "truth_error_count": 0,
+      "doc_counts": {
+        "pass": 0,
+        "pending": 12,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verified_passes": 0,
+      "pending_rows": 12,
+      "doc_fail_rows": 0,
+      "static_marker_all_full": true,
+      "static_marker_all_covered": true,
+      "static_marker_missing": []
+    },
+    "truth_errors": [],
+    "device_selftest": {
+      "returncode": 0,
+      "passed": 116,
+      "total": 116,
+      "ok": true,
+      "tail": "PASS static:ascii_and_syntax\nPASS static:no_secret_literals\nSELFTEST 116/116 checks passed"
+    },
+    "path": "C:\\dgps4-a6\\work\\gate_p95_a6_cand\\truth_gate.json",
+    "sha256": "2e7f4f7b54634c58fe114cce62df604c3bb65a7f945f940bfdbecbca47fa66e2"
+  },
+  "p30_reference": {
+    "returncode": 0,
+    "ok": true,
+    "mode": "reference",
+    "verdict": "PASS",
+    "counts": {
+      "failed": 0,
+      "passed": 37,
+      "total": 37
+    },
+    "path": "C:\\dgps4-a6\\work\\gate_p95_a6_cand\\p30_reference_verify.json",
+    "sha256": "1f16c3b99ae1ebedc41fa7b7a3fe4bb89fde08d46fb101e22b182c2da6645f41"
+  },
+  "p30_artifact_single_stage_with_candidate_verifier": {
+    "returncode": 1,
+    "ok": false,
+    "verdict": "FAIL",
+    "counts": {
+      "failed": 10,
+      "passed": 59,
+      "total": 69
+    },
+    "path": "C:\\dgps4-a6\\work\\gate_p95_a6_cand\\p30_artifact_verify.json",
+    "sha256": "bd0c05b6bf43cb7490061b4f8108edb7bb5902859002bd38eab8c3f262d4af15"
+  },
+  "p30_artifact_failure_summary": {
+    "schema_got": "dg.ps4-release-single/1",
+    "schema_expected_by_5ad3c14a_verifier": "dg.ps4-release-split/1",
+    "failed_checks": [
+      "manifest.schema",
+      "manifest.split.chunk_bytes",
+      "manifest.parts.list",
+      "manifest.split.part_count",
+      "manifest.parts.total_bytes",
+      "release.dir.contents",
+      "joined.bytes",
+      "joined.sha256",
+      "sums.coverage",
+      "reproduce.chunk_matches_manifest"
+    ],
+    "note": "tools/ps4/release_gate/verify_p30_release.py on 5ad3c14a supports split release schema only; agent-51/p93 (tag ps4-fake-pkg-v2.1) adds single-file mode (160/160 PASS per reports/tasks/p93.md); the single-file verifier is not merged into 5ad3c14a or origin/main"
+  },
+  "placeholder": {
+    "returncode": 0,
+    "summary": {
+      "strict": true,
+      "status": "PASS",
+      "rules": 10,
+      "rules_triggered": 0,
+      "blockers": 0,
+      "warnings": 0,
+      "findings": 0,
+      "files_scanned": 292
+    },
+    "path": "C:\\dgps4-a6\\work\\gate_p95_a6_cand\\wave5_no_placeholders.json",
+    "sha256": "a0d6cbb85f6409db9b3d408eb8ffcb41b2fc9f5385331f1ebc86d7914dcbbf52"
+  },
+  "ctest": {
+    "returncode": 0,
+    "path": "C:\\dgps4-a6\\work\\build_p95_a6",
+    "parsed_percent": 100,
+    "parsed_failed": 0,
+    "parsed_total": 198,
+    "log_stdout": "logs/ctest.stdout.txt",
+    "log_sha256": "69cb03aed14000d74aa642e94429a7b0420e34280cf82d157e1e22346521c6db"
+  },
+  "evidence_bundle": {
+    "components_sha256": "78692ea2b7ea4e7b5cec9f7460b2f9d758330e90b97683b7fbcab09b1696b415",
+    "manifest_sha256": "109027f4668aaed48e691fd65071e6b4b3f083121e34bf358c86b4da998b8daf",
+    "component_count": 13,
+    "manifest_file_count": 43,
+    "verified_files": 43,
+    "verified_component_evidence_refs": 49,
+    "errors": []
+  },
+  "git_integration": {
+    "available": true,
+    "main_ref": "refs/remotes/origin/main",
+    "main_sha": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97",
+    "p30_ref": "refs/remotes/origin/agent-4/p30",
+    "p30_sha": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+    "p30_in_main": false,
+    "candidate_in_main": false,
+    "candidate_head": "143652aa316771b96c271503eb528149d2031c87",
+    "details": [
+      "p30 tip 75e58829e1b0 ancestor of refs/remotes/origin/main 71fa26fe62f4: False",
+      "candidate head 143652aa3167 ancestor of refs/remotes/origin/main 71fa26fe62f4: False"
+    ]
+  },
+  "baseline_check": {
+    "path": "C:\\dgps4-a6\\work\\evidence_p95_a6\\p85_baseline_final_verdict.json",
+    "present": true,
+    "drift": null,
+    "matched": true
+  },
+  "a4_closure_tool": {
+    "closed": 1,
+    "remaining": 14,
+    "verdict": "PRIOR_BLOCKERS_REMAIN"
+  },
+  "evidence_manifest_file": "SHA256SUMS_agent6.txt"
+}

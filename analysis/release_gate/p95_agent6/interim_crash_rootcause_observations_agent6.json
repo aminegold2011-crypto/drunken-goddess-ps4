@@ -1,0 +1,169 @@
+{
+  "schema": "dgps4.p95.agent6.interim-crash-observations/1",
+  "tool": "agent-6 manual observations via ssh agent-30 + local byte scans",
+  "observed_utc": "2027-01-01T01:04:00Z",
+  "user_reported_interim_package": {
+    "url": "https://gofile.io/d/izfkEH6A",
+    "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "bytes": 2783248384,
+    "label": "TEST-INCOMPLETE-NOT-RELEASE"
+  },
+  "interim_anchor_on_agent30": {
+    "evidence_file": "C:\\dgps4-a30\\work\\p93\\interim_evidence.json",
+    "label": "TEST-INCOMPLETE-NOT-RELEASE",
+    "package_sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "package_bytes": 2783248384,
+    "elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+    "elf_bytes": 7950664,
+    "source": "C:\\dgps4-a30\\work\\p93\\interim_out (independent extraction C:\\dgps4-a30\\work\\p93\\interim_indep_extract\\uroot)"
+  },
+  "observations": [
+    {
+      "id": "interim_extract_file_count",
+      "method": "ssh agent-30: (Get-ChildItem <interim_indep_extract\\uroot> -Recurse -File | Measure-Object).Count",
+      "observed": {
+        "files": 415,
+        "final_package_files": 422,
+        "missing_files_vs_final": 7
+      },
+      "ok": true
+    },
+    {
+      "id": "interim_missing_boot_pins",
+      "method": "ssh agent-30: Test-Path for each crash-fix boot pin under interim_indep_extract\\uroot",
+      "observed": {
+        "analysis/gameplay/blueprint_probe.json": "MISSING",
+        "analysis/gameplay/extracted/event_scripts/title.json": "MISSING",
+        "analysis/video/video_inventory.json": "MISSING"
+      },
+      "expected_final": {
+        "analysis/gameplay/blueprint_probe.json": {"bytes": 119926, "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"},
+        "analysis/gameplay/extracted/event_scripts/title.json": {"bytes": 8457, "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"},
+        "analysis/video/video_inventory.json": {"bytes": 491557, "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"}
+      },
+      "ok": true
+    },
+    {
+      "id": "interim_stale_action_policy_movie_manifests",
+      "method": "ssh agent-30: Get-FileHash for the three prepared_movies_manifest.json copies under interim_indep_extract\\uroot",
+      "observed": {
+        "analysis/video/prepared_movies_manifest.json": {"bytes": 165744, "sha256_prefix": "1df0c14414401366"},
+        "movies/prepared_movies_manifest.json": {"bytes": 165744, "sha256_prefix": "1df0c14414401366"},
+        "assets/prepared_movies_manifest.json": {"bytes": 165744, "sha256_prefix": "1df0c14414401366"}
+      },
+      "stale_action_policy_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "expected_final_uniform720_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "expected_final_bytes": 292017,
+      "ok": true
+    },
+    {
+      "id": "interim_boot_slice_negative_control",
+      "method": "dg_boot_slice_cli.exe (host Release build from candidate 5ad3c14a, build_p95_a6) --repo-root <interim_extract\\uroot> --output-dir C:\\dgps4-a30\\work\\p95_a6\\bootslice_interim --fresh --memory-save --replay-boot-flow (run on agent-30; evidence summary bootslice_summary_interim_a30_extract_agent6.json)",
+      "observed": {
+        "exit_code": 1,
+        "ok": false,
+        "reached_title": false,
+        "final_phase": "error",
+        "entered_states": ["boot_checks", "loading", "error"],
+        "ticks": 1,
+        "trace_hash": "8aa089cfd8f274bd",
+        "trace_lines": 9,
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "assets_loaded": "0/12",
+        "logo_played": false,
+        "golden_entry_count": 244
+      },
+      "ok": true
+    },
+    {
+      "id": "interim_elf_d6942f9a_host_mangled_shader_default",
+      "method": "agent-6 local byte scan of ELF extracted from user-reported interim package 6c411665 (C:\\dgps4-a30\\work\\p93\\interim_out\\drunken_goddess.elf copied to work\\elf_d6942f9a.elf)",
+      "observed": {
+        "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+        "bytes": 7950664,
+        "host_mangled_shader_dir": "C:/Program Files/Git/app0/assets/shaders",
+        "host_mangled_count": 1,
+        "host_mangled_offset": "0x4d892b",
+        "clean_nul_shader_dir_count": 0,
+        "context": "b'r dimensions must be non-zero\\x00C:/Program Files/Git/app0/assets/shaders\\x00ps4 gnm device: sceGnmCreateFetchShader'"
+      },
+      "ok": true
+    },
+    {
+      "id": "interim_upload_14681c9e_elf_be81fbd2_host_mangled_shader_default",
+      "method": "agent-6 local byte scan of earlier interim upload ELF (work\\elf_be81fbd2.elf)",
+      "observed": {
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "bytes": 8424520,
+        "host_mangled_shader_dir": "C:/Program Files/Git/app0/assets/shaders",
+        "host_mangled_count": 1,
+        "host_mangled_offset": "0x531030",
+        "clean_nul_shader_dir_count": 0
+      },
+      "ok": true
+    }
+  ],
+  "final_v21_contrast": {
+    "package_url_official": "https://gofile.io/d/mIkbc6ge",
+    "package_url_mirror": "https://gofile.io/d/shdjU7So",
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": 2784952320,
+    "delivery_verifier": "66/66 checks PASS on both links (fresh downloads, agent-38 verify_delivery_download.py + local PkgTool.Core); evidence delivery_final_official_mIkbc6ge_agent6.json, delivery_final_mirror_shdjU7So_agent6.json",
+    "fresh_extract_files": 422,
+    "boot_pins_present": "3/3 (blueprint_probe f65d1295/119926, title.json f393fbe3/8457, video_inventory a706f8b9/491557)",
+    "movie_manifest": {
+      "copies": 3,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "bytes": 292017,
+      "policy": "uniform720",
+      "videos": 85,
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "stale_action_policy_copies": 0
+    },
+    "elf": {
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "bytes": 8561560,
+      "clean_nul_shader_dir_count": 1,
+      "clean_token_offset": "0x5459b5",
+      "host_mangled_shader_dir_count": 0
+    },
+    "eboot": {
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "bytes": 6904240,
+      "clean_shader_default_nul_token": 1,
+      "host_mangled_shader_dir": 0
+    },
+    "host_boot_slice": {
+      "exit_code": 0,
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "entered_states": ["boot_checks", "loading", "boot_notice", "boot_logo", "language_select", "title"],
+      "ticks": 2482,
+      "trace_hash": "f476557f2ade1144",
+      "trace_lines": 35,
+      "assets_loaded": "12/12",
+      "error": "",
+      "logo_played": true,
+      "summary": "bootslice_summary_final_official_extract_agent6.json"
+    },
+    "closure_verifier": {
+      "tool": "tools/ps4/p95/agent6/verify_p95_final_artifact_agent6.py",
+      "schema": "dgps4.p95.agent6.final-artifact-closure/1",
+      "verdict": "PASS",
+      "checks_passed": 103,
+      "checks_total": 103,
+      "failed": 0,
+      "evidence": "crashfix_closure_agent6.json"
+    }
+  },
+  "console_evidence": {
+    "physical_ps4_console_available": false,
+    "console_boot_test_of_interim": "not possible in fleet (user-reported only: crash error on PS4)",
+    "console_boot_test_of_final_v21": "PENDING - not executed; no PS4 console hardware in fleet",
+    "console_gates": "0/12 PASS, 12 PENDING (truth gate exit 3 PENDING 12/12, truth_errors=0)",
+    "note": "host boot-slice + byte scans prove the crash root cause and its host-side fix only; they are NOT PS4 hardware sign-off. Final truthful verdict remains BLOCKED / NOT RELEASE_READY pending physical PS4 console verification."
+  }
+}

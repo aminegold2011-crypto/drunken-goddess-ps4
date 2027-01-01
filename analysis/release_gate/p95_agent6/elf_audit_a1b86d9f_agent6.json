@@ -1,0 +1,123 @@
+{
+  "schema": "dgps4.p93.agent6.runtime-merge-audit/1",
+  "generated_utc": "2027-01-01T00:52:34Z",
+  "verdict": "PASS",
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "elf",
+      "name": "elf.magic",
+      "ok": true,
+      "detail": "7f454c46"
+    },
+    {
+      "group": "elf",
+      "name": "elf.class64",
+      "ok": true,
+      "detail": "ei_class=2"
+    },
+    {
+      "group": "elf",
+      "name": "elf.not_known_bad_sha256",
+      "ok": true,
+      "detail": "not in denylist"
+    },
+    {
+      "group": "elf",
+      "name": "elf.not_known_stale_source_sha256",
+      "ok": true,
+      "detail": "not a stale-source ELF"
+    },
+    {
+      "group": "elf",
+      "name": "elf.shader_dir.clean_default_present",
+      "ok": true,
+      "detail": "count(/app0/assets/shaders)=1"
+    },
+    {
+      "group": "elf",
+      "name": "elf.shader_dir.no_host_mangled_path",
+      "ok": true,
+      "detail": "no C:/Program Files/Git in ELF"
+    },
+    {
+      "group": "elf",
+      "name": "elf.no_host_drive_paths",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "group": "elf",
+      "name": "elf.runtime_markers",
+      "ok": true,
+      "detail": {
+        "counts": {
+          "RuntimeEngine": 101,
+          "runtime_entry_flow": 1,
+          "runtime_state_telemetry": 1,
+          "scoring_recovered": 2,
+          "dispatchEntryFlowInput": 1,
+          "prepared_movies_manifest": 6,
+          "clear.frag.sb": 1,
+          "DG_PS4_SHADER_DIR": 1
+        },
+        "missing": []
+      }
+    },
+    {
+      "group": "elf",
+      "name": "elf.expected_sha256",
+      "ok": true,
+      "detail": {
+        "got": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "want": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+      }
+    },
+    {
+      "group": "elf",
+      "name": "elf.minimum_payload_size",
+      "ok": true,
+      "detail": {
+        "bytes": 8561560,
+        "minimum": 1000000
+      }
+    },
+    {
+      "group": "elf",
+      "name": "elf.known_identity_bytes",
+      "ok": true,
+      "detail": {
+        "bytes": 8561560,
+        "expected": 8561560
+      }
+    }
+  ],
+  "observations": [
+    "ELF is canonical candidate a1b86d9f: p95+p87 5ad3c14a clean-shader ELF (agent-44 preferred: p86 3249452b + p20 48388701 + p90 + p87)"
+  ],
+  "evidence": {
+    "mode": "elf",
+    "elf": {
+      "label": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "host_path_hits": [],
+      "marker_counts": {
+        "RuntimeEngine": 101,
+        "runtime_entry_flow": 1,
+        "runtime_state_telemetry": 1,
+        "scoring_recovered": 2,
+        "dispatchEntryFlowInput": 1,
+        "prepared_movies_manifest": 6,
+        "clear.frag.sb": 1,
+        "DG_PS4_SHADER_DIR": 1
+      },
+      "canonical_label": "p95+p87 5ad3c14a clean-shader ELF (agent-44 preferred: p86 3249452b + p20 48388701 + p90 + p87)",
+      "stale_source": null
+    }
+  }
+}

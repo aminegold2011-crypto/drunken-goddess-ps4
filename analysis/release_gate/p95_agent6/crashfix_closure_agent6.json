@@ -1,0 +1,1115 @@
+{
+  "schema": "dgps4.p95.agent6.final-artifact-closure/1",
+  "tool": "tools/ps4/p95/agent6/verify_p95_final_artifact_agent6.py",
+  "inputs": {
+    "extract_root": "C:\\dgps4-a6\\work\\delivery_a6_finalfresh\\extract\\uroot",
+    "delivery_jsons": [
+      "C:\\dgps4-a6\\work\\evidence_p95_a6\\delivery_a6_final_official_mIkbc6ge.json",
+      "C:\\dgps4-a6\\work\\evidence_p95_a6\\delivery_a6_final_shdjU7So.json"
+    ],
+    "elf": "C:\\dgps4-a6\\work\\elf_a1b86d9f.elf",
+    "bad_elfs": [
+      "C:\\dgps4-a6\\work\\elf_be81fbd2.elf",
+      "C:\\dgps4-a6\\work\\elf_d6942f9a.elf"
+    ],
+    "git_repo": "C:\\dgps4-a6\\repo",
+    "source_ref": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "tag": "ps4-fake-pkg-v2.1",
+    "owner_tip": "393df311c31d61910f020ac22d059e5ecaea4d24",
+    "bootslice_summary": "C:\\dgps4-a6\\work\\bootslice_a6_official\\summary.json"
+  },
+  "verdict": "PASS",
+  "summary": {
+    "total": 103,
+    "passed": 103,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.present",
+      "ok": true,
+      "detail": "C:\\dgps4-a6\\work\\evidence_p95_a6\\delivery_a6_final_official_mIkbc6ge.json"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.verdict",
+      "ok": true,
+      "detail": {
+        "got": "DELIVERY_DOWNLOAD_PASS",
+        "want": "DELIVERY_DOWNLOAD_PASS"
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.failed",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.all_checks_ok",
+      "ok": true,
+      "detail": {
+        "passed": 66,
+        "total": 66
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.no_interim_content",
+      "ok": true,
+      "detail": "interim sha prefix absent from report"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.sha256",
+      "ok": true,
+      "detail": {
+        "got": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "want": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.bytes",
+      "ok": true,
+      "detail": {
+        "got": 2784952320,
+        "want": 2784952320
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.magic",
+      "ok": true,
+      "detail": {
+        "got": "7f434e54",
+        "want": "7f434e54"
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.identity.sha256_matches_expected",
+      "ok": true,
+      "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.identity.bytes_match_expected",
+      "ok": true,
+      "detail": "got=2784952320 want=2784952320"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.identity.pkg_magic_7f434e54",
+      "ok": true,
+      "detail": "got='7f434e54' want='7f434e54'"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.identity.not_a_forbidden_superseded_identity",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.pkg_validate_ok_lines_expected",
+      "ok": true,
+      "detail": "got=28 want=28"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.pkg_listentries_expected",
+      "ok": true,
+      "detail": "got=14 want=14"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.pkg_extract_files_expected",
+      "ok": true,
+      "detail": "got=422 want=422"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.extras_total",
+      "ok": true,
+      "detail": "got=321 want=321"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.boot_pins_verified_count",
+      "ok": true,
+      "detail": "got=3 want=3"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.shaders_verified_count",
+      "ok": true,
+      "detail": "got=7 want=7"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.movie_manifest_copies_uniform720_count",
+      "ok": true,
+      "detail": "got=3 want=3"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.stale_movie_manifest_copies_absent_count",
+      "ok": true,
+      "detail": "got=0 want=0"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_official_mIkbc6ge.json.movie_manifest_summary_85_0",
+      "ok": true,
+      "detail": "inputs=85 outputs=85 passed=85 failed=0 escalated=0"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.present",
+      "ok": true,
+      "detail": "C:\\dgps4-a6\\work\\evidence_p95_a6\\delivery_a6_final_shdjU7So.json"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.verdict",
+      "ok": true,
+      "detail": {
+        "got": "DELIVERY_DOWNLOAD_PASS",
+        "want": "DELIVERY_DOWNLOAD_PASS"
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.failed",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.all_checks_ok",
+      "ok": true,
+      "detail": {
+        "passed": 66,
+        "total": 66
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.no_interim_content",
+      "ok": true,
+      "detail": "interim sha prefix absent from report"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.sha256",
+      "ok": true,
+      "detail": {
+        "got": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "want": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.bytes",
+      "ok": true,
+      "detail": {
+        "got": 2784952320,
+        "want": 2784952320
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.magic",
+      "ok": true,
+      "detail": {
+        "got": "7f434e54",
+        "want": "7f434e54"
+      }
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.identity.sha256_matches_expected",
+      "ok": true,
+      "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.identity.bytes_match_expected",
+      "ok": true,
+      "detail": "got=2784952320 want=2784952320"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.identity.pkg_magic_7f434e54",
+      "ok": true,
+      "detail": "got='7f434e54' want='7f434e54'"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.identity.not_a_forbidden_superseded_identity",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.pkg_validate_ok_lines_expected",
+      "ok": true,
+      "detail": "got=28 want=28"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.pkg_listentries_expected",
+      "ok": true,
+      "detail": "got=14 want=14"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.pkg_extract_files_expected",
+      "ok": true,
+      "detail": "got=422 want=422"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.extras_total",
+      "ok": true,
+      "detail": "got=321 want=321"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.boot_pins_verified_count",
+      "ok": true,
+      "detail": "got=3 want=3"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.shaders_verified_count",
+      "ok": true,
+      "detail": "got=7 want=7"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.movie_manifest_copies_uniform720_count",
+      "ok": true,
+      "detail": "got=3 want=3"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.stale_movie_manifest_copies_absent_count",
+      "ok": true,
+      "detail": "got=0 want=0"
+    },
+    {
+      "group": "delivery",
+      "name": "delivery_a6_final_shdjU7So.json.movie_manifest_summary_85_0",
+      "ok": true,
+      "detail": "inputs=85 outputs=85 passed=85 failed=0 escalated=0"
+    },
+    {
+      "group": "delivery",
+      "name": "links_identical_bytes",
+      "ok": true,
+      "detail": [
+        "('c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755', 2784952320)"
+      ]
+    },
+    {
+      "group": "delivery",
+      "name": "distinct_links",
+      "ok": true,
+      "detail": [
+        "https://gofile.io/d/mIkbc6ge",
+        "https://gofile.io/d/shdjU7So"
+      ]
+    },
+    {
+      "group": "extract",
+      "name": "total_files",
+      "ok": true,
+      "detail": {
+        "got": 422,
+        "want": 422
+      }
+    },
+    {
+      "group": "extract",
+      "name": "boot_pin.analysis/gameplay/blueprint_probe.json",
+      "ok": true,
+      "detail": {
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "want_bytes": 119926,
+        "want_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "boot_pin.analysis/gameplay/extracted/event_scripts/title.json",
+      "ok": true,
+      "detail": {
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "want_bytes": 8457,
+        "want_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "boot_pin.analysis/video/video_inventory.json",
+      "ok": true,
+      "detail": {
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "want_bytes": 491557,
+        "want_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest.assets/prepared_movies_manifest.json",
+      "ok": true,
+      "detail": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest.analysis/video/prepared_movies_manifest.json",
+      "ok": true,
+      "detail": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest.movies/prepared_movies_manifest.json",
+      "ok": true,
+      "detail": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest_copies_identical",
+      "ok": true,
+      "detail": {
+        "assets/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        "analysis/video/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        "movies/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        }
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest_policy",
+      "ok": true,
+      "detail": {
+        "got": "uniform720",
+        "want": "uniform720"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest_videos",
+      "ok": true,
+      "detail": {
+        "got": 85,
+        "want": 85
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest_summary_85_0",
+      "ok": true,
+      "detail": {
+        "inputs": 85,
+        "outputs": 85,
+        "passed": 85,
+        "failed": 0,
+        "escalated": 0
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest_pack_digest",
+      "ok": true,
+      "detail": {
+        "got": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "want": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest_output_bytes",
+      "ok": true,
+      "detail": {
+        "got": 118386369,
+        "want": 118386369
+      }
+    },
+    {
+      "group": "extract",
+      "name": "movie_manifest_input_bytes",
+      "ok": true,
+      "detail": {
+        "got": 484012981,
+        "want": 484012981
+      }
+    },
+    {
+      "group": "extract",
+      "name": "stale_movie_manifest_copies",
+      "ok": true,
+      "detail": {
+        "got": [],
+        "want": []
+      }
+    },
+    {
+      "group": "extract",
+      "name": "shader.assets/shaders/clear.frag.sb",
+      "ok": true,
+      "detail": {
+        "bytes": 240,
+        "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "shader.assets/shaders/dg_2d.frag.sb",
+      "ok": true,
+      "detail": {
+        "bytes": 340,
+        "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "shader.assets/shaders/dg_2d.vert.sb",
+      "ok": true,
+      "detail": {
+        "bytes": 228,
+        "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "shader.assets/shaders/dg_scene3d.frag.sb",
+      "ok": true,
+      "detail": {
+        "bytes": 384,
+        "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "shader.assets/shaders/dg_scene3d.vert.sb",
+      "ok": true,
+      "detail": {
+        "bytes": 308,
+        "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "shader.assets/shaders/tri_static.frag.sb",
+      "ok": true,
+      "detail": {
+        "bytes": 248,
+        "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "shader.assets/shaders/tri_static.vert.sb",
+      "ok": true,
+      "detail": {
+        "bytes": 304,
+        "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "shader_exact_file_set",
+      "ok": true,
+      "detail": {
+        "got": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "want": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ]
+      }
+    },
+    {
+      "group": "extract",
+      "name": "extras_prefix_counts",
+      "ok": true,
+      "detail": {
+        "got": {
+          "analysis": 184,
+          "movies": 86,
+          "data": 43,
+          "assets": 8
+        },
+        "want": {
+          "analysis": 184,
+          "movies": 86,
+          "data": 43,
+          "assets": 8
+        }
+      }
+    },
+    {
+      "group": "extract",
+      "name": "extras_total",
+      "ok": true,
+      "detail": {
+        "got": 321,
+        "want": 321
+      }
+    },
+    {
+      "group": "extract",
+      "name": "asset_files",
+      "ok": true,
+      "detail": {
+        "got": 96,
+        "want": 96
+      }
+    },
+    {
+      "group": "extract",
+      "name": "eboot_sha256",
+      "ok": true,
+      "detail": {
+        "got": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "want": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "eboot_bytes",
+      "ok": true,
+      "detail": {
+        "got": 6904240,
+        "want": 6904240
+      }
+    },
+    {
+      "group": "extract",
+      "name": "eboot_magic",
+      "ok": true,
+      "detail": {
+        "got": "4f153d1d",
+        "want": "4f153d1d"
+      }
+    },
+    {
+      "group": "extract",
+      "name": "eboot_clean_shader_default_nul_token",
+      "ok": true,
+      "detail": {
+        "got": 1,
+        "want": 1
+      }
+    },
+    {
+      "group": "extract",
+      "name": "eboot_host_mangled_shader_default",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "extract",
+      "name": "eboot_no_program_files_path",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "elf",
+      "name": "canonical_sha256",
+      "ok": true,
+      "detail": {
+        "got": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "want": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+      }
+    },
+    {
+      "group": "elf",
+      "name": "canonical_bytes",
+      "ok": true,
+      "detail": {
+        "got": 8561560,
+        "want": 8561560
+      }
+    },
+    {
+      "group": "elf",
+      "name": "canonical_magic",
+      "ok": true,
+      "detail": {
+        "got": "7f454c46",
+        "want": "7f454c46"
+      }
+    },
+    {
+      "group": "elf",
+      "name": "canonical_clean_shader_dir_nul_token",
+      "ok": true,
+      "detail": {
+        "got": 1,
+        "want": 1
+      }
+    },
+    {
+      "group": "elf",
+      "name": "canonical_host_mangled_shader_dir",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "elf",
+      "name": "canonical_program_files_tokens",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "elf",
+      "name": "canonical_c_drive_tokens",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "elf",
+      "name": "canonical_d_drive_tokens",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "elf",
+      "name": "rejected_interim_elf_be81fbd2_known_sha256",
+      "ok": true,
+      "detail": {
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "label": "interim upload 14681c9e ELF"
+      }
+    },
+    {
+      "group": "elf",
+      "name": "rejected_interim_elf_be81fbd2_has_host_mangled_shader_dir",
+      "ok": true,
+      "detail": {
+        "count": 1,
+        "offset": "0x531030"
+      }
+    },
+    {
+      "group": "elf",
+      "name": "rejected_interim_elf_be81fbd2_clean_nul_token_count",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "elf",
+      "name": "rejected_interim_elf_d6942f9a_known_sha256",
+      "ok": true,
+      "detail": {
+        "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+        "label": "user-reported gofile interim 6c411665 ELF"
+      }
+    },
+    {
+      "group": "elf",
+      "name": "rejected_interim_elf_d6942f9a_has_host_mangled_shader_dir",
+      "ok": true,
+      "detail": {
+        "count": 1,
+        "offset": "0x4d892b"
+      }
+    },
+    {
+      "group": "elf",
+      "name": "rejected_interim_elf_d6942f9a_clean_nul_token_count",
+      "ok": true,
+      "detail": {
+        "got": 0,
+        "want": 0
+      }
+    },
+    {
+      "group": "provenance",
+      "name": "artifact_source_ref",
+      "ok": true,
+      "detail": {
+        "got": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "want": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+      }
+    },
+    {
+      "group": "provenance",
+      "name": "release_tag_resolves",
+      "ok": true,
+      "detail": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+    },
+    {
+      "group": "provenance",
+      "name": "owner_tip",
+      "ok": true,
+      "detail": {
+        "got": "393df311c31d61910f020ac22d059e5ecaea4d24",
+        "want": "393df311c31d61910f020ac22d059e5ecaea4d24"
+      }
+    },
+    {
+      "group": "provenance",
+      "name": "payload_data_gameplay_files_present",
+      "ok": true,
+      "detail": 26
+    },
+    {
+      "group": "provenance",
+      "name": "artifact_source_payload_data_bytes_match",
+      "ok": true,
+      "detail": {
+        "ref": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "matched": 26,
+        "mismatched": 0,
+        "missing": 0
+      }
+    },
+    {
+      "group": "provenance",
+      "name": "release_tag_payload_data_bytes_match",
+      "ok": true,
+      "detail": {
+        "ref": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+        "matched": 26,
+        "mismatched": 0,
+        "missing": 0
+      }
+    },
+    {
+      "group": "provenance",
+      "name": "owner_tip_content_unchanged_excluding_provenance_pins",
+      "ok": true,
+      "detail": {
+        "exact": 1,
+        "source_pin_only_diff": 23,
+        "derived_hash_pin_only_diff": 2,
+        "content_diff": 0,
+        "missing": 0
+      }
+    },
+    {
+      "group": "provenance",
+      "name": "owner_tip_byte_differs_from_packaged_payload",
+      "ok": true,
+      "detail": {
+        "pin_only_diff_total": 25,
+        "exact": 1
+      }
+    },
+    {
+      "group": "bootslice",
+      "name": "host_boot_slice_ok",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "reached_title": true,
+        "final_phase": "title",
+        "ticks": 2482,
+        "trace_hash": "f476557f2ade1144",
+        "trace_lines": 35,
+        "assets_loaded": "12/12",
+        "error": "",
+        "logo_played": true
+      }
+    },
+    {
+      "group": "bootslice",
+      "name": "trace_hash",
+      "ok": true,
+      "detail": {
+        "got": "f476557f2ade1144",
+        "want": "f476557f2ade1144"
+      }
+    },
+    {
+      "group": "bootslice",
+      "name": "ticks",
+      "ok": true,
+      "detail": {
+        "got": 2482,
+        "want": 2482
+      }
+    },
+    {
+      "group": "bootslice",
+      "name": "assets_loaded",
+      "ok": true,
+      "detail": {
+        "got": 12,
+        "want": 12
+      }
+    },
+    {
+      "group": "bootslice",
+      "name": "error_empty",
+      "ok": true,
+      "detail": {
+        "got": "",
+        "want": ""
+      }
+    }
+  ],
+  "facts": {
+    "delivery": {
+      "reports": [
+        {
+          "report": "delivery_a6_final_official_mIkbc6ge.json",
+          "url": "https://gofile.io/d/mIkbc6ge",
+          "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+          "bytes": 2784952320,
+          "md5": "2ff15c6578807a96f54cb398f18ca41a",
+          "verdict": "DELIVERY_DOWNLOAD_PASS",
+          "checks": {
+            "total": 66,
+            "passed": 66,
+            "failed": 0
+          },
+          "elapsed_seconds": 48.51
+        },
+        {
+          "report": "delivery_a6_final_shdjU7So.json",
+          "url": "https://gofile.io/d/shdjU7So",
+          "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+          "bytes": 2784952320,
+          "md5": "2ff15c6578807a96f54cb398f18ca41a",
+          "verdict": "DELIVERY_DOWNLOAD_PASS",
+          "checks": {
+            "total": 66,
+            "passed": 66,
+            "failed": 0
+          },
+          "elapsed_seconds": 56.06
+        }
+      ]
+    },
+    "extract": {
+      "root": "C:\\dgps4-a6\\work\\delivery_a6_finalfresh\\extract\\uroot",
+      "total_files": 422,
+      "manifest": {
+        "schema": "dgps4.prepared-movies.v1",
+        "policy": "uniform720",
+        "videos": 85,
+        "summary": {
+          "inputs": 85,
+          "outputs": 85,
+          "passed": 85,
+          "failed": 0,
+          "actions": {
+            "transcode": 85
+          },
+          "escalated": 0,
+          "input_audio_tracks": 84,
+          "input_bytes": 484012981,
+          "output_bytes": 118386369,
+          "output_ratio": 0.244593,
+          "input_duration_seconds": 354.18329,
+          "output_duration_seconds": 354.183332,
+          "output_resolutions": {
+            "1280x720": 85
+          },
+          "output_video_profiles": {
+            "High@L4.0": 85
+          },
+          "checks": {
+            "probe_ok": 85,
+            "faststart_ok": 85,
+            "decode_ok": 85,
+            "frames_ok": 85,
+            "fps_ok": 85,
+            "duration_ok": 85,
+            "audio_ok": 85,
+            "no_ctts_ok": 85
+          },
+          "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+          "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+          "wall_seconds": 14.341
+        }
+      },
+      "extras_counts": {
+        "analysis": 184,
+        "movies": 86,
+        "data": 43,
+        "assets": 8
+      },
+      "extras_total": 321,
+      "asset_files": 96,
+      "eboot": {
+        "bytes": 6904240,
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "magic": "4f153d1d",
+        "nul_delimited_clean_shader_dir": 1,
+        "host_mangled_shader_dir": 0,
+        "c_drive_tokens": 1,
+        "c_drive_token_excerpt": "ideoOut\u0000drunken_goddess\u0000C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf\u0000mkawd0NA9ts#B#B\u0000aPcyptbOiZs#B#B\u0000m"
+      }
+    },
+    "elf": {
+      "canonical": {
+        "path": "C:\\dgps4-a6\\work\\elf_a1b86d9f.elf",
+        "bytes": 8561560,
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "magic": "7f454c46",
+        "clean_nul_shader_dir": 1,
+        "clean_token_offset": "0x5459b5",
+        "host_mangled_shader_dir": 0,
+        "program_files_tokens": 0,
+        "c_drive_tokens": 0,
+        "d_drive_tokens": 0
+      },
+      "rejected_interim_elfs": [
+        {
+          "path": "C:\\dgps4-a6\\work\\elf_be81fbd2.elf",
+          "bytes": 8424520,
+          "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+          "known_rejected_label": "interim upload 14681c9e ELF",
+          "host_mangled_shader_dir": 1,
+          "host_mangled_offset": "0x531030",
+          "clean_nul_shader_dir": 0
+        },
+        {
+          "path": "C:\\dgps4-a6\\work\\elf_d6942f9a.elf",
+          "bytes": 7950664,
+          "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+          "known_rejected_label": "user-reported gofile interim 6c411665 ELF",
+          "host_mangled_shader_dir": 1,
+          "host_mangled_offset": "0x4d892b",
+          "clean_nul_shader_dir": 0
+        }
+      ]
+    },
+    "provenance": {
+      "resolved": {
+        "source_ref": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "tag": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+        "owner_tip": "393df311c31d61910f020ac22d059e5ecaea4d24"
+      },
+      "payload_data_gameplay_files": 26,
+      "artifact_source_match": {
+        "ref": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "matched": 26,
+        "mismatched": 0,
+        "missing": 0
+      },
+      "release_tag_match": {
+        "ref": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+        "matched": 26,
+        "mismatched": 0,
+        "missing": 0
+      },
+      "owner_tip_vs_payload": {
+        "ref": "393df311c31d61910f020ac22d059e5ecaea4d24",
+        "exact": 1,
+        "source_pin_only_diff": 23,
+        "derived_hash_pin_only_diff": 2,
+        "pin_only_diff_total": 25,
+        "content_diff": 0,
+        "missing": 0,
+        "content_diff_files": [],
+        "pin_diff_files": [
+          "data/gameplay/asset_census.json",
+          "data/gameplay/audio_metadata.json",
+          "data/gameplay/bar_rules.json",
+          "data/gameplay/chobi_assets.json",
+          "data/gameplay/config.json",
+          "data/gameplay/curves.json",
+          "data/gameplay/decks.json",
+          "data/gameplay/diagnostics.json",
+          "data/gameplay/drinks.json",
+          "data/gameplay/fam_animations.json",
+          "data/gameplay/fam_mouth_table.json",
+          "data/gameplay/fam_rules.json",
+          "data/gameplay/index.json",
+          "data/gameplay/level_looks.json",
+          "data/gameplay/levels.json",
+          "data/gameplay/localization_keys.json",
+          "data/gameplay/nega_pulse.json",
+          "data/gameplay/scoring.json",
+          "data/gameplay/script_metadata.json",
+          "data/gameplay/search_mode.json",
+          "data/gameplay/skill_items.json",
+          "data/gameplay/souls.json",
+          "data/gameplay/text.json",
+          "data/gameplay/tips.json",
+          "data/gameplay/ui_metadata.json"
+        ]
+      }
+    },
+    "bootslice": {
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "trace_hash": "f476557f2ade1144",
+      "trace_lines": 35,
+      "assets_loaded": "12/12",
+      "error": "",
+      "logo_played": true
+    }
+  }
+}

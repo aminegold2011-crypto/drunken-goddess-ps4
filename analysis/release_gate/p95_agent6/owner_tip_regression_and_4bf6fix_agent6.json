@@ -1,0 +1,176 @@
+{
+  "schema": "dgps4.p95.agent6.owner-tip-regression-check/1",
+  "generated_utc": "2027-01-01T02:05:11Z",
+  "tree_393df311": {
+    "commit": "393df311c31d61910f020ac22d059e5ecaea4d24",
+    "note": "superseded by owner commits ef073ce9 + 4bf6eace; verified from clean worktree wt_p95_393 / staging on 2027-01-01",
+    "host_build_ctest": {
+      "build_tail": [
+        "Errors while running CTest",
+        "Exception: .\\scripts\\build_host.ps1:84",
+        "Line |",
+        "  84 |          throw \"CTest failed with exit code $LASTEXITCODE\"",
+        "     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "     | CTest failed with exit code 8",
+        "",
+        "[exit_code=1]"
+      ],
+      "ctest_useful_lines": [
+        "FAIL ./tests/test_bar_runtime.cpp:247: mutation target not found in config: \"censusSha256\":\"abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba\"",
+        "99% tests passed, 1 tests failed out of 198",
+        "Total Test time (real) = 158.20 sec",
+        "The following tests FAILED:",
+        "95 - dg_bar_runtime_tests (Failed)",
+        "84 |          throw \"CTest failed with exit code $LASTEXITCODE\"",
+        "| CTest failed with exit code 8"
+      ],
+      "ctest_exit": 8,
+      "ctest_passed": 197,
+      "ctest_total": 198,
+      "failing_test": "dg_bar_runtime_tests (#95): tests/test_bar_runtime.cpp:247 mutation target not found: \"censusSha256\":\"abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba\" (hardcoded stale pin in test at line ~496 vs refreshed data/gameplay/config.json source.censusSha256=bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576)"
+    },
+    "compile_gameplay_data_unittest": {
+      "exit": 1,
+      "ran": 22,
+      "failed": 4,
+      "failed_tests": [
+        "FAIL: test_envelopes_and_source_hashes (tests.assets.test_compile_gameplay_data.CompileOutputTests.test_envelopes_and_source_hashes)",
+        "FAIL: test_fragment_entries_match_payloads_and_index (tests.assets.test_compile_gameplay_data.CompileOutputTests.test_fragment_entries_match_payloads_and_index)",
+        "FAIL: test_index_matches_payloads_and_sources (tests.assets.test_compile_gameplay_data.CompileOutputTests.test_index_matches_payloads_and_sources)",
+        "FAIL: test_build_manifest_with_real_payloads (tests.assets.test_compile_gameplay_data.FragmentAndManifestTests.test_build_manifest_with_real_payloads)",
+        "FAILED (failures=4)"
+      ],
+      "log_local_path": "C:\\dgps4-a6\\work\\evidence_p95_a6\\owner393_compile_gameplay_data_tests.log"
+    }
+  },
+  "tree_4bf6eace": {
+    "commit": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "changes_vs_393": [
+      "tests/test_bar_runtime.cpp pin updated to bd61f6a7...",
+      "tests/assets/test_compile_gameplay_data.py pins updated",
+      "docs/ps4/release_signoff.md + reconciliation/docs pins + reports/tasks/p95.md added"
+    ],
+    "runtime_source_changed_vs_5ad3c14a": false,
+    "host_build_ctest": {
+      "exit": 0,
+      "useful_lines": [
+        "100% tests passed, 0 tests failed out of 198",
+        "Total Test time (real) =  92.06 sec",
+        "host build complete: C:\\dgps4-a6\\work\\build_p95_a6_393 (Release, C++20)"
+      ],
+      "log_local_path": "C:\\dgps4-a6\\work\\a6_owner4bf_build.log"
+    },
+    "compile_gameplay_data_unittest": {
+      "exit": 0,
+      "useful_lines": [
+        "Ran 22 tests in 6.379s",
+        "OK"
+      ],
+      "log_local_path": "C:\\dgps4-a6\\work\\a6_owner4bf_gameplay_tests.log"
+    },
+    "truth_gate": {
+      "exit": 3,
+      "status": "pending",
+      "doc_counts": {
+        "pass": 0,
+        "pending": 12,
+        "fail": 0,
+        "unknown": 0
+      },
+      "truth_errors": [],
+      "warnings": 0,
+      "static_marker_all_full": true,
+      "static_marker_all_covered": true,
+      "json_sha256": "99ef5bc5154817074e5c5a78f1fd73450e10ac948b4ce05ac60059637820f5a4"
+    },
+    "verify_p29": {
+      "exit": 2,
+      "overall": "FAIL",
+      "summary": {
+        "PASS": 5,
+        "FAIL": 1,
+        "PENDING": 0,
+        "SKIP": 0,
+        "BLOCKED": 0
+      },
+      "failing_items": [
+        {
+          "id": "STALE-10",
+          "file": "docs/ps4/release_signoff.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "reference src/ps4_app/ps4_entry.cpp and --full-startup",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/release_signoff.md:78 (owners p29)",
+          "hit": {
+            "line": 78,
+            "text": "`startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The"
+          }
+        },
+        {
+          "id": "STALE-11",
+          "file": "docs/ps4/release_signoff.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "--full-startup is required for release sign-off; skeleton is bring-up only",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/release_signoff.md:57 (owners p29)",
+          "hit": {
+            "line": 57,
+            "text": "| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned | - |"
+          }
+        },
+        {
+          "id": "STALE-13",
+          "file": "docs/ps4/runtime_constraints.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "original UE 5.8 shipping build, faithful reconstruction",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/runtime_constraints.md:10 (owners p29)",
+          "hit": {
+            "line": 10,
+            "text": "Target: Clean-room PS4 port baseline for **Drunken Goddess Reflux** (original Windows"
+          }
+        }
+      ]
+    },
+    "reconcile_release_gaps_agent11_check": {
+      "exit": 0,
+      "log_local_path": "C:\\dgps4-a6\\work\\evidence_p95_a6\\reconcile_owner4bf6eace.log"
+    },
+    "agent58_tool": {
+      "evidence_checks": {
+        "passed": 44,
+        "total": 46,
+        "failed_ids": [
+          "signoff_required_truth_statements_present",
+          "signoff_zero_real_console_evidence_inventory"
+        ]
+      },
+      "truth_audit": {
+        "verdict": {
+          "truthful_pending": false,
+          "release_signoff_allowed": false,
+          "hardware_gates_pass": 0,
+          "hardware_gates_pending": 12,
+          "hardware_gates_fail": 0,
+          "real_console_evidence_found": true,
+          "summary": "ALL 12 HARDWARE GATES PENDING - no physical PS4 console evidence; table, record placeholders and statements are truthful; offline evaluator checks only"
+        },
+        "checks_summary": {
+          "total": 4,
+          "passed": 2,
+          "failed": [
+            "signoff_required_truth_statements_present",
+            "signoff_zero_real_console_evidence_inventory"
+          ]
+        }
+      },
+      "note": "tool-harness false negatives: expects exact phrase 'No physical PS4 hardware run has been executed yet.' while doc says 'No physical PS4 hardware run has been executed.'; evidence inventory counts non-console release-gate evidence_manifest.json and p31 template manifest as console evidence (all 12 gates remain PENDING, truth gate truth_errors=0)"
+    }
+  }
+}

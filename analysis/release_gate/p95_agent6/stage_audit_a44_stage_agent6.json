@@ -1,0 +1,763 @@
+{
+  "schema": "dgps4.p93.agent6.runtime-merge-audit/1",
+  "generated_utc": "2027-01-01T00:52:36Z",
+  "verdict": "PASS",
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "boot",
+      "name": "boot.analysis/gameplay/blueprint_probe.json",
+      "ok": true,
+      "detail": {
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      }
+    },
+    {
+      "group": "boot",
+      "name": "boot.analysis/gameplay/extracted/event_scripts/title.json",
+      "ok": true,
+      "detail": {
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      }
+    },
+    {
+      "group": "boot",
+      "name": "boot.analysis/video/video_inventory.json",
+      "ok": true,
+      "detail": {
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      }
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.analysis/video/prepared_movies_manifest.json.pinned_sha256",
+      "ok": true,
+      "detail": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "pinned": true
+      }
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.movies/prepared_movies_manifest.json.pinned_sha256",
+      "ok": true,
+      "detail": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "pinned": true
+      }
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.movies/prepared_movies_manifest.json.identical_to_first_copy",
+      "ok": true,
+      "detail": "copies must be byte-identical"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.assets/prepared_movies_manifest.json.pinned_sha256",
+      "ok": true,
+      "detail": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "pinned": true
+      }
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.assets/prepared_movies_manifest.json.identical_to_first_copy",
+      "ok": true,
+      "detail": "copies must be byte-identical"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.semantics_uniform720",
+      "ok": true,
+      "detail": {
+        "schema": "dgps4.prepared-movies.v1",
+        "policy": "uniform720",
+        "videos": 85,
+        "output_bytes": 118386369,
+        "pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+      }
+    },
+    {
+      "group": "movies",
+      "name": "movies.payloads_match_manifest",
+      "ok": true,
+      "detail": {
+        "checked": 85,
+        "total_bytes": 118386369,
+        "expected_total_bytes": 118386369,
+        "bad": [],
+        "bad_count": 0
+      }
+    },
+    {
+      "group": "shaders",
+      "name": "shaders.exact_file_set",
+      "ok": true,
+      "detail": {
+        "got": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "want": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ]
+      }
+    },
+    {
+      "group": "shaders",
+      "name": "shaders.sb_hashes",
+      "ok": true,
+      "detail": "7 shader blobs match pins"
+    },
+    {
+      "group": "p86",
+      "name": "p86.bundle_manifest_entries",
+      "ok": true,
+      "detail": "entries=2681"
+    },
+    {
+      "group": "p86",
+      "name": "p86.inputs_21",
+      "ok": true,
+      "detail": {
+        "expected": 21,
+        "found": 21,
+        "source_pinned_19": 19,
+        "generated_aggregates_deferred": [
+          "data/ui/font_atlas",
+          "data/ui/layouts"
+        ],
+        "bad": [],
+        "bad_count": 0
+      }
+    },
+    {
+      "group": "p86",
+      "name": "p86.scoring_anchor",
+      "ok": true,
+      "detail": {
+        "pack": "data",
+        "offset": 2836320,
+        "size": 951,
+        "extracted_bytes": 4235,
+        "extracted_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea"
+      }
+    },
+    {
+      "group": "p86",
+      "name": "p86.scoring_semantics",
+      "ok": true,
+      "detail": {
+        "schema": "dgps4.gameplay.scoring/1",
+        "counts": {
+          "characters": 2,
+          "maxLevel": 20,
+          "minLevel": 1,
+          "playerLevelRows": 20,
+          "totalXpToLevelHard": 1934,
+          "totalXpToLevelNormal": 1372
+        },
+        "rows": 20,
+        "rowCount": 20,
+        "asset": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus"
+      }
+    },
+    {
+      "group": "shape",
+      "name": "shape.stage_file_counts",
+      "ok": true,
+      "detail": {
+        "mode": "stage",
+        "files_excl_pkg_gp4": 423,
+        "expected": 423,
+        "subdirs": {
+          "analysis": 184,
+          "movies": 86,
+          "data": 43,
+          "assets": 104,
+          "sce_sys": 3,
+          "sce_module": 2
+        },
+        "expected_subdirs": {
+          "analysis": 184,
+          "movies": 86,
+          "data": 43,
+          "assets": 104,
+          "sce_sys": 3,
+          "sce_module": 2
+        },
+        "top_level_files": 1
+      }
+    },
+    {
+      "group": "eboot",
+      "name": "eboot.fself_magic",
+      "ok": true,
+      "detail": "4f153d1d"
+    },
+    {
+      "group": "eboot",
+      "name": "eboot.not_known_bad_sha256",
+      "ok": true,
+      "detail": "not in forbidden prefix list"
+    },
+    {
+      "group": "eboot",
+      "name": "eboot.shader_dir.clean_default_present",
+      "ok": true,
+      "detail": "count(/app0/assets/shaders)=1"
+    },
+    {
+      "group": "eboot",
+      "name": "eboot.shader_dir.no_host_mangled_path",
+      "ok": true,
+      "detail": "no C:/Program Files/Git in eboot"
+    },
+    {
+      "group": "eboot",
+      "name": "eboot.no_host_drive_paths",
+      "ok": true,
+      "detail": "none (build-host C:/dgps4-* metadata ignored)"
+    },
+    {
+      "group": "eboot",
+      "name": "eboot.runtime_markers",
+      "ok": true,
+      "detail": {
+        "counts": {
+          "RuntimeEngine": 4,
+          "prepared_movies_manifest": 6,
+          "clear.frag.sb": 1
+        },
+        "missing": []
+      }
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.render_ps4_gnm",
+      "ok": true,
+      "detail": "ON"
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.split_release_0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.packaging_ok",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.extra_file_count",
+      "ok": true,
+      "detail": {
+        "extra_file_count": "321",
+        "expected": 321
+      }
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.prepared_movies_manifest_pin",
+      "ok": true,
+      "detail": {
+        "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      }
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.eboot_anchor_matches",
+      "ok": true,
+      "detail": {
+        "build_info": {
+          "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+          "eboot_bytes": "6904240"
+        },
+        "computed": {
+          "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+          "eboot_bytes": 6904240
+        }
+      }
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.elf_sha_not_known_bad",
+      "ok": true,
+      "detail": {
+        "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "diagnosis": null
+      }
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.elf_sha_not_stale_source",
+      "ok": true,
+      "detail": {
+        "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "diagnosis": "not a known stale-source ELF"
+      }
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.elf_bytes_sane",
+      "ok": true,
+      "detail": {
+        "elf_bytes": "8561560"
+      }
+    },
+    {
+      "group": "build_info",
+      "name": "build_info.elf_file_matches_anchor",
+      "ok": true,
+      "detail": {
+        "elf_file_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "build_info_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+      }
+    },
+    {
+      "group": "elf",
+      "name": "elf.magic",
+      "ok": true,
+      "detail": "7f454c46"
+    },
+    {
+      "group": "elf",
+      "name": "elf.class64",
+      "ok": true,
+      "detail": "ei_class=2"
+    },
+    {
+      "group": "elf",
+      "name": "elf.not_known_bad_sha256",
+      "ok": true,
+      "detail": "not in denylist"
+    },
+    {
+      "group": "elf",
+      "name": "elf.not_known_stale_source_sha256",
+      "ok": true,
+      "detail": "not a stale-source ELF"
+    },
+    {
+      "group": "elf",
+      "name": "elf.shader_dir.clean_default_present",
+      "ok": true,
+      "detail": "count(/app0/assets/shaders)=1"
+    },
+    {
+      "group": "elf",
+      "name": "elf.shader_dir.no_host_mangled_path",
+      "ok": true,
+      "detail": "no C:/Program Files/Git in ELF"
+    },
+    {
+      "group": "elf",
+      "name": "elf.no_host_drive_paths",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "group": "elf",
+      "name": "elf.runtime_markers",
+      "ok": true,
+      "detail": {
+        "counts": {
+          "RuntimeEngine": 101,
+          "runtime_entry_flow": 1,
+          "runtime_state_telemetry": 1,
+          "scoring_recovered": 2,
+          "dispatchEntryFlowInput": 1,
+          "prepared_movies_manifest": 6,
+          "clear.frag.sb": 1,
+          "DG_PS4_SHADER_DIR": 1
+        },
+        "missing": []
+      }
+    },
+    {
+      "group": "elf",
+      "name": "elf.minimum_payload_size",
+      "ok": true,
+      "detail": {
+        "bytes": 8561560,
+        "minimum": 1000000
+      }
+    },
+    {
+      "group": "elf",
+      "name": "elf.known_identity_bytes",
+      "ok": true,
+      "detail": {
+        "bytes": 8561560,
+        "expected": 8561560
+      }
+    }
+  ],
+  "observations": [
+    "build-info ELF is canonical candidate a1b86d9f: p95+p87 5ad3c14a clean-shader ELF (agent-44 preferred: p86 3249452b + p20 48388701 + p90 + p87)",
+    "build-info.txt has no shader_manifest_sha256 line; 7 shader blobs are verified by pinned per-file sha256/bytes",
+    "ELF is canonical candidate a1b86d9f: p95+p87 5ad3c14a clean-shader ELF (agent-44 preferred: p86 3249452b + p20 48388701 + p90 + p87)"
+  ],
+  "evidence": {
+    "root": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\stage",
+    "boot_files": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "exists": true,
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "ok": true
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "exists": true,
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "ok": true
+      },
+      "analysis/video/video_inventory.json": {
+        "exists": true,
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "ok": true
+      }
+    },
+    "movie_manifest": {
+      "copies": {
+        "analysis/video/prepared_movies_manifest.json": {
+          "exists": true,
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "pinned": true
+        },
+        "movies/prepared_movies_manifest.json": {
+          "exists": true,
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "pinned": true
+        },
+        "assets/prepared_movies_manifest.json": {
+          "exists": true,
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "pinned": true
+        }
+      },
+      "semantics_ok": true,
+      "videos": 85,
+      "output_bytes": 118386369
+    },
+    "shaders": {
+      "shader_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\stage\\assets\\shaders"
+    },
+    "p86": {
+      "inputs": {
+        "gameplay/scoring": {
+          "pack": "data",
+          "offset": 2836320,
+          "size": 951,
+          "raw_size": 4235,
+          "codec": "zlib",
+          "extracted_bytes": 4235,
+          "extracted_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+          "manifest_match": true
+        },
+        "gameplay/config": {
+          "pack": "core",
+          "offset": 943488,
+          "size": 8675,
+          "raw_size": 8675,
+          "codec": "none",
+          "extracted_bytes": 8675,
+          "extracted_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+          "manifest_match": true
+        },
+        "gameplay/levels": {
+          "pack": "data",
+          "offset": 2758272,
+          "size": 2087,
+          "raw_size": 31352,
+          "codec": "zlib",
+          "extracted_bytes": 31352,
+          "extracted_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+          "manifest_match": true
+        },
+        "gameplay/drinks": {
+          "pack": "data",
+          "offset": 2749728,
+          "size": 987,
+          "raw_size": 9456,
+          "codec": "zlib",
+          "extracted_bytes": 9456,
+          "extracted_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+          "manifest_match": true
+        },
+        "gameplay/fam_rules": {
+          "pack": "data",
+          "offset": 2755408,
+          "size": 2220,
+          "raw_size": 30122,
+          "codec": "zlib",
+          "extracted_bytes": 30122,
+          "extracted_sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+          "manifest_match": true
+        },
+        "gameplay/skill_items": {
+          "pack": "data",
+          "offset": 2875056,
+          "size": 3662,
+          "raw_size": 55156,
+          "codec": "zlib",
+          "extracted_bytes": 55156,
+          "extracted_sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+          "manifest_match": true
+        },
+        "gameplay/souls": {
+          "pack": "data",
+          "offset": 2878720,
+          "size": 3933,
+          "raw_size": 72380,
+          "codec": "zlib",
+          "extracted_bytes": 72380,
+          "extracted_sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+          "manifest_match": true
+        },
+        "gameplay/bar_rules": {
+          "pack": "data",
+          "offset": 2732272,
+          "size": 1342,
+          "raw_size": 5404,
+          "codec": "zlib",
+          "extracted_bytes": 5404,
+          "extracted_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+          "manifest_match": true
+        },
+        "gameplay/search_mode": {
+          "pack": "data",
+          "offset": 2873200,
+          "size": 1850,
+          "raw_size": 13958,
+          "codec": "zlib",
+          "extracted_bytes": 13958,
+          "extracted_sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+          "manifest_match": true
+        },
+        "gameplay/decks": {
+          "pack": "data",
+          "offset": 2735008,
+          "size": 512,
+          "raw_size": 1624,
+          "codec": "zlib",
+          "extracted_bytes": 1624,
+          "extracted_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+          "manifest_match": true
+        },
+        "gameplay/text": {
+          "pack": "data",
+          "offset": 2882656,
+          "size": 478177,
+          "raw_size": 1500726,
+          "codec": "zlib",
+          "extracted_bytes": 1500726,
+          "extracted_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+          "manifest_match": true
+        },
+        "gameplay/curves": {
+          "pack": "data",
+          "offset": 2734224,
+          "size": 776,
+          "raw_size": 4320,
+          "codec": "zlib",
+          "extracted_bytes": 4320,
+          "extracted_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+          "manifest_match": true
+        },
+        "gameplay/localization_keys": {
+          "pack": "data",
+          "offset": 2760368,
+          "size": 6509,
+          "raw_size": 101397,
+          "codec": "zlib",
+          "extracted_bytes": 101397,
+          "extracted_sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+          "manifest_match": true
+        },
+        "gameplay/asset_census": {
+          "pack": "data",
+          "offset": 2660960,
+          "size": 27535,
+          "raw_size": 450339,
+          "codec": "zlib",
+          "extracted_bytes": 450339,
+          "extracted_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+          "manifest_match": true
+        },
+        "data/config/boot_config": {
+          "pack": "core",
+          "offset": 496,
+          "size": 43321,
+          "raw_size": 43321,
+          "codec": "none",
+          "extracted_bytes": 43321,
+          "extracted_sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+          "manifest_match": true
+        },
+        "data/config/save_schema": {
+          "pack": "core",
+          "offset": 299392,
+          "size": 49914,
+          "raw_size": 49914,
+          "codec": "none",
+          "extracted_bytes": 49914,
+          "extracted_sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7",
+          "manifest_match": true
+        },
+        "data/config/input_map": {
+          "pack": "core",
+          "offset": 43824,
+          "size": 255568,
+          "raw_size": 255568,
+          "codec": "none",
+          "extracted_bytes": 255568,
+          "extracted_sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b",
+          "manifest_match": true
+        },
+        "data/config/audio_cues": {
+          "pack": "data",
+          "offset": 156528,
+          "size": 29159,
+          "raw_size": 416091,
+          "codec": "zlib",
+          "extracted_bytes": 416091,
+          "extracted_sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730",
+          "manifest_match": true
+        },
+        "data/config/replay_version": {
+          "pack": "data",
+          "offset": 185696,
+          "size": 3480,
+          "raw_size": 13496,
+          "codec": "zlib",
+          "extracted_bytes": 13496,
+          "extracted_sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358",
+          "manifest_match": true
+        },
+        "data/ui/font_atlas": {
+          "pack": "data",
+          "offset": 1357664,
+          "size": 1071421,
+          "raw_size": 4096679,
+          "codec": "zlib",
+          "extracted_bytes": 4096679,
+          "extracted_sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+          "manifest_match": true
+        },
+        "data/ui/layouts": {
+          "pack": "data",
+          "offset": 2429088,
+          "size": 231860,
+          "raw_size": 3329236,
+          "codec": "zlib",
+          "extracted_bytes": 3329236,
+          "extracted_sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+          "manifest_match": true
+        }
+      },
+      "scoring": {
+        "anchor_ok": true,
+        "semantics": {
+          "schema": "dgps4.gameplay.scoring/1",
+          "counts": {
+            "characters": 2,
+            "maxLevel": 20,
+            "minLevel": 1,
+            "playerLevelRows": 20,
+            "totalXpToLevelHard": 1934,
+            "totalXpToLevelNormal": 1372
+          },
+          "rows": 20,
+          "rowCount": 20,
+          "asset": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus"
+        }
+      }
+    },
+    "shape": {
+      "mode": "stage",
+      "total_excl_pkg_gp4": 423,
+      "subdirs": {
+        "analysis": 184,
+        "movies": 86,
+        "data": 43,
+        "assets": 104,
+        "sce_sys": 3,
+        "sce_module": 2
+      }
+    },
+    "eboot": {
+      "label": "eboot.bin",
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "host_path_hits": [],
+      "marker_counts": {
+        "RuntimeEngine": 4,
+        "prepared_movies_manifest": 6,
+        "clear.frag.sb": 1
+      }
+    },
+    "build_info": {
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "elf_bytes": "8561560",
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "eboot_bytes": "6904240",
+      "render_ps4_gnm": "ON",
+      "split_release": "0",
+      "packaging": "ok",
+      "extra_file_count": "321",
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "elf": {
+      "label": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "host_path_hits": [],
+      "marker_counts": {
+        "RuntimeEngine": 101,
+        "runtime_entry_flow": 1,
+        "runtime_state_telemetry": 1,
+        "scoring_recovered": 2,
+        "dispatchEntryFlowInput": 1,
+        "prepared_movies_manifest": 6,
+        "clear.frag.sb": 1,
+        "DG_PS4_SHADER_DIR": 1
+      },
+      "canonical_label": "p95+p87 5ad3c14a clean-shader ELF (agent-44 preferred: p86 3249452b + p20 48388701 + p90 + p87)",
+      "stale_source": null
+    },
+    "mode": "artifact"
+  }
+}
