@@ -28,7 +28,12 @@ ADDCOIN = EVID / "addcoinbattlewin_cfg_digest.json"
 SCAN = EVID / "scan_reward_item_refs.json"
 EXE_SEARCH = EVID / "exe_string_search.json"
 
-PROBE_SHA256 = "d61d3ba252085f37d2e95c53051c7c10e744280d72d75e002aad8613bd2255c6"
+# SHA-256 of the committed LF-normalized probe blob (250,855 B). Agent-46's
+# report pins d61d3ba2... (253,265 B), which is the pre-commit CRLF generation
+# bytes; .gitattributes (* text=auto eol=lf) normalizes the committed file, so
+# digests are regenerated from this LF blob and the tool now writes LF bytes on
+# every platform (agent-22 integration review fix).
+PROBE_SHA256 = "6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334"
 
 
 def run_tool(args):

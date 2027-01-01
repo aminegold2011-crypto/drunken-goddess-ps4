@@ -452,7 +452,9 @@ def main() -> int:
     report['key_statement_raw'] = {str(o): flow.stmts[o][:1100] for o in key_offsets}
     text = json.dumps(report, indent=1, ensure_ascii=False, sort_keys=False)
     if args.out:
-        open(args.out, 'w', encoding='utf-8').write(text + '\n')
+        # LF on every platform: committed evidence is normalized by
+        # .gitattributes (* text=auto eol=lf) and pinned byte-for-byte.
+        open(args.out, 'w', encoding='utf-8', newline='\n').write(text + '\n')
     if args.md:
         L = ['# GA_MainGameState_BustBartender ubergraph digest (fix12 agent-46)', '',
              '- probe sha256: `%s`' % flow.probe_sha256,
@@ -491,7 +493,7 @@ def main() -> int:
                 L.append('- latent @%d -> resume@%d after `%s` (via %s)' % (
                     lr['offset'], lr['resume'], ' ; '.join(lr['tokens']), lr['via']))
             L.append('')
-        open(args.md, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+        open(args.md, 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
     print('asset=%s stmts=%d functions=%d roots=%d' % (report['asset'], len(flow.stmts), len(flow.fn_entry), len(roots)))
     return 0
 
