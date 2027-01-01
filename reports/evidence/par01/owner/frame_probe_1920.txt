@@ -1,0 +1,11 @@
+config viewport=1920x1080 allow_missing_assets=false language=en skip_splash=true overlay_callback=empty(EngineSoftwareQuadSink)
+initialize ok=1 ms=13085.098 err=
+  assets_mounted=1 entries=2681 font_atlas=1 texture_lib=1 overlay_real_assets=1 ui=1 screens=18 scenarios=28 rules=72 story=1 scripts=126 audio=1 cues=100 video=1 movies=85 input=1 persist=1 notes=0
+start ok=1 ms=179.362 err=
+  boot_slice_ok=1 reached_title=1 boot_phase=title boot_ticks=2482 boot_language=en boot_logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4 boot_error=phase=title ui_scenario=title_default ui_stack_depth=1 top_asset=WB_Title
+  frames_after_start=0 overlay_callback_frames=0 overlay_rendered_frames=0 overlay_draw_calls=0
+tick 1 ok=1 ms=112.506 state=title frames=1 elapsed_s=0.0167 | own_renderOverlay ok=1 ms=111.389 draws=131 fnv1a64=53c3b5e0b57c33fb nonbg=1068584/2073600 mean_luma=28.866 err= | engine_default overlay_rendered_frames=2 overlay_draw_calls=262
+  wrote_first_frame=1 path=C:/dgps4-a3/work/par01_owner/probe/out_1920/first_title_frame_1920x1080.ppm
+tick 2 ok=1 ms=107.868 state=title frames=2 elapsed_s=0.0333 | own_renderOverlay ok=1 ms=111.814 draws=131 fnv1a64=53c3b5e0b57c33fb nonbg=1068584/2073600 mean_luma=28.866 err= | engine_default overlay_rendered_frames=4 overlay_draw_calls=524
+tick 3 ok=1 ms=107.908 state=title frames=3 elapsed_s=0.0500 | own_renderOverlay ok=1 ms=111.340 draws=131 fnv1a64=53c3b5e0b57c33fb nonbg=1068584/2073600 mean_luma=28.866 err= | engine_default overlay_rendered_frames=6 overlay_draw_calls=786
+shutdown ms=135.888 initialized=0 running=0 shutdown=1

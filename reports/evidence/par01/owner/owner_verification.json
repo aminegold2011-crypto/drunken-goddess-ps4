@@ -1,0 +1,351 @@
+{
+  "schema": "dgps4.par01.owner_verification/1",
+  "owner": "agent-3",
+  "task": "par01",
+  "date_utc": "2027-01-01",
+  "candidate_pins": {
+    "p95_branch": "origin/agent-2/p95",
+    "p95_head": "a520f1f10b4615923f5560f90e2937974afea171",
+    "p95_previous_head": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "p93_branch": "origin/agent-51/p93",
+    "p93_head": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "origin_main_stale": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+    "canonical_build_source": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "owner_worktree": "work/wt_par01_cand (detached at a520f1f1)",
+    "owner_host_build": "work/build_par01_owner (CMake Ninja, MinGW C:/mingw64/bin/c++.exe, Release, DG_BUILD_TESTS=OFF, video OFF, GNM OFF)"
+  },
+  "artifact_pins": {
+    "canonical_pkg": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "source": "https://gofile.io/d/mIkbc6ge"
+    },
+    "interim_pkg": {
+      "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+      "bytes": 2783248384,
+      "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+      "source": "https://gofile.io/d/izfkEH6A",
+      "status": "stale interim TEST-ONLY, superseded by canonical"
+    },
+    "canonical_eboot": {
+      "path": "uroot/eboot.bin",
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    "canonical_elf": {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    "extracted_uroot": {
+      "path": "work/par01_owner/uroot_extract/uroot",
+      "files": 422,
+      "bytes": 2762823233
+    },
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      },
+      "analysis/video/video_inventory.json": {
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      },
+      "data/config/boot_config.json": {
+        "bytes": 43321,
+        "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+      }
+    },
+    "movies_manifest_canonical": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "copies": [
+        "movies/prepared_movies_manifest.json",
+        "assets/prepared_movies_manifest.json",
+        "analysis/video/prepared_movies_manifest.json"
+      ]
+    },
+    "movies_manifest_tracked_stale": {
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    }
+  },
+  "original_pins": {
+    "shipping_exe": {
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "launcher": {
+      "bytes": 736048,
+      "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"
+    },
+    "pak": {
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "ucas": {
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "utoc": {
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    "global_ucas": {
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+    },
+    "global_utoc": {
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    },
+    "cache_files": 108
+  },
+  "owner_checks": {
+    "pkg_validate": {
+      "tool": "PkgTool.Core.exe",
+      "rc": 0,
+      "checks": "28 OK / 0 FAIL (hashes, PKG header digest/signature, debug RIF signature)"
+    },
+    "pkg_listentries": {
+      "rc": 0,
+      "note": "14 header entries incl. PARAM_SFO 0x434 and ICON0_PNG 0x954D"
+    },
+    "pkg_extract": {
+      "rc": 0,
+      "files": 422,
+      "bytes": 2762823233
+    },
+    "package_report_crosscheck": {
+      "package_report_entries": 423,
+      "verified_exact_size_sha256": 421,
+      "mismatch": 0,
+      "not_extracted_header_only": [
+        "sce_sys/icon0.png",
+        "sce_sys/param.sfo"
+      ],
+      "extracted_extra": "sce_sys/keystone"
+    },
+    "extras_verified": {
+      "files": 321,
+      "bytes": 191388946,
+      "mismatch": 0
+    },
+    "eboot_string_scan": {
+      "app0_shaders_string": "/app0/assets/shaders @ 0x5452f5 (1x)",
+      "git_bash_path_hits": 0,
+      "benign_build_host_path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf @ 0x65c1ac"
+    },
+    "verify_boot_evidence": {
+      "cmd": "python tools/verify_boot_evidence.py --original C:\\dgps4-cache\\original",
+      "rc": 0,
+      "result": "PASS checks: 366"
+    },
+    "dg_boot_slice_cli_sha256": "16c1c2dc2d5eb3c84bd5b4c9a429e2936ed310bcef377fea1ee42c26ed45c128",
+    "boot_slice_positive": {
+      "rc": 0,
+      "cmd": "dg_boot_slice_cli.exe --repo-root work/wt_par01_cand --output-dir work/par01_owner/pos --fresh --skip-splash --system-language en --verify-golden tests/bootslice/golden/boot_slice_golden.txt",
+      "result": "ok=true reached_title=true final_phase=title ticks=2482 trace_lines=35 trace_hash=f476557f2ade1144 assets_loaded=12/12 logo_played=true save_writes=2 golden_verified=319 keys",
+      "trace_txt_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+      "golden_txt_sha256": "1f09f5741bde71fd57808d56f97a117dde9b5980a3602e9b94fb7f364c3467de",
+      "golden_matches_repo": true,
+      "summary_save_mode": "persistence (standalone CLI writes work/par01_owner/pos/save; RuntimeEngine PS4 path forces use_persistence_save=false/write_outputs=false)",
+      "trace_cited_in_boot_slice_trace_txt": true
+    },
+    "negative_controls": {
+      "baseline": {
+        "rc": 0,
+        "ok": "true",
+        "reached_title": "true",
+        "final_phase": "title",
+        "ticks": "2482",
+        "trace_hash": "f476557f2ade1144",
+        "trace_file_sha16": "1e64558cd25f5af6",
+        "assets_loaded": "12/12",
+        "error_code": "",
+        "error": ""
+      },
+      "minus_blueprint_probe": {
+        "rc": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "1",
+        "trace_hash": "8aa089cfd8f274bd",
+        "trace_file_sha16": "2d19630483d0700a",
+        "assets_loaded": "0/12",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: Boot.umap"
+      },
+      "minus_title_json": {
+        "rc": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "1",
+        "trace_hash": "7a16c07247bdba74",
+        "trace_file_sha16": "ca531ebf58d8708f",
+        "assets_loaded": "0/12",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: CS_Title_NewGame"
+      },
+      "minus_video_inventory": {
+        "rc": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "48",
+        "trace_hash": "9941fedd491c5db0",
+        "trace_file_sha16": "499081a250831d0e",
+        "assets_loaded": "12/12",
+        "error_code": "MediaPlaybackFailed",
+        "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a3/work/par01_owner/neg_runs/minus_video_inventory/root/analysis/video/video_inventory.json"
+      },
+      "minus_all3_pins": {
+        "rc": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "1",
+        "trace_hash": "8aa089cfd8f274bd",
+        "trace_file_sha16": "2d19630483d0700a",
+        "assets_loaded": "0/12",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: Boot.umap"
+      },
+      "minus_boot_config": {
+        "rc": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "",
+        "ticks": "0",
+        "trace_hash": "cbf29ce484222325",
+        "trace_file_sha16": "e3b0c44298fc1c14",
+        "assets_loaded": "0/0",
+        "error_code": "",
+        "error": "boot config: load data/config/boot_config.json: cannot open file: C:/dgps4-a3/work/par01_owner/neg_runs/minus_boot_config/root/data/config/boot_config.json"
+      },
+      "minus_WB_Boot_layout": {
+        "rc": 1,
+        "ok": "false",
+        "reached_title": "false",
+        "final_phase": "error",
+        "ticks": "1",
+        "trace_hash": "7b5962f01915f97e",
+        "trace_file_sha16": "0272029ac75eee8b",
+        "assets_loaded": "0/12",
+        "error_code": "AssetMissing",
+        "error": "AssetMissing: missing asset: WB_Boot"
+      }
+    },
+    "runtime_engine_probe": {
+      "source": "reports/evidence/par01/owner/par01_owner_frame_probe.cpp",
+      "build": "C:/mingw64/bin/g++.exe -std=c++20 -O2 -DNDEBUG linked against work/build_p95a3/lib/libdg_*.a plus headers from wt_par01_cand @ a520f1f1 -> work/par01_owner/probe/par01_owner_frame_probe.exe; verification: wt_p95a3/src vs wt_par01_cand/src = 680/680 files byte-identical and runtime_engine.cpp.obj compile DEFINES/FLAGS/INCLUDES identical between build_p95a3 and build_par01_owner (only source root path differs)",
+      "exe_sha256": "d3fc5e52059ab0026d37200a7c7614497025cb3856ce09a4243d53c4945ba9ea",
+      "inputs": {
+        "repo_root": "work/par01_owner/uroot_extract/uroot",
+        "asset_root": "work/par01_owner/uroot_extract/uroot/assets",
+        "allow_missing_assets": false,
+        "language": "en",
+        "skip_splash": true
+      },
+      "viewport_1280x720": {
+        "initialize_ms": 15220.071,
+        "start_ms": 211.477,
+        "start_result": "boot_slice_ok=1 reached_title=1 boot_ticks=2482 boot_phase=title top_asset=WB_Title",
+        "status_fields": "entries=2681 screens=18 scenarios=28 rules=72 scripts=126 audio_cues=100 movies=85 input=1 persist=1",
+        "tick1_ms": 76.218,
+        "renderOverlay_ms": 76.758,
+        "draws": 131,
+        "fnv1a64": "1cda019998f956e8",
+        "nonbg_pixels": 476629,
+        "total_pixels": 921600,
+        "mean_luma": 28.946,
+        "first_frame_state": "title (frames=1; start() already completed entire 2482-tick boot)",
+        "ppm_sha256": "22f3289a4dc8ef5c3e84d9398ae29a06fe91341aa77bd13c681b51d65f6d1bb1",
+        "shutdown_ms": 388.984,
+        "shutdown_result": "initialized=0 running=0 shutdown=1"
+      },
+      "viewport_1920x1080": {
+        "initialize_ms": 13085.098,
+        "start_ms": 179.362,
+        "start_result": "boot_slice_ok=1 reached_title=1 boot_ticks=2482 boot_phase=title top_asset=WB_Title",
+        "status_fields": "entries=2681 screens=18 scenarios=28 rules=72 scripts=126 audio_cues=100 movies=85 input=1 persist=1",
+        "tick1_ms": 112.506,
+        "renderOverlay_ms": 111.389,
+        "draws": 131,
+        "fnv1a64": "53c3b5e0b57c33fb",
+        "nonbg_pixels": 1068584,
+        "total_pixels": 2073600,
+        "mean_luma": 28.866,
+        "first_frame_state": "title (frames=1; start() already completed entire 2482-tick boot)",
+        "ppm_sha256": "d5ddf80979bafe2e3ae19e9e45795c9bf1a3e84d01a0c8de01d1d8d790c5cbe9",
+        "shutdown_ms": 135.888,
+        "shutdown_result": "initialized=0 running=0 shutdown=1"
+      }
+    }
+  },
+  "helper_reports": {
+    "agent-5": {
+      "branch": "agent-5/help-par01",
+      "commit": "ccff839aad0dd41b8457fee0fe1a5d345ab7efdf",
+      "report": "reports/helpers/par01-agent-5.md",
+      "row": "P01-A"
+    },
+    "agent-18": {
+      "branch": "agent-18/help-par01",
+      "commit": "f0acddcf7e23da6c01f0ab37b298328c815bdf4a",
+      "report": "reports/helpers/par01-agent-18.md",
+      "row": "P01-C"
+    },
+    "agent-24": {
+      "branch": "agent-24/help-par01",
+      "commit": "a5bb6e5ddb3b5fedf45908d31c4b9bfc519e3605",
+      "report": "reports/helpers/par01-agent-24.md",
+      "row": "P01-C"
+    },
+    "agent-32": {
+      "branch": "agent-32/help-par01",
+      "commit": "b24d14c94c244f906af8d9a6d127b19dc86de05b",
+      "report": "reports/helpers/par01-agent-32.md",
+      "row": "P01-D"
+    },
+    "agent-37": {
+      "branch": "agent-37/help-par01",
+      "commit": "1da3620712cd70ad1858b8d42a89e602dcc152d3",
+      "report": "reports/helpers/par01-agent-37.md",
+      "row": "P01-A"
+    },
+    "agent-39": {
+      "branch": "agent-39/help-par01",
+      "commit": "900bd1936067c028565dccfd7a4d72460be7515b",
+      "report": "reports/helpers/par01-agent-39.md",
+      "row": "P01-B"
+    },
+    "agent-49": {
+      "branch": "agent-49/help-par01",
+      "commit": "422ffb096afe256a8d4ef5643b19876d952c5216",
+      "report": "reports/helpers/par01-agent-49.md",
+      "row": "P01-D"
+    },
+    "agent-50": {
+      "branch": "agent-50/help-par01",
+      "commit": "9f748d64498971a71275808bc1c26d05f642626a",
+      "report": "reports/helpers/par01-agent-50.md",
+      "row": "P01-E"
+    }
+  },
+  "outstanding_helpers_at_delivery": [
+    "agent-7",
+    "agent-10",
+    "agent-13",
+    "agent-36",
+    "agent-43",
+    "agent-48",
+    "agent-55"
+  ]
+}

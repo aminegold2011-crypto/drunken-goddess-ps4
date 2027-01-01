@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "rc": 0,
+    "ok": "true",
+    "reached_title": "true",
+    "final_phase": "title",
+    "ticks": "2482",
+    "trace_hash": "f476557f2ade1144",
+    "trace_file_sha16": "1e64558cd25f5af6",
+    "assets_loaded": "12/12",
+    "error_code": "",
+    "error": ""
+  },
+  "minus_blueprint_probe": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "error",
+    "ticks": "1",
+    "trace_hash": "8aa089cfd8f274bd",
+    "trace_file_sha16": "2d19630483d0700a",
+    "assets_loaded": "0/12",
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: Boot.umap"
+  },
+  "minus_title_json": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "error",
+    "ticks": "1",
+    "trace_hash": "7a16c07247bdba74",
+    "trace_file_sha16": "ca531ebf58d8708f",
+    "assets_loaded": "0/12",
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: CS_Title_NewGame"
+  },
+  "minus_video_inventory": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "error",
+    "ticks": "48",
+    "trace_hash": "9941fedd491c5db0",
+    "trace_file_sha16": "499081a250831d0e",
+    "assets_loaded": "12/12",
+    "error_code": "MediaPlaybackFailed",
+    "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a3/work/par01_owner/neg_runs/minus_video_inventory/root/analysis/video/video_inventory.json"
+  },
+  "minus_all3_pins": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "error",
+    "ticks": "1",
+    "trace_hash": "8aa089cfd8f274bd",
+    "trace_file_sha16": "2d19630483d0700a",
+    "assets_loaded": "0/12",
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: Boot.umap"
+  },
+  "minus_boot_config": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "",
+    "ticks": "0",
+    "trace_hash": "cbf29ce484222325",
+    "trace_file_sha16": "e3b0c44298fc1c14",
+    "assets_loaded": "0/0",
+    "error_code": "",
+    "error": "boot config: load data/config/boot_config.json: cannot open file: C:/dgps4-a3/work/par01_owner/neg_runs/minus_boot_config/root/data/config/boot_config.json"
+  },
+  "minus_WB_Boot_layout": {
+    "rc": 1,
+    "ok": "false",
+    "reached_title": "false",
+    "final_phase": "error",
+    "ticks": "1",
+    "trace_hash": "7b5962f01915f97e",
+    "trace_file_sha16": "0272029ac75eee8b",
+    "assets_loaded": "0/12",
+    "error_code": "AssetMissing",
+    "error": "AssetMissing: missing asset: WB_Boot"
+  }
+}
