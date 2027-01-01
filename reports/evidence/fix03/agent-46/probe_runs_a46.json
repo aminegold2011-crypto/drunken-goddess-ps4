@@ -1,0 +1,685 @@
+{
+ "agent": "agent-46",
+ "task": "fix03 helper",
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "probe_sha256": {
+  "run/probe_a46.py": "ad5697163d40fea2f1cacf34463fa1ed4b498ed6e63e783db3f387c1e5a4a0d3",
+  "run/par03_emu43.py": "355d95e0217a253d32a3b4c8f49bb0e22f80f0295032e0180ed2d5754744d794"
+ },
+ "runs": {
+  "fa616d3c": {
+   "file": "run/res_base_a46.json",
+   "sha256": "0784ddf99edf46c9a5b2bdf7c11bd1ccb073eed42e580af2a4dfb47d1d039a30",
+   "summary": {
+    "MATCH": 186,
+    "MISMATCH": 11
+   },
+   "total": 197,
+   "groups": {
+    "static": {
+     "MATCH": 4
+    },
+    "effective_total_xp": {
+     "MATCH": 16,
+     "MISMATCH": 3
+    },
+    "effective_total_xp_thunk_0x144e0ad70": {
+     "MATCH": 5
+    },
+    "get_difficulty": {
+     "MATCH": 8
+    },
+    "calc_level_for_xp": {
+     "MATCH": 26
+    },
+    "get_cumulative_xp_table": {
+     "MATCH": 6
+    },
+    "get_difficulty_preview": {
+     "MATCH": 5,
+     "MISMATCH": 1
+    },
+    "apply_level_row": {
+     "MATCH": 11
+    },
+    "add_battle_xp": {
+     "MATCH": 18,
+     "MISMATCH": 1
+    },
+    "apply_coin_gained_multiplier": {
+     "MATCH": 16
+    },
+    "get_excess_alcohol": {
+     "MATCH": 6
+    },
+    "is_fam_overkill": {
+     "MATCH": 9
+    },
+    "calc_victory_coin_reward": {
+     "MATCH": 18
+    },
+    "add_coin_helper": {
+     "MATCH": 16,
+     "MISMATCH": 3
+    },
+    "set_coin_wrapper": {
+     "MATCH": 2,
+     "MISMATCH": 2
+    },
+    "calc_drink_deck_bonus": {
+     "MATCH": 20,
+     "MISMATCH": 1
+    }
+   },
+   "non_match": [
+    {
+     "group": "effective_total_xp",
+     "name": "hard_posinf_37",
+     "exe": 37,
+     "port": 2147483647
+    },
+    {
+     "group": "effective_total_xp",
+     "name": "hard_posinf_0",
+     "exe": 0,
+     "port": 2147483647
+    },
+    {
+     "group": "effective_total_xp",
+     "name": "hard_posinf_neg5",
+     "exe": 0,
+     "port": 2147483647
+    },
+    {
+     "group": "get_difficulty_preview",
+     "name": "posinf_mult",
+     "exe": [
+      2,
+      20,
+      37,
+      50,
+      16,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0,
+      1
+     ],
+     "port": [
+      20,
+      20,
+      2147483647,
+      50,
+      34,
+      3,
+      2,
+      7,
+      19,
+      3,
+      2,
+      5
+     ]
+    },
+    {
+     "group": "add_battle_xp",
+     "name": "posinf_mult_hard_broadcast_sequence",
+     "exe": {
+      "total_xp": 47,
+      "level": 2,
+      "lp": 0,
+      "max_lp": 0,
+      "alcohol_max": 16,
+      "trick_count": 0,
+      "hand_limit": 3,
+      "soul_capacity": 3,
+      "soul_variety": 7,
+      "run_alcohol_consumed": 0,
+      "broadcast_flag": 1,
+      "effective_xp": 47,
+      "cached_1e8": 0,
+      "broadcast_seq": [
+       "0x158",
+       "0xb0",
+       "0x148"
+      ],
+      "broadcasts": [
+       {
+        "off": "0x158",
+        "dwords": [
+         47,
+         0
+        ],
+        "byte0": 47
+       },
+       {
+        "off": "0xb0",
+        "dwords": [
+         1,
+         0
+        ],
+        "byte0": 1
+       },
+       {
+        "off": "0x148",
+        "dwords": [
+         1,
+         2
+        ],
+        "byte0": 1
+       }
+      ],
+      "param_diff_calls": 1
+     },
+     "port": {
+      "total_xp": 47,
+      "level": 20,
+      "lp": 3,
+      "max_lp": 3,
+      "alcohol_max": 34,
+      "trick_count": 2,
+      "hand_limit": 7,
+      "soul_capacity": 7,
+      "soul_variety": 13,
+      "run_alcohol_consumed": 0,
+      "broadcast_flag": 1,
+      "cached_1e8": 0,
+      "effective_xp": 2147483647,
+      "leveled_up": true,
+      "level_up_params": [
+       {
+        "field": "AlcoholMax",
+        "row_offset": 16,
+        "parameter_name": "\u9154\u3044\u5ea6\u4e0a\u9650",
+        "parameter_name_va": 5495835200,
+        "display_key": "SYS_05BTN_MNU_020",
+        "display_key_va": 5495835216,
+        "display_fallback": "\u9154\u3044\u5ea6\u4e0a\u9650",
+        "old_value": 15,
+        "new_value": 34
+       },
+       {
+        "field": "TrickCount",
+        "row_offset": 20,
+        "parameter_name": "\u521d\u671f\u30c8\u30ea\u30c3\u30af\u4f7f\u7528\u53ef\u80fd\u6570",
+        "parameter_name_va": 5495835256,
+        "display_key": "SYS_05BTN_MNU_022",
+        "display_key_va": 5495835280,
+        "display_fallback": "\u521d\u671f\u30c8\u30ea\u30c3\u30af\u4f7f\u7528\u53ef\u80fd\u6570",
+        "old_value": 0,
+        "new_value": 2
+       },
+       {
+        "field": "HandLimit",
+        "row_offset": 24,
+        "parameter_name": "\u624b\u672d\u4e0a\u9650",
+        "parameter_name_va": 5495835320,
+        "display_key": "SYS_05BTN_MNU_023",
+        "display_key_va": 5495835336,
+        "display_fallback": "\u624b\u672d\u4e0a\u9650",
+        "old_value": 2,
+        "new_value": 7
+       },
+       {
+        "field": "LP",
+        "row_offset": 28,
+        "parameter_name": "\u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09",
+        "parameter_name_va": 5495835376,
+        "display_key": "SYS_05BTN_MNU_021",
+        "display_key_va": 5495835400,
+        "display_fallback": "\u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09",
+        "old_value": 0,
+        "new_value": 3
+       }
+      ],
+      "broadcast_seq": [
+       "0x158",
+       "0xb0",
+       "0xc0",
+       "0x148"
+      ]
+     }
+    },
+    {
+     "group": "add_coin_helper",
+     "name": "old100_to_0_coin_zero",
+     "exe": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         100,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        1
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ],
+      "early_return": null
+     },
+     "port": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         100,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        0
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ],
+      "early_return": null
+     }
+    },
+    {
+     "group": "add_coin_helper",
+     "name": "old100_neg10_to_0_coin_zero",
+     "exe": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         100,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        1
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ],
+      "early_return": null
+     },
+     "port": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         100,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        0
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ],
+      "early_return": null
+     }
+    },
+    {
+     "group": "add_coin_helper",
+     "name": "old50_neg_cap_to_0_store",
+     "exe": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         50,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        1
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ],
+      "early_return": null
+     },
+     "port": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         50,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        0
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ],
+      "early_return": null
+     }
+    },
+    {
+     "group": "set_coin_wrapper",
+     "name": "set_0_from_300_coin_zero",
+     "exe": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         300,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        1
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ]
+     },
+     "port": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         300,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        0
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "group": "set_coin_wrapper",
+     "name": "set_neg5_clamp0",
+     "exe": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         50,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        1
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ]
+     },
+     "port": {
+      "coin": 0,
+      "flag": 1,
+      "sequence": [
+       [
+        "broadcast",
+        "0x40",
+        [
+         50,
+         0
+        ]
+       ],
+       [
+        "stat",
+        "COIN_ZERO",
+        0
+       ],
+       [
+        "broadcast",
+        "0xb0",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "group": "calc_drink_deck_bonus",
+     "name": "special_raw_256_byte0",
+     "exe": [
+      30,
+      0,
+      1,
+      30
+     ],
+     "port": [
+      30,
+      1,
+      1,
+      35
+     ]
+    }
+   ],
+   "return_value_mismatches": [
+    "old0_neg5_noop",
+    "old0_to_neg10_noop_return",
+    "old0_to_intmin_noop_return",
+    "old0_cap100_to_neg5_noop_return",
+    "old0_neg_cap100_to_5_noop_return"
+   ]
+  },
+  "04653811": {
+   "file": "run/res_cand60_a46.json",
+   "sha256": "4d9515aac473b4e84c1c009c1f6bc6b0fcff758455386b9a2a0e3b4faffc4db5",
+   "summary": {
+    "MATCH": 197
+   },
+   "total": 197,
+   "groups": {
+    "static": {
+     "MATCH": 4
+    },
+    "effective_total_xp": {
+     "MATCH": 19
+    },
+    "effective_total_xp_thunk_0x144e0ad70": {
+     "MATCH": 5
+    },
+    "get_difficulty": {
+     "MATCH": 8
+    },
+    "calc_level_for_xp": {
+     "MATCH": 26
+    },
+    "get_cumulative_xp_table": {
+     "MATCH": 6
+    },
+    "get_difficulty_preview": {
+     "MATCH": 6
+    },
+    "apply_level_row": {
+     "MATCH": 11
+    },
+    "add_battle_xp": {
+     "MATCH": 19
+    },
+    "apply_coin_gained_multiplier": {
+     "MATCH": 16
+    },
+    "get_excess_alcohol": {
+     "MATCH": 6
+    },
+    "is_fam_overkill": {
+     "MATCH": 9
+    },
+    "calc_victory_coin_reward": {
+     "MATCH": 18
+    },
+    "add_coin_helper": {
+     "MATCH": 19
+    },
+    "set_coin_wrapper": {
+     "MATCH": 4
+    },
+    "calc_drink_deck_bonus": {
+     "MATCH": 21
+    }
+   },
+   "non_match": [],
+   "return_value_mismatches": [
+    "old0_neg5_noop",
+    "old0_to_neg10_noop_return",
+    "old0_to_intmin_noop_return",
+    "old0_cap100_to_neg5_noop_return",
+    "old0_neg_cap100_to_5_noop_return"
+   ]
+  },
+  "ad053605": {
+   "file": "run/res_cand55_a46.json",
+   "sha256": "75cddfc7be2c7a0d226a541391b001f5c562a1e94c04575b763819581195b4a2",
+   "summary": {
+    "MATCH": 197
+   },
+   "total": 197,
+   "groups": {
+    "static": {
+     "MATCH": 4
+    },
+    "effective_total_xp": {
+     "MATCH": 19
+    },
+    "effective_total_xp_thunk_0x144e0ad70": {
+     "MATCH": 5
+    },
+    "get_difficulty": {
+     "MATCH": 8
+    },
+    "calc_level_for_xp": {
+     "MATCH": 26
+    },
+    "get_cumulative_xp_table": {
+     "MATCH": 6
+    },
+    "get_difficulty_preview": {
+     "MATCH": 6
+    },
+    "apply_level_row": {
+     "MATCH": 11
+    },
+    "add_battle_xp": {
+     "MATCH": 19
+    },
+    "apply_coin_gained_multiplier": {
+     "MATCH": 16
+    },
+    "get_excess_alcohol": {
+     "MATCH": 6
+    },
+    "is_fam_overkill": {
+     "MATCH": 9
+    },
+    "calc_victory_coin_reward": {
+     "MATCH": 18
+    },
+    "add_coin_helper": {
+     "MATCH": 19
+    },
+    "set_coin_wrapper": {
+     "MATCH": 4
+    },
+    "calc_drink_deck_bonus": {
+     "MATCH": 21
+    }
+   },
+   "non_match": [],
+   "return_value_mismatches": [
+    "old0_neg5_noop",
+    "old0_to_neg10_noop_return",
+    "old0_to_intmin_noop_return",
+    "old0_cap100_to_neg5_noop_return",
+    "old0_neg_cap100_to_5_noop_return"
+   ]
+  }
+ },
+ "owner_fix03_probe_ad053605": {
+  "file": "run/owner_probe_cand55_a46.json",
+  "sha256": "6ca108c3f2ead6aee3f1efbf77dbd76ec5df631743e623266471685124bb1dd4",
+  "summary": {
+   "total": 201,
+   "match": 200,
+   "mismatch": 0,
+   "other": 1
+  },
+  "non_match": [
+   {
+    "name": "demo_build_model_only",
+    "status": "MODEL_ONLY_PARAM",
+    "note": "shipped ShippingDemoFlag 0x144480680 is constant xor al,al;ret; port demo_build param tests unreachable demo branch"
+   }
+  ]
+ }
+}
