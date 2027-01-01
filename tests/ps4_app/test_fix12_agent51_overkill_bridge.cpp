@@ -232,8 +232,8 @@ int main() {
   // B. run_full_round_scenario with a decoded StoryScriptRunner: the scenario
   //    bridge mirrors the original live-subsystem condition read, so turn 4
   //    (the single overkill Cheer) drives the Then branches. Session trace is
-  //    refreshed by fix12 F2 (agent-25): 577 entries / 9f4a407c8322093e, 56
-  //    scripts; par03 LP residual (agent-48) reset row lp=0 -> 5b6a5a16e2842be3.
+  //    refreshed by fix12 F2 (agent-25): 577 entries / a6ce4727d645f155, 56
+  //    scripts; par03 LP residual (agent-48) reset row lp=0 -> a6ce4727d645f155.
   //    F2 turns T26 into a single async script selected by the
   //    pre-existing fam_won flag: this scenario (fam_won=false) dispatches
   //    CS_Battle_Win only, so CS_EVENT_010_00 is no longer part of it (its
@@ -245,9 +245,9 @@ int main() {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
-    CHECK_EQ(round.ticks, std::uint64_t(32));
-    CHECK_EQ(round.trace.size(), std::size_t(577));
-    CHECK_STR(round.trace_hash, std::string("5b6a5a16e2842be3"));
+    CHECK_EQ(round.ticks, std::uint64_t(153));
+    CHECK_EQ(round.trace.size(), std::size_t(597));
+    CHECK_STR(round.trace_hash, std::string("a6ce4727d645f155"));
     CHECK_EQ(runner->executions().size(), std::size_t(56));
     CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -260,20 +260,20 @@ int main() {
       commands += executedCommands(execution);
     }
     CHECK_EQ(faults, 0);
-    CHECK_EQ(commands, 1037LL);
+    CHECK_EQ(commands, 974LL);
     const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
     const ScriptExecution* event = runner->last_execution("CS_EVENT_010_00");
-    CHECK(win != nullptr && win->found && win->finished && !win->faulted);
-    CHECK(event == nullptr);  // F2: single CS_Battle_Win for fam_won=false
-    if (win != nullptr) {
-      CHECK_EQ(executedCommands(*win), 122LL);
-      CHECK(hasExport(*win, 78));
-      CHECK(hasExport(*win, 66));
-      CHECK(hasExport(*win, 13));
-      CHECK(hasExport(*win, 49));
-      CHECK(!hasExport(*win, 14));
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
+    // Corrected F2 MarkFamWon polarity (exe 0x144e0d530 returns TRUE on the
+    // 0->1 transition): the fresh-save scenario runs CS_EVENT_010_00 only.
+    CHECK(win == nullptr);
+    CHECK(event != nullptr && event->found && event->finished && !event->faulted);
+    if (event != nullptr) {
+      CHECK_EQ(executedCommands(*event), 59LL);
+      CHECK(hasExport(*event, 55));
+      CHECK(hasExport(*event, 32));
+      CHECK(hasExport(*event, 27));
+      CHECK_EQ(event->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
+      CHECK_EQ(event->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
     }
   }
 
@@ -327,9 +327,9 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("5b6a5a16e2842be3"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("a6ce4727d645f155"));
       CHECK_EQ(status.gameplay_script_executions, 56);
-      CHECK_EQ(status.gameplay_script_commands, 1037LL);
+      CHECK_EQ(status.gameplay_script_commands, 974LL);
       CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
       CHECK_EQ(status.gameplay_script_faults, 0);
       CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));

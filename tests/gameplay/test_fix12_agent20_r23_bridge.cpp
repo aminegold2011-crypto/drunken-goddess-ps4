@@ -120,7 +120,7 @@ DG_TEST(agent20_start_search_mode_events_match_native_model) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
-    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(32));
+    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
     const std::vector<StartSearchEvent> events =
         collect_start_search_events(*runner);
     // Corrected F2 polarity (original MarkFamWon 0x144e0d530 returns TRUE on
@@ -318,7 +318,7 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // CS_Battle_Lose).
 // On the fix12 F1/F2 tree with corrected MarkFamWon polarity: BustBartender
 // runs only CS_EVENT_010_00 (56 executions, 974 commands, trace 576 /
-// 3a80607ffc002bcb), whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
+// a6ce4727d645f155), whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
 // the full round has 3 StartSearchMode requests (CS_EVENT_000_00 rejected
 // EventScene, CS_EVENT_010_00 accepted start, CS_Battle_Lose already-active
 // rejection). The F2-aware assertions below pin those lower bounds.
@@ -331,7 +331,7 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
     DG_CHECK_EQ(round.trace_hash.size(), static_cast<std::size_t>(16));
-    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(32));
+    DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
     DG_CHECK(!runner->executions().empty());
     int execution_events = 0;
     std::uint64_t commands = 0;

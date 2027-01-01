@@ -8,9 +8,9 @@ against the recovered p86 evidence:
   recovered Normal preview values (alcohol_max 15, lp 0, initial_hand 0,
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
-  the current merged p95+fix12 F1/F2 + LP-residual pins (577 entries, 32
-  ticks, trace hash 5b6a5a16e2842be3; seed 12345 => 577 entries /
-  be341f8a870b9932; fresh-subsystem reset line K[40] @1252 lp=0 per
+  the current merged p95+fix12 F1/F2 + F3/F4/F5/F7 + LP-residual pins (597
+  entries, 153 ticks, trace hash a6ce4727d645f155; seed 12345 => 597 entries /
+  581e1b878bc2cfbb; fresh-subsystem reset line K[40] @1252 lp=0 per
   ResetOrTransitionCore 0x144e106f0 + DT row 1 LP=0). fix12
   P03-C wires Cheer's recovered IsFamOverkill/GetExcessAlcohol evaluation
   into ctx and records one ``overkill`` trace row per Cheer (+6 entries vs the
@@ -57,21 +57,21 @@ AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 
 # Recovered p86 expectations refreshed for the merged p95+fix12 F1/F2 +
 # LP-residual (agent-48) golden.  Sources:
-#  * analysis/gameplay/r15_full_round_trace.txt (577 entries, 34,833 bytes LF,
-#    sha256 77113220164e9c3b3515e5237f73b36faa2f0e8ef7008f48f9fee71d9df2719e;
+#  * analysis/gameplay/r15_full_round_trace.txt (597 entries, 37,533 bytes LF,
+#    sha256 c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606;
 #    fix12 F1/F2 (agent-25) original Kismet lifecycle/decoded result scripts +
 #    fix12/par03 LP residual (agent-48): fresh reset K[40] @1252 lp=0 per
 #    ctor 0x144d11460 @0x144d11683 LP=0 and ResetOrTransitionCore 0x144e106f0
 #    -> CalcLevelForXP -> ApplyLevelRow row 1 LP=0)
 #  * tests/gameplay/test_scoring.cpp (lv1 level_stat_rows == 4 descriptors)
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
-#  * tests/gameplay/test_main_game_session_scenario.cpp (577 entries, 32 ticks,
-#    trace_hash 5b6a5a16e2842be3; seed 12345 -> 577 / be341f8a870b9932)
-P86_SESSION_TRACE_HASH = "5b6a5a16e2842be3"
-P86_SESSION_ENTRIES = 577
-P86_SESSION_TICKS = 32
-P86_SEED12345_HASH = "be341f8a870b9932"
-P86_SEED12345_ENTRIES = 577
+#  * tests/gameplay/test_main_game_session_scenario.cpp (597 entries, 153 ticks,
+#    trace_hash a6ce4727d645f155; seed 12345 -> 597 / 581e1b878bc2cfbb)
+P86_SESSION_TRACE_HASH = "a6ce4727d645f155"
+P86_SESSION_ENTRIES = 597
+P86_SESSION_TICKS = 153
+P86_SEED12345_HASH = "581e1b878bc2cfbb"
+P86_SEED12345_ENTRIES = 597
 
 DIFFICULTY_SELECTED = {
     "difficulty": "normal",
@@ -492,9 +492,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
         help="expected r15 session trace hash (default: current merged "
-             "p95+fix12 F1/F2 + LP-residual golden 5b6a5a16e2842be3; pass an "
-             "older golden such as 9f4a407c8322093e only when auditing that "
-             "older trace)")
+             "p95+fix12 F1/F2 + LP-residual golden a6ce4727d645f155 "
+             "(597 entries / 153 ticks); pass an older golden such as "
+             "5b6a5a16e2842be3 only when auditing that older trace)")
     args = parser.parse_args(argv)
     try:
         result = audit_file(args.trace, session_trace_hash=args.session_trace_hash)

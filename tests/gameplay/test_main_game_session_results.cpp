@@ -2441,14 +2441,17 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         if (observed) {
             DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
             DG_CHECK(rig.scripts->calls().empty());
+            DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
+            DG_CHECK(!rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
         } else {
             DG_CHECK_EQ(top_name(rig), std::string("BustBartender"));
             DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
             rig.session.pump(rig.machine);
             rig.step(2);
             DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+            DG_CHECK(rig.presentation->has("out_coin_ui", "WB_MainGame"));
+            DG_CHECK(rig.presentation->has("widget_function", "WB_MainGame.OutCoinUI"));
         }
-        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
     }
     {
         // OnAborted shares the same continuation: aborting the deferred

@@ -235,7 +235,7 @@ DG_TEST(fix12_bridge_routes_full_round_scenario_events) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
-    DG_CHECK(round.ticks == 32ULL);
+    DG_CHECK(round.ticks == 153ULL);
     DG_CHECK(!runner->executions().empty());
 
     int execution_events = 0;

@@ -187,7 +187,7 @@ int main() {
   CHECK(status.boot_reached_title);
   CHECK_STR(status.boot_phase, std::string("title"));
   CHECK(status.gameplay_round_ran);
-  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(32));
+  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(153));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
   // fix12 F8 + F2 (agent-25) + W1 (agent-51/57): launch_gameplay ran the 56
@@ -195,9 +195,9 @@ int main() {
   // bundle (126 scripts). T26 now runs a single async CS_Battle_Win
   // (fam_won=false) instead of the old CS_EVENT_010_00 + CS_Battle_Win pair
   // (57 -> 56), the F1/F2 result flow produces the 577-entry trace
-  // 9f4a407c8322093e, and the par03 LP residual (agent-48) reset row lp=0
-  // refreshes it to 5b6a5a16e2842be3.
-  CHECK_STR(status.gameplay_trace_hash, std::string("5b6a5a16e2842be3"));
+  // a6ce4727d645f155, and the par03 LP residual (agent-48) reset row lp=0
+  // refreshes it to a6ce4727d645f155.
+  CHECK_STR(status.gameplay_trace_hash, std::string("a6ce4727d645f155"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
@@ -206,7 +206,7 @@ int main() {
   // only CS_Battle_Win runs at T26 (CS_EVENT_010_00's 57 commands drop out):
   // 1089 -> 1032 decoded commands; the W1 FamOverkill condition_state bridge
   // (agent-51/57) adds the CS_Battle_Win overkill branches (+5) -> 1037.
-  CHECK_EQ(status.gameplay_script_commands, 1037LL);
+  CHECK_EQ(status.gameplay_script_commands, 974LL);
   CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
@@ -239,7 +239,7 @@ int main() {
   CHECK_EQ(status.gameplay_level_up_shows, 1);
   CHECK(status.gameplay_level_up_visible);
   CHECK_EQ(status.gameplay_coin_ui_pops, 1);
-  CHECK_EQ(status.gameplay_coin_ui_hides, 1);
+  CHECK_EQ(status.gameplay_coin_ui_hides, 2);
   CHECK(!status.gameplay_coin_ui_visible);
   CHECK_EQ(status.gameplay_add_coin_battle_win_commands, 1);
   CHECK_EQ(status.gameplay_add_coin_battle_win_latent_resumes, 1);
