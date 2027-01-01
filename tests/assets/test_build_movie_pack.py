@@ -21,6 +21,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import shutil
 import struct
 import subprocess
 import sys
@@ -37,15 +38,21 @@ for _p in (str(TOOLS_PS4), str(TOOLS_ASSETS)):
         sys.path.insert(0, _p)
 
 import build_movie_pack as bmp  # noqa: E402
+import prepare_movies as pm  # noqa: E402
 
 MANIFEST_PATH = REPO_ROOT / "analysis" / "video" / "prepared_movies_manifest.json"
 FRAGMENT_PATH = REPO_ROOT / "analysis" / "video" / "video_fragment.json"
 SOURCE_MANIFEST_PATH = REPO_ROOT / "analysis" / "video" / "extracted_manifest.json"
 
-PINNED_PACK_DIGEST = "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
-PINNED_MANIFEST_SHA256 = "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+PINNED_PACK_DIGEST = "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+PINNED_MANIFEST_SHA256 = "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+PINNED_MANIFEST_BYTES = 292017
+PINNED_MANIFEST_CRLF_LINES = 10923
+PINNED_FRAGMENT_SHA256 = "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
 PINNED_SOURCE_MANIFEST_SHA256 = "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
 PINNED_FRAGMENT_ENTRY_PATH_PREFIX = "video/movie_"
+PINNED_FRAGMENT_SOURCE_ROOT = "C:/dgps4-cache/analysis/video_prepared_720"
+PINNED_TOTAL_OUTPUT_BYTES = 118386369
 
 
 def sha256_file(path: Path) -> str:
@@ -92,7 +99,15 @@ class CommittedArtifactsTest(unittest.TestCase):
 
     def test_pinned_hashes_and_source_manifest(self):
         self.assertEqual(sha256_file(MANIFEST_PATH), PINNED_MANIFEST_SHA256)
+        self.assertEqual(MANIFEST_PATH.stat().st_size, PINNED_MANIFEST_BYTES)
+        raw = MANIFEST_PATH.read_bytes()
+        # Canonical contract: 2-space pretty JSON with CRLF line endings pinned
+        # via .gitattributes (-text -eol) so checkouts hash identically.
+        self.assertEqual(raw.count(b"\r\n"), PINNED_MANIFEST_CRLF_LINES)
+        self.assertEqual(raw.count(b"\n"), PINNED_MANIFEST_CRLF_LINES)
+        self.assertTrue(raw.endswith(b"\r\n"))
         self.assertEqual(sha256_file(SOURCE_MANIFEST_PATH), PINNED_SOURCE_MANIFEST_SHA256)
+        self.assertEqual(sha256_file(FRAGMENT_PATH), PINNED_FRAGMENT_SHA256)
         src = self.manifest["source_manifest"]
         self.assertEqual(src["schema"], bmp.SOURCE_SCHEMA)
         self.assertEqual(src["sha256"], PINNED_SOURCE_MANIFEST_SHA256)
@@ -101,46 +116,64 @@ class CommittedArtifactsTest(unittest.TestCase):
     def test_manifest_summary_and_digest(self):
         m = self.manifest
         self.assertEqual(m["schema"], bmp.PREPARED_SCHEMA)
-        self.assertEqual(m["policy"], "action")
+        self.assertEqual(m["policy"], "uniform720")
         self.assertEqual(m["tools"]["x264_threads"], 1)
+        self.assertEqual(m["output"]["out_dir"], PINNED_FRAGMENT_SOURCE_ROOT)
+        self.assertEqual(m["output"]["app0_prefix"], "/app0/movies")
+        self.assertEqual(m["summary"]["escalated"], 0)
+        for key in ("uniform720_escalated_contract", "regenerated_from"):
+            self.assertTrue(m["recipe"].get(key), key)
         videos = m["videos"]
         self.assertEqual(len(videos), 85)
         self.assertEqual([v["index"] for v in videos], list(range(85)))
         self.assertEqual(bmp.compute_pack_digest(videos), PINNED_PACK_DIGEST)
         self.assertEqual(m["summary"]["pack_digest_sha256"], PINNED_PACK_DIGEST)
-        self.assertEqual(
-            m["summary"]["actions"],
-            {"copy": 18, "remux_faststart": 1, "transcode": 66},
-        )
-        self.assertEqual(m["summary"]["output_bytes"], 376766973)
-        self.assertEqual(
-            m["summary"]["output_resolutions"],
-            {"1280x720": 66, "1320x600": 1, "1920x1080": 18},
-        )
-        self.assertEqual(
-            m["summary"]["output_video_profiles"],
-            {"High@L4.0": 66, "High@L4.2": 17, "Main@L3.1": 1, "Main@L4.2": 1},
-        )
+        self.assertEqual(m["summary"]["actions"], {"transcode": 85})
+        self.assertEqual(m["summary"]["output_bytes"], PINNED_TOTAL_OUTPUT_BYTES)
+        self.assertEqual(m["summary"]["input_bytes"], 484012981)
+        self.assertEqual(m["summary"]["output_resolutions"], {"1280x720": 85})
+        self.assertEqual(m["summary"]["output_video_profiles"], {"High@L4.0": 85})
         for key in ("probe_ok", "faststart_ok", "decode_ok", "frames_ok",
-                    "fps_ok", "duration_ok", "audio_ok"):
+                    "fps_ok", "duration_ok", "audio_ok", "no_ctts_ok"):
             self.assertEqual(m["summary"]["checks"][key], 85, key)
-        self.assertEqual(m["summary"]["checks"]["no_ctts_ok"], 66)
         totals = sum(v["output"]["bytes"] for v in videos)
-        self.assertEqual(totals, 376766973)
+        self.assertEqual(totals, PINNED_TOTAL_OUTPUT_BYTES)
         for rec in videos:
             out = rec["output"]
             self.assertEqual(rec["output_relpath"], f"movies/movie_{rec['index']:02d}.mp4")
             self.assertEqual(rec["app0_path"], f"/app0/movies/movie_{rec['index']:02d}.mp4")
             self.assertTrue(rec["ok"])
             self.assertEqual(rec["errors"], [])
-            self.assertEqual((out["width"], out["height"]) in {(1280, 720), (1320, 600), (1920, 1080)}, True)
-            if rec["action"] == "copy":
-                self.assertEqual(out["sha256"], rec["input"]["sha256"])
-            if rec["action"] == "transcode":
-                self.assertEqual((out["width"], out["height"]), (1280, 720))
-                self.assertEqual(out["profile"], "High")
-                self.assertEqual(out["level"], 40)
-                self.assertFalse(out["has_ctts"])
+            self.assertEqual(rec["action"], "transcode")
+            self.assertEqual((out["width"], out["height"]), (1280, 720))
+            self.assertEqual(out["profile"], "High")
+            self.assertEqual(out["level"], 40)
+            self.assertFalse(out["has_ctts"])
+        # Canonical EN/JP/SC boot logo records (indices 68/69/70) keep original
+        # timing metadata while truthfully recording the 720p transcode.
+        logos = {v["index"]: v for v in videos if v["index"] in (68, 69, 70)}
+        self.assertEqual(sorted(logos), [68, 69, 70])
+        expected_logo_bytes = {68: 20567661, 69: 20693764, 70: 20171956}
+        expected_logo_sha = {
+            68: "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+            69: "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+            70: "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+        }
+        for idx, rec in logos.items():
+            out = rec["output"]
+            inp = rec["input"]
+            self.assertEqual(out["bytes"], expected_logo_bytes[idx])
+            self.assertEqual(out["sha256"], expected_logo_sha[idx])
+            self.assertEqual((inp["width"], inp["height"]), (1920, 1080))
+            self.assertEqual(out["fps"], "24/1")
+            self.assertEqual(inp["fps"], "24/1")
+            self.assertEqual(out["nb_frames"], 973)
+            self.assertEqual(inp["nb_frames"], 973)
+            self.assertAlmostEqual(out["duration"], 40.541667, places=6)
+            self.assertAlmostEqual(inp["duration"], 40.541667, places=6)
+            self.assertEqual(out["audio_codec"], "aac")
+            self.assertEqual(out["audio_sample_rate"], 48000)
+            self.assertEqual(out["audio_channels"], 2)
 
     def test_fragment_validates_against_manifest(self):
         frag = self.fragment
@@ -199,7 +232,7 @@ class CommittedArtifactsTest(unittest.TestCase):
             doc["tools"]["ffmpeg_sha256"] = sha256_file(ffmpeg)
             doc["tools"]["ffprobe_sha256"] = sha256_file(ffprobe)
             errs = bmp.validate_prepared_manifest(
-                doc, SOURCE_MANIFEST_PATH, "action", str(ffmpeg), str(ffprobe), out_dir
+                doc, SOURCE_MANIFEST_PATH, "uniform720", str(ffmpeg), str(ffprobe), out_dir
             )
             self.assertEqual(errs, [])
 
@@ -207,29 +240,163 @@ class CommittedArtifactsTest(unittest.TestCase):
             bad = copy.deepcopy(doc)
             bad["summary"]["pack_digest_sha256"] = "0" * 64
             errs = bmp.validate_prepared_manifest(
-                bad, SOURCE_MANIFEST_PATH, "action", str(ffmpeg), str(ffprobe), out_dir
+                bad, SOURCE_MANIFEST_PATH, "uniform720", str(ffmpeg), str(ffprobe), out_dir
             )
             self.assertTrue(any("pack_digest_sha256" in e for e in errs), errs)
 
             # Wrong policy / stale source manifest / wrong binary hash detected.
             errs = bmp.validate_prepared_manifest(
-                doc, SOURCE_MANIFEST_PATH, "uniform720", str(ffmpeg), str(ffprobe), out_dir
+                doc, SOURCE_MANIFEST_PATH, "action", str(ffmpeg), str(ffprobe), out_dir
             )
             self.assertTrue(any("policy" in e for e in errs), errs)
 
             bad_tool = copy.deepcopy(doc)
             bad_tool["tools"]["ffmpeg_sha256"] = "f" * 64
             errs = bmp.validate_prepared_manifest(
-                bad_tool, SOURCE_MANIFEST_PATH, "action", str(ffmpeg), str(ffprobe), out_dir
+                bad_tool, SOURCE_MANIFEST_PATH, "uniform720", str(ffmpeg), str(ffprobe), out_dir
             )
             self.assertTrue(any("ffmpeg_sha256" in e for e in errs), errs)
 
             # Stray file in movies/ is rejected.
             (out_dir / "movies" / "stray.mp4").write_bytes(b"x")
             errs = bmp.validate_prepared_manifest(
-                doc, SOURCE_MANIFEST_PATH, "action", str(ffmpeg), str(ffprobe), out_dir
+                doc, SOURCE_MANIFEST_PATH, "uniform720", str(ffmpeg), str(ffprobe), out_dir
             )
             self.assertTrue(any("unexpected files" in e for e in errs), errs)
+
+
+class Uniform720ContractTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        tmp = Path(tempfile.mkdtemp(prefix="dg_movie_pack_u720_"))
+        cls.addClassCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        cls.tmp = tmp
+        cls.ffmpeg = tmp / "ffmpeg.bin"
+        cls.ffprobe = tmp / "ffprobe.bin"
+        cls.ffmpeg.write_bytes(b"uniform720 ffmpeg bin")
+        cls.ffprobe.write_bytes(b"uniform720 ffprobe bin")
+        cls.out_dir = tmp / "out"
+        (cls.out_dir / "movies").mkdir(parents=True)
+        cls.base = copy.deepcopy(cls.manifest)
+        cls.base["tools"]["ffmpeg_sha256"] = sha256_file(cls.ffmpeg)
+        cls.base["tools"]["ffprobe_sha256"] = sha256_file(cls.ffprobe)
+
+    def _validate(self, doc):
+        return bmp.validate_prepared_manifest(
+            doc, SOURCE_MANIFEST_PATH, "uniform720", str(self.ffmpeg),
+            str(self.ffprobe), self.out_dir,
+        )
+
+    def test_uniform720_contract_negatives(self):
+        self.assertEqual(self._validate(self.base), [])
+        cases = []
+        d = copy.deepcopy(self.base)
+        d["summary"]["escalated"] = 1
+        cases.append(("escalated", d, "escalated"))
+        d = copy.deepcopy(self.base)
+        d["recipe"].pop("uniform720_escalated_contract")
+        cases.append(("recipe_contract", d, "uniform720_escalated_contract"))
+        d = copy.deepcopy(self.base)
+        d["recipe"].pop("regenerated_from")
+        cases.append(("recipe_regenerated", d, "regenerated_from"))
+        d = copy.deepcopy(self.base)
+        d["videos"][0]["action"] = "copy"
+        cases.append(("action_copy", d, "action"))
+        d = copy.deepcopy(self.base)
+        d["videos"][0]["output"]["width"] = 1920
+        d["videos"][0]["output"]["height"] = 1080
+        cases.append(("resolution", d, "resolution"))
+        d = copy.deepcopy(self.base)
+        d["videos"][0]["output"]["level"] = 42
+        cases.append(("profile", d, "profile"))
+        d = copy.deepcopy(self.base)
+        d["output"]["out_dir"] = "C:\\dgps4-cache\\analysis\\video_prepared_720"
+        cases.append(("out_dir", d, "out_dir"))
+        d = copy.deepcopy(self.base)
+        d["summary"]["actions"] = {"copy": 18, "remux_faststart": 1, "transcode": 66}
+        cases.append(("actions", d, "actions"))
+        d = copy.deepcopy(self.base)
+        d["summary"]["checks"]["no_ctts_ok"] = 66
+        cases.append(("no_ctts", d, "no_ctts_ok"))
+        d = copy.deepcopy(self.base)
+        d["summary"]["output_resolutions"] = {"1280x720": 66, "1920x1080": 19}
+        cases.append(("summary_resolution", d, "resolutions"))
+        d = copy.deepcopy(self.base)
+        d["summary"]["output_video_profiles"] = {"High@L4.0": 66, "High@L4.2": 19}
+        cases.append(("summary_profile", d, "profiles"))
+        for name, doc, needle in cases:
+            with self.subTest(name=name):
+                errs = self._validate(doc)
+                self.assertTrue(
+                    any(needle in e for e in errs),
+                    f"{name}: no error containing {needle!r}: {errs}",
+                )
+
+    def test_uniform720_serializer_contract(self):
+        raw = MANIFEST_PATH.read_bytes()
+        self.assertEqual(raw, pm.serialize_manifest_bytes(self.manifest))
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), PINNED_MANIFEST_SHA256)
+        self.assertIn(b'\r\n  "schema"', raw)
+        self.assertNotIn(b"\n", raw.replace(b"\r\n", b""))
+
+    def test_uniform720_build_manifest_escalated_zero_and_recipe(self):
+        def rec(index, e04_action, action):
+            return {
+                "index": index,
+                "filename": f"T_{index}.mp4",
+                "category": "Event",
+                "source_relpath": f"Event/T_{index}.mp4",
+                "output_relpath": f"movies/movie_{index:02d}.mp4",
+                "app0_path": f"/app0/movies/movie_{index:02d}.mp4",
+                "e04_action": e04_action,
+                "action": action,
+                "input": {
+                    "bytes": 1000, "sha256": "a" * 64, "width": 1920, "height": 1080,
+                    "duration": 1.0, "fps": "24/1", "has_audio": True,
+                },
+                "output": {
+                    "bytes": 500, "sha256": "b" * 64, "width": 1280, "height": 720,
+                    "profile": "High", "level": 40, "duration": 1.0, "fps": "24/1",
+                    "has_audio": True,
+                },
+                "verify": {
+                    "probe": True, "decode": True, "faststart": True, "no_ctts": True,
+                    "frames": True, "fps": True, "duration": True, "audio": True,
+                },
+                "ok": True,
+                "errors": [],
+            }
+
+        doc = pm.build_manifest(
+            SOURCE_MANIFEST_PATH, PINNED_SOURCE_MANIFEST_SHA256, {},
+            "uniform720", Path("C:/dgps4-cache/analysis/video_prepared_720"),
+            str(self.ffmpeg), str(self.ffprobe), 1,
+            [rec(0, "copy", "transcode"), rec(1, "remux_faststart", "transcode")],
+            1.5, "2026-12-31T23:57:58Z",
+        )
+        self.assertEqual(doc["policy"], "uniform720")
+        self.assertEqual(doc["summary"]["escalated"], 0)
+        self.assertEqual(doc["summary"]["actions"], {"transcode": 2})
+        self.assertEqual(doc["output"]["out_dir"], "C:/dgps4-cache/analysis/video_prepared_720")
+        self.assertTrue(doc["recipe"]["uniform720_escalated_contract"])
+        self.assertTrue(doc["recipe"]["regenerated_from"])
+        raw = pm.serialize_manifest_bytes(doc)
+        self.assertTrue(raw.endswith(b"\r\n"))
+        self.assertEqual(raw.count(b"\n"), raw.count(b"\r\n"))
+        self.assertEqual(json.loads(raw.decode("utf-8")), doc)
+
+        action_doc = pm.build_manifest(
+            SOURCE_MANIFEST_PATH, PINNED_SOURCE_MANIFEST_SHA256, {},
+            "action", Path("C:/dgps4-cache/analysis/video_prepared"),
+            str(self.ffmpeg), str(self.ffprobe), 1, [rec(0, "copy", "transcode")],
+            1.0, "2026-12-31T23:57:58Z",
+        )
+        # Policy "action" still reports intentional overrides as escalated and
+        # does not add uniform720-only recipe keys.
+        self.assertEqual(action_doc["summary"]["escalated"], 1)
+        self.assertNotIn("uniform720_escalated_contract", action_doc["recipe"])
+        self.assertNotIn("regenerated_from", action_doc["recipe"])
 
 
 class PathAndMetaRulesTest(unittest.TestCase):
@@ -417,7 +584,7 @@ class RealPayloadsTest(unittest.TestCase):
             self.assertEqual(path.stat().st_size, entry["raw_size"])
             self.assertEqual(sha256_file(path), entry["sha256"])
             total += entry["raw_size"]
-        self.assertEqual(total, 376766973)
+        self.assertEqual(total, PINNED_TOTAL_OUTPUT_BYTES)
 
 
 class FfmpegSyntheticTest(unittest.TestCase):
