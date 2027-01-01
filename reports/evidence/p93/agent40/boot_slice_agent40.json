@@ -1,0 +1,67 @@
+{
+ "schema": "dgps4.p93.agent40.boot_slice.v1",
+ "tool": "work/p93/bootslice/dg_boot_slice_cli.exe (agent-13 boot-slice binary)",
+ "runs": {
+  "final_official_c1d9a22a": {
+   "extract_root": "C:\\dgps4-a40\\work\\p93\\a40_extract\\extract\\uroot",
+   "ok": true,
+   "reached_title": true,
+   "final_phase": "title",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "boot_notice",
+    "boot_logo",
+    "language_select",
+    "title"
+   ],
+   "ticks": 2482,
+   "error": "",
+   "error_code": "",
+   "trace_hash": "f476557f2ade1144",
+   "trace_lines": 35,
+   "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+   "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+   "logo_played": true,
+   "assets_loaded": 12,
+   "assets_total": 12,
+   "missing_assets": [],
+   "warnings": [],
+   "golden_entry_count": 319
+  },
+  "interim_6c411665": {
+   "extract_root": "C:\\dgps4-a40\\work\\p93\\dl_interim\\extract\\uroot",
+   "ok": false,
+   "reached_title": false,
+   "final_phase": "error",
+   "entered_states": [
+    "boot_checks",
+    "loading",
+    "error"
+   ],
+   "ticks": 1,
+   "error": "AssetMissing: missing asset: Boot.umap",
+   "error_code": "AssetMissing",
+   "trace_hash": "8aa089cfd8f274bd",
+   "trace_lines": 9,
+   "trace_file_sha256": "2d19630483d0700adc43689d5e7ee6f3a7e31b086e713eb62c7e99bcbbb2f3dd",
+   "logo_uri": "",
+   "logo_played": false,
+   "assets_loaded": 0,
+   "assets_total": 12,
+   "missing_assets": [
+    "Boot.umap",
+    "BP_GameMode_Boot",
+    "BP_PlayerController_Boot",
+    "CS_Title_NewGame",
+    "CS_Title_Continue",
+    "CS_Title_Settings",
+    "CS_Title_Exit"
+   ],
+   "warnings": [
+    "media: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a40/work/p93/dl_interim/extract/uroot/analysis/video/video_inventory.json"
+   ],
+   "golden_entry_count": 244
+  }
+ }
+}

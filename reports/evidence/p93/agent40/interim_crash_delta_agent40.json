@@ -1,0 +1,217 @@
+{
+ "schema": "dgps4.p93.agent40.interim_crash_delta.v1",
+ "interim": {
+  "label": "interim TEST-only 6c411665",
+  "root": "C:\\dgps4-a40\\work\\p93\\dl_interim\\extract\\uroot",
+  "exists": true,
+  "file_count": 419,
+  "top_counts": {
+   "analysis": 181,
+   "assets": 104,
+   "data": 43,
+   "eboot.bin": 1,
+   "movies": 86,
+   "sce_module": 2,
+   "sce_sys": 2
+  },
+  "boot_pins": {
+   "analysis/gameplay/blueprint_probe.json": {
+    "present": false,
+    "ok": false
+   },
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "present": false,
+    "ok": false
+   },
+   "analysis/video/video_inventory.json": {
+    "present": false,
+    "ok": false
+   }
+  },
+  "manifests": {
+   "movies/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "schema": "dgps4.prepared-movies.v1",
+    "policy": "action",
+    "summary": {
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "output_bytes": 376766973,
+     "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+    }
+   },
+   "assets/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "schema": "dgps4.prepared-movies.v1",
+    "policy": "action",
+    "summary": {
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "output_bytes": 376766973,
+     "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+    }
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "schema": "dgps4.prepared-movies.v1",
+    "policy": "action",
+    "summary": {
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "output_bytes": 376766973,
+     "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+    }
+   }
+  },
+  "extras_missing": [],
+  "prefix_counts": {
+   "analysis/": 181,
+   "data/": 43,
+   "movies/": 86,
+   "assets/packs/": 10,
+   "assets/prepared_movies_manifest.json": 1,
+   "assets/shaders/": 7
+  },
+  "keystone_present": true,
+  "eboot": {
+   "bytes": 6372928,
+   "sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+   "clean_token_total": 1,
+   "clean_token_nul_wrapped": 0,
+   "bad_host_shader_dir_occurrences": 1,
+   "program_files_git_count": 1,
+   "C_colon_slash_count": 2,
+   "decode_hook_null_msg_in_eboot": true,
+   "embedded_elf_paths": [
+    "C:/dgps4-a30/work/p93/interim_out/drunken_goddess.elf"
+   ]
+  }
+ },
+ "final": {
+  "label": "final official c1d9a22a",
+  "root": "C:\\dgps4-a40\\work\\p93\\a40_extract\\extract\\uroot",
+  "exists": true,
+  "file_count": 422,
+  "top_counts": {
+   "analysis": 184,
+   "assets": 104,
+   "data": 43,
+   "eboot.bin": 1,
+   "movies": 86,
+   "sce_module": 2,
+   "sce_sys": 2
+  },
+  "boot_pins": {
+   "analysis/gameplay/blueprint_probe.json": {
+    "present": true,
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    "ok": true
+   },
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "present": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+    "ok": true
+   },
+   "analysis/video/video_inventory.json": {
+    "present": true,
+    "bytes": 491557,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    "ok": true
+   }
+  },
+  "manifests": {
+   "movies/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "schema": "dgps4.prepared-movies.v1",
+    "policy": "uniform720",
+    "summary": {
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "output_bytes": 118386369,
+     "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    }
+   },
+   "assets/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "schema": "dgps4.prepared-movies.v1",
+    "policy": "uniform720",
+    "summary": {
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "output_bytes": 118386369,
+     "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    }
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "schema": "dgps4.prepared-movies.v1",
+    "policy": "uniform720",
+    "summary": {
+     "inputs": 85,
+     "outputs": 85,
+     "passed": 85,
+     "failed": 0,
+     "output_bytes": 118386369,
+     "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    }
+   }
+  },
+  "extras_missing": [],
+  "prefix_counts": {
+   "analysis/": 184,
+   "data/": 43,
+   "movies/": 86,
+   "assets/packs/": 10,
+   "assets/prepared_movies_manifest.json": 1,
+   "assets/shaders/": 7
+  },
+  "keystone_present": true,
+  "eboot": {
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "clean_token_total": 1,
+   "clean_token_nul_wrapped": 1,
+   "bad_host_shader_dir_occurrences": 0,
+   "program_files_git_count": 0,
+   "C_colon_slash_count": 1,
+   "decode_hook_null_msg_in_eboot": true,
+   "embedded_elf_paths": [
+    "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+   ]
+  }
+ },
+ "delta_summary": [
+  "boot pin restored in final: analysis/gameplay/blueprint_probe.json present_interim=False ok_final=True",
+  "boot pin restored in final: analysis/gameplay/extracted/event_scripts/title.json present_interim=False ok_final=True",
+  "boot pin restored in final: analysis/video/video_inventory.json present_interim=False ok_final=True",
+  "manifest changed movies/prepared_movies_manifest.json: interim_policy=action bytes=165744 sha=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab -> final_policy=uniform720 bytes=292017 sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "manifest changed assets/prepared_movies_manifest.json: interim_policy=action bytes=165744 sha=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab -> final_policy=uniform720 bytes=292017 sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "manifest changed analysis/video/prepared_movies_manifest.json: interim_policy=action bytes=165744 sha=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab -> final_policy=uniform720 bytes=292017 sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "eboot host-mangled shader dir fixed: interim bad=1 clean=1 -> final bad=0 clean=1 nul=1"
+ ],
+ "file_count_delta": 3
+}
