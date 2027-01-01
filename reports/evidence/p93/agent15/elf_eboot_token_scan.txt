@@ -1,0 +1,35 @@
+=== interim ELF (shipped in TEST interim 6c411665) :: interim_d6942f9a.elf
+bytes=7950664 sha256=d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35
+  token C:/Program Files/Git         count=1 offsets=[5081387] hex=['0x4d892b']
+  token C:/                          count=1 offsets=[5081387] hex=['0x4d892b']
+  token /app0/assets/shaders         count=1 offsets=[5081407] hex=['0x4d893f']
+  token DG_PS4_SHADER_DIR            count=1 offsets=[5165856] hex=['0x4ed320']
+  host-mangled string context: b'C1\x00renderer dimensions must be non-zero\x00C:/Program Files/Git/app0/assets/shaders'
+=== be81fbd2.elf (bad final-ELF candidate) :: be81fbd2.elf
+bytes=8424520 sha256=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8
+  token C:/Program Files/Git         count=1 offsets=[5443632] hex=['0x531030']
+  token C:/                          count=1 offsets=[5443632] hex=['0x531030']
+  token /app0/assets/shaders         count=1 offsets=[5443652] hex=['0x531044']
+  token DG_PS4_SHADER_DIR            count=1 offsets=[5540850] hex=['0x548bf2']
+  host-mangled string context: b'C1\x00renderer dimensions must be non-zero\x00C:/Program Files/Git/app0/assets/shaders'
+=== F5F288ED.elf (fixed ef7b95f4+5 p28 build) :: F5F288ED.elf
+bytes=8424520 sha256=f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208
+  token C:/Program Files/Git         count=0 offsets=[] hex=[]
+  token C:/                          count=0 offsets=[] hex=[]
+  token /app0/assets/shaders         count=1 offsets=[5454434] hex=['0x533a62']
+  token DG_PS4_SHADER_DIR            count=1 offsets=[5541006] hex=['0x548c8e']
+  clean string context: b'eStarted\x00VoiceStarted\x00VoiceRejected\x00BC7\x00/app0/assets/shaders\x00ps4 gnm d'
+=== a1b86d9f.elf (canonical p95+p87 build, a44) :: a1b86d9f.elf
+bytes=8561560 sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7
+  token C:/Program Files/Git         count=0 offsets=[] hex=[]
+  token C:/                          count=0 offsets=[] hex=[]
+  token /app0/assets/shaders         count=1 offsets=[5527989] hex=['0x5459b5']
+  token DG_PS4_SHADER_DIR            count=1 offsets=[5616834] hex=['0x55b4c2']
+  clean string context: b'eStarted\x00VoiceStarted\x00VoiceRejected\x00BC7\x00/app0/assets/shaders\x00ps4 gnm d'
+=== bad_eboot.bin (extracted from a13 pkg built from be81fbd2) :: bad_eboot.bin
+bytes=6786192 sha256=2f68c5f5cb12a0d495fb630d84c19f2b60619ee4b5a2712a954d6a803b98f126
+  token C:/Program Files/Git         count=1 offsets=[5441712] hex=['0x5308b0']
+  token C:/                          count=2 offsets=[5441712, 6553801] hex=['0x5308b0', '0x6400c9']
+  token /app0/assets/shaders         count=1 offsets=[5441732] hex=['0x5308c4']
+  token DG_PS4_SHADER_DIR            count=1 offsets=[5538930] hex=['0x548472']
+  host-mangled string context: b'C1\x00renderer dimensions must be non-zero\x00C:/Program Files/Git/app0/assets/shaders'
