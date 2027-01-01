@@ -1,0 +1,232 @@
+{
+  "schema": "dgps4.fix12d.agent32_original_evidence_audit/1",
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "skipped": 0,
+  "result": "PASS",
+  "facts": {
+    "repo_root": "C:\\dgps4-a32\\work\\fix12d-a32",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_size": 151393064,
+    "fresh_event_dump": {
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a32_event_dump_full.json",
+      "sha256": "0cf646cad3946eefd7454e8aabde08c06a9f83166f791746d9700342c035ce2a",
+      "bytes": 28527
+    },
+    "committed_layout_sha256": {
+      "WB_Ending_Kari": "55e3f4b7262f4b93c8f01e8572c95dbbade830b9dd4770fd4b481e4e12040984",
+      "WB_GameOver": "1ca4dfb6eab632b094a702a75084002a4ef7bd31fbb13cfb8ff9aae42776276d",
+      "WB_Ending": "54d6685231434e0465b179fc5f17f2c11be8b4437e10700effe156d794c5a756"
+    },
+    "fresh_layout_sha256": {
+      "WB_Ending_Kari": "55e3f4b7262f4b93c8f01e8572c95dbbade830b9dd4770fd4b481e4e12040984",
+      "WB_GameOver": "1ca4dfb6eab632b094a702a75084002a4ef7bd31fbb13cfb8ff9aae42776276d",
+      "WB_Ending": "54d6685231434e0465b179fc5f17f2c11be8b4437e10700effe156d794c5a756"
+    },
+    "ending_retry_widget_pseudo_len": 58,
+    "fresh_lift": {
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\a32_ui_lift.json",
+      "sha256": "4c733b802fdad04a22d9cfd28c3aec3dafd1472530ce2ad92b81267d70ec879e",
+      "bytes": 59753
+    }
+  },
+  "checks": [
+    {
+      "id": "A.exe.sha256_size",
+      "ok": true,
+      "detail": "sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 (expected 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 / 151393064)"
+    },
+    {
+      "id": "A.exe.pe_image_base",
+      "ok": true,
+      "detail": "image_base=0x140000000 sections=['.text', '.rdata', '.data', '.pdata', '.msvcjmc', '_RDATA', '.rsrc', '.reloc']"
+    },
+    {
+      "id": "A.exe.p15_exe_identity",
+      "ok": true,
+      "detail": "p15 exe_analysis + inputs.shipping_exe match fresh exe hash/size/base"
+    },
+    {
+      "id": "A.exe.p15_key_instructions",
+      "ok": true,
+      "detail": "49/49 instruction byte sequences match at VA; regions={\"achieve_ending_command_wrapper\": 10, \"achieve_ending_exec_thunk\": 2, \"achieve_ending_impl_head\": 3, \"resolver_exec_thunk\": 6, \"transition_resolver\": 13, \"transition_to_next_state\": 15} bad=[]"
+    },
+    {
+      "id": "A.exe.anchors_entry_bytes",
+      "ok": true,
+      "detail": "8 anchors (AchieveEnding wrapper/thunk/impl, ShowEnding, HideEnding, transition_resolver, transition_to_next_state, resolver_exec_thunk) executable + entry bytes pinned; bad=[]"
+    },
+    {
+      "id": "A.exe.achieve_ending_calls",
+      "ok": true,
+      "detail": "E8 rel32 calls at 0x144d72391/0x144d1abde -> 0x144e051a0; p15 e8_callers=['0x144d1abde', '0x144d72391']; bad=[]"
+    },
+    {
+      "id": "A.exe.show_hide_fade_instructions",
+      "ok": true,
+      "detail": "ShowEnding ctor default 0.5f @+0xd8; Execute load @+0xd8; HideEnding Execute loads distinct fields +0x9c and +0x98; bad=[]"
+    },
+    {
+      "id": "A.exe.present_strings",
+      "ok": true,
+      "detail": "15 present-string addresses start with the probe names (prefix probe: GetDisplayText also matches GetDisplayTextColor); bad=[]"
+    },
+    {
+      "id": "A.exe.absent_strings",
+      "ok": true,
+      "detail": "9 absent probes (GA_MainGameState_Ending/_01/_02, WB_Ending_Kari, WB_Ending, EndingCall, MainGame/State/ED, GA_MainGameState_Start, GA_MainGameState_) absent from the raw exe; bad=[]"
+    },
+    {
+      "id": "B.containers_hashes",
+      "ok": true,
+      "detail": "5 original containers (pak/ucas/utoc/global.ucas/global.utoc) sha256+size == analysis/extraction/summary.json; bad=[]"
+    },
+    {
+      "id": "C.p15.ending_command_counts",
+      "ok": true,
+      "detail": "ending command counts (11 ending scripts): got {'BCS_ChobiCommand_AchieveEnding': 11, 'BCS_ChobiCommand_HideEnding': 11, 'BCS_ChobiCommand_ShowEnding': 11} expected {'BCS_ChobiCommand_AchieveEnding': 11, 'BCS_ChobiCommand_HideEnding': 11, 'BCS_ChobiCommand_ShowEnding': 11}"
+    },
+    {
+      "id": "C.p15.ending_ids",
+      "ok": true,
+      "detail": "ending ids 1..11: got [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] expected [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+    },
+    {
+      "id": "C.p15.ending_keys",
+      "ok": true,
+      "detail": "ending 1 thumbnail T_ENDING_000; END_HEADING_BAD/END_000/END_000_VOICE; 11 scripts; 26 localized keys all with language counts"
+    },
+    {
+      "id": "C.p15.wb_ending_kari_flow",
+      "ok": true,
+      "detail": "WB_Ending_Kari: 17 exports; RunScript CS_Battle_GameOver; Format key A277EB... 'Ending ID {ID}'; Delay 5.0; AchieveEnding; Create WB_GameOver; SetText EndingID+EndingMessage"
+    },
+    {
+      "id": "C.p15.import_scan",
+      "ok": true,
+      "detail": "import scan: 4201 packages, 0 failed, 54 matches"
+    },
+    {
+      "id": "C.p15.repo_inputs_hashes",
+      "ok": true,
+      "detail": "p15 repo_inputs hashes match committed analysis files; bad=[]"
+    },
+    {
+      "id": "C.bundle.source_chain",
+      "ok": true,
+      "detail": "story_bundle.source.decoded_sha256 == sha256(event_scripts_decoded.json) = 4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+    },
+    {
+      "id": "C.bundle.cs_battle_gameover_present",
+      "ok": true,
+      "detail": "cs_battle_gameover assets=1"
+    },
+    {
+      "id": "C.bundle.cs_battle_gameover_sha",
+      "ok": true,
+      "detail": "cs_battle_gameover sha256: got '71839b3f0a834a9601602a7507d3acca794c2cecdbf41eb751dc84c4e723bbed' expected '71839b3f0a834a9601602a7507d3acca794c2cecdbf41eb751dc84c4e723bbed'"
+    },
+    {
+      "id": "C.bundle.cs_battle_gameover_counts",
+      "ok": true,
+      "detail": "cs_battle_gameover counts: got {'nodes': 20, 'roots': 1, 'commands': 19, 'conditions': 0, 'entry_nodes': 19, 'properties': 15, 'references': 19, 'localization_refs': 3} expected {'nodes': 20, 'roots': 1, 'commands': 19, 'conditions': 0, 'entry_nodes': 19, 'properties': 15, 'references': 19, 'localization_refs': 3}"
+    },
+    {
+      "id": "C.bundle.cs_battle_gameover_order",
+      "ok": true,
+      "detail": "root Commands (19, 11 comments + 7 command classes in order): BCS_ChobiCommand_AchieveEnding_0 -> BCS_ChobiCommand_ShowEnding_0 -> BCS_ChobiCommand_FadeIn_0 -> BCS_ChobiCommand_SetBGMVolume_0 -> CBS_Command_Wait_0 -> BCS_ChobiCommand_WaitNext_0 -> BCS_ChobiCommand_HideEnding_0"
+    },
+    {
+      "id": "C.bundle.cs_battle_gameover_props",
+      "ok": true,
+      "detail": "AchieveEnding(EndingID=1); ShowEnding(T_ENDING_000, END_HEADING_BAD/END_000/END_000_VOICE via DA_LocalizeTextData_EndingCall, FadeSeconds=0.3); FadeIn(0.5); SetBGMVolume(0.3, 0.3); Wait(2.0); WaitNext{}; HideEnding(FadeSeconds=0.3, KeepBackSeconds=0.2)"
+    },
+    {
+      "id": "C.fresh_event_dump_shape",
+      "ok": true,
+      "detail": "fresh dump assets=1 failed=0 exports=20"
+    },
+    {
+      "id": "C.fresh_event_dump_matches_bundle",
+      "ok": true,
+      "detail": "fresh CUE4Parse dump (sha256 0cf646cad3946eefd7454e8aabde08c06a9f83166f791746d9700342c035ce2a, 28527 bytes) vs story_bundle: 20/20 exports, 15 decoded properties exact-equal; mismatches=[]"
+    },
+    {
+      "id": "D.layouts_counts",
+      "ok": true,
+      "detail": "WB_Ending_Kari 6 widgets/2 texts/0 anims; WB_GameOver 7/0/2; WB_Ending 12/3/0; issues=0; EndingID widget text 'Ending ID 00'"
+    },
+    {
+      "id": "D.ending_message_matches_original_widget_text",
+      "ok": true,
+      "detail": "C++ run_ending_family ending_message (len=36, CRLF=True) == WB_Ending_Kari FC3AE0394E9E2485770CACB7705C3FAB source_string; message key D7C4F3C04187C6B2839848BE2A35306E"
+    },
+    {
+      "id": "D.fresh_layouts_match_committed",
+      "ok": true,
+      "detail": "fresh CUE4Parse ui_layout_extract files byte-identical to committed: {\"WB_Ending\": true, \"WB_Ending_Kari\": true, \"WB_GameOver\": true}"
+    },
+    {
+      "id": "D.lift.wb_ending_kari",
+      "ok": true,
+      "detail": "WB_Ending_Kari 3f/39e/36s: RunScript CS_Battle_GameOver -> Format A277EB... 'Ending ID {ID}' -> SetText ID/Message -> Delay(5) -> AchieveEnding(Ending ID) -> goto L45 (Create WB_GameOver_C @L45 -> AddToPlayerScreen(0) @L98); L15 RemoveFromParent; no OpenLevel; missing=[]"
+    },
+    {
+      "id": "D.lift.wb_gameover",
+      "ok": true,
+      "detail": "WB_GameOver 15f/213e/198s: Construct @2338, On Retry @3956, On Title @4116; FadeOut anim 0.5 x2; Delay 0.6; ResetProgressForNewGame; AsyncSaveData; GetRetryOpenLevelOptions; OpenLevel LV_Sandbox_MainGame and Boot 'From=Menu?'; no AchieveEnding/CS_Battle_GameOver in widget; missing=[] fade_calls=2"
+    },
+    {
+      "id": "D.fresh_lift_matches_committed",
+      "ok": true,
+      "detail": "fresh lift_kismet of ['WB_Ending_Kari', 'WB_GameOver', 'WB_GameOver_Gauge', 'WB_GameOver_StatusUp'] vs committed umg_bytecode_lift.json canonical package equality: {\"WB_Ending_Kari\": true, \"WB_GameOver\": true}"
+    },
+    {
+      "id": "F.t29.enter_ending_removed_from_src",
+      "ok": true,
+      "detail": "no enter_ending( call/definition in src/**; no ending_trigger emit in main_game_session.cpp; hits=[]"
+    },
+    {
+      "id": "F.t29.tests_use_enter_state",
+      "ok": true,
+      "detail": "tests have no legacy .enter_ending( call; runner helper routes id 1/2/other through enter_state; results tests assert no ending_trigger/T29 row"
+    },
+    {
+      "id": "F.t29.rows_and_docs",
+      "ok": true,
+      "detail": "T28/T29 evidence rows retained (T29 BlockedReclassified + hook-removed text; T28 WB_Ending_Kari To GameOver); session_controller.md documents removal"
+    },
+    {
+      "id": "F.endings.run_ending_family",
+      "ok": true,
+      "detail": "run_ending_family: single sync CS_Battle_GameOver (false=not async), suppress=ending_id!=1 restored after, message key D7C4F3..., AchieveEnding, direct WB_GameOver show, WB_Ending_Kari hide, no request_replace/GameOverState; suppression guard present in apply_script_execution_effects"
+    },
+    {
+      "id": "F.endings.shared_nav_handler",
+      "ok": true,
+      "detail": "handle_wb_gameover_navigation: clears pending_script_effects at both Retry and Title exits; ResetProgressForNewGame/AsyncSaveData/bStartNewGame/retry options; LV_Sandbox_MainGame G10 + Boot From=Menu? G11; fade_out_delay+fade_out_choice trace; called by GameOverState + Ending01 + Ending02 (3)"
+    },
+    {
+      "id": "F.endings.tests_present",
+      "ok": true,
+      "detail": "tests include fix12d_f7_retry_title_clears_pending_ending_effects, a49 fade/keep-back assertions and new_endings_recorded() dedup assertions"
+    },
+    {
+      "id": "F.fades.separate_fields",
+      "ok": true,
+      "detail": "ShowEnding -> ending_fade_seconds; HideEnding -> ending_hide_fade_seconds + ending_keep_back_seconds (distinct fields, source order Show<Hide<Keep)"
+    },
+    {
+      "id": "F.dedup.endings_counters",
+      "ok": true,
+      "detail": "RuntimeSaveService increments new_endings_recorded_ only when ending id was not already in achieved_ending_ids; EventRouter adopt_save_service resets runtime_save_ and bind_runtime_services re-binds it"
+    },
+    {
+      "id": "F.ui.t28_residual_inventory",
+      "ok": true,
+      "detail": "T28 UI overlay residual still present in 10/10 inventoried files (screen_manager.cpp lines [1853, 1855, 1862, 1863, 1865]: ending_kari_finished -> game_over, evidence=T28); missing=[]"
+    }
+  ],
+  "skipped_checks": []
+}

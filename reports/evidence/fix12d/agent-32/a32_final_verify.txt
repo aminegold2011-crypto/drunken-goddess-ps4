@@ -1,0 +1,179 @@
+=== merged build bin list ===
+dg_audio_cue_tests.exe
+dg_audio_service_tests.exe
+dg_audio_tests.exe
+dg_avsync_tests.exe
+dg_bar_rules_tests.exe
+dg_bar_runtime_tests.exe
+dg_boot_harness_cli.exe
+dg_boot_harness_tests.exe
+dg_boot_sequence_tests.exe
+dg_boot_slice_cli.exe
+dg_boot_slice_tests.exe
+dg_core_state_tests.exe
+dg_device_markers_tests.exe
+dg_event_bcs_state_tests.exe
+dg_event_runtime_tests.exe
+dg_eventscript_harness.exe
+dg_fam_integration_tests.exe
+dg_fam_runtime_tests.exe
+dg_fix12_agent20_r23_bridge_tests.exe
+dg_fix12_agent51_overkill_bridge_tests.exe
+dg_game_menu_flow_tests.exe
+dg_gameplay_json_tests.exe
+dg_gameplay_loader_tests.exe
+dg_gameplay_rules_tests.exe
+dg_gameplay_session_tests.exe
+dg_gameplay_session_trace.exe
+dg_headless_loop.exe
+dg_host_av_cli.exe
+dg_host_av_tests.exe
+dg_input_tests.exe
+dg_native_script_effects_tests.exe
+dg_p16_agent12_fam_session_test.exe
+dg_p16_agent29_search_exe_conformance.exe
+dg_p16_agent32_fam_conformance.exe
+dg_p16_agent37_fam_session_test.exe
+dg_p16_agent39_level_data_tests.exe
+dg_p16_agent47_scoring_facade_tests.exe
+dg_p16_agent5_scoring_conformance.exe
+dg_p16_agent51_search_conformance.exe
+dg_p16_agent53_count_drinks_conformance.exe
+dg_p16_agent53_count_drinks_tests.exe
+dg_p16_agent59_fam_conformance.exe
+dg_p16_owner_recovered_placement_integration.exe
+dg_p20_edge_flows_tests.exe
+dg_p87_agent43_level_state_tests.exe
+dg_perf_harness.exe
+dg_perf_tests.exe
+dg_persistence_tests.exe
+dg_playthrough_tests.exe
+dg_playthrough.exe
+dg_ps4_app_tests.exe
+dg_ps4_audio_out_tests.exe
+dg_ps4_audio_runtime_tests.exe
+dg_ps4_entry_real_flow_tests.exe
+dg_ps4_gnm_tests.exe
+dg_ps4_probe_tests.exe
+dg_ps4_probe.exe
+dg_ps4_runtime_engine_tests.exe
+dg_ps4_runtime_entry_flow_tests.exe
+dg_ps4_runtime_real_flow_tests.exe
+dg_ps4_state_telemetry_tests.exe
+dg_ps4_video_presentation_tests.exe
+dg_ps4_video_presenter_tests.exe
+dg_ps4_video_smoke_host.exe
+dg_ps4_window_fallback_tests.exe
+dg_regression_runner.exe
+dg_regression_tests.exe
+dg_render_tests.exe
+dg_replay_runtime_input_tests.exe
+dg_replay_tests.exe
+dg_replay.exe
+dg_runtime_app_tests.exe
+dg_runtime_tests.exe
+dg_runtime.exe
+dg_save_bcs_tests_ps4sim.exe
+dg_save_bcs_tests.exe
+dg_save_tests_ps4sim.exe
+dg_save_tests.exe
+dg_scene3d_cli.exe
+dg_scoring_recovered_tests.exe
+dg_scoring_tests.exe
+dg_scoring_ui_p16_agent29_tests.exe
+dg_scoring_ui_p16_agent7_crosscheck.exe
+dg_scoring_ui_recovered_tests.exe
+dg_scoring_ui_tests.exe
+dg_search_collection_tests.exe
+dg_search_p06_vectors_tests.exe
+dg_search_p16_agent17_tests.exe
+dg_search_p16_agent2_placement_tests.exe
+dg_search_p16_agent28_rebind_tests.exe
+dg_search_p16_agent46_vectors_tests.exe
+dg_search_runtime_tests.exe
+dg_settings_ui_tests.exe
+dg_software_backend_parity_tests.exe
+dg_story_bundle_cli.exe
+dg_story_event_bridge_tests.exe
+dg_story_tests.exe
+dg_telemetry_demo.exe
+dg_test_file.exe
+dg_test_library.exe
+dg_test_paths.exe
+dg_test_platform.exe
+dg_test_thread.exe
+dg_test_timer.exe
+dg_test_window.exe
+dg_tests.exe
+dg_ui_real_demo.exe
+dg_ui_real_flow_demo.exe
+dg_ui_screen_demo.exe
+dg_ui_tests.exe
+dg_ui_text_demo.exe
+dg_vertical_slice_tests.exe
+dg_vertical_slice.exe
+dg_video_ps4_tests.exe
+dg_video_tests.exe
+=== session tests ===
+[  OK  ] r15_evidence_transition_table_matches_b05_json
+[ RUN  ] r15_names_enums_and_state_factories
+[  OK  ] r15_names_enums_and_state_factories
+[ RUN  ] r15_map_entry_option_parser
+[  OK  ] r15_map_entry_option_parser
+[ RUN  ] r15_memory_services
+[  OK  ] r15_memory_services
+[ RUN  ] r15_default_policies_and_rig_merge
+[  OK  ] r15_default_policies_and_rig_merge
+[ RUN  ] r15_title_handoff_helpers
+[  OK  ] r15_title_handoff_helpers
+[ RUN  ] r15_trace_format_and_hash
+[  OK  ] r15_trace_format_and_hash
+Summary: 52/54 tests passed, 12 failed checks
+SESSION_EXIT=1
+=== bridge tests ===
+[  OK  ] fix12_bridge_full_round_endings_recorded_is_deduplicated
+[ RUN  ] fix12_bridge_routes_dialogue_text_key_and_auto
+[  OK  ] fix12_bridge_routes_dialogue_text_key_and_auto
+Summary: 5/5 tests passed, 0 failed checks
+BRIDGE_EXIT=0
+[  OK  ] agent20_resume_search_mode_is_not_a_start_request
+[ RUN  ] agent20_merged_full_round_bridge_integration
+[  OK  ] agent20_merged_full_round_bridge_integration
+Summary: 3/3 tests passed, 0 failed checks
+R23_EXIT=0
+=== trace 20261229 ===
+597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+ticks=153
+states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+hash=d4693f732f73531a
+TRACE1_EXIT=0
+=== trace 12345 ===
+597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+ticks=153
+states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+hash=d0bde3b8aeb579cc
+TRACE2_EXIT=0
+=== playthrough x2 ===
+ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 trace=C:\dgps4-a32\work\a32-final-play1/trace.jsonl
+PLAY1_EXIT=0
+ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 trace=C:\dgps4-a32\work\a32-final-play2/trace.jsonl
+PLAY2_EXIT=0
+PLAY1_TRACE=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 bytes=106311
+PLAY2_TRACE=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 bytes=106311
+=== ctest ===
+Label Time Summary:
+platform    =   0.60 sec*proc (7 tests)
+unit        =   0.60 sec*proc (7 tests)
+
+Total Test time (real) =  58.92 sec
+
+The following tests FAILED:
+	137 - gameplay.session_controller (Failed)
+	185 - dg_ps4_runtime_real_flow_tests (Failed)
+	186 - dg_ps4_runtime_engine_tests (Failed)
+	190 - dg_fix12_agent51_overkill_bridge_tests (Failed)
+	199 - dg_playthrough_tests (Failed)
+	200 - dg_playthrough_cli (Failed)
+Errors while running CTest
+CTEST_EXIT=8
+ALL_DONE

@@ -1,0 +1,42 @@
+[PASS] A.exe.sha256_size: sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 (expected 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 / 151393064)
+[PASS] A.exe.pe_image_base: image_base=0x140000000 sections=['.text', '.rdata', '.data', '.pdata', '.msvcjmc', '_RDATA', '.rsrc', '.reloc']
+[PASS] A.exe.p15_exe_identity: p15 exe_analysis + inputs.shipping_exe match fresh exe hash/size/base
+[PASS] A.exe.p15_key_instructions: 49/49 instruction byte sequences match at VA; regions={"achieve_ending_command_wrapper": 10, "achieve_ending_exec_thunk": 2, "achieve_ending_impl_head": 3, "resolver_exec_thunk": 6, "transition_resolver": 13, "transition_to_next_state": 15} bad=[]
+[PASS] A.exe.anchors_entry_bytes: 8 anchors (AchieveEnding wrapper/thunk/impl, ShowEnding, HideEnding, transition_resolver, transition_to_next_state, resolver_exec_thunk) executable + entry bytes pinned; bad=[]
+[PASS] A.exe.achieve_ending_calls: E8 rel32 calls at 0x144d72391/0x144d1abde -> 0x144e051a0; p15 e8_callers=['0x144d1abde', '0x144d72391']; bad=[]
+[PASS] A.exe.show_hide_fade_instructions: ShowEnding ctor default 0.5f @+0xd8; Execute load @+0xd8; HideEnding Execute loads distinct fields +0x9c and +0x98; bad=[]
+[PASS] A.exe.present_strings: 15 present-string addresses start with the probe names (prefix probe: GetDisplayText also matches GetDisplayTextColor); bad=[]
+[PASS] A.exe.absent_strings: 9 absent probes (GA_MainGameState_Ending/_01/_02, WB_Ending_Kari, WB_Ending, EndingCall, MainGame/State/ED, GA_MainGameState_Start, GA_MainGameState_) absent from the raw exe; bad=[]
+[PASS] B.containers_hashes: 5 original containers (pak/ucas/utoc/global.ucas/global.utoc) sha256+size == analysis/extraction/summary.json; bad=[]
+[PASS] C.p15.ending_command_counts: ending command counts (11 ending scripts): got {'BCS_ChobiCommand_AchieveEnding': 11, 'BCS_ChobiCommand_HideEnding': 11, 'BCS_ChobiCommand_ShowEnding': 11} expected {'BCS_ChobiCommand_AchieveEnding': 11, 'BCS_ChobiCommand_HideEnding': 11, 'BCS_ChobiCommand_ShowEnding': 11}
+[PASS] C.p15.ending_ids: ending ids 1..11: got [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] expected [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[PASS] C.p15.ending_keys: ending 1 thumbnail T_ENDING_000; END_HEADING_BAD/END_000/END_000_VOICE; 11 scripts; 26 localized keys all with language counts
+[PASS] C.p15.wb_ending_kari_flow: WB_Ending_Kari: 17 exports; RunScript CS_Battle_GameOver; Format key A277EB... 'Ending ID {ID}'; Delay 5.0; AchieveEnding; Create WB_GameOver; SetText EndingID+EndingMessage
+[PASS] C.p15.import_scan: import scan: 4201 packages, 0 failed, 54 matches
+[PASS] C.p15.repo_inputs_hashes: p15 repo_inputs hashes match committed analysis files; bad=[]
+[PASS] C.bundle.source_chain: story_bundle.source.decoded_sha256 == sha256(event_scripts_decoded.json) = 4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+[PASS] C.bundle.cs_battle_gameover_present: cs_battle_gameover assets=1
+[PASS] C.bundle.cs_battle_gameover_sha: cs_battle_gameover sha256: got '71839b3f0a834a9601602a7507d3acca794c2cecdbf41eb751dc84c4e723bbed' expected '71839b3f0a834a9601602a7507d3acca794c2cecdbf41eb751dc84c4e723bbed'
+[PASS] C.bundle.cs_battle_gameover_counts: cs_battle_gameover counts: got {'nodes': 20, 'roots': 1, 'commands': 19, 'conditions': 0, 'entry_nodes': 19, 'properties': 15, 'references': 19, 'localization_refs': 3} expected {'nodes': 20, 'roots': 1, 'commands': 19, 'conditions': 0, 'entry_nodes': 19, 'properties': 15, 'references': 19, 'localization_refs': 3}
+[PASS] C.bundle.cs_battle_gameover_order: root Commands (19, 11 comments + 7 command classes in order): BCS_ChobiCommand_AchieveEnding_0 -> BCS_ChobiCommand_ShowEnding_0 -> BCS_ChobiCommand_FadeIn_0 -> BCS_ChobiCommand_SetBGMVolume_0 -> CBS_Command_Wait_0 -> BCS_ChobiCommand_WaitNext_0 -> BCS_ChobiCommand_HideEnding_0
+[PASS] C.bundle.cs_battle_gameover_props: AchieveEnding(EndingID=1); ShowEnding(T_ENDING_000, END_HEADING_BAD/END_000/END_000_VOICE via DA_LocalizeTextData_EndingCall, FadeSeconds=0.3); FadeIn(0.5); SetBGMVolume(0.3, 0.3); Wait(2.0); WaitNext{}; HideEnding(FadeSeconds=0.3, KeepBackSeconds=0.2)
+[PASS] C.fresh_event_dump_shape: fresh dump assets=1 failed=0 exports=20
+[PASS] C.fresh_event_dump_matches_bundle: fresh CUE4Parse dump (sha256 0cf646cad3946eefd7454e8aabde08c06a9f83166f791746d9700342c035ce2a, 28527 bytes) vs story_bundle: 20/20 exports, 15 decoded properties exact-equal; mismatches=[]
+[PASS] D.layouts_counts: WB_Ending_Kari 6 widgets/2 texts/0 anims; WB_GameOver 7/0/2; WB_Ending 12/3/0; issues=0; EndingID widget text 'Ending ID 00'
+[PASS] D.ending_message_matches_original_widget_text: C++ run_ending_family ending_message (len=36, CRLF=True) == WB_Ending_Kari FC3AE0394E9E2485770CACB7705C3FAB source_string; message key D7C4F3C04187C6B2839848BE2A35306E
+[PASS] D.fresh_layouts_match_committed: fresh CUE4Parse ui_layout_extract files byte-identical to committed: {"WB_Ending": true, "WB_Ending_Kari": true, "WB_GameOver": true}
+[PASS] D.lift.wb_ending_kari: WB_Ending_Kari 3f/39e/36s: RunScript CS_Battle_GameOver -> Format A277EB... 'Ending ID {ID}' -> SetText ID/Message -> Delay(5) -> AchieveEnding(Ending ID) -> goto L45 (Create WB_GameOver_C @L45 -> AddToPlayerScreen(0) @L98); L15 RemoveFromParent; no OpenLevel; missing=[]
+[PASS] D.lift.wb_gameover: WB_GameOver 15f/213e/198s: Construct @2338, On Retry @3956, On Title @4116; FadeOut anim 0.5 x2; Delay 0.6; ResetProgressForNewGame; AsyncSaveData; GetRetryOpenLevelOptions; OpenLevel LV_Sandbox_MainGame and Boot 'From=Menu?'; no AchieveEnding/CS_Battle_GameOver in widget; missing=[] fade_calls=2
+[PASS] D.fresh_lift_matches_committed: fresh lift_kismet of ['WB_Ending_Kari', 'WB_GameOver', 'WB_GameOver_Gauge', 'WB_GameOver_StatusUp'] vs committed umg_bytecode_lift.json canonical package equality: {"WB_Ending_Kari": true, "WB_GameOver": true}
+[PASS] F.t29.enter_ending_removed_from_src: no enter_ending( call/definition in src/**; no ending_trigger emit in main_game_session.cpp; hits=[]
+[PASS] F.t29.tests_use_enter_state: tests have no legacy .enter_ending( call; runner helper routes id 1/2/other through enter_state; results tests assert no ending_trigger/T29 row
+[PASS] F.t29.rows_and_docs: T28/T29 evidence rows retained (T29 BlockedReclassified + hook-removed text; T28 WB_Ending_Kari To GameOver); session_controller.md documents removal
+[PASS] F.endings.run_ending_family: run_ending_family: single sync CS_Battle_GameOver (false=not async), suppress=ending_id!=1 restored after, message key D7C4F3..., AchieveEnding, direct WB_GameOver show, WB_Ending_Kari hide, no request_replace/GameOverState; suppression guard present in apply_script_execution_effects
+[PASS] F.endings.shared_nav_handler: handle_wb_gameover_navigation: clears pending_script_effects at both Retry and Title exits; ResetProgressForNewGame/AsyncSaveData/bStartNewGame/retry options; LV_Sandbox_MainGame G10 + Boot From=Menu? G11; fade_out_delay+fade_out_choice trace; called by GameOverState + Ending01 + Ending02 (3)
+[PASS] F.endings.tests_present: tests include fix12d_f7_retry_title_clears_pending_ending_effects, a49 fade/keep-back assertions and new_endings_recorded() dedup assertions
+[PASS] F.fades.separate_fields: ShowEnding -> ending_fade_seconds; HideEnding -> ending_hide_fade_seconds + ending_keep_back_seconds (distinct fields, source order Show<Hide<Keep)
+[PASS] F.dedup.endings_counters: RuntimeSaveService increments new_endings_recorded_ only when ending id was not already in achieved_ending_ids; EventRouter adopt_save_service resets runtime_save_ and bind_runtime_services re-binds it
+[PASS] F.ui.t28_residual_inventory: T28 UI overlay residual still present in 10/10 inventoried files (screen_manager.cpp lines [1853, 1855, 1862, 1863, 1865]: ending_kari_finished -> game_over, evidence=T28); missing=[]
+
+checks: 39/39 passed, 0 failed, 0 skipped (skipped checks are optional fresh-dump cross-checks)
+RESULT: PASS

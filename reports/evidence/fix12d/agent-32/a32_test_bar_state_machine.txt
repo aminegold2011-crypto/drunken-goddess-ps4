@@ -1,0 +1,37 @@
+test_b16_hashes_and_counts (__main__.RecoveredArtifactTests.test_b16_hashes_and_counts) ... ok
+test_corrections_to_prior_work (__main__.RecoveredArtifactTests.test_corrections_to_prior_work) ... ok
+test_event_script_summary (__main__.RecoveredArtifactTests.test_event_script_summary) ... ok
+test_legacy_b16_confidence_preserved (__main__.RecoveredArtifactTests.test_legacy_b16_confidence_preserved) ... ok
+test_native_functions_and_citations (__main__.RecoveredArtifactTests.test_native_functions_and_citations) ... ok
+test_questions_answers_and_corrections (__main__.RecoveredArtifactTests.test_questions_answers_and_corrections) ... ok
+test_schema_and_provenance (__main__.RecoveredArtifactTests.test_schema_and_provenance) ... ok
+test_states_and_transitions_match_b16 (__main__.RecoveredArtifactTests.test_states_and_transitions_match_b16) ... ok
+test_status_coverage_and_t29_blocker (__main__.RecoveredArtifactTests.test_status_coverage_and_t29_blocker) ... ok
+test_all_states_step_without_error (__main__.SimulatorVectorTests.test_all_states_step_without_error) ... ok
+test_all_vectors_pass (__main__.SimulatorVectorTests.test_all_vectors_pass) ... ok
+test_bad_schema_rejected (__main__.SimulatorVectorTests.test_bad_schema_rejected) ... ok
+test_bartender_bust_win_flow (__main__.SimulatorVectorTests.test_bartender_bust_win_flow) ... ok
+test_boot_and_title_ui_flows (__main__.SimulatorVectorTests.test_boot_and_title_ui_flows) ... ok
+test_boot_normal_vs_dev_two_one_shot (__main__.SimulatorVectorTests.test_boot_normal_vs_dev_two_one_shot) ... ok
+test_bustboth_resume_chain_to_start (__main__.SimulatorVectorTests.test_bustboth_resume_chain_to_start) ... ok
+test_bustplayer_lp_and_coinflip_branches (__main__.SimulatorVectorTests.test_bustplayer_lp_and_coinflip_branches) ... ok
+test_cheer_judge_selector (__main__.SimulatorVectorTests.test_cheer_judge_selector) ... ok
+test_coinflip_threshold (__main__.SimulatorVectorTests.test_coinflip_threshold) ... ok
+test_ending_flow_and_t29_blocked (__main__.SimulatorVectorTests.test_ending_flow_and_t29_blocked) ... ok
+test_gameover_retry_and_title (__main__.SimulatorVectorTests.test_gameover_retry_and_title) ... ok
+test_main_map_from_option_dispatch (__main__.SimulatorVectorTests.test_main_map_from_option_dispatch) ... ok
+test_multistep_main_loop_order (__main__.SimulatorVectorTests.test_multistep_main_loop_order) ... ok
+test_player_bust_to_gameover_terminal (__main__.SimulatorVectorTests.test_player_bust_to_gameover_terminal) ... ok
+test_select_glass_bartender_switch_and_twice_fam_loop (__main__.SimulatorVectorTests.test_select_glass_bartender_switch_and_twice_fam_loop) ... ok
+test_select_glass_player_skip_vs_twice_vs_wait (__main__.SimulatorVectorTests.test_select_glass_player_skip_vs_twice_vs_wait) ... ok
+test_selected_glass_both_cheer_before_drawcard_guards (__main__.SimulatorVectorTests.test_selected_glass_both_cheer_before_drawcard_guards) ... ok
+test_start_game_phase_guard_and_level (__main__.SimulatorVectorTests.test_start_game_phase_guard_and_level) ... ok
+test_vector_ids_unique_and_cover_all_transitions (__main__.SimulatorVectorTests.test_vector_ids_unique_and_cover_all_transitions) ... ok
+test_vector_lookup_helper (__main__.SimulatorVectorTests.test_vector_lookup_helper) ... ok
+test_probe_citation_checker_detects_mismatch (__main__.ValidatorDetectionTests.test_probe_citation_checker_detects_mismatch) ... ok
+test_validator_reports_missing_analysis_files (__main__.ValidatorDetectionTests.test_validator_reports_missing_analysis_files) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.090s
+
+OK
