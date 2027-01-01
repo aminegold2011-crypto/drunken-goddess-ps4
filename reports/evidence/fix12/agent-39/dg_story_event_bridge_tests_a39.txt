@@ -1,0 +1,11 @@
+Running 4 dg_story_event_bridge tests
+[ RUN  ] fix12_bridge_routes_gameover_ending_events_to_runtime_state
+[  OK  ] fix12_bridge_routes_gameover_ending_events_to_runtime_state
+[ RUN  ] fix12_bridge_routes_battle_lose_to_runtime_services
+[  OK  ] fix12_bridge_routes_battle_lose_to_runtime_services
+[ RUN  ] fix12_bridge_routes_full_round_scenario_events
+full-round bridge: executions=57 events=721 routed=369 lifecycle=169 control=183 typed=369 unrouted=0 endings=1 ending_shows=1 ending_hides=1 bgm_plays=7 bgm_stops=3 se_plays=19 dialogue=85 wait=13
+[  OK  ] fix12_bridge_routes_full_round_scenario_events
+[ RUN  ] fix12_bridge_routes_dialogue_text_key_and_auto
+[  OK  ] fix12_bridge_routes_dialogue_text_key_and_auto
+Summary: 4/4 tests passed, 0 failed checks
