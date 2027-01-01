@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-6",
   "branch": "agent-6/session-log",
-  "latest": "20270101T013359Z-sesd314d",
-  "updated_at": "2027-01-01T01:34:00Z",
+  "latest": "20270101T021239Z-sesd3112",
+  "updated_at": "2027-01-01T02:12:40Z",
   "seasons": [
     {
       "id": "20261231T134212Z-sesd33a9",
@@ -46,6 +46,20 @@
       "json": "history/20270101T013359Z-sesd314d.json",
       "md_bytes": 1192436,
       "json_bytes": 1280761
+    },
+    {
+      "id": "20270101T021239Z-sesd3112",
+      "archived_at": "2027-01-01T02:12:39Z",
+      "session_id": "ses_d31126804ffeIYrh9cES5JMJ3s",
+      "title": "p95 crash fix and signoff",
+      "reason": "task_complete:p95",
+      "run_id": "53070035487",
+      "session_updated": "2027-01-01T02:11:48Z",
+      "message_count": 168,
+      "md": "history/20270101T021239Z-sesd3112.md",
+      "json": "history/20270101T021239Z-sesd3112.json",
+      "md_bytes": 949081,
+      "json_bytes": 1016727
     }
   ]
 }
