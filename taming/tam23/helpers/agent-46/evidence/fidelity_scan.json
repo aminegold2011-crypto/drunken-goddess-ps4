@@ -1,0 +1,42 @@
+{
+ "override": "C:\\dgps4-a46\\repo\\taming\\tam23\\helpers\\agent-46\\Assets\\Scripts\\Assembly-CSharp\\Reception\\Controllers\\GuestRoutineController.cs",
+ "rel": "Reception/Controllers/GuestRoutineController.cs",
+ "string_literals_cand": 21,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "1-{0}"
+ ],
+ "strings_in_cand_not_in_IL": [],
+ "strings_in_ref_dropped_by_cand": [
+  "1-{arg}",
+  "Method not found @18032C750",
+  "Method not found @18041E210",
+  "Method not found @180433420",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+  "Unmanaged memory load: [1829A6B2A]",
+  "Unmanaged memory load: [1829A6B2C]",
+  "Unmanaged memory load: [v110 @ rax_v27+20]",
+  "Unmanaged memory load: [v272 @ rbx_v7 (UnityEngine.Object)+28]",
+  "Unmanaged memory load: [v272 @ rbx_v7 (UnityEngine.Object)+30]",
+  "Unmanaged memory load: [v272 @ rbx_v7 (UnityEngine.Object)+38]",
+  "Unmanaged memory load: [v59 @ rbx_v4 (UnityEngine.Object)+58]",
+  "Unmanaged memory load: [v83 @ rbp_v6 (UnityEngine.Object)+58]"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 2,
+  "throw_nre_artifact": 4,
+  "default_literal": 5,
+  "uninitialized_default": 5
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 0,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 18,
+ "notes_cand": 0,
+ "il_notes": 24,
+ "hypothesis_tags": 27
+}

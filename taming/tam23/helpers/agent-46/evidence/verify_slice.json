@@ -1,0 +1,82 @@
+{
+ "schema": "tam23-slice-verify/1",
+ "label": "tam23-agent-46",
+ "override_root": "C:\\dgps4-a46\\repo\\taming\\tam23\\helpers\\agent-46",
+ "applied_files": [
+  "Reception/Controllers/GuestRoutineController.cs"
+ ],
+ "skipped_extra_files": [],
+ "baseline_applied_counts": {
+  "baseline_wave3": 388
+ },
+ "before": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "errors": 12830,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23409,
+  "hard_markers_total": 0
+ },
+ "total_delta": {
+  "errors": -19,
+  "markers": -87
+ },
+ "targets": {
+  "Reception/Controllers/GuestRoutineController.cs": {
+   "sha256_override": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+   "sha256_baseline": "86a0c91d99bb77823a5a0222468787e55c436dfbd6d674bdb1ed1fd161966718",
+   "bytes": 25092,
+   "lines": 867,
+   "before_errors": 19,
+   "after_errors": 0,
+   "delta_errors": -19,
+   "before_markers": 87,
+   "after_markers": 0,
+   "delta_markers": -87,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+    "bytes": 25092,
+    "lines": 867,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 27,
+    "active_markers": 0
+   }
+  }
+ },
+ "non_target_changes": [],
+ "non_target_marker_changes": [],
+ "regressions": [],
+ "marker_regressions": [],
+ "hard_regressions": [],
+ "conservation": {
+  "target_delta_errors": -19,
+  "non_target_delta_errors": 0,
+  "total_delta_errors": -19,
+  "conserved": true
+ },
+ "all_targets_clean": true,
+ "zero_regressions": true
+}
