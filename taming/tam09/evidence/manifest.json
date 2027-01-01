@@ -1,0 +1,144 @@
+{
+  "task": "tam09",
+  "raw_tree": "C:\\taming\\harness\\combined",
+  "overrides_root": "C:\\dgps4-a38\\repo\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp",
+  "harness": {
+    "compile_real": "101a38303a8f81ca349fdee1a0266b06362cbecda771893ddf6b567691f378f7",
+    "refs": "C:\\taming\\harness\\unityrefs\\refs2",
+    "real_unsafe": "C:\\taming\\harness\\System.Runtime.CompilerServices.Unsafe.dll"
+  },
+  "before": {
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226,
+    "sources": 388,
+    "refs": 167
+  },
+  "after": {
+    "errors": 13582,
+    "files_with_errors": 138,
+    "files_zero_error": 250,
+    "files_zero_error_zero_markers": 227,
+    "sources": 388,
+    "refs": 167
+  },
+  "files": {
+    "TargetManager.cs": {
+      "status": "repaired_zero_error_clean",
+      "raw": {
+        "path": "C:\\taming\\harness\\combined\\TargetManager.cs",
+        "exists": true,
+        "sha256": "043f7d33600cac70895dd2aa2e5d36cf31b6025cd4747aac0a8dfcfa00abe673",
+        "markers": {
+          "//IL_": 418,
+          "NoteDecompilerIssue": 187,
+          "Method not found @": 67,
+          "total": 672
+        },
+        "errors": 386,
+        "markers_compile": 672
+      },
+      "override": {
+        "path": "C:\\dgps4-a38\\repo\\taming\\overrides\\Assets\\Scripts\\Assembly-CSharp\\TargetManager.cs",
+        "sha256": "88ba7442a949cca85036aed827eb005acb9af5dc1269328207a9665ea969f48c",
+        "bytes": 20846,
+        "errors": 0,
+        "markers_compile": 0,
+        "markers_text": {
+          "//IL_": 0,
+          "NoteDecompilerIssue": 0,
+          "Method not found @": 0,
+          "total": 0
+        }
+      }
+    },
+    "ArinRequest.cs": {
+      "status": "not_in_targets",
+      "raw": {
+        "path": "C:\\taming\\harness\\combined\\ArinRequest.cs",
+        "exists": true,
+        "sha256": "91cba3690f3b795517b585271ccef117206deee9d33b7a5b2802d12b2f3346d8",
+        "markers": {
+          "//IL_": 486,
+          "NoteDecompilerIssue": 271,
+          "Method not found @": 116,
+          "total": 873
+        },
+        "errors": 374,
+        "markers_compile": 873
+      },
+      "override": null
+    },
+    "ActionListPanel.cs": {
+      "status": "not_in_targets",
+      "raw": {
+        "path": "C:\\taming\\harness\\combined\\ActionListPanel.cs",
+        "exists": true,
+        "sha256": "20b7094c1eb774d0a5dee790ed9f0e8c6e343e44c1b3189c9a4ebc2a92390e2b",
+        "markers": {
+          "//IL_": 320,
+          "NoteDecompilerIssue": 154,
+          "Method not found @": 60,
+          "total": 534
+        },
+        "errors": 329,
+        "markers_compile": 534
+      },
+      "override": null
+    },
+    "MassageTutorial.cs": {
+      "status": "not_in_targets",
+      "raw": {
+        "path": "C:\\taming\\harness\\combined\\MassageTutorial.cs",
+        "exists": true,
+        "sha256": "dde64cd67ac3ce85d0b3a97ea6ef03bf50c4d7fc817dd43229bc98148e34e845",
+        "markers": {
+          "//IL_": 361,
+          "NoteDecompilerIssue": 194,
+          "Method not found @": 84,
+          "total": 639
+        },
+        "errors": 329,
+        "markers_compile": 639
+      },
+      "override": null
+    },
+    "Reception/Controllers/ExpressionResolver.cs": {
+      "status": "not_in_targets",
+      "raw": {
+        "path": "C:\\taming\\harness\\combined\\Reception\\Controllers\\ExpressionResolver.cs",
+        "exists": true,
+        "sha256": "2a76dd7865d305beb496acbb25510aefe6a1780aa3159dc00fc627658cc94306",
+        "markers": {
+          "//IL_": 382,
+          "NoteDecompilerIssue": 159,
+          "Method not found @": 2,
+          "total": 543
+        },
+        "errors": 288,
+        "markers_compile": 543
+      },
+      "override": null
+    },
+    "Lobby/DateSkip/CalendarGridUI.cs": {
+      "status": "not_in_targets",
+      "raw": {
+        "path": "C:\\taming\\harness\\combined\\Lobby\\DateSkip\\CalendarGridUI.cs",
+        "exists": true,
+        "sha256": "2ea79a0b5f17011443e85b1f7f4195b90cfa35470d02dd050ed28f0423c4dec5",
+        "markers": {
+          "//IL_": 311,
+          "NoteDecompilerIssue": 138,
+          "Method not found @": 27,
+          "total": 476
+        },
+        "errors": 290,
+        "markers_compile": 476
+      },
+      "override": null
+    }
+  },
+  "other_file_error_regressions": {},
+  "pass": true
+}
