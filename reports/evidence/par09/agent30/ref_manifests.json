@@ -1,0 +1,87 @@
+{
+  "row": "P09-A",
+  "check": "in-tree prepared_movies_manifest.json per ref vs canonical PKG 370f53cf",
+  "refs": {
+    "HEAD": {
+      "commit": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "policy": "action",
+      "summary_actions": {
+        "copy": 18,
+        "remux_faststart": 1,
+        "transcode": 66
+      },
+      "summary_output_bytes": 376766973,
+      "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "matches_canonical_370f53cf": false
+    },
+    "origin/main": {
+      "commit": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "policy": "action",
+      "summary_actions": {
+        "copy": 18,
+        "remux_faststart": 1,
+        "transcode": 66
+      },
+      "summary_output_bytes": 376766973,
+      "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "matches_canonical_370f53cf": false
+    },
+    "origin/agent-2/p95": {
+      "commit": "a520f1f10b4615923f5560f90e2937974afea171",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "policy": "action",
+      "summary_actions": {
+        "copy": 18,
+        "remux_faststart": 1,
+        "transcode": 66
+      },
+      "summary_output_bytes": 376766973,
+      "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "matches_canonical_370f53cf": false
+    },
+    "origin/agent-51/p93": {
+      "commit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "policy": "action",
+      "summary_actions": {
+        "copy": 18,
+        "remux_faststart": 1,
+        "transcode": 66
+      },
+      "summary_output_bytes": 376766973,
+      "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "matches_canonical_370f53cf": false
+    },
+    "origin/agent-30/help-p95": {
+      "commit": "c36300114485cf1ad792fda2ec7eca527e2cc92a",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "policy": "uniform720",
+      "summary_actions": {
+        "transcode": 85
+      },
+      "summary_output_bytes": 118386369,
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "matches_canonical_370f53cf": true
+    },
+    "327885d2": {
+      "commit": "327885d25d1b2cb16d2cc2852abacc0d2c242a04",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "policy": "uniform720",
+      "summary_actions": {
+        "transcode": 85
+      },
+      "summary_output_bytes": 118386369,
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "matches_canonical_370f53cf": true
+    }
+  },
+  "commit_327885d2_is_ancestor_of_origin_agent30_help_p95": true
+}
