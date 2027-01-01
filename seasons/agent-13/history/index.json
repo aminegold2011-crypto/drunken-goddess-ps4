@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-13",
   "branch": "agent-13/session-log",
-  "latest": "20270101T045422Z-sesd3096",
-  "updated_at": "2027-01-01T04:54:23Z",
+  "latest": "20270101T050343Z-sesd3065",
+  "updated_at": "2027-01-01T05:03:45Z",
   "seasons": [
     {
       "id": "20261231T134251Z-sesd33a9",
@@ -102,6 +102,20 @@
       "json": "history/20270101T045422Z-sesd3096.json",
       "md_bytes": 1473102,
       "json_bytes": 1562546
+    },
+    {
+      "id": "20270101T050343Z-sesd3065",
+      "archived_at": "2027-01-01T05:03:43Z",
+      "session_id": "ses_d30654fdbffeaOv7b2BCYIB6O3",
+      "title": "Helper for fix03 scoring mismatches",
+      "reason": "free_limit_replace",
+      "run_id": "53084651792",
+      "session_updated": "2027-01-01T05:03:41Z",
+      "message_count": 44,
+      "md": "history/20270101T050343Z-sesd3065.md",
+      "json": "history/20270101T050343Z-sesd3065.json",
+      "md_bytes": 285784,
+      "json_bytes": 304655
     }
   ]
 }
