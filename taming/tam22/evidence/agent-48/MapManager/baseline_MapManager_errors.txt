@@ -1,0 +1,96 @@
+Baseline compiler errors for MapManager.cs from C:\dgps4-a48\work\tam22\evidence_raw\before.log
+total lines: 92
+per code: CS0019=52, CS0030=19, CS0103=4, CS0104=1, CS0117=1, CS0122=3, CS1510=12
+
+work\tam22\baseline_w3\MapManager.cs(477,25): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+work\tam22\baseline_w3\MapManager.cs(479,24): error CS0030: Cannot convert type 'long' to 'UnityEngine.Vector2'
+work\tam22\baseline_w3\MapManager.cs(614,11): error CS0030: Cannot convert type 'System.NullReferenceException' to 'UnityEngine.Vector2'
+work\tam22\baseline_w3\MapManager.cs(638,11): error CS0030: Cannot convert type 'System.NullReferenceException' to 'UnityEngine.Vector2'
+work\tam22\baseline_w3\MapManager.cs(649,17): error CS0019: Operator '+' cannot be applied to operands of type 'MapManager' and 'int'
+work\tam22\baseline_w3\MapManager.cs(680,17): error CS0019: Operator '+' cannot be applied to operands of type 'MapManager' and 'int'
+work\tam22\baseline_w3\MapManager.cs(785,5): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+work\tam22\baseline_w3\MapManager.cs(796,9): error CS0122: 'MapManager._003CMoveCoroutine_003Ed__74._003C_003E1__state' is inaccessible due to its protection level
+work\tam22\baseline_w3\MapManager.cs(812,8): error CS0122: 'MapManager._003CMoveCoroutine_003Ed__74._003C_003E1__state' is inaccessible due to its protection level
+work\tam22\baseline_w3\MapManager.cs(827,7): error CS0122: 'MapManager._003CMoveCoroutine_003Ed__74._003C_003E1__state' is inaccessible due to its protection level
+work\tam22\baseline_w3\MapManager.cs(863,18): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+work\tam22\baseline_w3\MapManager.cs(865,19): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(866,19): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(867,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(868,72): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(872,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+work\tam22\baseline_w3\MapManager.cs(873,20): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(874,21): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(875,21): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(876,73): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(880,22): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+work\tam22\baseline_w3\MapManager.cs(881,22): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(882,22): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(883,22): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(884,74): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(889,23): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(890,23): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(891,23): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(892,23): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(893,75): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(897,24): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(898,24): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(899,24): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(900,24): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(901,76): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(924,10): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+work\tam22\baseline_w3\MapManager.cs(981,16): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+work\tam22\baseline_w3\MapManager.cs(1014,16): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+work\tam22\baseline_w3\MapManager.cs(1016,17): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1017,17): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1018,17): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1019,70): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(1023,18): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+work\tam22\baseline_w3\MapManager.cs(1024,18): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1025,19): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1026,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1027,71): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(1031,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+work\tam22\baseline_w3\MapManager.cs(1032,20): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1033,20): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1034,20): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1035,72): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(1039,21): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1040,21): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1041,21): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1042,21): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1043,73): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(1047,22): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1048,22): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1049,22): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1050,22): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1051,74): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(1284,16): error CS0103: The name '__ldtoken' does not exist in the current context
+work\tam22\baseline_w3\MapManager.cs(1284,26): error CS0103: The name '_003CPrivateImplementationDetails_003E' does not exist in the current context
+work\tam22\baseline_w3\MapManager.cs(1289,16): error CS0103: The name '__ldtoken' does not exist in the current context
+work\tam22\baseline_w3\MapManager.cs(1289,26): error CS0103: The name '_003CPrivateImplementationDetails_003E' does not exist in the current context
+work\tam22\baseline_w3\MapManager.cs(1304,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+work\tam22\baseline_w3\MapManager.cs(1317,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+work\tam22\baseline_w3\MapManager.cs(1348,17): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+work\tam22\baseline_w3\MapManager.cs(1359,29): error CS0030: Cannot convert type 'int' to 'UnityEngine.GameObject'
+work\tam22\baseline_w3\MapManager.cs(1368,18): error CS0019: Operator '^' cannot be applied to operands of type 'int' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1377,13): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'nint'
+work\tam22\baseline_w3\MapManager.cs(1393,16): error CS0019: Operator '/' cannot be applied to operands of type 'object' and 'int'
+work\tam22\baseline_w3\MapManager.cs(1401,16): error CS0019: Operator '^' cannot be applied to operands of type 'int' and 'object'
+work\tam22\baseline_w3\MapManager.cs(1418,16): error CS0030: Cannot convert type 'long' to 'UnityEngine.Vector2'
+work\tam22\baseline_w3\MapManager.cs(1420,8): error CS0117: 'MonoBehaviour' does not contain a definition for '_002Ector'
+work\tam22\baseline_w3\MapManager.cs(152,21): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(153,21): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(154,21): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(155,83): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(166,21): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(168,21): error CS0019: Operator '*' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(169,22): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'object'
+work\tam22\baseline_w3\MapManager.cs(170,83): error CS1510: A ref or out value must be an assignable variable
+work\tam22\baseline_w3\MapManager.cs(184,23): error CS0019: Operator '&' cannot be applied to operands of type 'bool' and 'object'
+work\tam22\baseline_w3\MapManager.cs(196,37): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+work\tam22\baseline_w3\MapManager.cs(197,17): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+work\tam22\baseline_w3\MapManager.cs(237,17): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+work\tam22\baseline_w3\MapManager.cs(397,40): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+work\tam22\baseline_w3\MapManager.cs(406,23): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+work\tam22\baseline_w3\MapManager.cs(422,40): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+work\tam22\baseline_w3\MapManager.cs(423,21): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
