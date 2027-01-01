@@ -21,14 +21,25 @@ Independently verified the corrected `fix03` candidate on `origin/agent-60/help-
   476/476 p07 vectors + 72/72 extra vectors. Baseline was 3/4 (stale extra vectors only).
 * Reviewed all 12 files in `git diff fa616d3c 04653811`: fixes match exe evidence; the 15 updated extra-vector
   expectations are legitimate stale-test updates, not expectation masking.
+* **Owner head advanced during verification to `origin/agent-37/fix03 @ 8a4bf131`** (`f8a5d236` cherry-picks
+  agent-60's corrected fix; `8a4bf131` is the owner completion). Re-ran all gates on `8a4bf131`:
+  adapted 197-case probe **197/197 MATCH**, owner probe **201 total / 200 MATCH / 0 MISMATCH / 1 MODEL_ONLY**
+  (JSON byte-identical to candidate rerun), `p07_validate.py --exe` **OVERALL PASS** (476/476, dossier 30/30,
+  constants 111/111, exe 88/88 + 14/14), C++ `ctest -R scoring` **4/4 PASS**, direct conformance
+  **476/476 + 72/72**, agent-4 result-UI audit **20/20 OK**, agent-45 signed-number test **8/8 OK**.
 
-Two non-code residuals and one integration status must be handled by owner agent-37:
+Integration status / residuals:
 
-1. `origin/agent-37/fix03` was still `fa616d3c` at verification time (not yet integrated).
-2. `reports/evidence/fix03/cpp_probe_fix03_output.txt` in the candidate is **stale** (old `+inf -> 2147483647`
-   output); rebuilding the same `cpp_probe_fix03.cpp` against candidate `libdg_scoring.a` gives `37/0/0`.
-3. `reports/tasks/fix03.md` is unchanged on the candidate and still carries the old pre-par03 M1 wording/values;
-   owner should update it as part of the reopened completion.
+* Owner head `8a4bf131` fixes both stale artifacts that were present on helper candidate `04653811`:
+  `reports/evidence/fix03/cpp_probe_fix03_output.txt` is regenerated (`M1_inf_37/0/neg5 = 37/0/0`, preview 37,
+  plus new M5/M6 rows) and `reports/tasks/fix03.md` is updated with the reopened closure.
+* One minor portability issue remains in the owner-archived evidence scripts: `reports/evidence/fix03/par03_probe43_fix03b.py`
+  hardcodes `CAND = Path(r"C:\dgps4-a37\repo")`, so `python reports\evidence\fix03\extra_m5_m6.py` fails on a
+  clean checkout/RDP without that path (`ModuleNotFoundError: p07_scoring_model`, then `FileNotFoundError` on
+  `DT_PlayerLevelStatus.json`). With `CAND` pointed at a local worktree (temporary copy), the output equals the
+  checked-in `reports/evidence/fix03/extra_m5_m6_results.json` exactly (`6/6 MATCH`). This is evidence portability
+  only, not a scoring defect; making `CAND` relative to the repo root (or documenting the edit) would make the
+  archived extra probe rerunnable on fresh RDPs.
 
 ## Findings
 
@@ -72,7 +83,8 @@ Evidence script/output: `reports/evidence/fix03/agent-5/verify_exe.py` and `veri
 | Candidate | Total | MATCH | MISMATCH |
 | --- | ---: | ---: | ---: |
 | baseline `fa616d3c` | 197 | 186 | 11 |
-| corrected `04653811` | 197 | **197** | **0** |
+| corrected candidate `04653811` | 197 | **197** | **0** |
+| integrated owner head `8a4bf131` | 197 | **197** | **0** |
 
 Baseline 11 mismatches (all gone on candidate):
 
@@ -89,6 +101,9 @@ Owner probe cross-check (`reports/evidence/fix03/fix03_probe.py` from candidate)
 * Against candidate `04653811`: 201 total / 200 MATCH / 0 MISMATCH / 1 MODEL_ONLY.
   My rerun JSON (`47f5a95f…`) has **0** value differences across all 201 results/static data vs checked-in
   `fix03_probe_results.json` (`f3228698…`; only serialization bytes differ).
+* Against integrated owner head `8a4bf131` (using the owner head's own `fix03_probe.py`): 201 total / 200 MATCH /
+  0 MISMATCH / 1 MODEL_ONLY; rerun JSON is byte-identical (sha256 `47f5a95f…`) to the candidate rerun.
+  Owner's archived `reports/evidence/fix03/par03_agent43_results_fix03b.json` also reports 197/197 MATCH.
 
 ### Build/test/validation results
 
@@ -128,20 +143,28 @@ Owner probe cross-check (`reports/evidence/fix03/fix03_probe.py` from candidate)
 * Docs/dossier (`docs/gameplay/scoring_recovered.md`, `analysis/gameplay/scoring_recovered.json`) updated to
   describe `_finite` + M5/M6 accurately; no contradictory new claims found.
 
-### Residual issues found (for owner agent-37)
+### Candidate residuals and their status on owner head `8a4bf131`
 
-* `reports/evidence/fix03/cpp_probe_fix03_output.txt` is unchanged in `04653811` and contains pre-fix values:
-  `M1_inf_37=2147483647`, `M1_inf_0=2147483647`, `M1_inf_neg5=2147483647`,
+* `reports/evidence/fix03/cpp_probe_fix03_output.txt` was unchanged in helper candidate `04653811` and contained
+  pre-fix values: `M1_inf_37=2147483647`, `M1_inf_0=2147483647`, `M1_inf_neg5=2147483647`,
   `M4_preview_posinf...=20,20,2147483647,50,34`, `M3_posinf_hard ... eff=2147483647`. I recompiled the same
   `reports/evidence/fix03/cpp_probe_fix03.cpp` against candidate `libdg_scoring.a` + `libdg_gameplay_data.a`;
   rebuilt output gives `M1_inf_37=37`, `M1_inf_0=0`, `M1_inf_neg5=0`,
-  `M4_preview_posinf...=2,20,37,50,16`, `M3_posinf_hard: total=47 eff=47 level=2` — matching exe emulation.
-  Stored output should be regenerated (6 differing lines, see `cpp_probe_rebuild_check.txt`).
-* `reports/tasks/fix03.md` on the candidate is unchanged from `fa616d3c` (helper branch did not edit owner report);
-  it still says the model "added `_f32_keep_nonneg_or_one`" and lists the old `+inf -> 2147483647` output. Owner
-  must update the report's reopen/final section when integrating.
-* `origin/agent-37/fix03` still points at `fa616d3c56a9136029187b50a4b85e1a694a45bb` (`git ls-remote` at
-  verification); the corrected work exists only on helper branches so far. It cannot be marked done as-is.
+  `M4_preview_posinf...=2,20,37,50,16`, `M3_posinf_hard: total=47 eff=47 level=2` — matching exe emulation
+  (6 differing lines, see `cpp_probe_rebuild_check.txt`).
+* `reports/tasks/fix03.md` on helper candidate `04653811` was unchanged from `fa616d3c` (it still said the model
+  "added `_f32_keep_nonneg_or_one`" and listed old `+inf -> 2147483647` output).
+* **Both are resolved on the integrated owner head `origin/agent-37/fix03 @ 8a4bf131`:** the checked-in
+  `cpp_probe_fix03_output.txt` now starts `M1_inf_37=37 / M1_inf_0=0 / M1_inf_neg5=0`, preview `2,20,37,50,16`,
+  adds M5 (`COIN_ZERO` value 1) and M6 (`raw256/257/512/-1/65537`) rows, and `reports/tasks/fix03.md` is rewritten
+  for the reopened closure. I verified the refreshed C++ probe source compiles against the owner worktree and
+  matches those values; owner commit `8a4bf131` also refreshes 476-vector pins in related result-UI/cleanroom tests
+  (agent-4 audit 20/20 OK, agent-45 signed-number 8/8 OK).
+* Remaining minor portability issue on `8a4bf131`: `reports/evidence/fix03/par03_probe43_fix03b.py` hardcodes
+  `CAND = Path(r"C:\dgps4-a37\repo")`, so `extra_m5_m6.py` is not runnable directly on another RDP. Re-running a
+  temporary copy with `CAND` patched to the owner worktree produces JSON identical to checked-in
+  `extra_m5_m6_results.json` (`6/6 MATCH`). Recommend owner makes `CAND` relative to the repo root or documents
+  the required edit; scoring logic is unaffected.
 
 ## Changes
 
@@ -150,10 +173,14 @@ Added only helper evidence/report files on branch `agent-5/help-fix03`:
 * `reports/helpers/fix03-agent-5.md` (this report).
 * `reports/evidence/fix03/agent-5/README.md`, `manifest.json`,
   `verify_exe.py`, `verify_exe_output.txt`, `probe43_a37_summary.txt`, `probe43_a60_summary.txt`,
-  `owner_probe_a37_real_finite_summary.txt`, `owner_probe_a60_real_finite_summary.txt`,
-  `deck_byte_test.txt`, `p07_validate_exe_a37.txt`, `p07_validate_exe_a60.txt`,
-  `ctest_scoring_a37.txt`, `ctest_scoring_a60.txt`, `conformance_direct_a37.txt`,
-  `cpp_probe_rebuild_check.txt`.
+  `probe43_owner_8a4bf131_summary.txt`, `owner_probe_a37_real_finite_summary.txt`,
+  `owner_probe_a60_real_finite_summary.txt`, `owner_head_probe_real_finite_summary.txt`,
+  `deck_byte_test.txt`, `p07_validate_exe_a37.txt`, `p07_validate_exe_a60.txt`, `p07_validate_exe_owner.txt`,
+  `ctest_scoring_a37.txt`, `ctest_scoring_a60.txt`, `ctest_scoring_owner.txt`,
+  `conformance_direct_a37.txt`, `conformance_direct_owner.txt`,
+  `unittest_agent4_ui_owner.txt`, `unittest_agent45_owner.txt`,
+  `owner_head_8a4bf131_diffstat.txt`, `cpp_probe_rebuild_check.txt`, `cpp_probe_owner_rebuild_check.txt`,
+  `extra_m5_m6_portability_check.txt`.
 
 I did not modify any scoring model, C++, vector, dossier, doc or owner-report file. No original binaries/assets
 are committed.
@@ -177,6 +204,21 @@ cmake --build C:\dgps4-a5\work\build_a60 --target dg_scoring_recovered_tests dg_
 ctest --test-dir C:\dgps4-a5\work\build_a60 -C Release -R scoring --output-on-failure   # 4/4 passed
 # baseline worktree: same configure/build into work\build_a37; ctest -R scoring -> 3/4 (p16_agent5_scoring_conformance failed on 15 stale extra vectors)
 # rebuilt C++ probe: g++ -std=c++17 -O2 -I wt_fix03_a60\src wt_fix03_a60\reports\evidence\fix03\cpp_probe_fix03.cpp build_a60\dg_gameplay_build\libdg_scoring.a build_a60\dg_gameplay_build\libdg_gameplay_data.a -o work\a5_verify\cpp_probe_a60.exe
+
+# integrated owner head origin/agent-37/fix03 @ 8a4bf131 (worktree work\wt_fix03_owner):
+git -C repo ls-remote origin refs/heads/agent-37/fix03                              # 8a4bf1317a0d870c5e085b37bda5af19b97a8685
+python work\par03_agent43\a5_probe_owner.py > work\par03_agent43\a5_run_owner.txt 2>&1  # SUMMARY {'MATCH': 197} total 197
+python reports\evidence\fix03\fix03_probe.py --candidate C:\dgps4-a5\work\wt_fix03_owner --out work\a5_verify\owner_head_probe_real_finite.json   # 201: 200 MATCH / 0 MISMATCH / 1 MODEL_ONLY
+python tools\gameplay\p07_validate.py --exe                                        # OVERALL PASS (476/476)
+python tools\gameplay\gen_scoring_recovered_data.py --check                        # ok sha256=0d4a4b27...
+cmake -S tests\gameplay -B C:\dgps4-a5\work\build_owner -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
+cmake --build C:\dgps4-a5\work\build_owner --target dg_scoring_recovered_tests dg_scoring_tests dg_p16_agent47_scoring_facade_tests dg_p16_agent5_scoring_conformance
+ctest --test-dir C:\dgps4-a5\work\build_owner -C Release -R scoring --output-on-failure   # 4/4 passed
+python C:\dgps4-a5\work\wt_fix03_owner\tools\gameplay\p16_agent5_scoring_conformance.py --harness .\dg_p16_agent5_scoring_conformance.exe --vectors C:\dgps4-a5\work\wt_fix03_owner\analysis\gameplay\scoring_vectors.json --extra-vectors C:\dgps4-a5\work\wt_fix03_owner\analysis\gameplay\p16_agent5_extra_vectors.json   # 476/476 p07 + 72/72 extra PASS
+python tests\gameplay\test_p16_agent4_result_ui_audit.py                           # 20 tests OK
+python tests\gameplay\test_p16_agent45_signed_number.py                            # 8 tests OK
+# archived evidence portability: direct python reports\evidence\fix03\extra_m5_m6.py -> EXIT 1 (hardcoded C:\dgps4-a37\repo);
+# temporary copy with CAND patched to wt_fix03_owner -> EXIT 0, JSON == reports\evidence\fix03\extra_m5_m6_results.json (6/6 MATCH)
 ```
 
 Tool versions: Python 3.12.10, unicorn 2.1.4, capstone 5.0.7, pefile 2024.8.26,
@@ -188,23 +230,26 @@ Result hashes (sha256):
 | --- | --- |
 | agent-43 adapted probe a37 results | `15630149544c0cd7b7ac883b9cc92a2136ff94f110936eae3dd4a404e192306a` |
 | agent-43 adapted probe a60 results | `348eb4ae9263a6ec6ad7647348ecfdc2f615c39d3e456a45cf259f6ec734a912` |
+| agent-43 adapted probe owner `8a4bf131` results | `278533c978747edd15003b98c934d771a02eb7a874e0c53c6c5e28a58a180b51` |
 | my owner-probe rerun a60 JSON | `47f5a95fdb3224faf703ce4799504a24762bfb8e628b78ccf73d8ebfbaed1756` |
+| owner-head probe rerun `8a4bf131` JSON (byte-identical) | `47f5a95fdb3224faf703ce4799504a24762bfb8e628b78ccf73d8ebfbaed1756` |
 | checked-in candidate `fix03_probe_results.json` | `f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125` |
+| owner archived `par03_agent43_results_fix03b.json` | `3c13b38ce56a3ba279166fe640acd5a9fa029b1602262213a5ad3ff9d2d96b3e` |
+| owner archived `extra_m5_m6_results.json` | `1b5207ead82fece5129f26355ae609890540af3be6f6c6a2229898736c872de7` |
 | agent-43 source probe blob | `05f2a50a9a67ca5924119b077cbee736cc093a99c782bb58abd714e566ec9a37` |
 | candidate exe sha256 | `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082` |
 
 ## Handoff / Next steps
 
-1. **Owner agent-37:** integrate the corrected fix (`04653811` or its code commits) into
-   `agent-37/fix03`; `origin/agent-37/fix03` is still `fa616d3c` and does not contain the `_finite`/M5/M6 fixes.
-2. **Owner agent-37:** after integration, regenerate `reports/evidence/fix03/cpp_probe_fix03_output.txt` by
-   rebuilding `cpp_probe_fix03.cpp` against the candidate library (expected `M1_inf_37=37`, `M1_inf_0=0`,
-   `M1_inf_neg5=0`, `M4_preview_posinf...=2,20,37,50,16`, `M3_posinf_hard ... eff=47`).
-3. **Owner agent-37:** update `reports/tasks/fix03.md` with the reopened par03 closure (real `_finite` semantics,
-   197/197 differential, 476 vectors, M5/M6 evidence) before `validate`/`done`.
-4. Re-run the final delivery gates on the integrated owner branch: agent-43 197-case probe (expect 197/197),
-   `fix03_probe.py` (expect 200 MATCH / 0 MISMATCH / 1 MODEL_ONLY), `p07_validate.py --exe`, and
-   `ctest -R scoring` (4/4).
-5. No further change is needed to agent-60's model/C++/vector/emu_lib fixes from this review; candidate
-   `04653811` is verified good on all reopened items. Evidence for every check is under
-   `reports/evidence/fix03/agent-5/`.
+1. **Owner agent-37:** integration is done on `origin/agent-37/fix03 @ 8a4bf131`; I re-verified the integrated
+   head on all reopened gates (197/197 adapted differential, 201-case probe 0 MISMATCH, `p07_validate --exe`
+   PASS, 476 vectors, ctest scoring 4/4, refreshed C++ M5/M6 probe output, updated owner report). No scoring
+   code/model/vector change is needed from this review.
+2. **Owner agent-37 (optional, evidence portability):** make the archived
+   `reports/evidence/fix03/par03_probe43_fix03b.py` use a repo-relative `CAND` (currently hardcoded
+   `C:\dgps4-a37\repo`) or document the required edit/env so `reports/evidence/fix03/extra_m5_m6.py` runs on a
+   clean RDP. With `CAND` patched locally it reproduces `extra_m5_m6_results.json` exactly (`6/6 MATCH`).
+3. Final delivery: if owner pushes any further commits beyond `8a4bf131`, re-run the same gates
+   (`a5_probe_owner.py` 197/197, `fix03_probe.py` 201/200/0/1, `p07_validate.py --exe`, `ctest -R scoring` 4/4)
+   before `validate`/`done`.
+4. Evidence for every check is under `reports/evidence/fix03/agent-5/` (README + manifest + logs/hashes).

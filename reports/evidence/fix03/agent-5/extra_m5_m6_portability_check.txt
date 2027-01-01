@@ -1,0 +1,14 @@
+extra_m5_m6.py portability check on owner head 8a4bf131
+
+1) Direct run on agent-5 RDP (worktree wt_fix03_owner):
+   command: python reports\evidence\fix03\extra_m5_m6.py
+   result: EXIT=1
+   ModuleNotFoundError: No module named 'p07_scoring_model' (archived par03_probe43_fix03b.py hardcodes
+   CAND = Path(r"C:\dgps4-a37\repo"); with PYTHONPATH=tools/gameplay it then fails FileNotFoundError on
+   C:\dgps4-a37\repo\analysis\gameplay\extracted\data\tables\DT_PlayerLevelStatus.json)
+
+2) Temporary copy in work/a5_verify/extra_check with CAND patched to wt_fix03_owner:
+   patched run EXIT=0, summary = {"match": 6, "mismatch": 0, "total": 6}
+   parsed JSON output equals checked-in reports/evidence/fix03/extra_m5_m6_results.json: True
+
+Portability issue only: scoring M5/M6 evidence values reproduce exactly.

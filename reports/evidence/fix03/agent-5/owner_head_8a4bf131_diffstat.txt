@@ -1,0 +1,40 @@
+git -C repo diff --stat fa616d3c 8a4bf131
+ .../gameplay/p16_agent4_result_ui_vectors.json     |    6 +-
+ .../gameplay/p16_agent57_cleanroom_inventory.json  |    4 +-
+ analysis/gameplay/p16_agent5_extra_vectors.json    |   70 +-
+ analysis/gameplay/scoring_recovered.json           |   24 +-
+ analysis/gameplay/scoring_vectors.json             |  224 +-
+ docs/gameplay/p16_agent57_cleanroom_audit.md       |    6 +-
+ docs/gameplay/scoring_recovered.md                 |   32 +-
+ reports/evidence/fix03/cpp_probe_fix03.cpp         |   53 +-
+ reports/evidence/fix03/cpp_probe_fix03_output.txt  |   20 +-
+ reports/evidence/fix03/emu_lib.py                  |   23 +-
+ reports/evidence/fix03/extra_m5_m6.py              |  111 +
+ reports/evidence/fix03/extra_m5_m6_results.json    |  231 +
+ reports/evidence/fix03/fix03_probe.py              |   15 +-
+ reports/evidence/fix03/fix03_probe_results.json    |  236 +-
+ reports/evidence/fix03/p07_validate_exe_output.txt |    4 +-
+ .../fix03/par03_agent43_results_fix03b.json        | 6438 ++++++++++++++++++++
+ reports/evidence/fix03/par03_emu43.py              |  378 ++
+ reports/evidence/fix03/par03_probe43_fix03b.py     |  928 +++
+ reports/helpers/fix03-agent-60.md                  |  106 +
+ reports/tasks/fix03.md                             |  368 +-
+ src/gameplay/scoring_recovered.cpp                 |   20 +-
+ src/gameplay/scoring_recovered.h                   |    2 +-
+ src/gameplay/scoring_vector_runner.cpp             |    2 +-
+ src/gameplay/scoring_vector_runner.h               |    2 +-
+ tests/gameplay/CMakeLists.txt                      |    2 +-
+ tests/gameplay/test_p16_agent45_signed_number.py   |    4 +-
+ tests/gameplay/test_p16_agent4_result_ui_audit.py  |    7 +-
+ tests/gameplay/test_scoring_recovered_vectors.cpp  |    2 +-
+ .../test_p16_agent48_result_composition.cpp        |   11 +-
+ tools/gameplay/p07_scoring_model.py                |   47 +-
+ tools/gameplay/p07_vectors.py                      |   20 +-
+ tools/gameplay/p16_agent4_result_ui_oracle.py      |    4 +-
+ tools/gameplay/p16_agent4_static_audit.py          |    4 +-
+ tools/gameplay/p16_agent5_scoring_conformance.py   |   24 +-
+ 34 files changed, 8974 insertions(+), 454 deletions(-)
+
+Commits integrated on origin/agent-37/fix03:
+8a4bf131 fix03 owner: complete reopened corrections (real _finite gate, M5 COIN_ZERO=1, M6 is_special&0xFF), refresh 476-vector pins/tests, C++ M5/M6 probe, archive adapted 197/197 evidence, report
+f8a5d236 fix03 helper agent-60: correct _finite gate (remove +inf regression), M5 COIN_ZERO=1, M6 is_special&0xFF, real IAT 0x1468f2910 hook, 476 vectors + dossier/docs, repair stale p16_agent5 extra vectors; 197/197 adapted differential, p07_validate --exe PASS, C++/ctest PASS; report

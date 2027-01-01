@@ -1,0 +1,14 @@
+cpp_probe_fix03 owner head 8a4bf131 rebuild check
+command: g++ -std=c++17 -O2 -I work/wt_fix03_owner/src reports/evidence/fix03/cpp_probe_fix03.cpp build_owner/dg_gameplay_build/libdg_scoring.a build_owner/dg_gameplay_build/libdg_gameplay_data.a -o work/a5_verify/cpp_probe_owner.exe
+result: EXIT=0; rebuilt stdout is byte-identical to checked-in reports/evidence/fix03/cpp_probe_fix03_output.txt (50 lines)
+key lines:
+  M1_inf_37=37
+  M1_inf_0=0
+  M1_inf_neg5=0
+  M4_preview_posinf_lvl_maxlvl_eff_coin_alc=2,20,37,50,16
+  M3_posinf_hard: total=47 eff=47 level=2 events=[["effective_xp_changed",47],["one_shot_flag_broadcast",true],["level_changed",[1,2]]]
+  M5_add_50_to_0_flag1: coin=0 flag=1 events=[["coin_changed_0x40",[50,0]],["COIN_ZERO",{"fname_va":5495835608,"value":1}]]
+  M5_add_100_to_0_gain_false_flag0: coin=0 flag=1 events=[["coin_changed_0x40",[100,0]],["COIN_ZERO",{"fname_va":5495835608,"value":1}],["one_shot_flag_broadcast",true]]
+  M5_set_300_to_0_flag1: coin=0 events=[["coin_changed_0x40",[300,0]],["COIN_ZERO",{"fname_va":5495835608,"value":1}]]
+  M6_deck_raw256_byte0: sum=30 special=0 same=1 bonus=30
+  M6_deck_raw257_byte1: sum=30 special=1 same=1 bonus=35
