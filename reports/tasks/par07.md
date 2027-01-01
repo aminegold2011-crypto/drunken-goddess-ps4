@@ -228,6 +228,18 @@ On pinned candidate `2c594d42` the committed p20 golden is **stale**:
   and `RabbitAssignments` is identical; the 1129-byte delta (5752 -> 4623) is
   entirely explained by `SoulAssignments` 12 -> 3. Both the line shift (+1 record)
   and the GameData bytes are stale in the committed golden/docs.
+- Original comparison: fresh default-like values (`GameLevel=1`,
+  `ChallengeMaxStartedInternalLevel=1`, `PlayerLevel=1`) agree with the p73
+  `probe33` original default capture evidence (`reports/tasks/p73.md:73`,
+  `analysis/gameplay/save_format_recovered.json:2552`). The fresh 3-soul result is
+  the recovered native `DrawSearchAssignments` body (`0x144e2c080`) mapped over
+  cooked level defaults `3 / 80 / {8,7,3,9}` (`docs/gameplay/search_runtime.md`
+  lines 24-72), replacing the legacy host shuffler; whether that placement equals
+  a live original save payload is unproven (no original save bytes/live capture in
+  the corpus). No original p20-equivalent trace/save goldens exist (p02/p49 are
+  reference-only, `gate=false`, no save digests per `par06-agent-12` report), so
+  original-vs-fresh trace parity is **BLOCKED**; the stale golden is a
+  port-internal mismatch.
 - Audit (`tools\qa\p20_agent35_acceptance_audit.py`):
   - fresh trace -> `verdict=FAIL`, only `[FAIL] deliverables.reference_trace_and_golden`
     (`reference_trace_sha=8b579471... trace_sha=47417b66... golden_sha=8b579471...`),
