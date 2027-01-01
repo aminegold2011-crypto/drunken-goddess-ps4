@@ -2736,6 +2736,24 @@ public:
                 c.fam_glass_slot = -1;
                 c.both_glass_slot = -1;
                 c.fam_glass_selected = false;
+                // fix12a helper agent-1: Native RestartMainGame 0x144df5ed0
+                // resets BOTH actor slots {+0xb0, +0xb8} before StartGamePhase:
+                // 0x144df5f05..0x144df5f5a loops over the two actors, resolves
+                // status [actor+0x340], clears the busted flag with
+                // `mov byte ptr [rax+0x120], 0` (0x144df5f36) and calls
+                // 0x144dab010(status, 0, 0) (0x144df5f49), which sets
+                // current (+0x124) = max(0, edx) = 0 and prev (+0x128) = 0
+                // (0x144dab016..0x144dab03b, r8b=0). The T27 draw restart must
+                // therefore start the same round with Player/Fam alcohol 0 and
+                // the live player status byte +0x120 cleared, not the bust
+                // values from the previous Cheer (which would poison the next
+                // Cheer's IsFamOverkill/CalcVictoryCoinReward inputs).
+                c.player_intoxication = 0;
+                c.fam_intoxication = 0;
+                c.last_player_busted = false;
+                c.last_fam_busted = false;
+                c.overkill_excess = 0;
+                c.battle_alcohol_score = 0;
                 c.start_game_phase_finished_opening = true;
                 // Native RestartMainGame 0x144df5ed0 sets +0x459=1 at
                 // 0x144df5ef8 around the StartGamePhase override; T27's
