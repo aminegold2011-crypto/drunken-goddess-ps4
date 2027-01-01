@@ -1,0 +1,4814 @@
+{
+  "schema": "dgps4.fix01.original_p01e_reference/1",
+  "task": "fix01",
+  "produced_by": "tools/ps4/fix01/agent46/extract_original_reference.py",
+  "provenance": "Independent extraction from committed original shipping-exe WARP capture evidence in candidate tree a520f1f1 (p49 primary, a34 replicate, p02 supplementary); original game not re-run; PNG bytes decoded in memory only for hash/stat verification; no captures/media copied into git.",
+  "original_exe": {
+    "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "expected_bytes": 151393064,
+    "local_cache_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "local_present": true,
+    "local_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "local_bytes": 151393064,
+    "verified": true
+  },
+  "golden_p49_boot_title": {
+    "bytes": 6920,
+    "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+    "path": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+    "records": 32,
+    "keyboard_inputs": [
+      {
+        "device": "keyboard",
+        "key": "ENTER",
+        "state": "press",
+        "tick": 43536,
+        "type": "input"
+      },
+      {
+        "device": "keyboard",
+        "key": "SPACE",
+        "state": "press",
+        "tick": 98124,
+        "type": "input"
+      }
+    ],
+    "mouse_inputs": []
+  },
+  "captures": {
+    "p49_boot_title": {
+      "role": "primary",
+      "trace": {
+        "bytes": 65469,
+        "sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+        "path": "analysis/rev/captures/p49/boot_title/trace.jsonl"
+      },
+      "records": 216,
+      "launch_anchor_t_ms": 308,
+      "anchors": {
+        "userdata_reset": {
+          "dirs": [
+            {
+              "path": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+              "existed": true,
+              "removed": true,
+              "files": [
+                {
+                  "path": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\GameData.sav",
+                  "bytes": 2190
+                },
+                {
+                  "path": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\SystemData.sav",
+                  "bytes": 1866
+                }
+              ]
+            },
+            {
+              "path": "C:\\Users\\runneradmin\\AppData\\Local\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config",
+              "existed": true,
+              "removed": true,
+              "files": [
+                {
+                  "path": "C:\\Users\\runneradmin\\AppData\\Local\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\CrashReportClient\\UECC-Windows-16B913174F76D18A94F095822BE40171\\CrashReportClient.ini",
+                  "bytes": 239
+                },
+                {
+                  "path": "C:\\Users\\runneradmin\\AppData\\Local\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\Windows\\GameUserSettings.ini",
+                  "bytes": 2232
+                },
+                {
+                  "path": "C:\\Users\\runneradmin\\AppData\\Local\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\Windows\\UINavigation.ini",
+                  "bytes": 9060
+                }
+              ]
+            }
+          ],
+          "raw_ms": 283,
+          "rel_launch_ms": -25
+        },
+        "session_start": {
+          "raw_ms": 300,
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+          "fresh_userdata": true,
+          "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+        },
+        "window_found": {
+          "hwnd": 852648,
+          "title": "PUKEY GODDESS SHOT TRICK  ",
+          "class": "UnrealWindow",
+          "window_rect": [
+            -8,
+            -31,
+            968,
+            548
+          ],
+          "client_size": [
+            960,
+            540
+          ],
+          "client_origin": [
+            0,
+            0
+          ],
+          "iconic": false,
+          "raw_ms": 831,
+          "rel_launch_ms": 523
+        },
+        "window_positioned": {
+          "ok": true,
+          "hwnd": 852648,
+          "title": "PUKEY GODDESS SHOT TRICK  ",
+          "class": "UnrealWindow",
+          "window_rect": [
+            0,
+            0,
+            976,
+            579
+          ],
+          "client_size": [
+            960,
+            540
+          ],
+          "client_origin": [
+            8,
+            31
+          ],
+          "iconic": false,
+          "raw_ms": 1570,
+          "rel_launch_ms": 1262
+        }
+      },
+      "stages": [
+        {
+          "stage": "first_nonblack",
+          "first_observed_rel_ms": 33639,
+          "first_observed_raw_ms": 33947,
+          "observations": [
+            {
+              "raw_ms": 33947,
+              "rel_launch_ms": 33639,
+              "op": "wait_nonblack",
+              "stage": "first_nonblack",
+              "elapsed_ms": 30210,
+              "mean_luma": 6.427,
+              "std_luma": 28.956,
+              "lit_ratio": 0.05552
+            }
+          ],
+          "until_next_observed_ms": 468
+        },
+        {
+          "stage": "language_select",
+          "first_observed_rel_ms": 34107,
+          "first_observed_raw_ms": 34415,
+          "observations": [
+            {
+              "raw_ms": 34415,
+              "rel_launch_ms": 34107,
+              "op": "wait_any_sig",
+              "stage": "language_select",
+              "elapsed_ms": 426,
+              "mad": 1.121,
+              "target": "01_lang_select"
+            }
+          ],
+          "shot": {
+            "tag": "01_lang_select",
+            "stage": "language_select",
+            "raw_ms": 37248,
+            "rel_launch_ms": 36940,
+            "png_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+            "png_bytes": 49269,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 8.185,
+              "std_luma": 32.925,
+              "lit_ratio": 0.06784,
+              "sample_step": 2
+            },
+            "state": "lang_select",
+            "note": "Language Selection screen (fresh launch, 960x540, no hover)",
+            "decoded_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+            "decoded_bytes": 49269,
+            "decoded_matches_trace": true,
+            "decoded_pixel_stats": {
+              "width": 960,
+              "height": 540,
+              "channels": 3,
+              "frame_stats_step2": {
+                "mean_luma": 8.185,
+                "std_luma": 32.925,
+                "lit_ratio": 0.06784,
+                "sample_step": 2
+              },
+              "full_frame_stats_bt709": {
+                "mean_rgb": [
+                  10.267,
+                  7.163,
+                  8.235
+                ],
+                "mean_luma": 7.901,
+                "std_luma": 32.291,
+                "lit_ratio_gt24": 0.06814
+              }
+            },
+            "decoded_stats_match_trace": true
+          },
+          "until_next_observed_ms": 7360
+        },
+        {
+          "stage": "legal_notice",
+          "first_observed_rel_ms": 41467,
+          "first_observed_raw_ms": 41775,
+          "observations": [
+            {
+              "raw_ms": 41775,
+              "rel_launch_ms": 41467,
+              "op": "wait_any_sig",
+              "stage": "legal_notice",
+              "elapsed_ms": 384,
+              "mad": 0.793,
+              "target": "03_legal_notice"
+            }
+          ],
+          "shot": {
+            "tag": "03_legal_notice",
+            "stage": "legal_notice",
+            "raw_ms": 43308,
+            "rel_launch_ms": 43000,
+            "png_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+            "png_bytes": 31778,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 6.48,
+              "std_luma": 35.272,
+              "lit_ratio": 0.0398,
+              "sample_step": 2
+            },
+            "state": "legal_notice",
+            "note": "A Request from Hell's Bar legal notice",
+            "decoded_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+            "decoded_bytes": 31778,
+            "decoded_matches_trace": true,
+            "decoded_pixel_stats": {
+              "width": 960,
+              "height": 540,
+              "channels": 3,
+              "frame_stats_step2": {
+                "mean_luma": 6.48,
+                "std_luma": 35.272,
+                "lit_ratio": 0.0398,
+                "sample_step": 2
+              },
+              "full_frame_stats_bt709": {
+                "mean_rgb": [
+                  7.16,
+                  6.046,
+                  6.389
+                ],
+                "mean_luma": 6.308,
+                "std_luma": 34.558,
+                "lit_ratio_gt24": 0.04024
+              }
+            },
+            "decoded_stats_match_trace": true
+          },
+          "until_next_observed_ms": 6598
+        },
+        {
+          "stage": "logo_white_card",
+          "first_observed_rel_ms": 48065,
+          "first_observed_raw_ms": 48373,
+          "observations": [
+            {
+              "raw_ms": 48373,
+              "rel_launch_ms": 48065,
+              "op": "wait_change",
+              "stage": "logo_white_card",
+              "elapsed_ms": 4336,
+              "mean_luma": 248.642,
+              "std_luma": 26.566,
+              "lit_ratio": 1.0,
+              "mad": 242.1621
+            }
+          ],
+          "shot": {
+            "tag": "04_splash_alliance",
+            "stage": "logo_white_card",
+            "raw_ms": 49700,
+            "rel_launch_ms": 49392,
+            "png_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+            "png_bytes": 64242,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 248.974,
+              "std_luma": 25.911,
+              "lit_ratio": 1.0,
+              "sample_step": 2
+            },
+            "state": "splash_alliance",
+            "note": "Alliance Arts boot splash (white logo card) captured at the luma jump",
+            "decoded_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+            "decoded_bytes": 64242,
+            "decoded_matches_trace": true,
+            "decoded_pixel_stats": {
+              "width": 960,
+              "height": 540,
+              "channels": 3,
+              "frame_stats_step2": {
+                "mean_luma": 248.974,
+                "std_luma": 25.911,
+                "lit_ratio": 1.0,
+                "sample_step": 2
+              },
+              "full_frame_stats_bt709": {
+                "mean_rgb": [
+                  244.21,
+                  251.035,
+                  251.371
+                ],
+                "mean_luma": 249.608,
+                "std_luma": 23.946,
+                "lit_ratio_gt24": 1.0
+              }
+            },
+            "decoded_stats_match_trace": true
+          },
+          "until_next_observed_ms": 10844
+        },
+        {
+          "stage": "logo_video_card",
+          "first_observed_rel_ms": 58909,
+          "first_observed_raw_ms": 59217,
+          "observations": [
+            {
+              "raw_ms": 59217,
+              "rel_launch_ms": 58909,
+              "op": "wait_change",
+              "stage": "logo_video_card",
+              "elapsed_ms": 9437,
+              "mean_luma": 110.418,
+              "std_luma": 47.406,
+              "lit_ratio": 0.93467,
+              "mad": 138.5556
+            }
+          ],
+          "shot": {
+            "tag": "04b_boot_video_card",
+            "stage": "logo_video_card",
+            "raw_ms": 61333,
+            "rel_launch_ms": 61025,
+            "png_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+            "png_bytes": 432754,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 60.592,
+              "std_luma": 44.24,
+              "lit_ratio": 0.66108,
+              "sample_step": 2
+            },
+            "state": "boot_video_card",
+            "note": "Boot video card ('So, you know... shall we say cheers?') with Skip button",
+            "decoded_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+            "decoded_bytes": 432754,
+            "decoded_matches_trace": true,
+            "decoded_pixel_stats": {
+              "width": 960,
+              "height": 540,
+              "channels": 3,
+              "frame_stats_step2": {
+                "mean_luma": 60.592,
+                "std_luma": 44.24,
+                "lit_ratio": 0.66108,
+                "sample_step": 2
+              },
+              "full_frame_stats_bt709": {
+                "mean_rgb": [
+                  149.743,
+                  21.346,
+                  31.428
+                ],
+                "mean_luma": 49.371,
+                "std_luma": 38.395,
+                "lit_ratio_gt24": 0.65626
+              }
+            },
+            "decoded_stats_match_trace": true
+          },
+          "until_next_observed_ms": 4669
+        },
+        {
+          "stage": "title",
+          "first_observed_rel_ms": 63578,
+          "first_observed_raw_ms": 63886,
+          "observations": [
+            {
+              "raw_ms": 63886,
+              "rel_launch_ms": 63578,
+              "op": "wait_any_sig",
+              "stage": "title",
+              "elapsed_ms": 1552,
+              "mad": 1.399,
+              "target": "05_title"
+            },
+            {
+              "raw_ms": 80381,
+              "rel_launch_ms": 80073,
+              "op": "wait_any_sig",
+              "stage": "title",
+              "elapsed_ms": 513,
+              "mad": 4.521,
+              "target": "05_title"
+            }
+          ],
+          "shot": {
+            "tag": "05_title",
+            "stage": "title",
+            "raw_ms": 66506,
+            "rel_launch_ms": 66198,
+            "png_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+            "png_bytes": 564499,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 41.061,
+              "std_luma": 34.6,
+              "lit_ratio": 0.69437,
+              "sample_step": 2
+            },
+            "state": "title",
+            "note": "Title screen (New Game, Continue disabled, Settings, Quit Game)",
+            "decoded_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+            "decoded_bytes": 564499,
+            "decoded_matches_trace": true,
+            "decoded_pixel_stats": {
+              "width": 960,
+              "height": 540,
+              "channels": 3,
+              "frame_stats_step2": {
+                "mean_luma": 41.061,
+                "std_luma": 34.6,
+                "lit_ratio": 0.69437,
+                "sample_step": 2
+              },
+              "full_frame_stats_bt709": {
+                "mean_rgb": [
+                  53.011,
+                  34.81,
+                  45.869
+                ],
+                "mean_luma": 39.478,
+                "std_luma": 33.288,
+                "lit_ratio_gt24": 0.6876
+              }
+            },
+            "decoded_stats_match_trace": true
+          },
+          "until_next_observed_ms": 4384
+        },
+        {
+          "stage": "settings_general",
+          "first_observed_rel_ms": 67962,
+          "first_observed_raw_ms": 68270,
+          "observations": [
+            {
+              "raw_ms": 68270,
+              "rel_launch_ms": 67962,
+              "op": "wait_nearest_sig",
+              "stage": "settings_general",
+              "elapsed_ms": 595,
+              "mad": 0.347,
+              "target": "06_settings_general"
+            }
+          ],
+          "shot": {
+            "tag": "06_settings_general",
+            "stage": "settings_general",
+            "raw_ms": 70831,
+            "rel_launch_ms": 70523,
+            "png_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+            "png_bytes": 351459,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 34.515,
+              "std_luma": 45.762,
+              "lit_ratio": 0.42614,
+              "sample_step": 2
+            },
+            "state": "settings_general",
+            "note": "Settings dialog - General Settings tab",
+            "decoded_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+            "decoded_bytes": 351459,
+            "decoded_matches_trace": true
+          },
+          "until_next_observed_ms": 4183
+        },
+        {
+          "stage": "settings_sound",
+          "first_observed_rel_ms": 72145,
+          "first_observed_raw_ms": 72453,
+          "observations": [
+            {
+              "raw_ms": 72453,
+              "rel_launch_ms": 72145,
+              "op": "wait_nearest_sig",
+              "stage": "settings_sound",
+              "elapsed_ms": 516,
+              "mad": 0.815,
+              "target": "07_settings_sound"
+            }
+          ],
+          "shot": {
+            "tag": "07_settings_sound",
+            "stage": "settings_sound",
+            "raw_ms": 74724,
+            "rel_launch_ms": 74416,
+            "png_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+            "png_bytes": 364474,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 37.84,
+              "std_luma": 39.684,
+              "lit_ratio": 0.55212,
+              "sample_step": 2
+            },
+            "state": "settings_sound",
+            "note": "Settings dialog - Sound Settings tab",
+            "decoded_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+            "decoded_bytes": 364474,
+            "decoded_matches_trace": true
+          },
+          "until_next_observed_ms": 3812
+        },
+        {
+          "stage": "settings_language",
+          "first_observed_rel_ms": 75957,
+          "first_observed_raw_ms": 76265,
+          "observations": [
+            {
+              "raw_ms": 76265,
+              "rel_launch_ms": 75957,
+              "op": "wait_nearest_sig",
+              "stage": "settings_language",
+              "elapsed_ms": 459,
+              "mad": 0.349,
+              "target": "08_settings_language"
+            }
+          ],
+          "shot": {
+            "tag": "08_settings_language",
+            "stage": "settings_language",
+            "raw_ms": 78973,
+            "rel_launch_ms": 78665,
+            "png_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+            "png_bytes": 407796,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 41.056,
+              "std_luma": 39.548,
+              "lit_ratio": 0.5958,
+              "sample_step": 2
+            },
+            "state": "settings_language",
+            "note": "Settings dialog - Language Settings tab (15 languages, English selected)",
+            "decoded_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+            "decoded_bytes": 407796,
+            "decoded_matches_trace": true
+          },
+          "until_next_observed_ms": 8514
+        },
+        {
+          "stage": "difficulty",
+          "first_observed_rel_ms": 84471,
+          "first_observed_raw_ms": 84779,
+          "observations": [
+            {
+              "raw_ms": 84779,
+              "rel_launch_ms": 84471,
+              "op": "wait_nearest_sig",
+              "stage": "difficulty",
+              "elapsed_ms": 389,
+              "mad": 0.453,
+              "target": "10_difficulty"
+            }
+          ],
+          "shot": {
+            "tag": "10_difficulty",
+            "stage": "difficulty",
+            "raw_ms": 87429,
+            "rel_launch_ms": 87121,
+            "png_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+            "png_bytes": 416749,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 34.537,
+              "std_luma": 43.182,
+              "lit_ratio": 0.47877,
+              "sample_step": 2
+            },
+            "state": "difficulty",
+            "note": "Difficulty prompt after New Game (Straight selected, Level 1/20)",
+            "decoded_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+            "decoded_bytes": 416749,
+            "decoded_matches_trace": true
+          },
+          "until_next_observed_ms": 11410
+        },
+        {
+          "stage": "opening_quote",
+          "first_observed_rel_ms": 95881,
+          "first_observed_raw_ms": 96189,
+          "observations": [
+            {
+              "raw_ms": 96189,
+              "rel_launch_ms": 95881,
+              "op": "wait_any_sig",
+              "stage": "opening_quote",
+              "elapsed_ms": 7967,
+              "mad": 0.019,
+              "target": "11_opening_quote"
+            }
+          ],
+          "shot": {
+            "tag": "11_opening_quote",
+            "stage": "opening_quote",
+            "raw_ms": 97962,
+            "rel_launch_ms": 97654,
+            "png_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+            "png_bytes": 315313,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 20.764,
+              "std_luma": 29.272,
+              "lit_ratio": 0.30241,
+              "sample_step": 2
+            },
+            "state": "opening_quote",
+            "note": "Opening quote page ('Abandon all despair, ye who enter here.')",
+            "decoded_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+            "decoded_bytes": 315313,
+            "decoded_matches_trace": true
+          },
+          "until_next_observed_ms": 4450
+        },
+        {
+          "stage": "opening_cutscene",
+          "first_observed_rel_ms": 100331,
+          "first_observed_raw_ms": 100639,
+          "observations": [
+            {
+              "raw_ms": 100639,
+              "rel_launch_ms": 100331,
+              "op": "wait_change",
+              "stage": "opening_cutscene",
+              "elapsed_ms": 2498,
+              "mean_luma": 21.759,
+              "std_luma": 32.397,
+              "lit_ratio": 0.30776,
+              "mad": 0.995
+            }
+          ],
+          "shot": {
+            "tag": "12_opening_cutscene",
+            "stage": "opening_cutscene",
+            "raw_ms": 102399,
+            "rel_launch_ms": 102091,
+            "png_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+            "png_bytes": 321853,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 21.76,
+              "std_luma": 32.395,
+              "lit_ratio": 0.30778,
+              "sample_step": 2
+            },
+            "state": "opening_cutscene",
+            "note": "Opening cutscene page ('I love you. I love you') with Skip button",
+            "decoded_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+            "decoded_bytes": 321853,
+            "decoded_matches_trace": true
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "order": 1,
+          "raw_ms": 37682,
+          "rel_launch_ms": 37374,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "none",
+          "x": 400,
+          "y": 367,
+          "screen_x": 408,
+          "screen_y": 398,
+          "prev_stage": "language_select",
+          "next_observed": "hover_highlight",
+          "semantic": "language_select_hover_confirm"
+        },
+        {
+          "order": 2,
+          "raw_ms": 40899,
+          "rel_launch_ms": 40591,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 480,
+          "y": 367,
+          "screen_x": 488,
+          "screen_y": 398,
+          "prev_stage": "language_select",
+          "next_observed": "legal_notice",
+          "semantic": "language_select_confirm_click"
+        },
+        {
+          "order": 3,
+          "raw_ms": 43536,
+          "rel_launch_ms": 43228,
+          "action": "key",
+          "key": "ENTER",
+          "vk": 13,
+          "button": null,
+          "x": null,
+          "y": null,
+          "screen_x": null,
+          "screen_y": null,
+          "prev_stage": "legal_notice",
+          "next_observed": "logo_white_card",
+          "semantic": "legal_notice_dismiss_enter"
+        },
+        {
+          "order": 4,
+          "raw_ms": 61857,
+          "rel_launch_ms": 61549,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 878,
+          "y": 514,
+          "screen_x": 886,
+          "screen_y": 545,
+          "prev_stage": "logo_video_card",
+          "next_observed": "title",
+          "semantic": "logo_skip_click"
+        },
+        {
+          "order": 5,
+          "raw_ms": 67102,
+          "rel_launch_ms": 66794,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 480,
+          "y": 388,
+          "screen_x": 488,
+          "screen_y": 419,
+          "prev_stage": "title",
+          "next_observed": "settings_general",
+          "semantic": "title_open_settings"
+        },
+        {
+          "order": 6,
+          "raw_ms": 71370,
+          "rel_launch_ms": 71062,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 480,
+          "y": 156,
+          "screen_x": 488,
+          "screen_y": 187,
+          "prev_stage": "settings_general",
+          "next_observed": "settings_sound",
+          "semantic": "settings_sound_tab"
+        },
+        {
+          "order": 7,
+          "raw_ms": 75432,
+          "rel_launch_ms": 75124,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 750,
+          "y": 156,
+          "screen_x": 758,
+          "screen_y": 187,
+          "prev_stage": "settings_sound",
+          "next_observed": "settings_language",
+          "semantic": "settings_language_tab"
+        },
+        {
+          "order": 8,
+          "raw_ms": 79446,
+          "rel_launch_ms": 79138,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 810,
+          "y": 450,
+          "screen_x": 818,
+          "screen_y": 481,
+          "prev_stage": "settings_language",
+          "next_observed": "title",
+          "semantic": "settings_close"
+        },
+        {
+          "order": 9,
+          "raw_ms": 84035,
+          "rel_launch_ms": 83727,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 480,
+          "y": 323,
+          "screen_x": 488,
+          "screen_y": 354,
+          "prev_stage": "title",
+          "next_observed": "difficulty",
+          "semantic": "mouse_click_to_difficulty"
+        },
+        {
+          "order": 10,
+          "raw_ms": 87849,
+          "rel_launch_ms": 87541,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 461,
+          "y": 424,
+          "screen_x": 469,
+          "screen_y": 455,
+          "prev_stage": "difficulty",
+          "next_observed": "opening_quote",
+          "semantic": "difficulty_confirm"
+        },
+        {
+          "order": 11,
+          "raw_ms": 98124,
+          "rel_launch_ms": 97816,
+          "action": "key",
+          "key": "SPACE",
+          "vk": 32,
+          "button": null,
+          "x": null,
+          "y": null,
+          "screen_x": null,
+          "screen_y": null,
+          "prev_stage": "opening_quote",
+          "next_observed": "opening_cutscene",
+          "semantic": "key_space_to_opening_cutscene"
+        }
+      ],
+      "screenshots": [
+        {
+          "tag": "01_lang_select",
+          "stage": "language_select",
+          "raw_ms": 37248,
+          "rel_launch_ms": 36940,
+          "png_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+          "png_bytes": 49269,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 8.185,
+            "std_luma": 32.925,
+            "lit_ratio": 0.06784,
+            "sample_step": 2
+          },
+          "state": "lang_select",
+          "note": "Language Selection screen (fresh launch, 960x540, no hover)",
+          "decoded_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+          "decoded_bytes": 49269,
+          "decoded_matches_trace": true,
+          "decoded_pixel_stats": {
+            "width": 960,
+            "height": 540,
+            "channels": 3,
+            "frame_stats_step2": {
+              "mean_luma": 8.185,
+              "std_luma": 32.925,
+              "lit_ratio": 0.06784,
+              "sample_step": 2
+            },
+            "full_frame_stats_bt709": {
+              "mean_rgb": [
+                10.267,
+                7.163,
+                8.235
+              ],
+              "mean_luma": 7.901,
+              "std_luma": 32.291,
+              "lit_ratio_gt24": 0.06814
+            }
+          },
+          "decoded_stats_match_trace": true
+        },
+        {
+          "tag": "02_lang_select_confirm_hover",
+          "stage": "02_lang_select_confirm_hover",
+          "raw_ms": 40113,
+          "rel_launch_ms": 39805,
+          "png_sha256": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+          "png_bytes": 51572,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 6.768,
+            "std_luma": 29.238,
+            "lit_ratio": 0.06316,
+            "sample_step": 2
+          },
+          "state": "lang_select_hover",
+          "note": "Language Selection with Confirm hovered (pink highlight)",
+          "decoded_sha256": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+          "decoded_bytes": 51572,
+          "decoded_matches_trace": true
+        },
+        {
+          "tag": "03_legal_notice",
+          "stage": "legal_notice",
+          "raw_ms": 43308,
+          "rel_launch_ms": 43000,
+          "png_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+          "png_bytes": 31778,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 6.48,
+            "std_luma": 35.272,
+            "lit_ratio": 0.0398,
+            "sample_step": 2
+          },
+          "state": "legal_notice",
+          "note": "A Request from Hell's Bar legal notice",
+          "decoded_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+          "decoded_bytes": 31778,
+          "decoded_matches_trace": true,
+          "decoded_pixel_stats": {
+            "width": 960,
+            "height": 540,
+            "channels": 3,
+            "frame_stats_step2": {
+              "mean_luma": 6.48,
+              "std_luma": 35.272,
+              "lit_ratio": 0.0398,
+              "sample_step": 2
+            },
+            "full_frame_stats_bt709": {
+              "mean_rgb": [
+                7.16,
+                6.046,
+                6.389
+              ],
+              "mean_luma": 6.308,
+              "std_luma": 34.558,
+              "lit_ratio_gt24": 0.04024
+            }
+          },
+          "decoded_stats_match_trace": true
+        },
+        {
+          "tag": "04_splash_alliance",
+          "stage": "logo_white_card",
+          "raw_ms": 49700,
+          "rel_launch_ms": 49392,
+          "png_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+          "png_bytes": 64242,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 248.974,
+            "std_luma": 25.911,
+            "lit_ratio": 1.0,
+            "sample_step": 2
+          },
+          "state": "splash_alliance",
+          "note": "Alliance Arts boot splash (white logo card) captured at the luma jump",
+          "decoded_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+          "decoded_bytes": 64242,
+          "decoded_matches_trace": true,
+          "decoded_pixel_stats": {
+            "width": 960,
+            "height": 540,
+            "channels": 3,
+            "frame_stats_step2": {
+              "mean_luma": 248.974,
+              "std_luma": 25.911,
+              "lit_ratio": 1.0,
+              "sample_step": 2
+            },
+            "full_frame_stats_bt709": {
+              "mean_rgb": [
+                244.21,
+                251.035,
+                251.371
+              ],
+              "mean_luma": 249.608,
+              "std_luma": 23.946,
+              "lit_ratio_gt24": 1.0
+            }
+          },
+          "decoded_stats_match_trace": true
+        },
+        {
+          "tag": "04b_boot_video_card",
+          "stage": "logo_video_card",
+          "raw_ms": 61333,
+          "rel_launch_ms": 61025,
+          "png_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+          "png_bytes": 432754,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 60.592,
+            "std_luma": 44.24,
+            "lit_ratio": 0.66108,
+            "sample_step": 2
+          },
+          "state": "boot_video_card",
+          "note": "Boot video card ('So, you know... shall we say cheers?') with Skip button",
+          "decoded_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+          "decoded_bytes": 432754,
+          "decoded_matches_trace": true,
+          "decoded_pixel_stats": {
+            "width": 960,
+            "height": 540,
+            "channels": 3,
+            "frame_stats_step2": {
+              "mean_luma": 60.592,
+              "std_luma": 44.24,
+              "lit_ratio": 0.66108,
+              "sample_step": 2
+            },
+            "full_frame_stats_bt709": {
+              "mean_rgb": [
+                149.743,
+                21.346,
+                31.428
+              ],
+              "mean_luma": 49.371,
+              "std_luma": 38.395,
+              "lit_ratio_gt24": 0.65626
+            }
+          },
+          "decoded_stats_match_trace": true
+        },
+        {
+          "tag": "05_title",
+          "stage": "title",
+          "raw_ms": 66506,
+          "rel_launch_ms": 66198,
+          "png_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+          "png_bytes": 564499,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 41.061,
+            "std_luma": 34.6,
+            "lit_ratio": 0.69437,
+            "sample_step": 2
+          },
+          "state": "title",
+          "note": "Title screen (New Game, Continue disabled, Settings, Quit Game)",
+          "decoded_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+          "decoded_bytes": 564499,
+          "decoded_matches_trace": true,
+          "decoded_pixel_stats": {
+            "width": 960,
+            "height": 540,
+            "channels": 3,
+            "frame_stats_step2": {
+              "mean_luma": 41.061,
+              "std_luma": 34.6,
+              "lit_ratio": 0.69437,
+              "sample_step": 2
+            },
+            "full_frame_stats_bt709": {
+              "mean_rgb": [
+                53.011,
+                34.81,
+                45.869
+              ],
+              "mean_luma": 39.478,
+              "std_luma": 33.288,
+              "lit_ratio_gt24": 0.6876
+            }
+          },
+          "decoded_stats_match_trace": true
+        },
+        {
+          "tag": "06_settings_general",
+          "stage": "settings_general",
+          "raw_ms": 70831,
+          "rel_launch_ms": 70523,
+          "png_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+          "png_bytes": 351459,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 34.515,
+            "std_luma": 45.762,
+            "lit_ratio": 0.42614,
+            "sample_step": 2
+          },
+          "state": "settings_general",
+          "note": "Settings dialog - General Settings tab",
+          "decoded_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+          "decoded_bytes": 351459,
+          "decoded_matches_trace": true
+        },
+        {
+          "tag": "07_settings_sound",
+          "stage": "settings_sound",
+          "raw_ms": 74724,
+          "rel_launch_ms": 74416,
+          "png_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+          "png_bytes": 364474,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 37.84,
+            "std_luma": 39.684,
+            "lit_ratio": 0.55212,
+            "sample_step": 2
+          },
+          "state": "settings_sound",
+          "note": "Settings dialog - Sound Settings tab",
+          "decoded_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+          "decoded_bytes": 364474,
+          "decoded_matches_trace": true
+        },
+        {
+          "tag": "08_settings_language",
+          "stage": "settings_language",
+          "raw_ms": 78973,
+          "rel_launch_ms": 78665,
+          "png_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+          "png_bytes": 407796,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 41.056,
+            "std_luma": 39.548,
+            "lit_ratio": 0.5958,
+            "sample_step": 2
+          },
+          "state": "settings_language",
+          "note": "Settings dialog - Language Settings tab (15 languages, English selected)",
+          "decoded_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+          "decoded_bytes": 407796,
+          "decoded_matches_trace": true
+        },
+        {
+          "tag": "09_title_after_settings",
+          "stage": "title_after_settings",
+          "raw_ms": 83408,
+          "rel_launch_ms": 83100,
+          "png_sha256": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+          "png_bytes": 566782,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 40.91,
+            "std_luma": 34.295,
+            "lit_ratio": 0.69608,
+            "sample_step": 2
+          },
+          "state": "title",
+          "note": "Title screen after Back from Settings",
+          "decoded_sha256": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+          "decoded_bytes": 566782,
+          "decoded_matches_trace": true
+        },
+        {
+          "tag": "10_difficulty",
+          "stage": "difficulty",
+          "raw_ms": 87429,
+          "rel_launch_ms": 87121,
+          "png_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+          "png_bytes": 416749,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 34.537,
+            "std_luma": 43.182,
+            "lit_ratio": 0.47877,
+            "sample_step": 2
+          },
+          "state": "difficulty",
+          "note": "Difficulty prompt after New Game (Straight selected, Level 1/20)",
+          "decoded_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+          "decoded_bytes": 416749,
+          "decoded_matches_trace": true
+        },
+        {
+          "tag": "11_opening_quote",
+          "stage": "opening_quote",
+          "raw_ms": 97962,
+          "rel_launch_ms": 97654,
+          "png_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+          "png_bytes": 315313,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 20.764,
+            "std_luma": 29.272,
+            "lit_ratio": 0.30241,
+            "sample_step": 2
+          },
+          "state": "opening_quote",
+          "note": "Opening quote page ('Abandon all despair, ye who enter here.')",
+          "decoded_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+          "decoded_bytes": 315313,
+          "decoded_matches_trace": true
+        },
+        {
+          "tag": "12_opening_cutscene",
+          "stage": "opening_cutscene",
+          "raw_ms": 102399,
+          "rel_launch_ms": 102091,
+          "png_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+          "png_bytes": 321853,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 21.76,
+            "std_luma": 32.395,
+            "lit_ratio": 0.30778,
+            "sample_step": 2
+          },
+          "state": "opening_cutscene",
+          "note": "Opening cutscene page ('I love you. I love you') with Skip button",
+          "decoded_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+          "decoded_bytes": 321853,
+          "decoded_matches_trace": true
+        }
+      ],
+      "timeline": [
+        {
+          "rel_launch_ms": 33639,
+          "kind": "observed",
+          "raw_ms": 33947,
+          "op": "wait_nonblack",
+          "stage": "first_nonblack",
+          "elapsed_ms": 30210,
+          "mean_luma": 6.427,
+          "std_luma": 28.956,
+          "lit_ratio": 0.05552
+        },
+        {
+          "rel_launch_ms": 34107,
+          "kind": "observed",
+          "raw_ms": 34415,
+          "op": "wait_any_sig",
+          "stage": "language_select",
+          "elapsed_ms": 426,
+          "mad": 1.121,
+          "target": "01_lang_select"
+        },
+        {
+          "rel_launch_ms": 36940,
+          "kind": "screenshot",
+          "tag": "01_lang_select",
+          "stage": "language_select",
+          "mean_luma": 8.185
+        },
+        {
+          "rel_launch_ms": 37374,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "none",
+          "x": 400,
+          "y": 367
+        },
+        {
+          "rel_launch_ms": 37782,
+          "kind": "observed",
+          "raw_ms": 38090,
+          "op": "wait_color",
+          "stage": "hover_highlight",
+          "elapsed_ms": 354,
+          "target": [
+            224,
+            27,
+            97
+          ]
+        },
+        {
+          "rel_launch_ms": 39805,
+          "kind": "screenshot",
+          "tag": "02_lang_select_confirm_hover",
+          "stage": "02_lang_select_confirm_hover",
+          "mean_luma": 6.768
+        },
+        {
+          "rel_launch_ms": 40591,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 480,
+          "y": 367
+        },
+        {
+          "rel_launch_ms": 41467,
+          "kind": "observed",
+          "raw_ms": 41775,
+          "op": "wait_any_sig",
+          "stage": "legal_notice",
+          "elapsed_ms": 384,
+          "mad": 0.793,
+          "target": "03_legal_notice"
+        },
+        {
+          "rel_launch_ms": 43000,
+          "kind": "screenshot",
+          "tag": "03_legal_notice",
+          "stage": "legal_notice",
+          "mean_luma": 6.48
+        },
+        {
+          "rel_launch_ms": 43228,
+          "kind": "input",
+          "action": "key",
+          "key": "ENTER",
+          "button": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "rel_launch_ms": 48065,
+          "kind": "observed",
+          "raw_ms": 48373,
+          "op": "wait_change",
+          "stage": "logo_white_card",
+          "elapsed_ms": 4336,
+          "mean_luma": 248.642,
+          "std_luma": 26.566,
+          "lit_ratio": 1.0,
+          "mad": 242.1621
+        },
+        {
+          "rel_launch_ms": 49392,
+          "kind": "screenshot",
+          "tag": "04_splash_alliance",
+          "stage": "logo_white_card",
+          "mean_luma": 248.974
+        },
+        {
+          "rel_launch_ms": 58909,
+          "kind": "observed",
+          "raw_ms": 59217,
+          "op": "wait_change",
+          "stage": "logo_video_card",
+          "elapsed_ms": 9437,
+          "mean_luma": 110.418,
+          "std_luma": 47.406,
+          "lit_ratio": 0.93467,
+          "mad": 138.5556
+        },
+        {
+          "rel_launch_ms": 61025,
+          "kind": "screenshot",
+          "tag": "04b_boot_video_card",
+          "stage": "logo_video_card",
+          "mean_luma": 60.592
+        },
+        {
+          "rel_launch_ms": 61549,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 878,
+          "y": 514
+        },
+        {
+          "rel_launch_ms": 63578,
+          "kind": "observed",
+          "raw_ms": 63886,
+          "op": "wait_any_sig",
+          "stage": "title",
+          "elapsed_ms": 1552,
+          "mad": 1.399,
+          "target": "05_title"
+        },
+        {
+          "rel_launch_ms": 66198,
+          "kind": "screenshot",
+          "tag": "05_title",
+          "stage": "title",
+          "mean_luma": 41.061
+        },
+        {
+          "rel_launch_ms": 66794,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 480,
+          "y": 388
+        },
+        {
+          "rel_launch_ms": 67962,
+          "kind": "observed",
+          "raw_ms": 68270,
+          "op": "wait_nearest_sig",
+          "stage": "settings_general",
+          "elapsed_ms": 595,
+          "mad": 0.347,
+          "target": "06_settings_general"
+        },
+        {
+          "rel_launch_ms": 70523,
+          "kind": "screenshot",
+          "tag": "06_settings_general",
+          "stage": "settings_general",
+          "mean_luma": 34.515
+        },
+        {
+          "rel_launch_ms": 71062,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 480,
+          "y": 156
+        },
+        {
+          "rel_launch_ms": 72145,
+          "kind": "observed",
+          "raw_ms": 72453,
+          "op": "wait_nearest_sig",
+          "stage": "settings_sound",
+          "elapsed_ms": 516,
+          "mad": 0.815,
+          "target": "07_settings_sound"
+        },
+        {
+          "rel_launch_ms": 74416,
+          "kind": "screenshot",
+          "tag": "07_settings_sound",
+          "stage": "settings_sound",
+          "mean_luma": 37.84
+        },
+        {
+          "rel_launch_ms": 75124,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 750,
+          "y": 156
+        },
+        {
+          "rel_launch_ms": 75957,
+          "kind": "observed",
+          "raw_ms": 76265,
+          "op": "wait_nearest_sig",
+          "stage": "settings_language",
+          "elapsed_ms": 459,
+          "mad": 0.349,
+          "target": "08_settings_language"
+        },
+        {
+          "rel_launch_ms": 78665,
+          "kind": "screenshot",
+          "tag": "08_settings_language",
+          "stage": "settings_language",
+          "mean_luma": 41.056
+        },
+        {
+          "rel_launch_ms": 79138,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 810,
+          "y": 450
+        },
+        {
+          "rel_launch_ms": 80073,
+          "kind": "observed",
+          "raw_ms": 80381,
+          "op": "wait_any_sig",
+          "stage": "title",
+          "elapsed_ms": 513,
+          "mad": 4.521,
+          "target": "05_title"
+        },
+        {
+          "rel_launch_ms": 83100,
+          "kind": "screenshot",
+          "tag": "09_title_after_settings",
+          "stage": "title_after_settings",
+          "mean_luma": 40.91
+        },
+        {
+          "rel_launch_ms": 83727,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 480,
+          "y": 323
+        },
+        {
+          "rel_launch_ms": 84471,
+          "kind": "observed",
+          "raw_ms": 84779,
+          "op": "wait_nearest_sig",
+          "stage": "difficulty",
+          "elapsed_ms": 389,
+          "mad": 0.453,
+          "target": "10_difficulty"
+        },
+        {
+          "rel_launch_ms": 87121,
+          "kind": "screenshot",
+          "tag": "10_difficulty",
+          "stage": "difficulty",
+          "mean_luma": 34.537
+        },
+        {
+          "rel_launch_ms": 87541,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 461,
+          "y": 424
+        },
+        {
+          "rel_launch_ms": 95881,
+          "kind": "observed",
+          "raw_ms": 96189,
+          "op": "wait_any_sig",
+          "stage": "opening_quote",
+          "elapsed_ms": 7967,
+          "mad": 0.019,
+          "target": "11_opening_quote"
+        },
+        {
+          "rel_launch_ms": 97654,
+          "kind": "screenshot",
+          "tag": "11_opening_quote",
+          "stage": "opening_quote",
+          "mean_luma": 20.764
+        },
+        {
+          "rel_launch_ms": 97816,
+          "kind": "input",
+          "action": "key",
+          "key": "SPACE",
+          "button": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "rel_launch_ms": 100331,
+          "kind": "observed",
+          "raw_ms": 100639,
+          "op": "wait_change",
+          "stage": "opening_cutscene",
+          "elapsed_ms": 2498,
+          "mean_luma": 21.759,
+          "std_luma": 32.397,
+          "lit_ratio": 0.30776,
+          "mad": 0.995
+        },
+        {
+          "rel_launch_ms": 102091,
+          "kind": "screenshot",
+          "tag": "12_opening_cutscene",
+          "stage": "opening_cutscene",
+          "mean_luma": 21.76
+        }
+      ],
+      "env": {
+        "bytes": 1639,
+        "sha256": "689bf8760b95a495239de1b089cb45d465af678ca3d3eb2c1024d0b733151187",
+        "path": "analysis/rev/captures/p49/boot_title/env.json",
+        "host": "runnervm4wwbs",
+        "windows": "Windows-2022Server-10.0.20348-SP0",
+        "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "exe_bytes": 151393064,
+        "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+        "capture_method": "screen",
+        "fresh_userdata": true,
+        "captured_utc": "2026-12-30T09:03:55.059Z"
+      },
+      "manifest": {
+        "bytes": 34738,
+        "sha256": "7147fe45330b004f1e183b6712f6272a5707ed22140d5ac18825bad3bc00242f",
+        "path": "analysis/rev/captures/p49/boot_title/manifest.json",
+        "name": "p49_boot_title_960x540",
+        "description": "Fresh-launch WARP capture: Language Select -> Confirm -> legal notice -> Alliance Arts splash/boot video card -> Title -> Settings General/Sound/Language -> Title -> New Game -> Difficulty -> opening quote -> opening cutscene (960x540); every transition gated closed-loop on 16x9 luma reference signatures",
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "exe_bytes": 151393064,
+        "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+        "fresh_userdata": true,
+        "host": "runnervm4wwbs",
+        "shot_count": 13,
+        "total_png_bytes": 3938540,
+        "run_result": {
+          "status": "ok",
+          "error": null,
+          "shots": 13,
+          "records": 217,
+          "elapsed_ms": 102415,
+          "finished_utc": "2026-12-30T09:05:37.647Z"
+        },
+        "trace_sha_matches": true,
+        "trace_records_match": true
+      },
+      "first_visible_frame": {
+        "stage": "language_select",
+        "shot_tag": "01_lang_select",
+        "shot_rel_launch_ms": 36940,
+        "mean_luma": 8.185,
+        "png_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+        "width": 960,
+        "height": 540,
+        "evidence": "first non-black stage after fresh launch; user-gated (no auto-advance)"
+      },
+      "screenshots_verified": 13,
+      "screenshots_present_in_tree": 13
+    },
+    "a34_replicate": {
+      "role": "replicate",
+      "trace": {
+        "bytes": 65197,
+        "sha256": "22315cab9b30e600e844917963bd0f4337da817ec3a046e6b640d46350db17b0",
+        "path": "analysis/parity/p89_live_capture_a34/trace.jsonl"
+      },
+      "records": 218,
+      "launch_anchor_t_ms": 340,
+      "anchors": {
+        "userdata_reset": {
+          "dirs": [
+            {
+              "path": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+              "existed": false,
+              "removed": false,
+              "files": []
+            },
+            {
+              "path": "C:\\Users\\runneradmin\\AppData\\Local\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config",
+              "existed": false,
+              "removed": false,
+              "files": []
+            }
+          ],
+          "raw_ms": 311,
+          "rel_launch_ms": -29
+        },
+        "session_start": {
+          "raw_ms": 311,
+          "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+          "fresh_userdata": true,
+          "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+        },
+        "window_found": {
+          "hwnd": 131758,
+          "title": "PUKEY GODDESS SHOT TRICK  ",
+          "class": "UnrealWindow",
+          "window_rect": [
+            -8,
+            -31,
+            968,
+            548
+          ],
+          "client_size": [
+            960,
+            540
+          ],
+          "client_origin": [
+            0,
+            0
+          ],
+          "iconic": false,
+          "raw_ms": 1179,
+          "rel_launch_ms": 839
+        },
+        "window_positioned": {
+          "ok": true,
+          "hwnd": 131758,
+          "title": "PUKEY GODDESS SHOT TRICK  ",
+          "class": "UnrealWindow",
+          "window_rect": [
+            0,
+            0,
+            976,
+            579
+          ],
+          "client_size": [
+            960,
+            540
+          ],
+          "client_origin": [
+            8,
+            31
+          ],
+          "iconic": false,
+          "raw_ms": 1760,
+          "rel_launch_ms": 1420
+        }
+      },
+      "stages": [
+        {
+          "stage": "first_nonblack",
+          "first_observed_rel_ms": 35776,
+          "first_observed_raw_ms": 36116,
+          "observations": [
+            {
+              "raw_ms": 36116,
+              "rel_launch_ms": 35776,
+              "op": "wait_nonblack",
+              "stage": "first_nonblack",
+              "elapsed_ms": 34311,
+              "mean_luma": 8.068,
+              "std_luma": 32.279,
+              "lit_ratio": 0.07177
+            }
+          ],
+          "until_next_observed_ms": 350
+        },
+        {
+          "stage": "language_select",
+          "first_observed_rel_ms": 36126,
+          "first_observed_raw_ms": 36466,
+          "observations": [
+            {
+              "raw_ms": 36466,
+              "rel_launch_ms": 36126,
+              "op": "wait_any_sig",
+              "stage": "language_select",
+              "elapsed_ms": 298,
+              "mad": 1.662,
+              "target": "01_lang_select"
+            }
+          ],
+          "shot": {
+            "tag": "01_lang_select",
+            "stage": "language_select",
+            "raw_ms": 38315,
+            "rel_launch_ms": 37975,
+            "png_sha256": "bb1cd2ebae072b6de220193df7af5cb40816f4b694a75eadc55e42ad1e6b925d",
+            "png_bytes": 56167,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 7.226,
+              "std_luma": 30.367,
+              "lit_ratio": 0.06611,
+              "sample_step": 2
+            },
+            "state": "lang_select",
+            "note": "Language Selection screen (fresh launch, 960x540, no hover)"
+          },
+          "until_next_observed_ms": 5907
+        },
+        {
+          "stage": "legal_notice",
+          "first_observed_rel_ms": 42033,
+          "first_observed_raw_ms": 42373,
+          "observations": [
+            {
+              "raw_ms": 42373,
+              "rel_launch_ms": 42033,
+              "op": "wait_any_sig",
+              "stage": "legal_notice",
+              "elapsed_ms": 432,
+              "mad": 0.535,
+              "target": "03_legal_notice"
+            }
+          ],
+          "shot": {
+            "tag": "03_legal_notice",
+            "stage": "legal_notice",
+            "raw_ms": 43743,
+            "rel_launch_ms": 43403,
+            "png_sha256": "2563fcde6d6fbaf3dea31bbfdef03cb6aac32b01e3650dced67db98c09fb4328",
+            "png_bytes": 28875,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 6.497,
+              "std_luma": 35.289,
+              "lit_ratio": 0.03995,
+              "sample_step": 2
+            },
+            "state": "legal_notice",
+            "note": "A Request from Hell's Bar legal notice"
+          },
+          "until_next_observed_ms": 6505
+        },
+        {
+          "stage": "logo_white_card",
+          "first_observed_rel_ms": 48538,
+          "first_observed_raw_ms": 48878,
+          "observations": [
+            {
+              "raw_ms": 48878,
+              "rel_launch_ms": 48538,
+              "op": "wait_change",
+              "stage": "logo_white_card",
+              "elapsed_ms": 4044,
+              "mean_luma": 248.977,
+              "std_luma": 25.925,
+              "lit_ratio": 1.0,
+              "mad": 242.4808
+            }
+          ],
+          "shot": {
+            "tag": "04_splash_alliance",
+            "stage": "logo_white_card",
+            "raw_ms": 50260,
+            "rel_launch_ms": 49920,
+            "png_sha256": "47cf5c3132216146991a1226a3df94acdcd30d86b1ebe90aeab7c2c04d89ce94",
+            "png_bytes": 61088,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 248.977,
+              "std_luma": 25.925,
+              "lit_ratio": 1.0,
+              "sample_step": 2
+            },
+            "state": "splash_alliance",
+            "note": "Alliance Arts boot splash (white logo card) captured at the luma jump"
+          },
+          "until_next_observed_ms": 13063
+        },
+        {
+          "stage": "logo_video_card",
+          "first_observed_rel_ms": 61601,
+          "first_observed_raw_ms": 61941,
+          "observations": [
+            {
+              "raw_ms": 61941,
+              "rel_launch_ms": 61601,
+              "op": "wait_change",
+              "stage": "logo_video_card",
+              "elapsed_ms": 11605,
+              "mean_luma": 110.382,
+              "std_luma": 47.433,
+              "lit_ratio": 0.93454,
+              "mad": 138.5956
+            }
+          ],
+          "shot": {
+            "tag": "04b_boot_video_card",
+            "stage": "logo_video_card",
+            "raw_ms": 64414,
+            "rel_launch_ms": 64074,
+            "png_sha256": "2df484db961f256b65f3caf2e4ec6fba77abe23b8dccf636b72e36eb1d0c0de5",
+            "png_bytes": 424635,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 60.546,
+              "std_luma": 44.254,
+              "lit_ratio": 0.66102,
+              "sample_step": 2
+            },
+            "state": "boot_video_card",
+            "note": "Boot video card ('So, you know... shall we say cheers?') with Skip button"
+          },
+          "until_next_observed_ms": 7451
+        },
+        {
+          "stage": "title",
+          "first_observed_rel_ms": 69052,
+          "first_observed_raw_ms": 69392,
+          "observations": [
+            {
+              "raw_ms": 69392,
+              "rel_launch_ms": 69052,
+              "op": "wait_any_sig",
+              "stage": "title",
+              "elapsed_ms": 1998,
+              "mad": 1.4,
+              "target": "05_title"
+            },
+            {
+              "raw_ms": 87601,
+              "rel_launch_ms": 87261,
+              "op": "wait_any_sig",
+              "stage": "title",
+              "elapsed_ms": 632,
+              "mad": 3.769,
+              "target": "05_title"
+            }
+          ],
+          "shot": {
+            "tag": "05_title",
+            "stage": "title",
+            "raw_ms": 72430,
+            "rel_launch_ms": 72090,
+            "png_sha256": "52b13a325427d9f7b33b10c9d895d68b3990674575cdfecc8c5e21a1f383a4a0",
+            "png_bytes": 535137,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 39.411,
+              "std_luma": 33.239,
+              "lit_ratio": 0.69032,
+              "sample_step": 2
+            },
+            "state": "title",
+            "note": "Title screen (New Game, Continue disabled, Settings, Quit Game)"
+          },
+          "until_next_observed_ms": 4565
+        },
+        {
+          "stage": "settings_general",
+          "first_observed_rel_ms": 73617,
+          "first_observed_raw_ms": 73957,
+          "observations": [
+            {
+              "raw_ms": 73957,
+              "rel_launch_ms": 73617,
+              "op": "wait_nearest_sig",
+              "stage": "settings_general",
+              "elapsed_ms": 591,
+              "mad": 0.395,
+              "target": "06_settings_general"
+            }
+          ],
+          "shot": {
+            "tag": "06_settings_general",
+            "stage": "settings_general",
+            "raw_ms": 76303,
+            "rel_launch_ms": 75963,
+            "png_sha256": "2e080b87c84c8502f9b699cb8537a7c8bb2987ff5c6d939f64c23d5fb6ef5493",
+            "png_bytes": 350507,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 34.403,
+              "std_luma": 45.658,
+              "lit_ratio": 0.42444,
+              "sample_step": 2
+            },
+            "state": "settings_general",
+            "note": "Settings dialog - General Settings tab"
+          },
+          "until_next_observed_ms": 4070
+        },
+        {
+          "stage": "settings_sound",
+          "first_observed_rel_ms": 77687,
+          "first_observed_raw_ms": 78027,
+          "observations": [
+            {
+              "raw_ms": 78027,
+              "rel_launch_ms": 77687,
+              "op": "wait_nearest_sig",
+              "stage": "settings_sound",
+              "elapsed_ms": 460,
+              "mad": 0.727,
+              "target": "07_settings_sound"
+            }
+          ],
+          "shot": {
+            "tag": "07_settings_sound",
+            "stage": "settings_sound",
+            "raw_ms": 81223,
+            "rel_launch_ms": 80883,
+            "png_sha256": "b6ff83b76b2a0e54caa38cc14ad4372ad524bd85d7f4a205abef839714ad9359",
+            "png_bytes": 371082,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 38.621,
+              "std_luma": 40.764,
+              "lit_ratio": 0.55774,
+              "sample_step": 2
+            },
+            "state": "settings_sound",
+            "note": "Settings dialog - Sound Settings tab"
+          },
+          "until_next_observed_ms": 5172
+        },
+        {
+          "stage": "settings_language",
+          "first_observed_rel_ms": 82859,
+          "first_observed_raw_ms": 83199,
+          "observations": [
+            {
+              "raw_ms": 83199,
+              "rel_launch_ms": 82859,
+              "op": "wait_nearest_sig",
+              "stage": "settings_language",
+              "elapsed_ms": 604,
+              "mad": 1.03,
+              "target": "08_settings_language"
+            }
+          ],
+          "shot": {
+            "tag": "08_settings_language",
+            "stage": "settings_language",
+            "raw_ms": 85805,
+            "rel_launch_ms": 85465,
+            "png_sha256": "9839f18427c716ac28cb7c5a7ca0ce6f4f83edd937d172c94d88cd6dea528a4a",
+            "png_bytes": 414323,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 41.7,
+              "std_luma": 40.667,
+              "lit_ratio": 0.59813,
+              "sample_step": 2
+            },
+            "state": "settings_language",
+            "note": "Settings dialog - Language Settings tab (15 languages, English selected)"
+          },
+          "until_next_observed_ms": 9178
+        },
+        {
+          "stage": "difficulty",
+          "first_observed_rel_ms": 92037,
+          "first_observed_raw_ms": 92377,
+          "observations": [
+            {
+              "raw_ms": 92377,
+              "rel_launch_ms": 92037,
+              "op": "wait_nearest_sig",
+              "stage": "difficulty",
+              "elapsed_ms": 537,
+              "mad": 0.329,
+              "target": "10_difficulty"
+            }
+          ],
+          "shot": {
+            "tag": "10_difficulty",
+            "stage": "difficulty",
+            "raw_ms": 94850,
+            "rel_launch_ms": 94510,
+            "png_sha256": "c69b7889f6a664bf7d2af1509769c196c0a03337213480901b35792d30fe573b",
+            "png_bytes": 415863,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 34.619,
+              "std_luma": 43.191,
+              "lit_ratio": 0.48538,
+              "sample_step": 2
+            },
+            "state": "difficulty",
+            "note": "Difficulty prompt after New Game (Straight selected, Level 1/20)"
+          },
+          "until_next_observed_ms": 11464
+        },
+        {
+          "stage": "opening_quote",
+          "first_observed_rel_ms": 103501,
+          "first_observed_raw_ms": 103841,
+          "observations": [
+            {
+              "raw_ms": 103841,
+              "rel_launch_ms": 103501,
+              "op": "wait_any_sig",
+              "stage": "opening_quote",
+              "elapsed_ms": 8104,
+              "mad": 2.594,
+              "target": "11_opening_quote"
+            }
+          ],
+          "shot": {
+            "tag": "11_opening_quote",
+            "stage": "opening_quote",
+            "raw_ms": 105685,
+            "rel_launch_ms": 105345,
+            "png_sha256": "4cce7d967f7398500c742159e8dee936275233bd64b6aa59730baa5612726b3a",
+            "png_bytes": 315094,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 20.748,
+              "std_luma": 29.222,
+              "lit_ratio": 0.30229,
+              "sample_step": 2
+            },
+            "state": "opening_quote",
+            "note": "Opening quote page ('Abandon all despair, ye who enter here.')"
+          },
+          "until_next_observed_ms": 4968
+        },
+        {
+          "stage": "opening_cutscene",
+          "first_observed_rel_ms": 108469,
+          "first_observed_raw_ms": 108809,
+          "observations": [
+            {
+              "raw_ms": 108809,
+              "rel_launch_ms": 108469,
+              "op": "wait_change",
+              "stage": "opening_cutscene",
+              "elapsed_ms": 2808,
+              "mean_luma": 21.758,
+              "std_luma": 32.397,
+              "lit_ratio": 0.30773,
+              "mad": 1.0101
+            }
+          ],
+          "shot": {
+            "tag": "12_opening_cutscene",
+            "stage": "opening_cutscene",
+            "raw_ms": 110501,
+            "rel_launch_ms": 110161,
+            "png_sha256": "8ff920664f95d1d83be1e518607165b5de67b89979eb2b832daf6e82618256f4",
+            "png_bytes": 321873,
+            "width": 960,
+            "height": 540,
+            "trace_stats": {
+              "mean_luma": 21.758,
+              "std_luma": 32.391,
+              "lit_ratio": 0.30776,
+              "sample_step": 2
+            },
+            "state": "opening_cutscene",
+            "note": "Opening cutscene page ('I love you. I love you') with Skip button"
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "order": 1,
+          "raw_ms": 38610,
+          "rel_launch_ms": 38270,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "none",
+          "x": 400,
+          "y": 367,
+          "screen_x": 408,
+          "screen_y": 398,
+          "prev_stage": "language_select",
+          "next_observed": "hover_highlight",
+          "semantic": "language_select_hover_confirm"
+        },
+        {
+          "order": 2,
+          "raw_ms": 41537,
+          "rel_launch_ms": 41197,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 480,
+          "y": 367,
+          "screen_x": 488,
+          "screen_y": 398,
+          "prev_stage": "language_select",
+          "next_observed": "legal_notice",
+          "semantic": "language_select_confirm_click"
+        },
+        {
+          "order": 3,
+          "raw_ms": 44184,
+          "rel_launch_ms": 43844,
+          "action": "key",
+          "key": "ENTER",
+          "vk": 13,
+          "button": null,
+          "x": null,
+          "y": null,
+          "screen_x": null,
+          "screen_y": null,
+          "prev_stage": "legal_notice",
+          "next_observed": "logo_white_card",
+          "semantic": "legal_notice_dismiss_enter"
+        },
+        {
+          "order": 4,
+          "raw_ms": 66049,
+          "rel_launch_ms": 65709,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 878,
+          "y": 514,
+          "screen_x": 886,
+          "screen_y": 545,
+          "prev_stage": "logo_video_card",
+          "next_observed": "title",
+          "semantic": "logo_skip_click"
+        },
+        {
+          "order": 5,
+          "raw_ms": 72916,
+          "rel_launch_ms": 72576,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 480,
+          "y": 388,
+          "screen_x": 488,
+          "screen_y": 419,
+          "prev_stage": "title",
+          "next_observed": "settings_general",
+          "semantic": "title_open_settings"
+        },
+        {
+          "order": 6,
+          "raw_ms": 77140,
+          "rel_launch_ms": 76800,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 480,
+          "y": 156,
+          "screen_x": 488,
+          "screen_y": 187,
+          "prev_stage": "settings_general",
+          "next_observed": "settings_sound",
+          "semantic": "settings_sound_tab"
+        },
+        {
+          "order": 7,
+          "raw_ms": 82003,
+          "rel_launch_ms": 81663,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 750,
+          "y": 156,
+          "screen_x": 758,
+          "screen_y": 187,
+          "prev_stage": "settings_sound",
+          "next_observed": "settings_language",
+          "semantic": "settings_language_tab"
+        },
+        {
+          "order": 8,
+          "raw_ms": 86420,
+          "rel_launch_ms": 86080,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 810,
+          "y": 450,
+          "screen_x": 818,
+          "screen_y": 481,
+          "prev_stage": "settings_language",
+          "next_observed": "title",
+          "semantic": "settings_close"
+        },
+        {
+          "order": 9,
+          "raw_ms": 91275,
+          "rel_launch_ms": 90935,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 480,
+          "y": 323,
+          "screen_x": 488,
+          "screen_y": 354,
+          "prev_stage": "title",
+          "next_observed": "difficulty",
+          "semantic": "mouse_click_to_difficulty"
+        },
+        {
+          "order": 10,
+          "raw_ms": 95418,
+          "rel_launch_ms": 95078,
+          "action": "mouse",
+          "key": null,
+          "vk": null,
+          "button": "left",
+          "x": 461,
+          "y": 424,
+          "screen_x": 469,
+          "screen_y": 455,
+          "prev_stage": "difficulty",
+          "next_observed": "opening_quote",
+          "semantic": "difficulty_confirm"
+        },
+        {
+          "order": 11,
+          "raw_ms": 105938,
+          "rel_launch_ms": 105598,
+          "action": "key",
+          "key": "SPACE",
+          "vk": 32,
+          "button": null,
+          "x": null,
+          "y": null,
+          "screen_x": null,
+          "screen_y": null,
+          "prev_stage": "opening_quote",
+          "next_observed": "opening_cutscene",
+          "semantic": "key_space_to_opening_cutscene"
+        }
+      ],
+      "screenshots": [
+        {
+          "tag": "01_lang_select",
+          "stage": "language_select",
+          "raw_ms": 38315,
+          "rel_launch_ms": 37975,
+          "png_sha256": "bb1cd2ebae072b6de220193df7af5cb40816f4b694a75eadc55e42ad1e6b925d",
+          "png_bytes": 56167,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 7.226,
+            "std_luma": 30.367,
+            "lit_ratio": 0.06611,
+            "sample_step": 2
+          },
+          "state": "lang_select",
+          "note": "Language Selection screen (fresh launch, 960x540, no hover)"
+        },
+        {
+          "tag": "02_lang_select_confirm_hover",
+          "stage": "02_lang_select_confirm_hover",
+          "raw_ms": 40739,
+          "rel_launch_ms": 40399,
+          "png_sha256": "5bb239502a1182e0a0f8bb0a4e7f65e1248fb2ace8c82838c67a8f7093073701",
+          "png_bytes": 51556,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 6.769,
+            "std_luma": 29.25,
+            "lit_ratio": 0.06315,
+            "sample_step": 2
+          },
+          "state": "lang_select_hover",
+          "note": "Language Selection with Confirm hovered (pink highlight)"
+        },
+        {
+          "tag": "03_legal_notice",
+          "stage": "legal_notice",
+          "raw_ms": 43743,
+          "rel_launch_ms": 43403,
+          "png_sha256": "2563fcde6d6fbaf3dea31bbfdef03cb6aac32b01e3650dced67db98c09fb4328",
+          "png_bytes": 28875,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 6.497,
+            "std_luma": 35.289,
+            "lit_ratio": 0.03995,
+            "sample_step": 2
+          },
+          "state": "legal_notice",
+          "note": "A Request from Hell's Bar legal notice"
+        },
+        {
+          "tag": "04_splash_alliance",
+          "stage": "logo_white_card",
+          "raw_ms": 50260,
+          "rel_launch_ms": 49920,
+          "png_sha256": "47cf5c3132216146991a1226a3df94acdcd30d86b1ebe90aeab7c2c04d89ce94",
+          "png_bytes": 61088,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 248.977,
+            "std_luma": 25.925,
+            "lit_ratio": 1.0,
+            "sample_step": 2
+          },
+          "state": "splash_alliance",
+          "note": "Alliance Arts boot splash (white logo card) captured at the luma jump"
+        },
+        {
+          "tag": "04b_boot_video_card",
+          "stage": "logo_video_card",
+          "raw_ms": 64414,
+          "rel_launch_ms": 64074,
+          "png_sha256": "2df484db961f256b65f3caf2e4ec6fba77abe23b8dccf636b72e36eb1d0c0de5",
+          "png_bytes": 424635,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 60.546,
+            "std_luma": 44.254,
+            "lit_ratio": 0.66102,
+            "sample_step": 2
+          },
+          "state": "boot_video_card",
+          "note": "Boot video card ('So, you know... shall we say cheers?') with Skip button"
+        },
+        {
+          "tag": "05_title",
+          "stage": "title",
+          "raw_ms": 72430,
+          "rel_launch_ms": 72090,
+          "png_sha256": "52b13a325427d9f7b33b10c9d895d68b3990674575cdfecc8c5e21a1f383a4a0",
+          "png_bytes": 535137,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 39.411,
+            "std_luma": 33.239,
+            "lit_ratio": 0.69032,
+            "sample_step": 2
+          },
+          "state": "title",
+          "note": "Title screen (New Game, Continue disabled, Settings, Quit Game)"
+        },
+        {
+          "tag": "06_settings_general",
+          "stage": "settings_general",
+          "raw_ms": 76303,
+          "rel_launch_ms": 75963,
+          "png_sha256": "2e080b87c84c8502f9b699cb8537a7c8bb2987ff5c6d939f64c23d5fb6ef5493",
+          "png_bytes": 350507,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 34.403,
+            "std_luma": 45.658,
+            "lit_ratio": 0.42444,
+            "sample_step": 2
+          },
+          "state": "settings_general",
+          "note": "Settings dialog - General Settings tab"
+        },
+        {
+          "tag": "07_settings_sound",
+          "stage": "settings_sound",
+          "raw_ms": 81223,
+          "rel_launch_ms": 80883,
+          "png_sha256": "b6ff83b76b2a0e54caa38cc14ad4372ad524bd85d7f4a205abef839714ad9359",
+          "png_bytes": 371082,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 38.621,
+            "std_luma": 40.764,
+            "lit_ratio": 0.55774,
+            "sample_step": 2
+          },
+          "state": "settings_sound",
+          "note": "Settings dialog - Sound Settings tab"
+        },
+        {
+          "tag": "08_settings_language",
+          "stage": "settings_language",
+          "raw_ms": 85805,
+          "rel_launch_ms": 85465,
+          "png_sha256": "9839f18427c716ac28cb7c5a7ca0ce6f4f83edd937d172c94d88cd6dea528a4a",
+          "png_bytes": 414323,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 41.7,
+            "std_luma": 40.667,
+            "lit_ratio": 0.59813,
+            "sample_step": 2
+          },
+          "state": "settings_language",
+          "note": "Settings dialog - Language Settings tab (15 languages, English selected)"
+        },
+        {
+          "tag": "09_title_after_settings",
+          "stage": "title_after_settings",
+          "raw_ms": 90435,
+          "rel_launch_ms": 90095,
+          "png_sha256": "4d38030dc12054f6cb8b19b995c060d55a604e0741a361e479338205b3f8badd",
+          "png_bytes": 554094,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 39.451,
+            "std_luma": 33.184,
+            "lit_ratio": 0.69056,
+            "sample_step": 2
+          },
+          "state": "title",
+          "note": "Title screen after Back from Settings"
+        },
+        {
+          "tag": "10_difficulty",
+          "stage": "difficulty",
+          "raw_ms": 94850,
+          "rel_launch_ms": 94510,
+          "png_sha256": "c69b7889f6a664bf7d2af1509769c196c0a03337213480901b35792d30fe573b",
+          "png_bytes": 415863,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 34.619,
+            "std_luma": 43.191,
+            "lit_ratio": 0.48538,
+            "sample_step": 2
+          },
+          "state": "difficulty",
+          "note": "Difficulty prompt after New Game (Straight selected, Level 1/20)"
+        },
+        {
+          "tag": "11_opening_quote",
+          "stage": "opening_quote",
+          "raw_ms": 105685,
+          "rel_launch_ms": 105345,
+          "png_sha256": "4cce7d967f7398500c742159e8dee936275233bd64b6aa59730baa5612726b3a",
+          "png_bytes": 315094,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 20.748,
+            "std_luma": 29.222,
+            "lit_ratio": 0.30229,
+            "sample_step": 2
+          },
+          "state": "opening_quote",
+          "note": "Opening quote page ('Abandon all despair, ye who enter here.')"
+        },
+        {
+          "tag": "12_opening_cutscene",
+          "stage": "opening_cutscene",
+          "raw_ms": 110501,
+          "rel_launch_ms": 110161,
+          "png_sha256": "8ff920664f95d1d83be1e518607165b5de67b89979eb2b832daf6e82618256f4",
+          "png_bytes": 321873,
+          "width": 960,
+          "height": 540,
+          "trace_stats": {
+            "mean_luma": 21.758,
+            "std_luma": 32.391,
+            "lit_ratio": 0.30776,
+            "sample_step": 2
+          },
+          "state": "opening_cutscene",
+          "note": "Opening cutscene page ('I love you. I love you') with Skip button"
+        }
+      ],
+      "timeline": [
+        {
+          "rel_launch_ms": 35776,
+          "kind": "observed",
+          "raw_ms": 36116,
+          "op": "wait_nonblack",
+          "stage": "first_nonblack",
+          "elapsed_ms": 34311,
+          "mean_luma": 8.068,
+          "std_luma": 32.279,
+          "lit_ratio": 0.07177
+        },
+        {
+          "rel_launch_ms": 36126,
+          "kind": "observed",
+          "raw_ms": 36466,
+          "op": "wait_any_sig",
+          "stage": "language_select",
+          "elapsed_ms": 298,
+          "mad": 1.662,
+          "target": "01_lang_select"
+        },
+        {
+          "rel_launch_ms": 37975,
+          "kind": "screenshot",
+          "tag": "01_lang_select",
+          "stage": "language_select",
+          "mean_luma": 7.226
+        },
+        {
+          "rel_launch_ms": 38270,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "none",
+          "x": 400,
+          "y": 367
+        },
+        {
+          "rel_launch_ms": 38823,
+          "kind": "observed",
+          "raw_ms": 39163,
+          "op": "wait_color",
+          "stage": "hover_highlight",
+          "elapsed_ms": 422,
+          "target": [
+            224,
+            27,
+            97
+          ]
+        },
+        {
+          "rel_launch_ms": 40399,
+          "kind": "screenshot",
+          "tag": "02_lang_select_confirm_hover",
+          "stage": "02_lang_select_confirm_hover",
+          "mean_luma": 6.769
+        },
+        {
+          "rel_launch_ms": 41197,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 480,
+          "y": 367
+        },
+        {
+          "rel_launch_ms": 42033,
+          "kind": "observed",
+          "raw_ms": 42373,
+          "op": "wait_any_sig",
+          "stage": "legal_notice",
+          "elapsed_ms": 432,
+          "mad": 0.535,
+          "target": "03_legal_notice"
+        },
+        {
+          "rel_launch_ms": 43403,
+          "kind": "screenshot",
+          "tag": "03_legal_notice",
+          "stage": "legal_notice",
+          "mean_luma": 6.497
+        },
+        {
+          "rel_launch_ms": 43844,
+          "kind": "input",
+          "action": "key",
+          "key": "ENTER",
+          "button": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "rel_launch_ms": 48538,
+          "kind": "observed",
+          "raw_ms": 48878,
+          "op": "wait_change",
+          "stage": "logo_white_card",
+          "elapsed_ms": 4044,
+          "mean_luma": 248.977,
+          "std_luma": 25.925,
+          "lit_ratio": 1.0,
+          "mad": 242.4808
+        },
+        {
+          "rel_launch_ms": 49920,
+          "kind": "screenshot",
+          "tag": "04_splash_alliance",
+          "stage": "logo_white_card",
+          "mean_luma": 248.977
+        },
+        {
+          "rel_launch_ms": 61601,
+          "kind": "observed",
+          "raw_ms": 61941,
+          "op": "wait_change",
+          "stage": "logo_video_card",
+          "elapsed_ms": 11605,
+          "mean_luma": 110.382,
+          "std_luma": 47.433,
+          "lit_ratio": 0.93454,
+          "mad": 138.5956
+        },
+        {
+          "rel_launch_ms": 64074,
+          "kind": "screenshot",
+          "tag": "04b_boot_video_card",
+          "stage": "logo_video_card",
+          "mean_luma": 60.546
+        },
+        {
+          "rel_launch_ms": 65709,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 878,
+          "y": 514
+        },
+        {
+          "rel_launch_ms": 69052,
+          "kind": "observed",
+          "raw_ms": 69392,
+          "op": "wait_any_sig",
+          "stage": "title",
+          "elapsed_ms": 1998,
+          "mad": 1.4,
+          "target": "05_title"
+        },
+        {
+          "rel_launch_ms": 72090,
+          "kind": "screenshot",
+          "tag": "05_title",
+          "stage": "title",
+          "mean_luma": 39.411
+        },
+        {
+          "rel_launch_ms": 72576,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 480,
+          "y": 388
+        },
+        {
+          "rel_launch_ms": 73617,
+          "kind": "observed",
+          "raw_ms": 73957,
+          "op": "wait_nearest_sig",
+          "stage": "settings_general",
+          "elapsed_ms": 591,
+          "mad": 0.395,
+          "target": "06_settings_general"
+        },
+        {
+          "rel_launch_ms": 75963,
+          "kind": "screenshot",
+          "tag": "06_settings_general",
+          "stage": "settings_general",
+          "mean_luma": 34.403
+        },
+        {
+          "rel_launch_ms": 76800,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 480,
+          "y": 156
+        },
+        {
+          "rel_launch_ms": 77687,
+          "kind": "observed",
+          "raw_ms": 78027,
+          "op": "wait_nearest_sig",
+          "stage": "settings_sound",
+          "elapsed_ms": 460,
+          "mad": 0.727,
+          "target": "07_settings_sound"
+        },
+        {
+          "rel_launch_ms": 80883,
+          "kind": "screenshot",
+          "tag": "07_settings_sound",
+          "stage": "settings_sound",
+          "mean_luma": 38.621
+        },
+        {
+          "rel_launch_ms": 81663,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 750,
+          "y": 156
+        },
+        {
+          "rel_launch_ms": 82859,
+          "kind": "observed",
+          "raw_ms": 83199,
+          "op": "wait_nearest_sig",
+          "stage": "settings_language",
+          "elapsed_ms": 604,
+          "mad": 1.03,
+          "target": "08_settings_language"
+        },
+        {
+          "rel_launch_ms": 85465,
+          "kind": "screenshot",
+          "tag": "08_settings_language",
+          "stage": "settings_language",
+          "mean_luma": 41.7
+        },
+        {
+          "rel_launch_ms": 86080,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 810,
+          "y": 450
+        },
+        {
+          "rel_launch_ms": 87261,
+          "kind": "observed",
+          "raw_ms": 87601,
+          "op": "wait_any_sig",
+          "stage": "title",
+          "elapsed_ms": 632,
+          "mad": 3.769,
+          "target": "05_title"
+        },
+        {
+          "rel_launch_ms": 90095,
+          "kind": "screenshot",
+          "tag": "09_title_after_settings",
+          "stage": "title_after_settings",
+          "mean_luma": 39.451
+        },
+        {
+          "rel_launch_ms": 90935,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 480,
+          "y": 323
+        },
+        {
+          "rel_launch_ms": 92037,
+          "kind": "observed",
+          "raw_ms": 92377,
+          "op": "wait_nearest_sig",
+          "stage": "difficulty",
+          "elapsed_ms": 537,
+          "mad": 0.329,
+          "target": "10_difficulty"
+        },
+        {
+          "rel_launch_ms": 94510,
+          "kind": "screenshot",
+          "tag": "10_difficulty",
+          "stage": "difficulty",
+          "mean_luma": 34.619
+        },
+        {
+          "rel_launch_ms": 95078,
+          "kind": "input",
+          "action": "mouse",
+          "key": null,
+          "button": "left",
+          "x": 461,
+          "y": 424
+        },
+        {
+          "rel_launch_ms": 103501,
+          "kind": "observed",
+          "raw_ms": 103841,
+          "op": "wait_any_sig",
+          "stage": "opening_quote",
+          "elapsed_ms": 8104,
+          "mad": 2.594,
+          "target": "11_opening_quote"
+        },
+        {
+          "rel_launch_ms": 105345,
+          "kind": "screenshot",
+          "tag": "11_opening_quote",
+          "stage": "opening_quote",
+          "mean_luma": 20.748
+        },
+        {
+          "rel_launch_ms": 105598,
+          "kind": "input",
+          "action": "key",
+          "key": "SPACE",
+          "button": null,
+          "x": null,
+          "y": null
+        },
+        {
+          "rel_launch_ms": 108469,
+          "kind": "observed",
+          "raw_ms": 108809,
+          "op": "wait_change",
+          "stage": "opening_cutscene",
+          "elapsed_ms": 2808,
+          "mean_luma": 21.758,
+          "std_luma": 32.397,
+          "lit_ratio": 0.30773,
+          "mad": 1.0101
+        },
+        {
+          "rel_launch_ms": 110161,
+          "kind": "screenshot",
+          "tag": "12_opening_cutscene",
+          "stage": "opening_cutscene",
+          "mean_luma": 21.758
+        }
+      ],
+      "env": {
+        "bytes": 1658,
+        "sha256": "b3687d659e1b4265c9cd2f8b3a206fca3dd1079ea1b5718653a1329b046d189e",
+        "path": "analysis/parity/p89_live_capture_a34/env.json",
+        "host": "runnervm4wwbs",
+        "windows": "Windows-2022Server-10.0.20348-SP0",
+        "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+        "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "exe_bytes": 151393064,
+        "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+        "capture_method": "screen",
+        "fresh_userdata": true,
+        "captured_utc": "2026-12-30T17:01:59.052Z"
+      },
+      "first_visible_frame": {
+        "stage": "language_select",
+        "shot_tag": "01_lang_select",
+        "shot_rel_launch_ms": 37975,
+        "mean_luma": 7.226,
+        "png_sha256": "bb1cd2ebae072b6de220193df7af5cb40816f4b694a75eadc55e42ad1e6b925d",
+        "width": 960,
+        "height": 540,
+        "evidence": "first non-black stage after fresh launch; user-gated (no auto-advance)"
+      },
+      "screenshots_verified": 0,
+      "screenshots_present_in_tree": 0
+    }
+  },
+  "p02_corroboration": {
+    "role": "supplementary_corroboration_unclosed_loop",
+    "trace": {
+      "bytes": 304001,
+      "sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620",
+      "path": "analysis/rev/captures/trace.jsonl"
+    },
+    "records": 1292,
+    "launch_anchor_t_ms": 641,
+    "limitation": "older unclosed-loop 960x540 run; sleeps/wall timings are not comparable to the closed-loop p49/a34 captures; screenshots are not committed in the candidate tree",
+    "screenshots": [
+      {
+        "rel_launch_ms": 31758,
+        "tag": "probe_01",
+        "mean_luma": 0.0,
+        "std_luma": 0.0,
+        "lit_ratio": 0.0,
+        "png_sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+        "png_bytes": 1586,
+        "note": "initial screen after launch"
+      },
+      {
+        "rel_launch_ms": 96182,
+        "tag": "probe_02",
+        "mean_luma": 7.634,
+        "std_luma": 31.26,
+        "lit_ratio": 0.06893,
+        "png_sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95",
+        "png_bytes": 58166,
+        "note": "after 60s wait"
+      },
+      {
+        "rel_launch_ms": 142369,
+        "tag": "after_lang_confirm",
+        "mean_luma": 249.416,
+        "std_luma": 24.899,
+        "lit_ratio": 1.0,
+        "png_sha256": "ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829",
+        "png_bytes": 69415,
+        "note": "after confirming English twice"
+      },
+      {
+        "rel_launch_ms": 183117,
+        "tag": "after_splash_wait",
+        "mean_luma": 61.28,
+        "std_luma": 59.416,
+        "lit_ratio": 0.58114,
+        "png_sha256": "79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f",
+        "png_bytes": 700732,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 189723,
+        "tag": "after_splash_wait2",
+        "mean_luma": 23.795,
+        "std_luma": 30.018,
+        "lit_ratio": 0.1911,
+        "png_sha256": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6",
+        "png_bytes": 478457,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 239913,
+        "tag": "video_05",
+        "mean_luma": 39.038,
+        "std_luma": 34.186,
+        "lit_ratio": 0.64988,
+        "png_sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
+        "png_bytes": 543313,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 248245,
+        "tag": "video_06",
+        "mean_luma": 40.203,
+        "std_luma": 34.231,
+        "lit_ratio": 0.69443,
+        "png_sha256": "00b9a9605d90b63d3c8d9ce05a704ba9dca77fd09759b4c124f448ee29576129",
+        "png_bytes": 587934,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 256260,
+        "tag": "video_07",
+        "mean_luma": 41.792,
+        "std_luma": 35.223,
+        "lit_ratio": 0.69502,
+        "png_sha256": "8987c6a6feda01b85a453a181b82f1bb8f5cc8407d4dba1bd0e177f62d8cb2d9",
+        "png_bytes": 591220,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 264945,
+        "tag": "video_08",
+        "mean_luma": 42.315,
+        "std_luma": 37.099,
+        "lit_ratio": 0.7035,
+        "png_sha256": "2897a27bc24589723cdac71521c83005acb172f98d6e41480f33a63372b3db48",
+        "png_bytes": 596317,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 319104,
+        "tag": "settings_from_title",
+        "mean_luma": 34.507,
+        "std_luma": 45.605,
+        "lit_ratio": 0.42664,
+        "png_sha256": "2caae3dc1d0bef80d9aecdc765f21937298de64fcb4a63acd78dc487a1662faa",
+        "png_bytes": 351579,
+        "note": "title menu -> settings"
+      },
+      {
+        "rel_launch_ms": 354115,
+        "tag": "settings_sound",
+        "mean_luma": 37.651,
+        "std_luma": 39.784,
+        "lit_ratio": 0.54941,
+        "png_sha256": "71735ae08c6b83619fa460e2b3bcca82a0c67ed8c08c0acf41d20c5190853058",
+        "png_bytes": 364251,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 361143,
+        "tag": "settings_language",
+        "mean_luma": 40.888,
+        "std_luma": 39.643,
+        "lit_ratio": 0.59152,
+        "png_sha256": "1912b7ed80a5b3efde27ce688624f2d8d336dc62682977e78137651858e7f980",
+        "png_bytes": 406912,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 368693,
+        "tag": "title_after_settings",
+        "mean_luma": 40.278,
+        "std_luma": 34.786,
+        "lit_ratio": 0.67133,
+        "png_sha256": "0cbe87899bccde8a5fc1e26cb3e8d31acfd9f559d574e7300490b5a541667ac7",
+        "png_bytes": 563832,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 440091,
+        "tag": "after_newgame_click",
+        "mean_luma": 34.494,
+        "std_luma": 43.201,
+        "lit_ratio": 0.48253,
+        "png_sha256": "053695d08f28d139df418db50fa69cf38f1473631b04df27884a2d6a876a8d4a",
+        "png_bytes": 415002,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 445232,
+        "tag": "after_newgame_wait",
+        "mean_luma": 34.166,
+        "std_luma": 43.334,
+        "lit_ratio": 0.47092,
+        "png_sha256": "d292bcbc08a73d32d11a97075636b1f593e20bc696e6ce361b363e3939a23f32",
+        "png_bytes": 414439,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 510919,
+        "tag": "after_difficulty_confirm",
+        "mean_luma": 0.556,
+        "std_luma": 11.049,
+        "lit_ratio": 0.00279,
+        "png_sha256": "80efb0477333194babc9b49333bb7eab48eeca8c043d1568eecc65ec6636f25c",
+        "png_bytes": 4128,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 516258,
+        "tag": "after_difficulty_wait",
+        "mean_luma": 20.694,
+        "std_luma": 29.048,
+        "lit_ratio": 0.30199,
+        "png_sha256": "ff9fef9a1cd550258f076419c2382cb641d51e13f4dcc05dc81d1c80266bc31e",
+        "png_bytes": 314447,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 538283,
+        "tag": "story_a1",
+        "mean_luma": 21.76,
+        "std_luma": 32.395,
+        "lit_ratio": 0.30778,
+        "png_sha256": "1cb2d76348315f49d6b2b80952f3c1638a94e16d7402e462238441730f6a715d",
+        "png_bytes": 321842,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 541889,
+        "tag": "story_a2",
+        "mean_luma": 20.658,
+        "std_luma": 28.932,
+        "lit_ratio": 0.30178,
+        "png_sha256": "828ff1a239e70b4c087030d43d5ddd49f6575b3529872bde4cd06db2149e5323",
+        "png_bytes": 314087,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 545341,
+        "tag": "story_a3",
+        "mean_luma": 22.265,
+        "std_luma": 33.749,
+        "lit_ratio": 0.31068,
+        "png_sha256": "9b406667a2acf8bf18a2ef65d94cddf87d329e021cc4af8b922fdbadcbfd0615",
+        "png_bytes": 322479,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 563562,
+        "tag": "after_skip_story",
+        "mean_luma": 8.868,
+        "std_luma": 28.615,
+        "lit_ratio": 0.09313,
+        "png_sha256": "1409dc1080bab05096595f5fe9875fd01422dd5e5a42ff1e969f7ef565d629d5",
+        "png_bytes": 112072,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 567730,
+        "tag": "after_skip_story2",
+        "mean_luma": 8.868,
+        "std_luma": 28.61,
+        "lit_ratio": 0.09313,
+        "png_sha256": "4a0dadcdcd97a989443aee5e6e21cc1c718d54252533e8e398dbf28a6ce13d54",
+        "png_bytes": 112112,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 585242,
+        "tag": "after_skip_yes",
+        "mean_luma": 16.931,
+        "std_luma": 21.668,
+        "lit_ratio": 0.28617,
+        "png_sha256": "20fe9f2ea6705cdafca7f1af5b56092c3e7a7400ad3a9deea137ba54940eb952",
+        "png_bytes": 243519,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 590987,
+        "tag": "after_skip_yes2",
+        "mean_luma": 13.285,
+        "std_luma": 17.094,
+        "lit_ratio": 0.21731,
+        "png_sha256": "fafe96b15fd8f2214492b988119face30a60b85dfceb46b8aba7898af5860dd2",
+        "png_bytes": 232098,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 614452,
+        "tag": "story_b1",
+        "mean_luma": 10.828,
+        "std_luma": 23.015,
+        "lit_ratio": 0.09928,
+        "png_sha256": "d273c8a4d2ecff14882e1b9fd26ca7569da8045ea6d3ececa5aa8199cf16f88b",
+        "png_bytes": 381087,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 619595,
+        "tag": "story_b2",
+        "mean_luma": 10.831,
+        "std_luma": 23.017,
+        "lit_ratio": 0.09944,
+        "png_sha256": "ae191527cae77a586f158b783a1dbbc0feddf5f996249171b7bc5907104c1268",
+        "png_bytes": 380778,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 624596,
+        "tag": "story_b3",
+        "mean_luma": 10.825,
+        "std_luma": 23.011,
+        "lit_ratio": 0.09937,
+        "png_sha256": "0afae71e6e807e7c41a5e86d5d02bf8316c4aaa02ca2db027ff4b2e9d1cde303",
+        "png_bytes": 380710,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 657241,
+        "tag": "walk_01",
+        "mean_luma": 16.941,
+        "std_luma": 29.57,
+        "lit_ratio": 0.15585,
+        "png_sha256": "1104c035fa82c4b6ceb5b5e172060650953ed3d5d80aff8005b3ab2e25394456",
+        "png_bytes": 509691,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 661700,
+        "tag": "walk_02",
+        "mean_luma": 23.686,
+        "std_luma": 37.114,
+        "lit_ratio": 0.26391,
+        "png_sha256": "b159f2a4e38586b74fbcc2045ad2f4b4eed278b0bcaf4086f5af869c074c578d",
+        "png_bytes": 529754,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 696781,
+        "tag": "walk_03",
+        "mean_luma": 62.512,
+        "std_luma": 56.353,
+        "lit_ratio": 0.66741,
+        "png_sha256": "6c702838fbdf4a4164d6dc038a7a7805c448271bfa8a4ecae3a4ff7fa2d93800",
+        "png_bytes": 841169,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 702591,
+        "tag": "walk_04",
+        "mean_luma": 67.824,
+        "std_luma": 58.408,
+        "lit_ratio": 0.69335,
+        "png_sha256": "da3b3156302f436e8981794484fe25eb5dc6a90b6d8fa0b6de6f5eb565885ea6",
+        "png_bytes": 872148,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 740603,
+        "tag": "fam_d1",
+        "mean_luma": 67.197,
+        "std_luma": 58.535,
+        "lit_ratio": 0.68948,
+        "png_sha256": "27d1705fe8b2b7af2a491ee73063776738ba9001dde075f9a74ee4653c4de882",
+        "png_bytes": 877703,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 746219,
+        "tag": "fam_d2",
+        "mean_luma": 62.984,
+        "std_luma": 56.82,
+        "lit_ratio": 0.66447,
+        "png_sha256": "41daa3b5a06806147594b196ae0c3f5ff4582aee41b2c393291ac4991fb77d1b",
+        "png_bytes": 846071,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 750418,
+        "tag": "fam_d3",
+        "mean_luma": 47.707,
+        "std_luma": 50.029,
+        "lit_ratio": 0.57207,
+        "png_sha256": "942b1cb6550cc745ea74431468ce6d2ea9c4165fbd5f0b542806ebe644f1c9bc",
+        "png_bytes": 737781,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 754171,
+        "tag": "fam_d4",
+        "mean_luma": 45.86,
+        "std_luma": 49.158,
+        "lit_ratio": 0.54577,
+        "png_sha256": "f80fc6413e71745962fcfe6e996fb5fc612bef2a7d8cfaafca191e447675214c",
+        "png_bytes": 723782,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 778139,
+        "tag": "after_choose1",
+        "mean_luma": 46.014,
+        "std_luma": 49.157,
+        "lit_ratio": 0.54623,
+        "png_sha256": "5feb9cb7d78f96ce8fa702c4b63120b27f66ffbdd522ea6cc8066d546b576d56",
+        "png_bytes": 724377,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 782316,
+        "tag": "after_choose1b",
+        "mean_luma": 44.225,
+        "std_luma": 48.115,
+        "lit_ratio": 0.52593,
+        "png_sha256": "6a2d7031b08e5d72fc3787b3806be308ac2a699573f4cb70f1b64e260c6f1405",
+        "png_bytes": 706563,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 807100,
+        "tag": "after_click_glass",
+        "mean_luma": 48.674,
+        "std_luma": 49.672,
+        "lit_ratio": 0.58543,
+        "png_sha256": "6c9cb2433e0ec86a37514e5b347dcad6b70ee0817a7efb2fc831ffd75387feb9",
+        "png_bytes": 750423,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 811512,
+        "tag": "after_click_q",
+        "mean_luma": 59.565,
+        "std_luma": 60.584,
+        "lit_ratio": 0.58854,
+        "png_sha256": "00aa4e824e61a3fdef24cba0f194bc9140eb1c6d6268836ac478bdf0b9a09e16",
+        "png_bytes": 709407,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 839749,
+        "tag": "drink_anim",
+        "mean_luma": 24.574,
+        "std_luma": 37.361,
+        "lit_ratio": 0.3316,
+        "png_sha256": "02e037766fa4e15d6462cc93b1fb33964eb6dd91c7a5a4e050098a1e10fb13ad",
+        "png_bytes": 337254,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 843957,
+        "tag": "after_drink_click",
+        "mean_luma": 24.574,
+        "std_luma": 37.361,
+        "lit_ratio": 0.3316,
+        "png_sha256": "02e037766fa4e15d6462cc93b1fb33964eb6dd91c7a5a4e050098a1e10fb13ad",
+        "png_bytes": 337254,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 848021,
+        "tag": "after_drink_click2",
+        "mean_luma": 12.99,
+        "std_luma": 21.153,
+        "lit_ratio": 0.23455,
+        "png_sha256": "4315ea78773b1383af8c8390bd9bde3b1fed2585f0fdfd1e06cf3dd72a996dab",
+        "png_bytes": 201871,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 879407,
+        "tag": "event_drink_a",
+        "mean_luma": 53.918,
+        "std_luma": 63.134,
+        "lit_ratio": 0.56516,
+        "png_sha256": "8410e2b4c3460919061a0c158262c29be58717d1de050b763d7e2710e75bf012",
+        "png_bytes": 526346,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 883168,
+        "tag": "event_drink_b",
+        "mean_luma": 54.005,
+        "std_luma": 63.211,
+        "lit_ratio": 0.56561,
+        "png_sha256": "82610c16a55e724135f7396ccdc2243f917fd3872241c382c2d356b1d57bfe90",
+        "png_bytes": 526350,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 912744,
+        "tag": "story_c1",
+        "mean_luma": 53.037,
+        "std_luma": 62.375,
+        "lit_ratio": 0.56071,
+        "png_sha256": "afdb827669c0a4089377015f3f1e6f7cbff1540eeff727bb7b211fc08b272b39",
+        "png_bytes": 522210,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 919580,
+        "tag": "story_c2",
+        "mean_luma": 53.101,
+        "std_luma": 62.43,
+        "lit_ratio": 0.56104,
+        "png_sha256": "e135815eeab07f2d1396aac0a0d0483b458deac7b6e33adb64ba0b6c617c2b0c",
+        "png_bytes": 522791,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 946057,
+        "tag": "after_skip2",
+        "mean_luma": 14.23,
+        "std_luma": 21.903,
+        "lit_ratio": 0.19425,
+        "png_sha256": "8e513cfff5348214fa4062308363c98f14448c7c82ce9f1ded655bde5b28ce23",
+        "png_bytes": 268895,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 949691,
+        "tag": "after_skip2b",
+        "mean_luma": 9.992,
+        "std_luma": 28.42,
+        "lit_ratio": 0.09318,
+        "png_sha256": "01a60809ce6560513eed34dcc1b2c98a2665e44d3afc5732582e1b5ca529f4fe",
+        "png_bytes": 143422,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 977568,
+        "tag": "after_skip2_yes",
+        "mean_luma": 27.744,
+        "std_luma": 44.701,
+        "lit_ratio": 0.34505,
+        "png_sha256": "74cc93235b34603fcec65be232b58940b685bd4dd22f97d6c9260c85e0d742e9",
+        "png_bytes": 297818,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 982444,
+        "tag": "after_skip2_yesb",
+        "mean_luma": 49.162,
+        "std_luma": 68.433,
+        "lit_ratio": 0.45197,
+        "png_sha256": "d5d1d1d445212d10c07a069d191ef8cc99e54e0659ec07292c66840c20973bea",
+        "png_bytes": 296604,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1047922,
+        "tag": "after_refuse",
+        "mean_luma": 37.172,
+        "std_luma": 54.986,
+        "lit_ratio": 0.39703,
+        "png_sha256": "b21969cb3bccb335dddab4ef8f34b8bfc907f04d7e3955223bc92c1d4f8b01be",
+        "png_bytes": 294213,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1052787,
+        "tag": "after_refuse_b",
+        "mean_luma": 31.351,
+        "std_luma": 51.117,
+        "lit_ratio": 0.35878,
+        "png_sha256": "ac73cc08dea83bca407519be67f57d7a71e9f6fa11e2c9f0c545015dcd1ac46c",
+        "png_bytes": 300093,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1084396,
+        "tag": "story_d1",
+        "mean_luma": 19.584,
+        "std_luma": 31.82,
+        "lit_ratio": 0.28604,
+        "png_sha256": "baad78788a84e16dfa1768f1d7d68cea38e2b047deeb3ae13211a49a0fad474c",
+        "png_bytes": 290074,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1091711,
+        "tag": "story_d2",
+        "mean_luma": 19.66,
+        "std_luma": 31.866,
+        "lit_ratio": 0.28894,
+        "png_sha256": "0f5f3442c1bb72323cda400e0d4173f2a3b45220ef596a3ce047fa2ab6f148e1",
+        "png_bytes": 290079,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1122704,
+        "tag": "bar_tut_ok1",
+        "mean_luma": 69.991,
+        "std_luma": 68.769,
+        "lit_ratio": 0.67642,
+        "png_sha256": "9a73a234830883d37350bbc1e78bdab064fb0f4daabd1a15475fab260c786009",
+        "png_bytes": 720876,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1125927,
+        "tag": "bar_tut_ok1b",
+        "mean_luma": 70.001,
+        "std_luma": 67.813,
+        "lit_ratio": 0.6884,
+        "png_sha256": "8d6f0f53aa1cd1d2b5c09ee1e12dcf716750b69be31ae2b4896ecbbe4ca380f6",
+        "png_bytes": 727774,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1156663,
+        "tag": "bar_idle_1",
+        "mean_luma": 67.746,
+        "std_luma": 66.431,
+        "lit_ratio": 0.6831,
+        "png_sha256": "d60cbdb9dd69fc0286256bc49845b799efe33178846e99170f217855d34e3b10",
+        "png_bytes": 718784,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1160186,
+        "tag": "bar_viewhand",
+        "mean_luma": 68.177,
+        "std_luma": 67.259,
+        "lit_ratio": 0.67198,
+        "png_sha256": "df1e5abd02bf3abda99a76abdb6ad4e79abddeadaa540ab7b49995939f2d72cb",
+        "png_bytes": 713353,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1190791,
+        "tag": "bar_deck_click",
+        "mean_luma": 69.845,
+        "std_luma": 68.602,
+        "lit_ratio": 0.67316,
+        "png_sha256": "54b73b6d74d1dc01896269bb0dee4617892b0f1a4d69f653ca20122ea64855ce",
+        "png_bytes": 723216,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1195446,
+        "tag": "bar_change_click",
+        "mean_luma": 69.16,
+        "std_luma": 68.333,
+        "lit_ratio": 0.67226,
+        "png_sha256": "9b62c50a4aff67477b1f93c45644d250a294bd0d4ae81e2a23102ac4a6be0c10",
+        "png_bytes": 715010,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1241497,
+        "tag": "bar_enter1",
+        "mean_luma": 62.749,
+        "std_luma": 61.052,
+        "lit_ratio": 0.65691,
+        "png_sha256": "48231febd50676647643a990388e8cf3d38b6859d8f2b05eee2eb82abb718f33",
+        "png_bytes": 725956,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1245855,
+        "tag": "bar_clickpanel",
+        "mean_luma": 63.065,
+        "std_luma": 63.82,
+        "lit_ratio": 0.64417,
+        "png_sha256": "a2462419eca5eba240273bd45007829468d3dd3d28eaeb17b872757b4351f249",
+        "png_bytes": 738275,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1277687,
+        "tag": "tut_e1",
+        "mean_luma": 69.843,
+        "std_luma": 68.601,
+        "lit_ratio": 0.67463,
+        "png_sha256": "abc2a441dad33dae07e5655dffd3b3e31ebf2317385a9eaeb2a1fc43b713d4d4",
+        "png_bytes": 724812,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1281473,
+        "tag": "tut_e2",
+        "mean_luma": 59.466,
+        "std_luma": 62.25,
+        "lit_ratio": 0.61978,
+        "png_sha256": "4c79c131d220dc1cd6a3b9a9d96c2e9c1384aaaccad0cf2384693e35c1984468",
+        "png_bytes": 708555,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1284859,
+        "tag": "tut_e3",
+        "mean_luma": 61.055,
+        "std_luma": 62.268,
+        "lit_ratio": 0.63931,
+        "png_sha256": "bdfcf2b46a47a23dcdffe9cec34781c12a01b38437bd2c3e9643ae84467a436e",
+        "png_bytes": 730529,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1288370,
+        "tag": "tut_e4",
+        "mean_luma": 68.259,
+        "std_luma": 65.501,
+        "lit_ratio": 0.67934,
+        "png_sha256": "695f370de70e5782ab36c361e1dac2caf84aea157cc205c9a131a0a0a148e08f",
+        "png_bytes": 731997,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1331388,
+        "tag": "tut_f1",
+        "mean_luma": 70.132,
+        "std_luma": 68.065,
+        "lit_ratio": 0.68611,
+        "png_sha256": "fa7699139d43166a39960f94d88e6904bdeb786e5a9d856da3e7dc6ab196d417",
+        "png_bytes": 729513,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1335228,
+        "tag": "tut_f2",
+        "mean_luma": 60.264,
+        "std_luma": 63.565,
+        "lit_ratio": 0.61797,
+        "png_sha256": "74ee15e44add8cf1091d7fd5ff00a3e7b232b7bd9d358fb109528cae7ba602d7",
+        "png_bytes": 711098,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1339213,
+        "tag": "tut_f3",
+        "mean_luma": 64.999,
+        "std_luma": 63.292,
+        "lit_ratio": 0.67218,
+        "png_sha256": "c9a12c8584bb613dccefbd353f6f4f1f5098ec0814793ec0e562b4fb988fd267",
+        "png_bytes": 722031,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1343141,
+        "tag": "tut_f4",
+        "mean_luma": 63.63,
+        "std_luma": 63.912,
+        "lit_ratio": 0.64171,
+        "png_sha256": "48ffba06bee76f7a4f69f68a93c60935993b7c70052212c2dcd3ced90c8cebcf",
+        "png_bytes": 695387,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1379754,
+        "tag": "tut_g1",
+        "mean_luma": 65.17,
+        "std_luma": 66.487,
+        "lit_ratio": 0.65035,
+        "png_sha256": "d6e360a3d64dbd1a8503eb25d323c11934cf6e9a2c5b2abf34f6777bbab380fc",
+        "png_bytes": 689299,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1384250,
+        "tag": "tut_g2",
+        "mean_luma": 66.768,
+        "std_luma": 66.386,
+        "lit_ratio": 0.66962,
+        "png_sha256": "f0c56c994ac5acba65476d90a1892c802ad4cac1dd9805af2a2dbb1a5cc12400",
+        "png_bytes": 707056,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1388439,
+        "tag": "tut_g3",
+        "mean_luma": 67.179,
+        "std_luma": 67.886,
+        "lit_ratio": 0.6514,
+        "png_sha256": "080ad88d781c00120aab752cef319da5813be91f2aba169ed426cf83162d68f1",
+        "png_bytes": 700590,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1431735,
+        "tag": "tut_h0",
+        "mean_luma": 67.458,
+        "std_luma": 68.21,
+        "lit_ratio": 0.65108,
+        "png_sha256": "c3c9cd16ed70fa03899f1a9cdaceed650e12f2daa98dba9a54324f7c1dbfceee",
+        "png_bytes": 698746,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1436087,
+        "tag": "tut_h1",
+        "mean_luma": 67.159,
+        "std_luma": 67.029,
+        "lit_ratio": 0.66318,
+        "png_sha256": "a37f3b1963b6403dcf74200c5bb1e2e5e5262a0e37269873ed88cbc9a3621557",
+        "png_bytes": 708873,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1440291,
+        "tag": "tut_h2",
+        "mean_luma": 62.871,
+        "std_luma": 63.277,
+        "lit_ratio": 0.64275,
+        "png_sha256": "5cf1c888c7725a045c514d6af0ad34d7840aaec8be8c3b2b8c431449104413f3",
+        "png_bytes": 662960,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1483772,
+        "tag": "bar_after_chg40",
+        "mean_luma": 67.587,
+        "std_luma": 67.001,
+        "lit_ratio": 0.66677,
+        "png_sha256": "a4b2621c56c8f8a294d691686a7fb58574fe0b85c13c6985a26b0265aedb7000",
+        "png_bytes": 710834,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1488642,
+        "tag": "after_lockin1",
+        "mean_luma": 61.149,
+        "std_luma": 62.816,
+        "lit_ratio": 0.63206,
+        "png_sha256": "080962e23d96789a32e708815eaee51301663b25eedb97546b0213ac9ad7c1f4",
+        "png_bytes": 755510,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1492846,
+        "tag": "after_lockin1b",
+        "mean_luma": 54.56,
+        "std_luma": 60.627,
+        "lit_ratio": 0.57894,
+        "png_sha256": "aa9ba9d0f4a455777e230b4288ad26ca02d7e362438567745860d77ed8e730ab",
+        "png_bytes": 707739,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1535164,
+        "tag": "lockin2",
+        "mean_luma": 52.156,
+        "std_luma": 59.487,
+        "lit_ratio": 0.52079,
+        "png_sha256": "3ef4e76672ec784dca92d7c615c5ce561f03c05002f0d4b7226e5d5a30d3ac72",
+        "png_bytes": 726023,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1540094,
+        "tag": "lockin2b",
+        "mean_luma": 50.761,
+        "std_luma": 58.464,
+        "lit_ratio": 0.51035,
+        "png_sha256": "b31b2b25eaf7ea60fbfe8821ca7e895442202473a9034928c9412290ea2f3bef",
+        "png_bytes": 718079,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1592834,
+        "tag": "drink_viewstatus",
+        "mean_luma": 51.355,
+        "std_luma": 54.078,
+        "lit_ratio": 0.60693,
+        "png_sha256": "6fc106f78f80f074877ed34dac6503cc4838bd0081e1d1e408c777848b019492",
+        "png_bytes": 779416,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1636066,
+        "tag": "drink_click_mid",
+        "mean_luma": 49.87,
+        "std_luma": 54.339,
+        "lit_ratio": 0.54411,
+        "png_sha256": "68f0a006b7f47263f7249cb4c2b5be17206b8ea3d7bff08618045a5ba20b4d2c",
+        "png_bytes": 780686,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1640446,
+        "tag": "drink_click_mid2",
+        "mean_luma": 52.727,
+        "std_luma": 55.663,
+        "lit_ratio": 0.56736,
+        "png_sha256": "0e719437cdc9cc78591a03719ceaa7064ce339d36ff612990ec0d2b30099d603",
+        "png_bytes": 805319,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1691589,
+        "tag": "drink_back",
+        "mean_luma": 51.847,
+        "std_luma": 59.618,
+        "lit_ratio": 0.5185,
+        "png_sha256": "b90b0467aa715ee75d2941722281d19ca144b286c20f848e6f1063fabcd38457",
+        "png_bytes": 726813,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1696694,
+        "tag": "drink_choose_mid",
+        "mean_luma": 54.497,
+        "std_luma": 60.147,
+        "lit_ratio": 0.54581,
+        "png_sha256": "1a74a2e13eff49accaedfaea8c9bad9752813c5d0bb935cdf531d42ac77849f0",
+        "png_bytes": 748877,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1745066,
+        "tag": "drink_chosen",
+        "mean_luma": 53.583,
+        "std_luma": 60.063,
+        "lit_ratio": 0.53553,
+        "png_sha256": "b190ac55fb623f59d4ae31e93f74c5ebe8a9b23246fbd897b8fc9c9fc62753b3",
+        "png_bytes": 734384,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1750610,
+        "tag": "drink_chosen_b",
+        "mean_luma": 55.726,
+        "std_luma": 60.609,
+        "lit_ratio": 0.55846,
+        "png_sha256": "399fdab96417815a8df2485c41b55fa2df3a891029346de9f286809048ab0544",
+        "png_bytes": 752600,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1807187,
+        "tag": "drink_confirm1",
+        "mean_luma": 65.881,
+        "std_luma": 67.325,
+        "lit_ratio": 0.60918,
+        "png_sha256": "a87876d0879631b2e84f2fe40b7493fd9a0cff58618cddb8f1f3e5fbf50f53e9",
+        "png_bytes": 719485,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1812168,
+        "tag": "drink_confirm1b",
+        "mean_luma": 67.74,
+        "std_luma": 66.851,
+        "lit_ratio": 0.60298,
+        "png_sha256": "5c9e921b81d41a4c3a8a93e662d220de7ed67ad3f66a0a7f1afaffc40baa8044",
+        "png_bytes": 746093,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1869565,
+        "tag": "after_drink1_a",
+        "mean_luma": 68.54,
+        "std_luma": 69.536,
+        "lit_ratio": 0.65298,
+        "png_sha256": "693a3a25ccc7d199a3db23a9bfa44c1a41b49663136b5addb6e12218e9eaf460",
+        "png_bytes": 700724,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1873788,
+        "tag": "after_drink1_b",
+        "mean_luma": 70.948,
+        "std_luma": 69.129,
+        "lit_ratio": 0.68853,
+        "png_sha256": "b414fe57b00b934b6070ac810f30333a61cccc7aed825aecd68e080d0ae332ec",
+        "png_bytes": 731631,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1878200,
+        "tag": "after_drink1_c",
+        "mean_luma": 65.342,
+        "std_luma": 67.069,
+        "lit_ratio": 0.65081,
+        "png_sha256": "3afd2828867fad8671e4ef720aabc560096f3a9525b0516d5fe42871e9ac003f",
+        "png_bytes": 687608,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1914114,
+        "tag": "turn2_viewhand",
+        "mean_luma": 55.604,
+        "std_luma": 58.966,
+        "lit_ratio": 0.58461,
+        "png_sha256": "51e97806681f2e8f8a065d2b3ec989f4929eeb75e7efde64e178a4b4642a9afa",
+        "png_bytes": 844983,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1917224,
+        "tag": "turn2_viewhand_b",
+        "mean_luma": 56.902,
+        "std_luma": 49.244,
+        "lit_ratio": 0.7355,
+        "png_sha256": "0ccb9ee454f1214368b3e236369fc78477bdf132515ee4c63258f9a5d7645b5b",
+        "png_bytes": 852724,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1957851,
+        "tag": "after_viewhand_back",
+        "mean_luma": 60.227,
+        "std_luma": 54.473,
+        "lit_ratio": 0.74707,
+        "png_sha256": "ba51452277076d0d29886d2a996ce840772edc2915fca4613986f3811beb661a",
+        "png_bytes": 749960,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1991728,
+        "tag": "turn2_ready",
+        "mean_luma": 66.594,
+        "std_luma": 68.939,
+        "lit_ratio": 0.65077,
+        "png_sha256": "5f799aa6e4702659f9203e4deb3f9a5e22b5349b8c145afcbcf782feea7704bc",
+        "png_bytes": 697402,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 1996640,
+        "tag": "turn2_after_lockin",
+        "mean_luma": 60.501,
+        "std_luma": 64.702,
+        "lit_ratio": 0.61153,
+        "png_sha256": "e0fe47b0df4a2f8511f3ae5989d2ae9419733a638a616db981c5f3ec6ece2e7d",
+        "png_bytes": 736297,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2063072,
+        "tag": "turn2_lockin_wait",
+        "mean_luma": 57.223,
+        "std_luma": 53.479,
+        "lit_ratio": 0.74486,
+        "png_sha256": "f52741bd898066d9b375ef2c810b278882b45fed5fb095c34b4d2f17381d3e64",
+        "png_bytes": 694928,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2069454,
+        "tag": "turn2_lockin_click2",
+        "mean_luma": 56.273,
+        "std_luma": 51.786,
+        "lit_ratio": 0.74108,
+        "png_sha256": "d1434cab0266ed739b0470f28aec842b082347d35ac836a51ae71c9725845d02",
+        "png_bytes": 718416,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2128544,
+        "tag": "turn2_glass_select",
+        "mean_luma": 55.236,
+        "std_luma": 62.598,
+        "lit_ratio": 0.5409,
+        "png_sha256": "ceff80353707907a3d08487a9b6a83d7b9a929078df1d082133ca38582c9d023",
+        "png_bytes": 746155,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2134377,
+        "tag": "turn2_glass_picked",
+        "mean_luma": 52.827,
+        "std_luma": 61.438,
+        "lit_ratio": 0.52046,
+        "png_sha256": "980b6778373c84cb064ec836622efb07ef1f1010d779d0945dbc1f00051907ef",
+        "png_bytes": 716080,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2192261,
+        "tag": "turn2_sel",
+        "mean_luma": 56.902,
+        "std_luma": 63.361,
+        "lit_ratio": 0.55816,
+        "png_sha256": "d3f3b72e3e80ac5a72790aa045291d27aba0ee74b0409fd3bde15d679960c88f",
+        "png_bytes": 754894,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2197607,
+        "tag": "turn2_drank",
+        "mean_luma": 73.166,
+        "std_luma": 69.68,
+        "lit_ratio": 0.63287,
+        "png_sha256": "2a753a5d9f5ecda55846cbc42374861b4cafc271eee09fb30a26d3ab8576050e",
+        "png_bytes": 779173,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2243829,
+        "tag": "turn3_state",
+        "mean_luma": 60.381,
+        "std_luma": 62.21,
+        "lit_ratio": 0.61026,
+        "png_sha256": "d96e894656e94fa6c509e5a24f726129631e4f4cb25f05acbcc248597f4ac3cc",
+        "png_bytes": 818894,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2248066,
+        "tag": "turn3_state_b",
+        "mean_luma": 59.943,
+        "std_luma": 62.606,
+        "lit_ratio": 0.60553,
+        "png_sha256": "ec42f3f5f814b2e7c6216611174c1c31de716b3c0ded1d948391d43886c3cfd1",
+        "png_bytes": 811140,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2321878,
+        "tag": "puke_wait1",
+        "mean_luma": 53.884,
+        "std_luma": 60.857,
+        "lit_ratio": 0.54052,
+        "png_sha256": "ce90a552471d99bae05f7d343055614f1224e33a62021180d744289dc9c8642e",
+        "png_bytes": 783336,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2326967,
+        "tag": "puke_click1",
+        "mean_luma": 57.826,
+        "std_luma": 61.845,
+        "lit_ratio": 0.57574,
+        "png_sha256": "ef0b5697a764f54c763be67e4afa3d811efc1247809b195629742819e84bd3bf",
+        "png_bytes": 824918,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2366357,
+        "tag": "puke_2",
+        "mean_luma": 55.341,
+        "std_luma": 63.657,
+        "lit_ratio": 0.54464,
+        "png_sha256": "d0b16255ea21a94af45d35230babdaf7ad8872835fe033c4d8b7cabc43c94ea6",
+        "png_bytes": 773105,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2370475,
+        "tag": "puke_3",
+        "mean_luma": 62.451,
+        "std_luma": 65.497,
+        "lit_ratio": 0.5888,
+        "png_sha256": "32d0cde4ae9407913dc4dc50b57fcb45d9750a7e33702d6ed308784cc2e4bb6f",
+        "png_bytes": 820388,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2374781,
+        "tag": "puke_4",
+        "mean_luma": 26.938,
+        "std_luma": 34.06,
+        "lit_ratio": 0.35653,
+        "png_sha256": "eebf0a0587e1f38407aada4c1d21639752f183e6519a2b97fc7b6a5bcf21f939",
+        "png_bytes": 571673,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2379496,
+        "tag": "puke_5",
+        "mean_luma": 34.822,
+        "std_luma": 40.272,
+        "lit_ratio": 0.44532,
+        "png_sha256": "e69e8d635b4c875a37eba6f98f3d8c4b26ebb67d47fc610d950cc3f9b19251e9",
+        "png_bytes": 649081,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2448770,
+        "tag": "puke_6",
+        "mean_luma": 54.974,
+        "std_luma": 58.768,
+        "lit_ratio": 0.55459,
+        "png_sha256": "022be5a7eaf1714e3c4844188e9682bf5776622c32f1b66e3283908d6ae1b3c1",
+        "png_bytes": 790057,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2453084,
+        "tag": "puke_7",
+        "mean_luma": 58.244,
+        "std_luma": 60.458,
+        "lit_ratio": 0.57613,
+        "png_sha256": "ef6dbec20d0f8093ec0d73b7d004ceeea8ffeda8417a63c9f55a24573e1ea4fe",
+        "png_bytes": 815369,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2527759,
+        "tag": "dlg_a",
+        "mean_luma": 55.962,
+        "std_luma": 59.987,
+        "lit_ratio": 0.55708,
+        "png_sha256": "c142d160c61b8b94ce6568def63d23459e542d5bef0f86512bbc88d4e4064d71",
+        "png_bytes": 787990,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2534813,
+        "tag": "dlg_b",
+        "mean_luma": 55.896,
+        "std_luma": 59.795,
+        "lit_ratio": 0.5555,
+        "png_sha256": "a72adb0351eb432084ce554472c7a644f8cb6c5f4bdca468a0eba0fbcd092b9f",
+        "png_bytes": 793262,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2541111,
+        "tag": "dlg_c",
+        "mean_luma": 25.536,
+        "std_luma": 31.947,
+        "lit_ratio": 0.3666,
+        "png_sha256": "8144c8845b971dd91b1e368dd5459f3fcbc105ab52347ede684943c382e02245",
+        "png_bytes": 561658,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2597468,
+        "tag": "after_fade",
+        "mean_luma": 12.164,
+        "std_luma": 32.607,
+        "lit_ratio": 0.12387,
+        "png_sha256": "61ec609e7319d26db5d8e887beb1929e22680f3003d2b9635d33dc169eae6d98",
+        "png_bytes": 174067,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2601898,
+        "tag": "after_fade_b",
+        "mean_luma": 12.164,
+        "std_luma": 32.607,
+        "lit_ratio": 0.12387,
+        "png_sha256": "61ec609e7319d26db5d8e887beb1929e22680f3003d2b9635d33dc169eae6d98",
+        "png_bytes": 174067,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2658061,
+        "tag": "after_level_ok1",
+        "mean_luma": 16.358,
+        "std_luma": 30.545,
+        "lit_ratio": 0.25868,
+        "png_sha256": "926cb9a4e9d23e20a3d8601d178f5fdfdce9df6fa3b3d3ced640bef784c4ac54",
+        "png_bytes": 219559,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2661663,
+        "tag": "after_level_ok2",
+        "mean_luma": 17.114,
+        "std_luma": 31.199,
+        "lit_ratio": 0.26858,
+        "png_sha256": "f3c64c477abfc2ab846bb71a0a3d648e80fc32e6096da4e188a20f1c04c69683",
+        "png_bytes": 225631,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2729606,
+        "tag": "after_level_screen",
+        "mean_luma": 0.0,
+        "std_luma": 0.0,
+        "lit_ratio": 0.0,
+        "png_sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+        "png_bytes": 1586,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2732926,
+        "tag": "after_level_screen_b",
+        "mean_luma": 71.049,
+        "std_luma": 51.781,
+        "lit_ratio": 0.84728,
+        "png_sha256": "fe31c7787a248d47272b0e53176af333cee6ca5e576c2bb863c79317579adc71",
+        "png_bytes": 483790,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2767460,
+        "tag": "ingame_pause1",
+        "mean_luma": 39.567,
+        "std_luma": 52.188,
+        "lit_ratio": 0.49606,
+        "png_sha256": "1677f3e93d25adaf154be0a435720be1524c188c018898ef38691efc37374487",
+        "png_bytes": 816838,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2770498,
+        "tag": "ingame_pause2",
+        "mean_luma": 26.086,
+        "std_luma": 21.329,
+        "lit_ratio": 0.44044,
+        "png_sha256": "9eff6048580cfde0f34e945efef89071963716a52dd01227b1f2c25c2ecc40ae",
+        "png_bytes": 387123,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2789593,
+        "tag": "ingame_pause3",
+        "mean_luma": 40.714,
+        "std_luma": 44.105,
+        "lit_ratio": 0.57155,
+        "png_sha256": "707d431b6a4e150851420a6f59cf3fbb83455654bd138d6b66077378ae961fca",
+        "png_bytes": 424852,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2792446,
+        "tag": "ingame_pause4",
+        "mean_luma": 40.713,
+        "std_luma": 44.106,
+        "lit_ratio": 0.57154,
+        "png_sha256": "adb42c5c3869806f4c76e5765707fc5c0858ab899732843c238d25637a4e47d3",
+        "png_bytes": 424939,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2811136,
+        "tag": "ingame_settings1",
+        "mean_luma": 40.713,
+        "std_luma": 44.106,
+        "lit_ratio": 0.57154,
+        "png_sha256": "91f85117d82680f72d1a8a66f3d273229c2dcb2342d8956774da23a21fc74c2c",
+        "png_bytes": 424993,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2814078,
+        "tag": "ingame_settings2",
+        "mean_luma": 34.258,
+        "std_luma": 45.3,
+        "lit_ratio": 0.42791,
+        "png_sha256": "ce47b5be797a127ad1a9c89e902e170f1002c1b3198f4d02a4c167b02e58b612",
+        "png_bytes": 364141,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2832450,
+        "tag": "ingame_settings_sound",
+        "mean_luma": 34.257,
+        "std_luma": 45.3,
+        "lit_ratio": 0.42785,
+        "png_sha256": "6c1a17dfd8a4f35d022a1124e7d07c22bde4e1875058742cdecc30b318abf09e",
+        "png_bytes": 364109,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2836336,
+        "tag": "ingame_settings_lang",
+        "mean_luma": 37.935,
+        "std_luma": 39.725,
+        "lit_ratio": 0.55627,
+        "png_sha256": "b5a19e4415df1aa963ed5607516869936ba3407cb7c0227348bd80724e8ea57a",
+        "png_bytes": 386605,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2840437,
+        "tag": "back_to_pause",
+        "mean_luma": 40.995,
+        "std_luma": 39.682,
+        "lit_ratio": 0.59642,
+        "png_sha256": "e2209a52f6ebf2c98b278f34faaf4f16f7f33e973aaa915330f6445932fc549b",
+        "png_bytes": 433436,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2863145,
+        "tag": "pause_again",
+        "mean_luma": 40.601,
+        "std_luma": 43.563,
+        "lit_ratio": 0.571,
+        "png_sha256": "210f0472293f1b9964d65842418860e5430dd5e8c98def41c6d1838d50ae61a9",
+        "png_bytes": 424390,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 2866029,
+        "tag": "pause_again_b",
+        "mean_luma": 39.429,
+        "std_luma": 52.365,
+        "lit_ratio": 0.48987,
+        "png_sha256": "a855ac4d756f4a8f701eb72f8aca3c8e240113bbe27072440514607867bdccad",
+        "png_bytes": 811584,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3049041,
+        "tag": "pause_for_title",
+        "mean_luma": 38.607,
+        "std_luma": 41.39,
+        "lit_ratio": 0.51378,
+        "png_sha256": "3afb0841665a3b0be310126c4f9807663b5e1a9ba4fa7c20ce8b4c8f166e1ca5",
+        "png_bytes": 667065,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3054146,
+        "tag": "to_title_dlg",
+        "mean_luma": 40.158,
+        "std_luma": 42.872,
+        "lit_ratio": 0.5712,
+        "png_sha256": "03d20936758ea73f0c9df2cd30d339756c3d27a893fe9b8003dab304deb608c1",
+        "png_bytes": 423872,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3058070,
+        "tag": "to_title_dlg_b",
+        "mean_luma": 12.267,
+        "std_luma": 31.422,
+        "lit_ratio": 0.11106,
+        "png_sha256": "7ebafdd1e276025ddfc72ec6758be4091b0d61db326500f1bc184e67d8099adf",
+        "png_bytes": 175469,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3094112,
+        "tag": "title_after_save",
+        "mean_luma": 8.952,
+        "std_luma": 14.61,
+        "lit_ratio": 0.11873,
+        "png_sha256": "26254690ac25863105c6dcc37bfe12dcefca92b07783e7c9dc31548eff62db63",
+        "png_bytes": 234495,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3099830,
+        "tag": "title_after_save_b",
+        "mean_luma": 39.987,
+        "std_luma": 35.078,
+        "lit_ratio": 0.66468,
+        "png_sha256": "85575c7d5d6b3427130bc15cd50bb8ead9fa2e292224f7a8c5371d666a51b002",
+        "png_bytes": 498047,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3191751,
+        "tag": "continue_load1",
+        "mean_luma": 0.707,
+        "std_luma": 12.444,
+        "lit_ratio": 0.00355,
+        "png_sha256": "2f3676db08373481b79c4ef4b9b4cc7500f96170758ef2ad173cc512276e55d7",
+        "png_bytes": 4686,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3195873,
+        "tag": "continue_load2",
+        "mean_luma": 1.86,
+        "std_luma": 20.255,
+        "lit_ratio": 0.00863,
+        "png_sha256": "e07308bca93fe7edb5ec59814675e66d8343700358f96c4294f2916c85ea97ed",
+        "png_bytes": 5862,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3201203,
+        "tag": "continue_load3",
+        "mean_luma": 38.913,
+        "std_luma": 50.39,
+        "lit_ratio": 0.42546,
+        "png_sha256": "a162abb702c35f38d84456f1f3679c37f9583977f811c29939c574e01937f9e5",
+        "png_bytes": 701637,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3281807,
+        "tag": "deception_click",
+        "mean_luma": 36.664,
+        "std_luma": 27.969,
+        "lit_ratio": 0.58776,
+        "png_sha256": "01911aa9509c717bb7202c22bf0c8f352b6d0b557f9d655363f12c01ecf88bab",
+        "png_bytes": 487246,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3285476,
+        "tag": "deception_click_b",
+        "mean_luma": 36.799,
+        "std_luma": 28.024,
+        "lit_ratio": 0.58946,
+        "png_sha256": "7b8e3eb13266dc648f7966478ba82f72214cc039d31f8273c376469b32775772",
+        "png_bytes": 492066,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3310207,
+        "tag": "after_deception_back",
+        "mean_luma": 40.617,
+        "std_luma": 44.141,
+        "lit_ratio": 0.56931,
+        "png_sha256": "4a73f79e54fd9fd25c1170ba84eeeb8aee1796a08ec9c130f7a10bf7d50354ee",
+        "png_bytes": 419429,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3314707,
+        "tag": "explore_w1",
+        "mean_luma": 40.278,
+        "std_luma": 43.766,
+        "lit_ratio": 0.56938,
+        "png_sha256": "d48112e4aba035c8d44341a2a0e32baacc3400e872bbf32ba0a6e443ec7849b0",
+        "png_bytes": 419056,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3339733,
+        "tag": "resumed_after_esc",
+        "mean_luma": 40.02,
+        "std_luma": 43.26,
+        "lit_ratio": 0.56885,
+        "png_sha256": "170570c4eea25b400caa6c174f27ead81cae95fee9008c3bb3062519315f8bdc",
+        "png_bytes": 417420,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3344750,
+        "tag": "explore_w2",
+        "mean_luma": 45.901,
+        "std_luma": 57.213,
+        "lit_ratio": 0.46752,
+        "png_sha256": "fef73a17b965f14d07bc99a0d977a41f505185f0f18b0e23ccfaf1f5c1268a07",
+        "png_bytes": 757113,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3349896,
+        "tag": "explore_w3",
+        "mean_luma": 44.755,
+        "std_luma": 55.803,
+        "lit_ratio": 0.46662,
+        "png_sha256": "51cd61fa9f645a4b5809169d844e2462ad2e2beabedc05d5d56a06f570f383c5",
+        "png_bytes": 756566,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3381613,
+        "tag": "search_talk_menu",
+        "mean_luma": 0.671,
+        "std_luma": 8.845,
+        "lit_ratio": 0.00893,
+        "png_sha256": "9931e86f8557e7f78f67f62d02ff3f4c522944cc34cdb3d2bbe4495187730669",
+        "png_bytes": 9585,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3383614,
+        "tag": "search_talk_menu_b",
+        "mean_luma": 0.0,
+        "std_luma": 0.0,
+        "lit_ratio": 0.0,
+        "png_sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+        "png_bytes": 1586,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3415904,
+        "tag": "search_talk_d1",
+        "mean_luma": 71.918,
+        "std_luma": 67.285,
+        "lit_ratio": 0.58851,
+        "png_sha256": "c10788a53cbc3f99aa0bf9a9e8c1cb028ce0299b0d2fdabaef466249e640a15d",
+        "png_bytes": 739768,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3420710,
+        "tag": "search_talk_d2",
+        "mean_luma": 72.235,
+        "std_luma": 67.484,
+        "lit_ratio": 0.59001,
+        "png_sha256": "9afc900e1dcd21d1bf3b8ace96b47f63c7933d29e8b36e960454b03b097f1d11",
+        "png_bytes": 725648,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3454006,
+        "tag": "search_talk_c1",
+        "mean_luma": 74.716,
+        "std_luma": 66.867,
+        "lit_ratio": 0.61489,
+        "png_sha256": "6ed7697a32dceb4c440a8ccfb013df2d4b4d2e587ff0d2f8611db87a5bf95144",
+        "png_bytes": 720662,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3456914,
+        "tag": "search_talk_c2",
+        "mean_luma": 2.131,
+        "std_luma": 22.616,
+        "lit_ratio": 0.00917,
+        "png_sha256": "94bd3015d5c6ade2adbbe40fc752eaacc045b8ac9245e7a2e94c05da3b56d8ba",
+        "png_bytes": 6117,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3459340,
+        "tag": "search_talk_c3",
+        "mean_luma": 0.0,
+        "std_luma": 0.0,
+        "lit_ratio": 0.0,
+        "png_sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+        "png_bytes": 1586,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3463267,
+        "tag": "search_talk_c4",
+        "mean_luma": 46.444,
+        "std_luma": 48.122,
+        "lit_ratio": 0.63468,
+        "png_sha256": "249d2e67f5604632f76e0ce4c082c9f7ccfec5e184792c665fb1dc3bd7f3811d",
+        "png_bytes": 697084,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3488125,
+        "tag": "search_bar_choose1",
+        "mean_luma": 46.492,
+        "std_luma": 48.158,
+        "lit_ratio": 0.63502,
+        "png_sha256": "f0888b36481fec97fa0598000ea6b84c7dcc49400f1471080b46aa55002c1ff4",
+        "png_bytes": 697453,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3492732,
+        "tag": "search_bar_choose2",
+        "mean_luma": 46.63,
+        "std_luma": 48.516,
+        "lit_ratio": 0.63498,
+        "png_sha256": "20e26a780102033486ccc80e6df6c9c3912ac1af1d9d616708a512e8d41e069a",
+        "png_bytes": 698305,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3497635,
+        "tag": "search_bar_choose3",
+        "mean_luma": 46.548,
+        "std_luma": 48.398,
+        "lit_ratio": 0.63431,
+        "png_sha256": "4da0dee878bfc77f32d7c3940bdf3fcceeeb1c3189f2207d6998c8078f56d10f",
+        "png_bytes": 698291,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3527201,
+        "tag": "search_bar_choose4",
+        "mean_luma": 55.921,
+        "std_luma": 59.081,
+        "lit_ratio": 0.6096,
+        "png_sha256": "2c08a7383a33e02c699a14d1de445543688a99f3db334dd2a429b496d6ab112a",
+        "png_bytes": 733817,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 3532126,
+        "tag": "search_bar_choose5",
+        "mean_luma": 72.298,
+        "std_luma": 64.63,
+        "lit_ratio": 0.71199,
+        "png_sha256": "4140f374801b0ec8597f3480eb01399f93b814d49066efb86e42db2b56d8f3cb",
+        "png_bytes": 696379,
+        "note": ""
+      }
+    ],
+    "boot_segment_shots": [
+      {
+        "rel_launch_ms": 31758,
+        "tag": "probe_01",
+        "mean_luma": 0.0,
+        "std_luma": 0.0,
+        "lit_ratio": 0.0,
+        "png_sha256": "3a693f9f9c1c0e9b7f64c92339813a291b629eddc90b3a2293e5b480cb90b66d",
+        "png_bytes": 1586,
+        "note": "initial screen after launch"
+      },
+      {
+        "rel_launch_ms": 96182,
+        "tag": "probe_02",
+        "mean_luma": 7.634,
+        "std_luma": 31.26,
+        "lit_ratio": 0.06893,
+        "png_sha256": "23833fcbd8a16056945f14e179a9b50eca13966b1aac9d2d3ad98c76935ece95",
+        "png_bytes": 58166,
+        "note": "after 60s wait"
+      },
+      {
+        "rel_launch_ms": 142369,
+        "tag": "after_lang_confirm",
+        "mean_luma": 249.416,
+        "std_luma": 24.899,
+        "lit_ratio": 1.0,
+        "png_sha256": "ea52462c0a40bc2035f54f824504d711d10b2537f4c2a5f77721c06b518a6829",
+        "png_bytes": 69415,
+        "note": "after confirming English twice"
+      },
+      {
+        "rel_launch_ms": 183117,
+        "tag": "after_splash_wait",
+        "mean_luma": 61.28,
+        "std_luma": 59.416,
+        "lit_ratio": 0.58114,
+        "png_sha256": "79906079505a024c32189c213ee229bca459fce858b838139b405f9df9863e4f",
+        "png_bytes": 700732,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 189723,
+        "tag": "after_splash_wait2",
+        "mean_luma": 23.795,
+        "std_luma": 30.018,
+        "lit_ratio": 0.1911,
+        "png_sha256": "805c463e7cdf22873c97f212be98fcc24fcc82dacb1ee589e986525158a8a0b6",
+        "png_bytes": 478457,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 239913,
+        "tag": "video_05",
+        "mean_luma": 39.038,
+        "std_luma": 34.186,
+        "lit_ratio": 0.64988,
+        "png_sha256": "7ceabb62d2ee56e62214db62eff50d7515ddabbdb45e85004c5c4d9d63f53dd3",
+        "png_bytes": 543313,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 248245,
+        "tag": "video_06",
+        "mean_luma": 40.203,
+        "std_luma": 34.231,
+        "lit_ratio": 0.69443,
+        "png_sha256": "00b9a9605d90b63d3c8d9ce05a704ba9dca77fd09759b4c124f448ee29576129",
+        "png_bytes": 587934,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 256260,
+        "tag": "video_07",
+        "mean_luma": 41.792,
+        "std_luma": 35.223,
+        "lit_ratio": 0.69502,
+        "png_sha256": "8987c6a6feda01b85a453a181b82f1bb8f5cc8407d4dba1bd0e177f62d8cb2d9",
+        "png_bytes": 591220,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 264945,
+        "tag": "video_08",
+        "mean_luma": 42.315,
+        "std_luma": 37.099,
+        "lit_ratio": 0.7035,
+        "png_sha256": "2897a27bc24589723cdac71521c83005acb172f98d6e41480f33a63372b3db48",
+        "png_bytes": 596317,
+        "note": ""
+      },
+      {
+        "rel_launch_ms": 319104,
+        "tag": "settings_from_title",
+        "mean_luma": 34.507,
+        "std_luma": 45.605,
+        "lit_ratio": 0.42664,
+        "png_sha256": "2caae3dc1d0bef80d9aecdc765f21937298de64fcb4a63acd78dc487a1662faa",
+        "png_bytes": 351579,
+        "note": "title menu -> settings"
+      }
+    ]
+  },
+  "timing_anchors_rel_launch_ms": {
+    "note": "All values are rel_launch_ms measured on the ORIGINAL Windows-2022Server WARP software-rendered capture (not PS4 hardware timings). Host port ticks are simulated fixed-step time and are NOT directly comparable to WARP wall latency; compare order/input gating/anchors only.",
+    "p49": {
+      "first_nonblack_ms": 33639,
+      "language_select_ms": 34107,
+      "language_select_confirm_click_ms": 40591,
+      "legal_notice_ms": 41467,
+      "legal_notice_dismiss_enter_ms": 43228,
+      "logo_white_card_ms": 48065,
+      "logo_video_card_ms": 58909,
+      "logo_skip_click_ms": 61549,
+      "title_ms": 63578,
+      "opening_quote_ms": 95881,
+      "cutscene_space_ms": 97816
+    },
+    "a34": {
+      "first_nonblack_ms": 35776,
+      "language_select_ms": 36126,
+      "language_select_confirm_click_ms": 41197,
+      "legal_notice_ms": 42033,
+      "legal_notice_dismiss_enter_ms": 43844,
+      "logo_white_card_ms": 48538,
+      "logo_video_card_ms": 61601,
+      "logo_skip_click_ms": 65709,
+      "title_ms": 69052,
+      "opening_quote_ms": 103501,
+      "cutscene_space_ms": 105598
+    }
+  },
+  "expected_contract": {
+    "derivation": "p49/a34 observed order/inputs + agent-7 par01 cross-review adjudication (white Alliance Arts card is the opening ~1.75 s of localized T_PRERENDER_OP_* movie, not a separate splash asset) + agent-50 M1-M10 mismatch list",
+    "fresh_launch_visible_sequence": [
+      "language_select",
+      "boot_notice",
+      "boot_logo",
+      "title"
+    ],
+    "legacy_visible_sequence_in_par01_terms": [
+      "language_select",
+      "legal_notice",
+      "logo_white_card",
+      "logo_video_card",
+      "title"
+    ],
+    "invisible_bootstrap_states": [
+      "boot_checks",
+      "loading"
+    ],
+    "bootstrap_rule": "boot_checks/loading may exist as internal transient states but must not be the first rendered/presented frame; synchronous tick-1 loading must land in language_select before any frame is presented",
+    "splash_rule": {
+      "standalone_state_required": false,
+      "identity": "opening white Alliance Arts card of localized logo movie T_PRERENDER_OP_EN/JP/SC.mp4 (~1.75 s at 24 fps = frames 1..43); no separate splash asset exists in original pak",
+      "port_status_note": "host boot slice uses metadata-only media timer (payload_present=false); real decode/presentation tracked under fix09 and host/console parity. Do not encode the 0.1 s synthetic splash_seconds or <=9.3 s WARP white-card stall as a timing target."
+    },
+    "user_gating": [
+      {
+        "state": "language_select",
+        "requires": "explicit confirm user input; no auto-confirm without input",
+        "original_evidence": "p49 hover 37374 ms + click 40591 ms; a34 hover 38270 ms + click 41197 ms; no advance before click"
+      },
+      {
+        "state": "boot_notice",
+        "requires": "explicit confirm/cancel user input after min input gate; no auto-advance on 0.75 s hold",
+        "original_evidence": "p49 ENTER 43228 ms (notice observed 41467 ms); a34 ENTER 43844 ms (notice observed 42033 ms); original WB_Boot Start notice_timeline 0.5 s fade-in + 4.5 s hold + 0.5 s fade-out = 5.5 s, no observed auto-advance"
+      },
+      {
+        "state": "boot_logo",
+        "requires": "finish (duration 40.541667 s) or explicit skip user input; skip only after min input gate",
+        "original_evidence": "p49 Skip click (878,514) 61549 ms; a34 Skip click 65709 ms; real movie 973 frames 40.541667 s"
+      }
+    ],
+    "input_semantics": [
+      {
+        "original_input": "mouse click Confirm on Language Select",
+        "port_event": "confirm while state language_select",
+        "expected_transition": "language_select -> boot_notice (fresh first run)",
+        "original_p49_rel_ms": 40591,
+        "original_a34_rel_ms": 41197
+      },
+      {
+        "original_input": "ENTER to dismiss Legal Notice",
+        "port_event": "confirm while state boot_notice",
+        "expected_transition": "boot_notice -> boot_logo",
+        "original_p49_rel_ms": 43228,
+        "original_a34_rel_ms": 43844
+      },
+      {
+        "original_input": "Skip click (878,514) on logo movie",
+        "port_event": "confirm/cancel while state boot_logo",
+        "expected_transition": "boot_logo -> title",
+        "original_p49_rel_ms": 61549,
+        "original_a34_rel_ms": 65709
+      },
+      {
+        "original_input": "SPACE on opening quote (post-Title flow)",
+        "port_event": "confirm while state opening_quote/cutscene (NOT Title New Game)",
+        "expected_transition": "opening_quote -> opening_cutscene",
+        "original_p49_rel_ms": 97816,
+        "original_a34_rel_ms": 105598
+      }
+    ],
+    "first_visible_frame": {
+      "state": "language_select",
+      "dimensions": [
+        960,
+        540
+      ],
+      "original_mean_luma": {
+        "p49_shot_01": 8.185,
+        "a34_shot_01": 7.226,
+        "p02_probe_02": 7.634
+      },
+      "original_png_sha256": {
+        "p49_shot_01": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+        "a34_shot_01": "bb1cd2ebae072b6de220193df7af5cb40816f4b694a75eadc55e42ad1e6b925d"
+      },
+      "host_luma_band": [
+        3.0,
+        16.0
+      ],
+      "host_rule": "port software framebuffer must be 960x540, non-black, rendered in language_select (not loading), luma consistent with the dark language-select screen (~7-8 observed original) and clearly distinct from the baseline loading frame (luma 34.612)",
+      "baseline_port_loading_frame": {
+        "state": "loading",
+        "sha256": "6085683dcacf08c27dc66c5d83ab8ca90421eafd234bfcadc07855ee523c5bc5",
+        "mean_luma": 34.612,
+        "draws": 38,
+        "tris": 76
+      }
+    },
+    "real_movie_and_console_pending": [
+      "M8: host boot slice logo playback is metadata-only (payload_present=false, summary_video videos=0); real decoded logo movie frame 0 white card is tracked by fix09 and cannot pass on this branch.",
+      "M9: PS4 GNM first presented frame / console timing / persistence wiring is source-derived only and BLOCKED without PS4 hardware.",
+      "Host software framebuffer cannot equal original WARP PNG sha256; first-frame parity is asserted on state, dimensions, luma band and a new pinned host hash after fix, never by faking original captures."
+    ]
+  }
+}
