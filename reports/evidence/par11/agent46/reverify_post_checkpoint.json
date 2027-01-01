@@ -1,0 +1,158 @@
+{
+ "schema": "par11.agent46.reverify/1",
+ "task": "par11",
+ "agent": 46,
+ "generated_utc": "2027-01-01T03:20:00Z",
+ "reason": "The previous owner season hit the provider free limit at 2027-01-01T02:49:16Z after writing the report and evidence and starting delivery. This fresh season recovered the worktree from the checkpoint branch, recovered the canonical PKG binary, re-provisioned the original cache, and independently re-ran all three audit scripts on this host against a fresh PKG extract and clean git worktrees.",
+ "pins": {
+  "canonical_pkg_bytes": 2784952320,
+  "canonical_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "canonical_pkg_md5": "2ff15c6578807a96f54cb398f18ca41a",
+  "canonical_pkg_magic": "7f434e54",
+  "p95_pinned_commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "p95_observed_tip": "a520f1f10b4615923f5560f90e2937974afea171",
+  "p93_commit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "build_commit_tree": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "main_observed": "b2ebf335ecd81101451d895c05157fc30f6a312b",
+  "p95_tip_advance_note": "origin/agent-2/p95 moved 2c594d42 -> a520f1f1 (41 files: .gitattributes, 2 docs, 34 reports, scripts/ps4/ci/build-ps4-full-package.sh, scripts/ps4/ci/write_reproduce.py, 1 test, 1 tool; 0 changes under data/, analysis/, src/ or tools/ps4/validate_asset_manifest.py). official_verify.json blob 039fd6ce and data/gameplay/index.json blob f4e80a57 are identical at both commits; tracked analysis/video/prepared_movies_manifest.json blob 99087cb2 (1df0c144...) and analysis/bundle/manifest.json blob 78120fa3 (v1 2e4720f6..., 1,111,625 B) are still stale at a520f1f1 and main b2ebf335."
+ },
+ "recovery": {
+  "worktree_source": "checkpoint branch master commit 1836992 (restored worktree before clone checkout)",
+  "original_cache": {
+   "command": "python bin\\ps4-fetch.py ensure",
+   "files": 108,
+   "bytes": 1195382739
+  },
+  "pkg_binary": {
+   "source": "peer agent-51 RDP C:/dgps4-a51/work/a51_dlverify_fresh/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+   "transfer": "scp over fleet ssh_config (58.9 s)",
+   "rehashed_on_this_host": {
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic": "7f434e54"
+   }
+  },
+  "clean_worktrees": {
+   "p95_restored": {
+    "commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "path": "work/par11/p95_restored"
+   },
+   "p93_restored": {
+    "commit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "path": "work/par11/p93_restored"
+   },
+   "tree_5ad3_restored": {
+    "commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "path": "work/par11/tree_5ad3_restored"
+   }
+  },
+  "fresh_extract": {
+   "command": "$env:DOTNET_ROLL_FORWARD='Major'; work\\p93\\tools\\PS4Toolchain_bin\\windows\\PkgTool.Core.exe pkg_extract --verbose work\\p93\\delivery_official\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg work\\par11\\fresh_extract_restored",
+   "rc": 0,
+   "elapsed_seconds": 25.3,
+   "uroot": "work/par11/fresh_extract_restored/uroot",
+   "files": 422,
+   "bytes": 2762823233,
+   "note": "PkgTool.Core targets .NET Core 3.0; DOTNET_ROLL_FORWARD=Major is required on this host (without it rc=-2147450730 / framework missing). The checkpoint-restored work/par11/fresh_extract/uroot was incomplete (418 files, missing the 4 large packs audio_bgm/audio_voice/misc/textures); the fresh extract restored all 422 files and matched the 418 checkpoint files with 0 diffs."
+  }
+ },
+ "delivered_evidence": {
+  "p11abc": {
+   "path": "repo/reports/evidence/par11/agent46/p11abc.json",
+   "bytes": 66320,
+   "sha256": "e8fa7d6ad01a8c22b02599eb460f9fb640d753b628f5a85253505b280418f8d5",
+   "generated_utc": "2027-01-01T02:32:35Z",
+   "elapsed_seconds": 282.03
+  },
+  "p11d": {
+   "path": "repo/reports/evidence/par11/agent46/p11d.json",
+   "bytes": 9899,
+   "sha256": "1f724919f2fae3c2b8a86178549868f1e0210c697ea1e2f1fa84ff06b9d9faca",
+   "generated_utc": "2027-01-01T02:35:11Z",
+   "elapsed_seconds": 274.2
+  },
+  "p11e": {
+   "path": "repo/reports/evidence/par11/agent46/p11e.json",
+   "bytes": 314637,
+   "sha256": "db7ebad7b53f56cdb55b6e3cf329e41e926d323b36b871018b316d4951e54b59",
+   "generated_utc": "2027-01-01T02:43:18Z",
+   "elapsed_seconds": 1.23
+  }
+ },
+ "reverify_evidence": {
+  "p11abc": {
+   "path": "work/par11/p11abc_reverify.json",
+   "bytes": 66388,
+   "sha256": "7c085899b396ee160960c550d06b5ecb78b90e94de9d85f2b445dd664d08389f",
+   "generated_utc": "2027-01-01T03:11:29Z",
+   "elapsed_seconds": 53.57,
+   "committed": false,
+   "note": "raw re-run JSON kept in work/par11; summarized here"
+  },
+  "p11d": {
+   "path": "work/par11/p11d_reverify2.json",
+   "bytes": 9904,
+   "sha256": "bda41d17cb1b9316fe41fdc051aafb38ff72dff4a169d4690605b3bdcf5695e2",
+   "generated_utc": "2027-01-01T03:13:07Z",
+   "elapsed_seconds": 18.17,
+   "committed": false,
+   "note": "raw re-run JSON kept in work/par11; summarized here"
+  },
+  "p11e": {
+   "path": "work/par11/p11e_reverify2.json",
+   "bytes": 314665,
+   "sha256": "ad9b714a43ebf6583f51acb0f51d943b3e79b43a5231551e51790061ed2a5ee3",
+   "generated_utc": "2027-01-01T03:13:24Z",
+   "elapsed_seconds": 2.18,
+   "committed": false,
+   "note": "raw re-run JSON kept in work/par11; summarized here"
+  }
+ },
+ "reverify_console_summary": {
+  "p11abc": "pkg matches canonical: True; extract inner matched: 421/421 report-only: ['sce_sys/icon0.png', 'sce_sys/param.sfo'] extract-only: ['sce_sys/keystone']; bundle packs ok: 10 loose ok: 85 validator rc: 0; expected missing: []; gameplay diff vs p95: 25; boot pins ok: True pack digest ok: True; source diff p93: shared=176 identical=175 diffs=1; source diff p95: shared=180 identical=154 diffs=26; source diff tree_5ad3: shared=180 identical=179 diffs=1",
+  "p11d": "hygiene: files 1641 forbidden 1 secrets 2 large 0; pak repro semantic equal: True; video repro only utc/tool versions differ: True; bundle reference pinned ok: True",
+  "p11e": "movies originals: 85 outputs: 85 orig res 1320x600:1, 1920x1080:18, 2560x1440:66, out 1280x720:85; fonts 17/17 atlas 47/47; ui 101 widgets 101 files 16 screens 108 staged; gameplay bundle matches 25 p95 drift 1/25; audio 890 matched original 890 metadata bad 0 pcm match True; textures 1225 True models 89/89 flipbooks 152; shaders ok True 7 lf/crlf 456d857f33c8/8cfd506e4228; audio MISMATCH_NARROW_METADATA and movies PASS_POLICY_NOTE verdicts unchanged"
+ },
+ "semantic_diff_vs_delivered": {
+  "p11abc": {
+   "count": 8,
+   "fields": [
+    "sections/bundle/manifest_path",
+    "sections/bundle/validator/cmd[3,5,7]",
+    "sections/bundle/validator/stdout_tail[0]",
+    "sections/extract_vs_report/uroot",
+    "sections/pins/shaders/p95_shader_manifest_file/path",
+    "sections/pkg/report_evidence/path"
+   ],
+   "note": "only absolute/relative input paths changed (fresh_extract -> fresh_extract_restored, p95_src -> p95_restored, p93_src -> p93_restored); all values identical; generated_utc/elapsed changed."
+  },
+  "p11d": {
+   "count": 9,
+   "fields": [
+    "sections/derived_repro/bundle_reference_consistency/dir",
+    "sections/hygiene/working_tree_file_count 1635 -> 1641",
+    "sections/hygiene/tracked_file_count 1631 -> 1641",
+    "sections/hygiene/untracked_or_new_file_count 4 -> 0",
+    "sections/hygiene/working_tree_total_bytes 129348078 -> 129943379",
+    "sections/hygiene/text_files_scanned_for_secrets 1615 -> 1621",
+    "sections/hygiene/extension_counts_top .json 325 -> 327, .md 321 -> 323, .py 174 -> 176"
+   ],
+   "note": "the par11 deliverables (owner + helper) are now staged/tracked in repo/ (tracked 1,631 -> 1,641, untracked 4 -> 0); working tree grew by 6 files vs the 02:35Z run (+2 .json, +2 .md, +2 .py). Forbidden hits (1 synthetic fixture), secret hits (2 benign), original-hash matches (0), large files (0), pak/video repro and bundle reference pin results are identical."
+  },
+  "p11e": {
+   "count": 4,
+   "fields": [
+    "sections/bundle_fragments/lock/path",
+    "sections/bundle_fragments/manifest/path",
+    "sections/movies/prepared_manifest/path",
+    "sections/shaders/manifest_path"
+   ],
+   "note": "only input paths changed; all verdicts, findings and counts identical; generated_utc/elapsed changed."
+  }
+ },
+ "additional_recheck": {
+  "audio_loop_flags_vs_original_metadata": "Re-checked after helper/candidate review: original-derived data/gameplay/audio_metadata.json (p95 tree) has 37 cues with properties.looping=true; the bundle's 37 audio meta.loop=true paths equal the exact set of those 37 cue names lowercased under audio/<category>/<name>. The 4 SE paths in AUDIO_LOOP_PATCHES (bundle_v2_plan.py line 117) are the only looping=true cues that convert_audio.py's rule (category==bgm or name endswith _Loop) marks false, so audio_fragment.json/audio_catalog.json carry 33 loop=true and 4 loop=false while bundle (and original audio_metadata.json) have 37 loop=true."
+ },
+ "conclusion": "All P11-A..E owner findings and verdicts reproduced independently on this host from the canonical PKG c1d9a22a and original cache; no substantive differences from the delivered evidence. Helper agent-12 P11-B deliverable (branch agent-12/help-par11 @ d5cd9759, 82/82 PASS_WITH_NOTES) is integrated into the owner branch."
+}

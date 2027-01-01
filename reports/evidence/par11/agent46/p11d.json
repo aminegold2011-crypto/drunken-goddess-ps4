@@ -1,0 +1,262 @@
+{
+ "schema": "dgps4.par11.agent46.p11d/1",
+ "task": "par11",
+ "row": "P11-D",
+ "agent": 46,
+ "generated_utc": "2027-01-01T02:35:11Z",
+ "repo": "C:/dgps4-a46/repo",
+ "sections": {
+  "hygiene": {
+   "repo": "repo",
+   "working_tree_file_count": 1635,
+   "tracked_file_count": 1631,
+   "untracked_or_new_file_count": 4,
+   "working_tree_total_bytes": 129348078,
+   "text_files_scanned_for_secrets": 1615,
+   "extension_counts_top": {
+    ".cpp": 351,
+    ".json": 325,
+    ".md": 321,
+    ".py": 174,
+    ".h": 164,
+    ".hpp": 74,
+    ".txt": 54,
+    ".sh": 28,
+    ".ps1": 26,
+    ".bin": 21,
+    ".cs": 18,
+    "<none>": 17,
+    ".csproj": 15,
+    ".glsl": 9,
+    ".cmake": 7,
+    ".ppm": 6,
+    ".yml": 5,
+    ".jsonl": 5,
+    ".inc": 4,
+    ".c": 4,
+    ".csv": 3,
+    ".tsv": 2,
+    ".in": 1,
+    ".dgpack": 1
+   },
+   "forbidden_hits": [
+    {
+     "path": "tests/fixtures/dgpack/sample.dgpack",
+     "bytes": 16607,
+     "kind": "bundle_payload",
+     "extension": ".dgpack",
+     "classification": "synthetic_test_fixture",
+     "provenance": "tests/fixtures/dgpack/sample.dgpack added by commit c401c47a (dgpack v1.0 synthetic fixture); not an original game file"
+    }
+   ],
+   "forbidden_hit_count": 1,
+   "forbidden_hits_non_fixture": [],
+   "files_matching_original_game_hashes": [],
+   "suspicious_filenames": [],
+   "secret_hits": [
+    {
+     "path": "agent-kit/skills/ios-port-playbook/SKILL.md",
+     "pattern": "generic_secret_assignment",
+     "match_offset": 18325,
+     "match_length": 38
+    },
+    {
+     "path": "tools/ci/test_audit_repo.py",
+     "pattern": "generic_secret_assignment",
+     "match_offset": 2463,
+     "match_length": 30
+    }
+   ],
+   "secret_hit_count": 2,
+   "secret_hits_reviewed_benign": [
+    {
+     "path": "agent-kit/skills/ios-port-playbook/SKILL.md",
+     "pattern": "generic_secret_assignment",
+     "reason": "documentation snippet showing git credential helper using x-access-token from `gh auth token`; no literal secret value"
+    },
+    {
+     "path": "tools/ci/test_audit_repo.py",
+     "pattern": "generic_secret_assignment",
+     "reason": "unit-test fixture strings such as 'password = \"placeholder-value\"' / '$PROJECT_TOKEN' / '<redacted>' asserting the scanner does not flag placeholders"
+    }
+   ],
+   "large_files_ge_5mib": [],
+   "large_file_count": 0
+  },
+  "derived_repro": {
+   "pak_manifest": {
+    "repro_dir": "work\\par11\\repro_pak",
+    "files": {
+     "pak_manifest.json": {
+      "repro_bytes": 2052113,
+      "repro_sha256": "7e337ffa79a555e5d61469556f2d73d7925d3c22d547ceb6cff1c550e0dc222b",
+      "committed_bytes": 1982564,
+      "committed_sha256": "b9870f8cece0185af5c6449b40af9ff876cc97613acdce710491e0e35babec9d",
+      "byte_identical": false,
+      "json_semantically_equal": true,
+      "semantic_diff_count": 0,
+      "line_endings_repro_crlf": 69549,
+      "line_endings_committed_crlf": 0,
+      "committed_lf_to_crlf_sha256": "7e337ffa79a555e5d61469556f2d73d7925d3c22d547ceb6cff1c550e0dc222b",
+      "repro_equals_crlf_variant": true
+     },
+     "pak_summary.json": {
+      "repro_bytes": 18807,
+      "repro_sha256": "bb300c3600516376f9928e6138d13fc4869c0cc1986b9452541a5813744b82b9",
+      "committed_bytes": 18130,
+      "committed_sha256": "cd9271c1001bf67ce9642d7b4f5800e91aa4c8240124c9767cd689b7ce591d9c",
+      "byte_identical": false,
+      "json_semantically_equal": true,
+      "semantic_diff_count": 0,
+      "line_endings_repro_crlf": 677,
+      "line_endings_committed_crlf": 0,
+      "committed_lf_to_crlf_sha256": "bb300c3600516376f9928e6138d13fc4869c0cc1986b9452541a5813744b82b9",
+      "repro_equals_crlf_variant": true
+     },
+     "pak_categories.json": {
+      "repro_bytes": 1553532,
+      "repro_sha256": "e08031716bc59da6d4d13c4efdfcb5298607430035151d3165ef1bf6d7cd479c",
+      "committed_bytes": 1508471,
+      "committed_sha256": "0dd0e263683783c265e736991e07670c978cd8a3170131685b9dcdf99a7fdb8b",
+      "byte_identical": false,
+      "json_semantically_equal": true,
+      "semantic_diff_count": 0,
+      "line_endings_repro_crlf": 45061,
+      "line_endings_committed_crlf": 0,
+      "committed_lf_to_crlf_sha256": "e08031716bc59da6d4d13c4efdfcb5298607430035151d3165ef1bf6d7cd479c",
+      "repro_equals_crlf_variant": true
+     },
+     "pak_entries.tsv": {
+      "repro_bytes": 797996,
+      "repro_sha256": "02c7b5b80617eaed4469b5ec03b1aa782273070257af6446fbc487a74f07d270",
+      "committed_bytes": 797996,
+      "committed_sha256": "02c7b5b80617eaed4469b5ec03b1aa782273070257af6446fbc487a74f07d270",
+      "byte_identical": true
+     }
+    },
+    "present": true,
+    "source": "fresh run: python tools/ue5/pak_legacy_parser.py --pak <original Windows.pak> --out-dir <repro_dir>",
+    "entry_count": 4633,
+    "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "pak_size_bytes": 592471391,
+    "all_json_semantically_equal": true
+   },
+   "video_extract_manifest": {
+    "repro_manifest": "work\\par11\\repro_extracted_manifest.json",
+    "present": true,
+    "repro_bytes": 401630,
+    "repro_sha256": "e628b26d1f5b3fc54e7c09f662226a123fd7ec217973887551ab6a479d16f727",
+    "committed_bytes": 401626,
+    "committed_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+    "semantic_diff_count": 3,
+    "semantic_diff_paths": [
+     "generated_utc",
+     "tool_versions/ffmpeg",
+     "tool_versions/ffprobe"
+    ],
+    "videos_count_repro": 85,
+    "videos_count_committed": 85,
+    "identical_video_entries": 85,
+    "summary_equal": true,
+    "source_equal": true,
+    "references_equal": true,
+    "only_generated_utc_and_tool_versions_differ": true
+   },
+   "bundle_reference_consistency": {
+    "dir": "work\\par11\\p95_src\\analysis\\bundle_v2",
+    "files": {
+     "manifest.json": {
+      "bytes": 1131680,
+      "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "declared_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "ok": true
+     },
+     "reference.json": {
+      "bytes": 1259,
+      "sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+      "declared_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+      "ok": true
+     },
+     "bundle_lock.json": {
+      "bytes": 21630,
+      "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+      "declared_sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+      "ok": true
+     },
+     "SHA256SUMS": {
+      "bytes": 8165,
+      "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+      "declared_sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+      "ok": true
+     },
+     "sha256_index.json": {
+      "bytes": 15061,
+      "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+      "declared_sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+      "ok": true
+     }
+    },
+    "sha256sums_entries": 96,
+    "sha256sums_mismatches": [],
+    "reference_counts": {
+     "entries": 2681,
+     "loose_entries": 85,
+     "packs": 10
+    },
+    "reference_totals": {
+     "loose_bytes": 118386369,
+     "pack_bytes": 2444803422,
+     "total_bytes": 2563189791
+    },
+    "all_pinned_ok": true
+   },
+   "original_cache": {
+    "root": "C:\\dgps4-cache\\original",
+    "file_count": 108,
+    "total_bytes": 1195382739,
+    "key_hashes": {
+     "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+     },
+     "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas": {
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+     },
+     "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc": {
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+     },
+     "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+     },
+     "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+     },
+     "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+     }
+    },
+    "note": "original cache holds the UE5 original core (exe/pak/ucas/utoc/config) only; no extracted original payload dirs"
+   },
+   "not_reproducible_on_this_host": [
+    {
+     "family": "font_inventory / font_fragment / font_atlas payloads",
+     "reason": "pak font containers are Oodle-compressed; oodle-data-shared.dll is absent on this host (no Oodle DLL found under C:/dgps4-cache or work). Font atlas manifest inputs (font_manifest.json, corpus) were hash-verified against package files instead."
+    },
+    {
+     "family": "audio_fragment / texture_fragment / model_fragment / flipbook_fragment payloads",
+     "reason": "converter payload trees (C:/dgps4-cache/analysis/*) are not provisioned on this host and original .ucas is Oodle-compressed without DLL. Bundle manifest raw hashes/sizes match package payloads (verified by validator with --verify-payloads) and inventory counts were cross-checked."
+    },
+    {
+     "family": "blueprint_probe.json / story_bundle.json / localization/UI layouts regeneration",
+     "reason": "requires original-exe UE property dump pipeline (CUE4Parse/usmap + probe outputs) not provisioned in the original cache; pinned bytes/hashes were verified in the package instead."
+    }
+   ]
+  }
+ },
+ "elapsed_seconds": 274.2
+}
