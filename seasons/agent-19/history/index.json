@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-19",
   "branch": "agent-19/session-log",
-  "latest": "20270101T034855Z-sesd30b3",
-  "updated_at": "2027-01-01T03:48:56Z",
+  "latest": "20270101T042225Z-sesd3097",
+  "updated_at": "2027-01-01T04:22:26Z",
   "seasons": [
     {
       "id": "20261231T134247Z-sesd33a9",
@@ -88,6 +88,20 @@
       "json": "history/20270101T034855Z-sesd30b3.json",
       "md_bytes": 700036,
       "json_bytes": 736771
+    },
+    {
+      "id": "20270101T042225Z-sesd3097",
+      "archived_at": "2027-01-01T04:22:25Z",
+      "session_id": "ses_d309701daffeQ8eIzpc3fvx5MU",
+      "title": "fix10 PS4 codec parity mismatch",
+      "reason": "task_complete:fix10",
+      "run_id": "53084550471",
+      "session_updated": "2027-01-01T04:21:18Z",
+      "message_count": 52,
+      "md": "history/20270101T042225Z-sesd3097.md",
+      "json": "history/20270101T042225Z-sesd3097.json",
+      "md_bytes": 313493,
+      "json_bytes": 331898
     }
   ]
 }
