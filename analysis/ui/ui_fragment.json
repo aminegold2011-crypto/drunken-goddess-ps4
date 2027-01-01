@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "codec": "auto",
+      "format": "json",
+      "meta": {
+        "dataset": "ui_layouts",
+        "encoding": "utf-8",
+        "schema": "dgps4.ui_runtime_bundle/1"
+      },
+      "path": "data/ui/layouts",
+      "priority": 32,
+      "raw_size": 3329236,
+      "residency": "preload",
+      "sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+      "source": "runtime/ui_layouts_bundle.json",
+      "type": "data"
+    }
+  ],
+  "notes": "UI runtime layout dataset compiled by x07 from e06 layouts (dgps4.ui_runtime_bundle/1); logical asset path data/ui/layouts.",
+  "producer": "x07-ui-layouts/1.0",
+  "schema": "dg.asset-fragment/1",
+  "source_root": "."
+}
