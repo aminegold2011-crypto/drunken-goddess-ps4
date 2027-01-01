@@ -1,0 +1,725 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board",
+  "file": "Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board.uasset",
+  "asset_name": "WB_MainGame_Board",
+  "counts": {
+    "exports": 32,
+    "widgets": 13,
+    "widgets_reachable": 13,
+    "slot_exports": 12,
+    "widget_slots": 12,
+    "texts": 2,
+    "animations": 0,
+    "asset_refs": 1,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_Board_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_Board_C",
+    "class_export_index": 28,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_MainGame_Board_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 31,
+    "root_widget_export": "CanvasPanel_24",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Score_Fam": "970A741A4ADF570F0684BD8ECB4211B9",
+      "Score_Player": "EB4809994750194FDA581F991A17C4BD"
+    },
+    "default_class_object_export": "Default__WB_MainGame_Board_C",
+    "default_class_object_export_index": 25,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MainGame_Board",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board.WB_MainGame_Board_C:ExecuteUbergraph_WB_MainGame_Board",
+      "kind": "export",
+      "export_index": 3
+    }
+  },
+  "root_widget": "CanvasPanel_24",
+  "widgets": [
+    {
+      "path": "CanvasPanel_24",
+      "name": "CanvasPanel_24",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117",
+      "name": "WidgetSwitcher_117",
+      "export_index": 29,
+      "class": "WidgetSwitcher",
+      "class_hierarchy": [
+        "WidgetSwitcher",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score",
+      "name": "Overlay_Score",
+      "export_index": 15,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_0",
+        "export_index": 30,
+        "class": "WidgetSwitcherSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65",
+      "name": "HorizontalBox_65",
+      "export_index": 6,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 16,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Spacer_49",
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_0",
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Spacer",
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Image_55",
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Spacer_1",
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_1",
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Spacer_2"
+      ],
+      "children_count": 7
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Spacer_49",
+      "name": "Spacer_49",
+      "export_index": 24,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_4",
+        "export_index": 10,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 10.0,
+          "y": 1.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_0",
+      "name": "SizeBox_0",
+      "export_index": 17,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 8,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 150.0,
+        "MaxDesiredWidth": 150.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_MaxDesiredWidth": true
+      },
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_0/Score_Fam"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_0/Score_Fam",
+      "name": "Score_Fam",
+      "export_index": 26,
+      "class": "WB_MainGame_Board_Score_C",
+      "class_hierarchy": [
+        "WB_MainGame_Board_Score_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_0",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 19,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Name": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_BOARD_000",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Score Text Color": {
+          "SpecifiedColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0,
+            "hex": "FFFFFF"
+          }
+        },
+        "ForegroundColor": {
+          "SpecifiedColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0,
+            "hex": "FFFFFF"
+          },
+          "ColorUseRule": "ESlateColorStylingMode::UseColor_Specified"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Spacer",
+      "name": "Spacer",
+      "export_index": 21,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_5",
+        "export_index": 11,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 30.0,
+          "y": 1.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Image_55",
+      "name": "Image_55",
+      "export_index": 14,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 7,
+        "class": "HorizontalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 10.0,
+            "y": 335.0
+          },
+          "ResourceObject": {
+            "name": "Bacchus_GUI_09_BOARDlayout_02_shikiri",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_09_BOARDlayout_02_psd/Bacchus_GUI_09_BOARDlayout_02_shikiri.Bacchus_GUI_09_BOARDlayout_02_shikiri",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Spacer_1",
+      "name": "Spacer_1",
+      "export_index": 22,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_6",
+        "export_index": 12,
+        "class": "HorizontalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 30.0,
+          "y": 1.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_1",
+      "name": "SizeBox_1",
+      "export_index": 18,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 9,
+        "class": "HorizontalBoxSlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 150.0,
+        "MinDesiredWidth": 150.0,
+        "MaxDesiredWidth": 150.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_MinDesiredWidth": true,
+        "bOverride_MaxDesiredWidth": true
+      },
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_1/Score_Player"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_1/Score_Player",
+      "name": "Score_Player",
+      "export_index": 27,
+      "class": "WB_MainGame_Board_Score_C",
+      "class_hierarchy": [
+        "WB_MainGame_Board_Score_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_1",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 20,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Name": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_BOARD_010",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Score Text Color": {
+          "SpecifiedColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0,
+            "hex": "FFFFFF"
+          }
+        },
+        "ForegroundColor": {
+          "SpecifiedColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0,
+            "hex": "FFFFFF"
+          },
+          "ColorUseRule": "ESlateColorStylingMode::UseColor_Specified"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Spacer_2",
+      "name": "Spacer_2",
+      "export_index": 23,
+      "class": "Spacer",
+      "class_hierarchy": [
+        "Spacer",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_7",
+        "export_index": 13,
+        "class": "HorizontalBoxSlot",
+        "order": 6,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Size": {
+          "x": 10.0,
+          "y": 1.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_0/Score_Fam.Name",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_BOARD_000",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/SizeBox_1/Score_Player.Name",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_BOARD_010",
+      "source_string": "",
+      "localized_string": ""
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "Bacchus_GUI_09_BOARDlayout_02_shikiri",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Daialogue/Bacchus_GUI_09_BOARDlayout_02_psd/Bacchus_GUI_09_BOARDlayout_02_shikiri.Bacchus_GUI_09_BOARDlayout_02_shikiri",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:CanvasPanel_24/WidgetSwitcher_117/Overlay_Score/HorizontalBox_65/Image_55.Brush.ResourceObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "bar_drink",
+    "groups": [
+      "bar_drink",
+      "main_hud"
+    ]
+  }
+}
