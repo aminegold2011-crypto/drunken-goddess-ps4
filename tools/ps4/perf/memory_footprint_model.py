@@ -316,8 +316,13 @@ def model(args: argparse.Namespace) -> tuple[dict[str, Any], str]:
             "ok": prepared_movie_bytes == bundle_video_bytes,
             "detail": (
                 f"bundle manifest video total={bundle_video_bytes} B vs prepared movies "
-                f"output={prepared_movie_bytes} B (delta={movie_mismatch} B); bundle manifest "
-                "needs regenerating or an explicit source decision (owner: p34/bundle pipeline)"
+                f"output={prepared_movie_bytes} B (delta={movie_mismatch} B); "
+                + (
+                    "consistent: bundle manifest and prepared-movies manifest pins agree"
+                    if movie_mismatch == 0
+                    else "bundle manifest needs regenerating or an explicit source decision "
+                    "(owner: p34/bundle pipeline)"
+                )
             ),
         }
     )
@@ -488,8 +493,13 @@ def model(args: argparse.Namespace) -> tuple[dict[str, Any], str]:
                     "notes": (
                         "Decode surfaces only count while a movie plays. Derived 12-frame 1080p "
                         "NV12 ring = 35.60 MiB, inside the 96 MiB target / 128 MiB cap. Movie files "
-                        "are streamed from disk; bundle manifest video sizes (112.90 MiB) disagree "
-                        "with prepared movie outputs (359.31 MiB) - open finding."
+                        "are streamed from disk; bundle manifest video total "
+                        f"({mib(bundle_video_bytes)} MiB) "
+                        + (
+                            f"matches prepared movie outputs ({mib(prepared_movie_bytes)} MiB) - consistent."
+                            if movie_mismatch == 0
+                            else f"disagrees with prepared movie outputs ({mib(prepared_movie_bytes)} MiB) - open finding."
+                        )
                     ),
                 }
             )
@@ -756,11 +766,18 @@ def render_markdown(model: dict[str, Any]) -> str:
         "- Geometry: all 89 meshes are ondemand; if all were resident at once "
         f"{mib(ma['mesh_output_bytes'])} MiB exceeds the 192 MiB target but fits under the 256 MiB cap."
     )
-    lines.append(
-        "- Video: bundle manifest video sizes disagree with the prepared movie outputs "
-        f"({mib(pm['bundle_manifest_video_bytes'])} MiB vs {mib(pm['output_bytes'])} MiB); "
-        "treat prepared output as the actual movie pack and track regeneration as an open item."
-    )
+    if pm.get("bundle_vs_prepared_consistent"):
+        lines.append(
+            "- Video: bundle manifest video total matches the prepared movie outputs "
+            f"({mib(pm['bundle_manifest_video_bytes'])} MiB vs {mib(pm['output_bytes'])} MiB; delta "
+            f"{pm['bundle_vs_prepared_delta_bytes']} B); no open video manifest mismatch."
+        )
+    else:
+        lines.append(
+            "- Video: bundle manifest video sizes disagree with the prepared movie outputs "
+            f"({mib(pm['bundle_manifest_video_bytes'])} MiB vs {mib(pm['output_bytes'])} MiB); "
+            "treat prepared output as the actual movie pack and track regeneration as an open item."
+        )
     lines.append(
         "- Console RSS/GPU memory cannot be derived from manifests; run the p81 harness on "
         "PS4 hardware to populate real runtime memory counters."

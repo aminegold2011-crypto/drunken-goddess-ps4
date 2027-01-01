@@ -30,3 +30,7 @@ reports/evidence/p93/release_metadata/** -text
 # p95 agent-30 successor single-file release metadata is likewise SHA-256
 # pinned to the exact bytes produced by the D: clean-worktree rebuild.
 reports/evidence/p95/agent30/successor_release_metadata/** -text
+
+# fix11 raw rebuild evidence: keep byte-exact artifact bytes/hashes (CRLF metadata,
+# verifier JSON, package-report.json, reproduce.sh) so recorded SHA-256s match.
+reports/evidence/fix11/agent5/** -text

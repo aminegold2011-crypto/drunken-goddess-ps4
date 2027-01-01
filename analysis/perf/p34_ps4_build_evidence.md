@@ -5,22 +5,22 @@
 - schema: `dg.perf.p34_ps4_build_evidence/1`
 - ok: **True** (checks 12/12)
 - console execution: `PENDING-HARDWARE`
-- source: `src/render/software_backend.cpp` sha256 `80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc` (33475 B)
+- source: `src/render/software_backend.cpp` sha256 `7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8` (33526 B)
 - toolchain: OpenOrbis PS4Toolchain v0.5.4 (`toolchain-llvm-18.tar.gz` sha256 `3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`), OFF (DG_RENDER_PS4_GNM=OFF: OpenGNM library not present in toolchain tree; nullptr GCM stub)
 
 ## Render build configuration
 
 - CMake build type: `Release`
 - C++ compiler: `C:/Program Files/LLVM/bin/clang++.exe`
-- PS4 toolchain: `C:/dgps4-a5/work-p34/openorbis/OpenOrbis/PS4Toolchain`
+- PS4 toolchain: `D:/fix11/a22/openorbis/OpenOrbis/PS4Toolchain`
 - `DG_RENDER_PS4_GNM`: `OFF`
 
 ## Render artifacts
 
 | Artifact | Kind | Type / detail | Bytes | SHA-256 |
 |---|---|---|---:|---|
-| `src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj` | elf | ELF64 REL X86-64 | 67536 | `b90e5f0a13444f544a34a1b2e7326bab78f127105806fe025382c23c9d0aef64` |
-| `lib/libdg_render.a` | ar_archive | contains `software_backend.cpp.obj` = True | 282824 | `b2b14ec62234eeab419fcf0f3965575461d71592624292d9e8d2007363845b5d` |
+| `src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj` | elf | ELF64 REL X86-64 | 69368 | `a0806819063aac1063cd8c42b46b48485150ad3dd48132ab785995cd38a6abba` |
+| `lib/libdg_render.a` | ar_archive | contains `software_backend.cpp.obj` = True | 332436 | `52a726a248d57a51f16d3421dadebd58bd6aa1c1a95dec7bc96edffe4ebc11c0` |
 
 ## Checks
 
@@ -33,9 +33,9 @@
 | `render_compile_defines_ndebug` | PASS | flag check: defines_ndebug=True |
 | `render_compile_ps4_clang_driver` | PASS | flag check: ps4_clang_driver=True |
 | `render_object_is_elf64_rel_x86_64` | PASS | type=REL machine=X86-64 |
-| `render_archive_present` | PASS | 282824 B sha256=b2b14ec62234eeab419fcf0f3965575461d71592624292d9e8d2007363845b5d |
+| `render_archive_present` | PASS | 332436 B sha256=52a726a248d57a51f16d3421dadebd58bd6aa1c1a95dec7bc96edffe4ebc11c0 |
 | `render_archive_contains_software_backend_object` | PASS | archive bytes contain member name software_backend.cpp.obj |
-| `render_source_sha256_recorded` | PASS | src/render/software_backend.cpp sha256=80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc |
+| `render_source_sha256_recorded` | PASS | src/render/software_backend.cpp sha256=7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8 |
 | `p81_sample_build_evidence_ok` | PASS | p81 schema=dg.perf.ps4_build/1 checks=7/7 |
 | `sample_build_artifacts_match_committed_p81` | PASS | 4/4 artifacts match |
 

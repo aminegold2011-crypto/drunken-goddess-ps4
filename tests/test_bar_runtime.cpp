@@ -493,8 +493,8 @@ DG_TEST(bar_runtime_load_rejects_malformed_datasets) {
   // Source digests must agree across all eight datasets.
   expect_mutation_failure(
       "config",
-      "\"censusSha256\":\"abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba\"",
-      "\"censusSha256\":\"bbc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba\"",
+      "\"censusSha256\":\"bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576\"",
+      "\"censusSha256\":\"cd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576\"",
       "source digests differ from other datasets");
   // Declared counts must match recomputed payload counts.
   expect_mutation_failure("bar_rules", "\"constants\":5", "\"constants\":6",

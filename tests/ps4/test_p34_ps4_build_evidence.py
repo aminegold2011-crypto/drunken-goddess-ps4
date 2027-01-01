@@ -194,17 +194,17 @@ class P34PS4CommittedEvidenceTests(unittest.TestCase):
         self.assertEqual(obj["type_name"], "REL")
         self.assertEqual(obj["machine"], 62)
         self.assertEqual(obj["machine_name"], "X86-64")
-        self.assertEqual(obj["bytes"], 67536)
+        self.assertEqual(obj["bytes"], 69368)
         self.assertEqual(
             obj["sha256"],
-            "b90e5f0a13444f544a34a1b2e7326bab78f127105806fe025382c23c9d0aef64",
+            "a0806819063aac1063cd8c42b46b48485150ad3dd48132ab785995cd38a6abba",
         )
         self.assertTrue(arc["magic_ok"])
         self.assertTrue(arc["contains_software_backend_object"])
-        self.assertEqual(arc["bytes"], 282824)
+        self.assertEqual(arc["bytes"], 332436)
         self.assertEqual(
             arc["sha256"],
-            "b2b14ec62234eeab419fcf0f3965575461d71592624292d9e8d2007363845b5d",
+            "52a726a248d57a51f16d3421dadebd58bd6aa1c1a95dec7bc96edffe4ebc11c0",
         )
 
     def test_compile_flags(self) -> None:

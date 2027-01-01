@@ -10,18 +10,18 @@
         "pinned_sha256": "d49d1d5cb1fc39daf3bca180ff1723c3e09a84a91dcee4295702af4cc7494b03"
       },
       "docs/RELEASE_GAPS.md": {
-        "actual_bytes": 150047,
-        "actual_sha256": "8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06",
+        "actual_bytes": 83018,
+        "actual_sha256": "3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a",
         "ok": true,
-        "pinned_bytes": 150047,
-        "pinned_sha256": "8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06"
+        "pinned_bytes": 83018,
+        "pinned_sha256": "3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a"
       },
       "docs/ps4/release_signoff.md": {
-        "actual_bytes": 14962,
-        "actual_sha256": "51a2934c25967dd5d8858ea5f0f61b80b8ccaa29b22cb0fa0ecf0a0124816b15",
+        "actual_bytes": 14840,
+        "actual_sha256": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696",
         "ok": true,
-        "pinned_bytes": 14962,
-        "pinned_sha256": "51a2934c25967dd5d8858ea5f0f61b80b8ccaa29b22cb0fa0ecf0a0124816b15"
+        "pinned_bytes": 14840,
+        "pinned_sha256": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696"
       },
       "tools/ci/check_release_gaps.py": {
         "actual_bytes": 26350,
@@ -159,10 +159,10 @@
   "human_doc": "docs/ps4/release_gaps_wave5_reconciliation.md",
   "inputs": {
     "evidence_map": {
-      "bytes": 88480,
+      "bytes": 86406,
       "path": "analysis/release_gate/release_gaps_wave5_evidence_agent11.json",
       "schema": "dgps4.p85.release-gaps-wave5-evidence.v1",
-      "sha256": "14f3d48b5fb05301df209e29d2462052ece111df60245fe7e4c9134935e0ddf0"
+      "sha256": "90b327d90d1cba0347fc7e837daa0243eda94b55f29535681e76c244562e4304"
     },
     "hardware_signoff_parse": {
       "all_pending": true,
@@ -182,10 +182,10 @@
       "sha256": "d49d1d5cb1fc39daf3bca180ff1723c3e09a84a91dcee4295702af4cc7494b03"
     },
     "register_doc": {
-      "bytes": 150047,
+      "bytes": 83018,
       "historical_baseline_unmodified": true,
       "path": "docs/RELEASE_GAPS.md",
-      "sha256": "8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06"
+      "sha256": "3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a"
     },
     "register_validator": {
       "bytes": 26350,
@@ -193,9 +193,9 @@
       "sha256": "cbbb2ad82ec223aeb8dd988b1b0a84177bc22d21433eb690ebc594bfde2edf49"
     },
     "signoff_doc": {
-      "bytes": 14962,
+      "bytes": 14840,
       "path": "docs/ps4/release_signoff.md",
-      "sha256": "51a2934c25967dd5d8858ea5f0f61b80b8ccaa29b22cb0fa0ecf0a0124816b15"
+      "sha256": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696"
     }
   },
   "items_by_disposition": {

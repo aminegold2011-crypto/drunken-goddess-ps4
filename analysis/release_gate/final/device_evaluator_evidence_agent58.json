@@ -4,33 +4,41 @@
   "task": "p85",
   "slice": "S3 device evaluator / telemetry / evidence-manifest / 12-gate signoff machinery",
   "evidence_class": "synthetic-offline evaluator evidence (NOT PS4 hardware evidence)",
-  "generated_utc": "2026-12-30T14:38:18Z",
-  "base_head": "b4cdd43c996259a14821763893b747446bc8d85f",
-  "git_head_at_run": "9de56b1db128fccc2e9b2020662b859221da45b5",
+  "generated_utc": "2027-01-01T01:41:25Z",
+  "base_head": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+  "git_head_at_run": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
   "python_version": "3.12.10",
   "platform": "Windows-2022Server-10.0.20348-SP0",
   "files_tested_sha256": {
-    "scripts/ps4/device/device_run.py": "35c783eadc98ea5e2770d2a72774a9aa06e3d899c0d23a1189dfc103eed8904f",
+    "scripts/ps4/device/device_run.py": "56c52b63812a0a75586065a4bfc0652f0fe279fe4fcb1ac7e064a1eab5530fc9",
     "scripts/ps4/device/telemetry_check.py": "d090eb6af136c47cd3716b9d81abe990745887db9bb31b048e39b597b8cd2c6d",
     "scripts/ps4/device/evidence_manifest.py": "a2720d9eb7a5843ce3d01f55723808b5f5a949c7d2d93eed8c3900aec805c58a",
     "scripts/ps4/device/selftest.py": "a873cde640341eb6ae79afe217548cdcb863edb2a06e740ee15f5ff3bafaa822",
-    "docs/ps4/release_signoff.md": "9af1251343fe4d364780185859e9e3e6915ca884e76ab121ec5b4bc5e2576ffa"
+    "docs/ps4/release_signoff.md": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696"
   },
   "summary": {
     "checks_total": 46,
-    "checks_passed": 46,
-    "checks_failed": 0,
-    "failed_check_ids": [],
-    "all_checks_passed": true
+    "checks_passed": 44,
+    "checks_failed": 2,
+    "failed_check_ids": [
+      "signoff_required_truth_statements_present",
+      "signoff_zero_real_console_evidence_inventory"
+    ],
+    "all_checks_passed": false
   },
   "hardware_signoff": {
     "gate_rows_parsed": 12,
     "gates_pass": 0,
     "gates_fail": 0,
     "gates_pending": 12,
-    "no_hardware_statement_present": true,
-    "tracked_evidence_manifest_json": [],
-    "tracked_run_record_json": [],
+    "no_hardware_statement_present": false,
+    "tracked_evidence_manifest_json": [
+      "analysis/ps4/p31/evidence_manifest.json",
+      "analysis/release_gate/final/evidence_manifest.json"
+    ],
+    "tracked_run_record_json": [
+      "analysis/ps4/p31/run_record.json"
+    ],
     "gate_table": [
       {
         "number": 1,
@@ -587,7 +595,7 @@
       },
       "observed": {
         "returncode": 3,
-        "stdout_head": "# PS4 device test release sign-off - run `p85-pending`\n\n- Host: `127.0.0.1`\n- Created: 2026-12-30T14:38:15Z\n- Evaluated: 2026-12-30T14:38:15Z\n- Startup profile: skeleton\n- Overall: **PENDING**\n\n| Item | Status | Evidence / notes |\n| --- | --- | --- |\n| `boot` | PENDING | no telemetry.log or klog.log evidence yet |\n| `gnm_firstlight` | PENDING | no first-light log marker or capture yet (PSBC shader"
+        "stdout_head": "# PS4 device test release sign-off - run `p85-pending`\n\n- Host: `127.0.0.1`\n- Created: 2027-01-01T01:41:21Z\n- Evaluated: 2027-01-01T01:41:21Z\n- Startup profile: skeleton\n- Overall: **PENDING**\n\n| Item | Status | Evidence / notes |\n| --- | --- | --- |\n| `boot` | PENDING | no telemetry.log or klog.log evidence yet |\n| `gnm_firstlight` | PENDING | no first-light log marker or capture yet (PSBC shader"
       },
       "command": "python scripts/ps4/device/device_run.py signoff <tmp>/run_pending --strict",
       "notes": ""
@@ -1212,7 +1220,7 @@
     {
       "id": "signoff_required_truth_statements_present",
       "category": "signoff_truth",
-      "passed": true,
+      "passed": false,
       "expected": {
         "no_physical_ps4_hardware_run_statement": true,
         "pending_is_not_a_pass": true,
@@ -1220,7 +1228,7 @@
         "tampered_missing_extra_fails_exit2": true
       },
       "observed": {
-        "no_physical_ps4_hardware_run_statement": true,
+        "no_physical_ps4_hardware_run_statement": false,
         "pending_is_not_a_pass": true,
         "do_not_sign_off_on_offline_selftests": true,
         "tampered_missing_extra_fails_exit2": true
@@ -1231,7 +1239,7 @@
     {
       "id": "signoff_zero_real_console_evidence_inventory",
       "category": "signoff_truth",
-      "passed": true,
+      "passed": false,
       "expected": {
         "tracked_evidence_manifest_json": 0,
         "tracked_run_record_json": 0,
@@ -1239,10 +1247,19 @@
         "filesystem_evidence_files": 0
       },
       "observed": {
-        "tracked_evidence_manifest_json": [],
-        "tracked_run_record_json": [],
+        "tracked_evidence_manifest_json": [
+          "analysis/ps4/p31/evidence_manifest.json",
+          "analysis/release_gate/final/evidence_manifest.json"
+        ],
+        "tracked_run_record_json": [
+          "analysis/ps4/p31/run_record.json"
+        ],
         "tracked_runs_dir_files": [],
-        "filesystem_evidence_files": [],
+        "filesystem_evidence_files": [
+          "analysis/ps4/p31/evidence_manifest.json",
+          "analysis/ps4/p31/run_record.json",
+          "analysis/release_gate/final/evidence_manifest.json"
+        ],
         "untracked_filesystem_hits": []
       },
       "command": "git ls-files + filesystem scan for evidence_manifest.json / run_record.json",

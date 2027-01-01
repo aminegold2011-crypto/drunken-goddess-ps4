@@ -253,7 +253,7 @@ manifests only (no original game files, no runtime measurement):
 |---|---:|---|
 | `analysis/bundle/manifest.json` | 1,111,625 | `2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8` |
 | `analysis/fonts/font_atlas_manifest.json` | 4,096,679 | `85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f` |
-| `analysis/video/prepared_movies_manifest.json` | 165,744 | `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab` |
+| `analysis/video/prepared_movies_manifest.json` | 292,017 | `370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f` |
 | `analysis/models/model_inventory.json` | 2,180,785 | `4a3829c93b5d3ab3f539ffd1b59225562aa5824f76b9dea24747ba86c124adb4` |
 | `analysis/flipbooks/flipbook_manifest.json` | 449,221 | `1de77a3d2be7b824ca9566c40a08dc41fc94ce1c4f2af926c177ad84c298e243` |
 
@@ -272,8 +272,9 @@ Derived sets:
 
 - **Font atlas**: 47 pages, 1024x1024 R8, 49,283,072 B = 47.00 MiB (not listed
   in the bundle manifest; pages sum equals manifest total).
-- **Prepared movies**: 85 videos, input 484,012,981 B, output 376,766,973 B =
-  359.31 MiB (18 copy, 1 remux_faststart, 66 transcode).
+- **Prepared movies**: 85 videos, input 484,012,981 B, output 118,386,369 B =
+  112.90 MiB (uniform720 policy: 85 transcode at 1280x720 High@L4.0; bundle
+  manifest video total 118,386,369 B, delta 0 B - consistent).
 - **Models / flipbooks**: 89 static meshes, 251,159,712 B = 239.52 MiB (LOD0
   560,503 triangles / 644,584 vertices; matches `model_inventory`
   `totalOutputBytes`); 74 flipbooks, 138,630,354 B = 132.21 MiB, 77 atlas
@@ -290,7 +291,7 @@ Category pressure vs budget:
 | geometry | 192 / 256 | 0 | 239.53 MiB (89 ondemand meshes) | All-resident is over 192 target but under 256 cap; per-scene streaming needed. |
 | audio | 48 / 64 | 0 | 943.01 MiB | 14.7x the cap; BGM/voice streaming rings mandatory (largest single asset 25.97 MiB `audio/bgm/bgm160`). |
 | gameplay | 192 / 256 | 16.63 (data 13.43 + TTF resident/preload 3.20) | 90.95 MiB (data + font raw) | Within target even all-resident. |
-| video | 96 / 128 | 0 | 359.31 MiB prepared output (streamed from disk); 35.60 MiB 1080p decode ring | Decode ring within target; movie files streamed. |
+| video | 96 / 128 | 0 | 112.90 MiB prepared output (streamed from disk); 35.60 MiB 1080p decode ring | Decode ring within target; movie files streamed; bundle manifest video total matches prepared output (delta 0). |
 | executable, runtime, gpu_driver, render_targets, streaming, file_cache | per section 2 | runtime-owned | not derivable from manifests | Measure with harness/console; model leaves them as runtime-owned. |
 
 Summary: manifest-derived forced preload = **138,063,163 B = 131.667 MiB** =
@@ -301,14 +302,14 @@ no-video cap.
 Model checks (JSON `checks`): `budget_profile_matches_compiled_harness` PASS
 (11 categories, 0 mismatches), `font_atlas_pages_match_total` PASS,
 `model_inventory_matches_manifest_raw_type` PASS,
-`video_bundle_matches_prepared_movies` **WARNING**:
+`video_bundle_matches_prepared_movies` PASS (warning severity, 0 warnings):
 
 > Bundle manifest video total = 118,386,369 B (112.90 MiB) vs prepared movie
-> outputs = 376,766,973 B (359.31 MiB), delta 258,380,604 B. The bundle
-> manifest predates the prepared/transcoded movies and must be regenerated (or
-> the video source decision recorded) by the bundle pipeline owner
-> (p34/bundle pipeline). `prepared_movies_manifest.json` is the actual movie
-> pack for footprint purposes.
+> outputs = 118,386,369 B (112.90 MiB), delta 0 B. The regenerated model
+> (`generated_utc` `2027-01-01T04:56:20Z`, JSON 18,067 B SHA-256
+> `98088c85128897d8e66d51887ef9716eabf187c6f736b05ffe4178f61a62459a`)
+> records the uniform720 prepared manifest `370f53cf...` and reports zero
+> warnings/errors; no video manifest mismatch remains.
 
 ## 7. PS4 build-path evidence `[CONFIRMED]` / `[PENDING-HARDWARE]`
 

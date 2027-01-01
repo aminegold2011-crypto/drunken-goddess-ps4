@@ -7,26 +7,23 @@ enabled, shipped inside ``release/`` and covered by ``SHA256SUMS.txt``.
 
 It records:
 * the packaging mode (fixture or full), dry-run flag, package metadata,
-  toolchain path/version/archive SHA-256, python interpreter, repo commit;
-* optional reference metadata dir, GNM shader dir, prepared-movies manifest
-  and any ``--extra-file HOST STAGE_REL`` mappings;
+  declared repo commit, toolchain version/archive SHA-256;
 * split-release settings (enabled + chunk size);
+* in declared-lock mode: the committed packaging lock path + SHA-256, whether
+  external ``PS4_INPUTS_ROOT`` inputs are required, and the renderer/decoder
+  build flags (``PS4_RENDER_PS4_GNM``, ``PS4_VIDEO_ENABLE_OPENH264``);
 * observed output provenance from ``package-report.json`` (status, bundle
   build_id/manifest sha256, counts/totals, PKG bytes/sha256).
 
-Fixture replay is directly runnable; full replay requires the caller to point
-``PS4_BUNDLE_DIR`` at the validated bundle-v2 payload directory.  Build-host
-paths are recorded only in ``# *_at_build=`` provenance comments: executable
-defaults are portable (``$PWD``/``$REPO_ROOT``-relative for inputs inside the
-checkout, pinned toolchain version/SHA-256, standard OpenOrbis default), and
-inputs that lived outside the checkout at build time (compiled GNM shader dir,
-generated manifests, materialized extra-file payloads) must be supplied via
-their environment variables or resolved by the committed packaging-input
-lock/materializer.  ``create-gp4``/PkgTool embed timestamps (``volume_ts``,
-``PUBTOOLINFO c_date``), so reruns do NOT produce a byte-identical PKG; the
-deterministic expectations are the report/bundle metadata hashes,
-counts/totals, pkg_validate 28/28 checks and extract verification (all checked
-by the wrapper itself).
+No build-host absolute paths are embedded in active (or comment) lines: the
+checkout is selected with ``DG_REPO_ROOT`` (default ``$PWD``) and externally
+supplied payloads are selected with caller environment variables
+(``PS4_BUNDLE_DIR``, ``PS4_INPUTS_ROOT``, ``PS4_REFERENCE_DIR``, OpenH264 /
+OpenGNM include+library dirs).  ``create-gp4``/PkgTool embed timestamps
+(``volume_ts``, ``PUBTOOLINFO c_date``), so reruns do NOT produce a
+byte-identical PKG; the deterministic expectations are the report/bundle
+metadata hashes, counts/totals, pkg_validate 28/28 checks, extract
+verification, and lock verification (all checked by the wrapper itself).
 """
 
 from __future__ import annotations
@@ -38,6 +35,7 @@ import sys
 from pathlib import Path
 
 DEFAULT_CHUNK_BYTES = 1900 * 1024 * 1024
+DEFAULT_TOOLCHAIN_EXPR = "${OPENORBIS_ROOT:-/opt/pacbrew/ps4/openorbis}"
 
 
 def utc_now() -> str:
@@ -82,36 +80,20 @@ def ansi_c_quote(text: str) -> str:
     return "$'" + escaped + "'"
 
 
-def _norm_posix(path: str) -> str:
-    return str(path).replace("\\", "/").rstrip("/")
-
-
-def repo_relative(path: str | None, repo_root: str | None) -> str | None:
-    """Return ``path`` relative to ``repo_root`` when it lies inside the checkout.
-
-    Returns ``None`` for build-host paths outside the repository (those must not
-    become executable defaults in reproduce.sh).  Windows drive-letter paths are
-    compared case-insensitively; POSIX paths stay case-sensitive.
-    """
-    if not path or not repo_root:
+def repo_relative_expr(value: str, repo_root: str) -> str | None:
+    """Return a ``$REPO_ROOT/<rel>`` expression when value lives in repo_root."""
+    if not value or not repo_root:
         return None
-    p = _norm_posix(path)
-    root = _norm_posix(repo_root)
-    if not p or not root:
-        return None
-    is_win = len(p) >= 2 and p[1] == ":" and len(root) >= 2 and root[1] == ":"
-    p_cmp = p.casefold() if is_win else p
-    root_cmp = root.casefold() if is_win else root
-    if p_cmp == root_cmp:
-        return "."
-    if p_cmp.startswith(root_cmp + "/"):
-        return p[len(root) + 1 :]
+
+    def norm(text: str) -> str:
+        return text.replace("\\", "/").rstrip("/")
+
+    v, r = norm(value), norm(repo_root)
+    if v == r:
+        return "$REPO_ROOT"
+    if v.startswith(r + "/"):
+        return "$REPO_ROOT/" + v[len(r) + 1:]
     return None
-
-
-def repo_default(var: str, rel: str) -> str:
-    """Emit ``export VAR="${VAR:-$REPO_ROOT/<rel>}"`` for an in-checkout input."""
-    return f'export {var}="${{{var}:-$REPO_ROOT/{dq_inner(rel)}}}"'
 
 
 def load_observed(report_path: Path | None) -> dict:
@@ -152,12 +134,18 @@ def load_observed(report_path: Path | None) -> dict:
     staging = report.get("staging") if isinstance(report.get("staging"), dict) else {}
     observed["extra_asset_file_count"] = staging.get("extra_asset_file_count")
     observed["extra_asset_total_bytes"] = staging.get("extra_asset_total_bytes")
+    lock = staging.get("packaging_lock") if isinstance(staging.get("packaging_lock"), dict) else {}
+    observed["packaging_lock_sha256"] = lock.get("lock_sha256")
     return observed
 
 
 def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) -> str:
     mode = args.mode
     dry_run = bool(args.dry_run)
+    lock_path = str(getattr(args, "packaging_lock", "") or "")
+    requires_inputs = bool(getattr(args, "requires_inputs", 0))
+    render_gnm = str(getattr(args, "render_ps4_gnm", "OFF") or "OFF").upper()
+    openh264 = str(getattr(args, "video_enable_openh264", "OFF") or "OFF").upper()
     extra_files = list(args.extra_file or [])
     if getattr(args, "extra_file_list", None):
         for raw in Path(args.extra_file_list).read_text(encoding="utf-8").splitlines():
@@ -167,14 +155,6 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
             if len(parts) != 2 or not parts[0] or not parts[1]:
                 raise SystemExit(f"--extra-file-list bad line: {raw!r}")
             extra_files.append((parts[0], parts[1]))
-    repo_extra_files: list[tuple[str, str]] = []
-    external_extras = 0
-    for host, stage in extra_files:
-        rel = repo_relative(host, args.repo_root)
-        if rel is not None and rel != ".":
-            repo_extra_files.append((rel, stage))
-        else:
-            external_extras += 1
     lines: list[str] = []
     add = lines.append
 
@@ -188,22 +168,17 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
     add("set -euo pipefail")
     add("")
     add(f"# generated_utc={generated_utc}")
-    add(f"# repo_root_at_build={sh(args.repo_root)}")
     add(f"# repo_commit_at_build={sh(args.repo_commit)}")
-    add(f"# toolchain_at_build={sh(args.toolchain)}")
-    add(f"# python_at_build={sh(args.python)}")
     add(f"# mode={mode} dry_run={1 if dry_run else 0}")
     add(f"# split_release={1 if args.split_release else 0} split_chunk_bytes={args.split_chunk_bytes}")
-    if args.bundle_dir:
-        add(f"# bundle_dir_at_build={sh(args.bundle_dir)}")
-    if args.reference_dir:
-        add(f"# reference_dir_at_build={sh(args.reference_dir)}")
-    if args.shader_dir:
-        add(f"# shader_dir_at_build={sh(args.shader_dir)}")
-    if args.prepared_movies_manifest:
-        add(f"# prepared_movies_manifest_at_build={sh(args.prepared_movies_manifest)}")
-    for host, stage in extra_files:
-        add(f"# extra_file_at_build={sh(host)} -> {sh(stage)}")
+    if lock_path:
+        add(f"# packaging_lock={lock_path}")
+        if getattr(args, "packaging_lock_sha256", ""):
+            add(f"# packaging_lock_sha256={args.packaging_lock_sha256}")
+        add(f"# requires_inputs_root={1 if requires_inputs else 0}")
+    add(f"# render_ps4_gnm={render_gnm} video_enable_openh264={openh264}")
+    for pin in getattr(args, "pin", None) or []:
+        add(f"# pin.{pin}")
     add("#")
     add("# Observed build provenance (informational, not byte-identity assertions):")
     for key in (
@@ -226,6 +201,7 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         "pkg_sha256",
         "extra_asset_file_count",
         "extra_asset_total_bytes",
+        "packaging_lock_sha256",
     ):
         value = observed.get(key)
         if value is not None:
@@ -234,21 +210,16 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         "# Deterministic checks on replay: package-report status=ok (or dry-run-ok), "
         "bundle_manifest_sha256 / build_id / counts / totals identical, "
         "pkg_validate 28/28 [OK] 0 [FAIL], pkg_extract all staged files matched, "
-        "and (when enabled) release_split.py verify OK."
+        "packaging lock verified, and (when enabled) release_split.py verify OK."
     )
     add("")
-    add("# Executable defaults below are portable (no build-host paths); build-host")
-    add("# locations are kept only in the # *_at_build provenance comments above.")
     add('REPO_ROOT="${DG_REPO_ROOT:-$PWD}"')
-    add("# Set DG_REPO_ROOT to the checkout root when running this script from elsewhere.")
     add('if [[ ! -f "$REPO_ROOT/scripts/ps4/ci/build-ps4-full-package.sh" ]]; then')
-    add('    echo "reproduce.sh: build script not found under DG_REPO_ROOT=$REPO_ROOT" >&2')
+    add('    echo "reproduce.sh: build script not found under DG_REPO_ROOT=$REPO_ROOT; '
+        'set DG_REPO_ROOT to a checkout of repo_commit_at_build=' + str(args.repo_commit) + '" >&2')
     add("    exit 1")
     add("fi")
-    add('if [[ -z "${PYTHON:-}" ]]; then')
-    add("    if command -v python3 >/dev/null 2>&1; then PYTHON=python3; else PYTHON=python; fi")
-    add("fi")
-    add('PYTHON_BIN="$PYTHON"')
+    add('PYTHON_BIN="${PYTHON:-python3}"')
     add("")
     add(f"export PS4_PACKAGE_MODE={sh(mode)}")
     add(f"export PS4_PACKAGE_DRY_RUN={sh('1' if dry_run else '0')}")
@@ -258,64 +229,49 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
     add(f"export PS4_VERSION={sh(args.version)}")
     add(f"export PS4_SPLIT_RELEASE={sh('1' if args.split_release else '0')}")
     add(f"export PS4_SPLIT_CHUNK_BYTES={sh(args.split_chunk_bytes)}")
-    add('export OO_PS4_TOOLCHAIN="${OO_PS4_TOOLCHAIN:-${OPENORBIS_ROOT:-/opt/pacbrew/ps4/openorbis}}"')
+    if str(args.repo_commit).strip() and str(args.repo_commit).lower() != "unknown":
+        add(f"export PS4_REPO_COMMIT={sh(args.repo_commit)}")
+    add(f'export OO_PS4_TOOLCHAIN="${{OO_PS4_TOOLCHAIN:-{DEFAULT_TOOLCHAIN_EXPR}}}"')
+    # (DEFAULT_TOOLCHAIN_EXPR intentionally expands only caller env / portable default.)
     add(sh_default("OPENORBIS_VERSION", args.toolchain_version))
     add(sh_default("OPENORBIS_SHA256", args.toolchain_sha256))
     add(sh_bash_dynamic("PS4_OUT_DIR", "$PWD/artifacts-reproduce"))
     add(sh_bash_dynamic("PS4_BUILD_ROOT", "${TMPDIR:-/tmp}/dgps4-ps4-full-package-reproduce"))
+    add('export PYTHON="${PYTHON:-python3}"')
+    add(f"export PS4_RENDER_PS4_GNM={sh(render_gnm)}")
 
     if mode == "fixture":
         add("# Fixture mode is directly runnable: synthetic bundle from committed fixtures.")
     else:
-        add("# Full mode requires the validated real bundle payloads and reference metadata:")
+        add("# Full mode requires the validated real bundle payloads and declared inputs:")
         add(': "${PS4_BUNDLE_DIR:?Set PS4_BUNDLE_DIR to the validated bundle-v2 payload directory}"')
-        if args.reference_dir:
-            ref_rel = repo_relative(args.reference_dir, args.repo_root)
-            if ref_rel is not None:
-                add(repo_default("PS4_REFERENCE_DIR", ref_rel))
-                add("# (override PS4_REFERENCE_DIR to use another checkout of the reference metadata)")
-            else:
-                add(': "${PS4_REFERENCE_DIR:?Set PS4_REFERENCE_DIR to the bundle-v2 reference metadata dir}"')
-                add("# (the build-host reference dir is recorded above as reference_dir_at_build)")
+        if lock_path:
+            add(f"export PS4_PACKAGING_LOCK={sh(lock_path)}")
+            if requires_inputs:
+                add(': "${PS4_INPUTS_ROOT:?Set PS4_INPUTS_ROOT to the external inputs root (baked font-atlas pages under analysis/fonts/atlas/)}"')
+        ref_expr = repo_relative_expr(args.reference_dir or "", args.repo_root)
+        if ref_expr:
+            add(f'export PS4_REFERENCE_DIR="${{PS4_REFERENCE_DIR:-{ref_expr}}}"')
         else:
             add(': "${PS4_REFERENCE_DIR:?Set PS4_REFERENCE_DIR to the bundle-v2 reference metadata dir}"')
-    if args.shader_dir:
-        shader_rel = repo_relative(args.shader_dir, args.repo_root)
-        if shader_rel is not None:
-            add(repo_default("PS4_SHADER_DIR", shader_rel))
-        else:
-            add(': "${PS4_SHADER_DIR:?Set PS4_SHADER_DIR to the compiled GNM *.sb shader directory for replay}"')
-            add("# (the build-host shader dir is recorded above as shader_dir_at_build)")
-    if args.prepared_movies_manifest:
-        manifest_rel = repo_relative(args.prepared_movies_manifest, args.repo_root)
-        if manifest_rel is not None:
-            add(repo_default("PS4_PREPARED_MOVIES_MANIFEST", manifest_rel))
-        else:
-            add(
-                ': "${PS4_PREPARED_MOVIES_MANIFEST:?Set PS4_PREPARED_MOVIES_MANIFEST to prepared_movies_manifest.json for replay}"'
-            )
-            add("# (the build-host manifest is recorded above as prepared_movies_manifest_at_build)")
-    if external_extras:
-        add(f"# {external_extras} of {len(extra_files)} extra file(s) were staged from paths outside the")
-        add("# checkout at build time (see # extra_file_at_build comments). A replay needs the")
-        add("# complete mapping via the committed packaging-input lock/materializer or an")
-        add("# explicit PS4_EXTRA_FILES (HOST<TAB>STAGE lines) / PS4_EXTRA_FILE_LIST (TSV).")
-        add('if [[ -z "${PS4_EXTRA_FILES+x}" && -z "${PS4_EXTRA_FILE_LIST:-}" ]]; then')
-        add(
-            f'    echo "reproduce.sh: {external_extras} staged extra input(s) came from outside the repo at build time;" >&2'
-        )
-        add('    echo "  set PS4_EXTRA_FILES or PS4_EXTRA_FILE_LIST (see # extra_file_at_build above)." >&2')
-        add("    exit 1")
-        add("fi")
-    if repo_extra_files and not external_extras:
-        add('if [[ -z "${PS4_EXTRA_FILES+x}" && -z "${PS4_EXTRA_FILE_LIST:-}" ]]; then')
-        add('    PS4_EXTRA_FILES=""')
-        for rel, stage in repo_extra_files:
-            add('    PS4_EXTRA_FILES+="$REPO_ROOT/"' + sh(rel) + "$'\\t'" + sh(stage) + "$'\\n'")
-        add("    export PS4_EXTRA_FILES")
-        add("fi")
-        add(f"# {len(repo_extra_files)} extra file(s) are checkout-relative and resolved from $REPO_ROOT.")
-    add("# pkg_report_sha256 is emitted by build-ps4-full-package.sh from package-report.json.")
+    if not lock_path:
+        if args.shader_dir:
+            add(sh_default("PS4_SHADER_DIR", args.shader_dir))
+        if args.prepared_movies_manifest:
+            add(sh_default("PS4_PREPARED_MOVIES_MANIFEST", args.prepared_movies_manifest))
+        if extra_files:
+            mapping = "".join(f"{host}\t{stage}\n" for host, stage in extra_files)
+            add('if [[ -z "${PS4_EXTRA_FILES+x}" ]]; then')
+            add(f"    export PS4_EXTRA_FILES={ansi_c_quote(mapping)}")
+            add("fi")
+
+    if render_gnm != "OFF":
+        add(': "${PS4_OPENGNM_INCLUDE_DIR:?Set PS4_OPENGNM_INCLUDE_DIR to the OpenGNM include dir}"')
+        add(': "${PS4_OPENGNM_LIBRARY:?Set PS4_OPENGNM_LIBRARY to the pinned libopengnm.a}"')
+    if openh264 not in ("OFF", "0"):
+        add(f"export PS4_VIDEO_ENABLE_OPENH264={sh(openh264)}")
+        add(': "${PS4_OPENH264_INCLUDE_DIR:?Set PS4_OPENH264_INCLUDE_DIR to the OpenH264 wels include dir}"')
+        add(': "${PS4_OPENH264_LIBRARY:?Set PS4_OPENH264_LIBRARY to the pinned libdg_openh264.a}"')
     add("")
     add('"$REPO_ROOT/scripts/ps4/ci/build-ps4-full-package.sh"')
     add("")
@@ -384,6 +340,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--extra-file", action="append", nargs=2, metavar=("HOST_PATH", "STAGE_REL"), default=None
     )
     parser.add_argument("--extra-file-list", default=None, metavar="TSV")
+    parser.add_argument("--packaging-lock", default="", help="declared packaging lock (repo-relative)")
+    parser.add_argument("--packaging-lock-sha256", default="")
+    parser.add_argument("--requires-inputs", type=int, choices=(0, 1), default=0)
+    parser.add_argument("--render-ps4-gnm", default="OFF", choices=("ON", "OFF", "on", "off"))
+    parser.add_argument("--video-enable-openh264", default="OFF")
+    parser.add_argument("--pin", action="append", default=None, metavar="KEY=VALUE",
+                        help="informational pin comment (e.g. openh264_library_sha256=...)")
     parser.add_argument("--split-release", type=int, choices=(0, 1), default=0)
     parser.add_argument("--split-chunk-bytes", type=int, default=DEFAULT_CHUNK_BYTES)
     parser.add_argument("--toolchain", required=True)

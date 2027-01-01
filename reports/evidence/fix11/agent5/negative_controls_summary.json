@@ -1,0 +1,73 @@
+[
+ {
+  "case": "dirty_tree",
+  "rc": 1,
+  "verdict": "FAIL",
+  "counts": {
+   "failed": 1,
+   "passed": 154,
+   "total": 155
+  },
+  "failed_checks": [
+   "build_info.repo_tree_dirty"
+  ],
+  "tail": "[p30-verify] FAIL mode=release checks=154/155 failed=1 errors=1 warnings=0"
+ },
+ {
+  "case": "report_sha_is_pkg_sha",
+  "rc": 1,
+  "verdict": "FAIL",
+  "counts": {
+   "failed": 1,
+   "passed": 154,
+   "total": 155
+  },
+  "failed_checks": [
+   "build_info.pkg_report_sha256.match"
+  ],
+  "tail": "[p30-verify] FAIL mode=release checks=154/155 failed=1 errors=1 warnings=0"
+ },
+ {
+  "case": "reproduce_host_path",
+  "rc": 1,
+  "verdict": "FAIL",
+  "counts": {
+   "failed": 1,
+   "passed": 154,
+   "total": 155
+  },
+  "failed_checks": [
+   "reproduce.no_build_host_paths"
+  ],
+  "tail": "[p30-verify] FAIL mode=release checks=154/155 failed=1 errors=1 warnings=0"
+ },
+ {
+  "case": "reproduce_commit_mismatch",
+  "rc": 1,
+  "verdict": "FAIL",
+  "counts": {
+   "failed": 2,
+   "passed": 152,
+   "total": 154
+  },
+  "failed_checks": [
+   "reproduce.repo_commit_recorded",
+   "provenance.reproduce_repo_commit"
+  ],
+  "tail": "[p30-verify] FAIL mode=release checks=152/154 failed=2 errors=2 warnings=0"
+ },
+ {
+  "case": "inputs_not_verified",
+  "rc": 1,
+  "verdict": "FAIL",
+  "counts": {
+   "failed": 1,
+   "passed": 154,
+   "total": 155
+  },
+  "failed_checks": [
+   "build_info.packaging_inputs_verified"
+  ],
+  "tail": "[p30-verify] FAIL mode=release checks=154/155 failed=1 errors=1 warnings=0"
+ }
+]

@@ -2,7 +2,7 @@
 
 Task **p47** (OWNER agent-36, branch `agent-36/p47`). Recovered from the original Windows UE 5.8 shipping executable and committed cooked manifests; no original binaries or media are committed and no clean-room code or iOS-port artifact was used.
 
-- Canonical machine-readable artifact: `analysis/rev/av_cue_functions.json` (schema `dgps4.av-cue-functions/1`, 4610601 bytes, SHA-256 `0d83ccd2400f14ce93a1a7502ea5ed73c551af254affda92a62374882b518f0e`).
+- Canonical machine-readable artifact: `analysis/rev/av_cue_functions.json` (schema `dgps4.av-cue-functions/1`, 4610629 bytes, SHA-256 `9d9d1387db856a0cf9e8a959016945f8734dd490a8fca673f85a3565c636e26c`).
 - This dossier is rendered deterministically by `tools/rev/build_av_cue_dossier.py` v1.0.0; `--check` verifies both outputs byte-for-byte.
 - Scope: **23 commands** — 8 audio, 10 video, 5 dialogue — with addresses, ctor/vtable evidence, pseudocode, skip/pause/loop/sync rules, 1328 cue events mapped to real converted assets, 107 deterministic vectors.
 
@@ -44,7 +44,7 @@ Task **p47** (OWNER agent-36, branch `agent-36/p47`). Recovered from the origina
 | analysis/rev/av_cue_exe_verification.json | 58742 | 496f5c4134061c7a0817b130fed3717206246f311a37f529d908df73f3cad24b |
 | analysis/rev/av_cue_p13_crosscheck.json | 54425 | 2717e2b0ea806eea320671938c3e7befe9d948845a182ff6b0ab1d39602f0ffa |
 | analysis/rev/av_cue_pseudocode.json | 438556 | 3e634d2bff222872dd1feb1cb55a8d7c818c23d3a0480c7fe0036932b15b35f3 |
-| analysis/video/prepared_movies_manifest.json | 165744 | 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab |
+| analysis/video/prepared_movies_manifest.json | 292017 | 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f |
 | analysis/video/video_fragment_uniform720.json | 58122 | 326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972 |
 | analysis/video/video_inventory.json | 491557 | a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 |
 

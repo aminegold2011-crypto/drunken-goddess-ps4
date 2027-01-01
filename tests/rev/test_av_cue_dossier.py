@@ -42,10 +42,13 @@ CROSSCHECK = REPO_ROOT / "analysis" / "rev" / "av_cue_p13_crosscheck.json"
 PSEUDOCODE = REPO_ROOT / "analysis" / "rev" / "av_cue_pseudocode.json"
 
 # Pinned hashes/lengths of the committed deterministic outputs.
-PINNED_JSON_BYTES = 4610601
-PINNED_JSON_SHA256 = "0d83ccd2400f14ce93a1a7502ea5ed73c551af254affda92a62374882b518f0e"
+# Re-pinned for the wave-5 uniform720 prepared_movies_manifest (370f53cf), which
+# changed the recorded input size/hash and the rendered dossier (same bytes for
+# the Markdown, +28 bytes in JSON for the new 292,017/370f53cf input record).
+PINNED_JSON_BYTES = 4610629
+PINNED_JSON_SHA256 = "9d9d1387db856a0cf9e8a959016945f8734dd490a8fca673f85a3565c636e26c"
 PINNED_MD_BYTES = 1380734
-PINNED_MD_SHA256 = "9db82c31bc55fe439b12af700576d9cb230423961420aa13cbf6d0d7bb969d90"
+PINNED_MD_SHA256 = "caa534dd0ebe9129d43f5fbb445ab4e9f564cf5137d0a8c81d6eeb2d5a886d9b"
 
 MISSING_VOICE_KEYS = [
     "EVE_090_035", "EVE_220_000_00", "EVE_220_000_01",

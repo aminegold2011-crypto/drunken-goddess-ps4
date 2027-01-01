@@ -1,0 +1,48 @@
+{
+  "schema": "dgps4.p95.release-pipeline-preflight-refresh.v1",
+  "generated_utc": "2027-01-01T01:48:34Z",
+  "scope": "host-side pipeline tooling + versioned bundle-v2 reference verification; real full-mode final-runtime repack is NOT executed by this refresh",
+  "tool_sha256": {
+    "scripts/ps4/package_full.py": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+    "scripts/ps4/bundle_reference.py": "3f1bb0d92685e89222f382fd87fd65247088dfe80c309c77c2aeaf669dd5a0b1",
+    "scripts/ps4/release_split.py": "a64e8feba93decf8e94473f0fcaa2e0a010fe5b01302da381e3ed95af2d5cb06",
+    "scripts/ps4/build_pkg.py": "5ee7c4b53d2c563fabe01fdf7d28c642e93a36d97f41c7c8321bf771f5078c4a",
+    "scripts/ps4/ci/make_fixture_bundle.py": "9c4de55cc5173d77130036b23b0daf761793986342aadd9e6a12974e01dd998c"
+  },
+  "bundle_reference_verify": {
+    "rc": 0,
+    "ok": true,
+    "json": true
+  },
+  "tests": {
+    "bundle_reference_tests": {
+      "ran": 15,
+      "passed": 15,
+      "failures": 0,
+      "errors": 0,
+      "rc": 0,
+      "ok": true,
+      "tail": "test_create_reference_json_and_verify (test_bundle_reference.BundleReferenceTests.test_create_reference_json_and_verify) ... ok\ntest_create_reference_rejections_and_force (test_bundle_reference.BundleReferenceTests.test_create_reference_rejections_and_force) ... ok\ntest_package_full_accepts_versioned_reference (test_bundle_reference.BundleReferenceTests.test_package_full_accepts_versioned_reference) ... ok\ntest_package_full_legacy_pinned_v1_path_unchanged (test_bundle_reference.BundleReferenceTests.test_package_full_legacy_pinned_v1_path_unchanged) ... ok\ntest_package_full_rejects_candidate_mismatch_against_versioned_reference (test_bundle_reference.BundleReferenceTests.test_package_full_rejects_candidate_mismatch_against_versioned_reference) ... ok\ntest_reference_cli_create_and_verify (te..."
+    },
+    "release_split_tests": {
+      "ran": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "rc": 0,
+      "ok": true,
+      "tail": "test_default_chunk_and_limit (test_release_split.PartNamingTests.test_default_chunk_and_limit) ... ok\ntest_part_name (test_release_split.PartNamingTests.test_part_name) ... ok\ntest_part_suffix_sequence (test_release_split.PartNamingTests.test_part_suffix_sequence) ... ok\ntest_validate_chunk_size (test_release_split.PartNamingTests.test_validate_chunk_size) ... ok\ntest_cli_split_verify_join (test_release_split.ReleaseSplitRoundtripTests.test_cli_split_verify_join) ... ok\ntest_exact_multiple_chunk_count (test_release_split.ReleaseSplitRoundtripTests.test_exact_multiple_chunk_count) ... ok\ntest_join_rejects_output_inside_release_dir (test_release_split.ReleaseSplitRoundtripTests.test_join_rejects_output_inside_release_dir) ... ok\ntest_split_rejects_bad_pkg_magic_and_empty (test_release_split...."
+    }
+  },
+  "p30_reference": {
+    "rc": 0,
+    "ok": true,
+    "mode": "reference",
+    "checks_passed": 37,
+    "checks_total": 37,
+    "verdict": "PASS",
+    "duration_s": 0.093
+  },
+  "blockers": [],
+  "status": "PASS"
+}

@@ -1,16 +1,3 @@
-DOC CLAIM AUDIT (agent-8, p85 S5b) tree=9de56b1 docs=7
-verdict=BLOCKED_NOT_RELEASE_READY release_ready=False
-stale_claims=9 by_severity={'high': 4, 'medium': 5, 'low': 0}
-doc_64hex occ=61 matched_repo=17 unresolved=0
-register_artifacts_match=15/15 release_gaps_md_table_match=15/15
-links checked=391 missing=0
-signoff rows=12 statuses={'PENDING': 12} device_testing_rows=10 non_pending=0
-gap_register_checks=True base_commit_distance=52
-p_task_reports_on_tree=4 p_done_refs=78/85 missing=['p16', 'p20', 'p28', 'p29', 'p30', 'p32', 'p85']
-checks: all_audited_docs_present=PASS no_unresolved_64hex_hashes=PASS register_artifacts_all_match=PASS all_markdown_links_resolve=PASS signoff_12_gates_all_pending_consistent=PASS device_testing_on_console_all_pending=PASS gap_register_internally_consistent=PASS wave5_deliverables_merged_on_tree=FAIL
-blockers:
-  - WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (9de56b1); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.
-  - STALE_HIGH_DOC_CLAIMS: 4 high-severity stale/contradicted doc claims remain (see stale_claims.hits).
-  - OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.
-  - HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).
-wrote C:\dgps4-a2\repo\analysis\release_gate\final\doc_audit_agent8.json (40259 bytes sha256=d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786)
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe doc_claim_audit_agent8.py --repo-root . --out doc_audit_agent8.json --quiet
+
+[exit_code=0]

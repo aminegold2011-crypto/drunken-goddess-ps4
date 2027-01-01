@@ -77,6 +77,10 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+import packaging_lock as plock  # noqa: E402
+
 BUILD_PKG_SCRIPT = SCRIPT_DIR / "build_pkg.py"
 ICON_SCRIPT = SCRIPT_DIR / "ci" / "make_ps4_icon.py"
 FIXTURE_BUNDLE_SCRIPT = SCRIPT_DIR / "ci" / "make_fixture_bundle.py"
@@ -960,9 +964,57 @@ def _validate_extra_stage_path(stage_rel: str, *, what: str) -> str:
 
 
 def plan_extra_files(args: argparse.Namespace) -> list[dict]:
-    """Return extra (non-bundle) staged records: GNM .sb shaders + --extra-file(-list)."""
+    """Return extra (non-bundle) staged records.
+
+    Sources: a declared packaging lock (``--packaging-lock``, fail-closed
+    verification of every staged byte) plus optional additive ``--shader-dir``,
+    ``--extra-file`` and ``--extra-file-list`` inputs.
+    """
     records: list[dict] = []
     seen: dict[str, str] = {}
+
+    lock_raw = getattr(args, "packaging_lock", None)
+    if lock_raw:
+        if getattr(args, "mode", None) == "fixture":
+            raise PackageError("--packaging-lock is only valid in full mode")
+        lock_path = Path(lock_raw).expanduser().resolve()
+        lock_repo_root = (
+            Path(args.lock_repo_root).expanduser().resolve()
+            if getattr(args, "lock_repo_root", None)
+            else REPO_ROOT
+        )
+        bundle_raw = getattr(args, "bundle_dir", None)
+        bundle_root = Path(bundle_raw).expanduser().resolve() if bundle_raw else None
+        inputs_raw = getattr(args, "inputs_root", None)
+        inputs_root = Path(inputs_raw).expanduser().resolve() if inputs_raw else None
+        try:
+            summary = plock.verify_lock(
+                lock_path,
+                repo_root=lock_repo_root,
+                bundle_dir=bundle_root,
+                inputs_root=inputs_root,
+            )
+        except plock.LockError as exc:
+            raise PackageError(str(exc)) from exc
+        args._packaging_lock_summary = plock.public_summary(
+            summary, repo_root=lock_repo_root
+        )
+        locked = list(summary["shader_records"]) + list(summary["extra_records"])
+        for rec in locked:
+            rel = _validate_extra_stage_path(rec["path"], what="--packaging-lock")
+            if rel in seen:
+                raise PackageError(f"duplicate staged path {rel!r} in packaging lock")
+            seen[rel] = str(rec["source"])
+            records.append(
+                {
+                    "path": rel,
+                    "kind": rec["kind"],
+                    "bytes": rec["bytes"],
+                    "sha256": rec["sha256"],
+                    "source": Path(rec["source"]),
+                    "origin": rec.get("origin", "lock"),
+                }
+            )
 
     shader_dir_raw = getattr(args, "shader_dir", None)
     if shader_dir_raw:
@@ -1055,6 +1107,8 @@ def stage_extra_files(
             "bytes": rec["bytes"],
             "sha256": rec["sha256"],
         }
+        if rec.get("origin"):
+            entry["origin"] = rec["origin"]
         if not src.is_file():
             raise PackageError(f"extra staged payload missing: {src}")
         if src.stat().st_size != rec["bytes"]:
@@ -1501,6 +1555,7 @@ def build_report(
     extract_info: dict | None,
     fixture_summary: dict | None,
     extra_records: list[dict] | None = None,
+    packaging_lock: dict | None = None,
 ) -> dict:
     assets_total = sum(rec["bytes"] for rec in asset_records)
     extra_records = extra_records or []
@@ -1553,6 +1608,7 @@ def build_report(
             "file_count": len(staged_files) if staged_files is not None else None,
             "total_bytes": staged_total if staged_files is not None else None,
             "methods": stage_methods,
+            "packaging_lock": packaging_lock,
         },
         "package": package_info,
         "validation": {
@@ -1654,6 +1710,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--extra-file-list", default=None, metavar="TSV",
         help="TSV file with HOST<TAB>STAGE_REL lines appended to --extra-file",
+    )
+    parser.add_argument(
+        "--packaging-lock", default=None, metavar="JSON",
+        help="declared packaging-input lock (dg.ps4-packaging-lock/1) verified fail-closed",
+    )
+    parser.add_argument(
+        "--inputs-root", default=None, metavar="DIR",
+        help="external inputs root for lock entries with origin 'inputs' (baked font atlas pages)",
+    )
+    parser.add_argument(
+        "--lock-repo-root", default=None, metavar="DIR",
+        help="git checkout used for lock 'repo' origin files (default: this checkout)",
     )
     parser.add_argument("--out", required=True, help="artifact output dir (PKG, report, logs, GP4)")
     parser.add_argument(
@@ -1791,6 +1859,7 @@ def main(argv: list[str] | None = None) -> int:
                 extract_info=None,
                 fixture_summary=fixture_summary,
                 extra_records=planned_extras,
+                packaging_lock=getattr(args, "_packaging_lock_summary", None),
             )
             report_path = write_report(out_dir, report)
             print_summary(report, report_path)
@@ -1869,6 +1938,7 @@ def main(argv: list[str] | None = None) -> int:
             extract_info=extract_info,
             fixture_summary=fixture_summary,
             extra_records=staged_extras,
+            packaging_lock=getattr(args, "_packaging_lock_summary", None),
         )
         report_path = write_report(out_dir, report)
         print_summary(report, report_path)

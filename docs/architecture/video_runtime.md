@@ -45,19 +45,25 @@ The model mirrors the e10 output in `analysis/video/prepared_movies_manifest.jso
 - `PreparedVerifyInfo::noCtts` is tri-state: `-1` = null (not checked for
   preserved copies/remuxes), `0` = false, `1` = true.
 
-Committed manifest checked by the tests:
+Committed manifest checked by the tests (wave-5 uniform720 pin, refreshed
+2027-01-01):
 
-- 85 movies, schema `dgps4.prepared-movies.v1`, 165744 bytes,
-  SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`.
-- Pack digest `0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d`.
-- Actions: `copy=18`, `remux_faststart=1` (index 51,
-  `T_FAM_RULE_CUTIN.mp4`), `transcode=66`.
-- Categories: `Event=14`, `Fam=54`, `Logo=3`, `Player=14`; 84 output audio
-  tracks; resolutions `1280x720=66`, `1320x600=1`, `1920x1080=18`.
+- 85 movies, schema `dgps4.prepared-movies.v1`, policy `uniform720`, 292017
+  bytes, SHA-256 `370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f`.
+- Pack digest `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa`.
+- Actions: `transcode=85` (all outputs 1280x720 High@L4.0, 85 outputs,
+  output_bytes `118386369`); no copy/remux entries remain in the current
+  manifest.
+- Categories: `Event=14`, `Fam=54`, `Logo=3`, `Player=14`; 84 input audio
+  tracks; resolutions `1280x720=85`.
 - `summary.checks` counts: `probe_ok=85`, `faststart_ok=85`, `decode_ok=85`,
   `frames_ok=85`, `fps_ok=85`, `duration_ok=85`, `audio_ok=85`,
-  `no_ctts_ok=66` (zero-valued check counters are kept in the derived map so
+  `no_ctts_ok=85` (zero-valued check counters are kept in the derived map so
   compact manifests compare equal too).
+- Historical e10 `action` manifest (`165744` bytes, SHA-256
+  `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`, pack
+  digest `0ad3fad8...`, 18 copy / 1 remux / 66 transcode, 376,766,973 B) is
+  superseded by the uniform720 manifest above.
 
 Validation (`validatePreparedMovieManifest` / `parsePreparedMovieManifest` /
 `loadPreparedMovieManifest`) checks schema, `index` contiguity and uniqueness,

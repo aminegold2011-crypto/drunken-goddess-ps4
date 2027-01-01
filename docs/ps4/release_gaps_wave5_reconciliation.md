@@ -28,8 +28,8 @@
 | Baseline file | Bytes | SHA-256 | Pin status |
 | --- | ---: | --- | --- |
 | `analysis/release_gaps.json` | 74360 | `d49d1d5cb1fc39daf3bca180ff1723c3e09a84a91dcee4295702af4cc7494b03` | match |
-| `docs/RELEASE_GAPS.md` | 150047 | `8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06` | match |
-| `docs/ps4/release_signoff.md` | 14962 | `51a2934c25967dd5d8858ea5f0f61b80b8ccaa29b22cb0fa0ecf0a0124816b15` | match |
+| `docs/RELEASE_GAPS.md` | 83018 | `3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a` | match |
+| `docs/ps4/release_signoff.md` | 14840 | `159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696` | match |
 | `tools/ci/check_release_gaps.py` | 26350 | `cbbb2ad82ec223aeb8dd988b1b0a84177bc22d21433eb690ebc594bfde2edf49` | match |
 
 ## 3. Disposition vocabulary and counts
@@ -348,8 +348,8 @@ Evidence tasks: `p82`, `p36`, `p31`, `p29`, `p68`, `p81`, `p34`. Counts: `resolv
   - 66 register items reconcile to 9 resolved_on_branch (branch-only), 37 partially_addressed_on_branch, 7 verified_documented_limitation, 6 hardware_pending, 7 still_open; 8 top blockers: 6 partially addressed, 1 hardware_pending, 1 still_open, 0 resolved.
   - p30 release is published at snapshot but not finalized in git: both GitHub v2 releases listed all expected assets at snapshot (ps4-fake-pkg-v2.0 7/7 assets, 2574936406 B; bundle-uniform720-v2 102/102 assets, 2564463802 B, exact payload+metadata arithmetic); p30 is still claimed/unmerged with no reports/tasks/p30.md on branch; remote asset hashes were not re-downloaded by agent-11; hosted build-ps4.yml jobs were not observed.
 - Component evidence hashes:
-  - `release_gaps_wave5_evidence_agent11.json` sha256 `14f3d48b5fb05301df209e29d2462052ece111df60245fe7e4c9134935e0ddf0`
-  - `release_gaps_wave5_agent11.json` sha256 `9ed09ed0a632800cd71fa7f87c76e40281a31b0726d6c4744af1995a0a6657a4`
+  - `release_gaps_wave5_evidence_agent11.json` sha256 `90b327d90d1cba0347fc7e837daa0243eda94b55f29535681e76c244562e4304`
+  - `release_gaps_wave5_agent11.json` sha256 `890273b8807f99cd563ad6a60f8f4c78ab785a7da0c391190206521505b4e957`
 - Owner assembly: copy `id`/`status`/`summary`/`blockers`/`evidence`/`details` from
   `analysis/release_gate/docs_claims_agent11.json` into `analysis/release_gate/final/components.json`, place the three JSON files
   (`release_gaps_wave5_evidence_agent11.json`, `release_gaps_wave5_agent11.json`, `docs_claims_agent11.json`)

@@ -42,7 +42,7 @@
     {
       "name": "render_archive_present",
       "ok": true,
-      "detail": "282824 B sha256=b2b14ec62234eeab419fcf0f3965575461d71592624292d9e8d2007363845b5d"
+      "detail": "332436 B sha256=52a726a248d57a51f16d3421dadebd58bd6aa1c1a95dec7bc96edffe4ebc11c0"
     },
     {
       "name": "render_archive_contains_software_backend_object",
@@ -52,7 +52,7 @@
     {
       "name": "render_source_sha256_recorded",
       "ok": true,
-      "detail": "src/render/software_backend.cpp sha256=80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc"
+      "detail": "src/render/software_backend.cpp sha256=7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8"
     },
     {
       "name": "p81_sample_build_evidence_ok",
@@ -67,14 +67,14 @@
   ],
   "source": {
     "path": "src/render/software_backend.cpp",
-    "bytes": 33475,
-    "sha256": "80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc"
+    "bytes": 33526,
+    "sha256": "7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8"
   },
   "render_build": {
     "source_dir": "C:/dgps4-a5/repo",
     "cmake_build_type": "Release",
     "cxx_compiler": "C:/Program Files/LLVM/bin/clang++.exe",
-    "ps4_toolchain": "C:/dgps4-a5/work-p34/openorbis/OpenOrbis/PS4Toolchain",
+    "ps4_toolchain": "D:/fix11/a22/openorbis/OpenOrbis/PS4Toolchain",
     "dg_render_ps4_gnm": "OFF"
   },
   "compile_compile_flags": {
@@ -85,7 +85,7 @@
     "defines_ndebug": true,
     "ps4_clang_driver": true
   },
-  "compile_entry_directory": "C:/dgps4-a5/work-p34/build-p34-ps4-render",
+  "compile_entry_directory": "D:/fix11/p34/build-p34-ps4-render",
   "render_artifacts": {
     "software_backend_object": {
       "magic": "\\x7fELF",
@@ -95,8 +95,8 @@
       "type_name": "REL",
       "machine": 62,
       "machine_name": "X86-64",
-      "bytes": 67536,
-      "sha256": "b90e5f0a13444f544a34a1b2e7326bab78f127105806fe025382c23c9d0aef64",
+      "bytes": 69368,
+      "sha256": "a0806819063aac1063cd8c42b46b48485150ad3dd48132ab785995cd38a6abba",
       "kind": "elf",
       "relative_path": "src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj"
     },
@@ -105,8 +105,8 @@
       "magic": "!<arch>",
       "magic_ok": true,
       "contains_software_backend_object": true,
-      "bytes": 282824,
-      "sha256": "b2b14ec62234eeab419fcf0f3965575461d71592624292d9e8d2007363845b5d",
+      "bytes": 332436,
+      "sha256": "52a726a248d57a51f16d3421dadebd58bd6aa1c1a95dec7bc96edffe4ebc11c0",
       "relative_path": "lib/libdg_render.a"
     }
   },
