@@ -27,6 +27,8 @@ set(DG_SAVE_SOURCES
 )
 
 set(DG_SAVE_BCS_FIXTURE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+# Capture-derived fixtures (not produced by tools/save/gen_bcs_fixtures.py).
+set(DG_SAVE_BCS_LIVE_FIXTURE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tests/live_fixtures")
 
 set(DG_SAVE_WARNINGS)
 if(MSVC)
@@ -85,7 +87,8 @@ if(DG_SAVE_BUILD_TESTS)
   target_compile_features(dg_save_bcs_tests PRIVATE cxx_std_17)
   target_compile_options(dg_save_bcs_tests PRIVATE ${DG_SAVE_WARNINGS})
   target_compile_definitions(dg_save_bcs_tests PRIVATE
-    DG_SAVE_FIXTURE_DIR="${DG_SAVE_BCS_FIXTURE_DIR}")
+    DG_SAVE_FIXTURE_DIR="${DG_SAVE_BCS_FIXTURE_DIR}"
+    DG_SAVE_LIVE_FIXTURE_DIR="${DG_SAVE_BCS_LIVE_FIXTURE_DIR}")
   if(WIN32)
     target_compile_definitions(dg_save_bcs_tests PRIVATE _CRT_SECURE_NO_WARNINGS)
   endif()
@@ -97,7 +100,8 @@ if(DG_SAVE_BUILD_TESTS)
   target_compile_options(dg_save_bcs_tests_ps4sim PRIVATE ${DG_SAVE_WARNINGS})
   target_compile_definitions(dg_save_bcs_tests_ps4sim PRIVATE
     DG_PLATFORM_PS4=1
-    DG_SAVE_FIXTURE_DIR="${DG_SAVE_BCS_FIXTURE_DIR}")
+    DG_SAVE_FIXTURE_DIR="${DG_SAVE_BCS_FIXTURE_DIR}"
+    DG_SAVE_LIVE_FIXTURE_DIR="${DG_SAVE_BCS_LIVE_FIXTURE_DIR}")
   if(WIN32)
     target_compile_definitions(dg_save_bcs_tests_ps4sim PRIVATE _CRT_SECURE_NO_WARNINGS)
   endif()

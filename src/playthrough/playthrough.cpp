@@ -1304,9 +1304,31 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
         return fail("bcs_game_user_settings_from_ini: " +
                     loaded_settings.error().message);
     }
-    if (!ini_unknown_keys.empty()) {
-        return fail("GameUserSettings.ini roundtrip has unexpected keys: " +
-                    ini_unknown_keys.front());
+    // Fresh GameUserSettings.ini reproduces the observed original layout
+    // (;METADATA, ScalabilityGroups, 16 BCS + 42 inherited keys, subsystem).
+    // The inherited keys are reported as unknown by the typed reader and must
+    // stay intact, so verify the full document round-trips byte-exact.
+    {
+        dg::save::IniDocument expected_ini;
+        expected_ini.newline = "\r\n";
+        const dg::save::Result<void> expected_applied =
+            dg::save::apply_bcs_game_user_settings_to_ini(expected_ini, settings, true);
+        if (!expected_applied.ok()) {
+            return fail("fresh GameUserSettings.ini build failed: " +
+                        expected_applied.error().message);
+        }
+        const dg::save::Result<std::string> expected_ini_bytes =
+            dg::save::serialize_ini_document(expected_ini);
+        if (!expected_ini_bytes.ok() ||
+            expected_ini_bytes.value() != settings_disk_bytes) {
+            return fail("GameUserSettings.ini roundtrip differs from the fresh "
+                        "original layout");
+        }
+        if (ini_unknown_keys.size() != 42) {
+            return fail("GameUserSettings.ini roundtrip expected 42 inherited "
+                        "UGameUserSettings keys, got " +
+                        std::to_string(ini_unknown_keys.size()));
+        }
     }
     if (loaded_profile_file.value().game != profile_file.game ||
         loaded_system_file.value().data != system_file.data ||

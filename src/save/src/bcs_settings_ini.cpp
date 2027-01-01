@@ -176,9 +176,49 @@ std::string format_float_six(float value) {
     return std::string(buffer);
 }
 
+std::string format_float_g(float value) {
+    char buffer[64];
+    std::snprintf(buffer, sizeof(buffer), "%.6g", static_cast<double>(value));
+    return std::string(buffer);
+}
+
 std::string format_int_point(int32_t x, int32_t y) {
     return "(X=" + std::to_string(x) + ",Y=" + std::to_string(y) + ")";
 }
+
+// The 16 BCS_GameUserSettings keys observed in the original Windows INI, in
+// observed order.  Returns false for an invalid enum value.
+bool build_observed_bcs_values(
+    const BcsGameUserSettings& settings,
+    std::vector<std::pair<std::string, std::string>>* out) {
+    const char* text_speed = bcs_text_speed_ini_value(settings.text_speed_type);
+    if (text_speed == nullptr) return false;
+    *out = {
+        {"TextSpeedType", text_speed},
+        {"SoundVolumeMaster", std::to_string(settings.sound_volume_master)},
+        {"SoundVolumeBGM", std::to_string(settings.sound_volume_bgm)},
+        {"SoundVolumeSE", std::to_string(settings.sound_volume_se)},
+        {"SoundVolumeVoice", std::to_string(settings.sound_volume_voice)},
+        {"LookSensitivityMouse", std::to_string(settings.look_sensitivity_mouse)},
+        {"LookSensitivityGamepad", std::to_string(settings.look_sensitivity_gamepad)},
+        {"bSpecialScreenEffect", settings.special_screen_effect ? "True" : "False"},
+        {"SearchFieldOfView", std::to_string(settings.search_field_of_view)},
+        {"SearchMoveSpeedPercent", std::to_string(settings.search_move_speed_percent)},
+        {"bInvertLookYMouse", settings.invert_look_y_mouse ? "True" : "False"},
+        {"bInvertLookYGamepad", settings.invert_look_y_gamepad ? "True" : "False"},
+        {"MoveKeyPreset", settings.move_key_preset},
+        {"BorderlessRenderResolution",
+         format_int_point(settings.borderless_render_resolution_x,
+                          settings.borderless_render_resolution_y)},
+        {"bBacchusDefaultsApplied", settings.bacchus_defaults_applied ? "True" : "False"},
+        {"bMoveKeyPresetInitialized",
+         settings.move_key_preset_initialized ? "True" : "False"},
+    };
+    return true;
+}
+
+constexpr const char* kEngineUserSettingsSection = "/Script/Engine.GameUserSettings";
+constexpr const char* kSubsystemSection = "/Script/Bacchus.BCS_UserSettingsSubsystem";
 
 }  // namespace
 
@@ -496,10 +536,200 @@ Result<BcsGameUserSettings> bcs_game_user_settings_from_ini(
     return Result<BcsGameUserSettings>::success(std::move(settings));
 }
 
+Result<void> write_fresh_bcs_game_user_settings_ini(
+    IniDocument& document, const BcsGameUserSettings& settings,
+    const FreshSettingsIniRuntime* runtime) {
+    if (!document.lines.empty()) {
+        return Result<void>::failure(
+            ErrorCode::ValidationFailed,
+            "fresh GameUserSettings.ini writer requires an empty document");
+    }
+    std::vector<std::pair<std::string, std::string>> observed_keys;
+    if (!build_observed_bcs_values(settings, &observed_keys)) {
+        return Result<void>::failure(ErrorCode::ValidationFailed,
+                                     "invalid BcsTextSpeedType value");
+    }
+    const FreshSettingsIniRuntime rt = runtime != nullptr ? *runtime
+                                                          : FreshSettingsIniRuntime{};
+    const std::string eol = "\r\n";
+    std::vector<IniLine> out;
+
+    auto add_comment = [&](const char* text) {
+        IniLine line;
+        line.kind = IniLine::Kind::Comment;
+        line.raw = text;
+        line.eol = eol;
+        out.push_back(std::move(line));
+    };
+    auto add_section = [&](const char* name) {
+        IniLine line;
+        line.kind = IniLine::Kind::Section;
+        line.raw = std::string("[") + name + "]";
+        line.name = name;
+        line.eol = eol;
+        out.push_back(std::move(line));
+    };
+    auto add_blank = [&]() {
+        IniLine line;
+        line.kind = IniLine::Kind::Blank;
+        line.raw.clear();
+        line.eol = eol;
+        out.push_back(std::move(line));
+    };
+    auto add_key = [&](const char* key, const std::string& value) {
+        IniLine line;
+        line.kind = IniLine::Kind::KeyValue;
+        line.name = key;
+        line.value = value;
+        line.raw = std::string(key) + "=" + value;
+        line.eol = eol;
+        out.push_back(std::move(line));
+    };
+    auto finite = [](float value) { return std::isfinite(value); };
+    auto text_ok = [](const std::string& value) {
+        return !contains_newline(value);
+    };
+
+    // Validate runtime values up front so a bad input never produces a
+    // partially filled document.
+    const char* runtime_error = nullptr;
+    const float sg_floats[] = {rt.sg_resolution_quality};
+    const float floats6[] = {
+        rt.frame_rate_limit,
+        rt.dynamic_resolution_frame_target,
+        rt.last_recommended_screen_width,
+        rt.last_recommended_screen_height,
+        rt.last_cpu_benchmark_result,
+        rt.last_gpu_benchmark_result,
+        rt.last_gpu_benchmark_multiplier,
+        rt.hdr_paper_white_nits,
+        rt.hdr_ui_luminance_nits,
+    };
+    for (float value : sg_floats) {
+        if (!finite(value)) runtime_error = "non-finite scalability float";
+    }
+    for (float value : floats6) {
+        if (!finite(value)) runtime_error = "non-finite runtime float";
+    }
+    for (float value : rt.last_cpu_benchmark_steps) {
+        if (!finite(value)) runtime_error = "non-finite CPU benchmark step";
+    }
+    for (float value : rt.last_gpu_benchmark_steps) {
+        if (!finite(value)) runtime_error = "non-finite GPU benchmark step";
+    }
+    if (!text_ok(rt.display_id) || !text_ok(rt.last_user_confirmed_display_id) ||
+        !text_ok(rt.last_window_title)) {
+        runtime_error = "runtime string contains a newline";
+    }
+    if (runtime_error != nullptr) {
+        return Result<void>::failure(ErrorCode::ValidationFailed, runtime_error);
+    }
+
+    add_comment(";METADATA=(Diff=true, UseCommands=true)");
+
+    add_section(kBcsScalabilityGroupsIniSection);
+    add_key("sg.ResolutionQuality", format_float_g(rt.sg_resolution_quality));
+    add_key("sg.ViewDistanceQuality", std::to_string(rt.sg_view_distance_quality));
+    add_key("sg.AntiAliasingQuality", std::to_string(rt.sg_anti_aliasing_quality));
+    add_key("sg.ShadowQuality", std::to_string(rt.sg_shadow_quality));
+    add_key("sg.GlobalIlluminationQuality",
+            std::to_string(rt.sg_global_illumination_quality));
+    add_key("sg.ReflectionQuality", std::to_string(rt.sg_reflection_quality));
+    add_key("sg.PostProcessQuality", std::to_string(rt.sg_post_process_quality));
+    add_key("sg.TextureQuality", std::to_string(rt.sg_texture_quality));
+    add_key("sg.EffectsQuality", std::to_string(rt.sg_effects_quality));
+    add_key("sg.FoliageQuality", std::to_string(rt.sg_foliage_quality));
+    add_key("sg.ShadingQuality", std::to_string(rt.sg_shading_quality));
+    add_key("sg.LandscapeQuality", std::to_string(rt.sg_landscape_quality));
+    add_blank();
+
+    add_section(kBcsGameUserSettingsIniSection);
+    for (const auto& entry : observed_keys) {
+        add_key(entry.first.c_str(), entry.second);
+    }
+    add_key("bUseVSync", rt.use_vsync ? "True" : "False");
+    add_key("bUseDynamicResolution", rt.use_dynamic_resolution ? "True" : "False");
+    add_key("ResolutionSizeX", std::to_string(rt.resolution_size_x));
+    add_key("ResolutionSizeY", std::to_string(rt.resolution_size_y));
+    add_key("LastUserConfirmedResolutionSizeX",
+            std::to_string(rt.last_user_confirmed_resolution_size_x));
+    add_key("LastUserConfirmedResolutionSizeY",
+            std::to_string(rt.last_user_confirmed_resolution_size_y));
+    add_key("FullscreenMode", std::to_string(rt.fullscreen_mode));
+    add_key("LastConfirmedFullscreenMode",
+            std::to_string(rt.last_confirmed_fullscreen_mode));
+    add_key("PreferredFullscreenMode",
+            std::to_string(rt.preferred_fullscreen_mode));
+    add_key("DisplayID", rt.display_id);
+    add_key("DisplayIndex", std::to_string(rt.display_index));
+    add_key("LastUserConfirmedDisplayID", rt.last_user_confirmed_display_id);
+    add_key("LastUserConfirmedDisplayIndex",
+            std::to_string(rt.last_user_confirmed_display_index));
+    add_key("Version", "5");
+    add_key("AudioQualityLevel", "0");
+    add_key("LastConfirmedAudioQualityLevel", "0");
+    add_key("FrameRateLimit", format_float_six(rt.frame_rate_limit));
+    add_key("DynamicResolutionFrameTarget",
+            format_float_six(rt.dynamic_resolution_frame_target));
+    add_key("DesiredScreenWidth", std::to_string(rt.desired_screen_width));
+    add_key("DesiredScreenHeight", std::to_string(rt.desired_screen_height));
+    add_key("LastUserConfirmedDesiredScreenWidth",
+            std::to_string(rt.last_user_confirmed_desired_screen_width));
+    add_key("LastUserConfirmedDesiredScreenHeight",
+            std::to_string(rt.last_user_confirmed_desired_screen_height));
+    add_key("LastRecommendedScreenWidth",
+            format_float_six(rt.last_recommended_screen_width));
+    add_key("LastRecommendedScreenHeight",
+            format_float_six(rt.last_recommended_screen_height));
+    add_key("LastCPUBenchmarkResult",
+            format_float_six(rt.last_cpu_benchmark_result));
+    add_key("LastGPUBenchmarkResult",
+            format_float_six(rt.last_gpu_benchmark_result));
+    for (float step : rt.last_cpu_benchmark_steps) {
+        add_key("LastCPUBenchmarkSteps", format_float_six(step));
+    }
+    for (float step : rt.last_gpu_benchmark_steps) {
+        add_key("LastGPUBenchmarkSteps", format_float_six(step));
+    }
+    add_key("LastGPUBenchmarkMultiplier",
+            format_float_six(rt.last_gpu_benchmark_multiplier));
+    add_key("bUseHDRDisplayOutput", rt.use_hdr_display_output ? "True" : "False");
+    add_key("bUseHDRDisplayCalibration",
+            rt.use_hdr_display_calibration ? "True" : "False");
+    add_key("HDRDisplayOutputNits", std::to_string(rt.hdr_display_output_nits));
+    add_key("HDRPaperWhiteNits", format_float_six(rt.hdr_paper_white_nits));
+    add_key("HDRUILuminanceNits", format_float_six(rt.hdr_ui_luminance_nits));
+    add_key("bIsHDRUILuminanceSeparate",
+            rt.is_hdr_ui_luminance_separate ? "True" : "False");
+    add_blank();
+
+    add_section(kEngineUserSettingsSection);
+    add_key("bUseDesiredScreenHeight",
+            rt.use_desired_screen_height ? "True" : "False");
+    add_blank();
+
+    add_section(kSubsystemSection);
+    add_key("LastWindowTitle", rt.last_window_title);
+    add_blank();
+
+    document.newline = eol;
+    document.lines = std::move(out);
+    return Result<void>::success();
+}
+
 Result<void> apply_bcs_game_user_settings_to_ini(IniDocument& document,
                                                  const BcsGameUserSettings& settings,
-                                                 bool create_if_missing) {
+                                                 bool create_if_missing,
+                                                 const FreshSettingsIniRuntime* runtime) {
     const std::string section = kBcsGameUserSettingsIniSection;
+    if (document.lines.empty()) {
+        if (!create_if_missing) {
+            return Result<void>::failure(ErrorCode::NotFound,
+                                         std::string("INI section [") + section +
+                                             "] is missing");
+        }
+        return write_fresh_bcs_game_user_settings_ini(document, settings, runtime);
+    }
     const char* text_speed = bcs_text_speed_ini_value(settings.text_speed_type);
     if (text_speed == nullptr) {
         return Result<void>::failure(ErrorCode::ValidationFailed,

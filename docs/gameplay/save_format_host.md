@@ -403,14 +403,35 @@ Rules:
   `ValidationFailed` naming the key. Keys in the section outside the 18 BCS
   properties (e.g. the two GVAS-only keys or a forward field) are reported in
   `unknown_keys` and left untouched in the document.
-* Writing (`apply_bcs_game_user_settings_to_ini`): updates/adds the 16 observed
-  keys in the order above inside the existing section; if the section is absent
-  and `create_if_missing=true`, appends it with those 16 keys. Inherited engine
-  keys (`ResolutionSizeX/Y`, `FullscreenMode`, etc.), `[ScalabilityGroups]`,
+* Writing (`apply_bcs_game_user_settings_to_ini`): on an **empty** document
+  with `create_if_missing=true` it emits the observed fresh-install layout via
+  `write_fresh_bcs_game_user_settings_ini`: `;METADATA`, `[ScalabilityGroups]`
+  (12 keys), `[/Script/Bacchus.BCS_GameUserSettings]` (16 BCS keys + 42
+  inherited `UGameUserSettings` keys incl. repeated benchmark step keys),
+  `[/Script/Engine.GameUserSettings]` (1 key),
+  `[/Script/Bacchus.BCS_UserSettingsSubsystem]` (1 key), all CRLF with a
+  trailing blank line (81 lines, 72 key lines). Machine/run-derived values come
+  from the optional `FreshSettingsIniRuntime*` (neutral defaults when null);
+  `write_fresh_settings_ini` (Python) / `write_fresh_bcs_game_user_settings_ini`
+  (C++) refuse a non-empty document with `ValidationFailed`. On a **non-empty**
+  document it updates/adds the 16 observed keys in the order above inside the
+  existing section; if the section is absent and `create_if_missing=true`,
+  appends it with those 16 keys. Inherited engine keys (`ResolutionSizeX/Y`,
+  `FullscreenMode`, etc.), `[ScalabilityGroups]`,
   `[/Script/Engine.GameUserSettings]`, `[/Script/Bacchus.BCS_UserSettingsSubsystem]`,
   comments and all other lines stay untouched. `DialogueTextSpeedScale` and
   `bDialogueIgnoreUserTextSpeed` are written **only** if the INI already
   contains them (they are absent from the observed original file).
+* The typed reader reports every unknown key line in file order (repeated
+  `LastCPUBenchmarkSteps`/`LastGPUBenchmarkSteps` each count: 42 entries on a
+  fresh document, 35 distinct names) and keeps the first occurrence for
+  duplicate BCS keys (matching the C++ reader).
+* Live original Windows boot captures: boot1 2232 B sha256 `270902ab...`,
+  boot2 `5065f731...`, boot3 2231 B `b81a52d1...` (all 4 sections / 72 keys /
+  81 CRLF lines / trailing blank; boot1/2/3 differ only in the 11 benchmark
+  lines). The runtime-parameterized fresh writer reproduces all three
+  byte-exact; the neutral default output is 2197 B sha256
+  `a7f18248760456c8c66a95d2f9884d6f8e347dc69bdf029bad20c2c9122c509e`.
 * The committed `game_user_settings.ini` fixture (1386 B, 51 lines, CRLF) is a
   synthetic document mirroring the observed section/key layout, including
   `[ScalabilityGroups]` and the other sections, with non-default test values
@@ -464,7 +485,11 @@ Result<IniDocument> IniDocument::parse(std::string_view bytes);
 Result<BcsGameUserSettings> bcs_game_user_settings_from_ini(
     const IniDocument&, std::vector<std::string>* unknown_keys = nullptr);
 Result<void> apply_bcs_game_user_settings_to_ini(
-    IniDocument&, const BcsGameUserSettings&, bool create_if_missing = true);
+    IniDocument&, const BcsGameUserSettings&, bool create_if_missing = true,
+    const FreshSettingsIniRuntime* runtime = nullptr);
+Result<void> write_fresh_bcs_game_user_settings_ini(
+    IniDocument&, const BcsGameUserSettings&,
+    const FreshSettingsIniRuntime* runtime = nullptr);
 
 // Paths
 BcsPaths default_bcs_paths();
@@ -486,7 +511,11 @@ normalization (`.gitattributes`: `src/save/tests/fixtures/** -text`). They
 contain no real user data. `python tools/save/gen_bcs_fixtures.py --write`
 regenerates them deterministically using only the Python standard library, and
 `--check` verifies bytes and pinned SHA-256/size against `EXPECTED` (14 fixtures,
-0 failures at delivery).
+0 failures at delivery). In addition, `src/save/tests/live_fixtures/` holds
+capture-derived fixtures excluded from that generator: `game_user_settings_fresh_live.ini`
+(2,232 B, sha256 `270902ab...`, the live original Windows boot1
+`GameUserSettings.ini`; also exempted from text normalization in
+`.gitattributes`).
 
 | Fixture | Bytes | Layer | Provenance | SHA-256 |
 |---|---:|---|---|---|

@@ -8,6 +8,7 @@ tests/fixtures/** -text
 tests/text/fixtures/** -text
 tests/gameplay/save_vectors/** -text
 src/save/tests/fixtures/** -text
+src/save/tests/live_fixtures/** -text
 *.dgpack -text
 
 # Generated JSON data carries committed sha256 hashes; normalize to LF on every

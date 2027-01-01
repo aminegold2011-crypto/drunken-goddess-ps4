@@ -1245,6 +1245,228 @@ class IniTests(unittest.TestCase):
         self.assertEqual(cm.exception.code, "VALIDATION_FAILED")
 
 
+# Observed live-original boot1 values for the BCS section (identical in the
+# three live Windows captures boot1/boot2/boot3).
+CAPTURED_FRESH_VALUES = {
+    "TextSpeedType": "Normal",
+    "SoundVolumeMaster": 100,
+    "SoundVolumeBGM": 100,
+    "SoundVolumeSE": 100,
+    "SoundVolumeVoice": 100,
+    "LookSensitivityMouse": 3,
+    "LookSensitivityGamepad": 3,
+    "bSpecialScreenEffect": True,
+    "SearchFieldOfView": 80,
+    "SearchMoveSpeedPercent": 100,
+    "bInvertLookYMouse": False,
+    "bInvertLookYGamepad": False,
+    "MoveKeyPreset": "WASD",
+    "BorderlessRenderResolution": (960, 720),
+    "bBacchusDefaultsApplied": True,
+    "bMoveKeyPresetInitialized": True,
+}
+
+# Machine/run-derived values observed identically in the three live captures
+# except the 11 benchmark lines (overridden per capture below).
+CAPTURED_FRESH_RUNTIME = dict(
+    sg_resolution_quality=93.75,
+    sg_effects_quality=3,
+    fullscreen_mode=1,
+    last_confirmed_fullscreen_mode=1,
+    preferred_fullscreen_mode=1,
+    resolution_size_x=960,
+    resolution_size_y=540,
+    last_user_confirmed_resolution_size_x=960,
+    last_user_confirmed_resolution_size_y=540,
+    frame_rate_limit=30.0,
+    desired_screen_width=1280,
+    desired_screen_height=720,
+    last_user_confirmed_desired_screen_width=1280,
+    last_user_confirmed_desired_screen_height=720,
+)
+
+# name -> (expected byte length, sha256, benchmark overrides)
+LIVE_CAPTURE_FRESH_INI = {
+    "boot1_first_launch": (
+        2232,
+        "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+        dict(
+            last_cpu_benchmark_result=163.497223,
+            last_gpu_benchmark_result=3.637414,
+            last_cpu_benchmark_steps=(166.659622, 161.388962),
+            last_gpu_benchmark_steps=(1.632271, 1.485639, 1.126598, 2.019072,
+                                      10.963841, 6.744454, 10.038966),
+        ),
+    ),
+    "boot2_after_lang_select": (
+        2232,
+        "5065f73111b54faec7013aed752316384ece6a7df82901fdc1427ee2b1ddd880",
+        dict(
+            last_cpu_benchmark_result=159.260788,
+            last_gpu_benchmark_result=3.614159,
+            last_cpu_benchmark_steps=(159.419937, 159.154678),
+            last_gpu_benchmark_steps=(1.606061, 1.484330, 1.111508, 2.000011,
+                                      10.927946, 6.702205, 10.025738),
+        ),
+    ),
+    "boot3_after_new_game_flow": (
+        2231,
+        "b81a52d14c50e6522c9b6306cb38aae427f4ed06bbe24c5a00b3982704bddfbe",
+        dict(
+            last_cpu_benchmark_result=162.091415,
+            last_gpu_benchmark_result=3.591397,
+            last_cpu_benchmark_steps=(165.323944, 159.936386),
+            last_gpu_benchmark_steps=(1.581805, 1.472386, 1.104262, 1.976104,
+                                      10.907482, 6.633897, 9.947315),
+        ),
+    ),
+}
+
+
+class FreshSettingsIniWriterTests(unittest.TestCase):
+    def test_fresh_document_structure_neutral_defaults(self):
+        values = {name: C.clone_default(default) for name, _, default in C.SCHEMA_SETTINGS.fields}
+        data = C.fresh_settings_ini_bytes(values)
+        doc = C.IniDocument.parse(data)
+        self.assertEqual(doc.section_names(), [
+            "ScalabilityGroups", "/Script/Bacchus.BCS_GameUserSettings",
+            "/Script/Engine.GameUserSettings", "/Script/Bacchus.BCS_UserSettingsSubsystem"])
+        self.assertTrue(data.startswith(b";METADATA=(Diff=true, UseCommands=true)\r\n"))
+        self.assertTrue(data.endswith(b"\r\n\r\n"))
+        lines = data.decode("utf-8").split("\r\n")
+        self.assertEqual(len(lines), 82)  # 81 CRLF lines + empty tail after final CRLF
+        self.assertTrue(all(line.eol == "\r\n" for line in doc.lines))
+        self.assertEqual(len(doc.lines), 81)
+        keys = [line for line in doc.lines if line.kind == "key"]
+        self.assertEqual(len(keys), 72)
+        self.assertEqual(len(doc.keys("ScalabilityGroups")), 12)
+        # 16 observed + 42 inherited key lines (51 distinct names: benchmark
+        # step keys repeat, 2x CPU steps and 7x GPU steps).
+        self.assertEqual(len(doc.keys(C.INI_SETTINGS_SECTION_NAME)), 51)
+        self.assertEqual(doc.keys("/Script/Engine.GameUserSettings"),
+                         ["bUseDesiredScreenHeight"])
+        self.assertEqual(doc.keys("/Script/Bacchus.BCS_UserSettingsSubsystem"),
+                         ["LastWindowTitle"])
+        # Neutral runtime defaults (no captured benchmark/display data).
+        self.assertEqual(doc.get("ScalabilityGroups", "sg.ResolutionQuality"), "0")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "ResolutionSizeX"), "0")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "FullscreenMode"), "0")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "FrameRateLimit"), "0.000000")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "Version"), "5")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "AudioQualityLevel"), "0")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "LastCPUBenchmarkSteps"),
+                         "0.000000")
+        repeated = [line.key for line in keys
+                    if line.key in ("LastCPUBenchmarkSteps", "LastGPUBenchmarkSteps")]
+        self.assertEqual(repeated, ["LastCPUBenchmarkSteps"] * 2 +
+                         ["LastGPUBenchmarkSteps"] * 7)
+        # Typed round-trip: class defaults preserved, including (0,0).
+        values2, unknown = C.settings_from_ini(doc)
+        self.assertEqual(values2, values)
+        self.assertEqual(unknown.count("LastCPUBenchmarkSteps"), 2)
+        self.assertEqual(unknown.count("LastGPUBenchmarkSteps"), 7)
+        self.assertEqual(len(unknown), 42)
+
+    def test_empty_document_apply_emits_fresh_original_layout(self):
+        values = {name: C.clone_default(default) for name, _, default in C.SCHEMA_SETTINGS.fields}
+        doc = C.IniDocument([])
+        C.apply_settings_to_ini(doc, values)
+        out = doc.serialize()
+        self.assertEqual(len([line for line in doc.lines if line.kind == "key"]), 72)
+        self.assertEqual(len(doc.section_names()), 4)
+        self.assertTrue(out.startswith(b";METADATA="))
+        self.assertEqual(out, C.fresh_settings_ini_bytes(values))
+        # create_if_missing=False leaves an empty document untouched.
+        empty = C.IniDocument([])
+        C.apply_settings_to_ini(empty, values, create_if_missing=False)
+        self.assertEqual(empty.serialize(), b"")
+        # Explicit fresh writer refuses a non-empty document.
+        nonempty = C.IniDocument.parse(b"[A]\r\nk=v\r\n")
+        with self.assertRaises(C.CodecError) as cm:
+            C.write_fresh_settings_ini(nonempty, values)
+        self.assertEqual(cm.exception.code, "VALIDATION_FAILED")
+
+    def test_live_captures_reproduced_byte_exact(self):
+        for name, (size, expected_sha, bench) in LIVE_CAPTURE_FRESH_INI.items():
+            with self.subTest(capture=name):
+                runtime = C.FreshSettingsIniRuntime(**CAPTURED_FRESH_RUNTIME, **bench)
+                data = C.fresh_settings_ini_bytes(CAPTURED_FRESH_VALUES, runtime)
+                self.assertEqual(len(data), size)
+                self.assertEqual(hashlib.sha256(data).hexdigest(), expected_sha)
+                parsed = C.IniDocument.parse(data)
+                self.assertEqual(parsed.serialize(), data)
+                self.assertTrue(data.startswith(b";METADATA=(Diff=true, UseCommands=true)\r\n"))
+                self.assertEqual(len(parsed.lines), 81)
+                self.assertEqual(len(parsed.section_names()), 4)
+                self.assertEqual(sum(1 for line in parsed.lines if line.kind == "key"), 72)
+                self.assertEqual(parsed.get(C.INI_SETTINGS_SECTION_NAME,
+                                            "BorderlessRenderResolution"), "(X=960,Y=720)")
+
+    def test_captures_differ_only_in_benchmark_values(self):
+        def body(bench):
+            rt = C.FreshSettingsIniRuntime(**CAPTURED_FRESH_RUNTIME, **bench)
+            return C.fresh_settings_ini_bytes(CAPTURED_FRESH_VALUES, rt)
+        a = body(LIVE_CAPTURE_FRESH_INI["boot1_first_launch"][2])
+        b = body(LIVE_CAPTURE_FRESH_INI["boot2_after_lang_select"][2])
+        diff = [(x, y) for x, y in zip(a.split(b"\r\n"), b.split(b"\r\n")) if x != y]
+        self.assertTrue(diff)
+        self.assertTrue(all(x.split(b"=", 1)[0] == y.split(b"=", 1)[0] for x, y in diff))
+        keys = {x.split(b"=", 1)[0].decode() for x, _ in diff}
+        self.assertLessEqual(keys, {
+            "LastCPUBenchmarkResult", "LastGPUBenchmarkResult",
+            "LastCPUBenchmarkSteps", "LastGPUBenchmarkSteps"})
+
+    def test_runtime_values_flow_into_fresh_document(self):
+        values = {name: C.clone_default(default) for name, _, default in C.SCHEMA_SETTINGS.fields}
+        values["SoundVolumeMaster"] = 65
+        values["BorderlessRenderResolution"] = (1920, 1080)
+        rt = C.FreshSettingsIniRuntime(
+            sg_resolution_quality=75.5, sg_effects_quality=2, resolution_size_x=1920,
+            resolution_size_y=1080, fullscreen_mode=1, last_confirmed_fullscreen_mode=1,
+            preferred_fullscreen_mode=1, frame_rate_limit=60.0, display_id="Disp0",
+            display_index=0, use_vsync=True, last_window_title="<TITLE>")
+        data = C.fresh_settings_ini_bytes(values, rt)
+        doc = C.IniDocument.parse(data)
+        self.assertEqual(doc.get("ScalabilityGroups", "sg.ResolutionQuality"), "75.5")
+        self.assertEqual(doc.get("ScalabilityGroups", "sg.EffectsQuality"), "2")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "SoundVolumeMaster"), "65")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "BorderlessRenderResolution"),
+                         "(X=1920,Y=1080)")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "ResolutionSizeX"), "1920")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "FrameRateLimit"), "60.000000")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "DisplayID"), "Disp0")
+        self.assertEqual(doc.get(C.INI_SETTINGS_SECTION_NAME, "bUseVSync"), "True")
+        self.assertEqual(doc.get("/Script/Bacchus.BCS_UserSettingsSubsystem",
+                                 "LastWindowTitle"), "<TITLE>")
+        # Changing only the runtime changes the bytes.
+        rt2 = C.FreshSettingsIniRuntime(frame_rate_limit=120.0)
+        self.assertNotEqual(C.fresh_settings_ini_bytes(values, rt),
+                            C.fresh_settings_ini_bytes(values, rt2))
+        # Invalid inputs are refused before mutating the document.
+        doc2 = C.IniDocument([])
+        bad_values = dict(values)
+        bad_values["TextSpeedType"] = "EBCS_TextSpeedType_Bogus"
+        with self.assertRaises(C.CodecError) as cm:
+            C.apply_settings_to_ini(doc2, bad_values)
+        self.assertEqual(cm.exception.code, "VALIDATION_FAILED")
+        self.assertEqual(doc2.serialize(), b"")
+        with self.assertRaises(C.CodecError) as cm:
+            C.fresh_settings_ini_bytes(values, C.FreshSettingsIniRuntime(
+                frame_rate_limit=float("nan")))
+        self.assertEqual(cm.exception.code, "VALIDATION_FAILED")
+        with self.assertRaises(C.CodecError) as cm:
+            C.fresh_settings_ini_bytes(values, C.FreshSettingsIniRuntime(
+                last_window_title="a\r\nb"))
+        self.assertEqual(cm.exception.code, "VALIDATION_FAILED")
+        # Missing BCS values fall back to schema defaults in the fresh writer.
+        fresh = C.build_fresh_settings_ini_document({"SoundVolumeSE": 42})
+        out = fresh.serialize()
+        parsed = C.IniDocument.parse(out)
+        self.assertEqual(parsed.get(C.INI_SETTINGS_SECTION_NAME, "SoundVolumeSE"), "42")
+        self.assertEqual(parsed.get(C.INI_SETTINGS_SECTION_NAME, "SoundVolumeMaster"), "100")
+        self.assertEqual(len([l for l in parsed.lines if l.kind == "key"]), 72)
+
+
 # ---------------------------------------------------------------------------
 # Paths / slots
 # ---------------------------------------------------------------------------

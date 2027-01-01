@@ -602,6 +602,20 @@ tag `0x00`, `bInvertLookYMouse=true` tag `0x10`.
 - The BCS section also carries inherited engine keys in the original capture
   (`bUseVSync`, `ResolutionSizeX`, `FullscreenMode` observed alongside the 16
   BCS keys); these are reported in `unknown_keys`, untouched on write.
+- Three live original Windows boot captures (fix10 helper evidence a39,
+  reconstructed byte-exact from ordered `(section,key,value)` pairs): boot1
+  first launch 2232 B sha256 `270902ab...`, boot2 after language select 2232 B
+  `5065f731...`, boot3 after new-game flow 2231 B `b81a52d1...`. All three have
+  the same layout: leading `;METADATA=(Diff=true, UseCommands=true)`, 4
+  sections, 72 key lines, 81 CRLF lines and a trailing blank line. boot1/2/3
+  differ only in the 11 benchmark lines (`LastCPUBenchmarkResult`,
+  `LastGPUBenchmarkResult`, 2x `LastCPUBenchmarkSteps`, 7x
+  `LastGPUBenchmarkSteps`); the length difference is digit count. Section sizes:
+  `ScalabilityGroups` 12 keys; `[/Script/Bacchus.BCS_GameUserSettings]` 58 keys
+  (16 BCS + 42 inherited `UGameUserSettings` keys, including repeated benchmark
+  step keys); `[/Script/Engine.GameUserSettings]` 1 key
+  (`bUseDesiredScreenHeight=False`); `[/Script/Bacchus.BCS_UserSettingsSubsystem]`
+  1 key (`LastWindowTitle=Drunken Goddess Reflux`).
 
 ### 6.2 Keys and value formats
 
@@ -634,7 +648,7 @@ INI; the host policy leaves them absent unless an INI already contains them.
 |---|---|---|
 | Int | optional sign + decimal digits, trimmed; i32 range | decimal |
 | Bool | case-insensitive `True` / `False` | `True` / `False` |
-| Float | finite Python float (`nan`/`inf` rejected) | `%.6f` (**hypothesis**; not observed in original INI) |
+| Float | finite Python float (`nan`/`inf` rejected) | `%.6f` (observed: `FrameRateLimit=30.000000`, `LastRecommendedScreenWidth=-1.000000`, benchmark values); `sg.ResolutionQuality` uses general format (observed `93.75`) |
 | Enum | `EBCS_TextSpeedType_<Member>`, or `EBCS_TextSpeedType::<Member>`, or bare `<Member>`; `EBCS_MAX` rejected | `EBCS_TextSpeedType_<Member>` (observed spelling) |
 | Name | non-empty text (trimmed) | raw text |
 | IntPoint | exactly `(X=<int>,Y=<int>)` | `(X=<int>,Y=<int>)` |
@@ -647,20 +661,40 @@ Read rules:
 - Keys in the section outside the 18 BCS properties → reported in
   `unknown_keys`, untouched.
 
-Write rules (`apply_settings_to_ini`):
+Write rules (`apply_settings_to_ini` / `build_fresh_settings_ini_document`):
 
-- Existing section: updates the 16 observed keys in canonical order; missing
-  observed keys are inserted after the last present canonical key (or after the
-  header if none). `DialogueTextSpeedScale` and `bDialogueIgnoreUserTextSpeed`
-  are updated **only if already present**.
-- Missing section (and `create_if_missing=True`): appends
-  `[/Script/Bacchus.BCS_GameUserSettings]` with the 16 observed keys in
+- Empty document (fresh save) and `create_if_missing=True`: emits the observed
+  fresh-install layout above — `;METADATA`, `[ScalabilityGroups]` 12 keys,
+  `[/Script/Bacchus.BCS_GameUserSettings]` 16 BCS keys + 42 inherited keys,
+  `[/Script/Engine.GameUserSettings]`, `[/Script/Bacchus.BCS_UserSettingsSubsystem]`,
+  CRLF with trailing blank. The 16 BCS values come from the typed settings
+  (class defaults when absent, including `BorderlessRenderResolution=(X=0,Y=0)`);
+  the inherited/scalability/benchmark/window-title values come from an explicit
+  `FreshSettingsIniRuntime` input (Python dataclass / C++ struct). Its defaults
+  are neutral (zero/empty/false counts, 1.0 benchmark multiplier, 2+7 zero
+  benchmark steps, engine defaults for HDR nits/window title; no captured
+  benchmark or display data baked in); the live boot1/2/3 documents are
+  reproduced byte-exact when given their observed runtime values (including
+  `BorderlessRenderResolution=(X=960,Y=720)`).
+  `create_if_missing=False` on an empty document leaves it untouched and C++
+  returns `NotFound`; the dedicated fresh writer returns `VALIDATION_FAILED` on
+  a non-empty document.
+- Existing section (non-empty document): updates the 16 observed keys in
+  canonical order; missing observed keys are inserted after the last present
+  canonical key (or after the header if none). `DialogueTextSpeedScale` and
+  `bDialogueIgnoreUserTextSpeed` are updated **only if already present**.
+- Missing section on a non-empty document (and `create_if_missing=True`):
+  appends `[/Script/Bacchus.BCS_GameUserSettings]` with the 16 observed keys in
   canonical order, separated from existing content by one blank line; a final
   existing line lacking an EOL is terminated first so the result stays
   parseable.
 - All other sections, comments, inherited engine keys, blank lines and unknown
   keys remain byte-for-byte intact. A second apply with the resulting values is
   byte-idempotent.
+- Typed reader: first occurrence wins for duplicate BCS keys (matching C++),
+  and every unknown key line in file order is reported (repeated
+  `LastCPUBenchmarkSteps`/`LastGPUBenchmarkSteps` each count; 42 on a fresh
+  document, 35 distinct names).
 
 `p12_settings_full.ini` is p12's synthetic CRLF document with non-default values
 for the 16 observed keys plus the 3 inherited keys, comments (`;` and `#`) and

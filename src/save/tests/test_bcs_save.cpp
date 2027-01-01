@@ -25,6 +25,9 @@
 #ifndef DG_SAVE_FIXTURE_DIR
 #define DG_SAVE_FIXTURE_DIR "tests/fixtures"
 #endif
+#ifndef DG_SAVE_LIVE_FIXTURE_DIR
+#define DG_SAVE_LIVE_FIXTURE_DIR "tests/live_fixtures"
+#endif
 
 using namespace dg::save;
 
@@ -80,8 +83,8 @@ struct Fixture {
     std::string bytes;
 };
 
-Fixture read_fixture(const std::string& name) {
-    const std::string path = std::string(DG_SAVE_FIXTURE_DIR) + "/" + name;
+Fixture read_fixture_from(const std::string& dir, const std::string& name) {
+    const std::string path = dir + "/" + name;
     std::ifstream in(path, std::ios::binary);
     Fixture f;
     if (!in) {
@@ -93,6 +96,14 @@ Fixture read_fixture(const std::string& name) {
     f.bytes = ss.str();
     f.ok = true;
     return f;
+}
+
+Fixture read_fixture(const std::string& name) {
+    return read_fixture_from(DG_SAVE_FIXTURE_DIR, name);
+}
+
+Fixture read_live_fixture(const std::string& name) {
+    return read_fixture_from(DG_SAVE_LIVE_FIXTURE_DIR, name);
 }
 
 bool contains(const std::vector<std::string>& items, const std::string& needle) {
@@ -1551,7 +1562,9 @@ BcsGameUserSettings read_ini_settings(const std::string& text, ErrorCode* code) 
 }
 
 TEST_CASE(settings_ini_new_and_errors) {
-    // Empty document + default settings creates the observed section layout.
+    // Empty document + create_if_missing writes the full observed fresh
+    // original document (;METADATA, 4 sections, 72 key lines, 81 CRLF lines,
+    // trailing blank) using neutral FreshSettingsIniRuntime defaults.
     {
         Result<IniDocument> parsed = IniDocument::parse("");
         CHECK(parsed.ok());
@@ -1569,20 +1582,44 @@ TEST_CASE(settings_ini_new_and_errors) {
                 apply_bcs_game_user_settings_to_ini(doc, BcsGameUserSettings{}, false);
             CHECK(!missing.ok());
             if (!missing.ok()) CHECK_EQ(missing.error().code, ErrorCode::NotFound);
+            CHECK(doc.lines.empty());
 
             CHECK(apply_bcs_game_user_settings_to_ini(doc, BcsGameUserSettings{}, true).ok());
             const std::string text = doc.serialize();
-            CHECK(text.find("[ /Script/Bacchus.BCS_GameUserSettings]") ==
-                  std::string::npos);
-            CHECK(text.find(std::string("[") + kBcsGameUserSettingsIniSection + "]\r\n") ==
-                  0u);
-            CHECK(text.find("TextSpeedType=EBCS_TextSpeedType_Normal\r\n") !=
+            CHECK(text.find(";METADATA=(Diff=true, UseCommands=true)\r\n") == 0u);
+            CHECK(text.find("[ScalabilityGroups]\r\n"
+                            "sg.ResolutionQuality=0\r\n") != std::string::npos);
+            CHECK(text.find(std::string("[") + kBcsGameUserSettingsIniSection + "]\r\n"
+                            "TextSpeedType=EBCS_TextSpeedType_Normal\r\n") !=
                   std::string::npos);
             CHECK(text.find("MoveKeyPreset=WASD\r\n") != std::string::npos);
             CHECK(text.find("BorderlessRenderResolution=(X=0,Y=0)\r\n") !=
                   std::string::npos);
+            CHECK(text.find("FrameRateLimit=0.000000\r\n") != std::string::npos);
+            CHECK(text.find("[/Script/Engine.GameUserSettings]\r\n"
+                            "bUseDesiredScreenHeight=False\r\n") != std::string::npos);
+            CHECK(text.find("[/Script/Bacchus.BCS_UserSettingsSubsystem]\r\n"
+                            "LastWindowTitle=Drunken Goddess Reflux\r\n") !=
+                  std::string::npos);
+            CHECK_EQ(doc.section_count(), static_cast<size_t>(4));
+            CHECK_EQ(doc.lines.size(), static_cast<size_t>(81));
+            size_t key_lines = 0;
+            size_t crlf_lines = 0;
+            for (const IniLine& line : doc.lines) {
+                if (line.kind == IniLine::Kind::KeyValue) ++key_lines;
+                if (line.eol == "\r\n") ++crlf_lines;
+            }
+            CHECK_EQ(key_lines, static_cast<size_t>(72));
+            CHECK_EQ(crlf_lines, static_cast<size_t>(81));
+            CHECK(text.size() >= 4 &&
+                  text.compare(text.size() - 4, 4, "\r\n\r\n") == 0);
+            // C++ keys() returns every key line in file order (16 observed +
+            // 42 inherited, including repeated benchmark step keys).
             CHECK_EQ(doc.keys(kBcsGameUserSettingsIniSection).size(),
-                     static_cast<size_t>(16));
+                     static_cast<size_t>(58));
+            // Re-applying to the now non-empty document is idempotent.
+            CHECK(apply_bcs_game_user_settings_to_ini(doc, BcsGameUserSettings{}, true).ok());
+            CHECK_EQ(doc.serialize(), text);
             Result<IniDocument> reparsed = IniDocument::parse(text);
             CHECK(reparsed.ok());
             if (reparsed.ok()) {
@@ -1591,7 +1628,8 @@ TEST_CASE(settings_ini_new_and_errors) {
                     bcs_game_user_settings_from_ini(reparsed.value(), &unknown2);
                 CHECK(typed2.ok());
                 if (typed2.ok()) CHECK(typed2.value() == BcsGameUserSettings{});
-                CHECK(unknown2.empty());
+                CHECK_EQ(unknown2.size(), static_cast<size_t>(42));
+                CHECK_EQ(reparsed.value().serialize(), text);
             }
         }
     }
@@ -1752,6 +1790,161 @@ TEST_CASE(settings_ini_new_and_errors) {
         Result<IniDocument> cparsed = IniDocument::parse(comments);
         CHECK(cparsed.ok());
         if (cparsed.ok()) CHECK_EQ(cparsed.value().serialize(), comments);
+    }
+}
+
+TEST_CASE(settings_ini_fresh_writer_matches_live_original) {
+    // boot1 live Windows capture (2232 B, sha256 270902ab...) replayed from
+    // the runtime-discovered values.  Only the 11 benchmark-leader values
+    // differ across boot1/boot2/boot3; the layout and other values are
+    // identical, so reproducing boot1 byte-exact covers the full layout.
+    Fixture fx = read_live_fixture("game_user_settings_fresh_live.ini");
+    CHECK(fx.ok);
+    if (!fx.ok) return;
+    CHECK_EQ(fx.bytes.size(), static_cast<size_t>(2232));
+
+    BcsGameUserSettings settings;
+    settings.text_speed_type = BcsTextSpeedType::Normal;
+    settings.sound_volume_master = 100;
+    settings.sound_volume_bgm = 100;
+    settings.sound_volume_se = 100;
+    settings.sound_volume_voice = 100;
+    settings.look_sensitivity_mouse = 3;
+    settings.look_sensitivity_gamepad = 3;
+    settings.special_screen_effect = true;
+    settings.search_field_of_view = 80;
+    settings.search_move_speed_percent = 100;
+    settings.invert_look_y_mouse = false;
+    settings.invert_look_y_gamepad = false;
+    settings.move_key_preset = "WASD";
+    settings.borderless_render_resolution_x = 960;
+    settings.borderless_render_resolution_y = 720;
+    settings.bacchus_defaults_applied = true;
+    settings.move_key_preset_initialized = true;
+
+    FreshSettingsIniRuntime rt;
+    rt.sg_resolution_quality = 93.75f;
+    rt.sg_effects_quality = 3;
+    rt.resolution_size_x = 960;
+    rt.resolution_size_y = 540;
+    rt.last_user_confirmed_resolution_size_x = 960;
+    rt.last_user_confirmed_resolution_size_y = 540;
+    rt.fullscreen_mode = 1;
+    rt.last_confirmed_fullscreen_mode = 1;
+    rt.preferred_fullscreen_mode = 1;
+    rt.frame_rate_limit = 30.0f;
+    rt.desired_screen_width = 1280;
+    rt.desired_screen_height = 720;
+    rt.last_user_confirmed_desired_screen_width = 1280;
+    rt.last_user_confirmed_desired_screen_height = 720;
+    rt.last_cpu_benchmark_result = 163.497223f;
+    rt.last_gpu_benchmark_result = 3.637414f;
+    rt.last_cpu_benchmark_steps = {166.659622f, 161.388962f};
+    rt.last_gpu_benchmark_steps = {1.632271f, 1.485639f, 1.126598f, 2.019072f,
+                                   10.963841f, 6.744454f, 10.038966f};
+
+    // Direct fresh writer reproduces the live capture byte-for-byte.
+    {
+        IniDocument doc;
+        Result<void> written =
+            write_fresh_bcs_game_user_settings_ini(doc, settings, &rt);
+        CHECK(written.ok());
+        if (!written.ok()) {
+            std::fprintf(stderr, "    %s\n", written.error().message.c_str());
+            return;
+        }
+        CHECK_EQ(doc.serialize(), fx.bytes);
+        CHECK_EQ(doc.lines.size(), static_cast<size_t>(81));
+        CHECK_EQ(doc.section_count(), static_cast<size_t>(4));
+        CHECK_EQ(doc.get("ScalabilityGroups", "sg.ResolutionQuality"),
+                 std::string("93.75"));
+        CHECK_EQ(doc.get(kBcsGameUserSettingsIniSection, "BorderlessRenderResolution"),
+                 std::string("(X=960,Y=720)"));
+        CHECK_EQ(doc.get(kBcsGameUserSettingsIniSection, "FrameRateLimit"),
+                 std::string("30.000000"));
+        // Typed read-back: 16 observed BCS values + 42 inherited/other keys.
+        std::vector<std::string> unknown;
+        Result<BcsGameUserSettings> typed =
+            bcs_game_user_settings_from_ini(doc, &unknown);
+        CHECK(typed.ok());
+        if (typed.ok()) CHECK(typed.value() == settings);
+        CHECK_EQ(unknown.size(), static_cast<size_t>(42));
+
+        // Refuses a non-empty document (never appends a second fresh doc).
+        Result<void> again = write_fresh_bcs_game_user_settings_ini(doc, settings, &rt);
+        CHECK(!again.ok());
+        if (!again.ok()) CHECK_EQ(again.error().code, ErrorCode::ValidationFailed);
+        CHECK_EQ(doc.serialize(), fx.bytes);
+    }
+
+    // Empty-document apply with the optional runtime reproduces the capture
+    // and leaves create_if_missing=false untouched.
+    {
+        IniDocument doc;
+        Result<void> applied =
+            apply_bcs_game_user_settings_to_ini(doc, settings, true, &rt);
+        CHECK(applied.ok());
+        CHECK_EQ(doc.serialize(), fx.bytes);
+
+        IniDocument untouched;
+        Result<void> skipped =
+            apply_bcs_game_user_settings_to_ini(untouched, settings, false, &rt);
+        CHECK(!skipped.ok());
+        if (!skipped.ok()) CHECK_EQ(skipped.error().code, ErrorCode::NotFound);
+        CHECK(untouched.lines.empty());
+    }
+
+    // A runtime change changes the emitted document (not a static template).
+    {
+        FreshSettingsIniRuntime rt2 = rt;
+        rt2.frame_rate_limit = 60.0f;
+        rt2.sg_resolution_quality = 100.0f;
+        rt2.display_index = 0;
+        IniDocument doc;
+        CHECK(write_fresh_bcs_game_user_settings_ini(doc, settings, &rt2).ok());
+        const std::string text = doc.serialize();
+        CHECK(text != fx.bytes);
+        CHECK(text.find("FrameRateLimit=60.000000\r\n") != std::string::npos);
+        CHECK(text.find("sg.ResolutionQuality=100\r\n") != std::string::npos);
+        CHECK(text.find("DisplayIndex=0\r\n") != std::string::npos);
+        CHECK_EQ(doc.lines.size(), static_cast<size_t>(81));
+    }
+
+    // Input validation: invalid enum, non-finite float, newline in text.
+    {
+        BcsGameUserSettings bad = settings;
+        bad.text_speed_type = static_cast<BcsTextSpeedType>(99);
+        IniDocument doc;
+        Result<void> r = write_fresh_bcs_game_user_settings_ini(doc, bad);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::ValidationFailed);
+        CHECK(doc.lines.empty());
+
+        FreshSettingsIniRuntime nan_rt;
+        nan_rt.frame_rate_limit = std::nanf("");
+        r = write_fresh_bcs_game_user_settings_ini(doc, settings, &nan_rt);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::ValidationFailed);
+        CHECK(doc.lines.empty());
+
+        FreshSettingsIniRuntime nl_rt;
+        nl_rt.last_window_title = "bad\r\nline";
+        r = write_fresh_bcs_game_user_settings_ini(doc, settings, &nl_rt);
+        CHECK(!r.ok());
+        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::ValidationFailed);
+        CHECK(doc.lines.empty());
+
+        // Null runtime uses neutral defaults, still 4 sections / 72 keys.
+        r = write_fresh_bcs_game_user_settings_ini(doc, settings);
+        CHECK(r.ok());
+        if (r.ok()) {
+            CHECK_EQ(doc.lines.size(), static_cast<size_t>(81));
+            CHECK_EQ(doc.get("ScalabilityGroups", "sg.ResolutionQuality"),
+                     std::string("0"));
+            CHECK_EQ(doc.get(kBcsGameUserSettingsIniSection,
+                             "BorderlessRenderResolution"),
+                     std::string("(X=960,Y=720)"));
+        }
     }
 }
 

@@ -1273,10 +1273,13 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK(second.trace_text.find("state=title") != std::string::npos);
   DG_CHECK(second.trace_text.find("summary_save kind=disk loads=1 saves=0") !=
            std::string::npos);
+  // The fresh INI written on the first run carries the original layout's 42
+  // inherited UGameUserSettings/ScalabilityGroups keys; the typed reader
+  // reports them as unknown and preserves them.
   DG_CHECK(second.trace_text.find("system_present=1 system_version=3 "
                                   "refused_newer=0 settings_found=1 "
                                   "settings_parse_ok=1 settings_recovered=0 "
-                                  "settings_written=0 settings_unknown=0") !=
+                                  "settings_written=0 settings_unknown=42") !=
            std::string::npos);
   // Subsequent runs are deterministic against the same saved state.
   const RuntimeRunResult third = run_runtime_session(second_opts);

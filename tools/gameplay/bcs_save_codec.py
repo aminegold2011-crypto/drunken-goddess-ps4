@@ -1662,6 +1662,85 @@ INI_GVAS_ONLY_KEYS = ("DialogueTextSpeedScale", "bDialogueIgnoreUserTextSpeed")
 
 _RESOLUTION_RE = re.compile(r"^\(X=(-?\d+),Y=(-?\d+)\)$")
 
+# Fresh-install layout confirmed by the three live original Windows captures
+# (boot1/boot2/boot3: 2232/2232/2231 B, 4 sections, 72 key lines, 81 CRLF line
+# endings, leading ;METADATA comment, trailing blank line, section/key order
+# below).  The live values mix fixed layout/constants with machine/run-derived
+# fields (ScalabilityGroups, display/resolution, FrameRateLimit, benchmark
+# results); those are explicit FreshSettingsIniRuntime inputs, never baked-in
+# capture values.  BorderlessRenderResolution stays a BCS_GameUserSettings
+# value (class default (0, 0)).
+FRESH_INI_METADATA = ";METADATA=(Diff=true, UseCommands=true)"
+FRESH_INI_SCALABILITY_SECTION = "ScalabilityGroups"
+FRESH_INI_ENGINE_SECTION = "/Script/Engine.GameUserSettings"
+FRESH_INI_SUBSYSTEM_SECTION = "/Script/Bacchus.BCS_UserSettingsSubsystem"
+# Constants observed identically in boot1/boot2/boot3 captures.
+FRESH_INI_ENGINE_VERSION = 5
+FRESH_INI_AUDIO_QUALITY_LEVEL = 0
+
+
+@dataclass(frozen=True)
+class FreshSettingsIniRuntime:
+    """Runtime-derived values for the fresh original-layout INI.
+
+    Defaults are neutral (zeros/empty/false) and are NOT captured machine
+    values: callers pass the running host's display, frame-rate, scalability
+    and benchmark results.  Observed-constant engine defaults (HDR nits,
+    window title, recommended-screen -1) keep their capture defaults and can
+    be overridden.
+    """
+
+    # [ScalabilityGroups] (12 keys, observed order)
+    sg_resolution_quality: float = 0.0
+    sg_view_distance_quality: int = 0
+    sg_anti_aliasing_quality: int = 0
+    sg_shadow_quality: int = 0
+    sg_global_illumination_quality: int = 0
+    sg_reflection_quality: int = 0
+    sg_post_process_quality: int = 0
+    sg_texture_quality: int = 0
+    sg_effects_quality: int = 0
+    sg_foliage_quality: int = 0
+    sg_shading_quality: int = 0
+    sg_landscape_quality: int = 0
+    # [/Script/Bacchus.BCS_GameUserSettings] inherited UGameUserSettings keys
+    use_vsync: bool = False
+    use_dynamic_resolution: bool = False
+    resolution_size_x: int = 0
+    resolution_size_y: int = 0
+    last_user_confirmed_resolution_size_x: int = 0
+    last_user_confirmed_resolution_size_y: int = 0
+    fullscreen_mode: int = 0
+    last_confirmed_fullscreen_mode: int = 0
+    preferred_fullscreen_mode: int = 0
+    display_id: str = ""
+    display_index: int = -1
+    last_user_confirmed_display_id: str = ""
+    last_user_confirmed_display_index: int = -1
+    frame_rate_limit: float = 0.0
+    dynamic_resolution_frame_target: float = 0.0
+    desired_screen_width: int = 0
+    desired_screen_height: int = 0
+    last_user_confirmed_desired_screen_width: int = 0
+    last_user_confirmed_desired_screen_height: int = 0
+    last_recommended_screen_width: float = -1.0
+    last_recommended_screen_height: float = -1.0
+    last_cpu_benchmark_result: float = 0.0
+    last_gpu_benchmark_result: float = 0.0
+    last_cpu_benchmark_steps: tuple[float, ...] = (0.0, 0.0)
+    last_gpu_benchmark_steps: tuple[float, ...] = (0.0,) * 7
+    last_gpu_benchmark_multiplier: float = 1.0
+    use_hdr_display_output: bool = False
+    use_hdr_display_calibration: bool = False
+    hdr_display_output_nits: int = 1000
+    hdr_paper_white_nits: float = 203.0
+    hdr_ui_luminance_nits: float = 203.0
+    is_hdr_ui_luminance_separate: bool = False
+    # [/Script/Engine.GameUserSettings]
+    use_desired_screen_height: bool = False
+    # [/Script/Bacchus.BCS_UserSettingsSubsystem]
+    last_window_title: str = "Drunken Goddess Reflux"
+
 
 @dataclass
 class IniLine:
@@ -1912,6 +1991,235 @@ def _settings_ini_format_value(desc: tuple, value: Any, key: str) -> str:
     raise _validation(f"{where}: unsupported INI field type {kind}")
 
 
+def _fresh_ini_int(value: Any, where: str) -> str:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise _validation(f"{where}: expected int")
+    return str(_check_int(value, -0x80000000, 0x7FFFFFFF, where))
+
+
+def _fresh_ini_bool(value: Any, where: str) -> str:
+    if not isinstance(value, bool):
+        raise _validation(f"{where}: expected bool")
+    return "True" if value else "False"
+
+
+def _fresh_ini_float6(value: Any, where: str) -> str:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise _validation(f"{where}: expected float")
+    f = float(value)
+    if not math.isfinite(f):
+        raise _validation(f"{where}: non-finite float refused")
+    return f"{f:.6f}"
+
+
+def _fresh_ini_float_g(value: Any, where: str) -> str:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise _validation(f"{where}: expected float")
+    f = float(value)
+    if not math.isfinite(f):
+        raise _validation(f"{where}: non-finite float refused")
+    # ScalabilityGroups CVar values use general formatting: live capture has
+    # sg.ResolutionQuality=93.75 (not 93.750000).
+    return f"{f:g}"
+
+
+def _fresh_ini_text(value: Any, where: str) -> str:
+    if not isinstance(value, str) or "\n" in value or "\r" in value:
+        raise _validation(f"{where}: expected single-line str")
+    return value
+
+
+def build_fresh_settings_ini_document(
+    values: dict[str, Any],
+    runtime: "FreshSettingsIniRuntime | None" = None,
+) -> IniDocument:
+    """Build the observed fresh-install GameUserSettings.ini document.
+
+    Layout (from the three live original Windows captures: 4 sections, 72 key
+    lines, 81 CRLF lines, trailing blank)::
+
+        ;METADATA=(Diff=true, UseCommands=true)
+        [ScalabilityGroups]                     12 keys
+        [/Script/Bacchus.BCS_GameUserSettings]  16 observed BCS keys (from
+                                                ``values``, schema defaults when
+                                                absent) + 42 inherited
+                                                UGameUserSettings keys (from
+                                                ``runtime``)
+        [/Script/Engine.GameUserSettings]       bUseDesiredScreenHeight
+        [/Script/Bacchus.BCS_UserSettingsSubsystem]  LastWindowTitle
+
+    ``runtime`` supplies the machine/run-derived values; when omitted, neutral
+    defaults are used (no captured benchmark/display data is baked in).
+    """
+    rt = runtime if runtime is not None else FreshSettingsIniRuntime()
+    eol = "\r\n"
+    lines: list[IniLine] = []
+
+    def add(kind: str, text: str, **kw: Any) -> None:
+        lines.append(IniLine(kind, text, eol, **kw))
+
+    def add_section(name: str) -> None:
+        add("section", f"[{name}]", section=name)
+
+    def add_key(key: str, value: str) -> None:
+        add("key", f"{key}={value}", key=key, value=value)
+
+    def add_blank() -> None:
+        add("blank", "")
+
+    def where(field: str) -> str:
+        return f"FreshSettingsIniRuntime.{field}"
+
+    add("comment", FRESH_INI_METADATA)
+
+    add_section(FRESH_INI_SCALABILITY_SECTION)
+    add_key("sg.ResolutionQuality",
+            _fresh_ini_float_g(rt.sg_resolution_quality, where("sg_resolution_quality")))
+    add_key("sg.ViewDistanceQuality",
+            _fresh_ini_int(rt.sg_view_distance_quality, where("sg_view_distance_quality")))
+    add_key("sg.AntiAliasingQuality",
+            _fresh_ini_int(rt.sg_anti_aliasing_quality, where("sg_anti_aliasing_quality")))
+    add_key("sg.ShadowQuality",
+            _fresh_ini_int(rt.sg_shadow_quality, where("sg_shadow_quality")))
+    add_key("sg.GlobalIlluminationQuality",
+            _fresh_ini_int(rt.sg_global_illumination_quality,
+                           where("sg_global_illumination_quality")))
+    add_key("sg.ReflectionQuality",
+            _fresh_ini_int(rt.sg_reflection_quality, where("sg_reflection_quality")))
+    add_key("sg.PostProcessQuality",
+            _fresh_ini_int(rt.sg_post_process_quality, where("sg_post_process_quality")))
+    add_key("sg.TextureQuality",
+            _fresh_ini_int(rt.sg_texture_quality, where("sg_texture_quality")))
+    add_key("sg.EffectsQuality",
+            _fresh_ini_int(rt.sg_effects_quality, where("sg_effects_quality")))
+    add_key("sg.FoliageQuality",
+            _fresh_ini_int(rt.sg_foliage_quality, where("sg_foliage_quality")))
+    add_key("sg.ShadingQuality",
+            _fresh_ini_int(rt.sg_shading_quality, where("sg_shading_quality")))
+    add_key("sg.LandscapeQuality",
+            _fresh_ini_int(rt.sg_landscape_quality, where("sg_landscape_quality")))
+    add_blank()
+
+    add_section(INI_SETTINGS_SECTION_NAME)
+    schema = SCHEMA_SETTINGS
+    for key in INI_OBSERVED_KEYS:
+        if key in values:
+            _, desc, _ = schema.field_map[key]
+            add_key(key, _settings_ini_format_value(desc, values[key], key))
+        else:
+            _, desc, default = schema.field_map[key]
+            add_key(key, _settings_ini_format_value(desc, clone_default(default), key))
+    add_key("bUseVSync", _fresh_ini_bool(rt.use_vsync, where("use_vsync")))
+    add_key("bUseDynamicResolution",
+            _fresh_ini_bool(rt.use_dynamic_resolution, where("use_dynamic_resolution")))
+    add_key("ResolutionSizeX", _fresh_ini_int(rt.resolution_size_x, where("resolution_size_x")))
+    add_key("ResolutionSizeY", _fresh_ini_int(rt.resolution_size_y, where("resolution_size_y")))
+    add_key("LastUserConfirmedResolutionSizeX",
+            _fresh_ini_int(rt.last_user_confirmed_resolution_size_x,
+                           where("last_user_confirmed_resolution_size_x")))
+    add_key("LastUserConfirmedResolutionSizeY",
+            _fresh_ini_int(rt.last_user_confirmed_resolution_size_y,
+                           where("last_user_confirmed_resolution_size_y")))
+    add_key("FullscreenMode", _fresh_ini_int(rt.fullscreen_mode, where("fullscreen_mode")))
+    add_key("LastConfirmedFullscreenMode",
+            _fresh_ini_int(rt.last_confirmed_fullscreen_mode,
+                           where("last_confirmed_fullscreen_mode")))
+    add_key("PreferredFullscreenMode",
+            _fresh_ini_int(rt.preferred_fullscreen_mode, where("preferred_fullscreen_mode")))
+    add_key("DisplayID", _fresh_ini_text(rt.display_id, where("display_id")))
+    add_key("DisplayIndex", _fresh_ini_int(rt.display_index, where("display_index")))
+    add_key("LastUserConfirmedDisplayID",
+            _fresh_ini_text(rt.last_user_confirmed_display_id,
+                            where("last_user_confirmed_display_id")))
+    add_key("LastUserConfirmedDisplayIndex",
+            _fresh_ini_int(rt.last_user_confirmed_display_index,
+                           where("last_user_confirmed_display_index")))
+    add_key("Version", str(FRESH_INI_ENGINE_VERSION))
+    add_key("AudioQualityLevel", str(FRESH_INI_AUDIO_QUALITY_LEVEL))
+    add_key("LastConfirmedAudioQualityLevel", str(FRESH_INI_AUDIO_QUALITY_LEVEL))
+    add_key("FrameRateLimit", _fresh_ini_float6(rt.frame_rate_limit, where("frame_rate_limit")))
+    add_key("DynamicResolutionFrameTarget",
+            _fresh_ini_float6(rt.dynamic_resolution_frame_target,
+                              where("dynamic_resolution_frame_target")))
+    add_key("DesiredScreenWidth",
+            _fresh_ini_int(rt.desired_screen_width, where("desired_screen_width")))
+    add_key("DesiredScreenHeight",
+            _fresh_ini_int(rt.desired_screen_height, where("desired_screen_height")))
+    add_key("LastUserConfirmedDesiredScreenWidth",
+            _fresh_ini_int(rt.last_user_confirmed_desired_screen_width,
+                           where("last_user_confirmed_desired_screen_width")))
+    add_key("LastUserConfirmedDesiredScreenHeight",
+            _fresh_ini_int(rt.last_user_confirmed_desired_screen_height,
+                           where("last_user_confirmed_desired_screen_height")))
+    add_key("LastRecommendedScreenWidth",
+            _fresh_ini_float6(rt.last_recommended_screen_width,
+                              where("last_recommended_screen_width")))
+    add_key("LastRecommendedScreenHeight",
+            _fresh_ini_float6(rt.last_recommended_screen_height,
+                              where("last_recommended_screen_height")))
+    add_key("LastCPUBenchmarkResult",
+            _fresh_ini_float6(rt.last_cpu_benchmark_result, where("last_cpu_benchmark_result")))
+    add_key("LastGPUBenchmarkResult",
+            _fresh_ini_float6(rt.last_gpu_benchmark_result, where("last_gpu_benchmark_result")))
+    for i, step in enumerate(rt.last_cpu_benchmark_steps):
+        add_key("LastCPUBenchmarkSteps",
+                _fresh_ini_float6(step, where(f"last_cpu_benchmark_steps[{i}]")))
+    for i, step in enumerate(rt.last_gpu_benchmark_steps):
+        add_key("LastGPUBenchmarkSteps",
+                _fresh_ini_float6(step, where(f"last_gpu_benchmark_steps[{i}]")))
+    add_key("LastGPUBenchmarkMultiplier",
+            _fresh_ini_float6(rt.last_gpu_benchmark_multiplier,
+                              where("last_gpu_benchmark_multiplier")))
+    add_key("bUseHDRDisplayOutput",
+            _fresh_ini_bool(rt.use_hdr_display_output, where("use_hdr_display_output")))
+    add_key("bUseHDRDisplayCalibration",
+            _fresh_ini_bool(rt.use_hdr_display_calibration, where("use_hdr_display_calibration")))
+    add_key("HDRDisplayOutputNits",
+            _fresh_ini_int(rt.hdr_display_output_nits, where("hdr_display_output_nits")))
+    add_key("HDRPaperWhiteNits",
+            _fresh_ini_float6(rt.hdr_paper_white_nits, where("hdr_paper_white_nits")))
+    add_key("HDRUILuminanceNits",
+            _fresh_ini_float6(rt.hdr_ui_luminance_nits, where("hdr_ui_luminance_nits")))
+    add_key("bIsHDRUILuminanceSeparate",
+            _fresh_ini_bool(rt.is_hdr_ui_luminance_separate,
+                            where("is_hdr_ui_luminance_separate")))
+    add_blank()
+
+    add_section(FRESH_INI_ENGINE_SECTION)
+    add_key("bUseDesiredScreenHeight",
+            _fresh_ini_bool(rt.use_desired_screen_height, where("use_desired_screen_height")))
+    add_blank()
+
+    add_section(FRESH_INI_SUBSYSTEM_SECTION)
+    add_key("LastWindowTitle", _fresh_ini_text(rt.last_window_title, where("last_window_title")))
+    add_blank()
+
+    return IniDocument(lines)
+
+
+def write_fresh_settings_ini(
+    doc: IniDocument,
+    values: dict[str, Any],
+    runtime: "FreshSettingsIniRuntime | None" = None,
+) -> None:
+    """Fill an empty document with the fresh original-layout document.
+
+    Raises ValidationFailed when the document already has lines (use
+    apply_settings_to_ini for existing documents).
+    """
+    if doc.lines:
+        raise _validation("fresh GameUserSettings.ini writer requires an empty document")
+    fresh = build_fresh_settings_ini_document(values, runtime)
+    doc.lines.extend(fresh.lines)
+
+
+def fresh_settings_ini_bytes(
+    values: dict[str, Any],
+    runtime: "FreshSettingsIniRuntime | None" = None,
+) -> bytes:
+    return build_fresh_settings_ini_document(values, runtime).serialize()
+
+
 def settings_from_ini(doc: IniDocument) -> tuple[dict[str, Any], list[str]]:
     """Read BCS settings from an INI document.
 
@@ -1923,16 +2231,25 @@ def settings_from_ini(doc: IniDocument) -> tuple[dict[str, Any], list[str]]:
     schema = SCHEMA_SETTINGS
     values = {name: clone_default(default) for name, _, default in schema.fields}
     unknown_keys: list[str] = []
-    if INI_SETTINGS_SECTION_NAME not in doc.section_names():
-        return values, unknown_keys
-    for key in doc.keys(INI_SETTINGS_SECTION_NAME):
-        if key in schema.field_map:
-            _, desc, _ = schema.field_map[key]
-            raw = doc.get(INI_SETTINGS_SECTION_NAME, key)
-            assert raw is not None
-            values[key] = _settings_ini_parse_value(desc, raw, key)
-        else:
-            unknown_keys.append(key)
+    seen: set[str] = set()
+    for section, start, end in doc._section_ranges():
+        if section != INI_SETTINGS_SECTION_NAME:
+            continue
+        for i in range(start + 1, end):
+            line = doc.lines[i]
+            if line.kind != "key":
+                continue
+            key = line.key or ""
+            if key in schema.field_map:
+                if key in seen:
+                    continue  # first occurrence wins, like the C++ reader
+                seen.add(key)
+                _, desc, _ = schema.field_map[key]
+                values[key] = _settings_ini_parse_value(desc, line.value or "", key)
+            else:
+                # Every unknown key line in file order (repeated keys such as
+                # LastCPUBenchmarkSteps/LastGPUBenchmarkSteps each count).
+                unknown_keys.append(key)
     return values, unknown_keys
 
 
@@ -1941,13 +2258,24 @@ def apply_settings_to_ini(
     values: dict[str, Any],
     *,
     create_if_missing: bool = True,
+    fresh_runtime: "FreshSettingsIniRuntime | None" = None,
 ) -> None:
     """Apply typed BCS settings to an INI document in place.
 
-    Updates/adds the 16 observed keys in canonical order.  The two GVAS-only
-    keys are updated only when already present (they are absent from the
-    observed original INI).  All other sections/lines/keys stay untouched.
+    An empty document (fresh save) receives the observed original fresh-install
+    layout via build_fresh_settings_ini_document() (;METADATA, 4 sections,
+    72 key lines, CRLF; ``fresh_runtime`` supplies machine/run-derived values).
+
+    On a non-empty document, updates/adds the 16 observed keys in canonical
+    order.  The two GVAS-only keys are updated only when already present (they
+    are absent from the observed original INI).  All other sections/lines/keys
+    stay untouched.
     """
+    if not doc.lines:
+        if not create_if_missing:
+            return
+        write_fresh_settings_ini(doc, values, fresh_runtime)
+        return
     schema = SCHEMA_SETTINGS
     formatted: dict[str, str] = {}
     for name, desc, _ in schema.fields:
