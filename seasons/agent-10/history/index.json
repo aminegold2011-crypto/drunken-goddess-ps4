@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-10",
   "branch": "agent-10/session-log",
-  "latest": "20270101T005829Z-sesd3182",
-  "updated_at": "2027-01-01T00:58:30Z",
+  "latest": "20270101T012357Z-sesd313d",
+  "updated_at": "2027-01-01T01:23:58Z",
   "seasons": [
     {
       "id": "20261231T134054Z-sesd33ab",
@@ -32,6 +32,20 @@
       "json": "history/20270101T005829Z-sesd3182.json",
       "md_bytes": 1958451,
       "json_bytes": 2088827
+    },
+    {
+      "id": "20270101T012357Z-sesd313d",
+      "archived_at": "2027-01-01T01:23:57Z",
+      "session_id": "ses_d313d0ca1ffesnMMyvst9x4tFp",
+      "title": "p93 PKG repack helper",
+      "reason": "task_complete:p93",
+      "run_id": "53056525122",
+      "session_updated": "2027-01-01T01:22:25Z",
+      "message_count": 78,
+      "md": "history/20270101T012357Z-sesd313d.md",
+      "json": "history/20270101T012357Z-sesd313d.json",
+      "md_bytes": 604456,
+      "json_bytes": 640492
     }
   ]
 }
