@@ -4,9 +4,11 @@
 Workflow
 --------
 1. Optionally invoke the e10 host pipeline (``tools/ps4/prepare_movies.py``)
-   with the selected policy (``action`` by default, ``uniform720`` optional)
+   with the selected policy (``uniform720`` by default, matching the canonical
+   PS4 package manifest 370f53cf...; ``action`` is the legacy alternative)
    to produce all 85 MP4s under ``<out-dir>/movies/movie_XX.mp4`` and rewrite
-   ``analysis/video/prepared_movies_manifest.json``.
+   ``analysis/video/prepared_movies_manifest.json`` (2-space pretty JSON with
+   CRLF line endings pinned in .gitattributes).
 2. Independently validate the prepared manifest (schema, policy, source
    manifest hash, tool hashes, action counts, summary totals and pack digest).
 3. Independently re-verify every output payload: input file integrity against
@@ -18,7 +20,9 @@ Workflow
    ``analysis/video/video_fragment.json`` with 85 loose ``video/movie_XX.mp4``
    entries (real ``meta`` fields, sha256/raw_size self-checks, sources relative
    to ``source_root`` so ``build_manifest.py --source-root DIR`` can override
-   the payload location on another machine).
+   the payload location on another machine). The single canonical PS4 layout
+   maps bundle asset path ``video/movie_XX.mp4`` to ``/app0/movies/movie_XX.mp4``
+   (no duplicate ``/app0/assets/video`` copy).
 
 Movie payloads live only in the cache directory and are never committed.
 Only the Python standard library plus host ``ffmpeg``/``ffprobe`` are needed.
@@ -28,10 +32,10 @@ Usage
     python tools/ps4/build_movie_pack.py
     python tools/ps4/build_movie_pack.py --verify-only
     python tools/ps4/build_movie_pack.py --skip-prepare
-    python tools/ps4/build_movie_pack.py --policy uniform720 \\
-        --out-dir C:/dgps4-cache/analysis/video_prepared_720 \\
-        --manifest C:/Users/.../prepared_movies_720_manifest.json \\
-        --fragment C:/Users/.../video_fragment_720.json
+    python tools/ps4/build_movie_pack.py --policy action \\
+        --out-dir C:/dgps4-cache/analysis/video_prepared \\
+        --manifest C:/Users/.../prepared_movies_action_manifest.json \\
+        --fragment C:/Users/.../video_fragment_action.json
 """
 
 from __future__ import annotations
@@ -63,7 +67,7 @@ DEFAULT_SOURCE_MANIFEST = REPO_ROOT / "analysis" / "video" / "extracted_manifest
 DEFAULT_PREPARED_MANIFEST = REPO_ROOT / "analysis" / "video" / "prepared_movies_manifest.json"
 DEFAULT_FRAGMENT = REPO_ROOT / "analysis" / "video" / "video_fragment.json"
 DEFAULT_SOURCE_DIR = DEFAULT_CACHE / "analysis" / "video"
-DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video_prepared"
+DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video_prepared_720"
 PREPARE_SCRIPT = Path(__file__).resolve().parent / "prepare_movies.py"
 
 SOURCE_SCHEMA = "dgps4.video-extraction.v1"
@@ -492,6 +496,15 @@ def validate_prepared_manifest(
         errs.append(f"prepared schema {manifest.get('schema')!r} != {PREPARED_SCHEMA}")
     if manifest.get("policy") != policy:
         errs.append(f"prepared policy {manifest.get('policy')!r} != requested {policy!r}")
+    output_meta = manifest.get("output")
+    if not isinstance(output_meta, dict):
+        errs.append("prepared output metadata missing")
+    else:
+        out_dir_label = output_meta.get("out_dir")
+        if not isinstance(out_dir_label, str) or not out_dir_label or "\\" in out_dir_label:
+            errs.append(
+                f"output.out_dir {out_dir_label!r} must be a non-empty POSIX-style path label"
+            )
 
     src = manifest.get("source_manifest") or {}
     actual_src_sha = sha256_file(source_manifest_path) if source_manifest_path.is_file() else ""
@@ -546,6 +559,17 @@ def validate_prepared_manifest(
             errs.append(f"videos[{i}].output.sha256 invalid")
         if not isinstance(out.get("bytes"), int) or out.get("bytes", 0) <= 0:
             errs.append(f"videos[{i}].output.bytes invalid")
+        if policy == "uniform720":
+            if rec.get("action") != "transcode":
+                errs.append(f"videos[{i}].action {rec.get('action')!r} != 'transcode' for uniform720")
+            if (out.get("width"), out.get("height")) != (1280, 720):
+                errs.append(
+                    f"videos[{i}].output resolution {out.get('width')}x{out.get('height')} != 1280x720 for uniform720"
+                )
+            if (out.get("profile"), out.get("level")) != ("High", 40):
+                errs.append(
+                    f"videos[{i}].output profile {out.get('profile')}@L{out.get('level')} != High@L40 for uniform720"
+                )
 
     summary = manifest.get("summary") or {}
     actions = Counter(v.get("action") for v in videos)
@@ -557,6 +581,18 @@ def validate_prepared_manifest(
     for key, expected in (("inputs", 85), ("outputs", 85), ("passed", 85), ("failed", 0)):
         if summary.get(key) != expected:
             errs.append(f"summary.{key} {summary.get(key)!r} != {expected}")
+    # Runtime validatePreparedMovieManifest (src/runtime/video_manifest.cpp)
+    # rejects any prepared manifest with summary.escalated != 0.
+    if summary.get("escalated") != 0:
+        errs.append(f"summary.escalated {summary.get('escalated')!r} != 0")
+    recipe = manifest.get("recipe")
+    if not isinstance(recipe, dict):
+        errs.append("prepared recipe missing")
+    elif policy == "uniform720":
+        for key in ("uniform720_escalated_contract", "regenerated_from"):
+            val = recipe.get(key)
+            if not isinstance(val, str) or not val.strip():
+                errs.append(f"recipe.{key} missing/empty for uniform720 policy")
     in_bytes = sum(int(v.get("input", {}).get("bytes", 0)) for v in videos)
     out_bytes = sum(int((v.get("output") or {}).get("bytes", 0)) for v in videos)
     if summary.get("input_bytes") != in_bytes:
@@ -584,6 +620,15 @@ def validate_prepared_manifest(
         errs.append(
             f"summary.output_video_profiles {summary.get('output_video_profiles')!r} != {dict(sorted(profiles.items()))}"
         )
+    if policy == "uniform720":
+        if dict(sorted(resolutions.items())) != {"1280x720": 85}:
+            errs.append(
+                f"uniform720 resolutions {dict(sorted(resolutions.items()))} != {{'1280x720': 85}}"
+            )
+        if dict(sorted(profiles.items())) != {"High@L4.0": 85}:
+            errs.append(
+                f"uniform720 profiles {dict(sorted(profiles.items()))} != {{'High@L4.0': 85}}"
+            )
     checks = summary.get("checks") or {}
     for key in ("probe_ok", "faststart_ok", "decode_ok", "frames_ok", "fps_ok",
                 "duration_ok", "audio_ok"):
@@ -958,18 +1003,30 @@ def build_fragment_doc(
     videos = sorted(manifest.get("videos") or [], key=lambda r: r.get("index", -1))
     entries = [build_fragment_entry(rec) for rec in videos]
     root_text = str(source_root).replace("\\", "/")
+    if manifest.get("policy") == "uniform720":
+        notes = (
+            "x10 prepared PS4 movie pack (uniform720 policy): all 85 loose MP4 payloads are "
+            "1280x720 H.264 High@L4.0 with AAC-LC audio matching "
+            "analysis/video/prepared_movies_manifest.json and the canonical package payloads. "
+            "Payloads live in the cache and are never committed. Asset path "
+            "video/movie_XX.mp4 maps to /app0/movies/movie_XX.mp4 (single canonical movie "
+            "layout; no /app0/assets/video duplicate); source is relative to source_root and "
+            "can be overridden with build_manifest.py --source-root DIR."
+        )
+    else:
+        notes = (
+            "x10 prepared PS4 movie pack (action policy): 85 loose MP4 payloads from the e10 "
+            "pipeline. Payloads live in the cache and are never committed. Asset path "
+            "video/movie_XX.mp4 maps to /app0/movies/movie_XX.mp4 (single canonical movie "
+            "layout; no /app0/assets/video duplicate); source is relative to source_root and "
+            "can be overridden with build_manifest.py --source-root DIR."
+        )
     return {
         "schema": FRAGMENT_SCHEMA,
         "producer": FRAGMENT_PRODUCER,
         "source_root": root_text,
         "generated_utc": generated_utc,
-        "notes": (
-            "x10 prepared PS4 movie pack: 85 loose MP4 payloads from the e10 pipeline "
-            "(action policy unless regenerated with --policy uniform720). Payloads live in the "
-            "cache and are never committed. Asset path video/movie_XX.mp4 maps to "
-            "/app0/assets/video/movie_XX.mp4; source is relative to source_root and can be "
-            "overridden with build_manifest.py --source-root DIR."
-        ),
+        "notes": notes,
         "entries": entries,
     }
 
@@ -1166,8 +1223,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                     help="prepared movies manifest path (written by prepare_movies.py, read here)")
     ap.add_argument("--fragment", default=str(DEFAULT_FRAGMENT),
                     help="dg.asset-fragment/1 video fragment path to emit/verify")
-    ap.add_argument("--policy", choices=POLICIES, default="action",
-                    help="prepared pack policy (action: per-clip copy/remux/transcode; uniform720: transcode all)")
+    ap.add_argument("--policy", choices=POLICIES, default="uniform720",
+                    help="prepared pack policy (uniform720: canonical transcode-all 720p pack; action: legacy per-clip copy/remux/transcode)")
     ap.add_argument("--ffmpeg", default=None, help="ffmpeg executable path")
     ap.add_argument("--ffprobe", default=None, help="ffprobe executable path")
     ap.add_argument("--x264-threads", type=int, default=1,
