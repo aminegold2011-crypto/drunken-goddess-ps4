@@ -1,0 +1,15 @@
+Running 4 dg_fix12_agent37_growth_widget_tests tests
+[ RUN  ] fix12_a37_growth_widget_fresh_instance_semantics
+growth widget router matrix: show_growth_screen=3 left_only=2 show_level_up=2 last=ShowGrowthScreenLeftOnly is_level_up_only=0 override='' hidden=1 resolved=''
+[  OK  ] fix12_a37_growth_widget_fresh_instance_semantics
+[ RUN  ] fix12_a37_resolve_retry_button_text_precedence
+retry resolver precedence: hidden>override>default verified
+[  OK  ] fix12_a37_resolve_retry_button_text_precedence
+[ RUN  ] fix12_a37_decoded_growth_scripts_apply_to_state_and_session
+decoded growth scripts: growth_screen=8 left_only=2 show_level_up=3 all applied to RuntimeState + SessionContext
+[  OK  ] fix12_a37_decoded_growth_scripts_apply_to_state_and_session
+[ RUN  ] fix12_a37_full_round_growth_widget_and_gameover_isolation
+  growth event: script=CS_EVENT_010_00 export=26 kind=show_level_up
+full-round growth widget: executions=56 growth_screen=0 left_only=0 show_level_up=1 -> last=ShowLevelUp is_level_up_only=1 override='' hidden=0 resolved='SYS_05BTN_TTL_000'
+[  OK  ] fix12_a37_full_round_growth_widget_and_gameover_isolation
+Summary: 4/4 tests passed, 0 failed checks

@@ -1,0 +1,86 @@
+fix12 helper agent-37 verification summary (P03-C growth-widget command wiring)
+==============================================================================
+
+Branch: agent-37/help-fix12
+Base:   origin/agent-20/fix12 = f6a226f7 (owner WIP: merge a6 retry-save state machine)
+Code commit: b21995d4 (rebased onto f6a226f7; original commit be3aa570 on 40da1a69)
+
+Original shipping executable (never committed):
+  C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  size   151,393,064 B
+  sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  image base 0x140000000; 458,625 .pdata RUNTIME_FUNCTION entries
+
+Builds (MinGW g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2, Release, -DDG_BUILD_TESTS=ON):
+  post-change  C:\Users\RDP\AppData\Local\Temp\opencode\dg-build-a37
+  baseline     C:\Users\RDP\AppData\Local\Temp\opencode\dg-build-a37-base
+               (detached worktree C:\Users\RDP\AppData\Local\Temp\opencode\dg-a37-baseline @ f6a226f7)
+  post build:  cmake --build ... -j 4 -> exit 0 (194 targets)
+  base build:  cmake --build ... --target dg_gameplay_session_trace dg_playthrough
+               dg_gameplay_session_tests dg_ps4_runtime_engine_tests -j 4 -> exit 0 (33 targets)
+
+New test binary (dg_fix12_agent37_growth_widget_tests.exe):
+  Summary: 4/4 tests passed, 0 failed checks (exit 0)
+  - fix12_a37_growth_widget_fresh_instance_semantics
+  - fix12_a37_resolve_retry_button_text_precedence
+  - fix12_a37_decoded_growth_scripts_apply_to_state_and_session
+    (8 ShowGrowthScreen + 2 ShowGrowthScreenLeftOnly + 3 ShowLevelUp scripts)
+  - fix12_a37_full_round_growth_widget_and_gameover_isolation
+
+Independent audit tool (tools/parity/fix12_agent37_growth_widget_audit.py):
+  python tools\parity\fix12_agent37_growth_widget_audit.py --harness <post build>\bin\dg_fix12_agent37_growth_widget_tests.exe
+  exit 0: 60/60 checks passed (bundle 6, exe 47, cpp 7)
+  -> reports/evidence/fix12/agent-37/growth_widget_audit.{json,txt}
+
+Existing exe audits re-run on this branch head:
+  python tools\gameplay\p07_validate.py --exe
+    data 5/5, vectors 476/476 units=30, dossier 30/30, constants 111/111,
+    exe 88/88 + data_checks 14/14, OVERALL PASS (exit 0)
+  python tools\parity\fix12_script_command_spec.py --quiet --json-out <temp>
+    PASS: 81 script checks, 7 exe checks (exit 0)
+
+Baseline vs post-change behaviour (owner head f6a226f7, before/after this branch):
+  dg_gameplay_session_trace.exe full_round:
+    BASE: 602 lines, 37,580 B, sha256 2791dec3a3edcf854ee04bccd9aeecc5eaca9dc3e6d97d5486ee05b2df0a3766,
+          ticks=153, trace hash c187ff5fc44a2794 (598 trace entries)
+    POST: 602 lines, 37,580 B, sha256 2791dec3a3edcf854ee04bccd9aeecc5eaca9dc3e6d97d5486ee05b2df0a3766,
+          ticks=153, trace hash c187ff5fc44a2794 (598 trace entries)
+    byte-identical: True
+  dg_playthrough.exe --repo-root <tree> --out <dir>:
+    BASE: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load
+          trace.jsonl 106,429 B sha256 bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2
+    POST: identical (byte-identical: True)
+  dg_gameplay_session_tests.exe:
+    BASE: 55/57 tests passed, 8 failed checks (exit 1)
+    POST: 55/57 tests passed, 8 failed checks (exit 1) — same stale pins
+  dg_ps4_runtime_engine_tests.exe:
+    BASE: 1 failure (test_runtime_engine.cpp:204 trace hash pin)
+    POST: 1 failure (same line 204 pin; new growth-widget assertions pass)
+    printed: runtime engine growth widget: commands=1 growth_screen=0 left_only=0
+             show_level_up=1 last=ShowLevelUp level_up_only=1 override=''
+             hidden=0 resolved='SYS_05BTN_TTL_000'
+
+ctest on post-change branch (worktree head b21995d4 = f6a226f7 + agent-37 commit):
+  ctest --test-dir <post build> -j 4 --output-on-failure
+  97% tests passed, 6 tests failed out of 205 (exit 8)
+  FAILED:
+    139 gameplay.session_controller
+    189 dg_ps4_runtime_real_flow_tests
+    190 dg_ps4_runtime_engine_tests
+    194 dg_fix12_agent51_overkill_bridge_tests
+    203 dg_playthrough_tests
+    204 dg_playthrough_cli
+  All six pin the same owner-WIP stale values 597 entries / hash a6ce4727d645f155
+  (or records=769); the actual f6a226f7 full-round trace is 598 entries /
+  c187ff5fc44a2794 (one extra trailing
+  "598|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?"
+  row from the a6 retry state machine merged in f6a226f7) and playthrough is
+  770 records / 106,429 B. Baseline f6a226f7 produces byte-identical traces,
+  so these six failures are pre-existing and not introduced by this branch;
+  the suite passes 199/205 tests, including gameplay.fix12_agent37_growth_widget
+  and gameplay.fix12_agent12_board_state (6/6) and dg_story_event_bridge_tests (5/5).
+  Owner a20 has tools/parity/fix12_pin_consistency_audit.py --refresh for the
+  single final pin regeneration.
+
+No PS4 hardware, live original-game runtime capture, or console execution was
+available in this environment; those rows remain BLOCKED, not claimed.
