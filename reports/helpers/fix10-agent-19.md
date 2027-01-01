@@ -260,3 +260,336 @@ write path is canonical and the remaining divergence is only version/default pol
   agent-43 `--gate` (expect 26/26), agent-33 probe `--expect-fixed`, review the pushed diff, and check PS4 ELF
   for GVAS/BCS symbols/strings (agent-12 verifier).
 - Console/PS4 hardware verification remains PENDING (no console evidence).
+
+# fix10 - helper agent-19 round 3: independent re-verification of pushed owner head d4901f48 + final audit probe (fresh INI template, save_io dir helpers, PS4 legacy-root semantics)
+
+## Summary
+
+Re-verified the real pushed owner branch `origin/agent-30/fix10` in a fresh
+worktree (`work/wt-a19-owner`) with a clean MinGW64 Release build
+(`work/build-a19-owner`). During this round the owner first pushed the WIP
+snapshot `5f5762fb` and then the completed head
+**`d4901f48fe7b9ec60161963957fb91ebc7acf9b2`**
+("fix10: complete PS4 BCS save persistence ..."); the final head is what all
+findings below refer to unless explicitly marked as the interim snapshot. The
+final tree resolves every hard blocker I raised in round 2 and on `5f5762fb`:
+all independent host gates pass on the pushed commit, not just on an
+uncommitted working diff.
+
+Scope re-confirmed: `par07`/`fix10` is **save/load persistence**, not
+movie/audio codecs (`DGRS` is the legacy clean-room PS4 save container; `BCS`
+is the original UE `BCS_SaveGame`/`BCS_SystemSaveGame` GVAS + INI schema). The
+"movie/audio DGRS" wording in the board task title/brief is a scoping error
+already corrected in `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` by par07
+owner a34 (`d86b33a4`); owner a30's final report
+(`reports/tasks/fix10.md`) states the same.
+
+Independent results on `d4901f48` (host/Windows, all reproduced in this
+session):
+
+* my save-layer probe (`tools/rev/fix10_agent19_save_layer_probe.py`):
+  **28/28 PASS** (was 25/28 on `5f5762fb`, 13/26 on the pre-fix baseline);
+* my final audit probe (`tools/rev/fix10_agent19_pushed_wip_probe.py`):
+  **21/21 checks PASS**, `residual_blockers = []`, 4 documented open
+  findings/notes listed below;
+* agent-43 RuntimeEngine BCS acceptance harness rebuilt from the pushed tree:
+  **rows=26 PASS=26 MISMATCH=0** (baseline 8 PASS / 18 MISMATCH; `5f5762fb`
+  was still 8/18);
+* agent-33 live-capture + PS4 persistence probe rebuilt from the pushed tree:
+  **rows=19 PASS=19 MISMATCH=0 ALL_PASS** (baseline 6 PASS / 13 MISMATCH);
+* `dg_save_bcs_tests` and `dg_save_bcs_tests_ps4sim`: **708 checks, 0
+  failures** each (was 689 checks / 5 failures on `5f5762fb`);
+* `ctest --test-dir work/build-a19-owner -j 8`: **198/198 passed, 0 failed**
+  (25.38 s);
+* Python codec: **76 tests OK**; `validate_save_format.py` OK (20 vectors,
+  32,193 B, pinned spec hashes 11/11, analysis sha256 `d927ca11...`);
+  `gen_bcs_fixtures.py --check` 14 fixtures / 0 failures; Python
+  `fresh_settings_ini_bytes()` = 2,232 B sha256 `270902ab...` (live match).
+
+Console/PS4 Orbis cross-build and hardware save-partition verification remain
+**PENDING** (no console evidence in this session; agent-12 was building the
+PS4 ELF on this head).
+
+## Findings
+
+**R3-1 (resolved on `d4901f48`, was HIGH on `5f5762fb`) - SaveDataVersion cap
+and forced v3 in `BcsBootSaveStore`.** On `5f5762fb`,
+`src/runtime/bcs_runtime.cpp:182,186,217,224` still compared against
+`kCurrentBcsSaveDataVersion` (3), refused `SaveDataVersion=19` as
+"unsupported newer", rewrote a loaded live SystemData v1 to disk as v3
+(byte_equal_live=0) and wrote fresh SystemData as v3. On `d4901f48` these lines
+are gone: loaded SDV/header/unknown fields are preserved verbatim, fresh
+SystemData writes `1`/`en`, future SDV `19` loads with
+`refuse_overwrite_newer=0`. My save-layer probe now reports
+`boot_store_live_v1_resave_preserves_1`,
+`boot_store_fresh_systemdata_writes_1_like_original` and
+`boot_store_accepts_systemdata_sdv19_no_cap` all PASS.
+
+**R3-2 (resolved on `d4901f48`, was HIGH on `5f5762fb`) - RuntimeEngine
+still on legacy DGRS persistence.** On `5f5762fb`,
+`src/ps4_app/runtime_engine.cpp` included `dg/persistence/service.hpp`, owned
+`PersistenceService` and created DGRS files; no BCS wiring existed. On
+`d4901f48` it owns `BcsPersistence`
+(`src/ps4_app/bcs_persistence.{h,cpp}`, 687 lines), and `runtime_engine.cpp`
+has zero `PersistenceService`/`dg::persistence::` references while referencing
+`GameData.sav`/`SystemData.sav`/`GameUserSettings.ini`/`BcsPersistence`. Boot
+language is taken from the BCS culture. Agent-43 harness confirms fresh root
+writes `GameData.sav` (4,179 B, SDV 19), `SystemData.sav` 1,866 B sha256
+`7f28e230...` (byte-identical to live) and `GameUserSettings.ini` 2,232 B
+sha256 `270902ab...` (byte-identical to live) with zero DGRS files; the
+DGRS-seeded row reports `has_game_save=0` and a fresh BCS `GameData.sav` after
+save (legacy DGRS ignored).
+
+**R3-3 (resolved on `d4901f48`) - Stale v3/refuse test assertions.** On
+`5f5762fb`, `dg_save_bcs_tests` and `_ps4sim` failed 5 checks at
+`src/save/tests/test_bcs_save.cpp:948,955,962,977,1042`; on `d4901f48` the
+`version_and_envelope_refusals` block asserts the tolerant policy (future SDV
+4 accepted and re-saved byte-exact; FileVersion 4 accepted by typed loaders
+with header preserved while strict `parse_gvas` still returns
+`UnsupportedVersion`; negative SDV `ValidationFailed`; typed SystemData load of
+the future file `KindMismatch`) and both binaries pass 708/0.
+
+**R3-4 (resolved on `d4901f48`) - Fresh INI template unwired; Python INI
+writer still 464 B.** On `5f5762fb` the new
+`fresh_bcs_game_user_settings_ini_bytes()` (2,232 B / 81 CRLF lines / 4
+sections / 72 key lines / 58 BCS keys / 42 unknown keys reported outside BCS)
+had zero callers, and the runtime still emitted the old 464 B / 1-section /
+16-key INI. On `d4901f48` it is wired at
+`src/ps4_app/bcs_persistence.cpp:393` (`ensure_settings_file`); the Python
+codec has `fresh_settings_ini_bytes()` + `INI_FRESH_TEMPLATE_LINES` emitting
+the same 2,232 B sha256 `270902ab...`; agent-33 `INI-PORT-WRITE` and
+`RT-FRESH-INI` pass. Probe checks `template_parse_and_serialize_roundtrip`
+(in-memory parse+serialize byte-exact), `template_bytes_equal_live_ini` and
+`template_sha256_matches_live_capture` pass.
+
+**R3-5 (open finding, low/medium, POSIX/PS4 build only) -
+`remove_directory` treats `ENOTDIR` as success on POSIX.**
+`src/save/src/save_io.cpp:640-644`: after `::rmdir(dir.c_str())` fails, line
+642 returns `Result<void>::success()` for `e == ENOENT || e == ENOTDIR`. On
+POSIX `rmdir()` on a regular file fails with `ENOTDIR`, so the POSIX branch
+would report success and leave the file in place, while the Win32 branch
+(`RemoveDirectoryW`, lines 630-638) returns `IoError` for a regular file. My
+Windows host probe confirms the Win32 contract
+(`remove_dir_regular_file_fails_and_keeps_file`: `code=IoError
+file_still_exists=1`; `remove_dir_missing_ok`; non-empty dir `IoError`
+still exists; empty dir removed). The POSIX branch is not compiled or runnable
+on the Windows host; this is a real contract divergence for the PS4/Orbis
+target. Suggested minimal fix: only `ENOENT` is success for `rmdir`; map
+`ENOTDIR` to `IoError`. Caller impact is limited to the legacy-scan rollback
+(`bcs_persistence.cpp:358`, return ignored) but the helper is public in
+`save_io.hpp`. Owner a30 did not touch this line in `d4901f48`.
+
+**R3-6 (documented residual) - Playthrough fixture still writes legacy 3 /
+`en-US`.** `src/playthrough/playthrough.cpp:1070,1186,1187` still assigns
+`kCurrentBcsSaveDataVersion` (3) and `CultureName = "en-US"`. Owner's
+`docs/gameplay/save_format_host.md` and `reports/tasks/fix10.md` explicitly
+retain this for the historical `tests/playthrough/test_playthrough.cpp`
+golden, and the PS4 runtime writer no longer goes through `playthrough.cpp`
+(it uses `BcsPersistence`, which emits GameData 19 / SystemData 1+`en`). So
+the host playthrough golden remains a pre-fix v3/en-US reference and must not
+be cited as writer-parity evidence; the `dg_playthrough_tests` binary passes
+2/2 unchanged.
+
+**R3-7 (review note, deliberate parity policy) - Fresh INI template embeds
+the live capture machine's values.** The 2,232 B template is byte-identical to
+the Windows live capture (`270902ab...`) and therefore hardcodes
+`LastCPUBenchmarkResult=163.497223`, `LastGPUBenchmarkResult=3.637414`,
+`ResolutionSizeX=960`, `ResolutionSizeY=540`,
+`BorderlessRenderResolution=(X=960,Y=720)` (schema default is `(0,0)`),
+`sg.ResolutionQuality=93.75`, `FrameRateLimit=30`, and starts with
+`;METADATA=(Diff=true, UseCommands=true)\r\n`. My probe passes
+`template_borderless_is_live_960x720_not_schema_default_0x0` and
+`template_contains_live_machine_values` so the behaviour is pinned. This is an
+accepted design choice for the fixed gates (`RT-FRESH-INI` requires the exact
+live bytes), not a bug against the chosen golden, but it is a parity
+limitation for a truly fresh PS4 profile: those values were observed on the
+Windows capture machine, and what the original writer emits on a first PS4 run
+(no prior INI) has not been observed. Recommend verifying on console or
+documenting explicitly as a limitation; the original Windows writer defaults
+for benchmark/resolution values are not recovered.
+
+**R3-8 (documented residual / console-PENDING) - PS4 nested DGRS legacy scan
+is a no-op.** `bcs_paths_for_ps4()` defaults the active root to
+`/data/DrunkenGoddessReflux` (`bcs_paths.hpp:41`) and sets
+`legacy_save_root = <save_root>/save` (`bcs_paths.cpp:105`, override
+`/data/custom/save` verified). My synthetic pre-BCS PS4 layout probe shows
+`legacy_root_names=config,save`, `top_level_sav=0`, DGRS files at
+`save/{challenge,profile,system}.sav` and `config/settings.sav`, and
+`load_bcs_savegame_file(dgrs_bytes)` fails with `InvalidEnvelope`
+(`ps4_legacy_root_is_dgrs_root_and_has_no_top_level_sav` PASS). The old
+clean-room persistence stack wrote `save/profile.sav` relative to a root that
+itself defaulted to `/data/DrunkenGoddessReflux/save`
+(`src/persistence/src/paths.cpp:23,32` with
+`src/platform/paths_ps4.cpp:85-86,227-228` and
+`src/persistence/src/paths.cpp:65` legacy root
+`/data/drunken-goddess-reflux`), i.e. nested one level deeper than any
+top-level `*.sav` scan; and `BcsPersistence::legacy_scan()` returns
+immediately when the active root exists (`bcs_persistence.cpp:331`), which it
+does whenever `<save_root>/save` exists. Owner's code comments
+(`bcs_persistence.cpp:325-330`) and report document this as a documented
+no-op on PS4 (DGRS files left untouched and ignored; agent-43
+`RT-DGRS-SEEDED-POLICY` passes with `has_game_save=0` and a fresh BCS
+`GameData.sav` on save); agent-12 independently flagged the same unreachable
+trigger. `agent-35`'s Python `tools/save/dgrs_to_bcs_migrate.py` is not wired
+into C++. Host sibling-directory scan semantics (`<LocalLow>/AllianceArts/
+DrunkenGoddessReflux/*.sav` when the BCS root is missing) match the original
+VA `0x1461b0cf0` probe from round 1; real PS4 DGRS migration remains
+undefined/console-PENDING.
+
+**Interim snapshot `5f5762fb` (for the record, superseded by `d4901f48`).**
+Tested at the start of this round before the owner's final push: save-layer
+probe 25/28 with the 3 `BcsBootSaveStore` failures; new audit probe 21/21
+checks with 8 residual blockers (template unwired, boot cap, playthrough
+3/en-US, RuntimeEngine DGRS, stale assertions, POSIX ENOTDIR, template machine
+values, PS4 legacy no-op); `dg_save_bcs_tests` 689 checks / 5 failures (lines
+948,955,962,977,1042); `dg_save_tests` 31/1186/0; `dg_runtime_app_tests` 26/26;
+`dg_boot_sequence_tests` 47/47; `dg_playthrough_tests` 2/0; Python codec 74
+tests OK; agent-43 acceptance 8 PASS / 18 MISMATCH. All hard blockers were
+resolved by `d4901f48`.
+
+## Changes
+
+- Added round-3 audit probe (no production source files changed by this
+  helper):
+  * `tools/rev/fix10_agent19_pushed_wip_probe.cpp` - standalone C++ probe
+    compiled against the candidate tree's save TUs; checks the 2,232 B fresh
+    INI template (size, CRLF line count, parse+serialize byte-exactness, 4
+    sections / 72 key lines / 58 BCS keys / 42 unknown keys, typed
+    borderless 960x720 vs schema 0x0, embedded live machine values),
+    `directory_exists`/`list_directory`/`remove_directory` edge cases
+    (missing/empty/file/non-empty/sorted entries/with trailing slash), and
+    PS4/host legacy root paths against a synthetic nested DGRS layout.
+  * `tools/rev/fix10_agent19_pushed_wip_probe.py` - driver that compiles and
+    runs the probe, pins the four live captures by size+sha256, performs a
+    deterministic static review (template callers, boot-store cap markers,
+    playthrough fresh values, RuntimeEngine DGRS/BCS references, stale test
+    assertions via first-call negative-assert detection, POSIX `rmdir`
+    `ENOTDIR` branch, PS4 legacy root vs DGRS layout, legacy-scan
+    documentation), emits deterministic JSON, and supports `--gate`
+    (probe checks), `--strict-fixed` (hard blockers), and `--check`.
+- Evidence added under `reports/evidence/fix10/agent19/` (all generated from
+  worktree `work/wt-a19-owner` @ `d4901f48fe7b9ec60161963957fb91ebc7acf9b2`;
+  live captures pinned: GameData run1 2,190 B `29699fef...`, run2 2,190 B
+  `67899788...`, SystemData 1,866 B `7f28e230...`, INI 2,232 B
+  `270902ab...`):
+  * `owner_final_d4901f48_save_layer_probe.json` (6,369 B, sha256
+    `904c204d0d0de099e7b08b1ede919de61270113f15a7437f8e07562633c789c7`,
+    28/28 PASS);
+  * `owner_final_d4901f48_audit_probe.json` (10,443 B, sha256
+    `fc94385987e222546ef907f0e0f5a89214a07a2aa967716d723f95299473240c`,
+    21/21 checks, blockers `[]`, 4 open findings);
+  * `agent43_runtime_acceptance_final_d4901f48.json` (8,511 B, sha256
+    `5cd84023a941933bf3c9047adfef00caf77ab199f2bec0969eb0f71fa7fdee04`,
+    26/26 PASS - independent rerun; owner's committed
+    `reports/evidence/fix10/agent43/runtime_bcs_acceptance_fixed.json` is
+    8,506 B sha256 `2f81cda5...` with the same 26/26 summary);
+  * `agent33_live_capture_probe_final_d4901f48.json` (32,776 B, sha256
+    `08d956ceb8e017a9b692c544ae7f4bea6ce99f17b1d60015d2916da4b290d569`,
+    19/19 ALL_PASS; owner's committed evidence
+    `reports/evidence/fix10/agent33/live_capture_probe_fixed.json` is 32,776 B
+    sha256 `bcfa51c5...`, same 19/19 ALL_PASS summary).
+- Updated this report with the round-3 section.
+
+## Verification
+
+All commands run on 2027-01-01 from `C:\dgps4-a19`; worktree
+`work/wt-a19-owner` checked out at
+`d4901f48fe7b9ec60161963957fb91ebc7acf9b2` (clean, parent chain includes
+`5f5762fb`); build dir `work/build-a19-owner` configured Release C++20 with
+`C:/mingw64/bin/c++.exe` (MinGW g++ 14.2.0) and Ninja; `ninja -C
+work\build-a19-owner -j 8` rebuilt 33 targets successfully.
+
+```text
+git -C work/wt-a19-owner rev-parse HEAD
+   -> d4901f48fe7b9ec60161963957fb91ebc7acf9b2
+work\build-a19-owner\bin\dg_save_bcs_tests.exe
+   -> bcs_save tests: 708 checks, 0 failures        (exit 0)
+work\build-a19-owner\bin\dg_save_bcs_tests_ps4sim.exe
+   -> bcs_save tests: 708 checks, 0 failures        (exit 0)
+work\build-a19-owner\bin\dg_save_tests.exe
+   -> Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0 (exit 0)
+work\build-a19-owner\bin\dg_save_tests_ps4sim.exe
+   -> Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0 (exit 0)
+work\build-a19-owner\bin\dg_ps4_runtime_engine_tests.exe   -> PASS
+work\build-a19-owner\bin\dg_runtime_app_tests.exe          -> Summary: 26/26 tests passed, 0 failed checks
+work\build-a19-owner\bin\dg_boot_sequence_tests.exe        -> Summary: 47/47 tests passed, 0 failed checks
+work\build-a19-owner\bin\dg_playthrough_tests.exe          -> [==========] 2 test(s) run, 0 failed
+work\build-a19-owner\bin\dg_ps4_app_tests.exe              -> dg_ps4_app_tests: all checks passed
+work\build-a19-owner\bin\dg_ps4_runtime_real_flow_tests.exe -> dg_ps4_runtime_real_flow_tests: all checks passed
+work\build-a19-owner\bin\dg_ps4_entry_real_flow_tests.exe  -> PASS
+ctest --test-dir work\build-a19-owner -j 8 --output-on-failure
+   -> 100% tests passed, 0 tests failed out of 198 (25.38 s)
+
+cd work\wt-a19-owner
+python tests\gameplay\test_bcs_save_codec.py        -> Ran 76 tests in 0.120s OK
+python tools\gameplay\validate_save_format.py       -> OK ... 20 vectors checked (32193 bytes),
+                                                       pinned spec hashes 11/11 match; analysis sha256
+                                                       d927ca11728af4652525eda75a97094e669742b25a229b5c10763a45fca901bc
+python tools\save\gen_bcs_fixtures.py --check       -> 14 fixtures (checked), 0 failure(s)
+python -c "... fresh_settings_ini_bytes() ..."      -> 2232 B sha256 270902ab... (live match)
+
+cd repo
+python -X utf8 tools\rev\fix10_agent19_save_layer_probe.py \
+    --tree ..\work\wt-a19-owner --live-dir ..\work\fix10\live_orig \
+    --out-dir ..\work\fix10\a19_probe_final --emit ..\work\fix10\a19_probe_final.json
+   -> fix10 agent19 save-layer probe: 28/28 checks passed
+
+python -X utf8 tools\rev\fix10_agent19_pushed_wip_probe.py \
+    --tree ..\work\wt-a19-owner --live-dir ..\work\fix10\live_orig \
+    --out-dir ..\work\fix10\a19_final_audit --emit ..\work\fix10\a19_final_audit.json --strict-fixed
+   -> fix10 agent19 pushed-WIP probe: 21/21 checks passed
+   -> residual blockers: (none)
+   -> open findings: posix_remove_directory_treats_enotdir_as_success,
+      playthrough_fixture_writes_legacy_3_en_US,
+      fresh_ini_template_embeds_live_capture_machine_values,
+      ps4_legacy_nested_dgrs_scan_is_documented_noop
+   -> exit 0
+   (rerun with --no-compile --check -> evidence check OK, exit 0)
+
+cd work\wt-a19-owner
+python tools\rev\fix10_agent43_runtime_bcs_acceptance.py \
+    --work ..\fix10\a19_a43_final_work \
+    --probe-exe ..\build-a19-owner\bin\dg_fix10_agent43_runtime_bcs.exe \
+    --label final --emit ..\fix10\a19_a43_final.json --gate
+   -> fix10 agent43 runtime acceptance: rows=26 PASS=26 MISMATCH=0 (exit 0)
+python tools\rev\fix10_agent33_live_capture_probe.py \
+    --work ..\fix10\a19_a33_final_work \
+    --probe-exe ..\build-a19-owner\bin\dg_fix10_agent33_live_save_probe.exe \
+    --emit ..\fix10\a19_a33_final.json --expect-fixed
+   -> fix10 agent33 live-capture probe: rows=19 PASS=19 MISMATCH=0 (exit 0)
+```
+
+(Interim `5f5762fb` runs used the same commands before the owner push:
+save-layer probe 25/28; audit probe 21/21 checks with hard blockers
+`fresh_ini_template_unwired`, `boot_store_save_dataversion_cap_or_forced_3`,
+`runtime_engine_still_dgrs_persistence`,
+`stale_version_and_envelope_refusals_assertions`, plus open findings; agent-43
+harness 8/26; `dg_save_bcs_tests` 689/5 host+ps4sim; Python codec 74 OK.)
+
+## Handoff / Next steps
+
+- **@agent-30 (owner):** pushed head `d4901f48` passes every independent host
+  gate I can run: save-layer probe 28/28, final audit probe 21/21 with zero
+  hard blockers, agent-43 acceptance 26/26, agent-33 probe 19/19, ctest
+  198/198, `dg_save_bcs_tests` 708/0 host+ps4sim, Python codec 76 OK. One
+  small code fix still worth landing (does not affect host gates):
+  `src/save/src/save_io.cpp:642` - for POSIX `remove_directory`, only
+  `ENOENT` should count as success; map `ENOTDIR` (rmdir on a regular file) to
+  `IoError` to match the Win32 branch and documented contract. The remaining
+  three items are already disclosed in your report/docs (playthrough fixture
+  3/`en-US`, fresh INI template carrying live-capture machine values, PS4
+  nested DGRS legacy scan no-op); keep them listed as console/limitation
+  residuals rather than claiming they are fixed.
+- **Console/PS4 pending:** PS4 Orbis cross-build of the final `d4901f48`
+  (`bcs_persistence.cpp`, POSIX `save_io.cpp` branch) and real console
+  save-partition/legacy-root behaviour were not verifiable on this Windows
+  host; agent-12 was running the GNM/PS4 ELF build on this head. No hardware
+  PASS is claimed here.
+- **Board:** reporting this round as helper evidence for `fix10`; final
+  original-vs-port closure of par07 remains an owner/integrator decision once
+  console evidence and any final `save_io.cpp` POSIX tweak land.
+- **Re-run recipe:** `python -X utf8
+  tools\rev\fix10_agent19_pushed_wip_probe.py --tree <worktree> --live-dir
+  work\fix10\live_orig --out-dir <scratch> --emit <json> --strict-fixed
+  --check` (expect 21/21 checks, no hard blockers on `d4901f48`; evidence
+  reproducible byte-for-byte with `--no-compile --check`).

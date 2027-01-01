@@ -1,0 +1,326 @@
+{
+  "checks": [
+    {
+      "detail": "bytes=2232 crlf=81",
+      "id": "template_size_2232",
+      "ok": true
+    },
+    {
+      "detail": "bytes=2232",
+      "id": "template_parse_and_serialize_roundtrip",
+      "ok": true
+    },
+    {
+      "detail": "sections=4 kv=72 bcs_keys=58",
+      "id": "template_parse_shape",
+      "ok": true
+    },
+    {
+      "detail": "unknown_outside_bcs=42",
+      "id": "template_typed_read_ok",
+      "ok": true
+    },
+    {
+      "detail": "template=960x720 schema_default=0x0",
+      "id": "template_borderless_is_live_960x720_not_schema_default_0x0",
+      "ok": true
+    },
+    {
+      "detail": "cpu_bench=1 gpu_bench=1 res960x540=1 metadata_first=1",
+      "id": "template_contains_live_machine_values",
+      "ok": true
+    },
+    {
+      "detail": "missing=0 file=0 dir=1 empty_path=0",
+      "id": "directory_exists_cases",
+      "ok": true
+    },
+    {
+      "detail": "code=NotFound",
+      "id": "list_dir_missing_notfound",
+      "ok": true
+    },
+    {
+      "detail": "code=NotFound",
+      "id": "list_dir_file_notfound",
+      "ok": true
+    },
+    {
+      "detail": "code=Ok count=0",
+      "id": "list_dir_empty_ok",
+      "ok": true
+    },
+    {
+      "detail": "code=Ok names=a.txt,b_sub,m.txt,z.txt",
+      "id": "list_dir_sorted_entries",
+      "ok": true
+    },
+    {
+      "detail": "code=Ok",
+      "id": "remove_dir_missing_ok",
+      "ok": true
+    },
+    {
+      "detail": "code=IoError still_exists=1",
+      "id": "remove_dir_nonempty_ioerror_still_exists",
+      "ok": true
+    },
+    {
+      "detail": "code=IoError file_still_exists=1",
+      "id": "remove_dir_regular_file_fails_and_keeps_file",
+      "ok": true
+    },
+    {
+      "detail": "code=Ok",
+      "id": "remove_dir_empty_ok_gone",
+      "ok": true
+    },
+    {
+      "detail": "legacy_save_root=/data/DrunkenGoddessReflux/save",
+      "id": "ps4_paths_legacy_root_default",
+      "ok": true
+    },
+    {
+      "detail": "legacy_save_root=/data/custom/save",
+      "id": "ps4_paths_legacy_root_override",
+      "ok": true
+    },
+    {
+      "detail": "legacy_save_root=C:/Users/demo/AppData/Local/../LocalLow/AllianceArts/DrunkenGoddessReflux",
+      "id": "host_paths_legacy_root_unchanged",
+      "ok": true
+    },
+    {
+      "detail": "legacy_root_names=config,save top_level_sav=0 dgrs_save_names=challenge.sav,profile.sav,slots,system.sav bcs_parse_dgrs_code=InvalidEnvelope",
+      "id": "ps4_legacy_root_is_dgrs_root_and_has_no_top_level_sav",
+      "ok": true
+    },
+    {
+      "detail": "template_size=2232 live_size=2232",
+      "id": "template_bytes_equal_live_ini",
+      "ok": true
+    },
+    {
+      "detail": "sha256=270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+      "id": "template_sha256_matches_live_capture",
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 21,
+  "checks_total": 21,
+  "generator": "tools/rev/fix10_agent19_pushed_wip_probe.py",
+  "live_inputs": {
+    "GameData_live.sav": {
+      "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+      "size": 2190
+    },
+    "GameData_live_run2.sav": {
+      "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+      "size": 2190
+    },
+    "GameUserSettings.ini": {
+      "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+      "size": 2232
+    },
+    "SystemData.sav": {
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "size": 1866
+    }
+  },
+  "open_findings": [
+    "posix_remove_directory_treats_enotdir_as_success",
+    "playthrough_fixture_writes_legacy_3_en_US",
+    "fresh_ini_template_embeds_live_capture_machine_values",
+    "ps4_legacy_nested_dgrs_scan_is_documented_noop"
+  ],
+  "probe_exit_code": 0,
+  "residual_blockers": [],
+  "schema": "dgps4.fix10.agent19.pushed_wip_probe.v2",
+  "static_review": {
+    "bcs_save_hpp_version_lines": [
+      {
+        "line": 55,
+        "text": "constexpr int32_t kCurrentBcsSaveDataVersion = 3;"
+      },
+      {
+        "line": 62,
+        "text": "constexpr int32_t kFreshBcsSaveGameDataVersion = 19;"
+      },
+      {
+        "line": 63,
+        "text": "constexpr int32_t kFreshBcsSystemSaveDataVersion = 1;"
+      },
+      {
+        "line": 64,
+        "text": "constexpr const char* kFreshBcsSystemCulture = \"en\";"
+      }
+    ],
+    "boot_store_cap_lines": [],
+    "fresh_template_callers": [
+      {
+        "file": "src/ps4_app/bcs_persistence.cpp",
+        "kind": "caller",
+        "line": 393
+      }
+    ],
+    "fresh_template_embedded_960x720_borderless": true,
+    "fresh_template_embedded_live_benchmark": true,
+    "fresh_template_references": [
+      {
+        "file": "src/ps4_app/bcs_persistence.cpp",
+        "kind": "caller",
+        "line": 393
+      },
+      {
+        "file": "src/save/include/dg/save/bcs_settings_ini.hpp",
+        "kind": "decl",
+        "line": 113
+      },
+      {
+        "file": "src/save/include/dg/save/bcs_settings_ini.hpp",
+        "kind": "comment",
+        "line": 115
+      },
+      {
+        "file": "src/save/include/dg/save/bcs_settings_ini.hpp",
+        "kind": "decl",
+        "line": 116
+      },
+      {
+        "file": "src/save/src/bcs_settings_ini.cpp",
+        "kind": "def",
+        "line": 663
+      },
+      {
+        "file": "src/save/src/bcs_settings_ini.cpp",
+        "kind": "def",
+        "line": 673
+      },
+      {
+        "file": "src/save/src/bcs_settings_ini.cpp",
+        "kind": "caller",
+        "line": 674
+      }
+    ],
+    "fresh_template_sha256_from_source": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+    "legacy_scan_documented_lines": [
+      {
+        "line": 321,
+        "text": "void BcsPersistence::legacy_scan() {"
+      },
+      {
+        "line": 327,
+        "text": "// a child of the active root, so when the active root exists this scan is a"
+      },
+      {
+        "line": 328,
+        "text": "// no-op (DGRS files under save/ are left untouched and ignored).  Real"
+      },
+      {
+        "line": 428,
+        "text": "legacy_scan();"
+      }
+    ],
+    "playthrough_fresh_lines": [
+      {
+        "line": 1070,
+        "text": "game.save_data_version = dg::save::kCurrentBcsSaveDataVersion;"
+      },
+      {
+        "line": 1186,
+        "text": "system_file.data.save_data_version = dg::save::kCurrentBcsSaveDataVersion;"
+      },
+      {
+        "line": 1187,
+        "text": "system_file.data.culture_name = \"en-US\";  // observed captured SystemData value"
+      }
+    ],
+    "posix_rmdir_lines": [
+      {
+        "line": 642,
+        "text": "if (e == ENOENT || e == ENOTDIR) return Result<void>::success();"
+      },
+      {
+        "line": 643,
+        "text": "return Result<void>::failure(ErrorCode::IoError,"
+      }
+    ],
+    "ps4_dgrs_default_save_root_lines": [
+      {
+        "line": 85,
+        "text": "std::string platformDefaultSaveRoot(const std::string& appName) {"
+      },
+      {
+        "line": 86,
+        "text": "return pathJoin(pathJoin(\"/data\", appName), \"save\");"
+      },
+      {
+        "line": 227,
+        "text": "std::string platformDefaultSaveRoot(const std::string& appName) {"
+      },
+      {
+        "line": 228,
+        "text": "return pathJoin(pathJoin(\"/data\", appName), \"save\");"
+      }
+    ],
+    "ps4_dgrs_profile_relpath_lines": [
+      {
+        "line": 23,
+        "text": "std::string PersistencePaths::profile_path() const { return root_file(root, \"save/profile.sav\"); }"
+      },
+      {
+        "line": 32,
+        "text": "return root_file(root, \"config/settings.sav\");"
+      }
+    ],
+    "ps4_legacy_root_line": [
+      {
+        "line": 105,
+        "text": "paths.legacy_save_root = join_slash(paths.save_root, \"save\");"
+      }
+    ],
+    "runtime_engine_bcs_lines": [
+      {
+        "line": 26,
+        "text": "#include \"ps4_app/bcs_persistence.h\""
+      },
+      {
+        "line": 137,
+        "text": "// (fix10): GameData.sav / SystemData.sav / GameUserSettings.ini."
+      },
+      {
+        "line": 138,
+        "text": "std::unique_ptr<BcsPersistence> persistence;"
+      },
+      {
+        "line": 327,
+        "text": "auto bcs = std::make_unique<BcsPersistence>("
+      },
+      {
+        "line": 328,
+        "text": "BcsPersistence::resolve_paths(config.save_root));"
+      }
+    ],
+    "runtime_engine_dgrs_lines": [],
+    "stale_test_assertion_anchor_lines": []
+  },
+  "tree_head": "d4901f48fe7b9ec60161963957fb91ebc7acf9b2",
+  "tree_sources": {
+    "src/playthrough/playthrough.cpp": "7fb33e9cf87969d560dd44c368b3700e183ddece5dc8ae8ffe1123646645ec6c",
+    "src/ps4_app/runtime_engine.cpp": "1add0fa4fbb3d065db63705aac4fedda424530bfc8ea446bf9b2f350265be146",
+    "src/runtime/bcs_runtime.cpp": "1ea0414e2641ac920a8d2ef515f150a37838699a612e5c1606c489b748a8d516",
+    "src/runtime/bcs_runtime.h": "240de61d51a0a1dce6951738cf3593f0a8471cb11da3096bf9b1de82d2796ee8",
+    "src/save/include/dg/save/bcs_paths.hpp": "af78ff25a9e163a9ae581d2244af36b7e16a07d61a25f60b3ea380f268a4b533",
+    "src/save/include/dg/save/bcs_save.hpp": "9cb5e61f6cbe4b2bf0e225573f7fc6ce7056e3fddcb79fdf84661ac602dfe9b1",
+    "src/save/include/dg/save/bcs_settings_ini.hpp": "f5e2566f978ba0652f3bd284f41b680d546c0508eb320badd203802e757df342",
+    "src/save/include/dg/save/gvas.hpp": "9703bb8d7603ac75cd514532a1d139b8941bc7f18796eb674cca8aa6e00a6b1f",
+    "src/save/include/dg/save/save_io.hpp": "b8f7fce13f383ae4cdb801be8eaf57c3c77aaf2cf757d9470f8005bb8d1a9c29",
+    "src/save/src/bcs_paths.cpp": "23ccbecefc4ed7b1b8ac45d6bdb8d856813d6d260892d373bf0b4d524ca718d5",
+    "src/save/src/bcs_save.cpp": "b1441c1b8a3487466d12b088625629b199f456b9ee3cb8a7f8c7ad7b46930a5e",
+    "src/save/src/bcs_settings_ini.cpp": "53c0972c754470b4db8f3205780a042e8f5a8ded61a9648d3bf0a0fd5af276d0",
+    "src/save/src/gvas.cpp": "e101b7845e4163ebebfdd33b30e7a3a2681fbf1a22cba5519261033c0d054a21",
+    "src/save/src/save_io.cpp": "6e487d937982f65a4e92d25a365e1988d05e781fd78fad761a572d57df1d959c",
+    "src/save/tests/test_bcs_save.cpp": "6c7d5fe5f78cc44df3ef9f39daf3c8087d9090f620a757195d5937a53147fa72"
+  }
+}
