@@ -1,0 +1,423 @@
+{
+  "agent": "agent-21",
+  "task": "tam10",
+  "role": "helper",
+  "date": "2027-01-01",
+  "owner_tip": "9666764192ece8a4a756bc25f46fcdb88ac0b04e (origin/agent-9/tam10)",
+  "method": "Independent cold compile of raw 388-file combined tree and raw + 12 owner overrides (compile_real.py, Roslyn csc, 167 refs incl. real Unsafe.dll), normalized per-file comparison, evidence-pack hash validation, rerun of owner tools/verify_tam10.py against fresh logs, raw-vs-override literal/API/IL spot checks.",
+  "toolchain": {
+    "csc": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "refs": 167,
+    "sources": 388,
+    "unsafe_dll_sha256": "b8a7092b51965f522349ab3415f42020380165ffd7e898aa4cecfd22de24680f",
+    "harness": "C:\\dgps4-a21\\work\\taming\\tools\\compile_real.py (sha256 101a38303a8f81ca349fdee1a0266b06362cbecda771893ddf6b567691f378f7)"
+  },
+  "fresh_compile": {
+    "raw_tree": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13968,
+      "files_with_errors": 139,
+      "files_zero_error": 249,
+      "files_zero_error_zero_markers": 226,
+      "markers_total": 27540,
+      "top_codes": {
+        "CS0030": 8033,
+        "CS1061": 1571,
+        "CS0019": 1384,
+        "CS0266": 874,
+        "CS0037": 798,
+        "CS0029": 360,
+        "CS1503": 322,
+        "CS0023": 234,
+        "CS1510": 82,
+        "CS1950": 43,
+        "CS1678": 32,
+        "CS1661": 29
+      }
+    },
+    "overlay_tree": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238,
+      "markers_total": 26122,
+      "top_codes": {
+        "CS0030": 7616,
+        "CS1061": 1344,
+        "CS0019": 1342,
+        "CS0266": 841,
+        "CS0037": 753,
+        "CS0029": 349,
+        "CS1503": 284,
+        "CS0023": 227,
+        "CS1510": 80,
+        "CS1950": 43,
+        "CS1678": 28,
+        "CS0165": 28
+      }
+    },
+    "changed_files_count": 12,
+    "changed_files": [
+      {
+        "file": "ActionOrderManager.cs",
+        "before_errors": 264,
+        "after_errors": 0,
+        "before_markers": 400,
+        "after_markers": 0
+      },
+      {
+        "file": "ArinIdleTalk.cs",
+        "before_errors": 5,
+        "after_errors": 0,
+        "before_markers": 34,
+        "after_markers": 0
+      },
+      {
+        "file": "CharacterInteractionMenu.cs",
+        "before_errors": 71,
+        "after_errors": 0,
+        "before_markers": 103,
+        "after_markers": 0
+      },
+      {
+        "file": "ConfirmWindowManager.cs",
+        "before_errors": 8,
+        "after_errors": 0,
+        "before_markers": 6,
+        "after_markers": 0
+      },
+      {
+        "file": "LockerMiniGame/WomenRoomGate.cs",
+        "before_errors": 42,
+        "after_errors": 0,
+        "before_markers": 77,
+        "after_markers": 0
+      },
+      {
+        "file": "MTimingBar.cs",
+        "before_errors": 278,
+        "after_errors": 0,
+        "before_markers": 357,
+        "after_markers": 0
+      },
+      {
+        "file": "Reception/Controllers/CommandRegistry.cs",
+        "before_errors": 46,
+        "after_errors": 0,
+        "before_markers": 186,
+        "after_markers": 0
+      },
+      {
+        "file": "Reception/Controllers/DanaController.cs",
+        "before_errors": 45,
+        "after_errors": 0,
+        "before_markers": 57,
+        "after_markers": 0
+      },
+      {
+        "file": "Reception/Controllers/OrderMenuBuilder.cs",
+        "before_errors": 3,
+        "after_errors": 0,
+        "before_markers": 29,
+        "after_markers": 0
+      },
+      {
+        "file": "Reception/Data/CommandDefinition.cs",
+        "before_errors": 0,
+        "after_errors": 0,
+        "before_markers": 2,
+        "after_markers": 0
+      },
+      {
+        "file": "Reception/UI/CommandBox.cs",
+        "before_errors": 70,
+        "after_errors": 0,
+        "before_markers": 144,
+        "after_markers": 0
+      },
+      {
+        "file": "Reception/Utils/DanaVoiceManager.cs",
+        "before_errors": 9,
+        "after_errors": 0,
+        "before_markers": 23,
+        "after_markers": 0
+      }
+    ],
+    "regressions": [],
+    "conservation": {
+      "target_errors_before": 841,
+      "target_errors_after": 0,
+      "target_markers_before": 1418,
+      "target_markers_after": 0,
+      "error_delta": 841,
+      "marker_delta": 1418
+    },
+    "matches_owner_claimed_totals": true,
+    "raw_top_codes_match_owner_committed_compile_before": true,
+    "after_top_codes_match_owner_committed_compile_after": true,
+    "normalized_compile_before_json_equals_owner": true,
+    "normalized_compile_after_json_equals_owner": true
+  },
+  "source_tree_hash_diff": {
+    "files_raw": 388,
+    "files_overlay": 388,
+    "hash_differing_files": 12,
+    "only_12_target_files_changed": true,
+    "differing_files": [
+      "ActionOrderManager.cs",
+      "ArinIdleTalk.cs",
+      "CharacterInteractionMenu.cs",
+      "ConfirmWindowManager.cs",
+      "LockerMiniGame/WomenRoomGate.cs",
+      "MTimingBar.cs",
+      "Reception/Controllers/CommandRegistry.cs",
+      "Reception/Controllers/DanaController.cs",
+      "Reception/Controllers/OrderMenuBuilder.cs",
+      "Reception/Data/CommandDefinition.cs",
+      "Reception/UI/CommandBox.cs",
+      "Reception/Utils/DanaVoiceManager.cs"
+    ]
+  },
+  "evidence_pack_validation": {
+    "tool": "taming/tam10/helpers/agent-21/tools/verify_evidence_pack.py",
+    "modes_tested": [
+      "git ref origin/agent-9/tam10",
+      "extracted tree of ref"
+    ],
+    "pass": true,
+    "checks_failed": 0,
+    "overrides": 12,
+    "evidence_files_hash_checked": 28,
+    "supporting_docs_hash_checked": 4,
+    "per_file_logs": {
+      "before_error_lines_total": 841,
+      "after_error_lines_total": 0
+    },
+    "override_scan": {
+      "markers_total": 0,
+      "placeholder_tokens_total": 0,
+      "not_supported_exception_total": 13,
+      "hypothesis_comments_total": 19
+    }
+  },
+  "owner_tool_reproduction": {
+    "command": "python verify_tam10.py --before-json a21_raw_norm.json --after-json a21_final_norm.json --before-log a21_raw_norm.log --after-log a21_final_norm.log ... --out-dir <fresh>",
+    "rc": 0,
+    "stdout": "{\"before_errors\": 13968, \"after_errors\": 13127, \"error_delta\": 841, \"marker_delta\": 1418, \"targets_clean\": 12, \"target_count\": 12, \"other_file_diffs\": 0, \"conservation_ok\": true, \"evidence_files\": 27}",
+    "evidence_files_byte_identical": 25,
+    "evidence_files_identical_list": [
+      "evidence/verify.json",
+      "evidence/per_file_logs/*.before.txt (12)",
+      "evidence/per_file_logs/*.after.txt (12)"
+    ],
+    "evidence_files_differing": [
+      {
+        "path": "evidence/compile_before.json",
+        "reason": "same 19447 bytes, semantically equal (per_code/per_file_errors/per_file_markers all equal); only ordering of tied per_code counts differs (e.g., CS0103 13 vs CS0272 13)"
+      },
+      {
+        "path": "evidence/compile_after.json",
+        "reason": "same 18983 bytes, semantically equal; only ordering of tied per_file_errors entries with count 1 differs"
+      }
+    ],
+    "owner_manual_file_not_generated_by_tool": "evidence/compile_excerpt.txt (28th evidence file; committed, hash matches MANIFEST)",
+    "manifest_top_level_fields_equal_except_evidence_files": true,
+    "manifest_evidence_files_diffs": "only compile_before.json/compile_after.json sha256 (ordering above) and compile_excerpt.txt absent from regenerated out-dir",
+    "manifest_overrides_hashes_equal": true,
+    "manifest_supporting_docs_hashes_equal": true,
+    "manifest_toolchain_equal": true
+  },
+  "literal_audit": {
+    "method": "C# string literals extracted from raw vs override (comments stripped), Cpp2IL diagnostic strings (Unmanaged memory load / Method not found @ / Indirect call / Indirect jump / Unknown call target / Not implemented instruction) excluded",
+    "files_with_identical_runtime_literal_sets": [
+      "ArinIdleTalk.cs",
+      "CharacterInteractionMenu.cs",
+      "ConfirmWindowManager.cs",
+      "LockerMiniGame/WomenRoomGate.cs",
+      "MTimingBar.cs",
+      "Reception/Controllers/CommandRegistry.cs",
+      "Reception/Data/CommandDefinition.cs",
+      "Reception/Utils/DanaVoiceManager.cs"
+    ],
+    "files_with_equivalent_interpolation_rewrites": {
+      "ActionOrderManager.cs": "4 format strings rewritten from raw interpolations with local placeholders to string.Format/IL ldstr forms; IL ldstr confirmed at aom.il.txt lines 7578, 7678, 10242",
+      "Reception/Controllers/DanaController.cs": "raw interpolations `[DanaController] {arg2}個のポーズ登録: {arg}` + `, ` reconstructed as `$\"[DanaController] {poseNames.Count}個のポーズ登録: {string.Join(\", \", poseNames)}\"` (documented inference in HYPOTHESES.md)",
+      "Reception/UI/CommandBox.cs": "2 interpolations with renamed locals (`outfit.{item.commandIdSuffix}.{(int)item.target}`, `wait.tick.alt{num}`); reviewed by agent-53"
+    },
+    "added_literals_only_in": {
+      "Reception/Controllers/OrderMenuBuilder.cs": {
+        "count": 13,
+        "ids": [
+          "order.A1_to_A",
+          "order.A_to_A1",
+          "order.A_to_B",
+          "order.B1_to_B",
+          "order.B2_to_B",
+          "order.B_to_A",
+          "order.B_to_B1",
+          "order.B_to_B2",
+          "order.B_to_C",
+          "order.C1_to_C",
+          "order.C_to_A",
+          "order.C_to_B",
+          "order.C_to_C1"
+        ],
+        "status": "explicit HYPOTHESIS reconstruction of lost switch arms (AddPoseTransitions): 3 native jump tables unavailable; 3 state-dependent ids omitted"
+      }
+    },
+    "per_file": {
+      "ActionOrderManager.cs": {
+        "raw_runtime_literals": 25,
+        "new_runtime_literals": 25,
+        "raw_only": [
+          "[ActionOrder] Caught at {arg3}, {arg4} skipped",
+          "[ActionOrder] Rejected at {arg} (chance was {arg2:0.0}%), {obj3} skipped",
+          "{text} : {arg}%",
+          "{text} Lv{arg}"
+        ],
+        "new_only": [
+          "[ActionOrder] Caught at {0}, {1} skipped",
+          "[ActionOrder] Rejected at {0} (chance was {1:0.0}%), {2} skipped",
+          "{0} : {1}%",
+          "{text} Lv{pair.Value}"
+        ],
+        "equal": false
+      },
+      "ArinIdleTalk.cs": {
+        "raw_runtime_literals": 5,
+        "new_runtime_literals": 5,
+        "equal": true
+      },
+      "CharacterInteractionMenu.cs": {
+        "raw_runtime_literals": 30,
+        "new_runtime_literals": 30,
+        "equal": true
+      },
+      "ConfirmWindowManager.cs": {
+        "raw_runtime_literals": 11,
+        "new_runtime_literals": 11,
+        "equal": true
+      },
+      "LockerMiniGame/WomenRoomGate.cs": {
+        "raw_runtime_literals": 33,
+        "new_runtime_literals": 33,
+        "equal": true
+      },
+      "MTimingBar.cs": {
+        "raw_runtime_literals": 8,
+        "new_runtime_literals": 8,
+        "equal": true
+      },
+      "Reception/Controllers/CommandRegistry.cs": {
+        "raw_runtime_literals": 77,
+        "new_runtime_literals": 77,
+        "equal": true
+      },
+      "Reception/Controllers/DanaController.cs": {
+        "raw_runtime_literals": 33,
+        "new_runtime_literals": 33,
+        "raw_only": [
+          ", ",
+          "[DanaController] {arg2}個のポーズ登録: {arg}"
+        ],
+        "new_only": [
+          ", poseNames)}",
+          "[DanaController] {poseNames.Count}個のポーズ登録: {string.Join("
+        ],
+        "equal": false
+      },
+      "Reception/Controllers/OrderMenuBuilder.cs": {
+        "raw_runtime_literals": 19,
+        "new_runtime_literals": 32,
+        "raw_only": [],
+        "new_only": [
+          "order.A1_to_A",
+          "order.A_to_A1",
+          "order.A_to_B",
+          "order.B1_to_B",
+          "order.B2_to_B",
+          "order.B_to_A",
+          "order.B_to_B1",
+          "order.B_to_B2",
+          "order.B_to_C",
+          "order.C1_to_C",
+          "order.C_to_A",
+          "order.C_to_B",
+          "order.C_to_C1"
+        ],
+        "equal": false
+      },
+      "Reception/Data/CommandDefinition.cs": {
+        "raw_runtime_literals": 0,
+        "new_runtime_literals": 0,
+        "equal": true
+      },
+      "Reception/UI/CommandBox.cs": {
+        "raw_runtime_literals": 32,
+        "new_runtime_literals": 32,
+        "raw_only": [
+          "outfit.{0}.{arg}",
+          "wait.tick.alt{arg}"
+        ],
+        "new_only": [
+          "outfit.{item.commandIdSuffix}.{(int)item.target}",
+          "wait.tick.alt{num}"
+        ],
+        "equal": false
+      },
+      "Reception/Utils/DanaVoiceManager.cs": {
+        "raw_runtime_literals": 6,
+        "new_runtime_literals": 6,
+        "equal": true
+      }
+    }
+  },
+  "api_and_semantic_spot_checks": [
+    {
+      "file": "Reception/Controllers/OrderMenuBuilder.cs",
+      "check": "Build branch flow vs raw C#/IL: isAfterOrgasm||vibeMeltdown -> snap_out; isParadeRest -> parade_rest_stop (+maintain_pose if disturbed); disturbed && pose!=C/C1 -> snap_out; isInSex -> blowjob entries; ongoing masturbation/blowjob path and ongoing.stop",
+      "result": "matches raw flow (raw goto structure IL_010f/IL_0a6e/IL_0aac/IL_098a/IL_0aba)"
+    },
+    {
+      "file": "Reception/Controllers/OrderMenuBuilder.cs",
+      "check": "AddUncoverCommands conditions exact: boobs pose<=B||C; ass pose<=A1||B; manko pose==C",
+      "result": "exact match to raw C#"
+    },
+    {
+      "file": "Reception/Controllers/OrderMenuBuilder.cs",
+      "check": "AddAssShakeEntry raw `pose-2 <= 1` == B/B1; owner `pose==B||pose==B1`",
+      "result": "equivalent"
+    },
+    {
+      "file": "Reception/Controllers/OrderMenuBuilder.cs",
+      "check": "IsPoseAllowed/AddIfAllowed/AddPoseTransitions jump tables",
+      "result": "confirmed lost: il_a29/OrderMenuBuilder.il.txt lines 1867 (only surviving ldstr order.A_to_C), 1873 (table 0x47FBE4), 1938 (0x47F69C), 2047 (0x4803A8); PARTIAL status accurate"
+    },
+    {
+      "file": "ActionOrderManager.cs",
+      "check": "Added format strings back IL ldstr",
+      "result": "confirmed aom.il.txt lines 7578 ([ActionOrder] Rejected at {0}...), 7678 (Caught at), 10242 ({0} Lv{1})"
+    },
+    {
+      "file": "ActionOrderManager.cs",
+      "check": "agent-11 variant 1d8bf4f8 vs owner cb1c89c8",
+      "result": "39-line diff = only GetOrderText/GetOrderBackground null-array guards removed to restore IL_0077 NRE throw (aom.il.txt lines 4846-4849, 4910-4913) + HYPOTHESIS comment on GetSelectedParts; matches agent-29 round-2 report; optional IL-fidelity follow-up, not a gate blocker"
+    },
+    {
+      "file": "ConfirmWindowManager.cs",
+      "check": "ShowGoHomeConfirm X callback and O body vs raw conditions; ShowMaintainConfirm calls mapManager.EnterNightMode",
+      "result": "consistent with raw and prior a41/a36 IL evidence; remaining Debug.Log(shopState) boxed operand documented HYPOTHESIS"
+    },
+    {
+      "file": "ActionOrderManager.cs",
+      "check": "NotSupportedException occurrences",
+      "result": "6 iterator Reset() boilerplate only, same as raw iterators; no stubs"
+    }
+  ],
+  "conclusion": "Owner tip 96667641 independently reproduces (fresh cold compile: 13968->13127 errors, 139->128 files-with-errors, 260 zero-error, 238 zero+0, 376 other files unchanged, 12 targets 0/0, -841/-1418 conservation) with per-code and normalized per-file compiler maps identical to owner's committed evidence. Owner verify_tam10.py rerun on fresh logs reproduces verify.json and all 24 per-file logs byte-identically; MANIFEST hashes all match. No new compile-blocking or clear runtime-showstopper defect found in non-AOM overrides beyond documented HYPOTHESIS/PARTIAL items. Optional non-blocking follow-up: adopt agent-11 AOM 1d8bf4f8 (two IL_0077 null-array NRE fixes) if owner/integrator wants stricter IL fidelity; current owner AOM cb1c89c8 already meets 0/0 gate."
+}
