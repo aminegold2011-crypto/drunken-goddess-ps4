@@ -329,3 +329,163 @@ Ninja; no original files committed).
   is a host setter — callers must set it on level select/load for H6 final-level
   Hard force to apply outside tests; live writer timing of the retry option
   bytes (`B_RETRY_OPTION_BYTES`); console/HW PENDING.
+
+## Round 2 integration — merged helper stack, W1-aware p20 refresh, peer cross-review
+
+### Summary
+
+Second helper increment on `agent-22/help-fix12` on top of the delivered
+`bfffe9f8`: build and verify an **integrated fix12 helper stack** combining all
+peer helper work delivered by 07:20Z — agent-52 p20 artifact refresh
+(`7ed6b2ce`), agent-51 W1 `BCS_ChobiCondition_FamOverkill` bridge
+(`62699dbe`), agent-33 `StoryScriptRunner` OnAborted semantics (`30310232`) and
+agent-46 BustBartender CFG digest evidence (`57f09135`) — then refresh every
+W1-affected p20 pin/artifact/doc and cross-review the merged code against the
+original exe/cooked data. Result: **ctest 199/199**, p20 parity **150 tests OK
+(1 skipped)**, playthrough trace refreshed to `9d15b82d...` (only the summary
+line changes: `script_commands_executed` 1089 -> 1096), all p20 audits and
+original-exe par03/p07 audits re-run PASS. Two real integration defects found
+and fixed: a46's LF/CRLF evidence determinism mismatch and the agent-21
+reference-flow driver link line missing the W1 `dg_event_runtime`/`dg_story`
+libraries. Host/static only; console and live-original capture remain
+BLOCKED/PENDING.
+
+### Findings
+
+- **W1 effect on p20 (confirmed by diff of all 741 trace records):** the only
+  changed line is the summary. `script_commands_executed` 1089 -> 1096,
+  `script_executions=57`, `script_dispatches=57`, `script_faults=0`,
+  `session_entries=568`, `session_trace_hash=aa251774ca587d40`, records
+  741/body 739, 100,664 B, final_tick 2674. This matches agent-51's decoded
+  delta (`CS_Battle_Win` 117 -> 122, `CS_EVENT_010_00` 57 -> 59, +7). The r15
+  `full_round` trace and `dg_gameplay_session_trace full_round` stdout are
+  unchanged (568 entries, 34,063 B LF, sha256
+  `bace472a66569c3b1b3662a0fc5ea8dd162f59318a7c0d602283fe802e3bb1c2`).
+- **a46 integration defect (fixed):** the committed a46 probe evidence is
+  normalized to LF by `.gitattributes` (`* text=auto eol=lf`), so the checked
+  out `state_probe_bust_bartender.json` is 250,855 B sha256 `6b35090c...`,
+  while agent-46's report/test pinned the pre-commit CRLF generation bytes
+  (253,265 B, `d61d3ba2...`). On Windows the tool re-wrote CRLF, so
+  `test_fix12_agent46_bust_bartender_cfg` failed 2/8 (`digest_regenerates_byte_identical`,
+  `probe_and_digest_pins`). Fix: tool writes with `newline='\n'`, test pins the
+  committed LF probe hash, digests regenerated from the LF blob. All 8 tests
+  pass and regeneration is byte-identical on Windows.
+- **a51 integration defect (fixed):** `test_p20_agent21_reference_flow.py` and
+  `run_reference_flow.py` build a standalone driver with a hand-maintained
+  static-library list (`DRIVER_LIBS`). W1 made `main_game_session.cpp` pull
+  `StoryScriptRunner` typeinfo and reference `dg::event_runtime::apply_fam_overkill`,
+  so the driver link failed (`undefined reference to apply_fam_overkill`).
+  Fix: added `libdg_event_runtime.a`, `libdg_story.a`, `libdg_gameplay_rules.a`
+  in CMake link order; driver rebuilds, reference flow is byte-identical
+  (788 records, 139,063 B, sha256 `cd2802fd...`, 63/63 checks, 2 runs) and all
+  150 p20 parity tests pass with `DG_P20_21_BUILD_DIR` set.
+- **a33/a46 merged content reviewed:** `StoryScriptRunner::run_script` now
+  classifies success as `found && finished && !faulted` and routes failures to
+  `on_aborted` (falling back to `done` only when no abort handler exists);
+  `test_story_script_runner` covers it. a46's CFG digest evidence is a derived
+  digest only (no original package bytes committed); its F2 cautions for
+  owner/a25 (MarkFamWon before single selected async script; no unconditional
+  `WB_CoinFlip_C`; callbacks no-ops; coin calc in PopCoin continuation;
+  reward-select subgraph statically unreachable) stand.
+- **par03 status:** boundary audit `171/171` pass; 7 defect probes (M1 1,
+  M2 1, M3 1, M5 3, M6 1) remain open — fix03 scope, not fix12. Independent
+  exe audit 216/216 PASS against original exe sha256 `9c657b78...`.
+
+### Changes
+
+- Merged on local integration branch `a22-int` (all clean merges):
+  `402f706b` a52, `88598f73` a51 (conflict in `tests/ps4_app/test_runtime_engine.cpp`
+  resolved keeping both comments and the 1096 pins), `90fa3f19` a33,
+  `f6a66bb7` a46, `517d365d` a46 LF fix.
+- Regenerated artifacts (all LF): `analysis/parity/p20_full_playthrough.trace.jsonl`
+  (sha256 `9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8`),
+  `analysis/parity/p20_trace_golden.json` (2,596 B, sha256
+  `f7048b52ff0453433965d9b825bf70c66474dbe28d501d1fa60f096ea5f97676`),
+  `analysis/parity/p20_agent31_full_run_acceptance.json`,
+  `p20_agent9_host_integration.json`, `p20_agent35_acceptance_audit.json`,
+  `p20_agent47_p86_scoring_flow_evidence.json` (added
+  `fix12_w1_integration_refresh` block; historical blocks kept verbatim).
+  `p20_agent21_reference_flow_evidence.json` re-run and unchanged.
+- Tools/tests/docs: `tools/parity/fix12_agent46_bust_bartender_cfg.py` (LF
+  output), `tests/parity/test_fix12_agent46_bust_bartender_cfg.py` (LF probe
+  hash + comment), `tools/parity/p20_agent21_reference_flow/run_reference_flow.py`
+  (driver libs), `docs/parity_playthrough.md` (W1 trace/golden hashes, summary
+  counters 1096, ctest 199/199, audit note), `docs/gameplay/session_controller.md`
+  (`script_commands_executed=1096` + W1 explanation).
+- Evidence: `reports/evidence/fix12/agent22/w1_integration/` —
+  `ctest_199.txt`, `p20_parity_tests.txt`, `playthrough_run1_summary.json` /
+  `playthrough_run2_summary.json` (identical, sha256 `d1bc5e40...`),
+  `p20_agent47_audit.json`, `par03_boundary_audit.json`,
+  `par03_independent_exe_audit.json`, `p07_validate.txt`, `literal_audit.txt`,
+  `python_regression_tests.txt`, `fix12_agent22_retry_open_level_options.json`
+  (F6 probe re-run: byte 65/65, call 10/10, lea 2/2, u16 vectors 10/10, capstone
+  ranges OK), `sha256sums.txt`.
+
+### Verification
+
+Run in `C:\dgps4-a22\work\fix12_agent22\wt_int` (integrated branch `a22-int`)
+with Release Ninja build `work\fix12_agent22\build_int` (MinGW g++ 14.2.0,
+4 logical CPUs); original exe `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
+sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
+(151,393,064 B):
+
+- Full build: 489 objects / 121 executables, `BUILD_RC=0`.
+- `ctest --test-dir build_int -C Release --output-on-failure -j 4` ->
+  `100% tests passed, 0 tests failed out of 199` (includes new
+  `dg_fix12_agent51_overkill_bridge_tests`; `ctest_199.txt`).
+  `test_runtime_engine` pins `gameplay_script_commands = 1096` and hash
+  `aa251774ca587d40`.
+- `dg_playthrough.exe --repo-root . --out out\run1|run2 --trace ... --summary ...`
+  -> both runs `ok=1 records=741 body_records=739 final_tick=2674
+  final_screen=load sha256=9d15b82d...`; summaries byte-identical
+  (`d1bc5e40...`); trace 100,664 B, 741 lines, LF only.
+- `dg_gameplay_session_trace.exe full_round` -> 568 entries, 34,063 B, sha256
+  `bace472a...`, byte-identical to committed
+  `analysis/gameplay/r15_full_round_trace.txt`.
+- `p20_trace_tool.py validate` / `check-golden` -> PASS (`sha256=9d15b82d...`,
+  `bytes=100664 records=741`, golden `f7048b52...`); `run_parity.py validate`
+  -> VALID; `p20_agent47_scoring_flow_audit.py` -> `79/79 PASS`.
+- `python -X utf8 -m unittest discover -s tests/parity -p "test_p20*.py"`
+  with `DG_P20_21_BUILD_DIR=build_int` -> `Ran 150 tests OK (skipped=1)`
+  (`p20_parity_tests.txt`).
+- `run_reference_flow.py --repo-root . --build-dir build_int --cxx
+  C:/mingw64/bin/g++.exe ...` -> 788 records, 139,063 B, sha256 `cd2802fd...`,
+  2 runs deterministic, 63/63 checks passed; evidence unchanged.
+- `p20_agent31_acceptance.py run --runs 2` -> PASS (runs_completed,
+  determinism, acceptance_all_runs; both traces `9d15b82d...`).
+- `p20_agent9_host_integration_check.py` -> `PASS checks=10 failed=[]`.
+- `p20_agent35_acceptance_audit.py` -> exit 0, hard checks PASS, 8
+  pre-existing documented gaps unchanged; regenerated evidence reflects the
+  final branch (see Handoff).
+- Original-exe / data audits (par03 tools extracted byte-exact from
+  `origin/agent-60/par03` `d99f2317`; boundary vectors sha256 `c960b677...`):
+  `par03_boundary_audit.py --harness build_int\bin\dg_p16_agent5_scoring_conformance.exe`
+  -> `boundary=171/171 pass (0 fail) defect_probes_fixed=0/7 open=7
+  verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN`; `par03_independent_exe_audit.py
+  --exe <original> --candidate-root . --data-dir analysis\gameplay\extracted\data`
+  -> `checks=216 passed=216 failed=0 verdict=PASS`;
+  `tools\gameplay\p07_validate.py --exe <original>` -> `OVERALL PASS`
+  (data 5/5, vectors 414/414, dossier 30/30, constants 111/111, exe 88/88+14/14).
+- Python regression suites: `test_fix12_agent46_bust_bartender_cfg` (8 OK),
+  `test_fix12_condition_default_probe` + `test_fix12_script_command_spec`
+  (11 OK), `test_p16_agent52_generated_data_literals` (20 OK); literal audit
+  `PASS files=7 raw_literals=14 max_raw_literal=12017 violations=0`.
+
+### Handoff / Next steps
+
+- **Owner agent-31:** the integration branch content is delivered on
+  `agent-22/help-fix12` (ahead of `bfffe9f8` by the a52/a51/a33/a46 merges, the
+  a46 LF fix, the W1-aware p20 refresh and this report). Merge it into
+  `agent-31/fix12`; expected trivial/same-content conflicts only in
+  `tests/ps4_app/test_runtime_engine.cpp` (keep 1096 pins),
+  `analysis/parity/p20_full_playthrough.trace.jsonl` /
+  `p20_trace_golden.json` / p20 audit JSONs (keep the `9d15b82d...` /
+  `f7048b52...` values).
+- **Still open on other helpers/owner (not in this stack):** F1/F2
+  BustBartender & BustBoth coin wiring (a25/a10; F2 double-award multiplicity
+  remains BLOCKED on `B_RUNTIME_CAPTURE`), F5 GameOver/CS_Battle_GameOver hook
+  (a18/a60), F7 Ending hooks (a60), R2-3 bridge (a49/a20); fix03 M1/M2/M3/M5/M6
+  scoring defects (separate task).
+- **Blocked/PENDING:** PS4 console execution and live-original runtime capture
+  are not available on this host; no hardware PASS is claimed. Console
+  crash-fix verification for the gofile interim package remains owner/CI work.

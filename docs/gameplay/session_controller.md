@@ -360,19 +360,23 @@ Observed merged p87+p95+fix12 output (owner e2019bb3 + a22 bfffe9f8; LF bytes, h
 p87+p95+fix12 CLI (`dg_gameplay_session_trace full_round`) to the 568-entry golden
 above; the older r15/r15-p87/p95 traces are historical only. With fix12 F8 the
 same run executes the 57 dispatched session scripts through `StoryScriptRunner`
-over the decoded bundle: `script_executions=57`, `script_commands_executed=1089`,
+over the decoded bundle: `script_executions=57`, `script_commands_executed=1096`,
 `script_faults=0` (reported by `dg_playthrough` and asserted by
 `tests/gameplay/test_story_script_runner.cpp` and
 `tests/ps4_app/test_runtime_engine.cpp`), while stdout remains byte-identical to
-the committed golden. `StoryScriptRunner` evaluates every decoded
+the committed golden. With the W1 `BCS_ChobiCondition_FamOverkill` bridge the
+turn-4 Cheer (Fam 118/6, excess 112 >= margin 10) makes the condition true:
+`CS_Battle_Win` executes 117 -> 122 commands and `CS_EVENT_010_00` 57 -> 59
+(+7 over the pre-W1 1089), as asserted by
+`tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`. `StoryScriptRunner` evaluates every decoded
 `BCS_ChobiCondition_*` predicate over a `dg::event_runtime::RuntimeState`
 snapshot (all 38 providers; explicit `set_host_evaluator` overrides and
 `ScriptRunArgs.Ints` overlay the matching fields) and uses `Value=1` when an
 export omits `Value` (original ctors `0x144d92740`/`0x144d91930`/`0x144d90a20`/
 `0x144d90c90`/`0x144d916e0` write `Op=0`, `Value=1`), so `CS_Battle_Win`
 `Switch_0` takes `CurrentPhase==0` (case export 130) in the default scenario:
-1089 commands instead of the previous 1012 recorded when every non-RemainLife
-condition fell through to false. A script that is missing from the bundle,
+1096 commands (1089 before the W1 overkill bridge) instead of the previous
+1012 recorded when every non-RemainLife condition fell through to false. A script that is missing from the bundle,
 faults, or stops before `VmStatus::Finished` is never reported as completed:
 `StoryScriptRunner::run_script` records it in `aborted()`, fires the
 `on_aborted` callback (falling back to `done` only when no abort handler was

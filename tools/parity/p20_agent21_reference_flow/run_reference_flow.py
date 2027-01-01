@@ -113,6 +113,14 @@ REQUIRED_CUE_TYPES: Tuple[str, ...] = (
 #: CMakeLists.txt change; owner agent-44 owns the repo build configuration).
 DRIVER_LIBS: Tuple[str, ...] = (
     "libdg_gameplay_session.a",
+    # fix12 W1 (agent-51): main_game_session.cpp now pulls StoryScriptRunner's
+    # typeinfo (dynamic_pointer_cast) and calls dg::event_runtime::apply_fam_overkill,
+    # so the standalone driver must also link the dg_gameplay_session PUBLIC
+    # dependencies dg_event_runtime, dg_story and dg_gameplay_rules (same order
+    # as the CMake link line for dg_playthrough).
+    "libdg_event_runtime.a",
+    "libdg_story.a",
+    "libdg_gameplay_rules.a",
     "libdg_bar_rules.a",
     "libdg_scoring.a",
     "libdg_gameplay_data.a",
