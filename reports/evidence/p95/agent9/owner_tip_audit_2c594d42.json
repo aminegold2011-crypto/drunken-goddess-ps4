@@ -1,0 +1,133 @@
+{
+  "schema": "dgps4.p95.agent9.owner-tip-audit.v1",
+  "generated_utc": "2027-01-01T02:16:49Z",
+  "candidate_head": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "diff_base": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+  "diff_paths_total": 59,
+  "diff_paths_outside_analysis_release_gate": 0,
+  "diff_paths_outside_analysis_release_gate_list": [],
+  "owner_bundle": {
+    "path": "analysis/release_gate/final",
+    "manifest_schema": "dgps4.p85.evidence-manifest.v1",
+    "manifest_generated_utc": "2027-01-01T01:17:33Z",
+    "listed": 44,
+    "actual_files": 46,
+    "extras_not_listed": [
+      "components.json",
+      "evidence_manifest.json"
+    ],
+    "hashes_ok": 44,
+    "hashes_bad": 0,
+    "missing": 0,
+    "mismatches": [],
+    "components_generated_utc": "2027-01-01T01:17:33Z",
+    "components_candidate_tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "agent-2/p95"
+    },
+    "component_statuses": {
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "FAIL",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    },
+    "component_blockers": {
+      "host_build_tests": 2,
+      "release_artifacts": 2,
+      "parity_original": 2,
+      "no_placeholder": 0,
+      "device_evaluator_machinery": 0,
+      "signoff_truth": 0,
+      "release_pipeline": 0,
+      "p28_runtime": 1,
+      "p29_device_markers": 1,
+      "p30_release": 3,
+      "p31_hardware_attempt": 1,
+      "p34_performance": 1,
+      "docs_claims": 6
+    },
+    "refresh_tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+    "refresh_tool_sha256": "8be7ca933f2b329bdf8f1fef937310083bacce0e90f11635229d4a89bea5779d",
+    "refresh_argv": [
+      "p95_refresh_final_evidence_agent4.py",
+      "--repo-root",
+      ".",
+      "--out-dir",
+      "analysis/release_gate/final",
+      "--tree-label",
+      "p95-owner-4bf6eace",
+      "--build-dir",
+      "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95_build_a2",
+      "--p31-full-tests"
+    ],
+    "refresh_options": {
+      "skip_host_build": false,
+      "skip_validate_repo_quick": false,
+      "p31_full_tests": true
+    },
+    "refresh_tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "agent-2/p95",
+      "dirty_at_start": false,
+      "tree_label": "p95-owner-4bf6eace"
+    }
+  },
+  "top_level_final_verdict": {
+    "path": "analysis/release_gate/final_verdict.json",
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "bytes": 25856,
+    "schema": "dgps4.p85.release-gate-verdict.v1",
+    "generated_utc": "2026-12-30T15:41:38Z",
+    "tree": {
+      "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+      "branch": "agent-2/p85",
+      "dirty": false,
+      "error": "",
+      "label": "agent-2/p85 final candidate"
+    },
+    "status": "BLOCKED",
+    "exit_code": 2,
+    "blockers": 15,
+    "stale_p85_snapshot": true
+  },
+  "owner_report": {
+    "path": "reports/tasks/p95.md",
+    "bytes": 9759,
+    "lines": 167,
+    "sha256": "a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595",
+    "headings": [
+      "# p95 \u2014 Final release-gate rerun & truthful signoff refresh",
+      "## Summary",
+      "## Findings",
+      "### Candidate integration and data/test refresh",
+      "### User crash root cause (interim TEST-ONLY package `6c411665...`)",
+      "### Open blockers / limits (truthful)",
+      "## Changes",
+      "## Verification",
+      "## Handoff / Next steps"
+    ],
+    "gate_results_section_present": false,
+    "promise_line_present": true
+  },
+  "bootslice_positive_json": {
+    "valid": false,
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  "findings": [
+    "Owner tip 2c594d42 changes only analysis/release_gate/* relative to 4bf6eace (0 source/test/tool/report changes).",
+    "Committed 44-file refreshed bundle is internally hash-consistent (44/44) and describes candidate tree 4bf6eace with 13 components / 19 blockers; release_gate adds evidence_integrity PASS -> 14 components.",
+    "Top-level analysis/release_gate/final_verdict.json remains the stale p85 snapshot (15 blockers, tree df88f5dd).",
+    "reports/tasks/p95.md still promises a gate-results section below that is absent; the file is unchanged from 4bf6eace.",
+    "analysis/release_gate/p95_owner/bootslice_positive.json is invalid JSON (key=value text with a .json filename); the .json name is misleading to automated JSON consumers. bootslice_negative.txt is honest .txt.",
+    "Owner refresh ran p31 with full added tests and recorded a 300s timeout FAIL; our 4bf6eace fresh refresh without that slow optional test recorded p31 PASS."
+  ]
+}

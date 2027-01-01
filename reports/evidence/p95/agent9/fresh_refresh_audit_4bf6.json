@@ -1,0 +1,106 @@
+{
+  "schema": "dgps4.p95.agent9.fresh-refresh-audit.v1",
+  "generated_utc": "2027-01-01T02:16:49Z",
+  "worktree": "C:\\dgps4-a9\\work\\p95\\w4bf6_a9refresh",
+  "refresh_tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+  "refresh_tool_sha256": "8be7ca933f2b329bdf8f1fef937310083bacce0e90f11635229d4a89bea5779d",
+  "refresh_argv": [
+    "p95_refresh_final_evidence_agent4.py",
+    "--repo-root",
+    "C:\\dgps4-a9\\work\\p95\\w4bf6_a9refresh",
+    "--out-dir",
+    "analysis/release_gate/final_agent9",
+    "--tree-label",
+    "agent-9 independent fresh refresh on 4bf6eace (host build separately verified 198/198; refresh host-build step skipped)",
+    "--build-dir",
+    "C:\\dgps4-a9\\work\\p95\\build_4bf6",
+    "--skip-host-build",
+    "--skip-validate-repo-quick",
+    "--run-gate",
+    "--verdict-out",
+    "analysis/release_gate/final_agent9_verdict.json"
+  ],
+  "refresh_options": {
+    "skip_host_build": true,
+    "skip_validate_repo_quick": true,
+    "p31_full_tests": false
+  },
+  "refresh_tree": {
+    "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "branch": "HEAD",
+    "dirty_at_start": false,
+    "tree_label": "agent-9 independent fresh refresh on 4bf6eace (host build separately verified 198/198; refresh host-build step skipped)"
+  },
+  "manifest": {
+    "schema": "dgps4.p85.evidence-manifest.v1",
+    "generated_at": "2027-01-01T02:07:28Z",
+    "file_count": 40,
+    "listed": 40,
+    "actual_files_in_out_dir": 42,
+    "extras_not_listed": [
+      "components.json",
+      "evidence_manifest.json"
+    ],
+    "hashes_ok": 40,
+    "hashes_bad": 0,
+    "missing": 0,
+    "mismatches": []
+  },
+  "refresh_verdict": {
+    "generated_utc": "2027-01-01T02:10:32Z",
+    "tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "HEAD",
+      "dirty": true,
+      "error": "",
+      "label": "agent-9 independent fresh refresh on 4bf6eace (host build separately verified 198/198; refresh host-build step skipped)"
+    },
+    "status": "BLOCKED",
+    "exit_code": 2,
+    "blockers": 17,
+    "components": {
+      "evidence_integrity": "PASS",
+      "host_build_tests": "BLOCKED",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    }
+  },
+  "clean_tree_gate_rerun": {
+    "generated_utc": "2027-01-01T02:12:04Z",
+    "tree": {
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "branch": "HEAD",
+      "dirty": false,
+      "error": "",
+      "label": "agent-9 fresh refreshed bundle 4bf6eace clean-tree gate"
+    },
+    "status": "BLOCKED",
+    "exit_code": 2,
+    "blockers": 17,
+    "console_pending": [
+      "boot",
+      "gnm_firstlight",
+      "ui_2d",
+      "audio",
+      "video",
+      "pad",
+      "saves",
+      "telemetry_fatal",
+      "console_commands",
+      "cleanup",
+      "evidence_manifest",
+      "workflow_evaluation"
+    ]
+  },
+  "note": "The refresh was run on clean 4bf6eace with --skip-host-build so its own verdict contains a host build/ctest-skip blocker and tree.dirty=true because outputs were written untracked inside the worktree. Host Release build+ctest was verified separately on 4bf6eace (198/198). The clean-tree gate rerun above reads the same fresh bundle from an external path with a clean worktree."
+}

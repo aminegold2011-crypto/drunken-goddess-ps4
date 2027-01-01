@@ -1,0 +1,91 @@
+{
+  "schema": "dgps4.p95.agent9.p20-golden-diff.v1",
+  "golden_trace": {
+    "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+    "bytes": 99102,
+    "records": 732
+  },
+  "fresh_trace": {
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+    "bytes": 99258,
+    "records": 733
+  },
+  "check_golden_rc": 1,
+  "semantic_hunks": 9,
+  "removed_records": 8,
+  "added_records": 9,
+  "added_level_runtime": [
+    {
+      "tick": 2571,
+      "name": "level_runtime",
+      "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false"
+    }
+  ],
+  "drink_denominator_14_to_6": {
+    "removed_14": 6,
+    "added_6": 6
+  },
+  "save_diff": {
+    "GameData": {
+      "golden": {
+        "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+        "size": 5752
+      },
+      "fresh": {
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+        "size": 4623
+      }
+    },
+    "SystemData": {
+      "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "size": 1869,
+      "unchanged": true
+    },
+    "settings": {
+      "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+      "size": 464,
+      "unchanged": true
+    }
+  },
+  "root_cause": "committed p20 golden last refreshed at 48388701 before p87 merge 534cdf28 (168298e0 main_game_session.cpp adds level_runtime tick 2571 and per-round FamAlcoholMax=6 L1R1) and p16 search delta ed674676 (GameData.sav SearchState assignments); fresh trace matches p93/canonical 5ad3c14a run and crossreview fam_alcohol_max=6 (L1R1)",
+  "first_removed_examples": [
+    {
+      "tick": 2575,
+      "name": "drink",
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14"
+    },
+    {
+      "tick": 2580,
+      "name": "drink",
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/14"
+    },
+    {
+      "tick": 2585,
+      "name": "drink",
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/14"
+    }
+  ],
+  "first_added_examples": [
+    {
+      "tick": 2571,
+      "name": "level_runtime",
+      "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false"
+    },
+    {
+      "tick": 2575,
+      "name": "drink",
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6"
+    },
+    {
+      "tick": 2580,
+      "name": "drink",
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6"
+    },
+    {
+      "tick": 2585,
+      "name": "drink",
+      "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6"
+    }
+  ]
+}

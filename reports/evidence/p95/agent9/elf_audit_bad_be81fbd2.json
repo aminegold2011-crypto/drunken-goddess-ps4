@@ -1,0 +1,46 @@
+{
+  "tool": "audit_elf_shader_tokens.py",
+  "results": [
+    {
+      "bytes": 8424520,
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "magic_hex": "7f454c46",
+      "count_clean_nul_wrapped": 0,
+      "offset_clean_nul_wrapped": [],
+      "count_clean_substring": 1,
+      "offset_clean_substring": [
+        5443652
+      ],
+      "count_clean_standalone_nul_bounded": 0,
+      "count_host_mangled_shader_dir": 1,
+      "offset_host_mangled": [
+        5443632
+      ],
+      "forbidden_token_counts": {
+        "C:/": 1,
+        "C:\\": 0,
+        "D:/": 0,
+        "D:\\": 0,
+        "/c/": 0,
+        "/cygdrive/": 0,
+        "Program Files": 1,
+        "/Git/": 1,
+        "\\Users\\": 0,
+        "/Users/": 0,
+        "AppData": 0,
+        "OneDrive": 0,
+        "dgps4-a": 0,
+        "dgps4-cache": 0
+      },
+      "self_create_fself_in_paths": [],
+      "failures": [
+        "host-mangled shader dir present (1)",
+        "forbidden host-path tokens: {\"/Git/\": 1, \"C:/\": 1, \"Program Files\": 1}",
+        "expected exactly 1 NUL-delimited /app0/assets/shaders token, found 0"
+      ],
+      "verdict": "FAIL",
+      "path": "C:\\dgps4-a9\\work\\p93\\elf\\bad_be81fbd2.elf"
+    }
+  ],
+  "verdict": "FAIL"
+}

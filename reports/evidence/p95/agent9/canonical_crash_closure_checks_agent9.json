@@ -1,0 +1,152 @@
+{
+  "schema": "dgps4.p95.agent9.crash-closure-checks.v1",
+  "generated_utc": "2027-01-01T02:16:49Z",
+  "original_game": {
+    "exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "pak": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    }
+  },
+  "boot_pins_vs_canonical_extract": [
+    {
+      "rel": "analysis/gameplay/blueprint_probe.json",
+      "candidate": {
+        "path": "C:\\dgps4-a9\\work\\p95\\w4bf6\\analysis\\gameplay\\blueprint_probe.json",
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      },
+      "canonical_a44_extract": {
+        "path": "C:\\dgps4-a9\\work\\p93\\extract_a44_final\\uroot\\analysis\\gameplay\\blueprint_probe.json",
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      },
+      "match": true
+    },
+    {
+      "rel": "analysis/gameplay/extracted/event_scripts/title.json",
+      "candidate": {
+        "path": "C:\\dgps4-a9\\work\\p95\\w4bf6\\analysis\\gameplay\\extracted\\event_scripts\\title.json",
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      },
+      "canonical_a44_extract": {
+        "path": "C:\\dgps4-a9\\work\\p93\\extract_a44_final\\uroot\\analysis\\gameplay\\extracted\\event_scripts\\title.json",
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      },
+      "match": true
+    },
+    {
+      "rel": "analysis/video/video_inventory.json",
+      "candidate": {
+        "path": "C:\\dgps4-a9\\work\\p95\\w4bf6\\analysis\\video\\video_inventory.json",
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      },
+      "canonical_a44_extract": {
+        "path": "C:\\dgps4-a9\\work\\p93\\extract_a44_final\\uroot\\analysis\\video\\video_inventory.json",
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      },
+      "match": true
+    }
+  ],
+  "prepared_movies_manifest": {
+    "candidate_tracked": {
+      "path": "C:\\dgps4-a9\\work\\p95\\w4bf6\\analysis\\video\\prepared_movies_manifest.json",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    "canonical_a44_extract": {
+      "path": "C:\\dgps4-a9\\work\\p93\\extract_a44_final\\uroot\\analysis\\video\\prepared_movies_manifest.json",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "candidate_is_stale_1df0c144": true,
+    "canonical_is_370f53cf": true
+  },
+  "canonical_extract": {
+    "path": "C:\\dgps4-a9\\work\\p93\\extract_a44_final\\uroot",
+    "files": 418,
+    "bytes": 521060325,
+    "note": "trimmed local copy of canonical c1d9a22a extract (418 files); full 422-file extract was verified in p93 and peer reports, canonical .pkg is not present locally"
+  },
+  "a44_out": {
+    "path": "C:\\dgps4-a9\\work\\p93\\a44_out",
+    "files": 8,
+    "bytes": 7332760,
+    "build_info": {
+      "path": "C:\\dgps4-a9\\work\\p93\\a44_out\\build-info.txt",
+      "bytes": 2776,
+      "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+    },
+    "package_report": {
+      "path": "C:\\dgps4-a9\\work\\p93\\a44_out\\package-report.json",
+      "bytes": 272190,
+      "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+    },
+    "eboot": {
+      "path": "C:\\dgps4-a9\\work\\p93\\a44_out\\drunken_goddess.eboot.bin",
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    "release_manifest_present": false,
+    "sha256sums_present": true,
+    "note": "a44_out is a metadata/output staging dir, not a full release directory: no release-manifest.json, so verify_p30_release.py --release-dir mode fails closed."
+  },
+  "elf": {
+    "canonical_a1b86d9f": {
+      "file": {
+        "path": "C:\\dgps4-a9\\work\\p93\\elf\\p95p87_a1b86d9f.elf",
+        "bytes": 8561560,
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+      },
+      "audit_verdict": "PASS"
+    },
+    "rejected_be81fbd2": {
+      "file": {
+        "path": "C:\\dgps4-a9\\work\\p93\\elf\\bad_be81fbd2.elf",
+        "bytes": 8424520,
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+      },
+      "audit_verdict": "FAIL"
+    },
+    "eboot_38ff5b9e": {
+      "file": {
+        "path": "C:\\dgps4-a9\\work\\p93\\extract_a44_final\\uroot\\eboot.bin",
+        "bytes": 6904240,
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      },
+      "audit_verdict": "PASS"
+    },
+    "self_create_fself_path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf (build-path token only in reproducible eboot; not a runtime path)"
+  },
+  "boot_slice": {
+    "positive_file": "boot_slice_canonical_a44.txt",
+    "negative_file": "boot_slice_canonical_neg3.txt",
+    "observed_positive": {
+      "ok": true,
+      "reached_title": true,
+      "ticks": 2482,
+      "trace_hash": "f476557f2ade1144",
+      "assets_loaded": "12/12"
+    },
+    "observed_negative": {
+      "ok": false,
+      "ticks": 1,
+      "error_code": "AssetMissing",
+      "trace_hash": "8aa089cfd8f274bd"
+    }
+  },
+  "limitations": [
+    "Canonical PKG c1d9a22a (2,784,952,320 B) is not present on this RDP; no fresh package extraction was re-run here. Checks use the p93 canonical trimmed extract and ELF/eboot copies already on this RDP plus peer-verified p93 evidence.",
+    "Interim user-tested PKG 6c411665 is not present on this RDP in this session; interim failure facts are cited from p93 evidence.",
+    "No PS4 console hardware run: console boot/crash re-test remains PENDING."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "detail": "missing file: C:\\dgps4-a9\\work\\p93\\a44_out\\release-manifest.json",
+      "name": "manifest.exists",
+      "ok": false
+    }
+  ],
+  "counts": {
+    "failed": 1,
+    "passed": 0,
+    "total": 1
+  },
+  "errors": [
+    {
+      "check": "manifest.exists",
+      "detail": "missing file: C:\\dgps4-a9\\work\\p93\\a44_out\\release-manifest.json"
+    }
+  ],
+  "expected": {
+    "bundle_entries": null,
+    "bundle_loose_bytes": null,
+    "bundle_loose_entries": null,
+    "bundle_pack_bytes": null,
+    "bundle_packs": null,
+    "bundle_total_bytes": null,
+    "bytes": null,
+    "pkg_validate_ok_min": 28,
+    "reference_label": "bundle-uniform720-v2",
+    "sha256": null
+  },
+  "full_pkg": null,
+  "generated_utc": "2027-01-01T01:41:58Z",
+  "mode": "release",
+  "ok": false,
+  "reference_dir": null,
+  "release_dir": "C:\\dgps4-a9\\work\\p93\\a44_out",
+  "schema": "dg.ps4-p30-verification-result/1",
+  "tool": "tools/ps4/release_gate/verify_p30_release.py",
+  "verdict": "FAIL",
+  "warnings": []
+}

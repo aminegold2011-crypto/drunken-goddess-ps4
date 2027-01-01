@@ -1,0 +1,15 @@
+PARITY GATE PASS
+  manifest: tools/parity/goldens/manifest.json sha256=accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400
+  entries: total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={'original': 3, 'synthetic': 6}
+  coverage_ok=True coverage_gaps=[]
+  require_original=True original_loaded=3
+  [PASS] p02.full_flow source=original status=loaded records=178
+  [PASS] p49.boot_title source=original status=loaded records=32
+  [PASS] p49.late_flow source=original status=loaded records=106
+  [PASS] synthetic.bar_round source=synthetic status=replayed records=24 compared=23 mismatches=0
+  [PASS] synthetic.boot_title_menu source=synthetic status=replayed records=19 compared=18 mismatches=0
+  [PASS] synthetic.result source=synthetic status=replayed records=14 compared=13 mismatches=0
+  [PASS] synthetic.save_load source=synthetic status=replayed records=25 compared=24 mismatches=0
+  [PASS] synthetic.search source=synthetic status=replayed records=25 compared=24 mismatches=0
+  [PASS] synthetic.settings source=synthetic status=replayed records=23 compared=22 mismatches=0
+  host-smoke: PASS ticks=24 records=41 sha256=dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d deterministic=True

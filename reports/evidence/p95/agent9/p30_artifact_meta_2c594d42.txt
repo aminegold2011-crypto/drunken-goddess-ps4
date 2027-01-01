@@ -1,0 +1,11 @@
+[p30-verify] FAIL mode=release checks=35/45 failed=10 errors=10 warnings=0
+[p30-verify] FAIL release.dir.contents: extras=['full-package.pkg-build.txt'] missing=['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa', 'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab', 'package-report.json'] subdirs=[] other=[]
+[p30-verify] FAIL part-0.exists: missing part: reports\evidence\p93\release_metadata\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa
+[p30-verify] FAIL part-1.exists: missing part: reports\evidence\p93\release_metadata\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab
+[p30-verify] FAIL joined.bytes: joined=0, manifest=2578644992
+[p30-verify] FAIL joined.sha256: joined=None, manifest='50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e'
+[p30-verify] FAIL file.package-report.json.exists: missing file: reports\evidence\p93\release_metadata\package-report.json
+[p30-verify] FAIL file.build-info.txt.size: actual=2547, manifest=2575
+[p30-verify] FAIL file.build-info.txt.sha256: actual=41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3, manifest=21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4
+[p30-verify] FAIL sums.hashes: mismatches={'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa': {'sums': '038621cbf251440f578bbb25e4061ec8e75827d8ba8789952a065fdd8e8ee2f3', 'actual': None}, 'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab': {'sums': '87b7bd293aaa55e3bfbc32dd12bbfd0f5f9e61c5e10b03fe80e041c099209638', 'actual': None}, 'package-report.json': {'sums': '9a63c5c4a128515573c22e8312cc6515c25157e3f0d065798037af6954f6fac3', 'actual': None}, 'build-info.txt': {'sums': '21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4', 'actual': '41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3'}}
+[p30-verify] FAIL report.present: package-report.json missing or invalid: reports\evidence\p93\release_metadata\package-report.json

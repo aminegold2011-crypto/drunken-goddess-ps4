@@ -1,0 +1,464 @@
+{
+  "git": null,
+  "ok": true,
+  "outputs": {
+    "analysis/release_gate/docs_claims_agent11.json": {
+      "bytes": 4985,
+      "sha256": "b9deca81e60ea47aab3e02612ba8254496898673ade5af687b34760a3954e9bf"
+    },
+    "analysis/release_gate/release_gaps_wave5_agent11.json": {
+      "bytes": 128851,
+      "sha256": "890273b8807f99cd563ad6a60f8f4c78ab785a7da0c391190206521505b4e957"
+    },
+    "docs/ps4/release_gaps_wave5_reconciliation.md": {
+      "bytes": 48125,
+      "sha256": "9ea2090d214e42e3e260f0b13971c2c97c1f86827bd843b82cfa6e754dc4e238"
+    }
+  },
+  "snapshot_utc": "2026-12-30T14:53:49Z",
+  "summary": {
+    "blockers_by_disposition": {
+      "hardware_pending": 1,
+      "partially_addressed_on_branch": 6,
+      "resolved_on_branch": 0,
+      "still_open": 1,
+      "verified_documented_limitation": 0
+    },
+    "claimed_tasks": 6,
+    "done_tasks_cited": 66,
+    "done_tasks_evidence": 79,
+    "done_tasks_not_cited": [
+      "p01",
+      "p02",
+      "p14",
+      "p39",
+      "p49",
+      "p50",
+      "p52",
+      "p58",
+      "p76",
+      "p78",
+      "p79",
+      "p80",
+      "p83"
+    ],
+    "hardware": {
+      "console_reachable": false,
+      "hardware_evidence_observed": false,
+      "signoff_gates_fail": 0,
+      "signoff_gates_pass": 0,
+      "signoff_gates_pending": 12,
+      "signoff_gates_total": 12,
+      "signoff_record_complete": false
+    },
+    "items_by_disposition": {
+      "hardware_pending": 6,
+      "partially_addressed_on_branch": 37,
+      "resolved_on_branch": 9,
+      "still_open": 7,
+      "verified_documented_limitation": 7
+    },
+    "items_by_disposition_ids": {
+      "hardware_pending": [
+        "LOC-03",
+        "AUD-01",
+        "VID-02",
+        "INPUT-02",
+        "TELE-01",
+        "TELE-03"
+      ],
+      "partially_addressed_on_branch": [
+        "BOOT-02",
+        "BOOT-03",
+        "BOOT-04",
+        "LOC-02",
+        "AUD-03",
+        "AUD-04",
+        "VID-03",
+        "VID-04",
+        "UI-02",
+        "UI-03",
+        "UI-04",
+        "UI-05",
+        "GAME-01",
+        "GAME-02",
+        "SEARCH-01",
+        "SEARCH-03",
+        "SCORE-01",
+        "SCORE-02",
+        "SCORE-03",
+        "SCORE-04",
+        "FAM-01",
+        "FAM-03",
+        "FAM-04",
+        "EVT-03",
+        "SAVE-02",
+        "SAVE-04",
+        "SAVE-05",
+        "INPUT-01",
+        "REND-01",
+        "REND-03",
+        "REND-04",
+        "PKG-01",
+        "PKG-02",
+        "PKG-04",
+        "PKG-05",
+        "TELE-02",
+        "TELE-05"
+      ],
+      "resolved_on_branch": [
+        "LOC-04",
+        "VID-01",
+        "VID-05",
+        "UI-01",
+        "FAM-02",
+        "EVT-01",
+        "SAVE-01",
+        "INPUT-03",
+        "REND-02"
+      ],
+      "still_open": [
+        "BOOT-01",
+        "BOOT-05",
+        "AUD-02",
+        "GAME-04",
+        "SEARCH-04",
+        "EVT-04",
+        "TELE-04"
+      ],
+      "verified_documented_limitation": [
+        "LOC-01",
+        "GAME-03",
+        "SEARCH-02",
+        "EVT-02",
+        "SAVE-03",
+        "INPUT-04",
+        "PKG-03"
+      ]
+    },
+    "items_by_subsystem": {
+      "audio": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 0
+      },
+      "boot_title": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 0,
+        "still_open": 2,
+        "verified_documented_limitation": 0
+      },
+      "eventscript_flows": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "fam_tricks": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "gameplay_rules": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "input": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "localization_fonts": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 1,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "packaging": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 0,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "renderer": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "saves_settings": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 3,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 1
+      },
+      "scoring_result": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 0,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "search": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 1
+      },
+      "telemetry": {
+        "hardware_pending": 2,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 0,
+        "still_open": 1,
+        "verified_documented_limitation": 0
+      },
+      "ui_screens": {
+        "hardware_pending": 0,
+        "partially_addressed_on_branch": 4,
+        "resolved_on_branch": 1,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      },
+      "video": {
+        "hardware_pending": 1,
+        "partially_addressed_on_branch": 2,
+        "resolved_on_branch": 2,
+        "still_open": 0,
+        "verified_documented_limitation": 0
+      }
+    },
+    "items_by_subsystem_ids": {
+      "audio": {
+        "hardware_pending": [
+          "AUD-01"
+        ],
+        "partially_addressed_on_branch": [
+          "AUD-03",
+          "AUD-04"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "AUD-02"
+        ],
+        "verified_documented_limitation": []
+      },
+      "boot_title": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "BOOT-02",
+          "BOOT-03",
+          "BOOT-04"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "BOOT-01",
+          "BOOT-05"
+        ],
+        "verified_documented_limitation": []
+      },
+      "eventscript_flows": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "EVT-03"
+        ],
+        "resolved_on_branch": [
+          "EVT-01"
+        ],
+        "still_open": [
+          "EVT-04"
+        ],
+        "verified_documented_limitation": [
+          "EVT-02"
+        ]
+      },
+      "fam_tricks": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "FAM-01",
+          "FAM-03",
+          "FAM-04"
+        ],
+        "resolved_on_branch": [
+          "FAM-02"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": []
+      },
+      "gameplay_rules": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "GAME-01",
+          "GAME-02"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "GAME-04"
+        ],
+        "verified_documented_limitation": [
+          "GAME-03"
+        ]
+      },
+      "input": {
+        "hardware_pending": [
+          "INPUT-02"
+        ],
+        "partially_addressed_on_branch": [
+          "INPUT-01"
+        ],
+        "resolved_on_branch": [
+          "INPUT-03"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": [
+          "INPUT-04"
+        ]
+      },
+      "localization_fonts": {
+        "hardware_pending": [
+          "LOC-03"
+        ],
+        "partially_addressed_on_branch": [
+          "LOC-02"
+        ],
+        "resolved_on_branch": [
+          "LOC-04"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": [
+          "LOC-01"
+        ]
+      },
+      "packaging": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "PKG-01",
+          "PKG-02",
+          "PKG-04",
+          "PKG-05"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [],
+        "verified_documented_limitation": [
+          "PKG-03"
+        ]
+      },
+      "renderer": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "REND-01",
+          "REND-03",
+          "REND-04"
+        ],
+        "resolved_on_branch": [
+          "REND-02"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": []
+      },
+      "saves_settings": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "SAVE-02",
+          "SAVE-04",
+          "SAVE-05"
+        ],
+        "resolved_on_branch": [
+          "SAVE-01"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": [
+          "SAVE-03"
+        ]
+      },
+      "scoring_result": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "SCORE-01",
+          "SCORE-02",
+          "SCORE-03",
+          "SCORE-04"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [],
+        "verified_documented_limitation": []
+      },
+      "search": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "SEARCH-01",
+          "SEARCH-03"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "SEARCH-04"
+        ],
+        "verified_documented_limitation": [
+          "SEARCH-02"
+        ]
+      },
+      "telemetry": {
+        "hardware_pending": [
+          "TELE-01",
+          "TELE-03"
+        ],
+        "partially_addressed_on_branch": [
+          "TELE-02",
+          "TELE-05"
+        ],
+        "resolved_on_branch": [],
+        "still_open": [
+          "TELE-04"
+        ],
+        "verified_documented_limitation": []
+      },
+      "ui_screens": {
+        "hardware_pending": [],
+        "partially_addressed_on_branch": [
+          "UI-02",
+          "UI-03",
+          "UI-04",
+          "UI-05"
+        ],
+        "resolved_on_branch": [
+          "UI-01"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": []
+      },
+      "video": {
+        "hardware_pending": [
+          "VID-02"
+        ],
+        "partially_addressed_on_branch": [
+          "VID-03",
+          "VID-04"
+        ],
+        "resolved_on_branch": [
+          "VID-01",
+          "VID-05"
+        ],
+        "still_open": [],
+        "verified_documented_limitation": []
+      }
+    },
+    "items_total": 66,
+    "subsystems_total": 15,
+    "top_blockers_total": 8
+  }
+}

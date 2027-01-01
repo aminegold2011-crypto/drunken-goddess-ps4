@@ -1,0 +1,47 @@
+{
+  "tool": "audit_elf_shader_tokens.py",
+  "results": [
+    {
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "magic_hex": "4f153d1d",
+      "count_clean_nul_wrapped": 1,
+      "offset_clean_nul_wrapped": [
+        5526260
+      ],
+      "count_clean_substring": 1,
+      "offset_clean_substring": [
+        5526261
+      ],
+      "count_clean_standalone_nul_bounded": 1,
+      "count_host_mangled_shader_dir": 0,
+      "offset_host_mangled": [],
+      "forbidden_token_counts": {
+        "C:/": 0,
+        "C:\\": 0,
+        "D:/": 0,
+        "D:\\": 0,
+        "/c/": 0,
+        "/cygdrive/": 0,
+        "Program Files": 0,
+        "/Git/": 0,
+        "\\Users\\": 0,
+        "/Users/": 0,
+        "AppData": 0,
+        "OneDrive": 0,
+        "dgps4-a": 0,
+        "dgps4-cache": 0
+      },
+      "self_create_fself_in_paths": [
+        {
+          "offset": 6668713,
+          "path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+        }
+      ],
+      "failures": [],
+      "verdict": "PASS",
+      "path": "C:\\dgps4-a9\\work\\p93\\extract_a44_final\\uroot\\eboot.bin"
+    }
+  ],
+  "verdict": "PASS"
+}

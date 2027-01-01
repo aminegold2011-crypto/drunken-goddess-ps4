@@ -1,0 +1,8 @@
+good_clean                 PASS  failures=[]
+bad_host_mangled           PASS  failures=['host-mangled shader dir present (1)', 'forbidden host-path tokens: {"/Git/": 1, "C:/": 1, "Program Files": 1}', 'expected exactly 1 NUL-delimited /app0/assets/shaders token, found 0']
+substring_only             PASS  failures=['expected exactly 1 NUL-delimited /app0/assets/shaders token, found 0']
+clean_plus_host_leak       PASS  failures=['forbidden host-path tokens: {"D:/": 1}']
+self_meta_allowed          PASS  failures=[]
+self_meta_strict_fail      PASS  failures=['forbidden host-path tokens: {"C:/": 1, "dgps4-a": 1}']
+self_meta_plus_bad         PASS  failures=['host-mangled shader dir present (1)', 'forbidden host-path tokens: {"/Git/": 1, "C:/": 1, "Program Files": 1}']
+selftest: PASS (7 cases)
