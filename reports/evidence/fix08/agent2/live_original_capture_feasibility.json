@@ -1,0 +1,314 @@
+{
+ "schema": "fix08-agent2-live-original-capture-feasibility/1",
+ "captured_utc": "2027-01-01T04:15:46Z..04:22:00Z",
+ "host_environment": {
+  "host": "runnervm4wwbs",
+  "windows": "Windows-2022Server-10.0.20348-SP0",
+  "session": "agent shell runs in session 0; p49 capture driver launched inside console session 2 (runneradmin, Active) via tools/rev/capture/run_in_session.ps1 Task Scheduler /it",
+  "gpu": "Microsoft Hyper-V Video 10.0.20348.1 (no hardware GPU; D3D11 WARP via -d3d11 -AllowSoftwareRendering)",
+  "original_exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "original_exe_bytes": 151393064,
+  "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+  "driver": "work/fix08_agent2_r2/owner_tree/tools/rev/capture/p49_capture.py --mode plan (owner tree e536140f) invoked by run_in_session.ps1",
+  "screenshots_committed": false,
+  "screenshots_note": "PNG frames are live original game imagery; per repo rule 3 only hashes/sizes/luma stats are recorded here, raw PNGs stay in the temp run dirs."
+ },
+ "runs": {
+  "h3_launch_32s": {
+   "out_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\dg_fix08_a2_h3",
+   "env": {
+    "captured_utc": "2027-01-01T04:15:46.473Z",
+    "host": "runnervm4wwbs",
+    "windows": "Windows-2022Server-10.0.20348-SP0",
+    "user": "runneradmin",
+    "screen": [
+     1024,
+     768
+    ],
+    "fresh_userdata": true,
+    "capture_method": "auto",
+    "input_mode": "auto",
+    "trace_schema": "dgps4.capture_trace/1",
+    "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+   },
+   "agent_done": {
+    "status": "ok",
+    "error": null,
+    "shots": 1,
+    "records": 29,
+    "elapsed_ms": 31976,
+    "finished_utc": "2027-01-01T04:16:18.629Z"
+   },
+   "trace_sha256": "898181bb524e2359bdae31571b10c21312352573cdbc640e31626d04deeb5883",
+   "trace_records": 28,
+   "window_found": {
+    "title": "PUKEY GODDESS SHOT TRICK  ",
+    "class": "UnrealWindow",
+    "client_size": [
+     960,
+     540
+    ],
+    "window_rect": [
+     -8,
+     -31,
+     968,
+     548
+    ]
+   },
+   "shots": [
+    {
+     "tag": "boot_live",
+     "file": "shots/001_boot_live.png",
+     "png_bytes": 4539,
+     "png_sha256": "f00ba78d52d36a82db8cc9643b912a599a2731f63e53c7709e5159a0b75efcc5",
+     "stats": {
+      "mean_luma": 13.889,
+      "std_luma": 57.524,
+      "lit_ratio": 0.05859,
+      "sample_step": 2
+     }
+    }
+   ],
+   "inputs": [],
+   "session_end": {
+    "status": "ok",
+    "error": null,
+    "shots": 1,
+    "records": 27,
+    "elapsed_ms": 31971
+   }
+  },
+  "h3_boot_120s": {
+   "out_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\dg_fix08_a2_h3b",
+   "env": {
+    "captured_utc": "2027-01-01T04:16:59.175Z",
+    "host": "runnervm4wwbs",
+    "windows": "Windows-2022Server-10.0.20348-SP0",
+    "user": "runneradmin",
+    "screen": [
+     1024,
+     768
+    ],
+    "fresh_userdata": true,
+    "capture_method": "auto",
+    "input_mode": "auto",
+    "trace_schema": "dgps4.capture_trace/1",
+    "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+   },
+   "agent_done": {
+    "status": "ok",
+    "error": null,
+    "shots": 3,
+    "records": 37,
+    "elapsed_ms": 147560,
+    "finished_utc": "2027-01-01T04:19:26.959Z"
+   },
+   "trace_sha256": "6d235e705207722eafb32edbb4bb1568f8cf95be8a164b856a9058ed9cf89a69",
+   "trace_records": 36,
+   "window_found": {
+    "title": "PUKEY GODDESS SHOT TRICK  ",
+    "class": "UnrealWindow",
+    "client_size": [
+     960,
+     540
+    ],
+    "window_rect": [
+     -8,
+     -31,
+     968,
+     548
+    ]
+   },
+   "shots": [
+    {
+     "tag": "t75",
+     "file": "shots/001_t75.png",
+     "png_bytes": 57932,
+     "png_sha256": "8c13d876f4d3ceb97d7ec7345045fe395c5da58111a4a93dd819bac7cc41cf11",
+     "stats": {
+      "mean_luma": 21.961,
+      "std_luma": 64.326,
+      "lit_ratio": 0.12987,
+      "sample_step": 2
+     }
+    },
+    {
+     "tag": "t110",
+     "file": "shots/002_t110.png",
+     "png_bytes": 55557,
+     "png_sha256": "833c865828fc7075e198e8e4838e63e34a00e65c01ff1e21b1f1b084e2d90edd",
+     "stats": {
+      "mean_luma": 20.954,
+      "std_luma": 63.431,
+      "lit_ratio": 0.12312,
+      "sample_step": 2
+     }
+    },
+    {
+     "tag": "t125",
+     "file": "shots/003_t125.png",
+     "png_bytes": 57838,
+     "png_sha256": "2015ae60f50482dc57483d300e6d91eda54d09a8ac178b60a4633d97c4279c40",
+     "stats": {
+      "mean_luma": 21.961,
+      "std_luma": 64.308,
+      "lit_ratio": 0.13,
+      "sample_step": 2
+     }
+    }
+   ],
+   "inputs": [],
+   "session_end": {
+    "status": "ok",
+    "error": null,
+    "shots": 3,
+    "records": 35,
+    "elapsed_ms": 147560
+   }
+  },
+  "h3_lang_confirm": {
+   "out_dir": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\dg_fix08_a2_h3c",
+   "env": {
+    "captured_utc": "2027-01-01T04:19:52.284Z",
+    "host": "runnervm4wwbs",
+    "windows": "Windows-2022Server-10.0.20348-SP0",
+    "user": "runneradmin",
+    "screen": [
+     1024,
+     768
+    ],
+    "fresh_userdata": true,
+    "capture_method": "auto",
+    "input_mode": "auto",
+    "trace_schema": "dgps4.capture_trace/1",
+    "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+   },
+   "agent_done": {
+    "status": "ok",
+    "error": null,
+    "shots": 3,
+    "records": 41,
+    "elapsed_ms": 128308,
+    "finished_utc": "2027-01-01T04:22:00.784Z"
+   },
+   "trace_sha256": "84f73fa243deea1554bf00f726e7a18555a748154e08aa0d3709b08e0ee736de",
+   "trace_records": 40,
+   "window_found": {
+    "title": "PUKEY GODDESS SHOT TRICK  ",
+    "class": "UnrealWindow",
+    "client_size": [
+     960,
+     540
+    ],
+    "window_rect": [
+     -8,
+     -31,
+     968,
+     548
+    ]
+   },
+   "shots": [
+    {
+     "tag": "lang_select",
+     "file": "shots/001_lang_select.png",
+     "png_bytes": 59091,
+     "png_sha256": "37001344a4467884cdb1eeb083fabaf231cba90cc3173e785b32741b1bf12578",
+     "stats": {
+      "mean_luma": 21.121,
+      "std_luma": 63.597,
+      "lit_ratio": 0.12424,
+      "sample_step": 2
+     }
+    },
+    {
+     "tag": "after_confirm_6s",
+     "file": "shots/002_after_confirm_6s.png",
+     "png_bytes": 34525,
+     "png_sha256": "052891c6e8a9889574c752bb8e85cbfa03cdb8d53e2812354269820fc0a4f1cc",
+     "stats": {
+      "mean_luma": 20.202,
+      "std_luma": 65.823,
+      "lit_ratio": 0.09846,
+      "sample_step": 2
+     }
+    },
+    {
+     "tag": "after_confirm_18s",
+     "file": "shots/003_after_confirm_18s.png",
+     "png_bytes": 31731,
+     "png_sha256": "56e87e8a584b22f04a0cbcaf69fb1bcc1cb4d6ec323996583daefc136389cea8",
+     "stats": {
+      "mean_luma": 20.259,
+      "std_luma": 65.875,
+      "lit_ratio": 0.09875,
+      "sample_step": 2
+     }
+    }
+   ],
+   "inputs": [
+    {
+     "action": "mouse",
+     "x": 480,
+     "y": 367,
+     "screen_x": 488,
+     "screen_y": 398,
+     "button": "left"
+    }
+   ],
+   "session_end": {
+    "status": "ok",
+    "error": null,
+    "shots": 3,
+    "records": 39,
+    "elapsed_ms": 128308
+   }
+  }
+ },
+ "findings": {
+  "live_original_runs_on_this_rdp": true,
+  "observations": [
+   "Original shipping exe launches in console session 2 under D3D11 WARP on this replacement RDP (fresh userdata), window class UnrealWindow, client 960x540; initial window title 'PUKEY GODDESS SHOT TRICK  ' while the rendered in-game title bar shows 'Drunken Goddess Reflux'.",
+   "Run h3 (32 s total): at ~24 s after launch the client area is still black (PNG 4,539 B); the p49 luma gate reported lit_ratio 0.05859 / mean_luma 13.889 because PrintWindow included the non-client title bar, so wait_nonblack min_lit=0.02 is satisfied by a black game frame on this host (capture-gate caveat).",
+   "Run h3b: first real frame reached within 75-90 s of launch; 3 screenshots at ~90/128/146 s all show the original first-run Language Select screen (15 languages + Confirm + mascot), PNG 55-58 KB, mean_luma 20.95-21.96, lit_ratio 0.123-0.130.",
+   "Run h3c: at ~97 s after launch a real SendInput left click at client (480,367) [screen (488,398)] on Confirm advanced the original from Language Select to the legal notice 'A Request from Hell's Bar' (shot at +6 s and +18 s, PNG 34.5/31.7 KB); the original wrote SystemData.sav (1,866 B sha256 7f28e230...) into LocalLow and GameUserSettings.ini/UINavigation.ini into Saved/Config/Windows.",
+   "Full boot->title sequence under WARP is slow: p49 report documents first drawn frame ~70 s and the closed-loop boot_title plan took 65 min 14 s (94 shots, 1038 trace records) on agent-34; our fresh runs reached Language Select in ~75-90 s."
+  ],
+  "capture_tool_gaps_blocking_original_per_tick_parity": [
+   "tools/rev/capture/p49_capture.py records only BitBlt/PrintWindow PNG frames, real SendInput events, luma stats/signatures and wait timings (trace schema dgps4.capture_trace/1). It has no hook to snapshot/hash/copy save files (no LocalLow/GameData.sav or SystemData.sav watch), no audio capture, no EventScript/PlaySound instrumentation, and no per-tick gameplay/UI state emitter matching dg-parity-trace-v1.",
+   "Original p20 reference goldens (tools/parity/goldens/manifest.json + analysis/parity/p20_original_goldens.json): p02.full_flow (178 records), p49.boot_title (32), p49.late_flow (106) are source=original with gate=false; they contain screenshots/input events only, no per-tick state, no audio cue records, no save bytes/digests.",
+   "p02.full_flow spans 3,532,767 ms and exceeds the port replay runner cap ticks <= 1,000,000; the current p02 probe is truncated to 300,000 ms.",
+   "analysis/parity/p89_port_vs_original.json verdict ORIGINAL_PARITY_GAP: 0/6 exact-profile, 0/6 runtime-profile, 0/6 semantic matches; port host replay reaches only boot,title,gameplay while originals include bar_round,cutscene,load,menu,pause,result,search,settings.",
+   "Even on this RDP the live original is drivable only through slow WARP screenshots; reaching bar_round->search->result->save->load would take tens of minutes per run and still would not yield per-tick state/save digests without new instrumentation in the original process or a save-file watcher added to p49_capture.py."
+  ],
+  "what_this_run_adds": "Fresh independent live-original execution evidence on the replacement RDP: the original exe launches, renders the real first-run Language Select -> legal notice screens via real SendInput, and writes SystemData.sav (sha 7f28e230..., 1,866 B) to the exact LocalLow save path plus UE config INIs. This proves the live original + save-file capture path is available on this host and quantifies the exact remaining instrumentation needed (save watcher + audio/EventScript timing + per-tick state/UI emitter or PS4 hardware capture)."
+ },
+ "live_original_writeback": {
+  "save_dir": "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK",
+  "files": [
+   {
+    "name": "SystemData.sav",
+    "bytes": 1866,
+    "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+    "gvas_decoded": {
+     "SaveDataVersion": 1,
+     "CultureName": "en"
+    },
+    "note": "written by the original exe at 2027-01-01T04:21:29Z when Language Select was confirmed (before the legal notice screen); matches the p49 documented seed SystemData.sav 1866 B sha256 7f28e230...; GameData.sav not yet created (first written at a gameplay save checkpoint)"
+   },
+   {
+    "name": "Saved/Config/Windows/GameUserSettings.ini",
+    "bytes": 2232,
+    "sha256": "8a9595a9aacd763a7bf9a4ec52c49e3c6f2c1785db9051a133c9b6c557834651"
+   },
+   {
+    "name": "Saved/Config/Windows/UINavigation.ini",
+    "bytes": 9060,
+    "sha256": "1ebb2aef795b99213497c0bf13880278651fdb5cf1a7bfc27205bd336dd1660d"
+   }
+  ]
+ }
+}

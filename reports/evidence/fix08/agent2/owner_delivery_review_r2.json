@@ -1,0 +1,204 @@
+{
+ "schema": "fix08-agent2-owner-delivery-review/1",
+ "reviewer": "agent-2 (helper, round 2)",
+ "owner_delivery": {
+  "branch": "origin/agent-10/fix08",
+  "commit": "e536140f0f374fe19f4474d7304c5b0f39e1421d",
+  "done_ref": "origin/done/fix08 @ 05bbbef0efec4556110bfa98b03eae7151b4949c",
+  "base": "origin/agent-2/p95 @ a520f1f1",
+  "diffstat": "14 files changed, 1398 insertions(+), 902 deletions(-)",
+  "reviewed_in_worktree": "C:\\dgps4-a2\\work\\fix08_agent2_r2\\owner_tree"
+ },
+ "round1_checklist_mapping": {
+  "entries": 47,
+  "by_round1_category": {
+   "artifact_regenerate": 5,
+   "artifact_or_historical_decision": 2,
+   "tool_pin": 8,
+   "tool_docstring": 1,
+   "tool_comment": 1,
+   "tool_help": 1,
+   "test_pin": 5,
+   "src_defect": 1,
+   "doc_current_facts": 23
+  },
+  "automated_status": {
+   "REVIEW": 3,
+   "ADDRESSED": 20,
+   "ADDRESSED_ALT": 24
+  },
+  "manual_resolution_of_3_review_flags": [
+   {
+    "file": "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "flag": "script checked for the file's own sha256 inside the file (impossible)",
+    "resolved": "ADDRESSED: 99,258 B sha256 a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7; header contains '(560-entry reference trace hash be9a6e1aeb039f74)'; '559-entry' absent; records 733"
+   },
+   {
+    "file": "analysis/parity/p20_trace_golden.json",
+    "flag": "script checked for the golden file's own sha256 inside itself (impossible)",
+    "resolved": "ADDRESSED: file 2,595 B sha256 a77d93eb0348f3297f04177222e39ba00cfb1644aaeb1d976c692dc78916c9d0; schema dg-p20-trace-golden-v1; trace_sha256 a130a3f0..., trace_bytes 99258, records 733, record_counts {audio 14, event 558, header 1, input 39, save 8, score 4, state 74, summary 1, ui 32, video 2}"
+   },
+   {
+    "file": "docs/parity_playthrough.md",
+    "flag": "round-1 line 283 text moved/renumbered after doc refresh",
+    "resolved": "ADDRESSED: line 282/287/304 refreshed; doc line 304 states 'tests/parity/test_p20*.py (150 tests, 1 skipped)' which is reproducible only with a built host tree (134 tests, 2 skipped here without build tree; +16 DG_P20_21_BUILD_DIR-gated agent-21 integration tests and -1 skip = 150/1). Not stale data, but the environment condition is not stated; recommend a note."
+   }
+  ],
+  "source_change_verified": "git show e536140f -- src/playthrough/playthrough.cpp: only hunk replaces literal \" (559-entry reference trace hash \" with \" (\" + std::to_string(round.trace.size()) + \"-entry reference trace hash \".",
+  "h2_coupled_pins": "run_reference_flow.py:956,1007-1008 now soul_assignments=4 (1 guaranteed WallMirror silver + 3 drawn) / rabbit_assignments=8; agent-21 evidence regenerated: oracle 63/63, composite 780 records / 137,275 B / 88de08c8..., bar_round 560 / be9a6e1aeb039f74, save 3,464 B afdeda84...; agent-2 H2 native probe independently reproduces the 3 drawn assignments (GREED01/PRIDE01/CHARITY01)."
+ },
+ "residual_stale_token_scan_r2": {
+  "roots_scanned": [
+   "8b579471",
+   "7a3a1ba2",
+   "48d78693",
+   "f142f4ea",
+   "9b591e95",
+   "18ab3286",
+   "9e84f08d",
+   "2107e5fb"
+  ],
+  "scope": "all git-tracked text files excluding historical reports (reports/tasks/p20,p86,p87,p16,p49,p02,p88,p89, reports/helpers/p20-*,p95-*,p91-*, reports/evidence/p93, docs/ps4, board, agent-kit, pre-p86 trace, analysis/rev, seasons) and the new fix08 report/evidence",
+  "files": 4,
+  "lines": 15,
+  "classification": "all 15 lines are explicitly historical labels ('pre-p87', 'historical 559-entry', 'Historical baselines') or negative/rejection vectors (stale_hash rejection loop in test_p20_agent47_scoring_flow_audit.py:159-160; p20_agent47 --session-trace-hash help text at line 483). No current-fact stale pin remains.",
+  "lines_detail": [
+   {
+    "file": "docs/parity_playthrough.md",
+    "line": 156,
+    "token": "f142f4ea",
+    "text": "historical 559-entry / `f142f4eacaa64e57` golden)."
+   },
+   {
+    "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+    "line": 92,
+    "token": "f142f4ea",
+    "text": "// 559-entry pre-p87 p20 golden f142f4eacaa64e57). p86 removed the synthetic"
+   },
+   {
+    "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+    "line": 196,
+    "token": "9e84f08d",
+    "text": "// p95 merged golden seed 12345 (pre-p87 p20 golden 9e84f08d4bc2958c;"
+   },
+   {
+    "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+    "line": 159,
+    "token": "9b591e95",
+    "text": "for stale_hash in (\"18ab32864d7c9869\", \"9b591e95711a7b4e\","
+   },
+   {
+    "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+    "line": 159,
+    "token": "18ab3286",
+    "text": "for stale_hash in (\"18ab32864d7c9869\", \"9b591e95711a7b4e\","
+   },
+   {
+    "file": "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+    "line": 160,
+    "token": "f142f4ea",
+    "text": "\"f142f4eacaa64e57\"):"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 14,
+    "token": "9b591e95",
+    "text": "entries / 9b591e95711a7b4e (seed 12345 => 547 / 2107e5fbaadcf063); merged"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 14,
+    "token": "2107e5fb",
+    "text": "entries / 9b591e95711a7b4e (seed 12345 => 547 / 2107e5fbaadcf063); merged"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 15,
+    "token": "f142f4ea",
+    "text": "agent-44/p20 559 entries / f142f4eacaa64e57 (seed 12345 => 559 /"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 16,
+    "token": "9e84f08d",
+    "text": "9e84f08d4bc2958c). Pass ``--session-trace-hash`` only when auditing a trace"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 32,
+    "token": "18ab3286",
+    "text": "unresolved=U08 and session hash 18ab32864d7c9869, all of which fail here."
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 58,
+    "token": "f142f4ea",
+    "text": "#    559 entries / 9b591e95711a7b4e, merged p20 559 / f142f4eacaa64e57)"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 58,
+    "token": "9b591e95",
+    "text": "#    559 entries / 9b591e95711a7b4e, merged p20 559 / f142f4eacaa64e57)"
+   },
+   {
+    "file": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "line": 483,
+    "token": "f142f4ea",
+    "text": "\"9b591e95711a7b4e or merged agent-44/p20 f142f4eacaa64e57 when \""
+   }
+  ]
+ },
+ "owner_tree_verification_run_by_agent2": [
+  {
+   "cmd": "python -X utf8 -m unittest discover -s tests\\parity -p \"test_p20*.py\"",
+   "result": "Ran 134 tests in 3.777s OK (skipped=2)",
+   "note": "skips: agent-21 ReferenceFlowIntegrationTests (needs DG_P20_21_BUILD_DIR built host tree; 16 tests) and agent-31 RealHarnessIntegrationTests.test_boot_harness_replay_is_deterministic_but_not_full_p20 (needs DG_P20_RUN_ACCEPTANCE_LIVE=1)"
+  },
+  {
+   "cmd": "python tools\\parity\\p20_trace_tool.py validate --trace analysis\\parity\\p20_full_playthrough.trace.jsonl",
+   "result": "PASS sha256=a130a3f0... bytes=99258 records=733"
+  },
+  {
+   "cmd": "python tools\\parity\\p20_trace_tool.py check-golden --trace ... --golden analysis\\parity\\p20_trace_golden.json",
+   "result": "PASS golden=p20.full_playthrough trace_sha256=a130a3f0... bytes=99258 records=733"
+  },
+  {
+   "cmd": "python tools\\parity\\run_parity.py validate --trace analysis\\parity\\p20_full_playthrough.trace.jsonl",
+   "result": "VALID rc=0 sha256=a130a3f0... records=733 source=port"
+  },
+  {
+   "cmd": "python tools\\parity\\p20_build_av_cue_table.py --check",
+   "result": "OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+  },
+  {
+   "cmd": "python tools\\parity\\p20_agent47_scoring_flow_audit.py --trace analysis\\parity\\p20_full_playthrough.trace.jsonl --quiet",
+   "result": "RESULT: PASS (p86 scoring/result transitions conform) rc=0 (79/79 per owner report)"
+  },
+  {
+   "cmd": "python tools\\parity\\p20_agent31_acceptance.py check --trace analysis\\parity\\p20_full_playthrough.trace.jsonl",
+   "result": "ok: header_screens_all, state_screens_all, first_state_boot, cues_all, save_load_roundtrip rc=0"
+  },
+  {
+   "cmd": "python tools\\rev\\p16_agent39_level_data_probe.py --check",
+   "result": "OK 122/122 checks"
+  },
+  {
+   "cmd": "python tools\\rev\\p16_agent32_fam_exe_probe.py --check",
+   "result": "CHECK OK, 867 vectors, vectors_sha256=10c987b2d1961a9d58d17574fe7423117aa5e08c7a45fd93b19cdf4f7231220a"
+  },
+  {
+   "cmd": "python tools\\rev\\p87_agent11_level_cost_probe.py --check",
+   "result": "CHECK OK, 16 checks, sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572"
+  },
+  {
+   "cmd": "python tools\\rev\\p16_agent28_search_provenance_probe.py --check",
+   "result": "81/81 passed; failed=0"
+  },
+  {
+   "cmd": "python -X utf8 -m unittest discover -s tests\\parity -p \"test_*.py\"",
+   "result": "Ran 309 tests in 177.908s FAILED (failures=4, skipped=4) - 4 non-p20 parity test failures outside fix08 scope; p20 subset passes 134/134 (2 env-gated skips)"
+  }
+ ],
+ "verdict": "Owner delivery e536140f addresses all 47 round-1 checklist entries; no current-fact stale pin remains; only minor doc nuance: p20 test count is environment-dependent (with/without built tree). Original per-tick parity remains honestly BLOCKED/ORIGINAL_PARITY_GAP; H3 live probes show the original runs on this RDP and the exact remaining instrumentation."
+}
