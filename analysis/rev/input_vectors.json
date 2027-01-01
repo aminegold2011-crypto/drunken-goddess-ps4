@@ -69,40 +69,40 @@
  "golden": {
   "id": "p46_golden_boot_flow",
   "json_path": "tests/replay/golden/boot_flow.replay.json",
-  "json_bytes": 19977,
-  "json_sha256": "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1",
-  "binary_bytes": 4067,
-  "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+  "json_bytes": 26256,
+  "json_sha256": "3ef4eb14f18dda90ec8d3a422a33fc0bcd728bdaef3ccbafdac9ba9e4b2b9022",
+  "binary_bytes": 5427,
+  "binary_sha256": "707dae5a74dd8486b7be49d37767070531fa396f8545245e0beb4d6846004d10",
   "scenario": "boot_flow",
-  "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
-  "frames": 69,
-  "events": 109,
+  "expected_trace_hash": "c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07",
+  "frames": 132,
+  "events": 116,
   "event_counts": {
-   "keyboard": 40,
+   "keyboard": 43,
    "gamepad": 3,
    "action_set": 2,
-   "logical": 64,
+   "logical": 68,
    "core_event": 0
   },
   "paused_frames": 2,
   "manifest_path": "tests/replay/golden/manifest.json",
-  "manifest_sha256": "d7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1",
+  "manifest_sha256": "5fd9db8325aa3eb6a4c2c9243b53556061982006a248540101b454b181845cdd",
   "manifest_expected_metrics": {
-   "frames": 69,
-   "events": 109,
-   "ticks": 94,
-   "events_dispatched": 19,
-   "transitions": 7,
-   "renders": 62,
+   "frames": 132,
+   "events": 116,
+   "ticks": 695,
+   "events_dispatched": 21,
+   "transitions": 8,
+   "renders": 125,
    "quit": 1,
    "stack_empty": 1
   },
   "cli_replay_expected": {
    "exit_code": 0,
    "stdout_lines": [
-    "actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
-    "expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
-    "scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1",
+    "actual_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07",
+    "expected_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07",
+    "scenario=boot_flow frames=132 ticks=695 events=21 transitions=8 renders=125 quit=1 stack_empty=1",
     "replay ok hash_match=yes"
    ]
   }
@@ -1005,7 +1005,7 @@
  },
  "validation_checks": [
   "Golden JSON exact root keys, version 1, scenario, config and frame limits",
-  "Golden encoder produces exact 4067-byte binary with sha256 ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
+  "Golden encoder produces exact 5427-byte binary with sha256 707dae5a74dd8486b7be49d37767070531fa396f8545245e0beb4d6846004d10",
   "Pause vector encoder produces exact 233-byte binary with sha256 ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8",
   "Decoder round-trips both binaries byte-for-byte; CRC-32 over body only",
   "Negative binary/JSON mutations rejected with stated diagnostics",

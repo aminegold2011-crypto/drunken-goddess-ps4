@@ -248,18 +248,18 @@ Escape FName initializer is `0x140fa8a70` (string `0x1469d37a4`);
 **Host replay is project-defined, not original game replay.** DGRP v1 is
 specified in `docs/replay_format.md` (19859 B, sha256
 `b3cbc22135d7608e7985657016d43a519f254e1efdc21fa452bd5306dc59697c`),
-`data/config/replay_version.json` (13496 B, sha256
-`68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358`) and
+`data/config/replay_version.json` (13497 B, sha256
+`be53a5626cc7672b8f0fcd4dc4ce445a56d94c766ba1214be58d49c207a9fd73`) and
 `src/replay/**`. The verifier contains an independent encoder/decoder that
 reproduces:
 
-- golden `tests/replay/golden/boot_flow.replay.json` (19977 B, sha256
-  `4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1`) ->
-  4067-byte binary sha256
-  `ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463`,
-  69 frames, 109 events (keyboard 40, gamepad 3, action_set 2, logical 64,
+- golden `tests/replay/golden/boot_flow.replay.json` (26256 B, sha256
+  `3ef4eb14f18dda90ec8d3a422a33fc0bcd728bdaef3ccbafdac9ba9e4b2b9022`) ->
+  5427-byte binary sha256
+  `707dae5a74dd8486b7be49d37767070531fa396f8545245e0beb4d6846004d10`,
+  132 frames, 116 events (keyboard 43, gamepad 3, action_set 2, logical 68,
   core_event 0), 2 paused frames, trace hash
-  `daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a`;
+  `c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07`;
 - new p46 pause vector `analysis/rev/vectors/p46_pause_frames.replay.json`
   (706 B, sha256
   `618269ff0046dc128c161057168b0ec1cb7e27e78c20af68cdb6463c0969b87d`) ->
@@ -305,7 +305,7 @@ DS4 controls, 9 unbound, 1 unavailable system control; 15 logical actions,
   detail.
 
 Raw data sources: `data/config/input_map.json` (255568 B, sha256
-`7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b`),
+`c399a85268b35524cbbbf4268b22d1b4c5035d0c4acea38a98ee7d50ba56912d`),
 `analysis/input/ps4_mapping.json` (114364 B, sha256
 `bf5fc7b252fc914a1cce62bce5fac2ffcfcf64a63afa1af1ce7ba3e0f7a2bd75`),
 VDF `game_actions_4150720.vdf` (2961 B, sha256
@@ -330,8 +330,8 @@ ctest --test-dir C:\dgps4-cache\p46-work\replay-build --output-on-failure
 - Verifier with host CLI: all checks pass, including golden/pause JSON and
   binary replay stdout, 14 negative CLI diagnostics, and trace hash mismatch
   (`replay failed hash_match=no`, rc 1) for the tampered scenario.
-- Host CLI golden stdout: `scenario=boot_flow frames=69 ticks=94 events=19
-  transitions=7 renders=62 quit=1 stack_empty=1`; pause stdout:
+- Host CLI golden stdout: `scenario=boot_flow frames=132 ticks=695 events=21
+  transitions=8 renders=125 quit=1 stack_empty=1`; pause stdout:
   `scenario=p46_pause_frames frames=4 ticks=2 events=0 transitions=2 renders=1
   quit=0 stack_empty=0`; both `replay ok hash_match=yes` rc 0.
 - `ctest` host replay suite: 5/5 tests passed (reported by p46 run; see task

@@ -628,6 +628,34 @@ RuntimeRunResult run_runtime_session(const AppOptions& options,
     res.initial_ui_language = binding.initial_ui_language;
     res.initial_boot_language = binding.initial_boot_code;
     callbacks = dg::loc_ui::make_boot_callbacks(loc);
+    // fix01 review (agent-40): BootFlow seeds ctx.notice_text once from the
+    // initial BootOptions language in configure_boot_runtime(). When the
+    // player picks a different language at LanguageSelect (or a saved
+    // system language is resolved by Checks), re-sync the localization
+    // runtime and re-resolve the b18 WB_Boot heading/body for the active
+    // language before NoticeState records notice_text and renders its card.
+    // This mirrors the on_phase_entered bridge used by the boot slice so the
+    // trace notice_text row and the rendered Legal Notice match the chosen
+    // language (original: WB_Boot text follows the UI language).
+    callbacks.on_phase_entered =
+        [&loc, &boot_cfg](dg::gameplay::boot::BootContext& c) {
+          if (!c.active_language_code.empty() &&
+              loc.resolve_language_id(c.active_language_code) !=
+                  loc.selected_language()) {
+            dg::loc_ui::apply_boot_language(loc, c.active_language_code);
+          }
+          if (c.phase != dg::gameplay::boot::BootPhase::Notice) {
+            return;
+          }
+          const dg::loc_ui::BootNotice heading = dg::loc_ui::resolve_boot_notice(
+              loc, boot_cfg.notice_heading_key, loc.selected_language());
+          const dg::loc_ui::BootNotice body = dg::loc_ui::resolve_boot_notice(
+              loc, boot_cfg.notice_body_key, loc.selected_language());
+          if (!heading.found || !body.found) {
+            return;
+          }
+          c.notice_text = heading.text + "\n\n" + body.text;
+        };
   }
 
   // 3. AssetRegistry seam.

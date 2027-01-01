@@ -47,7 +47,7 @@
     "input_map_config": {
       "path": "data/config/input_map.json",
       "bytes": 255568,
-      "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b"
+      "sha256": "c399a85268b35524cbbbf4268b22d1b4c5035d0c4acea38a98ee7d50ba56912d"
     },
     "analysis_input_map": {
       "path": "analysis/input/input_map.json",
@@ -66,18 +66,18 @@
     },
     "replay_version_config": {
       "path": "data/config/replay_version.json",
-      "bytes": 13496,
-      "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+      "bytes": 13497,
+      "sha256": "be53a5626cc7672b8f0fcd4dc4ce445a56d94c766ba1214be58d49c207a9fd73"
     },
     "docs_replay_format": {
       "path": "docs/replay_format.md",
-      "bytes": 19193,
-      "sha256": "32476d499848705015b530cf3dfc82a342a9b1765c2190d1918331daa043108f"
+      "bytes": 19859,
+      "sha256": "b3cbc22135d7608e7985657016d43a519f254e1efdc21fa452bd5306dc59697c"
     },
     "docs_input_ps4": {
       "path": "docs/ps4/input_ps4.md",
-      "bytes": 46395,
-      "sha256": "244df5f2882b6b00ef3c64aa9cef901653895f7111502248f2b14039a2f4c763"
+      "bytes": 46814,
+      "sha256": "472e698d99e8ebd2abc5a6a4ca0023f886e546ccfa0b28897fc63886f356722b"
     }
   },
   "exe": {
@@ -710,10 +710,10 @@
     "limits": {"max_frames": 1000000, "max_events_per_frame": 4096, "max_scenario_length": 128, "max_core_event_payload_bytes": 32},
     "golden": {
       "scenario": "boot_flow",
-      "frames": 69,
-      "events": 109,
-      "event_counts": {"keyboard": 40, "gamepad": 3, "action_set": 2, "logical": 64, "core_event": 0},
-      "trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a"
+      "frames": 132,
+      "events": 116,
+      "event_counts": {"keyboard": 43, "gamepad": 3, "action_set": 2, "logical": 68, "core_event": 0},
+      "trace_hash": "c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07"
     },
     "input_config": {
       "source": "src/input/mappings.hpp InputConfig f32 defaults (host policy)",
@@ -741,11 +741,11 @@
     "results": {
       "status": "pass",
       "ctest": "5/5 passed (dg_replay_tests, dg_replay_cli_e2e, dg_regression_tests, dg_regression_runner_verify, dg_regression_cli_e2e) in 0.48 s",
-      "test_script_checks": 359,
-      "test_script_output": "PASS: 359 checks (input mapping + recovered UINav evidence + DGRP v1 CLI)",
-      "golden_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
+      "test_script_checks": 368,
+      "test_script_output": "PASS: 368 checks (input mapping + recovered UINav evidence + DGRP v1 CLI)",
+      "golden_trace_hash": "c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07",
       "recorded_json_equals_golden": true,
-      "binary_layout_roundtrip": "recorded DGRP v1 binary independently parsed (header 18 fields, 69 frames, 109 events: keyboard=40 gamepad=3 action_set=2 logical=64 core_event=0, CRC-32 match, end marker DGRPEND\\0); replayed binary trace byte-identical to recorded trace",
+      "binary_layout_roundtrip": "recorded DGRP v1 binary independently parsed (header 18 fields, 132 frames, 116 events: keyboard=43 gamepad=3 action_set=2 logical=68 core_event=0, CRC-32 match, end marker DGRPEND\\0); replayed binary trace byte-identical to recorded trace",
       "negative_cases": [
         "binary version=2 -> exit 1 (unsupported version)",
         "binary body byte flip -> exit 1 (CRC-32 mismatch)",

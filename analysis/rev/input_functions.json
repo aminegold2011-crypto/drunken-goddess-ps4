@@ -90,12 +90,12 @@
    {
     "path": "data/config/input_map.json",
     "bytes": 255568,
-    "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b"
+    "sha256": "c399a85268b35524cbbbf4268b22d1b4c5035d0c4acea38a98ee7d50ba56912d"
    },
    {
     "path": "data/config/replay_version.json",
-    "bytes": 13496,
-    "sha256": "68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358"
+    "bytes": 13497,
+    "sha256": "be53a5626cc7672b8f0fcd4dc4ce445a56d94c766ba1214be58d49c207a9fd73"
    },
    {
     "path": "docs/replay_format.md",
@@ -104,13 +104,13 @@
    },
    {
     "path": "tests/replay/golden/boot_flow.replay.json",
-    "bytes": 19977,
-    "sha256": "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1"
+    "bytes": 26256,
+    "sha256": "3ef4eb14f18dda90ec8d3a422a33fc0bcd728bdaef3ccbafdac9ba9e4b2b9022"
    },
    {
     "path": "tests/replay/golden/manifest.json",
-    "bytes": 1197,
-    "sha256": "d7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1"
+    "bytes": 1200,
+    "sha256": "5fd9db8325aa3eb6a4c2c9243b53556061982006a248540101b454b181845cdd"
    },
    {
     "path": "src/input/actions.hpp",
@@ -2622,17 +2622,17 @@
    "validation": "ReplayPlayer/simulation validates derived logical events against raw input timeline; hash_match=no is reported only for expected_trace_hash mismatch (still exit 1 in CLI). Paused frames sample input/freeze simulation. Binary decoder checks magic/version/reserved/CRC/end marker/trailing bytes; JSON parser enforces exact root keys and validation rules.",
    "golden_vector": {
     "json": "tests/replay/golden/boot_flow.replay.json",
-    "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
-    "binary_bytes": 4067,
-    "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
-    "frames": 69,
-    "events": 109,
+    "binary_sha256": "707dae5a74dd8486b7be49d37767070531fa396f8545245e0beb4d6846004d10",
+    "binary_bytes": 5427,
+    "expected_trace_hash": "c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07",
+    "frames": 132,
+    "events": 116,
     "paused_frames": 2,
     "cli_metrics": {
-     "ticks": 94,
-     "events_dispatched": 19,
-     "transitions": 7,
-     "renders": 62,
+     "ticks": 695,
+     "events_dispatched": 21,
+     "transitions": 8,
+     "renders": 125,
      "quit": 1,
      "stack_empty": 1
     }
@@ -3473,9 +3473,9 @@
   "verifier_path": "tools/rev/verify_input_dossier.py",
   "golden": {
    "json_path": "tests/replay/golden/boot_flow.replay.json",
-   "binary_sha256": "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463",
-   "binary_bytes": 4067,
-   "expected_trace_hash": "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a"
+   "binary_sha256": "707dae5a74dd8486b7be49d37767070531fa396f8545245e0beb4d6846004d10",
+   "binary_bytes": 5427,
+   "expected_trace_hash": "c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07"
   },
   "pause_vector": {
    "json_path": "analysis/rev/vectors/p46_pause_frames.replay.json",

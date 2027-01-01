@@ -45,11 +45,11 @@ MANIFEST_JSON = "tests/replay/golden/manifest.json"
 DOC_PATH = "docs/rev/input_dossier.md"
 REPORT_PATH = "reports/tasks/p46.md"
 
-GOLDEN_BIN_LEN = 4067
-GOLDEN_BIN_SHA = "ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463"
+GOLDEN_BIN_LEN = 5427
+GOLDEN_BIN_SHA = "707dae5a74dd8486b7be49d37767070531fa396f8545245e0beb4d6846004d10"
 PAUSE_BIN_LEN = 233
 PAUSE_BIN_SHA = "ecfc3cd0a913f0e7a24264cf6f7bd070c4150f5c57dbf59ce6f228a8502b2bf8"
-GOLDEN_JSON_SHA = "4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1"
+GOLDEN_JSON_SHA = "3ef4eb14f18dda90ec8d3a422a33fc0bcd728bdaef3ccbafdac9ba9e4b2b9022"
 PAUSE_JSON_SHA = "618269ff0046dc128c161057168b0ec1cb7e27e78c20af68cdb6463c0969b87d"
 
 MAGIC = b"DGRP"
@@ -1249,7 +1249,7 @@ def check_pause_and_replay(checks: Checks, dossier: dict) -> None:
     checks.eq("pause binary sha in dossier", vec["pause_vector"]["binary_sha256"],
               PAUSE_BIN_SHA)
     checks.eq("golden trace hash in dossier", vec["golden"]["expected_trace_hash"],
-              "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a")
+              "c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07")
     checks.eq("pause trace hash in dossier", vec["pause_vector"]["expected_trace_hash"],
               "d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33")
 
@@ -1277,7 +1277,7 @@ def check_vectors(checks: Checks, root: Path, vectors: dict):
     if golden_doc is None:
         return None, None, None
     golden_bytes = golden_path.read_bytes()
-    checks.eq("golden JSON bytes", len(golden_bytes), 19977)
+    checks.eq("golden JSON bytes", len(golden_bytes), 26256)
     checks.eq("golden JSON sha256", sha256_bytes(golden_bytes), GOLDEN_JSON_SHA)
     checks.eq("golden JSON validates", validate_replay_json(golden_doc), None)
     golden_bin = encode_replay(golden_doc)
@@ -1285,18 +1285,18 @@ def check_vectors(checks: Checks, root: Path, vectors: dict):
     checks.eq("golden binary sha256", sha256_bytes(golden_bin), GOLDEN_BIN_SHA)
     gdec = decode_replay_binary(golden_bin)
     checks.eq("golden decode re-encode identical", encode_replay(gdec), golden_bin)
-    checks.eq("golden binary frame count", len(gdec["frames"]), 69)
+    checks.eq("golden binary frame count", len(gdec["frames"]), 132)
     gevents = [e for f in gdec["frames"] for e in f["events"]]
-    checks.eq("golden binary event count", len(gevents), 109)
+    checks.eq("golden binary event count", len(gevents), 116)
     counts = {k: sum(1 for e in gevents if e["kind"] == k) for k in EVENT_KINDS}
     checks.eq("golden event counts", counts,
-              {"keyboard": 40, "gamepad": 3, "action_set": 2,
-               "logical": 64, "core_event": 0})
+              {"keyboard": 43, "gamepad": 3, "action_set": 2,
+               "logical": 68, "core_event": 0})
     checks.eq("golden paused frames",
               sum(1 for f in gdec["frames"] if f["paused"]), 2)
     checks.eq("golden scenario", gdec["scenario"], "boot_flow")
     checks.eq("golden trace hash field", gdec["expected_trace_hash"],
-              "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a")
+              "c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07")
     manifest = load_json(checks, root, MANIFEST_JSON)
     if manifest:
         entry = next(e for e in manifest["entries"] if e["id"] == "boot_flow")
@@ -1309,13 +1309,13 @@ def check_vectors(checks: Checks, root: Path, vectors: dict):
         checks.eq("vectors golden json sha", gv["json_sha256"], GOLDEN_JSON_SHA)
         checks.eq("vectors golden binary sha", gv["binary_sha256"], GOLDEN_BIN_SHA)
         checks.eq("vectors golden event counts", gv["event_counts"], counts)
-        checks.eq("vectors golden frames", gv["frames"], 69)
-        checks.eq("vectors golden events", gv["events"], 109)
+        checks.eq("vectors golden frames", gv["frames"], 132)
+        checks.eq("vectors golden events", gv["events"], 116)
         checks.eq("vectors golden paused_frames", gv["paused_frames"], 2)
         checks.eq("golden cli expected", gv["cli_replay_expected"]["stdout_lines"], [
-            "actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
-            "expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a",
-            "scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1",
+            "actual_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07",
+            "expected_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07",
+            "scenario=boot_flow frames=132 ticks=695 events=21 transitions=8 renders=125 quit=1 stack_empty=1",
             "replay ok hash_match=yes",
         ])
 

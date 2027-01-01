@@ -90,11 +90,12 @@ byte-stable no-op.
 ### Committed entries
 
 * `boot_flow` (replay, regenerate `boot_flow`): the recovered
-  `dg::gameplay::boot::BootFlow` scenario (boot_checks -> loading ->
-  boot_notice -> boot_logo -> language_select -> title -> quit; 69 variable-dt
-  frames, 109 events, 94 ticks, 19 dispatched events, 7 transitions, 62
-  renders, quit + empty stack). Expected trace hash
-  `daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a`
+  `dg::gameplay::boot::BootFlow` fresh-profile scenario in the observed
+  user-gated order (boot_checks -> loading -> language_select -> boot_notice ->
+  splash -> logo -> title -> quit; 132 variable-dt frames, 116 events, 695
+  ticks, 21 dispatched events, 8 transitions, 125 renders, quit + empty stack).
+  Expected trace hash
+  `c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07`
   (SHA-256 of the canonical trace text; also stored in the replay header).
 * `avsync_manual_scheduler` (avsync): deterministic 90-tick r09
   `PresentationScheduler` scenario using `ManualPlatformTimer` and a fixed-step

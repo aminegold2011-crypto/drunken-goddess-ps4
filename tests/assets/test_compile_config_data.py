@@ -103,6 +103,28 @@ class CompileOutputTests(unittest.TestCase):
                         ccd.main(["--repo-root", str(root), "--check"]), 0
                     )
 
+    def test_compile_outputs_are_deterministic_across_runs(self):
+        # fix01 (agent-40): the WIP boot_sequence.cpp edit initially left
+        # committed provenance hashes stale. Compiling the same sources twice
+        # (with --check in between) must produce byte-identical payloads,
+        # index and fragment, with no run-dependent fields and no absolute
+        # checkout path embedded in provenance.
+        _, first = ccd.compile_outputs(REPO_ROOT)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(
+            io.StringIO()
+        ):
+            self.assertEqual(ccd.main(["--repo-root", str(REPO_ROOT), "--check"]), 0)
+        _, second = ccd.compile_outputs(REPO_ROOT)
+        self.assertEqual(sorted(first), sorted(second))
+        for rel in sorted(first):
+            self.assertEqual(first[rel], second[rel], rel)
+        index = json.loads(first[ccd.INDEX_FILE].decode("utf-8"))
+        self.assertTrue(index["build"]["deterministic"])
+        self.assertNotIn("generated_at", index["build"])
+        self.assertNotIn("timestamp", index["build"])
+        self.assertNotIn(str(REPO_ROOT), first[ccd.INDEX_FILE].decode("utf-8"))
+        self.assertNotIn(str(REPO_ROOT), first[ccd.FRAGMENT_FILE].decode("utf-8"))
+
     def test_outputs_are_canonical_utf8_json(self):
         for dataset in ccd.DATASET_ORDER:
             raw = payload_bytes(dataset)

@@ -39,8 +39,8 @@ RECOVERED_PATH = REPO_ROOT / "analysis" / "gameplay" / "input_recovered.json"
 
 SHIPPING_EXE_BYTES = 151393064
 SHIPPING_EXE_SHA256 = "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
-GOLDEN_HASH = "daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a"
-GOLDEN_EVENT_COUNTS = {"keyboard": 40, "gamepad": 3, "action_set": 2, "logical": 64, "core_event": 0}
+GOLDEN_HASH = "c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07"
+GOLDEN_EVENT_COUNTS = {"keyboard": 43, "gamepad": 3, "action_set": 2, "logical": 68, "core_event": 0}
 
 CONFIG_SHA256 = {
     "Config/DefaultInput.ini": "846ec0925e84ef78b0e1390b87b846c2efa2fd1401c3e84da4890765b107b1cb",
@@ -164,8 +164,12 @@ def check_provenance(ck: Checks) -> None:
           "input_recovered exe bytes")
     ck.eq(recovered["provenance"]["input_map_config"]["sha256"],
           sha256_file(INPUT_MAP_PATH), "input_recovered input_map sha256")
+    ck.eq(recovered["provenance"]["input_map_config"]["bytes"],
+          INPUT_MAP_PATH.stat().st_size, "input_recovered input_map bytes")
     ck.eq(recovered["provenance"]["replay_version_config"]["sha256"],
           sha256_file(REPLAY_VERSION_PATH), "input_recovered replay_version sha256")
+    ck.eq(recovered["provenance"]["replay_version_config"]["bytes"],
+          REPLAY_VERSION_PATH.stat().st_size, "input_recovered replay_version bytes")
 
 
 def check_mapping(ck: Checks) -> None:
@@ -496,6 +500,29 @@ def check_recovered(ck: Checks) -> None:
     ck.ok(host["definition_status"].startswith("project-defined host"),
           "host replay labelled project-defined")
 
+    # Guard against the p11 analysis golden metadata drifting from the committed
+    # boot_flow golden/manifest (fix01 changed the boot flow scenario).
+    golden = load_json(GOLDEN_JSON_PATH)
+    manifest = load_json(REPO_ROOT / "tests" / "replay" / "golden" / "manifest.json")
+    manifest_entry = next(e for e in manifest["entries"] if e["id"] == "boot_flow")
+    golden_frames = len(golden["frames"])
+    golden_events = sum(len(frame["events"]) for frame in golden["frames"])
+    golden_counts = {kind: 0 for kind in GOLDEN_EVENT_COUNTS}
+    for frame in golden["frames"]:
+        for event in frame["events"]:
+            golden_counts[event["kind"]] += 1
+    golden_meta = host["golden"]
+    ck.eq(golden_meta["scenario"], golden["scenario"], "input_recovered golden scenario")
+    ck.eq(golden_meta["frames"], golden_frames, "input_recovered golden frames")
+    ck.eq(golden_meta["events"], golden_events, "input_recovered golden events")
+    ck.eq(golden_meta["event_counts"], golden_counts, "input_recovered golden event counts")
+    ck.eq(golden_meta["trace_hash"], golden["expected_trace_hash"],
+          "input_recovered golden trace hash")
+    ck.eq(golden_meta["trace_hash"], manifest_entry["expected_hash"],
+          "input_recovered golden manifest hash")
+    ck.eq(rec["verification"]["results"]["golden_trace_hash"],
+          golden["expected_trace_hash"], "input_recovered results golden hash")
+
 
 def check_replay_spec(ck: Checks) -> None:
     rv = load_json(REPLAY_VERSION_PATH)
@@ -691,7 +718,7 @@ def check_cli(ck: Checks, cli: Path) -> None:
                                      "--trace-out", rec_trace])
         ck.eq(rc, 0, f"record binary exit (stderr={err!r})")
         ck.ok(f"trace_hash={GOLDEN_HASH}" in out, "record binary trace hash")
-        ck.ok("frames=69" in out and "events=109" in out and "ticks=94" in out,
+        ck.ok("frames=132" in out and "events=116" in out and "ticks=695" in out,
               "record binary counters")
 
         rc, out, err = run_cli(cli, ["record", "--out", json_path, "--format", "json"])
@@ -720,25 +747,25 @@ def check_cli(ck: Checks, cli: Path) -> None:
               (cfg_in["repeat_delay_frames"], cfg_in["repeat_interval_frames"]),
               "binary repeat timing")
         ck.eq(parsed["expected_hash"], GOLDEN_HASH, "binary expected trace hash")
-        ck.eq(parsed["frame_count"], 69, "binary frame_count")
+        ck.eq(parsed["frame_count"], 132, "binary frame_count")
         ck.eq(parsed["body_size"], len(raw) - parsed["body_offset"] - 8, "binary body_size")
         ck.eq(parsed["body_crc"], parsed["computed_crc"], "binary body CRC-32")
         ck.eq(parsed["end_magic"], b"DGRPEND\x00", "binary end marker")
         ck.eq(parsed["event_counts"], GOLDEN_EVENT_COUNTS, "binary event kind counts")
-        ck.eq(len(parsed["frames"]), 69, "parsed frame count")
+        ck.eq(len(parsed["frames"]), 132, "parsed frame count")
 
         # --- replay both encodings + canonical trace parity -----------------
         rc, out, err = run_cli(cli, ["replay", "--in", bin_path, "--trace-out", rep_trace])
         ck.eq(rc, 0, f"replay binary exit (stderr={err!r})")
         ck.ok("replay ok hash_match=yes" in out, "replay binary ok line")
         ck.ok(f"actual_trace_hash={GOLDEN_HASH}" in out, "replay binary actual hash")
-        ck.ok("frames=69" in out and "ticks=94" in out and "events=19" in out
-              and "transitions=7" in out and "renders=62" in out and "quit=1" in out,
+        ck.ok("frames=132" in out and "ticks=695" in out and "events=21" in out
+              and "transitions=8" in out and "renders=125" in out and "quit=1" in out,
               "replay binary counters")
         ck.eq(rep_trace.read_bytes(), rec_trace.read_bytes(), "replayed trace equals recorded trace")
         ck.ok(rec_trace.read_bytes().startswith(b"HDR trace=1 format=1 scenario=boot_flow"),
               "trace HDR line")
-        ck.ok(b"\nEND frames=69 ticks=94 " in rec_trace.read_bytes(), "trace END line")
+        ck.ok(b"\nEND frames=132 ticks=695 " in rec_trace.read_bytes(), "trace END line")
 
         rc, out, err = run_cli(cli, ["replay", "--in", json_path, "--expect-hash", GOLDEN_HASH])
         ck.eq(rc, 0, f"replay json exit (stderr={err!r})")
@@ -746,7 +773,7 @@ def check_cli(ck: Checks, cli: Path) -> None:
 
         rc, out, err = run_cli(cli, ["inspect", "--in", bin_path])
         ck.eq(rc, 0, f"inspect exit (stderr={err!r})")
-        for token in ("scenario=boot_flow", "version=1", "frames=69", "events=109",
+        for token in ("scenario=boot_flow", "version=1", "frames=132", "events=116",
                       f"expected_trace_hash={GOLDEN_HASH}"):
             ck.ok(token in out, f"inspect output has {token}")
 

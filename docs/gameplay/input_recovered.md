@@ -10,7 +10,7 @@ project-defined host replay format used for deterministic host tests.
 - **Existing input/replay artifacts cross-checked:** `analysis/input/input_map.json`, `analysis/input/ps4_mapping.json`,
   `analysis/input/cooked_input_assets.json`, `data/config/input_map.json`, `data/config/replay_version.json`,
   `docs/ps4/input_ps4.md`, `docs/replay_format.md`, `docs/gameplay/session_controller.md`.
-- **Deterministic test:** `tests/gameplay/test_input_replay_recovered.py` (stdlib only; 359 checks pass).
+- **Deterministic test:** `tests/gameplay/test_input_replay_recovered.py` (stdlib only; 368 checks pass).
 
 Confidence labels used in this document and in the JSON:
 
@@ -421,11 +421,12 @@ game format.
   `repeat_interval_frames=4`, `stick_deadzone=0.2`, `stick_outer_deadzone=0.95`,
   `stick_as_dpad_threshold=0.5`, `trigger_deadzone=0.1` (same project-defined host
   values as `src/input/mappings.hpp`).
-- **Golden replay:** `tests/replay/golden/boot_flow.replay.json` — 69
-  frames, 109 events (logical 64, keyboard 40, gamepad 3, action_set 2, core_event
+- **Golden replay:** `tests/replay/golden/boot_flow.replay.json` — 132
+  frames, 116 events (logical 68, keyboard 43, gamepad 3, action_set 2, core_event
   0), expected trace hash
-  `daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a` (replaced the
-  former `placeholder_demo` scenario in p90).
+  `c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07` (regenerated
+  by fix01 for the user-gated fresh-profile boot flow; replaced the former
+  `placeholder_demo` scenario in p90).
 
 The original engine's replay infrastructure has no observed game binding; the
 DGRP v1 format is the only replay format consumed by host code/tests. Neither is
@@ -449,7 +450,7 @@ Observed results:
 
 - `ctest`: **5/5 passed** in 0.48 s (`dg_replay_tests`, `dg_replay_cli_e2e`,
   `dg_regression_tests`, `dg_regression_runner_verify`, `dg_regression_cli_e2e`).
-- `test_input_replay_recovered.py`: **PASS: 359 checks** covering:
+- `test_input_replay_recovered.py`: **PASS: 368 checks** covering:
   - provenance hashes (shipping exe size/SHA-256, four staged configs, Steam VDF
     hashes, committed analysis artifacts, `data/config/replay_version.json`);
   - full action-set/DS4 table equality (2 sets, 21 actions, 25 bindings, 11 DS4
@@ -468,7 +469,7 @@ Observed results:
   - DGRP v1 spec (5 event kinds, 18 header fields, 6 JSON root keys, limits,
     golden counts/hash, input defaults);
   - real CLI run: record binary + JSON, recorded JSON equals golden, independent
-    binary parser verification (version/reserved/header/69 frames/109 events by
+    binary parser verification (version/reserved/header/132 frames/116 events by
     kind/CRC-32/end marker), replay both encodings, replayed trace byte-equal to
     recorded trace, `inspect`, custom scenario, synthetic all-5-event-kind JSON
     with core_event trace line;

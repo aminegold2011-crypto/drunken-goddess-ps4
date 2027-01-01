@@ -1299,6 +1299,54 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK_EQ(third.trace_sha256, second.trace_sha256);
 }
 
+DG_TEST(runtime_notice_text_follows_selected_language) {
+  // fix01 review (agent-40): selecting ja at LanguageSelect must localize the
+  // Legal Notice (b18 WB_Boot SYS_ATTENTION_010/020) in both the BootFlow
+  // notice_text trace row and the rendered card, instead of keeping the en
+  // BootOptions.notice_text seeded at startup.
+  const TempDir tmp("notice_loc");
+  const std::string script_path = tmp.file("select_ja.script");
+  DG_CHECK(write_text(script_path,
+                      "idle 4\n"
+                      "press right\n"
+                      "idle 1\n"
+                      "press confirm\n"
+                      "idle 3\n"));
+  AppOptions opts;
+  opts.ticks = 12;
+  opts.width = 96;
+  opts.height = 54;
+  opts.data_root = repo_root();
+  opts.save_dir = tmp.file("save_root");
+  opts.script_path = script_path;
+  opts.backend = AppBackend::Software;
+  const RuntimeRunResult res = run_runtime_session(opts);
+  DG_CHECK(res.ok);
+  if (!res.ok) {
+    std::fprintf(stderr, "    session error: %s\n", res.error.c_str());
+    return;
+  }
+  DG_CHECK(res.trace_text.find("state=language_select") != std::string::npos);
+  DG_CHECK(res.trace_text.find("language_selected|language_select|ja") !=
+           std::string::npos);
+  DG_CHECK_EQ(res.final_state, std::string("boot_notice"));
+  const std::size_t row =
+      res.trace_text.find("notice_text|boot_notice|text=");
+  DG_CHECK(row != std::string::npos);
+  if (row != std::string::npos) {
+    const std::size_t end = res.trace_text.find('\n', row);
+    const std::string notice_line =
+        res.trace_text.substr(row, end == std::string::npos ? end : end - row);
+    const std::string ja_heading =
+        "\xE5\x9C\xB0\xE7\x8D\x84\xE3\x81\xAE\xE3\x83\x90\xE3\x83\xBC"
+        "\xE3\x81\x8B\xE3\x82\x89\xE3\x81\xAE\xE3\x81\x8A\xE9\xA1\x98"
+        "\xE3\x81\x84";  // UTF-8 of the ja SYS_ATTENTION_010 heading
+    DG_CHECK(notice_line.find("A Request from Hell's Bar") ==
+             std::string::npos);
+    DG_CHECK(notice_line.find(ja_heading) != std::string::npos);
+  }
+}
+
 DG_TEST(asset_registry_mount_probe_strict_and_fallback) {
   const std::string fixture = DG_RUNTIME_APP_ASSET_FIXTURE_DIR;
   if (fixture.empty() || !file_exists(fixture + "/manifest.json")) {
