@@ -210,6 +210,12 @@ void Ps4AudioOutClock::setPlaying(bool playing) noexcept {
   endWrite();
 }
 
+void Ps4AudioOutClock::clearDebt() noexcept {
+  beginWrite();
+  debtFrames_.store(0, std::memory_order_relaxed);
+  endWrite();
+}
+
 uint32_t Ps4AudioOutClock::submitGrain(uint32_t frames,
                                        uint32_t contentFrames) {
   if (frames == 0) {

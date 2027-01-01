@@ -1,0 +1,703 @@
+fix05 owner agent-44 - Orbis ELF decode/runtime closure evidence
+=============================================================
+elf=work\fix05\out-runtime\drunken_goddess.elf bytes=10182712 sha256=eb2b055f0f098d405ad53bf67ad3734f433f0c482584939f0e4dd250e3988fde
+
+NEEDED libraries (llvm-readelf -d):
+  libSceAudioOut.so
+  libSceGnmDriver.so
+  libScePad.so
+  libSceUserService.so
+  libSceVideoOut.so
+  libkernel.so
+
+Key defined symbols (llvm-nm -S --defined-only --numeric-sort):
+  00000000000c3980 0000000000000037 t _ZNSt3__110unique_ptrIN2dg6ps4app24MoviePresentationServiceENS_14default_deleteIS3_EEED2Ev
+  00000000000c6080 00000000000000d5 t _ZNSt3__111make_uniqueIN2dg6ps4app24MoviePresentationServiceEJRPNS1_7runtime12VideoServiceERNS_8functionIFbNS_17basic_string_viewIcNS_11char_traitsIcEEEEPNS_12basic_stringIcSB_NS_9allocatorIcEEEEEEEEEENS_11__unique_ifIT_E15__unique_singleEDpOT0_
+  00000000000c6160 000000000000003c t _ZNSt3__110unique_ptrIN2dg6ps4app24MoviePresentationServiceENS_14default_deleteIS3_EEEaSEOS6_
+  00000000000cb560 00000000000000f9 T _ZN2dg6ps4app24MoviePresentationServiceC1EPNS_7runtime12VideoServiceENSt3__18functionIFbNS5_17basic_string_viewIcNS5_11char_traitsIcEEEEPNS5_12basic_stringIcS9_NS5_9allocatorIcEEEEEEE
+  00000000000cb560 00000000000000f9 T _ZN2dg6ps4app24MoviePresentationServiceC2EPNS_7runtime12VideoServiceENSt3__18functionIFbNS5_17basic_string_viewIcNS5_11char_traitsIcEEEEPNS5_12basic_stringIcS9_NS5_9allocatorIcEEEEEEE
+  00000000000cb660 0000000000000137 T _ZN2dg6ps4app24MoviePresentationServiceD1Ev
+  00000000000cb660 0000000000000137 T _ZN2dg6ps4app24MoviePresentationServiceD2Ev
+  00000000000cb7a0 000000000000000e T _ZThn8_N2dg6ps4app24MoviePresentationServiceD1Ev
+  00000000000cb7b0 0000000000000021 T _ZN2dg6ps4app24MoviePresentationServiceD0Ev
+  00000000000cb7e0 0000000000000028 T _ZThn8_N2dg6ps4app24MoviePresentationServiceD0Ev
+  00000000000cb810 00000000000000a4 T _ZN2dg6ps4app24MoviePresentationService11isMovieKindENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEE
+  00000000000cb8c0 0000000000000060 T _ZN2dg6ps4app24MoviePresentationService15isMovieWaitKindENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEE
+  00000000000cb920 0000000000000761 T _ZN2dg6ps4app24MoviePresentationService23resolveComicMovieSourceENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEE
+  00000000000cc190 0000000000000118 T _ZN2dg6ps4app24MoviePresentationService15resolveMovieKeyENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEE
+  00000000000cc2b0 000000000000002b T _ZNK2dg6ps4app24MoviePresentationService26accepts_presentation_eventENS_13event_runtime13RouteCategoryERKNS_5story11OutputEventE
+  00000000000cc2e0 00000000000007f5 T _ZN2dg6ps4app24MoviePresentationService21on_presentation_eventENS_13event_runtime13RouteCategoryERKNS_5story11OutputEventE
+  00000000000ccae0 0000000000000ea8 T _ZN2dg6ps4app24MoviePresentationService10startMovieERKNS_5story11OutputEventEPKcb
+  00000000000cd990 00000000000000ac T _ZN2dg6ps4app24MoviePresentationService16handleStopOrHideERKNS_5story11OutputEventEPKc
+  00000000000cda40 0000000000000098 T _ZN2dg6ps4app24MoviePresentationService11handlePauseEv
+  00000000000cdae0 000000000000007b T _ZNK2dg6ps4app24MoviePresentationService22accepts_dialogue_eventERKNS_5story11OutputEventE
+  00000000000cdb60 000000000000007b T _ZThn8_NK2dg6ps4app24MoviePresentationService22accepts_dialogue_eventERKNS_5story11OutputEventE
+  00000000000cdbe0 00000000000000e6 T _ZN2dg6ps4app24MoviePresentationService17on_dialogue_eventERKNS_5story11OutputEventE
+  00000000000cdcd0 000000000000000e T _ZThn8_N2dg6ps4app24MoviePresentationService17on_dialogue_eventERKNS_5story11OutputEventE
+  00000000000cdce0 000000000000008d T _ZN2dg6ps4app24MoviePresentationService25setResumeExternalCallbackENSt3__18functionIFvvEEE
+  00000000000cdd70 0000000000000246 T _ZN2dg6ps4app24MoviePresentationService4tickEd
+  00000000000dc7f0 000000000000007c T _ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm
+  00000000000e2cb0 00000000000001c6 T _ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  00000000003dabe0 0000000000000150 T _ZN2dg7runtime18MovieAudioPlaybackC1Ev
+  00000000003dabe0 0000000000000150 T _ZN2dg7runtime18MovieAudioPlaybackC2Ev
+  00000000003dad30 000000000000009e T _ZN2dg7runtime18MovieAudioPlaybackD1Ev
+  00000000003dad30 000000000000009e T _ZN2dg7runtime18MovieAudioPlaybackD2Ev
+  00000000003dadd0 000000000000004d T _ZN2dg7runtime18MovieAudioPlayback4stopEv
+  00000000003dae20 0000000000000345 T _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_
+  00000000003db170 000000000000018e T _ZN2dg7runtime18MovieAudioPlayback5startEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  00000000003db300 000000000000018c T _ZN2dg7runtime18MovieAudioPlayback4seekEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  00000000003db490 0000000000000011 T _ZN2dg7runtime18MovieAudioPlayback14clearRepaymentEv
+  00000000003db4b0 0000000000000091 T _ZN2dg7runtime18MovieAudioPlayback11renderFloatEPfm
+  00000000003db550 0000000000000240 T _ZN2dg7runtime13mixMovieAudioEPNS0_18MovieAudioPlaybackEPfm
+  00000000003e5cd0 000000000000089a T _ZN2dg7runtime12VideoServiceC1ENS0_18VideoServiceConfigE
+  00000000003e5cd0 000000000000089a T _ZN2dg7runtime12VideoServiceC2ENS0_18VideoServiceConfigE
+  00000000003e6570 000000000000025b T _ZN2dg7runtime12VideoServiceD1Ev
+  00000000003e6570 000000000000025b T _ZN2dg7runtime12VideoServiceD2Ev
+  00000000003e67d0 0000000000000ab8 T _ZN2dg7runtime12VideoService12loadManifestERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPNS0_24ManifestValidationReportEPS8_
+  00000000003e7290 000000000000017a T _ZN2dg7runtime12VideoService10setCatalogENS0_12MovieCatalogE
+  00000000003e7410 000000000000027e T _ZN2dg7runtime12VideoService12stopInternalEb
+  00000000003e7690 0000000000000076 T _ZN2dg7runtime12VideoService13setPathConfigENS0_15VideoPathConfigE
+  00000000003e7710 0000000000000267 T _ZN2dg7runtime12VideoService24configureAudioForPreloadEbRKNS_5video15PlaybackOptionsE
+  00000000003e7980 00000000000000e7 T _ZN2dg7runtime12VideoService15startAudioClockEv
+  00000000003e7a70 000000000000003e T _ZN2dg7runtime12VideoService15pauseAudioClockEv
+  00000000003e7ab0 00000000000004e2 T _ZN2dg7runtime12VideoService12createSourceERKNS0_17PreparedMovieInfoERKNS0_17ResolvedMoviePathEPNSt3__112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE
+  00000000003e7fa0 000000000000000c T _ZN2dg7runtime12VideoService19closePlayerAndAudioEv
+  00000000003e7fb0 0000000000000063 T _ZN2dg7runtime12VideoService10enterErrorERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_
+  00000000003e8020 0000000000000014 T _ZN2dg7runtime12VideoService7preloadENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE
+  00000000003e8040 0000000000001107 T _ZN2dg7runtime12VideoService11preloadImplENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEERKNS_5video15PlaybackOptionsEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE
+  00000000003e9150 000000000000000a T _ZN2dg7runtime12VideoService7preloadENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEERKNS_5video15PlaybackOptionsEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE
+  00000000003e91d0 0000000000000361 T _ZN2dg7runtime12VideoService4playEd
+  00000000003e9540 00000000000000de T _ZN2dg7runtime12VideoService5pauseEv
+  00000000003e9620 0000000000000022 T _ZN2dg7runtime12VideoService4stopEv
+  00000000003e9650 000000000000013a T _ZN2dg7runtime12VideoService7fadeOutEdb
+  00000000003e9790 000000000000035f T _ZN2dg7runtime12VideoService4seekEd
+  00000000003e9af0 0000000000000029 T _ZN2dg7runtime12VideoService10setLoopingEb
+  00000000003e9b20 0000000000000025 T _ZN2dg7runtime12VideoService12setLoopCountEi
+  00000000003e9b50 0000000000000071 T _ZN2dg7runtime12VideoService15setPlaybackRateEd
+  00000000003e9bd0 00000000000001b0 T _ZN2dg7runtime12VideoService17setAudioAvailableEb
+  00000000003e9d80 000000000000004d T _ZN2dg7runtime12VideoService12finishFadeInEv
+  00000000003e9dd0 0000000000000089 T _ZN2dg7runtime12VideoService13finishFadeOutERb
+  00000000003e9e60 00000000000007c4 T _ZN2dg7runtime12VideoService6updateEd
+  0000000000432020 0000000000000025 T _ZN2dg5audio15Ps4AudioRuntime16openWithCallbackERKNS0_9AudioSpecEPFvPvPfmES5_PNSt3__112basic_stringIcNS9_11char_traitsIcEENS9_9allocatorIcEEEE
+  00000000004b7b80 000000000000006c T _ZN2dg5video10AacDecoderC1Ev
+  00000000004b7b80 000000000000006c T _ZN2dg5video10AacDecoderC2Ev
+  00000000004b7bf0 00000000000000ef T _ZN2dg5video10AacDecoderD1Ev
+  00000000004b7bf0 00000000000000ef T _ZN2dg5video10AacDecoderD2Ev
+  00000000004b7ce0 00000000000000a9 T _ZN2dg5video10AacDecoder5closeEv
+  00000000004b7dc0 00000000000002c7 T _ZN2dg5video10AacDecoder4openERKNSt3__16vectorIhNS2_9allocatorIhEEEEPNS2_12basic_stringIcNS2_11char_traitsIcEENS4_IcEEEE
+  00000000004b8090 0000000000000583 T _ZN2dg5video10AacDecoder16decodeAccessUnitEPKhjPsj
+  00000000004b8620 0000000000000064 T _ZN2dg5video10AacDecoder5flushEPsjjPjPNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE
+  00000000004b92a0 00000000000002dd W _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE
+  00000000004b9580 000000000000043b W _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj
+  00000000004b99c0 00000000000001a2 W _ZN2dg5video10AacDecoder4Impl15rememberHistoryEPKhj
+  00000000004b9b70 0000000000000116 W _ZN2dg5video10AacDecoder4Impl13replayHistoryEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+  00000000004ba0a0 00000000000000bf W _ZN2dg5video10AacDecoder4ImplD2Ev
+  00000000004c1a00 0000000000000175 T _ZN2dg5video22Mp4MovieAudioPcmSourceC1Ev
+  00000000004c1a00 0000000000000175 T _ZN2dg5video22Mp4MovieAudioPcmSourceC2Ev
+  00000000004c1b80 00000000000001d8 T _ZN2dg5video22Mp4MovieAudioPcmSourceD1Ev
+  00000000004c1b80 00000000000001d8 T _ZN2dg5video22Mp4MovieAudioPcmSourceD2Ev
+  00000000004c1d60 000000000000010a T _ZN2dg5video22Mp4MovieAudioPcmSource5closeEv
+  00000000004c1e70 0000000000000021 T _ZN2dg5video22Mp4MovieAudioPcmSourceD0Ev
+  00000000004c1ea0 0000000000000030 T _ZN2dg5video22Mp4MovieAudioPcmSource4failERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_
+  00000000004c1ed0 000000000000001f T _ZN2dg5video22Mp4MovieAudioPcmSource18clearPendingLockedEv
+  00000000004c1f20 00000000000001c5 T _ZN2dg5video22Mp4MovieAudioPcmSource17openDecoderLockedEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  00000000004c20f0 0000000000000104 T _ZN2dg5video22Mp4MovieAudioPcmSource26beginAtTimelineFrameLockedEmPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  00000000004c2200 00000000000015a6 T _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_
+  00000000004c37b0 000000000000032b T _ZN2dg5video22Mp4MovieAudioPcmSource6seekToEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+  00000000004c3ae0 0000000000001108 T _ZN2dg5video22Mp4MovieAudioPcmSource26decodeNextAccessUnitLockedEv
+  00000000004c4bf0 0000000000000226 T _ZN2dg5video22Mp4MovieAudioPcmSource7readPcmEPsm
+  00000000004d0620 0000000000000008 T _ZN2dg5video21ps4FfmpegHookCompiledEv
+  00000000004d0630 0000000000000010 T _ZN2dg5video25createPs4FfmpegDecodeHookEv
+  00000000004d0640 0000000000000008 T _ZN2dg5video23ps4OpenH264HookCompiledEv
+  00000000004d0650 0000000000000174 T _ZN2dg5video27createPs4OpenH264DecodeHookEv
+  00000000004e3cf0 0000000000000034 T WelsCreateDecoder
+  00000000004e3d30 0000000000000012 T WelsDestroyDecoder
+  0000000000534ea0 0000000000000099 T aacDecoder_ConfigRaw
+  0000000000535110 00000000000003f5 T aacDecoder_SetParam
+  00000000005357f0 00000000000001ef T aacDecoder_Open
+  0000000000535d00 000000000000008b T aacDecoder_Close
+  0000000000535d90 0000000000000074 T aacDecoder_Fill
+  0000000000535e10 0000000000001cc8 T aacDecoder_DecodeFrame
+
+Decode-library direct call xrefs (dg code below 0x4e3cf0): 19
+  4b7c18: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoderD2Ev)
+  4b7d05: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder5closeEv)
+  4b7df2: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder4openERKNSt3__16vectorIhNS2_9allocatorIhEEEEPNS2_12basic_stringIcNS2_11char_traitsIcEENS4_IcEEEE)
+  4b92c2: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b92e9: call 5357f0 <aacDecoder_Open>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b9304: call 535110 <aacDecoder_SetParam>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b9316: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b93ed: call 534ea0 <aacDecoder_ConfigRaw>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b9403: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b94ad: call 537ae0 <aacDecoder_GetStreamInfo>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b95db: call 535d90 <aacDecoder_Fill>   (in _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj)
+  4b9609: call 537ae0 <aacDecoder_GetStreamInfo>   (in _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj)
+  4b969c: call 535e10 <aacDecoder_DecodeFrame>   (in _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj)
+  4b9c21: call 535d90 <aacDecoder_Fill>   (in _ZN2dg5video10AacDecoder4Impl13replayHistoryEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4b9c31: call 535e10 <aacDecoder_DecodeFrame>   (in _ZN2dg5video10AacDecoder4Impl13replayHistoryEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4d32d3: call 4e3d30 <WelsDestroyDecoder>   (in _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook5closeEv)
+  4d34ce: call 4e3d30 <WelsDestroyDecoder>   (in _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4d34ea: call 4e3cf0 <WelsCreateDecoder>   (in _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4d35cd: call 4e3d30 <WelsDestroyDecoder>   (in _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+
+All direct call xrefs into decode libraries (incl. intra-library): 39
+  4b7c18: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoderD2Ev)
+  4b7d05: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder5closeEv)
+  4b7df2: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder4openERKNSt3__16vectorIhNS2_9allocatorIhEEEEPNS2_12basic_stringIcNS2_11char_traitsIcEENS4_IcEEEE)
+  4b92c2: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b92e9: call 5357f0 <aacDecoder_Open>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b9304: call 535110 <aacDecoder_SetParam>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b9316: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b93ed: call 534ea0 <aacDecoder_ConfigRaw>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b9403: call 535d00 <aacDecoder_Close>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b94ad: call 537ae0 <aacDecoder_GetStreamInfo>   (in _ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE)
+  4b95db: call 535d90 <aacDecoder_Fill>   (in _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj)
+  4b9609: call 537ae0 <aacDecoder_GetStreamInfo>   (in _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj)
+  4b969c: call 535e10 <aacDecoder_DecodeFrame>   (in _ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj)
+  4b9c21: call 535d90 <aacDecoder_Fill>   (in _ZN2dg5video10AacDecoder4Impl13replayHistoryEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4b9c31: call 535e10 <aacDecoder_DecodeFrame>   (in _ZN2dg5video10AacDecoder4Impl13replayHistoryEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4d32d3: call 4e3d30 <WelsDestroyDecoder>   (in _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook5closeEv)
+  4d34ce: call 4e3d30 <WelsDestroyDecoder>   (in _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4d34ea: call 4e3cf0 <WelsCreateDecoder>   (in _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4d35cd: call 4e3d30 <WelsDestroyDecoder>   (in _ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE)
+  4e1396: call 4e41d0 <WelsMutexDestroy>   (in _ZN7WelsDec12CWelsDecoder19CloseDecoderThreadsEv)
+  4e15db: call 4e5470 <WelsDecoderLastDecPicInfoDefaults>   (in _ZN7WelsDec12CWelsDecoder11InitDecoderEPK19TagSVCDecodingParam)
+  4e173f: call 4e6d90 <WelsEndDecoder>   (in _ZN7WelsDec12CWelsDecoder16UninitDecoderCtxERPNS_21TagWelsDecoderContextE)
+  4e181b: call 4e41a0 <WelsMutexInit>   (in _ZN7WelsDec12CWelsDecoder18OpenDecoderThreadsEv)
+  4e1b11: call 4e5320 <WelsDecoderDefaults>   (in _ZN7WelsDec12CWelsDecoder14InitDecoderCtxERPNS_21TagWelsDecoderContextEPK19TagSVCDecodingParam)
+  4e1b1e: call 4e5430 <WelsDecoderSpsPpsDefaults>   (in _ZN7WelsDec12CWelsDecoder14InitDecoderCtxERPNS_21TagWelsDecoderContextEPK19TagSVCDecodingParam)
+  4e1b66: call 4e6d70 <WelsInitDecoder>   (in _ZN7WelsDec12CWelsDecoder14InitDecoderCtxERPNS_21TagWelsDecoderContextEPK19TagSVCDecodingParam)
+  4e2d94: call 4e6e10 <WelsDecodeBs>   (in _ZN7WelsDec12CWelsDecoder19DecodeFrame2WithCtxEPNS_21TagWelsDecoderContextEPKhiPPhP13TagBufferInfo)
+  4e38ac: call 4e6e10 <WelsDecodeBs>   (in _ZN7WelsDec12CWelsDecoder12DecodeParserEPKhiP15TagParserBsInfo)
+  4e3d63: call 4e44c0 <WelsQueryLogicalProcessInfo>   (in GetCPUCount)
+  4e3ff4: call 4e4290 <WelsEventOpen>   (in SemCreate)
+  4e4558: call 4e4730 <WelsVsnprintf>   (in _ZN14welsCodecTrace16StaticCodecTraceEPviPKcP13__va_list_tag)
+  4e45e8: call 4e4730 <WelsVsnprintf>   (in _ZN14welsCodecTrace10CodecTraceEiPKcP13__va_list_tag)
+  4e4c1a: call 4e4680 <WelsSnprintf>   (in _Z7WelsLogP13TagLogContextiPKcz)
+  4e4c2a: call 4e47f0 <WelsStrcat>   (in _Z7WelsLogP13TagLogContextiPKcz)
+  4e5363: call 4e8330 <WelsCPUFeatureDetect>   (in WelsDecoderDefaults)
+  4e6c69: call 4e6560 <WelsFreeDynamicMemory>   (in _ZN7WelsDec16WelsCloseDecoderEPNS_21TagWelsDecoderContextE)
+  4e6d99: call 4e6560 <WelsFreeDynamicMemory>   (in WelsEndDecoder)
+  4e73bb: call 4e5a40 <WelsRequestMem>   (in SyncPictureResolutionExt)
+  53592b: call 535d00 <aacDecoder_Close>   (in aacDecoder_Open)
+
+Runtime A/V wiring call xrefs (unique caller -> callee): 26
+  df54b: call <_ZN2dg5audio15Ps4AudioRuntime16openWithCallbackERKNS0_9AudioSpecEPFvPvPfmES5_PNSt3__112basic_stringIcNS9_11char_traitsIcEENS9_9allocatorIcEEEE>   (in _ZN2dg6ps4app15Ps4RuntimePorts12prepareTitleEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE)
+  3dabf0: call <_ZN2dg5video22Mp4MovieAudioPcmSourceC2Ev>   (in _ZN2dg7runtime18MovieAudioPlaybackC2Ev)
+  3dacd4: call <_ZN2dg5video22Mp4MovieAudioPcmSourceD2Ev>   (in _ZN2dg7runtime18MovieAudioPlaybackC2Ev)
+  3dad57: call <_ZN2dg5video22Mp4MovieAudioPcmSource5closeEv>   (in _ZN2dg7runtime18MovieAudioPlaybackD2Ev)
+  3dadf3: call <_ZN2dg5video22Mp4MovieAudioPcmSource5closeEv>   (in _ZN2dg7runtime18MovieAudioPlayback4stopEv)
+  3dae55: call <_ZN2dg5video22Mp4MovieAudioPcmSource5closeEv>   (in _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_)
+  3daecd: call <_ZN2dg5video22Mp4MovieAudioPcmSource4openERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_>   (in _ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_)
+  3e619d: call <_ZN2dg7runtime18MovieAudioPlaybackC2Ev>   (in _ZN2dg7runtime12VideoServiceC2ENS0_18VideoServiceConfigE)
+  3e64e8: call <_ZN2dg7runtime18MovieAudioPlaybackD2Ev>   (in _ZN2dg7runtime12VideoServiceC2ENS0_18VideoServiceConfigE)
+  3e6587: call <_ZN2dg7runtime18MovieAudioPlayback4stopEv>   (in _ZN2dg7runtime12VideoServiceD2Ev)
+  3e6612: call <_ZN2dg7runtime18MovieAudioPlaybackD2Ev>   (in _ZN2dg7runtime12VideoServiceD2Ev)
+  3e7435: call <_ZN2dg7runtime18MovieAudioPlayback4stopEv>   (in _ZN2dg7runtime12VideoService12stopInternalEb)
+  3e8814: call <_ZN2dg7runtime18MovieAudioPlayback7prepareERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_>   (in _ZN2dg7runtime12VideoService11preloadImplENSt3__117basic_string_viewIcNS2_11char_traitsIcEEEERKNS_5video15PlaybackOptionsEPNS2_12basic_stringIcS5_NS2_9allocatorIcEEEE)
+  3e92eb: call <_ZN2dg7runtime18MovieAudioPlayback5startEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>   (in _ZN2dg7runtime12VideoService4playEd)
+  3e986b: call <_ZN2dg7runtime18MovieAudioPlayback4seekEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>   (in _ZN2dg7runtime12VideoService4seekEd)
+  3e98bf: call <_ZN2dg7runtime18MovieAudioPlayback14clearRepaymentEv>   (in _ZN2dg7runtime12VideoService4seekEd)
+  3ea101: call <_ZN2dg7runtime18MovieAudioPlayback5startEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>   (in _ZN2dg7runtime12VideoService6updateEd)
+  3ea119: call <_ZN2dg7runtime18MovieAudioPlayback14clearRepaymentEv>   (in _ZN2dg7runtime12VideoService6updateEd)
+  4c1e79: call <_ZN2dg5video22Mp4MovieAudioPcmSourceD2Ev>   (in _ZN2dg5video22Mp4MovieAudioPcmSourceD0Ev)
+  4c2157: call <_ZN2dg5video22Mp4MovieAudioPcmSource17openDecoderLockedEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>   (in _ZN2dg5video22Mp4MovieAudioPcmSource26beginAtTimelineFrameLockedEmPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE)
+  4c2437: call <_ZN2dg5video22Mp4MovieAudioPcmSource17openDecoderLockedEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>   (in _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_)
+  4c255a: call <_ZN2dg5video22Mp4MovieAudioPcmSource5closeEv>   (in _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_)
+  4c257d: call <_ZN2dg5video22Mp4MovieAudioPcmSource4failERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_>   (in _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_)
+  4c3390: call <_ZN2dg5video22Mp4MovieAudioPcmSource26beginAtTimelineFrameLockedEmPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>   (in _ZN2dg5video22Mp4MovieAudioPcmSource4openERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPS8_)
+  4c3a0e: call <_ZN2dg5video22Mp4MovieAudioPcmSource17openDecoderLockedEPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>   (in _ZN2dg5video22Mp4MovieAudioPcmSource6seekToEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE)
+  4c4c94: call <_ZN2dg5video22Mp4MovieAudioPcmSource26decodeNextAccessUnitLockedEv>   (in _ZN2dg5video22Mp4MovieAudioPcmSource7readPcmEPsm)
+
+Strings of interest (68):
+  'AAC: aacDecoder_ConfigRaw failed: '
+  'OpenH264 v2.6.0 software decode hook + in-tree MP4 demuxer compiled in (DG_VIDEO_ENABLE_OPENH264=ON)'
+  'OpenH264 decode hook: decoder output missing input timestamp at sample '
+  'OpenH264 decode hook: flushed output missing input timestamp'
+  'ps4-openh264-software-decode'
+  'PS4 AudioOut backend requires a render callback'
+  'OpenH264 decode hook: too many frames'
+  'OpenH264 decode hook: video track has zero size'
+  'OpenH264 decode hook: invalid avcC NAL length size'
+  'OpenH264 decode hook: decoder returned null planes'
+  'OpenH264 decode hook has no scaler: requested output '
+  'OpenH264 decode hook: truncated NAL length in sample '
+  "OpenH264 decode hook cannot open 'asset://' stream path '"
+  'OpenH264 decode hook: video track has no decodable frames'
+  'OpenH264 decode hook frame index out of range: '
+  'OpenH264 decode hook: duplicate composition timestamps (pts) in video track'
+  'AAC: aacDecoder_Fill failed: '
+  'OpenH264 decode hook: sample table count mismatch ('
+  'OpenH264 decode hook is not open'
+  'OpenH264 decode hook: invalid decoder stride'
+  'OpenH264 decode hook: flush error state='
+  'OpenH264 decode hook: stream dimensions exceed 8192'
+  'OpenH264 decode hook: decoded frame dimensions '
+  'AAC: aacDecoder_DecodeFrame failed: '
+  'OpenH264 decode hook: invalid NAL size in sample '
+  'OpenH264 decode hook requires a non-empty stream path'
+  'OpenH264 decode hook requires even decoded dimensions (4:2:0 source)'
+  'OpenH264 decode hook requires RGBA8, YUV420p or NV12 output format'
+  'OpenH264 decode hook: '
+  'OpenH264 decode hook: decoder produced no frame for presentation index '
+  'movie audio path enabled: Mp4Demuxer + AAC-LC -> MovieAudioGrainFeeder -> Ps4AudioOutClock'
+  'OpenH264 decode hook requires outputWidth and outputHeight to both be set or both zero'
+  'OpenH264 decode hook output dimensions exceed 8192'
+  'AAC: aacDecoder_Open failed'
+  'OpenH264 decode hook: presentation index out of range'
+  'OpenH264 decode hook: decode error state='
+  '_ZL28aacDecoder_setMetadataExpiryP20AAC_DECODER_INSTANCEi'
+  '_ZL25aacDecoder_ConfigCallbackPvPK21CSAudioSpecificConfighPh'
+  '_ZL26aacDecoder_FreeMemCallbackPvPK21CSAudioSpecificConfig'
+  '_ZL32aacDecoder_CtrlCFGChangeCallbackPvPK14CCtrlCFGChange'
+
+--- disasm ps4FfmpegHookCompiled / createPs4FfmpegDecodeHook (expected OFF stub) ---
+work\fix05\out-runtime\drunken_goddess.elf:	file format elf64-x86-64
+Disassembly of section .text:
+00000000004d0590 <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev>:
+  4d0590:      	pushq	%rbp
+  4d0591:      	movq	%rsp, %rbp
+  4d0594:      	pushq	%rbx
+  4d0595:      	pushq	%rax
+  4d0596:      	movq	%rdi, %rbx
+  4d0599:      	testb	$0x1, 0x50(%rdi)
+  4d059d:      	jne	0x4d05b8 <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev+0x28>
+  4d059f:      	testb	$0x1, 0x38(%rbx)
+  4d05a3:      	jne	0x4d05cf <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev+0x3f>
+  4d05a5:      	testb	$0x1, 0x20(%rbx)
+  4d05a9:      	jne	0x4d05e6 <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev+0x56>
+  4d05ab:      	testb	$0x1, 0x8(%rbx)
+  4d05af:      	jne	0x4d05fd <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev+0x6d>
+
+--- disasm ps4OpenH264HookCompiled / createPs4OpenH264DecodeHook (real hook) ---
+work\fix05\out-runtime\drunken_goddess.elf:	file format elf64-x86-64
+Disassembly of section .text:
+00000000004d0590 <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev>:
+  4d05b0:      	addq	$0x8, %rsp
+  4d05b5:      	popq	%rbx
+  4d05b6:      	popq	%rbp
+  4d05b7:      	retq
+  4d05b8:      	movq	0x50(%rbx), %rsi
+  4d05bc:      	movq	0x60(%rbx), %rdi
+  4d05c0:      	andq	$-0x2, %rsi
+  4d05c4:      	callq	0x44280 <_ZdlPvm>
+  4d05c9:      	testb	$0x1, 0x38(%rbx)
+  4d05cd:      	je	0x4d05a5 <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev+0x15>
+  4d05cf:      	movq	0x38(%rbx), %rsi
+  4d05d3:      	movq	0x48(%rbx), %rdi
+  4d05d7:      	andq	$-0x2, %rsi
+  4d05db:      	callq	0x44280 <_ZdlPvm>
+  4d05e0:      	testb	$0x1, 0x20(%rbx)
+  4d05e4:      	je	0x4d05ab <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev+0x1b>
+  4d05e6:      	movq	0x20(%rbx), %rsi
+  4d05ea:      	movq	0x30(%rbx), %rdi
+  4d05ee:      	andq	$-0x2, %rsi
+  4d05f2:      	callq	0x44280 <_ZdlPvm>
+  4d05f7:      	testb	$0x1, 0x8(%rbx)
+  4d05fb:      	je	0x4d05b1 <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev+0x21>
+  4d05fd:      	movq	0x8(%rbx), %rsi
+  4d0601:      	movq	0x18(%rbx), %rdi
+  4d0605:      	andq	$-0x2, %rsi
+  4d0609:      	addq	$0x8, %rsp
+  4d060d:      	popq	%rbx
+  4d060e:      	popq	%rbp
+  4d060f:      	jmp	0x44280 <_ZdlPvm>
+  4d0614:      	int3
+  4d0615:      	int3
+  4d0616:      	int3
+  4d0617:      	int3
+  4d0618:      	int3
+  4d0619:      	int3
+  4d061a:      	int3
+  4d061b:      	int3
+  4d061c:      	int3
+  4d061d:      	int3
+  4d061e:      	int3
+  4d061f:      	int3
+00000000004d0620 <_ZN2dg5video21ps4FfmpegHookCompiledEv>:
+  4d0620:      	pushq	%rbp
+  4d0621:      	movq	%rsp, %rbp
+  4d0624:      	xorl	%eax, %eax
+  4d0626:      	popq	%rbp
+  4d0627:      	retq
+  4d0628:      	nopl	(%rax,%rax)
+00000000004d0630 <_ZN2dg5video25createPs4FfmpegDecodeHookEv>:
+  4d0630:      	pushq	%rbp
+  4d0631:      	movq	%rsp, %rbp
+  4d0634:      	movq	%rdi, %rax
+  4d0637:      	movq	$0x0, (%rdi)
+  4d063e:      	popq	%rbp
+  4d063f:      	retq
+00000000004d0640 <_ZN2dg5video23ps4OpenH264HookCompiledEv>:
+  4d0640:      	pushq	%rbp
+  4d0641:      	movq	%rsp, %rbp
+  4d0644:      	movb	$0x1, %al
+  4d0646:      	popq	%rbp
+  4d0647:      	retq
+  4d0648:      	nopl	(%rax,%rax)
+00000000004d0650 <_ZN2dg5video27createPs4OpenH264DecodeHookEv>:
+  4d0650:      	pushq	%rbp
+  4d0651:      	movq	%rsp, %rbp
+  4d0654:      	pushq	%r14
+  4d0656:      	pushq	%rbx
+  4d0657:      	movq	%rdi, %rbx
+  4d065a:      	movl	$0x270, %edi            # imm = 0x270
+  4d065f:      	callq	0x44080 <_Znwm>
+  4d0664:      	movq	%rax, %r14
+  4d0667:      	leaq	0x20(%rax), %rdi
+  4d066b:      	movl	$0x1f0, %edx            # imm = 0x1F0
+  4d0670:      	xorl	%esi, %esi
+  4d0672:      	callq	0xb430 <memset>
+  4d0677:      	leaq	0x2dbbd2(%rip), %rax    # 0x7ac250 <_ZTVN2dg5video12_GLOBAL__N_118OpenH264DecodeHookE+0x10>
+  4d067e:      	movq	%rax, (%r14)
+  4d0681:      	xorps	%xmm0, %xmm0
+  4d0684:      	movups	%xmm0, 0x48(%r14)
+  4d0689:      	movups	%xmm0, 0x58(%r14)
+  4d068e:      	movups	%xmm0, 0x68(%r14)
+  4d0693:      	movups	%xmm0, 0x78(%r14)
+  4d0698:      	movups	%xmm0, 0x88(%r14)
+  4d06a0:      	movups	%xmm0, 0x98(%r14)
+  4d06a8:      	movups	%xmm0, 0x8(%r14)
+  4d06ad:      	movups	%xmm0, 0x11(%r14)
+  4d06b2:      	movups	%xmm0, 0x28(%r14)
+  4d06b7:      	movups	%xmm0, 0x31(%r14)
+  4d06bc:      	movb	$0x4, 0xa8(%r14)
+  4d06c4:      	movups	%xmm0, 0xf0(%r14)
+  4d06cc:      	movups	%xmm0, 0x100(%r14)
+  4d06d4:      	movups	%xmm0, 0x110(%r14)
+  4d06dc:      	movups	%xmm0, 0x120(%r14)
+  4d06e4:      	movups	%xmm0, 0x129(%r14)
+  4d06ec:      	movups	%xmm0, 0xb0(%r14)
+  4d06f4:      	movups	%xmm0, 0xc0(%r14)
+  4d06fc:      	movups	%xmm0, 0xd0(%r14)
+  4d0704:      	movups	%xmm0, 0xd9(%r14)
+  4d070c:      	movups	%xmm0, 0x1a0(%r14)
+  4d0714:      	movups	%xmm0, 0x190(%r14)
+  4d071c:      	movups	%xmm0, 0x180(%r14)
+  4d0724:      	movups	%xmm0, 0x170(%r14)
+  4d072c:      	movups	%xmm0, 0x160(%r14)
+  4d0734:      	movups	%xmm0, 0x150(%r14)
+  4d073c:      	movups	%xmm0, 0x140(%r14)
+  4d0744:      	movq	$0x0, 0x1b0(%r14)
+  4d074f:      	movw	$0x101, 0x1b8(%r14)     # imm = 0x101
+  4d0759:      	movl	$0x3, 0x1c8(%r14)
+  4d0764:      	movups	%xmm0, 0x1e0(%r14)
+  4d076c:      	movups	%xmm0, 0x1d0(%r14)
+
+--- disasm AacDecoder::Impl::openHandle (FDK aacDecoder_Open/SetParam/ConfigRaw) ---
+work\fix05\out-runtime\drunken_goddess.elf:	file format elf64-x86-64
+Disassembly of section .text:
+00000000004b8b30 <_ZN2dg5video12_GLOBAL__N_114fdkErrorStringEj>:
+  4b9240:      	addb	%al, (%rax)
+  4b9242:      	callq	0x44080 <_Znwm>
+  4b9247:      	movq	%rax, 0x10(%rbx)
+  4b924b:      	movq	$0x21, (%rbx)
+  4b9252:      	movq	$0x1a, 0x8(%rbx)
+  4b925a:      	movups	0x1b1001(%rip), %xmm0   # 0x66a262 <_ZL22num_acb_idx_bits_table+0x4e48a>
+  4b9261:      	movups	%xmm0, 0xa(%rax)
+  4b9265:      	movups	0x1b0fec(%rip), %xmm0   # 0x66a258 <_ZL22num_acb_idx_bits_table+0x4e480>
+  4b926c:      	movups	%xmm0, (%rax)
+  4b926f:      	movb	$0x0, 0x1a(%rax)
+  4b9273:      	addq	$0x20, %rsp
+  4b9277:      	popq	%rbx
+  4b9278:      	popq	%r14
+  4b927a:      	popq	%rbp
+  4b927b:      	retq
+  4b927c:      	movq	%rax, %rbx
+  4b927f:      	testb	$0x1, -0x28(%rbp)
+  4b9283:      	je	0x4b9296 <_ZN2dg5video12_GLOBAL__N_114fdkErrorStringEj+0x766>
+  4b9285:      	movq	-0x28(%rbp), %rsi
+  4b9289:      	movq	-0x18(%rbp), %rdi
+  4b928d:      	andq	$-0x2, %rsi
+  4b9291:      	callq	0x44280 <_ZdlPvm>
+  4b9296:      	movq	%rbx, %rdi
+  4b9299:      	callq	0xc220 <_Unwind_Resume>
+  4b929e:      	int3
+  4b929f:      	int3
+00000000004b92a0 <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE>:
+  4b92a0:      	pushq	%rbp
+  4b92a1:      	movq	%rsp, %rbp
+  4b92a4:      	pushq	%r15
+  4b92a6:      	pushq	%r14
+  4b92a8:      	pushq	%r13
+  4b92aa:      	pushq	%r12
+  4b92ac:      	pushq	%rbx
+  4b92ad:      	subq	$0x48, %rsp
+  4b92b1:      	movq	%rdx, %r14
+  4b92b4:      	movq	%rsi, %r12
+  4b92b7:      	movq	%rdi, %r15
+  4b92ba:      	movq	(%rdi), %rdi
+  4b92bd:      	testq	%rdi, %rdi
+  4b92c0:      	je	0x4b92ce <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x2e>
+  4b92c2:      	callq	0x535d00 <aacDecoder_Close>
+  4b92c7:      	movq	$0x0, (%r15)
+  4b92ce:      	movb	$0x0, 0x30(%r15)
+  4b92d3:      	movq	(%r12), %rax
+  4b92d7:      	cmpq	0x8(%r12), %rax
+  4b92dc:      	je	0x4b9397 <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0xf7>
+  4b92e2:      	xorl	%edi, %edi
+  4b92e4:      	movl	$0x1, %esi
+  4b92e9:      	callq	0x5357f0 <aacDecoder_Open>
+  4b92ee:      	testq	%rax, %rax
+  4b92f1:      	je	0x4b93a5 <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x105>
+  4b92f7:      	movq	%rax, %r13
+  4b92fa:      	movq	%rax, %rdi
+  4b92fd:      	movl	$0x4, %esi
+  4b9302:      	xorl	%edx, %edx
+  4b9304:      	callq	0x535110 <aacDecoder_SetParam>
+  4b9309:      	testl	%eax, %eax
+  4b930b:      	je	0x4b93d0 <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x130>
+  4b9311:      	movl	%eax, %ebx
+  4b9313:      	movq	%r13, %rdi
+  4b9316:      	callq	0x535d00 <aacDecoder_Close>
+  4b931b:      	testq	%r14, %r14
+  4b931e:      	je	0x4b93bd <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x11d>
+  4b9324:      	leaq	-0x40(%rbp), %r15
+  4b9328:      	movq	%r15, %rdi
+  4b932b:      	movl	%ebx, %esi
+  4b932d:      	callq	0x4b8b30 <_ZN2dg5video12_GLOBAL__N_114fdkErrorStringEj>
+  4b9332:      	leaq	0x1ac74d(%rip), %rdx    # 0x665a86 <_ZL22num_acb_idx_bits_table+0x49cae>
+  4b9339:      	movq	%r15, %rdi
+  4b933c:      	xorl	%esi, %esi
+  4b933e:      	callq	0xacc80 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKc>
+  4b9343:      	movups	(%rax), %xmm1
+  4b9346:      	movq	0x10(%rax), %rbx
+  4b934a:      	xorps	%xmm0, %xmm0
+  4b934d:      	movups	%xmm0, (%rax)
+  4b9350:      	movq	$0x0, 0x10(%rax)
+  4b9358:      	testb	$0x1, (%r14)
+  4b935c:      	je	0x4b9376 <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0xd6>
+  4b935e:      	movq	(%r14), %rsi
+  4b9361:      	movq	0x10(%r14), %rdi
+  4b9365:      	andq	$-0x2, %rsi
+  4b9369:      	movaps	%xmm1, -0x60(%rbp)
+  4b936d:      	callq	0x44280 <_ZdlPvm>
+  4b9372:      	movaps	-0x60(%rbp), %xmm1
+  4b9376:      	movups	%xmm1, (%r14)
+  4b937a:      	movq	%rbx, 0x10(%r14)
+
+--- disasm AacDecoder::Impl::tryDecode (FDK Fill/DecodeFrame) ---
+work\fix05\out-runtime\drunken_goddess.elf:	file format elf64-x86-64
+Disassembly of section .text:
+00000000004b92a0 <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE>:
+  4b9520:      	subb	%al, 0x41de74c9(%rbp)
+  4b9526:      	cmpl	$0x0, 0x2c(%rdi)
+  4b952a:      	je	0x4b9517 <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x277>
+  4b952c:      	movl	%ecx, %ecx
+  4b952e:      	movl	%eax, %esi
+  4b9530:      	imulq	%rcx, %rsi
+  4b9534:      	movq	0x10(%r15), %rax
+  4b9538:      	subq	0x8(%r15), %rax
+  4b953c:      	sarq	%rax
+  4b953f:      	subq	%rax, %rsi
+  4b9542:      	jbe	0x4b93bf <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x11f>
+  4b9548:      	addq	$0x8, %r15
+  4b954c:      	movq	%r15, %rdi
+  4b954f:      	callq	0x4b9c90 <_ZNSt3__16vectorIsNS_9allocatorIsEEE8__appendEm>
+  4b9554:      	jmp	0x4b93bf <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x11f>
+  4b9559:      	jmp	0x4b955b <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x2bb>
+  4b955b:      	movq	%rax, %rbx
+  4b955e:      	testb	$0x1, -0x40(%rbp)
+  4b9562:      	je	0x4b9575 <_ZN2dg5video10AacDecoder4Impl10openHandleERKNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x2d5>
+  4b9564:      	movq	-0x40(%rbp), %rsi
+  4b9568:      	movq	-0x30(%rbp), %rdi
+  4b956c:      	andq	$-0x2, %rsi
+  4b9570:      	callq	0x44280 <_ZdlPvm>
+  4b9575:      	movq	%rbx, %rdi
+  4b9578:      	callq	0xc220 <_Unwind_Resume>
+  4b957d:      	int3
+  4b957e:      	int3
+  4b957f:      	int3
+00000000004b9580 <_ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj>:
+  4b9580:      	pushq	%rbp
+  4b9581:      	movq	%rsp, %rbp
+  4b9584:      	pushq	%r15
+  4b9586:      	pushq	%r14
+  4b9588:      	pushq	%r13
+  4b958a:      	pushq	%r12
+  4b958c:      	pushq	%rbx
+  4b958d:      	subq	$0x68, %rsp
+  4b9591:      	movl	%r9d, %r12d
+  4b9594:      	movq	%r8, %r15
+  4b9597:      	movq	%rsi, %r14
+  4b959a:      	movq	%rdi, %rbx
+  4b959d:      	movw	$0x0, (%rdi)
+  4b95a2:      	xorps	%xmm0, %xmm0
+  4b95a5:      	movups	%xmm0, 0x4(%rdi)
+  4b95a9:      	movups	%xmm0, 0x14(%rdi)
+  4b95ad:      	movl	$0x0, 0x24(%rdi)
+  4b95b4:      	movq	0x20(%rsi), %rax
+  4b95b8:      	movq	%rax, 0x8(%rdi)
+  4b95bc:      	movq	%rdx, -0x88(%rbp)
+  4b95c3:      	movl	%ecx, -0x4c(%rbp)
+  4b95c6:      	movl	%ecx, -0x48(%rbp)
+  4b95c9:      	movq	(%rsi), %rdi
+  4b95cc:      	leaq	-0x88(%rbp), %rsi
+  4b95d3:      	leaq	-0x4c(%rbp), %rdx
+  4b95d7:      	leaq	-0x48(%rbp), %rcx
+  4b95db:      	callq	0x535d90 <aacDecoder_Fill>
+  4b95e0:      	testl	%eax, %eax
+  4b95e2:      	je	0x4b9606 <_ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj+0x86>
+  4b95e4:      	leaq	-0x40(%rbp), %rdi
+  4b95e8:      	movl	%eax, %esi
+  4b95ea:      	callq	0x4b8b30 <_ZN2dg5video12_GLOBAL__N_114fdkErrorStringEj>
+  4b95ef:      	leaq	0x19c1fc(%rip), %rdx    # 0x6557f2 <_ZL22num_acb_idx_bits_table+0x39a1a>
+  4b95f6:      	leaq	-0x40(%rbp), %rdi
+  4b95fa:      	xorl	%esi, %esi
+  4b95fc:      	callq	0xacc80 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKc>
+  4b9601:      	jmp	0x4b977f <_ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj+0x1ff>
+  4b9606:      	movq	(%r14), %rdi
+  4b9609:      	callq	0x537ae0 <aacDecoder_GetStreamInfo>
+  4b960e:      	movl	0x24(%r14), %esi
+  4b9612:      	movl	0x28(%r14), %ecx
+  4b9616:      	testq	%rax, %rax
+  4b9619:      	je	0x4b962b <_ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj+0xab>
+  4b961b:      	movl	0x8(%rax), %edx
+  4b961e:      	testl	%edx, %edx
+  4b9620:      	cmovgl	%edx, %esi
+  4b9623:      	movl	0x4(%rax), %edx
+  4b9626:      	testl	%edx, %edx
+  4b9628:      	cmovgl	%edx, %ecx
+  4b962b:      	leal	-0x9(%rsi), %edx
+  4b962e:      	cmpl	$-0x9, %edx
+  4b9631:      	ja	0x4b9653 <_ZN2dg5video10AacDecoder4Impl9tryDecodeEPKhjPsj+0xd3>
+  4b9633:      	leaq	-0x40(%rbp), %rdi
+  4b9637:      	callq	0xa8ec0 <_ZNSt3__19to_stringEj>
+  4b963c:      	leaq	0x1b32ae(%rip), %rdx    # 0x66c8f1 <_ZL22num_acb_idx_bits_table+0x50b19>
+  4b9643:      	leaq	-0x40(%rbp), %rdi
+  4b9647:      	xorl	%esi, %esi
+  4b9649:      	callq	0xacc80 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKc>
+
+--- disasm Ps4RuntimePorts::tickBootVideo ---
+work\fix05\out-runtime\drunken_goddess.elf:	file format elf64-x86-64
+Disassembly of section .text:
+00000000000e2cb0 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE>:
+   e2cb0:      	pushq	%rbp
+   e2cb1:      	movq	%rsp, %rbp
+   e2cb4:      	pushq	%r14
+   e2cb6:      	pushq	%rbx
+   e2cb7:      	subq	$0x170, %rsp            # imm = 0x170
+   e2cbe:      	movq	%rsi, %rbx
+   e2cc1:      	movq	0x8(%rdi), %rax
+   e2cc5:      	movq	0x540(%rax), %rsi
+   e2ccc:      	testq	%rsi, %rsi
+   e2ccf:      	je	0xe2d01 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x51>
+   e2cd1:      	movq	$0x0, -0x20(%rbp)
+   e2cd9:      	leaq	-0x178(%rbp), %rdi
+   e2ce0:      	leaq	-0x40(%rbp), %r14
+   e2ce4:      	movq	%r14, %rdx
+   e2ce7:      	callq	0x40c430 <_ZN2dg7runtime20Ps4VideoPresentation4tickEdRKNSt3__18functionIFbRNS_6render8RendererERKNS4_3ps422Ps4VideoPresentContextEPNS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEE>
+   e2cec:      	movq	-0x20(%rbp), %rdi
+   e2cf0:      	cmpq	%r14, %rdi
+   e2cf3:      	je	0xe2d25 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x75>
+   e2cf5:      	movl	$0x28, %eax
+   e2cfa:      	testq	%rdi, %rdi
+   e2cfd:      	jne	0xe2d2a <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x7a>
+   e2cff:      	jmp	0xe2d30 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x80>
+   e2d01:      	movq	0x538(%rax), %rsi
+   e2d08:      	testq	%rsi, %rsi
+   e2d0b:      	je	0xe2de1 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x131>
+   e2d11:      	leaq	-0x178(%rbp), %rdi
+   e2d18:      	callq	0x3e9e60 <_ZN2dg7runtime12VideoService6updateEd>
+   e2d1d:      	movb	$0x1, %r14b
+   e2d20:      	jmp	0xe2df8 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x148>
+   e2d25:      	movl	$0x20, %eax
+   e2d2a:      	movq	(%rdi), %rcx
+   e2d2d:      	callq	*(%rcx,%rax)
+   e2d30:      	movzbl	-0x177(%rbp), %r14d
+   e2d38:      	testq	%rbx, %rbx
+   e2d3b:      	sete	%al
+   e2d3e:      	orb	%r14b, %al
+   e2d41:      	jne	0xe2dc8 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x118>
+   e2d47:      	movzbl	-0x58(%rbp), %eax
+   e2d4b:      	testb	$0x1, %al
+   e2d4d:      	je	0xe2d67 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0xb7>
+   e2d4f:      	movq	-0x50(%rbp), %rax
+   e2d53:      	testq	%rax, %rax
+   e2d56:      	je	0xe2d6e <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0xbe>
+   e2d58:      	leaq	-0x58(%rbp), %rsi
+   e2d5c:      	leaq	-0x40(%rbp), %rdi
+   e2d60:      	callq	0xab3c0 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_>
+   e2d65:      	jmp	0xe2da5 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0xf5>
+   e2d67:      	shrl	%eax
+   e2d69:      	testq	%rax, %rax
+   e2d6c:      	jne	0xe2d58 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0xa8>
+   e2d6e:      	movl	$0x20, %edi
+   e2d73:      	callq	0x44080 <_Znwm>
+   e2d78:      	movq	%rax, -0x30(%rbp)
+   e2d7c:      	movq	$0x21, -0x40(%rbp)
+   e2d84:      	movq	$0x1e, -0x38(%rbp)
+   e2d8c:      	movups	0x57bb0b(%rip), %xmm0   # 0x65e89e <_ZL22num_acb_idx_bits_table+0x42ac6>
+   e2d93:      	movups	%xmm0, 0xe(%rax)
+   e2d97:      	movups	0x57baf2(%rip), %xmm0   # 0x65e890 <_ZL22num_acb_idx_bits_table+0x42ab8>
+   e2d9e:      	movups	%xmm0, (%rax)
+   e2da1:      	movb	$0x0, 0x1e(%rax)
+   e2da5:      	leaq	-0x40(%rbp), %rsi
+   e2da9:      	movq	%rbx, %rdi
+   e2dac:      	callq	0xada10 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_>
+   e2db1:      	testb	$0x1, -0x40(%rbp)
+   e2db5:      	je	0xe2dc8 <_ZN2dg6ps4app15Ps4RuntimePorts13tickBootVideoEdPNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+0x118>
+   e2db7:      	movq	-0x40(%rbp), %rsi
+   e2dbb:      	movq	-0x30(%rbp), %rdi
+
+--- disasm Ps4RuntimePorts::Impl::audioRenderCallback ---
+work\fix05\out-runtime\drunken_goddess.elf:	file format elf64-x86-64
+Disassembly of section .text:
+00000000000dc7f0 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm>:
+   dc7f0:      	testq	%rdi, %rdi
+   dc7f3:      	sete	%al
+   dc7f6:      	testq	%rsi, %rsi
+   dc7f9:      	sete	%cl
+   dc7fc:      	orb	%al, %cl
+   dc7fe:      	testq	%rdx, %rdx
+   dc801:      	sete	%al
+   dc804:      	orb	%cl, %al
+   dc806:      	je	0xdc809 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm+0x19>
+   dc808:      	retq
+   dc809:      	pushq	%rbp
+   dc80a:      	movq	%rsp, %rbp
+   dc80d:      	pushq	%r15
+   dc80f:      	pushq	%r14
+   dc811:      	pushq	%rbx
+   dc812:      	pushq	%rax
+   dc813:      	movq	%rdi, %rbx
+   dc816:      	movq	(%rdi), %rdi
+   dc819:      	testq	%rdi, %rdi
+   dc81c:      	je	0xdc82b <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm+0x3b>
+   dc81e:      	movq	%rsi, %r14
+   dc821:      	movq	%rdx, %r15
+   dc824:      	callq	0x42e3d0 <_ZN2dg5audio5Mixer11renderFloatEPfm>
+   dc829:      	jmp	0xdc853 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm+0x63>
+   dc82b:      	leaq	(,%rdx,2), %rax
+   dc833:      	testq	%rax, %rax
+   dc836:      	je	0xdc859 <_ZN2dg6ps4app15Ps4RuntimePorts4Impl19audioRenderCallbackEPvPfm+0x69>
+   dc838:      	leaq	(,%rdx,8), %rax
+   dc840:      	movq	%rsi, %rdi
+   dc843:      	movq	%rsi, %r14
+   dc846:      	xorl	%esi, %esi
+   dc848:      	movq	%rdx, %r15
+   dc84b:      	movq	%rax, %rdx
+   dc84e:      	callq	0xb430 <memset>
+   dc853:      	movq	%r14, %rsi
+   dc856:      	movq	%r15, %rdx
+   dc859:      	movq	0x8(%rbx), %rdi
+   dc85d:      	addq	$0x8, %rsp
+   dc861:      	popq	%rbx
+   dc862:      	popq	%r14
+   dc864:      	popq	%r15
+   dc866:      	popq	%rbp
+   dc867:      	jmp	0x3db550 <_ZN2dg7runtime13mixMovieAudioEPNS0_18MovieAudioPlaybackEPfm>
+   dc86c:      	nopl	(%rax)
+00000000000dc870 <_ZN2dg6ps4app15Ps4RuntimePortsC2ENS0_16Ps4RuntimeConfigE>:
+   dc870:      	pushq	%rbp
+   dc871:      	movq	%rsp, %rbp
+   dc874:      	pushq	%r15
+   dc876:      	pushq	%r14
+   dc878:      	pushq	%r12
+   dc87a:      	pushq	%rbx
+   dc87b:      	subq	$0x180, %rsp            # imm = 0x180
+   dc882:      	movq	%rsi, %r15
+   dc885:      	movq	%rdi, %r14
+   dc888:      	leaq	0x6bebe9(%rip), %rax    # 0x79b478 <_ZTVN2dg6ps4app15Ps4RuntimePortsE>
+   dc88f:      	addq	$0x10, %rax
+   dc893:      	movq	%rax, (%rdi)
