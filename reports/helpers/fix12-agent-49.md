@@ -928,3 +928,528 @@ Python 3.12.10, Release, `-DDG_BUILD_TESTS=ON`). Base comparison build:
   console/Orbis verification, original-exe re-run on this RDP (cache absent).
 - Round-4 changes are small and additive; no F1-F8 behavior was modified and
   all 201 host CTest tests pass on the branch.
+# fix12 - agent-49 helper ROUND 5: ResetProgressForNewGame retry-branch progress reset defect + a9 0x144e1075a misattribution
+
+## Summary
+
+- Audited the owner integration tree `origin/agent-20/fix12` @ `af2ddd78`
+  (final integration report; merged fix12a final `91579662`, fix12b, fix12c,
+  fix12d F7 LP alignment `2e53183c`) against the original shipping exe
+  (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, 151,393,064 B, sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`) for the
+  shared `WB_GameOver` On Retry / On Title navigation handler
+  (`handle_wb_gameover_navigation`, used by GameOverState and by
+  Ending_01/Ending_02/Ending via the WB_GameOver UMG bytecode handlers).
+- **Real mismatch found (fixed on `agent-49/help-fix12`):** the port calls
+  `ctx.progress->reset_progress_for_new_game()` unconditionally on every
+  engaged retry save state. That method recomputes LP/MaxLP from the
+  level/difficulty row, zeroes `run_alcohol_consumed`, clears `fam_won` and
+  increments `reset_count_`. The original `ResetProgressForNewGame`
+  (`0x144e106f0`, called through UMG thunk `0x144d273e0`) early-returns on
+  **Blocked**, **PendingToken1b0**, **ConsumedContinue** and
+  **RestoredLastBattle**, and its **Challenge** guard rejects with
+  `0x144e0eb34 xor al,al; ret` when subsystem flag `+0x419` is set, all
+  **before** any progress/save rebuild. Only `ClearedToNewGame` reaches the
+  rebuild (`0x144e10ca9`, `DeleteOldSave 0x144e11540` at `0x144e11135`) and a
+  successful Challenge tail (`0x144e0e970`) rebuilds the save and writes
+  `save+0x1b8 = 1` at `0x144e0ea8a`.
+- **a9 evidence misattribution confirmed:** `0x144e1075a` is
+  `mov byte ptr [rdi+0x1b8], sil` on the **subsystem** (`+0x1b8`, the
+  previous-search marker passed in `bl` to `0x144e05f80`), not on the saved
+  game (`save+0x1b8` = `bHasWonAgainstFam`, reached only through
+  `[subsystem+0x3d8]`). The a9 lineage (`saved_progress_bridge.h`,
+  `search_runtime.h`, `runtime_engine.cpp`,
+  `tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp`,
+  `tools/parity/fix12_agent9_save_load_f2_f7_audit.py`) states
+  `0x144e106f0 clears +0x1b8 at 0x144e1075a`. Still present in the owner
+  final tree `af2ddd78` (1/3/2/2/3 occurrences in those five files). Correct
+  mechanism: `ClearedToNewGame` drops the old save pointer
+  (`DeleteOldSave 0x144e11540`: `0x144e115d7 mov [rbx+0x3d8], rdi(0)`; the
+  DeleteOldSave body contains no `b8 01 00 00` byte-write pattern) and the
+  fresh save defaults `+0x1b8 = 0`. No instruction zeroes `save+0x1b8` in
+  place.
+- **Owner final tree `af2ddd78` is affected:** at its
+  `src/gameplay/main_game_session.cpp` line ~2968 it still calls
+  `ctx.progress->reset_progress_for_new_game()` before projecting the retry
+  state, i.e. the unconditional baseline wipe is still in the final
+  candidate. This branch carries the fix (or apply the 4-file patch below).
+- Merge-preview of fix12a final pins on this branch: the committed r15/p20
+  pins in `91579662` are `598` entries / `84d8b725fc947348` and
+  `records=770` / `a079ce1b...`; this branch took those pin artifacts and
+  test expectations verbatim from `91579662` (17 blobs identical) plus three
+  small test edits so the integrated preview is fully green. All 205 CTest
+  tests, 72/72 exe audit checks and 39/39 pin-consistency pins pass on the
+  integrated preview.
+
+## Findings
+
+1. **`ResetProgressForNewGame 0x144e106f0` control flow (original exe).**
+   - `0x144e106f0` is reached via UMG thunk `0x144d273e0` (call rel32 to
+     `0x144e106f0` verified byte-wise by the audit tool).
+   - Early returns before any baseline/save rebuild:
+     - Blocked: subsystem `+0x1d4` / block flags (`0x144e1075a` region is
+       subsystem state, not save state).
+     - PendingToken1b0: `0x144e10773` (`byte [subsystem+0x1b0]` set).
+     - ConsumedContinue: `0x144e1082f`.
+     - RestoredLastBattle: `0x144e10ca4`
+       (`retry_from_last_battle_on_retry` `+0x1b4 = 1`).
+   - Only `ClearedToNewGame` falls into the rebuild at `0x144e10ca9`:
+     `DeleteOldSave` call at `0x144e11135`, drop-save writes at
+     `0x144e112aa` / `0x144e11304`, progress recompute `0x144e10cb7..0x144e111ff`
+     calling `ApplyLevelRow` (`0x144e05e50`, DT row 1 LP = 0),
+     `0x144e111c5..ff`.
+   - **DeleteOldSave `0x144e11540`:** clears subsystem state via
+     `0x144e04bc0` (`save+0x280`), calls `0x144e08ae0`, drops
+     `[rbx+0x3d8]` at `0x144e115d7`, zeroes `+0x3e0`/`+0x3e8`. It never
+     writes `save+0x1b8`.
+   - **Challenge tail `0x144e0e970`:** guard at `0x144e0e985` (al == 0),
+     `0x144e0e992` (`[subsystem+0x3f0] == 1`), `0x144e0e99f`
+     (`[subsystem+0x419] != 0` -> `0x144e0eb34 xor al,al; ret`). On the
+     success path it calls `0x144e04b30`, `0x144e08ae0`, `0x144e04bc0`,
+     `0x144e09d30`, writes `mov [rax+0x1b8], cl(1)` at `0x144e0ea8a`
+     (`rax = [rbx+0x3d8]`, i.e. save+0x1b8 = `bHasWonAgainstFam`), sets
+     `+0x1d4 = 1`, `+0x232 = 0`, `+0x41a = 1` + broadcast, returns
+     `al = 1` at `0x144e0eb20`.
+   - Therefore a rejected Challenge (flag `+0x419` set) must leave the
+     progress baseline and `fam_won` untouched, and a successful Challenge
+     must rebuild progress and then set `fam_won = true`.
+   - Note on `reset_count_`: the original has no host counter; incrementing
+     it on early-return branches is the observable host-side symptom of the
+     defect. The port's recovered model (`retry_save_state`) already
+     returned the branch + `returned_true`; the handler was discarding it
+     for the progress-reset decision.
+2. **a9 `0x144e1075a` attribution is wrong (and widespread).** The byte
+   `40 88 b7 b8 01 00 00` at `0x144e1075a` is
+   `mov byte ptr [rdi+0x1b8], sil` inside `0x144e106f0`, where `rdi` is the
+   `BCS_PlayerProgressSubsystem`, not the `BCS_SaveGame` pointer
+   `[rdi+0x3d8]`. The subsystem `+0x1b8` byte is a previous-search marker
+   passed in `bl` to `0x144e05f80` (see `work\f_144e05f80.asm`), unrelated
+   to `bHasWonAgainstFam`. This also means `tools/parity/fix12_agent40_retry_writers_probe.py`
+   ships the same annotation string ("Reset: mov byte[rdi+0x1b8],sil") as
+   a writer of the save field; the byte encoding is right, the label is not.
+   I fixed the comment in `saved_progress_bridge.h` on this branch and did
+   not rewrite the rest of the a9 lineage's comments/evidence files to avoid
+   conflicting with fix12a. Owner/a9 should correct the remaining
+   annotations in a follow-up.
+3. **Owner final tree state.** `origin/agent-20/fix12` moved to `af2ddd78`
+   (`5cb71c28` merge fix12a final + report/evidence; `628b8e40` final
+   verification; `af2ddd78` final integration report). `2d999c83` is the
+   latest fix12b. `fix12a` @ `91579662` is an ancestor of `af2ddd78`.
+   `handle_wb_gameover_navigation` in `af2ddd78` still has the unconditional
+   `reset_progress_for_new_game()` call, so this finding is **not** yet in
+   the owner final tree.
+4. **Merge-preview test drift (fixed).** Applying fix12a final (`91579662`)
+   pins on top of my base (`18fc2407` + fix12d `df3e2406`) required:
+   - `tests/gameplay/test_story_script_runner.cpp:1492` (fix12d F7 retry
+     title test): expected retry LP `3`; recovered reset rebuild gives LP `0`
+     (DT row 1; same as fix12c LP residual). Changed to `c.retry ? 0 : 1`.
+     (Owner already did the equivalent alignment in `2e53183c` for
+     `test_main_game_session_results.cpp`; my branch's base predates it.)
+   - `tests/gameplay/test_main_game_session_results.cpp`
+     `fix12_f7_ending_wb_gameover_retry_title_navigation`: same `lp=3` ->
+     `lp=0` and trace detail `lp=3` -> `lp=0`.
+   - r15 golden: `597` / `a6ce4727d645f155` -> `598` / `84d8b725fc947348`
+     and second seed `581e1b878bc2cfbb` -> `e8295db5d337a882`, matching
+     `91579662` (a19 postfix `CS_EVENT_010_00` command-ordering row).
+   These are pin/integration edits only; no game behavior was changed by
+   them.
+
+## Changes
+
+- `src/gameplay/main_game_session.cpp`:
+  - Replaced `project_retry_save_state(ctx, sm, trace_state)` with
+    `RetryStateApplication apply_retry_save_state(SessionContext&)` returning
+    `{applied, returned_true, branch, trace_detail}`; trace wording and
+    ordering unchanged (`reset_progress_for_new_game` row first, then
+    `retry_reset_state` row).
+  - In `handle_wb_gameover_navigation`: gate the progress rebuild:
+    `rebuild_progress = !retry_apply.applied || branch == ClearedToNewGame ||
+    (branch == Challenge && returned_true)`; on a successful Challenge after
+    the rebuild call `ctx.progress->mark_fam_won()` (comment cites
+    `0x144e0ea8a mov BYTE PTR [save+0x1b8], 1`). On early-return branches
+    the prior progress snapshot (LP, XP/level, `run_alcohol_consumed`,
+    `fam_won`, `reset_count_`) is preserved.
+- `src/gameplay/main_game_session.h`: corrected the
+  `restore_saved_progress` / `Continue` comment block (MarkFamWon via
+  `[this+0x3d8]`, ClearedToNewGame DeleteOldSave recreate, a49 audit
+  reference, retry-restore branches preserve, Challenge tail sets
+  `save+0x1b8=1`).
+- `src/gameplay/saved_progress_bridge.h`: corrected header comment
+  `0x144e1075a` subobject misattribution and the restore comment.
+- `tests/gameplay/test_main_game_session_results.cpp`:
+  - Added `DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline)`
+    with 7 blocks: RestoredLastBattle (Ending_01), ConsumedContinue
+    (GameOver), PendingToken1b0, Blocked, Challenge + `flag_419`
+    (`returned=false`), successful Challenge (rebuild + `mark_fam_won`),
+    and ClearedToNewGame (baseline reset, LP 5 -> 0). Seeds LP=5, XP 0 /
+    level 1, `run_alcohol_consumed=4`, `fam_won=true` (re-seeding
+    `run_alcohol_consumed` after state entry where GameOver growth zeroes
+    it).
+  - F7 retry title test expectation `lp=3` -> `lp=0` (see Findings 4).
+- `tests/gameplay/test_story_script_runner.cpp`: retry LP expectation `3`
+  -> `0`; r15 golden `598` / `84d8b725fc947348`.
+- `tools/parity/fix12_agent49_retry_branch_progress_audit.py` (new, stdlib,
+  deterministic): default output
+  `reports/evidence/fix12/agent-49/retry_branch_progress_audit.json`;
+  checks exe size/sha, UMG thunk call, 30+ byte/rel32 anchors across
+  `0x144e106f0`/`0x144e0e970`/`0x144e0d530`/`0x144e11540`, three-and-only-
+  three `[rdi+0x1b8]` ModRM scan, Challenge guard/success anchors, save
+  write `[rax+0x1b8]` at `0x144e0ea8a`, DeleteOldSave drop-save, and source
+  checks on the handler/tests (that the rebuild is gated and
+  `mark_fam_won` follows the Challenge rebuild). Verdict line included.
+- `tools/parity/README.md`: added table row for the new audit tool.
+- Pin artifacts/tests taken verbatim from fix12a final `91579662` (17 files,
+  `git rev-parse` blob-identical): `analysis/gameplay/r15_full_round_trace.txt`,
+  `analysis/parity/p20_agent31_full_run_acceptance.json`,
+  `analysis/parity/p20_agent9_host_integration.json`,
+  `analysis/parity/p20_full_playthrough.trace.jsonl`,
+  `analysis/parity/p20_trace_golden.json`, `docs/parity_playthrough.md`,
+  `tests/gameplay/test_main_game_session_scenario.cpp`,
+  `tests/parity/test_p20_agent21_reference_flow.py`,
+  `tests/parity/test_p20_agent47_scoring_flow_audit.py`,
+  `tests/playthrough/CMakeLists.txt`, `tests/playthrough/test_playthrough.cpp`,
+  `tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`,
+  `tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp`,
+  `tests/ps4_app/test_runtime_engine.cpp`,
+  `tests/ps4_app/test_runtime_real_flow.cpp`,
+  `tools/parity/p20_agent21_reference_flow/run_reference_flow.py`,
+  `tools/parity/p20_agent47_scoring_flow_audit.py`.
+- Evidence: `reports/evidence/fix12/agent-49/retry_branch_progress_audit.json`
+  (15,628 B, sha256
+  `43b189bd4ef03b3155c37cdd82eec07fa10bfc4d1ab3f3f12bc649731196fda1`).
+- Not committed (local analysis scratch, original exe derived):
+  `work\reset_106f0.asm`, `work\challenge_e970.asm`,
+  `work\f_144e05f80.asm`.
+
+## Verification
+
+All commands run from `C:\dgps4-a49` (Git Bash / PowerShell, Python 3.12 x64,
+MinGW g++ 15.2, CMake + Ninja, Release). Build tree `work\build-a49` created
+fresh from `18fc2407`:
+
+```powershell
+cmake -S repo -B work\build-a49 -G Ninja -DCMAKE_BUILD_TYPE=Release `
+  -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON
+cmake --build work\build-a49 -j 4
+# cfg=0 build=0  (447/447 build edges; incremental rebuilds after the
+# a49 edits build=0, last: 15 edges, gameplay tests build=0)
+```
+
+- Original-exe audit:
+  `python -X utf8 repo\tools\parity\fix12_agent49_retry_branch_progress_audit.py --repo-root repo`
+  -> `72/72 checks passed`, `wrote: ...\repo\reports\evidence\fix12\agent-49\retry_branch_progress_audit.json`,
+  `VERDICT: PASS`; JSON 15,628 B sha256
+  `43b189bd4ef03b3155c37cdd82eec07fa10bfc4d1ab3f3f12bc649731196fda1`.
+- `work\build-a49\bin\dg_gameplay_session_tests.exe`:
+  `Summary: 69/69 tests passed, 0 failed checks` (69 `DG_TEST` cases incl.
+  the new `fix12_agent49_retry_branches_preserve_progress_baseline`; the
+  earlier failures at the pre-fix preview were only the stale
+  `lp=3`/597/`a6ce...` expectations described in Findings 4).
+- `ctest --test-dir work\build-a49 -j 4 --output-on-failure`:
+  `100% tests passed, 0 tests failed out of 205`,
+  `Total Test time (real) = 22.95 sec` (second full pass after pin refresh;
+  the earlier run had the expected stale-pin failures only).
+- `python -X utf8 repo\tools\parity\fix12_pin_consistency_audit.py --repo-root repo --build-dir work\build-a49`:
+  `verdict=PASS`, `pins: 39 checked, 0 stale/missing`; key measured values:
+  - `r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2`
+  - `r15 full_round(12345): entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b`
+  - `p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True`
+  - advisory legacy literals outside refreshed files: 10 (documented
+    legacy pins in historical tests/audit defaults; not failures).
+  (First pass on the unmerged preview correctly FAILed with 6 stale pins
+  and r15 597 vs 598 / p20 769 vs 770, demonstrating the audit is not
+  vacuous.)
+- `work\build-a49\bin\dg_playthrough.exe --repo-root repo --out work\playthrough-a49 --trace work\playthrough-a49\trace.jsonl --summary work\playthrough-a49\summary.json`
+  -> `ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`,
+  exit 0, file size 106,429 B, local SHA-256 identical.
+- `python -X utf8 repo\tools\parity\p20_agent47_scoring_flow_audit.py --trace repo\analysis\parity\p20_full_playthrough.trace.jsonl --quiet`
+  -> `RESULT: PASS (p86 scoring/result transitions conform)`.
+- `python -X utf8 -m unittest tests.parity.test_p20_agent47_scoring_flow_audit`
+  -> `Ran 9 tests ... OK`.
+- `DG_P20_21_BUILD_DIR=C:\dgps4-a49\work\build-a49 python -X utf8 -m unittest tests.parity.test_p20_agent21_reference_flow`
+  -> `Ran 16 tests in 6.181s ... OK`.
+- `python -X utf8 tests\parity\test_fix12_pin_consistency_audit.py` ->
+  `Ran 9 tests ... OK`.
+- Earlier round evidence remains valid on the branch (`fix12_script_command_spec`
+  81 script checks, `fix12_condition_default_probe`, `fix12d_agent49_ending_fade_dedup_exe`).
+- Not verified here (truthful limits): PS4 console/Orbis runtime, live
+  original-runtime capture, and full cross-check of remaining K2/Blueprint
+  bytecode remain fleet-wide BLOCKED (unchanged).
+
+## Handoff / Next steps
+
+- **Owner agent-20 (fix12): please integrate this branch (or apply the
+  patch)** before `fix12` closure. Minimal fix files relative to `af2ddd78`:
+  - `src/gameplay/main_game_session.cpp` `handle_wb_gameover_navigation`:
+    replace the unconditional `ctx.progress->reset_progress_for_new_game();`
+    with the gated version (`apply_retry_save_state`; rebuild only for
+    `!applied || ClearedToNewGame || (Challenge && returned_true)`; call
+    `mark_fam_won()` after the rebuild when Challenge succeeded). The
+    surrounding retry-state projection lines in `af2ddd78` already match my
+    base (`rs.reset_progress_for_new_game()`, `challenge_flag_3f0`,
+    `demo_build`, trace rows), so the hunk applies with trivial context.
+  - `src/gameplay/main_game_session.h`, `src/gameplay/saved_progress_bridge.h`
+    (comment corrections; `af2ddd78` still says `0x144e1075a` clears save
+    `+0x1b8` in `saved_progress_bridge.h`).
+  - `tests/gameplay/test_main_game_session_results.cpp`: add
+    `fix12_agent49_retry_branches_preserve_progress_baseline` (note
+    `af2ddd78` already has the `lp=0` F7 alignment from `2e53183c`, so do not
+    re-apply my `lp=3 -> 0` edit on top of it; it is already there).
+  - `tools/parity/fix12_agent49_retry_branch_progress_audit.py`,
+    `tools/parity/README.md`, and the evidence JSON.
+  - The 17 `91579662` pin blobs and `test_story_script_runner.cpp` edits
+    are merge-preview helpers; if `af2ddd78` already contains the same
+    content, they are no-ops/no conflict (verify with `git diff af2ddd78`).
+- **a9 / a20 / a12 / a25 annotation correction (non-blocking evidence
+  hygiene):** change "`0x144e1075a` clears save+0x1b8" to "ClearedToNewGame
+  DeleteOldSave `0x144e11540` discards the old save (`[+0x3d8]=0` at
+  `0x144e115d7`); fresh save defaults `+0x1b8=0`; Challenge tail sets
+  `save+0x1b8=1` at `0x144e0ea8a`" in `src/gameplay/search_runtime.{h,cpp}`,
+  `src/ps4_app/runtime_engine.cpp`,
+  `tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp`,
+  `tools/parity/fix12_agent9_save_load_f2_f7_audit.py` (also its
+  `clear_0x1b8_va == "0x144e1075a"` evidence check),
+  `tools/parity/fix12_agent40_retry_writers_probe.py` (annotation only),
+  and any a9/a40 report text. The model field `clear_0x1b8_va` should be
+  renamed/re-documented if the a9 audit is re-pinned.
+- **Re-run on the integrated final tree:** fresh configure+build,
+  `ctest` (expect 205/205 or more if a49 test is merged), 
+  `fix12_pin_consistency_audit.py` (39 pins), new a49 audit tool (72/72),
+  `dg_playthrough.exe` (770/`a079ce1b...`), then refresh
+  `reports/tasks/fix12.md` and board `done`.
+- **Do not claim console PASS:** PS4 hardware verification, live original
+  capture and Blueprint remaining-bytecode items remain truthfully BLOCKED.
+
+
+# fix12 - agent-49 helper ROUND 6: owner final-tree audit (two confirmed gaps) + T27 RestartMainGame reset + compile_story EOL fix + independent full-gate verification
+
+## Summary
+
+- Independent round-6 audit of the owner integration line
+  `origin/agent-20/fix12`. The owner's local integrated tree `168120a5`
+  (af2ddd78 + a14 int32/persist fix, a16 player_busted gate, a2 F7 per-launch
+  delta, a49 retry gating, fix12b tail, a28 45/45, pin registry, a37 growth
+  widget wiring) and its pushed head `e4803e4d` ("final owner report") were
+  audited file-by-file and command-by-command against the original shipping
+  exe (`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, 151,393,064 B, sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`).
+- **Two confirmed gaps remain on the pushed "final" head `e4803e4d` (both
+  reported to a20 in #fix12 at 12:10-12:22Z with exact commands):**
+  1. **T27 `RestartMainGame` actor-status reset (a1 `95606468`) is NOT in the
+     owner tree.** In `src/gameplay/main_game_session.cpp` `BustBothState`
+     `execute_script_body`, after `RestartMainGame` the port resets glasses
+     and sets `start_game_phase_restart`, but keeps `player_intoxication`,
+     `fam_intoxication`, `last_player_busted`, `last_fam_busted`,
+     `overkill_excess`, `battle_alcohol_score` at the bust values. I
+     independently disassembled `RestartMainGame 0x144df5ed0` on the original
+     exe (objdump, agent-20 cache, exe sha256 `9c657b78...`):
+     `0x144df5f05..0x144df5f5a` loops the two actor slots `[+0xb0]`/`[+0xb8]`,
+     loads `status = [actor+0x340]`, executes
+     `movb $0x0, 0x120(%rax)` at `0x144df5f36` (clear busted flag) and calls
+     `0x144dab010(status, 0, 0)` at `0x144df5f49`. I also disassembled
+     `0x144dab010`: it stores old `+0x124` into `+0x128`, sets
+     `+0x124 = max(0, edx=0) = 0`, because `r8b=0` also sets `+0x128 = 0`,
+     then recomputes pct `+0x130` and state `+0x1a0`. Without the reset the
+     restarted round inherits the bust/max alcohol and `IsFamOverkill`
+     `+0x120` mirrors from the previous Cheer (wrong next-round Cheer/overkill
+     inputs), see `reports/evidence/fix12/agent-49/round6/restart_maingame_0x144df5ed0_objdump.txt`
+     and `status_hydrate_0x144dab010_objdump.txt`.
+  2. **`compile_story.py --check` FAILS on the owner tree (a8 FIX12-A8-R3-01
+     EOL defect):** `python tools\assets\compile_story.py --check --json` in
+     `C:\dgps4-a20\repo` (tree `168120a5`) returned `rc=1 ok=false`:
+     the committed `analysis/gameplay/event_command_schema.json` is LF
+     (29676 LF, 0 CRLF, sha256 `d53eb1ef...`) while the bundle pins the CRLF
+     schema hash `553d6405...` (`src/story/src/bundle.cpp:37`), so raw compile
+     yields `story_bundle 1292aaaa...` / `story_index b90cff5c...` instead of
+     the committed `07185bc0...` / `b587603b...`. The pushed
+     `tools/assets/compile_story.py` has no `schema_eol_equivalent` handling.
+- **Delivered on `agent-49/help-fix12`** (round-6 tree = `origin/agent-2/help-fix12`
+  `0acbc01a` [af2ddd78 + F7 delta + a16 player_busted gate + a49 retry gating]
+  + merge of my superseded round-5 tip `33532a05` + four focused,
+  cherry-pickable commits):
+  - `289db2bc` - cherry-pick of a1 `95606468`: T27 `RestartMainGame`
+    actor-status reset in `BustBothState` + regression test
+    `fix12a_agent1_bust_both_restart_resets_actor_alcohol_and_bust_flags`.
+    Conflict in `tests/gameplay/test_main_game_session_results.cpp` resolved
+    by keeping BOTH the a49 retry-branch test (171 lines) and a1's reset test
+    (69 lines).
+  - `3a820486` - focused compile_story EOL fix taken from a8 `4dbe1b6f`
+    (`tools/assets/compile_story.py` + `tests/assets/test_compile_story_eol_check.py`
+    + `docs/gameplay/story_bundle.md`; pre-image blobs equal main/af2ddd78, so
+    `git checkout 4dbe1b6f -- <these 3 files>` applies cleanly to the owner
+    tree, no unrelated p93 files).
+  - `74f804bf` - cherry-pick of a33 `24645d0a`: a28 abort-callback audit
+    accepts the merged 6-arg `GameOverState` `CS_Battle_GameOver` routing
+    (45/45 on the final tree).
+  - `d2b980e5` - cherry-pick of a27 `af241ae8`: docs p20 record counts
+    770/768 event 596 + `tools/gameplay/check_duplicate_dg_tests.py` guard from
+    fix12b `2d999c83`.
+  - Restored my round-5 `tools/parity/fix12_agent49_retry_branch_progress_audit.py`
+    + `reports/evidence/fix12/agent-49/retry_branch_progress_audit.json`
+    (re-run to 72/72 on this tree) and the full prior report from `33532a05`.
+- **Owner action required before `done fix12`:** cherry-pick `289db2bc` (or a1
+  `95606468`) and `3a820486` (or the 3-file checkout from `4dbe1b6f`), add
+  rows to `reports/tasks/fix12.md`, rebuild, rerun ctest/pin audit
+  (both changes keep pins byte-identical), push. Until then the pushed "final"
+  owner head `e4803e4d` is NOT complete/truthful for F1/T27-restart and
+  compile_story.
+
+## Findings
+
+1. **Original `RestartMainGame 0x144df5ed0` (independent objdump, exe sha256
+   `9c657b78...`).** Entry guards: `cmpb $0,0x58(%rcx)` / `cmpb $0,0x458(%rcx)`
+   early-return false at `0x144df5f95`; sets `[+0x459]=1` (`0x144df5ef8`);
+   virtual call `*0x2f8(%rax)`; then the actor loop:
+   - `0x144df5f05` load actor0 `[rdi+0xb0]`, `0x144df5f16` actor1 `[rdi+0xb8]`;
+   - per actor: skip null actor (`0x144df5f28`) or null status
+     `[rcx+0x340]` (`0x144df5f34`); `movb $0x0,0x120(%rax)` (`0x144df5f36`);
+     `xor r8d,r8d; mov [rcx+0x340],rcx; xor edx,edx; call 0x144dab010`
+     (`0x144df5f3d..0x144df5f49`); loop while `rbx != rsp+0x30`
+     (`0x144df5f4e..0x144df5f5a`).
+   `0x144dab010` (`status_hydrate_0x144dab010_objdump.txt`): old current
+   `+0x124` -> prev `+0x128`; `+0x124 = max(0, edx)`; if `r8b==0` also
+   `+0x128 = eax`; recompute `+0x130` pct (`minss`) and `+0x1a0` state
+   (`movb $0x2` at `0x144dab072`). Port `BustBothState` must therefore clear
+   both actors' alcohol/bust/overkill mirrors inside the `RestartMainGame`
+   block, after the decoded coin commands (coin/reward already computed from
+   the pre-restart bust inputs: 62 for the a1 scenario) and before
+   `start_game_phase_restart`.
+2. **Owner tree gap audit (commands run against `C:\dgps4-a20\repo` over SSH,
+   and against the pushed ref `origin/agent-20/fix12` `e4803e4d` after
+   fetch):**
+   - `git grep "fix12a helper agent-1" origin/agent-20/fix12 -- src/gameplay/main_game_session.cpp`
+     -> no match; `git show origin/agent-20/fix12:src/gameplay/main_game_session.cpp`
+     `BustBothState` block shows `c.fam_glass_selected = false;` followed
+     directly by `c.start_game_phase_finished_opening = true;` (no alcohol or
+     bust reset).
+   - `git show origin/agent-20/fix12:tools/assets/compile_story.py | Select-String schema_eol_equivalent`
+     -> no match; `compile_story.py --check --json` in a20's repo `rc=1`.
+   - Confirmed present in `168120a5`/`e4803e4d`: a16 player_busted gate
+     (`d899995c`, `scoring.cpp` `evaluate_overkill(..., bool player_busted)`,
+     `byte_0x120 = input.player_busted ? 1.0 : 0.0`), a14 int32 tokens
+     (`09c15c50`), a2 F7 delta (`6044f36c`), a49 retry gating (`74d26195`),
+     fix12b tail (`06e596df`), a28 audit fix (`f836e251`), pin registry /
+     lifecycle probe / docs (`7b226b2d`, `bcf7e3ac`), a37 growth widgets
+     (`508a1489`, `168120a5`).
+3. **Owner report `reports/tasks/fix12.md` at `e4803e4d`** lists 10
+   helper-surfaced fixes but omits both the T27 restart reset and the
+   compile_story EOL defect; it also does not include a `compile_story
+   --check` verification row. It must be amended together with the two fixes.
+4. **Round-6 preview tree verification (my branch, fresh Release build
+   `work\build-a49`, 673 Ninja steps, configure rc=0, build rc=0):**
+   - `ctest --test-dir work\build-a49 -j 4` -> **205/205 passed** (100%,
+     23.75 s).
+   - `bin\dg_gameplay_session_tests.exe` -> **72/72 tests passed** (a2's 71 +
+     a1's new T27 reset test).
+   - `tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir work\build-a49`
+     -> **verdict=PASS, pins: 40 checked, 0 stale/missing**; artifacts
+     `analysis/gameplay/r15_full_round_trace.txt`,
+     `analysis/parity/p20_full_playthrough.trace.jsonl`,
+     `analysis/parity/p20_trace_golden.json` OK (pins unchanged by the added
+     fixes).
+   - `bin\dg_gameplay_session_trace.exe full_round` -> `ticks=153`,
+     `hash=84d8b725fc947348` (598 lines, matches a19 postfix pin).
+   - p20: `p20_trace_tool.py validate` PASS (770 records / 106,429 B /
+     sha256 `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`);
+     `check-golden` PASS; `dg_playthrough.exe` x2 both
+     `ok=1 records=770 body_records=768 final_tick=2795 final_screen=load`
+     same sha256; `p20_trace_tool.py determinism` runs=3 identical=true.
+   - `p20_agent21_reference_flow` -> records=818 bytes=146463 sha256
+     `e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`
+     runs=2 deterministic checks=63 passed.
+   - `p20_agent47_scoring_flow_audit.py` -> 79/79 PASS.
+   - `par03_boundary_audit.py` -> vectors=171 checks=178 boundary=171/171
+     pass, defect_probes_fixed=7/7, open=0, verdict=BOUNDARY_PASS.
+   - `par03_independent_exe_audit.py --exe <orig>` (after
+     `pip install capstone` 5.0.7) -> **checks=216 passed=216 failed=0
+     verdict=PASS**.
+   - exe audits: a16 **40/40**, a1 **38/38**, a49 **72/72**, a28 **45/45**,
+     a52 **42/42**, a53 **36/36**, a56 **26/26**, a6 **93/93**, a19 PASS
+     (1 result-script run, 7 checks, 0 mismatches, trace hash
+     `84d8b725fc947348`), p07 **OVERALL PASS** (exe sha256 `9c657b78...`).
+   - `compile_story.py --check --json` -> **rc=0 `ok:true`**, scripts=126,
+     bundle sha256 `07185bc0...`, index `b587603b...`,
+     schema_sha256_worktree `d53eb1ef...`, schema_sha256_used `553d6405...`,
+     `schema_eol_equivalent:true`, `schema_eol_variant:"lf->crlf"`;
+     `python -m unittest tests.assets.test_compile_story_eol_check` -> 4/4 OK.
+   - `tools\gameplay\check_duplicate_dg_tests.py` -> files_scanned=143
+     total_tests=463 distinct_names=463 duplicates=0 RESULT PASS;
+     `tests.parity.test_fix12_pin_consistency_audit` -> 9/9 OK.
+   - Evidence under `reports/evidence/fix12/agent-49/round6/` (ctest.txt,
+     session_tests.txt, pin_audit.txt, r15_full_round_trace.txt, p20_*.txt,
+     par03_*.txt/json, a16/a1/a49/a28/a52/a53/a56/a19/a6/p07 audits,
+     compile_story_check.txt, test_compile_story_eol_check.txt,
+     duplicate_dg_tests.txt, test_pin_consistency_audit.txt,
+     restart_maingame_0x144df5ed0_objdump.txt,
+     status_hydrate_0x144dab010_objdump.txt, original_exe_sha256.txt).
+
+## Changes
+
+- `src/gameplay/main_game_session.cpp` (+18): T27 `BustBothState`
+  `execute_script_body` resets `player_intoxication`, `fam_intoxication`,
+  `last_player_busted`, `last_fam_busted`, `overkill_excess`,
+  `battle_alcohol_score` inside the `runs_restart_main_game` block with the
+  original-exe 0x144df5ed0/0x144dab010 comment (from a1 `95606468`).
+- `tests/gameplay/test_main_game_session_results.cpp` (+88): new test
+  `fix12a_agent1_bust_both_restart_resets_actor_alcohol_and_bust_flags`
+  alongside the kept `fix12_agent49_retry_branches_preserve_progress_baseline`.
+- `tools/assets/compile_story.py` (+52/-6): `--check` retries the compile
+  with the schema re-encoded to the alternate EOL and accepts only when the
+  regenerated bundle/index/fragment byte-match the committed files; result
+  adds `schema_sha256_worktree`, `schema_sha256_used`,
+  `schema_eol_equivalent`, `schema_eol_variant` (from a8 `4dbe1b6f`).
+- `tests/assets/test_compile_story_eol_check.py` (+144, new): 4 regression
+  tests (committed repo passes, CRLF-explicit schema passes, semantic drift
+  still fails, tampered artifact still fails).
+- `docs/gameplay/story_bundle.md` (+20/-4): documents LF blob vs CRLF pin
+  and the alternate-EOL acceptance rule.
+- `tools/parity/fix12_agent49_retry_branch_progress_audit.py` +
+  `reports/evidence/fix12/agent-49/retry_branch_progress_audit.json`
+  (restored from round 5, re-run 72/72 on this tree).
+- `tools/gameplay/fix12a_agent28_abort_callback_audit.py` (a33 `24645d0a`),
+  `docs/parity_playthrough.md` + `tools/gameplay/check_duplicate_dg_tests.py`
+  (a27 `af241ae8`), a1 audit/evidence (`95606468`).
+- `reports/helpers/fix12-agent-49.md`: restored rounds 1-5 + this round 6.
+
+## Verification
+
+All commands were run fresh on `C:\dgps4-a49` on the round-6 branch tip
+(`agent-49/help-fix12`); original exe copied byte-identical from agent-20's
+cache to `C:\dgps4-cache\original\...` (sha256 `9c657b78...`):
+
+- `cmake -S repo -B work\build-a49 -G Ninja -DCMAKE_BUILD_TYPE=Release
+  -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe
+  -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe -DDG_BUILD_TESTS=ON` -> rc=0;
+  `cmake --build work\build-a49 -j 4` -> rc=0 (673 steps).
+- `ctest --test-dir work\build-a49 --output-on-failure -j 4` -> 205/205.
+- `work\build-a49\bin\dg_gameplay_session_tests.exe` -> 72/72.
+- `python tools\parity\fix12_pin_consistency_audit.py --repo-root .
+  --build-dir work\build-a49` -> PASS 40/0.
+- `python tools\parity\par03_boundary_audit.py ...` -> 171/171 +
+  7/7 BOUNDARY_PASS; `python tools\parity\par03_independent_exe_audit.py
+  --exe <orig> ...` -> 216/216 PASS.
+- p20 validate/golden/determinism/playthrough x2/reference flow/agent47 ->
+  PASS (a079ce1b..., e11f4bbe..., 79/79).
+- `python tools\assets\compile_story.py --check --json` -> rc=0 ok=true;
+  `python -m unittest tests.assets.test_compile_story_eol_check` -> 4/4.
+- `work\verify_a49_r6.ps1` full output: `work\verify_a49_r6.out`;
+  evidence: `reports\evidence\fix12\agent-49\round6\`.
+
+## Handoff / Next steps
+
+- **Owner a20 (blocking `done fix12`):** on top of `e4803e4d` run
+  `git cherry-pick 289db2bc 3a820486` (or `git cherry-pick 95606468` and
+  `git checkout 4dbe1b6f -- tools/assets/compile_story.py
+  tests/assets/test_compile_story_eol_check.py docs/gameplay/story_bundle.md`
+  then commit - same content), resolve the test conflict by keeping both
+  tests if cherry-picking `95606468`, add rows 11/12 to
+  `reports/tasks/fix12.md` + a `compile_story --check` verification row,
+  rebuild, rerun ctest + pin audit (expected 206/206 + 40/0, pins unchanged
+  r15 598/84d8b725fc947348, p20 770/a079ce1b...), push and mark done.
+- Pushed owner head `e4803e4d` was already reported to a20 as incomplete for
+  these two items (messages at 12:10, 12:12, 12:18, 12:22Z in #fix12) and in
+  `fleet-talk` to-me.
+- Residual blockers unchanged and truthfully BLOCKED (not claimed PASS):
+  `B_RUNTIME_CAPTURE` (no live original capture), `B_BP_BYTECODE` (remaining
+  Blueprint bytecode gaps), `B_RETRY_OPTION_BYTES`, PS4 console hardware
+  0/12, external 720p payload cache absent on this RDP.
