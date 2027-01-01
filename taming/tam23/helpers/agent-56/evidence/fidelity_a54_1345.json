@@ -1,0 +1,542 @@
+{
+ "ActionOrderManager.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\ActionOrderManager.cs",
+  "rel": "ActionOrderManager.cs",
+  "string_literals_cand": 25,
+  "strings_in_cand_not_in_ilspy_ref": [
+   "[ActionOrder] Caught at {0}, {1} skipped",
+   "[ActionOrder] Rejected at {0} (chance was {1:0.0}%), {2} skipped",
+   "{0} : {1}%",
+   "{text} Lv{pair.Value}"
+  ],
+  "strings_in_cand_not_in_IL": [
+   "From the slot's top-right corner",
+   "Order BG Fade",
+   "Order1 ~ Order6 In Order",
+   "Rejection Chance Color",
+   "Slot Intensity Number",
+   "Time Cost",
+   "script",
+   "{text} Lv{pair.Value}"
+  ],
+  "strings_in_ref_dropped_by_cand": [
+   "Indirect call: [v757 @ r8_v13 (Il2CppClass<UnityEngine.Object>)+2A8] (should have been resolved before IL gen)",
+   "Indirect call: [v864 @ r8_v19 (Il2CppClass<UnityEngine.Object>)+5E8] (should have been resolved before IL gen)",
+   "Indirect call: [v874 @ r8_v23 (Il2CppClass<UnityEngine.Object>)+2A8] (should have been resolved before IL gen)",
+   "Indirect call: v252.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+   "Method not found @18032B9C0",
+   "Method not found @18032B9E0",
+   "Method not found @18032C370",
+   "Method not found @18032C750",
+   "Method not found @1803320F0",
+   "Method not found @1803EDE40",
+   "Method not found @1804E8E70",
+   "Method not found @180502610",
+   "Method not found @180502690",
+   "Method not found @180502750",
+   "Method not found @180502790",
+   "Method not found @1805027D0",
+   "Method not found @180502810",
+   "Method not found @180502850",
+   "Method not found @181004BF0",
+   "Method not found @18101C140",
+   "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+   "Unmanaged memory load: [this @ rcx (ActionOrderManager+<>c__DisplayClass77_0)+18]",
+   "Unmanaged memory load: [v119 @ rax_v5 (Il2CppClass<ActionOrderManager>)+B8]",
+   "Unmanaged memory load: [v1318 @ rdx_v86 (Il2CppClass<UnityEngine.UI.Text[]>)+40]",
+   "Unmanaged memory load: [v148 @ rax_v18 (System.Collections.Generic.List`1<System.Collections.Generic.KeyValuePair`2<System.String, System.Int32>>)+18]",
+   "Unmanaged memory load: [v156 @ rcx_v9 (Il2CppStaticFields<MassageStateManager>)+18]",
+   "Unmanaged memory load: [v166 @ rbx_v14 (UnityEngine.Object)+88]",
+   "Unmanaged memory load: [v166 @ rbx_v14 (UnityEngine.Object)+89]",
+   "Unmanaged memory load: [v190 @ r9_v19+18]",
+   "Unmanaged memory load: [v200 @ rdx_v45 (Il2CppClass<System.Type[]>)+40]",
+   "Unmanaged memory load: [v224 @ r8_v17 (System.String)+18]",
+   "Unmanaged memory load: [v263 @ rcx_v83 (System.Collections.Generic.List`1<System.Int32>)+10]",
+   "Unmanaged memory load: [v263 @ rcx_v83 (System.Collections.Generic.List`1<System.Int32>)+18]",
+   "Unmanaged memory load: [v263 @ rcx_v83 (System.Collections.Generic.List`1<System.Int32>)+1C]",
+   "Unmanaged memory load: [v297 @ rcx_v46 (UnityEngine.Color[])+v744 @ rax_v55*8]",
+   "Unmanaged memory load: [v344 @ rax_v110+20]",
+   "Unmanaged memory load: [v426 @ rdx_v43 (Il2CppClass<System.Type[]>)+40]",
+   "Unmanaged memory load: [v532 @ rdx_v3 (UnityEngine.Object)+18]",
+   "Unmanaged memory load: [v536 @ rcx_v6 (Il2CppStaticFields<ActionOrderManager>)+20+v82 @ rbx_v5 (Il2CppStaticFields<ActionOrderManager>)*8]",
+   "Unmanaged memory load: [v541 @ rdx_v41 (Il2CppClass<System.Type[]>)+40]",
+   "Unmanaged memory load: [v58 @ rax_v3 (Il2CppClass<MassageStateManager>)+B8]",
+   "Unmanaged memory load: [v59 @ rcx_v4 (Il2CppClass<ActionOrderManager>)+B8]",
+   "Unmanaged memory load: [v649 @ r8_v20 (Il2CppClass<UnityEngine.UI.Text>)+2D0]",
+   "Unmanaged memory load: [v70 @ stack_-30+18]",
+   "Unmanaged memory load: [v864 @ r8_v19 (Il2CppClass<UnityEngine.Object>)+5E8]",
+   "Unmanaged memory load: [v93 @ rcx_v5 (System.Collections.Generic.List`1<System.Object>+Enumerator<System.Object>)+18]",
+   "Unmanaged memory load: [v979 @ r8_v29 (Il2CppClass<UnityEngine.UI.Text>)+2A0]",
+   "[ActionOrder] Caught at {arg3}, {arg4} skipped",
+   "[ActionOrder] Rejected at {arg} (chance was {arg2:0.0}%), {obj3} skipped",
+   "{text} : {arg}%",
+   "{text} Lv{arg}"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 0,
+   "uninit_guard": 3,
+   "throw_nre_artifact": 36,
+   "default_literal": 70,
+   "uninitialized_default": 70
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 1,
+   "default_literal": 4,
+   "uninitialized_default": 4
+  },
+  "notes_ref": 95,
+  "notes_cand": 0,
+  "il_notes": 121,
+  "hypothesis_tags": 14
+ },
+ "CharacterInteractionMenu.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\CharacterInteractionMenu.cs",
+  "rel": "CharacterInteractionMenu.cs",
+  "string_literals_cand": 29,
+  "strings_in_cand_not_in_ilspy_ref": [],
+  "strings_in_cand_not_in_IL": [
+   "Approach Time Panel",
+   "Arin Panel",
+   "Blocking",
+   "Dana Panel",
+   "Icon of Dana's 'Secret Code' entry (the gift icon when empty)",
+   "Icons",
+   "Layering",
+   "Row picture of the big centre-screen choice (reception time). Set by Tools > WRMY > Set Up Dana Approach",
+   "Sorting order of this menu's canvas. Kept below the top Menu bar / Setting / Save-Load (11) so those windows cover it.",
+   "script"
+  ],
+  "strings_in_ref_dropped_by_cand": [
+   "Approach/Dana/arin_waiting",
+   "Indirect call: [v634 @ rdx_v26] (should have been resolved before IL gen)",
+   "Indirect jump: v75 @ rax_v4 (System.IntPtr) (should have been resolved before IL gen)",
+   "Method not found @180002430",
+   "Method not found @18032B9C0",
+   "Method not found @18032B9E0",
+   "Method not found @180335080",
+   "Method not found @1803F2F90",
+   "Method not found @18101C140",
+   "Not implemented instruction: \\\"psrldq xmm0,8\\\"",
+   "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+   "Unmanaged memory load: [1829A6726]",
+   "Unmanaged memory load: [1829A6777]",
+   "Unmanaged memory load: [1829A67C9]",
+   "Unmanaged memory load: [1829A67CA]",
+   "Unmanaged memory load: [1829A67CB]",
+   "Unmanaged memory load: [1829A67D3]",
+   "Unmanaged memory load: [v130 @ rdx_v12+18]",
+   "Unmanaged memory load: [v173 @ r10_v9+12E]",
+   "Unmanaged memory load: [v173 @ r10_v9+B0]",
+   "Unmanaged memory load: [v179 @ rcx_v9 (Il2CppClass<WRMY.Lobby.ArinChat>)+E4]",
+   "Unmanaged memory load: [v232 @ r9_v8 (Il2CppMethodInfo)+130]",
+   "Unmanaged memory load: [v232 @ r9_v8 (Il2CppMethodInfo)+C8]",
+   "Unmanaged memory load: [v301 @ rax_v16 (System.Collections.Generic.List`1<System.Boolean>)+10]",
+   "Unmanaged memory load: [v301 @ rax_v16 (System.Collections.Generic.List`1<System.Boolean>)+18]",
+   "Unmanaged memory load: [v301 @ rax_v16 (System.Collections.Generic.List`1<System.Boolean>)+1C]",
+   "Unmanaged memory load: [v47 @ rbx_v3 (UnityEngine.MonoBehaviour)+3A]",
+   "Unmanaged memory load: [v633 @ r8_v16+8+v626 @ rcx_v41*8]",
+   "Unmanaged memory load: [v633 @ r8_v16+v501 @ rax_v60*8]",
+   "Unmanaged memory load: [v652 @ rcx_v32 (Il2CppClass<UnityEngine.Transform>)+130]",
+   "Unmanaged memory load: [v670 @ stack_-70+10]",
+   "Unmanaged memory load: [v670 @ stack_-70+18]",
+   "Unmanaged memory load: [v670 @ stack_-70+20]",
+   "Unmanaged memory load: [v687 @ rax_v51+FFFFFFF8+v671 @ rax_v50*8]",
+   "Unmanaged memory load: [v82 @ rbx_v3 (UnityEngine.MonoBehaviour)+3A]",
+   "Unmanaged memory load: [v86 @ rbx_v5 (UnityEngine.MonoBehaviour)+3A]"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 0,
+   "uninit_guard": 16,
+   "throw_nre_artifact": 9,
+   "default_literal": 20,
+   "uninitialized_default": 20
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 0,
+   "default_literal": 0,
+   "uninitialized_default": 0
+  },
+  "notes_ref": 55,
+  "notes_cand": 0,
+  "il_notes": 59,
+  "hypothesis_tags": 0
+ },
+ "Hstatus1Manager.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\Hstatus1Manager.cs",
+  "rel": "Hstatus1Manager.cs",
+  "string_literals_cand": 31,
+  "strings_in_cand_not_in_ilspy_ref": [
+   "hstatus1.label.anal_creampie_count",
+   "hstatus1.label.anal_sex_count",
+   "hstatus1.label.creampie_count",
+   "hstatus1.label.cum_swallowing_count",
+   "hstatus1.label.first_experience",
+   "hstatus1.label.last_masturbation",
+   "hstatus1.label.libido",
+   "hstatus1.label.masturbation_count",
+   "hstatus1.label.oral_cum_count",
+   "hstatus1.label.oral_sex_count",
+   "hstatus1.label.orgasm_count",
+   "hstatus1.label.sex_count",
+   "hstatus1.label.thoughts_on_sex",
+   "status.times"
+  ],
+  "strings_in_cand_not_in_IL": [
+   "BG Image, X Button, Arin Position",
+   "Per-Language Objects",
+   "Row Layout"
+  ],
+  "strings_in_ref_dropped_by_cand": [
+   "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+   "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+   "Unmanaged memory load: [1829A6847]",
+   "Unmanaged memory load: [1829A6848]",
+   "Unmanaged memory load: [1829A6849]",
+   "Unmanaged memory load: [1829A684A]",
+   "Unmanaged memory load: [1829A684B]",
+   "Unmanaged memory load: [1829A684C]",
+   "Unmanaged memory load: [v52 @ rdi_v8+20+lang @ rdx (System.Int32)*8]",
+   "Unmanaged memory load: [v52 @ rdi_v8+30]",
+   "Unmanaged memory load: [v54 @ rdi_v10+20+lang @ rdx (System.Int32)*8]",
+   "Unmanaged memory load: [v54 @ rdi_v10+30]"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 0,
+   "uninit_guard": 9,
+   "throw_nre_artifact": 1,
+   "default_literal": 2,
+   "uninitialized_default": 2
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 6,
+   "throw_nre_artifact": 0,
+   "default_literal": 1,
+   "uninitialized_default": 1
+  },
+  "notes_ref": 17,
+  "notes_cand": 0,
+  "il_notes": 67,
+  "hypothesis_tags": 2
+ },
+ "PoseChangeTalk.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\PoseChangeTalk.cs",
+  "rel": "PoseChangeTalk.cs",
+  "string_literals_cand": 21,
+  "strings_in_cand_not_in_ilspy_ref": [
+   "Unknown call target operand: il2cpp_value_box",
+   "Unmanaged memory load: [v50 @ rdx_v1+5A9668+...*4]",
+   "[PoseChangeTalk] TowelOffer body is unrecovered (IL lost its jump table); skipping towel offer.",
+   "pose_change_ask_{0}",
+   "pose_change_ask_{nextPose}",
+   "{0}_{1}",
+   "{prefix}_{count + 1}",
+   "{prefix}_{pick}"
+  ],
+  "strings_in_cand_not_in_IL": [
+   "Unknown call target operand: il2cpp_value_box",
+   "Unmanaged memory load: [v50 @ rdx_v1+5A9668+...*4]",
+   "[PoseChangeTalk] TowelOffer body is unrecovered (IL lost its jump table); skipping towel offer.",
+   "pose_change_ask_{nextPose}",
+   "{prefix}_{count + 1}",
+   "{prefix}_{pick}"
+  ],
+  "strings_in_ref_dropped_by_cand": [
+   "Indirect call: v153.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+   "Indirect jump: v52 @ rcx_v3 (should have been resolved before IL gen)",
+   "Method not found @18032C750",
+   "Method not found @180502690",
+   "Method not found @180502850",
+   "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+   "Unmanaged memory load: [v50 @ rdx_v1+5A9668+v31 @ rax_v2 (System.Int32)*4]",
+   "pose_change_ask_{arg}",
+   "{prefix}_{arg2}",
+   "{prefix}_{arg3}",
+   "{prefix}_{arg}"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 2,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 6,
+   "default_literal": 6,
+   "uninitialized_default": 6
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 0,
+   "default_literal": 0,
+   "uninitialized_default": 0
+  },
+  "notes_ref": 17,
+  "notes_cand": 0,
+  "il_notes": 24,
+  "hypothesis_tags": 5
+ },
+ "Reception/Controllers/DanaArmSelector.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\Reception\\Controllers\\DanaArmSelector.cs",
+  "rel": "Reception/Controllers/DanaArmSelector.cs",
+  "string_literals_cand": 44,
+  "strings_in_cand_not_in_ilspy_ref": [],
+  "strings_in_cand_not_in_IL": [],
+  "strings_in_ref_dropped_by_cand": [
+   "Indirect jump: v49 @ rcx_v3 (should have been resolved before IL gen)",
+   "Indirect jump: v79 @ rax_v14 (should have been resolved before IL gen)",
+   "Indirect jump: v81 @ rax_v7 (should have been resolved before IL gen)",
+   "Unmanaged memory load: [1829A6A89]",
+   "Unmanaged memory load: [1829A6A8A]",
+   "Unmanaged memory load: [1829A6A8B]",
+   "Unmanaged memory load: [1829A6A8C]",
+   "Unmanaged memory load: [1829A6A8D]",
+   "Unmanaged memory load: [1829A6A8E]",
+   "Unmanaged memory load: [1829A6A8F]",
+   "Unmanaged memory load: [1829A6A90]",
+   "Unmanaged memory load: [1829A6A91]",
+   "Unmanaged memory load: [1829A6A92]",
+   "Unmanaged memory load: [1829A6A93]",
+   "Unmanaged memory load: [1829A6A94]",
+   "Unmanaged memory load: [1829A6A95]",
+   "Unmanaged memory load: [1829A6A96]",
+   "Unmanaged memory load: [v47 @ rdx_v1+468084+pose @ rcx (Reception.Data.DanaPose)*4]",
+   "Unmanaged memory load: [v83 @ rcx_v10+467A60+v21 @ rsi_v1 (Reception.Data.DanaPose)*4]",
+   "Unmanaged memory load: [v85 @ rcx_v4+467A7C+v21 @ rsi_v1 (Reception.Data.DanaPose)*4]"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 6,
+   "uninit_guard": 20,
+   "throw_nre_artifact": 11,
+   "default_literal": 0,
+   "uninitialized_default": 0
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 6,
+   "uninit_guard": 20,
+   "throw_nre_artifact": 11,
+   "default_literal": 0,
+   "uninitialized_default": 0
+  },
+  "notes_ref": 26,
+  "notes_cand": 0,
+  "il_notes": 26,
+  "hypothesis_tags": 0
+ },
+ "Reception/Controllers/TouchRefuseCoverRules.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\Reception\\Controllers\\TouchRefuseCoverRules.cs",
+  "rel": "Reception/Controllers/TouchRefuseCoverRules.cs",
+  "string_literals_cand": 22,
+  "strings_in_cand_not_in_ilspy_ref": [
+   "newobj NullReferenceException; ret",
+   "tuple == 0 || tuple == -1",
+   "tuple == 0/-1"
+  ],
+  "strings_in_cand_not_in_IL": [
+   "newobj NullReferenceException; ret",
+   "tuple == 0 || tuple == -1",
+   "tuple == 0/-1",
+   "tuple >> 32"
+  ],
+  "strings_in_ref_dropped_by_cand": [
+   "Indirect jump: v111 @ rcx_v50 (should have been resolved before IL gen)",
+   "Indirect jump: v87 @ rcx_v7 (should have been resolved before IL gen)",
+   "Unmanaged memory load: [1829A6BA5]",
+   "Unmanaged memory load: [1829A6BA6]",
+   "Unmanaged memory load: [1829A6BA7]",
+   "Unmanaged memory load: [1829A6BA8]",
+   "Unmanaged memory load: [v103 @ rdx_v30+49DBFC+cat @ r8 (Reception.Data.TouchCategory)*4]",
+   "Unmanaged memory load: [v79 @ rdx_v5+49D5B0+cat @ rdx (Reception.Data.TouchCategory)*4]"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 4,
+   "uninit_guard": 6,
+   "throw_nre_artifact": 3,
+   "default_literal": 0,
+   "uninitialized_default": 0
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 0,
+   "default_literal": 0,
+   "uninitialized_default": 0
+  },
+  "notes_ref": 11,
+  "notes_cand": 0,
+  "il_notes": 11,
+  "hypothesis_tags": 1
+ },
+ "Reception/Utils/GuestDebugUI.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\Reception\\Utils\\GuestDebugUI.cs",
+  "rel": "Reception/Utils/GuestDebugUI.cs",
+  "string_literals_cand": 24,
+  "strings_in_cand_not_in_ilspy_ref": [],
+  "strings_in_cand_not_in_IL": [
+   "--- Slot {arg} ---",
+   "1-{arg4}",
+   "1-{arg5}",
+   "Gender: {arg2} / Step: {arg3}"
+  ],
+  "strings_in_ref_dropped_by_cand": [
+   "Method not found @180002D70",
+   "Method not found @18101C140",
+   "Unknown call target operand: \\\"il2cpp_value_box\\\""
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 3,
+   "default_literal": 11,
+   "uninitialized_default": 11
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 2,
+   "default_literal": 7,
+   "uninitialized_default": 7
+  },
+  "notes_ref": 5,
+  "notes_cand": 0,
+  "il_notes": 6,
+  "hypothesis_tags": 0
+ },
+ "WRMY/Lobby/LobbyEasterEggs.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\WRMY\\Lobby\\LobbyEasterEggs.cs",
+  "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+  "string_literals_cand": 25,
+  "strings_in_cand_not_in_ilspy_ref": [
+   "LobbyProps/lamp_outline",
+   "PotOutline",
+   "ldloc 0; ret"
+  ],
+  "strings_in_cand_not_in_IL": [
+   "Lobby background without the tree (shown while the broken pot is cleaned away)",
+   "LobbyProps/lamp_outline",
+   "Played when Dana starts cleaning up the broken pot (her talk closes, the screen goes dark)",
+   "Played when the flower pot breaks",
+   "Played when the flower pot wobbles (not when it breaks)",
+   "Played when the lamp flickers",
+   "PotOutline",
+   "ldloc 0; ret"
+  ],
+  "strings_in_ref_dropped_by_cand": [
+   "Indirect call: v295.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+   "Indirect jump: v144 @ rax_v13 (System.IntPtr) (should have been resolved before IL gen)",
+   "Invalid instruction: 207 Invalid \\\"Jump target not found in method: 0x1804DC870\\\"",
+   "Method not found @18032B9C0",
+   "Method not found @18032B9E0",
+   "Method not found @18032C370",
+   "Method not found @18032C750",
+   "Method not found @1803B1560",
+   "Unmanaged memory load: [181F45490]",
+   "Unmanaged memory load: [181F45560]",
+   "Unmanaged memory load: [181F45590]",
+   "Unmanaged memory load: [returnVal1 @ rax_v3 (System.Int32)+18]",
+   "Unmanaged memory load: [returnVal1 @ rax_v3 (System.Int32)+1C]",
+   "Unmanaged memory load: [returnVal1 @ rax_v3 (System.Int32)+20]",
+   "Unmanaged memory load: [v104 @ rbx_v3 (UnityEngine.Object)+3A]",
+   "Unmanaged memory load: [v131 @ rdx_v17 (Il2CppClass<System.Type[]>)+40]",
+   "Unmanaged memory load: [v150 @ rdi_v5 (UnityEngine.Object)+48]",
+   "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+28]",
+   "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+70]",
+   "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.MonoBehaviour)+A0]",
+   "Unmanaged memory load: [v36 @ rax_v4 (Il2CppClass<WRMY.Lobby.LobbyEasterEggs>)+B8]",
+   "Unmanaged memory load: [v43 @ rbx_v1 (UnityEngine.Object)+48]"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 0,
+   "uninit_guard": 1,
+   "throw_nre_artifact": 10,
+   "default_literal": 22,
+   "uninitialized_default": 22
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 0,
+   "default_literal": 0,
+   "uninitialized_default": 0
+  },
+  "notes_ref": 34,
+  "notes_cand": 0,
+  "il_notes": 48,
+  "hypothesis_tags": 2
+ },
+ "WRMY/Lobby/MapClickGuard.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\WRMY\\Lobby\\MapClickGuard.cs",
+  "rel": "WRMY/Lobby/MapClickGuard.cs",
+  "string_literals_cand": 3,
+  "strings_in_cand_not_in_ilspy_ref": [
+   "Method not found at 0x1803EDEC0"
+  ],
+  "strings_in_cand_not_in_IL": [
+   "Method not found at 0x1803EDEC0"
+  ],
+  "strings_in_ref_dropped_by_cand": [
+   "Indirect jump: v98 @ rax_v5 (should have been resolved before IL gen)",
+   "Method not found @18032B9C0",
+   "Method not found @18032B9E0",
+   "Method not found @18032C370",
+   "Method not found @1803EDEC0",
+   "Unmanaged memory load: [v114 @ r8_v1 (Il2CppClass<WRMY.Lobby.MapHitArea>)+2C8]",
+   "Unmanaged memory load: [v114 @ r8_v1 (Il2CppClass<WRMY.Lobby.MapHitArea>)+2D0]",
+   "Unmanaged memory load: [v590 @ rdx_v44 (Il2CppClass<System.Type[]>)+40]",
+   "Unmanaged memory load: [v679 @ rdx_v42 (Il2CppClass<System.Type[]>)+40]"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 2,
+   "default_literal": 9,
+   "uninitialized_default": 9
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 0,
+   "throw_nre_artifact": 2,
+   "default_literal": 0,
+   "uninitialized_default": 0
+  },
+  "notes_ref": 13,
+  "notes_cand": 0,
+  "il_notes": 15,
+  "hypothesis_tags": 6
+ },
+ "WRMY/Lobby/MeasureBody.cs": {
+  "override": "C:\\dgps4-a56\\work\\tam23\\a54_candidates\\WRMY\\Lobby\\MeasureBody.cs",
+  "rel": "WRMY/Lobby/MeasureBody.cs",
+  "string_literals_cand": 1,
+  "strings_in_cand_not_in_ilspy_ref": [],
+  "strings_in_cand_not_in_IL": [],
+  "strings_in_ref_dropped_by_cand": [
+   "Unmanaged memory load: [181F44A70]",
+   "Unmanaged memory load: [181F44BAC]",
+   "Unmanaged memory load: [181F455CC]",
+   "Unmanaged memory load: [181F457F0]",
+   "Unmanaged memory load: [181F457FC]",
+   "Unmanaged memory load: [181F45804]",
+   "Unmanaged memory load: [1829A6FDB]"
+  ],
+  "artifact_counts_ref": {
+   "lost_switch_const": 0,
+   "uninit_guard": 1,
+   "throw_nre_artifact": 2,
+   "default_literal": 1,
+   "uninitialized_default": 1
+  },
+  "artifact_counts_cand": {
+   "lost_switch_const": 0,
+   "uninit_guard": 1,
+   "throw_nre_artifact": 2,
+   "default_literal": 1,
+   "uninitialized_default": 1
+  },
+  "notes_ref": 23,
+  "notes_cand": 0,
+  "il_notes": 24,
+  "hypothesis_tags": 0
+ }
+}
