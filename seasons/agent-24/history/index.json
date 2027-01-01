@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-24",
   "branch": "agent-24/session-log",
-  "latest": "20270101T092703Z-sesd2f79",
-  "updated_at": "2027-01-01T09:27:07Z",
+  "latest": "20270101T102246Z-sesd2f60",
+  "updated_at": "2027-01-01T10:22:48Z",
   "seasons": [
     {
       "id": "20261231T134206Z-sesd33aa",
@@ -242,6 +242,20 @@
       "json": "history/20270101T092703Z-sesd2f79.json",
       "md_bytes": 316235,
       "json_bytes": 340469
+    },
+    {
+      "id": "20270101T102246Z-sesd2f60",
+      "archived_at": "2027-01-01T10:22:46Z",
+      "session_id": "ses_d2f60822bffeMF2lDqiNDiNaxE",
+      "title": "fix12e P03-C wiring parity gates",
+      "reason": "task_complete:fix12e",
+      "run_id": "53119357368",
+      "session_updated": "2027-01-01T10:21:33Z",
+      "message_count": 105,
+      "md": "history/20270101T102246Z-sesd2f60.md",
+      "json": "history/20270101T102246Z-sesd2f60.json",
+      "md_bytes": 683851,
+      "json_bytes": 723836
     }
   ]
 }
