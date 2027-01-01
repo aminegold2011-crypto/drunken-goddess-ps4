@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-46",
   "branch": "agent-46/session-log",
-  "latest": "20270101T094716Z-sesd2f7a",
-  "updated_at": "2027-01-01T09:47:18Z",
+  "latest": "20270101T105352Z-sesd2f48",
+  "updated_at": "2027-01-01T10:53:54Z",
   "seasons": [
     {
       "id": "20261231T133722Z-sesd33ae",
@@ -228,6 +228,20 @@
       "json": "history/20270101T094716Z-sesd2f7a.json",
       "md_bytes": 1534090,
       "json_bytes": 1616205
+    },
+    {
+      "id": "20270101T105352Z-sesd2f48",
+      "archived_at": "2027-01-01T10:53:52Z",
+      "session_id": "ses_d2f488ba9ffeuO21nEaeLsZMVo",
+      "title": "fix12 helper integration and crash",
+      "reason": "task_complete:fix12",
+      "run_id": "53121619831",
+      "session_updated": "2027-01-01T10:49:55Z",
+      "message_count": 165,
+      "md": "history/20270101T105352Z-sesd2f48.md",
+      "json": "history/20270101T105352Z-sesd2f48.json",
+      "md_bytes": 1046121,
+      "json_bytes": 1117135
     }
   ]
 }
