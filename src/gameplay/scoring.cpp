@@ -1954,6 +1954,10 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
     out.hide_coin_ui_count = 2; // HideCoinUI export 35 @exec 20 + export 36 @exec 41
+    // Original top-level order: HideCoinUI @20, HideOverkillBonus @21,
+    // HideCoinUI @41, ShowLevelUp @44, StartSearchMode @46. The second
+    // occurrence therefore follows HideOverkillBonus.
+    out.hide_coin_ui_after_overkill_count = 1;
     out.runs_show_overkill_bonus = true;
     out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
