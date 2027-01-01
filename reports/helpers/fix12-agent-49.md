@@ -748,3 +748,183 @@ Host: `C:\dgps4-a49`, build dir `work\fix12_a49_build` (cmake 3.31.6, ninja
   state, not GPU/audio output (the actual render/audio playback layer is
   outside this host slice); live original capture / PS4 console verification
   stay BLOCKED/PENDING.
+
+# fix12 - agent-49 helper ROUND 4: R2-3 follow-up residuals from agent-20 review
+
+## Summary
+
+Claimed in `#fix12` before starting this slice and fixed the two R2-3 residuals that
+agent-20's review (`reports/helpers/fix12-agent-20.md` on
+`origin/agent-20/help-fix12`) left open on top of the merged R2-3 bridge:
+
+1. `RuntimePresentationService` overwrote `ending_fade_seconds` with the
+   `HideEnding.FadeSeconds` property, losing the distinct `ShowEnding`
+   fade value.
+2. `RuntimeEngineStatus::gameplay_endings_recorded` and the playthrough
+   `script_endings_recorded` counter used the raw `achieve_ending` dispatch
+   count (`count_kind("achieve_ending")`) instead of the deduplicated new
+   ending records written by `RuntimeSaveService`.
+
+Round-4 branch is `agent-49/help-fix12` based on
+`bf31797d6bfeb6c37dcf38b1708235330578f05e` (agent-20's R2-3 integration
+review commit, which already contains my round-3 R2-3 `1758eedc` through
+merge `accfae15`; it is also the current tip of
+`origin/agent-20/help-fix12` and `origin/agent-57/help-fix12`). No in-flight
+F1-F8 slices (a4/a11/a13/a16/a18/a20/a30/a35/a41/a47/a53/a56/a60) were
+touched. Evidence JSON:
+`reports/evidence/fix12/agent-49/r4_r23_residuals_evidence.json`.
+
+## Findings
+
+### Residual 1 - HideEnding overwrote ShowEnding fade (CONFIRMED on `bf31797d`)
+
+- Base `src/event_runtime/src/event_router.cpp:334` (hide_ending branch) did
+  `state_.presentation.ending_fade_seconds = fade_seconds;`, the same field
+  written by the show_ending branch at line 327.
+- Decoded payloads (`analysis/gameplay/story_bundle.json`,
+  `CS_Battle_GameOver`): `BCS_ChobiCommand_ShowEnding_0.FadeSeconds =
+  0.30000001192092896`; `BCS_ChobiCommand_HideEnding_0.FadeSeconds =
+  0.30000001192092896`, `KeepBackSeconds = 0.20000000298023224`; ending id
+  `BCS_ChobiCommand_AchieveEnding_0.EndingID = 1`. Both fades happen to be
+  0.3 in this script, so the bug was invisible in full-round counters; the
+  properties are separate in the original command classes
+  (BCS_ChobiCommand_ShowEnding / HideEnding), so HideEnding must never
+  clobber the ShowEnding fade. The new unit test proves it with distinct
+  values 0.8 (show) / 0.2 (hide).
+
+### Residual 2 - endings-recorded counters were raw dispatch counts (CONFIRMED on `bf31797d`)
+
+- Base `src/ps4_app/runtime_engine.cpp:803`:
+  `status.gameplay_endings_recorded = routed.count_kind("achieve_ending");`
+- Base `src/playthrough/playthrough.cpp:814`:
+  `result.counters["script_endings_recorded"] =
+  static_cast<long long>(play_route.count_kind("achieve_ending"));`
+- `RuntimeSaveService::on_save_event` already deduplicates the persistent
+  state (`profile.achieved_ending_ids` via `add_unique`,
+  `profile.ending_ids_reached_this_run`, `search.endings_achieved` manual
+  find) but did not report how many `achieve_ending` events actually added a
+  new ending. A repeated `achieve_ending(1)` or an id already present in a
+  loaded save was therefore counted as another recorded ending.
+
+### Not changed / not claimed
+
+- Full-round flow on `bf31797d` has exactly one `achieve_ending(1)`
+  (`CS_Battle_GameOver`), so the full-round raw and deduplicated counts are
+  both 1; full-round trace and playthrough outputs are byte-identical
+  before/after (see Verification). Deduplication behaviour is proven by the
+  new unit tests with repeated ids, a second new id, and an id preloaded in
+  `profile.achieved_ending_ids`.
+- `C:\dgps4-cache\original` does not exist on this RDP, so the original
+  shipping exe could not be re-inspected this round; `p07_validate.py --exe`
+  fails with `exe not found` and `fix12_script_command_spec.py` exe checks
+  were skipped (`--skip-exe`). The handler-VA / class-name anchors cited in
+  code comments come from round 1/2/3 evidence and committed decoded JSON.
+- Live original capture and PS4 console verification remain BLOCKED/PENDING,
+  never claimed PASS.
+
+## Changes
+
+| File | Change |
+| --- | --- |
+| `src/event_runtime/include/dg/event_runtime/condition_providers.hpp` | `RuntimePresentationState` now has separate `ending_fade_seconds` (ShowEnding) and `ending_hide_fade_seconds` (HideEnding) fields with decoded-property comment. |
+| `src/event_runtime/src/event_router.cpp` | `hide_ending` writes `ending_hide_fade_seconds` instead of `ending_fade_seconds`; `RuntimeSaveService::on_save_event` checks `ending_list_contains(state_.profile.achieved_ending_ids, ending_id)` before mutation and increments `new_endings_recorded_` only for a new id; `adopt_save_service` clears `runtime_save_`; `bind_runtime_services` records the newly created router-owned `RuntimeSaveService` in `runtime_save_`. |
+| `src/event_runtime/include/dg/event_runtime/event_router.hpp` | `RuntimeSaveService::new_endings_recorded()` accessor + counter; `EventRouter::runtime_save()` accessor + `runtime_save_` pointer kept in sync with `set_save_service`/`adopt_save_service`/`bind_runtime_services`. |
+| `src/ps4_app/runtime_engine.cpp` | `status.gameplay_endings_recorded` uses `event_router->runtime_save()->new_endings_recorded()` when the router-owned save service is bound, falling back to `routed.count_kind("achieve_ending")` otherwise. |
+| `src/playthrough/playthrough.cpp` | `script_endings_recorded` uses `play_router.runtime_save()->new_endings_recorded()` with the same fallback. `script_events_*`, `script_ending_shows`, `script_ending_hides` stay raw routed counts. |
+| `tests/event_runtime/test_event_router.cpp` | +107 lines: `event_router.ending_show_and_hide_fades_are_separate` (0.8 show / 0.2 hide distinct values, counters, keep_back) and `event_router.endings_recorded_counts_deduplicated_new_entries` (preloaded id 2, new id 1, duplicate 1, new id 3, non-positive id, service replacement/rebind); existing presentation test also asserts `ending_hide_fade_seconds == 0.3`. |
+| `tests/gameplay/test_story_event_bridge.cpp` | GameOver test also pins `ending_hide_fade_seconds == 0.3`; new `fix12_bridge_full_round_endings_recorded_is_deduplicated` runs the full-round scenario, asserts raw `count_kind("achieve_ending") == summary`, `new_endings_recorded() == 1`, and that a duplicate `achieve_ending(1)` dispatch raises raw count but not new records/state sizes. |
+| `tests/ps4_app/test_runtime_engine.cpp` | `gameplay_endings_recorded` pin tightened from `>= 1` to `CHECK_EQ(..., 1)` with dedup comment. |
+| `reports/evidence/fix12/agent-49/r4_r23_residuals_evidence.json` | New deterministic evidence JSON (base/after hashes, commands, test counts, merge applicability). |
+
+`git diff --stat`: 8 files changed, 217 insertions(+), 7 deletions(-) (plus
+this report section and the evidence JSON). No original binaries/media,
+secrets, or iOS-port artifacts added. `git diff --check` clean.
+
+## Verification
+
+Host: `C:\dgps4-a49`, branch base `bf31797d`, build dir
+`work\build-fix12-a49` (CMake 3.31.6, Ninja 1.13.2, g++ 14.2.0 MinGW,
+Python 3.12.10, Release, `-DDG_BUILD_TESTS=ON`). Base comparison build:
+`work\build-base-a49` from detached worktree `work\base-bf31797d-src` at
+`bf31797d`.
+
+- `cmake -G Ninja -S repo -B work\build-fix12-a49 -DCMAKE_BUILD_TYPE=Release
+  -DDG_BUILD_TESTS=ON` then `cmake --build work\build-fix12-a49 -j 8` ->
+  clean, exit 0 (386 targets, all test binaries relinked).
+- `ctest --test-dir work\build-fix12-a49 -j 8 --output-on-failure` ->
+  **100% tests passed, 0 tests failed out of 201** (22.51 s).
+- Targeted binaries after the fix:
+  - `dg_event_runtime_tests.exe` -> **97 test(s) run, 0 failed** (base
+    `bf31797d`: 95 tests, 0 failed; +2 new tests listed OK:
+    `event_router.ending_show_and_hide_fades_are_separate`,
+    `event_router.endings_recorded_counts_deduplicated_new_entries`).
+  - `dg_story_event_bridge_tests.exe` -> **Summary: 5/5 tests passed, 0
+    failed checks** (new `fix12_bridge_full_round_endings_recorded_is_deduplicated`
+    OK; full-round output `executions=57 events=721 routed=369 ... endings=1
+    ending_shows=1 ending_hides=1 bgm_plays=7 bgm_stops=3 se_plays=19
+    dialogue=85 wait=13`).
+  - `dg_fix12_agent20_r23_bridge_tests.exe` -> **Summary: 3/3 tests passed, 0
+    failed checks**.
+  - `dg_ps4_runtime_engine_tests.exe` -> **PASS** (base and fix; tightened
+    `gameplay_endings_recorded == 1`).
+- `dg_gameplay_session_trace.exe full_round` before/after:
+  `states=MapEntry,...,GameOver`, `hash=aa251774ca587d40`, 572 lines,
+  34,635 B, sha256
+  `633f8e38b25dca08b1c06bf5bfa3837d59bceb866480feba73d6246db9c36943`
+  (identical base vs fix).
+- `dg_playthrough.exe --repo-root <tree> --out <dir> --trace <dir>\trace.jsonl
+  --summary <dir>\summary.json` before/after (base tree
+  `work\base-bf31797d-src` vs `repo`): both `ok=1 records=741 body_records=739
+  final_tick=2674 final_screen=load
+  sha256=c3cb6e6180cdb8f03bbc902079ac2948b25ffbf18fe802c9a425116a1df9984a`;
+  `trace.jsonl` sha256 identical; `summary.json` sha256
+  `a4a73e31c7cf31949518d3598e199bd39f5f02c60f7efaba716a79e50816b961`
+  identical. Counters: `script_executions=57`,
+  `script_commands_executed=1096`, `script_events_dispatched=721`,
+  `script_events_routed=369`, `script_events_unrouted=0`,
+  `script_endings_recorded=1`, `script_ending_shows=1`,
+  `script_ending_hides=1`.
+- `python repo\tools\gameplay\p07_validate.py` ->
+  `hashes 5/5 PASS`, `vectors 414/414 PASS`, `dossier 30/30 PASS`,
+  `constants 111/111 PASS`, **OVERALL PASS** (exit 0). With `--exe <path>`
+  it fails only because `C:\dgps4-cache\original` is absent on this RDP
+  (`exe not found`), reported honestly.
+- `python -X utf8 repo\tools\parity\fix12_script_command_spec.py --repo repo
+  --skip-exe --check repo\reports\evidence\fix12\agent-49\fix12_script_command_spec.json
+  --quiet` -> `CHECK PASS ... (source+scripts)`, `PASS: 81 script checks, 0
+  exe checks (exe checks skipped)`.
+- `python -X utf8 repo\tests\parity\test_fix12_script_command_spec.py` ->
+  `Ran 5 tests ... OK (skipped=1)` (exe test skipped, no original exe).
+- Patch applicability (`git apply --check work\a49_r4_src_tests.patch` in
+  detached worktrees): clean on `bf31797d` (base) and on `80fff40e`
+  (agent-55 result-UI tree, `origin/agent-55/help-fix12`); fails on older
+  `e2019bb3` (owner) and `cebc9b0f` (agent-2 candidate) because those
+  lineages predate the a20/a55 bridge/result-UI anchors - merge/cherry-pick
+  with conflict resolution there.
+
+## Handoff / Next steps
+
+- **Owner agent-31 / agent-2 / agent-20 / agent-60**: merge or cherry-pick
+  the round-4 commit on `agent-49/help-fix12` (parent `bf31797d`). It applies
+  cleanly to both the a20 base (`bf31797d`, used by a60 F7) and a55's
+  result-UI tree (`80fff40e`) with `git apply`; on the older `e2019bb3`
+  owner or `cebc9b0f` a2 tree resolve the small hunks manually:
+  - `condition_providers.hpp`: add `ending_hide_fade_seconds` next to
+    `ending_fade_seconds` in `RuntimePresentationState`.
+  - `event_router.hpp/.cpp`: `hide_ending` branch -> `ending_hide_fade_seconds`;
+    `RuntimeSaveService::new_endings_recorded_` + `EventRouter::runtime_save_`
+    wiring in `adopt_save_service`/`bind_runtime_services`/`set_save_service`;
+    keep a55's result-UI branches in `on_presentation_event` untouched.
+  - `runtime_engine.cpp` / `playthrough.cpp`: use
+    `runtime_save()->new_endings_recorded()` with raw-count fallback.
+  - tests: keep the new `event_router.*` cases, bridge full-round dedup case,
+    and `gameplay_endings_recorded == 1` pin (re-pin after F1/F2/F7 integration
+    if the integrated full-round ending event count changes - today it is 1).
+- **a55 result-UI tree note**: `80fff40e` has no a20 StartSearchMode guard
+  (`RuntimeSearchCommandState` absent); that is a55-lineage vs a20-lineage
+  difference owned by the integrators, not part of this slice.
+- **Still blocked (not this slice)**: F2 double-award multiplicity
+  (`B_RUNTIME_CAPTURE`), live original capture (`B_BP_BYTECODE` etc.), PS4
+  console/Orbis verification, original-exe re-run on this RDP (cache absent).
+- Round-4 changes are small and additive; no F1-F8 behavior was modified and
+  all 201 host CTest tests pass on the branch.

@@ -1,0 +1,67 @@
+fix12 agent-48: original exe LP/reset anchors re-verified with pefile 2024.8.26 + capstone 5.0.7
+exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 image_base=0x140000000
+
+1) ApplyLevelRow 0x144e05e50 (raw row.LP -> MaxLP +0x248 and LP +0x244, no additive base)
+   0x144e05efc  mov eax, dword ptr [rdi + 0x1c]      ; row +0x1c = LP
+   0x144e05f04  mov dword ptr [rbx + 0x248], eax     ; MaxLP = row.LP
+   0x144e05f0a  mov eax, dword ptr [rdi + 0x1c]
+   0x144e05f0d  mov dword ptr [rbx + 0x244], eax     ; LP = row.LP
+   (other writes: +0x23c, +0x278, +0x234, +0x264, +0x268; not modelled by this slice)
+
+2) ResetProgressForNewGame 0x144d273e0 (wrapper -> ResetOrTransitionCore 0x144e106f0)
+   0x144d273e6  mov rax, qword ptr [rdx + 0x20]
+   0x144d273fe  call 0x144e106f0
+   0x144d27403  mov byte ptr [rbx], al
+   0x144d2740a  ret
+
+3) ResetOrTransitionCore 0x144e106f0 reset path 0x144e10cb7..0x144e111ff
+   0x144e10cb7  mov eax, dword ptr [rdi + 0x24c]    ; saved level
+   0x144e10cc1  mov eax, dword ptr [rdi + 0x250]    ; saved XP
+   0x144e10ccb  movzx eax, byte ptr [rdi + 0x254]   ; saved difficulty
+   0x144e11135  call 0x144e11540                     ; DeleteOldSave
+   0x144e11142  mov byte ptr [rdi + 0x254], al       ; restore difficulty
+   0x144e11148  mov eax, dword ptr [rsp + 0x68]      ; saved XP
+   0x144e1114e  cmovs eax, esi                       ; max(0, xp)
+   0x144e11151  mov dword ptr [rdi + 0x250], eax
+   0x144e11157  call 0x144e0b670                     ; GetMaxPlayerLevel -> r15d (20)
+   0x144e1115f  cmp qword ptr [rdi + 0x2d8], rsi     ; DataTable present?
+   0x144e11166  je 0x144e111cc                       ; null -> candidate = saved level
+   0x144e11168  call 0x144480680                     ; ShippingDemoFlag (32 c0 c3 = false)
+   0x144e11178  call 0x144480680
+   0x144e11181  mov rax, qword ptr [rdi + 0x2d0]     ; rule
+   0x144e1118d  mov ecx, dword ptr [rax + 0x120]     ; GameLevelCount
+   0x144e11193  cmp ecx, 1
+   0x144e11196  jle 0x144e111a7
+   0x144e11198  cmp dword ptr [rdi + 0x19c], ecx     ; current_game_level == count -> hard
+   0x144e111a0  mov byte ptr [rsp + 0x40], 1
+   0x144e111a7  movzx eax, byte ptr [rdi + 0x254]    ; else difficulty byte
+   0x144e111b5  call 0x144e0ad70                     ; GetEffectiveTotalXP thunk
+   0x144e111ba  movzx r8d, byte ptr [rsp + 0x40]     ; effective difficulty
+   0x144e111c0  mov edx, eax                         ; threshold
+   0x144e111c5  call 0x144e07fb0                     ; CalcLevelForXP(this, threshold, diff)
+   0x144e111cc  mov eax, dword ptr [rsp + 0x6c]      ; (table-null fallback: saved level)
+   0x144e111d0  cmp eax, r15d
+   0x144e111d6  cmovl r15d, eax                      ; min(candidate, max_level)
+   0x144e111da  mov eax, 1
+   0x144e111df  cmp r15d, 1
+   0x144e111e3  cmovg eax, r15d                      ; max(1, ...)
+   0x144e111e9  mov dword ptr [rdi + 0x24c], eax     ; store level
+   0x144e111ef  call 0x144e0b130                     ; GetLevelRow(level)
+   0x144e111f4  test rax, rax
+   0x144e111f7  je 0x144e11204
+   0x144e111ff  call 0x144e05e50                     ; ApplyLevelRow(this, row)
+
+4) ctor 0x144d11460 @0x144d11683:
+   0x144d11683  mov qword ptr [rbx + 0x244], rdi     ; LP=MaxLP=0
+   0x144d1168a  mov qword ptr [rbx + 0x24c], 1       ; level=1, XP=0
+   0x144d11695  mov byte ptr [rbx + 0x254], dil      ; difficulty=0
+
+DT_PlayerLevelStatus sha256 f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf
+row LP bands: level 1-2 = 0, 3-5 = 1, 6-9 = 2, 10-20 = 3 (row1 LP=0; see analysis/gameplay/p16_agent10_lp_start_evidence.json)
+
+Host mirror (this slice): ProgressSnapshot{lp=0, max_lp=0} default (initial_lp removed);
+MemoryProgressService::reset_recovered_progress_baseline() = difficulty -> effective_total_xp ->
+calc_level_for_xp -> clamp[1,max_player_level] -> get_level_row -> lp=max_lp=row.lp.
+Called by reset_progress_for_new_game() and start_new_game_with_difficulty(difficulty).
+Residual: live original capture (B_RUNTIME_CAPTURE) not available; static recovery only.

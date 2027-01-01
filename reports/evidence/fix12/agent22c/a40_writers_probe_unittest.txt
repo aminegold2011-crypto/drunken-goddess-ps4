@@ -1,0 +1,15 @@
+test_byte_anchors_present_for_all_writer_sites (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_byte_anchors_present_for_all_writer_sites) ... ok
+test_capstone_writer_audit_write_lists (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_capstone_writer_audit_write_lists) ... ok
+test_evidence_schema_pins_and_check_totals (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_evidence_schema_pins_and_check_totals) ... ok
+test_full_exe_check_when_original_available (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_full_exe_check_when_original_available) ... skipped 'original shipping exe not present (set DG_ORIGINAL_EXE or run bin/ps4-fetch.py ensure)'
+test_named_rdata_entries_and_thunks (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_named_rdata_entries_and_thunks) ... ok
+test_offline_check_without_exe (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_offline_check_without_exe) ... ok
+test_post_reset_outcome_table (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_post_reset_outcome_table) ... ok
+test_skip_exe_generation_is_deterministic (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_skip_exe_generation_is_deterministic) ... ok
+test_writer_sites_3f0_only_writer_and_decoys (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_writer_sites_3f0_only_writer_and_decoys) ... ok
+test_xrefs_and_pdata_chunks (tests.parity.test_fix12_agent40_retry_writers_probe.Fix12RetryWritersProbeTests.test_xrefs_and_pdata_chunks) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.236s
+
+OK (skipped=1)

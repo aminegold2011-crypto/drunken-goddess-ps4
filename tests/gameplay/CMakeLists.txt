@@ -102,7 +102,7 @@ add_executable(dg_scoring_tests
 target_include_directories(dg_scoring_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_scoring_tests PRIVATE dg_scoring dg_warnings)
 
-# p16/p07 recovered scoring runtime 414-vector conformance test.
+# p16/p07 recovered scoring runtime 476-vector conformance test.
 add_executable(dg_scoring_recovered_tests
   test_scoring_recovered_vectors.cpp)
 target_include_directories(dg_scoring_recovered_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
@@ -157,7 +157,8 @@ if(TARGET dg_gameplay_session)
     test_main_game_session_flow.cpp
     test_main_game_session_results.cpp
     test_main_game_session_scenario.cpp
-    test_story_script_runner.cpp)
+    test_story_script_runner.cpp
+    test_retry_save_state.cpp)
   target_include_directories(dg_gameplay_session_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
   target_compile_definitions(dg_gameplay_session_tests PRIVATE
     "DG_R15_STATE_MACHINE_JSON=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/state_machine.json\""
@@ -165,6 +166,7 @@ if(TARGET dg_gameplay_session)
   target_link_libraries(dg_gameplay_session_tests PRIVATE
     dg_gameplay_session
     dg_gameplay_data
+    dg_scoring_ui
     dg_warnings)
 
   # fix12 R2-3: decoded EventScript event bridge over StoryScriptRunner ->
@@ -193,6 +195,20 @@ if(TARGET dg_gameplay_session)
     dg_gameplay_session
     dg_event_runtime
     dg_native_script_effects
+    dg_warnings)
+
+  # fix12 helper agent-12: decoded result-script bar-board state tests
+  # (TiltBoard Reset=false/true state machine per exe 0x144e428b0/0x144e42f40,
+  # RemoveAllGlasses 0x144d6d3d0, CS_Battle_Win / CS_EVENT_010_00 / full round).
+  add_executable(dg_fix12_agent12_board_state_tests
+    test_fix12_agent12_board_state.cpp)
+  target_include_directories(dg_fix12_agent12_board_state_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_compile_definitions(dg_fix12_agent12_board_state_tests PRIVATE
+    "DG_STORY_BUNDLE_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/story_bundle.json\"")
+  target_link_libraries(dg_fix12_agent12_board_state_tests PRIVATE
+    dg_gameplay_session
+    dg_event_runtime
     dg_warnings)
 endif()
 
@@ -428,6 +444,22 @@ if(NOT DG_TARGET_PS4)
       WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
     set_tests_properties(gameplay.p16_agent20_p89_search_trace PROPERTIES
       ENVIRONMENT "PYTHONUTF8=1")
+    add_test(NAME parity.fix12_agent43_cpp_exe_scoring_conformance
+      COMMAND "${Python3_EXECUTABLE}" -m unittest
+        tests.parity.test_fix12_agent43_cpp_exe_scoring_conformance
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+    set_tests_properties(parity.fix12_agent43_cpp_exe_scoring_conformance PROPERTIES
+      ENVIRONMENT "PYTHONUTF8=1")
+    if(TARGET dg_p16_agent5_scoring_conformance)
+      add_test(NAME parity.fix12_agent43_cpp_exe_scoring_e2e
+        COMMAND "${Python3_EXECUTABLE}"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py"
+          --probe-results "${CMAKE_CURRENT_SOURCE_DIR}/../../reports/evidence/fix12/agent43/cpp_probe43_results.json"
+          --harness "$<TARGET_FILE:dg_p16_agent5_scoring_conformance>"
+          --out "${CMAKE_CURRENT_BINARY_DIR}/fix12_agent43_cpp_exe_e2e.json")
+      set_tests_properties(parity.fix12_agent43_cpp_exe_scoring_e2e PROPERTIES
+        ENVIRONMENT "PYTHONUTF8=1")
+    endif()
   endif()
   if(TARGET dg_p16_agent32_fam_conformance)
     add_test(NAME gameplay.p16_agent32_fam_exe_conformance
@@ -443,6 +475,10 @@ if(NOT DG_TARGET_PS4)
   if(TARGET dg_fix12_agent20_r23_bridge_tests)
     add_test(NAME gameplay.fix12_agent20_r23_bridge
       COMMAND dg_fix12_agent20_r23_bridge_tests)
+  endif()
+  if(TARGET dg_fix12_agent12_board_state_tests)
+    add_test(NAME gameplay.fix12_agent12_board_state
+      COMMAND dg_fix12_agent12_board_state_tests)
   endif()
   if(TARGET dg_p16_agent12_fam_session_test)
     add_test(NAME gameplay.p16_agent12_fam_session

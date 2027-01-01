@@ -776,51 +776,39 @@ def build_search_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
             "win_count": challenge_player["win_count"],
         },
     )
-    advanced_ch = m.advance_challenge_rounds(
-        challenge_player, challenge_data, 5, 400
-    )
-    counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-    b.event(
-        "search.advance_challenge",
-        {
-            "case": "skip_5",
-            "ok": advanced_ch["ok"],
-            "reason": "",
-            "coins": advanced_ch["coins"],
-            "win_count": advanced_ch["win_count"],
-            "touched_41a": challenge_player["touched_41a"],
-        },
-    )
-    b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
-    b.score(
-        "challenge_win_count",
-        challenge_player["win_count"],
-        delta=5,
-        reason="challenge_skip_5",
-    )
-    b.next_tick()
-    advanced_ch = m.advance_challenge_rounds(
-        challenge_player, challenge_data, 5, 400
-    )
-    counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
-    b.event(
-        "search.advance_challenge",
-        {
-            "case": "skip_5_second",
-            "ok": advanced_ch["ok"],
-            "reason": "",
-            "coins": advanced_ch["coins"],
-            "win_count": advanced_ch["win_count"],
-            "touched_41a": challenge_player["touched_41a"],
-        },
-    )
-    b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
-    b.score(
-        "challenge_win_count",
-        challenge_player["win_count"],
-        delta=5,
-        reason="challenge_skip_5",
-    )
+    for case_id in ("skip_5", "skip_5_second"):
+        if case_id == "skip_5_second":
+            b.next_tick()
+        before_coins = challenge_player["coins"]
+        before_win = challenge_player["win_count"]
+        advanced_ch = m.advance_challenge_rounds(
+            challenge_player, challenge_data, 5, 400
+        )
+        counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
+        b.event(
+            "search.advance_challenge",
+            {
+                "case": case_id,
+                "ok": advanced_ch["ok"],
+                "reason": advanced_ch.get("reason", ""),
+                "coins": challenge_player["coins"],
+                "win_count": challenge_player["win_count"],
+                "touched_41a": challenge_player.get("touched_41a", 0),
+            },
+        )
+        if advanced_ch["ok"]:
+            b.score(
+                "coin",
+                challenge_player["coins"],
+                delta=challenge_player["coins"] - before_coins,
+                reason="challenge_skip_5",
+            )
+            b.score(
+                "challenge_win_count",
+                challenge_player["win_count"],
+                delta=challenge_player["win_count"] - before_win,
+                reason="challenge_skip_5",
+            )
 
     counters["steps"] = b.steps
     return counters

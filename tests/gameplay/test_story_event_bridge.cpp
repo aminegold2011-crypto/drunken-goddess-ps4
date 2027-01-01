@@ -122,7 +122,11 @@ DG_TEST(fix12_bridge_routes_gameover_ending_events_to_runtime_state) {
     DG_CHECK_EQ(state.presentation.ending_image_path,
                 std::string("/Game/Bacchus/Art/UI/Ending/Thumbnail/"
                             "T_ENDING_000.T_ENDING_000"));
+    // fix12 helper agent-49 round 4: ShowEnding FadeSeconds (0.3) stays in
+    // ending_fade_seconds; HideEnding's decoded FadeSeconds (0.3) is stored
+    // separately in ending_hide_fade_seconds and never overwrites the show fade.
     DG_CHECK_NEAR(state.presentation.ending_fade_seconds, 0.3, 1e-6);
+    DG_CHECK_NEAR(state.presentation.ending_hide_fade_seconds, 0.3, 1e-6);
     DG_CHECK_NEAR(state.presentation.ending_keep_back_seconds, 0.2, 1e-6);
     DG_CHECK_EQ(state.presentation.fade_ins, 1);
     DG_CHECK(!state.presentation.faded_out);
@@ -300,6 +304,54 @@ DG_TEST(fix12_bridge_routes_full_round_scenario_events) {
     DG_CHECK_EQ(state.dialogue.wait_events, summary.count_category("wait"));
 }
 
+// fix12 helper agent-49 (R2-3 residual from agent-20 review): the full-round
+// decoded script flow achieves ending 1 exactly once (CS_Battle_GameOver), so
+// the deduplicated RuntimeSaveService record counter equals 1. A repeated
+// achieve_ending(1) event is still dispatched and counted as a raw event but
+// adds no new save entry and does not increment new_endings_recorded().
+DG_TEST(fix12_bridge_full_round_endings_recorded_is_deduplicated) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    const ScenarioResult round = run_full_round_scenario(20261229, runner);
+    // Tick-count / trace-hash pins belong to the full-round session tests; on
+    // the fix12d base the recovered F3/F4 BustPlayer coin-flip chain makes the
+    // scenario 153 ticks (was 32 on the earlier bf31797d base where r4 was
+    // written). Keep this dedup test tick-agnostic.
+    DG_CHECK(round.ticks > 0ULL);
+    const gsearch::Catalog& catalog = gsearch::default_catalog();
+    er::RuntimeState state = er::make_runtime_state(&catalog);
+    er::EventRouter router;
+    router.bind_runtime_services(state, &catalog);
+    const StoryEventRouteSummary summary =
+        route_script_events(runner->executions(), router);
+    const er::RuntimeSaveService* save = router.runtime_save();
+    DG_CHECK(save != nullptr);
+    if (save == nullptr) {
+        return;
+    }
+    DG_CHECK(summary.count_kind("achieve_ending") >= 1);
+    DG_CHECK_EQ(save->count_kind("achieve_ending"),
+                summary.count_kind("achieve_ending"));
+    DG_CHECK_EQ(save->new_endings_recorded(), 1);
+    DG_CHECK(contains(state.profile.achieved_ending_ids, "1"));
+    const std::size_t achieved_before = state.profile.achieved_ending_ids.size();
+    const std::size_t search_before = state.search.endings_achieved.size();
+
+    story::OutputEvent duplicate;
+    duplicate.kind = "achieve_ending";
+    duplicate.payload.set("ending_id", 1);
+    DG_CHECK(router.dispatch(duplicate) == er::RouteCategory::Save);
+    DG_CHECK_EQ(save->count_kind("achieve_ending"),
+                summary.count_kind("achieve_ending") + 1);
+    DG_CHECK_EQ(save->new_endings_recorded(), 1);
+    DG_CHECK_EQ(state.profile.achieved_ending_ids.size(), achieved_before);
+    DG_CHECK_EQ(state.search.endings_achieved.size(), search_before);
+}
+
 // Decoded BCS_ChobiCommand_Dialogue payload carrying a string-table key and
 // Auto flag (CS_Battle_Glass_Wait_Select).
 DG_TEST(fix12_bridge_routes_dialogue_text_key_and_auto) {
@@ -328,6 +380,106 @@ DG_TEST(fix12_bridge_routes_dialogue_text_key_and_auto) {
     DG_CHECK_EQ(state.dialogue.last_text_key,
                 std::string("BATTLE_B-CHOICE_PHASE000_010"));
     DG_CHECK(state.dialogue.last_auto);
+}
+
+// fix12 P03-C (agent-5 B_BP_BYTECODE): the typed bp_* events emitted by
+// ScriptVm::handle_bp_command must reach RuntimePresentationService through
+// the decoded-EventScript bridge. This runs the real decoded scripts so the
+// payload keys are produced by ScriptVm::emit_bp_event, not hand-written test
+// JSON (which the event_router unit test covers).
+DG_TEST(fix12_bridge_routes_bp_commands_to_presentation_state) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+
+    // CS_EVENT_010_00: AddCoinBattleWin + 2 x HideCoinUI (default VM context:
+    // no WB_MainGame_C widgets, reward 0).
+    {
+        StoryScriptRunner runner(library);
+        runner.run_script("CS_EVENT_010_00", false, [] {});
+        const ScriptExecution* execution =
+            runner.last_execution("CS_EVENT_010_00");
+        DG_CHECK(execution != nullptr);
+        if (execution != nullptr) {
+            DG_CHECK(execution->finished && !execution->faulted);
+            const gsearch::Catalog& catalog = gsearch::default_catalog();
+            er::RuntimeState state = er::make_runtime_state(&catalog);
+            er::EventRouter router;
+            router.bind_runtime_services(state, &catalog);
+            const StoryEventRouteSummary summary =
+                route_script_events(*execution, router);
+            DG_CHECK_EQ(summary.unrouted_events, 0);
+            DG_CHECK_EQ(summary.routed_events, summary.typed_command_events);
+
+            const int add_coin_events =
+                summary.count_kind("bp_addcoinbattlewin");
+            const int hide_coin_events = summary.count_kind("bp_hidecoinui");
+            DG_CHECK(add_coin_events >= 2);  // sync + latent resume
+            DG_CHECK_EQ(hide_coin_events, 2);
+            DG_CHECK_EQ(summary.count_kind("bp_showselectglassguide"), 0);
+            DG_CHECK_EQ(summary.count_kind("bp_hideselectglassguide"), 0);
+
+            // Default context: Array_Get(FoundWidgets,0) out of bounds -> Pop
+            // Coin UI skipped; Delay(0.5) still scheduled and resumed once
+            // per AddCoinBattleWin command (reward 0, AddCoin(0) invoked).
+            DG_CHECK_EQ(state.presentation.coin_ui_pops, 0);
+            DG_CHECK(!state.presentation.coin_ui_visible);
+            DG_CHECK_EQ(state.presentation.coin_ui_out_skips, 2);
+            DG_CHECK_EQ(state.presentation.coin_ui_outs, 0);
+            DG_CHECK(!state.presentation.victory_coin_pending);
+            DG_CHECK_NEAR(state.presentation.victory_coin_delay_seconds, 0.5,
+                          1e-9);
+            DG_CHECK_EQ(state.presentation.victory_coin_resumes,
+                        add_coin_events / 2);
+            DG_CHECK_EQ(state.presentation.victory_coin_reward_computes,
+                        add_coin_events / 2);
+            DG_CHECK_EQ(state.presentation.victory_coin_add_invocations,
+                        add_coin_events / 2);
+            DG_CHECK_EQ(state.presentation.last_victory_coin_reward,
+                        static_cast<std::int64_t>(0));
+            DG_CHECK_EQ(state.presentation.victory_coin_reward_total,
+                        static_cast<std::int64_t>(0));
+            DG_CHECK(router.runtime_presentation() != nullptr);
+            DG_CHECK_EQ(router.runtime_presentation()
+                            ->count_kind("bp_addcoinbattlewin"),
+                        add_coin_events);
+            DG_CHECK_EQ(router.runtime_presentation()->count_kind("bp_hidecoinui"),
+                        hide_coin_events);
+        }
+    }
+
+    // CS_EVENT_230_00: ShowSelectGlassGuide + HideSelectGlassGuide (default
+    // VM context: no widgets -> both guarded paths skip StartIn/StartOut).
+    {
+        StoryScriptRunner runner(library);
+        runner.run_script("CS_EVENT_230_00", false, [] {});
+        const ScriptExecution* execution =
+            runner.last_execution("CS_EVENT_230_00");
+        DG_CHECK(execution != nullptr);
+        if (execution != nullptr) {
+            DG_CHECK(execution->finished && !execution->faulted);
+            const gsearch::Catalog& catalog = gsearch::default_catalog();
+            er::RuntimeState state = er::make_runtime_state(&catalog);
+            er::EventRouter router;
+            router.bind_runtime_services(state, &catalog);
+            const StoryEventRouteSummary summary =
+                route_script_events(*execution, router);
+            DG_CHECK_EQ(summary.unrouted_events, 0);
+            const int show_events =
+                summary.count_kind("bp_showselectglassguide");
+            const int hide_events =
+                summary.count_kind("bp_hideselectglassguide");
+            DG_CHECK(show_events >= 1);
+            DG_CHECK(hide_events >= 1);
+            DG_CHECK_EQ(state.presentation.select_glass_guide_shows, 0);
+            DG_CHECK_EQ(state.presentation.select_glass_guide_hides, 0);
+            DG_CHECK_EQ(state.presentation.select_glass_guide_skips,
+                        show_events + hide_events);
+            DG_CHECK(!state.presentation.select_glass_guide_visible);
+        }
+    }
 }
 
 int main() { return run_gameplay_test_suite("dg_story_event_bridge"); }
