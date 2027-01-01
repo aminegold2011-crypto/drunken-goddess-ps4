@@ -1,0 +1,388 @@
+{
+ "schema": "tam20-agent50-independent-audit/1",
+ "auditor": "agent-50 (helper, round 4)",
+ "target_task": "tam20",
+ "baseline": {
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers_reported": 271,
+  "files_zero_error_zero_markers_normalized": 271,
+  "markers_total": 23496
+ },
+ "after": {
+  "sources": 388,
+  "refs": 271,
+  "errors": 11876,
+  "files_with_errors": 105,
+  "files_zero_error": 283,
+  "files_zero_error_zero_markers_reported": 281,
+  "files_zero_error_zero_markers_normalized": 277,
+  "markers_total": 21794
+ },
+ "delta": {
+  "errors": 973,
+  "markers": 1702,
+  "files_with_errors": 6,
+  "files_zero_error": 6,
+  "files_zero_error_zero_markers": 6
+ },
+ "target_before": {
+  "errors": 973,
+  "markers": 1702
+ },
+ "target_after": {
+  "errors": 0,
+  "markers": 0
+ },
+ "changed_files": [
+  {
+   "file": "DialogueManager.cs",
+   "errors_before": 165,
+   "errors_after": 0,
+   "markers_before": 247,
+   "markers_after": 0
+  },
+  {
+   "file": "PlaybackSpeedButton.cs",
+   "errors_before": 154,
+   "errors_after": 0,
+   "markers_before": 241,
+   "markers_after": 0
+  },
+  {
+   "file": "WRMY/Legal/CreditsMenu.cs",
+   "errors_before": 160,
+   "errors_after": 0,
+   "markers_before": 270,
+   "markers_after": 0
+  },
+  {
+   "file": "WRMY/Lobby/ChoiceOverlay.cs",
+   "errors_before": 178,
+   "errors_after": 0,
+   "markers_before": 345,
+   "markers_after": 0
+  },
+  {
+   "file": "WRMY/Lobby/SecretCodeWindow.cs",
+   "errors_before": 152,
+   "errors_after": 0,
+   "markers_before": 220,
+   "markers_after": 0
+  },
+  {
+   "file": "WRMY/Opening/OpeningCuts.cs",
+   "errors_before": 164,
+   "errors_after": 0,
+   "markers_before": 379,
+   "markers_after": 0
+  }
+ ],
+ "non_override_changes": [],
+ "regressions": [],
+ "other_files_checked": 382,
+ "conservation": {
+  "errors_delta": 973,
+  "markers_delta": 1702,
+  "errors_delta_equals_target_before": true,
+  "markers_delta_equals_target_before": true,
+  "target_after_errors_zero": true,
+  "target_after_markers_zero": true,
+  "only_overrides_changed": true,
+  "zero_regressions": true
+ },
+ "overrides_count": 6,
+ "per_override": {
+  "DialogueManager.cs": {
+   "override_sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+   "override_bytes": 14259,
+   "override_lines_splitlines": 543,
+   "override_lines_newline_count_plus1": 544,
+   "baseline_sha256": "3367b98d56c62b87717db47b6543a3a8d0f99000d75fcca7974b2334e08a0135",
+   "baseline_bytes": 56866,
+   "before_errors": 165,
+   "before_markers": 247,
+   "after_errors": 0,
+   "after_markers": 0,
+   "scan": {
+    "active_marker_count": 0,
+    "active_markers": {
+     "//IL_": 0,
+     "NoteDecompilerIssue": 0,
+     "Method not found @": 0
+    },
+    "forbidden_tokens": [],
+    "forbidden_total": 0,
+    "hypothesis_occurrences": 12
+   },
+   "empty_method_bodies": [],
+   "return_null_count_excluding_yield": 0,
+   "yield_return_null_count": 0,
+   "il_presence": {
+    "il_file": "DialogueManager.il",
+    "main_methods": 23,
+    "missing_methods": [],
+    "compiler_generated_lambdas": [],
+    "fields": 28,
+    "missing_fields": []
+   },
+   "manifest_sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+   "manifest_match": true,
+   "owner_evidence_after_errors": 0,
+   "owner_evidence_after_markers": 0,
+   "owner_evidence_sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+   "owner_evidence_match": true
+  },
+  "PlaybackSpeedButton.cs": {
+   "override_sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+   "override_bytes": 14364,
+   "override_lines_splitlines": 424,
+   "override_lines_newline_count_plus1": 425,
+   "baseline_sha256": "eca455c70be9ceddc5163974332448ba9cf107aeee7c014fa878b9c681aeab6f",
+   "baseline_bytes": 41494,
+   "before_errors": 154,
+   "before_markers": 241,
+   "after_errors": 0,
+   "after_markers": 0,
+   "scan": {
+    "active_marker_count": 0,
+    "active_markers": {
+     "//IL_": 0,
+     "NoteDecompilerIssue": 0,
+     "Method not found @": 0
+    },
+    "forbidden_tokens": [],
+    "forbidden_total": 0,
+    "hypothesis_occurrences": 15
+   },
+   "empty_method_bodies": [],
+   "return_null_count_excluding_yield": 0,
+   "yield_return_null_count": 0,
+   "il_presence": {
+    "il_file": "PlaybackSpeedButton.il",
+    "main_methods": 18,
+    "missing_methods": [],
+    "compiler_generated_lambdas": [],
+    "fields": 16,
+    "missing_fields": []
+   },
+   "manifest_sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+   "manifest_match": true,
+   "owner_evidence_after_errors": 0,
+   "owner_evidence_after_markers": 0,
+   "owner_evidence_sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+   "owner_evidence_match": true
+  },
+  "WRMY/Legal/CreditsMenu.cs": {
+   "override_sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+   "override_bytes": 21898,
+   "override_lines_splitlines": 790,
+   "override_lines_newline_count_plus1": 791,
+   "baseline_sha256": "c1e121a4a0827dbf56e5c345cb7bac0b9bc1b13577f302b272f55a39c34f29f1",
+   "baseline_bytes": 66154,
+   "before_errors": 160,
+   "before_markers": 270,
+   "after_errors": 0,
+   "after_markers": 0,
+   "scan": {
+    "active_marker_count": 0,
+    "active_markers": {
+     "//IL_": 0,
+     "NoteDecompilerIssue": 0,
+     "Method not found @": 0
+    },
+    "forbidden_tokens": [],
+    "forbidden_total": 0,
+    "hypothesis_occurrences": 18
+   },
+   "empty_method_bodies": [],
+   "return_null_count_excluding_yield": 2,
+   "yield_return_null_count": 0,
+   "il_presence": {
+    "il_file": "CreditsMenu.il",
+    "main_methods": 24,
+    "missing_methods": [],
+    "compiler_generated_lambdas": [],
+    "fields": 17,
+    "missing_fields": []
+   },
+   "manifest_sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+   "manifest_match": true,
+   "owner_evidence_after_errors": 0,
+   "owner_evidence_after_markers": 0,
+   "owner_evidence_sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+   "owner_evidence_match": true
+  },
+  "WRMY/Lobby/ChoiceOverlay.cs": {
+   "override_sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+   "override_bytes": 10972,
+   "override_lines_splitlines": 311,
+   "override_lines_newline_count_plus1": 312,
+   "baseline_sha256": "b1b791b7eedcd96987d8921529ff5107e5a3d4818cb0465d36bea3653adff210",
+   "baseline_bytes": 54217,
+   "before_errors": 178,
+   "before_markers": 345,
+   "after_errors": 0,
+   "after_markers": 0,
+   "scan": {
+    "active_marker_count": 0,
+    "active_markers": {
+     "//IL_": 0,
+     "NoteDecompilerIssue": 0,
+     "Method not found @": 0
+    },
+    "forbidden_tokens": [],
+    "forbidden_total": 0,
+    "hypothesis_occurrences": 14
+   },
+   "empty_method_bodies": [],
+   "return_null_count_excluding_yield": 0,
+   "yield_return_null_count": 1,
+   "il_presence": {
+    "il_file": "ChoiceOverlay.il",
+    "main_methods": 6,
+    "missing_methods": [],
+    "compiler_generated_lambdas": [],
+    "fields": 10,
+    "missing_fields": []
+   },
+   "manifest_sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+   "manifest_match": true,
+   "owner_evidence_after_errors": 0,
+   "owner_evidence_after_markers": 0,
+   "owner_evidence_sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+   "owner_evidence_match": true
+  },
+  "WRMY/Lobby/SecretCodeWindow.cs": {
+   "override_sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+   "override_bytes": 13175,
+   "override_lines_splitlines": 387,
+   "override_lines_newline_count_plus1": 388,
+   "baseline_sha256": "19824975082e646346a8fba0e438c0bc8a64ad4e5889da1c06c3256d9721b467",
+   "baseline_bytes": 56410,
+   "before_errors": 152,
+   "before_markers": 220,
+   "after_errors": 0,
+   "after_markers": 0,
+   "scan": {
+    "active_marker_count": 0,
+    "active_markers": {
+     "//IL_": 0,
+     "NoteDecompilerIssue": 0,
+     "Method not found @": 0
+    },
+    "forbidden_tokens": [],
+    "forbidden_total": 0,
+    "hypothesis_occurrences": 11
+   },
+   "empty_method_bodies": [],
+   "return_null_count_excluding_yield": 0,
+   "yield_return_null_count": 3,
+   "il_presence": {
+    "il_file": "SecretCodeWindow.il",
+    "main_methods": 20,
+    "missing_methods": [],
+    "compiler_generated_lambdas": [
+     {
+      "il_method": "'<Build>b__24_0'",
+      "delegate_or_lambda_in_override": true
+     },
+     {
+      "il_method": "'<Close>b__33_0'",
+      "delegate_or_lambda_in_override": true
+     }
+    ],
+    "fields": 18,
+    "missing_fields": []
+   },
+   "manifest_sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+   "manifest_match": true,
+   "owner_evidence_after_errors": 0,
+   "owner_evidence_after_markers": 0,
+   "owner_evidence_sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+   "owner_evidence_match": true
+  },
+  "WRMY/Opening/OpeningCuts.cs": {
+   "override_sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+   "override_bytes": 19507,
+   "override_lines_splitlines": 767,
+   "override_lines_newline_count_plus1": 768,
+   "baseline_sha256": "51d1ffe6e058efcf01c2a12701e4c0317372afa0a7953f3c407e63b357e2c523",
+   "baseline_bytes": 91228,
+   "before_errors": 164,
+   "before_markers": 379,
+   "after_errors": 0,
+   "after_markers": 0,
+   "scan": {
+    "active_marker_count": 0,
+    "active_markers": {
+     "//IL_": 0,
+     "NoteDecompilerIssue": 0,
+     "Method not found @": 0
+    },
+    "forbidden_tokens": [],
+    "forbidden_total": 0,
+    "hypothesis_occurrences": 10
+   },
+   "empty_method_bodies": [],
+   "return_null_count_excluding_yield": 8,
+   "yield_return_null_count": 7,
+   "il_presence": {
+    "il_file": "OpeningCuts.il",
+    "main_methods": 28,
+    "missing_methods": [],
+    "compiler_generated_lambdas": [],
+    "fields": 50,
+    "missing_fields": []
+   },
+   "manifest_sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+   "manifest_match": true,
+   "owner_evidence_after_errors": 0,
+   "owner_evidence_after_markers": 0,
+   "owner_evidence_sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+   "owner_evidence_match": true
+  }
+ },
+ "owner_manifest_present": true,
+ "owner_verification_present": true,
+ "owner_verification_ok": true,
+ "owner_compare_cross_check": {
+  "owner_compare_schema": "tam20-owner-compare/1",
+  "owner_baseline_counts": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271
+  },
+  "owner_final_counts": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 11876,
+   "files_with_errors": 105,
+   "files_zero_error": 283,
+   "files_zero_error_zero_markers": 277
+  },
+  "baseline_errors_markers_match": true,
+  "final_errors_match": true,
+  "final_sources_match": true,
+  "final_files_zero_error_match": true,
+  "delta_errors_match": true,
+  "changed_files_match": true,
+  "regressions_empty_match": true,
+  "owner_conservation_ok": true,
+  "all_match": true
+ },
+ "owner_compile_cross_check": {
+  "baseline_counts_equal": true,
+  "baseline_per_code_equal": true,
+  "final_counts_equal": true,
+  "final_per_code_equal": true,
+  "all_match": true
+ },
+ "ok": true
+}

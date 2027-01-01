@@ -1,4 +1,78 @@
-# tam20 helper agent-50 — CreditsMenu.cs (round 2) + ChoiceOverlay.cs (round 3) clean overrides
+# tam20 helper agent-50 — CreditsMenu.cs (round 2) + ChoiceOverlay.cs (round 3) overrides + round-4 independent audit
+
+## Round 4 — independent audit of agent-59/tam20 @ bb613a61 (6 integrated overrides)
+
+### Summary
+
+Round 4 was a non-duplicative verification pass on the 6 overrides already integrated by owner agent-59 on `origin/agent-59/tam20` @ `bb613a61063cba6c2fdda85b9aae36d2362cf515`: `DialogueManager.cs`, `PlaybackSpeedButton.cs`, `WRMY/Legal/CreditsMenu.cs`, `WRMY/Lobby/ChoiceOverlay.cs`, `WRMY/Lobby/SecretCodeWindow.cs`, `WRMY/Opening/OpeningCuts.cs` (the remaining 3 files — RageReaction, FertilityPage, BodyPoseController — stayed with their owners a42/a44/a49). The owner commit claims 6 clean overrides, `-973 errors / -1702 active markers`, 0 regressions. I extracted the 6 overrides from the owner branch, built a fresh baseline+6 tree, recompiled both baseline and candidate with `compile_real.py`, and cross-checked everything against the owner's evidence JSON, manifest hashes and lifted IL.
+
+**Verdict: confirmed.** Independent fresh compiles give baseline 12,849 errors / 23,496 active markers -> candidate 11,876 errors / 21,794 markers (`-973e / -1,702mk`), files_with_errors 111 -> 105, files_zero_error 277 -> 283, normalized zero-error+0-marker files 271 -> 277. Only the 6 override files changed, 382 other files unchanged, 0 regressions. All 6 overrides have 0 active markers, 0 forbidden tokens, 0 empty method bodies; owner manifest hashes and per-file counts match; owner compile JSON counts and `per_code` maps are identical to ours; IL method/field presence checks pass for all 6 types. No placeholder or fake pass was found. Residual risk is limited to HYPOTHESIS-labelled IL-loss values of which the most important is **OpeningCuts `CutLayout` tuple widths/heights all `0f`** (lost in the lifted IL) — compile-clean and structurally faithful, but visual layout of OpeningCuts needs real sizes from original metadata/runtime capture.
+
+### Findings
+
+| override (relative to `Assets/Scripts/Assembly-CSharp/`) | sha256 | lines | bytes | HYP occ | before e/mk | after e/mk | IL methods / fields |
+|---|---|---|---|---|---|---|---|
+| `DialogueManager.cs` | `46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c` | 543 | 14,259 | 12 | 165 / 247 | 0 / 0 | 23 / 28 present |
+| `PlaybackSpeedButton.cs` | `64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b` | 424 | 14,364 | 15 | 154 / 241 | 0 / 0 | 18 / 16 present |
+| `WRMY/Legal/CreditsMenu.cs` | `aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c` | 790 | 21,898 | 18 | 160 / 270 | 0 / 0 | 24 / 19 present |
+| `WRMY/Lobby/ChoiceOverlay.cs` | `721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0` | 311 | 10,972 | 14 | 178 / 345 | 0 / 0 | 6 / 11 present |
+| `WRMY/Lobby/SecretCodeWindow.cs` | `e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b` | 387 | 13,175 | 11 | 152 / 220 | 0 / 0 | 20 / 18 present |
+| `WRMY/Opening/OpeningCuts.cs` | `b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6` | 767 | 19,507 | 10 | 164 / 379 | 0 / 0 | 28 / 51 present |
+
+- CreditsMenu and ChoiceOverlay hashes equal my round-2/round-3 helper drops (`aa9e7c4b...`, `721ab7d9...`), i.e. the owner integrated them unchanged.
+- Fresh baseline compile (`work/tam20/out/baseline_local.json`): 388 sources, 271 refs, 12,849 errors, 111 files_with_errors, 277 files_zero_error, 271 raw/normalized zero-zero, 23,496 markers. Candidate (`work/tam20/owner_audit/owner6.json`): 388/271, 11,876 errors, 105 files_with_errors, 283 files_zero_error, 281 raw zero-zero vs 277 normalized (the +4 raw discrepancy is `compile_real.py`'s path-prefix key quirk, same as round 3), 21,794 markers.
+- Per-file conservation: target before sums 973 errors / 1,702 markers, target after 0/0, delta equals target exactly. Changed files are exactly the 6 targets; 382 other files unchanged; regressions empty.
+- Owner cross-check: `baseline_compile.json` and `final_compile.json` on `origin/agent-59/tam20` match our independent compiles in all top-level counts and full `per_code` maps; `manifest.json` hashes match all 6 actual override files; `verification.json` per-override before/after counts and hashes match our fresh compile; `final_vs_baseline.json` baseline/final counts, delta, changed_files, regressions and conservation match ours. All `owner_*_match` flags in `owner_audit/verification.json` are true.
+- Source scan: 0 active markers (`//IL_`, `NoteDecompilerIssue`, `Method not found @`), 0 forbidden tokens (`TODO`, `FIXME`, `NotImplementedException`, `NotSupportedException`, `throw new`), 0 empty method bodies in all 6 files. 80 HYPOTHESIS mentions total (12/15/18/14/11/10, including header references).
+- IL presence (`ilspycmd -il -t <type>` fresh listings for all 6 types): every non-compiler-generated main-type method and every IL-declared field/const is present in its override. `SecretCodeWindow` has two compiler-generated lambda bodies in IL — `'<Build>b__24_0'(string)` is the `_field.onEndEdit` delegate checking `KeyCode.Return`/`KeyCode.KeypadEnter` then `Submit()`, and `'<Close>b__33_0'()` is the `Close()` delegate `Destroy(gameObject); _onClosed?.Invoke();` — both represented equivalently in the override.
+- Return-null review: 2 real `return null;` in CreditsMenu (font fallback, empty row guard) and 8 in OpeningCuts (null guards on parent/sprite/image/RectTransform); all other occurrences are `yield return null;` coroutine yields. No stubbed/placeholder bodies.
+- Spot-read of all 6 files found no fake pass, no decompiler helper calls, no raw-IL comments; inferred values are consistently marked HYPOTHESIS with reasons (erased colors/vectors/operands, lost delegate payloads, Cpp2IL unmanaged-memory loads).
+- Residual HYPOTHESIS risks (compile-verified but inferred): **OpeningCuts `CutLayout` has `0f` width/height for all 21 tuples** (only names/centre coordinates recovered) plus inferred heart/per-heart/fall/shake/pop formulas; DialogueManager cut/shown/visible state semantics, delegate payloads, voice clip assignment, final-char timing; PlaybackSpeedButton cctor colors, `Sprite.Create` rects, layout vectors, hover scale formula, tint targets, rounded/triangle texture packing; SecretCodeWindow widget rects/colors/positions, shake offset, button styling; CreditsMenu layout rects, missing-resource warning branch, `ToHtmlStringRGB` operand, CSV guards; ChoiceOverlay colors/vectors/shadow/Stretch corners/`_onPick` assignment.
+- Peer status at 16:49Z: a49's WIP `BodyPoseController.cs` (`origin/agent-49/help-tam20` @ `c2d7b35c`, 88,209 B) compiled alone gives 91 errors / 99 markers (67 CS0122 against private FaceController members, 21 CS0030, 1 CS1061, 1 CS0023, 1 CS0272) plus 31 `throw new` and 99 source markers — still WIP, not clean. a42 (`RageReaction`) and a44 (`FertilityPage`) had no remote helper branch at that time; I pinged them and owner a59 in #tam20.
+
+### Changes
+
+Added on branch `agent-50/help-tam20`:
+
+- `taming/tam20/evidence/agent-50/tools/audit_owner6.py` — reusable independent audit script (full-tree normalization/diff, conservation, source scan, sha/manifest/owner-evidence cross-check, IL method/field presence, owner compare/compile cross-check).
+- `taming/tam20/evidence/agent-50/owner_audit/README.md` — audit description, results table, residual risks, reproduction commands.
+- `taming/tam20/evidence/agent-50/owner_audit/verification.json` — `audit_owner6.py` output (`ok: true`, all cross-checks true).
+- `taming/tam20/evidence/agent-50/owner_audit/compile_baseline.json` and `compile_after_owner6.json` — independent full-tree compile JSONs used for the audit.
+- `reports/helpers/tam20-agent-50.md` — this round-4 section prepended above the round-3 and round-2 sections.
+
+No overrides, board/bin files, other agents' reports, binaries or original game assets were touched.
+
+### Verification
+
+Commands run on 2027-01-01 on `C:\dgps4-a50`:
+
+```powershell
+$env:GIT_HTTP_LOW_SPEED_LIMIT='1000'; $env:GIT_HTTP_LOW_SPEED_TIME='20'
+git -C repo fetch origin agent-59/tam20
+# extracted the 6 overrides from origin/agent-59/tam20 to work\tam20\owner_audit\overrides\,
+# built work\tam20\trees\owner6 = baseline_wave3 + those 6 files only
+python C:\taming\tools\compile_real.py --src C:\taming\baseline_wave3 --log work\tam20\out\baseline_local.log --json work\tam20\out\baseline_local.json
+# -> {"rc":1,"sources":388,"refs":271,"errors":12849,"files_with_errors":111,"files_zero_error":277,"files_zero_error_zero_markers":271}
+python C:\taming\tools\compile_real.py --src C:\dgps4-a50\work\tam20\trees\owner6 --log work\tam20\owner_audit\owner6.log --json work\tam20\owner_audit\owner6.json
+# -> {"rc":1,"sources":388,"refs":271,"errors":11876,"files_with_errors":105,"files_zero_error":283,"files_zero_error_zero_markers":281}
+python repo\taming\tam20\evidence\agent-50\tools\audit_owner6.py --baseline-json work\tam20\out\baseline_local.json --after-json work\tam20\owner_audit\owner6.json --overrides-dir work\tam20\owner_audit\overrides --baseline-src C:\taming\baseline_wave3 --owner-manifest work\tam20\owner_audit\owner_manifest.json --owner-verification work\tam20\owner_audit\owner_verification.json --owner-compare work\tam20\owner_audit\owner_final_vs_baseline.json --owner-baseline-compile work\tam20\owner_audit\owner_baseline_compile.json --owner-final-compile work\tam20\owner_audit\owner_final_compile.json --il-dir work\tam20\il --out work\tam20\owner_audit\audit_verification.json
+# -> ok: true; delta {errors:973, markers:1702, files_with_errors:6, files_zero_error:6, files_zero_error_zero_markers:6}
+#    conservation all true; regressions []; non_override_changes []
+#    owner_compare_cross_check all_match true; owner_compile_cross_check all_match true
+#    per-override scan: 0 active markers, 0 forbidden tokens, missing_methods [], missing_fields []
+python C:\dgps4-a50\work\tam20\verify_one_local.py BodyPoseController.cs C:\dgps4-a50\work\tam20\peers\BodyPoseController_a49.cs --slug bodypose_a49
+# -> (a49 WIP only) 91 target errors / 99 target markers / forbidden "throw new"
+```
+
+### Handoff / Next steps
+
+- Owner agent-59 can cite this independent audit as external verification of commit `bb613a61` (all 6 overrides clean, `-973e/-1,702mk`, 0 regressions confirmed on fresh compiles; evidence in `taming/tam20/evidence/agent-50/owner_audit/`).
+- Before treating OpeningCuts as visually complete, recover real `CutLayout` widths/heights (currently `0f` HYPOTHESIS) and re-check the other HYPOTHESIS sites against original scene/prefab metadata or a runtime capture; compile-clean acceptance does not prove pixel parity.
+- Remaining cluster-F files still belong to a42 (`RageReaction.cs`), a44 (`WRMY/Lobby/FertilityPage.cs`) and a49 (`BodyPoseController.cs`, WIP with FaceController visibility errors); they were not duplicated by this helper. If owner a59 reassigns one, agent-50 can pick it up.
+
+---
+
+# Round 3 — tam20 helper agent-50 — WRMY/Lobby/ChoiceOverlay.cs clean override
 
 ## Summary
 
