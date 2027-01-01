@@ -1,0 +1,55 @@
+validate_repo: root=C:\dgps4-a58\work\p95_a58\wt_merge python=3.12.10 mode=quick checks=45
+
+[PASS] py-compile                     434 Python files compiled (6.84s)
+[FAIL] json-files                     2 JSON/JSONL error(s) (1.70s)
+    | analysis/parity/p89_live_capture_a34/run_config.json: JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+    | analysis/release_gate/p95_owner/bootslice_positive.json: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[PASS] markdown-reports               192 task reports + 123 helper reports passed gate (>= 900/400 B, required headings, no unchecked boxes) (0.18s)
+[SKIP] workflow-validator             PyYAML not installed (pip install pyyaml to enable scripts/ps4/ci/validate-workflow.py) (0.00s)
+[PASS] ps-scripts-pwsh                9 scripts parsed, agent-kit compiles, board tasks: 247 (1.02s)
+[PASS] ps-scripts-winps51             9 scripts parsed (0.74s)
+[FAIL] asset-pipeline-gate            exit 1 (21.86s)
+    | [FAIL] metadata: 2 metadata error(s) across 22 fragment(s), 2788 entries, 3 manifest(s)
+    |     analysis/parity/p89_live_capture_a34/run_config.json: cannot parse JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+    |     analysis/release_gate/p95_owner/bootslice_positive.json: cannot parse JSON: Expecting value: line 1 column 1 (char 0)
+    | [PASS] determinism.generated: 7 generated fragments -> 2 builds byte-identical (manifest 3ff11ec8579de5a4..., 6888 B, 14 entries, 9 packs, 1 loose, 4 zlib, 10 files compared, 9 packs repacked identically)
+    | [PASS] determinism.committed: 8 committed fixture fragments -> 2 builds byte-identical (manifest 1fbea4a1f0556fc9..., 6603 B, 13 entries, 9 packs, 1 loose, 3 zlib, 10 files compared, 9 packs repacked identically)
+    | [SKIP] dgpack-cpp-crosscheck: disabled by --no-cpp
+    | [PASS] x-compiler-selftests: 5 selftest(s) passed: tests/assets/test_convert_audio.py, tests/assets/test_convert_flipbooks.py, tests/assets/test_convert_fonts.py, tests/assets/test_convert_models.py, tests/assets/test_convert_textures.py
+    | ASSET-PIPELINE-GATE: FAIL subchecks=5 failed=1 skipped=1 elapsed=21.66s
+[FAIL] asset-pipeline-unittest        exit 1 (2.41s)
+    | test_expected_min_align_policy (__main__.GateMetadataTests.test_expected_min_align_policy) ... ok
+    | test_generated_fixtures_validate_and_cover_types (__main__.GateMetadataTests.test_generated_fixtures_validate_and_cover_types) ... ok
+    | test_metadata_gate_rejects_bad_and_malformed (__main__.GateMetadataTests.test_metadata_gate_rejects_bad_and_malformed) ... ok
+    | test_rejects_bad_meta (__main__.GateMetadataTests.test_rejects_bad_meta) ... ok
+    | test_rejects_bad_path_and_unknown_field (__main__.GateMetadataTests.test_rejects_bad_path_and_unknown_field) ... ok
+    | test_rejects_loose_non_video (__main__.GateMetadataTests.test_rejects_loose_non_video) ... ok
+    | test_rejects_stream_without_chunk_size_and_zlib (__main__.GateMetadataTests.test_rejects_stream_without_chunk_size_and_zlib) ... ok
+    | test_rejects_zlib_resident_and_gpu_direct_non_texture (__main__.GateMetadataTests.test_rejects_zlib_resident_and_gpu_direct_non_texture) ... ok
+    | test_x_compiler_selftest_discovery (__main__.GateMetadataTests.test_x_compiler_selftest_discovery) ... ok
+    | 
+    | ======================================================================
+    | FAIL: test_committed_metadata_gate_passes (__main__.GateMetadataTests.test_committed_metadata_gate_passes)
+    | ----------------------------------------------------------------------
+    | Traceback (most recent call last):
+    |   File "C:\dgps4-a58\work\p95_a58\wt_merge\tests\assets\test_check_asset_pipeline.py", line 45, in test_committed_metadata_gate_passes
+    |     self.assertEqual(result.status, "PASS", result.logs)
+    | AssertionError: 'FAIL' != 'PASS'
+    | - FAIL
+    | + PASS
+    |  : ['analysis/parity/p89_live_capture_a34/run_config.json: cannot parse JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)', 'analysis/release_gate/p95_owner/bootslice_positive.json: cannot parse JSON: Expecting value: line 1 column 1 (char 0)']
+    | 
+    | ----------------------------------------------------------------------
+    | Ran 14 tests in 2.249s
+    | 
+    | FAILED (failures=1)
+[PASS] bar-state-machine-validate     checks=870 failures=0 vectors=46/46 cites=153 anchors=30 scripts=29 commands=774 (0.15s)
+[PASS] bar-state-machine-unittest     32 tests OK (0.20s)
+[PASS] build-manifest-unittest        18 tests OK (16.78s)
+[PASS] build-game-bundle-unittest     8 tests OK (20.76s)
+[PASS] release-split-unittest         17 tests OK (1.68s)
+[PASS] bundle-reference-unittest      15 tests OK (7.41s)
+[PASS] dgpack-unittest                9 tests OK (1.27s)
+[PASS] dgpack-fixture-check           FIXTURE CHECK OK dir=tests/fixtures/dgpack entries=13 semantic_match=True exact_pack_bytes_equal=True (0.17s)
+[PASS] dgpack-verify-fixture          OK tests/fixtures/dgpack/sample.dgpack entries=13 stored=2 zlib=11 raw_bytes=84173 stored_bytes=15529 padding_bytes=99 total_size=16607 s... (0.11s)
+[PASS] manifest-builder-fixtures      dir=tests\fixtures\manifest_builder fragments=8 entries=14 binaries=10 source_json=3 files=21 bytes=16250 (0.10s)

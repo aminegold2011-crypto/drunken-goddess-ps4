@@ -1,0 +1,77 @@
+{
+  "expected_identity": {
+    "eboot": {
+      "bytes": 7382448,
+      "sha256": "d2c4e5d8c26db7857c2830137ea931c3fd3f10ed95606888b3732a8083d271bc"
+    },
+    "elf": {
+      "bytes": 9092056,
+      "name": "drunken_goddess.elf",
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+    },
+    "extras": 321,
+    "oelf": {
+      "bytes": 9329960,
+      "sha256": "0eb12e2728c0d5a13ea5d3965ccfce3e5ac7b20fb76d8073bc65a77ec44e11a9"
+    },
+    "pkg": {
+      "bytes": 2785411072,
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "284a21a2a29725badf05caf719116143b9cad0f5bdc8a58ebd42547c050c39cb"
+    },
+    "runtime_manifest": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "shader_count": 7,
+    "shader_manifest": {
+      "bytes": 3059,
+      "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+    },
+    "uroot_files": 422
+  },
+  "local_copies": [
+    {
+      "bytes": null,
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "note": "not copied locally; hash read from agent-30 stage via ssh-verified verifier run / SHA256SUMS",
+      "sha256": null
+    },
+    {
+      "bytes": 9092056,
+      "name": "drunken_goddess.elf",
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+    },
+    {
+      "bytes": 268651,
+      "name": "package-report.json",
+      "sha256": "fd3afde58a1be90bef54d68ac9320c81f77bd766c688b708d2665f32f655df12"
+    },
+    {
+      "bytes": 2755,
+      "name": "build-info.txt",
+      "sha256": "c750615ba947695d38d6f3c151cad879c017986b254d1b0f3fed63104f2386e4"
+    },
+    {
+      "bytes": 96158,
+      "name": "reproduce.sh",
+      "sha256": "3dec3ebdaf58142d39ce32573f1d669baf32a72e755bf559e84b6d3b95e0c8b1"
+    },
+    {
+      "bytes": 789,
+      "name": "release-manifest.json",
+      "sha256": "999eda05e492bc41d2cb8ac4cc0d8d16a2edeb169996fe1f9d714aabbce421d8"
+    },
+    {
+      "bytes": 646,
+      "name": "SHA256SUMS.txt",
+      "sha256": "18a4101b7b6df1b0c9090cd87c27a49e80ec78f0bce626010cbe5ca83e525388"
+    }
+  ],
+  "notes": [
+    "All local copies re-hashed: see local_copies.",
+    "PKG bytes were verified in place on agent-30 by verify_v21_release_agent58.py (positive run 279/279 PASS); local copy was cancelled before completion and removed, so no 2.78 GB artifact is kept on agent-58."
+  ],
+  "producer": "agent-30 successor candidate (unpublished) D:\\dg30_p95_successor\\release_stage_single",
+  "schema": "dgps4.p95.agent58.successor_stage_manifest/1"
+}

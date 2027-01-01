@@ -1,0 +1,483 @@
+{
+  "gate_rerun_on_merge": {
+    "blockers_total": 19,
+    "components": 14,
+    "generated_utc": "2027-01-01T02:27:21Z",
+    "json_sha256": "6d10cbe0d9b96e50b455c9eb806fe5eae0c3d80d5e0314d4b0a3f8c42db56d33",
+    "statuses": {
+      "BLOCKED": 5,
+      "FAIL": 4,
+      "PASS": 5
+    },
+    "tree": {
+      "branch": "HEAD",
+      "dirty": false,
+      "error": "",
+      "head": "c99b86b2f80ebb6e36b4fd0f88b97990100fd8a5"
+    },
+    "verdict": {
+      "advisories": [],
+      "blockers": [
+        "[host_build_tests] p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+        "[host_build_tests] validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']",
+        "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "[release_artifacts] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+        "[parity_original] parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+        "[parity_original] original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)",
+        "[p28_runtime] entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens",
+        "[p29_device_markers] verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}",
+        "[p30_release] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "[p30_release] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+        "[p30_release] v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)",
+        "[p31_hardware_attempt] verify_p31 verdict=FAILED errors=[\"test:p31_added_tests: {'returncode': 124, 'tail': 'timeout after 300s'}\"]",
+        "[p34_performance] p34 python tests not OK rc=1 failures=1 errors=0",
+        "[docs_claims] 0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+        "[docs_claims] WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (4bf6eac); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+        "[docs_claims] OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+        "[docs_claims] HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+        "[docs_claims] original-vs-port parity criterion unmet",
+        "[docs_claims] doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+      ],
+      "console_pending": [
+        "boot",
+        "gnm_firstlight",
+        "ui_2d",
+        "audio",
+        "video",
+        "pad",
+        "saves",
+        "telemetry_fatal",
+        "console_commands",
+        "cleanup",
+        "evidence_manifest",
+        "workflow_evaluation"
+      ],
+      "exit_code": 2,
+      "host_checks_passed": false,
+      "release_ready": false,
+      "status": "BLOCKED"
+    }
+  },
+  "gate_rerun_on_tip": {
+    "blockers_total": 19,
+    "component_statuses": [
+      [
+        "evidence_integrity",
+        "PASS",
+        0
+      ],
+      [
+        "host_build_tests",
+        "FAIL",
+        2
+      ],
+      [
+        "release_artifacts",
+        "BLOCKED",
+        2
+      ],
+      [
+        "parity_original",
+        "BLOCKED",
+        2
+      ],
+      [
+        "no_placeholder",
+        "PASS",
+        0
+      ],
+      [
+        "device_evaluator_machinery",
+        "PASS",
+        0
+      ],
+      [
+        "signoff_truth",
+        "PASS",
+        0
+      ],
+      [
+        "release_pipeline",
+        "PASS",
+        0
+      ],
+      [
+        "p28_runtime",
+        "BLOCKED",
+        1
+      ],
+      [
+        "p29_device_markers",
+        "FAIL",
+        1
+      ],
+      [
+        "p30_release",
+        "BLOCKED",
+        3
+      ],
+      [
+        "p31_hardware_attempt",
+        "FAIL",
+        1
+      ],
+      [
+        "p34_performance",
+        "FAIL",
+        1
+      ],
+      [
+        "docs_claims",
+        "BLOCKED",
+        6
+      ]
+    ],
+    "components": 14,
+    "generated_utc": "2027-01-01T02:13:28Z",
+    "json_sha256": "5ee6ef1ce25a128efb265f3abeafd1f757c940f57a26190737d174051b7dfee1",
+    "statuses": {
+      "BLOCKED": 5,
+      "FAIL": 4,
+      "PASS": 5
+    },
+    "tree": {
+      "branch": "HEAD",
+      "dirty": false,
+      "error": "",
+      "head": "2c594d427ecd8ce812937b0572227aa940326d69"
+    },
+    "verdict": {
+      "advisories": [],
+      "blockers": [
+        "[host_build_tests] p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+        "[host_build_tests] validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']",
+        "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "[release_artifacts] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+        "[parity_original] parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+        "[parity_original] original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)",
+        "[p28_runtime] entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens",
+        "[p29_device_markers] verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}",
+        "[p30_release] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "[p30_release] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+        "[p30_release] v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)",
+        "[p31_hardware_attempt] verify_p31 verdict=FAILED errors=[\"test:p31_added_tests: {'returncode': 124, 'tail': 'timeout after 300s'}\"]",
+        "[p34_performance] p34 python tests not OK rc=1 failures=1 errors=0",
+        "[docs_claims] 0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+        "[docs_claims] WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (4bf6eac); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+        "[docs_claims] OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+        "[docs_claims] HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+        "[docs_claims] original-vs-port parity criterion unmet",
+        "[docs_claims] doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+      ],
+      "console_pending": [
+        "boot",
+        "gnm_firstlight",
+        "ui_2d",
+        "audio",
+        "video",
+        "pad",
+        "saves",
+        "telemetry_fatal",
+        "console_commands",
+        "cleanup",
+        "evidence_manifest",
+        "workflow_evaluation"
+      ],
+      "exit_code": 2,
+      "host_checks_passed": false,
+      "release_ready": false,
+      "status": "BLOCKED"
+    }
+  },
+  "refreshed_bundle": {
+    "blockers": [
+      "[host_build_tests] p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+      "[host_build_tests] validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']",
+      "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "[release_artifacts] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+      "[parity_original] parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+      "[parity_original] original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)",
+      "[p28_runtime] entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens",
+      "[p29_device_markers] verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}",
+      "[p30_release] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "[p30_release] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+      "[p30_release] v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)",
+      "[p31_hardware_attempt] verify_p31 verdict=FAILED errors=[\"test:p31_added_tests: {'returncode': 124, 'tail': 'timeout after 300s'}\"]",
+      "[p34_performance] p34 python tests not OK rc=1 failures=1 errors=0",
+      "[docs_claims] 0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+      "[docs_claims] WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (4bf6eac); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+      "[docs_claims] OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+      "[docs_claims] HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+      "[docs_claims] original-vs-port parity criterion unmet",
+      "[docs_claims] doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+    ],
+    "blockers_total": 19,
+    "candidate_tree": {
+      "branch": "agent-2/p95",
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49"
+    },
+    "component_statuses": [
+      [
+        "host_build_tests",
+        "FAIL",
+        2
+      ],
+      [
+        "release_artifacts",
+        "BLOCKED",
+        2
+      ],
+      [
+        "parity_original",
+        "BLOCKED",
+        2
+      ],
+      [
+        "no_placeholder",
+        "PASS",
+        0
+      ],
+      [
+        "device_evaluator_machinery",
+        "PASS",
+        0
+      ],
+      [
+        "signoff_truth",
+        "PASS",
+        0
+      ],
+      [
+        "release_pipeline",
+        "PASS",
+        0
+      ],
+      [
+        "p28_runtime",
+        "BLOCKED",
+        1
+      ],
+      [
+        "p29_device_markers",
+        "FAIL",
+        1
+      ],
+      [
+        "p30_release",
+        "BLOCKED",
+        3
+      ],
+      [
+        "p31_hardware_attempt",
+        "FAIL",
+        1
+      ],
+      [
+        "p34_performance",
+        "FAIL",
+        1
+      ],
+      [
+        "docs_claims",
+        "BLOCKED",
+        6
+      ]
+    ],
+    "components": 13,
+    "components_json_sha256": "4fda8ec01d2bcc67fb05ee389cc424e3697c50c413671c05198f917caacef120",
+    "evidence_manifest": {
+      "bad_hashes": [],
+      "entries": 44,
+      "missing": [],
+      "sha256": "f18c29ee6f20232d337a1b569083397ff724c4d43a20aa51c677a36d47a03758"
+    },
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "refresh_run": {
+      "generated_utc": "2027-01-01T01:17:33Z",
+      "nonzero_steps": [
+        {
+          "argv_tail": [
+            "-p",
+            "test_p34_*.py",
+            "-v"
+          ],
+          "rc": 1,
+          "step": "p34_python_tests"
+        },
+        {
+          "argv_tail": [
+            "--quick",
+            "--json-out",
+            "C:\\dgps4-a2\\repo\\analysis\\release_gate\\final.refresh_staging\\validate_repo_quick.json"
+          ],
+          "rc": 1,
+          "step": "validate_repo_quick"
+        },
+        {
+          "argv_tail": [
+            "--md",
+            "C:\\dgps4-a2\\repo\\analysis\\release_gate\\final.refresh_staging\\truth_gate.txt",
+            "--quiet"
+          ],
+          "rc": 3,
+          "step": "release_truth_gate"
+        },
+        {
+          "argv_tail": [
+            "C:\\dgps4-a2\\repo\\analysis\\release_gate\\final.refresh_staging\\device_evaluator_evidence_agent58.json",
+            "--truth-out",
+            "C:\\dgps4-a2\\repo\\analysis\\release_gate\\final.refresh_staging\\signoff_12gate_truth_agent58.json"
+          ],
+          "rc": 1,
+          "step": "device_signoff_agent58"
+        },
+        {
+          "argv_tail": [
+            ".",
+            "--out",
+            "C:\\dgps4-a2\\repo\\analysis\\release_gate\\final.refresh_staging\\device_evaluator_gate_final.json"
+          ],
+          "rc": 2,
+          "step": "device_evaluator_gate_agent26"
+        },
+        {
+          "argv_tail": [
+            "--out",
+            "C:\\dgps4-a2\\repo\\analysis\\release_gate\\final.refresh_staging\\p29_verify.json",
+            "--json"
+          ],
+          "rc": 1,
+          "step": "verify_p29"
+        },
+        {
+          "argv_tail": [
+            "--skip-hardware-probe",
+            "--out",
+            "C:\\dgps4-a2\\repo\\analysis\\release_gate\\final.refresh_staging\\p31_verify.json"
+          ],
+          "rc": 2,
+          "step": "verify_p31"
+        },
+        {
+          "argv_tail": [
+            "C:\\dgps4-a2\\repo\\analysis\\release_gate\\final.refresh_staging\\parity_gate_agent4.json",
+            "--host-binary",
+            "C:\\Users\\RDP\\AppData\\Local\\Temp\\p95_build_a2\\bin\\dg_runtime_app_tests.exe"
+          ],
+          "rc": 1,
+          "step": "parity_gate"
+        }
+      ],
+      "post_run_git_status": "?? analysis/release_gate/final.refresh_staging/",
+      "sha256": "42ac4b9c6c9de5f76dda5b6e8ba1a7426c0590aba513a3d26251abaa2f6201b1",
+      "step_count": 29,
+      "tree": {
+        "branch": "agent-2/p95",
+        "dirty_at_start": false,
+        "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+        "tree_label": "p95-owner-4bf6eace"
+      }
+    },
+    "statuses": {
+      "BLOCKED": 5,
+      "FAIL": 4,
+      "PASS": 4
+    },
+    "tree_label": "p95-owner-4bf6eace"
+  },
+  "report": {
+    "bytes": 9759,
+    "contains_appended_promise": true,
+    "contains_gate_results_heading": true,
+    "gate_results_headings": [
+      "# p95 \u2014 Final release-gate rerun & truthful signoff refresh"
+    ],
+    "headings": [
+      "# p95 \u2014 Final release-gate rerun & truthful signoff refresh",
+      "## Summary",
+      "## Findings",
+      "### Candidate integration and data/test refresh",
+      "### User crash root cause (interim TEST-ONLY package `6c411665...`)",
+      "### Open blockers / limits (truthful)",
+      "## Changes",
+      "## Verification",
+      "## Handoff / Next steps"
+    ],
+    "last_commit": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "mentions_198_198": true,
+    "mentions_19_blocker": false,
+    "mentions_blocked": true,
+    "mentions_validate_repo": false,
+    "path": "reports/tasks/p95.md",
+    "sha256": "a4d20011103cec472ab4a44cbfff9e412a8016012f807944b2fc189a7cf37595",
+    "touched_by_tip_commit": false
+  },
+  "schema": "dgps4.p95.agent58.owner_claim_audit/1",
+  "stored_final_verdict": {
+    "actual_release_signoff_sha256": "159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696",
+    "blockers_total": 15,
+    "components": 14,
+    "final_verdict_touched_by_tip_commit": false,
+    "generated_utc": "2026-12-30T15:41:38Z",
+    "path": "analysis/release_gate/final_verdict.json",
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "signoff_pin_matches_actual": false,
+    "signoff_sha256_pin": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+    "statuses": {
+      "BLOCKED": 5,
+      "FAIL": 1,
+      "PASS": 8
+    },
+    "tree": {
+      "branch": "agent-2/p85",
+      "dirty": false,
+      "error": "",
+      "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+      "label": "agent-2/p85 final candidate"
+    },
+    "verdict": {
+      "advisories": [],
+      "blockers": [
+        "[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+        "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "[parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+        "[parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host",
+        "[no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+        "[p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+        "[p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+        "[p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+        "[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+        "[p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+        "[p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97",
+        "[docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+        "[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+        "[docs_claims] 66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+        "[docs_claims] wave-5 parity vs original and no-placeholder criteria unmet"
+      ],
+      "console_pending": [
+        "boot",
+        "gnm_firstlight",
+        "ui_2d",
+        "audio",
+        "video",
+        "pad",
+        "saves",
+        "telemetry_fatal",
+        "console_commands",
+        "cleanup",
+        "evidence_manifest",
+        "workflow_evaluation"
+      ],
+      "exit_code": 2,
+      "host_checks_passed": false,
+      "release_ready": false,
+      "status": "BLOCKED"
+    }
+  },
+  "tree": {
+    "branch": "HEAD",
+    "head": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "head_subject": "p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence",
+    "parent": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49"
+  }
+}

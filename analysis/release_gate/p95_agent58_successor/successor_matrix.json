@@ -1,0 +1,605 @@
+{
+  "boot_slice": {
+    "exe": "C:\\dgps4-a30\\work\\p95_a44_bootslice\\dg_boot_slice_cli.exe",
+    "exe_sha256": "a0011ee6375fd9c6a9046d00ac273e1a0a50f0081b72fd7aa65347fa74f31341",
+    "negative_minus_3_boot_pins": {
+      "kv": {
+        "active_language": "en",
+        "assets_loaded": "0/12",
+        "entered_states": "boot_checks,loading,error",
+        "error": "AssetMissing: missing asset: Boot.umap",
+        "error_code": "AssetMissing",
+        "final_phase": "error",
+        "logo_played": "false",
+        "logo_uri": "",
+        "ok": "false",
+        "reached_title": "false",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "0",
+        "ticks": "1",
+        "trace_hash": "8aa089cfd8f274bd",
+        "trace_lines": "9",
+        "ui_language": "en"
+      },
+      "rc": 1,
+      "stderr_tail": [],
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=",
+        "logo_played=false",
+        "save_mode=memory",
+        "save_recovered=false",
+        "save_writes=0",
+        "error_code=AssetMissing",
+        "error=AssetMissing: missing asset: Boot.umap"
+      ]
+    },
+    "negative_missing_title_json": {
+      "kv": {
+        "active_language": "en",
+        "assets_loaded": "0/12",
+        "entered_states": "boot_checks,loading,error",
+        "error": "AssetMissing: missing asset: CS_Title_NewGame",
+        "error_code": "AssetMissing",
+        "final_phase": "error",
+        "logo_played": "false",
+        "logo_uri": "",
+        "ok": "false",
+        "reached_title": "false",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "0",
+        "ticks": "1",
+        "trace_hash": "7a16c07247bdba74",
+        "trace_lines": "9",
+        "ui_language": "en"
+      },
+      "rc": 1,
+      "stderr_tail": [],
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=",
+        "logo_played=false",
+        "save_mode=memory",
+        "save_recovered=false",
+        "save_writes=0",
+        "error_code=AssetMissing",
+        "error=AssetMissing: missing asset: CS_Title_NewGame"
+      ]
+    },
+    "positive": {
+      "kv": {
+        "active_language": "en",
+        "assets_loaded": "12/12",
+        "entered_states": "boot_checks,loading,boot_notice,boot_logo,language_select,title",
+        "error": "",
+        "error_code": "",
+        "final_phase": "title",
+        "logo_played": "true",
+        "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "ok": "true",
+        "reached_title": "true",
+        "save_mode": "memory",
+        "save_recovered": "false",
+        "save_writes": "2",
+        "ticks": "2482",
+        "trace_hash": "f476557f2ade1144",
+        "trace_lines": "35",
+        "ui_language": "en"
+      },
+      "rc": 0,
+      "stderr_tail": [],
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played=true",
+        "save_mode=memory",
+        "save_recovered=false",
+        "save_writes=2",
+        "error_code=",
+        "error="
+      ]
+    }
+  },
+  "expected": {
+    "elf": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+    "elf_bytes": 9092056,
+    "pkg": "284a21a2a29725badf05caf719116143b9cad0f5bdc8a58ebd42547c050c39cb",
+    "pkg_bytes": 2785411072,
+    "runtime_manifest": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "runtime_manifest_bytes": 292017
+  },
+  "inputs": {
+    "elf": {
+      "bytes": 9092056,
+      "path": "D:\\dg30_p95_successor\\out\\drunken_goddess.elf",
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+    },
+    "pkg": {
+      "bytes": 2785411072,
+      "path": "D:\\dg30_p95_successor\\release_stage_single\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "284a21a2a29725badf05caf719116143b9cad0f5bdc8a58ebd42547c050c39cb"
+    },
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "stage": "D:\\dg30_p95_successor\\release_stage_single",
+    "verifier_sha256": "9659f38d76c233afdf0932518ecaba68cd5b6bf7c26d891785c0cd6a1dd5950f"
+  },
+  "negctl_missing_boot": {
+    "exit_code_field": 1,
+    "extras_after": 320,
+    "failed": 1,
+    "failure_ids": [
+      "report.extras.count_runtime"
+    ],
+    "json": "D:\\dg30_p95_successor\\agent58_verify_work\\evidence\\negctl_missing_boot.json",
+    "passed": 183,
+    "rc": 1,
+    "removed_count": 1,
+    "removed_extra": "analysis/gameplay/extracted/event_scripts/title.json",
+    "stderr_tail": [],
+    "stdout_tail": [
+      "[agent58-v21] FAIL mode=full-file-offline tag=ps4-fake-pkg-v2.1 staging=auto checks=183/184 failed=1 expected_elf=881542f990d9.. final_elf_embedded=False",
+      "  FAIL [extras] report.extras.count_runtime: actual=320 expected=321"
+    ],
+    "total": 184,
+    "verdict": "FAIL"
+  },
+  "negctl_split": {
+    "exit_code_field": 1,
+    "failed": 2,
+    "failure_ids": [
+      "delivery.no_split_part_files",
+      "manifest.parse"
+    ],
+    "json": "D:\\dg30_p95_successor\\agent58_verify_work\\evidence\\negctl_split.json",
+    "passed": 165,
+    "rc": 1,
+    "stderr_tail": [],
+    "stdout_tail": [
+      "[agent58-v21] FAIL mode=full-file-offline tag=ps4-fake-pkg-v2.1 staging=auto checks=165/167 failed=2 expected_elf=881542f990d9.. final_elf_embedded=False",
+      "  FAIL [delivery] delivery.no_split_part_files: actual=['IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa', 'IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab'] expected=[]",
+      "  FAIL [split] manifest.parse: full-file delivery forbids split parts (split.part_count=2)"
+    ],
+    "total": 167,
+    "verdict": "FAIL"
+  },
+  "negctl_stale_elf_pin": {
+    "exit_code_field": 3,
+    "failed": 5,
+    "failure_ids": [
+      "build_info.elf_bytes_expected",
+      "build_info.elf_sha256_expected",
+      "elf.expected_not_forbidden",
+      "elf.report_bytes_expected",
+      "elf.report_sha256_expected"
+    ],
+    "json": "D:\\dg30_p95_successor\\agent58_verify_work\\evidence\\negctl_stale_elf_pin.json",
+    "passed": 179,
+    "rc": 3,
+    "stderr_tail": [],
+    "stdout_tail": [
+      "  FAIL [final] build_info.elf_sha256_expected: actual='881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d' expected='d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35'",
+      "  FAIL [final] build_info.elf_bytes_expected: actual='9092056' expected='7950664'",
+      "  FAIL [final] elf.expected_not_forbidden: expected ELF sha256=d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35 reason=interim p92-baseline ELF (old p28 chain, not final integrated)"
+    ],
+    "total": 184,
+    "verdict": "OLD_RUNTIME"
+  },
+  "negctl_v20_elf_pin_refusal": {
+    "exit_code_field": null,
+    "failed": null,
+    "failure_ids": [],
+    "json": "D:\\dg30_p95_successor\\agent58_verify_work\\evidence\\negctl_v20_elf_pin_refusal.json",
+    "passed": null,
+    "rc": 1,
+    "stderr_tail": [
+      "error: expected final ELF sha256 equals the forbidden v2.0/p21 ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c; refusing to verify a v2.0 release as v2.1"
+    ],
+    "stdout_tail": [],
+    "total": null,
+    "verdict": null
+  },
+  "positive": {
+    "delivery": {},
+    "elf_proof": {
+      "eboot_bytes": 7382448,
+      "eboot_sha256": "d2c4e5d8c26db7857c2830137ea931c3fd3f10ed95606888b3732a8083d271bc",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "input_path": "D:/dg30_p95_successor/out/drunken_goddess.elf",
+      "oelf_bytes": 9329960,
+      "oelf_sha256": "0eb12e2728c0d5a13ea5d3965ccfce3e5ac7b20fb76d8073bc65a77ec44e11a9",
+      "staging_path_length": 45
+    },
+    "exit_code_field": 0,
+    "extract": {
+      "eboot": {
+        "bytes": 7382448,
+        "sha256": "d2c4e5d8c26db7857c2830137ea931c3fd3f10ed95606888b3732a8083d271bc"
+      },
+      "eboot_scan": {
+        "bytes": 7382448,
+        "forbidden_host_tokens": {},
+        "shader_literal_count": 1,
+        "shader_literal_nul_wrapped_count": 1,
+        "shader_literal_ok": true
+      },
+      "files": 422,
+      "mismatches": [],
+      "runtime": {
+        "boot": {
+          "analysis/gameplay/blueprint_probe.json": {
+            "extracted": true,
+            "report": true
+          },
+          "analysis/gameplay/extracted/event_scripts/title.json": {
+            "extracted": true,
+            "report": true
+          },
+          "analysis/video/video_inventory.json": {
+            "extracted": true,
+            "report": true
+          }
+        },
+        "manifest_copies": {
+          "copies": {
+            "analysis/video/prepared_movies_manifest.json": {
+              "bytes": 292017,
+              "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+            },
+            "assets/prepared_movies_manifest.json": {
+              "bytes": 292017,
+              "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+            },
+            "movies/prepared_movies_manifest.json": {
+              "bytes": 292017,
+              "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+            }
+          },
+          "unique_hashes": [
+            "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          ]
+        },
+        "movies": {
+          "actual_movie_bytes": 118386369,
+          "dims_histogram": {
+            "1280x720": 85
+          },
+          "entry_count": 85,
+          "manifest_output_bytes": 118386369,
+          "manifest_present": true,
+          "mismatch_indices": [],
+          "missing_indices": [],
+          "non_uniform_dims_indices": []
+        }
+      },
+      "shaders": {
+        "clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+        "dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+        "dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+        "dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+        "dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+        "tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+        "tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+      }
+    },
+    "failed": 0,
+    "failure_ids": [],
+    "final_elf_embedded": true,
+    "json": "D:\\dg30_p95_successor\\agent58_verify_work\\evidence\\positive.json",
+    "passed": 279,
+    "pkgtool": {
+      "extract": {
+        "exit": 0,
+        "log_bytes": 69084
+      },
+      "listentries": {
+        "entries": 14,
+        "exit": 0
+      },
+      "validate": {
+        "exit": 0,
+        "fail": 0,
+        "ok": 28,
+        "types": {
+          "Hash": 25,
+          "Limit": 1,
+          "Signature": 2
+        }
+      }
+    },
+    "rc": 0,
+    "runtime": null,
+    "staging_mode": "auto",
+    "stderr_tail": [],
+    "stdout_tail": [
+      "[agent58-v21] PASS mode=full-file-offline tag=ps4-fake-pkg-v2.1 staging=auto checks=279/279 failed=0 expected_elf=881542f990d9.. final_elf_embedded=True"
+    ],
+    "summary_groups": {
+      "api": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "build_info": {
+        "failed": 0,
+        "passed": 35,
+        "total": 35
+      },
+      "bundle": {
+        "failed": 0,
+        "passed": 11,
+        "total": 11
+      },
+      "delivery": {
+        "failed": 0,
+        "passed": 15,
+        "total": 15
+      },
+      "elfscan": {
+        "failed": 0,
+        "passed": 4,
+        "total": 4
+      },
+      "extras": {
+        "failed": 0,
+        "passed": 48,
+        "total": 48
+      },
+      "files": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "final": {
+        "failed": 0,
+        "passed": 29,
+        "total": 29
+      },
+      "pkg": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16
+      },
+      "pkgtool": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      },
+      "report": {
+        "failed": 0,
+        "passed": 51,
+        "total": 51
+      },
+      "reproduce": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      },
+      "runtime": {
+        "failed": 0,
+        "passed": 22,
+        "total": 22
+      },
+      "split": {
+        "failed": 0,
+        "passed": 26,
+        "total": 26
+      }
+    },
+    "total": 279,
+    "verdict": "PASS"
+  },
+  "problems": [],
+  "schema": "dgps4.p95.agent58.successor-matrix/1",
+  "tree_controls": {
+    "elf_scans": {
+      "eboot": {
+        "bytes": 7382448,
+        "forbidden_host_tokens": {},
+        "path": "D:\\dg30_p95_successor\\agent58_verify_work\\positive_work\\extract\\uroot\\eboot.bin",
+        "sha256": "d2c4e5d8c26db7857c2830137ea931c3fd3f10ed95606888b3732a8083d271bc",
+        "shader_literal_count": 1,
+        "shader_literal_nul_wrapped_count": 1,
+        "shader_literal_ok": true
+      },
+      "elf": {
+        "bytes": 9092056,
+        "forbidden_host_tokens": {},
+        "path": "D:\\dg30_p95_successor\\out\\drunken_goddess.elf",
+        "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+        "shader_literal_count": 1,
+        "shader_literal_nul_wrapped_count": 1,
+        "shader_literal_ok": true
+      }
+    },
+    "negative_tree_minus_3_boot_pins": {
+      "boot": {
+        "analysis/gameplay/blueprint_probe.json": {
+          "extracted": false,
+          "report": true
+        },
+        "analysis/gameplay/extracted/event_scripts/title.json": {
+          "extracted": false,
+          "report": true
+        },
+        "analysis/video/video_inventory.json": {
+          "extracted": false,
+          "report": true
+        }
+      },
+      "clone_hardlinked_files": 422,
+      "failed": 9,
+      "failure_groups": [
+        "pkg",
+        "runtime"
+      ],
+      "failure_ids": [
+        "pkg.extract.inner.analysis/gameplay/blueprint_probe.json",
+        "pkg.extract.inner.analysis/gameplay/extracted/event_scripts/title.json",
+        "pkg.extract.inner.analysis/video/video_inventory.json",
+        "pkg.extract.inner.verified",
+        "pkg.extract.mismatches",
+        "runtime.boot.extract.analysis/gameplay/blueprint_probe.json",
+        "runtime.boot.extract.analysis/gameplay/extracted/event_scripts/title.json",
+        "runtime.boot.extract.analysis/video/video_inventory.json",
+        "runtime.boot.verified"
+      ],
+      "failures": [
+        {
+          "detail": "missing from pkg_extract",
+          "group": "pkg",
+          "id": "pkg.extract.inner.analysis/gameplay/blueprint_probe.json",
+          "ok": false
+        },
+        {
+          "detail": "missing from pkg_extract",
+          "group": "pkg",
+          "id": "pkg.extract.inner.analysis/gameplay/extracted/event_scripts/title.json",
+          "ok": false
+        },
+        {
+          "detail": "missing from pkg_extract",
+          "group": "pkg",
+          "id": "pkg.extract.inner.analysis/video/video_inventory.json",
+          "ok": false
+        },
+        {
+          "detail": "actual=418 expected=421",
+          "group": "pkg",
+          "id": "pkg.extract.inner.verified",
+          "ok": false
+        },
+        {
+          "detail": "missing inner staged file analysis/gameplay/blueprint_probe.json; missing inner staged file analysis/gameplay/extracted/event_scripts/title.json; missing inner staged file analysis/video/video_inventory.json",
+          "group": "pkg",
+          "id": "pkg.extract.mismatches",
+          "ok": false
+        },
+        {
+          "detail": "extracted=None expected=(119926, f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9)",
+          "group": "runtime",
+          "id": "runtime.boot.extract.analysis/gameplay/blueprint_probe.json",
+          "ok": false
+        },
+        {
+          "detail": "extracted=None expected=(8457, f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d)",
+          "group": "runtime",
+          "id": "runtime.boot.extract.analysis/gameplay/extracted/event_scripts/title.json",
+          "ok": false
+        },
+        {
+          "detail": "extracted=None expected=(491557, a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817)",
+          "group": "runtime",
+          "id": "runtime.boot.extract.analysis/video/video_inventory.json",
+          "ok": false
+        },
+        {
+          "detail": "actual=0 expected=3",
+          "group": "runtime",
+          "id": "runtime.boot.verified",
+          "ok": false
+        }
+      ],
+      "passed": 70,
+      "removed": [
+        "analysis/gameplay/blueprint_probe.json",
+        "analysis/gameplay/extracted/event_scripts/title.json",
+        "analysis/video/video_inventory.json"
+      ],
+      "total": 79,
+      "uroot_still_present": true
+    },
+    "negative_tree_missing_title_json": {
+      "boot": {
+        "analysis/gameplay/blueprint_probe.json": {
+          "extracted": true,
+          "report": true
+        },
+        "analysis/gameplay/extracted/event_scripts/title.json": {
+          "extracted": false,
+          "report": true
+        },
+        "analysis/video/video_inventory.json": {
+          "extracted": true,
+          "report": true
+        }
+      },
+      "clone_hardlinked_files": 422,
+      "failed": 5,
+      "failure_groups": [
+        "pkg",
+        "runtime"
+      ],
+      "failure_ids": [
+        "pkg.extract.inner.analysis/gameplay/extracted/event_scripts/title.json",
+        "pkg.extract.inner.verified",
+        "pkg.extract.mismatches",
+        "runtime.boot.extract.analysis/gameplay/extracted/event_scripts/title.json",
+        "runtime.boot.verified"
+      ],
+      "failures": [
+        {
+          "detail": "missing from pkg_extract",
+          "group": "pkg",
+          "id": "pkg.extract.inner.analysis/gameplay/extracted/event_scripts/title.json",
+          "ok": false
+        },
+        {
+          "detail": "actual=420 expected=421",
+          "group": "pkg",
+          "id": "pkg.extract.inner.verified",
+          "ok": false
+        },
+        {
+          "detail": "missing inner staged file analysis/gameplay/extracted/event_scripts/title.json",
+          "group": "pkg",
+          "id": "pkg.extract.mismatches",
+          "ok": false
+        },
+        {
+          "detail": "extracted=None expected=(8457, f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d)",
+          "group": "runtime",
+          "id": "runtime.boot.extract.analysis/gameplay/extracted/event_scripts/title.json",
+          "ok": false
+        },
+        {
+          "detail": "actual=2 expected=3",
+          "group": "runtime",
+          "id": "runtime.boot.verified",
+          "ok": false
+        }
+      ],
+      "passed": 72,
+      "removed": "analysis/gameplay/extracted/event_scripts/title.json",
+      "total": 77,
+      "uroot_still_present": true
+    },
+    "positive_tree": {
+      "boot": {
+        "analysis/gameplay/blueprint_probe.json": {
+          "extracted": true,
+          "report": true
+        },
+        "analysis/gameplay/extracted/event_scripts/title.json": {
+          "extracted": true,
+          "report": true
+        },
+        "analysis/video/video_inventory.json": {
+          "extracted": true,
+          "report": true
+        }
+      },
+      "failed": 0,
+      "failure_ids": [],
+      "passed": 76,
+      "total": 76
+    },
+    "uroot": "D:\\dg30_p95_successor\\agent58_verify_work\\positive_work\\extract\\uroot"
+  },
+  "tree_uroot": "D:\\dg30_p95_successor\\agent58_verify_work\\positive_work\\extract\\uroot",
+  "verdict": "PASS"
+}
