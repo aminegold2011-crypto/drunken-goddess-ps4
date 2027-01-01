@@ -1,0 +1,7 @@
+PS4_BOOT_WIRING fresh entered=boot_checks,loading,language_select,boot_notice,splash,boot_logo,title ticks=3426 save_mode=persistence save_writes=2 played=1 saved_lang=en language=en logo=Movie/Logo/T_PRERENDER_OP_EN.mp4
+PS4_BOOT_WIRING returning entered=boot_checks,loading,title ticks=3 save_mode=persistence save_writes=0 played=1 saved_lang=en language=en logo=
+PS4_BOOT_WIRING replay entered=boot_checks,loading,boot_notice,splash,boot_logo,title ticks=3396 save_mode=persistence save_writes=1 played=1 saved_lang=en language=en logo=Movie/Logo/T_PRERENDER_OP_EN.mp4
+PS4_BOOT_WIRING skip_splash entered=boot_checks,loading,language_select,boot_notice,boot_logo,title ticks=2496 save_mode=persistence save_writes=2 played=1 saved_lang=en language=en logo=Movie/Logo/T_PRERENDER_OP_EN.mp4
+PS4_BOOT_WIRING memory entered=boot_checks,loading,language_select,boot_notice,boot_logo,title ticks=2496 save_mode=memory save_writes=2 played=1 saved_lang=en language=en logo=Movie/Logo/T_PRERENDER_OP_EN.mp4
+PS4_BOOT_WIRING persistence_off entered=boot_checks,loading,language_select,boot_notice,boot_logo,title ticks=2496 save_mode=memory save_writes=2 played=1 saved_lang=en language=en logo=Movie/Logo/T_PRERENDER_OP_EN.mp4
+dg_ps4_boot_wiring_tests: PASS
