@@ -1,0 +1,303 @@
+{
+ "schema": "tam17-owner-a43-verification/1",
+ "targets": {
+  "ArinRequest": {
+   "rel": "ArinRequest.cs",
+   "baseline_errors_owner_json": 387,
+   "baseline_markers_owner_json": 873,
+   "baseline_marker_parts_owner": {
+    "il_comments": 486,
+    "ndi": 271,
+    "mnf": 116
+   },
+   "baseline_marker_total_owner": 873,
+   "baseline_errors_a43_json": 387,
+   "baseline_marker_a43_raw388_text": {
+    "note_total": 271,
+    "note_categories": {
+     "unmanaged_memory_load": 135,
+     "method_not_found_address": 116,
+     "indirect_call": 9,
+     "unknown_call_target_operand": 8,
+     "not_implemented_instruction": 2,
+     "indirect_jump": 1
+    },
+    "method_not_found_text_occurrences": 116,
+    "il_comment_lines": 486,
+    "ndi_text_occurrences": 271,
+    "hard_markers": 0,
+    "notimplemented": 0,
+    "throw_new": 54,
+    "todo_fixme": 0,
+    "unsafe_subtractbyteoffset": 0,
+    "unsafe_as": 10,
+    "nint_null": 39,
+    "nint_this": 1
+   },
+   "file_sha256_owner": "1f58c3e76ca3ac2f130774bb41a388539e4ee635d0050dc105ef7dce852b4bb4",
+   "file_sha256_a43_raw388": "1f58c3e76ca3ac2f130774bb41a388539e4ee635d0050dc105ef7dce852b4bb4",
+   "file_sha256_a43_wave3": "1f58c3e76ca3ac2f130774bb41a388539e4ee635d0050dc105ef7dce852b4bb4",
+   "file_bytes_owner": 224111,
+   "il_dump_path": "C:\\dgps4-a58\\work\\tam17\\il\\ArinRequest.il.txt",
+   "il_scan_owner": {
+    "sha256": "ca0eed7e23c216d9ffa4eccea7bfeb985793facc57bb73a44dbf78bbb293e8d9",
+    "bytes": 744547,
+    "lines": 25400,
+    "methods_total": 229,
+    "methods_with_notes": 64,
+    "methods_without_notes": 165,
+    "note_calls_total": 327,
+    "note_categories_total": {
+     "unmanaged_memory_load": 133,
+     "method_not_found_address": 116,
+     "unknown_call_target_operand": 8,
+     "warning_non_empty_stack_at_method_end": 39,
+     "warning_other": 19,
+     "indirect_jump": 1,
+     "indirect_call": 9,
+     "not_implemented_instruction": 2
+    },
+    "methods_note_counts_sum": 327,
+    "distinct_mnf_addresses": [
+     "18032B9C0",
+     "18032B9E0",
+     "18032C370",
+     "18032C750",
+     "1803320F0",
+     "1803B1560",
+     "1803EDE40",
+     "1803F2F90",
+     "180502650",
+     "180502790",
+     "1805027D0",
+     "180502850",
+     "180512670",
+     "181004BF0",
+     "181007A10",
+     "18101C140"
+    ]
+   },
+   "il_dump_a43": {
+    "sha256": "ca0eed7e23c216d9ffa4eccea7bfeb985793facc57bb73a44dbf78bbb293e8d9",
+    "bytes": 744547,
+    "lines": 25400,
+    "methods_total": 229,
+    "methods_with_notes": 64,
+    "methods_without_notes": 165,
+    "note_calls_total": 327,
+    "note_categories_total": {
+     "unmanaged_memory_load": 133,
+     "method_not_found_address": 116,
+     "warning_non_empty_stack_at_method_end": 39,
+     "warning_other": 19,
+     "indirect_call": 9,
+     "unknown_call_target_operand": 8,
+     "not_implemented_instruction": 2,
+     "indirect_jump": 1
+    }
+   },
+   "a43_json_methods_count": 229,
+   "a43_json_note_calls_sum": 327,
+   "a43_json_verdict_top": {
+    "no_notes": 165,
+    "il_loss_blocked": 62,
+    "warnings_only": 2
+   },
+   "a43_json_verdict_detail": {
+    "no_notes": 165,
+    "il_loss_blocked": 38,
+    "trivial_reset_boilerplate_recoverable_with_HYPOTHESIS": 19,
+    "warnings_only_untrusted_stack": 2,
+    "mnf_only_recoverable_with_HYPOTHESIS": 5
+   },
+   "a43_csv_rows": 229,
+   "a43_csv_note_calls_sum": 327,
+   "a43_csv_verdict_detail": {
+    "no_notes": 165,
+    "il_loss_blocked": 38,
+    "trivial_reset_boilerplate_recoverable_with_HYPOTHESIS": 19,
+    "warnings_only_untrusted_stack": 2,
+    "mnf_only_recoverable_with_HYPOTHESIS": 5
+   },
+   "a43_csv_verdict_top": {
+    "no_notes": 165,
+    "il_loss_blocked": 62,
+    "warnings_only": 2
+   },
+   "a43_verdict_breakdown": {
+    "il_loss_blocked_methods": 62,
+    "warnings_only_methods": 2,
+    "no_notes_methods": 165,
+    "by_detail": {
+     "no_notes": 165,
+     "il_loss_blocked": 38,
+     "trivial_reset_boilerplate_recoverable_with_HYPOTHESIS": 19,
+     "warnings_only_untrusted_stack": 2,
+     "mnf_only_recoverable_with_HYPOTHESIS": 5
+    }
+   },
+   "a43_distinct_mnf_count": 16,
+   "owner_distinct_mnf_count": 16,
+   "checks": {
+    "errors_match_a43": true,
+    "markers_match_a43": true,
+    "raw388_sha_match": true,
+    "il_sha_match": true,
+    "il_bytes_match": true,
+    "il_lines_match": true,
+    "il_methods_match": true,
+    "il_with_notes_match": true,
+    "il_note_calls_match": true,
+    "il_categories_match": true,
+    "verdict_detail_match": true,
+    "mnf_distinct_match": true
+   }
+  },
+  "ExpressionResolver": {
+   "rel": "Reception/Controllers/ExpressionResolver.cs",
+   "baseline_errors_owner_json": 288,
+   "baseline_markers_owner_json": 543,
+   "baseline_marker_parts_owner": {
+    "il_comments": 382,
+    "ndi": 159,
+    "mnf": 2
+   },
+   "baseline_marker_total_owner": 543,
+   "baseline_errors_a43_json": 288,
+   "baseline_marker_a43_raw388_text": {
+    "note_total": 159,
+    "note_categories": {
+     "unmanaged_memory_load": 149,
+     "not_implemented_instruction": 5,
+     "indirect_jump": 3,
+     "method_not_found_address": 2
+    },
+    "method_not_found_text_occurrences": 2,
+    "il_comment_lines": 382,
+    "ndi_text_occurrences": 159,
+    "hard_markers": 0,
+    "notimplemented": 0,
+    "throw_new": 0,
+    "todo_fixme": 0,
+    "unsafe_subtractbyteoffset": 16,
+    "unsafe_as": 33,
+    "nint_null": 0,
+    "nint_this": 0
+   },
+   "file_sha256_owner": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+   "file_sha256_a43_raw388": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+   "file_sha256_a43_wave3": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+   "file_bytes_owner": 118755,
+   "il_dump_path": "C:\\dgps4-a58\\work\\tam17\\il\\ExpressionResolver.il.txt",
+   "il_scan_owner": {
+    "sha256": "4021b1e1763b34511b44fad78e36172767c46548b05e82228727ad5f1b71f4e8",
+    "bytes": 227425,
+    "lines": 9469,
+    "methods_total": 43,
+    "methods_with_notes": 31,
+    "methods_without_notes": 12,
+    "note_calls_total": 166,
+    "note_categories_total": {
+     "not_implemented_instruction": 5,
+     "unmanaged_memory_load": 149,
+     "warning_non_empty_stack_at_method_end": 7,
+     "indirect_jump": 3,
+     "method_not_found_address": 2
+    },
+    "methods_note_counts_sum": 166,
+    "distinct_mnf_addresses": [
+     "180552BE0"
+    ]
+   },
+   "il_dump_a43": {
+    "sha256": "4021b1e1763b34511b44fad78e36172767c46548b05e82228727ad5f1b71f4e8",
+    "bytes": 227425,
+    "lines": 9469,
+    "methods_total": 43,
+    "methods_with_notes": 31,
+    "methods_without_notes": 12,
+    "note_calls_total": 166,
+    "note_categories_total": {
+     "unmanaged_memory_load": 149,
+     "warning_non_empty_stack_at_method_end": 7,
+     "not_implemented_instruction": 5,
+     "indirect_jump": 3,
+     "method_not_found_address": 2
+    }
+   },
+   "a43_json_methods_count": 43,
+   "a43_json_note_calls_sum": 166,
+   "a43_json_verdict_top": {
+    "il_loss_blocked": 31,
+    "no_notes": 12
+   },
+   "a43_json_verdict_detail": {
+    "il_loss_blocked": 29,
+    "no_notes": 12,
+    "mnf_only_recoverable_with_HYPOTHESIS": 2
+   },
+   "a43_csv_rows": 43,
+   "a43_csv_note_calls_sum": 166,
+   "a43_csv_verdict_detail": {
+    "il_loss_blocked": 29,
+    "no_notes": 12,
+    "mnf_only_recoverable_with_HYPOTHESIS": 2
+   },
+   "a43_csv_verdict_top": {
+    "il_loss_blocked": 31,
+    "no_notes": 12
+   },
+   "a43_verdict_breakdown": {
+    "il_loss_blocked_methods": 31,
+    "warnings_only_methods": 0,
+    "no_notes_methods": 12,
+    "by_detail": {
+     "il_loss_blocked": 29,
+     "no_notes": 12,
+     "mnf_only_recoverable_with_HYPOTHESIS": 2
+    }
+   },
+   "a43_distinct_mnf_count": 1,
+   "owner_distinct_mnf_count": 1,
+   "checks": {
+    "errors_match_a43": true,
+    "markers_match_a43": true,
+    "raw388_sha_match": true,
+    "il_sha_match": true,
+    "il_bytes_match": true,
+    "il_lines_match": true,
+    "il_methods_match": true,
+    "il_with_notes_match": true,
+    "il_note_calls_match": true,
+    "il_categories_match": true,
+    "verdict_detail_match": true,
+    "mnf_distinct_match": true
+   }
+  }
+ },
+ "checks": {
+  "dll_sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+  "dll_expected": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+  "dll_hash_match": true,
+  "a43_baseline_compile": {
+   "error_keys_sample": [
+    "baseline_src\\WRMY\\Lobby\\LobbyEasterEggs.cs",
+    "baseline_src\\Reception\\Controllers\\TouchRefuseCoverRules.cs",
+    "baseline_src\\Hstatus1Manager.cs"
+   ],
+   "error_keys_prefixed": true,
+   "errors_match_owner": true,
+   "markers_match_owner": true,
+   "ar_errors_normalized": 387,
+   "er_errors_normalized": 288,
+   "reported_files_zero_error_zero_markers": 275,
+   "normalized_files_zero_error_zero_markers": 271,
+   "owner_canonical_strict": 271,
+   "quirk_note": "a43 baseline error keys carry cwd prefix 'baseline_src\\'; compile_real.py's strict count then misses per_file matches and reports 275 (count of marker-free files) instead of canonical 271. Totals (12849 / 23496 / AR 387 / ER 288) are unaffected."
+  },
+  "ar_er_override_files_in_owner_tree": [],
+  "ar_er_no_override_shipped": true
+ },
+ "notes": [],
+ "all_checks_pass": true
+}

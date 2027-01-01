@@ -1,0 +1,726 @@
+{
+ "schema": "tam17-agent43-blocker-summary/1",
+ "files": {
+  "ArinRequest": {
+   "file": "ArinRequest.cs",
+   "raw388_sha256": "1f58c3e76ca3ac2f130774bb41a388539e4ee635d0050dc105ef7dce852b4bb4",
+   "raw388_bytes": 224111,
+   "raw388_equals_wave3_baseline": true,
+   "ilspy_all_sha256": "9afe757d7a7dfb0ffb5eed1c59481c03275280f0cbf2be0ade2d352e22d5df26",
+   "baseline_errors": 387,
+   "baseline_error_codes": {
+    "CS0030": 229,
+    "CS1061": 53,
+    "CS0037": 39,
+    "CS0019": 21,
+    "CS0029": 12,
+    "CS0122": 9,
+    "CS1678": 6,
+    "CS1510": 5,
+    "CS1661": 5,
+    "CS0079": 2,
+    "CS0266": 2,
+    "CS0023": 2,
+    "CS0165": 1,
+    "CS0117": 1
+   },
+   "baseline_markers": {
+    "il_comments": 486,
+    "ndi": 271,
+    "mnf": 116,
+    "hard": 0,
+    "notimpl": 0
+   },
+   "note_categories": {
+    "unmanaged_memory_load": 135,
+    "method_not_found_address": 116,
+    "indirect_call": 9,
+    "unknown_call_target_operand": 8,
+    "not_implemented_instruction": 2,
+    "indirect_jump": 1
+   },
+   "csharp_breakdown": {
+    "methods_total_parsed": 174,
+    "errors_unassigned": 5
+   },
+   "csharp_method_classes": {
+    "il_loss_marker_method": {
+     "count": 61,
+     "errors": 350
+    },
+    "type_comment_only": {
+     "count": 15,
+     "errors": 27
+    },
+    "shape_clean": {
+     "count": 98,
+     "errors": 5
+    }
+   },
+   "il_methods_total": 229,
+   "il_methods_with_notes": 64,
+   "il_methods_without_notes": 165,
+   "il_note_calls": 327,
+   "il_note_categories": {
+    "unmanaged_memory_load": 133,
+    "method_not_found_address": 116,
+    "warning_non_empty_stack_at_method_end": 39,
+    "warning_other": 19,
+    "indirect_call": 9,
+    "unknown_call_target_operand": 8,
+    "not_implemented_instruction": 2,
+    "indirect_jump": 1
+   },
+   "il_verdict_breakdown": {
+    "il_loss_blocked_methods": 62,
+    "warnings_only_methods": 2,
+    "no_notes_methods": 165,
+    "by_detail": {
+     "no_notes": 165,
+     "il_loss_blocked": 38,
+     "trivial_reset_boilerplate_recoverable_with_HYPOTHESIS": 19,
+     "warnings_only_untrusted_stack": 2,
+     "mnf_only_recoverable_with_HYPOTHESIS": 5
+    }
+   },
+   "distinct_mnf_addresses": [
+    "18032B9C0",
+    "18032B9E0",
+    "18032C370",
+    "18032C750",
+    "1803320F0",
+    "1803B1560",
+    "1803EDE40",
+    "1803F2F90",
+    "180502650",
+    "180502790",
+    "1805027D0",
+    "180502850",
+    "180512670",
+    "181004BF0",
+    "181007A10",
+    "18101C140"
+   ],
+   "mnf_address_xref_summary": {
+    "18032B9C0": {
+     "raw388_files": 89,
+     "raw388_occurrences": 534,
+     "recovered_clean_override_files": 14
+    },
+    "18032B9E0": {
+     "raw388_files": 93,
+     "raw388_occurrences": 276,
+     "recovered_clean_override_files": 17
+    },
+    "18032C370": {
+     "raw388_files": 80,
+     "raw388_occurrences": 511,
+     "recovered_clean_override_files": 12
+    },
+    "18032C750": {
+     "raw388_files": 108,
+     "raw388_occurrences": 748,
+     "recovered_clean_override_files": 35
+    },
+    "1803320F0": {
+     "raw388_files": 17,
+     "raw388_occurrences": 42,
+     "recovered_clean_override_files": 4
+    },
+    "1803B1560": {
+     "raw388_files": 28,
+     "raw388_occurrences": 45,
+     "recovered_clean_override_files": 6
+    },
+    "1803EDE40": {
+     "raw388_files": 24,
+     "raw388_occurrences": 57,
+     "recovered_clean_override_files": 6
+    },
+    "1803F2F90": {
+     "raw388_files": 42,
+     "raw388_occurrences": 74,
+     "recovered_clean_override_files": 12
+    },
+    "180502650": {
+     "raw388_files": 3,
+     "raw388_occurrences": 5,
+     "recovered_clean_override_files": 0
+    },
+    "180502790": {
+     "raw388_files": 7,
+     "raw388_occurrences": 17,
+     "recovered_clean_override_files": 0
+    },
+    "1805027D0": {
+     "raw388_files": 6,
+     "raw388_occurrences": 12,
+     "recovered_clean_override_files": 0
+    },
+    "180502850": {
+     "raw388_files": 7,
+     "raw388_occurrences": 11,
+     "recovered_clean_override_files": 0
+    },
+    "180512670": {
+     "raw388_files": 7,
+     "raw388_occurrences": 31,
+     "recovered_clean_override_files": 0
+    },
+    "181004BF0": {
+     "raw388_files": 8,
+     "raw388_occurrences": 11,
+     "recovered_clean_override_files": 1
+    },
+    "181007A10": {
+     "raw388_files": 5,
+     "raw388_occurrences": 13,
+     "recovered_clean_override_files": 1
+    },
+    "18101C140": {
+     "raw388_files": 51,
+     "raw388_occurrences": 136,
+     "recovered_clean_override_files": 11
+    }
+   },
+   "worst_il_methods_top10": [
+    {
+     "name": "ArinRequest::BuildMemo",
+     "rva": "0x45740",
+     "code_size": 4529,
+     "instructions": 1144,
+     "note_calls": 30,
+     "note_categories": {
+      "method_not_found_address": 19,
+      "unmanaged_memory_load": 10,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [
+      "18032B9C0",
+      "18032B9E0",
+      "18032C370",
+      "1803EDE40"
+     ],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-68), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 10
+    },
+    {
+     "name": "ArinRequest::BuildTalkButton",
+     "rva": "0x42018",
+     "code_size": 4716,
+     "instructions": 1241,
+     "note_calls": 27,
+     "note_categories": {
+      "unmanaged_memory_load": 20,
+      "method_not_found_address": 4,
+      "indirect_call": 2,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [
+      "18032B9E0",
+      "18032C370"
+     ],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-58), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 2,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 20
+    },
+    {
+     "name": "ArinRequest::RefreshMemo",
+     "rva": "0x47028",
+     "code_size": 1254,
+     "instructions": 334,
+     "note_calls": 26,
+     "note_categories": {
+      "unmanaged_memory_load": 18,
+      "indirect_call": 4,
+      "unknown_call_target_operand": 2,
+      "method_not_found_address": 1,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [
+      "18101C140"
+     ],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-B8), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 4,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 2,
+     "unmanaged_loads": 18
+    },
+    {
+     "name": "'<MemoOutRoutine>d__176'::MoveNext",
+     "rva": "0x1be1d0",
+     "code_size": 1678,
+     "instructions": 464,
+     "note_calls": 21,
+     "note_categories": {
+      "unmanaged_memory_load": 20,
+      "method_not_found_address": 1
+     },
+     "method_not_found_addresses": [
+      "1803B1560"
+     ],
+     "warnings": [],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 20
+    },
+    {
+     "name": "ArinRequest::Generate",
+     "rva": "0x43e98",
+     "code_size": 2707,
+     "instructions": 713,
+     "note_calls": 15,
+     "note_categories": {
+      "unmanaged_memory_load": 10,
+      "method_not_found_address": 4,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [
+      "180512670",
+      "18101C140"
+     ],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-110), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 10
+    },
+    {
+     "name": "ArinRequest::CanIssue",
+     "rva": "0x40c14",
+     "code_size": 879,
+     "instructions": 223,
+     "note_calls": 12,
+     "note_categories": {
+      "method_not_found_address": 8,
+      "unmanaged_memory_load": 4
+     },
+     "method_not_found_addresses": [
+      "180502790",
+      "1805027D0",
+      "180502850",
+      "180512670"
+     ],
+     "warnings": [],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 4
+    },
+    {
+     "name": "ArinRequest::Generate",
+     "rva": "0x433f8",
+     "code_size": 2706,
+     "instructions": 709,
+     "note_calls": 9,
+     "note_categories": {
+      "unmanaged_memory_load": 3,
+      "method_not_found_address": 3,
+      "not_implemented_instruction": 2,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [
+      "181004BF0",
+      "18101C140"
+     ],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-B0), the output could be wrong!"
+     ],
+     "not_implemented": [
+      "Not implemented instruction: \"psrldq xmm6,8\"",
+      "Not implemented instruction: \"psrldq xmm6,8\""
+     ],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 3
+    },
+    {
+     "name": "ArinRequest::UpdateIdleTalkButton",
+     "rva": "0x41528",
+     "code_size": 872,
+     "instructions": 242,
+     "note_calls": 9,
+     "note_categories": {
+      "unmanaged_memory_load": 7,
+      "indirect_call": 1,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-28), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 1,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 7
+    },
+    {
+     "name": "ArinRequest::ClearEntries",
+     "rva": "0x46d00",
+     "code_size": 507,
+     "instructions": 137,
+     "note_calls": 6,
+     "note_categories": {
+      "unmanaged_memory_load": 4,
+      "method_not_found_address": 1,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [
+      "18101C140"
+     ],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-60), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 4
+    },
+    {
+     "name": "ArinRequest::CreateText",
+     "rva": "0x46900",
+     "code_size": 1009,
+     "instructions": 254,
+     "note_calls": 6,
+     "note_categories": {
+      "method_not_found_address": 4,
+      "unmanaged_memory_load": 2
+     },
+     "method_not_found_addresses": [
+      "18032B9C0",
+      "18032C370"
+     ],
+     "warnings": [],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 2
+    }
+   ],
+   "variant_compiles": {
+    "ilspy11_raw": {
+     "errors_this_file": 11,
+     "markers_this_file": 1003
+    },
+    "ilspy11_norm": {
+     "errors_this_file": 494,
+     "markers_this_file": 387
+    }
+   },
+   "il_dump_sha256": "ca0eed7e23c216d9ffa4eccea7bfeb985793facc57bb73a44dbf78bbb293e8d9"
+  },
+  "ExpressionResolver": {
+   "file": "Reception/Controllers/ExpressionResolver.cs",
+   "raw388_sha256": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+   "raw388_bytes": 118755,
+   "raw388_equals_wave3_baseline": true,
+   "ilspy_all_sha256": "11c634e6cc03258ab3b01e0f3c8459ad7c1f09ef6c935e42e6fd8f31466a5fd6",
+   "baseline_errors": 288,
+   "baseline_error_codes": {
+    "CS0030": 220,
+    "CS0019": 41,
+    "CS0266": 10,
+    "CS1061": 8,
+    "CS0023": 5,
+    "CS1510": 4
+   },
+   "baseline_markers": {
+    "il_comments": 382,
+    "ndi": 159,
+    "mnf": 2,
+    "hard": 0,
+    "notimpl": 0
+   },
+   "note_categories": {
+    "unmanaged_memory_load": 149,
+    "not_implemented_instruction": 5,
+    "indirect_jump": 3,
+    "method_not_found_address": 2
+   },
+   "csharp_breakdown": {
+    "methods_total_parsed": 43,
+    "errors_unassigned": 0
+   },
+   "csharp_method_classes": {
+    "il_loss_marker_method": {
+     "count": 31,
+     "errors": 250
+    },
+    "type_comment_only": {
+     "count": 11,
+     "errors": 38
+    },
+    "shape_clean": {
+     "count": 1,
+     "errors": 0
+    }
+   },
+   "il_methods_total": 43,
+   "il_methods_with_notes": 31,
+   "il_methods_without_notes": 12,
+   "il_note_calls": 166,
+   "il_note_categories": {
+    "unmanaged_memory_load": 149,
+    "warning_non_empty_stack_at_method_end": 7,
+    "not_implemented_instruction": 5,
+    "indirect_jump": 3,
+    "method_not_found_address": 2
+   },
+   "il_verdict_breakdown": {
+    "il_loss_blocked_methods": 31,
+    "warnings_only_methods": 0,
+    "no_notes_methods": 12,
+    "by_detail": {
+     "il_loss_blocked": 29,
+     "no_notes": 12,
+     "mnf_only_recoverable_with_HYPOTHESIS": 2
+    }
+   },
+   "distinct_mnf_addresses": [
+    "180552BE0"
+   ],
+   "mnf_address_xref_summary": {
+    "180552BE0": {
+     "raw388_files": 6,
+     "raw388_occurrences": 12,
+     "recovered_clean_override_files": 1
+    }
+   },
+   "worst_il_methods_top10": [
+    {
+     "name": "ExpressionResolver::ResolveCurrent",
+     "rva": "0x1046c0",
+     "code_size": 5069,
+     "instructions": 1386,
+     "note_calls": 79,
+     "note_categories": {
+      "unmanaged_memory_load": 78,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-198), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 78
+    },
+    {
+     "name": "ExpressionResolver::.cctor",
+     "rva": "0x106a78",
+     "code_size": 1277,
+     "instructions": 369,
+     "note_calls": 27,
+     "note_categories": {
+      "unmanaged_memory_load": 26,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-250), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 26
+    },
+    {
+     "name": "ExpressionResolver::GetTokens_Refusal",
+     "rva": "0x105e84",
+     "code_size": 662,
+     "instructions": 177,
+     "note_calls": 9,
+     "note_categories": {
+      "unmanaged_memory_load": 8,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 8
+    },
+    {
+     "name": "ExpressionResolver::GetTokens_TouchRefusal",
+     "rva": "0x101fb8",
+     "code_size": 435,
+     "instructions": 127,
+     "note_calls": 9,
+     "note_categories": {
+      "unmanaged_memory_load": 8,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 8
+    },
+    {
+     "name": "ExpressionResolver::GetMasturbationRotationToken",
+     "rva": "0x106878",
+     "code_size": 497,
+     "instructions": 133,
+     "note_calls": 7,
+     "note_categories": {
+      "unmanaged_memory_load": 4,
+      "not_implemented_instruction": 2,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-58), the output could be wrong!"
+     ],
+     "not_implemented": [
+      "Not implemented instruction: \"imul edi\"",
+      "Not implemented instruction: \"imul edi\""
+     ],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 4
+    },
+    {
+     "name": "ExpressionResolver::GetTokens_Detected",
+     "rva": "0x102f54",
+     "code_size": 319,
+     "instructions": 85,
+     "note_calls": 4,
+     "note_categories": {
+      "unmanaged_memory_load": 3,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-A0), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 3
+    },
+    {
+     "name": "ExpressionResolver::GetTokens_GuestService",
+     "rva": "0x102894",
+     "code_size": 576,
+     "instructions": 145,
+     "note_calls": 3,
+     "note_categories": {
+      "unmanaged_memory_load": 2,
+      "indirect_jump": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 1,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 2
+    },
+    {
+     "name": "ExpressionResolver::GetTokens_OutfitExposed",
+     "rva": "0x10272c",
+     "code_size": 212,
+     "instructions": 60,
+     "note_calls": 3,
+     "note_categories": {
+      "unmanaged_memory_load": 2,
+      "indirect_jump": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 1,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 2
+    },
+    {
+     "name": "ExpressionResolver::GetTokens_B2",
+     "rva": "0x104364",
+     "code_size": 169,
+     "instructions": 39,
+     "note_calls": 2,
+     "note_categories": {
+      "unmanaged_memory_load": 1,
+      "indirect_jump": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 1,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 1
+    },
+    {
+     "name": "ExpressionResolver::GetTokens_EroZoneTormented",
+     "rva": "0x1019cc",
+     "code_size": 598,
+     "instructions": 151,
+     "note_calls": 2,
+     "note_categories": {
+      "unmanaged_memory_load": 1,
+      "warning_non_empty_stack_at_method_end": 1
+     },
+     "method_not_found_addresses": [],
+     "warnings": [
+      "Warning: Method ends with non empty stack (-70), the output could be wrong!"
+     ],
+     "not_implemented": [],
+     "indirect_calls": 0,
+     "indirect_jumps": 0,
+     "unknown_call_targets": 0,
+     "unmanaged_loads": 1
+    }
+   ],
+   "variant_compiles": {
+    "ilspy11_raw": {
+     "errors_this_file": 0,
+     "markers_this_file": 543
+    },
+    "ilspy11_norm": {
+     "errors_this_file": 288,
+     "markers_this_file": 161
+    }
+   },
+   "il_dump_sha256": "4021b1e1763b34511b44fad78e36172767c46548b05e82228727ad5f1b71f4e8"
+  }
+ }
+}

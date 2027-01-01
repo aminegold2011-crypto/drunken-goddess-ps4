@@ -1,0 +1,319 @@
+{
+ "schema": "tam17-owner-manifest/1",
+ "task": "tam17",
+ "owner_agent": 58,
+ "branch": "agent-58/tam17",
+ "base_main": "613896ee",
+ "generated_at": "2027-01-01T15:21:45.250751+00:00",
+ "toolchain": {
+  "dotnet": "11.0.101",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "compile_driver": "C:\\taming\\tools\\compile_real.py",
+  "ilspycmd": "11.3.0.10298",
+  "python": "3.12.10",
+  "recovered_dll": {
+   "path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+   "bytes": 3726848,
+   "sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9"
+  }
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496
+ },
+ "final": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12275,
+  "files_with_errors": 109,
+  "files_zero_error": 279,
+  "files_zero_error_zero_markers": 273,
+  "markers_total": 22476
+ },
+ "delta": {
+  "errors": -574,
+  "files_with_errors": -2,
+  "files_zero_error": 2,
+  "files_zero_error_zero_markers": 2,
+  "markers_total": -1020
+ },
+ "conservation": {
+  "sum_per_file_delta_errors": -574,
+  "sum_per_file_delta_markers": -1020,
+  "matches_total_delta_errors": true,
+  "matches_total_delta_markers": true
+ },
+ "changed_files": [
+  {
+   "file": "WRMY/Lobby/OpeningStageScript.cs",
+   "errors_before": 302,
+   "errors_after": 0,
+   "markers_before": 627,
+   "markers_after": 0,
+   "delta_errors": -302,
+   "delta_markers": -627
+  },
+  {
+   "file": "WRMY/Opening/PlayerNameEntry.cs",
+   "errors_before": 272,
+   "errors_after": 0,
+   "markers_before": 393,
+   "markers_after": 0,
+   "delta_errors": -272,
+   "delta_markers": -393
+  }
+ ],
+ "regressions_errors": [],
+ "regressions_markers": [],
+ "baseline_inputs": {
+  "WRMY/Opening/PlayerNameEntry.cs": {
+   "bytes": 115894,
+   "sha256": "8e85bbb68412facc965207bc33a4d06449029c87cab5e4fa9d67894b973790f4",
+   "errors": 272,
+   "markers": 393
+  },
+  "WRMY/Lobby/OpeningStageScript.cs": {
+   "bytes": 173458,
+   "sha256": "a1f6890d8e8384e3927ce78c2d30869fb356d77f05aae1e9e69e960878e9a1dd",
+   "errors": 302,
+   "markers": 627
+  },
+  "ArinRequest.cs": {
+   "bytes": 224111,
+   "sha256": "1f58c3e76ca3ac2f130774bb41a388539e4ee635d0050dc105ef7dce852b4bb4",
+   "errors": 387,
+   "markers": 873,
+   "status": "BLOCKED - no override shipped"
+  },
+  "Reception/Controllers/ExpressionResolver.cs": {
+   "bytes": 118755,
+   "sha256": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+   "errors": 288,
+   "markers": 543,
+   "status": "BLOCKED - no override shipped"
+  }
+ },
+ "helper_deliverables": {
+  "agent-42": {
+   "branch": "agent-42/help-tam17",
+   "commit": "f1946e90e974ec73818bf21f95a3392d04bdd31e",
+   "file": "WRMY/Lobby/OpeningStageScript.cs",
+   "override_sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+   "owner_verification": "oss_only_vs_baseline.json (0e/0mk, -302e/-627mk, 0 regressions)"
+  },
+  "agent-43": {
+   "branch": "agent-43/help-tam17",
+   "commit": "12868fa0acf26b4e077cca1c6e68e365765eb3fa",
+   "audit": "evidence/blockers/agent-43/, helper report copied as helper-report.md",
+   "owner_verification": "evidence/blockers/agent-43/owner_verification.json (all checks pass)"
+  },
+  "agent-55": {
+   "status": "no candidate branch agent-55/help-tam17 existed at integration time; original PNE reconstructed and verified by owner"
+  }
+ },
+ "evidence_files": [
+  {
+   "path": "taming/tam17/evidence/HYPOTHESIS_ledger_PNE.md",
+   "bytes": 12773,
+   "sha256": "ce113ee52d3da1fafb6cb73ff2fbb67112050a34d8934d8be5348dcefb5a9a9a"
+  },
+  {
+   "path": "taming/tam17/evidence/baseline_compile.json",
+   "bytes": 18378,
+   "sha256": "ba70c6f187d70be04948ba3d2edfc984f085a601fe4aaecc865c2a1e2f236062"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/ArinRequest.csharp_methods.csv",
+   "bytes": 17078,
+   "sha256": "0395cff25dbd79bb44d5301b246bd42fcb0f37c8ece94558ce5a5d0097f4e28f"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/ArinRequest.json",
+   "bytes": 305000,
+   "sha256": "9e08c9c3b1aa5bb919410db8b8ccfa2ed81eee3a68cb4ddf3f9fa461b095d22f"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/ArinRequest.methods.csv",
+   "bytes": 30476,
+   "sha256": "8a5d89a61fb27a6f997d4a11af4a55aec182105747f7feea46b596a1d5aedb66"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/ExpressionResolver.csharp_methods.csv",
+   "bytes": 7896,
+   "sha256": "ca7fa425df06e72d9697fe38b8b4fc0169f50f980c113393fa2c94541e457f63"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/ExpressionResolver.json",
+   "bytes": 100069,
+   "sha256": "735a99853ff8a9cf46282720d0463d756d9e170780c7ce7b3b1c290b16a54d76"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/ExpressionResolver.methods.csv",
+   "bytes": 6528,
+   "sha256": "b019b18b580c52bd213c1e7027db9e1cede3ad6effb6c9455a8b4d58c9804640"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/SUMMARY.json",
+   "bytes": 18676,
+   "sha256": "16de07a44a27188d3cc234a806a8e94ad6f4eb50de4f5502a315d461795a4051"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/baseline_compile.json",
+   "bytes": 20045,
+   "sha256": "d75207f9f9ac4bb5843caf67b419d1f75b7ca07b91cb9d896e9f457d01bd13ee"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/blockers.md",
+   "bytes": 27490,
+   "sha256": "a3b4f00f5a8511890cab5087e412e0e96f9ecc3e946f1cbb5e47c801d241c8ff"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/helper-report.md",
+   "bytes": 26781,
+   "sha256": "a792343093a8e36cb3d8a8c898f073fe2405850d3799dede241f682f7202db14"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/ilspy_arer.json",
+   "bytes": 14007,
+   "sha256": "fc7f53d0a4a61cf093680de1216d0b092cc38829560ff7d9aad730a7b59123f8"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/norm_arer.json",
+   "bytes": 19601,
+   "sha256": "470fe3263bcc19842c34d9ef6d018613b781b171c8409255e22fd4fc384155fa"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/owner_verification.json",
+   "bytes": 9198,
+   "sha256": "d137bf014ceb9e704f7b7867d221a7d062ff3220d3e8d88d17aac6faf3d9a4fd"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/strip_diag.json",
+   "bytes": 3459,
+   "sha256": "f1183254b417fc1d005058d526908f176a6b2bb7b759efeb4b32364e6569461e"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/strip_ilspy.json",
+   "bytes": 14028,
+   "sha256": "a9805953f7858aef0a9dd8f22043ff726d91cbb33a41dc003285c8ee22f17803"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/strip_ilspy_syntaxfix.json",
+   "bytes": 23593,
+   "sha256": "f492c86f299d05d51f507b8e3c95a2f7d7d59b64debd85c1036333bd3931af17"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/strip_raw.json",
+   "bytes": 22261,
+   "sha256": "957e5fc6b8de4213cea293086bc008328c4f5de6f1a5b124569053b96dd010f9"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/tools/audit_il_loss.py",
+   "bytes": 22747,
+   "sha256": "d10ad7f014cae35476d072d36ac1943c646215c376d6a4b32adf11a15f41462d"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/tools/build_matrix.py",
+   "bytes": 6121,
+   "sha256": "cc50a2be1afac9bcb7edf8c79cfd419cbd95d4cb888b7f4facc8cc4b28fbcc95"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/tools/cs_split.py",
+   "bytes": 5629,
+   "sha256": "cde9c8178c5b2731a59ff38ef65eafff337361e63a3ecfc08f0d28a2d4ccd90d"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/tools/diff_notes.py",
+   "bytes": 966,
+   "sha256": "5d64afd4ce5e99333aa0559f09c427c88231a692ff4a1448140289670f4525e1"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/agent-43/tools/strip_marker_diag.py",
+   "bytes": 5801,
+   "sha256": "d0a7de5ca17993cd94abbfb32d8f1d69a633bfb27f0cd441952fee9e6a8bef18"
+  },
+  {
+   "path": "taming/tam17/evidence/blockers/owner_verification.md",
+   "bytes": 5949,
+   "sha256": "411cbb5ef973bda3517b8de8e20da0f9760940a6bae2463097dd25d9b096e26d"
+  },
+  {
+   "path": "taming/tam17/evidence/final_compile.json",
+   "bytes": 18289,
+   "sha256": "9901313464c7af166c2c299299d52cc632ab5afbc1874bbf2533d0578900fbbc"
+  },
+  {
+   "path": "taming/tam17/evidence/final_vs_baseline.json",
+   "bytes": 2881,
+   "sha256": "b784e740a3242c6fb921463bdadbe55ffb945b381383054e1e1773cbc6dc664f"
+  },
+  {
+   "path": "taming/tam17/evidence/oss_agent-42-report.md",
+   "bytes": 8480,
+   "sha256": "f6dadadd7a9f9684d567c8762fa8e7d1bec2e2cf832c522250578cb8e5734ed6"
+  },
+  {
+   "path": "taming/tam17/evidence/oss_only_compile.json",
+   "bytes": 19764,
+   "sha256": "f4ed8d6c525ec46b2704077dac2848aee40cc0a591c8dd6a12845e41ae0af8c3"
+  },
+  {
+   "path": "taming/tam17/evidence/oss_only_vs_baseline.json",
+   "bytes": 2674,
+   "sha256": "20f2062a66424546c65e187ef9b084f6dbc7ea5b8ecedfb5c837df30a98c733b"
+  },
+  {
+   "path": "taming/tam17/evidence/pne_only_compile.json",
+   "bytes": 21195,
+   "sha256": "b3a9730e5abbdd3c7151f3a0241736954f8b248af5d1714328f74318d055bff0"
+  },
+  {
+   "path": "taming/tam17/evidence/pne_only_vs_baseline.json",
+   "bytes": 2673,
+   "sha256": "eb7b9d0ae19a6b78bd3223c955b08f9392fe7cef628beead9540fb4fde607a43"
+  },
+  {
+   "path": "taming/tam17/evidence/tools/compare_compile.py",
+   "bytes": 5924,
+   "sha256": "f17a79e452f891e62e10723828e31de5b70e2cdb8696e59d0c15b705a9e79128"
+  },
+  {
+   "path": "taming/tam17/evidence/tools/il_notes_scan.py",
+   "bytes": 1835,
+   "sha256": "68807fcbe41e2784d98fc57124350c9cb09693c19bdc858e0516d9e253862266"
+  },
+  {
+   "path": "taming/tam17/evidence/tools/make_manifest.py",
+   "bytes": 4530,
+   "sha256": "b45ab3c5d9dcf44793ca7bc969175e28b7cc9b2c54c7b9d4cc81a095280cfa92"
+  },
+  {
+   "path": "taming/tam17/evidence/tools/verify_a43.py",
+   "bytes": 11512,
+   "sha256": "a5452050ac40f3719b2be57cc3b78ad0498f8566a973a347a59fb3d2bacde4a0"
+  },
+  {
+   "path": "taming/tam17/evidence/verification_method.md",
+   "bytes": 8968,
+   "sha256": "2e9401431b78dd735ea362642d102830a96c4e7f1daafe9589bc237fb48700df"
+  },
+  {
+   "path": "taming/tam17/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+   "bytes": 76762,
+   "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71"
+  },
+  {
+   "path": "taming/tam17/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/PlayerNameEntry.cs",
+   "bytes": 21112,
+   "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50"
+  }
+ ],
+ "evidence_total_bytes": 951149
+}

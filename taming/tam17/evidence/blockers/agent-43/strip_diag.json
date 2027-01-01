@@ -1,0 +1,123 @@
+{
+ "warning": "DIAGNOSTIC ONLY - NOT A FAITHFUL RECONSTRUCTION AND NOT A DELIVERABLE",
+ "explanation": "Deleting NoteDecompilerIssue/IL_ marker lines removes the compile-time diagnostics but not the underlying IL losses recorded by those markers.",
+ "variants": {
+  "strip_raw": {
+   "stats": [
+    {
+     "file": "ArinRequest.cs",
+     "source": "C:\\taming\\raw388\\ArinRequest.cs",
+     "removed_ndi_lines": 271,
+     "removed_il_comment_lines": 486
+    },
+    {
+     "file": "Reception/Controllers/ExpressionResolver.cs",
+     "source": "C:\\taming\\raw388\\Reception\\Controllers\\ExpressionResolver.cs",
+     "removed_ndi_lines": 159,
+     "removed_il_comment_lines": 382
+    }
+   ],
+   "total_errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 277,
+   "per_file": {
+    "ArinRequest.cs": {
+     "errors": 387,
+     "error_keys": [
+      {
+       "key": "cand\\strip_diag\\strip_raw\\src\\ArinRequest.cs",
+       "count": 387
+      }
+     ],
+     "markers": 0
+    },
+    "Reception/Controllers/ExpressionResolver.cs": {
+     "errors": 288,
+     "error_keys": [
+      {
+       "key": "cand\\strip_diag\\strip_raw\\src\\Reception\\Controllers\\ExpressionResolver.cs",
+       "count": 288
+      }
+     ],
+     "markers": 0
+    }
+   },
+   "compile_json": "C:\\dgps4-a43\\work\\tam17\\evidence\\strip_raw.json",
+   "log": "C:\\dgps4-a43\\work\\tam17\\logs\\strip_raw.log"
+  },
+  "strip_ilspy": {
+   "stats": [
+    {
+     "file": "ArinRequest.cs",
+     "source": "C:\\taming\\ilspy_all\\ArinRequest.cs",
+     "removed_ndi_lines": 271,
+     "removed_il_comment_lines": 616
+    },
+    {
+     "file": "Reception/Controllers/ExpressionResolver.cs",
+     "source": "C:\\taming\\ilspy_all\\Reception.Controllers\\ExpressionResolver.cs",
+     "removed_ndi_lines": 159,
+     "removed_il_comment_lines": 382
+    }
+   ],
+   "total_errors": 11,
+   "files_with_errors": 1,
+   "files_zero_error": 387,
+   "files_zero_error_zero_markers": 277,
+   "per_file": {
+    "ArinRequest.cs": {
+     "errors": 11,
+     "error_keys": [
+      {
+       "key": "cand\\strip_diag\\strip_ilspy\\src\\ArinRequest.cs",
+       "count": 11
+      }
+     ],
+     "markers": 0
+    },
+    "Reception/Controllers/ExpressionResolver.cs": {
+     "errors": 0,
+     "error_keys": [],
+     "markers": 0
+    }
+   },
+   "compile_json": "C:\\dgps4-a43\\work\\tam17\\evidence\\strip_ilspy.json",
+   "log": "C:\\dgps4-a43\\work\\tam17\\logs\\strip_ilspy.log"
+  },
+  "strip_ilspy_syntaxfix": {
+   "stats": [
+    {
+     "file": "ArinRequest.cs",
+     "source": "C:\\taming\\ilspy_all\\ArinRequest.cs",
+     "removed_ndi_lines": 271,
+     "removed_il_comment_lines": 616,
+     "syntax_ref_rewrites": 11
+    },
+    {
+     "file": "Reception/Controllers/ExpressionResolver.cs",
+     "source": "C:\\taming\\ilspy_all\\Reception.Controllers\\ExpressionResolver.cs",
+     "removed_ndi_lines": 159,
+     "removed_il_comment_lines": 382,
+     "syntax_ref_rewrites": 0
+    }
+   ],
+   "total_errors": 13194,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 277,
+   "per_file": {
+    "ArinRequest.cs": {
+     "errors": 732,
+     "markers": 0
+    },
+    "Reception/Controllers/ExpressionResolver.cs": {
+     "errors": 288,
+     "markers": 0
+    }
+   },
+   "compile_json": "C:\\dgps4-a43\\work\\tam17\\evidence\\strip_ilspy_syntaxfix.json",
+   "log": "C:\\dgps4-a43\\work\\tam17\\logs\\strip_ilspy_syntaxfix.log"
+  }
+ }
+}
