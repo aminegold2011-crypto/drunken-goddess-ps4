@@ -1,0 +1,305 @@
+fix12 helper agent-28 independent original-exe anchor check
+exe = C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+sha256 = 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+bytes = 151393064
+image_base = 0x140000000
+Method: own minimal PE parser (no pefile/owner tools) + capstone 5.0.7 x86-64 disassembly.
+Scripts: work/a28v/exe_check.py + exe_seq.py (same logic reproduced under reports/evidence/fix12/agent-28/final for record).
+
+Key independently decoded anchors:
+- IsFamOverkill 0x144df26b0: 0x144df273c cmp byte ptr [rdx + 0x120], 0 ; je 0x144df2749 ; mov dl,1 ; jmp 0x144df274b ; xor dl,dl ... 0x144df2763 test dl,dl ; jne 0x144df2779 (returns false when player status +0x120 != 0).
+- CalcVictoryCoinReward 0x144ded2b0: 0x144ded350 call 0x144df26b0 (IsFamOverkill gates victory-coin overkill bonus).
+- ResetProgressForNewGame 0x144e106f0: 0x144e10711 cmp byte ptr [rdi+0x3f0],1 / jmp 0x144e0e970 (Challenge tail); 0x144e1072c cmp byte ptr [rdi+0x418],sil / jne 0x144e1152d (xor al,al; ret); 0x144e10739 cmp byte ptr [rdi+0x419],sil / jne 0x144e1152d; 0x144e10746 mov edx,[rdi+0x1b0] ... early ret at 0x144e1077f; 0x144e10852 cmp byte ptr [rdi+0x1b4],sil / je 0x144e10ca9 (rebuild); 0x144e10843 ret.
+- Challenge tail 0x144e0e970: 0x144e0e99f cmp byte ptr [rbx+0x419],al; 0x144e0ea8a mov byte ptr [rax+0x1b8],cl (marks fam_won=1); 0x144e0eb33 ret.
+- DeleteOldSave 0x144e11540 prologue present.
+
+=== exe_check.py output ===
+exe=C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 image_base=0x140000000
+
+=== IsFamOverkill entry 0x144df26b0 @ 0x144df26b0
+  0x144df26b0: mov qword ptr [rsp + 8], rbx
+  0x144df26b5: mov qword ptr [rsp + 0x10], rsi
+  0x144df26ba: push rdi
+  0x144df26bb: sub rsp, 0x20
+  0x144df26bf: mov rbx, qword ptr [rcx + 0xb8]
+  0x144df26c6: xor esi, esi
+  0x144df26c8: mov rdi, rcx
+  0x144df26cb: test rbx, rbx
+  0x144df26ce: je 0x144df26fe
+  0x144df26d0: cmp byte ptr [rip + 0x3b262e9], sil
+  0x144df26d7: mov rbx, qword ptr [rbx + 0x340]
+  0x144df26de: je 0x144df26ed
+  0x144df26e0: test rbx, rbx
+  0x144df26e3: je 0x144df2701
+
+=== IsFamOverkill +0x120 reads (0x144df26b0..0x144df2900)
+  0x144df273c: cmp byte ptr [rdx + 0x120], 0
+
+=== CalcVictoryCoinReward entry 0x144ded2b0 @ 0x144ded2b0
+  0x144ded2b0: mov qword ptr [rsp + 8], rbx
+  0x144ded2b5: mov qword ptr [rsp + 0x10], rbp
+  0x144ded2ba: mov qword ptr [rsp + 0x18], rsi
+  0x144ded2bf: mov qword ptr [rsp + 0x20], rdi
+  0x144ded2c4: push r14
+  0x144ded2c6: sub rsp, 0x20
+  0x144ded2ca: mov rax, qword ptr [rcx + 0xb8]
+  0x144ded2d1: xor r14d, r14d
+
+=== CalcVictoryCoinReward calls into IsFamOverkill (0x144ded2b0..0x144ded420)
+  0x144ded350: call 0x144df26b0
+
+=== ResetProgressForNewGame entry 0x144e106f0 @ 0x144e106f0
+  0x144e106f0: push rbp
+  0x144e106f2: push rsi
+  0x144e106f3: push rdi
+  0x144e106f4: lea rbp, [rsp - 0x30]
+  0x144e106f9: sub rsp, 0x130
+  0x144e10700: xor esi, esi
+  0x144e10702: mov rdi, rcx
+  0x144e10705: mov dword ptr [rbp + 0x58], esi
+  0x144e10708: call 0x144480680
+  0x144e1070d: test al, al
+  0x144e1070f: jne 0x144e1072c
+  0x144e10711: cmp byte ptr [rdi + 0x3f0], 1
+
+=== ResetProgressForNewGame 0x144e10760 (PendingToken/Blocked early return) @ 0x144e10760
+  0x144e10760: add byte ptr [rax - 0x77], cl
+  0x144e10763: mov bh, 0xc8
+  0x144e10765: add dword ptr [rax], eax
+  0x144e10767: add byte ptr [rcx + 0x1b0b7], cl
+  0x144e1076d: add al, ch
+  0x144e1076f: sbb eax, 0xb0ffffd9
+  0x144e10774: add dword ptr [rax - 0x7f], ecx
+
+=== ResetProgressForNewGame 0x144e10820 (ConsumedContinue early return) @ 0x144e10820
+  0x144e10820: add byte ptr [rax], al
+  0x144e10822: mov dword ptr [rdi + 0x26c], eax
+  0x144e10828: mov qword ptr [rdi + 0x1c8], rsi
+  0x144e1082f: mov al, 1
+  0x144e10831: mov rbx, qword ptr [rsp + 0x150]
+  0x144e10839: add rsp, 0x130
+  0x144e10840: pop rdi
+  0x144e10841: pop rsi
+  0x144e10842: pop rbp
+  0x144e10843: ret
+  0x144e10844: mov byte ptr [rdi + 0x1d4], sil
+  0x144e1084b: mov byte ptr [rdi + 0x1b7], sil
+
+=== ResetProgressForNewGame 0x144e10c90 (restored-last-battle / rebuild boundary) @ 0x144e10c90
+  0x144e10c90: call 0x1411c4430
+  0x144e10c95: mov rcx, rdi
+  0x144e10c98: mov byte ptr [rdi + 0x41c], 1
+  0x144e10c9f: call 0x144e0d290
+  0x144e10ca4: jmp 0x144e1082f
+  0x144e10ca9: mov qword ptr [rdi + 0x1c8], rsi
+  0x144e10cb0: mov qword ptr [rdi + 0x1c0], rsi
+  0x144e10cb7: mov eax, dword ptr [rdi + 0x24c]
+  0x144e10cbd: mov dword ptr [rsp + 0x6c], eax
+  0x144e10cc1: mov eax, dword ptr [rdi + 0x250]
+  0x144e10cc7: mov dword ptr [rsp + 0x68], eax
+  0x144e10ccb: movzx eax, byte ptr [rdi + 0x254]
+  0x144e10cd2: mov qword ptr [rsp + 0x128], r12
+  0x144e10cda: mov r12, rsi
+
+=== DeleteOldSave 0x144e11540 @ 0x144e11540
+  0x144e11540: mov qword ptr [rsp + 8], rbx
+  0x144e11545: mov qword ptr [rsp + 0x10], rdi
+  0x144e1154a: push rbp
+  0x144e1154b: mov rbp, rsp
+  0x144e1154e: sub rsp, 0x70
+  0x144e11552: mov rbx, rcx
+  0x144e11555: xor edi, edi
+  0x144e11557: mov rcx, qword ptr [rcx + 0x3d8]
+  0x144e1155e: test rcx, rcx
+  0x144e11561: je 0x144e115cf
+
+=== Challenge tail 0x144e0e970 @ 0x144e0e970
+  0x144e0e970: mov qword ptr [rsp + 8], rbx
+  0x144e0e975: mov qword ptr [rsp + 0x18], rdi
+  0x144e0e97a: push rbp
+  0x144e0e97b: mov rbp, rsp
+  0x144e0e97e: sub rsp, 0x70
+  0x144e0e982: mov rbx, rcx
+  0x144e0e985: call 0x144480680
+  0x144e0e98a: test al, al
+
+=== Challenge save write 0x144e0ea70 @ 0x144e0ea70
+  0x144e0ea70: push rbp
+  0x144e0ea71: out 0x89, eax
+  0x144e0ea73: sbb dword ptr [rcx + rax - 0x74b80000], -0x7d
+  0x144e0ea7b: fadd dword ptr [rbx]
+  0x144e0ea7d: add byte ptr [rax], al
+  0x144e0ea7f: mov dword ptr [rbp - 6], edx
+  0x144e0ea82: mov word ptr [rbp - 2], dx
+  0x144e0ea86: mov qword ptr [rbp - 0x38], rdx
+  0x144e0ea8a: mov byte ptr [rax + 0x1b8], cl
+  0x144e0ea90: mov rcx, qword ptr [rbx + 0x3d8]
+  0x144e0ea97: mov qword ptr [rbp - 0x30], rdx
+  0x144e0ea9b: add rcx, 0x280
+  0x144e0eaa2: mov qword ptr [rbp - 0x28], rdx
+  0x144e0eaa6: mov byte ptr [rbp - 0x20], dl
+
+=== Challenge tail +0x1b8 accesses (0x144e0ea00..0x144e0eb00)
+  0x144e0ea8a: mov byte ptr [rax + 0x1b8], cl
+
+=== MarkFamWon entry 0x144e0d530 @ 0x144e0d530
+  0x144e0d530: mov qword ptr [rsp + 0x10], rbx
+  0x144e0d535: push rdi
+  0x144e0d536: sub rsp, 0x20
+  0x144e0d53a: mov rbx, qword ptr [rcx + 0x3d8]
+  0x144e0d541: mov rdi, rcx
+  0x144e0d544: test rbx, rbx
+  0x144e0d547: jne 0x144e0d5d2
+  0x144e0d54d: xor ecx, ecx
+  0x144e0d54f: call 0x144d0b220
+  0x144e0d554: cmp byte ptr [rip + 0x3b0b466], bl
+  0x144e0d55a: mov qword ptr [rsp + 0x30], rax
+  0x144e0d55f: je 0x144e0d56e
+  0x144e0d561: test rax, rax
+  0x144e0d564: je 0x144e0d56e
+  0x144e0d566: mov rcx, rax
+  0x144e0d569: call 0x14141a2a0
+  0x144e0d56e: lea rcx, [rsp + 0x30]
+  0x144e0d573: call 0x14287b1f0
+  0x144e0d578: mov rbx, rax
+  0x144e0d57b: test rax, rax
+  0x144e0d57e: je 0x144e0d5a5
+  0x144e0d580: xor ecx, ecx
+
+=== AchieveEnding entry 0x144e051a0 @ 0x144e051a0
+  0x144e051a0: test edx, edx
+  0x144e051a2: je 0x144e05387
+  0x144e051a8: push rbx
+  0x144e051a9: push rdi
+  0x144e051aa: sub rsp, 0x28
+  0x144e051ae: mov qword ptr [rsp + 0x40], rbp
+  0x144e051b3: mov edi, edx
+  0x144e051b5: mov qword ptr [rsp + 0x20], rsi
+  0x144e051ba: mov rbx, rcx
+  0x144e051bd: call 0x144e09c70
+  0x144e051c2: cmp qword ptr [rbx + 0x3d8], 0
+  0x144e051ca: mov rbp, rax
+  0x144e051cd: jne 0x144e0525d
+  0x144e051d3: xor ecx, ecx
+  0x144e051d5: call 0x144d0b220
+  0x144e051da: cmp byte ptr [rip + 0x3b137df], 0
+  0x144e051e1: mov qword ptr [rsp + 0x50], rax
+  0x144e051e6: je 0x144e051f5
+  0x144e051e8: test rax, rax
+  0x144e051eb: je 0x144e051f5
+  0x144e051ed: mov rcx, rax
+  0x144e051f0: call 0x14141a2a0
+  0x144e051f5: lea rcx, [rsp + 0x50]
+  0x144e051fa: call 0x14287b1f0
+  0x144e051ff: mov rsi, rax
+  0x144e05202: test rax, rax
+
+=== GetRetryOpenLevelOptions entry 0x144e65a70 @ 0x144e65a70
+  0x144e65a70: mov qword ptr [rsp + 8], rbx
+  0x144e65a75: mov qword ptr [rsp + 0x10], rbp
+  0x144e65a7a: push rsi
+  0x144e65a7b: push rdi
+  0x144e65a7c: push r14
+  0x144e65a7e: sub rsp, 0x70
+  0x144e65a82: xor r14d, r14d
+  0x144e65a85: mov rdi, rdx
+  0x144e65a88: mov dword ptr [rsp + 0xa0], r14d
+  0x144e65a90: call 0x143d87310
+
+=== SetLevelUpOnly entry 0x144e65f50 @ 0x144e65f50
+  0x144e65f50: mov byte ptr [rcx + 0x328], dl
+  0x144e65f56: ret
+  0x144e65f57: int3
+  0x144e65f58: int3
+  0x144e65f59: int3
+  0x144e65f5a: int3
+  0x144e65f5b: int3
+  0x144e65f5c: int3
+  0x144e65f5d: int3
+  0x144e65f5e: int3
+  0x144e65f5f: int3
+  0x144e65f60: mov qword ptr [rsp + 0x10], rbx
+
+=== SUMMARY
+PASS IsFamOverkill_+0x120_read
+PASS CalcVictoryCoinReward_calls_IsFamOverkill
+PASS Challenge_tail_writes_save_+0x1b8
+anchors: 3/3 passed
+
+=== exe_seq.py output ===
+=== IsFamOverkill 0x144df26b0 (48 insns)
+  0x144df26b0: mov qword ptr [rsp + 8], rbx
+  0x144df26b5: mov qword ptr [rsp + 0x10], rsi
+  0x144df26ba: push rdi
+  0x144df26bb: sub rsp, 0x20
+  0x144df26bf: mov rbx, qword ptr [rcx + 0xb8]
+  0x144df26c6: xor esi, esi
+  0x144df26c8: mov rdi, rcx
+  0x144df26cb: test rbx, rbx
+  0x144df26ce: je 0x144df26fe
+  0x144df26d0: cmp byte ptr [rip + 0x3b262e9], sil
+  0x144df26d7: mov rbx, qword ptr [rbx + 0x340]
+  0x144df26de: je 0x144df26ed
+  0x144df26e0: test rbx, rbx
+  0x144df26e3: je 0x144df2701
+  0x144df26e5: mov rcx, rbx
+  0x144df26e8: call 0x14141a2a0
+  0x144df26ed: test rbx, rbx
+  0x144df26f0: je 0x144df2701
+  0x144df26f2: mov rcx, rbx
+  0x144df26f5: call 0x144daa4d0
+  0x144df26fa: mov esi, eax
+  0x144df26fc: jmp 0x144df2701
+  0x144df26fe: mov rbx, rsi
+  0x144df2701: mov rax, qword ptr [rdi + 0x2d0]
+  0x144df2708: test rax, rax
+  0x144df270b: je 0x144df271f
+  0x144df270d: mov eax, dword ptr [rax + 0xec]
+  0x144df2713: mov ecx, 1
+  0x144df2718: cmp eax, ecx
+  0x144df271a: cmovl eax, ecx
+  0x144df271d: jmp 0x144df2724
+  0x144df271f: mov eax, 0xa
+  0x144df2724: mov rcx, qword ptr [rdi + 0xb0]
+  0x144df272b: test rcx, rcx
+  0x144df272e: je 0x144df2749
+  0x144df2730: mov rdx, qword ptr [rcx + 0x340]
+  0x144df2737: test rdx, rdx
+  0x144df273a: je 0x144df2749
+  0x144df273c: cmp byte ptr [rdx + 0x120], 0
+  0x144df2743: je 0x144df2749
+  0x144df2745: mov dl, 1
+  0x144df2747: jmp 0x144df274b
+  0x144df2749: xor dl, dl
+  0x144df274b: test rbx, rbx
+  0x144df274e: je 0x144df2779
+  0x144df2750: test rcx, rcx
+  0x144df2753: je 0x144df2779
+  0x144df2755: cmp qword ptr [rcx + 0x340], 0
+
+=== ResetProgressForNewGame 0x144e106f0 key lines (first 260 insns)
+  0x144e10711: cmp byte ptr [rdi + 0x3f0], 1
+  0x144e10727: jmp 0x144e0e970
+  0x144e1072c: cmp byte ptr [rdi + 0x418], sil
+  0x144e10733: jne 0x144e1152d
+  0x144e10739: cmp byte ptr [rdi + 0x419], sil
+  0x144e10740: jne 0x144e1152d
+  0x144e10746: mov edx, dword ptr [rdi + 0x1b0]
+  0x144e1075a: mov byte ptr [rdi + 0x1b8], sil
+  0x144e10768: mov dword ptr [rdi + 0x1b0], esi
+  0x144e1077f: ret
+  0x144e107e0: movzx ebx, byte ptr [rdi + 0x1b8]
+  0x144e10805: mov byte ptr [rdi + 0x1b5], sil
+  0x144e1080c: mov byte ptr [rdi + 0x1b8], sil
+  0x144e10843: ret
+  0x144e10852: cmp byte ptr [rdi + 0x1b4], sil
+  0x144e10859: je 0x144e10ca9
+  0x144e10866: mov word ptr [rdi + 0x1b4], 0x100
+  0x144e10b8a: mov dword ptr [rcx + 0x1b4], eax
+
+=== Challenge tail 0x144e0e970 key lines (first 160 insns)
+  0x144e0e99f: cmp byte ptr [rbx + 0x419], al
+  0x144e0ea8a: mov byte ptr [rax + 0x1b8], cl
+  0x144e0eb33: ret
+  0x144e0eb47: ret

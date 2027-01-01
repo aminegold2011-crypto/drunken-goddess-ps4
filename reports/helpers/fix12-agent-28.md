@@ -1,248 +1,230 @@
-# fix12 — BustBoth/BustBartender abort/fail continuation fidelity (helper agent-28)
+# fix12 — helper agent-28: final independent verification of owner tree `e4803e4d` (source `168120a5`)
 
 ## Summary
 
-Closed the result-script abort/fail continuation mismatch for `BustBoth` and
-`BustBartender` on the corrected-polarity base `e3669f6b`
-(`e3669f6b790a58703957c60c598b67f14870073f`), branch
-`agent-28/help-fix12`.
+Independent final-round verification of the owner fix12 tree
+`origin/agent-20/fix12` @ `e4803e4d575538a8bf11ecc4c0193ae2850bd9c5`
+(source content `168120a5f6b9ec46497091e4d248b481722fbfdc`) on a fresh RDP
+with the original shipping game cache restored
+(`C:\dgps4-cache\original`, exe sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+151,393,064 B) and a from-scratch Release Ninja build in
+`C:\dgps4-a28\work\build_a28_final` (CMake 3.31.6, Ninja 1.13.2, g++ 14.2.0).
 
-Before this change both states passed the same `on_script_finished`
-continuation as both the completion callback and the abort callback of
-`SessionContext::run_script`. An aborted or missing/faulted result script
-therefore executed decoded result-script commands, awarded coins, hid UI,
-sent `Turn.End` and transitioned (`BustBoth` -> `Start` T27; `BustBartender`
--> `ChoiseSkillItem` T26). Re-probing the shipping original uassets shows the
-`OnAborted`/`OnFailed` Kismet callbacks contain no script commands or
-continuation; only the script itself applies its decoded command list.
+All host verification claims in the owner final report `reports/tasks/fix12.md`
+were reproduced independently with real commands and match: build rc=0
+(675 targets), ctest 206/206, session 71/71, pins 54 checked / 0 stale,
+r15 `598/153/84d8b725fc947348` (seed 12345 `e8295db5d337a882`), p20
+`770/768/106429/a079ce1b...` fresh x2 byte-identical + validate/determinism/
+golden/agent31/agent47/agent9/agent35 PASS, reference flow
+`818/e11f4bbe.../63 checks` deterministic, par03 boundary 171/171 + 7/7,
+par03 independent exe audit 216/216 on the restored original exe, p07
+OVERALL PASS (476/476 vectors, 111/111 constants), lifecycle probe 61/61,
+growth-widget tests 4/4 + a37 audit 59/59, a16 overkill-busted audit 40/40,
+a49 retry-gating audit 72/72, a28 abort audit 45/45 (refreshed 6-arg
+`on_done` at `main_game_session.cpp:3187`), a57 exe/branch/event-id audits
+PASS, a6 93/93, a9 26/26, a52 42/42, a53 36/36, a19 7 checks 0 mismatches,
+script spec 81/81+7/7, condition probe 11/11+7/7, duplicate-DG guard 144
+files / 466 tests / 0 duplicates, parity unittests 410 OK (skipped=3 in this
+run).
 
-The port now supplies a distinct abort handler for both states that records
-`script_abort_handler` and records no decoded commands, coin award, coin/UI
-continuation, `Turn.End`, restart or transition. The normal completed-script
-continuation is untouched. Regression tests cover deferred abort through
-`MemoryScriptRunner` and missing/faulted-script routing through
-`StoryScriptRunner` for both states. This directly addresses agent-34's
-requested contract in `#fix12`: `on_aborted` must not apply decoded commands,
-award, restart or transition; trace `script_aborted` only; regression tests
-for both states; the `StoryScriptRunner` faulted/unfinished path routes to
-`on_aborted`, so the abort handler covers it.
+**One confirmed defect remains OPEN on the final tree and is not mentioned in
+the owner report or done note: `FIX12-A8-R3-01`** — `tools/assets/compile_story.py
+--check` fails on a clean LF checkout because the tracked schema
+(`analysis/gameplay/event_command_schema.json`, LF, sha256 `d53eb1ef...`)
+hashes differently from the CRLF schema (`553d6405...`) that produced the
+committed `story_bundle.json` / `story_index.json` and that
+`src/story/src/bundle.cpp:38` pins at runtime. It is a tooling/reproducibility
+defect, not a runtime bundle mismatch (the committed bundle carries
+`553d6405...`, matching the C++ guard), and no test invokes `compile_story`.
+It is therefore not a blocker for the host runtime parity claims, but the
+documented `--check` gate cannot pass on a clean checkout and should be
+followed up.
+
+The earlier round-1 contribution of agent-28 on this branch (abort/fail
+handlers for `BustBoth`/`BustBartender` that avoid executing decoded commands,
+coin awards, UI hide, `Turn.End`, restart or transitions on abort/fault,
+commit `8d488152`) is integrated in the final tree: both states show distinct
+`on_script_aborted` handlers, and the a28 abort audit passes 45/45 live against
+the refreshed committed evidence. No source change is needed from agent-28 in
+this round; this branch carries the verification report and evidence only.
+
+Owner had already recorded `done/fix12` (`069b645b`, 12:23:52Z) on `e4803e4d`
+before this round finished; this report is the independent helper
+verification for the record.
 
 ## Findings
 
-- Original Kismet (StateProbe on the local original cache, exe size
-  `151393064` B, sha256
-  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`):
-  - `GA_MainGameState_BustBoth` (8 exports, 6 functions, 28 ubergraph
-    statements):
-    - `K2_ActivateAbility @604` jumps to `@29` and calls
-      `RunScriptAsync(CS_Battle_Draw)` at `@127`, wires delegates
-      `OnStarted @211` .. `OnFailed @426`, and `Activate @467`.
-    - `OnStarted @580` -> `@599` jumps to return `@609` (no-op).
-    - `OnCompleted @556` -> `@575` jump `10` -> `K2_EndAbility @10`.
-    - `OnAborted @532` -> `@551` jump `10` -> `K2_EndAbility @10`; it only
-      stores `Instance` (`EX_LetObj`) then ends the ability.
-    - `OnFailed @508` -> `@527` jump `10` -> `K2_EndAbility @10`; store then
-      end ability only.
-  - `GA_MainGameState_BustBartender` (31 exports, 29 functions, 334 ubergraph
-    statements):
-    - `OnFailed @4239` -> `@4258 EX_PopExecutionFlow`,
-      `OnAborted @4259` -> `@4278 EX_PopExecutionFlow`,
-      `OnCompleted @4279` -> `@4298 EX_PopExecutionFlow`,
-      `OnStarted @4299` -> `@4318 EX_PopExecutionFlow`. All four are identical
-      stubs: `EX_LetObj` stores `Instance`, then a pop/return; no commands,
-      coin, UI, `Delay`, `Turn.End` or transition.
-    - Activation: `K2_ActivateAbility @6087`, recover-coinflip branch `@6117`,
-      `Start CoinFlip @6153` / `Bust @6168`; `Bust` (`@6909` -> `@6183` ->
-      `@4319`) calls `GetGameInstanceSubsystem @4319`, `MarkFamWon @4349`,
-      selects `CS_EVENT_010_00 @4410` / `CS_Battle_Win @4429`,
-      `SwitchValue` + `RunScriptAsync @4546`, `IsValid @4631/@4660`, binds
-      `OnStarted @4670`, `OnCompleted @4734`, `OnAborted @4798`,
-      `OnFailed @4862`, `Activate @4926`, `PopExecutionFlow @4962` -> return
-      `@8573`.
-    - Later coin/UI continuation addresses (`CalcVictoryCoinReward @1596`,
-      `AddCoin @1646`, `Delay(3.0) @1687`, `Out Coin UI @1485`,
-      `OnPressedAccept @1521`, `Turn.End @875`) are not part of the
-      `RunScriptAsync` callbacks.
-  - Derived probe: `%TEMP%\opencode\a28_bust_probe.json`, 267722 B, sha256
-    `8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c`
-    (loaded 2/2, failed 0); compact committed extract:
-    `reports/evidence/fix12/agent-28/state_probe_callback_digest.json` and
-    `kismet_callback_summary.md`. No original asset bytes are committed.
-- Port defect confirmed pre-fix with new regression assertions on base
-  `e3669f6b` (tests added, source unfixed):
-  - `dg_gameplay_session_tests`: `Summary: 38/41 tests passed, 47 failed
-    checks` (`prefix_red_tests.txt`).
-  - `BustBoth` abort with deferred `MemoryScriptRunner`: aborted
-    `CS_Battle_Draw` drove coin `5 -> 128` (`last_coin_delta=123`), emitted
-    `script_command`, `victory_coin`, `add_coin`, `restart_main_game`,
-    `start_game_phase`, hid `WB_MainGame`, transitioned to
-    `PlayDrinkToBoard` (T27) and recorded completion.
-  - `BustBartender` abort with deferred `MemoryScriptRunner`: aborted
-    `CS_EVENT_010_00` emitted `victory_coin`/`add_coin`, `HideOverkillBonus`,
-    `wait_delay`, transitioned to `ChoiseSkillItem` (T26) and recorded
-    completion.
-  - Missing/faulted library through `StoryScriptRunner`: both states ran the
-    continuation and transitioned (`BustBoth` -> `PlayDrinkToBoard`,
-    `BustBartender` -> `ChoiseSkillItem`); `aborted().size()` was 3 instead
-    of 1 because follow-on state scripts also failed.
-- StoryScriptRunner routing (`src/gameplay/story_script_runner.cpp` lines
-  200-229): `succeeded = found && finished && !faulted`; missing, faulted or
-  unfinished scripts are appended to `aborted()` and call `on_aborted`
-  (never `done`). The new distinct abort handlers therefore also cover
-  faulted/unfinished and missing scripts.
-- Pre-existing unrelated failures: the full parity unittest run ends
-  `Ran 320 tests ... FAILED (failures=4, skipped=4)`. The four failures are
-  `p16_agent38` host/parity tests (`test_fam_binding_when_recovered_runtime_is_merged`,
-  `test_replays_execute_byte_identically_to_goldens`,
-  `test_separate_manifest_gate_passes_with_documented_coverage_gaps`,
-  `test_write_corpus_regenerates_committed_files_byte_for_byte`). Stashing my
-  three changed files back to pristine `e3669f6b` reproduced all four
-  (`Ran 4 tests in 29.105s, FAILED (failures=4)`), so they are not caused by
-  this slice.
+### Tree identity and build
+
+- `git -C repo diff --stat 168120a5 e4803e4d -- src tests tools analysis`
+  shows no source/test/tool change after `168120a5` (only three
+  `analysis/parity/p20_*.json` evidence files); the final commit rewrites the
+  owner report.
+- Fresh configure (`cmake -G Ninja -S work\wt_a28_final -B
+  work\build_a28_final -DCMAKE_BUILD_TYPE=Release`) exited 0; fresh `ninja -j 8`
+  exited 0 with 675 targets.
+- Worktree was detached at `e4803e4d`; evidence tooling wrote nothing into the
+  repo that was committed.
+
+### Independent original-exe disassembly (own PE parser + capstone 5.0.7)
+
+To avoid relying on owner tools, `exe_check.py` / `exe_seq.py` parse the PE
+headers directly and disassemble sequentially from known function entries
+(evidence: `reports/evidence/fix12/agent-28/final/exe_anchors.txt`):
+
+- `IsFamOverkill 0x144df26b0`: `0x144df273c cmp byte ptr [rdx + 0x120], 0`
+  followed by `je 0x144df2749` / `mov dl,1` / `jmp 0x144df274b` / `xor dl,dl`,
+  then `0x144df2763 test dl,dl` / `0x144df2765 jne 0x144df2779` (returns false
+  when player status byte `+0x120` is non-zero; the overkill predicate also
+  requires Fam present, excess >= margin). `CalcVictoryCoinReward 0x144ded2b0`
+  calls `0x144df26b0` at `0x144ded350`, so the player-busted gate controls the
+  victory-coin overkill bonus. This matches the owner's recovered F2 gate and
+  the `a16` audit (40/40).
+- `ResetProgressForNewGame 0x144e106f0`: Challenge tail path
+  `0x144e10711 cmp byte ptr [rdi+0x3f0],1` / `jmp 0x144e0e970`; early-return
+  guards `0x144e1072c cmp [rdi+0x418],sil` / `jne 0x144e1152d` and
+  `0x144e10739 cmp [rdi+0x419],sil` / `jne 0x144e1152d` (target `0x144e1152d`
+  is `xor al,al; ... ret`), `[rdi+0x1b0]` early path returning at
+  `0x144e1077f`, and `0x144e10852 cmp byte ptr [rdi+0x1b4],sil` / `je
+  0x144e10ca9` before the rebuild; `0x144e10843 ret`. This matches the owner's
+  a49 retry-branch gating (audit 72/72).
+- Challenge tail `0x144e0e970`: `0x144e0e99f cmp byte ptr [rbx+0x419],al`
+  guard and `0x144e0ea8a mov byte ptr [rax+0x1b8],cl` (marks `fam_won=1`),
+  `0x144e0eb33 ret`; `DeleteOldSave 0x144e11540` prologue present.
+
+### Verification matrix (all fresh on this RDP)
+
+| gate | observed result |
+| --- | --- |
+| fresh Release build | rc 0, 675 targets |
+| ctest | 100% tests passed, 0 failed out of 206 (25.15 s) |
+| `dg_gameplay_session_tests` | 71/71, 0 failed |
+| pin consistency audit | PASS; 54 checked / 0 stale; r15 `598/153/84d8b725fc947348` + seed12345 `e8295db5d337a882`; p20 `770/768/106429/a079ce1b...`, final_tick 2795, deterministic |
+| fresh `dg_playthrough` x2 | both `ok=1 records=770 body=768 final_tick=2795 final_screen=load sha256=a079ce1b...`; files byte-identical (106,429 B) |
+| p20 trace validate / determinism / check-golden | PASS / PASS identical_true / PASS |
+| p20 agent31 / agent47 / agent9 / agent35 | PASS / 79/79 PASS / checks=10 PASS / verdict PASS |
+| reference flow (p20 agent21) | 818 records, 146,463 B, `e11f4bbe...`, 2 deterministic runs, 63/63 checks |
+| par03 boundary audit | 171/171, defect probes 7/7, open=0, BOUNDARY_PASS |
+| par03 independent exe audit | 216/216 PASS (original exe sha256 `9c657b78...`) |
+| p07 validate | data 5/5, vectors 476/476, dossier 30/30, constants 111/111, OVERALL PASS |
+| lifecycle probe (a23 v2) | 61/61, 0 failed |
+| growth widget tests / a37 audit | 4/4 / 59/59 |
+| a16 overkill-busted audit | 40/40 |
+| a28 abort audit (live) | 45/45; matches refreshed committed JSON (GameOver line 3187, args=6, `on_done` x3) |
+| a49 retry-branch progress audit | 72/72 PASS |
+| a57 overkill exe / event id / overkill branch | exit 0 / 7/7 / 17/17 |
+| a6 coin-flow / a9 save-load / a52 / a53 | 93/93 / 26/26 / 42/42 / 36/36 |
+| a19 result-command / script spec / condition probe | 7 checks 0 mismatches / 81+7 / 11+7 |
+| parity unittest discovery (`tests/parity`) | Ran 410 tests in 162.173 s, OK (skipped=3) |
+| duplicate-DG guard | 144 files, 466 tests, 466 distinct, 0 duplicates, PASS |
+| a54 parity tests | 9 tests OK |
+| bridge/test binaries | agent20_r23 3/3, agent12 6/6, agent51 PASS, agent9 PASS, runtime_app 26/26, event_runtime exit 0 |
+
+Per-command outputs are recorded in
+`reports/evidence/fix12/agent-28/final/verification_matrix.txt`.
+
+### CONFIRMED OPEN DEFECT — `FIX12-A8-R3-01` (`compile_story.py --check` EOL mismatch)
+
+Reproduced directly on the final tree:
+
+- `python tools\assets\compile_story.py --check --json` from the clean
+  worktree exits 1 with `ok=false`, `bundle_sha256=1292aaaa...`,
+  `index_sha256=b90cff5c...`, and mismatches for `story_bundle.json`
+  (expected 1292aaaa, got 07185bc0) and `story_index.json` (expected
+  b90cff5c, got b587603b).
+- `analysis/gameplay/event_command_schema.json` as tracked is LF only
+  (`crlf=0`, 689,679 B, sha256 `d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2`).
+- Converting that schema to CRLF gives sha256
+  `553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad`, which is
+  exactly `src/story/src/bundle.cpp:38` `kCommandSchemaSha256`.
+- `python tools\assets\compile_story.py --check --schema <CRLF copy> --json`
+  exits 0, `ok=true`, and reproduces the committed bundle/index hashes
+  `07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70` /
+  `b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8`.
+- The committed `analysis/gameplay/story_bundle.json` records
+  `source.command_schema_sha256 = 553d6405...` and
+  `source.source_schema_sha256 = 553d6405...`; it contains no `d53eb1ef`.
+- `git grep -n compile_story -- tests tools/qa` finds no test invoking
+  `compile_story.py`.
+- Root cause: the tracked schema bytes were normalized to LF by the repo's
+  `.gitattributes` policy, while the generated story artifacts and the C++
+  runtime pin were produced from a CRLF copy of the same schema. The owner
+  report and done note do not mention this defect (agent-8 reported it earlier
+  against `af2ddd78`; it is still present on `e4803e4d`).
+- Suggested fix (owner/integrator follow-up, not applied here): make the schema
+  hash canonical/EOL-insensitive (e.g. normalize CRLF in `compile_story.py`
+  before hashing to match the generated artifacts, or regenerate bundle +
+  `bundle.cpp` pin + index from LF bytes in one coordinated refresh and update
+  all schema pins), then re-run `compile_story.py --check` in CI. Alternately
+  mark the schema `-text` with CRLF bytes, but note several existing artifacts
+  (`cbs_control_recovered.json`, `eventscript_vm_inputs.json`,
+  `eventscript_vm_recovered.json`, docs) pin the LF hash `d53eb1ef...`, so a
+  coordinated normalization is safer.
+
+### Residuals / not claimed
+
+- Ending_02 `CS_EVENT_100_00` optional follow-up remains OPEN per owner report.
+- `B_RUNTIME_CAPTURE` (live original runtime capture), `B_BP_BYTECODE`,
+  `B_RETRY_OPTION_BYTES`, and PS4 console hardware gates (0/12) remain
+  truthfully BLOCKED; this helper round did not run PS4 hardware or live
+  original capture and claims none.
+- No placeholders or fake passes observed in the gates reproduced here.
 
 ## Changes
 
-- `src/gameplay/main_game_session.cpp`
-  - `BustBartenderState::on_enter` (lines 2162-2183): added a dedicated
-    `on_script_aborted` lambda sharing the `fired` guard; if the state is
-    still active it records `script_abort_handler` /
-    `BustBartender` / `<script> OnAborted @4259/OnFailed @4239 -> store
-    Instance + PopExecutionFlow (no continuation)`. The normal
-    `on_script_finished` path (lines ~2100-2161) is unchanged.
-  - `BustBothState::on_enter` (lines 2245-2264): added a dedicated
-    `on_script_aborted` lambda sharing the `fired` guard; records
-    `script_abort_handler` / `BustBoth` / `CS_Battle_Draw OnAborted
-    @532/OnFailed @508 -> K2_EndAbility @10 (no script commands)`. Normal
-    completion path (lines ~2190-2243) is unchanged.
-  - Abort callbacks leave `active_state` at the bust state, do not invoke
-    `apply_battle_result_script_commands`, do not award coins, do not hide
-    coin UI, do not restart/send `Turn.End` and do not transition. No change
-    to `SessionContext::run_script` trace ordering and no change to
-    `BustPlayer` F3/F4 wiring.
-- `tests/gameplay/test_main_game_session_results.cpp`
-  - `fix12_bust_both_draw_coin_flow_deferred` (line 1384; abort block lines
-    1462-1515): replaced the old "OnAborted drives the same continuation"
-    assertions with abort-fidelity checks: state remains `BustBoth`,
-    `script_aborted` + `script_abort_handler` present, `script_completed`
-    absent, no `script_command`/`victory_coin`/`add_coin`/
-    `restart_main_game`/`start_game_phase`/transition rows, coin unchanged
-    (`5`, delta 0), `running_scripts == 0`, empty `last_bust_transition`, no
-    `WB_MainGame` hide/coin display, `aborted()` has only `CS_Battle_Draw`
-    and it is not in `completed()`.
-  - `fix12_bustbartender_result_lifecycle_and_script_choice` (line 1531;
-    abort block lines 1669-1709): replaced the old abort-continuation block
-    with abort-fidelity checks for `CS_EVENT_010_00`: state remains
-    `BustBartender`, `script_aborted` + `script_abort_handler` present,
-    `script_completed` absent, no `script_command`/`victory_coin`/`add_coin`/
-    `wait_delay`/`coin_ui`/`send_event Turn.End`/transition, coin stays `5`,
-    delta 0, `running_scripts == 0`, empty `last_bust_transition`, no
-    `WB_MainGame` hide or `WB_OverkillBonus` show, `aborted()` has the
-    selected script and `completed()` is empty.
-  - Updated the test header comment to state only `OnCompleted` runs the
-    decoded command set; `OnAborted`/`OnFailed` only store `Instance` and
-    end the ability.
-- `tests/gameplay/test_story_script_runner.cpp`
-  - New `fix12_result_scripts_missing_fault_routes_to_abort_without_commands`
-    (line 447): constructs `StoryScriptRunner` with a null library for
-    `BustBoth` and `BustBartender`; verifies the script is not found and is
-    `faulted`/`VmStatus::Fault`, `aborted()` has exactly the expected result
-    script, `completed()` is empty, `script_aborted` and
-    `script_abort_handler` rows exist, `script_completed`/`script_command`/
-    `victory_coin`/`add_coin`/restart/T26/T27 transitions are absent, coin
-    stays `5`, `running_scripts == 0`, and no `WB_MainGame` hide/overkill UI
-    occurs.
-- Evidence added under `reports/evidence/fix12/agent-28/`:
-  `state_probe_callback_digest.json`, `kismet_callback_summary.md`,
-  `prefix_red_tests.txt`, `postfix_green_session_tests.txt`,
-  `ctest_201_pass.txt`, `trace_playthrough_verify.txt`, `p20_validate.txt`,
-  `p20_check_golden.txt`, `p20_scoring_flow_audit.{txt,json}`,
-  `parity_unittest_full_run.txt`,
-  `parity_unittest_4_preexisting_base_repro.txt`.
+- Rewrote `reports/helpers/fix12-agent-28.md` (this report) for the final tree
+  verification; preserved the prior round-1 description in the summary above.
+- Added `reports/evidence/fix12/agent-28/final/`:
+  - `verification_matrix.txt` — commands and observed outputs for every gate.
+  - `exe_anchors.txt`, `exe_check.py`, `exe_seq.py` — independent PE +
+    capstone disassembly anchors for `IsFamOverkill`, `CalcVictoryCoinReward`,
+    `ResetProgressForNewGame`, Challenge tail and `DeleteOldSave`.
+  - `compile_story_check_lf_default.txt`,
+    `compile_story_check_crlf_schema.txt` — raw outputs for FIX12-A8-R3-01.
+- No `src/`, `tests/`, `tools/` or pin changes were made on this branch.
 
 ## Verification
 
-All commands run on agent-28 (Windows, `work\build-host` Ninja Release, GCC
-MinGW, Python 3, .NET SDK with dotnet 11.0.101; repo base `e3669f6b`).
+All commands were run from `C:\dgps4-a28\work\wt_a28_final` (detached `e4803e4d`)
+against `C:\dgps4-a28\work\build_a28_final`; logs are summarized in
+`reports/evidence/fix12/agent-28/final/verification_matrix.txt`. Highlights:
 
-- Original Kismet probe:
-  `dotnet run --project tools\gameplay\state_probe -c Release --no-build -- --out "$env:TEMP\opencode\a28_bust_probe.json" --assets "@$env:TEMP\opencode\a28_state_assets.txt"`
-  - loaded 2 / requested 2, failed 0; output sha256
-    `8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c`.
-  - Original cache exe verified: 151393064 B, sha256
-    `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
-- Red test before source fix (new tests compiled against base logic):
-  `dg_gameplay_session_tests.exe` -> exit 1,
-  `Summary: 38/41 tests passed, 47 failed checks`
-  (`reports/evidence/fix12/agent-28/prefix_red_tests.txt`).
-- Green after fix:
-  `ninja -C C:\dgps4-a28\work\build-host dg_gameplay_session_tests` -> exit
-  0; `dg_gameplay_session_tests.exe` -> exit 0,
-  `Summary: 41/41 tests passed, 0 failed checks`; the three relevant tests:
-  `[ OK ] fix12_result_scripts_missing_fault_routes_to_abort_without_commands`,
-  `[ OK ] fix12_bust_both_draw_coin_flow_deferred`,
-  `[ OK ] fix12_bustbartender_result_lifecycle_and_script_choice`
-  (`postfix_green_session_tests.txt`).
-- Full build: `ninja -C C:\dgps4-a28\work\build-host` -> exit 0, final
-  `ninja: no work to do.`; `git diff --check` clean.
-- Full CTest:
-  `"C:\Program Files\CMake\bin\ctest.exe" --test-dir C:\dgps4-a28\work\build-host --output-on-failure -j 2`
-  -> exit 0, `100% tests passed, 0 tests failed out of 201`
-  (`ctest_201_pass.txt`).
-- Full-round trace pins unchanged from a50 base:
-  - `dg_gameplay_session_trace.exe full_round --seed 20261229` -> exit 0,
-    581 lines, `ticks=32`, `hash=52befc0c2a90a8c3`; file 34858 B, sha256
-    `ceb59d58d71acb8029039272a8944883a7418204572f1dbb7caf683ba3d920dc`,
-    byte-identical to committed `analysis/gameplay/r15_full_round_trace.txt`.
-  - `dg_gameplay_session_trace.exe full_round --seed 12345` -> exit 0,
-    581 lines, `hash=8f675a2b03515ec6`; file sha256
-    `a7cf7596993cab25794da226e74d90876f42d0a3ee65132678c01aebe8371072`.
-- Playthrough pins unchanged (two fresh runs):
-  `dg_playthrough.exe --repo-root C:\dgps4-a28\repo --out <dir> --trace <dir>\trace.jsonl --summary <dir>\summary.json`
-  -> both exit 0,
-  `ok=1 records=749 body_records=747 final_tick=2674 final_screen=load sha256=a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676`;
-  trace sha256 identical for both runs and to committed
-  `analysis/parity/p20_full_playthrough.trace.jsonl`; summary counters
-  `script_executions=56`, `script_commands_executed=974`, `script_faults=0`,
-  `session_entries=577`, `session_ticks=32`,
-  `fnv_hash=52befc0c2a90a8c3`.
-- Parity tools on final trace:
-  - `python tools\parity\p20_trace_tool.py validate --trace ... --expect-sha256 a2638651...`
-    -> exit 0, `PASS ... bytes=102339 records=749 source=port
-    scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load`.
-  - `python tools\parity\p20_trace_tool.py check-golden --trace ... --golden analysis\parity\p20_trace_golden.json`
-    -> exit 0, `PASS golden=p20.full_playthrough trace_sha256=a2638651...
-    bytes=102339 records=749`.
-  - `python tools\parity\p20_agent47_scoring_flow_audit.py --trace ...` ->
-    exit 0, `checks passed: 79/79`, `RESULT: PASS (p86 scoring/result
-    transitions conform)`.
-  - `git -C repo diff --exit-code e3669f6b -- analysis/gameplay/r15_full_round_trace.txt analysis/parity/p20_full_playthrough.trace.jsonl analysis/parity/p20_trace_golden.json`
-    -> exit 0 (all committed trace pins/goldens unchanged).
-- Parity unittests:
-  `python -m unittest discover -s tests\parity -p "test_*.py"` -> 320 tests,
-  4 pre-existing failures, 4 skipped; verified the same 4 failures on
-  pristine base `e3669f6b` via `git stash` (`Ran 4 tests in 29.105s,
-  FAILED (failures=4)`), then restored changes.
-- Console/PS4 hardware and live-original runtime capture: NOT run in this
-  slice (BLOCKED / console-PENDING, not claimed PASS).
+- `ctest --test-dir work\build_a28_final --output-on-failure -j 4` →
+  `100% tests passed, 0 tests failed out of 206`.
+- `dg_gameplay_session_tests.exe` → `Summary: 71/71 tests passed, 0 failed checks`.
+- `fix12_pin_consistency_audit.py --repo-root work\wt_a28_final --build-dir
+  work\build_a28_final` → `verdict=PASS`, `pins: 54 checked, 0 stale/missing`,
+  p20 `sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`.
+- fresh `dg_playthrough.exe` run twice → both
+  `records=770 ... sha256=a079ce1b...`; `p20_trace_tool.py validate`,
+  `determinism`, `check-golden` all PASS.
+- `par03_boundary_audit.py --harness .../dg_p16_agent5_scoring_conformance.exe`
+  → `boundary=171/171 pass ... defect_probes_fixed=7/7 ... BOUNDARY_PASS`.
+- `par03_independent_exe_audit.py --exe <original> --candidate-root .
+  --data-dir analysis\gameplay\extracted\data` → `checks=216 passed=216
+  failed=0 verdict=PASS`.
+- `fix12_agent49_retry_branch_progress_audit.py --repo-root .` → `72/72 checks
+  passed`, `VERDICT: PASS`.
+- `fix12a_agent28_abort_callback_audit.py` → `45/45 checks passed`; committed
+  `reports/evidence/fix12a/agent-25/a28_abort_audit.json` has 45/45 with
+  GameOver `line=3187 n_args=6`.
+- `fix12a_agent16_overkill_busted_audit.py` → `40/40 checks passed`;
+  `fix12_agent37_growth_widget_audit.py` → `59/59`; lifecycle probe `61/61`.
+- `python tools\assets\compile_story.py --check --json` → exit 1 (defect
+  above); with CRLF schema → exit 0.
+- `python -m unittest discover -s tests/parity -p "test_*.py"` → `Ran 410
+  tests in 162.173s, OK (skipped=3)`.
 
 ## Handoff / Next steps
 
-- Owner agent-31: integrate branch `agent-28/help-fix12` (stacked on
-  `e3669f6b`, touching only `src/gameplay/main_game_session.cpp`,
-  `tests/gameplay/test_main_game_session_results.cpp`,
-  `tests/gameplay/test_story_script_runner.cpp`, this report and evidence).
-  On rebase onto a newer integrated candidate, re-run the three named tests
-  plus full-round/playthrough pins.
-- No overlap with in-flight slices: `BustPlayer CS_EVENT_020_00` F3/F4 (a13),
-  `WB_CoinFlip` gating/unconditional show (a23/a40/a50), `SessionContext::
-  run_script` trace ordering (a46 finding (b)), and score/plan fields (a26)
-  were not changed.
-- Residual outside this slice (do not treat as closed): a46 finding (b)
-  `script_completed` trace row precedes callback rows; a46 finding (c)
-  `WB_CoinFlip` shown unconditionally on `BustBartender` entry; double-award
-  question around `AddCoinBattleWin` vs `PopCoin` continuation remains
-  BLOCKED on live-original runtime capture; console/PS4 verification remains
-  PENDING/BLOCKED.
-- Useful next verification: run the a23/a50 adapted lifecycle probe and
-  on-hardware PS4 capture once console access exists; update final integrated
-  trace pins only once after all remaining helper branches merge.
+- Host runtime parity claims for `e4803e4d` / `168120a5` are independently
+  verified; no source regression found. `done/fix12` is already recorded by
+  the owner on this tree.
+- Open follow-up for owner/integrator: fix `FIX12-A8-R3-01`
+  (`compile_story.py --check` on clean LF checkout) with a coordinated schema
+  hash normalization/refresh as described above, add it to a CI/test gate, and
+  refresh any affected pins/docs.
+- Residual blockers unchanged: Ending_02 `CS_EVENT_100_00` optional follow-up
+  OPEN; `B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`, `B_RETRY_OPTION_BYTES`, PS4
+  console hardware 0/12 BLOCKED until live capture/hardware is available.

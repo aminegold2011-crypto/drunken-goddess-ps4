@@ -1,0 +1,87 @@
+fix12 helper agent-28 — independent verification matrix on owner final tree
+tree: origin/agent-20/fix12 @ e4803e4d575538a8bf11ecc4c0193ae2850bd9c5
+source content: 168120a5f6b9ec46497091e4d248b481722fbfdc (no src/tests/tools changes between 168120a5 and e4803e4d except 3 analysis/parity JSON evidence files; verified with git diff --stat 168120a5 e4803e4d -- src tests tools analysis)
+worktree: C:\dgps4-a28\work\wt_a28_final (detached e4803e4d)
+build: C:\dgps4-a28\work\build_a28_final (CMake 3.31.6, Ninja 1.13.2, g++ 14.2.0, Release, -j 8)
+original exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 151393064 B
+
+CONFIGURE + BUILD
+  cmake -G Ninja -S work\wt_a28_final -B work\build_a28_final -DCMAKE_BUILD_TYPE=Release   -> CONFIG_EXIT=0
+  ninja -C work\build_a28_final -j 8 -> BUILD_EXIT=0, 675 targets (last: [675/675] Linking CXX executable bin\dg_playthrough_tests.exe)
+
+HOST TEST GATES
+  ctest --test-dir work\build_a28_final --output-on-failure -j 4 -> 100% tests passed, 0 tests failed out of 206 (25.15 s)
+  build\bin\dg_gameplay_session_tests.exe -> Summary: 71/71 tests passed, 0 failed checks
+  build\bin\dg_fix12_agent37_growth_widget_tests.exe -> Summary: 4/4 tests passed, 0 failed checks
+  build\bin\dg_fix12_agent20_r23_bridge_tests.exe -> Summary: 3/3 tests passed, 0 failed checks
+  build\bin\dg_fix12_agent12_board_state_tests.exe -> Summary: 6/6 tests passed, 0 failed checks
+  build\bin\dg_fix12_agent51_overkill_bridge_tests.exe -> PASS
+  build\bin\dg_fix12_agent9_saved_progress_bridge_tests.exe -> all passed
+  build\bin\dg_runtime_app_tests.exe -> Summary: 26/26 tests passed, 0 failed checks
+  build\bin\dg_event_runtime_tests.exe -> exit 0 (all OK)
+  python -m unittest discover -s tests/parity -p "test_*.py" -> Ran 410 tests in 162.173s, OK (skipped=3)
+  python -m unittest tests.parity.test_fix12_agent54_bust_player_cfg -> Ran 9 tests, OK
+
+PINS / TRACES / PLAYTHROUGH
+  python work\wt_a28_final\tools\parity\fix12_pin_consistency_audit.py --repo-root work\wt_a28_final --build-dir work\build_a28_final
+    verdict=PASS
+    r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+    r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+    p20 playthrough: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+    p20 counters: session_entries=598 session_ticks=153 session_trace_hash=84d8b725fc947348 script_executions=56 script_commands_executed=974 audio_cue_records=13
+    artifacts analysis/gameplay/r15_full_round_trace.txt, analysis/parity/p20_full_playthrough.trace.jsonl, analysis/parity/p20_trace_golden.json: OK
+    pins: 54 checked, 0 stale/missing; advisory legacy pin literals outside refreshed files: 10
+  fresh dg_playthrough.exe x2 (separate save dirs) -> both:
+    ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+    file sha256 of both traces = a079ce1b... (byte-identical), 106429 B
+  python tools\parity\p20_trace_tool.py validate --trace <fresh> -> PASS ... records=770
+  python tools\parity\p20_trace_tool.py determinism --trace run1 --trace run2 -> PASS determinism runs=2 identical=true ...
+  python tools\parity\p20_trace_tool.py check-golden --trace <fresh> --golden analysis\parity\p20_trace_golden.json -> PASS
+  python tools\parity\p20_agent31_acceptance.py check --trace <fresh> -> PASS (dg-p20-acceptance-check-v1)
+  python tools\parity\p20_agent47_scoring_flow_audit.py --trace <fresh> -> checks passed: 79/79, RESULT: PASS
+  python tools\parity\p20_agent9_host_integration_check.py --repo . --playthrough-exe ... --boot-harness-exe ... --work-dir ... --build-dir ...
+    -> PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b... records=770
+  python tools\qa\p20_agent35_acceptance_audit.py --repo-root . --binary dg_playthrough.exe --work-dir ... --out ...
+    -> exit 0, verdict PASS
+  python tools\parity\p20_agent21_reference_flow\run_reference_flow.py --repo-root . --build-dir ... --runs default(2) ...
+    -> reference_flow scenario=p20_agent21_full_playthrough records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
+
+ORIGINAL-EXE / PARITY AUDITS (original cache restored, sha256 9c657b78...)
+  python tools\parity\par03_boundary_audit.py --harness build\bin\dg_p16_agent5_scoring_conformance.exe
+    -> boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+  python tools\parity\par03_independent_exe_audit.py --exe <orig> --candidate-root . --data-dir analysis\gameplay\extracted\data
+    -> checks=216 passed=216 failed=0 verdict=PASS
+  python tools\gameplay\p07_validate.py -> [data] 5/5 PASS, [vectors] 476/476 PASS units=30, [dossier] 30/30 PASS, [constants] 111/111 PASS, OVERALL PASS
+  python tools\gameplay\fix12a_agent16_overkill_busted_audit.py -> Summary: 40/40 checks passed, 0 failed
+  python tools\gameplay\fix12a_agent28_abort_callback_audit.py -> fix12a agent-28 abort callback audit: 45/45 checks passed
+  python tools\parity\fix12_agent49_retry_branch_progress_audit.py --repo-root . -> 72/72 checks passed, VERDICT: PASS
+  python tools\parity\fix12_agent37_growth_widget_audit.py --repo-root . -> summary: 59/59 checks passed, 0 failed
+  python tools\parity\fix12_agent57_overkill_exe_audit.py -> exit 0 (checks include player_status_byte_0x120_must_be_zero)
+  python tools\parity\fix12_agent57_event_id_audit.py -> checks=7 passed=7 failed=0 verdict=PASS
+  python tools\parity\fix12_agent57_overkill_branch_audit.py -> checks=17 passed=17 failed=0 verdict=PASS
+  python tools\parity\fix12_agent9_save_load_f2_f7_audit.py --build-dir build_a28_final -> pass=1 checks=26/26 skipped=0 errors=0
+  python tools\parity\fix12_agent6_coin_flow_order_audit.py -> PASS: 93/93 checks
+  python tools\parity\fix12a_agent19_result_command_audit.py -> PASS: 1 result-script run(s), 7 checks, 0 mismatches (trace hash 84d8b725fc947348)
+  python tools\parity\fix12a_agent52_polarity_bridge_audit.py -> checked=42 passed=42 failed=0 -> PASS
+  python tools\parity\fix12_agent53_f2_markfamwon_polarity_audit.py -> checked=36 passed=36 failed=0 -> PASS
+  python tools\parity\fix12_script_command_spec.py -> script_checks=81/81 exe_checks=7/7 PASS
+  python tools\parity\fix12_condition_default_probe.py -> offline_checks=11/11 exe_checks=7/7 PASS
+  tools\gameplay\fix12_lifecycle_probe (via run_probe.ps1 against build_a28_final) -> checks=61 passed=61 failed=0
+  python tools\gameplay\check_duplicate_dg_tests.py -> files_scanned=144 total_tests=466 distinct_names=466 duplicates=0 RESULT PASS
+  committed a28 evidence reports/evidence/fix12a/agent-25/a28_abort_audit.json: 45 checks/45 passed, GameOverState line=3187 n_args=6 complete/aborted/failed=on_done (matches fresh live run)
+
+CONFIRMED OPEN DEFECT (not mentioned in owner report or done note)
+  FIX12-A8-R3-01: tools/assets/compile_story.py --check fails on the clean LF checkout.
+    python tools\assets\compile_story.py --check --json
+      -> exit 1, {"ok":false,"checked":true,"scripts":126,
+                 "bundle_sha256":"1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257",
+                 "index_sha256":"b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a",
+                 "mismatches":[story_bundle.json expected 1292aaaa... got 07185bc0..., story_index.json expected b90cff5c... got b587603b...]}
+    analysis/gameplay/event_command_schema.json sha256 = d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2 (LF, 689679 B, crlf=0)
+    same schema converted to CRLF -> sha256 553d6405eecd18e046774656d1680e8a3a84c010d318a034d9f13e8ebfdab7ad (matches src/story/src/bundle.cpp:38 kCommandSchemaSha256)
+    python tools\assets\compile_story.py --check --schema <CRLF copy> --json
+      -> exit 0, {"ok":true,...,"bundle_sha256":"07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70",
+                  "index_sha256":"b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8","mismatches":[]}
+    committed story_bundle.json source.command_schema_sha256 = 553d6405... and source.source_schema_sha256 = 553d6405...; contains no d53eb1ef.
+    git grep -n 'compile_story' -- tests tools/qa -> no test invokes compile_story (exit 1).
+    Impact: tooling/reproducibility only; runtime story bundle pin (bundle.cpp:38) and committed bundle agree on 553d6405. Not a host runtime parity mismatch, but the documented --check gate cannot pass on a clean LF checkout and should be fixed in follow-up.
