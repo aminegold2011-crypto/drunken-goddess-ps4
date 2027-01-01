@@ -165,108 +165,79 @@ public class ArinRequest : MonoBehaviour
 		private bool MoveNext()
 		{
 			ArinRequest arinRequest = _003C_003E4__this;
-			bool flag = _003C_003E1__state == 0;
-			if (!flag)
+			int num = _003C_003E1__state;
+			if (num != 0)
 			{
-				object obj = _003C_003E1__state - 1;
-				if (!flag)
+				if (num == 1)
 				{
-					object obj2 = obj - 1;
-					if (!flag)
+					_003C_003E1__state = -1;
+					arinRequest.PauseForChoice(pause: false);
+					RageReaction rageReaction = rage;
+					if ((object)rage == null)
 					{
-						if ((nint)obj2 != 1)
+						return false;
+					}
+					_003Cchoice_003E5__2 = rageReaction.LastChoiceIndex + 1;
+					if ((object)rage == null)
+					{
+						return false;
+					}
+					rage.ClearLines();
+					string line = RandomLine(string.Format("request_cut_player_{0}", _003Cchoice_003E5__2));
+					if ((object)rage == null)
+					{
+						return false;
+					}
+					rage.ShowPlayerText(line);
+					if ((object)rage == null)
+					{
+						return false;
+					}
+					_003C_003E2__current = rage.WaitLine();
+					_003C_003E1__state = 2;
+					return true;
+				}
+				if (num == 2)
+				{
+					_003C_003E1__state = -1;
+					bool flag2 = ArinRequest.Session.arousal < arinRequest.hushHighArousal;
+					bool flag3 = !flag2;
+					bool flag5 = flag3 || _003Cchoice_003E5__2 == 1;
+					if (flag5)
+					{
+						arinRequest.hushed = true;
+						arinRequest.Cancel();
+						if (_003Cchoice_003E5__2 == 1 && !arinRequest.hushMGiven)
 						{
-							goto IL_0564;
-						}
-						RageReaction rageReaction = rage;
-						_003C_003E1__state = -1;
-						if (!rageReaction.IsPlaying)
-						{
-							rageReaction.ClearLines();
+							arinRequest.hushMGiven = true;
+							DataManager.instance.nowPlayer.AddM(arinRequest.hushMGain);
+							if (arinRequest.uiManager != null)
+							{
+								arinRequest.uiManager.UpdateSM();
+							}
 						}
 					}
-					else
+					if (!rage.IsPlaying)
 					{
-						_003C_003E1__state = -1;
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180512670");
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v121 @ rax_v39+20]");
-						bool flag2 = 0f < arinRequest.hushHighArousal;
-						bool flag3 = !flag2;
-						bool flag4 = _003Cchoice_003E5__2 != 1;
-						bool flag5 = flag3;
-						if (!flag4)
-						{
-							flag5 = true;
-						}
-						if (flag5)
-						{
-							arinRequest.hushed = true;
-							arinRequest.Cancel();
-							if (_003Cchoice_003E5__2 == 1 && !arinRequest.hushMGiven)
-							{
-								arinRequest.hushMGiven = true;
-								DataManager instance = DataManager.instance;
-								instance.nowPlayer.AddM(arinRequest.hushMGain);
-								bool flag6 = arinRequest.uiManager != null;
-								bool flag7 = !flag6;
-								object obj3 = 0;
-								if (!flag7)
-								{
-									arinRequest.uiManager.UpdateSM();
-									obj3 = 0;
-								}
-							}
-						}
-						RageReaction rageReaction2 = rage;
-						if (!rageReaction2.IsPlaying)
-						{
-							Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-							object arg = "high";
-							if (!flag3)
-							{
-								arg = "low";
-							}
-							object arg2 = default;
-							string prefix = $"request_cut_{arg2}_{arg}";
-							string key = RandomKey(prefix);
-							IEnumerator enumerator = arinRequest.SayParts(arg: (!flag5) ? arinRequest.RequestList() : null, rage: rage, key: key);
-							_003C_003E2__current = enumerator;
-							_003C_003E1__state = 3;
-							goto IL_05e3;
-						}
+						string arg = flag3 ? "high" : "low";
+						string key = RandomKey(string.Format("request_cut_{0}_{1}", _003Cchoice_003E5__2, arg));
+						_003C_003E2__current = arinRequest.SayParts(rage, key, flag5 ? null : arinRequest.RequestList());
+						_003C_003E1__state = 3;
+						return true;
 					}
 					arinRequest.IsSaying = false;
-					goto IL_0564;
+					return false;
 				}
-				_003C_003E1__state = -1;
-				if ((object)arinRequest != null)
+				if (num == 3)
 				{
-					arinRequest.PauseForChoice(pause: false);
-					RageReaction rageReaction3 = rage;
-					if ((object)rage != null)
+					_003C_003E1__state = -1;
+					RageReaction rageReaction2 = rage;
+					if (!rageReaction2.IsPlaying)
 					{
-						int num = rageReaction3.LastChoiceIndex + 1;
-						_003Cchoice_003E5__2 = num;
-						if ((object)rage != null)
-						{
-							rage.ClearLines();
-							Cpp2ILHelpers.NoteDecompilerIssue("Unknown call target operand: \"il2cpp_value_box\"");
-							object arg3 = default;
-							string prefix2 = $"request_cut_player_{arg3}";
-							string line = RandomLine(prefix2);
-							if ((object)rage != null)
-							{
-								rage.ShowPlayerText(line);
-								if ((object)rage != null)
-								{
-									IEnumerator enumerator2 = rage.WaitLine();
-									_003C_003E2__current = enumerator2;
-									_003C_003E1__state = 2;
-									goto IL_05e3;
-								}
-							}
-						}
+						rageReaction2.ClearLines();
 					}
+					arinRequest.IsSaying = false;
+					return false;
 				}
 				return false;
 			}
@@ -276,21 +247,12 @@ public class ArinRequest : MonoBehaviour
 			rage.CutArinLine();
 			arinRequest.PauseForChoice(pause: true);
 			List<string> list = new List<string>();
-			string text = LanguageManager.GetText("talk_cut_choice_1");
-			list.Add(text);
-			string text2 = LanguageManager.GetText("talk_cut_choice_2");
-			list.Add(text2);
-			string text3 = LanguageManager.GetText("talk_cut_choice_3");
-			list.Add(text3);
-			string text4 = LanguageManager.GetText("talk_cut_prompt");
-			IEnumerator enumerator3 = rage.AskChoicesText(list, text4);
-			_003C_003E2__current = enumerator3;
+			list.Add(LanguageManager.GetText("talk_cut_choice_1"));
+			list.Add(LanguageManager.GetText("talk_cut_choice_2"));
+			list.Add(LanguageManager.GetText("talk_cut_choice_3"));
+			_003C_003E2__current = rage.AskChoicesText(list, LanguageManager.GetText("talk_cut_prompt"));
 			_003C_003E1__state = 1;
-			goto IL_05e3;
-			IL_05e3:
 			return true;
-			IL_0564:
-			return false;
 		}
 
 		bool IEnumerator.MoveNext()
@@ -1594,110 +1556,68 @@ public class ArinRequest : MonoBehaviour
 		private bool MoveNext()
 		{
 			ArinRequest arinRequest = _003C_003E4__this;
-			bool flag = _003C_003E1__state == 0;
-			if (!flag)
-			{
-				object obj = _003C_003E1__state - 1;
-				if (flag)
-				{
-					_003C_003E1__state = -1;
-					return false;
-				}
-				object obj2 = obj - 1;
-				if (!flag)
-				{
-					object obj3 = obj2 - 1;
-					if (!flag)
-					{
-						if ((nint)obj3 != 1)
-						{
-							goto IL_03c5;
-						}
-						_003C_003E1__state = -1;
-					}
-					else
-					{
-						_003C_003E1__state = -1;
-						if ((object)_003C_003E4__this == null)
-						{
-							goto IL_038e;
-						}
-						if (!arinRequest.active)
-						{
-							IEnumerator enumerator = _003C_003E4__this.MemoOutRoutine(obeyed);
-							_003C_003E2__current = enumerator;
-							_003C_003E1__state = 4;
-							return true;
-						}
-					}
-					if ((object)_003C_003E4__this != null)
-					{
-						goto IL_00fe;
-					}
-				}
-				else
-				{
-					_003C_003E1__state = -1;
-					if ((object)_003C_003E4__this != null)
-					{
-						goto IL_02f1;
-					}
-				}
-			}
-			else
+			int num = _003C_003E1__state;
+			if (num == 0)
 			{
 				_003C_003E1__state = -1;
-				if ((object)_003C_003E4__this != null)
+				if ((object)_003C_003E4__this != null && arinRequest.memo != null)
 				{
-					if (!(arinRequest.memo != null))
+					GameObject gameObject = arinRequest.memo.gameObject;
+					if ((object)gameObject != null && gameObject.activeSelf)
 					{
-						goto IL_00fe;
-					}
-					if ((object)arinRequest.memo != null)
-					{
-						GameObject gameObject = arinRequest.memo.gameObject;
-						if ((object)gameObject != null)
+						if (obeyed)
 						{
-							if (!gameObject.activeSelf)
+							if (arinRequest.dimRoutine != null)
 							{
-								goto IL_00fe;
+								_003C_003E4__this.StopCoroutine(arinRequest.dimRoutine);
 							}
-							if (obeyed)
-							{
-								if (arinRequest.dimRoutine != null)
-								{
-									_003C_003E4__this.StopCoroutine(arinRequest.dimRoutine);
-								}
-								IEnumerator routine = _003C_003E4__this.FadeMemoRoutine(1f);
-								Coroutine dimRoutine = _003C_003E4__this.StartCoroutine(routine);
-								arinRequest.dimRoutine = dimRoutine;
-								goto IL_02f1;
-							}
-							IEnumerator enumerator2 = _003C_003E4__this.MemoOutRoutine(obeyed: false);
-							_003C_003E2__current = enumerator2;
+							IEnumerator routine = _003C_003E4__this.FadeMemoRoutine(1f);
+							arinRequest.dimRoutine = _003C_003E4__this.StartCoroutine(routine);
+						}
+						else
+						{
+							_003C_003E2__current = _003C_003E4__this.MemoOutRoutine(obeyed: false);
 							_003C_003E1__state = 1;
 							return true;
 						}
+						goto IL_WAIT;
 					}
 				}
+				arinRequest.IsShowingResult = false;
+				return false;
 			}
-			goto IL_038e;
-			IL_03c5:
+			if (num == 1 || num == 2)
+			{
+				_003C_003E1__state = -1;
+				goto IL_WAIT;
+			}
+			if (num == 3)
+			{
+				_003C_003E1__state = -1;
+				if (!arinRequest.active)
+				{
+					_003C_003E2__current = _003C_003E4__this.MemoOutRoutine(obeyed);
+					_003C_003E1__state = 4;
+					return true;
+				}
+				arinRequest.IsShowingResult = false;
+				return false;
+			}
+			if (num == 4)
+			{
+				_003C_003E1__state = -1;
+				arinRequest.IsShowingResult = false;
+				return false;
+			}
 			return false;
-			IL_00fe:
-			arinRequest.IsShowingResult = false;
-			goto IL_03c5;
-			IL_038e:
-			return false;
-			IL_02f1:
+			IL_WAIT:
 			if (arinRequest.dimRoutine != null)
 			{
 				_003C_003E2__current = null;
 				_003C_003E1__state = 2;
 				return true;
 			}
-			WaitForSeconds waitForSeconds = new WaitForSeconds(0.35f);
-			_003C_003E2__current = waitForSeconds;
+			_003C_003E2__current = new WaitForSeconds(0.35f);
 			_003C_003E1__state = 3;
 			return true;
 		}
@@ -3745,40 +3665,13 @@ public class ArinRequest : MonoBehaviour
 			return;
 		}
 		string currentPosePath = bodyPoseController.CurrentPosePath;
-		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [1829A6F9A]");
-		if ((nint)0 == 0)
-		{
-			_ = 1;
-		}
-		bool flag = currentPosePath.StartsWith("2-");
-		bool flag2 = !flag;
-		string text = currentPosePath;
-		if (!flag2)
-		{
-			text = "2";
-		}
+		string text = currentPosePath.StartsWith("2-") ? "2" : currentPosePath;
 		if (text != trackedPose)
 		{
 			trackedPose = text;
-			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180512670");
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v224 @ rax_v17+18]");
-			poseEnterTime = 0f;
-			object obj;
-			if (text == "1")
-			{
-				obj = 3;
-			}
-			else
-			{
-				bool flag3 = text == "2";
-				bool flag4 = !flag3;
-				bool flag5 = !flag4;
-				obj = (flag5 ? 1 : 0) + 1;
-			}
-			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180512670");
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v98 @ rax_v21+18]");
-			float num = 0f / (float)obj;
-			poseBudget = num;
+			poseEnterTime = Session.time;
+			int num = (text == "1") ? 3 : ((text == "2") ? 2 : 1);
+			poseBudget = Session.time / (float)num;
 		}
 	}
 
@@ -3804,29 +3697,15 @@ public class ArinRequest : MonoBehaviour
 
 	public void OnActionPlayed(string part, bool rejected)
 	{
-		object obj = inCombo & rejected;
-		if (obj != null)
+		if (inCombo && rejected)
 		{
 			comboRejected = true;
 		}
-		bool flag = inCombo;
-		bool flag2 = rejected;
-		if (!flag)
-		{
-			flag2 = true;
-		}
-		if (flag2)
+		if (!inCombo || rejected)
 		{
 			return;
 		}
-		Predicate<Entry> match = (Predicate<object>)((Entry e) =>
-		{
-			if (e == null)
-			{
-				return false;
-			}
-			return e.part == part;
-		});
+		Predicate<Entry> match = (Entry e) => e != null && e.part == part;
 		Entry entry = entries.Find(match);
 		if (entry != null)
 		{
@@ -4384,50 +4263,23 @@ public class ArinRequest : MonoBehaviour
 		RageReaction rage = RageReaction.Instance;
 		if (rage != null && !MassageTutorial.IsGuiding)
 		{
-			DataManager instance = DataManager.instance;
-			PlayerData nowPlayer = instance.nowPlayer;
+			PlayerData nowPlayer = DataManager.instance.nowPlayer;
 			if (nowPlayer.smChoice == 0 && !talkedThisTurn)
 			{
-				bool flag = !active;
-				(string, Func<IEnumerator>) tuple2 = default;
-				(string, Func<IEnumerator>) tuple = tuple2;
-				(string, Func<IEnumerator>) tuple3 = default;
-				if (!flag)
+				if (active && !inCombo)
 				{
-					bool flag2 = inCombo;
-					tuple = tuple2;
-					if (!flag2)
-					{
-						Func<IEnumerator> item = () => (IEnumerator)(((object)this != null) ? ((object)Hush(rage)) : ((object)new NullReferenceException()));
-						tuple2 = ("talk_choice_hush", item);
-						System.Runtime.CompilerServices.Unsafe.Write((void*)(nint)list, ((string)(&tuple3), (Func<IEnumerator>)0));
-						tuple3 = ((string, Func<IEnumerator>))0;
-						tuple = ((string, Func<IEnumerator>))0;
-					}
+					list.Add(("talk_choice_hush", () => Hush(rage)));
 				}
-				if (!hushed)
+				if (hushed)
 				{
-					if (!active || !poseOrder || !poseOrderNagged)
-					{
-						goto IL_021e;
-					}
-					Func<IEnumerator> item2 = PoseResumeRoutine;
-					tuple = ("talk_choice_resume", item2);
+					list.Add(("talk_choice_resume", ResumeRoutine));
 				}
-				else
+				else if (active && poseOrder && poseOrderNagged)
 				{
-					Func<IEnumerator> item3 = ResumeRoutine;
-					tuple = ("talk_choice_resume", item3);
-					if (list == null)
-					{
-						return (List<(string, Func<IEnumerator>)>)(object)new NullReferenceException();
-					}
+					list.Add(("talk_choice_resume", PoseResumeRoutine));
 				}
-				list.Add(((string, Func<IEnumerator>))(&tuple3));
 			}
 		}
-		goto IL_021e;
-		IL_021e:
 		return list;
 	}
 
@@ -6006,38 +5858,28 @@ public class ArinRequest : MonoBehaviour
 
 	private string RequestList()
 	{
-		Converter<object, object> converter = (Converter<object, object>)_003C_003Ec._003C_003E9__156_0;
-		if (_003C_003Ec._003C_003E9__156_0 == null)
+		Converter<Entry, string> converter = _003C_003Ec._003C_003E9__156_0;
+		if (converter == null)
 		{
-			converter = (Converter<object, object>)(_003C_003Ec._003C_003E9__156_0 = (Entry e) =>
-			{
-				if (e != null)
-				{
-					string key = "part_" + e.part;
-					return LanguageManager.GetText(key);
-				}
-				return (string)(object)new NullReferenceException();
-			});
+			converter = (_003C_003Ec._003C_003E9__156_0 = _003C_003Ec._003C_003E9._003CRequestList_003Eb__156_0);
 		}
 		if (entries != null)
 		{
-			List<object> list = ((List<object>)(object)entries).ConvertAll(converter);
+			List<string> list = entries.ConvertAll(converter);
 			if (list != null)
 			{
-				if (list._size > 1)
+				if (list.Count > 1)
 				{
-					int index = list._size - 1;
-					string text = ((List<string>)(object)list)[index];
-					int index2 = list._size - 1;
-					((List<string>)(object)list).RemoveAt(index2);
+					string text = list[list.Count - 1];
+					list.RemoveAt(list.Count - 1);
 					string text2 = LanguageManager.GetText("list_separator");
-					string text3 = string.Join(text2, (IEnumerable<string>)list);
+					string text3 = string.Join(text2, list);
 					string text4 = LanguageManager.GetText("list_last_separator");
 					return text3 + text4 + text;
 				}
-				if (list._size == 1)
+				if (list.Count == 1)
 				{
-					return ((List<string>)(object)list)[0];
+					return list[0];
 				}
 				return "";
 			}
