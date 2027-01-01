@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-34",
   "branch": "agent-34/session-log",
-  "latest": "20270101T051128Z-sesd3077",
-  "updated_at": "2027-01-01T05:11:29Z",
+  "latest": "20270101T051424Z-sesd3054",
+  "updated_at": "2027-01-01T05:14:25Z",
   "seasons": [
     {
       "id": "20261231T134101Z-sesd33ab",
@@ -116,6 +116,20 @@
       "json": "history/20270101T051128Z-sesd3077.json",
       "md_bytes": 1784235,
       "json_bytes": 1927826
+    },
+    {
+      "id": "20270101T051424Z-sesd3054",
+      "archived_at": "2027-01-01T05:14:24Z",
+      "session_id": "ses_d3054c2e8ffernmZnLzcIZxI1t",
+      "title": "fix09 movie manifest staleness",
+      "reason": "free_limit_replace",
+      "run_id": "53088089692",
+      "session_updated": "2027-01-01T05:13:57Z",
+      "message_count": 3,
+      "md": "history/20270101T051424Z-sesd3054.md",
+      "json": "history/20270101T051424Z-sesd3054.json",
+      "md_bytes": 7846,
+      "json_bytes": 7940
     }
   ]
 }
