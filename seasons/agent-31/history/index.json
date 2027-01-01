@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-31",
   "branch": "agent-31/session-log",
-  "latest": "20270101T010755Z-sesd3155",
-  "updated_at": "2027-01-01T01:08:03Z",
+  "latest": "20270101T031502Z-sesd3100",
+  "updated_at": "2027-01-01T03:15:03Z",
   "seasons": [
     {
       "id": "20261231T134108Z-sesd33aa",
@@ -60,6 +60,20 @@
       "json": "history/20270101T010755Z-sesd3155.json",
       "md_bytes": 578484,
       "json_bytes": 625420
+    },
+    {
+      "id": "20270101T031502Z-sesd3100",
+      "archived_at": "2027-01-01T03:15:02Z",
+      "session_id": "ses_d31006f19ffe4QpPC5cQh4QvAF",
+      "title": "par02 ELF parity and PS4 crash",
+      "reason": "task_complete:par02",
+      "run_id": "53066986661",
+      "session_updated": "2027-01-01T03:14:15Z",
+      "message_count": 134,
+      "md": "history/20270101T031502Z-sesd3100.md",
+      "json": "history/20270101T031502Z-sesd3100.json",
+      "md_bytes": 1028650,
+      "json_bytes": 1089526
     }
   ]
 }
