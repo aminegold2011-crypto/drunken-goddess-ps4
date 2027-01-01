@@ -58,11 +58,11 @@ original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`576` trace entries, `32` ticks, hash `3a80607ffc002bcb`, other seed `4e4b5d9d06901372`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines plus the corrected F1/F2 T26/T27 result flow: default `bIsRecoverCoinFlip=false` takes Bust @6168 without WB_CoinFlip_C @4963, `MarkFamWon` polarity from original exe 0x144e0d530 selects the single async `CS_EVENT_010_00` on the fresh first win) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`576` trace entries, `32` ticks, hash `79eb6ad1aa51f85f`, other seed `c350036961cfcce6`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines plus the corrected F1/F2 T26/T27 result flow: default `bIsRecoverCoinFlip=false` takes Bust @6168 without WB_CoinFlip_C @4963, `MarkFamWon` polarity from original exe 0x144e0d530 selects the single async `CS_EVENT_010_00` on the fresh first win) |
 | `tests/gameplay/test_story_script_runner.cpp` | fix12 F8 decoded-script runner tests: CS_Battle_Lose RemainLife 1/2/3 switch selection + StartSearchMode(Win=false), CS_EVENT_020_00 nested RunScript timers, CS_Battle_GameOver ending commands, BustPlayer T23 pump/abort gating and RNG/fixed coin flip |
 | `tests/gameplay/test_story_event_bridge.cpp` | fix12 R2-3 bridge tests: CS_Battle_GameOver / CS_Battle_Lose / CS_Battle_Glass_Wait_Select decoded event streams routed into RuntimeState ending, fade, audio, dialogue, search and save state; full-round 57-execution bridge summary (`unrouted_events == 0`) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (576 entries, hash `3a80607ffc002bcb`, 34,823 bytes LF, SHA-256 `081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e`) |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (576 entries, hash `79eb6ad1aa51f85f`, 34,823 bytes LF, SHA-256 `e9fe1d05b564bfcba4712dda51ef54c01069510c4b8abbe9ca23ff35a6e865d3`) |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -351,9 +351,9 @@ trailers):
 | --- | --- |
 | Trace entries | 576 (`format_trace` lines) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `3a80607ffc002bcb` |
-| CLI file size / SHA-256 | 34,823 bytes / `081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e` |
-| Seed 12345 hash | `4e4b5d9d06901372` (same 576 entries/32 ticks, different text/hash) |
+| Trace hash (FNV-1a 64) | `79eb6ad1aa51f85f` |
+| CLI file size / SHA-256 | 34,823 bytes / `e9fe1d05b564bfcba4712dda51ef54c01069510c4b8abbe9ca23ff35a6e865d3` |
+| Seed 12345 hash | `c350036961cfcce6` (same 576 entries/32 ticks, different text/hash) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
@@ -367,7 +367,12 @@ RunScriptAsync @4546 and never creates `WB_CoinFlip_C` @4963; HideOverkillBonus
 is its own unconditional flag; unsupported CurveFloat_WinItemDrop removed) and
 agent-20's HideCoinUI correction (`BP_ChobiCommand_HideCoinUI_C` invokes the
 `WB_MainGame` widget function `OutCoinUI()` instead of hiding `WB_MainGame`).
-The older r15/r15-p87/p95 traces are historical only. With fix12 F8 the same run
+The older r15/r15-p87/p95 traces are historical only. fix12 helper agent-34
+(a46 finding C): decoded result-script commands execute inside the script
+(CS_EVENT_010_00 / CS_Battle_Draw / CS_Battle_Win) before `script_completed`
+and before the OnCompleted continuation, matching RunScriptAsync; the PopCoin
+continuation (`wait_delay` / `coin_ui` / Turn.End / T26) and the T27 transition
+follow `script_completed`. With fix12 F8 the same run
 executes the 56 dispatched session scripts through `StoryScriptRunner` over the
 decoded bundle: `script_executions=56`, `script_commands_executed=974`,
 `script_faults=0` (reported by `dg_playthrough` and asserted by
@@ -394,7 +399,7 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
   suite on the merged fix12 F1/F2 tree).
 - Session target `dg_gameplay_session_tests`: **40/40** tests; evidence,
   flow, results, decoded-script runner (fix12 F8), and scenario golden with
-  576 entries/32 ticks/hash `3a80607ffc002bcb`, seed sensitivity, all 57
+  576 entries/32 ticks/hash `79eb6ad1aa51f85f`, seed sensitivity, all 57
   transition counts. `dg_scoring_tests` **17/17** tests (overkill
   Show/Hide flag checks).
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,

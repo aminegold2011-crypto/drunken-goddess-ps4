@@ -96,11 +96,11 @@ DG_TEST(r15_full_round_scenario_golden) {
     // executes the decoded commands (ShowOverkillBonus -> AddCoinBattleWin ->
     // HideCoinUI / HideOverkillBonus / ShowLevelUp / StartSearchMode) and only
     // then records Delay(3.0) / Out Coin UI / Turn.End / T26; this fixed
-    // polarity + gate tree yields 576 entries, hash 3a80607ffc002bcb.
+    // polarity + gate tree yields 576 entries, hash 79eb6ad1aa51f85f.
     // The T26 reward comes from the decoded AddCoinBattleWin command: turn-4
     // Fam 118/6, excess 112, alcohol score 120, rule 1 x2 => base=800
     // coins=1600 (coin 0->1600), matching the recovered p07/p86 model.
-    DG_CHECK_EQ(first.trace_hash, std::string("3a80607ffc002bcb"));
+    DG_CHECK_EQ(first.trace_hash, std::string("79eb6ad1aa51f85f"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -200,8 +200,8 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(576));
     // Seed 12345 golden refreshed on the corrected-polarity + gate tree
-    // (576 entries, hash 4e4b5d9d06901372).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("4e4b5d9d06901372"));
+    // (576 entries, hash c350036961cfcce6).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("c350036961cfcce6"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

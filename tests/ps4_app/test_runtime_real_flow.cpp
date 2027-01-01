@@ -374,7 +374,7 @@ int main() {
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
   // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
   // flow with corrected MarkFamWon polarity and default bIsRecoverCoinFlip
-  // gate): 576 trace entries, 32 ticks, hash 3a80607ffc002bcb. fix12 F1/F2
+  // gate): 576 trace entries, 32 ticks, hash 79eb6ad1aa51f85f. fix12 F1/F2
   // rebuilds T26/T27 from the original
   // Kismet and decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace:
   // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result

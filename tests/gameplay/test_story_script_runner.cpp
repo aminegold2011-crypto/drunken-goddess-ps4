@@ -512,7 +512,7 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     DG_CHECK_EQ(with_runner.ticks, 32ULL);
     DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(576));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("3a80607ffc002bcb"));
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("79eb6ad1aa51f85f"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2

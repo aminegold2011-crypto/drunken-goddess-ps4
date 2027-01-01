@@ -318,7 +318,7 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // CS_Battle_Lose).
 // On the fix12 F1/F2 tree with corrected MarkFamWon polarity: BustBartender
 // runs only CS_EVENT_010_00 (56 executions, 974 commands, trace 576 /
-// 3a80607ffc002bcb), whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
+// 79eb6ad1aa51f85f), whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
 // the full round has 3 StartSearchMode requests (CS_EVENT_000_00 rejected
 // EventScene, CS_EVENT_010_00 accepted start, CS_Battle_Lose already-active
 // rejection). The F2-aware assertions below pin those lower bounds.

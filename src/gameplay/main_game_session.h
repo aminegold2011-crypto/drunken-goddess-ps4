@@ -808,9 +808,13 @@ struct SessionContext {
     void record_active(std::string_view action, std::uint64_t tick, std::string detail = {});
     // on_complete = OnCompleted continuation; on_aborted = OnAborted /
     // OnFailed continuation (empty => same as on_complete). args carries the
-    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()).
+    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()). on_executed is the
+    // script body: the decoded commands execute inside the script
+    // (RunScriptAsync) before OnCompleted fires, so run_script invokes it on
+    // the success path before recording script_completed (not on abort).
     void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
-                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {});
+                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {},
+                    ScriptDone on_executed = {});
 
     const bar::RulesCatalog& rules_catalog() const;
     const scoring::ScoringCatalog& scoring_catalog() const;

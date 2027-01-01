@@ -9,8 +9,8 @@ against the recovered p86 evidence:
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
   the current merged p95+fix12 F1/F2 pins with corrected MarkFamWon polarity
-  (576 entries, 32 ticks, trace hash 3a80607ffc002bcb; seed 12345 => 576
-  entries / 4e4b5d9d06901372). fix12 P03-C wires Cheer's recovered
+  (576 entries, 32 ticks, trace hash 79eb6ad1aa51f85f; seed 12345 => 576
+  entries / c350036961cfcce6). fix12 P03-C wires Cheer's recovered
   IsFamOverkill/GetExcessAlcohol evaluation
   into ctx and records one ``overkill`` trace row per Cheer (+6 entries vs the
   pre-fix p95 golden 560 / be9a6e1aeb039f74; the older merged p20 golden was
@@ -59,15 +59,15 @@ AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 # CS_EVENT_010_00; repeat win returns FALSE -> CS_Battle_Win).
 # Sources:
 #  * analysis/gameplay/r15_full_round_trace.txt (576 entries, LF,
-#    sha256 081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e)
+#    sha256 e9fe1d05b564bfcba4712dda51ef54c01069510c4b8abbe9ca23ff35a6e865d3)
 #  * tests/gameplay/test_scoring.cpp (lv1 level_stat_rows == 4 descriptors)
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
 #  * tests/gameplay/test_main_game_session_scenario.cpp (576 entries, 32 ticks,
-#    trace_hash 3a80607ffc002bcb; seed 12345 -> 576 / 4e4b5d9d06901372)
-P86_SESSION_TRACE_HASH = "3a80607ffc002bcb"
+#    trace_hash 79eb6ad1aa51f85f; seed 12345 -> 576 / c350036961cfcce6)
+P86_SESSION_TRACE_HASH = "79eb6ad1aa51f85f"
 P86_SESSION_ENTRIES = 576
 P86_SESSION_TICKS = 32
-P86_SEED12345_HASH = "4e4b5d9d06901372"
+P86_SEED12345_HASH = "c350036961cfcce6"
 P86_SEED12345_ENTRIES = 576
 
 DIFFICULTY_SELECTED = {
@@ -489,7 +489,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
         help="expected r15 session trace hash (default: current merged "
-             "p95+fix12 F1/F2 golden 3a80607ffc002bcb; pass an older golden "
+             "p95+fix12 F1/F2 golden 79eb6ad1aa51f85f; pass an older golden "
              "such as f142f4eacaa64e57 only when auditing that older trace)")
     args = parser.parse_args(argv)
     try:
