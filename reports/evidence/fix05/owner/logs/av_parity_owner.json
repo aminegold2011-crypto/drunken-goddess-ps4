@@ -1,0 +1,2519 @@
+{
+  "schema": "dgps4.fix05.agent48.av_parity.v1",
+  "helper": "agent-48",
+  "task": "fix05",
+  "tools": {
+    "python": "3.12.10",
+    "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "test_exe": "C:\\dgps4-a44\\work\\fix05\\host_build_owner\\bin\\dg_fix05_av_parity_tests.exe",
+    "extract_audio_tool": "C:\\dgps4-a44\\repo\\tools\\ps4\\fix05\\agent10\\extract_audio_pcm.py"
+  },
+  "originals_root": "C:\\dgps4-a44\\work\\fix05\\orig_videos",
+  "parity_dir": "C:\\dgps4-a44\\work\\fix05\\a48-parity",
+  "movies": {
+    "logo_en": {
+      "filename": "T_PRERENDER_OP_EN.mp4",
+      "kind": "logo",
+      "movie_index": 68,
+      "original_path": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4",
+      "original_bytes": 83715183,
+      "original_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "expected_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "83715183",
+          "bit_rate": "16519337"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "pix_fmt": "yuv420p",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "973",
+            "duration": "40.541667",
+            "color_range": null,
+            "color_space": null
+          }
+        ],
+        "audio": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "nb_frames": "1902",
+            "duration": "40.541667"
+          }
+        ]
+      },
+      "decoded_video_frame_count": 973
+    },
+    "logo_jp": {
+      "filename": "T_PRERENDER_OP_JP.mp4",
+      "kind": "logo",
+      "movie_index": 69,
+      "original_path": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_JP.mp4",
+      "original_bytes": 83685215,
+      "original_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "expected_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "83685215",
+          "bit_rate": "16513423"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "pix_fmt": "yuv420p",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "973",
+            "duration": "40.541667",
+            "color_range": null,
+            "color_space": null
+          }
+        ],
+        "audio": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "nb_frames": "1902",
+            "duration": "40.541667"
+          }
+        ]
+      },
+      "decoded_video_frame_count": 973
+    },
+    "logo_sc": {
+      "filename": "T_PRERENDER_OP_SC.mp4",
+      "kind": "logo",
+      "movie_index": 70,
+      "original_path": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_SC.mp4",
+      "original_bytes": 53918832,
+      "original_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "expected_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "53918832",
+          "bit_rate": "10639687"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "pix_fmt": "yuv420p",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "973",
+            "duration": "40.541667",
+            "color_range": null,
+            "color_space": null
+          }
+        ],
+        "audio": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "nb_frames": "1902",
+            "duration": "40.541667"
+          }
+        ]
+      },
+      "decoded_video_frame_count": 973
+    },
+    "movie0": {
+      "filename": "T_EVENT_010_090.mp4",
+      "kind": "movie0_action_copy",
+      "movie_index": 0,
+      "original_path": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Event\\T_EVENT_010_090.mp4",
+      "original_bytes": 1265876,
+      "original_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+      "expected_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "1.083333",
+          "size": "1265876",
+          "bit_rate": "9348010"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "Main",
+            "pix_fmt": "yuv420p",
+            "width": 1320,
+            "height": 600,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "26",
+            "duration": "1.083333",
+            "color_range": "tv",
+            "color_space": "bt709"
+          }
+        ],
+        "audio": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "nb_frames": "52",
+            "duration": "1.083333"
+          }
+        ]
+      },
+      "decoded_video_frame_count": 26
+    },
+    "cutin": {
+      "filename": "T_FAM_RULE_CUTIN.mp4",
+      "kind": "no_audio_cutin",
+      "movie_index": 51,
+      "original_path": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Fam\\T_FAM_RULE_CUTIN.mp4",
+      "original_bytes": 653707,
+      "original_sha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+      "expected_sha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "1.749958",
+          "size": "653707",
+          "bit_rate": "2988446"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "Main",
+            "pix_fmt": "yuv420p",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "42",
+            "duration": "1.749958",
+            "color_range": null,
+            "color_space": null
+          }
+        ],
+        "audio": []
+      },
+      "decoded_video_frame_count": 42
+    }
+  },
+  "pcm_goldens": {
+    "logo_en": {
+      "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\logo_en.s16le",
+      "exists": true,
+      "bytes": 7784000,
+      "frames": 1946000,
+      "sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "expected_frames": 1946000,
+      "expected_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "duration_seconds": 40.541667
+    },
+    "logo_jp": {
+      "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\logo_jp.s16le",
+      "exists": true,
+      "bytes": 7784000,
+      "frames": 1946000,
+      "sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "expected_frames": 1946000,
+      "expected_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "duration_seconds": 40.541667
+    },
+    "logo_sc": {
+      "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\logo_sc.s16le",
+      "exists": true,
+      "bytes": 7784000,
+      "frames": 1946000,
+      "sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "expected_frames": 1946000,
+      "expected_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "duration_seconds": 40.541667
+    },
+    "movie0": {
+      "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\movie0.s16le",
+      "exists": true,
+      "bytes": 208000,
+      "frames": 52000,
+      "sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+      "expected_frames": 52000,
+      "expected_sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+      "duration_seconds": 1.083333
+    },
+    "cutin": {
+      "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\cutin.s16le",
+      "exists": false,
+      "expected": "no audio track"
+    }
+  },
+  "frame_goldens": {
+    "logo_en": {
+      "filter": "select='...',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+      "command": [
+        "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+        "-v",
+        "error",
+        "-i",
+        "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4",
+        "-vf",
+        "select='eq(n\\,0)+eq(n\\,480)+eq(n\\,972)',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+        "-fps_mode",
+        "passthrough",
+        "-pix_fmt",
+        "rgba",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "frames": {
+        "0": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 39,
+          "max_channel": 255,
+          "nonblack_pixels": 2073600,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "ce594d0d8ac839fe510f1f3de66bc06b8adc9d850ed8bb93a6abfd1c1f98a59c",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_en_f0.rgba"
+        },
+        "480": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 2071443,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "26c33f24109bf7375ba1b863cd7e3732bb15dde0e94045fb274b82fb299280a1",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_en_f480.rgba"
+        },
+        "972": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 0,
+          "pixels": 2073600,
+          "all_black": true,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_en_f972.rgba"
+        }
+      }
+    },
+    "logo_jp": {
+      "filter": "select='...',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+      "command": [
+        "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+        "-v",
+        "error",
+        "-i",
+        "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_JP.mp4",
+        "-vf",
+        "select='eq(n\\,0)+eq(n\\,480)+eq(n\\,972)',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+        "-fps_mode",
+        "passthrough",
+        "-pix_fmt",
+        "rgba",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "frames": {
+        "0": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 39,
+          "max_channel": 255,
+          "nonblack_pixels": 2073600,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "b6ed385c5d15702e0901097abc298b42b86421bff32ac7722d90c5251baa55bb",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_jp_f0.rgba"
+        },
+        "480": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 2071302,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "f689af2e6e1b9b6130d68d2b225ba188bddf0d91cd79abbd0478ffe4d5c5029b",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_jp_f480.rgba"
+        },
+        "972": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 0,
+          "pixels": 2073600,
+          "all_black": true,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_jp_f972.rgba"
+        }
+      }
+    },
+    "logo_sc": {
+      "filter": "select='...',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+      "command": [
+        "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+        "-v",
+        "error",
+        "-i",
+        "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_SC.mp4",
+        "-vf",
+        "select='eq(n\\,0)+eq(n\\,480)+eq(n\\,972)',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+        "-fps_mode",
+        "passthrough",
+        "-pix_fmt",
+        "rgba",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "frames": {
+        "0": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 34,
+          "max_channel": 255,
+          "nonblack_pixels": 2073600,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "85f8733196cc4057bea0c8b95759237064b7490944ef24dd18e9ff2e7c5ecb07",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_sc_f0.rgba"
+        },
+        "480": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 2071336,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "abc3736f2847df46602e34f913c13a8f4aac726452b66be0d90c94bdd718f528",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_sc_f480.rgba"
+        },
+        "972": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 0,
+          "pixels": 2073600,
+          "all_black": true,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\logo_sc_f972.rgba"
+        }
+      }
+    },
+    "movie0": {
+      "filter": "select='...',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+      "command": [
+        "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+        "-v",
+        "error",
+        "-i",
+        "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Event\\T_EVENT_010_090.mp4",
+        "-vf",
+        "select='eq(n\\,0)+eq(n\\,1)+eq(n\\,5)+eq(n\\,12)+eq(n\\,25)',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+        "-fps_mode",
+        "passthrough",
+        "-pix_fmt",
+        "rgba",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "frames": {
+        "0": {
+          "bytes": 3168000,
+          "width": 1320,
+          "height": 600,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 775841,
+          "pixels": 792000,
+          "all_black": false,
+          "sha256": "d607bad51ddb167f575e4467d9b2a99711b5aad5cae3c953ebd82feaef6c7b8d",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\movie0_f0.rgba"
+        },
+        "1": {
+          "bytes": 3168000,
+          "width": 1320,
+          "height": 600,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 776103,
+          "pixels": 792000,
+          "all_black": false,
+          "sha256": "82cb0d3b4bc77f755204d4d3f0be4cfedfbf39f0da30fb84737dc551d11413fa",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\movie0_f1.rgba"
+        },
+        "5": {
+          "bytes": 3168000,
+          "width": 1320,
+          "height": 600,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 776928,
+          "pixels": 792000,
+          "all_black": false,
+          "sha256": "21eb7e95820d887361a56de205f35725cad98d604004a7d3517c05424bbc0139",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\movie0_f5.rgba"
+        },
+        "12": {
+          "bytes": 3168000,
+          "width": 1320,
+          "height": 600,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 771551,
+          "pixels": 792000,
+          "all_black": false,
+          "sha256": "873f1fb943bcc048e39e017d1ab9f2ba249d18f7c36d7a5d0cb82551ed1beef4",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\movie0_f12.rgba"
+        },
+        "25": {
+          "bytes": 3168000,
+          "width": 1320,
+          "height": 600,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 766481,
+          "pixels": 792000,
+          "all_black": false,
+          "sha256": "39e68ab7f209963b612f6411f5bb81eab871c6646b0f04e7ef7f8c3edb4afbdd",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\movie0_f25.rgba"
+        }
+      }
+    },
+    "cutin": {
+      "filter": "select='...',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+      "command": [
+        "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+        "-v",
+        "error",
+        "-i",
+        "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Fam\\T_FAM_RULE_CUTIN.mp4",
+        "-vf",
+        "select='eq(n\\,0)+eq(n\\,20)+eq(n\\,41)',scale=in_range=tv:in_color_matrix=bt709:out_range=pc,format=rgba",
+        "-fps_mode",
+        "passthrough",
+        "-pix_fmt",
+        "rgba",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "frames": {
+        "0": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 2073600,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "b02c871fb16332144bc8db85df390d2bf7fad10729c63acec2cd66ddd2c8591a",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\cutin_f0.rgba"
+        },
+        "20": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 1861224,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "91410b8b6fc19bd7a3b5dc92e48eba2b913ed84dcebda630414b0f01b4dad288",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\cutin_f20.rgba"
+        },
+        "41": {
+          "bytes": 8294400,
+          "width": 1920,
+          "height": 1080,
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 2073600,
+          "pixels": 2073600,
+          "all_black": false,
+          "sha256": "cccc003afb98d29e343be64171df9cd3511b5c6ffc4640ca9b78c08b331543eb",
+          "path": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\frames\\cutin_f41.rgba"
+        }
+      }
+    }
+  },
+  "test": {
+    "command": [
+      "C:\\dgps4-a44\\work\\fix05\\host_build_owner\\bin\\dg_fix05_av_parity_tests.exe"
+    ],
+    "env": {
+      "DG_VIDEO_ORIGINAL_DIR": "C:\\dgps4-a44\\work\\fix05\\orig_videos",
+      "DG_FIX05_AV_PARITY_DIR": "C:\\dgps4-a44\\work\\fix05\\a48-parity"
+    },
+    "returncode": 0,
+    "elapsed_seconds": 234.005,
+    "stdout": "dg_fix05_av_parity_tests (agent-48 end-to-end A/V parity)\r\n[case] logo_en (T_PRERENDER_OP_EN.mp4, movie_68, 1920x1080 973 frames, audio=yes)\r\nav-parity-pcm: case=logo_en compared_frames=1946000 rendered_frames=1946368 golden_frames=1946000 max_diff_lsb=3.9995 mean_abs_lsb=0.3309 snr_db=87.09 tail_frames=368 tail_all_zero=1 golden_sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc\r\nav-parity-frame: case=logo_en frame=0 bytes=8294400 hook_sha256=32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df ffmpeg_sha256=ce594d0d8ac839fe510f1f3de66bc06b8adc9d850ed8bb93a6abfd1c1f98a59c max_abs=3 mean_abs=0.0478 psnr_db=60.36 identical=0\r\nav-parity-frame: case=logo_en frame=480 bytes=8294400 hook_sha256=e9f935f802aa023ddd901546325b2defa36687830f87d3a3d25a0345e204c669 ffmpeg_sha256=26c33f24109bf7375ba1b863cd7e3732bb15dde0e94045fb274b82fb299280a1 max_abs=14 mean_abs=0.7217 psnr_db=48.20 identical=0\r\nav-parity-frame: case=logo_en frame=972 bytes=8294400 hook_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99 ffmpeg_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99 max_abs=0 mean_abs=0.0000 psnr_db=inf identical=1\r\nav-parity: case=logo_en frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 display_seq=973 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512\r\n[case] logo_jp (T_PRERENDER_OP_JP.mp4, movie_69, 1920x1080 973 frames, audio=yes)\r\nav-parity-pcm: case=logo_jp compared_frames=1946000 rendered_frames=1946368 golden_frames=1946000 max_diff_lsb=3.9995 mean_abs_lsb=0.3309 snr_db=87.09 tail_frames=368 tail_all_zero=1 golden_sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc\r\nav-parity-frame: case=logo_jp frame=0 bytes=8294400 hook_sha256=7cc89743c67ac7b84158741e8bc99e04ae3c8a7ba9d6725ac934843fb2bcf9a8 ffmpeg_sha256=b6ed385c5d15702e0901097abc298b42b86421bff32ac7722d90c5251baa55bb max_abs=3 mean_abs=0.0479 psnr_db=60.33 identical=0\r\nav-parity-frame: case=logo_jp frame=480 bytes=8294400 hook_sha256=8f0c0ee3014a3de1dbdc02a02189098562d7109d4e1a5c245716bb538725a03e ffmpeg_sha256=f689af2e6e1b9b6130d68d2b225ba188bddf0d91cd79abbd0478ffe4d5c5029b max_abs=13 mean_abs=0.7214 psnr_db=48.19 identical=0\r\nav-parity-frame: case=logo_jp frame=972 bytes=8294400 hook_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99 ffmpeg_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99 max_abs=0 mean_abs=0.0000 psnr_db=inf identical=1\r\nav-parity: case=logo_jp frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 display_seq=973 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512\r\n[case] logo_sc (T_PRERENDER_OP_SC.mp4, movie_70, 1920x1080 973 frames, audio=yes)\r\nav-parity-pcm: case=logo_sc compared_frames=1946000 rendered_frames=1946368 golden_frames=1946000 max_diff_lsb=3.9995 mean_abs_lsb=0.3309 snr_db=87.09 tail_frames=368 tail_all_zero=1 golden_sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc\r\nav-parity-frame: case=logo_sc frame=0 bytes=8294400 hook_sha256=d394675bcd16ef15b9c77764eb821c4521858da911d4a9958ff4a7ac7250386b ffmpeg_sha256=85f8733196cc4057bea0c8b95759237064b7490944ef24dd18e9ff2e7c5ecb07 max_abs=3 mean_abs=0.0486 psnr_db=60.25 identical=0\r\nav-parity-frame: case=logo_sc frame=480 bytes=8294400 hook_sha256=d12fdaf6e4437da374c623fa7820e0dfe3777e7d19f03059b85655ffa80fcf98 ffmpeg_sha256=abc3736f2847df46602e34f913c13a8f4aac726452b66be0d90c94bdd718f528 max_abs=14 mean_abs=0.7233 psnr_db=48.16 identical=0\r\nav-parity-frame: case=logo_sc frame=972 bytes=8294400 hook_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99 ffmpeg_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99 max_abs=0 mean_abs=0.0000 psnr_db=inf identical=1\r\nav-parity: case=logo_sc frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 display_seq=973 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512\r\n[case] movie0 (T_EVENT_010_090.mp4, movie_0, 1320x600 26 frames, audio=yes)\r\nav-parity-pcm: case=movie0 compared_frames=52000 rendered_frames=52736 golden_frames=52000 max_diff_lsb=0.0000 mean_abs_lsb=0.0000 snr_db=inf tail_frames=736 tail_all_zero=1 golden_sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c\r\nav-parity-frame: case=movie0 frame=0 bytes=3168000 hook_sha256=f8d44154bd6e6579c5e827b6dd3d86297b6572c63334bad7bdf7999b7bf372ff ffmpeg_sha256=d607bad51ddb167f575e4467d9b2a99711b5aad5cae3c953ebd82feaef6c7b8d max_abs=3 mean_abs=0.7687 psnr_db=47.74 identical=0\r\nav-parity-frame: case=movie0 frame=1 bytes=3168000 hook_sha256=3d8c0fa17e5564a0c56f374573cc0aebc6ef26e2e697bb86dccfe478171e71d3 ffmpeg_sha256=82cb0d3b4bc77f755204d4d3f0be4cfedfbf39f0da30fb84737dc551d11413fa max_abs=3 mean_abs=0.7681 psnr_db=47.74 identical=0\r\nav-parity-frame: case=movie0 frame=5 bytes=3168000 hook_sha256=6191896c651488137269df7492b7ef06fe96af867bca44f443db51d0704bc000 ffmpeg_sha256=21eb7e95820d887361a56de205f35725cad98d604004a7d3517c05424bbc0139 max_abs=3 mean_abs=0.7810 psnr_db=47.64 identical=0\r\nav-parity-frame: case=movie0 frame=12 bytes=3168000 hook_sha256=990cef84cad3fa6408f39abf432fe42677a312288d10cfc1385fe777e63894f9 ffmpeg_sha256=873f1fb943bcc048e39e017d1ab9f2ba249d18f7c36d7a5d0cb82551ed1beef4 max_abs=3 mean_abs=0.7756 psnr_db=47.68 identical=0\r\nav-parity-frame: case=movie0 frame=25 bytes=3168000 hook_sha256=2c1e6ace75505dc9aa67c9bd994ce9be6792a04a5dc4f3066d333fc2b88ab1a4 ffmpeg_sha256=39e68ab7f209963b612f6411f5bb81eab871c6646b0f04e7ef7f8c3edb4afbdd max_abs=3 mean_abs=0.7713 psnr_db=47.72 identical=0\r\nav-parity: case=movie0 frames_presented=26 frames_dropped=0 uploads=26 ticks=66 ends=1 audio_updates=66 wall_updates=0 fallback_updates=0 presenter_audio_ticks=65 presenter_wall_ticks=0 audio_calls=206 clock_s=1.098667 display_seq=26 grains=206 content_frames=52000 frames_output=52736 silence_frames=736 underrun_grains=3 max_drift_s=0.004667 surface=0:1834@64.0x29.1t0.016,1:1835@64.0x29.1t0.048,5:1835@64.0x29.1t0.213,12:1822@64.0x29.1t0.512,25:1789@64.0x29.1t1.045\r\n[case] cutin (T_FAM_RULE_CUTIN.mp4, movie_51, 1920x1080 42 frames, audio=no)\r\nav-parity-frame: case=cutin frame=0 bytes=8294400 hook_sha256=23c8300995ee6a136e81f8b2fa3480c49aecd4730918bae3452fbd3248337773 ffmpeg_sha256=b02c871fb16332144bc8db85df390d2bf7fad10729c63acec2cd66ddd2c8591a max_abs=2 mean_abs=0.7500 psnr_db=47.16 identical=0\r\nav-parity-frame: case=cutin frame=20 bytes=8294400 hook_sha256=fc8a9e978eeda7da1f08a44e68e008808de25b501af9a98c172dde3f4c817a5e ffmpeg_sha256=91410b8b6fc19bd7a3b5dc92e48eba2b913ed84dcebda630414b0f01b4dad288 max_abs=3 mean_abs=0.5710 psnr_db=48.50 identical=0\r\nav-parity-frame: case=cutin frame=41 bytes=8294400 hook_sha256=ec0cbfbdd1e77ce7cd941df65d2f1c3c3ddb8242c3d0124112e0a4baf9af8e2f ffmpeg_sha256=cccc003afb98d29e343be64171df9cd3511b5c6ffc4640ca9b78c08b331543eb max_abs=2 mean_abs=0.7506 psnr_db=47.16 identical=0\r\nav-parity: case=cutin frames_presented=42 frames_dropped=0 uploads=42 ticks=105 ends=1 audio_updates=0 wall_updates=105 fallback_updates=0 presenter_audio_ticks=0 presenter_wall_ticks=0 audio_calls=0 clock_s=0.000000 display_seq=42 surface=0:2304@64.0x36.0t0.017,20:2112@64.0x36.0t0.833,41:2304@64.0x36.0t1.717\r\n[case] boot_logo (RuntimeEngine::start -> boot slice -> VideoServiceBootLogoBackend -> Ps4VideoPresentation::tick, T_PRERENDER_OP_EN.mp4)\r\nav-parity-pcm: case=boot_logo_en compared_frames=1946000 rendered_frames=1946368 golden_frames=1946000 max_diff_lsb=3.9995 mean_abs_lsb=0.3309 snr_db=87.09 tail_frames=368 tail_all_zero=1 golden_sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc\r\nav-parity: case=boot_logo_en frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 mid_frame=480 mid_media_time=20.000 mid_nonblack=2304 final_nonblack=0\r\ndg_fix05_av_parity_tests: PASS checks=844 failures=0\r\n",
+    "stderr": ""
+  },
+  "parsed": {
+    "cases": {
+      "logo_en": {
+        "case": "logo_en",
+        "frames_presented": "973",
+        "frames_dropped": "0",
+        "uploads": "973",
+        "ticks": "2433",
+        "ends": "1",
+        "audio_updates": "2433",
+        "wall_updates": "0",
+        "fallback_updates": "0",
+        "presenter_audio_ticks": "2432",
+        "presenter_wall_ticks": "0",
+        "audio_calls": "7603",
+        "clock_s": "40.549333",
+        "display_seq": "973",
+        "grains": "7603",
+        "content_frames": "1946000",
+        "frames_output": "1946368",
+        "silence_frames": "368",
+        "underrun_grains": "2",
+        "max_drift_s": "0.004667",
+        "surface": "0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512"
+      },
+      "logo_jp": {
+        "case": "logo_jp",
+        "frames_presented": "973",
+        "frames_dropped": "0",
+        "uploads": "973",
+        "ticks": "2433",
+        "ends": "1",
+        "audio_updates": "2433",
+        "wall_updates": "0",
+        "fallback_updates": "0",
+        "presenter_audio_ticks": "2432",
+        "presenter_wall_ticks": "0",
+        "audio_calls": "7603",
+        "clock_s": "40.549333",
+        "display_seq": "973",
+        "grains": "7603",
+        "content_frames": "1946000",
+        "frames_output": "1946368",
+        "silence_frames": "368",
+        "underrun_grains": "2",
+        "max_drift_s": "0.004667",
+        "surface": "0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512"
+      },
+      "logo_sc": {
+        "case": "logo_sc",
+        "frames_presented": "973",
+        "frames_dropped": "0",
+        "uploads": "973",
+        "ticks": "2433",
+        "ends": "1",
+        "audio_updates": "2433",
+        "wall_updates": "0",
+        "fallback_updates": "0",
+        "presenter_audio_ticks": "2432",
+        "presenter_wall_ticks": "0",
+        "audio_calls": "7603",
+        "clock_s": "40.549333",
+        "display_seq": "973",
+        "grains": "7603",
+        "content_frames": "1946000",
+        "frames_output": "1946368",
+        "silence_frames": "368",
+        "underrun_grains": "2",
+        "max_drift_s": "0.004667",
+        "surface": "0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512"
+      },
+      "movie0": {
+        "case": "movie0",
+        "frames_presented": "26",
+        "frames_dropped": "0",
+        "uploads": "26",
+        "ticks": "66",
+        "ends": "1",
+        "audio_updates": "66",
+        "wall_updates": "0",
+        "fallback_updates": "0",
+        "presenter_audio_ticks": "65",
+        "presenter_wall_ticks": "0",
+        "audio_calls": "206",
+        "clock_s": "1.098667",
+        "display_seq": "26",
+        "grains": "206",
+        "content_frames": "52000",
+        "frames_output": "52736",
+        "silence_frames": "736",
+        "underrun_grains": "3",
+        "max_drift_s": "0.004667",
+        "surface": "0:1834@64.0x29.1t0.016,1:1835@64.0x29.1t0.048,5:1835@64.0x29.1t0.213,12:1822@64.0x29.1t0.512,25:1789@64.0x29.1t1.045"
+      },
+      "cutin": {
+        "case": "cutin",
+        "frames_presented": "42",
+        "frames_dropped": "0",
+        "uploads": "42",
+        "ticks": "105",
+        "ends": "1",
+        "audio_updates": "0",
+        "wall_updates": "105",
+        "fallback_updates": "0",
+        "presenter_audio_ticks": "0",
+        "presenter_wall_ticks": "0",
+        "audio_calls": "0",
+        "clock_s": "0.000000",
+        "display_seq": "42",
+        "surface": "0:2304@64.0x36.0t0.017,20:2112@64.0x36.0t0.833,41:2304@64.0x36.0t1.717"
+      },
+      "boot_logo_en": {
+        "case": "boot_logo_en",
+        "frames_presented": "973",
+        "frames_dropped": "0",
+        "uploads": "973",
+        "ticks": "2433",
+        "ends": "1",
+        "audio_updates": "2433",
+        "wall_updates": "0",
+        "fallback_updates": "0",
+        "presenter_audio_ticks": "2432",
+        "presenter_wall_ticks": "0",
+        "audio_calls": "7603",
+        "clock_s": "40.549333",
+        "grains": "7603",
+        "content_frames": "1946000",
+        "frames_output": "1946368",
+        "silence_frames": "368",
+        "underrun_grains": "2",
+        "max_drift_s": "0.004667",
+        "mid_frame": "480",
+        "mid_media_time": "20.000",
+        "mid_nonblack": "2304",
+        "final_nonblack": "0"
+      }
+    },
+    "pcm": {
+      "logo_en": {
+        "case": "logo_en",
+        "compared_frames": "1946000",
+        "rendered_frames": "1946368",
+        "golden_frames": "1946000",
+        "max_diff_lsb": "3.9995",
+        "mean_abs_lsb": "0.3309",
+        "snr_db": "87.09",
+        "tail_frames": "368",
+        "tail_all_zero": "1",
+        "golden_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      "logo_jp": {
+        "case": "logo_jp",
+        "compared_frames": "1946000",
+        "rendered_frames": "1946368",
+        "golden_frames": "1946000",
+        "max_diff_lsb": "3.9995",
+        "mean_abs_lsb": "0.3309",
+        "snr_db": "87.09",
+        "tail_frames": "368",
+        "tail_all_zero": "1",
+        "golden_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      "logo_sc": {
+        "case": "logo_sc",
+        "compared_frames": "1946000",
+        "rendered_frames": "1946368",
+        "golden_frames": "1946000",
+        "max_diff_lsb": "3.9995",
+        "mean_abs_lsb": "0.3309",
+        "snr_db": "87.09",
+        "tail_frames": "368",
+        "tail_all_zero": "1",
+        "golden_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      "movie0": {
+        "case": "movie0",
+        "compared_frames": "52000",
+        "rendered_frames": "52736",
+        "golden_frames": "52000",
+        "max_diff_lsb": "0.0000",
+        "mean_abs_lsb": "0.0000",
+        "snr_db": "inf",
+        "tail_frames": "736",
+        "tail_all_zero": "1",
+        "golden_sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"
+      },
+      "boot_logo_en": {
+        "case": "boot_logo_en",
+        "compared_frames": "1946000",
+        "rendered_frames": "1946368",
+        "golden_frames": "1946000",
+        "max_diff_lsb": "3.9995",
+        "mean_abs_lsb": "0.3309",
+        "snr_db": "87.09",
+        "tail_frames": "368",
+        "tail_all_zero": "1",
+        "golden_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      }
+    },
+    "frames": [
+      {
+        "case": "logo_en",
+        "frame": "0",
+        "bytes": "8294400",
+        "hook_sha256": "32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df",
+        "ffmpeg_sha256": "ce594d0d8ac839fe510f1f3de66bc06b8adc9d850ed8bb93a6abfd1c1f98a59c",
+        "max_abs": "3",
+        "mean_abs": "0.0478",
+        "psnr_db": "60.36",
+        "identical": "0"
+      },
+      {
+        "case": "logo_en",
+        "frame": "480",
+        "bytes": "8294400",
+        "hook_sha256": "e9f935f802aa023ddd901546325b2defa36687830f87d3a3d25a0345e204c669",
+        "ffmpeg_sha256": "26c33f24109bf7375ba1b863cd7e3732bb15dde0e94045fb274b82fb299280a1",
+        "max_abs": "14",
+        "mean_abs": "0.7217",
+        "psnr_db": "48.20",
+        "identical": "0"
+      },
+      {
+        "case": "logo_en",
+        "frame": "972",
+        "bytes": "8294400",
+        "hook_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "ffmpeg_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "max_abs": "0",
+        "mean_abs": "0.0000",
+        "psnr_db": "inf",
+        "identical": "1"
+      },
+      {
+        "case": "logo_jp",
+        "frame": "0",
+        "bytes": "8294400",
+        "hook_sha256": "7cc89743c67ac7b84158741e8bc99e04ae3c8a7ba9d6725ac934843fb2bcf9a8",
+        "ffmpeg_sha256": "b6ed385c5d15702e0901097abc298b42b86421bff32ac7722d90c5251baa55bb",
+        "max_abs": "3",
+        "mean_abs": "0.0479",
+        "psnr_db": "60.33",
+        "identical": "0"
+      },
+      {
+        "case": "logo_jp",
+        "frame": "480",
+        "bytes": "8294400",
+        "hook_sha256": "8f0c0ee3014a3de1dbdc02a02189098562d7109d4e1a5c245716bb538725a03e",
+        "ffmpeg_sha256": "f689af2e6e1b9b6130d68d2b225ba188bddf0d91cd79abbd0478ffe4d5c5029b",
+        "max_abs": "13",
+        "mean_abs": "0.7214",
+        "psnr_db": "48.19",
+        "identical": "0"
+      },
+      {
+        "case": "logo_jp",
+        "frame": "972",
+        "bytes": "8294400",
+        "hook_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "ffmpeg_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "max_abs": "0",
+        "mean_abs": "0.0000",
+        "psnr_db": "inf",
+        "identical": "1"
+      },
+      {
+        "case": "logo_sc",
+        "frame": "0",
+        "bytes": "8294400",
+        "hook_sha256": "d394675bcd16ef15b9c77764eb821c4521858da911d4a9958ff4a7ac7250386b",
+        "ffmpeg_sha256": "85f8733196cc4057bea0c8b95759237064b7490944ef24dd18e9ff2e7c5ecb07",
+        "max_abs": "3",
+        "mean_abs": "0.0486",
+        "psnr_db": "60.25",
+        "identical": "0"
+      },
+      {
+        "case": "logo_sc",
+        "frame": "480",
+        "bytes": "8294400",
+        "hook_sha256": "d12fdaf6e4437da374c623fa7820e0dfe3777e7d19f03059b85655ffa80fcf98",
+        "ffmpeg_sha256": "abc3736f2847df46602e34f913c13a8f4aac726452b66be0d90c94bdd718f528",
+        "max_abs": "14",
+        "mean_abs": "0.7233",
+        "psnr_db": "48.16",
+        "identical": "0"
+      },
+      {
+        "case": "logo_sc",
+        "frame": "972",
+        "bytes": "8294400",
+        "hook_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "ffmpeg_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "max_abs": "0",
+        "mean_abs": "0.0000",
+        "psnr_db": "inf",
+        "identical": "1"
+      },
+      {
+        "case": "movie0",
+        "frame": "0",
+        "bytes": "3168000",
+        "hook_sha256": "f8d44154bd6e6579c5e827b6dd3d86297b6572c63334bad7bdf7999b7bf372ff",
+        "ffmpeg_sha256": "d607bad51ddb167f575e4467d9b2a99711b5aad5cae3c953ebd82feaef6c7b8d",
+        "max_abs": "3",
+        "mean_abs": "0.7687",
+        "psnr_db": "47.74",
+        "identical": "0"
+      },
+      {
+        "case": "movie0",
+        "frame": "1",
+        "bytes": "3168000",
+        "hook_sha256": "3d8c0fa17e5564a0c56f374573cc0aebc6ef26e2e697bb86dccfe478171e71d3",
+        "ffmpeg_sha256": "82cb0d3b4bc77f755204d4d3f0be4cfedfbf39f0da30fb84737dc551d11413fa",
+        "max_abs": "3",
+        "mean_abs": "0.7681",
+        "psnr_db": "47.74",
+        "identical": "0"
+      },
+      {
+        "case": "movie0",
+        "frame": "5",
+        "bytes": "3168000",
+        "hook_sha256": "6191896c651488137269df7492b7ef06fe96af867bca44f443db51d0704bc000",
+        "ffmpeg_sha256": "21eb7e95820d887361a56de205f35725cad98d604004a7d3517c05424bbc0139",
+        "max_abs": "3",
+        "mean_abs": "0.7810",
+        "psnr_db": "47.64",
+        "identical": "0"
+      },
+      {
+        "case": "movie0",
+        "frame": "12",
+        "bytes": "3168000",
+        "hook_sha256": "990cef84cad3fa6408f39abf432fe42677a312288d10cfc1385fe777e63894f9",
+        "ffmpeg_sha256": "873f1fb943bcc048e39e017d1ab9f2ba249d18f7c36d7a5d0cb82551ed1beef4",
+        "max_abs": "3",
+        "mean_abs": "0.7756",
+        "psnr_db": "47.68",
+        "identical": "0"
+      },
+      {
+        "case": "movie0",
+        "frame": "25",
+        "bytes": "3168000",
+        "hook_sha256": "2c1e6ace75505dc9aa67c9bd994ce9be6792a04a5dc4f3066d333fc2b88ab1a4",
+        "ffmpeg_sha256": "39e68ab7f209963b612f6411f5bb81eab871c6646b0f04e7ef7f8c3edb4afbdd",
+        "max_abs": "3",
+        "mean_abs": "0.7713",
+        "psnr_db": "47.72",
+        "identical": "0"
+      },
+      {
+        "case": "cutin",
+        "frame": "0",
+        "bytes": "8294400",
+        "hook_sha256": "23c8300995ee6a136e81f8b2fa3480c49aecd4730918bae3452fbd3248337773",
+        "ffmpeg_sha256": "b02c871fb16332144bc8db85df390d2bf7fad10729c63acec2cd66ddd2c8591a",
+        "max_abs": "2",
+        "mean_abs": "0.7500",
+        "psnr_db": "47.16",
+        "identical": "0"
+      },
+      {
+        "case": "cutin",
+        "frame": "20",
+        "bytes": "8294400",
+        "hook_sha256": "fc8a9e978eeda7da1f08a44e68e008808de25b501af9a98c172dde3f4c817a5e",
+        "ffmpeg_sha256": "91410b8b6fc19bd7a3b5dc92e48eba2b913ed84dcebda630414b0f01b4dad288",
+        "max_abs": "3",
+        "mean_abs": "0.5710",
+        "psnr_db": "48.50",
+        "identical": "0"
+      },
+      {
+        "case": "cutin",
+        "frame": "41",
+        "bytes": "8294400",
+        "hook_sha256": "ec0cbfbdd1e77ce7cd941df65d2f1c3c3ddb8242c3d0124112e0a4baf9af8e2f",
+        "ffmpeg_sha256": "cccc003afb98d29e343be64171df9cd3511b5c6ffc4640ca9b78c08b331543eb",
+        "max_abs": "2",
+        "mean_abs": "0.7506",
+        "psnr_db": "47.16",
+        "identical": "0"
+      }
+    ],
+    "summary": {
+      "status": "PASS",
+      "checks": 844,
+      "failures": 0
+    }
+  },
+  "checks": [
+    {
+      "check": "logo_en: original present",
+      "ok": true,
+      "detail": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4"
+    },
+    {
+      "check": "logo_en: original sha256",
+      "ok": true,
+      "detail": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"
+    },
+    {
+      "check": "logo_en: one h264 video stream",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "check": "logo_en: video dimensions 1920x1080",
+      "ok": true,
+      "detail": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "check": "logo_en: r_frame_rate 24/1",
+      "ok": true,
+      "detail": "24/1"
+    },
+    {
+      "check": "logo_en: one aac 48k stereo audio stream",
+      "ok": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "logo_en: decoded frame count 973",
+      "ok": true,
+      "detail": 973
+    },
+    {
+      "check": "logo_jp: original present",
+      "ok": true,
+      "detail": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_JP.mp4"
+    },
+    {
+      "check": "logo_jp: original sha256",
+      "ok": true,
+      "detail": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57"
+    },
+    {
+      "check": "logo_jp: one h264 video stream",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "check": "logo_jp: video dimensions 1920x1080",
+      "ok": true,
+      "detail": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "check": "logo_jp: r_frame_rate 24/1",
+      "ok": true,
+      "detail": "24/1"
+    },
+    {
+      "check": "logo_jp: one aac 48k stereo audio stream",
+      "ok": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "logo_jp: decoded frame count 973",
+      "ok": true,
+      "detail": 973
+    },
+    {
+      "check": "logo_sc: original present",
+      "ok": true,
+      "detail": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_SC.mp4"
+    },
+    {
+      "check": "logo_sc: original sha256",
+      "ok": true,
+      "detail": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a"
+    },
+    {
+      "check": "logo_sc: one h264 video stream",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "check": "logo_sc: video dimensions 1920x1080",
+      "ok": true,
+      "detail": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "check": "logo_sc: r_frame_rate 24/1",
+      "ok": true,
+      "detail": "24/1"
+    },
+    {
+      "check": "logo_sc: one aac 48k stereo audio stream",
+      "ok": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "logo_sc: decoded frame count 973",
+      "ok": true,
+      "detail": 973
+    },
+    {
+      "check": "movie0: original present",
+      "ok": true,
+      "detail": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Event\\T_EVENT_010_090.mp4"
+    },
+    {
+      "check": "movie0: original sha256",
+      "ok": true,
+      "detail": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d"
+    },
+    {
+      "check": "movie0: one h264 video stream",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "check": "movie0: video dimensions 1320x600",
+      "ok": true,
+      "detail": {
+        "width": 1320,
+        "height": 600
+      }
+    },
+    {
+      "check": "movie0: r_frame_rate 24/1",
+      "ok": true,
+      "detail": "24/1"
+    },
+    {
+      "check": "movie0: one aac 48k stereo audio stream",
+      "ok": true,
+      "detail": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    },
+    {
+      "check": "movie0: decoded frame count 26",
+      "ok": true,
+      "detail": 26
+    },
+    {
+      "check": "cutin: original present",
+      "ok": true,
+      "detail": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Fam\\T_FAM_RULE_CUTIN.mp4"
+    },
+    {
+      "check": "cutin: original sha256",
+      "ok": true,
+      "detail": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604"
+    },
+    {
+      "check": "cutin: one h264 video stream",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "check": "cutin: video dimensions 1920x1080",
+      "ok": true,
+      "detail": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "check": "cutin: r_frame_rate 24/1",
+      "ok": true,
+      "detail": "24/1"
+    },
+    {
+      "check": "cutin: no audio stream",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "cutin: decoded frame count 42",
+      "ok": true,
+      "detail": 42
+    },
+    {
+      "check": "extract_audio_pcm.py rc == 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "logo_en: golden PCM frames",
+      "ok": true,
+      "detail": 1946000
+    },
+    {
+      "check": "logo_en: golden PCM sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "logo_jp: golden PCM frames",
+      "ok": true,
+      "detail": 1946000
+    },
+    {
+      "check": "logo_jp: golden PCM sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "logo_sc: golden PCM frames",
+      "ok": true,
+      "detail": 1946000
+    },
+    {
+      "check": "logo_sc: golden PCM sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "movie0: golden PCM frames",
+      "ok": true,
+      "detail": 52000
+    },
+    {
+      "check": "movie0: golden PCM sha256",
+      "ok": true,
+      "detail": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"
+    },
+    {
+      "check": "cutin: no PCM golden for no-audio movie",
+      "ok": true,
+      "detail": "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\cutin.s16le"
+    },
+    {
+      "check": "logo_en frame 0: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_en frame 0: non-black content",
+      "ok": true,
+      "detail": 2073600
+    },
+    {
+      "check": "logo_en frame 480: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_en frame 480: non-black content",
+      "ok": true,
+      "detail": 2071443
+    },
+    {
+      "check": "logo_en frame 972: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_en frame 972: fade-to-black RGB",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "logo_jp frame 0: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_jp frame 0: non-black content",
+      "ok": true,
+      "detail": 2073600
+    },
+    {
+      "check": "logo_jp frame 480: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_jp frame 480: non-black content",
+      "ok": true,
+      "detail": 2071302
+    },
+    {
+      "check": "logo_jp frame 972: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_jp frame 972: fade-to-black RGB",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "logo_sc frame 0: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_sc frame 0: non-black content",
+      "ok": true,
+      "detail": 2073600
+    },
+    {
+      "check": "logo_sc frame 480: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_sc frame 480: non-black content",
+      "ok": true,
+      "detail": 2071336
+    },
+    {
+      "check": "logo_sc frame 972: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "logo_sc frame 972: fade-to-black RGB",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "movie0 frame 0: 3168000 RGBA bytes",
+      "ok": true,
+      "detail": 3168000
+    },
+    {
+      "check": "movie0 frame 0: non-black content",
+      "ok": true,
+      "detail": 775841
+    },
+    {
+      "check": "movie0 frame 1: 3168000 RGBA bytes",
+      "ok": true,
+      "detail": 3168000
+    },
+    {
+      "check": "movie0 frame 1: non-black content",
+      "ok": true,
+      "detail": 776103
+    },
+    {
+      "check": "movie0 frame 5: 3168000 RGBA bytes",
+      "ok": true,
+      "detail": 3168000
+    },
+    {
+      "check": "movie0 frame 5: non-black content",
+      "ok": true,
+      "detail": 776928
+    },
+    {
+      "check": "movie0 frame 12: 3168000 RGBA bytes",
+      "ok": true,
+      "detail": 3168000
+    },
+    {
+      "check": "movie0 frame 12: non-black content",
+      "ok": true,
+      "detail": 771551
+    },
+    {
+      "check": "movie0 frame 25: 3168000 RGBA bytes",
+      "ok": true,
+      "detail": 3168000
+    },
+    {
+      "check": "movie0 frame 25: non-black content",
+      "ok": true,
+      "detail": 766481
+    },
+    {
+      "check": "cutin frame 0: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "cutin frame 0: non-black content",
+      "ok": true,
+      "detail": 2073600
+    },
+    {
+      "check": "cutin frame 20: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "cutin frame 20: non-black content",
+      "ok": true,
+      "detail": 1861224
+    },
+    {
+      "check": "cutin frame 41: 8294400 RGBA bytes",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "cutin frame 41: non-black content",
+      "ok": true,
+      "detail": 2073600
+    },
+    {
+      "check": "test executable returncode == 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "test summary PASS",
+      "ok": true,
+      "detail": {
+        "status": "PASS",
+        "checks": 844,
+        "failures": 0
+      }
+    },
+    {
+      "check": "cutin: frames_presented == 42",
+      "ok": true,
+      "detail": "42"
+    },
+    {
+      "check": "cutin: frames_dropped == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "cutin: uploads == 42",
+      "ok": true,
+      "detail": "42"
+    },
+    {
+      "check": "cutin: ends == 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "cutin: display_seq == 42",
+      "ok": true,
+      "detail": "42"
+    },
+    {
+      "check": "cutin: wall-driven updates, no audio clock",
+      "ok": true,
+      "detail": {
+        "audio": "0",
+        "wall": "105",
+        "fallback": "0",
+        "presenter_audio": "0",
+        "presenter_wall": "0",
+        "clock_s": "0.000000"
+      }
+    },
+    {
+      "check": "movie0: frames_presented == 26",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "check": "movie0: frames_dropped == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "movie0: uploads == 26",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "check": "movie0: ends == 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "movie0: display_seq == 26",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "check": "movie0: audio-driven updates",
+      "ok": true,
+      "detail": {
+        "audio": "66",
+        "wall": "0",
+        "fallback": "0"
+      }
+    },
+    {
+      "check": "movie0: presenter used the audio clock",
+      "ok": true,
+      "detail": {
+        "audio": "65",
+        "wall": "0"
+      }
+    },
+    {
+      "check": "movie0: audio content frames == 52000",
+      "ok": true,
+      "detail": "52000"
+    },
+    {
+      "check": "movie0: frames_output is a grain multiple and silence == output - content",
+      "ok": true,
+      "detail": {
+        "frames_output": 52736,
+        "silence": 736
+      }
+    },
+    {
+      "check": "movie0: at least one underrun padded grain",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "check": "movie0: max_drift_s < 0.05",
+      "ok": true,
+      "detail": "0.004667"
+    },
+    {
+      "check": "logo_jp: frames_presented == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_jp: frames_dropped == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "logo_jp: uploads == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_jp: ends == 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "logo_jp: display_seq == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_jp: audio-driven updates",
+      "ok": true,
+      "detail": {
+        "audio": "2433",
+        "wall": "0",
+        "fallback": "0"
+      }
+    },
+    {
+      "check": "logo_jp: presenter used the audio clock",
+      "ok": true,
+      "detail": {
+        "audio": "2432",
+        "wall": "0"
+      }
+    },
+    {
+      "check": "logo_jp: audio content frames == 1946000",
+      "ok": true,
+      "detail": "1946000"
+    },
+    {
+      "check": "logo_jp: frames_output is a grain multiple and silence == output - content",
+      "ok": true,
+      "detail": {
+        "frames_output": 1946368,
+        "silence": 368
+      }
+    },
+    {
+      "check": "logo_jp: at least one underrun padded grain",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "check": "logo_jp: max_drift_s < 0.05",
+      "ok": true,
+      "detail": "0.004667"
+    },
+    {
+      "check": "logo_sc: frames_presented == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_sc: frames_dropped == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "logo_sc: uploads == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_sc: ends == 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "logo_sc: display_seq == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_sc: audio-driven updates",
+      "ok": true,
+      "detail": {
+        "audio": "2433",
+        "wall": "0",
+        "fallback": "0"
+      }
+    },
+    {
+      "check": "logo_sc: presenter used the audio clock",
+      "ok": true,
+      "detail": {
+        "audio": "2432",
+        "wall": "0"
+      }
+    },
+    {
+      "check": "logo_sc: audio content frames == 1946000",
+      "ok": true,
+      "detail": "1946000"
+    },
+    {
+      "check": "logo_sc: frames_output is a grain multiple and silence == output - content",
+      "ok": true,
+      "detail": {
+        "frames_output": 1946368,
+        "silence": 368
+      }
+    },
+    {
+      "check": "logo_sc: at least one underrun padded grain",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "check": "logo_sc: max_drift_s < 0.05",
+      "ok": true,
+      "detail": "0.004667"
+    },
+    {
+      "check": "logo_en: frames_presented == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_en: frames_dropped == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "logo_en: uploads == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_en: ends == 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "logo_en: display_seq == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "logo_en: audio-driven updates",
+      "ok": true,
+      "detail": {
+        "audio": "2433",
+        "wall": "0",
+        "fallback": "0"
+      }
+    },
+    {
+      "check": "logo_en: presenter used the audio clock",
+      "ok": true,
+      "detail": {
+        "audio": "2432",
+        "wall": "0"
+      }
+    },
+    {
+      "check": "logo_en: audio content frames == 1946000",
+      "ok": true,
+      "detail": "1946000"
+    },
+    {
+      "check": "logo_en: frames_output is a grain multiple and silence == output - content",
+      "ok": true,
+      "detail": {
+        "frames_output": 1946368,
+        "silence": 368
+      }
+    },
+    {
+      "check": "logo_en: at least one underrun padded grain",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "check": "logo_en: max_drift_s < 0.05",
+      "ok": true,
+      "detail": "0.004667"
+    },
+    {
+      "check": "boot_logo_en: frames_presented == 973",
+      "ok": true,
+      "detail": "973"
+    },
+    {
+      "check": "boot_logo_en: frames_dropped == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "boot_logo_en: ends == 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "boot_logo_en: audio-driven updates through RuntimeEngine",
+      "ok": true,
+      "detail": {
+        "audio": "2433",
+        "wall": "0",
+        "fallback": "0",
+        "presenter_audio": "2432",
+        "presenter_wall": "0"
+      }
+    },
+    {
+      "check": "boot_logo_en: audio content frames == 1946000",
+      "ok": true,
+      "detail": "1946000"
+    },
+    {
+      "check": "boot_logo_en: mid-logo surface fully lit",
+      "ok": true,
+      "detail": "2304"
+    },
+    {
+      "check": "boot_logo_en: final surface is the black tail frame",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "boot_logo_en: mid capture near frame 480",
+      "ok": true,
+      "detail": "480"
+    },
+    {
+      "check": "PCM parity lines == expected cases",
+      "ok": true,
+      "detail": [
+        "boot_logo_en",
+        "logo_en",
+        "logo_jp",
+        "logo_sc",
+        "movie0"
+      ]
+    },
+    {
+      "check": "boot_logo_en: PCM compared frames == 1946000",
+      "ok": true,
+      "detail": {
+        "compared": "1946000",
+        "golden": "1946000"
+      }
+    },
+    {
+      "check": "boot_logo_en: PCM golden sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "boot_logo_en: PCM max diff <= 8.0 LSB",
+      "ok": true,
+      "detail": "3.9995"
+    },
+    {
+      "check": "boot_logo_en: PCM SNR >= 75.0 dB",
+      "ok": true,
+      "detail": "87.09"
+    },
+    {
+      "check": "boot_logo_en: PCM tail padding all zero",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "boot_logo_en: PCM tail_frames == rendered - golden",
+      "ok": true,
+      "detail": {
+        "rendered": 1946368,
+        "tail": 368
+      }
+    },
+    {
+      "check": "logo_en: PCM compared frames == 1946000",
+      "ok": true,
+      "detail": {
+        "compared": "1946000",
+        "golden": "1946000"
+      }
+    },
+    {
+      "check": "logo_en: PCM golden sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "logo_en: PCM max diff <= 8.0 LSB",
+      "ok": true,
+      "detail": "3.9995"
+    },
+    {
+      "check": "logo_en: PCM SNR >= 75.0 dB",
+      "ok": true,
+      "detail": "87.09"
+    },
+    {
+      "check": "logo_en: PCM tail padding all zero",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "logo_en: PCM tail_frames == rendered - golden",
+      "ok": true,
+      "detail": {
+        "rendered": 1946368,
+        "tail": 368
+      }
+    },
+    {
+      "check": "logo_jp: PCM compared frames == 1946000",
+      "ok": true,
+      "detail": {
+        "compared": "1946000",
+        "golden": "1946000"
+      }
+    },
+    {
+      "check": "logo_jp: PCM golden sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "logo_jp: PCM max diff <= 8.0 LSB",
+      "ok": true,
+      "detail": "3.9995"
+    },
+    {
+      "check": "logo_jp: PCM SNR >= 75.0 dB",
+      "ok": true,
+      "detail": "87.09"
+    },
+    {
+      "check": "logo_jp: PCM tail padding all zero",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "logo_jp: PCM tail_frames == rendered - golden",
+      "ok": true,
+      "detail": {
+        "rendered": 1946368,
+        "tail": 368
+      }
+    },
+    {
+      "check": "logo_sc: PCM compared frames == 1946000",
+      "ok": true,
+      "detail": {
+        "compared": "1946000",
+        "golden": "1946000"
+      }
+    },
+    {
+      "check": "logo_sc: PCM golden sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "logo_sc: PCM max diff <= 8.0 LSB",
+      "ok": true,
+      "detail": "3.9995"
+    },
+    {
+      "check": "logo_sc: PCM SNR >= 75.0 dB",
+      "ok": true,
+      "detail": "87.09"
+    },
+    {
+      "check": "logo_sc: PCM tail padding all zero",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "logo_sc: PCM tail_frames == rendered - golden",
+      "ok": true,
+      "detail": {
+        "rendered": 1946368,
+        "tail": 368
+      }
+    },
+    {
+      "check": "movie0: PCM compared frames == 52000",
+      "ok": true,
+      "detail": {
+        "compared": "52000",
+        "golden": "52000"
+      }
+    },
+    {
+      "check": "movie0: PCM golden sha256",
+      "ok": true,
+      "detail": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"
+    },
+    {
+      "check": "movie0: PCM max diff <= 8.0 LSB",
+      "ok": true,
+      "detail": "0.0000"
+    },
+    {
+      "check": "movie0: PCM SNR >= 75.0 dB",
+      "ok": true,
+      "detail": "inf"
+    },
+    {
+      "check": "movie0: PCM tail padding all zero",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "movie0: PCM tail_frames == rendered - golden",
+      "ok": true,
+      "detail": {
+        "rendered": 52736,
+        "tail": 736
+      }
+    },
+    {
+      "check": "frame parity lines == expected probes",
+      "ok": true,
+      "detail": {
+        "got": 17,
+        "expected": 17
+      }
+    },
+    {
+      "check": "logo_en frame 0: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "60.36"
+    },
+    {
+      "check": "logo_en frame 0: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_en frame 0: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df"
+    },
+    {
+      "check": "logo_en frame 0: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "ce594d0d8ac839fe510f1f3de66bc06b8adc9d850ed8bb93a6abfd1c1f98a59c",
+        "golden": "ce594d0d8ac839fe510f1f3de66bc06b8adc9d850ed8bb93a6abfd1c1f98a59c"
+      }
+    },
+    {
+      "check": "logo_en frame 480: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "48.20"
+    },
+    {
+      "check": "logo_en frame 480: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_en frame 480: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "e9f935f802aa023ddd901546325b2defa36687830f87d3a3d25a0345e204c669"
+    },
+    {
+      "check": "logo_en frame 480: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "26c33f24109bf7375ba1b863cd7e3732bb15dde0e94045fb274b82fb299280a1",
+        "golden": "26c33f24109bf7375ba1b863cd7e3732bb15dde0e94045fb274b82fb299280a1"
+      }
+    },
+    {
+      "check": "logo_en frame 972: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "inf"
+    },
+    {
+      "check": "logo_en frame 972: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_en frame 972: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "logo_en frame 972: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "golden": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+      }
+    },
+    {
+      "check": "logo_jp frame 0: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "60.33"
+    },
+    {
+      "check": "logo_jp frame 0: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_jp frame 0: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "7cc89743c67ac7b84158741e8bc99e04ae3c8a7ba9d6725ac934843fb2bcf9a8"
+    },
+    {
+      "check": "logo_jp frame 0: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "b6ed385c5d15702e0901097abc298b42b86421bff32ac7722d90c5251baa55bb",
+        "golden": "b6ed385c5d15702e0901097abc298b42b86421bff32ac7722d90c5251baa55bb"
+      }
+    },
+    {
+      "check": "logo_jp frame 480: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "48.19"
+    },
+    {
+      "check": "logo_jp frame 480: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_jp frame 480: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "8f0c0ee3014a3de1dbdc02a02189098562d7109d4e1a5c245716bb538725a03e"
+    },
+    {
+      "check": "logo_jp frame 480: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "f689af2e6e1b9b6130d68d2b225ba188bddf0d91cd79abbd0478ffe4d5c5029b",
+        "golden": "f689af2e6e1b9b6130d68d2b225ba188bddf0d91cd79abbd0478ffe4d5c5029b"
+      }
+    },
+    {
+      "check": "logo_jp frame 972: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "inf"
+    },
+    {
+      "check": "logo_jp frame 972: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_jp frame 972: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "logo_jp frame 972: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "golden": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+      }
+    },
+    {
+      "check": "logo_sc frame 0: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "60.25"
+    },
+    {
+      "check": "logo_sc frame 0: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_sc frame 0: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "d394675bcd16ef15b9c77764eb821c4521858da911d4a9958ff4a7ac7250386b"
+    },
+    {
+      "check": "logo_sc frame 0: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "85f8733196cc4057bea0c8b95759237064b7490944ef24dd18e9ff2e7c5ecb07",
+        "golden": "85f8733196cc4057bea0c8b95759237064b7490944ef24dd18e9ff2e7c5ecb07"
+      }
+    },
+    {
+      "check": "logo_sc frame 480: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "48.16"
+    },
+    {
+      "check": "logo_sc frame 480: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_sc frame 480: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "d12fdaf6e4437da374c623fa7820e0dfe3777e7d19f03059b85655ffa80fcf98"
+    },
+    {
+      "check": "logo_sc frame 480: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "abc3736f2847df46602e34f913c13a8f4aac726452b66be0d90c94bdd718f528",
+        "golden": "abc3736f2847df46602e34f913c13a8f4aac726452b66be0d90c94bdd718f528"
+      }
+    },
+    {
+      "check": "logo_sc frame 972: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "inf"
+    },
+    {
+      "check": "logo_sc frame 972: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "logo_sc frame 972: OpenH264 hook frame sha256 anchor",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "logo_sc frame 972: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+        "golden": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+      }
+    },
+    {
+      "check": "movie0 frame 0: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "47.74"
+    },
+    {
+      "check": "movie0 frame 0: bytes == 3168000",
+      "ok": true,
+      "detail": "3168000"
+    },
+    {
+      "check": "movie0 frame 0: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "d607bad51ddb167f575e4467d9b2a99711b5aad5cae3c953ebd82feaef6c7b8d",
+        "golden": "d607bad51ddb167f575e4467d9b2a99711b5aad5cae3c953ebd82feaef6c7b8d"
+      }
+    },
+    {
+      "check": "movie0 frame 1: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "47.74"
+    },
+    {
+      "check": "movie0 frame 1: bytes == 3168000",
+      "ok": true,
+      "detail": "3168000"
+    },
+    {
+      "check": "movie0 frame 1: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "82cb0d3b4bc77f755204d4d3f0be4cfedfbf39f0da30fb84737dc551d11413fa",
+        "golden": "82cb0d3b4bc77f755204d4d3f0be4cfedfbf39f0da30fb84737dc551d11413fa"
+      }
+    },
+    {
+      "check": "movie0 frame 5: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "47.64"
+    },
+    {
+      "check": "movie0 frame 5: bytes == 3168000",
+      "ok": true,
+      "detail": "3168000"
+    },
+    {
+      "check": "movie0 frame 5: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "21eb7e95820d887361a56de205f35725cad98d604004a7d3517c05424bbc0139",
+        "golden": "21eb7e95820d887361a56de205f35725cad98d604004a7d3517c05424bbc0139"
+      }
+    },
+    {
+      "check": "movie0 frame 12: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "47.68"
+    },
+    {
+      "check": "movie0 frame 12: bytes == 3168000",
+      "ok": true,
+      "detail": "3168000"
+    },
+    {
+      "check": "movie0 frame 12: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "873f1fb943bcc048e39e017d1ab9f2ba249d18f7c36d7a5d0cb82551ed1beef4",
+        "golden": "873f1fb943bcc048e39e017d1ab9f2ba249d18f7c36d7a5d0cb82551ed1beef4"
+      }
+    },
+    {
+      "check": "movie0 frame 25: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "47.72"
+    },
+    {
+      "check": "movie0 frame 25: bytes == 3168000",
+      "ok": true,
+      "detail": "3168000"
+    },
+    {
+      "check": "movie0 frame 25: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "39e68ab7f209963b612f6411f5bb81eab871c6646b0f04e7ef7f8c3edb4afbdd",
+        "golden": "39e68ab7f209963b612f6411f5bb81eab871c6646b0f04e7ef7f8c3edb4afbdd"
+      }
+    },
+    {
+      "check": "cutin frame 0: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "47.16"
+    },
+    {
+      "check": "cutin frame 0: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "cutin frame 0: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "b02c871fb16332144bc8db85df390d2bf7fad10729c63acec2cd66ddd2c8591a",
+        "golden": "b02c871fb16332144bc8db85df390d2bf7fad10729c63acec2cd66ddd2c8591a"
+      }
+    },
+    {
+      "check": "cutin frame 20: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "48.50"
+    },
+    {
+      "check": "cutin frame 20: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "cutin frame 20: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "91410b8b6fc19bd7a3b5dc92e48eba2b913ed84dcebda630414b0f01b4dad288",
+        "golden": "91410b8b6fc19bd7a3b5dc92e48eba2b913ed84dcebda630414b0f01b4dad288"
+      }
+    },
+    {
+      "check": "cutin frame 41: PSNR >= 40.0 dB",
+      "ok": true,
+      "detail": "47.16"
+    },
+    {
+      "check": "cutin frame 41: bytes == 8294400",
+      "ok": true,
+      "detail": "8294400"
+    },
+    {
+      "check": "cutin frame 41: test ffmpeg_sha256 matches golden file",
+      "ok": true,
+      "detail": {
+        "test": "cccc003afb98d29e343be64171df9cd3511b5c6ffc4640ca9b78c08b331543eb",
+        "golden": "cccc003afb98d29e343be64171df9cd3511b5c6ffc4640ca9b78c08b331543eb"
+      }
+    }
+  ],
+  "extract_pcm": {
+    "command": [
+      "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "C:\\dgps4-a44\\repo\\tools\\ps4\\fix05\\agent10\\extract_audio_pcm.py",
+      "--originals",
+      "C:\\dgps4-a44\\work\\fix05\\orig_videos",
+      "--out-dir",
+      "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm",
+      "--manifest",
+      "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm_manifest.json",
+      "--ffmpeg",
+      "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe"
+    ],
+    "returncode": 0,
+    "stdout": "[OK] logo_en.s16le: frames=1946000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc (original Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4 83715183 B sha256=3fa300817f7a1131..)\r\n[OK] logo_jp.s16le: frames=1946000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc (original Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4 83685215 B sha256=d71372d4e483d77f..)\r\n[OK] logo_sc.s16le: frames=1946000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc (original Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4 53918832 B sha256=a9d4badb1d4dcdb2..)\r\n[OK] movie0.s16le: frames=52000 sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c (original Bacchus/Movie/Event/T_EVENT_010_090.mp4 1265876 B sha256=6a3a400293abac59..)\r\n[OK] Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4: audioStreams=0 (expected 0) sha256=0e528c17f39fa611..\r\nmanifest: C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm_manifest.json failures=0\r\n",
+    "stderr": ""
+  },
+  "extract_pcm_manifest": {
+    "tool": "tools/ps4/fix05/agent10/extract_audio_pcm.py",
+    "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "format": {
+      "container": "raw",
+      "codec": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 2,
+      "interleaved": true
+    },
+    "contentRoot": "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content",
+    "cases": [
+      {
+        "output": "logo_en.s16le",
+        "status": "OK",
+        "original": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "originalBytes": 83715183,
+        "originalSha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+        "frames": 1946000,
+        "bytes": 7784000,
+        "durationSeconds": 40.541667,
+        "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "expectedFrames": 1946000,
+        "expectedPcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "command": [
+          "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+          "-v",
+          "error",
+          "-y",
+          "-i",
+          "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4",
+          "-map",
+          "0:a:0",
+          "-f",
+          "s16le",
+          "-acodec",
+          "pcm_s16le",
+          "-ac",
+          "2",
+          "-ar",
+          "48000",
+          "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\logo_en.s16le"
+        ],
+        "originalAudioStream": {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      },
+      {
+        "output": "logo_jp.s16le",
+        "status": "OK",
+        "original": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4",
+        "originalBytes": 83685215,
+        "originalSha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+        "frames": 1946000,
+        "bytes": 7784000,
+        "durationSeconds": 40.541667,
+        "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "expectedFrames": 1946000,
+        "expectedPcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "command": [
+          "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+          "-v",
+          "error",
+          "-y",
+          "-i",
+          "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_JP.mp4",
+          "-map",
+          "0:a:0",
+          "-f",
+          "s16le",
+          "-acodec",
+          "pcm_s16le",
+          "-ac",
+          "2",
+          "-ar",
+          "48000",
+          "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\logo_jp.s16le"
+        ],
+        "originalAudioStream": {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      },
+      {
+        "output": "logo_sc.s16le",
+        "status": "OK",
+        "original": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4",
+        "originalBytes": 53918832,
+        "originalSha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+        "frames": 1946000,
+        "bytes": 7784000,
+        "durationSeconds": 40.541667,
+        "pcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "expectedFrames": 1946000,
+        "expectedPcmSha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "command": [
+          "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+          "-v",
+          "error",
+          "-y",
+          "-i",
+          "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_SC.mp4",
+          "-map",
+          "0:a:0",
+          "-f",
+          "s16le",
+          "-acodec",
+          "pcm_s16le",
+          "-ac",
+          "2",
+          "-ar",
+          "48000",
+          "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\logo_sc.s16le"
+        ],
+        "originalAudioStream": {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      },
+      {
+        "output": "movie0.s16le",
+        "status": "OK",
+        "original": "Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+        "originalBytes": 1265876,
+        "originalSha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+        "frames": 52000,
+        "bytes": 208000,
+        "durationSeconds": 1.083333,
+        "pcmSha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+        "expectedFrames": 52000,
+        "expectedPcmSha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+        "command": [
+          "C:/dgps4-a44/work/fix05/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+          "-v",
+          "error",
+          "-y",
+          "-i",
+          "C:\\dgps4-a44\\work\\fix05\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Event\\T_EVENT_010_090.mp4",
+          "-map",
+          "0:a:0",
+          "-f",
+          "s16le",
+          "-acodec",
+          "pcm_s16le",
+          "-ac",
+          "2",
+          "-ar",
+          "48000",
+          "C:\\dgps4-a44\\work\\fix05\\a48-parity\\pcm\\movie0.s16le"
+        ],
+        "originalAudioStream": {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      }
+    ],
+    "noAudio": [
+      {
+        "status": "OK",
+        "original": "Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.mp4",
+        "originalBytes": 653707,
+        "originalSha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+        "audioStreams": 0,
+        "expectedAudioStreams": 0
+      }
+    ],
+    "failures": 0
+  },
+  "failures": 0,
+  "passed_checks": 231,
+  "total_checks": 231
+}

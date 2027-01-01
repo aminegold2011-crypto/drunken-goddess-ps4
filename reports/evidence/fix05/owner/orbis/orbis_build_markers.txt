@@ -1,0 +1,12 @@
+[ps4-runtime] OpenOrbis: /c/dgps4-a44/work/openorbis/OpenOrbis/PS4Toolchain
+[ps4-runtime] compiler: /c/Program Files/LLVM/bin/clang++ (clang version 20.1.8)
+[ps4-runtime] linker:   /c/Program Files/LLVM/bin/ld.lld (LLD 20.1.8 (compatible with GNU linkers))
+[ps4-runtime] CMake:    cmake version 3.31.6 [generator: Ninja]
+[ps4-runtime] configuring runtime target (cmake/toolchains/ps4.cmake, DG_RENDER_PS4_GNM=ON)
+[ps4-runtime] building target drunken_goddess (4 jobs)
+[ps4-runtime] running create-fself -> oelf + eboot.bin
+[ps4-runtime] staged 7 .sb shaders under assets/shaders (console /app0/assets/shaders)
+[ps4-runtime] packaging fake PKG with scripts/ps4/build_pkg.py
++ C:\dgps4-a44\work\openorbis\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe pkg_validate C:\dgps4-a44\work\fix05\build-runtime\pkg-out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+[ps4-runtime] artifacts in /c/dgps4-a44/work/fix05/out-runtime:
+[ps4-runtime] runtime ELF/OELF/eboot + fake PKG complete (28 pkg_validate checks OK)
