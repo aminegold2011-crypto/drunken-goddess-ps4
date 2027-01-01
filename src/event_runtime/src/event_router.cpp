@@ -309,6 +309,12 @@ void RuntimeGameplayService::on_gameplay_event(
   // RuntimeState field; they are recorded in events_/applied_.
 }
 
+bool RuntimeGameplayService::apply_battle_overkill(
+    int fam_intoxication, int fam_alcohol_max,
+    const gameplay::scoring::ScoringHooks& hooks) {
+  return apply_fam_overkill(state_, fam_intoxication, fam_alcohol_max, hooks);
+}
+
 int RuntimeGameplayService::count_kind(std::string_view kind) const {
   return count_kind_in(events_, kind);
 }

@@ -54,9 +54,9 @@ or asset was consulted; no original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`560` trace entries, `32` ticks, hash `be9a6e1aeb039f74`, other seed `59fceb22cffdb6e5`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`566` trace entries, `32` ticks, hash `1f78bbcd77032a08`, other seed `5f1362b3cb90180d`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 P03-C adds one `overkill` trace row per Cheer — +6 entries — and wires the recovered bust reward) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (560 entries, hash `be9a6e1aeb039f74`, 33,305 bytes LF, SHA-256 `67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2`) |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (566 entries, hash `1f78bbcd77032a08`, 33,880 bytes LF, SHA-256 `80425901baf9d7d1a3c1101ea9cd3b9aaccd568d87b3302fd9ca4e6a5fa15109`) |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -335,30 +335,31 @@ Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
 ..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed merged p87+p95 output (LF bytes, header `scenario=full_round` + 560 entries +
-trailers):
+Observed merged p87+p95+fix12 P03-C output (LF bytes, header `scenario=full_round` +
+566 entries + trailers):
 
 | Metric | Value |
 | --- | --- |
-| Trace entries | 560 (`format_trace` lines) |
+| Trace entries | 566 (`format_trace` lines) |
 | Ticks | 32 |
-| Trace hash (FNV-1a 64) | `be9a6e1aeb039f74` |
-| CLI file size / SHA-256 | 33,305 bytes / `67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2` |
-| Seed 12345 hash | `59fceb22cffdb6e5` (same 560 entries/32 ticks, different text/hash) |
+| Trace hash (FNV-1a 64) | `1f78bbcd77032a08` |
+| CLI file size / SHA-256 | 33,880 bytes / `80425901baf9d7d1a3c1101ea9cd3b9aaccd568d87b3302fd9ca4e6a5fa15109` |
+| Seed 12345 hash | `5f1362b3cb90180d` (same 566 entries/32 ticks, different text/hash) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
 `analysis/gameplay/r15_full_round_trace.txt` is refreshed from the merged
-p87+p95 CLI (`dg_gameplay_session_trace full_round`) to the 560-entry golden
-above; the older r15/r15-p87 traces are historical only.
+p87+p95+fix12 CLI (`dg_gameplay_session_trace full_round`) to the 566-entry
+golden above; the older r15/r15-p87 traces are historical only.
 
 ## 10. Tests and verification
 
 - `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
-- Session target `dg_gameplay_session_tests`: **28/28** tests; evidence,
-  flow, results, and scenario golden with 560 entries/32 ticks/hash
-  `be9a6e1aeb039f74`, seed sensitivity, all 57 transition counts.
+- Session target `dg_gameplay_session_tests`: **30/30** tests; evidence,
+  flow, results (including fix12 Cheer overkill wiring), and scenario golden
+  with 566 entries/32 ticks/hash `1f78bbcd77032a08`, seed sensitivity, all 57
+  transition counts.
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,
   `dg_native_script_effects_tests` **17/17**, `dg_bar_rules_tests` **19/19**,
   `dg_bar_runtime_tests` **7/7**.

@@ -81,20 +81,20 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(560));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(560));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(566));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(566));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
     // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
-    // rebind + p87 level runtime): 560 entries, 32 ticks. p87 adds the
-    // Start-state level_runtime line and uses the recovered L1R1
-    // FamAlcoholMax=6 for Fam drink denominators (+1 trace entry vs the
-    // 559-entry pre-p87 p20 golden f142f4eacaa64e57). p86 removed the synthetic
-    // victory_coin_reward=100 host hook so BustBartender uses the recovered p07
-    // U08 CalcVictoryCoinReward default; the scenario context carries zero
-    // battle alcohol/overkill, so the trace records base=0 coins=0
-    // resolved=true (no host-invented coin change).
-    DG_CHECK_EQ(first.trace_hash, std::string("be9a6e1aeb039f74"));
+    // rebind + p87 level runtime) + fix12 P03-C overkill wiring: 566 entries,
+    // 32 ticks. P03-C evaluates the recovered IsFamOverkill/GetExcessAlcohol
+    // predicate in Cheer and records one overkill trace line per Cheer (+6 vs
+    // the 560-entry p95 golden be9a6e1aeb039f74). The turn-4 Fam bust
+    // (Fam 118/6 => excess 112 >= margin 10) now records real battle alcohol
+    // score 120 and recovered p07 U08 CalcVictoryCoinReward base = 2*120 +
+    // 5*112 = 800, with rule 1 MultiplyCostCoin x2 => coins=1600 (instead of
+    // the pre-fix zero-context base=0 coins=0).
+    DG_CHECK_EQ(first.trace_hash, std::string("1f78bbcd77032a08"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -105,7 +105,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "560|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "566|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -163,12 +163,24 @@ DG_TEST(r15_full_round_scenario_golden) {
     // x2); the old clean-room selector produced rule 15 here.
     DG_CHECK(scenario_has(first, "fam_rule_activated", "SuggestChangeRules",
                           "rule=1 fam_intoxication=3"));
+    DG_CHECK(scenario_has(first, "overkill", "Cheer",
+                          "player=1/14 fam=1/6 excess=0 margin=10 "
+                          "overkill=false alcohol_score=2"));
+    DG_CHECK(scenario_has(first, "overkill", "Cheer",
+                          "player=3/14 fam=3/6 excess=0 margin=10 "
+                          "overkill=false alcohol_score=6"));
     DG_CHECK(scenario_has(first, "transition", "Cheer",
                           "to=BustBartender T21 (K2Node_Select Busted)"));
+    DG_CHECK(scenario_has(first, "overkill", "Cheer",
+                          "player=2/14 fam=118/6 excess=112 margin=10 "
+                          "overkill=true alcohol_score=120"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
-                          "base=0 coins=0 resolved=true"));
+                          "base=800 coins=1600 resolved=true unresolved="));
     DG_CHECK(scenario_has(first, "add_coin", "BustBartender",
-                          "amount=0 coin=0->0"));
+                          "amount=1600 coin=0->1600"));
+    DG_CHECK(scenario_has(first, "overkill", "Cheer",
+                          "player=118/14 fam=2/6 excess=0 margin=10 "
+                          "overkill=false alcohol_score=120"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
@@ -192,10 +204,11 @@ DG_TEST(r15_full_round_scenario_golden) {
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(560));
-    // p95 merged golden seed 12345 (pre-p87 p20 golden 9e84f08d4bc2958c;
-    // refreshed after the p87 level_runtime/FamAlcoholMax merge).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("59fceb22cffdb6e5"));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(566));
+    // p95 merged golden seed 12345 refreshed for the fix12 P03-C overkill
+    // trace lines (pre-fix p95 golden 59fceb22cffdb6e5; pre-p87 p20 golden
+    // 9e84f08d4bc2958c).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("5f1362b3cb90180d"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

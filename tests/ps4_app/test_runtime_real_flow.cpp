@@ -372,10 +372,12 @@ int main() {
   CHECK_STR(round.name, std::string("full_round"));
   CHECK(round.ticks == 32);
   // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring +
-  // p87 level runtime): 560 trace entries, 32 ticks, hash be9a6e1aeb039f74
-  // (the pre-p87 p95 candidate produced 559 entries; p87 adds the Start-state
-  // level_runtime trace line and recovered L1R1 FamAlcoholMax=6).
-  CHECK(round.trace.size() == 560);
+  // p87 level runtime) + fix12 P03-C overkill wiring: 566 trace entries,
+  // 32 ticks, hash 1f78bbcd77032a08 (P03-C adds one recovered overkill
+  // evaluation/record per Cheer, +6 vs the 560-entry p95 golden
+  // be9a6e1aeb039f74, and the turn-4 BustBartender reward now reflects real
+  // Fam excess 112 / alcohol score 120: base=800 coins=1600).
+  CHECK(round.trace.size() == 566);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

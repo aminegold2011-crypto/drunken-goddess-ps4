@@ -80,485 +80,491 @@ scenario=full_round
 79|5|script_completed|Cheer|CS_Battle_Judge_Start
 80|5|drink|Cheer|actor=Player drink=10 delta=1 outcome=Safe intoxication=1/14
 81|5|drink|Cheer|actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6
-82|5|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
-83|5|send_event|Cheer|Glass.ReturnToDeck
-84|5|send_event|Cheer|Drank
-85|5|variable|Cheer|bIsFinished1stCheer=true
-86|5|busted_select|Cheer|isBustedPlayer=false isBustedBartender=false
-87|5|cheer_safe|Cheer|Busted=None K[462] K2_EndAbility -> pop to SelectedGlassBoth
-88|5|resume|SelectedGlassBoth|waiting_for_turn_end=true
-89|6|receive_event|SelectedGlassBoth|Turn.End
-90|6|send_event|SelectedGlassBoth|Turn.End
-91|6|transition|SelectedGlassBoth|to=DrawCard T09
-92|6|enter|DrawCard
-93|6|menu_block|DrawCard|bBlocksGameMenu=true
-94|6|fam_skill_end|DrawCard|bEndsFamSkillOnBegin=true
-95|6|draw_card|DrawCard|count=1 EnterDiscardMode=true
-96|6|hide_hand_cards|DrawCard|K[142] HideHandCards
-97|6|transition|DrawCard|to=SuggestChangeRules T11
-98|6|enter|SuggestChangeRules
-99|6|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
-100|6|reset_fam_rule_gauge|SuggestChangeRules|K[9] @234 fast_path
-101|6|transition|SuggestChangeRules|to=PlayDrinkToBoard T12
-102|6|enter|PlayDrinkToBoard
-103|6|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
-104|6|variable|PlayDrinkToBoard|RerollCost=10
-105|6|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
-106|6|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
-107|6|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
-108|7|action|PlayDrinkToBoard|Accept
-109|7|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
-110|7|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
-111|7|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
-112|7|enter|ShuffleDrinksOnBoard
-113|7|send_event|ShuffleDrinksOnBoard|Shuffle.Start
-114|7|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
-115|7|send_event|ShuffleDrinksOnBoard|Shuffle.End
-116|7|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
-117|7|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
-118|7|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
-119|7|enter|SelectTrickCard
-120|7|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
-121|7|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
-122|7|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
-123|7|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
-124|8|select_trick_card|SelectTrickCard|skill=1
-125|8|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
-126|8|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
-127|8|send_event|SelectTrickCard|Skill.Movie.End
-128|8|transition|SelectTrickCard|to=SelectGlassPlayer T04
-129|8|enter|SelectGlassPlayer
-130|8|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
-131|8|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
-132|8|camera_mode|SelectGlassPlayer|Near
-133|8|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
-134|8|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
-135|8|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
-136|8|wait|SelectGlassPlayer|Glass.Selected
-137|9|glass_selected|SelectGlassPlayer|slot=0 drink=10
-138|9|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
-139|9|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
-140|9|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=10
-141|9|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
-142|9|transition|SelectGlassPlayer|to=SelectGlassBartender T05
-143|9|enter|SelectGlassBartender
-144|9|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
-145|9|camera_mode|SelectGlassBartender|Near
-146|9|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
-147|9|wait|SelectGlassBartender|Glass.Selected.Fam
-148|10|glass_selected_fam|SelectGlassBartender|slot=1 drink=10
-149|10|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=10
-150|10|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
-151|10|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
-152|10|enter|SelectedGlassBoth
-153|10|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
-154|10|camera_mode|SelectedGlassBoth|Near
-155|10|choreography|SelectedGlassBoth|glass_to_center_timeline
-156|10|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
-157|10|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
-158|10|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
-159|10|pause|SelectedGlassBoth|cheer_launched=true
-160|10|enter|Cheer
-161|10|menu_block|Cheer|bBlocksGameMenu=true
-162|10|script|Cheer|CS_Battle_Cheers sync
-163|10|script_completed|Cheer|CS_Battle_Cheers
-164|10|script|Cheer|CS_Battle_Judge_Start sync
-165|10|script_completed|Cheer|CS_Battle_Judge_Start
-166|10|drink|Cheer|actor=Player drink=10 delta=1 outcome=Safe intoxication=2/14
-167|10|drink|Cheer|actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6
-168|10|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
-169|10|send_event|Cheer|Glass.ReturnToDeck
-170|10|send_event|Cheer|Drank
-171|10|busted_select|Cheer|isBustedPlayer=false isBustedBartender=false
-172|10|cheer_safe|Cheer|Busted=None K[462] K2_EndAbility -> pop to SelectedGlassBoth
-173|10|resume|SelectedGlassBoth|waiting_for_turn_end=true
-174|11|receive_event|SelectedGlassBoth|Turn.End
-175|11|send_event|SelectedGlassBoth|Turn.End
-176|11|transition|SelectedGlassBoth|to=DrawCard T09
-177|11|enter|DrawCard
-178|11|menu_block|DrawCard|bBlocksGameMenu=true
-179|11|fam_skill_end|DrawCard|bEndsFamSkillOnBegin=true
-180|11|draw_card|DrawCard|count=1 EnterDiscardMode=true
-181|11|hide_hand_cards|DrawCard|K[142] HideHandCards
-182|11|transition|DrawCard|to=SuggestChangeRules T11
-183|11|enter|SuggestChangeRules
-184|11|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
-185|11|reset_fam_rule_gauge|SuggestChangeRules|K[9] @234 fast_path
-186|11|transition|SuggestChangeRules|to=PlayDrinkToBoard T12
-187|11|enter|PlayDrinkToBoard
-188|11|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
-189|11|variable|PlayDrinkToBoard|RerollCost=10
-190|11|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
-191|11|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
-192|11|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
-193|12|action|PlayDrinkToBoard|Accept
-194|12|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
-195|12|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
-196|12|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
-197|12|enter|ShuffleDrinksOnBoard
-198|12|send_event|ShuffleDrinksOnBoard|Shuffle.Start
-199|12|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
-200|12|send_event|ShuffleDrinksOnBoard|Shuffle.End
-201|12|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
-202|12|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
-203|12|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
-204|12|enter|SelectTrickCard
-205|12|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
-206|12|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
-207|12|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
-208|12|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
-209|13|select_trick_card|SelectTrickCard|skill=1
-210|13|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
-211|13|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
-212|13|send_event|SelectTrickCard|Skill.Movie.End
-213|13|transition|SelectTrickCard|to=SelectGlassPlayer T04
-214|13|enter|SelectGlassPlayer
-215|13|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
-216|13|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
-217|13|camera_mode|SelectGlassPlayer|Near
-218|13|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
-219|13|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
-220|13|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
-221|13|wait|SelectGlassPlayer|Glass.Selected
-222|14|glass_selected|SelectGlassPlayer|slot=0 drink=10
-223|14|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
-224|14|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
-225|14|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=10
-226|14|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
-227|14|transition|SelectGlassPlayer|to=SelectGlassBartender T05
-228|14|enter|SelectGlassBartender
-229|14|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
-230|14|camera_mode|SelectGlassBartender|Near
-231|14|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
-232|14|wait|SelectGlassBartender|Glass.Selected.Fam
-233|15|glass_selected_fam|SelectGlassBartender|slot=1 drink=10
-234|15|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=10
-235|15|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
-236|15|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
-237|15|enter|SelectedGlassBoth
-238|15|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
-239|15|camera_mode|SelectedGlassBoth|Near
-240|15|choreography|SelectedGlassBoth|glass_to_center_timeline
-241|15|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
-242|15|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
-243|15|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
-244|15|pause|SelectedGlassBoth|cheer_launched=true
-245|15|enter|Cheer
-246|15|menu_block|Cheer|bBlocksGameMenu=true
-247|15|script|Cheer|CS_Battle_Cheers sync
-248|15|script_completed|Cheer|CS_Battle_Cheers
-249|15|script|Cheer|CS_Battle_Judge_Start sync
-250|15|script_completed|Cheer|CS_Battle_Judge_Start
-251|15|drink|Cheer|actor=Player drink=10 delta=1 outcome=Safe intoxication=3/14
-252|15|drink|Cheer|actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6
-253|15|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
-254|15|send_event|Cheer|Glass.ReturnToDeck
-255|15|send_event|Cheer|Drank
-256|15|busted_select|Cheer|isBustedPlayer=false isBustedBartender=false
-257|15|cheer_safe|Cheer|Busted=None K[462] K2_EndAbility -> pop to SelectedGlassBoth
-258|15|resume|SelectedGlassBoth|waiting_for_turn_end=true
-259|16|receive_event|SelectedGlassBoth|Turn.End
-260|16|send_event|SelectedGlassBoth|Turn.End
-261|16|transition|SelectedGlassBoth|to=DrawCard T09
-262|16|enter|DrawCard
-263|16|menu_block|DrawCard|bBlocksGameMenu=true
-264|16|fam_skill_end|DrawCard|bEndsFamSkillOnBegin=true
-265|16|draw_card|DrawCard|count=1 EnterDiscardMode=true
-266|16|hide_hand_cards|DrawCard|K[142] HideHandCards
-267|16|transition|DrawCard|to=SuggestChangeRules T11
-268|16|enter|SuggestChangeRules
-269|16|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
-270|16|play_sequence|SuggestChangeRules|Fam_Idle (PlayFamAnimaiton)
-271|16|select_random_fam_skill|SuggestChangeRules|rule=1
-272|16|script|SuggestChangeRules|CS_Battle_FamRule_CutIn async
-273|16|script_completed|SuggestChangeRules|CS_Battle_FamRule_CutIn
-274|16|script|SuggestChangeRules|CS_Battle_FamRule_Suggest sync
-275|16|script_completed|SuggestChangeRules|CS_Battle_FamRule_Suggest
-276|16|fam_rule_activated|SuggestChangeRules|rule=1 fam_intoxication=3
-277|16|reset_fam_rule_gauge|SuggestChangeRules|after_pay_or_reject (host assumption; K[9] only proven on T12)
-278|16|add_current_turn|SuggestChangeRules|current_turn=1
-279|16|send_event|SuggestChangeRules|CoolOff.Finish
-280|16|transition|SuggestChangeRules|to=PlayDrinkToBoard T13
-281|16|enter|PlayDrinkToBoard
-282|16|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
-283|16|variable|PlayDrinkToBoard|RerollCost=10
-284|16|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
-285|16|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
-286|16|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
-287|17|action|PlayDrinkToBoard|Accept
-288|17|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
-289|17|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
-290|17|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
-291|17|enter|ShuffleDrinksOnBoard
-292|17|send_event|ShuffleDrinksOnBoard|Shuffle.Start
-293|17|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=0 glasses=3
-294|17|send_event|ShuffleDrinksOnBoard|Shuffle.End
-295|17|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
-296|17|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
-297|17|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
-298|17|enter|SelectTrickCard
-299|17|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
-300|17|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
-301|17|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
-302|17|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
-303|18|select_trick_card|SelectTrickCard|skill=1
-304|18|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
-305|18|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
-306|18|send_event|SelectTrickCard|Skill.Movie.End
-307|18|transition|SelectTrickCard|to=SelectGlassPlayer T04
-308|18|enter|SelectGlassPlayer
-309|18|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
-310|18|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
-311|18|camera_mode|SelectGlassPlayer|Near
-312|18|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
-313|18|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
-314|18|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
-315|18|wait|SelectGlassPlayer|Glass.Selected
-316|19|glass_selected|SelectGlassPlayer|slot=0 drink=10
-317|19|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
-318|19|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
-319|19|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=10
-320|19|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
-321|19|transition|SelectGlassPlayer|to=SelectGlassBartender T05
-322|19|enter|SelectGlassBartender
-323|19|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
-324|19|camera_mode|SelectGlassBartender|Near
-325|19|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
-326|19|wait|SelectGlassBartender|Glass.Selected.Fam
-327|20|glass_selected_fam|SelectGlassBartender|slot=1 drink=40
-328|20|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=40
-329|20|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
-330|20|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
-331|20|enter|SelectedGlassBoth
-332|20|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
-333|20|camera_mode|SelectedGlassBoth|Near
-334|20|choreography|SelectedGlassBoth|glass_to_center_timeline
-335|20|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
-336|20|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
-337|20|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
-338|20|pause|SelectedGlassBoth|cheer_launched=true
-339|20|enter|Cheer
-340|20|menu_block|Cheer|bBlocksGameMenu=true
-341|20|script|Cheer|CS_Battle_Cheers sync
-342|20|script_completed|Cheer|CS_Battle_Cheers
-343|20|script|Cheer|CS_Battle_Judge_Start sync
-344|20|script_completed|Cheer|CS_Battle_Judge_Start
-345|20|drink|Cheer|actor=Player drink=10 delta=2 outcome=Safe intoxication=2/14
-346|20|drink|Cheer|actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6
-347|20|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
-348|20|send_event|Cheer|Glass.ReturnToDeck
-349|20|send_event|Cheer|Drank
-350|20|busted_select|Cheer|isBustedPlayer=false isBustedBartender=true
-351|20|transition|Cheer|to=BustBartender T21 (K2Node_Select Busted)
-352|20|enter|BustBartender
-353|20|achievement_stat|BustBartender|FAM_WIN
-354|20|tag|BustBartender|Bacchus.MainGame.Camera.Mode.Near
-355|20|camera_mode|BustBartender|Near
-356|20|script|BustBartender|CS_EVENT_010_00 async
-357|20|script_completed|BustBartender|CS_EVENT_010_00
-358|20|script|BustBartender|CS_Battle_Win sync
-359|20|script_completed|BustBartender|CS_Battle_Win
-360|20|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved=
-361|20|add_coin|BustBartender|amount=0 coin=0->0
-362|20|mark_fam_won|BustBartender|fam_won=true
-363|20|send_event|BustBartender|Turn.End
-364|20|transition|BustBartender|to=ChoiseSkillItem T26
-365|20|enter|ChoiseSkillItem
-366|20|setup_skill_item_options|ChoiseSkillItem|SelectSkillCard
-367|20|start_select_skill_item|ChoiseSkillItem|TotalTP==0 -> SetTotalTP=1 Start
-368|20|wait|ChoiseSkillItem|SkillItem.Hovered|SkillItem.Selected
-369|21|hover_skill_item|ChoiseSkillItem|skill=1
-370|22|select_skill_item|ChoiseSkillItem|skill=1
-371|22|activate_skill|ChoiseSkillItem|skill=1 ActiveSkills=true
-372|22|transition|ChoiseSkillItem|to=SuggestChangeRules T14 K[124] loop_exit
-373|22|enter|SuggestChangeRules
-374|22|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
-375|22|reset_fam_rule_gauge|SuggestChangeRules|K[9] @234 fast_path
-376|22|transition|SuggestChangeRules|to=PlayDrinkToBoard T12
-377|22|enter|PlayDrinkToBoard
-378|22|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
-379|22|variable|PlayDrinkToBoard|RerollCost=10
-380|22|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
-381|22|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
-382|22|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
-383|23|action|PlayDrinkToBoard|Accept
-384|23|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
-385|23|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
-386|23|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
-387|23|enter|ShuffleDrinksOnBoard
-388|23|send_event|ShuffleDrinksOnBoard|Shuffle.Start
-389|23|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
-390|23|send_event|ShuffleDrinksOnBoard|Shuffle.End
-391|23|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
-392|23|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
-393|23|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
-394|23|enter|SelectTrickCard
-395|23|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
-396|23|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
-397|23|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
-398|23|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
-399|24|select_trick_card|SelectTrickCard|skill=1
-400|24|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
-401|24|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
-402|24|send_event|SelectTrickCard|Skill.Movie.End
-403|24|transition|SelectTrickCard|to=SelectGlassPlayer T04
-404|24|enter|SelectGlassPlayer
-405|24|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
-406|24|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
-407|24|camera_mode|SelectGlassPlayer|Near
-408|24|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
-409|24|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
-410|24|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
-411|24|wait|SelectGlassPlayer|Glass.Selected
-412|25|glass_selected|SelectGlassPlayer|slot=0 drink=40
-413|25|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
-414|25|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
-415|25|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=40
-416|25|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
-417|25|transition|SelectGlassPlayer|to=SelectGlassBartender T05
-418|25|enter|SelectGlassBartender
-419|25|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
-420|25|camera_mode|SelectGlassBartender|Near
-421|25|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
-422|25|wait|SelectGlassBartender|Glass.Selected.Fam
-423|26|glass_selected_fam|SelectGlassBartender|slot=1 drink=10
-424|26|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=10
-425|26|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
-426|26|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
-427|26|enter|SelectedGlassBoth
-428|26|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
-429|26|camera_mode|SelectedGlassBoth|Near
-430|26|choreography|SelectedGlassBoth|glass_to_center_timeline
-431|26|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
-432|26|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
-433|26|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
-434|26|pause|SelectedGlassBoth|cheer_launched=true
-435|26|enter|Cheer
-436|26|menu_block|Cheer|bBlocksGameMenu=true
-437|26|script|Cheer|CS_Battle_Cheers sync
-438|26|script_completed|Cheer|CS_Battle_Cheers
-439|26|script|Cheer|CS_Battle_Judge_Start sync
-440|26|script_completed|Cheer|CS_Battle_Judge_Start
-441|26|drink|Cheer|actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14
-442|26|drink|Cheer|actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6
-443|26|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
-444|26|send_event|Cheer|Glass.ReturnToDeck
-445|26|send_event|Cheer|Drank
-446|26|busted_select|Cheer|isBustedPlayer=true isBustedBartender=false
-447|26|transition|Cheer|to=BustPlayer T20 (K2Node_Select Busted)
-448|26|enter|BustPlayer
-449|26|achievement_stat|BustPlayer|FAM_LOSE
-450|26|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
-451|26|camera_mode|BustPlayer|Near
-452|26|lp_check|BustPlayer|GetLP=1 EqualEqual_IntInt(0)=false
-453|26|script|BustPlayer|CS_Battle_Lose async
-454|26|script_completed|BustPlayer|CS_Battle_Lose
-455|26|bust_coin_flip_result|BustPlayer|CoinFlipResult=true
-456|26|shuffle|BustPlayer|Shuffle(false)@3965
-457|26|restart_glasses|BustPlayer|RestartGlassLoop@2504
-458|26|send_event|BustPlayer|Turn.End
-459|26|transition|BustPlayer|to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End
-460|26|enter|ChoiseSkillItem
-461|26|setup_skill_item_options|ChoiseSkillItem|SelectSkillCard
-462|26|wait|ChoiseSkillItem|SkillItem.Hovered|SkillItem.Selected
-463|27|break_skill_select|ChoiseSkillItem|K[129] break_path
-464|27|transition|ChoiseSkillItem|to=SuggestChangeRules T14 K[129] break_path
-465|27|enter|SuggestChangeRules
-466|27|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
-467|27|reset_fam_rule_gauge|SuggestChangeRules|K[9] @234 fast_path
-468|27|transition|SuggestChangeRules|to=PlayDrinkToBoard T12
-469|27|enter|PlayDrinkToBoard
-470|27|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
-471|27|variable|PlayDrinkToBoard|RerollCost=10
-472|27|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
-473|27|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
-474|27|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
-475|28|action|PlayDrinkToBoard|Accept
-476|28|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
-477|28|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
-478|28|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
-479|28|enter|ShuffleDrinksOnBoard
-480|28|send_event|ShuffleDrinksOnBoard|Shuffle.Start
-481|28|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=0 glasses=3
-482|28|send_event|ShuffleDrinksOnBoard|Shuffle.End
-483|28|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
-484|28|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
-485|28|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
-486|28|enter|SelectTrickCard
-487|28|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
-488|28|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
-489|28|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
-490|28|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
-491|29|select_trick_card|SelectTrickCard|skill=1
-492|29|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
-493|29|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
-494|29|send_event|SelectTrickCard|Skill.Movie.End
-495|29|transition|SelectTrickCard|to=SelectGlassPlayer T04
-496|29|enter|SelectGlassPlayer
-497|29|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
-498|29|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
-499|29|camera_mode|SelectGlassPlayer|Near
-500|29|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
-501|29|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
-502|29|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
-503|29|wait|SelectGlassPlayer|Glass.Selected
-504|30|glass_selected|SelectGlassPlayer|slot=0 drink=40
-505|30|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
-506|30|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
-507|30|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=40
-508|30|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
-509|30|transition|SelectGlassPlayer|to=SelectGlassBartender T05
-510|30|enter|SelectGlassBartender
-511|30|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
-512|30|camera_mode|SelectGlassBartender|Near
-513|30|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
-514|30|wait|SelectGlassBartender|Glass.Selected.Fam
-515|31|glass_selected_fam|SelectGlassBartender|slot=1 drink=10
-516|31|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=10
-517|31|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
-518|31|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
-519|31|enter|SelectedGlassBoth
-520|31|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
-521|31|camera_mode|SelectedGlassBoth|Near
-522|31|choreography|SelectedGlassBoth|glass_to_center_timeline
-523|31|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
-524|31|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
-525|31|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
-526|31|pause|SelectedGlassBoth|cheer_launched=true
-527|31|enter|Cheer
-528|31|menu_block|Cheer|bBlocksGameMenu=true
-529|31|script|Cheer|CS_Battle_Cheers sync
-530|31|script_completed|Cheer|CS_Battle_Cheers
-531|31|script|Cheer|CS_Battle_Judge_Start sync
-532|31|script_completed|Cheer|CS_Battle_Judge_Start
-533|31|drink|Cheer|actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14
-534|31|drink|Cheer|actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6
-535|31|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
-536|31|send_event|Cheer|Glass.ReturnToDeck
-537|31|send_event|Cheer|Drank
-538|31|busted_select|Cheer|isBustedPlayer=true isBustedBartender=false
-539|31|transition|Cheer|to=BustPlayer T20 (K2Node_Select Busted)
-540|31|enter|BustPlayer
-541|31|achievement_stat|BustPlayer|FAM_LOSE
-542|31|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
-543|31|camera_mode|BustPlayer|Near
-544|31|lp_check|BustPlayer|GetLP=0 EqualEqual_IntInt(0)=true
-545|31|script|BustPlayer|CS_EVENT_020_00 async
-546|31|script_completed|BustPlayer|CS_EVENT_020_00
-547|31|transition|BustPlayer|to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)
-548|31|enter|GameOver
-549|31|script|GameOver|CS_Battle_GameOver async
-550|31|script_completed|GameOver|CS_Battle_GameOver
-551|31|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
-552|31|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
-553|31|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
-554|31|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
-555|31|async_save_data|GameOver|K[32] AsyncSaveData
-556|32|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000
-557|32|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
-558|32|async_save_data|GameOver|K[42] @1324 AsyncSaveData
-559|32|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
-560|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+82|5|overkill|Cheer|player=1/14 fam=1/6 excess=0 margin=10 overkill=false alcohol_score=2
+83|5|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
+84|5|send_event|Cheer|Glass.ReturnToDeck
+85|5|send_event|Cheer|Drank
+86|5|variable|Cheer|bIsFinished1stCheer=true
+87|5|busted_select|Cheer|isBustedPlayer=false isBustedBartender=false
+88|5|cheer_safe|Cheer|Busted=None K[462] K2_EndAbility -> pop to SelectedGlassBoth
+89|5|resume|SelectedGlassBoth|waiting_for_turn_end=true
+90|6|receive_event|SelectedGlassBoth|Turn.End
+91|6|send_event|SelectedGlassBoth|Turn.End
+92|6|transition|SelectedGlassBoth|to=DrawCard T09
+93|6|enter|DrawCard
+94|6|menu_block|DrawCard|bBlocksGameMenu=true
+95|6|fam_skill_end|DrawCard|bEndsFamSkillOnBegin=true
+96|6|draw_card|DrawCard|count=1 EnterDiscardMode=true
+97|6|hide_hand_cards|DrawCard|K[142] HideHandCards
+98|6|transition|DrawCard|to=SuggestChangeRules T11
+99|6|enter|SuggestChangeRules
+100|6|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
+101|6|reset_fam_rule_gauge|SuggestChangeRules|K[9] @234 fast_path
+102|6|transition|SuggestChangeRules|to=PlayDrinkToBoard T12
+103|6|enter|PlayDrinkToBoard
+104|6|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
+105|6|variable|PlayDrinkToBoard|RerollCost=10
+106|6|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
+107|6|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
+108|6|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
+109|7|action|PlayDrinkToBoard|Accept
+110|7|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
+111|7|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
+112|7|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
+113|7|enter|ShuffleDrinksOnBoard
+114|7|send_event|ShuffleDrinksOnBoard|Shuffle.Start
+115|7|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
+116|7|send_event|ShuffleDrinksOnBoard|Shuffle.End
+117|7|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
+118|7|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
+119|7|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
+120|7|enter|SelectTrickCard
+121|7|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
+122|7|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
+123|7|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
+124|7|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
+125|8|select_trick_card|SelectTrickCard|skill=1
+126|8|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
+127|8|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
+128|8|send_event|SelectTrickCard|Skill.Movie.End
+129|8|transition|SelectTrickCard|to=SelectGlassPlayer T04
+130|8|enter|SelectGlassPlayer
+131|8|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
+132|8|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
+133|8|camera_mode|SelectGlassPlayer|Near
+134|8|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
+135|8|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
+136|8|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
+137|8|wait|SelectGlassPlayer|Glass.Selected
+138|9|glass_selected|SelectGlassPlayer|slot=0 drink=10
+139|9|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
+140|9|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
+141|9|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=10
+142|9|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
+143|9|transition|SelectGlassPlayer|to=SelectGlassBartender T05
+144|9|enter|SelectGlassBartender
+145|9|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
+146|9|camera_mode|SelectGlassBartender|Near
+147|9|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
+148|9|wait|SelectGlassBartender|Glass.Selected.Fam
+149|10|glass_selected_fam|SelectGlassBartender|slot=1 drink=10
+150|10|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=10
+151|10|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
+152|10|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
+153|10|enter|SelectedGlassBoth
+154|10|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
+155|10|camera_mode|SelectedGlassBoth|Near
+156|10|choreography|SelectedGlassBoth|glass_to_center_timeline
+157|10|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
+158|10|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
+159|10|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
+160|10|pause|SelectedGlassBoth|cheer_launched=true
+161|10|enter|Cheer
+162|10|menu_block|Cheer|bBlocksGameMenu=true
+163|10|script|Cheer|CS_Battle_Cheers sync
+164|10|script_completed|Cheer|CS_Battle_Cheers
+165|10|script|Cheer|CS_Battle_Judge_Start sync
+166|10|script_completed|Cheer|CS_Battle_Judge_Start
+167|10|drink|Cheer|actor=Player drink=10 delta=1 outcome=Safe intoxication=2/14
+168|10|drink|Cheer|actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6
+169|10|overkill|Cheer|player=2/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=4
+170|10|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
+171|10|send_event|Cheer|Glass.ReturnToDeck
+172|10|send_event|Cheer|Drank
+173|10|busted_select|Cheer|isBustedPlayer=false isBustedBartender=false
+174|10|cheer_safe|Cheer|Busted=None K[462] K2_EndAbility -> pop to SelectedGlassBoth
+175|10|resume|SelectedGlassBoth|waiting_for_turn_end=true
+176|11|receive_event|SelectedGlassBoth|Turn.End
+177|11|send_event|SelectedGlassBoth|Turn.End
+178|11|transition|SelectedGlassBoth|to=DrawCard T09
+179|11|enter|DrawCard
+180|11|menu_block|DrawCard|bBlocksGameMenu=true
+181|11|fam_skill_end|DrawCard|bEndsFamSkillOnBegin=true
+182|11|draw_card|DrawCard|count=1 EnterDiscardMode=true
+183|11|hide_hand_cards|DrawCard|K[142] HideHandCards
+184|11|transition|DrawCard|to=SuggestChangeRules T11
+185|11|enter|SuggestChangeRules
+186|11|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
+187|11|reset_fam_rule_gauge|SuggestChangeRules|K[9] @234 fast_path
+188|11|transition|SuggestChangeRules|to=PlayDrinkToBoard T12
+189|11|enter|PlayDrinkToBoard
+190|11|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
+191|11|variable|PlayDrinkToBoard|RerollCost=10
+192|11|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
+193|11|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
+194|11|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
+195|12|action|PlayDrinkToBoard|Accept
+196|12|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
+197|12|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
+198|12|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
+199|12|enter|ShuffleDrinksOnBoard
+200|12|send_event|ShuffleDrinksOnBoard|Shuffle.Start
+201|12|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
+202|12|send_event|ShuffleDrinksOnBoard|Shuffle.End
+203|12|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
+204|12|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
+205|12|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
+206|12|enter|SelectTrickCard
+207|12|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
+208|12|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
+209|12|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
+210|12|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
+211|13|select_trick_card|SelectTrickCard|skill=1
+212|13|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
+213|13|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
+214|13|send_event|SelectTrickCard|Skill.Movie.End
+215|13|transition|SelectTrickCard|to=SelectGlassPlayer T04
+216|13|enter|SelectGlassPlayer
+217|13|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
+218|13|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
+219|13|camera_mode|SelectGlassPlayer|Near
+220|13|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
+221|13|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
+222|13|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
+223|13|wait|SelectGlassPlayer|Glass.Selected
+224|14|glass_selected|SelectGlassPlayer|slot=0 drink=10
+225|14|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
+226|14|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
+227|14|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=10
+228|14|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
+229|14|transition|SelectGlassPlayer|to=SelectGlassBartender T05
+230|14|enter|SelectGlassBartender
+231|14|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
+232|14|camera_mode|SelectGlassBartender|Near
+233|14|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
+234|14|wait|SelectGlassBartender|Glass.Selected.Fam
+235|15|glass_selected_fam|SelectGlassBartender|slot=1 drink=10
+236|15|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=10
+237|15|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
+238|15|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
+239|15|enter|SelectedGlassBoth
+240|15|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
+241|15|camera_mode|SelectedGlassBoth|Near
+242|15|choreography|SelectedGlassBoth|glass_to_center_timeline
+243|15|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
+244|15|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
+245|15|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
+246|15|pause|SelectedGlassBoth|cheer_launched=true
+247|15|enter|Cheer
+248|15|menu_block|Cheer|bBlocksGameMenu=true
+249|15|script|Cheer|CS_Battle_Cheers sync
+250|15|script_completed|Cheer|CS_Battle_Cheers
+251|15|script|Cheer|CS_Battle_Judge_Start sync
+252|15|script_completed|Cheer|CS_Battle_Judge_Start
+253|15|drink|Cheer|actor=Player drink=10 delta=1 outcome=Safe intoxication=3/14
+254|15|drink|Cheer|actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6
+255|15|overkill|Cheer|player=3/14 fam=3/6 excess=0 margin=10 overkill=false alcohol_score=6
+256|15|fam_rule_gauge|Cheer|progress=1 trigger_due=false forced_next_turn=false
+257|15|send_event|Cheer|Glass.ReturnToDeck
+258|15|send_event|Cheer|Drank
+259|15|busted_select|Cheer|isBustedPlayer=false isBustedBartender=false
+260|15|cheer_safe|Cheer|Busted=None K[462] K2_EndAbility -> pop to SelectedGlassBoth
+261|15|resume|SelectedGlassBoth|waiting_for_turn_end=true
+262|16|receive_event|SelectedGlassBoth|Turn.End
+263|16|send_event|SelectedGlassBoth|Turn.End
+264|16|transition|SelectedGlassBoth|to=DrawCard T09
+265|16|enter|DrawCard
+266|16|menu_block|DrawCard|bBlocksGameMenu=true
+267|16|fam_skill_end|DrawCard|bEndsFamSkillOnBegin=true
+268|16|draw_card|DrawCard|count=1 EnterDiscardMode=true
+269|16|hide_hand_cards|DrawCard|K[142] HideHandCards
+270|16|transition|DrawCard|to=SuggestChangeRules T11
+271|16|enter|SuggestChangeRules
+272|16|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
+273|16|play_sequence|SuggestChangeRules|Fam_Idle (PlayFamAnimaiton)
+274|16|select_random_fam_skill|SuggestChangeRules|rule=1
+275|16|script|SuggestChangeRules|CS_Battle_FamRule_CutIn async
+276|16|script_completed|SuggestChangeRules|CS_Battle_FamRule_CutIn
+277|16|script|SuggestChangeRules|CS_Battle_FamRule_Suggest sync
+278|16|script_completed|SuggestChangeRules|CS_Battle_FamRule_Suggest
+279|16|fam_rule_activated|SuggestChangeRules|rule=1 fam_intoxication=3
+280|16|reset_fam_rule_gauge|SuggestChangeRules|after_pay_or_reject (host assumption; K[9] only proven on T12)
+281|16|add_current_turn|SuggestChangeRules|current_turn=1
+282|16|send_event|SuggestChangeRules|CoolOff.Finish
+283|16|transition|SuggestChangeRules|to=PlayDrinkToBoard T13
+284|16|enter|PlayDrinkToBoard
+285|16|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
+286|16|variable|PlayDrinkToBoard|RerollCost=10
+287|16|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
+288|16|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
+289|16|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
+290|17|action|PlayDrinkToBoard|Accept
+291|17|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
+292|17|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
+293|17|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
+294|17|enter|ShuffleDrinksOnBoard
+295|17|send_event|ShuffleDrinksOnBoard|Shuffle.Start
+296|17|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=0 glasses=3
+297|17|send_event|ShuffleDrinksOnBoard|Shuffle.End
+298|17|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
+299|17|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
+300|17|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
+301|17|enter|SelectTrickCard
+302|17|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
+303|17|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
+304|17|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
+305|17|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
+306|18|select_trick_card|SelectTrickCard|skill=1
+307|18|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
+308|18|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
+309|18|send_event|SelectTrickCard|Skill.Movie.End
+310|18|transition|SelectTrickCard|to=SelectGlassPlayer T04
+311|18|enter|SelectGlassPlayer
+312|18|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
+313|18|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
+314|18|camera_mode|SelectGlassPlayer|Near
+315|18|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
+316|18|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
+317|18|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
+318|18|wait|SelectGlassPlayer|Glass.Selected
+319|19|glass_selected|SelectGlassPlayer|slot=0 drink=10
+320|19|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
+321|19|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
+322|19|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=10
+323|19|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
+324|19|transition|SelectGlassPlayer|to=SelectGlassBartender T05
+325|19|enter|SelectGlassBartender
+326|19|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
+327|19|camera_mode|SelectGlassBartender|Near
+328|19|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
+329|19|wait|SelectGlassBartender|Glass.Selected.Fam
+330|20|glass_selected_fam|SelectGlassBartender|slot=1 drink=40
+331|20|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=40
+332|20|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
+333|20|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
+334|20|enter|SelectedGlassBoth
+335|20|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
+336|20|camera_mode|SelectedGlassBoth|Near
+337|20|choreography|SelectedGlassBoth|glass_to_center_timeline
+338|20|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
+339|20|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
+340|20|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
+341|20|pause|SelectedGlassBoth|cheer_launched=true
+342|20|enter|Cheer
+343|20|menu_block|Cheer|bBlocksGameMenu=true
+344|20|script|Cheer|CS_Battle_Cheers sync
+345|20|script_completed|Cheer|CS_Battle_Cheers
+346|20|script|Cheer|CS_Battle_Judge_Start sync
+347|20|script_completed|Cheer|CS_Battle_Judge_Start
+348|20|drink|Cheer|actor=Player drink=10 delta=2 outcome=Safe intoxication=2/14
+349|20|drink|Cheer|actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6
+350|20|overkill|Cheer|player=2/14 fam=118/6 excess=112 margin=10 overkill=true alcohol_score=120
+351|20|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
+352|20|send_event|Cheer|Glass.ReturnToDeck
+353|20|send_event|Cheer|Drank
+354|20|busted_select|Cheer|isBustedPlayer=false isBustedBartender=true
+355|20|transition|Cheer|to=BustBartender T21 (K2Node_Select Busted)
+356|20|enter|BustBartender
+357|20|achievement_stat|BustBartender|FAM_WIN
+358|20|tag|BustBartender|Bacchus.MainGame.Camera.Mode.Near
+359|20|camera_mode|BustBartender|Near
+360|20|script|BustBartender|CS_EVENT_010_00 async
+361|20|script_completed|BustBartender|CS_EVENT_010_00
+362|20|script|BustBartender|CS_Battle_Win sync
+363|20|script_completed|BustBartender|CS_Battle_Win
+364|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved=
+365|20|add_coin|BustBartender|amount=1600 coin=0->1600
+366|20|mark_fam_won|BustBartender|fam_won=true
+367|20|send_event|BustBartender|Turn.End
+368|20|transition|BustBartender|to=ChoiseSkillItem T26
+369|20|enter|ChoiseSkillItem
+370|20|setup_skill_item_options|ChoiseSkillItem|SelectSkillCard
+371|20|start_select_skill_item|ChoiseSkillItem|TotalTP==0 -> SetTotalTP=1 Start
+372|20|wait|ChoiseSkillItem|SkillItem.Hovered|SkillItem.Selected
+373|21|hover_skill_item|ChoiseSkillItem|skill=1
+374|22|select_skill_item|ChoiseSkillItem|skill=1
+375|22|activate_skill|ChoiseSkillItem|skill=1 ActiveSkills=true
+376|22|transition|ChoiseSkillItem|to=SuggestChangeRules T14 K[124] loop_exit
+377|22|enter|SuggestChangeRules
+378|22|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
+379|22|reset_fam_rule_gauge|SuggestChangeRules|K[9] @234 fast_path
+380|22|transition|SuggestChangeRules|to=PlayDrinkToBoard T12
+381|22|enter|PlayDrinkToBoard
+382|22|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
+383|22|variable|PlayDrinkToBoard|RerollCost=10
+384|22|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
+385|22|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
+386|22|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
+387|23|action|PlayDrinkToBoard|Accept
+388|23|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
+389|23|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
+390|23|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
+391|23|enter|ShuffleDrinksOnBoard
+392|23|send_event|ShuffleDrinksOnBoard|Shuffle.Start
+393|23|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=1 glasses=3
+394|23|send_event|ShuffleDrinksOnBoard|Shuffle.End
+395|23|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
+396|23|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
+397|23|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
+398|23|enter|SelectTrickCard
+399|23|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
+400|23|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
+401|23|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
+402|23|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
+403|24|select_trick_card|SelectTrickCard|skill=1
+404|24|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
+405|24|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
+406|24|send_event|SelectTrickCard|Skill.Movie.End
+407|24|transition|SelectTrickCard|to=SelectGlassPlayer T04
+408|24|enter|SelectGlassPlayer
+409|24|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
+410|24|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
+411|24|camera_mode|SelectGlassPlayer|Near
+412|24|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
+413|24|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
+414|24|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
+415|24|wait|SelectGlassPlayer|Glass.Selected
+416|25|glass_selected|SelectGlassPlayer|slot=0 drink=40
+417|25|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
+418|25|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
+419|25|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=40
+420|25|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
+421|25|transition|SelectGlassPlayer|to=SelectGlassBartender T05
+422|25|enter|SelectGlassBartender
+423|25|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
+424|25|camera_mode|SelectGlassBartender|Near
+425|25|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
+426|25|wait|SelectGlassBartender|Glass.Selected.Fam
+427|26|glass_selected_fam|SelectGlassBartender|slot=1 drink=10
+428|26|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=10
+429|26|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
+430|26|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
+431|26|enter|SelectedGlassBoth
+432|26|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
+433|26|camera_mode|SelectedGlassBoth|Near
+434|26|choreography|SelectedGlassBoth|glass_to_center_timeline
+435|26|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
+436|26|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
+437|26|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
+438|26|pause|SelectedGlassBoth|cheer_launched=true
+439|26|enter|Cheer
+440|26|menu_block|Cheer|bBlocksGameMenu=true
+441|26|script|Cheer|CS_Battle_Cheers sync
+442|26|script_completed|Cheer|CS_Battle_Cheers
+443|26|script|Cheer|CS_Battle_Judge_Start sync
+444|26|script_completed|Cheer|CS_Battle_Judge_Start
+445|26|drink|Cheer|actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14
+446|26|drink|Cheer|actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6
+447|26|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120
+448|26|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
+449|26|send_event|Cheer|Glass.ReturnToDeck
+450|26|send_event|Cheer|Drank
+451|26|busted_select|Cheer|isBustedPlayer=true isBustedBartender=false
+452|26|transition|Cheer|to=BustPlayer T20 (K2Node_Select Busted)
+453|26|enter|BustPlayer
+454|26|achievement_stat|BustPlayer|FAM_LOSE
+455|26|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
+456|26|camera_mode|BustPlayer|Near
+457|26|lp_check|BustPlayer|GetLP=1 EqualEqual_IntInt(0)=false
+458|26|script|BustPlayer|CS_Battle_Lose async
+459|26|script_completed|BustPlayer|CS_Battle_Lose
+460|26|bust_coin_flip_result|BustPlayer|CoinFlipResult=true
+461|26|shuffle|BustPlayer|Shuffle(false)@3965
+462|26|restart_glasses|BustPlayer|RestartGlassLoop@2504
+463|26|send_event|BustPlayer|Turn.End
+464|26|transition|BustPlayer|to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End
+465|26|enter|ChoiseSkillItem
+466|26|setup_skill_item_options|ChoiseSkillItem|SelectSkillCard
+467|26|wait|ChoiseSkillItem|SkillItem.Hovered|SkillItem.Selected
+468|27|break_skill_select|ChoiseSkillItem|K[129] break_path
+469|27|transition|ChoiseSkillItem|to=SuggestChangeRules T14 K[129] break_path
+470|27|enter|SuggestChangeRules
+471|27|tag|SuggestChangeRules|Bacchus.MainGame.State.SuggestChangeRules
+472|27|reset_fam_rule_gauge|SuggestChangeRules|K[9] @234 fast_path
+473|27|transition|SuggestChangeRules|to=PlayDrinkToBoard T12
+474|27|enter|PlayDrinkToBoard
+475|27|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard
+476|27|variable|PlayDrinkToBoard|RerollCost=10
+477|27|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
+478|27|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
+479|27|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll
+480|28|action|PlayDrinkToBoard|Accept
+481|28|script|PlayDrinkToBoard|CS_Battle_Bottle_Confirm sync
+482|28|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Confirm
+483|28|transition|PlayDrinkToBoard|to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true
+484|28|enter|ShuffleDrinksOnBoard
+485|28|send_event|ShuffleDrinksOnBoard|Shuffle.Start
+486|28|setup_drink_deck|ShuffleDrinksOnBoard|ok=true pattern=0 glasses=3
+487|28|send_event|ShuffleDrinksOnBoard|Shuffle.End
+488|28|sequence|ShuffleDrinksOnBoard|LS_GlassShuffle
+489|28|activate_on_director|ShuffleDrinksOnBoard|GA_MainGameState_SelectTrickCard_C
+490|28|transition|ShuffleDrinksOnBoard|to=SelectTrickCard T03
+491|28|enter|SelectTrickCard
+492|28|tag|SelectTrickCard|Bacchus.MainGame.State.SelectTrickCard
+493|28|script|SelectTrickCard|CS_Battle_Trick_Wait_Select sync
+494|28|script_completed|SelectTrickCard|CS_Battle_Trick_Wait_Select
+495|28|wait|SelectTrickCard|trick_card_select SkillItem.Selected|Menu.Confirm
+496|29|select_trick_card|SelectTrickCard|skill=1
+497|29|script|SelectTrickCard|CS_Battle_Trick_Select_End sync
+498|29|script_completed|SelectTrickCard|CS_Battle_Trick_Select_End
+499|29|send_event|SelectTrickCard|Skill.Movie.End
+500|29|transition|SelectTrickCard|to=SelectGlassPlayer T04
+501|29|enter|SelectGlassPlayer
+502|29|tag|SelectGlassPlayer|Bacchus.MainGame.State.PlayerSelectGlass
+503|29|tag|SelectGlassPlayer|Bacchus.MainGame.Camera.Mode.Near
+504|29|camera_mode|SelectGlassPlayer|Near
+505|29|script|SelectGlassPlayer|CS_Battle_Glass_Wait_Select sync
+506|29|script_completed|SelectGlassPlayer|CS_Battle_Glass_Wait_Select
+507|29|activate_ability|SelectGlassPlayer|GA_Fam_WaitPlayerAction
+508|29|wait|SelectGlassPlayer|Glass.Selected
+509|30|glass_selected|SelectGlassPlayer|slot=0 drink=40
+510|30|script|SelectGlassPlayer|CS_Battle_Glass_Selected sync
+511|30|script_completed|SelectGlassPlayer|CS_Battle_Glass_Selected
+512|30|send_event|SelectGlassPlayer|Glass.Selected slot=0 drink=40
+513|30|tag_check|SelectGlassPlayer|HasGameplayTag(Twice.Player)@1753=false Skip.Player=false
+514|30|transition|SelectGlassPlayer|to=SelectGlassBartender T05
+515|30|enter|SelectGlassBartender
+516|30|tag|SelectGlassBartender|Bacchus.MainGame.Camera.Mode.Near
+517|30|camera_mode|SelectGlassBartender|Near
+518|30|activate_ability|SelectGlassBartender|GA_Fam_SelectGlass
+519|30|wait|SelectGlassBartender|Glass.Selected.Fam
+520|31|glass_selected_fam|SelectGlassBartender|slot=1 drink=10
+521|31|send_event|SelectGlassBartender|Glass.Selected.Fam slot=1 drink=10
+522|31|tag_check|SelectGlassBartender|Skip.Player@1975=false IsSelectedByPlayerAndBartender=true
+523|31|transition|SelectGlassBartender|to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true
+524|31|enter|SelectedGlassBoth
+525|31|tag|SelectedGlassBoth|Bacchus.MainGame.Camera.Mode.Near
+526|31|camera_mode|SelectedGlassBoth|Near
+527|31|choreography|SelectedGlassBoth|glass_to_center_timeline
+528|31|wait_delay|SelectedGlassBoth|0.2 -> OnFinish_1A2F@3213
+529|31|transition|SelectedGlassBoth|to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)
+530|31|wait|SelectedGlassBoth|Turn.End (K[12] @219; source unresolved Q3)
+531|31|pause|SelectedGlassBoth|cheer_launched=true
+532|31|enter|Cheer
+533|31|menu_block|Cheer|bBlocksGameMenu=true
+534|31|script|Cheer|CS_Battle_Cheers sync
+535|31|script_completed|Cheer|CS_Battle_Cheers
+536|31|script|Cheer|CS_Battle_Judge_Start sync
+537|31|script_completed|Cheer|CS_Battle_Judge_Start
+538|31|drink|Cheer|actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14
+539|31|drink|Cheer|actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6
+540|31|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120
+541|31|fam_rule_gauge|Cheer|progress=2 trigger_due=false forced_next_turn=false
+542|31|send_event|Cheer|Glass.ReturnToDeck
+543|31|send_event|Cheer|Drank
+544|31|busted_select|Cheer|isBustedPlayer=true isBustedBartender=false
+545|31|transition|Cheer|to=BustPlayer T20 (K2Node_Select Busted)
+546|31|enter|BustPlayer
+547|31|achievement_stat|BustPlayer|FAM_LOSE
+548|31|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
+549|31|camera_mode|BustPlayer|Near
+550|31|lp_check|BustPlayer|GetLP=0 EqualEqual_IntInt(0)=true
+551|31|script|BustPlayer|CS_EVENT_020_00 async
+552|31|script_completed|BustPlayer|CS_EVENT_020_00
+553|31|transition|BustPlayer|to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)
+554|31|enter|GameOver
+555|31|script|GameOver|CS_Battle_GameOver async
+556|31|script_completed|GameOver|CS_Battle_GameOver
+557|31|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
+558|31|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
+559|31|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+560|31|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
+561|31|async_save_data|GameOver|K[32] AsyncSaveData
+562|32|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000
+563|32|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+564|32|async_save_data|GameOver|K[42] @1324 AsyncSaveData
+565|32|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
+566|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
 ticks=32
 states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
-hash=be9a6e1aeb039f74
+hash=1f78bbcd77032a08

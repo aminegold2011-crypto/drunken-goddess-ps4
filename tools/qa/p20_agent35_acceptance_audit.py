@@ -445,10 +445,13 @@ def p86_scoring_audit(repo_root: Path, trace_audit, records):
 
     origin/agent-5/p86 @3249452b removed the synthetic U08 victory coin hook
     (host policy 100 coins) and moved scoring_ui to the recovered p07 U08
-    defaults: level-1 status rows = 4 and victory_coin base=0 coins=0
-    resolved=true unresolved='' for the r15 scenario.  A candidate based on an
-    older gameplay/scoring_ui snapshot still emits base=100/coins=200 and
-    status_rows>=6 (pre-p86 synthetic adapters).
+    defaults: level-1 status rows = 4. With fix12 P03-C overkill wiring the
+    recovered p07 U08 CalcVictoryCoinReward sees the real turn-4 round state
+    (Fam 118/6 => excess 112 >= margin 10, alcohol score 120, rule 1 x2) and
+    emits victory_coin base=800 coins=1600 resolved=true unresolved='' for the
+    r15 scenario (pre-fix zero-context was base=0 coins=0). A candidate based on
+    an older gameplay/scoring_ui snapshot still emits base=100/coins=200 with
+    unresolved=U08 and status_rows>=6 (pre-p86 synthetic adapters).
     """
     session_path = repo_root / "src" / "gameplay" / "main_game_session.cpp"
     session_text = read_text(session_path)
@@ -491,8 +494,8 @@ def p86_scoring_audit(repo_root: Path, trace_audit, records):
         "expected_post_p86": {
             "synthetic_hook": False,
             "status_rows": 4,
-            "victory_coin": "base=0 coins=0 resolved=true unresolved=",
-            "reference": "origin/agent-5/p86 @3249452b (p07 U08 recovered default)",
+            "victory_coin": "base=800 coins=1600 resolved=true unresolved=",
+            "reference": "origin/agent-5/p86 @3249452b (p07 U08 recovered default) + fix12 P03-C overkill wiring (Fam excess 112, alcohol score 120, rule 1 x2)",
         },
     }
 
@@ -1002,8 +1005,9 @@ def build_report(repo_root: Path, binary: Path, run_info, trace_path: Path, tmp_
                       "(return 100) and scoring_ui still expects status_rows>=6. The trace "
                       "records victory_coin base=100 coins=200 unresolved=U08 and "
                       "result_status_rows=6; post-p86 (origin/agent-5/p86 @3249452b, p07 U08 "
-                      "recovered default) expects base=0 coins=0 resolved=true unresolved='' "
-                      "and status_rows=4. Merge origin/agent-5/p86 before publishing.",
+                      "recovered default) expects resolved=true unresolved='' and status_rows=4; "
+                      "with fix12 P03-C overkill wiring the r15 turn-4 Fam bust yields "
+                      "base=800 coins=1600. Merge origin/agent-5/p86 and fix12 P03-C before publishing.",
             "static": {
                 "synthetic_u08_coin_hook_present": p86_audit["synthetic_u08_coin_hook_present"],
                 "old_status_rows_pin_present": p86_audit["old_status_rows_pin_present"],

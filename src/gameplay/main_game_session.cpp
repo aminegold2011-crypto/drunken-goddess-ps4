@@ -1690,6 +1690,28 @@ public:
                        " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
                        std::to_string(ctx.fam_alcohol_max));
 
+        // p07 U08/U10 (P03-C): recovered IsFamOverkill 0x144df26b0 /
+        // GetExcessAlcohol 0x144daa4d0 feed the next victory-coin calculation
+        // (CalcVictoryCoinReward 0x144ded2b0 sums player+Fam alcohol and adds
+        // Rule.OverkillCoinPerAlcohol (+0xf0, CDO 5) * Fam excess when the Fam
+        // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)).
+        const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(
+            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
+        ctx.overkill_excess = overkill.overkill ? overkill.excess : 0;
+        ctx.battle_alcohol_score = ctx.player_intoxication + ctx.fam_intoxication;
+        ctx.record("overkill", name(), sm.tick_index(),
+                   "player=" + std::to_string(ctx.player_intoxication) + "/" +
+                       std::to_string(ctx.player_alcohol_max) +
+                       " fam=" + std::to_string(ctx.fam_intoxication) + "/" +
+                       std::to_string(ctx.fam_alcohol_max) +
+                       " excess=" + std::to_string(overkill.excess) +
+                       " margin=" + std::to_string(overkill.reference_margin) +
+                       " overkill=" + bool_text(overkill.overkill) +
+                       " alcohol_score=" + std::to_string(ctx.battle_alcohol_score));
+        if (ctx.policies.on_overkill_evaluated) {
+            ctx.policies.on_overkill_evaluated(ctx);
+        }
+
         // p15/p71 recovered bar::advance_fam_rule_gauge (AddFamRuleGauge
         // 0x144deb110 / clamp 0x144df71f0 / max 3) preserves the
         // RuleHooks::fam_rule_trigger hook.
@@ -2404,10 +2426,11 @@ private:
 
 } // namespace
 
-ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed, SessionPolicies policies) {
     using namespace session_events;
 
     SessionDependencies deps;
+    deps.policies = std::move(policies);
     auto progress = std::make_shared<MemoryProgressService>();
     progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
     deps.progress = progress;
@@ -2420,9 +2443,10 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed) {
     // U01 strong/weak classification is recovered (Alcohol >= 4); no hook needed.
     // p86: no host coin override hook. BustBartender uses the recovered
     // p07 U08 CalcVictoryCoinReward default (evaluate_victory_coin_reward,
-    // level multiplier 2, overkill +5/excess); the scenario context carries
-    // zero battle alcohol / overkill, so the recovered reward is deterministic
-    // and resolved=true without a host-invented coin base.
+    // level multiplier 2, overkill +5/excess). P03-C wires Cheer's recovered
+    // overkill/alcohol-score evaluation into ctx, so the turn-4 BustBartender
+    // reward comes from real round state (Fam 118/6 => excess 112 >= margin 10,
+    // alcohol score 120) instead of a host-invented coin base.
     // Host policy for the unresolved T12/T13 predicate: suggest a Fam rule
     // change (T13 main path) on every third completed Cheer, fast path (T12)
     // otherwise. See default_session_policies() for the ResetFamRuleGauge note.

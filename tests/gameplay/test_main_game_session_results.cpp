@@ -765,51 +765,167 @@ DG_TEST(r15_pause_menu_block_and_open) {
 }
 
 DG_TEST(p86_recovered_victory_coin_default_in_session) {
-    // No ScoringHooks override: BustBartender uses the recovered p07 U08
-    // CalcVictoryCoinReward default through scoring::evaluate_victory_coin_reward.
+    // No ScoringHooks override: Cheer computes the recovered g02/p07 overkill
+    // and battle alcohol score from real drink state, and BustBartender uses
+    // the recovered p07 U08 CalcVictoryCoinReward default through
+    // scoring::evaluate_victory_coin_reward.
     {
-        // 20 alcohol, excess 12 >= margin 10: base = 2*20 + 5*12 = 100.
-        // Rule 1 (MultiplyCostCoin x2) and Miser soul (x2) -> 400.
+        // P03-C wired path: rule 1 (MultiplyCostCoin x2) + Miser soul (x2).
+        // Post-drink Fam 118/6 => excess 112 >= margin 10, player 2/14 =>
+        // alcohol score 120; base = 2*120 + 5*112 = 800; x2 x2 -> 3200.
         Rig rig;
         rig.progress->set_coin(5);
-        rig.ctx().battle_alcohol_score = 20;
-        rig.ctx().overkill_excess = 12;
         rig.ctx().active_fam_rule_id = 1;
         rig.ctx().has_miser_soul = true;
         rig.ctx().player_intoxication = 0;
-        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_alcohol_max = 14;
+        rig.ctx().fam_intoxication = 100;
+        rig.ctx().fam_alcohol_max = 6;
         rig.ctx().player_drink_id = 10;
         rig.ctx().fam_drink_id = 40;
         rig.enter(StateIndex::Cheer);
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        DG_CHECK_EQ(ctx.overkill_excess, 112);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 120);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "excess=112 margin=10 overkill=true alcohol_score=120"));
         DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
-                           "base=100 coins=400 resolved=true"));
+                           "base=800 coins=3200 resolved=true"));
         DG_CHECK(trace_has(ctx, "add_coin", "BustBartender",
-                           "amount=400 coin=5->405"));
-        DG_CHECK_EQ(rig.progress->coin(), 405);
-        DG_CHECK_EQ(ctx.last_coin_delta, 400);
+                           "amount=3200 coin=5->3205"));
+        DG_CHECK_EQ(rig.progress->coin(), 3205);
+        DG_CHECK_EQ(ctx.last_coin_delta, 3200);
         DG_CHECK(ctx.last_fam_busted);
     }
     {
-        // 20 alcohol, excess 3 < margin 10: base = 2*20 = 40; no rule/miser.
+        // Fam bust with overflow 5 below the margin 10: overkill=false and
+        // overkill_excess=0; alcohol score 12 => base = 2*12 = 24; no rule/miser.
         Rig rig;
         rig.progress->set_coin(0);
-        rig.ctx().battle_alcohol_score = 20;
-        rig.ctx().overkill_excess = 3;
         rig.ctx().active_fam_rule_id = 0;
         rig.ctx().has_miser_soul = false;
         rig.ctx().player_intoxication = 0;
-        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_alcohol_max = 14;
+        rig.ctx().fam_intoxication = 10;
+        rig.ctx().fam_alcohol_max = 6;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 10;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 12);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "fam=11/6 excess=5 margin=10 overkill=false alcohol_score=12"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
+                           "base=24 coins=24 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBartender",
+                           "amount=24 coin=0->24"));
+        DG_CHECK_EQ(rig.progress->coin(), 24);
+        DG_CHECK_EQ(ctx.last_coin_delta, 24);
+        DG_CHECK(ctx.last_fam_busted);
+    }
+}
+
+DG_TEST(fix12_cheer_overkill_wiring_states_hooks_and_observer) {
+    // Safe round: overkill is evaluated every Cheer even when nobody busts.
+    {
+        Rig rig;
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().player_alcohol_max = 14;
+        rig.ctx().fam_intoxication = 0;
+        rig.ctx().fam_alcohol_max = 6;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 10;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), std::size_t(0)); // pop (no overlay below in this rig)
+        DG_CHECK(trace_has(ctx, "cheer_safe", "Cheer", "Busted=None"));
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 2);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=1/14 fam=1/6 excess=0 margin=10 overkill=false "
+                           "alcohol_score=2"));
+        DG_CHECK(!trace_has(ctx, "victory_coin", "BustBartender"));
+    }
+    // ScoringHooks.overkill_predicate overrides the recovered predicate: false
+    // suppresses the overkill bonus even with real excess 112, true accepts a
+    // below-margin excess 5 for ctx.overkill_excess (the coin calculator then
+    // still applies its own recovered margin check).
+    {
+        SessionDependencies deps;
+        deps.scoring_hooks.overkill_predicate = [](int, int, bool) { return false; };
+        Rig rig(std::move(deps));
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().player_alcohol_max = 14;
+        rig.ctx().fam_intoxication = 100;
+        rig.ctx().fam_alcohol_max = 6;
         rig.ctx().player_drink_id = 10;
         rig.ctx().fam_drink_id = 40;
         rig.enter(StateIndex::Cheer);
         const SessionContext& ctx = rig.ctx();
+        // Rule 0: player drink 10 -> 1/14, fam drink 40 -> 109/6, excess 103.
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 110);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=1/14 fam=109/6 excess=103 margin=10 overkill=false "
+                           "alcohol_score=110"));
         DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
-                           "base=40 coins=40 resolved=true"));
-        DG_CHECK(trace_has(ctx, "add_coin", "BustBartender",
-                           "amount=40 coin=0->40"));
-        DG_CHECK_EQ(rig.progress->coin(), 40);
-        DG_CHECK_EQ(ctx.last_coin_delta, 40);
+                           "base=220 coins=220 resolved=true"));
+        DG_CHECK_EQ(rig.progress->coin(), 220);
+    }
+    {
+        SessionDependencies deps;
+        deps.scoring_hooks.overkill_predicate = [](int, int, bool) { return true; };
+        Rig rig(std::move(deps));
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().player_alcohol_max = 14;
+        rig.ctx().fam_intoxication = 10;
+        rig.ctx().fam_alcohol_max = 6;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 10;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(ctx.overkill_excess, 5);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "fam=11/6 excess=5 margin=10 overkill=true alcohol_score=12"));
+        // excess 5 < recovered margin 10: CalcVictoryCoinReward adds no bonus.
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
+                           "base=24 coins=24 resolved=true"));
+    }
+    // Observer sees the post-drink state after the trace record is emitted.
+    {
+        int calls = 0;
+        int seen_overkill_excess = -1;
+        int seen_alcohol_score = -1;
+        bool record_present = false;
+        SessionDependencies deps;
+        deps.policies.on_overkill_evaluated =
+            [&](const SessionContext& ctx) {
+                ++calls;
+                seen_overkill_excess = ctx.overkill_excess;
+                seen_alcohol_score = ctx.battle_alcohol_score;
+                record_present = trace_has(ctx, "overkill", "Cheer", "overkill=");
+            };
+        Rig rig(std::move(deps));
+        rig.ctx().active_fam_rule_id = 1;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().player_alcohol_max = 14;
+        rig.ctx().fam_intoxication = 100;
+        rig.ctx().fam_alcohol_max = 6;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        DG_CHECK_EQ(calls, 1);
+        DG_CHECK_EQ(seen_overkill_excess, 112);
+        DG_CHECK_EQ(seen_alcohol_score, 120);
+        DG_CHECK(record_present);
     }
 }

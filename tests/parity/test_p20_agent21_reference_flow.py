@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 559,
+                "entries": 566,
                 "ticks": 32,
                 "visited_states": 15,
-                "trace_hash": "f142f4eacaa64e57",
+                "trace_hash": "1f78bbcd77032a08",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 559)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 566)
         self.assertEqual(
             metrics["search"],
             {
@@ -307,7 +307,9 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         sha, size = rr.sha256_file(slot_path)
         self.assertEqual(sha, metrics["save_sha256"])
         self.assertEqual(size, metrics["save_size"])
-        self.assertEqual(size, 4250)
+        # p73 merged recovered GVAS BCS_SaveGame slot serializer (was 4250 B
+        # DGRS payload before the p20/p73 merge).
+        self.assertEqual(size, 3464)
         saves = [r for r in self.body() if r["type"] == "save" and r["action"] == "save" and r["slot"] == "2"]
         loads = [r for r in self.body() if r["type"] == "save" and r["action"] == "load" and r["slot"] == "2"]
         self.assertEqual(len(saves), 1)
@@ -316,8 +318,10 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 588)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 590)
+        # Local ticks +7 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
+        # in the bar_round step stream and one extra p16 search-level event.
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 595)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 597)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)

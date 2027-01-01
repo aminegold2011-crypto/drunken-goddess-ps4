@@ -416,6 +416,47 @@ TEST_CASE("event_router.concrete_approve_level_advance") {
   CHECK_EQ(level3.profile.game_level, 4);
 }
 
+TEST_CASE("event_router.runtime_gameplay_apply_battle_overkill") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state = er::make_runtime_state(&catalog);
+  er::EventRouter router;
+  er::RuntimeGameplayService& gameplay =
+      router.bind_runtime_services(state, &catalog);
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+
+  // P07 U08/U10 recovered margin: Rule+0xec CDO = 10. Fam 60/50 => excess 10
+  // (>= margin) sets BCS_ChobiCondition_FamOverkill true.
+  CHECK(gameplay.apply_battle_overkill(60, 50));
+  CHECK(state.battle.fam_overkill);
+  CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
+
+  // Excess 9 < margin 10 clears the condition again.
+  CHECK(!gameplay.apply_battle_overkill(59, 50));
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+
+  // ScoringHooks.overkill_predicate overrides the recovered predicate.
+  dg::gameplay::scoring::ScoringHooks suppress;
+  suppress.overkill_predicate = [](int, int, bool) { return false; };
+  CHECK(!gameplay.apply_battle_overkill(100, 50, suppress));
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  dg::gameplay::scoring::ScoringHooks accept;
+  accept.overkill_predicate = [](int, int, bool) { return true; };
+  CHECK(gameplay.apply_battle_overkill(51, 50, accept));
+  CHECK(eval(state, "BCS_ChobiCondition_FamOverkill"));
+
+  // apply_battle_start_bonus (decoded typed gameplay event) resets fam_overkill.
+  // The service method itself is not a routed VM event: applied() only holds
+  // the dispatched apply_battle_start_bonus entry, never the overkill updates.
+  CHECK(router.dispatch(make_event("apply_battle_start_bonus")) ==
+        er::RouteCategory::Gameplay);
+  CHECK(!state.battle.fam_overkill);
+  CHECK(!eval(state, "BCS_ChobiCondition_FamOverkill"));
+  CHECK_EQ(gameplay.applied().size(), std::size_t(1));
+  CHECK_EQ(gameplay.applied()[0], std::string("apply_battle_start_bonus"));
+}
+
 TEST_CASE("event_router.runtime_services_save_round_trip") {
   const gsearch::Catalog& catalog = gsearch::default_catalog();
   er::RuntimeState state = er::make_runtime_state(&catalog);
