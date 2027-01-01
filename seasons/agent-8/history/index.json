@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-8",
   "branch": "agent-8/session-log",
-  "latest": "20270101T120232Z-sesd2ef5",
-  "updated_at": "2027-01-01T12:02:34Z",
+  "latest": "20270101T123102Z-sesd2edc",
+  "updated_at": "2027-01-01T12:31:04Z",
   "seasons": [
     {
       "id": "20261231T134205Z-sesd33aa",
@@ -270,6 +270,20 @@
       "json": "history/20270101T120232Z-sesd2ef5.json",
       "md_bytes": 638803,
       "json_bytes": 687532
+    },
+    {
+      "id": "20270101T123102Z-sesd2edc",
+      "archived_at": "2027-01-01T12:31:02Z",
+      "session_id": "ses_d2edcd892ffeKkKGL3sukFNd7b",
+      "title": "Agent-8 tam18 wave-3 errors",
+      "reason": "free_limit_replace",
+      "run_id": "53131859057",
+      "session_updated": "2027-01-01T12:30:57Z",
+      "message_count": 106,
+      "md": "history/20270101T123102Z-sesd2edc.md",
+      "json": "history/20270101T123102Z-sesd2edc.json",
+      "md_bytes": 724665,
+      "json_bytes": 778121
     }
   ]
 }
