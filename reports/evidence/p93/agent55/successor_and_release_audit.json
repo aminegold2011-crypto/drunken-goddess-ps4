@@ -1,0 +1,497 @@
+{
+  "schema": "dgps4.p93.agent55.successor-and-release-audit/1",
+  "agent": "agent-55",
+  "task": "p93",
+  "role": "helper",
+  "generated_utc": "2027-01-01T01:25:00Z",
+  "scope": [
+    "fail-closed audit of agent-19 successor PKG candidates on agent-45 (515bfc8f p16-only, 961a4c82 p16+OpenH264)",
+    "independent truth audit of the published ps4-fake-pkg-v2.1 tag/release and its 8 GitHub assets",
+    "ELF diff + original shipping-exe U10 gate comparison",
+    "OpenH264 archive/symbol/wiring + movie manifest capability audit"
+  ],
+  "labels": {
+    "confirmed": "observed directly by command/output listed under commands or by repo blob read at pinned commit",
+    "hypothesis": "not claimed below unless marked",
+    "pending": "PS4 console/hardware behavior was not tested"
+  },
+  "published_release": {
+    "tag": "ps4-fake-pkg-v2.1",
+    "tag_target_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "branch_head_origin_agent-51_p93": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "branch_head_delta_vs_tag": "+27/-3 lines only in reports/tasks/p93.md (gap #4 repo default manifest stale)",
+    "release_name": "Drunken Goddess Reflux PS4 fake PKG v2.1 - final single-file",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2027-01-01T01:00:42Z",
+    "body_chars": 6444,
+    "official_download": "https://gofile.io/d/mIkbc6ge",
+    "official_file_id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+    "official_content_code": "EEzPvoWF",
+    "superseded_interim_retired": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg (https://gofile.io/d/izfkEH6A, 2783248384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191)",
+    "canonical_artifact": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "md5": "2ff15c6578807a96f54cb398f18ca41a",
+      "magic": "7f434e54",
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "elf_bytes": 8561560,
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "eboot_bytes": 6904240,
+      "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "oelf_bytes": 8797320,
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "prepared_movies_manifest_bytes": 292017,
+      "shader_manifest_sha256": "8cfd506e",
+      "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "bundle_label": "bundle-uniform720-v2",
+      "bundle_packs": 10,
+      "bundle_entries": 2681,
+      "bundle_loose_entries": 85,
+      "bundle_pack_bytes": 2444803422,
+      "bundle_loose_bytes": 118386369,
+      "bundle_total_bytes": 2563189791,
+      "extra_asset_file_count": 321,
+      "extra_asset_total_bytes": 191388946,
+      "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "reproduce_repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+    },
+    "assets_audit": [
+      {
+        "name": "build-info.txt",
+        "asset_bytes": 2776,
+        "asset_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+        "git_blob_bytes": 2776,
+        "git_blob_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+        "git_path": "reports/evidence/p93/release_metadata/build-info.txt",
+        "match": "raw"
+      },
+      {
+        "name": "final_delivery.json",
+        "asset_bytes": 2383,
+        "asset_sha256": "c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+        "git_blob_bytes": 2331,
+        "git_blob_sha256": "4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a",
+        "git_path": "reports/evidence/p93/final_delivery.json",
+        "match": "lf_normalized_equal (asset CRLF 52, blob LF 52)"
+      },
+      {
+        "name": "live_release_verification_v21.json",
+        "asset_bytes": 14826,
+        "asset_sha256": "d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1",
+        "git_blob_bytes": 14358,
+        "git_blob_sha256": "aa60cfe684a5641ae753a4416bd04710c7b9d939dbfc6657b052ab834a44251c",
+        "git_path": "reports/evidence/p93/live_release_verification_v21.json",
+        "match": "lf_normalized_equal (asset CRLF 468, blob LF 468)"
+      },
+      {
+        "name": "package-report.json",
+        "asset_bytes": 272190,
+        "asset_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "git_blob_bytes": 272190,
+        "git_blob_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "git_path": "reports/evidence/p93/release_metadata/package-report.json",
+        "match": "raw"
+      },
+      {
+        "name": "release-manifest.json",
+        "asset_bytes": 789,
+        "asset_sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+        "git_blob_bytes": 789,
+        "git_blob_sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+        "git_path": "reports/evidence/p93/release_metadata/release-manifest.json",
+        "match": "raw"
+      },
+      {
+        "name": "reproduce.sh",
+        "asset_bytes": 96268,
+        "asset_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+        "git_blob_bytes": 96268,
+        "git_blob_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+        "git_path": "reports/evidence/p93/release_metadata/reproduce.sh",
+        "match": "raw"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "asset_bytes": 646,
+        "asset_sha256": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3",
+        "git_blob_bytes": 646,
+        "git_blob_sha256": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3",
+        "git_path": "reports/evidence/p93/release_metadata/SHA256SUMS.txt",
+        "match": "raw"
+      },
+      {
+        "name": "verify_p30_release_v21_artifact.json",
+        "asset_bytes": 38239,
+        "asset_sha256": "18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127",
+        "git_blob_bytes": 37201,
+        "git_blob_sha256": "624cb67f8d2cc18f709be38f7043052cff53f7e5a6d89d4c8426c00b20f28605",
+        "git_path": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+        "match": "lf_normalized_equal"
+      }
+    ],
+    "asset_caveats": [
+      "prerelease=true on GitHub despite 'final single-file' in the name",
+      "3 JSON assets (final_delivery.json, live_release_verification_v21.json, verify_p30_release_v21_artifact.json) are CRLF in the release asset; committed git blobs are LF so raw sha256 differs but LF-normalized content is byte-identical",
+      "5 metadata assets hash-match git blobs byte-for-byte",
+      "release body discloses residual gaps: OpenH264 OFF, p16 absent in 5ad3c14a, repo default manifest stale 1df0c144, successor candidates not adopted, console PENDING"
+    ]
+  },
+  "canonical_published_pkg_confirmed_on_a45": {
+    "path_remote": "C:\\dgps4-a45\\work\\p93_agent45\\official_dl\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256_rehashed_on_a45": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "extracted_uroot": {
+      "files": 422,
+      "total_bytes": 2762823233,
+      "manifest_sha256": "4de1d4904a35ad39a9ee38fb3a47de0fd5b3a191c623b97e7c7ed61f31fd98db",
+      "identical_to_a44_verify_a12_work_uroot": true,
+      "param_sfo_in_uroot": false,
+      "note": "param.sfo is the PARAM_SFO PKG header entry, not a uroot file (same for canonical and all a19 extracts)"
+    }
+  },
+  "successor_candidates_agent19_on_a45": {
+    "verdict": "NOT RELEASE-GRADE / FAIL-CLOSED: both candidates fail the single-file release verifier gates and have a source/provenance mismatch; payload/ELF chain otherwise consistent",
+    "candidates": [
+      {
+        "id": "a19_final_p16_only",
+        "out_dir_remote": "C:\\dgps4-a45\\work\\p93_a19_final\\out",
+        "pkg_bytes": 2784952320,
+        "pkg_sha256": "515bfc8f17b8776390e09ca101ba80bcbd02f7dcf98e4ac4c5993b5743817fd8",
+        "elf_bytes": 8561560,
+        "elf_sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3",
+        "eboot_bytes": 6904240,
+        "eboot_sha256": "b6c790bf7487326b0d6d8dc0d79e3a56276f1fc561d3715ebd8adf70a9140821",
+        "oelf_bytes": 8797320,
+        "oelf_sha256": "70d51e2c234c55a537398b823851430e9b1fbbd87a83479105513416d5ff0b98",
+        "reproduce_sha256": "2bbef4f8d9f528ada1e3ed795d6a23306700bf06e71fc6970ac84cdda9ecc5fa",
+        "reproduce_bytes": 114440,
+        "build_info_sha256": "cb6daee57f7a71155fa350406d7f35f5619fc76a475f37698617b51a4259e823",
+        "uroot": {
+          "files": 422,
+          "total_bytes": 2762823233,
+          "manifest_sha256": "7515f1701217a65d3bbbe157ddd00676e2cc4685f358cb36a2ace95c0a8cc2e6",
+          "diff_vs_published_pkg": [
+            "eboot.bin only: published 38ff5b9e (6904240 B) vs candidate b6c790bf (6904240 B)"
+          ],
+          "other_421_files_byte_identical_to_published_pkg": true
+        },
+        "elf_delta_vs_canonical_a1b86d9f": {
+          "common_symbols": 16401,
+          "only_a": 0,
+          "only_b": 0,
+          "func_same_size": 13203,
+          "func_size_diff": 1,
+          "changed_func": "native_can_advance_challenge 204 -> 216 B at 0x31e0c0",
+          "address_shift": "0 B for 10244 symbols, +16 B for 2811 symbols; .text 4998911 -> 4998927 (+16)",
+          "other_size_diffs": 0,
+          "note": "the ~2.8 MB raw byte diff is a relocation/symtab/address layout shift from this single function"
+        },
+        "release_gates": {
+          "out_dir_files": 18,
+          "release_staging_present": false,
+          "release_manifest_json_present": false,
+          "sha256sums_entries": 17,
+          "sha256sums_self_check_mismatches": 0,
+          "verifier_verify_release_single": {
+            "ok": false,
+            "verdict": "FAIL",
+            "failed_check": "manifest.exists",
+            "detail": "missing file: release-manifest.json",
+            "counts": {"total": 1, "passed": 0, "failed": 1}
+          },
+          "verifier_validate_reproduce_single_file": {
+            "checks": 8,
+            "passed": 7,
+            "failed": ["reproduce.repo_commit_recorded: single-file reproduce.sh must record 40-hex repo_commit_at_build"],
+            "observed_repo_commit_line": "# repo_commit_at_build='unknown'"
+          }
+        }
+      },
+      {
+        "id": "a19_oh264_p16_plus_openh264",
+        "out_dir_remote": "C:\\dgps4-a45\\work\\p93_a19_oh264_pkg\\out",
+        "pkg_bytes": 2785411072,
+        "pkg_sha256": "961a4c822037266951eb0a55c4e098f60b12cf0ae59056e44214eb7c55c4cbbb",
+        "elf_bytes": 9092056,
+        "elf_sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+        "eboot_bytes": 7382464,
+        "eboot_sha256": "18424a6ae4c02387e4dcac7ec5e8486aec6a426417641ec3412767ed307118dd",
+        "oelf_bytes": 9329976,
+        "oelf_sha256": "3806aac89cf18eab51f2e271b55339f5b1e2740d9d238225f2673eed569e3010",
+        "reproduce_sha256": "6d9d7477c3ca31033fec83cc56ae85108e39dbce0b0a9b713f319ba1c2faee88",
+        "reproduce_bytes": 114456,
+        "build_info_sha256": "07c4d3360e72584fb4dc00ff578c3d9f2ce71c38f4731518b884292616fb2026",
+        "uroot": {
+          "files": 422,
+          "total_bytes": 2763301457,
+          "manifest_sha256": "1061e88fd40fbf9ada40004b09c717a48b8cb64f45e86a8212e34206e5d1e788",
+          "diff_vs_published_pkg": [
+            "eboot.bin only: published 38ff5b9e (6904240 B) vs candidate 18424a6a (7382464 B)"
+          ],
+          "other_421_files_byte_identical_to_published_pkg": true
+        },
+        "elf_delta_vs_combined_canonical_8a3b199b": {
+          "note": "8a3b199b = agent-29 clean OpenH264-ON rebuild of 5ad3c14a; 881542f9 = 8a3b199b + the same p16 16-byte .text delta",
+          "shared_relation_with_9f39fd06": "p16 relation identical to 515bfc8f vs a1b86d9f (only native_can_advance_challenge 204 -> 216 B)"
+        },
+        "elf_delta_vs_p16_9f39fd06": {
+          "common_symbols": 16401,
+          "only_a": 0,
+          "only_b": 708,
+          "func_same_size": 13203,
+          "func_size_diff": 1,
+          "changed_func": "createPs4OpenH264DecodeHook 16 -> 322 B at 0x4b8e30",
+          "other_changes": [
+            "ps4OpenH264HookCompiled 8 B (returns 1 instead of 0)",
+            "708 OpenH264 symbols added",
+            "13 new libkernel imports resolve against libkernel.so (982 exports)",
+            "OpenH264DecodeHook vtable at 0x6bfe30, methods 0x4b8f80..0x4bb7f0"
+          ],
+          "static_link": "no dynamic libdg_openh264 dependency; archive linked statically"
+        },
+        "release_gates": {
+          "out_dir_files": 18,
+          "release_staging_present": false,
+          "release_manifest_json_present": false,
+          "sha256sums_entries": 17,
+          "sha256sums_self_check_mismatches": 0,
+          "verifier_verify_release_single": {
+            "ok": false,
+            "verdict": "FAIL",
+            "failed_check": "manifest.exists",
+            "detail": "missing file: release-manifest.json"
+          },
+          "verifier_validate_reproduce_single_file": {
+            "checks": 8,
+            "passed": 7,
+            "failed": ["reproduce.repo_commit_recorded: single-file reproduce.sh must record 40-hex repo_commit_at_build"],
+            "observed_repo_commit_line": "# repo_commit_at_build='unknown'"
+          }
+        }
+      }
+    ],
+    "shared_packaging_observations": {
+      "pkg_validate": "28 OK / 0 FAIL",
+      "pkg_listentries": "14 entries",
+      "pkg_extract": "421/421 staged inner-PFS files verified; pkg-extract.log 423 lines = 1 header + 422 unique uroot files",
+      "package_report_status": "ok, mode full, dry_run false",
+      "bundle": "10 packs / 2681 entries / 85 loose / pack 2444803422 / loose 118386369 / total 2563189791 / manifest e74af7a2 (same as canonical)",
+      "extras": "321 files / 191388946 B (same as canonical)",
+      "shaders": "7 shaders in out/shaders_sb, same hashes as canonical (clear.frag be391a2b, dg_2d.frag 411de9fa, dg_2d.vert 7a93aa8f, dg_scene3d.frag 3bde9545, dg_scene3d.vert 78423400, tri_static.frag a85b5ac8, tri_static.vert dbc2c7f4)",
+      "boot_pins_in_uroot": {
+        "analysis/gameplay/blueprint_probe.json": "119926 B f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "analysis/gameplay/extracted/event_scripts/title.json": "8457 B f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "analysis/video/video_inventory.json": "491557 B a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      },
+      "prepared_movies_manifest_in_uroot": "3 copies (assets/, movies/, analysis/video/), each 292017 B 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "sce_module_libs": {
+        "sce_module/libc.prx": "52800 B 39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6",
+        "sce_module/libSceFios2.prx": "52816 B 3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01"
+      },
+      "sce_sys": {
+        "sce_sys/keystone": "96 B d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac",
+        "sce_sys/about/right.sprx": "102864 B e3416f9c6152276b494982bafb65ebcd8052274ffc42f95a776318022842b64"
+      }
+    },
+    "provenance_blockers": {
+      "packaging_tree": "C:\\dgps4-a45\\work\\p93_a19_final\\tree and p93_a19_oh264_pkg\\tree copied from p93_agent45\\pkg_inputs\\extracted\\tree",
+      "tree_git": ".git is a gitfile 'gitdir: C:/dgps4-a30/repo/.git/worktrees/pkgtree' (invalid on a45) -> git rev-parse HEAD fails -> reproduce.sh repo_commit_at_build='unknown'",
+      "tree_src_mismatch": {
+        "tree/src/gameplay/search_collection.cpp": "116463 B sha256 957bfbce41ad455e382dde237ff231db82dec27bcbc258410da7e4b0da90ea96, git blob 3c9eb41531db55bce681ad66df16dfd918ab14f6 (stale clean-room copy; contains 'U10' 5x only in comments/unrelated text, no win_sum/required_wins/native_can_advance_challenge symbols)",
+        "5ad3c14a_src": "166882 B sha256 50e1548911fbf69780532e95dc68eb5aac610d5cdf84d8a5dffffa3947486438",
+        "7fbce423_patched_src": "167969 B sha256 6a7ee7e519246397fc9c621699907027f8d41e0d8c12be6fa448d0e7fd430b9a"
+      },
+      "actual_build_source": "C:\\dgps4-a45\\work\\p93_a19_canon\\src (CMakeCache CMAKE_HOME_DIRECTORY; build/ DG_VIDEO_ENABLE_OPENH264=OFF, build-oh264/ ON; oh264_configure.log 'OpenH264 software decode hook enabled (C:/dgps4-a45/work/p93_a19_oh264/wels)'; FFmpeg dev files not found)",
+      "patch_record_on_a45": "patch_applied_sha256.txt records 6a7ee7e5 search_collection.cpp and 14114924 search_native_rules.cpp",
+      "consequence": "reproduce.sh repo_root_at_build points to a tree whose .git is broken and whose source is stale; replay from that tree would not rebuild the p16/OpenH264 ELF, and repo_commit_at_build is unknown",
+      "canonical_comparison": "canonical release reproduce.sh records repo_commit_at_build='5ad3c14af19980e608cbaf7f840f82773c52d967' and passes reproduce.repo_commit_recorded (8/8 checks)"
+    }
+  },
+  "native_can_advance_challenge_u10_audit": {
+    "original_exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "va_function_start": "0x144e08170",
+      "va_gate": "0x144e08212",
+      "file_offset_gate": "0x4e07812",
+      "gate_bytes_hex": "8b8774020000ffc083f8017cd185db7ecd398f380200007cc5486396a800000085d27eba4863c84803cb483bca7faf",
+      "gate_hex_matches_expected": true,
+      "semantics": "eax=win+1 (32-bit wrap); if (int32)eax < 1 fail; if rounds <= 0 fail; if required_wins <= 0 fail; rcx=(int64)(int32)eax + (int64)rounds; if rcx > (int64)required_wins (signed 64) fail; else true"
+    },
+    "canonical_a1b86d9f_and_8a3b199b": {
+      "func_size": 204,
+      "addr": "0x31e0c0",
+      "tail_disasm": [
+        "31e16a mov r8d,[rdi+0x4]",
+        "31e16e test r8d,r8d",
+        "31e171 js 0x31e13d (return false)",
+        "31e173 cmp [rdi+0x8],esi ; jl false",
+        "31e178 mov eax,[rcx+0x2c] ; test eax,eax ; jle 0x31e113 (false)",
+        "31e17f lea ecx,[rdx+r8*1]",
+        "31e183 inc ecx",
+        "31e185 cmp ecx,eax",
+        "31e187 setbe al"
+      ],
+      "source_at_5ad3c14a": "const int win = player.win_count; if (win + 1 < 1) return false; ... if ((win + 1) + rounds > it->second.required_wins) return false; (signed int arithmetic; g++ Release folded win+1<1 to win<0 and used 32-bit unsigned sum/compare)"
+    },
+    "p16_9f39fd06_and_881542f9": {
+      "func_size": 216,
+      "addr": "0x31e0c0",
+      "tail_disasm": [
+        "31e16a mov r8d,[rdi+0x4]",
+        "31e16e cmp r8d,0x7ffffffe",
+        "31e175 ja 0x31e13d (return false)",
+        "31e177 cmp [rdi+0x8],esi ; jl false",
+        "31e17c movsxd rax,[rcx+0x2c] ; test rax,rax ; jle 0x31e113 (false)",
+        "31e185 inc r8d",
+        "31e188 mov ecx,r8d",
+        "31e18b mov edx,edx",
+        "31e18d add rdx,rcx",
+        "31e190 cmp rdx,rax",
+        "31e193 setbe al"
+      ],
+      "source_at_7fbce423": "explicit uint32 win_plus_one_bits = uint32(win_count)+1u; memcpy to int; if (win_plus_one < 1) return false; long long win_sum = (long long)win_plus_one + (long long)rounds; if (win_sum > (long long)required_wins) return false;"
+    },
+    "equivalence_simulation": {
+      "method": "Python transcription of the three gate sequences (original exe bytes, canonical tail, p16 tail) over 490 boundary vectors (win in {INT_MIN,INT_MIN+1,-2,-1,0,1,2,INT_MAX-2,INT_MAX-1,INT_MAX} x rounds in {INT_MIN,-1,0,1,2,INT_MAX-1,INT_MAX} x required_wins same set) + 200000 random i32 triples",
+      "vectors": 200490,
+      "canonical_vs_original_mismatches": 0,
+      "p16_vs_original_mismatches": 0,
+      "conclusion": "confirmed at machine-code and semantic-simulation level: canonical and p16 gate are both equivalent to the shipping exe over the i32 domain. The win==INT_MAX case fails in all three (original/p16 explicit gate; canonical via unsigned compare since win+rounds+1 in [0x80000001,0xffffffff] > required_wins <= 0x7fffffff). p16 is UB-hardening/source-explicitness, not a runtime behavior change vs exe; the reported 5/1284 host-test parity mismatches are host-compiler UB artifacts (corroborates agent-33 independent audit)."
+    },
+    "p16_other_delta": {
+      "search_native_rules_h_cpp": "new src/gameplay/search_native_rules.{h,cpp} at 7fbce423 (9024 B sha 9bd8cc2e..., 7847 B sha 14114924...), U11/U18/U19 native rules",
+      "cmake": "src/gameplay/CMakeLists.txt at 7fbce423 adds static library dg_search_native_rules; not linked by dg_ps4_app target",
+      "elf_evidence": "search_native_rules.cpp FILE symbol count = 0 in all four ELFs; only native_can_advance_challenge present"
+    },
+    "p16_agent6_parity_evidence_committed": {
+      "path": "analysis/gameplay/p16_agent6_search_parity_results.json at 7fbce423",
+      "total_compared_items": 1284,
+      "mismatch_count": 0,
+      "inputs_sha256": "7db13c19cf635c7f587ea08d0ad64a7b5a64d84d75bd56acfd4fdb93d9000ba9",
+      "probe_binary_sha256": "d272d4115b4fe7a6f11abe62fed4c8b41f89c52b8c1db41abde091e0a60ba4d9",
+      "label": "host-model evidence committed by p16 team; not console evidence and not re-run by agent-55"
+    }
+  },
+  "openh264_audit": {
+    "archive": {
+      "name": "libdg_openh264_orbis.a",
+      "bytes": 680894,
+      "sha256": "b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6",
+      "pins_match": "docs/ps4/video_backend_v2.md pin and agent-29 evidence openh264_decoder_gap_agent29.json pin b6b52ad1...",
+      "members": 37,
+      "member_formats": "all 37 ELF64 REL x86-64 OSABI FreeBSD",
+      "member_groups": {
+        "codec_common_src": 16,
+        "codec_decoder_core_src": 20,
+        "codec_decoder_plus_src_welsDecoderExt": 1
+      },
+      "defined_symbols": 908,
+      "referenced_symbols": 379,
+      "external_symbols_resolved_outside_archive": 52,
+      "external_examples": "libc/pthread (pthread_create, pthread_mutex_*, pthread_cond_*, malloc/free, memcpy, ceil, log, fopen/fwrite, gettimeofday, localtime), C++ runtime (operator new/delete, __cxa_guard_acquire/release, __cxa_pure_virtual, __errno_location)"
+    },
+    "hook_binary_state": {
+      "canonical_and_p16_no_openh264": {
+        "ps4OpenH264HookCompiled": "8 B returns 0",
+        "createPs4OpenH264DecodeHook": "16 B returns null",
+        "WelsCreateDecoder_string_count": 0,
+        "hook_source_file_symbol_still_present": "ps4_openh264_hook.cpp FILE symbol 1 in .text of all four ELFs (stub TU)"
+      },
+      "a29oh_and_p16oh": {
+        "ps4OpenH264HookCompiled": "8 B returns 1",
+        "createPs4OpenH264DecodeHook": "322 B allocates 0x200 B OpenH264DecodeHook object, vtable at 0x6bfe30/0x6bfe40",
+        "createPs4VideoDecodeHook": "345 B identical in all four; calls createPs4FfmpegDecodeHook (stub null) or createPs4OpenH264DecodeHook at 0x4b7b40 (p16oh) after queryPs4VideoBackendAvailability/selectPs4DecodeBackend",
+        "WelsCreateDecoder_string_count": 2,
+        "backend_marker": "ps4-openh264-software-decode x1",
+        "needed_libs_unchanged": ["libkernel.so", "libScePad.so", "libSceAudioOut.so", "libSceUserService.so", "libSceGnmDriver.so", "libSceVideoOut.so"],
+        "pie": true,
+        "textrel": false
+      }
+    },
+    "hook_capabilities": {
+      "source": "src/video/ps4_openh264_hook.cpp at 7fbce423 (19654 B)",
+      "video": "in-tree MP4/H.264 demuxer (avc1/avc3 avcC SPS/PPS, stss keyframe seek) + OpenH264 software decode; outputs RGBA8 (BT.709 limited), YUV420p or NV12; hardware sceVideodec2 not enabled",
+      "audio": "no audio/AAC handling in hook (only VideoInfo; no audio decode path)",
+      "open_restrictions": "rejects empty path and asset:// paths; requires RGBA8/YUV420p/NV12; max output dim 8192"
+    },
+    "ps4_app_wiring_gap": {
+      "confirmed_source_level": true,
+      "evidence": [
+        "src/ps4_app/ps4_runtime_ports.cpp constructs VideoService with makePs4VideoServiceConfig(*presenter, ...), loads manifest candidates, creates Ps4VideoPresentation, calls presentation->tick(dt); never preload/play",
+        "src/ps4_app/runtime_engine.cpp constructs VideoService(VideoServiceConfig{}) and calls update(dt); never preload/play",
+        "src/ps4_app/ps4_entry.cpp selects manifest candidates; never preload/play",
+        "src/runtime/ps4_video_presentation.cpp has preload wrappers but app code does not call them",
+        "only src/runtime/av_runtime.cpp (video_.preload line 132, video_.play line 164) and av_loop_adapter.cpp call playback; used by host-only src/host_av/host_av_player.cpp (host CLI), not the PS4 app flow",
+        "git grep over src/ps4_app + runtime_engine/runtime_facade/entry flow: 0 preload/play callsites"
+      ],
+      "conclusion": "OpenH264 ON makes the decoder available/compiled/selectable and closes the ELF-level decoder gap, but PS4 app runtime still never requests movie playback (and the hook handles no AAC audio), so 0/85 movies can play end-to-end in the PS4 app flow; not a boot/title crash cause. Console runtime remains PENDING."
+    }
+  },
+  "movie_manifest_audit": {
+    "extracted_manifest": {
+      "path": "analysis/video/extracted_manifest.json at origin/agent-51/p93",
+      "bytes": 401626,
+      "sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+      "schema": "dgps4.video-extraction.v1",
+      "task": "e04",
+      "videos": 85,
+      "codec_audio": "84 H.264+AAC, 1 H.264 video-only (yuv420p 85/85)",
+      "input_resolutions": {"2560x1440": 66, "1920x1080": 18, "1320x600": 1},
+      "e04_actions": {"transcode_1080p_h264_l42": 66, "copy": 18, "remux_faststart": 1},
+      "ps4_baseline_note": "19/85 fit PS4 hardware H.264 envelope <=1920x1080 <=L4.2 yuv420p (18 copy as-is + 1 remux); 66 are 2560x1440 and require transcode"
+    },
+    "repo_default_prepared_manifest": {
+      "path": "analysis/video/prepared_movies_manifest.json at origin/agent-51/p93",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "schema": "dgps4.prepared-movies.v1",
+      "task": "e10",
+      "policy": "action",
+      "actions": {"copy": 18, "remux_faststart": 1, "transcode": 66},
+      "output_bytes": 376766973,
+      "output_resolutions": {"1280x720": 66, "1320x600": 1, "1920x1080": 18},
+      "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "stale_vs_bundle_v2": true
+    },
+    "release_prepared_manifest": {
+      "path": "reports/evidence/p93/agent12/uniform720_manifest_regeneration.json describes the out-of-repo file prepared_movies_manifest.uniform720.agent12-370f53cf.json (not committed as a blob in the tag tree; git grep 370f53cf finds only references)",
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "policy": "uniform720",
+      "actions": {"transcode": 85},
+      "output_resolutions": {"1280x720": 85},
+      "output_profiles": {"High@L4.0": 85},
+      "output_bytes": 118386369,
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "all_85_outputs_match_bundle_v2_payload": true,
+      "note": "matches uroot 3 copies (assets/, movies/, analysis/video/) and bundle loose 85 files 118386369 B"
+    }
+  },
+  "commands": [
+    "ssh RDP@agent-45 -> python C:\\dgps4-a45\\work\\agent55_uroot_cmp.py: re-hash official_dl PKG, build sorted (relpath,bytes,sha256) manifests of 4 uroots, diff; count param.sfo; key hashes",
+    "ssh RDP@agent-45: read C:\\dgps4-a45\\work\\p93_a19_final\\out and p93_a19_oh264_pkg\\out (18 files each), SHA256SUMS self-check (17 entries, 0 mismatch), release-manifest.json/release dir absent",
+    "ssh RDP@agent-45: read p93_a19_canon\\{build,build-oh264}\\CMakeCache.txt, oh264_configure.log, patch_applied_sha256.txt, tree/src/gameplay/search_collection.cpp hash",
+    "git -C C:\\dgps4-a55\\repo show 5ad3c14a|7fbce423:src/gameplay/search_collection.cpp, search_native_rules.{h,cpp}, CMakeLists.txt; git diff 5ad3c14a 7fbce423 -- src/gameplay/search_collection.cpp",
+    "python work/agent55_p93/elf_compare.py: parse 4 ELFs (sections/symbols/needed/disasm), compare symbol sizes/addresses, disassemble key symbols",
+    "C:\\mingw64\\bin\\objdump.exe -d -M intel --start-address=0x144e08150 --stop-address=0x144e08270 <original exe> (re-verified U10 gate and bytes)",
+    "C:\\mingw64\\bin\\objdump.exe -d -M intel --start-address=0x31e0c0 --stop-address=0x31e198 on 4 ELFs",
+    "python inline simulation: 490 boundary + 200000 random i32 triples comparing original-exe / canonical / p16 gate sequences -> 0 mismatches both",
+    "python importlib load verify_p30_release_origin_a51.py (merge of origin/agent-51/p93 verifier); verify_release_single(Path(a19 out metadata)); _validate_reproduce(v, text, chunk_bytes=1992294400, single_file=True) on canonical and both a19 reproduce.sh",
+    "GitHub API releases/tags/ps4-fake-pkg-v2.1 (gh_release_ps4-fake-pkg-v2.1.json); downloaded 8 assets; sha256 vs git show origin/agent-51/p93:<path> blobs; LF-normalized compare",
+    "C:\\mingw64\\bin\\readelf.exe -h libdg_openh264_orbis.a; llvm-ar t; nm -A --defined-only / -u; python external symbol resolution analysis",
+    "git show origin/agent-51/p93:analysis/video/{extracted_manifest.json,prepared_movies_manifest.json}; python codec/resolution/action summary",
+    "git grep/git show 7fbce423 src/ps4_app, src/runtime/ps4_video_presentation.cpp, av_runtime.cpp, src/video/ps4_openh264_hook.cpp, ps4_video_decoder_selection.cpp, video_service.cpp"
+  ],
+  "open_items": [
+    "PS4 console/hardware boot and runtime verification for c1d9a22a, 515bfc8f and 961a4c82: PENDING (no console evidence obtained)",
+    "successor candidates would need: release staging (release-manifest.json), clean committed build tree + repo_commit_at_build, and replay verification before adoption",
+    "PS4 app movie playback remains functionally unwired (0 preload/play callsites) and OpenH264 hook is video-only (no AAC); even with OpenH264 ON, 0/85 movies play in the PS4 app flow at source level",
+    "repo default prepared_movies_manifest.json remains stale 1df0c144 (release uses out-of-repo 370f53cf)",
+    "GitHub ps4-fake-pkg-v2.1 tag is prerelease=true; 3 JSON assets are CRLF uploads (semantically identical to LF blobs)"
+  ]
+}
