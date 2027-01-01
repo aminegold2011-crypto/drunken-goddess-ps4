@@ -370,3 +370,169 @@ BLOCKED items (not claimed as passed):
 4. Keep the double-award / live-capture item BLOCKED until real original
    runtime capture or PS4 console evidence is available; do not mark it PASS
    from host traces.
+
+---
+
+# Round 2 (2026-01-01): player_busted gate in IsFamOverkill / CalcVictoryCoinReward
+
+## Summary (round 2)
+
+Fresh-session round-2 helper slice on the **integrated owner head**
+`origin/agent-25/fix12a` @ `91579662` = `c3eaa84a` (round 1 `fd10c118` plus
+a30 `4f5ce753`, a19 `5c1af8f9`, a52 `1b0fe5d8`) + owner final integration
+(docs/evidence refresh, explicit `ScriptDone{}` on_failed, report). The
+round-2 work was first built and tested against `c3eaa84a` (build tree
+`work\build-a47-r2`) and then cherry-picked cleanly onto owner final
+`91579662` (round-2 commit `a44ea2a2`); the compiled `src/`+`tests/` tree is
+identical to the tested tree except owner's Python-only
+`tests/parity/test_fix12a_agent19_result_command_audit.py`. The round-1 text
+above describes the earlier tree based on `origin/agent-20/fix12` @
+`f6a226f7` and is kept as historical evidence.
+
+This round closes the OPEN finding raised by agent-16 and independently
+confirmed by agent-31 (and reproduced here from the original exe): the port
+hardcoded `playerStatus.byte_0x120 = 0` in `evaluate_overkill` and
+`evaluate_victory_coin_reward`, and `CheerState` evaluated overkill before
+computing `player_busted`. In the original shipping exe,
+`IsFamOverkill 0x144df26b0` loads the live player status
+(`[rcx+0xb0] -> [+0x340]`) and tests `cmp byte ptr [rdx+0x120], 0`
+(`0x144df273c`, branch to the not-busted path at `0x144df272e`/`0x144df273a`)
+so overkill is false whenever the player busted. `CalcVictoryCoinReward
+0x144ded2b0` calls `IsFamOverkill` at `0x144ded350`, then `GetExcessAlcohol
+0x144daa4d0` at `0x144ded367` and reads `Rule+0xf0` at `0x144ded378` for the
+`+5 * excess` bonus. Previously a BustBoth/T27 both-bust Cheer where the Fam
+also exceeded margin (`excess >= 10`) reported `overkill=true`, set
+`ctx.overkill_excess`, showed/would add the overkill bonus, and left the
+event-runtime `FamOverkill` condition true.
+
+Observed final state of round 2 on `c3eaa84a` + this commit: fresh Release
+Ninja build exit 0; `ctest` **205/205 passed**; `dg_scoring_tests` **18/18**;
+`dg_event_runtime_tests` **96 tests, 0 failed**; `dg_gameplay_session_tests`
+**63/63**; saved-progress bridge tests **all passed**; agent-51 overkill
+bridge **PASS**; agent-28 abort audit **45/45**; agent-9 audit **26/26**;
+agent-53 polarity **36/36**; agent-57 overkill exe audit **8/8**; new
+independent disasm tool **5/5**; pin consistency **40 checked, 0
+stale/missing** (r15 pins unchanged at **598 entries / 153 ticks /
+`84d8b725fc947348`**). Console/live capture remains **BLOCKED**.
+
+## Findings (round 2)
+
+- **Original-exe evidence (re-verified on this RDP, exe sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+  151,393,064 B):**
+  - `IsFamOverkill 0x144df26b0`: `mov rcx, [rdi+0xb0]` -> `mov rdx,
+    [rcx+0x340]` -> `cmp byte ptr [rdx+0x120], 0` at `0x144df273c`; returns
+    true only when Fam excess >= `max(1, rule+0xec)` (default 10) and player
+    status byte `+0x120 == 0`.
+  - `CalcVictoryCoinReward 0x144ded2b0`: `call 0x144df26b0` at `0x144ded350`,
+    `call 0x144daa4d0` at `0x144ded367`, `mov ecx, [rcx+0xf0]` at
+    `0x144ded378`; with `IsFamOverkill == false` only the base reward applies.
+- **Port defect on `c3eaa84a`:** `scoring.cpp` built `status_obj["byte_0x120"]
+  = 0` in both `evaluate_victory_coin_reward` and `evaluate_overkill`;
+  `main_game_session.cpp` called `evaluate_overkill` before computing
+  `player_busted`; `evaluate_session_victory_coin` never passed bust state;
+  `event_runtime::apply_fam_overkill` / `RuntimeEngine`'s
+  `on_overkill_evaluated` bridge had no `player_busted` input, so the
+  StoryScriptRunner condition could stay true for a both-bust Cheer.
+- **Integrated-head audit mismatch found while re-running a28:** on
+  `c3eaa84a` `BustBartenderState`/`BustBothState` passed `{}` as `on_failed`,
+  while `fix12a_agent28_abort_callback_audit.py` expects the explicit
+  `ScriptDone{}` spelling -> 43/45 (2 fails). Since `ScriptDone` is
+  `std::function<void()>`, `{}` and `ScriptDone{}` are identical; the
+  owner final `91579662` already carries explicit `ScriptDone{}` at both
+  sites, and on the final rebased branch the audit is **45/45 PASS** with no
+  round-2 source edit to those call sites.
+- **Trace stability:** the fix only changes behavior for player-busted
+  Cheers with Fam excess >= 10, which no existing golden/trace scenario
+  exercised (existing BustBoth tests set `ctx.overkill_excess` directly and
+  r15/p20 traces are unchanged). All pins stayed `598 / 84d8b725fc947348`
+  and p20 remains 770 records with the existing golden PASS via ctest; no
+  `--refresh` was needed.
+
+## Changes (round 2)
+
+- `src/gameplay/scoring.h`: added `VictoryCoinInput::player_busted = false`
+  (with original-exe comment); added
+  `evaluate_overkill(int, int, bool player_busted, const ScoringHooks&)`
+  overload; legacy 3-arg form kept (delegates with `false`).
+- `src/gameplay/scoring.cpp`: `evaluate_victory_coin_reward` and
+  `evaluate_overkill` set `status_obj["byte_0x120"]` from `player_busted`
+  instead of hardcoding `0`.
+- `src/gameplay/main_game_session.cpp`: `CheerState` computes
+  `player_busted`/`fam_busted` and stores `ctx.last_player_busted` /
+  `ctx.last_fam_busted` before `evaluate_overkill`, and passes
+  `player_busted` to it; `evaluate_session_victory_coin` sets
+  `input.player_busted = ctx.last_player_busted`; `run_full_round_scenario`
+  forwards `ctx.last_player_busted` to `apply_fam_overkill` (owner final
+  `91579662` already supplies `ScriptDone{}` at the BustBartender/BustBoth
+  call sites; round 2 does not touch them).
+- `src/event_runtime/include/dg/event_runtime/condition_providers.hpp` +
+  `src/event_runtime/src/condition_providers.cpp`: `apply_fam_overkill(...,
+  bool player_busted = false)` forwards to `evaluate_overkill`.
+- `src/event_runtime/include/dg/event_runtime/event_router.hpp` +
+  `src/event_runtime/src/event_router.cpp`: `apply_battle_overkill(...,
+  bool player_busted = false)` forwards.
+- `src/ps4_app/runtime_engine.cpp`: `on_overkill_evaluated` bridge passes
+  `ctx.last_player_busted` to `apply_battle_overkill`.
+- Tests:
+  - `tests/gameplay/test_scoring.cpp`: `fix12a_overkill_player_busted_gate`
+    (overkill false when busted, legacy/hook contracts, coin 800 vs 240 for
+    alcohol 120 / excess 112).
+  - `tests/gameplay/test_main_game_session_results.cpp`:
+    `fix12a_overkill_player_busted_bustboth_excludes_overkill_bonus` (real
+    Cheer -> `BustBoth`, player 8 + fam 30 with drink 40 both bust; asserts
+    `overkill_excess == 0`, overkill trace false with excess>=10, coin delta
+    base-only, no `ShowOverkillBonus`).
+  - `tests/event_runtime/test_event_conditions.cpp` and
+    `test_event_router.cpp`: `apply_fam_overkill`/`apply_battle_overkill`
+    clear `state.battle.fam_overkill` and the `BCS_ChobiCondition_FamOverkill`
+    condition when `player_busted=true`.
+- Tool/evidence: `tools/parity/fix12a_agent47_overkill_coin_exe_disasm.py`
+  (deterministic original-exe disasm + 5 assertions) and
+  `reports/evidence/fix12a/agent-47/r2/` containing the tool output, a57
+  overkill exe audit JSON/text, a28 audit JSON, a9 audit JSON, a53 audit
+  JSON/text, pin audit JSON/text, and direct test logs (`test_summary_r2.txt`).
+
+## Verification (round 2)
+
+Build tree `C:\dgps4-a47\work\build-a47-r2` (Release, Ninja, MinGW g++
+14.2.0, `-DDG_BUILD_TESTS=ON`; configure exit 0, initial 673-target build
+exit 0).
+
+| Check | Command | Observed |
+|---|---|---|
+| Full build | `cmake --build C:\dgps4-a47\work\build-a47-r2 -j 4` | exit 0 (all incremental rebuilds after edits) |
+| Full ctest | `ctest --test-dir C:\dgps4-a47\work\build-a47-r2 --output-on-failure -j 4` | **205/205 passed**, 0 failed, 17.64 s |
+| Scoring tests | `dg_scoring_tests.exe` | **18/18 tests passed**, `fix12a_overkill_player_busted_gate` OK |
+| Event runtime tests | `dg_event_runtime_tests.exe` | **96 tests, 0 failed**, new overkill assertions in `level_and_fam_bridges` and `runtime_gameplay_apply_battle_overkill` OK |
+| Session tests | `dg_gameplay_session_tests.exe` | **63/63 tests passed**, new BustBoth test OK; r15/pins unchanged |
+| Saved-progress bridge | `dg_fix12_agent9_saved_progress_bridge_tests.exe` | `all passed` |
+| Overkill bridge | `dg_fix12_agent51_overkill_bridge_tests.exe` | `PASS` |
+| a28 abort audit | `fix12a_agent28_abort_callback_audit.py --json ...r2\agent28_abort_audit_r2.json` | **45/45 checks passed** (43/45 on `c3eaa84a` before owner final `91579662` restored `ScriptDone{}`) |
+| a9 save/load audit | `fix12_agent9_save_load_f2_f7_audit.py --build-dir ... --work-dir ... --out ...` | `pass=1 checks=26/26 skipped=0 errors=0` |
+| a53 polarity audit | `fix12_agent53_f2_markfamwon_polarity_audit.py --exe <orig> --json-out ...` | `checked=36 passed=36 failed=0 -> PASS` |
+| a57 overkill exe audit | `fix12_agent57_overkill_exe_audit.py --exe <orig> --json-out ...` | `checks=8 passed=8 failed=0 verdict=PASS` |
+| New exe disasm | `fix12a_agent47_overkill_coin_exe_disasm.py --exe <orig> --out ...` | `checks=5 passed=5 failed=0 verdict=PASS` (sha256 match, `[rdx+0x120]` cmp, calls @0x144ded350/@0x144ded367, rule+0xf0 @0x144ded378) |
+| Pin consistency | `fix12_pin_consistency_audit.py --repo-root . --build-dir ... --json-out ...` | **40 checked, 0 stale/missing**, 10 advisory legacy literals (same list as round 1) |
+
+All commands run from `C:\dgps4-a47\repo` on the round-2 branch; tree
+contents are `91579662` + round-2 changes (compiled `src/`+`tests/` identical
+to the `c3eaa84a`+round-2 tree used for the runs above). No PS4 hardware
+execution and no live original runtime capture were performed; the
+console/live-capture double-award item stays **BLOCKED** as in round 1.
+
+## Handoff / Next steps (round 2)
+
+1. Owner agent-25 / integrator: pick this round-2 commit (parent is owner
+   final `91579662`; clean cherry-pick or merge) — it carries the
+   `player_busted` gate, event-runtime/bridge propagation, tests, disasm
+   tool and `r2/` evidence. Owner final's own report
+   `reports/tasks/fix12a.md` remains untouched.
+2. Re-run `ctest` and the audits after cherry-pick; pins were NOT refreshed
+   because all existing pins still check 0 stale (r15 `598|153|
+   84d8b725fc947348`, p20 unchanged).
+3. Agent-16/agent-31: the `VictoryCoinInput.player_busted` / Cheer ordering
+   / event-runtime propagation requested in `#fix12a` is implemented and
+   verified here; avoid duplicating the change on a competing branch.
+4. Remaining BLOCKED: live original runtime capture / PS4 console evidence
+   for the double-award question and final owner task report + done ref.

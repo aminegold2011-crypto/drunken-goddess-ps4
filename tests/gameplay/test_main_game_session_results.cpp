@@ -10,6 +10,7 @@
 
 #include "gameplay/bar_rules.h"
 #include "gameplay/main_game_session.h"
+#include "gameplay/p16_agent12_fam_session.h"
 #include "gameplay_test_runner.h"
 #include "session_test_helpers.h"
 #include "test_harness.h"
@@ -3153,4 +3154,51 @@ DG_TEST(fix12a_result_script_command_order_matches_decoded) {
         DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
     }
+}
+
+DG_TEST(fix12a_overkill_player_busted_bustboth_excludes_overkill_bonus) {
+    // fix12a helper agent-47 (independently reproduces a16/a31 finding from
+    // the original shipping exe sha256 9c657b78...):
+    //   IsFamOverkill 0x144df26b0 loads the player status ([player+0x340])
+    //   and tests `cmp byte ptr [rdx+0x120], 0 / je not_busted`
+    //   (0x144df2724-0x144df274b); it returns true only when the Fam excess
+    //   >= max(1, Rule+0xec)=10 AND playerStatus.byte_0x120 == 0.
+    //   CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill at 0x144ded350
+    //   and adds Rule+0xf0 (5) * excess only when it is true.
+    // Pre-fix port: CheerState evaluated overkill before computing
+    // player_busted and scoring.cpp hardcoded byte_0x120=0, so a BustBoth/T27
+    // both-bust draw with Fam excess >= 10 reported overkill and awarded
+    // +5*excess that the original excludes.
+    Rig rig;
+    rig.ctx().active_fam_rule_id = 0;
+    rig.ctx().has_miser_soul = false;
+    rig.ctx().player_intoxication = 8;
+    rig.ctx().fam_intoxication = 30;
+    rig.ctx().player_drink_id = 40;
+    rig.ctx().fam_drink_id = 40;
+    rig.enter(StateIndex::Cheer);
+    const SessionContext& done = rig.ctx();
+    DG_CHECK_EQ(done.last_bust_outcome, std::string("BustBoth"));
+    DG_CHECK(trace_has(done, "busted_select", "Cheer",
+                       "isBustedPlayer=true isBustedBartender=true"));
+    DG_CHECK(done.last_player_busted);
+    DG_CHECK(done.last_fam_busted);
+    // Fam overflow is well above the margin 10, yet the busted player
+    // status must force overkill=false and overkill_excess=0.
+    const int fam_excess = done.fam_intoxication - done.fam_alcohol_max;
+    DG_CHECK(fam_excess >= 10);
+    DG_CHECK_EQ(done.overkill_excess, 0);
+    DG_CHECK(!trace_has(done, "overkill", "Cheer", "overkill=true"));
+    DG_CHECK(trace_has(done, "overkill", "Cheer",
+                       "excess=" + std::to_string(fam_excess) +
+                           " margin=10 overkill=false"));
+    // CS_Battle_Draw awarded base-only coins (level multiplier 2 * alcohol
+    // score), never the +5*excess overkill bonus.
+    const int score = done.player_intoxication + done.fam_intoxication;
+    const int mult = p16_agent12::fam_session_rule_coin_multiplier(
+        done.active_fam_rule_id);
+    DG_CHECK_EQ(done.last_coin_delta, 2 * score * mult);
+    DG_CHECK(done.last_coin_delta < (2 * score + 5 * fam_excess) * mult);
+    DG_CHECK(!trace_has(done, "script_command", "BustBoth",
+                        "ShowOverkillBonus"));
 }

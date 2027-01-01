@@ -2042,13 +2042,24 @@ public:
                        " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
                        std::to_string(ctx.fam_alcohol_max));
 
+        // fix12a (a16/a31/a47): IsFamOverkill 0x144df26b0 tests the live
+        // player status byte +0x120 (busted) at call time (cmp byte ptr
+        // [rdx+0x120],0 / je 0x144df2724-0x144df274b). Resolve both bust
+        // flags before evaluating overkill so a BustBoth/T27 both-bust Cheer
+        // never yields a Fam overkill bonus (CalcVictoryCoinReward
+        // 0x144ded2b0 calls IsFamOverkill at 0x144ded350).
+        const bool player_busted = is_bust_outcome(player_app.outcome);
+        const bool fam_busted = is_bust_outcome(fam_app.outcome);
+        ctx.last_player_busted = player_busted;
+        ctx.last_fam_busted = fam_busted;
         // p07 U08/U10 (P03-C): recovered IsFamOverkill 0x144df26b0 /
         // GetExcessAlcohol 0x144daa4d0 feed the next victory-coin calculation
         // (CalcVictoryCoinReward 0x144ded2b0 sums player+Fam alcohol and adds
         // Rule.OverkillCoinPerAlcohol (+0xf0, CDO 5) * Fam excess when the Fam
         // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)).
         const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(
-            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
+            ctx.fam_intoxication, ctx.fam_alcohol_max, player_busted,
+            ctx.scoring_hooks);
         ctx.overkill_excess = overkill.overkill ? overkill.excess : 0;
         ctx.battle_alcohol_score = ctx.player_intoxication + ctx.fam_intoxication;
         ctx.record("overkill", name(), sm.tick_index(),
@@ -2086,10 +2097,6 @@ public:
             ctx.record("variable", name(), sm.tick_index(), "bIsFinished1stCheer=true");
         }
         ctx.cheer_count += 1;
-        const bool player_busted = is_bust_outcome(player_app.outcome);
-        const bool fam_busted = is_bust_outcome(fam_app.outcome);
-        ctx.last_player_busted = player_busted;
-        ctx.last_fam_busted = fam_busted;
         ctx.record("busted_select", name(), sm.tick_index(),
                    "isBustedPlayer=" + bool_text(player_busted) +
                        " isBustedBartender=" + bool_text(fam_busted));
@@ -2372,6 +2379,10 @@ scoring::VictoryCoinReward evaluate_session_victory_coin(const SessionContext& c
     input.game_level_index = ctx.game_level_index;
     input.player_level = ctx.progress->player_level();
     input.overkill_excess = ctx.overkill_excess;
+    // fix12a (a16/a31/a47): CalcVictoryCoinReward 0x144ded2b0 passes the live
+    // player status into IsFamOverkill; busted players never receive the
+    // +OverkillCoinPerAlcohol*excess bonus even if overkill_excess were stale.
+    input.player_busted = ctx.last_player_busted;
     input.difficulty = ctx.progress->difficulty();
     // p16 agent-12: recovered item effect magnitude (MultiplyCostCoin)
     // replaces bar::describe_fam_rule on the default session path.
@@ -3713,7 +3724,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                 const SessionContext& ctx) {
                 dg::event_runtime::apply_fam_overkill(
                     story_runner->condition_state(), ctx.fam_intoxication,
-                    ctx.fam_alcohol_max, ctx.scoring_hooks);
+                    ctx.fam_alcohol_max, ctx.scoring_hooks,
+                    ctx.last_player_busted);
                 if (previous) {
                     previous(ctx);
                 }

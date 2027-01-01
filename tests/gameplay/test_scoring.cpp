@@ -2193,4 +2193,66 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   }
 }
 
+DG_TEST(fix12a_overkill_player_busted_gate) {
+  // fix12a helper agent-47 (independently reproduces a16/a31 finding from
+  // original exe sha256 9c657b78...): IsFamOverkill 0x144df26b0 loads the
+  // player status ([player+0x340]) and tests `cmp byte ptr [rdx+0x120], 0 /
+  // je not_busted` at 0x144df2724-0x144df274b; overkill is true only when
+  // Fam excess >= max(1, rule+0xec)=10 AND playerStatus.byte_0x120 == 0.
+  // CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill at 0x144ded350 and
+  // adds Rule+0xf0 (5) * excess only when it returns true.
+  // Fam 118/6 -> excess 112 >= margin 10.
+  OverkillEvaluation not_busted = evaluate_overkill(118, 6, false);
+  DG_CHECK(not_busted.overkill);
+  DG_CHECK_EQ(not_busted.excess, 112);
+  DG_CHECK_EQ(not_busted.reference_margin, 10);
+
+  // Player busted (BustBoth/T27): same excess, but overkill must be false.
+  OverkillEvaluation busted = evaluate_overkill(118, 6, true);
+  DG_CHECK(!busted.overkill);
+  DG_CHECK_EQ(busted.excess, 112);
+  DG_CHECK(busted.resolved);
+  DG_CHECK(has_rule(busted.events, "g02.overkill"));
+  check_events_registered(busted.events);
+
+  // Legacy 3-arg form is the not-busted path.
+  DG_CHECK(evaluate_overkill(118, 6, ScoringHooks{}).overkill);
+  // Hook sees the reference/hook contract unchanged; default reference false
+  // when player_busted=true.
+  bool seen_reference = true;
+  ScoringHooks probe;
+  probe.overkill_predicate = [&seen_reference](int, int, bool reference) {
+    seen_reference = reference;
+    return reference;
+  };
+  OverkillEvaluation probed = evaluate_overkill(118, 6, true, probe);
+  DG_CHECK(!seen_reference);
+  DG_CHECK(!probed.overkill);
+
+  // Victory coin: alcohol_score 120, overkill_excess 112 -> reconstructed
+  // fam 120/8 -> recovered reward 2*120 + 5*112 = 800 (not busted); with
+  // player_busted=true the live status byte +0x120 blocks the bonus: 2*120.
+  VictoryCoinInput input;
+  input.alcohol_score = 120;
+  input.overkill_excess = 112;
+  input.fam_rule_coin_multiplier = 1;
+  VictoryCoinReward normal = evaluate_victory_coin_reward(input);
+  DG_CHECK(normal.resolved);
+  DG_CHECK_EQ(normal.coins_before_multipliers, 800);
+  DG_CHECK_EQ(normal.coins, 800);
+
+  VictoryCoinInput busted_input = input;
+  busted_input.player_busted = true;
+  VictoryCoinReward draw = evaluate_victory_coin_reward(busted_input);
+  DG_CHECK(draw.resolved);
+  DG_CHECK_EQ(draw.coins_before_multipliers, 240);
+  DG_CHECK_EQ(draw.coins, 240);
+
+  // BustBartender (player not busted) overkill reward is unchanged.
+  VictoryCoinInput win_input = input;
+  win_input.player_busted = false;
+  VictoryCoinReward win = evaluate_victory_coin_reward(win_input);
+  DG_CHECK_EQ(win.coins, 800);
+}
+
 int main() { return run_gameplay_test_suite("dg_scoring"); }
