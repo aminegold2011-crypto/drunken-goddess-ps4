@@ -1,0 +1,46 @@
+candidate tip delta: 2c594d42..a520f1f1
+ .gitattributes                                     |    3 +
+ docs/ps4/release_signoff.md                        |   51 +-
+ docs/ps4/runtime_constraints.md                    |    4 +-
+ .../agent12/uniform720_manifest_regeneration.json  |   57 +
+ reports/evidence/p93/agent13/closure_a44.json      |   95 +
+ .../p93/agent13/closure_negctl_missing3.json       |   41 +
+ .../evidence/p93/agent13/staging_boot_cases.json   |  129 +
+ .../p93/agent27/candidate_audit_a44_c1d9a22a.json  |  525 ++
+ .../p93/agent27/closure_ledger_a44_c1d9a22a.json   |  540 ++
+ .../p93/agent38/candidate_a44_local_run.json       |  575 ++
+ reports/evidence/p93/agent38/mirror_a25_run.json   |  727 ++
+ reports/evidence/p93/agent38/mirror_a38_run.json   |  727 ++
+ .../p93/agent59/a59_a30_copy_verify_fast.json      |  128 +
+ .../evidence/p93/agent59/a59_elf_token_scan.json   |   77 +
+ .../evidence/p93/agent59/a59_freshdl_official.json |  727 ++
+ .../p93/agent59/a59_local_extract_verify.json      |   60 +
+ reports/evidence/p93/audit_elf.json                |  120 -
+ reports/evidence/p93/audit_source_elfsrc.json      |  215 -
+ reports/evidence/p93/build_final_candidate.sh      |   36 -
+ reports/evidence/p93/final_delivery.json           |   52 +
+ reports/evidence/p93/final_elf_build_info.json     |   80 -
+ reports/evidence/p93/input_driven_entry_patch.diff |  807 ---
+ .../p93/live_release_verification_v21.json         |  468 ++
+ reports/evidence/p93/p91_verify_elf.json           |   78 -
+ .../evidence/p93/release_metadata/SHA256SUMS.txt   |   15 +-
+ .../evidence/p93/release_metadata/build-info.txt   |   87 +-
+ .../release_metadata/full-package.pkg-build.txt    |   71 -
+ .../p93/release_metadata/package-report.json       | 7041 ++++++++++++++++++++
+ .../p93/release_metadata/release-manifest.json     |   79 +-
+ reports/evidence/p93/release_metadata/reproduce.sh |  364 +-
+ .../evidence/p93/tools/apply_input_flow_patch.py   |  238 -
+ reports/evidence/p93/tools/make_expectation_v21.py |  116 -
+ .../evidence/p93/tools/make_release_body_v21.py    |  127 -
+ .../p93/tools/make_release_stage_single.py         |  109 +
+ reports/evidence/p93/tools/run_final_package.sh    |   19 -
+ .../p93/verify_p30_release_v21_artifact.json       |  426 +-
+ reports/tasks/p93.md                               |  278 +
+ scripts/ps4/ci/build-ps4-full-package.sh           |   35 +-
+ scripts/ps4/ci/write_reproduce.py                  |    9 +
+ tests/ps4/test_p30_release_verifier.py             |  139 +
+ tools/ps4/release_gate/verify_p30_release.py       |  414 +-
+ 41 files changed, 13604 insertions(+), 2285 deletions(-)
+
+P08-C path filter matches (native_script|scoring|staff|tips|comic|ending|text|localization|event_router|event_runtime|ps4_app|screen_manager|story/|ui/flow|package_full|p18_flow|ui_layouts|assets/manifest|bundle|p16|p95):
+(none)

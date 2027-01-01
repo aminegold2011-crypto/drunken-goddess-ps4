@@ -1,0 +1,2654 @@
+{
+  "tool": "p08c_compare.py",
+  "schema": "par08.p08c.compare/1",
+  "repo": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\wt-par08-cand",
+  "candidate_commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "candidate_branch": "HEAD",
+  "native_script_effects": {
+    "inc": {
+      "path": "src/gameplay/native_script_effects_data.inc",
+      "bytes": 25756,
+      "sha256": "9e2775791c0b50919ce830100204ba9d9b617e821c0d2e787de1c17f230a40b3",
+      "header": {
+        "commands": 58,
+        "scripts": 24,
+        "in_execution_order": 41,
+        "outside_chain": 17,
+        "source": "analysis/gameplay/event_scripts_decoded.json",
+        "source_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+      },
+      "scripts": 24,
+      "rows": 58,
+      "counts_by_kind": {
+        "AchieveEnding": 11,
+        "HideEnding": 11,
+        "RestartMainGame": 1,
+        "ShowEnding": 11,
+        "StartMainGame": 18,
+        "StartSearchMode": 6
+      }
+    },
+    "decoded": {
+      "path": "analysis/gameplay/event_scripts_decoded.json",
+      "bytes": 3447156,
+      "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+      "header_source_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+    },
+    "per_kind": {
+      "ShowEnding": {
+        "decoded": 11,
+        "inc_rows": 11,
+        "field_diffs": 0
+      },
+      "HideEnding": {
+        "decoded": 11,
+        "inc_rows": 11,
+        "field_diffs": 0
+      },
+      "AchieveEnding": {
+        "decoded": 11,
+        "inc_rows": 11,
+        "field_diffs": 0
+      }
+    },
+    "field_diffs": [],
+    "absent_from_native_table": [
+      {
+        "class": "BCS_ChobiCommand_PlayStaffRoll",
+        "kind": "PlayStaffRoll",
+        "decoded_exports": 2,
+        "inc_rows": 0,
+        "exports": [
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+            "export_index": 52,
+            "name": "BCS_ChobiCommand_PlayStaffRoll_0",
+            "exec_order": -1,
+            "properties": [
+              {
+                "name": "Data",
+                "type": "StructProperty",
+                "value": {
+                  "instanced_struct": {
+                    "properties": {
+                      "Path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020.DA_StaffRoll_END020"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "FadeSeconds",
+                "type": "FloatProperty",
+                "value": 1.0
+              }
+            ]
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+            "export_index": 33,
+            "name": "BCS_ChobiCommand_PlayStaffRoll_0",
+            "exec_order": 61,
+            "properties": [
+              {
+                "name": "Data",
+                "type": "StructProperty",
+                "value": {
+                  "instanced_struct": {
+                    "properties": {
+                      "Path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending.DA_StaffRoll_Ending"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "BCS_ChobiCommand_ShowDeathCall",
+        "kind": "ShowDeathCall",
+        "decoded_exports": 1,
+        "inc_rows": 0,
+        "exports": [
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+            "export_index": 14,
+            "name": "BCS_ChobiCommand_ShowDeathCall_0",
+            "exec_order": 17,
+            "properties": [
+              {
+                "name": "Text",
+                "type": "TextProperty",
+                "value": {
+                  "flags": 0,
+                  "history_type": "StringTableEntry",
+                  "table_id": "DA_LocalizeTextData_EndingCall",
+                  "key": "END_040",
+                  "source_string": "",
+                  "localized_string": ""
+                }
+              },
+              {
+                "name": "Sound",
+                "type": "StructProperty",
+                "value": {
+                  "instanced_struct": {
+                    "properties": {
+                      "Path": "/Game/Bacchus/Audio/SE/Blackout.Blackout"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "Font",
+                "type": "StructProperty",
+                "value": {
+                  "instanced_struct": {
+                    "properties": {
+                      "Path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading.Font_Heading"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "Band",
+                "type": "BoolProperty",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "BCS_ChobiCommand_HideDeathCall",
+        "kind": "HideDeathCall",
+        "decoded_exports": 1,
+        "inc_rows": 0,
+        "exports": [
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+            "export_index": 6,
+            "name": "BCS_ChobiCommand_HideDeathCall_0",
+            "exec_order": 20,
+            "properties": []
+          }
+        ]
+      },
+      {
+        "class": "BCS_ChobiCommand_ShowTipsList",
+        "kind": "ShowTipsList",
+        "decoded_exports": 1,
+        "inc_rows": 0,
+        "exports": [
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Search/CS_Search_Tips",
+            "export_index": 1,
+            "name": "BCS_ChobiCommand_ShowTipsList_1",
+            "exec_order": 3,
+            "properties": [
+              {
+                "name": "WidgetClass",
+                "type": "StructProperty",
+                "value": {
+                  "instanced_struct": {
+                    "properties": {
+                      "Path": "/Game/Bacchus/Art/UI/Tips/WB_TipsList.WB_TipsList_C"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "BCS_ChobiCommand_MarkTipAcquired",
+        "kind": "MarkTipAcquired",
+        "decoded_exports": 4,
+        "inc_rows": 0,
+        "exports": [
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+            "export_index": 20,
+            "name": "BCS_ChobiCommand_MarkTipAcquired_0",
+            "exec_order": -1,
+            "properties": [
+              {
+                "name": "ID",
+                "type": "NameProperty",
+                "value": "LustSoul"
+              }
+            ]
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Bar",
+            "export_index": 12,
+            "name": "BCS_ChobiCommand_MarkTipAcquired_0",
+            "exec_order": -1,
+            "properties": [
+              {
+                "name": "ID",
+                "type": "NameProperty",
+                "value": "PaintingMemo03"
+              }
+            ]
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_FamRoom",
+            "export_index": 14,
+            "name": "BCS_ChobiCommand_MarkTipAcquired_0",
+            "exec_order": -1,
+            "properties": [
+              {
+                "name": "ID",
+                "type": "NameProperty",
+                "value": "PaintingMemo01"
+              }
+            ]
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Toilet",
+            "export_index": 15,
+            "name": "BCS_ChobiCommand_MarkTipAcquired_0",
+            "exec_order": -1,
+            "properties": [
+              {
+                "name": "ID",
+                "type": "NameProperty",
+                "value": "PaintingMemo02"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "BCS_ChobiCommand_MarkPaintingSeen",
+        "kind": "MarkPaintingSeen",
+        "decoded_exports": 3,
+        "inc_rows": 0,
+        "exports": [
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Bar",
+            "export_index": 11,
+            "name": "BCS_ChobiCommand_MarkPaintingSeen_2",
+            "exec_order": 39,
+            "properties": [
+              {
+                "name": "PaintingID",
+                "type": "NameProperty",
+                "value": "BarPainting"
+              }
+            ]
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_FamRoom",
+            "export_index": 13,
+            "name": "BCS_ChobiCommand_MarkPaintingSeen_2",
+            "exec_order": 44,
+            "properties": [
+              {
+                "name": "PaintingID",
+                "type": "NameProperty",
+                "value": "FamRoomPainting"
+              }
+            ]
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Toilet",
+            "export_index": 14,
+            "name": "BCS_ChobiCommand_MarkPaintingSeen_2",
+            "exec_order": 43,
+            "properties": [
+              {
+                "name": "PaintingID",
+                "type": "NameProperty",
+                "value": "ToiletPainting"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "BCS_ChobiCommand_RecordOneNight",
+        "kind": "RecordOneNight",
+        "decoded_exports": 2,
+        "inc_rows": 0,
+        "exports": [
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+            "export_index": 29,
+            "name": "BCS_ChobiCommand_RecordOneNight_0",
+            "exec_order": 62,
+            "properties": []
+          },
+          {
+            "asset_path": "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+            "export_index": 30,
+            "name": "BCS_ChobiCommand_RecordOneNight_0",
+            "exec_order": -1,
+            "properties": []
+          }
+        ]
+      }
+    ],
+    "generator_whitelist": [
+      "CLASS_TO_KIND = {",
+      "    \"BCS_ChobiCommand_StartMainGame\": \"StartMainGame\",",
+      "    \"BCS_ChobiCommand_RestartMainGame\": \"RestartMainGame\",",
+      "    \"BCS_ChobiCommand_StartSearchMode\": \"StartSearchMode\",",
+      "    \"BCS_ChobiCommand_AchieveEnding\": \"AchieveEnding\",",
+      "    \"BCS_ChobiCommand_ShowEnding\": \"ShowEnding\",",
+      "    \"BCS_ChobiCommand_HideEnding\": \"HideEnding\",",
+      "}"
+    ],
+    "verdict": "PASS"
+  },
+  "scoring_endings": {
+    "scoring_json": {
+      "path": "analysis/gameplay/scoring.json",
+      "bytes": 141155,
+      "sha256": "8a051d660d34635203c14cdddace7a36aba369858b7c108bbdb25a8a25b1515c"
+    },
+    "scoring_data_inc": {
+      "path": "src/gameplay/scoring_data.inc",
+      "bytes": 52699,
+      "sha256": "45ebc740f4c3197e10a934d7f63861acc1585475bb09da7e1ad8aa913b0572a4"
+    },
+    "catalog_entries": 11,
+    "source_entries": 11,
+    "field_diffs": [],
+    "show_ending_vs_scoring": [],
+    "ending_images": [
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_010.T_ENDING_010",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_020.T_ENDING_020",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_030.T_ENDING_030",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_040.T_ENDING_040",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_050.T_ENDING_050",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_060.T_ENDING_060",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_070.T_ENDING_070",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_080.T_ENDING_080",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_090.T_ENDING_090",
+      "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_100.T_ENDING_100"
+    ],
+    "verdict": "PASS"
+  },
+  "text_localization": {
+    "text_json": {
+      "path": "data/gameplay/text.json",
+      "bytes": 1500726,
+      "sha256": "fdbfbb21c193823472b4d1da4310ccfa7744bb2154ffcdcc882b3ecec7f5600c"
+    },
+    "localization_json": {
+      "path": "data/localization/localization.json",
+      "bytes": 1489004,
+      "sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854"
+    },
+    "end_call_original": {
+      "path": "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json",
+      "bytes": 14940,
+      "sha256": "6df9d4be1569c434e95d84248682dd83eddaccccec9319ddd7da8c5d7d8d9f4b"
+    },
+    "candidate_loc_schema": "dg-loc",
+    "candidate_loc_languages": [
+      "de",
+      "en",
+      "es",
+      "es-419",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "pl",
+      "pt-BR",
+      "ru",
+      "th",
+      "tr",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "tables": {
+      "DA_LocalizeTextData_EndingCall": {
+        "orig_entries": 26,
+        "cand_entries": 26,
+        "key_diffs": 0,
+        "value_diffs": 0,
+        "strict_tagset_diff_keys": 0,
+        "strict_value_diffs": 0,
+        "orig_language_tags": [
+          "ja",
+          "en",
+          "zh-hans",
+          "zh-hant",
+          "ko",
+          "fr",
+          "de",
+          "pl",
+          "ru",
+          "pt-br",
+          "es",
+          "es-419",
+          "it",
+          "tr",
+          "th"
+        ],
+        "cand_language_tags": [
+          "de",
+          "en",
+          "es",
+          "es-419",
+          "fr",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-br",
+          "ru",
+          "th",
+          "tr",
+          "zh-hans",
+          "zh-hant"
+        ]
+      },
+      "DA_LocalizeTextData_Item": {
+        "orig_entries": 38,
+        "cand_entries": 38,
+        "key_diffs": 0,
+        "value_diffs": 0,
+        "strict_tagset_diff_keys": 0,
+        "strict_value_diffs": 0,
+        "orig_language_tags": [
+          "ja",
+          "en",
+          "zh-hans",
+          "zh-hant",
+          "ko",
+          "fr",
+          "de",
+          "pl",
+          "ru",
+          "pt-br",
+          "es",
+          "es-419",
+          "it",
+          "tr",
+          "th"
+        ],
+        "cand_language_tags": [
+          "de",
+          "en",
+          "es",
+          "es-419",
+          "fr",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-br",
+          "ru",
+          "th",
+          "tr",
+          "zh-hans",
+          "zh-hant"
+        ]
+      },
+      "DA_LocalizeTextData_UI": {
+        "orig_entries": 172,
+        "cand_entries": 172,
+        "key_diffs": 0,
+        "value_diffs": 0,
+        "strict_tagset_diff_keys": 0,
+        "strict_value_diffs": 0,
+        "orig_language_tags": [
+          "ja",
+          "en",
+          "zh-hans",
+          "zh-hant",
+          "ko",
+          "fr",
+          "de",
+          "pl",
+          "ru",
+          "pt-br",
+          "es",
+          "es-419",
+          "it",
+          "tr",
+          "th"
+        ],
+        "cand_language_tags": [
+          "de",
+          "en",
+          "es",
+          "es-419",
+          "fr",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-br",
+          "ru",
+          "th",
+          "tr",
+          "zh-hans",
+          "zh-hant"
+        ]
+      }
+    },
+    "loc_value_checks": {
+      "DA_LocalizeTextData_EndingCall": {
+        "keys": 26,
+        "found": 26,
+        "missing": [],
+        "missing_count": 0,
+        "multi_hits": [],
+        "multi_count": 0,
+        "value_diffs": 0,
+        "value_diff_sample": [],
+        "candidate_key_example": "END_000.END_000"
+      },
+      "DA_LocalizeTextData_Item_SYS_MEMO": {
+        "keys": 32,
+        "found": 32,
+        "missing": [],
+        "missing_count": 0,
+        "multi_hits": [],
+        "multi_count": 0,
+        "value_diffs": 0,
+        "value_diff_sample": [],
+        "candidate_key_example": "SYS_MEMO.SYS_MEMO_000_TITLE"
+      },
+      "DA_LocalizeTextData_UI_SYS_DIALOGUE_FEMMEART": {
+        "keys": 6,
+        "found": 6,
+        "missing": [],
+        "missing_count": 0,
+        "multi_hits": [],
+        "multi_count": 0,
+        "value_diffs": 0,
+        "value_diff_sample": [],
+        "candidate_key_example": "SYS_DIALOGUE.SYS_DIALOGUE_FEMMEART_01_TITLE"
+      }
+    },
+    "system_table_loc": {
+      "entries": 33,
+      "found_by_key_suffix": 33,
+      "missing_count": 0,
+      "missing_sample": []
+    },
+    "system_table_text_strict": {
+      "cand_entries": 33,
+      "strict_tagset_diff_keys": 33,
+      "tagset_diff_sample": [
+        {
+          "key": "EPILOGUE_000_000",
+          "orig_only": [
+            "pt-BR",
+            "zh-Hans",
+            "zh-Hant"
+          ],
+          "cand_only": [
+            "pt-br",
+            "zh-hans",
+            "zh-hant"
+          ]
+        },
+        {
+          "key": "EPILOGUE_000_010",
+          "orig_only": [
+            "pt-BR",
+            "zh-Hans",
+            "zh-Hant"
+          ],
+          "cand_only": [
+            "pt-br",
+            "zh-hans",
+            "zh-hant"
+          ]
+        },
+        {
+          "key": "EPILOGUE_000_020",
+          "orig_only": [
+            "pt-BR",
+            "zh-Hans",
+            "zh-Hant"
+          ],
+          "cand_only": [
+            "pt-br",
+            "zh-hans",
+            "zh-hant"
+          ]
+        }
+      ],
+      "strict_value_diffs_on_common_tags": 0,
+      "note": "P08-B casing defect (outside P08-C tables): System table stores lowercase zh-hans/zh-hant/pt-br tags"
+    },
+    "endcall_verdict": "PASS"
+  },
+  "staff_rolls": {
+    "orig_staff_rolls": {
+      "path": "analysis/gameplay/extracted/ui/staff_rolls.json",
+      "bytes": 9748,
+      "sha256": "4f485ab9e2680c9533863df9bad2578411715d0b8ea6368607478ddc0e5895a4"
+    },
+    "ui_metadata": {
+      "path": "data/gameplay/ui_metadata.json",
+      "bytes": 151490,
+      "sha256": "771fc0a21af286fcd7bd89533491a0f6d4fa25c62cbebc11d2e463f3b3af32cf",
+      "schema": "dgps4.gameplay.ui_metadata/1",
+      "schemaVersion": 1,
+      "generator": "x05-gameplay-data/1.0"
+    },
+    "per_asset": {
+      "DA_StaffRoll": {
+        "entries": 19,
+        "centerOverrides": 5,
+        "diffs": 0
+      },
+      "DA_StaffRoll_END020": {
+        "entries": 19,
+        "centerOverrides": 5,
+        "diffs": 0
+      },
+      "DA_StaffRoll_Ending": {
+        "entries": 19,
+        "centerOverrides": 5,
+        "diffs": 0
+      }
+    },
+    "field_diffs": [],
+    "tables": {
+      "DT_StaffRoll": {
+        "orig_rows": 1181,
+        "cand_rows": 1181,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "bad_rows": 0,
+        "bad_row_sample": [],
+        "meta_diffs": [],
+        "diffs": 0
+      },
+      "DT_StaffRoll_Ending": {
+        "orig_rows": 183,
+        "cand_rows": 183,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "bad_rows": 0,
+        "bad_row_sample": [],
+        "meta_diffs": [],
+        "diffs": 0
+      }
+    },
+    "table_field_diffs": [
+      {
+        "table": "DT_StaffRoll",
+        "diffs": 0
+      },
+      {
+        "table": "DT_StaffRoll_Ending",
+        "diffs": 0
+      }
+    ],
+    "verdict": "PASS"
+  },
+  "tips": {
+    "orig": {
+      "path": "analysis/gameplay/extracted/data/tips.json",
+      "bytes": 2482,
+      "sha256": "f3e56059e246b74bfac816b1fbcb8c00d9526eb40d5b595ea6a214eeb1e7a97c"
+    },
+    "cand": {
+      "path": "data/gameplay/tips.json",
+      "bytes": 4329,
+      "sha256": "b956e03678abd9db34e8e616e4721b3a389f1dced147d6237097db6110645b96",
+      "counts": {
+        "entries": 17,
+        "overrideListTextEntries": 0,
+        "paintingMemoEntries": 3,
+        "resolvedTextKeys": 0,
+        "tableNoneEntries": 14,
+        "tipsTables": 1,
+        "unresolvedTextKeys": 17
+      },
+      "tableAsset": "/Game/Bacchus/Gameplay/MainGame/Tips/DA_Tips",
+      "tableId": "DA_Tips"
+    },
+    "orig_entries": 17,
+    "cand_entries": 17,
+    "field_diffs": [],
+    "entry_order_sorted_differs_from_asset": true,
+    "orig_order_ids": [
+      "Memo000",
+      "Memo090",
+      "Memo120",
+      "Memo020",
+      "Memo070",
+      "Memo140",
+      "Memo040",
+      "Memo080",
+      "PaintingMemo01",
+      "Memo050",
+      "Memo030",
+      "PaintingMemo02",
+      "Memo010",
+      "Memo100",
+      "PaintingMemo03",
+      "Memo060",
+      "Memo110"
+    ],
+    "cand_order_ids": [
+      "Memo000",
+      "Memo010",
+      "Memo020",
+      "Memo030",
+      "Memo040",
+      "Memo050",
+      "Memo060",
+      "Memo070",
+      "Memo080",
+      "Memo090",
+      "Memo100",
+      "Memo110",
+      "Memo120",
+      "Memo140",
+      "PaintingMemo01",
+      "PaintingMemo02",
+      "PaintingMemo03"
+    ],
+    "derived_resolution": [
+      {
+        "id": "Memo000",
+        "textKey": "SYS_MEMO_000",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo010",
+        "textKey": "SYS_MEMO_010",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo020",
+        "textKey": "SYS_MEMO_020",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo030",
+        "textKey": "SYS_MEMO_030",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo040",
+        "textKey": "SYS_MEMO_040",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo050",
+        "textKey": "SYS_MEMO_050",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo060",
+        "textKey": "SYS_MEMO_060",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo070",
+        "textKey": "SYS_MEMO_070",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo080",
+        "textKey": "SYS_MEMO_080",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo090",
+        "textKey": "SYS_MEMO_090",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo100",
+        "textKey": "SYS_MEMO_100",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo110",
+        "textKey": "SYS_MEMO_110",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo120",
+        "textKey": "SYS_MEMO_120",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "Memo140",
+        "textKey": "SYS_MEMO_140",
+        "textTable": "None",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_Item"
+      },
+      {
+        "id": "PaintingMemo01",
+        "textKey": "SYS_DIALOGUE_FEMMEART_01",
+        "textTable": "DA_LocalizeTextData_UI",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "id": "PaintingMemo02",
+        "textKey": "SYS_DIALOGUE_FEMMEART_02",
+        "textTable": "DA_LocalizeTextData_UI",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_UI"
+      },
+      {
+        "id": "PaintingMemo03",
+        "textKey": "SYS_DIALOGUE_FEMMEART_03",
+        "textTable": "DA_LocalizeTextData_UI",
+        "cand_textResolved": false,
+        "exact_key_in_table": false,
+        "title_text_pair_table": "DA_LocalizeTextData_UI"
+      }
+    ],
+    "derived_flags_mismatch": [],
+    "verdict": "PASS"
+  },
+  "comic_movies": {
+    "orig": {
+      "path": "analysis/gameplay/extracted/ui/comic_movies.json",
+      "bytes": 8597,
+      "sha256": "0f487b3c9ab79b87b5c2295e1cabb87e3c93c34e041f59b46a049b7b09242ed6",
+      "assetCount": 11
+    },
+    "cand_count": 11,
+    "per_asset": {
+      "DA_ComicMovie_Corrido": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_EV010_090": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_EV030_030": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_Painful": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_PlayerBloodVomit": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_PukeyCorrido": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_SpecialArt000": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_SpecialArt010": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_SpecialArt020": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_SpecialArt030": {
+        "diffs": 0
+      },
+      "DA_ComicMovie_Title": {
+        "diffs": 0
+      }
+    },
+    "extra_in_candidate": [],
+    "field_diffs": [],
+    "verdict": "PASS"
+  },
+  "bundle_ui": {
+    "manifest": {
+      "path": "analysis/bundle_v2/manifest.json",
+      "bytes": 1131680,
+      "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "schema": "dg.asset-manifest/1",
+      "entries": 2681,
+      "packs": 10
+    },
+    "thumbnails": {
+      "count": 11,
+      "entries": [
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_000",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 41714944,
+          "size": 1639680,
+          "raw_size": 1639680,
+          "codec": "none",
+          "sha256": "ebb323f9bba1703b62ce71ede969d07f049c714e89cd33e72a685d8c2e64c61a",
+          "meta": {
+            "height": 960,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1708
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_010",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 43354624,
+          "size": 1780000,
+          "raw_size": 1780000,
+          "codec": "none",
+          "sha256": "48a3d7946de929dc2913e440286e410e59a6d2923339d2e0af98ab80785acd4a",
+          "meta": {
+            "height": 1000,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1780
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_020",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 45134848,
+          "size": 436800,
+          "raw_size": 436800,
+          "codec": "none",
+          "sha256": "703519325a1e7297a72f6f69b2efe15b118603c4ec60ba732b41d520e256ea6d",
+          "meta": {
+            "height": 560,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 780
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_030",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 45571840,
+          "size": 2073600,
+          "raw_size": 2073600,
+          "codec": "none",
+          "sha256": "fa73daa1307753479c2d6600df0f718199ba131f8c4f342502503f2201240f40",
+          "meta": {
+            "height": 1080,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1920
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_040",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 47645440,
+          "size": 2073600,
+          "raw_size": 2073600,
+          "codec": "none",
+          "sha256": "a299d2ec535209926f9eb3b3f3368cea5a9963bfd5a820cba731432751ca2b87",
+          "meta": {
+            "height": 1080,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1920
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_050",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 49719040,
+          "size": 358400,
+          "raw_size": 358400,
+          "codec": "none",
+          "sha256": "944b5f5901198488e61c263ec1bac557e8bd23955fc7db3c1f2d7f24a50522f1",
+          "meta": {
+            "height": 800,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 448
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_060",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 50077440,
+          "size": 2073600,
+          "raw_size": 2073600,
+          "codec": "none",
+          "sha256": "5e8aaf65081f750d12845ee35f4ec5629c7deeec8b661cd855ae57f260f784fd",
+          "meta": {
+            "height": 1080,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1920
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_070",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 52151040,
+          "size": 2073600,
+          "raw_size": 2073600,
+          "codec": "none",
+          "sha256": "35ebba0501a5acc01a85a2cd5c424633127f47942b8e27197f8e4fa01fd36119",
+          "meta": {
+            "height": 1080,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1920
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_080",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 54224640,
+          "size": 2073600,
+          "raw_size": 2073600,
+          "codec": "none",
+          "sha256": "17f673a3f9f86fecf3921933db0b13a6c5a1882354e948aa87e026530cfac436",
+          "meta": {
+            "height": 1080,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1920
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_090",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 56298240,
+          "size": 2073600,
+          "raw_size": 2073600,
+          "codec": "none",
+          "sha256": "efa4580dd03a7c93f05f8b21e23ca7dce8a7ccebc129a4a9caf6e42914360b8b",
+          "meta": {
+            "height": 1080,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1920
+          },
+          "within_pack_bounds": true
+        },
+        {
+          "path": "textures/ui/ending/thumbnail/t_ending_100",
+          "type": "texture",
+          "format": "bc7",
+          "pack": "ui",
+          "offset": 58371840,
+          "size": 2073600,
+          "raw_size": 2073600,
+          "codec": "none",
+          "sha256": "0f182461ee1a87746ccfd9b43ef338a5f51b4e7c0c43295cf7bc12ab6593d82d",
+          "meta": {
+            "height": 1080,
+            "mip_count": 1,
+            "pixel_format": "bc7",
+            "srgb": true,
+            "width": 1920
+          },
+          "within_pack_bounds": true
+        }
+      ],
+      "expected_from_scoring": [
+        "t_ending_000",
+        "t_ending_010",
+        "t_ending_020",
+        "t_ending_030",
+        "t_ending_040",
+        "t_ending_050",
+        "t_ending_060",
+        "t_ending_070",
+        "t_ending_080",
+        "t_ending_090",
+        "t_ending_100"
+      ],
+      "manifest_names": [
+        "t_ending_000",
+        "t_ending_010",
+        "t_ending_020",
+        "t_ending_030",
+        "t_ending_040",
+        "t_ending_050",
+        "t_ending_060",
+        "t_ending_070",
+        "t_ending_080",
+        "t_ending_090",
+        "t_ending_100"
+      ],
+      "names_match": true,
+      "verdict": "PASS"
+    },
+    "dataset_checks": {
+      "gameplay/ui_metadata": {
+        "manifest_sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862",
+        "file_sha256": "771fc0a21af286fcd7bd89533491a0f6d4fa25c62cbebc11d2e463f3b3af32cf",
+        "manifest_raw_size": 151490,
+        "file_bytes": 151490,
+        "match": false,
+        "schema": "dgps4.gameplay.ui_metadata/1",
+        "pack": "data"
+      },
+      "gameplay/tips": {
+        "manifest_sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d",
+        "file_sha256": "b956e03678abd9db34e8e616e4721b3a389f1dced147d6237097db6110645b96",
+        "manifest_raw_size": 4329,
+        "file_bytes": 4329,
+        "match": false,
+        "schema": "dgps4.gameplay.tips/1",
+        "pack": "data"
+      },
+      "gameplay/text": {
+        "manifest_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+        "file_sha256": "fdbfbb21c193823472b4d1da4310ccfa7744bb2154ffcdcc882b3ecec7f5600c",
+        "manifest_raw_size": 1500726,
+        "file_bytes": 1500726,
+        "match": false,
+        "schema": "dgps4.gameplay.text/1",
+        "pack": "data"
+      },
+      "data/localization/strings": {
+        "manifest_sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854",
+        "file_sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854",
+        "manifest_raw_size": 1489004,
+        "file_bytes": 1489004,
+        "match": true,
+        "schema": "dg-loc/1",
+        "pack": "data"
+      },
+      "data/ui/layouts": {
+        "manifest_sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+        "file_sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+        "manifest_raw_size": 3329236,
+        "file_bytes": 3329236,
+        "match": true,
+        "schema": "dgps4.ui_runtime_bundle/1",
+        "pack": "data"
+      }
+    },
+    "layouts_bundle": {
+      "path": "analysis/ui/runtime/ui_layouts_bundle.json",
+      "bytes": 3329236,
+      "sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+      "schema": "dgps4.ui_runtime_bundle/1",
+      "screens": 17,
+      "packages": {
+        "WB_Ending": {
+          "in_bundle_packages": true,
+          "keys": [
+            "animation_names",
+            "animations",
+            "asset_name",
+            "class",
+            "class_hierarchy",
+            "counts",
+            "dynamic_bindings",
+            "file",
+            "native_rooted",
+            "package",
+            "parent_class",
+            "root_widget",
+            "root_widget_class",
+            "runtime_path",
+            "screens",
+            "slot_class_counts",
+            "text_counts",
+            "texts",
+            "widgets"
+          ],
+          "totals": null
+        },
+        "WB_Ending_Kari": {
+          "in_bundle_packages": true,
+          "keys": [
+            "animation_names",
+            "animations",
+            "asset_name",
+            "class",
+            "class_hierarchy",
+            "counts",
+            "dynamic_bindings",
+            "file",
+            "native_rooted",
+            "package",
+            "parent_class",
+            "root_widget",
+            "root_widget_class",
+            "runtime_path",
+            "screens",
+            "slot_class_counts",
+            "text_counts",
+            "texts",
+            "widgets"
+          ],
+          "totals": null
+        },
+        "WB_Credits": {
+          "in_bundle_packages": true,
+          "keys": [
+            "animation_names",
+            "animations",
+            "asset_name",
+            "class",
+            "class_hierarchy",
+            "counts",
+            "dynamic_bindings",
+            "file",
+            "native_rooted",
+            "package",
+            "parent_class",
+            "root_widget",
+            "root_widget_class",
+            "runtime_path",
+            "screens",
+            "slot_class_counts",
+            "text_counts",
+            "texts",
+            "widgets"
+          ],
+          "totals": null
+        },
+        "WB_ComicEvent": {
+          "in_bundle_packages": true,
+          "keys": [
+            "animation_names",
+            "animations",
+            "asset_name",
+            "class",
+            "class_hierarchy",
+            "counts",
+            "dynamic_bindings",
+            "file",
+            "native_rooted",
+            "package",
+            "parent_class",
+            "root_widget",
+            "root_widget_class",
+            "runtime_path",
+            "screens",
+            "slot_class_counts",
+            "text_counts",
+            "texts",
+            "widgets"
+          ],
+          "totals": null
+        },
+        "WB_TipsList": {
+          "in_bundle_packages": true,
+          "keys": [
+            "animation_names",
+            "animations",
+            "asset_name",
+            "class",
+            "class_hierarchy",
+            "counts",
+            "dynamic_bindings",
+            "file",
+            "native_rooted",
+            "package",
+            "parent_class",
+            "root_widget",
+            "root_widget_class",
+            "runtime_path",
+            "screens",
+            "slot_class_counts",
+            "text_counts",
+            "texts",
+            "widgets"
+          ],
+          "totals": null
+        }
+      },
+      "screen_ids": [
+        "title",
+        "boot",
+        "main_hud",
+        "bar_drink",
+        "result",
+        "game_menu",
+        "settings",
+        "game_over",
+        "ending",
+        "choice",
+        "comic",
+        "tips",
+        "search_mode",
+        "common_ui",
+        "fx_misc",
+        "engine_common",
+        "misc"
+      ],
+      "title_screen_packages": [
+        "WB_Title_Logo",
+        "WB_Credits",
+        "WB_DifficultyCard",
+        "WB_DifficultySelect",
+        "WB_Title"
+      ],
+      "ending_screen_packages": [
+        "WB_Ending",
+        "WB_Ending_Kari"
+      ],
+      "t_ending_references_raw": 0,
+      "wb_credits_defaults_rolldata": {
+        "name": "DA_StaffRoll",
+        "class": "BCS_StaffRollDataAsset",
+        "path": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll.DA_StaffRoll",
+        "kind": "import"
+      }
+    },
+    "flow_bindings": {
+      "path": "analysis/ui/runtime/p18_flow_bindings.json",
+      "bytes": 294157,
+      "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4",
+      "screen_ids": [
+        "boot",
+        "choice",
+        "choice_simple",
+        "comic",
+        "credits",
+        "difficulty_select",
+        "ending",
+        "ending_kari",
+        "game_menu",
+        "game_menu_quit",
+        "game_over",
+        "language_select",
+        "main_hud",
+        "settings",
+        "settings_confirm",
+        "tips",
+        "title",
+        "trick_list"
+      ],
+      "scenario_count": 28,
+      "scenario_ids": [
+        "boot",
+        "language_select",
+        "title_default",
+        "title_has_save",
+        "title_exit_confirm",
+        "title_delete_confirm",
+        "credits",
+        "difficulty_select",
+        "settings_basic",
+        "settings_sound",
+        "settings_language",
+        "settings_confirm",
+        "main_hud",
+        "bar_hud",
+        "game_menu",
+        "game_menu_title_confirm",
+        "game_menu_quit",
+        "trick_list",
+        "game_over",
+        "choice",
+        "choice_simple",
+        "ending",
+        "ending_kari",
+        "tips",
+        "comic",
+        "search_mode",
+        "search_level_round_banner",
+        "drink_result"
+      ],
+      "dispatch_rule_count": 72,
+      "flow_count": 37,
+      "target_rules": [
+        {
+          "actions": [
+            {
+              "op": "push",
+              "target": "credits"
+            }
+          ],
+          "events": [
+            "title.credits"
+          ],
+          "flow": "flow_11",
+          "guard": "top == title",
+          "id": "flow_11.credits",
+          "trigger": "title.credits"
+        },
+        {
+          "actions": [
+            {
+              "op": "pop"
+            }
+          ],
+          "events": [
+            "credits.back"
+          ],
+          "flow": "flow_11",
+          "guard": "top == credits",
+          "id": "flow_11.back",
+          "trigger": "title.credits"
+        },
+        {
+          "actions": [
+            {
+              "op": "push",
+              "target": "ending"
+            }
+          ],
+          "events": [
+            "ending_requested"
+          ],
+          "flow": "flow_32",
+          "guard": "always",
+          "id": "flow_32.ending",
+          "trigger": "ending_requested / ending_kari_requested"
+        },
+        {
+          "actions": [
+            {
+              "op": "push",
+              "target": "ending_kari"
+            }
+          ],
+          "events": [
+            "ending_kari_requested"
+          ],
+          "flow": "flow_32",
+          "guard": "always",
+          "id": "flow_32.ending_kari",
+          "trigger": "ending_requested / ending_kari_requested"
+        },
+        {
+          "actions": [
+            {
+              "op": "pop"
+            },
+            {
+              "op": "push",
+              "target": "game_over"
+            }
+          ],
+          "events": [
+            "ending_kari_finished"
+          ],
+          "flow": "flow_33",
+          "guard": "top == ending_kari",
+          "id": "flow_33.ending_kari_finished",
+          "trigger": "ending_kari_finished"
+        },
+        {
+          "actions": [
+            {
+              "op": "push",
+              "target": "tips"
+            },
+            {
+              "op": "set_state",
+              "target": "tips_page",
+              "value": 0
+            }
+          ],
+          "events": [
+            "tip_requested"
+          ],
+          "flow": "flow_35",
+          "guard": "always",
+          "id": "flow_35.tips",
+          "trigger": "tip_requested"
+        },
+        {
+          "actions": [
+            {
+              "op": "pop"
+            }
+          ],
+          "events": [
+            "tips.back"
+          ],
+          "flow": "flow_35",
+          "guard": "top == tips",
+          "id": "flow_35.back",
+          "trigger": "tip_requested"
+        },
+        {
+          "actions": [
+            {
+              "op": "trace",
+              "target": "tips_next_wrap"
+            }
+          ],
+          "events": [
+            "tips.next_page"
+          ],
+          "flow": "flow_35",
+          "guard": "top == tips",
+          "id": "flow_35.next_page",
+          "trigger": "tip_requested"
+        },
+        {
+          "actions": [
+            {
+              "op": "trace",
+              "target": "tips_prev_wrap"
+            }
+          ],
+          "events": [
+            "tips.prev_page"
+          ],
+          "flow": "flow_35",
+          "guard": "top == tips",
+          "id": "flow_35.prev_page",
+          "trigger": "tip_requested"
+        },
+        {
+          "actions": [
+            {
+              "op": "push",
+              "target": "comic"
+            },
+            {
+              "op": "set_state",
+              "target": "comic_skip_armed",
+              "value": false
+            }
+          ],
+          "events": [
+            "comic_requested"
+          ],
+          "flow": "flow_36",
+          "guard": "always",
+          "id": "flow_36.comic",
+          "trigger": "comic_requested"
+        },
+        {
+          "actions": [
+            {
+              "op": "set_state",
+              "target": "comic_skip_armed",
+              "value": true
+            },
+            {
+              "op": "trace",
+              "target": "comic_skip_subsystem"
+            }
+          ],
+          "events": [
+            "comic.skip"
+          ],
+          "flow": "flow_36",
+          "guard": "top == comic",
+          "id": "flow_36.skip",
+          "trigger": "comic_requested"
+        }
+      ],
+      "target_scenarios": {
+        "ending": {
+          "initial": [
+            {
+              "op": "replace_root",
+              "screen": "ending"
+            }
+          ],
+          "steps": []
+        },
+        "ending_kari": {
+          "initial": [
+            {
+              "op": "replace_root",
+              "screen": "ending_kari"
+            }
+          ],
+          "steps": [
+            {
+              "op": "set_text",
+              "path": "CanvasPanel_0/VerticalBox_92/TextBlock_EndingID",
+              "text": "Ending 01"
+            },
+            {
+              "op": "set_text",
+              "path": "CanvasPanel_0/VerticalBox_92/TextBlock_EndingMessage",
+              "text": ""
+            }
+          ]
+        },
+        "credits": {
+          "initial": [
+            {
+              "op": "replace_root",
+              "screen": "title"
+            },
+            {
+              "op": "push",
+              "screen": "credits"
+            }
+          ],
+          "steps": [
+            {
+              "op": "focus",
+              "path": "Root/PanelOverlay/Content/FooterOverlay/BackButton"
+            }
+          ]
+        },
+        "tips": {
+          "initial": [
+            {
+              "op": "replace_root",
+              "screen": "main_hud"
+            },
+            {
+              "op": "push",
+              "screen": "tips"
+            }
+          ],
+          "steps": [
+            {
+              "op": "focus",
+              "path": "Root/PanelOverlay/Content/BackButton"
+            }
+          ]
+        },
+        "comic": {
+          "initial": [
+            {
+              "op": "replace_root",
+              "screen": "comic"
+            }
+          ],
+          "steps": [
+            {
+              "name": "FadeIn",
+              "op": "sample_animation",
+              "time": 0.5
+            }
+          ]
+        }
+      },
+      "target_flows": [
+        {
+          "actions": [
+            {
+              "op": "push",
+              "target": "credits"
+            },
+            {
+              "op": "pop"
+            }
+          ],
+          "events": [
+            "title.credits",
+            "credits.back"
+          ],
+          "evidence": "WB_Title OpenCreditsDialog @8276 -> native 0x144e3b270",
+          "guards": [
+            "top == title",
+            "top == credits"
+          ],
+          "id": "flow_11",
+          "index": 10,
+          "result": "push credits; Back pops; scroll state 0..N",
+          "rules": [
+            {
+              "actions": [
+                {
+                  "op": "push",
+                  "target": "credits"
+                }
+              ],
+              "events": [
+                "title.credits"
+              ],
+              "flow": "flow_11",
+              "guard": "top == title",
+              "id": "flow_11.credits",
+              "trigger": "title.credits"
+            },
+            {
+              "actions": [
+                {
+                  "op": "pop"
+                }
+              ],
+              "events": [
+                "credits.back"
+              ],
+              "flow": "flow_11",
+              "guard": "top == credits",
+              "id": "flow_11.back",
+              "trigger": "title.credits"
+            }
+          ],
+          "state_machine_refs": [],
+          "status": "confirmed",
+          "trigger": "title.credits",
+          "trigger_screens": [
+            "title",
+            "credits"
+          ],
+          "trigger_tokens": [
+            "title.credits"
+          ]
+        },
+        {
+          "actions": [
+            {
+              "op": "push",
+              "target": "ending"
+            },
+            {
+              "op": "push",
+              "target": "ending_kari"
+            }
+          ],
+          "events": [
+            "ending_requested",
+            "ending_kari_requested"
+          ],
+          "evidence": "GA_MainGameState_Ending/Ending_01 present; trigger conditions unresolved; WB_Ending_Kari creates GameOver @45",
+          "guards": [
+            "always",
+            "always"
+          ],
+          "id": "flow_32",
+          "index": 31,
+          "result": "push ending (Ending_02) / ending_kari (Ending_01)",
+          "rules": [
+            {
+              "actions": [
+                {
+                  "op": "push",
+                  "target": "ending"
+                }
+              ],
+              "events": [
+                "ending_requested"
+              ],
+              "flow": "flow_32",
+              "guard": "always",
+              "id": "flow_32.ending",
+              "trigger": "ending_requested / ending_kari_requested"
+            },
+            {
+              "actions": [
+                {
+                  "op": "push",
+                  "target": "ending_kari"
+                }
+              ],
+              "events": [
+                "ending_kari_requested"
+              ],
+              "flow": "flow_32",
+              "guard": "always",
+              "id": "flow_32.ending_kari",
+              "trigger": "ending_requested / ending_kari_requested"
+            }
+          ],
+          "state_machine_refs": [],
+          "status": "partial",
+          "trigger": "ending_requested / ending_kari_requested",
+          "trigger_screens": [
+            "ending",
+            "ending_kari"
+          ],
+          "trigger_tokens": [
+            "ending_requested",
+            "ending_kari_requested"
+          ]
+        },
+        {
+          "actions": [
+            {
+              "op": "pop"
+            },
+            {
+              "op": "push",
+              "target": "game_over"
+            }
+          ],
+          "events": [
+            "ending_kari_finished"
+          ],
+          "evidence": "confirmed T28; WB_Ending_Kari @15 RemoveFromParent, @45 Create WB_GameOver_C, @98 AddToPlayerScreen(0)",
+          "guards": [
+            "top == ending_kari"
+          ],
+          "id": "flow_33",
+          "index": 32,
+          "result": "pop ending_kari, push game_over",
+          "rules": [
+            {
+              "actions": [
+                {
+                  "op": "pop"
+                },
+                {
+                  "op": "push",
+                  "target": "game_over"
+                }
+              ],
+              "events": [
+                "ending_kari_finished"
+              ],
+              "flow": "flow_33",
+              "guard": "top == ending_kari",
+              "id": "flow_33.ending_kari_finished",
+              "trigger": "ending_kari_finished"
+            }
+          ],
+          "state_machine_refs": [],
+          "status": "confirmed",
+          "trigger": "ending_kari_finished",
+          "trigger_screens": [
+            "ending_kari",
+            "game_over"
+          ],
+          "trigger_tokens": [
+            "ending_kari_finished"
+          ]
+        }
+      ]
+    },
+    "wb_credits_layout": {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Credits.json",
+      "class_hierarchy": [
+        "WB_Credits_C",
+        "BCS_CreditsDialog",
+        "BCS_SettingConfirmDialog",
+        "BCS_MenuRootWidget",
+        "UINavWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "widgets": 17,
+      "texts": 5,
+      "asset_refs": 4
+    }
+  },
+  "runtime_static": {
+    "event_router_dispatch": [
+      {
+        "line": 102,
+        "text": "case RouteCategory::Ui: return \"ui\";"
+      },
+      {
+        "line": 129,
+        "text": "if (name == \"ui\") return RouteCategory::Ui;"
+      },
+      {
+        "line": 187,
+        "text": "void RecordingPresentationService::on_presentation_event("
+      },
+      {
+        "line": 211,
+        "text": "void RecordingSaveService::on_save_event(const story::OutputEvent& event) {"
+      },
+      {
+        "line": 316,
+        "text": "void RuntimeSaveService::on_save_event(const story::OutputEvent& event) {"
+      },
+      {
+        "line": 377,
+        "text": "void EventRouter::adopt_presentation_service("
+      },
+      {
+        "line": 379,
+        "text": "presentation_ = service.get();"
+      },
+      {
+        "line": 380,
+        "text": "owned_presentation_.push_back(std::move(service));"
+      },
+      {
+        "line": 394,
+        "text": "RuntimeGameplayService& EventRouter::bind_runtime_services("
+      },
+      {
+        "line": 439,
+        "text": "auto mark_unrouted = [&]() {"
+      },
+      {
+        "line": 449,
+        "text": "mark_unrouted();"
+      },
+      {
+        "line": 457,
+        "text": "mark_unrouted();"
+      },
+      {
+        "line": 468,
+        "text": "mark_unrouted();"
+      },
+      {
+        "line": 476,
+        "text": "mark_unrouted();"
+      },
+      {
+        "line": 478,
+        "text": "save_->on_save_event(event);"
+      },
+      {
+        "line": 492,
+        "text": "case RouteCategory::Ui:"
+      },
+      {
+        "line": 493,
+        "text": "if (presentation_ == nullptr) {"
+      },
+      {
+        "line": 494,
+        "text": "mark_unrouted();"
+      },
+      {
+        "line": 496,
+        "text": "presentation_->on_presentation_event(category, event);"
+      }
+    ],
+    "event_category_rows": [
+      {
+        "event": "achieve_ending",
+        "category": "save"
+      },
+      {
+        "event": "hide_death_call",
+        "category": "ui"
+      },
+      {
+        "event": "hide_ending",
+        "category": "ui"
+      },
+      {
+        "event": "mark_painting_seen",
+        "category": "save"
+      },
+      {
+        "event": "mark_tip_acquired",
+        "category": "save"
+      },
+      {
+        "event": "play_staff_roll",
+        "category": "ui"
+      },
+      {
+        "event": "record_one_night",
+        "category": "save"
+      },
+      {
+        "event": "show_death_call",
+        "category": "ui"
+      },
+      {
+        "event": "show_ending",
+        "category": "ui"
+      },
+      {
+        "event": "show_tips_list",
+        "category": "ui"
+      }
+    ],
+    "story_command_rows": [
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_AchieveEnding\", \"achieve_ending\", \"save\", true, \"\", 0, 1},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_HideDeathCall\", \"hide_death_call\", \"ui\", true, \"\", 33, 2},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_HideEnding\", \"hide_ending\", \"ui\", true, \"\", 35, 4},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_MarkPaintingSeen\", \"mark_painting_seen\", \"save\", true, \"\", 47, 1},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_MarkTipAcquired\", \"mark_tip_acquired\", \"save\", true, \"\", 48, 1},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_PlayStaffRoll\", \"play_staff_roll\", \"ui\", true, \"\", 85, 5},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_RecordOneNight\", \"record_one_night\", \"save\", true, \"\", 107, 0},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_ShowDeathCall\", \"show_death_call\", \"ui\", true, \"\", 177, 16},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_ShowEnding\", \"show_ending\", \"ui\", true, \"\", 193, 11},"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "text": "{\"BCS_ChobiCommand_ShowTipsList\", \"show_tips_list\", \"ui\", true, \"\", 250, 2},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_AchieveEnding\", \"BCS\", \"command\", \"save\", \"achieve_ending\", \"0x144d72190\", \"0x14785e568\", \"returns_false\", false, true, 4, 1, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_HideDeathCall\", \"BCS\", \"command\", \"ui\", \"hide_death_call\", \"0x144d7ee70\", \"0x147865f38\", \"returns_true_and_false\", false, true, 5, 2, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_HideEnding\", \"BCS\", \"command\", \"ui\", \"hide_ending\", \"0x144d7f010\", \"0x147866260\", \"returns_true_and_false\", false, true, 7, 4, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_MarkPaintingSeen\", \"BCS\", \"command\", \"save\", \"mark_painting_seen\", \"0x144d73060\", \"0x1478717c0\", \"returns_false\", false, true, 4, 1, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_MarkTipAcquired\", \"BCS\", \"command\", \"save\", \"mark_tip_acquired\", \"0x144d73160\", \"0x147871e30\", \"returns_false\", false, true, 4, 1, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_PlayStaffRoll\", \"BCS\", \"command\", \"ui\", \"play_staff_roll\", \"0x144d82ad0\", \"0x147875800\", \"void_or_unspecified\", false, true, 8, 5, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_RecordOneNight\", \"BCS\", \"command\", \"save\", \"record_one_night\", \"0x144d733c0\", \"0x147877188\", \"returns_false\", false, true, 3, 0, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_ShowDeathCall\", \"BCS\", \"command\", \"ui\", \"show_death_call\", \"0x144d85c10\", \"0x1478814a8\", \"returns_false_or_dynamic\", false, true, 19, 16, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_ShowEnding\", \"BCS\", \"command\", \"ui\", \"show_ending\", \"0x144d86610\", \"0x147881af8\", \"returns_true_and_false\", false, true, 14, 11, -1, 0, -1},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "text": "{\"BCS_ChobiCommand_ShowTipsList\", \"BCS\", \"command\", \"ui\", \"show_tips_list\", \"0x144d8b330\", \"0x14788df18\", \"returns_true_and_false\", false, true, 5, 2, -1, 0, -1},"
+      }
+    ],
+    "runtime_engine": {
+      "path": "src/ps4_app/runtime_engine.cpp",
+      "bytes": 37888,
+      "sha256": "fa426480a5fa03e60aab9fb99cf73d04aa38ed74088a472c8126e6b2fe0b5b37",
+      "apply_ui_scenarios": [
+        "bar_hud",
+        "boot",
+        "difficulty_select",
+        "drink_result",
+        "game_menu",
+        "search_mode",
+        "settings_basic",
+        "title_default"
+      ],
+      "dispatch_ui_events": [
+        "title.new_game"
+      ],
+      "presentation_service_calls": 0,
+      "bind_runtime_services_lines": [
+        {
+          "line": 439,
+          "text": "event_router->bind_runtime_services(*story_state, search_catalog);"
+        }
+      ],
+      "main_game_refs": [
+        {
+          "line": 733,
+          "text": "dg::gameplay::session::run_full_round_scenario();"
+        }
+      ]
+    },
+    "presentation_service_callers": {
+      "src_ps4_app": [],
+      "src_total": [
+        {
+          "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+          "line": 253,
+          "text": "void set_presentation_service(PresentationService* service) {"
+        },
+        {
+          "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+          "line": 262,
+          "text": "void adopt_presentation_service(std::unique_ptr<PresentationService> service);"
+        },
+        {
+          "file": "src/event_runtime/src/event_router.cpp",
+          "line": 377,
+          "text": "void EventRouter::adopt_presentation_service("
+        },
+        {
+          "file": "src/event_runtime/src/trace_harness.cpp",
+          "line": 66,
+          "text": "router.set_presentation_service(&presentation);"
+        }
+      ],
+      "outside_tests_trace": [
+        {
+          "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+          "line": 253,
+          "text": "void set_presentation_service(PresentationService* service) {"
+        },
+        {
+          "file": "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+          "line": 262,
+          "text": "void adopt_presentation_service(std::unique_ptr<PresentationService> service);"
+        },
+        {
+          "file": "src/event_runtime/src/event_router.cpp",
+          "line": 377,
+          "text": "void EventRouter::adopt_presentation_service("
+        },
+        {
+          "file": "src/event_runtime/src/trace_harness.cpp",
+          "line": 66,
+          "text": "router.set_presentation_service(&presentation);"
+        }
+      ]
+    },
+    "native_script_effects_callers": [],
+    "scoring_ui_bind_ending_callers": [
+      {
+        "file": "src/scoring_ui/scoring_ui.cpp",
+        "line": 428,
+        "text": "EndingUiResult bind_ending(ui::ScreenRuntime& rt, const ScoringUiBinder& texts, int ending_id,"
+      },
+      {
+        "file": "src/scoring_ui/scoring_ui.h",
+        "line": 183,
+        "text": "EndingUiResult bind_ending(ui::ScreenRuntime& rt, const ScoringUiBinder& texts, int ending_id,"
+      }
+    ],
+    "screen_manager_refs_outside_screens": [
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 29,
+        "text": "bool init_manager(ScreenManager& manager, const ScreenManagerOptions& options = {})"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 51,
+        "text": "const TraceEntry* find_trace(const ScreenManager& manager, const std::string& type,"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 63,
+        "text": "const TraceEntry* last_trace(const ScreenManager& manager)"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 90,
+        "text": "std::string confirm_context_from_snapshot(const ScreenManager& manager)"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 103,
+        "text": "std::string confirm_key_from_snapshot(const ScreenManager& manager)"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 142,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 314,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 388,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 498,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 613,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 760,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 899,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1019,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1157,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1304,
+        "text": "CHECK_EQ(ScreenManager::fnv1a64(\"\"), static_cast<std::uint64_t>(0xcbf29ce484222325ULL));"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1305,
+        "text": "CHECK_EQ(ScreenManager::fnv1a64(\"a\"), static_cast<std::uint64_t>(0xaf63dc4c8601ec8cULL));"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1306,
+        "text": "CHECK_EQ(ScreenManager::fnv1a64(\"foobar\"),"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1309,
+        "text": "ScreenManager a;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1310,
+        "text": "ScreenManager b;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1317,
+        "text": "CHECK_EQ(a.snapshot_hash(), ScreenManager::fnv1a64(boot_snapshot_a));"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1318,
+        "text": "CHECK_EQ(a.trace_hash(), ScreenManager::fnv1a64(boot_trace_a));"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1359,
+        "text": "for (ScreenManager* manager : {&a, &b}) {"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1388,
+        "text": "CHECK_EQ(a.snapshot_hash(), ScreenManager::fnv1a64(snapshot_a));"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1389,
+        "text": "CHECK_EQ(a.trace_hash(), ScreenManager::fnv1a64(trace_a));"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1420,
+        "text": "const ScreenManagerStats before = a.stats();"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1459,
+        "text": "CHECK_EQ(a.snapshot_hash(), ScreenManager::fnv1a64(boot_snapshot_a));"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1460,
+        "text": "CHECK_EQ(a.trace_hash(), ScreenManager::fnv1a64(boot_trace_a));"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1467,
+        "text": "ScreenManager manager;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1479,
+        "text": "ScreenManagerOptions bad_bundle;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1493,
+        "text": "ScreenManager ja;"
+      },
+      {
+        "file": "src/ui/tests/test_ui_screens.cpp",
+        "line": 1494,
+        "text": "ScreenManagerOptions ja_options;"
+      }
+    ],
+    "credits_scroll_lines": [
+      {
+        "line": 429,
+        "text": "setn(\"credits_scroll\", 0);"
+      },
+      {
+        "line": 1489,
+        "text": "const int current = state_number_int(\"credits_scroll\", 0);"
+      },
+      {
+        "line": 1491,
+        "text": "set_state_logged(\"credits_scroll\", StateValue::make_number(next));"
+      },
+      {
+        "line": 1495,
+        "text": "const int current = state_number_int(\"credits_scroll\", 0);"
+      },
+      {
+        "line": 1496,
+        "text": "set_state_logged(\"credits_scroll\", StateValue::make_number(current + 1));"
+      }
+    ],
+    "src_staffroll_refs": [
+      {
+        "file": "src/story/src/command_table.cpp",
+        "line": 130,
+        "text": "// BCS_ChobiCommand_PlayStaffRoll"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "line": 445,
+        "text": "{\"BCS_ChobiCommand_PlayStaffRoll\", \"play_staff_roll\", \"ui\", true, \"\", 85, 5},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "line": 72,
+        "text": "{\"BCS_ChobiCommand_PlayStaffRoll\", \"BCS\", \"command\", \"ui\", \"play_staff_roll\", \"0x144d82ad0\", \"0x147875800\", \"void_or_unspecified\", false, true, 8, 5, -1, 0, -1},"
+      }
+    ],
+    "src_staffroll_any": [
+      {
+        "file": "src/story/src/command_table.cpp",
+        "line": 130,
+        "text": "// BCS_ChobiCommand_PlayStaffRoll"
+      },
+      {
+        "file": "src/story/src/command_table.cpp",
+        "line": 445,
+        "text": "{\"BCS_ChobiCommand_PlayStaffRoll\", \"play_staff_roll\", \"ui\", true, \"\", 85, 5},"
+      },
+      {
+        "file": "src/story/src/recovered_vm_table.inc",
+        "line": 72,
+        "text": "{\"BCS_ChobiCommand_PlayStaffRoll\", \"BCS\", \"command\", \"ui\", \"play_staff_roll\", \"0x144d82ad0\", \"0x147875800\", \"void_or_unspecified\", false, true, 8, 5, -1, 0, -1},"
+      }
+    ],
+    "src_comicmovie_refs": [
+      {
+        "file": "src/gameplay/search_collection.cpp",
+        "line": 3139,
+        "text": "result.comic_movie = \"DA_ComicMovie_SpecialArt000\";"
+      },
+      {
+        "file": "src/gameplay/search_collection.cpp",
+        "line": 3147,
+        "text": "result.comic_movie = \"DA_ComicMovie_SpecialArt010\";"
+      },
+      {
+        "file": "src/gameplay/search_collection.cpp",
+        "line": 3157,
+        "text": "result.comic_movie = \"DA_ComicMovie_SpecialArt020\";"
+      },
+      {
+        "file": "src/gameplay/search_collection.h",
+        "line": 1403,
+        "text": "std::string_view comic_movie;"
+      }
+    ],
+    "ps4_app_CMake": {
+      "path": "src/ps4_app/CMakeLists.txt",
+      "linked_libraries": [
+        "PUBLIC",
+        "dg_core",
+        "dg_input",
+        "dg_replay",
+        "dg_ui",
+        "dg_boot_slice",
+        "dg_gameplay_session",
+        "dg_search_runtime",
+        "dg_event_runtime",
+        "dg_story",
+        "dg_persistence",
+        "dg_audio",
+        "dg_render",
+        "dg_video_runtime",
+        "dgpack",
+        "dg_platform",
+        "PRIVATE dg_warnings"
+      ],
+      "has_dg_scoring_ui": false,
+      "has_dg_native_script_effects": false
+    },
+    "entry_flow_header": {
+      "path": "src/ps4_app/runtime_entry_flow.h",
+      "has_ending_or_credits": false,
+      "command_names": [
+        "None",
+        "BeginNewGame",
+        "LaunchGameplay",
+        "OpenSearch",
+        "CompleteSearchWin",
+        "PauseGame",
+        "OpenSettings",
+        "OpenSaveLoad",
+        "Quit"
+      ]
+    },
+    "ps4_entry_ending_credits_refs": [],
+    "goldens": {
+      "p20_original_goldens": {
+        "path": "analysis/parity/p20_original_goldens.json",
+        "captures": 3,
+        "screens_union": [
+          "bar_round",
+          "boot",
+          "cutscene",
+          "load",
+          "menu",
+          "pause",
+          "result",
+          "search",
+          "settings",
+          "title"
+        ],
+        "ending_credits_gallery_captured": false
+      },
+      "p20_trace_golden": {
+        "path": "analysis/parity/p20_trace_golden.json",
+        "source": "port",
+        "covered_screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "pause",
+          "settings",
+          "save",
+          "load"
+        ],
+        "ending_credits_gallery_covered": false
+      },
+      "capture_images_named_ending_credits_staff_gallery_tips_comic": []
+    },
+    "ui_bindings_refs": [
+      {
+        "line": 240,
+        "text": "add(\"credits\", \"heading\", \"WB_Credits\", \"SYS_05BTN_TTL_061\","
+      },
+      {
+        "line": 297,
+        "text": "add(\"tips\", \"heading\", \"WB_TipsList\", \"SYS_BAR_TIPS\","
+      },
+      {
+        "line": 299,
+        "text": "add(\"comic\", \"skip_confirm_message\", \"WB_ComicEvent\", \"SYS_CONTINUE_EVE_SKIP_NORMAL\","
+      },
+      {
+        "line": 401,
+        "text": "s.controls.push_back(CtrlBuilder(\"credits\", T, \"Root/VerticalBox_1/Button_Credits\")"
+      },
+      {
+        "line": 419,
+        "text": "s.id = \"credits\";"
+      },
+      {
+        "line": 677,
+        "text": "s.id = \"ending\";"
+      },
+      {
+        "line": 680,
+        "text": "s.x07_groups = {\"ending\"};"
+      },
+      {
+        "line": 681,
+        "text": "s.layouts = {Layout(\"WB_Ending\", \"ending\", true)};"
+      },
+      {
+        "line": 688,
+        "text": "s.tags = {\"ingame\", \"overlay\", \"ending\"};"
+      },
+      {
+        "line": 695,
+        "text": "s.id = \"ending_kari\";"
+      },
+      {
+        "line": 698,
+        "text": "s.x07_groups = {\"ending\"};"
+      },
+      {
+        "line": 699,
+        "text": "s.layouts = {Layout(\"WB_Ending_Kari\", \"ending\", true)};"
+      },
+      {
+        "line": 706,
+        "text": "s.tags = {\"ingame\", \"overlay\", \"ending\"};"
+      },
+      {
+        "line": 765,
+        "text": "s.id = \"tips\";"
+      },
+      {
+        "line": 768,
+        "text": "s.x07_groups = {\"tips\"};"
+      },
+      {
+        "line": 769,
+        "text": "s.layouts = {Layout(\"WB_TipsList\", \"tips\", true)};"
+      },
+      {
+        "line": 792,
+        "text": "s.id = \"comic\";"
+      },
+      {
+        "line": 795,
+        "text": "s.x07_groups = {\"comic\"};"
+      },
+      {
+        "line": 796,
+        "text": "s.layouts = {Layout(\"WB_ComicEvent\", \"comic\", true)};"
+      }
+    ],
+    "ui_catalog_screen_map": [
+      {
+        "line": 464,
+        "text": "{\"ending\", \"WB_Ending\"},"
+      },
+      {
+        "line": 466,
+        "text": "{\"comic\", \"WB_ComicEvent\"},"
+      },
+      {
+        "line": 467,
+        "text": "{\"tips\", \"WB_TipsList\"},"
+      }
+    ]
+  },
+  "summary": {
+    "native_script_effects": "PASS",
+    "scoring_endings": "PASS",
+    "endcall_text_and_loc": "PASS",
+    "staff_rolls": "PASS",
+    "tips": "PASS",
+    "comic_movies": "PASS",
+    "thumbnails": "PASS",
+    "datasets_match_manifest": false,
+    "datasets_not_matching": [
+      "gameplay/ui_metadata",
+      "gameplay/tips",
+      "gameplay/text"
+    ]
+  }
+}

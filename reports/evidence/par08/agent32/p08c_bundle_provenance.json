@@ -1,0 +1,98 @@
+{
+  "manifest": {
+    "path": "analysis/bundle_v2/manifest.json",
+    "bytes": 1131680,
+    "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "head": "2c594d427ecd8ce812937b0572227aa940326d69"
+  },
+  "datasets": {
+    "gameplay/ui_metadata": {
+      "source_file": "data/gameplay/ui_metadata.json",
+      "manifest_sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862",
+      "manifest_raw_size": 151490,
+      "head_sha256": "771fc0a21af286fcd7bd89533491a0f6d4fa25c62cbebc11d2e463f3b3af32cf",
+      "head_bytes": 151490,
+      "byte_match": false,
+      "matching_commit": "bdfe5c67e16c30c0eb29c55dc48d8da4d0bf8c4b",
+      "semantic_diffs_vs_matching_commit": 2,
+      "semantic_diff_fields": [
+        {
+          "path": ".source.censusSha256",
+          "old": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+          "new": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576"
+        },
+        {
+          "path": ".source.extractedIndexSha256",
+          "old": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad",
+          "new": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+        }
+      ]
+    },
+    "gameplay/tips": {
+      "source_file": "data/gameplay/tips.json",
+      "manifest_sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d",
+      "manifest_raw_size": 4329,
+      "head_sha256": "b956e03678abd9db34e8e616e4721b3a389f1dced147d6237097db6110645b96",
+      "head_bytes": 4329,
+      "byte_match": false,
+      "matching_commit": "bdfe5c67e16c30c0eb29c55dc48d8da4d0bf8c4b",
+      "semantic_diffs_vs_matching_commit": 2,
+      "semantic_diff_fields": [
+        {
+          "path": ".source.censusSha256",
+          "old": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+          "new": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576"
+        },
+        {
+          "path": ".source.extractedIndexSha256",
+          "old": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad",
+          "new": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+        }
+      ]
+    },
+    "gameplay/text": {
+      "source_file": "data/gameplay/text.json",
+      "manifest_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+      "manifest_raw_size": 1500726,
+      "head_sha256": "fdbfbb21c193823472b4d1da4310ccfa7744bb2154ffcdcc882b3ecec7f5600c",
+      "head_bytes": 1500726,
+      "byte_match": false,
+      "matching_commit": "bdfe5c67e16c30c0eb29c55dc48d8da4d0bf8c4b",
+      "semantic_diffs_vs_matching_commit": 2,
+      "semantic_diff_fields": [
+        {
+          "path": ".source.censusSha256",
+          "old": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+          "new": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576"
+        },
+        {
+          "path": ".source.extractedIndexSha256",
+          "old": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad",
+          "new": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+        }
+      ]
+    },
+    "data/localization/strings": {
+      "source_file": "data/localization/localization.json",
+      "manifest_sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854",
+      "manifest_raw_size": 1489004,
+      "head_sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854",
+      "head_bytes": 1489004,
+      "byte_match": true,
+      "matching_commit": "HEAD",
+      "semantic_diffs_vs_matching_commit": null,
+      "semantic_diff_fields": []
+    },
+    "data/ui/layouts": {
+      "source_file": "analysis/ui/runtime/ui_layouts_bundle.json",
+      "manifest_sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+      "manifest_raw_size": 3329236,
+      "head_sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f",
+      "head_bytes": 3329236,
+      "byte_match": true,
+      "matching_commit": "HEAD",
+      "semantic_diffs_vs_matching_commit": null,
+      "semantic_diff_fields": []
+    }
+  }
+}
