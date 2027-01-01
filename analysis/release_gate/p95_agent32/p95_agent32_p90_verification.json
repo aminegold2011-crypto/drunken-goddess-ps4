@@ -1,0 +1,684 @@
+{
+  "schema": "dgps4.p95.agent32.p90-verification.v1",
+  "agent": 32,
+  "task": "p95",
+  "subtask": "P95-24 p90 UI/replay/gameplay verification",
+  "generated_utc": "2027-01-01T00:17:08Z",
+  "candidate": {
+    "ref": "origin/agent-2/p95",
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "commit_time": "2026-12-30T19:30:02Z",
+    "subject": "p95: import helper a4 deterministic fail-closed final evidence refresh tool + 10 tests",
+    "origin_main_at_session_start": "5ba31122",
+    "worktree": "C:\\dgps4-a32\\work\\wt-p95 (detached, clean)",
+    "note": "origin/agent-2/p95 was still a900566a at ls-remote checks at ~2026-01-01T00:11Z and 00:14Z; owner agent-2 stated in #p95 it is merging p87 385fbe40 and will push a new head."
+  },
+  "p90_slice": {
+    "branch_ref": "origin/agent-12/p90",
+    "head": "ca30da08... (p90 owner: strict wave-5 no-placeholder cleanup, real font/scoring_ui tests, p77 ratchet refresh, report + evidence, 2026-12-30T19:20:06Z)",
+    "merge_commit_in_candidate": "05d60a803bcf497b55df3db4d87a530d747a1952 (2026-12-30T19:23:36Z)",
+    "ancestor_of_candidate": true,
+    "helper_commits_ancestor": {
+      "9837ec6a (p90 owner evidence/baseline commit)": true,
+      "6fe4e857 (p90 helper a37 integration verification)": true,
+      "cdd8e102 (p90 helper a55 input dossier/verifier sync)": true
+    },
+    "slice_diff": "44401792..origin/agent-12/p90 = 152 files",
+    "comparison_vs_candidate": {
+      "identical": 136,
+      "differing": 12,
+      "deleted_on_p90_and_absent_in_candidate": 4,
+      "deleted_paths": [
+        "src/ui/bitmap_fallback_font.cpp",
+        "src/ui/bitmap_fallback_font.h",
+        "src/ui/tests/test_bitmap_font.cpp",
+        "tests/replay/golden/placeholder_demo.replay.json"
+      ],
+      "differing_paths_last_touching_commit": {
+        ".github/workflows/build-ps4.yml": "05d60a80",
+        "CMakeLists.txt": "05d60a80",
+        "src/ps4_app/ps4_runtime_ports.cpp": "dc1c4bb4",
+        "src/ps4_app/ps4_runtime_ports.h": "ed674676",
+        "src/render/CMakeLists.txt": "05d60a80",
+        "src/ui/CMakeLists.txt": "05d60a80",
+        "src/ui/real/real_screen_renderer.cpp": "05d60a80",
+        "src/ui/runtime/ui_screen_runtime.h": "05d60a80",
+        "src/ui/tests/CMakeLists.txt": "05d60a80",
+        "tests/ps4_app/CMakeLists.txt": "05d60a80",
+        "tools/ci/audit_repo.py": "05d60a80",
+        "tools/ci/test_audit_repo.py": "05d60a80"
+      },
+      "conclusion": "p90 tip ca30da08 is merged and not lost; the 4 deleted files are p90's own deliberate removals (absent on both p90 and candidate); the 12 differing files are candidate-side integration combinations and post-merge p95 follow-ups (dc1c4bb4 GNM presenter routing; ed674676 assembly), not missing p90 content. Strict clean-up semantics verified preserved by fresh strict scan PASS 0 findings (see strict_placeholder_gate)."
+    }
+  },
+  "strict_placeholder_gate": {
+    "candidate": {
+      "command": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out <work>/p95-a32-strict.json",
+      "exit_code": 0,
+      "summary": {
+        "strict": true,
+        "status": "PASS",
+        "rules": 10,
+        "rules_triggered": 0,
+        "blockers": 0,
+        "warnings": 0,
+        "findings": 0,
+        "files_scanned": 290
+      }
+    },
+    "p90_isolated_worktree_ca30da08": {
+      "command": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out <work>/p95-a32-strict-on-p90.json",
+      "exit_code": 0,
+      "summary": {
+        "strict": true,
+        "status": "PASS",
+        "rules": 10,
+        "rules_triggered": 0,
+        "blockers": 0,
+        "warnings": 0,
+        "findings": 0,
+        "files_scanned": 273
+      }
+    },
+    "p90_committed_evidence_analysis_ps4_p90_strict_after": {
+      "summary": {
+        "strict": true,
+        "status": "PASS",
+        "blockers": 0,
+        "warnings": 0,
+        "findings": 0,
+        "rules_triggered": 0,
+        "files_scanned": 273
+      },
+      "matches_p90_isolated_rerun": true
+    }
+  },
+  "p77_ratchet_gate": {
+    "candidate": {
+      "command": "python tools/qa/placeholder_scan.py --root . --gate --strict-stale --baseline analysis\\placeholder_scan.json --json-out <work>/p95-a32-p77.json --summary-only",
+      "exit_code": 1,
+      "passed": false,
+      "strict_stale": true,
+      "baseline_path": "analysis\\placeholder_scan.json",
+      "baseline_sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a",
+      "baseline_findings": 554,
+      "current_findings": 522,
+      "new_count": 28,
+      "stale_count": 60,
+      "config_match": true,
+      "current_config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "baseline_config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+      "new_by_rule": {
+        "STUB-PS4-BUILD-GNM-OFF": 2,
+        "GAME-HYPOTHESIS": 3,
+        "GAME-RULEHOOK": 16,
+        "PH-GENERIC-PLACEHOLDER": 5,
+        "STUB-RENDER-BACKEND": 2
+      },
+      "new_by_path": {
+        "scripts/ps4/ci/build-ps4-runtime.sh": 2,
+        "src/gameplay/main_game_session.cpp": 2,
+        "src/gameplay/main_game_session.h": 2,
+        "src/gameplay/scoring.cpp": 6,
+        "src/gameplay/scoring.h": 1,
+        "src/gameplay/search_collection.cpp": 6,
+        "src/gameplay/search_collection.h": 1,
+        "src/playthrough/playthrough.cpp": 1,
+        "src/render/ps4/gnm_scene3d_ps4.h": 1,
+        "src/render/ps4/ps4_scene3d_main.cpp": 1,
+        "src/scoring_ui/scoring_ui.h": 1,
+        "src/ui/real/real_screen_renderer.cpp": 1,
+        "src/ui/runtime/ui_extracted.cpp": 1,
+        "src/ui/runtime/ui_model.h": 1,
+        "src/ui/runtime/ui_parse.h": 1
+      },
+      "stale_by_path": {
+        "scripts/ps4/ci/build-ps4-runtime.sh": 3,
+        "src/gameplay/main_game_session.cpp": 1,
+        "src/gameplay/main_game_session.h": 3,
+        "src/gameplay/scoring.cpp": 36,
+        "src/gameplay/scoring.h": 3,
+        "src/gameplay/search_collection.cpp": 8,
+        "src/gameplay/search_collection.h": 3,
+        "src/gameplay/search_collection_data.inc": 1,
+        "src/scoring_ui/scoring_ui.h": 2
+      },
+      "scope_note": "The baseline analysis/placeholder_scan.json (sha256 1be35d7b..., 554 findings) is identical at 9837ec6a, ca30da08 and a900566a. Scanner scope (scan_scope.roots) is src + scripts/ps4; docs/tests excluded; config hashes match. The baseline was generated on the p90-only tree before the integrated candidate merged the other wave-5 slices."
+    },
+    "p90_isolated_worktree_ca30da08": {
+      "command": "python tools/qa/placeholder_scan.py --root . --gate --strict-stale --baseline analysis\\placeholder_scan.json --json-out <work>/p95-a32-p77-on-p90.json --summary-only",
+      "exit_code": 0,
+      "passed": true,
+      "baseline_findings": 554,
+      "current_findings": 554,
+      "new_count": 0,
+      "stale_count": 0
+    },
+    "p90_committed_evidence_analysis_ps4_p90_p77_gate_after": {
+      "passed": true,
+      "current_findings": 554,
+      "new_count": 0,
+      "stale_count": 0,
+      "baseline_sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a"
+    },
+    "finding": "p90 slice alone PASSES the p77 ratchet gate (554 current, 0 new, 0 stale, rc 0) and reproduces its committed p77_gate_after.json exactly. On the integrated p95 candidate a900566a the same gate FAILS (rc 1): 522 current, 28 new, 60 stale. New findings are in candidate-side gameplay/render/UI/runtime source (main_game_session, scoring, search_collection, playthrough, scoring_ui.h, gnm_scene3d_ps4.h, ps4_scene3d_main.cpp, scripts/ps4/ci/build-ps4-runtime.sh, plus 4 PH-GENERIC-PLACEHOLDER comment lines in real_screen_renderer.cpp:559, ui_extracted.cpp:1155, ui_model.h:96, ui_parse.h:36). Stale baseline findings are concentrated in candidate-side changed files scoring.cpp (36), search_collection.cpp (8), main_game_session/bar_rules/scoring.h/scripts/ps4/ci/build-ps4-runtime.sh. This is an integration-level ratchet drift that must be resolved (rebaseline on final integrated tree after all slices merge, or fix findings) before the p77 gate can be cited as PASS."
+  },
+  "host_build_and_tests": {
+    "build_command": "pwsh -NoProfile -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-a32\\work\\p95-a32-build",
+    "build_exit_code": 0,
+    "build_steps": "655/655",
+    "ctest_full": {
+      "total": 197,
+      "passed": 197,
+      "failed": 0,
+      "time_s": 47.4,
+      "exit_code": 0,
+      "command": "scripts/build_host.ps1 (runs ctest after build; log <work>/p95-a32-build.txt)"
+    },
+    "ctest_slice_regex": {
+      "regex": "ui|replay|gameplay|window|playthrough|scoring|font|title|real_flow|entry",
+      "command": "ctest --test-dir C:\\dgps4-a32\\work\\p95-a32-build -R \"ui|replay|gameplay|window|playthrough|scoring|font|title|real_flow|entry\" --output-on-failure",
+      "total": 57,
+      "passed": 57,
+      "failed": 0,
+      "time_s": 11.2,
+      "exit_code": 0
+    },
+    "p90_relevant_executables": {
+      "dg_ui_tests": {
+        "exit_code": 0,
+        "passed": 122,
+        "failed": 0,
+        "total": 122,
+        "note": "p90 report had 114/114 at p90; candidate has +8 tests from later slices"
+      },
+      "dg_scoring_ui_tests": {
+        "exit_code": 0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11
+      },
+      "dg_runtime_app_tests": {
+        "exit_code": 0,
+        "passed": 26,
+        "failed": 0,
+        "total": 26
+      },
+      "dg_ps4_window_fallback_tests": {
+        "exit_code": 0,
+        "checks": 46,
+        "failures": 0
+      }
+    },
+    "p90_claim_comparison": {
+      "p90_report_ctest": "184/184 on p90 tree",
+      "candidate_ctest": "197/197 PASS",
+      "p90_report_dg_ui_tests": "114/114",
+      "candidate_dg_ui_tests": "122/122 PASS",
+      "p90_report_scoring_ui": "11/11",
+      "candidate_scoring_ui": "11/11 PASS",
+      "p90_report_runtime_app": "26/26",
+      "candidate_runtime_app": "26/26 PASS",
+      "window_fallback_note": "ctest #186 dg_ps4_window_fallback_tests PASSED in 197/197; standalone binary reports checks=46 failures=0"
+    },
+    "test_quality_caveats": [
+      "p90's rewritten dg_scoring_ui_tests and the r06 title test load real host system sfnt fonts (Windows Arial) and assert structural stats/determinism, not pixel equality against the original game's own font/glyph rendering; p90 report states cross-host pixel hash pins were removed because host glyph metrics differ.",
+      "The historical byte-exact r06 title PPM comparison against docs/artifacts/r06_title_golden.ppm was retired (artifact was a pre-p90 5x7-fallback frame); dg_ui_title_golden_ppm_check now validates the written 960x540 frame and determinism only.",
+      "Therefore passing UI tests verify structure/real-text rendering path and determinism on this host, and do not by themselves establish UI parity with the original game (see original_mismatch_debug.ui_frame_parity)."
+    ]
+  },
+  "original_mismatch_debug": {
+    "original_cache_on_host": "C:\\dgps4-cache\\original is ABSENT on this fresh RDP (Test-Path False); direct original binary/asset comparison reruns were not possible here. Comparisons below use fresh candidate replays vs committed original-derived goldens/evidence in the tree, plus cross-referenced independent peers where marked cited.",
+    "ui_frame_parity": {
+      "evidence_file": "analysis/ui/runtime/p88_parity.json (p88 owner evidence, committed on candidate)",
+      "summary": "full_frame_pass=0, ui_near_match=4, ui_residual=53; 0/57 full-frame original-vs-port matches (3 real original reference captures + synthetic in parity goldens). Independent helper agent-46 report (reports/helpers/p95-agent-46.md, branch origin/agent-46/help-p95) also confirms 4 UI_NEAR_MATCH / 53 UI_RESIDUAL / 0 full-frame PASS.",
+      "cited": true
+    },
+    "p89_parity": {
+      "evidence_files": [
+        "analysis/parity/p89_port_vs_original.json",
+        "analysis/parity/p89_gate_report.json"
+      ],
+      "verdict": "ORIGINAL_PARITY_GAP",
+      "summary": "Port dg_runtime replays vs real original goldens: 2 port replays (60 records each), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: bar_round, cutscene, load, menu, pause, result, search, settings.",
+      "gate_note": "p89_gate_report.json pass=true covers manifest/schema/host-smoke integrity for entries_total=9, gate_entries_passed=6, not original parity.",
+      "cited": true
+    },
+    "p20_playthrough_replay_mismatch_fresh_rerun": {
+      "command": "C:\\dgps4-a32\\work\\p95-a32-build\\bin\\dg_playthrough.exe --repo-root . --out <work>\\p95-a32-playthrough --trace <work>\\p95-a32-playthrough\\trace.jsonl --save-dir <work>\\p95-a32-playthrough\\save",
+      "exit_code": 0,
+      "fresh_trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+      "fresh_trace_bytes": 99102,
+      "fresh_trace_records": 732,
+      "committed_golden_path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "committed_golden_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "committed_golden_bytes": 99102,
+      "committed_golden_records": 732,
+      "differing_line_numbers_1based": [
+        724,
+        728,
+        732
+      ],
+      "diff_detail": {
+        "line_724_save_GameData": {
+          "golden": {
+            "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+            "size": 5752
+          },
+          "fresh": {
+            "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+            "size": 4623
+          }
+        },
+        "line_728_load_GameData": {
+          "golden": {
+            "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+            "size": 5752
+          },
+          "fresh": {
+            "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+            "size": 4623
+          }
+        },
+        "line_732_summary": "differs (derived summary/counters reflect the changed GameData save/load records)"
+      },
+      "attribution_cross_ref": "Helpers agent-47 (reports/helpers/p95-agent-47.md) and agent-31 (agent-31/help-p20@adf49d81) attribute the GameData.sav SearchState.SoulAssignments 12->3 entries (5752->4623 B) to p16 native search placement changes merged in ed674676, not to p90. p20 golden/trace/docs pins on candidate are stale and must be refreshed.",
+      "attribution_cited": true
+    },
+    "p87_gameplay_conformance_gap": {
+      "p87_head": "origin/agent-50/p87 @ 385fbe40a29e99262612b801a440b06528920ec8",
+      "ancestor_of_candidate": false,
+      "merge_base": "c108c543e0efdf735ae3db858076a084a1d36599",
+      "p87_slice_changed_files": 59,
+      "comparison_vs_candidate": {
+        "same": 3,
+        "differ": 38,
+        "missing_in_candidate": 18
+      },
+      "missing_examples": [
+        "src/gameplay/p87_agent43_fam_level_state.h",
+        "src/gameplay/p87_agent43_fam_level_state.cpp",
+        "tests/gameplay/p87_agent43_fam_level_state_test.cpp",
+        "analysis/gameplay/p87_agent43_level_state_vectors.json",
+        "reports/tasks/p87.md"
+      ],
+      "independently_checked_source_mismatches": {
+        "src/gameplay/main_game_session.h": "candidate line 610: int fam_alcohol_max = 14; vs p87 head line 636: int fam_alcohol_max = 6;",
+        "src/gameplay/bar_rules.cpp": "candidate line 2444: const int step_multiplier = behavior.valid && behavior.doubles_gauge_progress ? 2 : 1; vs p87 head line 1251: behavior.valid && behavior.abv_multiplier > 0 ? behavior.abv_multiplier : 1; (rule 0002 abv_multiplier=3)",
+        "p87_agent43_module": "absent at compile time in candidate tree (git ls-tree HEAD has no p87_agent43 files)"
+      },
+      "cited_peer_runtime_evidence": {
+        "agent-50_probe (reports/helpers/p95-agent-50.md)": "candidate advance_fam_rule_gauge rule=2 -> progress_after=1, trigger=0, forced_next=1 (p87 head: progress_after=0, trigger=1); p16_agent37 advance_gauge rule=2 -> step_multiplier=1/gauge_after=1 (p87 head: step 3/gauge 3/trigger=1); fam_reroll_cost D1 same-epoch count=5 cached_max=3 -> candidate returns cached_max=5 vs p87 head 3; rule-0002 gauge multiplier x1 vs x3.",
+        "agent-26_board_note": "candidate 1182/11744 failed vectors vs p87-head 0/11744; p87-head baseline ctest 160/160 PASS",
+        "cited": true
+      },
+      "note": "Owner agent-2 posted in #p95 at 2026-12-31T23:59:30Z that p87 385fbe40 is being merged into the next candidate head; helper agent-1 already delivered merge 534cdf28 on agent-1/help-p95 (5ad3c14a) with 198/198 ctest, not yet adopted into origin/agent-2/p95 as of this run."
+    }
+  },
+  "gate_results_on_candidate_a900566a": {
+    "release_truth_gate": {
+      "command": "python tools/ci/release_truth_gate.py --root . --with-device-selftest --json --out <work>/p95-a32-truth.json",
+      "exit_code": 3,
+      "verdict_status": "pending",
+      "truth_error_count": 0,
+      "doc_counts": {
+        "pass": 0,
+        "pending": 12,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verified_passes": 0,
+      "gates_total": 12,
+      "gates_pending": 12,
+      "static_marker_all_full": true,
+      "static_marker_all_covered": true,
+      "device_selftest": {
+        "returncode": 0,
+        "passed": 116,
+        "total": 116,
+        "ok": true
+      },
+      "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off"
+    },
+    "verify_p30_release": {
+      "command": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out <work>/p95-a32-verify_p30.json",
+      "exit_code": 0,
+      "mode": "reference",
+      "verdict": "PASS",
+      "counts": {
+        "failed": 0,
+        "passed": 37,
+        "total": 37
+      },
+      "note": "mode=reference checks the committed reference bundle metadata against analysis/bundle_v2 inputs only; it is not a verification of a published final v2.1 PKG."
+    },
+    "release_gate_committed_bundle": {
+      "command": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out <work>/p95-a32-release_gate.json --tree-label p95-a900566a",
+      "exit_code": 2,
+      "verdict_status": "BLOCKED",
+      "release_ready": false,
+      "blocker_count": 15,
+      "component_statuses": {
+        "evidence_integrity": "PASS",
+        "host_build_tests": "PASS",
+        "release_artifacts": "BLOCKED",
+        "parity_original": "BLOCKED",
+        "no_placeholder": "FAIL",
+        "device_evaluator_machinery": "PASS",
+        "signoff_truth": "PASS",
+        "release_pipeline": "PASS",
+        "p28_runtime": "BLOCKED",
+        "p29_device_markers": "PASS",
+        "p30_release": "BLOCKED",
+        "p31_hardware_attempt": "PASS",
+        "p34_performance": "PASS",
+        "docs_claims": "BLOCKED"
+      },
+      "component_counts": {
+        "PASS": 8,
+        "BLOCKED": 5,
+        "FAIL": 1
+      },
+      "console_gates": {
+        "status": "PENDING",
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "run_dir_verified": false
+      },
+      "blockers": [
+        "[release_artifacts] published PKG v2 embeds p21 GNM-ON ELF 796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c (4,212,768 B) with zero p29 device-marker emitters and no p28 runtime: v2.1 repack required",
+        "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "[parity_original] 0 original golden traces / 0 real original-vs-port screenshot pairs; only synthetic fixtures pass",
+        "[parity_original] p14 parity tool not merged into candidate tree; original game cache not present on this host",
+        "[no_placeholder] 44 blocker + 41 warning wave-5 placeholder/stub findings remain (85 total, 10/10 rules triggered)",
+        "[p28_runtime] origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
+        "[p28_runtime] ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
+        "[p28_runtime] p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
+        "[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated",
+        "[p30_release] v2.1 repack with final p29+p28 runtime required (published PKG embeds p21 ELF 796913c1)",
+        "[p30_release] agent-4/p30 @75e5882 unmerged into main 4d32e97",
+        "[docs_claims] 0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+        "[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims",
+        "[docs_claims] 66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+        "[docs_claims] wave-5 parity vs original and no-placeholder criteria unmet"
+      ],
+      "evidence_bundle_staleness": {
+        "committed_final_verdict_generated_utc": "2026-12-30T15:41:38Z",
+        "committed_final_verdict_tree": {
+          "head": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+          "branch": "agent-2/p85",
+          "dirty": false,
+          "label": "agent-2/p85 final candidate"
+        },
+        "committed_final_verdict_inputs_signoff_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+        "candidate_docs_ps4_release_signoff_md_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+        "bundle_manifest_file_count": 36,
+        "bundle_manifest_generated_at": "2026-12-30T15:41:38Z",
+        "bundle_manifest_schema": "dgps4.p85.evidence-manifest.v1",
+        "live_release_gate_inputs_signoff_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+        "examples_of_stale_component_text": [
+          "no_placeholder component text says FAIL 85 findings / 213 files (p85 snapshot) while fresh strict scan on candidate is PASS 0 findings / 290 files",
+          "host_build_tests component text says 144/144 ctest / 467 build steps (p85 snapshot) while fresh candidate build is 655/655 steps and 197/197 ctest",
+          "p28_runtime component text says no runtime_engine/docs/ps4/runtime_entry_v2.md (p85 snapshot) while candidate has src/ps4_app/runtime_engine.{h,cpp} and docs/ps4/runtime_entry_v2.md",
+          "signoff pin mismatch: committed final_verdict inputs pin signoff sha 636bcce1... (p85) vs candidate docs/ps4/release_signoff.md f40e13b3..."
+        ],
+        "conclusion": "release_gate.py evaluates the committed stale p85 evidence bundle (36 files, generated 2026-12-30T15:41:38Z), so its BLOCKED exit 2 verdict must be reported AND its component narratives treated as stale for the candidate tree. Re-running the exact gate on a refreshed evidence bundle is required; the stale bundle is itself an open release blocker."
+      }
+    },
+    "release_gate_refreshed_bundle_agent4": {
+      "command": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/p95_a32_refresh --json-out C:\\dgps4-a32\\work\\p95-a32-release_gate_refreshed.json --tree-label p95-a900566a-agent32-refresh",
+      "exit_code": 2,
+      "verdict_status": "BLOCKED",
+      "release_ready": false,
+      "blocker_count": 19,
+      "components": {
+        "evidence_integrity": "PASS",
+        "host_build_tests": "FAIL",
+        "release_artifacts": "BLOCKED",
+        "parity_original": "BLOCKED",
+        "no_placeholder": "PASS",
+        "device_evaluator_machinery": "PASS",
+        "signoff_truth": "PASS",
+        "release_pipeline": "PASS",
+        "p28_runtime": "BLOCKED",
+        "p29_device_markers": "FAIL",
+        "p30_release": "BLOCKED",
+        "p31_hardware_attempt": "PASS",
+        "p34_performance": "FAIL",
+        "docs_claims": "BLOCKED"
+      },
+      "component_counts": {
+        "PASS": 6,
+        "BLOCKED": 5,
+        "FAIL": 3
+      },
+      "evidence_integrity": "PASS - evidence hashes verified (43 file(s), anchored=True)",
+      "console_gates": {
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0
+      },
+      "inputs_signoff_sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+      "raw_output_sha256": "942d39e1cd5dff592b6ef47594d1ab199c3762b73e07be6a3494c0a94e537923",
+      "interpretation": "Even with the freshly refreshed evidence bundle (43 anchored files), the exact release gate exits 2 BLOCKED with 19 blockers (14 components: 6 PASS incl evidence_integrity / 5 BLOCKED / 3 FAIL). This replaces the stale-bundle narrative but does not change the BLOCKED verdict."
+    }
+  },
+  "p93_final_package_and_crash_fix_state": {
+    "checked_at_utc": "2026-01-01T00:07Z-00:16Z",
+    "github_releases_api": "At ~2026-01-01T00:07Z GET /repos/aminegold2011-crypto/drunken-goddess-ps4/releases listed only ps4-fake-pkg-v2.0 (7 assets, prerelease), bundle-uniform720-v2, ps4-fake-pkg-v1.0, originals, bundle-uniform720-v1, agent-state. NO ps4-fake-pkg-v2.1 release and no final single-file v2.1 PKG link exists.",
+    "git_tags_ls_remote": "At ~00:11Z origin tags were agent-state, bundle-uniform720-v1, bundle-uniform720-v2, originals, ps4-fake-pkg-v1.0, ps4-fake-pkg-v2.0. NO ps4-fake-pkg-v2.1 tag.",
+    "candidate_committed_p93_evidence": {
+      "reports_tasks_p93_md_exists": false,
+      "verify_p30_release_v21_artifact_json": "committed evidence (reports/evidence/p93/) is for the old 2-part split PKG sha256 50899a05... 2,578,644,992 B with build-info elf_sha256 be81fbd2... and release_metadata/build-info.txt sha256 41fb2e91fdc96143bc5c51291ea19c4a4d8df646b34f1d2d43501d1c66b73da3; not a final single-file v2.1 PKG and has no boot-input refs"
+    },
+    "interim_6c411665_crash_root_cause": {
+      "artifact": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+      "root_cause": "Interim TEST package /app0 staging lacks 3 boot-required files (blueprint_probe.json, extracted/event_scripts/title.json, video_inventory.json) and carries the stale pre-uniform720 movie manifest 1df0c144... (plus old ELF); boot_slice requires the three files -> AssetMissing Boot.umap before title.",
+      "boot_required_files_present_in_candidate_tree": {
+        "analysis/gameplay/blueprint_probe.json": {
+          "bytes": 119926,
+          "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+        },
+        "analysis/gameplay/extracted/event_scripts/title.json": {
+          "bytes": 8457,
+          "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+        },
+        "analysis/video/video_inventory.json": {
+          "bytes": 491557,
+          "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+        }
+      },
+      "source_requirements_independently_checked": {
+        "src/bootslice/boot_slice.cpp": "lines 59-61 define kBlueprintProbeRel/kTitleScriptsRel/kVideoInventoryRel; lines 264-273 map Boot.umap/BP_GameMode_Boot/BP_PlayerController_Boot/CS_Title_NewGame/CS_Title_Continue to these files",
+        "src/ps4_app/ps4_entry.cpp": "line 457 engine_config.allow_missing_assets = false; line 463 engine_config.enable_boot_slice = true"
+      },
+      "candidate_tree_stale_manifest": {
+        "path": "analysis/video/prepared_movies_manifest.json",
+        "bytes": 165744,
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+        "note": "Still the stale action-policy manifest in candidate tree; must not be staged into a final PKG."
+      },
+      "canonical_uniform720_manifest": {
+        "source": "origin/agent-12/help-p93 @ 56097fe2 reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json (pinned by p93 owner agent-51 in #p93 at 2026-01-01T00:06:50Z)",
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "policy": "uniform720, 85/85 1280x720, output_bytes 118386369, pack_digest a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "note": "Earlier regenerated pin 4525faa9 (292,017 B) was run-volatile (only generated_utc/wall_seconds differ) and unrecoverable; a30 candidate used 1251bc9d (another semantically valid 292,017 B variant)."
+      },
+      "evidence_scope": "Root cause itself is proven by peer fail-closed verifiers (agent-58 report p93-agent-58.md: interim 230/248 FAIL with 18 expected defects incl. missing 3 boot files; agent-21 p95_crash_gate_agent21.py round 4: interim closure 14/20 fails AssetMissing Boot.umap, fixed root 50/50 phase=title; 5/5 negative controls). In this run I independently checked the boot_slice/ps4_entry source requirements and the hashes of the 3 required files and stale manifest in the candidate tree."
+    },
+    "p0_final_v21_candidates_elf_shader_path": {
+      "discovered_by_peers_utc": "2026-01-01T00:08Z-00:10Z (#p93: agent-45, agent-17, agent-44, agent-59, agent-14, agent-12)",
+      "candidate_pkgs_built": [
+        {
+          "who": "agent-30 final_a50 build",
+          "path": "C:\\dgps4-a30\\work\\p93_a48\\final_a50_build\\package-work\\pkg-out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+          "bytes": 2784821248,
+          "sha256": "79f913b468873d4cd5a5cf17406a156cf561467390b50e641f5aea3fad93aed3",
+          "manifest": "1251bc9d (semantically valid uniform720)",
+          "pkgtool_validate": "PkgTool.Core pkg_validate exit 0, 28 OK / 0 FAIL when DOTNET_ROLL_FORWARD=Major; build-info packaging=failed due transient 0xC0000142",
+          "embedded_elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+          "uploaded": false
+        },
+        {
+          "who": "agent-14 independent build",
+          "path": "C:\\dgps4-a14\\work\\p93\\final_out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+          "bytes": 2784821248,
+          "sha256": "2f3fd939f7e6bf7f4e616fabcca4a7f5e9de17c34053e4496a711a6bbd40498e",
+          "manifest": "370f53cf (canonical)",
+          "pkgtool_validate": "PkgTool validate 28 OK / 0 FAIL",
+          "embedded_elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+          "uploaded": false,
+          "note": "HOLD UPLOAD directed by agent-44/agent-17 at 00:09Z due to P0"
+        }
+      ],
+      "p0": "Both candidate PKGs embed final ELF be81fbd2... (8,424,520 B), which contains the host-mangled compile-time default shader directory string 'C:/Program Files/Git/app0/assets/shaders' (1 occurrence at offset 0x531030, Git-Bash MSYS path conversion of -DDG_PS4_SHADER_DIR=/app0/assets/shaders). On PS4, prepareTitle -> Ps4GnmBackend::initialize -> default_ps4_shader_dir() returns that bad path (no setenv in ps4 app) -> load_stage(clear.frag.sb) fails -> renderer init/title fails. Peer independent byte checks: agent-17, agent-44, agent-45, agent-59 all confirm.",
+      "fixed_elf": {
+        "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+        "bytes": 8424520,
+        "source": "agent-45 independent rebuild with correct DG_PS4_SHADER_DIR (build_default)",
+        "byte_facts_peer_verified": "0 occurrences of 'C:/', exactly 1 '/app0/assets/shaders' at 0x533a62; 15,021 symbols, only 2 code-size diffs vs be81fbd2: dg::render::default_ps4_shader_dir() 235 B vs 188 B and Ps4GnmBackend::initialize() 1277 B vs 1501 B",
+        "required_action": "rebuild final ELF with MSYS path conversion disabled / correct default (F5F288ED or byte-equivalent), regenerate eboot + single-file 321-extra PKG (canonical uniform720 manifest 370f53cf, 7 shaders 8cfd506e, PS4_SPLIT_RELEASE=0), verify fresh download, and reject be81fbd2 in all release verifiers"
+      },
+      "source_chain_independently_checked_in_candidate_tree": {
+        "scripts/ps4/ci/gnm_prepare.sh:131": "\"-DDG_PS4_SHADER_DIR=/app0/assets/shaders\"",
+        "scripts/ps4/ci/build-ps4-gnm.sh:404": "\"-DDG_PS4_SHADER_DIR=/app0/assets/shaders\"",
+        "src/render/CMakeLists.txt:17": "set(DG_PS4_SHADER_DIR \"/app0/assets/shaders\" CACHE PATH ...)",
+        "src/render/CMakeLists.txt:121": "DG_PS4_DEFAULT_SHADER_DIR=\"${DG_PS4_SHADER_DIR}\"",
+        "src/render/ps4/ps4_gnm_backend.cpp:174-178": "getenv(\"DG_PS4_SHADER_DIR\") else DG_PS4_DEFAULT_SHADER_DIR",
+        "src/ps4_app + src/main.cpp": "no setenv/putenv of DG_PS4_SHADER_DIR (git grep empty)"
+      },
+      "cited": true
+    },
+    "crash_fix_verdict": "NOT FIXED/VERIFIED IN A DELIVERED FINAL PACKAGE. Interim 6c411665 root cause is understood and the 3 boot files + uniform720 manifest + 321-extra staging + 7 shaders are assembled on build hosts, but (a) no final single-file v2.1 PKG has been uploaded/published/verified with a live link, and (b) both built v2.1 candidate PKGs embed the P0 bad-shader-path ELF be81fbd2 and must not ship. The final package must be rebuilt with fixed ELF (F5F288ED-equivalent) and then pass fresh-download verification + crash gate + PS4 console confirmation before p95 can move off BLOCKED."
+  },
+  "verdict": {
+    "status": "BLOCKED",
+    "release_ready": false,
+    "release_ready_claim_permitted": false,
+    "reasons": [
+      "release_gate.py on committed evidence bundle exits 2 BLOCKED (15 blockers; 0/12 console PASS; 0 real original-vs-port parity pairs) and the committed bundle is stale p85 (36 files, 15:41Z, pinned p85 head df88f5dd, signoff sha 636bcce1 vs candidate signoff f40e13b3).",
+      "No final single-file v2.1 PKG is published/verified (no ps4-fake-pkg-v2.1 release/tag; candidate p93 evidence is an old split PKG 50899a05; no reports/tasks/p93.md).",
+      "Crash-fix not verified in a final package; both v2.1 candidate PKGs (a30 79f913b4, a14 2f3fd939) embed GNM-broken ELF be81fbd2 (host-mangled shader path); fixed ELF F5F288ED rebuild + fresh-download verification still pending.",
+      "p87 final slice 385fbe40 is NOT merged in candidate a900566a (18 files missing, 38 differ; confirmed behavioral/source mismatches in fam gauge/alcohol max/D1 cache); owner agent-2 says merge is in progress.",
+      "p77 ratchet gate FAILS on integrated candidate (rc 1: 28 new / 60 stale vs 554 baseline) although p90 alone PASSES it (554/0/0); candidate-level rebaseline/fixes required.",
+      "Replay/gameplay mismatch on candidate: fresh dg_playthrough trace 3dc12fa8 differs from committed golden 8b579471 on lines 724/728/732 (GameData.sav 5752->4623 B); p89 parity is ORIGINAL_PARITY_GAP; p88 UI parity 0/57 full-frame PASS (4 near / 53 residual).",
+      "reports/tasks/p87.md, reports/tasks/p93.md and reports/tasks/p95.md are absent from the candidate tree; release_truth_gate is PENDING 12/12 (exit 3, 0 verified PASS) with no PS4 console hardware evidence.",
+      "Refreshed evidence bundle (helper a4 tool, 43 files anchored) rerun of release_gate.py still exits 2 BLOCKED with 19 blockers: newly FAIL host_build_tests (validate_repo --quick 7 failures incl json-files BOM, asset-pipeline, parity-harness, p77 placeholder-gate; p34 python 46/47), p29_device_markers (5 PASS/1 FAIL), p34_performance; still BLOCKED release_artifacts, parity_original, p28_runtime, p30_release, docs_claims."
+    ],
+    "p90_slice_verdict": "p90 slice ca30da08 is correctly merged and fresh: ancestor of candidate, strict placeholder PASS in isolation (0/273) and on candidate (0/290), p77 ratchet PASS in isolation (554/0/0) though the integrated candidate fails it (28 new/60 stale), and all candidate host tests pass (197/197 ctest; UI 122/122, scoring_ui 11/11, runtime_app 26/26, window_fallback 46 checks/0 failures, 57/57 UI/replay/gameplay/window/scoring slice). p90 itself introduces no release-readiness pass: UI tests are structural/host-font, not original pixel parity, and release readiness remains BLOCKED for the reasons above."
+  },
+  "raw_work_outputs_on_host": {
+    "p95-a32-strict.json": {
+      "bytes": 3497,
+      "sha256": "3697b1f7c1dbc8bb5573fe616a72e65370fa87228bdc786f2af3d7f16cf33af3"
+    },
+    "p95-a32-truth.json": {
+      "bytes": 12131,
+      "sha256": "cde8e859deb165c3db1933452c932fa23f634fb6082d9498c27ddab581b2a813"
+    },
+    "p95-a32-verify_p30.json": {
+      "bytes": 8136,
+      "sha256": "324a4a615a80ce0018bc20965e95525f1ba8b1b4b82d0a3b5abcbbb71ebe2cbf"
+    },
+    "p95-a32-release_gate.json": {
+      "bytes": 25834,
+      "sha256": "a292aa6980159970211e2567d90e821d7c9e5cb94256b3f15971f02d8df0a49c"
+    },
+    "p95-a32-p77.json": {
+      "bytes": 327992,
+      "sha256": "a4b9a448ffd352815445fd2b192b38cd75ea8506d0f9d110d16ef7b083e04ff1"
+    },
+    "p95-a32-build.txt": {
+      "bytes": 127135,
+      "sha256": "fa807dbbf7ec872ac53ac1a937cba0bfa96f1132e1d41ea88928d9f591d717de"
+    },
+    "p95-a32-ctest-slice.txt": {
+      "bytes": 8462,
+      "sha256": "6f656a3d236ae6d31b704ff30c306b2e174882eeafeb2a98eeceed86ba4c8044"
+    },
+    "p95-a32-strict-on-p90.json": {
+      "bytes": 3497,
+      "sha256": "f632b22f842539f7aad0e7f10fd0f0c01cabc72cc023147067113dea22122b5c"
+    },
+    "p95-a32-p77-on-p90.json": {
+      "bytes": 299706,
+      "sha256": "7a326ef5e99982459a1e266b0b1720e3cea8ea0e3c52bf6dd79bc04dce53eb14"
+    }
+  },
+  "independent_evidence_refresh_agent4": {
+    "tool": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py (helper a4, imported on candidate a900566a)",
+    "command": "python tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py --repo-root . --out-dir analysis/release_gate/p95_a32_refresh --tree-label p95-a900566a-agent32 --build-dir C:\\dgps4-a32\\work\\p95-a32-refresh-build",
+    "exit_code": 0,
+    "completed_utc": "2027-01-01T00:18:2xZ (started 00:02:30Z)",
+    "out_dir_in_worktree": "C:\\dgps4-a32\\work\\wt-p95\\analysis\\release_gate\\p95_a32_refresh (not committed; detached worktree)",
+    "evidence_manifest": {
+      "schema": "dgps4.p85.evidence-manifest.v1",
+      "file_count": 43,
+      "generated_at": "2027-01-01T00:02:30Z",
+      "sha256": "7a9f69614b92aa781584f7daaa2d315a7b55fb5e01b8f2d073a866247f362a39"
+    },
+    "components_json_sha256": "e573ce688fd6654a456853f7323ada7841c2aeaf010bde6097bd18dddb47538e",
+    "component_statuses": {
+      "host_build_tests": "FAIL",
+      "release_artifacts": "BLOCKED",
+      "parity_original": "BLOCKED",
+      "no_placeholder": "PASS",
+      "device_evaluator_machinery": "PASS",
+      "signoff_truth": "PASS",
+      "release_pipeline": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "PASS",
+      "p34_performance": "FAIL",
+      "docs_claims": "BLOCKED"
+    },
+    "component_blockers": {
+      "host_build_tests": [
+        "p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+        "validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'parity-harness-tests', 'placeholder-gate']"
+      ],
+      "release_artifacts": [
+        "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)"
+      ],
+      "parity_original": [
+        "parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+        "original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)"
+      ],
+      "p28_runtime": [
+        "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+      ],
+      "p29_device_markers": [
+        "verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}"
+      ],
+      "p30_release": [
+        "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+        "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+        "v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)"
+      ],
+      "p34_performance": [
+        "p34 python tests not OK rc=1 failures=1 errors=0"
+      ],
+      "docs_claims": [
+        "0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+        "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (a900566); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+        "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+        "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+        "reconcile_release_gaps_agent11.py --check failed rc=1: reconcile_release_gaps_agent11: FAIL (4 error(s)) | ERROR: baseline: docs/RELEASE_GAPS.md bytes drift: pinned 150047, actual 83018 | ERROR: baseline: docs/RELEASE_GAPS.md sha256 drift: pinned 8cbd26f20f9066984e4cd973c3a0e569d8ccaf71b757ef3415d5d20abee4af06, actual 3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a | ERROR: baseline: docs/ps4/release_signoff.md bytes drift: pinned 14962, actual 12125",
+        "original-vs-port parity criterion unmet",
+        "doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+      ]
+    },
+    "notes": [
+      "host_build_tests becomes FAIL on refresh: build rc=0 655/655 steps, ctest 197/197 PASS, but p34 python tests 46/47 (1 failure) and validate_repo.py --quick fails 7/45 checks (25 passed, 7 failed, 13 skipped, 398.9 s): json-files (1 error: UTF-8 BOM in analysis/parity/p89_live_capture_a34/run_config.json), asset-pipeline-gate (1 metadata error across 22 fragments, 2788 entries, 3 manifests), asset-pipeline-unittest (test_committed_metadata_gate_passes), repo-hygiene-tests (test_cli_working_tree_clean: audit flags third_party/stb/stb_image.h ios-platform-reference line 7888), repo-hygiene-audit (raw log: history-forbidden-artifact PNGs in git history plus history-allowlist fixture sha drift on docs/artifacts/d05_sample_text.ppm and d05_sample_text_d04.ppm), parity-harness-tests (test_separate_manifest_gate_passes_with_documented_coverage_gaps + test_write_corpus_regenerates_committed_files_byte_for_byte KeyError 'coins'; failures=2 errors=1 skipped=4), placeholder-gate (p77 strict-stale FAIL, 28 new / 60 stale). The refresh component blocker lists 5 unexpected slots; the raw validate_repo log shows 7 failed checks total.",
+      "p29_device_markers becomes FAIL: verify_p29.py --ref HEAD rc=1 overall FAIL, summary PASS 5 / FAIL 1; failing check docs_stale_contract (12 resolved, 3 p29 failures, 1 shared pending).",
+      "p34_performance becomes FAIL because p34 python suite is 46/47; independently rerun failing test is tests/ps4/test_p34_ps4_build_evidence.py::P34PS4CommittedEvidenceTests::test_source_hash_matches_current_source: committed source.sha256 80db1c7bc155... != current source sha256 7179a4b9bd1e... (stale committed p34 PS4 build evidence); p34_compare recheck hash_match=True (generated=committed sha c36220d8...).",
+      "p28_runtime still BLOCKED on entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens.",
+      "p30_release/release_artifacts still BLOCKED (console 0/12, no re-verified published v2.1 PKG); parity_original BLOCKED (parity gate rc=1 pass=false, ORIGINAL_PARITY_GAP); docs_claims BLOCKED (7 blockers incl. wave5_deliverables_merged_on_tree=false, reconcile_release_gaps_agent11 rc=1 baseline drift, 66 open gaps, 12 PENDING).",
+      "The refreshed bundle is still not anchored/committed on the candidate branch; it lives only in this detached worktree and must be committed by the owner/evidence agent."
+    ]
+  }
+}
