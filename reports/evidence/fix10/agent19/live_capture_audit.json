@@ -1,0 +1,1934 @@
+{
+  "schema": "dgps4.fix10.agent19.live_capture_audit.v1",
+  "generator": "tools/rev/fix10_agent19_live_capture_audit.py",
+  "source": {
+    "kind": "captures_json",
+    "path": "C:\\dgps4-a19\\work\\fix10\\agent43_live_captures.json",
+    "provenance": "Copied from agent-39 RDP C:/dgps4-a39/work/par06d_a39/original_live/ (evidence committed on origin/agent-39/help-par06 @ 2d905c59 reports/evidence/par06/agent39/original_live_save_evidence.json), captured from the original shipping exe PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082. Hashes re-verified locally before embedding."
+  },
+  "captures": {},
+  "capture_pins": [
+    {
+      "name": "GameData_live.sav",
+      "bytes": 2190,
+      "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+      "expected_sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+      "match": true,
+      "role": "live original GameData.sav run 1 (BCS_SaveGame, writer 0x14289ad60)"
+    },
+    {
+      "name": "GameData_live_run2.sav",
+      "bytes": 2190,
+      "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+      "expected_sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+      "match": true,
+      "role": "live original GameData.sav run 2 (only LastSavedTime differs)"
+    },
+    {
+      "name": "SystemData.sav",
+      "bytes": 1866,
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "expected_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "match": true,
+      "role": "live original SystemData.sav (BCS_SystemSaveGame, SaveDataVersion 1, CultureName en)"
+    },
+    {
+      "name": "GameUserSettings.ini",
+      "bytes": 2232,
+      "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+      "expected_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+      "match": true,
+      "role": "live original GameUserSettings.ini (first boot; 81 CRLF lines, 4 sections, 72 keys)"
+    }
+  ],
+  "gvas": {
+    "GameData_live.sav": {
+      "independent": {
+        "magic": "GVAS",
+        "file_version": 3,
+        "ue4_version": 522,
+        "ue5_version": 1018,
+        "engine_major": 5,
+        "engine_minor": 8,
+        "engine_patch": 4,
+        "engine_changelist": 58902052,
+        "engine_branch": "++UE5+Release-5.8",
+        "engine_branch_utf16": false,
+        "custom_version_format": 3,
+        "custom_version_count": 83,
+        "custom_version_table_sha256": "eec4c1f292e3d0ffab5b7102f1c986e5d2a5e06d2f228b649eec25af261d7317",
+        "custom_versions_head": [
+          [
+            "22d5549cbe4f26a846072194d082b461",
+            44
+          ],
+          [
+            "a35c9162f74b8e1cc7120ea3f79d21c8",
+            44
+          ],
+          [
+            "240d40cc7b4ee9e083a2f99b27c0c0dc",
+            0
+          ]
+        ],
+        "class_name": "/Script/Bacchus.BCS_SaveGame",
+        "class_leading_byte": 0,
+        "properties": [
+          {
+            "name": "SaveDataVersion",
+            "type_sig": "IntProperty",
+            "size": 4,
+            "tag": 0,
+            "payload_sha256": "eba09f2f48f209cfa2dfbf19fc678d755d05559671eceda0164f3e080cb49765",
+            "value": 19
+          },
+          {
+            "name": "UnlockedDrinkIDs",
+            "type_sig": "ArrayProperty(IntProperty)",
+            "size": 12,
+            "tag": 0,
+            "payload_sha256": "67268d0a122735c5490037eb3d39f4686e773213fe8f4f4e2f1df399f3c454a8",
+            "value": [
+              10,
+              20
+            ]
+          },
+          {
+            "name": "SeenSkillRanks",
+            "type_sig": "MapProperty(IntProperty,IntProperty)",
+            "size": 32,
+            "tag": 0,
+            "payload_sha256": "387abdc5dca4442389412b112bd39b1acb19b3cd39946e3ac24214b54517fd8c",
+            "value": {
+              "removed": 0,
+              "pairs": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "name": "AlcoholMax",
+            "type_sig": "IntProperty",
+            "size": 4,
+            "tag": 0,
+            "payload_sha256": "972b8373b897c65c4f631c6bdf2443d0d817a88f224b54d8e593fdcf32488d60",
+            "value": 15
+          },
+          {
+            "name": "Coins",
+            "type_sig": "IntProperty",
+            "size": 4,
+            "tag": 0,
+            "payload_sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37",
+            "value": 100
+          },
+          {
+            "name": "LastSavedTime",
+            "type_sig": "StructProperty(DateTime(/Script/CoreUObject))",
+            "size": 8,
+            "tag": 8,
+            "payload_sha256": "21dc44e69efa82a1bccfe582907b26946e5108c4a220fb95843f0b72552e5f4e",
+            "value": {
+              "u64_ticks": 639343702546640000
+            }
+          }
+        ],
+        "trailer_hex": "00000000"
+      },
+      "port_codec": {
+        "parse_tolerant_ok": true,
+        "parse_strict_ok": true,
+        "header": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine": "5.8.4",
+          "changelist": 58902052,
+          "branch": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "custom_versions_sha256": "eec4c1f292e3d0ffab5b7102f1c986e5d2a5e06d2f228b649eec25af261d7317",
+          "class_name": "/Script/Bacchus.BCS_SaveGame"
+        },
+        "class_leading_byte": 0,
+        "trailer_hex": "00000000",
+        "reserialize_byte_exact": true
+      }
+    },
+    "GameData_live_run2.sav": {
+      "independent": {
+        "magic": "GVAS",
+        "file_version": 3,
+        "ue4_version": 522,
+        "ue5_version": 1018,
+        "engine_major": 5,
+        "engine_minor": 8,
+        "engine_patch": 4,
+        "engine_changelist": 58902052,
+        "engine_branch": "++UE5+Release-5.8",
+        "engine_branch_utf16": false,
+        "custom_version_format": 3,
+        "custom_version_count": 83,
+        "custom_version_table_sha256": "eec4c1f292e3d0ffab5b7102f1c986e5d2a5e06d2f228b649eec25af261d7317",
+        "custom_versions_head": [
+          [
+            "22d5549cbe4f26a846072194d082b461",
+            44
+          ],
+          [
+            "a35c9162f74b8e1cc7120ea3f79d21c8",
+            44
+          ],
+          [
+            "240d40cc7b4ee9e083a2f99b27c0c0dc",
+            0
+          ]
+        ],
+        "class_name": "/Script/Bacchus.BCS_SaveGame",
+        "class_leading_byte": 0,
+        "properties": [
+          {
+            "name": "SaveDataVersion",
+            "type_sig": "IntProperty",
+            "size": 4,
+            "tag": 0,
+            "payload_sha256": "eba09f2f48f209cfa2dfbf19fc678d755d05559671eceda0164f3e080cb49765",
+            "value": 19
+          },
+          {
+            "name": "UnlockedDrinkIDs",
+            "type_sig": "ArrayProperty(IntProperty)",
+            "size": 12,
+            "tag": 0,
+            "payload_sha256": "67268d0a122735c5490037eb3d39f4686e773213fe8f4f4e2f1df399f3c454a8",
+            "value": [
+              10,
+              20
+            ]
+          },
+          {
+            "name": "SeenSkillRanks",
+            "type_sig": "MapProperty(IntProperty,IntProperty)",
+            "size": 32,
+            "tag": 0,
+            "payload_sha256": "387abdc5dca4442389412b112bd39b1acb19b3cd39946e3ac24214b54517fd8c",
+            "value": {
+              "removed": 0,
+              "pairs": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "name": "AlcoholMax",
+            "type_sig": "IntProperty",
+            "size": 4,
+            "tag": 0,
+            "payload_sha256": "972b8373b897c65c4f631c6bdf2443d0d817a88f224b54d8e593fdcf32488d60",
+            "value": 15
+          },
+          {
+            "name": "Coins",
+            "type_sig": "IntProperty",
+            "size": 4,
+            "tag": 0,
+            "payload_sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37",
+            "value": 100
+          },
+          {
+            "name": "LastSavedTime",
+            "type_sig": "StructProperty(DateTime(/Script/CoreUObject))",
+            "size": 8,
+            "tag": 8,
+            "payload_sha256": "69a8bd4729db74f04e849f6137d9a50a0191ff2ddd7f5741b72f8dcb32117361",
+            "value": {
+              "u64_ticks": 639343705084250000
+            }
+          }
+        ],
+        "trailer_hex": "00000000"
+      },
+      "port_codec": {
+        "parse_tolerant_ok": true,
+        "parse_strict_ok": true,
+        "header": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine": "5.8.4",
+          "changelist": 58902052,
+          "branch": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "custom_versions_sha256": "eec4c1f292e3d0ffab5b7102f1c986e5d2a5e06d2f228b649eec25af261d7317",
+          "class_name": "/Script/Bacchus.BCS_SaveGame"
+        },
+        "class_leading_byte": 0,
+        "trailer_hex": "00000000",
+        "reserialize_byte_exact": true
+      }
+    },
+    "SystemData.sav": {
+      "independent": {
+        "magic": "GVAS",
+        "file_version": 3,
+        "ue4_version": 522,
+        "ue5_version": 1018,
+        "engine_major": 5,
+        "engine_minor": 8,
+        "engine_patch": 4,
+        "engine_changelist": 58902052,
+        "engine_branch": "++UE5+Release-5.8",
+        "engine_branch_utf16": false,
+        "custom_version_format": 3,
+        "custom_version_count": 83,
+        "custom_version_table_sha256": "eec4c1f292e3d0ffab5b7102f1c986e5d2a5e06d2f228b649eec25af261d7317",
+        "custom_versions_head": [
+          [
+            "22d5549cbe4f26a846072194d082b461",
+            44
+          ],
+          [
+            "a35c9162f74b8e1cc7120ea3f79d21c8",
+            44
+          ],
+          [
+            "240d40cc7b4ee9e083a2f99b27c0c0dc",
+            0
+          ]
+        ],
+        "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+        "class_leading_byte": 0,
+        "properties": [
+          {
+            "name": "SaveDataVersion",
+            "type_sig": "IntProperty",
+            "size": 4,
+            "tag": 0,
+            "payload_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+            "value": 1
+          },
+          {
+            "name": "CultureName",
+            "type_sig": "StrProperty",
+            "size": 7,
+            "tag": 0,
+            "payload_sha256": "fbe920544ad61c8b3a3ced1e570e267fe3263a0885a373f3b7499b15b235fcbd",
+            "value": "en"
+          }
+        ],
+        "trailer_hex": "00000000"
+      },
+      "port_codec": {
+        "parse_tolerant_ok": true,
+        "parse_strict_ok": true,
+        "header": {
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "engine": "5.8.4",
+          "changelist": 58902052,
+          "branch": "++UE5+Release-5.8",
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "custom_versions_sha256": "eec4c1f292e3d0ffab5b7102f1c986e5d2a5e06d2f228b649eec25af261d7317",
+          "class_name": "/Script/Bacchus.BCS_SystemSaveGame"
+        },
+        "class_leading_byte": 0,
+        "trailer_hex": "00000000",
+        "reserialize_byte_exact": true
+      }
+    }
+  },
+  "typed_baseline": {
+    "GameData_live.sav": {
+      "strict": {
+        "ok": false,
+        "code": "UNSUPPORTED_VERSION",
+        "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+      },
+      "tolerant": {
+        "ok": false,
+        "code": "UNSUPPORTED_VERSION",
+        "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+      }
+    },
+    "GameData_live_run2.sav": {
+      "strict": {
+        "ok": false,
+        "code": "UNSUPPORTED_VERSION",
+        "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+      },
+      "tolerant": {
+        "ok": false,
+        "code": "UNSUPPORTED_VERSION",
+        "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+      }
+    },
+    "SystemData.sav": {
+      "strict": {
+        "ok": true,
+        "schema": "BCS_SystemSaveGame",
+        "SaveDataVersion": 1,
+        "unknown_fields": null,
+        "resave_byte_exact": true,
+        "resave_bytes": 1866,
+        "resave_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+      },
+      "tolerant": {
+        "ok": true,
+        "schema": "BCS_SystemSaveGame",
+        "SaveDataVersion": 1,
+        "unknown_fields": null,
+        "resave_byte_exact": true,
+        "resave_bytes": 1866,
+        "resave_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+      }
+    }
+  },
+  "expected_typed": {
+    "GameData_live.sav": {
+      "schema": "BCS_SaveGame",
+      "property_count_recovered_schema": 46,
+      "defaults": {
+        "SaveDataVersion": 0,
+        "ClearRoundIndex": 0,
+        "GameLevel": 1,
+        "LevelWinCount": 0,
+        "ChallengeMaxStartedInternalLevel": 1,
+        "ChallengeBattleRound": 0,
+        "bChallengeBattleUsesLevel4": false,
+        "ChallengeBGMGameLevel": 0,
+        "EachRoundWinCounts": {},
+        "UnlockedDrinkIDs": [],
+        "CurrentSkillItemIDs": [],
+        "SkillItemRanks": {},
+        "SeenSkillRanks": {},
+        "AchievedEndingIDs": [],
+        "EndingIDsReachedThisRun": [],
+        "bHasSeenFamRuleSuggest": false,
+        "bHasSeenDrinkDeckHelp": false,
+        "bHasSeenFirstPlayHelp": false,
+        "bHasSeenLevelHelp": false,
+        "bHasSeenFamTrickHelp": false,
+        "bHasAcquiredRabbitMemo": false,
+        "AcquiredTipIDs": [],
+        "ReadTipIDs": [],
+        "SeenPaintingIDs": [],
+        "bHasPressedChallengeButton": false,
+        "bFamInRoom": false,
+        "bFamRoomMorningTalkPending": false,
+        "OneNightCount": 0,
+        "bHasWonAgainstFam": false,
+        "AlcoholMax": 0,
+        "PersistentAlcoholMaxBonus": 0,
+        "Coins": 0,
+        "LP": 0,
+        "InitialActiveTrickCount": 0,
+        "PlayerLevel": 1,
+        "TotalXP": 0,
+        "Difficulty": "Normal",
+        "RunAlcoholConsumed": 0,
+        "bBarDrinkBonusPending": false,
+        "LastSavedTime": 0,
+        "AcquiredSoulCounts": {},
+        "OwnedKeyItemIDs": [],
+        "EverAcquiredKeyItemIDs": [],
+        "PendingNextRoundSoulIDs": [],
+        "RecentAcquiredSoulIDs": [],
+        "SearchState": {
+          "struct_default_of": "BCS_SearchSaveState"
+        }
+      },
+      "wire_properties": {
+        "SaveDataVersion": 19,
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "SeenSkillRanks": {
+          "removed": 0,
+          "pairs": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "AlcoholMax": 15,
+        "Coins": 100,
+        "LastSavedTime": {
+          "u64_ticks": 639343702546640000
+        }
+      },
+      "expected_typed_values": {
+        "SaveDataVersion": 19,
+        "ClearRoundIndex": 0,
+        "GameLevel": 1,
+        "LevelWinCount": 0,
+        "ChallengeMaxStartedInternalLevel": 1,
+        "ChallengeBattleRound": 0,
+        "bChallengeBattleUsesLevel4": false,
+        "ChallengeBGMGameLevel": 0,
+        "EachRoundWinCounts": {},
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "CurrentSkillItemIDs": [],
+        "SkillItemRanks": {},
+        "SeenSkillRanks": {
+          "removed": 0,
+          "pairs": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "AchievedEndingIDs": [],
+        "EndingIDsReachedThisRun": [],
+        "bHasSeenFamRuleSuggest": false,
+        "bHasSeenDrinkDeckHelp": false,
+        "bHasSeenFirstPlayHelp": false,
+        "bHasSeenLevelHelp": false,
+        "bHasSeenFamTrickHelp": false,
+        "bHasAcquiredRabbitMemo": false,
+        "AcquiredTipIDs": [],
+        "ReadTipIDs": [],
+        "SeenPaintingIDs": [],
+        "bHasPressedChallengeButton": false,
+        "bFamInRoom": false,
+        "bFamRoomMorningTalkPending": false,
+        "OneNightCount": 0,
+        "bHasWonAgainstFam": false,
+        "AlcoholMax": 15,
+        "PersistentAlcoholMaxBonus": 0,
+        "Coins": 100,
+        "LP": 0,
+        "InitialActiveTrickCount": 0,
+        "PlayerLevel": 1,
+        "TotalXP": 0,
+        "Difficulty": "Normal",
+        "RunAlcoholConsumed": 0,
+        "bBarDrinkBonusPending": false,
+        "LastSavedTime": {
+          "u64_ticks": 639343702546640000
+        },
+        "AcquiredSoulCounts": {},
+        "OwnedKeyItemIDs": [],
+        "EverAcquiredKeyItemIDs": [],
+        "PendingNextRoundSoulIDs": [],
+        "RecentAcquiredSoulIDs": [],
+        "SearchState": {
+          "struct_default_of": "BCS_SearchSaveState"
+        }
+      },
+      "non_default_fields": {
+        "SaveDataVersion": 19,
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "SeenSkillRanks": {
+          "removed": 0,
+          "pairs": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "AlcoholMax": 15,
+        "Coins": 100,
+        "LastSavedTime": {
+          "u64_ticks": 639343702546640000
+        }
+      }
+    },
+    "GameData_live_run2.sav": {
+      "schema": "BCS_SaveGame",
+      "property_count_recovered_schema": 46,
+      "defaults": {
+        "SaveDataVersion": 0,
+        "ClearRoundIndex": 0,
+        "GameLevel": 1,
+        "LevelWinCount": 0,
+        "ChallengeMaxStartedInternalLevel": 1,
+        "ChallengeBattleRound": 0,
+        "bChallengeBattleUsesLevel4": false,
+        "ChallengeBGMGameLevel": 0,
+        "EachRoundWinCounts": {},
+        "UnlockedDrinkIDs": [],
+        "CurrentSkillItemIDs": [],
+        "SkillItemRanks": {},
+        "SeenSkillRanks": {},
+        "AchievedEndingIDs": [],
+        "EndingIDsReachedThisRun": [],
+        "bHasSeenFamRuleSuggest": false,
+        "bHasSeenDrinkDeckHelp": false,
+        "bHasSeenFirstPlayHelp": false,
+        "bHasSeenLevelHelp": false,
+        "bHasSeenFamTrickHelp": false,
+        "bHasAcquiredRabbitMemo": false,
+        "AcquiredTipIDs": [],
+        "ReadTipIDs": [],
+        "SeenPaintingIDs": [],
+        "bHasPressedChallengeButton": false,
+        "bFamInRoom": false,
+        "bFamRoomMorningTalkPending": false,
+        "OneNightCount": 0,
+        "bHasWonAgainstFam": false,
+        "AlcoholMax": 0,
+        "PersistentAlcoholMaxBonus": 0,
+        "Coins": 0,
+        "LP": 0,
+        "InitialActiveTrickCount": 0,
+        "PlayerLevel": 1,
+        "TotalXP": 0,
+        "Difficulty": "Normal",
+        "RunAlcoholConsumed": 0,
+        "bBarDrinkBonusPending": false,
+        "LastSavedTime": 0,
+        "AcquiredSoulCounts": {},
+        "OwnedKeyItemIDs": [],
+        "EverAcquiredKeyItemIDs": [],
+        "PendingNextRoundSoulIDs": [],
+        "RecentAcquiredSoulIDs": [],
+        "SearchState": {
+          "struct_default_of": "BCS_SearchSaveState"
+        }
+      },
+      "wire_properties": {
+        "SaveDataVersion": 19,
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "SeenSkillRanks": {
+          "removed": 0,
+          "pairs": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "AlcoholMax": 15,
+        "Coins": 100,
+        "LastSavedTime": {
+          "u64_ticks": 639343705084250000
+        }
+      },
+      "expected_typed_values": {
+        "SaveDataVersion": 19,
+        "ClearRoundIndex": 0,
+        "GameLevel": 1,
+        "LevelWinCount": 0,
+        "ChallengeMaxStartedInternalLevel": 1,
+        "ChallengeBattleRound": 0,
+        "bChallengeBattleUsesLevel4": false,
+        "ChallengeBGMGameLevel": 0,
+        "EachRoundWinCounts": {},
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "CurrentSkillItemIDs": [],
+        "SkillItemRanks": {},
+        "SeenSkillRanks": {
+          "removed": 0,
+          "pairs": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "AchievedEndingIDs": [],
+        "EndingIDsReachedThisRun": [],
+        "bHasSeenFamRuleSuggest": false,
+        "bHasSeenDrinkDeckHelp": false,
+        "bHasSeenFirstPlayHelp": false,
+        "bHasSeenLevelHelp": false,
+        "bHasSeenFamTrickHelp": false,
+        "bHasAcquiredRabbitMemo": false,
+        "AcquiredTipIDs": [],
+        "ReadTipIDs": [],
+        "SeenPaintingIDs": [],
+        "bHasPressedChallengeButton": false,
+        "bFamInRoom": false,
+        "bFamRoomMorningTalkPending": false,
+        "OneNightCount": 0,
+        "bHasWonAgainstFam": false,
+        "AlcoholMax": 15,
+        "PersistentAlcoholMaxBonus": 0,
+        "Coins": 100,
+        "LP": 0,
+        "InitialActiveTrickCount": 0,
+        "PlayerLevel": 1,
+        "TotalXP": 0,
+        "Difficulty": "Normal",
+        "RunAlcoholConsumed": 0,
+        "bBarDrinkBonusPending": false,
+        "LastSavedTime": {
+          "u64_ticks": 639343705084250000
+        },
+        "AcquiredSoulCounts": {},
+        "OwnedKeyItemIDs": [],
+        "EverAcquiredKeyItemIDs": [],
+        "PendingNextRoundSoulIDs": [],
+        "RecentAcquiredSoulIDs": [],
+        "SearchState": {
+          "struct_default_of": "BCS_SearchSaveState"
+        }
+      },
+      "non_default_fields": {
+        "SaveDataVersion": 19,
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ],
+        "SeenSkillRanks": {
+          "removed": 0,
+          "pairs": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "AlcoholMax": 15,
+        "Coins": 100,
+        "LastSavedTime": {
+          "u64_ticks": 639343705084250000
+        }
+      }
+    },
+    "SystemData.sav": {
+      "schema": "BCS_SystemSaveGame",
+      "property_count_recovered_schema": 2,
+      "defaults": {
+        "SaveDataVersion": 0,
+        "CultureName": ""
+      },
+      "wire_properties": {
+        "SaveDataVersion": 1,
+        "CultureName": "en"
+      },
+      "expected_typed_values": {
+        "SaveDataVersion": 1,
+        "CultureName": "en"
+      },
+      "non_default_fields": {
+        "SaveDataVersion": 1,
+        "CultureName": "en"
+      }
+    },
+    "run1_vs_run2_diff_fields": [
+      "LastSavedTime"
+    ],
+    "live_GameData_LastSavedTime_ticks": {
+      "run1": 639343702546640000,
+      "run2": 639343705084250000
+    },
+    "live_GameData_run1_run2_ticks_delta": 2537610000
+  },
+  "ini": {
+    "original": {
+      "bytes": 2232,
+      "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+      "lines": 81,
+      "crlf_lines": 81,
+      "bom": false,
+      "comments": [
+        {
+          "line": 1,
+          "text": ";METADATA=(Diff=true, UseCommands=true)"
+        }
+      ],
+      "sections": [
+        {
+          "name": "ScalabilityGroups",
+          "line": 2
+        },
+        {
+          "name": "/Script/Bacchus.BCS_GameUserSettings",
+          "line": 16
+        },
+        {
+          "name": "/Script/Engine.GameUserSettings",
+          "line": 76
+        },
+        {
+          "name": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+          "line": 79
+        }
+      ],
+      "key_count": 72,
+      "key_counts_by_section": {
+        "ScalabilityGroups": 12,
+        "/Script/Bacchus.BCS_GameUserSettings": 58,
+        "/Script/Engine.GameUserSettings": 1,
+        "/Script/Bacchus.BCS_UserSettingsSubsystem": 1
+      },
+      "keys": [
+        {
+          "line": 3,
+          "section": "ScalabilityGroups",
+          "key": "sg.ResolutionQuality",
+          "value": "93.75"
+        },
+        {
+          "line": 4,
+          "section": "ScalabilityGroups",
+          "key": "sg.ViewDistanceQuality",
+          "value": "0"
+        },
+        {
+          "line": 5,
+          "section": "ScalabilityGroups",
+          "key": "sg.AntiAliasingQuality",
+          "value": "0"
+        },
+        {
+          "line": 6,
+          "section": "ScalabilityGroups",
+          "key": "sg.ShadowQuality",
+          "value": "0"
+        },
+        {
+          "line": 7,
+          "section": "ScalabilityGroups",
+          "key": "sg.GlobalIlluminationQuality",
+          "value": "0"
+        },
+        {
+          "line": 8,
+          "section": "ScalabilityGroups",
+          "key": "sg.ReflectionQuality",
+          "value": "0"
+        },
+        {
+          "line": 9,
+          "section": "ScalabilityGroups",
+          "key": "sg.PostProcessQuality",
+          "value": "0"
+        },
+        {
+          "line": 10,
+          "section": "ScalabilityGroups",
+          "key": "sg.TextureQuality",
+          "value": "0"
+        },
+        {
+          "line": 11,
+          "section": "ScalabilityGroups",
+          "key": "sg.EffectsQuality",
+          "value": "3"
+        },
+        {
+          "line": 12,
+          "section": "ScalabilityGroups",
+          "key": "sg.FoliageQuality",
+          "value": "0"
+        },
+        {
+          "line": 13,
+          "section": "ScalabilityGroups",
+          "key": "sg.ShadingQuality",
+          "value": "0"
+        },
+        {
+          "line": 14,
+          "section": "ScalabilityGroups",
+          "key": "sg.LandscapeQuality",
+          "value": "0"
+        },
+        {
+          "line": 17,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "TextSpeedType",
+          "value": "EBCS_TextSpeedType_Normal"
+        },
+        {
+          "line": 18,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "SoundVolumeMaster",
+          "value": "100"
+        },
+        {
+          "line": 19,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "SoundVolumeBGM",
+          "value": "100"
+        },
+        {
+          "line": 20,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "SoundVolumeSE",
+          "value": "100"
+        },
+        {
+          "line": 21,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "SoundVolumeVoice",
+          "value": "100"
+        },
+        {
+          "line": 22,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LookSensitivityMouse",
+          "value": "3"
+        },
+        {
+          "line": 23,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LookSensitivityGamepad",
+          "value": "3"
+        },
+        {
+          "line": 24,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bSpecialScreenEffect",
+          "value": "True"
+        },
+        {
+          "line": 25,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "SearchFieldOfView",
+          "value": "80"
+        },
+        {
+          "line": 26,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "SearchMoveSpeedPercent",
+          "value": "100"
+        },
+        {
+          "line": 27,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bInvertLookYMouse",
+          "value": "False"
+        },
+        {
+          "line": 28,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bInvertLookYGamepad",
+          "value": "False"
+        },
+        {
+          "line": 29,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "MoveKeyPreset",
+          "value": "WASD"
+        },
+        {
+          "line": 30,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "BorderlessRenderResolution",
+          "value": "(X=960,Y=720)"
+        },
+        {
+          "line": 31,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bBacchusDefaultsApplied",
+          "value": "True"
+        },
+        {
+          "line": 32,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bMoveKeyPresetInitialized",
+          "value": "True"
+        },
+        {
+          "line": 33,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bUseVSync",
+          "value": "False"
+        },
+        {
+          "line": 34,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bUseDynamicResolution",
+          "value": "False"
+        },
+        {
+          "line": 35,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "ResolutionSizeX",
+          "value": "960"
+        },
+        {
+          "line": 36,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "ResolutionSizeY",
+          "value": "540"
+        },
+        {
+          "line": 37,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedResolutionSizeX",
+          "value": "960"
+        },
+        {
+          "line": 38,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedResolutionSizeY",
+          "value": "540"
+        },
+        {
+          "line": 39,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "FullscreenMode",
+          "value": "1"
+        },
+        {
+          "line": 40,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastConfirmedFullscreenMode",
+          "value": "1"
+        },
+        {
+          "line": 41,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "PreferredFullscreenMode",
+          "value": "1"
+        },
+        {
+          "line": 42,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DisplayID",
+          "value": ""
+        },
+        {
+          "line": 43,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DisplayIndex",
+          "value": "-1"
+        },
+        {
+          "line": 44,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedDisplayID",
+          "value": ""
+        },
+        {
+          "line": 45,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedDisplayIndex",
+          "value": "-1"
+        },
+        {
+          "line": 46,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "Version",
+          "value": "5"
+        },
+        {
+          "line": 47,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "AudioQualityLevel",
+          "value": "0"
+        },
+        {
+          "line": 48,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastConfirmedAudioQualityLevel",
+          "value": "0"
+        },
+        {
+          "line": 49,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "FrameRateLimit",
+          "value": "30.000000"
+        },
+        {
+          "line": 50,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DynamicResolutionFrameTarget",
+          "value": "0.000000"
+        },
+        {
+          "line": 51,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DesiredScreenWidth",
+          "value": "1280"
+        },
+        {
+          "line": 52,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DesiredScreenHeight",
+          "value": "720"
+        },
+        {
+          "line": 53,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedDesiredScreenWidth",
+          "value": "1280"
+        },
+        {
+          "line": 54,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedDesiredScreenHeight",
+          "value": "720"
+        },
+        {
+          "line": 55,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastRecommendedScreenWidth",
+          "value": "-1.000000"
+        },
+        {
+          "line": 56,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastRecommendedScreenHeight",
+          "value": "-1.000000"
+        },
+        {
+          "line": 57,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastCPUBenchmarkResult",
+          "value": "163.497223"
+        },
+        {
+          "line": 58,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkResult",
+          "value": "3.637414"
+        },
+        {
+          "line": 59,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastCPUBenchmarkSteps",
+          "value": "166.659622"
+        },
+        {
+          "line": 60,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastCPUBenchmarkSteps",
+          "value": "161.388962"
+        },
+        {
+          "line": 61,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps",
+          "value": "1.632271"
+        },
+        {
+          "line": 62,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps",
+          "value": "1.485639"
+        },
+        {
+          "line": 63,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps",
+          "value": "1.126598"
+        },
+        {
+          "line": 64,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps",
+          "value": "2.019072"
+        },
+        {
+          "line": 65,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps",
+          "value": "10.963841"
+        },
+        {
+          "line": 66,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps",
+          "value": "6.744454"
+        },
+        {
+          "line": 67,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps",
+          "value": "10.038966"
+        },
+        {
+          "line": 68,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkMultiplier",
+          "value": "1.000000"
+        },
+        {
+          "line": 69,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bUseHDRDisplayOutput",
+          "value": "False"
+        },
+        {
+          "line": 70,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bUseHDRDisplayCalibration",
+          "value": "False"
+        },
+        {
+          "line": 71,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "HDRDisplayOutputNits",
+          "value": "1000"
+        },
+        {
+          "line": 72,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "HDRPaperWhiteNits",
+          "value": "203.000000"
+        },
+        {
+          "line": 73,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "HDRUILuminanceNits",
+          "value": "203.000000"
+        },
+        {
+          "line": 74,
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bIsHDRUILuminanceSeparate",
+          "value": "False"
+        },
+        {
+          "line": 77,
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "bUseDesiredScreenHeight",
+          "value": "False"
+        },
+        {
+          "line": 80,
+          "section": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+          "key": "LastWindowTitle",
+          "value": "Drunken Goddess Reflux"
+        }
+      ]
+    },
+    "port_codec": {
+      "document_roundtrip_byte_exact": true,
+      "typed_16_values": {
+        "TextSpeedType": "Normal",
+        "SoundVolumeMaster": 100,
+        "SoundVolumeBGM": 100,
+        "SoundVolumeSE": 100,
+        "SoundVolumeVoice": 100,
+        "LookSensitivityMouse": 3,
+        "LookSensitivityGamepad": 3,
+        "bSpecialScreenEffect": true,
+        "SearchFieldOfView": 80,
+        "SearchMoveSpeedPercent": 100,
+        "bInvertLookYMouse": false,
+        "bInvertLookYGamepad": false,
+        "MoveKeyPreset": "WASD",
+        "BorderlessRenderResolution": [
+          960,
+          720
+        ],
+        "bBacchusDefaultsApplied": true,
+        "bMoveKeyPresetInitialized": true
+      },
+      "typed_16_equal_schema_defaults": false,
+      "typed_16_diff_vs_schema_defaults": {
+        "BorderlessRenderResolution": {
+          "live_original": [
+            960,
+            720
+          ],
+          "port_schema_default": [
+            0,
+            0
+          ]
+        }
+      },
+      "schema_defaults_16": {
+        "TextSpeedType": "Normal",
+        "SoundVolumeMaster": 100,
+        "SoundVolumeBGM": 100,
+        "SoundVolumeSE": 100,
+        "SoundVolumeVoice": 100,
+        "LookSensitivityMouse": 3,
+        "LookSensitivityGamepad": 3,
+        "bSpecialScreenEffect": true,
+        "SearchFieldOfView": 80,
+        "SearchMoveSpeedPercent": 100,
+        "bInvertLookYMouse": false,
+        "bInvertLookYGamepad": false,
+        "MoveKeyPreset": "WASD",
+        "BorderlessRenderResolution": [
+          0,
+          0
+        ],
+        "bBacchusDefaultsApplied": true,
+        "bMoveKeyPresetInitialized": true
+      },
+      "unknown_bcs_section_keys_count": 35,
+      "unknown_bcs_section_keys": [
+        "bUseVSync",
+        "bUseDynamicResolution",
+        "ResolutionSizeX",
+        "ResolutionSizeY",
+        "LastUserConfirmedResolutionSizeX",
+        "LastUserConfirmedResolutionSizeY",
+        "FullscreenMode",
+        "LastConfirmedFullscreenMode",
+        "PreferredFullscreenMode",
+        "DisplayID",
+        "DisplayIndex",
+        "LastUserConfirmedDisplayID",
+        "LastUserConfirmedDisplayIndex",
+        "Version",
+        "AudioQualityLevel",
+        "LastConfirmedAudioQualityLevel",
+        "FrameRateLimit",
+        "DynamicResolutionFrameTarget",
+        "DesiredScreenWidth",
+        "DesiredScreenHeight",
+        "LastUserConfirmedDesiredScreenWidth",
+        "LastUserConfirmedDesiredScreenHeight",
+        "LastRecommendedScreenWidth",
+        "LastRecommendedScreenHeight",
+        "LastCPUBenchmarkResult",
+        "LastGPUBenchmarkResult",
+        "LastCPUBenchmarkSteps",
+        "LastGPUBenchmarkSteps",
+        "LastGPUBenchmarkMultiplier",
+        "bUseHDRDisplayOutput",
+        "bUseHDRDisplayCalibration",
+        "HDRDisplayOutputNits",
+        "HDRPaperWhiteNits",
+        "HDRUILuminanceNits",
+        "bIsHDRUILuminanceSeparate"
+      ],
+      "apply_settings_byte_exact": true,
+      "apply_settings_diff_lines": [],
+      "fresh_ini_serialized": "[/Script/Bacchus.BCS_GameUserSettings]\r\nTextSpeedType=EBCS_TextSpeedType_Normal\r\nSoundVolumeMaster=100\r\nSoundVolumeBGM=100\r\nSoundVolumeSE=100\r\nSoundVolumeVoice=100\r\nLookSensitivityMouse=3\r\nLookSensitivityGamepad=3\r\nbSpecialScreenEffect=True\r\nSearchFieldOfView=80\r\nSearchMoveSpeedPercent=100\r\nbInvertLookYMouse=False\r\nbInvertLookYGamepad=False\r\nMoveKeyPreset=WASD\r\nBorderlessRenderResolution=(X=960,Y=720)\r\nbBacchusDefaultsApplied=True\r\nbMoveKeyPresetInitialized=True\r\n",
+      "fresh_ini_bytes": 468,
+      "fresh_ini_sha256": "af82b1bfe27f270b08fc19880f04b5696577910c273d478e2e81aa7da693d51a",
+      "fresh_ini_sections": [
+        "/Script/Bacchus.BCS_GameUserSettings"
+      ],
+      "fresh_ini_key_count": 16,
+      "fresh_ini_missing_sections_vs_original": [
+        "ScalabilityGroups",
+        "/Script/Engine.GameUserSettings",
+        "/Script/Bacchus.BCS_UserSettingsSubsystem"
+      ],
+      "fresh_ini_missing_keys_vs_original_count": 56,
+      "fresh_ini_missing_keys_vs_original": [
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.ResolutionQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.ViewDistanceQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.AntiAliasingQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.ShadowQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.GlobalIlluminationQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.ReflectionQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.PostProcessQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.TextureQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.EffectsQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.FoliageQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.ShadingQuality"
+        },
+        {
+          "section": "ScalabilityGroups",
+          "key": "sg.LandscapeQuality"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bUseVSync"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bUseDynamicResolution"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "ResolutionSizeX"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "ResolutionSizeY"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedResolutionSizeX"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedResolutionSizeY"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "FullscreenMode"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastConfirmedFullscreenMode"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "PreferredFullscreenMode"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DisplayID"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DisplayIndex"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedDisplayID"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedDisplayIndex"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "Version"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "AudioQualityLevel"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastConfirmedAudioQualityLevel"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "FrameRateLimit"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DynamicResolutionFrameTarget"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DesiredScreenWidth"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "DesiredScreenHeight"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedDesiredScreenWidth"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastUserConfirmedDesiredScreenHeight"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastRecommendedScreenWidth"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastRecommendedScreenHeight"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastCPUBenchmarkResult"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkResult"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastCPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastCPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkSteps"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "LastGPUBenchmarkMultiplier"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bUseHDRDisplayOutput"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bUseHDRDisplayCalibration"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "HDRDisplayOutputNits"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "HDRPaperWhiteNits"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "HDRUILuminanceNits"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_GameUserSettings",
+          "key": "bIsHDRUILuminanceSeparate"
+        },
+        {
+          "section": "/Script/Engine.GameUserSettings",
+          "key": "bUseDesiredScreenHeight"
+        },
+        {
+          "section": "/Script/Bacchus.BCS_UserSettingsSubsystem",
+          "key": "LastWindowTitle"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "A.pin.GameData_live.sav",
+      "ok": true,
+      "detail": {
+        "bytes": 2190,
+        "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72"
+      }
+    },
+    {
+      "id": "A.pin.GameData_live_run2.sav",
+      "ok": true,
+      "detail": {
+        "bytes": 2190,
+        "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a"
+      }
+    },
+    {
+      "id": "A.pin.SystemData.sav",
+      "ok": true,
+      "detail": {
+        "bytes": 1866,
+        "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+      }
+    },
+    {
+      "id": "A.pin.GameUserSettings.ini",
+      "ok": true,
+      "detail": {
+        "bytes": 2232,
+        "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+      }
+    },
+    {
+      "id": "C.GameData_live.sav.header_matches_independent_parser",
+      "ok": true,
+      "detail": {
+        "class": "/Script/Bacchus.BCS_SaveGame",
+        "file_version": 3
+      }
+    },
+    {
+      "id": "C.GameData_live.sav.properties_match_independent_parser",
+      "ok": true,
+      "detail": {
+        "count": 6,
+        "names": [
+          "SaveDataVersion",
+          "UnlockedDrinkIDs",
+          "SeenSkillRanks",
+          "AlcoholMax",
+          "Coins",
+          "LastSavedTime"
+        ]
+      }
+    },
+    {
+      "id": "C.GameData_live.sav.generic_roundtrip_byte_exact",
+      "ok": true,
+      "detail": {
+        "bytes": 2190,
+        "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72"
+      }
+    },
+    {
+      "id": "C.GameData_live.sav.strict_generic_parse",
+      "ok": true,
+      "detail": {
+        "file_version": 3,
+        "props": [
+          "SaveDataVersion",
+          "UnlockedDrinkIDs",
+          "SeenSkillRanks",
+          "AlcoholMax",
+          "Coins",
+          "LastSavedTime"
+        ]
+      }
+    },
+    {
+      "id": "C.GameData_live_run2.sav.header_matches_independent_parser",
+      "ok": true,
+      "detail": {
+        "class": "/Script/Bacchus.BCS_SaveGame",
+        "file_version": 3
+      }
+    },
+    {
+      "id": "C.GameData_live_run2.sav.properties_match_independent_parser",
+      "ok": true,
+      "detail": {
+        "count": 6,
+        "names": [
+          "SaveDataVersion",
+          "UnlockedDrinkIDs",
+          "SeenSkillRanks",
+          "AlcoholMax",
+          "Coins",
+          "LastSavedTime"
+        ]
+      }
+    },
+    {
+      "id": "C.GameData_live_run2.sav.generic_roundtrip_byte_exact",
+      "ok": true,
+      "detail": {
+        "bytes": 2190,
+        "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a"
+      }
+    },
+    {
+      "id": "C.GameData_live_run2.sav.strict_generic_parse",
+      "ok": true,
+      "detail": {
+        "file_version": 3,
+        "props": [
+          "SaveDataVersion",
+          "UnlockedDrinkIDs",
+          "SeenSkillRanks",
+          "AlcoholMax",
+          "Coins",
+          "LastSavedTime"
+        ]
+      }
+    },
+    {
+      "id": "C.SystemData.sav.header_matches_independent_parser",
+      "ok": true,
+      "detail": {
+        "class": "/Script/Bacchus.BCS_SystemSaveGame",
+        "file_version": 3
+      }
+    },
+    {
+      "id": "C.SystemData.sav.properties_match_independent_parser",
+      "ok": true,
+      "detail": {
+        "count": 2,
+        "names": [
+          "SaveDataVersion",
+          "CultureName"
+        ]
+      }
+    },
+    {
+      "id": "C.SystemData.sav.generic_roundtrip_byte_exact",
+      "ok": true,
+      "detail": {
+        "bytes": 1866,
+        "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+      }
+    },
+    {
+      "id": "C.SystemData.sav.strict_generic_parse",
+      "ok": true,
+      "detail": {
+        "file_version": 3,
+        "props": [
+          "SaveDataVersion",
+          "CultureName"
+        ]
+      }
+    },
+    {
+      "id": "D.live_SystemData_typed_load_ok_and_byte_exact",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "schema": "BCS_SystemSaveGame",
+        "SaveDataVersion": 1,
+        "unknown_fields": null,
+        "resave_byte_exact": true,
+        "resave_bytes": 1866,
+        "resave_sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+      }
+    },
+    {
+      "id": "D.live_GameData_baseline_REFUSED_UNSUPPORTED_VERSION",
+      "ok": true,
+      "detail": {
+        "strict": "UNSUPPORTED_VERSION",
+        "tolerant": "UNSUPPORTED_VERSION",
+        "tolerant_message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+      }
+    },
+    {
+      "id": "D.live_GameData_run2_baseline_REFUSED_UNSUPPORTED_VERSION",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "code": "UNSUPPORTED_VERSION",
+        "message": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3"
+      }
+    },
+    {
+      "id": "E.live_GameData_writer_value_SaveDataVersion_19",
+      "ok": true,
+      "detail": {
+        "run1": 19,
+        "run2": 19
+      }
+    },
+    {
+      "id": "E.live_SystemData_writer_value_SaveDataVersion_1_CultureName_en",
+      "ok": true,
+      "detail": {
+        "SaveDataVersion": 1,
+        "CultureName": "en"
+      }
+    },
+    {
+      "id": "E.live_GameData_run1_run2_diff_only_LastSavedTime",
+      "ok": true,
+      "detail": {
+        "diff_fields": [
+          "LastSavedTime"
+        ],
+        "run1_LastSavedTime": {
+          "u64_ticks": 639343702546640000
+        },
+        "run2_LastSavedTime": {
+          "u64_ticks": 639343705084250000
+        }
+      }
+    },
+    {
+      "id": "E.live_GameData_recovered_46_fields",
+      "ok": true,
+      "detail": {
+        "count": 46
+      }
+    },
+    {
+      "id": "F.ini_independent_parse_structure",
+      "ok": true,
+      "detail": {
+        "bytes": 2232,
+        "lines": 81,
+        "key_count": 72,
+        "sections": [
+          "ScalabilityGroups",
+          "/Script/Bacchus.BCS_GameUserSettings",
+          "/Script/Engine.GameUserSettings",
+          "/Script/Bacchus.BCS_UserSettingsSubsystem"
+        ],
+        "key_counts": {
+          "ScalabilityGroups": 12,
+          "/Script/Bacchus.BCS_GameUserSettings": 58,
+          "/Script/Engine.GameUserSettings": 1,
+          "/Script/Bacchus.BCS_UserSettingsSubsystem": 1
+        }
+      }
+    },
+    {
+      "id": "F.ini_port_IniDocument_roundtrip_byte_exact",
+      "ok": true,
+      "detail": {
+        "bytes": 2232
+      }
+    },
+    {
+      "id": "F.ini_live_15_of_16_BCS_values_equal_port_schema_defaults",
+      "ok": true,
+      "detail": {
+        "equal_count": 15,
+        "diff": {
+          "BorderlessRenderResolution": {
+            "live_original": [
+              960,
+              720
+            ],
+            "port_schema_default": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "F.ini_apply_settings_to_live_original_byte_exact",
+      "ok": true,
+      "detail": {
+        "changed_lines": [],
+        "changed_count": 0
+      }
+    },
+    {
+      "id": "F.ini_port_fresh_ini_differs_from_original_structure",
+      "ok": true,
+      "detail": {
+        "port_fresh_sections": [
+          "/Script/Bacchus.BCS_GameUserSettings"
+        ],
+        "port_fresh_keys": 16,
+        "original_sections": [
+          "ScalabilityGroups",
+          "/Script/Bacchus.BCS_GameUserSettings",
+          "/Script/Engine.GameUserSettings",
+          "/Script/Bacchus.BCS_UserSettingsSubsystem"
+        ],
+        "original_keys": 72,
+        "missing_sections": [
+          "ScalabilityGroups",
+          "/Script/Engine.GameUserSettings",
+          "/Script/Bacchus.BCS_UserSettingsSubsystem"
+        ],
+        "missing_keys": 56
+      }
+    }
+  ],
+  "summary": {
+    "checks_total": 28,
+    "checks_passed": 28,
+    "checks_failed": 0
+  }
+}

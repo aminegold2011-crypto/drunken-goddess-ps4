@@ -1,0 +1,984 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "expected_size": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "size": 151393064
+      },
+      "id": "exe_sha256_matches_pinned_original",
+      "ok": true
+    },
+    {
+      "detail": {
+        "gamedata_default_fn_0x144e0608a": {
+          "begin": "0x144e0608a",
+          "end": "0x144e062df",
+          "expected_end": "0x144e062df",
+          "ok": true
+        },
+        "gvas_loader_0x142890130": {
+          "begin": "0x142890130",
+          "end": "0x1428905a2",
+          "expected_end": "0x1428905a2",
+          "ok": true
+        },
+        "header_serializer_0x1428a2480": {
+          "begin": "0x1428a2480",
+          "end": "0x1428a25b9",
+          "expected_end": "0x1428a25b9",
+          "ok": true
+        },
+        "load_slot_0x1428905b0": {
+          "begin": "0x1428905b0",
+          "end": "0x1428905c3",
+          "expected_end": "0x1428905c3",
+          "ok": true
+        },
+        "save_wrapper_0x14289af20": {
+          "begin": "0x14289af20",
+          "end": "0x14289afce",
+          "expected_end": "0x14289afce",
+          "ok": true
+        },
+        "systemdata_slot_fn_0x144dbf700": {
+          "begin": "0x144dbf700",
+          "end": "0x144dbfb4f",
+          "expected_end": "0x144dbfb4f",
+          "ok": true
+        },
+        "writer_core_0x14289ad60": {
+          "begin": "0x14289ad60",
+          "end": "0x14289af20",
+          "expected_end": "0x14289af20",
+          "ok": true
+        },
+        "writer_save_game_to_slot_0x1428b0590": {
+          "begin": "0x1428b0590",
+          "end": "0x1428b08ac",
+          "expected_end": "0x1428b08ac",
+          "ok": true
+        }
+      },
+      "id": "pdata_function_bounds",
+      "ok": true
+    },
+    {
+      "detail": {
+        "file_version": {
+          "bytes": "c744242403000000",
+          "mnem": "mov",
+          "ops": "dword ptr [rsp + 0x24], 3",
+          "rip": null,
+          "va": 5411286590
+        },
+        "magic": {
+          "bytes": "c744242047564153",
+          "mnem": "mov",
+          "ops": "dword ptr [rsp + 0x20], 0x53415647",
+          "rip": null,
+          "va": 5411286582
+        },
+        "note": "adjacent stores [rsp+0x20]='GVAS', [rsp+0x24]=3 into the FSaveGameHeader"
+      },
+      "id": "writer_core_magic_and_file_version_stores",
+      "ok": true
+    },
+    {
+      "detail": {
+        "custom_format": {
+          "bytes": "c744245003000000",
+          "mnem": "mov",
+          "ops": "dword ptr [rsp + 0x50], 3",
+          "rip": null,
+          "va": 5411286639
+        },
+        "note": "CustomVersionFormat=3 written at [rsp+0x50] before header serialization"
+      },
+      "id": "writer_core_custom_version_format_store",
+      "ok": true
+    },
+    {
+      "detail": {
+        "call": {
+          "bytes": "e8da750000",
+          "mnem": "call",
+          "ops": "0x1428a2480",
+          "rip": null,
+          "va": 5411286689
+        },
+        "target": "0x1428a2480"
+      },
+      "id": "writer_core_calls_header_serializer",
+      "ok": true
+    },
+    {
+      "detail": {
+        "dispatch": {
+          "bytes": "ff90c8000000",
+          "mnem": "call",
+          "ops": "qword ptr [rax + 0xc8]",
+          "rip": null,
+          "va": 5411286720
+        },
+        "note": "header serializer call at 0x14289aea1 is followed by generic UObject::Serialize dispatch [vtable+0xc8]; no SaveDataVersion-specific store",
+        "vtable_load": {
+          "bytes": "488b03",
+          "mnem": "mov",
+          "ops": "rax, qword ptr [rbx]",
+          "rip": null,
+          "va": 5411286710
+        }
+      },
+      "id": "writer_core_serializes_object_via_vtable_c8",
+      "ok": true
+    },
+    {
+      "detail": {
+        "note": "no reference to the SaveDataVersion literal/metadata and no call to the loader in 0x14289ad60",
+        "refs": []
+      },
+      "id": "writer_core_no_savedata_version_logic",
+      "ok": true
+    },
+    {
+      "detail": {
+        "file_version": {
+          "bytes": "c744245403000000",
+          "mnem": "mov",
+          "ops": "dword ptr [rsp + 0x54], 3",
+          "rip": null,
+          "va": 5411374931
+        },
+        "magic": {
+          "bytes": "c744245047564153",
+          "mnem": "mov",
+          "ops": "dword ptr [rsp + 0x50], 0x53415647",
+          "rip": null,
+          "va": 5411374923
+        },
+        "note": "adjacent stores [rsp+0x50]='GVAS', [rsp+0x54]=3"
+      },
+      "id": "writer_slot_magic_and_file_version_stores",
+      "ok": true
+    },
+    {
+      "detail": {
+        "custom_format": {
+          "bytes": "c7458003000000",
+          "mnem": "mov",
+          "ops": "dword ptr [rbp - 0x80], 3",
+          "rip": null,
+          "va": 5411374979
+        }
+      },
+      "id": "writer_slot_custom_version_format_store",
+      "ok": true
+    },
+    {
+      "detail": {
+        "call": {
+          "bytes": "e8c81cffff",
+          "mnem": "call",
+          "ops": "0x1428a2480",
+          "rip": null,
+          "va": 5411375027
+        },
+        "target": "0x1428a2480"
+      },
+      "id": "writer_slot_calls_header_serializer",
+      "ok": true
+    },
+    {
+      "detail": {
+        "dispatch": {
+          "bytes": "ff90c8000000",
+          "mnem": "call",
+          "ops": "qword ptr [rax + 0xc8]",
+          "rip": null,
+          "va": 5411375058
+        },
+        "vtable_load": {
+          "bytes": "488b03",
+          "mnem": "mov",
+          "ops": "rax, qword ptr [rbx]",
+          "rip": null,
+          "va": 5411375048
+        }
+      },
+      "id": "writer_slot_serializes_object_via_vtable_c8",
+      "ok": true
+    },
+    {
+      "detail": {
+        "refs": []
+      },
+      "id": "writer_slot_no_savedata_version_logic",
+      "ok": true
+    },
+    {
+      "detail": {
+        "core": {
+          "custom_format": "c744245003000000",
+          "file_version": "c744242403000000",
+          "magic": "c744242047564153"
+        },
+        "meaning": "both writer paths emit FileVersion=3 / CustomVersionFormat=3 / GVAS tag unconditionally",
+        "slot": {
+          "custom_format": "c7458003000000",
+          "file_version": "c744245403000000",
+          "magic": "c744245047564153"
+        }
+      },
+      "id": "both_writers_share_identical_header_constants",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cmp": {
+          "bytes": "817c245047564153",
+          "mnem": "cmp",
+          "ops": "dword ptr [rsp + 0x50], 0x53415647",
+          "rip": null,
+          "va": 5411242627
+        },
+        "je": {
+          "bytes": "7411",
+          "mnem": "je",
+          "ops": "0x14289029e",
+          "rip": null,
+          "va": 5411242635
+        }
+      },
+      "id": "loader_magic_compare_and_branch",
+      "ok": true
+    },
+    {
+      "detail": {
+        "note": "4-byte FileVersion read from the header stream stored at [rsp+0x54]",
+        "store": {
+          "bytes": "89442454",
+          "mnem": "mov",
+          "ops": "dword ptr [rsp + 0x54], eax",
+          "rip": null,
+          "va": 5411242673
+        }
+      },
+      "id": "loader_file_version_read_into_rsp54",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cmp": {
+          "bytes": "837c245403",
+          "mnem": "cmp",
+          "ops": "dword ptr [rsp + 0x54], 3",
+          "rip": null,
+          "va": 5411242737
+        },
+        "jcc": {
+          "bytes": "7c10",
+          "mnem": "jl",
+          "ops": "0x142890308",
+          "rip": null,
+          "va": 5411242742
+        },
+        "modern_path_call": {
+          "bytes": "e8ba12a1fe",
+          "mnem": "call",
+          "ops": "0x1412a15c0",
+          "rip": null,
+          "va": 5411242753
+        },
+        "note": "signed jl takes FileVersion<3 to the legacy branch 0x142890308; FileVersion>=3 falls through to FPackageFileVersion serializer 0x1412a15c0 (no upper bound)"
+      },
+      "id": "loader_file_version_branch_ge3",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cmp": {
+          "bytes": "837c245402",
+          "mnem": "cmp",
+          "ops": "dword ptr [rsp + 0x54], 2",
+          "rip": null,
+          "va": 5411242925
+        },
+        "jcc": {
+          "bytes": "7c72",
+          "mnem": "jl",
+          "ops": "0x142890426",
+          "rip": null,
+          "va": 5411242930
+        },
+        "note": "second signed <2 legacy branch; neither branch rejects newer FileVersion values"
+      },
+      "id": "loader_file_version_branch_ge2",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cmp_count": 2,
+        "compares": [
+          {
+            "bytes": "837c245403",
+            "cmp": "cmp dword ptr [rsp + 0x54], 3",
+            "next": {
+              "insn": "jl 0x142890308",
+              "va": "0x1428902f6"
+            },
+            "va": "0x1428902f1"
+          },
+          {
+            "bytes": "837c245402",
+            "cmp": "cmp dword ptr [rsp + 0x54], 2",
+            "next": {
+              "insn": "jl 0x142890426",
+              "va": "0x1428903b2"
+            },
+            "va": "0x1428903ad"
+          }
+        ],
+        "note": "only two FileVersion compares exist; both are signed less-than branches for legacy formats; no je/jne/jg/ja rejection of FileVersion>3"
+      },
+      "id": "loader_no_upper_bound_file_version_reject",
+      "ok": true
+    },
+    {
+      "detail": {
+        "note": "loader never looks up SaveDataVersion and never calls the writer; it accepts whatever property values the stream contains",
+        "refs": []
+      },
+      "id": "loader_no_savedata_version_logic",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bytes": "536176654461746156657273696f6e00",
+        "section": ".rdata",
+        "va": "0x1478e1480"
+      },
+      "id": "savedata_version_literal_in_rdata",
+      "ok": true
+    },
+    {
+      "detail": {
+        "note": "no instruction in .text addresses the SaveDataVersion literal directly",
+        "rip_code_xrefs": []
+      },
+      "id": "savedata_version_no_code_xref",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": [
+          "0x1478de9e0",
+          "0x1479273c0"
+        ],
+        "pointers": [
+          {
+            "section": ".rdata",
+            "va": "0x1478de9e0"
+          },
+          {
+            "section": ".rdata",
+            "va": "0x1479273c0"
+          }
+        ]
+      },
+      "id": "savedata_version_metadata_pointers",
+      "ok": true
+    },
+    {
+      "detail": {
+        "note": "two .rdata metadata records point at the literal, carry value 3, ArrayDim=1 and field offset 0x28 (40)",
+        "records": [
+          {
+            "array_dim_at_plus_0x30": 1,
+            "name_ptr": "0x1478e1480",
+            "offset_at_plus_0x32": 40,
+            "record_hex_0x58": "80148e47010000000000000000000000040000010000100003000000000000000000000000000000000000000000000001002800000000000000000000000000e8f88d470100000000000000000000001500000000011000",
+            "ref_va": "0x1478de9e0",
+            "value_at_plus_0x18": "0x3"
+          },
+          {
+            "array_dim_at_plus_0x30": 1,
+            "name_ptr": "0x1478e1480",
+            "offset_at_plus_0x32": 40,
+            "record_hex_0x58": "80148e4701000000000000000000000014000001000010000300000000000000000000000000000000000000000000000100280000000000f0078a4701000000000000000000000014000001000010001500000000000000",
+            "ref_va": "0x1479273c0",
+            "value_at_plus_0x18": "0x3"
+          }
+        ]
+      },
+      "id": "savedata_version_metadata_offset_0x28",
+      "ok": true
+    },
+    {
+      "detail": {
+        "fn": "0x144e0608a",
+        "object_load": {
+          "bytes": "488b83d8030000",
+          "mnem": "mov",
+          "ops": "rax, qword ptr [rbx + 0x3d8]",
+          "rip": null,
+          "va": 5450523186
+        },
+        "write": {
+          "bytes": "c7402813000000",
+          "mnem": "mov",
+          "ops": "dword ptr [rax + 0x28], 0x13",
+          "rip": null,
+          "va": 5450523202
+        }
+      },
+      "id": "gamedata_path_writes_literal_19_at_offset_0x28",
+      "ok": true
+    },
+    {
+      "detail": {
+        "create_helper_call": {
+          "bytes": "e829cdffff",
+          "mnem": "call",
+          "ops": "0x144dbc590",
+          "rip": null,
+          "va": 5450233954
+        },
+        "fn": "0x144dbf700",
+        "literal": {
+          "lea_vas": [
+            "0x144dbf777",
+            "0x144dbf7aa",
+            "0x144dbf88c"
+          ],
+          "text": "SystemData",
+          "va": "0x14793aa88"
+        },
+        "load_slot_call": {
+          "bytes": "e8eb0dadfd",
+          "mnem": "call",
+          "ops": "0x1428905b0",
+          "rip": null,
+          "va": 5450233792
+        },
+        "save_wrapper_call": {
+          "bytes": "e875b6adfd",
+          "mnem": "call",
+          "ops": "0x14289af20",
+          "rip": null,
+          "va": 5450234022
+        },
+        "write": {
+          "bytes": "c7402801000000",
+          "mnem": "mov",
+          "ops": "dword ptr [rax + 0x28], 1",
+          "rip": null,
+          "va": 5450233962
+        }
+      },
+      "id": "systemdata_slot_fn_writes_literal_1_at_offset_0x28",
+      "ok": true
+    },
+    {
+      "detail": {
+        "gamedata_write": "dword ptr [rax + 0x28], 0x13",
+        "inference": "offset +0x28 is the SaveDataVersion IntProperty field; defaults 19 (GameData) and 1 (SystemData) are set by game code, not by the generic writer",
+        "metadata_offset": [
+          40,
+          40
+        ],
+        "systemdata_write": "dword ptr [rax + 0x28], 1"
+      },
+      "id": "metadata_offset_matches_default_write_offset",
+      "ok": true
+    },
+    {
+      "detail": {
+        "file": "analysis/gameplay/save_format_recovered.json",
+        "strict_policy": {
+          "custom_version_format": 3,
+          "file_version": "exactly 3",
+          "max_file_version_sanity": 64,
+          "name": "DEFAULT_POLICY",
+          "ue4_min": 522,
+          "ue5_min": 1018
+        },
+        "tolerant_policy": {
+          "custom_version_format": 3,
+          "file_version": ">= 3, no upper bound",
+          "max_file_version_sanity": null,
+          "name": "ORIGINAL_TOLERANT_POLICY",
+          "note": "mirrors observed original-loader acceptance (v4, UE4 523, UE5 1019)",
+          "ue4_min": null,
+          "ue5_min": null
+        },
+        "writer_defaults": {
+          "custom_version_count": 83,
+          "custom_version_format": 3,
+          "default_class_name": "/Script/Bacchus.BCS_SaveGame",
+          "engine_branch": "++UE5+Release-5.8",
+          "engine_changelist": 58902052,
+          "engine_major": 5,
+          "engine_minor": 8,
+          "engine_patch": 4,
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018
+        }
+      },
+      "id": "recovered_schema_matches_exe_writer_defaults",
+      "ok": true
+    },
+    {
+      "detail": {
+        "GameData_live.sav": {
+          "SaveDataVersion": 19,
+          "file_version": 3
+        },
+        "GameData_live_run2.sav": {
+          "SaveDataVersion": 19,
+          "file_version": 3
+        },
+        "SystemData.sav": {
+          "SaveDataVersion": 1,
+          "file_version": 3
+        },
+        "file": "reports/evidence/fix10/agent19/live_capture_audit.json",
+        "sha256": "f5386312289410af9ae57036f71bce9a4752c91e8db1da3043d664f164671a15"
+      },
+      "id": "live_original_captures_match_default_writes",
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 28,
+  "checks_total": 28,
+  "evidence": {
+    "exe": {
+      "image_base": "0x140000000",
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "size": 151393064
+    },
+    "gamedata_default": {
+      "fn": "0x144e0608a",
+      "fn_bounds": [
+        "0x144e0608a",
+        "0x144e062df"
+      ],
+      "note": "GameData/BCS_SaveGame sync path writes literal 19 (0x13) into [saveobj+0x28] (saveobj = [rbx+0x3d8])",
+      "object_load": {
+        "bytes": "488b83d8030000",
+        "mnem": "mov",
+        "ops": "rax, qword ptr [rbx + 0x3d8]",
+        "rip": null,
+        "va": 5450523186
+      },
+      "write": {
+        "bytes": "c7402813000000",
+        "mnem": "mov",
+        "ops": "dword ptr [rax + 0x28], 0x13",
+        "rip": null,
+        "va": 5450523202
+      }
+    },
+    "live_capture_cross_ref": {
+      "GameData_live.sav": {
+        "SaveDataVersion": 19,
+        "file_version": 3
+      },
+      "GameData_live_run2.sav": {
+        "SaveDataVersion": 19,
+        "file_version": 3
+      },
+      "SystemData.sav": {
+        "SaveDataVersion": 1,
+        "file_version": 3
+      },
+      "file": "reports/evidence/fix10/agent19/live_capture_audit.json",
+      "sha256": "f5386312289410af9ae57036f71bce9a4752c91e8db1da3043d664f164671a15"
+    },
+    "loader": {
+      "bounds": [
+        "0x142890130",
+        "0x1428905a2"
+      ],
+      "file_version_cmp2": {
+        "bytes": "837c245402",
+        "mnem": "cmp",
+        "ops": "dword ptr [rsp + 0x54], 2",
+        "rip": null,
+        "va": 5411242925
+      },
+      "file_version_cmp3": {
+        "bytes": "837c245403",
+        "mnem": "cmp",
+        "ops": "dword ptr [rsp + 0x54], 3",
+        "rip": null,
+        "va": 5411242737
+      },
+      "file_version_compares": [
+        {
+          "bytes": "837c245403",
+          "cmp": "cmp dword ptr [rsp + 0x54], 3",
+          "next": {
+            "insn": "jl 0x142890308",
+            "va": "0x1428902f6"
+          },
+          "va": "0x1428902f1"
+        },
+        {
+          "bytes": "837c245402",
+          "cmp": "cmp dword ptr [rsp + 0x54], 2",
+          "next": {
+            "insn": "jl 0x142890426",
+            "va": "0x1428903b2"
+          },
+          "va": "0x1428903ad"
+        }
+      ],
+      "file_version_jl2": {
+        "bytes": "7c72",
+        "mnem": "jl",
+        "ops": "0x142890426",
+        "rip": null,
+        "va": 5411242930
+      },
+      "file_version_jl3": {
+        "bytes": "7c10",
+        "mnem": "jl",
+        "ops": "0x142890308",
+        "rip": null,
+        "va": 5411242742
+      },
+      "file_version_slot_refs": [
+        {
+          "bytes": "c744245401000000",
+          "insn": "mov dword ptr [rsp + 0x54], 1",
+          "va": "0x142890291"
+        },
+        {
+          "bytes": "89442454",
+          "insn": "mov dword ptr [rsp + 0x54], eax",
+          "va": "0x1428902b1"
+        },
+        {
+          "bytes": "488d542454",
+          "insn": "lea rdx, [rsp + 0x54]",
+          "va": "0x1428902bf"
+        },
+        {
+          "bytes": "837c245403",
+          "insn": "cmp dword ptr [rsp + 0x54], 3",
+          "va": "0x1428902f1"
+        },
+        {
+          "bytes": "837c245402",
+          "insn": "cmp dword ptr [rsp + 0x54], 2",
+          "va": "0x1428903ad"
+        }
+      ],
+      "file_version_store": {
+        "bytes": "89442454",
+        "mnem": "mov",
+        "ops": "dword ptr [rsp + 0x54], eax",
+        "rip": null,
+        "va": 5411242673
+      },
+      "magic_cmp": {
+        "bytes": "817c245047564153",
+        "mnem": "cmp",
+        "ops": "dword ptr [rsp + 0x50], 0x53415647",
+        "rip": null,
+        "va": 5411242627
+      },
+      "magic_je": {
+        "bytes": "7411",
+        "mnem": "je",
+        "ops": "0x14289029e",
+        "rip": null,
+        "va": 5411242635
+      },
+      "modern_path_call": {
+        "bytes": "e8ba12a1fe",
+        "mnem": "call",
+        "ops": "0x1412a15c0",
+        "rip": null,
+        "va": 5411242753
+      }
+    },
+    "pdata_function_bounds": {
+      "gamedata_default_fn_0x144e0608a": {
+        "begin": "0x144e0608a",
+        "end": "0x144e062df",
+        "expected_end": "0x144e062df",
+        "ok": true
+      },
+      "gvas_loader_0x142890130": {
+        "begin": "0x142890130",
+        "end": "0x1428905a2",
+        "expected_end": "0x1428905a2",
+        "ok": true
+      },
+      "header_serializer_0x1428a2480": {
+        "begin": "0x1428a2480",
+        "end": "0x1428a25b9",
+        "expected_end": "0x1428a25b9",
+        "ok": true
+      },
+      "load_slot_0x1428905b0": {
+        "begin": "0x1428905b0",
+        "end": "0x1428905c3",
+        "expected_end": "0x1428905c3",
+        "ok": true
+      },
+      "save_wrapper_0x14289af20": {
+        "begin": "0x14289af20",
+        "end": "0x14289afce",
+        "expected_end": "0x14289afce",
+        "ok": true
+      },
+      "systemdata_slot_fn_0x144dbf700": {
+        "begin": "0x144dbf700",
+        "end": "0x144dbfb4f",
+        "expected_end": "0x144dbfb4f",
+        "ok": true
+      },
+      "writer_core_0x14289ad60": {
+        "begin": "0x14289ad60",
+        "end": "0x14289af20",
+        "expected_end": "0x14289af20",
+        "ok": true
+      },
+      "writer_save_game_to_slot_0x1428b0590": {
+        "begin": "0x1428b0590",
+        "end": "0x1428b08ac",
+        "expected_end": "0x1428b08ac",
+        "ok": true
+      }
+    },
+    "recovered_schema_cross_ref": {
+      "file": "analysis/gameplay/save_format_recovered.json",
+      "strict_policy": {
+        "custom_version_format": 3,
+        "file_version": "exactly 3",
+        "max_file_version_sanity": 64,
+        "name": "DEFAULT_POLICY",
+        "ue4_min": 522,
+        "ue5_min": 1018
+      },
+      "tolerant_policy": {
+        "custom_version_format": 3,
+        "file_version": ">= 3, no upper bound",
+        "max_file_version_sanity": null,
+        "name": "ORIGINAL_TOLERANT_POLICY",
+        "note": "mirrors observed original-loader acceptance (v4, UE4 523, UE5 1019)",
+        "ue4_min": null,
+        "ue5_min": null
+      },
+      "writer_defaults": {
+        "custom_version_count": 83,
+        "custom_version_format": 3,
+        "default_class_name": "/Script/Bacchus.BCS_SaveGame",
+        "engine_branch": "++UE5+Release-5.8",
+        "engine_changelist": 58902052,
+        "engine_major": 5,
+        "engine_minor": 8,
+        "engine_patch": 4,
+        "file_version": 3,
+        "ue4_version": 522,
+        "ue5_version": 1018
+      }
+    },
+    "savedata_version": {
+      "metadata_records": [
+        {
+          "array_dim_at_plus_0x30": 1,
+          "name_ptr": "0x1478e1480",
+          "offset_at_plus_0x32": 40,
+          "record_hex_0x58": "80148e47010000000000000000000000040000010000100003000000000000000000000000000000000000000000000001002800000000000000000000000000e8f88d470100000000000000000000001500000000011000",
+          "ref_va": "0x1478de9e0",
+          "value_at_plus_0x18": "0x3"
+        },
+        {
+          "array_dim_at_plus_0x30": 1,
+          "name_ptr": "0x1478e1480",
+          "offset_at_plus_0x32": 40,
+          "record_hex_0x58": "80148e4701000000000000000000000014000001000010000300000000000000000000000000000000000000000000000100280000000000f0078a4701000000000000000000000014000001000010001500000000000000",
+          "ref_va": "0x1479273c0",
+          "value_at_plus_0x18": "0x3"
+        }
+      ],
+      "pointer_occurrences": [
+        {
+          "section": ".rdata",
+          "va": "0x1478de9e0"
+        },
+        {
+          "section": ".rdata",
+          "va": "0x1479273c0"
+        }
+      ],
+      "rip_code_xrefs_in_text": [],
+      "string_bytes": "536176654461746156657273696f6e00",
+      "string_section": ".rdata",
+      "string_va": "0x1478e1480"
+    },
+    "systemdata_default": {
+      "create_helper_call": {
+        "bytes": "e829cdffff",
+        "mnem": "call",
+        "ops": "0x144dbc590",
+        "rip": null,
+        "va": 5450233954
+      },
+      "fn": "0x144dbf700",
+      "fn_bounds": [
+        "0x144dbf700",
+        "0x144dbfb4f"
+      ],
+      "load_slot_call": {
+        "bytes": "e8eb0dadfd",
+        "mnem": "call",
+        "ops": "0x1428905b0",
+        "rip": null,
+        "va": 5450233792
+      },
+      "note": "SystemData slot function: loads SystemData.sav (0x1428905b0), creates new BCS_SystemSaveGame via 0x144dbc590 when absent, writes literal 1 into [newobj+0x28], then saves via 0x14289af20",
+      "save_wrapper_call": {
+        "bytes": "e875b6adfd",
+        "mnem": "call",
+        "ops": "0x14289af20",
+        "rip": null,
+        "va": 5450234022
+      },
+      "system_save_class_call": {
+        "bytes": "e86cdbf6ff",
+        "mnem": "call",
+        "ops": "0x144d2d340",
+        "rip": null,
+        "va": 5450233807
+      },
+      "systemdata_literal": {
+        "lea_vas": [
+          "0x144dbf777",
+          "0x144dbf7aa",
+          "0x144dbf88c"
+        ],
+        "text": "SystemData",
+        "va": "0x14793aa88"
+      },
+      "write": {
+        "bytes": "c7402801000000",
+        "mnem": "mov",
+        "ops": "dword ptr [rax + 0x28], 1",
+        "rip": null,
+        "va": 5450233962
+      }
+    },
+    "writer_core": {
+      "bounds": [
+        "0x14289ad60",
+        "0x14289af20"
+      ],
+      "custom_format_store": {
+        "bytes": "c744245003000000",
+        "mnem": "mov",
+        "ops": "dword ptr [rsp + 0x50], 3",
+        "rip": null,
+        "va": 5411286639
+      },
+      "file_version_store": {
+        "bytes": "c744242403000000",
+        "mnem": "mov",
+        "ops": "dword ptr [rsp + 0x24], 3",
+        "rip": null,
+        "va": 5411286590
+      },
+      "header_serializer_call": {
+        "bytes": "e8da750000",
+        "mnem": "call",
+        "ops": "0x1428a2480",
+        "rip": null,
+        "va": 5411286689
+      },
+      "magic_store": {
+        "bytes": "c744242047564153",
+        "mnem": "mov",
+        "ops": "dword ptr [rsp + 0x20], 0x53415647",
+        "rip": null,
+        "va": 5411286582
+      },
+      "serialize_dispatch": {
+        "bytes": "ff90c8000000",
+        "mnem": "call",
+        "ops": "qword ptr [rax + 0xc8]",
+        "rip": null,
+        "va": 5411286720
+      },
+      "vtable_load": {
+        "bytes": "488b03",
+        "mnem": "mov",
+        "ops": "rax, qword ptr [rbx]",
+        "rip": null,
+        "va": 5411286710
+      }
+    },
+    "writer_slot": {
+      "bounds": [
+        "0x1428b0590",
+        "0x1428b08ac"
+      ],
+      "custom_format_store": {
+        "bytes": "c7458003000000",
+        "mnem": "mov",
+        "ops": "dword ptr [rbp - 0x80], 3",
+        "rip": null,
+        "va": 5411374979
+      },
+      "file_version_store": {
+        "bytes": "c744245403000000",
+        "mnem": "mov",
+        "ops": "dword ptr [rsp + 0x54], 3",
+        "rip": null,
+        "va": 5411374931
+      },
+      "header_serializer_call": {
+        "bytes": "e8c81cffff",
+        "mnem": "call",
+        "ops": "0x1428a2480",
+        "rip": null,
+        "va": 5411375027
+      },
+      "magic_store": {
+        "bytes": "c744245047564153",
+        "mnem": "mov",
+        "ops": "dword ptr [rsp + 0x50], 0x53415647",
+        "rip": null,
+        "va": 5411374923
+      },
+      "serialize_dispatch": {
+        "bytes": "ff90c8000000",
+        "mnem": "call",
+        "ops": "qword ptr [rax + 0xc8]",
+        "rip": null,
+        "va": 5411375058
+      },
+      "vtable_load": {
+        "bytes": "488b03",
+        "mnem": "mov",
+        "ops": "rax, qword ptr [rbx]",
+        "rip": null,
+        "va": 5411375048
+      }
+    }
+  },
+  "exe": {
+    "image_base": "0x140000000",
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "generator": "tools/rev/fix10_agent19_gvas_writer_probe.py",
+  "schema": "dgps4.fix10.agent19.gvas_writer_probe.v1"
+}
