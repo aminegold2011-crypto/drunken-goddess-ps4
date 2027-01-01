@@ -839,6 +839,19 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState
       // (instead of the events being stored only as per-execution data).
       if (event_router && story_state) {
+        // fix12 helper agent-2 r4/r5: RuntimeSaveService lives on the shared
+        // EventRouter for the whole engine session, so new_endings_recorded()
+        // is a lifetime counter. Snapshot it before routing THIS launch's
+        // script events so gameplay_endings_recorded is a per-launch delta
+        // (consistent with the other per-launch gameplay_* status fields).
+        // A retry/new round in the same process re-dispatches achieve_ending
+        // for an id already in the profile; original AchieveEnding impl
+        // 0x144e051a0 dedup-skips it, so this launch records 0 new endings and
+        // the lifetime read would wrongly repeat/grow the count.
+        const dg::event_runtime::RuntimeSaveService* runtime_save =
+            event_router->runtime_save();
+        const int endings_recorded_before =
+            runtime_save != nullptr ? runtime_save->new_endings_recorded() : 0;
         const dg::gameplay::session::StoryEventRouteSummary routed =
             dg::gameplay::session::route_script_events(
                 script_runner->executions(), *event_router);
@@ -849,11 +862,9 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         // (repeated achieve_ending ids / ids already in the loaded save are
         // not counted again; routed.count_kind("achieve_ending") is the raw
         // dispatched event count).
-        const dg::event_runtime::RuntimeSaveService* runtime_save =
-            event_router->runtime_save();
         status.gameplay_endings_recorded =
             runtime_save != nullptr
-                ? runtime_save->new_endings_recorded()
+                ? runtime_save->new_endings_recorded() - endings_recorded_before
                 : routed.count_kind("achieve_ending");
         status.gameplay_ending_shows = routed.count_kind("show_ending");
         status.gameplay_ending_hides = routed.count_kind("hide_ending");
