@@ -1,0 +1,102 @@
+{
+ "compare_helper": {
+  "bytes_hex": "80f90577414c8d0df42cb7fb0fb6c1418b84814cd348044903c1ffe0413bd00f94c0c3413bd00f95c0c3413bd00f9cc0c3413bd00f9ec0c3413bd00f9fc0c341",
+  "bytes_sha256": "b15e764f38e79a5bb2c34c84ab8d115f48894f2e9cb6859821f98c5bbc9da718",
+  "file_offset": "0x448c900",
+  "section": ".text",
+  "size": 64,
+  "va": "0x14448d300"
+ },
+ "conclusion": "All five Op/Value BCS_ChobiCondition ctors write byte[obj+0x38]=0 (ECBS_CompareOp::Equal) and dword[obj+0x3c]=1 (Value=1); RemainLife Evaluate reads Op byte[rdi+0x38], state value [rax+0x244], expected Value dword[rdi+0x3c] and jumps to compare helper 0x14448d300. Omitted Value therefore compares Equal 1, not 0.",
+ "constructors": {
+  "BCS_ChobiCondition_ChallengeBGMLevel": {
+   "bytes_hex": "40534883ec20488bd9e8d21876fc488bd0488bcbe8b714f5ff488d05c844b002c6433800488903488bc3c7433c010000004883c4205bc3",
+   "bytes_sha256": "c2effb7cf287fed7a2116d31f802932826f2190378b861bf7bb3978edeec0e9f",
+   "file_offset": "0x4d90020",
+   "op_store_hex": "c6433800",
+   "op_store_offset": 32,
+   "op_value": 0,
+   "section": ".text",
+   "size": 55,
+   "va": "0x144d90a20",
+   "value_default": 1,
+   "value_store_hex": "c7433c01000000",
+   "value_store_offset": 42
+  },
+  "BCS_ChobiCondition_CurrentPhase": {
+   "bytes_hex": "40534883ec20488bd9e8621676fc488bd0488bcbe84712f5ff488d05684eb002c6433800488903488bc3c7433c010000004883c4205bc3",
+   "bytes_sha256": "c4825b4f5b162304cc27b4b9ab135982c7f7c9ee9f9fe248f61ef58f3965bfc6",
+   "file_offset": "0x4d90290",
+   "op_store_hex": "c6433800",
+   "op_store_offset": 32,
+   "op_value": 0,
+   "section": ".text",
+   "size": 55,
+   "va": "0x144d90c90",
+   "value_default": 1,
+   "value_store_hex": "c7433c01000000",
+   "value_store_offset": 42
+  },
+  "BCS_ChobiCondition_FamTableLevel": {
+   "bytes_hex": "40534883ec20488bd9e8120c76fc488bd0488bcbe8f707f5ff488d05d070b002c6433800488903488bc3c7433c010000004883c4205bc3",
+   "bytes_sha256": "cec21e526959981e4f0a0a9a9a11a485a78856fe1f10875483a80b805760de9d",
+   "file_offset": "0x4d90ce0",
+   "op_store_hex": "c6433800",
+   "op_store_offset": 32,
+   "op_value": 0,
+   "section": ".text",
+   "size": 55,
+   "va": "0x144d916e0",
+   "value_default": 1,
+   "value_store_hex": "c7433c01000000",
+   "value_store_offset": 42
+  },
+  "BCS_ChobiCondition_GameLevel": {
+   "bytes_hex": "40534883ec20488bd9e8c20976fc488bd0488bcbe8a705f5ff488d056877b002c6433800488903488bc3c7433c010000004883c4205bc3",
+   "bytes_sha256": "eff3fa446b8cba1f5520b1a2ad2e73a658573fb2ab0b2fce68aad610f053572a",
+   "file_offset": "0x4d90f30",
+   "op_store_hex": "c6433800",
+   "op_store_offset": 32,
+   "op_value": 0,
+   "section": ".text",
+   "size": 55,
+   "va": "0x144d91930",
+   "value_default": 1,
+   "value_store_hex": "c7433c01000000",
+   "value_store_offset": 42
+  },
+  "BCS_ChobiCondition_RemainLife": {
+   "bytes_hex": "40534883ec20488bd9e8b2fb75fc488bd0488bcbe897f7f4ff488d050090b002c6433800488903488bc3c7433c010000004883c4205bc3",
+   "bytes_sha256": "f74490d3a52e177208355516598f659e44b0744f89a8d0cedfc261dd9df887fa",
+   "file_offset": "0x4d91d40",
+   "op_store_hex": "c6433800",
+   "op_store_offset": 32,
+   "op_value": 0,
+   "section": ".text",
+   "size": 55,
+   "va": "0x144d92740",
+   "value_default": 1,
+   "value_store_hex": "c7433c01000000",
+   "value_store_offset": 42
+  }
+ },
+ "evaluate_remain_life": {
+  "bytes_hex": "4889742410574883ec20488b01488bf9ff90700100004885c00f84a4000000488bb0280200004885f60f849400000033c948895c2430e88592f6ff803dfe61b80300488bd8740f4885c0743f488bc8e8cc7a68fceb054885db743033c9e85e92f6ff4885c07424488d5030486340383b43387f11488bc8488b4330483914c87504b001eb0232c084c0750233db488d8e00010000488bd3e8c44a17fe488b5c24304885c0741d448b473c8b90440200000fb64f38488b7424384883c4205fe9bdaa6fff",
+  "bytes_sha256": "2e3c1ecb8b9a8ae7b776910bff66ce2dfdfb8e11091cfc92bdc1fd2bc02596f6",
+  "file_offset": "0x4d91d80",
+  "reads_op_byte_at_0x38_hex": "0fb64f38",
+  "reads_state_alcohol_at_0x244_hex": "8b9044020000",
+  "reads_value_at_0x3c_hex": "448b473c",
+  "section": ".text",
+  "size": 195,
+  "tail_jmp_hex": "e9bdaa6fff",
+  "va": "0x144d92780"
+ },
+ "exe": {
+  "bytes": 151393064,
+  "image_base": "0x140000000",
+  "path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "schema": "dgps4.fix12.agent33_original_exe_check/1"
+}

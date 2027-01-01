@@ -200,13 +200,32 @@ void StoryScriptRunner::run_script(const ScriptRequest& request, ScriptDone done
                                    ScriptDone on_aborted) {
     calls_.push_back(Call{request.script_id, request.async, request.args});
     executions_.push_back(execute(request));
-    if (request.async && options_.defer_async_callbacks) {
+    const bool succeeded = executions_.back().found &&
+                           executions_.back().finished &&
+                           !executions_.back().faulted;
+    if (succeeded && request.async && options_.defer_async_callbacks) {
         pending_.push_back(Pending{request.script_id, std::move(done),
                                    std::move(on_aborted)});
         return;
     }
-    completed_.push_back(request.script_id);
-    if (done) {
+    if (succeeded) {
+        completed_.push_back(request.script_id);
+        if (done) {
+            done();
+        }
+        return;
+    }
+    // A missing, faulted or unfinished script must never fire OnCompleted
+    // (BustPlayer T23 gates GameOver on the RunScriptAsync(CS_EVENT_020_00)
+    // OnCompleted/OnAborted pair; CS_Battle_Lose/CS_Battle_GameOver handlers
+    // likewise distinguish completion from failure). Route the failure to the
+    // OnAborted callback, or to `done` when the caller supplied no separate
+    // abort handler, and record the script in aborted() rather than
+    // completed().
+    aborted_.push_back(request.script_id);
+    if (on_aborted) {
+        on_aborted();
+    } else if (done) {
         done();
     }
 }
