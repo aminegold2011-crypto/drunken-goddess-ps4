@@ -1,0 +1,10 @@
+S1 bustboth: player=17/14 fam=17/6 outcome=BustBoth busted=1 excess=11 score=34 delta=123 coin=128
+S1 trace t=1 overkill|Cheer|player=17/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=34
+S1 trace t=1 busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+S1 trace t=1 victory_coin|BustBoth|base=123 coins=123 resolved=true unresolved=
+S1 trace t=1 add_coin|BustBoth|amount=123 coin=5->128
+FAIL S1 overkill_excess=11 expected 0 (original IsFamOverkill false when player busted)
+FAIL S1 coin_delta=123 expected 68 (2*(17+17), no overkill bonus)
+FAIL S1 coin=128 expected 73
+S2 bustbartender: player=11/14 fam=127/6 outcome=BustBartender busted=0 excess=121 score=138 delta=881 coin=886
+RESULT failures=3

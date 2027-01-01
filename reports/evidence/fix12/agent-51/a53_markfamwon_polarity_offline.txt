@@ -1,0 +1,36 @@
+[SKIP] exe.impl.load_save_ptr: --skip-exe
+[SKIP] exe.impl.cmp_bfamwon: --skip-exe
+[SKIP] exe.impl.je_set_path: --skip-exe
+[SKIP] exe.impl.already_set_returns_false: --skip-exe
+[SKIP] exe.impl.already_set_ret: --skip-exe
+[SKIP] exe.impl.newly_sets_bfamwon: --skip-exe
+[SKIP] exe.impl.jne_return_true: --skip-exe
+[SKIP] exe.impl.newly_returns_true: --skip-exe
+[SKIP] exe.impl.ret_true: --skip-exe
+[SKIP] exe.reset.xor_esi: --skip-exe
+[SKIP] exe.reset.clears_bfamwon: --skip-exe
+[SKIP] exe.sha256: --skip-exe
+[SKIP] exe.pe_image_base: --skip-exe
+[SKIP] exe.table.entry_101: --skip-exe
+[SKIP] exe.table.entry_101_name: --skip-exe
+[SKIP] exe.table.neighbors: --skip-exe
+[SKIP] exe.thunk.call_impl: --skip-exe
+[SKIP] exe.thunk.store_al_return: --skip-exe
+[SKIP] exe.impl.branch_targets: --skip-exe
+[PASS] kismet.provenance: Kismet excerpt provenance (BustBartender ubergraph, a46 state_probe)
+[PASS] kismet.4349_calls_markfamwon: @4349 calls MarkFamWon into CallFunc_MarkFamWon_ReturnValue
+[PASS] kismet.4391_return_to_temp_bool: @4391 Temp_bool_Variable = CallFunc_MarkFamWon_ReturnValue
+[PASS] kismet.4410_var1_cs_event_010_00: @4410 Temp_object_Variable_1 = CS_EVENT_010_00
+[PASS] kismet.4429_var2_cs_battle_win: @4429 Temp_object_Variable_2 = CS_Battle_Win
+[PASS] kismet.4546_switch_true_event010_false_battlewin: @4546 SwitchValue(Temp_bool_Variable): true->Temp_object_Variable_1 (CS_EVENT_010_00), false->Temp_object_Variable_2 (CS_Battle_Win), empty CBS_ScriptArgs, RunScriptAsync
+[PASS] port.bustbartender_block_found: BustBartenderState::on_enter block located in main_game_session.cpp
+[PASS] port.newly_won_sampled_before_mark: single mark_fam_won() call whose bool return (newly won 0->1) is used
+[PASS] port.selector_newly_won_true_cs_event_010_00: script_id = mark_fam_won_result ? "CS_EVENT_010_00" : "CS_Battle_Win"
+[PASS] port.no_inverted_was_fam_won_selector: no already-won (was_fam_won) selector remains
+[PASS] port.trace_uses_markfamwon_return: mark_fam_won / script_select traces record MarkFamWon=<newly won> -> <script>
+[PASS] port.mapping_matches_original_kismet: port selector mapping equals original Kismet SwitchValue mapping
+[PASS] port.test_file_present: tests/gameplay/test_main_game_session_results.cpp readable
+[PASS] port.regression.first_win_selects_event010: regression assertion present
+[PASS] port.regression.repeat_win_selects_battlewin: regression assertion present
+[PASS] port.regression.r15_cheer_first_win_event010: regression assertion present
+fix12-agent53-f2-polarity: checked=16 passed=16 failed=0 skipped=19 -> PASS

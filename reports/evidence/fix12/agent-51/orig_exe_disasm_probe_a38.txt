@@ -1,0 +1,422 @@
+Warning: Permanently added 'agent-38' (ED25519) to the list of known hosts.
+EXE C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe bytes=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+ImageBase=0x140000000
+
+==== GetExcessAlcohol @ 0x144daa4d0 len=0x60 ====
+0x144daa4d0: 8b9124010000             mov edx, dword ptr [rcx + 0x124]
+0x144daa4d6: 33c0                     xor eax, eax
+0x144daa4d8: 2b912c010000             sub edx, dword ptr [rcx + 0x12c]
+0x144daa4de: 85d2                     test edx, edx
+0x144daa4e0: 0f4fc2                   cmovg eax, edx
+0x144daa4e3: c3                       ret 
+0x144daa4e4: cc                       int3 
+0x144daa4e5: cc                       int3 
+0x144daa4e6: cc                       int3 
+0x144daa4e7: cc                       int3 
+0x144daa4e8: cc                       int3 
+0x144daa4e9: cc                       int3 
+0x144daa4ea: cc                       int3 
+0x144daa4eb: cc                       int3 
+0x144daa4ec: cc                       int3 
+0x144daa4ed: cc                       int3 
+0x144daa4ee: cc                       int3 
+0x144daa4ef: cc                       int3 
+0x144daa4f0: 8b812c010000             mov eax, dword ptr [rcx + 0x12c]
+0x144daa4f6: 85c0                     test eax, eax
+0x144daa4f8: 7e1f                     jle 0x144daa519
+0x144daa4fa: 660f6e8124010000         movd xmm0, dword ptr [rcx + 0x124]
+0x144daa502: 0f5bc0                   cvtdq2ps xmm0, xmm0
+0x144daa505: 660f6ec8                 movd xmm1, eax
+0x144daa509: 0f5bc9                   cvtdq2ps xmm1, xmm1
+0x144daa50c: f30f5ec1                 divss xmm0, xmm1
+0x144daa510: f30f5d0520beb701         minss xmm0, dword ptr [rip + 0x1b7be20]
+0x144daa518: c3                       ret 
+0x144daa519: 0f57c0                   xorps xmm0, xmm0
+0x144daa51c: c3                       ret 
+0x144daa51d: cc                       int3 
+0x144daa51e: cc                       int3 
+0x144daa51f: cc                       int3 
+0x144daa520: 48895c2410               mov qword ptr [rsp + 0x10], rbx
+0x144daa525: 57                       push rdi
+0x144daa526: 4883ec40                 sub rsp, 0x40
+
+==== IsFamOverkill @ 0x144df26b0 len=0xd8 ====
+0x144df26b0: 48895c2408               mov qword ptr [rsp + 8], rbx
+0x144df26b5: 4889742410               mov qword ptr [rsp + 0x10], rsi
+0x144df26ba: 57                       push rdi
+0x144df26bb: 4883ec20                 sub rsp, 0x20
+0x144df26bf: 488b99b8000000           mov rbx, qword ptr [rcx + 0xb8]
+0x144df26c6: 33f6                     xor esi, esi
+0x144df26c8: 488bf9                   mov rdi, rcx
+0x144df26cb: 4885db                   test rbx, rbx
+0x144df26ce: 742e                     je 0x144df26fe
+0x144df26d0: 403835e962b203           cmp byte ptr [rip + 0x3b262e9], sil
+0x144df26d7: 488b9b40030000           mov rbx, qword ptr [rbx + 0x340]
+0x144df26de: 740d                     je 0x144df26ed
+0x144df26e0: 4885db                   test rbx, rbx
+0x144df26e3: 741c                     je 0x144df2701
+0x144df26e5: 488bcb                   mov rcx, rbx
+0x144df26e8: e8b37b62fc               call 0x14141a2a0
+0x144df26ed: 4885db                   test rbx, rbx
+0x144df26f0: 740f                     je 0x144df2701
+0x144df26f2: 488bcb                   mov rcx, rbx
+0x144df26f5: e8d67dfbff               call 0x144daa4d0
+0x144df26fa: 8bf0                     mov esi, eax
+0x144df26fc: eb03                     jmp 0x144df2701
+0x144df26fe: 488bde                   mov rbx, rsi
+0x144df2701: 488b87d0020000           mov rax, qword ptr [rdi + 0x2d0]
+0x144df2708: 4885c0                   test rax, rax
+0x144df270b: 7412                     je 0x144df271f
+0x144df270d: 8b80ec000000             mov eax, dword ptr [rax + 0xec]
+0x144df2713: b901000000               mov ecx, 1
+0x144df2718: 3bc1                     cmp eax, ecx
+0x144df271a: 0f4cc1                   cmovl eax, ecx
+0x144df271d: eb05                     jmp 0x144df2724
+0x144df271f: b80a000000               mov eax, 0xa
+0x144df2724: 488b8fb0000000           mov rcx, qword ptr [rdi + 0xb0]
+0x144df272b: 4885c9                   test rcx, rcx
+0x144df272e: 7419                     je 0x144df2749
+0x144df2730: 488b9140030000           mov rdx, qword ptr [rcx + 0x340]
+0x144df2737: 4885d2                   test rdx, rdx
+0x144df273a: 740d                     je 0x144df2749
+0x144df273c: 80ba2001000000           cmp byte ptr [rdx + 0x120], 0
+0x144df2743: 7404                     je 0x144df2749
+0x144df2745: b201                     mov dl, 1
+0x144df2747: eb02                     jmp 0x144df274b
+0x144df2749: 32d2                     xor dl, dl
+0x144df274b: 4885db                   test rbx, rbx
+0x144df274e: 7429                     je 0x144df2779
+0x144df2750: 4885c9                   test rcx, rcx
+0x144df2753: 7424                     je 0x144df2779
+0x144df2755: 4883b94003000000         cmp qword ptr [rcx + 0x340], 0
+0x144df275d: 741a                     je 0x144df2779
+0x144df275f: 3bf0                     cmp esi, eax
+0x144df2761: 7c16                     jl 0x144df2779
+0x144df2763: 84d2                     test dl, dl
+0x144df2765: 7512                     jne 0x144df2779
+0x144df2767: b001                     mov al, 1
+0x144df2769: 488b5c2430               mov rbx, qword ptr [rsp + 0x30]
+0x144df276e: 488b742438               mov rsi, qword ptr [rsp + 0x38]
+0x144df2773: 4883c420                 add rsp, 0x20
+0x144df2777: 5f                       pop rdi
+0x144df2778: c3                       ret 
+0x144df2779: 488b5c2430               mov rbx, qword ptr [rsp + 0x30]
+0x144df277e: 32c0                     xor al, al
+0x144df2780: 488b742438               mov rsi, qword ptr [rsp + 0x38]
+
+==== CalcVictoryCoinReward @ 0x144ded2b0 len=0x110 ====
+0x144ded2b0: 48895c2408               mov qword ptr [rsp + 8], rbx
+0x144ded2b5: 48896c2410               mov qword ptr [rsp + 0x10], rbp
+0x144ded2ba: 4889742418               mov qword ptr [rsp + 0x18], rsi
+0x144ded2bf: 48897c2420               mov qword ptr [rsp + 0x20], rdi
+0x144ded2c4: 4156                     push r14
+0x144ded2c6: 4883ec20                 sub rsp, 0x20
+0x144ded2ca: 488b81b8000000           mov rax, qword ptr [rcx + 0xb8]
+0x144ded2d1: 4533f6                   xor r14d, r14d
+0x144ded2d4: 488bd9                   mov rbx, rcx
+0x144ded2d7: 4885c0                   test rax, rax
+0x144ded2da: 7414                     je 0x144ded2f0
+0x144ded2dc: 488b8040030000           mov rax, qword ptr [rax + 0x340]
+0x144ded2e3: 4885c0                   test rax, rax
+0x144ded2e6: 7408                     je 0x144ded2f0
+0x144ded2e8: 8bb024010000             mov esi, dword ptr [rax + 0x124]
+0x144ded2ee: eb03                     jmp 0x144ded2f3
+0x144ded2f0: 418bf6                   mov esi, r14d
+0x144ded2f3: 488b81b0000000           mov rax, qword ptr [rcx + 0xb0]
+0x144ded2fa: 4885c0                   test rax, rax
+0x144ded2fd: 7414                     je 0x144ded313
+0x144ded2ff: 488b8840030000           mov rcx, qword ptr [rax + 0x340]
+0x144ded306: 4885c9                   test rcx, rcx
+0x144ded309: 7408                     je 0x144ded313
+0x144ded30b: 8bb924010000             mov edi, dword ptr [rcx + 0x124]
+0x144ded311: eb03                     jmp 0x144ded316
+0x144ded313: 418bfe                   mov edi, r14d
+0x144ded316: 488bcb                   mov rcx, rbx
+0x144ded319: e8c2440000               call 0x144df17e0
+0x144ded31e: 4885c0                   test rax, rax
+0x144ded321: 7412                     je 0x144ded335
+0x144ded323: 488bc8                   mov rcx, rax
+0x144ded326: e855d50100               call 0x144e0a880
+0x144ded32b: 4885c0                   test rax, rax
+0x144ded32e: 7405                     je 0x144ded335
+0x144ded330: 8b4054                   mov eax, dword ptr [rax + 0x54]
+0x144ded333: eb05                     jmp 0x144ded33a
+0x144ded335: b802000000               mov eax, 2
+0x144ded33a: 85c0                     test eax, eax
+0x144ded33c: 410f48c6                 cmovs eax, r14d
+0x144ded340: 4863e8                   movsxd rbp, eax
+0x144ded343: 8d0437                   lea eax, [rdi + rsi]
+0x144ded346: 4863c8                   movsxd rcx, eax
+0x144ded349: 480fafe9                 imul rbp, rcx
+0x144ded34d: 488bcb                   mov rcx, rbx
+0x144ded350: e85b530000               call 0x144df26b0
+0x144ded355: 84c0                     test al, al
+0x144ded357: 7448                     je 0x144ded3a1
+0x144ded359: 488b8bb8000000           mov rcx, qword ptr [rbx + 0xb8]
+0x144ded360: 488b8940030000           mov rcx, qword ptr [rcx + 0x340]
+0x144ded367: e864d1fbff               call 0x144daa4d0
+0x144ded36c: 488b8bd0020000           mov rcx, qword ptr [rbx + 0x2d0]
+0x144ded373: 4885c9                   test rcx, rcx
+0x144ded376: 740e                     je 0x144ded386
+0x144ded378: 8b89f0000000             mov ecx, dword ptr [rcx + 0xf0]
+0x144ded37e: 85c9                     test ecx, ecx
+0x144ded380: 410f48ce                 cmovs ecx, r14d
+0x144ded384: eb05                     jmp 0x144ded38b
+0x144ded386: b905000000               mov ecx, 5
+0x144ded38b: 4863c9                   movsxd rcx, ecx
+0x144ded38e: 0f57c0                   xorps xmm0, xmm0
+0x144ded391: 4898                     cdqe 
+0x144ded393: 480fafc8                 imul rcx, rax
+0x144ded397: 4803cd                   add rcx, rbp
+0x144ded39a: f2480f2ac1               cvtsi2sd xmm0, rcx
+0x144ded39f: eb08                     jmp 0x144ded3a9
+0x144ded3a1: 0f57c0                   xorps xmm0, xmm0
+0x144ded3a4: f2480f2ac5               cvtsi2sd xmm0, rbp
+0x144ded3a9: 660f3a09d001             roundpd xmm2, xmm0, 1
+0x144ded3af: f20f5d15d9cdb601         minsd xmm2, qword ptr [rip + 0x1b6cdd9]
+0x144ded3b7: 0f57c0                   xorps xmm0, xmm0
+0x144ded3ba: 488bcb                   mov rcx, rbx
+
+==== AchieveEnding head @ 0x144e051a0 len=0x90 ====
+0x144e051a0: 85d2                     test edx, edx
+0x144e051a2: 0f84df010000             je 0x144e05387
+0x144e051a8: 53                       push rbx
+0x144e051a9: 57                       push rdi
+0x144e051aa: 4883ec28                 sub rsp, 0x28
+0x144e051ae: 48896c2440               mov qword ptr [rsp + 0x40], rbp
+0x144e051b3: 8bfa                     mov edi, edx
+0x144e051b5: 4889742420               mov qword ptr [rsp + 0x20], rsi
+0x144e051ba: 488bd9                   mov rbx, rcx
+0x144e051bd: e8ae4a0000               call 0x144e09c70
+0x144e051c2: 4883bbd803000000         cmp qword ptr [rbx + 0x3d8], 0
+0x144e051ca: 488be8                   mov rbp, rax
+0x144e051cd: 0f858a000000             jne 0x144e0525d
+0x144e051d3: 33c9                     xor ecx, ecx
+0x144e051d5: e84660f0ff               call 0x144d0b220
+0x144e051da: 803ddf37b10300           cmp byte ptr [rip + 0x3b137df], 0
+0x144e051e1: 4889442450               mov qword ptr [rsp + 0x50], rax
+0x144e051e6: 740d                     je 0x144e051f5
+0x144e051e8: 4885c0                   test rax, rax
+0x144e051eb: 7408                     je 0x144e051f5
+0x144e051ed: 488bc8                   mov rcx, rax
+0x144e051f0: e8ab5061fc               call 0x14141a2a0
+0x144e051f5: 488d4c2450               lea rcx, [rsp + 0x50]
+0x144e051fa: e8f15fa7fd               call 0x14287b1f0
+0x144e051ff: 488bf0                   mov rsi, rax
+0x144e05202: 4885c0                   test rax, rax
+0x144e05205: 7425                     je 0x144e0522c
+0x144e05207: 33c9                     xor ecx, ecx
+0x144e05209: e81260f0ff               call 0x144d0b220
+0x144e0520e: 488b5610                 mov rdx, qword ptr [rsi + 0x10]
+0x144e05212: 4c8d4030                 lea r8, [rax + 0x30]
+0x144e05216: 48634038                 movsxd rax, dword ptr [rax + 0x38]
+0x144e0521a: 3b4238                   cmp eax, dword ptr [rdx + 0x38]
+0x144e0521d: 7f0d                     jg 0x144e0522c
+0x144e0521f: 488bc8                   mov rcx, rax
+0x144e05222: 488b4230                 mov rax, qword ptr [rdx + 0x30]
+0x144e05226: 4c3904c8                 cmp qword ptr [rax + rcx*8], r8
+0x144e0522a: 7402                     je 0x144e0522e
+0x144e0522c: 33f6                     xor esi, esi
+
+==== ResetProgressForNewGame head @ 0x144e106f0 len=0x120 ====
+0x144e106f0: 4055                     push rbp
+0x144e106f2: 56                       push rsi
+0x144e106f3: 57                       push rdi
+0x144e106f4: 488d6c24d0               lea rbp, [rsp - 0x30]
+0x144e106f9: 4881ec30010000           sub rsp, 0x130
+0x144e10700: 33f6                     xor esi, esi
+0x144e10702: 488bf9                   mov rdi, rcx
+0x144e10705: 897558                   mov dword ptr [rbp + 0x58], esi
+0x144e10708: e873ff66ff               call 0x144480680
+0x144e1070d: 84c0                     test al, al
+0x144e1070f: 751b                     jne 0x144e1072c
+0x144e10711: 80bff003000001           cmp byte ptr [rdi + 0x3f0], 1
+0x144e10718: 7512                     jne 0x144e1072c
+0x144e1071a: 488bcf                   mov rcx, rdi
+0x144e1071d: 4881c430010000           add rsp, 0x130
+0x144e10724: 5f                       pop rdi
+0x144e10725: 5e                       pop rsi
+0x144e10726: 5d                       pop rbp
+0x144e10727: e944e2ffff               jmp 0x144e0e970
+0x144e1072c: 4038b718040000           cmp byte ptr [rdi + 0x418], sil
+0x144e10733: 0f85f40d0000             jne 0x144e1152d
+0x144e10739: 4038b719040000           cmp byte ptr [rdi + 0x419], sil
+0x144e10740: 0f85e70d0000             jne 0x144e1152d
+0x144e10746: 8b97b0010000             mov edx, dword ptr [rdi + 0x1b0]
+0x144e1074c: 85d2                     test edx, edx
+0x144e1074e: 7430                     je 0x144e10780
+0x144e10750: 6689b7b6010000           mov word ptr [rdi + 0x1b6], si
+0x144e10757: 488bcf                   mov rcx, rdi
+0x144e1075a: 4088b7b8010000           mov byte ptr [rdi + 0x1b8], sil
+0x144e10761: 4889b7c8010000           mov qword ptr [rdi + 0x1c8], rsi
+0x144e10768: 89b7b0010000             mov dword ptr [rdi + 0x1b0], esi
+0x144e1076e: e81dd9ffff               call 0x144e0e090
+0x144e10773: b001                     mov al, 1
+0x144e10775: 4881c430010000           add rsp, 0x130
+0x144e1077c: 5f                       pop rdi
+0x144e1077d: 5e                       pop rsi
+0x144e1077e: 5d                       pop rbp
+0x144e1077f: c3                       ret 
+0x144e10780: 48899c2450010000         mov qword ptr [rsp + 0x150], rbx
+0x144e10788: 4038b7b6010000           cmp byte ptr [rdi + 0x1b6], sil
+0x144e1078f: 0f84af000000             je 0x144e10844
+0x144e10795: 488b87c8010000           mov rax, qword ptr [rdi + 0x1c8]
+0x144e1079c: 4885c0                   test rax, rax
+0x144e1079f: 0f849f000000             je 0x144e10844
+0x144e107a5: 8b400c                   mov eax, dword ptr [rax + 0xc]
+0x144e107a8: 3b055ab3b003             cmp eax, dword ptr [rip + 0x3b0b35a]
+0x144e107ae: 7d1f                     jge 0x144e107cf
+0x144e107b0: 0fb7c8                   movzx ecx, ax
+0x144e107b3: 448bc0                   mov r8d, eax
+0x144e107b6: 488b0543b3b003           mov rax, qword ptr [rip + 0x3b0b343]
+0x144e107bd: 49c1e810                 shr r8, 0x10
+0x144e107c1: 488d1449                 lea rdx, [rcx + rcx*2]
+0x144e107c5: 4a8b0cc0                 mov rcx, qword ptr [rax + r8*8]
+0x144e107c9: 488d04d1                 lea rax, [rcx + rdx*8]
+0x144e107cd: eb03                     jmp 0x144e107d2
+0x144e107cf: 488bc6                   mov rax, rsi
+0x144e107d2: 488b00                   mov rax, qword ptr [rax]
+0x144e107d5: 48c1f820                 sar rax, 0x20
+0x144e107d9: a900002010               test eax, 0x10200000
+0x144e107de: 7564                     jne 0x144e10844
+0x144e107e0: 0fb69fb8010000           movzx ebx, byte ptr [rdi + 0x1b8]
+0x144e107e7: 488bcf                   mov rcx, rdi
+0x144e107ea: 488b97c8010000           mov rdx, qword ptr [rdi + 0x1c8]
+0x144e107f1: 440fb6c3                 movzx r8d, bl
+0x144e107f5: 66c787b60100000001       mov word ptr [rdi + 0x1b6], 0x100
+0x144e107fe: 4088b7d4010000           mov byte ptr [rdi + 0x1d4], sil
+0x144e10805: 4088b7b5010000           mov byte ptr [rdi + 0x1b5], sil
+
+==== Reset 0x144e10740 (PendingToken1b0 / +0x1b8 write) @ 0x144e10740 len=0x40 ====
+0x144e10740: 0f85e70d0000             jne 0x144e1152d
+0x144e10746: 8b97b0010000             mov edx, dword ptr [rdi + 0x1b0]
+0x144e1074c: 85d2                     test edx, edx
+0x144e1074e: 7430                     je 0x144e10780
+0x144e10750: 6689b7b6010000           mov word ptr [rdi + 0x1b6], si
+0x144e10757: 488bcf                   mov rcx, rdi
+0x144e1075a: 4088b7b8010000           mov byte ptr [rdi + 0x1b8], sil
+0x144e10761: 4889b7c8010000           mov qword ptr [rdi + 0x1c8], rsi
+0x144e10768: 89b7b0010000             mov dword ptr [rdi + 0x1b0], esi
+0x144e1076e: e81dd9ffff               call 0x144e0e090
+0x144e10773: b001                     mov al, 1
+0x144e10775: 4881c430010000           add rsp, 0x130
+0x144e1077c: 5f                       pop rdi
+0x144e1077d: 5e                       pop rsi
+0x144e1077e: 5d                       pop rbp
+0x144e1077f: c3                       ret 
+
+==== Reset 0x144e10810 (ConsumedContinue) @ 0x144e10810 len=0x40 ====
+0x144e10810: 0100                     add dword ptr [rax], eax
+0x144e10812: 00e8                     add al, ch
+0x144e10814: 6857ffff84               push -0x7b0000a9
+
+==== Challenge tail 0x144e0ea60 @ 0x144e0ea60 len=0x40 ====
+0x144e0ea60: 3bc1                     cmp eax, ecx
+0x144e0ea62: 8955e1                   mov dword ptr [rbp - 0x1f], edx
+0x144e0ea65: 668955e5                 mov word ptr [rbp - 0x1b], dx
+0x144e0ea69: 0f57c0                   xorps xmm0, xmm0
+0x144e0ea6c: 0f4cc1                   cmovl eax, ecx
+0x144e0ea6f: 8855e7                   mov byte ptr [rbp - 0x19], dl
+0x144e0ea72: 89839c010000             mov dword ptr [rbx + 0x19c], eax
+0x144e0ea78: 488b83d8030000           mov rax, qword ptr [rbx + 0x3d8]
+0x144e0ea7f: 8955fa                   mov dword ptr [rbp - 6], edx
+0x144e0ea82: 668955fe                 mov word ptr [rbp - 2], dx
+0x144e0ea86: 488955c8                 mov qword ptr [rbp - 0x38], rdx
+0x144e0ea8a: 8888b8010000             mov byte ptr [rax + 0x1b8], cl
+0x144e0ea90: 488b8bd8030000           mov rcx, qword ptr [rbx + 0x3d8]
+0x144e0ea97: 488955d0                 mov qword ptr [rbp - 0x30], rdx
+
+==== Challenge reject 0x144e0eb20 @ 0x144e0eb20 len=0x30 ====
+0x144e0eb20: b001                     mov al, 1
+0x144e0eb22: 4c8d5c2470               lea r11, [rsp + 0x70]
+0x144e0eb27: 498b5b10                 mov rbx, qword ptr [r11 + 0x10]
+0x144e0eb2b: 498b7b20                 mov rdi, qword ptr [r11 + 0x20]
+0x144e0eb2f: 498be3                   mov rsp, r11
+0x144e0eb32: 5d                       pop rbp
+0x144e0eb33: c3                       ret 
+0x144e0eb34: 4c8d5c2470               lea r11, [rsp + 0x70]
+0x144e0eb39: 32c0                     xor al, al
+0x144e0eb3b: 498b5b10                 mov rbx, qword ptr [r11 + 0x10]
+0x144e0eb3f: 498b7b20                 mov rdi, qword ptr [r11 + 0x20]
+0x144e0eb43: 498be3                   mov rsp, r11
+0x144e0eb46: 5d                       pop rbp
+0x144e0eb47: c3                       ret 
+0x144e0eb48: cc                       int3 
+0x144e0eb49: cc                       int3 
+0x144e0eb4a: cc                       int3 
+0x144e0eb4b: cc                       int3 
+0x144e0eb4c: cc                       int3 
+0x144e0eb4d: cc                       int3 
+0x144e0eb4e: cc                       int3 
+0x144e0eb4f: cc                       int3 
+
+==== Reset 0x144e10c80 (RestoredLastBattle -> rebuild) @ 0x144e10c80 len=0x50 ====
+0x144e10c80: 7405                     je 0x144e10c87
+0x144e10c82: e8a9373bfc               call 0x1411c4430
+0x144e10c87: 488b4da0                 mov rcx, qword ptr [rbp - 0x60]
+0x144e10c8b: 4885c9                   test rcx, rcx
+0x144e10c8e: 7405                     je 0x144e10c95
+0x144e10c90: e89b373bfc               call 0x1411c4430
+0x144e10c95: 488bcf                   mov rcx, rdi
+0x144e10c98: c6871c04000001           mov byte ptr [rdi + 0x41c], 1
+0x144e10c9f: e8ecc5ffff               call 0x144e0d290
+0x144e10ca4: e986fbffff               jmp 0x144e1082f
+0x144e10ca9: 4889b7c8010000           mov qword ptr [rdi + 0x1c8], rsi
+0x144e10cb0: 4889b7c0010000           mov qword ptr [rdi + 0x1c0], rsi
+0x144e10cb7: 8b874c020000             mov eax, dword ptr [rdi + 0x24c]
+0x144e10cbd: 8944246c                 mov dword ptr [rsp + 0x6c], eax
+0x144e10cc1: 8b8750020000             mov eax, dword ptr [rdi + 0x250]
+0x144e10cc7: 89442468                 mov dword ptr [rsp + 0x68], eax
+
+==== Reset 0x144e11120 (DeleteOldSave call) @ 0x144e11120 len=0x30 ====
+0x144e11120: 442442                   and al, 0x42
+0x144e11123: 014038                   add dword ptr [rax + 0x38], eax
+0x144e11126: b0b0                     mov al, 0xb0
+0x144e11128: 0100                     add dword ptr [rax], eax
+0x144e1112a: 007505                   add byte ptr [rbp + 5], dh
+0x144e1112d: 4088742442               mov byte ptr [rsp + 0x42], sil
+0x144e11132: 488bcf                   mov rcx, rdi
+0x144e11135: e806040000               call 0x144e11540
+0x144e1113a: 0fb6442440               movzx eax, byte ptr [rsp + 0x40]
+0x144e1113f: 488bcf                   mov rcx, rdi
+0x144e11142: 888754020000             mov byte ptr [rdi + 0x254], al
+0x144e11148: 8b442468                 mov eax, dword ptr [rsp + 0x68]
+0x144e1114c: 85c0                     test eax, eax
+
+==== DeleteOldSave 0x144e11530 @ 0x144e11530 len=0x40 ====
+0x144e11530: 81c430010000             add esp, 0x130
+0x144e11536: 5f                       pop rdi
+0x144e11537: 5e                       pop rsi
+0x144e11538: 5d                       pop rbp
+0x144e11539: c3                       ret 
+0x144e1153a: cc                       int3 
+0x144e1153b: cc                       int3 
+0x144e1153c: cc                       int3 
+0x144e1153d: cc                       int3 
+0x144e1153e: cc                       int3 
+0x144e1153f: cc                       int3 
+0x144e11540: 48895c2408               mov qword ptr [rsp + 8], rbx
+0x144e11545: 48897c2410               mov qword ptr [rsp + 0x10], rdi
+0x144e1154a: 55                       push rbp
+0x144e1154b: 488bec                   mov rbp, rsp
+0x144e1154e: 4883ec70                 sub rsp, 0x70
+0x144e11552: 488bd9                   mov rbx, rcx
+0x144e11555: 33ff                     xor edi, edi
+0x144e11557: 488b89d8030000           mov rcx, qword ptr [rcx + 0x3d8]
+0x144e1155e: 4885c9                   test rcx, rcx
+0x144e11561: 746c                     je 0x144e115cf
+0x144e11563: 0f57c0                   xorps xmm0, xmm0
+0x144e11566: c745b000010000           mov dword ptr [rbp - 0x50], 0x100
+
+==== DeleteOldSave 0x144e115c0 (drop save ptr) @ 0x144e115c0 len=0x30 ====
+0x144e115c0: fc                       cld 
+0x144e115c1: 488b4dc8                 mov rcx, qword ptr [rbp - 0x38]
+0x144e115c5: 4885c9                   test rcx, rcx
+0x144e115c8: 7405                     je 0x144e115cf
+0x144e115ca: e8612e3bfc               call 0x1411c4430
+0x144e115cf: 488bcb                   mov rcx, rbx
+0x144e115d2: e80975ffff               call 0x144e08ae0
+0x144e115d7: 4889bbd8030000           mov qword ptr [rbx + 0x3d8], rdi
+0x144e115de: 4038bbf0030000           cmp byte ptr [rbx + 0x3f0], dil
+0x144e115e5: 7519                     jne 0x144e11600
+0x144e115e7: 4889bbe0030000           mov qword ptr [rbx + 0x3e0], rdi
