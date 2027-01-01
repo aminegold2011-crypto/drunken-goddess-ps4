@@ -1,0 +1,16 @@
+{
+  "task": "d05",
+  "policy": "host system/permissive test fonts only; embedded 5x7 bitmap fallback; no original game fonts bundled",
+  "stack_fonts": ["C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/YuGothM.ttc", "C:/Windows/Fonts/msgothic.ttc", "C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/simsun.ttc", "C:/Windows/Fonts/malgun.ttf", "C:/Windows/Fonts/seguisym.ttf"],
+  "samples": [
+    {"script": "Latin basic", "codepoints": 54, "glyphs": 54, "quads": 45, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true},
+    {"script": "Latin-1", "codepoints": 37, "glyphs": 37, "quads": 32, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true},
+    {"script": "Greek", "codepoints": 33, "glyphs": 33, "quads": 32, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true},
+    {"script": "Cyrillic", "codepoints": 24, "glyphs": 24, "quads": 21, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true},
+    {"script": "Japanese", "codepoints": 22, "glyphs": 22, "quads": 18, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true},
+    {"script": "Chinese Simplified", "codepoints": 15, "glyphs": 15, "quads": 13, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true},
+    {"script": "Chinese Traditional", "codepoints": 13, "glyphs": 13, "quads": 11, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true},
+    {"script": "Korean", "codepoints": 17, "glyphs": 17, "quads": 13, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true},
+    {"script": "Symbols / math", "codepoints": 18, "glyphs": 18, "quads": 18, "missing": 0, "bitmap_fallback": 0, "stack_covers_all": true}
+  ]
+}
