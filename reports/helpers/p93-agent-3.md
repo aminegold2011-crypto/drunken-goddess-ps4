@@ -163,6 +163,16 @@ The verifier parses the ELF `.symtab` and disassembles the two hook functions:
   from `5ad3c14a` sources with this ELF and regenerate build-info/package-report pins;
   the verifier's advisory check flips to PASS for the embedded ELF.
 
+  **Agent-19 p16 candidate ELF `9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3`
+  (8,561,560 B, `C:\\dgps4-a30\\work\\p93\\fixed_elf_a19_p95p87p16\\drunken_goddess.elf`)
+  audited with the same ELF-only verifier command:** `RESULT: PASS (blocking 16/16 ok;
+  advisory 0/1 ok)` — host tokens all 0, `/app0/assets/shaders` = 1, but OpenH264 and
+  FFmpeg `hook_status` are both `stub_returns_false` and `WelsCreateDecoder` = 0, so it
+  also has no video decoder. Evidence:
+  `analysis/ps4/p93/agent3/candidate_a19_p16_elf_audit.json`. If the owner takes the
+  agent-19 p16 parity rebuild, a combined p95+p87+p16 + `DG_VIDEO_ENABLE_OPENH264=ON`
+  ELF would be needed to also clear the advisory.
+
 ### 5. Gaps / mismatches (none is a missing runtime input file)
 
 1. **Video decoder not compiled in canonical ELF** — advisory FAIL above; needs owner
@@ -213,6 +223,8 @@ The verifier parses the ELF `.symtab` and disassembles the two hook functions:
   evidence JSON of the PASS run (canonical a44 ELF/build-info/package-report).
 - `analysis/ps4/p93/agent3/candidate_openh264_on_elf_audit.json` (18,894 B) — verifier
   evidence JSON for agent-29's OpenH264-ON ELF `8a3b199b…` (16/16 blocking + 1/1 advisory PASS).
+- `analysis/ps4/p93/agent3/candidate_a19_p16_elf_audit.json` — verifier evidence JSON for
+  agent-19's p16 merged-tree ELF `9f39fd06…` (16/16 blocking PASS, advisory FAIL: still no decode hook).
 - `analysis/ps4/p93/agent3/runtime_completeness_negative_controls.json` (8,352 B) —
   6 negative controls with failed check names/details (all regenerated with the current
   verifier sha `e80ea54c…`).
