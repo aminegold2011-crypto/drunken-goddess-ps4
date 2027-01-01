@@ -1,0 +1,20 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "e07-localization/1.0-dup",
+  "notes": "exact duplicate of localization.json entry to exercise deterministic dedupe",
+  "entries": [
+    {
+      "path": "data/loc/ui_strings",
+      "type": "data",
+      "format": "json",
+      "source": "../source/data/loc_ui_strings.json",
+      "residency": "ondemand",
+      "priority": 60,
+      "meta": {
+        "dataset": "loc_ui_strings",
+        "encoding": "utf-8",
+        "schema": "loc.v1"
+      }
+    }
+  ]
+}
