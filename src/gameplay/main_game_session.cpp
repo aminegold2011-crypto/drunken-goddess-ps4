@@ -639,6 +639,18 @@ SessionPolicies default_session_policies() {
     policies.retry_open_level_options = [](const SessionContext& ctx) {
         const long long challenge_flag =
             ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+        if (ctx.retry_state && ctx.retry_state->engaged) {
+            // fix12 agent-6: a RetryFrom*OnRetry command drove the recovered
+            // state machine; GetRetryOpenLevelOptions 0x144e65a70 reads the
+            // subsystem bytes +0x1b7/+0x1d4/+0x1b5 (+0x3f0) live.
+            const RetrySaveState& rs = *ctx.retry_state;
+            const long long state_challenge =
+                ctx.challenge_choice_only ? 1 : (rs.challenge_flag_3f0 & 0xFF);
+            return rec_scoring::get_retry_open_level_options(
+                ctx.retry_has_game_instance, ctx.retry_subsystem_present,
+                state_challenge, rs.byte_1b7 ? 1 : 0, rs.byte_1d4 ? 1 : 0,
+                rs.byte_1b5 ? 1 : 0, ctx.retry_demo_build);
+        }
         return rec_scoring::get_retry_open_level_options(
             ctx.retry_has_game_instance, ctx.retry_subsystem_present,
             challenge_flag, ctx.retry_continue_flag_1b7 ? 1 : 0,
@@ -669,7 +681,9 @@ std::string_view active_trace_name(const SessionContext& ctx) {
 
 } // namespace
 
-SessionContext::SessionContext() : rng(rng_seed) {}
+SessionContext::SessionContext() : rng(rng_seed) {
+    retry_state = std::make_shared<RetrySaveState>();
+}
 
 const bar::RulesCatalog& SessionContext::rules_catalog() const {
     return bar_catalog_override != nullptr ? *bar_catalog_override : bar::default_catalog();
@@ -2757,6 +2771,28 @@ protected:
             ctx.progress->reset_progress_for_new_game();
             ctx.record("reset_progress_for_new_game", name(), sm.tick_index(),
                        "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+            if (ctx.retry_state && ctx.retry_state->engaged) {
+                // fix12 agent-6: recovered ResetProgressForNewGame 0x144e106f0
+                // retry transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4),
+                // then project the subsystem bytes read by
+                // GetRetryOpenLevelOptions into the SessionContext mirrors.
+                RetrySaveState& rs = *ctx.retry_state;
+                rs.challenge_flag_3f0 =
+                    ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+                rs.demo_build = ctx.retry_demo_build;
+                const RetryResetResult retry_reset =
+                    rs.reset_progress_for_new_game();
+                ctx.retry_continue_flag_1b7 = rs.byte_1b7;
+                ctx.retry_block_flag_1d4 = rs.byte_1d4;
+                ctx.retry_block_flag_1b5 = rs.byte_1b5;
+                ctx.record("retry_reset_state", name(), sm.tick_index(),
+                           std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
+                               retry_reset_branch_name(retry_reset.branch) +
+                               " returned=" + bool_text(retry_reset.returned_true) +
+                               " continue_1b7=" + bool_text(rs.byte_1b7) +
+                               " block_1d4=" + bool_text(rs.byte_1d4) +
+                               " block_1b5=" + bool_text(rs.byte_1b5));
+            }
             ctx.progress->async_save_data();
             ctx.record("async_save_data", name(), sm.tick_index(), "K[42] @1324 AsyncSaveData");
             // K[44] Not_PreBool(bChallengeChoiceOnly) -> K[45] set bStartNewGame.
@@ -3503,6 +3539,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
     auto progress = std::make_shared<MemoryProgressService>();
     progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
     deps.progress = progress;
+    std::shared_ptr<StoryScriptRunner> story_retry_runner =
+        std::dynamic_pointer_cast<StoryScriptRunner>(script_runner);
     if (script_runner) {
         deps.scripts = std::move(script_runner);
     } else {
@@ -3553,6 +3591,12 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
     ScenarioDriver driver(rng_seed, std::move(deps));
     MainGameSession& session = driver.session();
     SessionContext& ctx = driver.ctx();
+    if (story_retry_runner) {
+        // fix12 agent-6: RetryFrom*OnRetry commands executed by the script
+        // runner update the same recovered retry-save state the session's
+        // GameOver Retry handler consumes.
+        story_retry_runner->set_retry_state(ctx.retry_state);
+    }
     auto accept_bottles = [&]() {
         driver.push(kConfirm); // PlayDrinkToBoard Accept -> Shuffle -> SelectTrickCard
         driver.step();

@@ -47,6 +47,7 @@
 #include "core/event.h"
 #include "core/state_machine.h"
 #include "gameplay/bar_rules.h"
+#include "gameplay/retry_save_state.h"
 #include "gameplay/scoring.h"
 
 namespace dg::gameplay::session {
@@ -817,6 +818,13 @@ struct SessionContext {
     bool retry_continue_flag_1b7 = false;  // byte [+0x1b7] -> "From=Continue?"
     bool retry_block_flag_1d4 = false;     // byte [+0x1d4] -> ""
     bool retry_block_flag_1b5 = false;     // byte [+0x1b5] -> ""
+    // fix12 agent-6: recovered retry-save state machine shared with
+    // StoryScriptRunner (retry_save_state.h). RetryFrom*OnRetry commands set
+    // the subsystem bytes while `engaged` is true; the default policy and the
+    // GameOver Retry handler then read/update this state and project +0x1b7/
+    // +0x1d4/+0x1b5 into the mirrors above. While not engaged the mirrors
+    // remain the direct host policy inputs (existing tests/adapters).
+    std::shared_ptr<RetrySaveState> retry_state;
     // F5: WB_GameOver IsLevelUpOnly flag (native byte +0x328 low byte, p07 U16
     // 0x144e65e60; ShowGrowthScreen clears it, ShowLevelUp sets it). On
     // Finish Update entry 4367 -> Delay(0.2) @4400 -> entry 1650: true ->
