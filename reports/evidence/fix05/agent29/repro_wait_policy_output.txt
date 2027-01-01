@@ -1,0 +1,11 @@
+script=/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_pick_key_items]
+script=/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_pick_key_items]
+script=/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Wait_Select default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_select_glass]
+script=/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_01 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_select_glass]
+script=/Game/Bacchus/EventScript/Event/EVENT_230/CS_EVENT_230_00 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_select_glass]
+script=/Game/Bacchus/EventScript/Search/CS_Search_BarDrink default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_select_glass]
+script=/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_01 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_camera_fade]
+script=/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_01 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_camera_fade]
+script=/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_01 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_camera_fade]
+script=/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00 default_policy[finished=1 status=Finished reason=] engine_policy[finished=0 status=WaitingExternal reason=wait_event]
+summary: default_auto_resume_finished=10/10 engine_policy_finished=0/10

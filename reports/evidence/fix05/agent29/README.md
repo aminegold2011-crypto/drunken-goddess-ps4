@@ -12,7 +12,7 @@ here; everything below is derived metadata, source snippets, logs and hashes.
 - `orbis-SHA256SUMS.txt` — full artifact/shaders checksum list.
 - `orbis_build_key_lines.txt` — ninja steps 227–249 and packaging tail.
 - `orbis-video-closure.txt`, `orbis-aac-closure.txt` — backend closure markers.
-- `shader-validate.log`, `shader-manifest.json` — 7/7 `.sb` shaders valid for
+- `shader-validate.txt`, `shader-manifest.json` — 7/7 `.sb` shaders valid for
   PS4 GNM target mode 1.
 - `elf_closure_a29.json` — agent-12 checker output on the new ELF:
   `ps4OpenH264HookCompiled` returns true, `createPs4OpenH264DecodeHook`
@@ -37,17 +37,18 @@ PKG `d7c0c359…`, OpenH264 Orbis `b6b52ad1…`, AAC Orbis `20f965bc…`).
 
 - `host_tests_summary.txt` — 15/15 host test binaries rc=0 with exact result
   lines, host library hashes and environment variables.
-- `host_routing.log` — full `dg_ps4_movie_command_routing_tests` output
+- `host_routing.txt` — full `dg_ps4_movie_command_routing_tests` output
   (799 checks; 3 real original movies decoded through recovered scripts).
 
 ## Cross-review finding: non-movie external waits stall
 
 - `wait_gap_evidence.json` — story bundle wait counts (10 scripts), code
   references and captured outputs.
-- `repro_external_wait.cpp` / `.log` — real `RuntimeEngine` on host: 10/10
-  recovered scripts remain `WaitingExternal` after 600 ticks.
-- `repro_wait_policy.cpp` / `.log` — policy contrast on fresh `ScriptVm` +
-  `RuntimeAdapter`: pre-a39 default policy finishes 10/10; engine policy
-  finishes 0/10.
+- `repro_external_wait.cpp` / `repro_external_wait_output.txt` — real
+  `RuntimeEngine` on host: 10/10 recovered scripts remain `WaitingExternal`
+  after 600 ticks.
+- `repro_wait_policy.cpp` / `repro_wait_policy_output.txt` — policy contrast
+  on fresh `ScriptVm` + `RuntimeAdapter`: pre-a39 default policy finishes
+  10/10; engine policy finishes 0/10.
 
 See `reports/helpers/fix05-agent-29.md` for the full report and handoff.

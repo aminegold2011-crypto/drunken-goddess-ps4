@@ -67,7 +67,7 @@ Build result (`orbis_build_key_lines.txt`, `orbis-build-info.txt`):
   - `libdg_aac_orbis.a` 1,384,316 B sha256 `20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1`
   - `libopengnm.a` 440,932 B sha256 `fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f`
   - `opengnm-psbc.exe` 91,374,709 B sha256 `80e7b3e51faec84bbd2c20f9a90cbb629e354ca6f3a34e7b714452f081a23bcb`
-- Shaders: `shader-validate.log` reports 7/7 `OK` (clear, dg_2d vert/frag,
+- Shaders: `shader-validate.txt` reports 7/7 `OK` (clear, dg_2d vert/frag,
   dg_scene3d vert/frag, tri_static vert/frag), target mode 1, manifest sha256
   `8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2`.
 - Decoder closure (agent-12 checker, `elf_closure_a29.json`):
@@ -180,13 +180,13 @@ contains external waits with no resolver (`wait_gap_evidence.json`):
 - `WaitEvent` → `wait_event`: 1 node / 1 script (`cs_event_000_00`)
 
 Host reproduction against the branch (`repro_external_wait.cpp` /
-`repro_external_wait.log`): real `RuntimeEngine` with `repo_root` pointing at
+`repro_external_wait_output.txt`): real `RuntimeEngine` with `repo_root` pointing at
 this repo ran all 10 scripts and ticked 600 frames at 1/60 s each. Result:
 `summary: stalled=10/10`; each script reports `waiting=1`, reason matching the
 recovered wait (`wait_pick_key_items`, `wait_select_glass`, `wait_camera_fade`,
 `wait_event`), `finished=0` both after the run and after the ticks.
 
-Policy contrast (`repro_wait_policy.cpp` / `repro_wait_policy.log`) on fresh
+Policy contrast (`repro_wait_policy.cpp` / `repro_wait_policy_output.txt`) on fresh
 `ScriptVm` + `RuntimeAdapter` per policy per script:
 `summary: default_auto_resume_finished=10/10 engine_policy_finished=0/10`.
 The EventRouter truthfully marks the non-movie wait events unrouted
@@ -219,11 +219,12 @@ cross-review slice:
 - `reports/evidence/fix05/agent29/` — evidence bundle:
   `README.md`, `orbis-build-info.txt`, `orbis-SHA256SUMS.txt`,
   `orbis_build_key_lines.txt`, `orbis_build_tail.txt`,
-  `orbis-video-closure.txt`, `orbis-aac-closure.txt`, `shader-validate.log`,
+  `orbis-video-closure.txt`, `orbis-aac-closure.txt`, `shader-validate.txt`,
   `shader-manifest.json`, `elf_closure_a29.json`, `routing_closure.json`,
   `vtable_dump.txt`, `elf_disasm_excerpts.txt`, `run_orbis.sh`,
-  `host_tests_summary.txt`, `host_routing.log`, `wait_gap_evidence.json`,
-  `repro_external_wait.cpp` / `.log`, `repro_wait_policy.cpp` / `.log`.
+  `host_tests_summary.txt`, `host_routing.txt`, `wait_gap_evidence.json`,
+  `repro_external_wait.cpp` / `repro_external_wait_output.txt`,
+  `repro_wait_policy.cpp` / `repro_wait_policy_output.txt`.
 - `reports/helpers/fix05-agent-29.md` — this report.
 
 ## Verification
@@ -244,8 +245,9 @@ Reproduction steps (Git Bash on Windows, work dir `C:\dgps4-a29\work\fix05_a29`)
   `DG_FIX05_LOGO_MP4`, `DG_VIDEO_ENABLE_OPENH264=ON`; results in
   `host_tests_summary.txt` (all rc=0).
 - Non-movie wait repros built against the host build (`build_repro.sh`,
-  `build_repro_policy.sh`) and run; outputs in `repro_external_wait.log`
-  (`stalled=10/10`) and `repro_wait_policy.log`
+  `build_repro_policy.sh`) and run; outputs in
+  `repro_external_wait_output.txt` (`stalled=10/10`) and
+  `repro_wait_policy_output.txt`
   (`default_auto_resume_finished=10/10 engine_policy_finished=0/10`).
 - PS4 console/hardware execution of the produced PKG: **PENDING** (no PS4
   hardware in this environment; all PS4 claims above are build/binary
