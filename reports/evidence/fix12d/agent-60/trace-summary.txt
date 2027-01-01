@@ -1,0 +1,19 @@
+head=d5f5df9b
+command: .\work\build-fix12d\bin\dg_gameplay_session_trace.exe full_round --seed 20261229
+  entries(lines incl summary/final)=601 -> first line entries=597 ticks=153 hash=d4693f732f73531a
+command: .\work\build-fix12d\bin\dg_gameplay_session_trace.exe full_round --seed 12345
+  first line entries=597 ticks=153 hash=d0bde3b8aeb579cc
+
+seed 20261229 last 4 lines:
+
+597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+ticks=153
+states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+hash=d4693f732f73531a
+
+seed 12345 last 4 lines:
+
+597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+ticks=153
+states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+hash=d0bde3b8aeb579cc

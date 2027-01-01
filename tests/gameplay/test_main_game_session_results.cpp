@@ -1657,7 +1657,10 @@ DG_TEST(r15_ending_family_flows) {
         // GameOver enter/growth_transition, no second CS_Battle_GameOver).
         Rig rig;
         rig.session.enter_state(rig.machine, StateIndex::Ending_01);
-        DG_CHECK(!trace_has(rig.ctx(), "ending_trigger", "Ending"));
+        // fix12d requirement (4): the legacy T29 enter_ending hook is removed;
+        // entering the ending state does not emit an ending_trigger/T29 row.
+        DG_CHECK(!trace_has(rig.ctx(), "ending_trigger", "Ending",
+                            "T29 blocked_reclassified"));
         rig.step();
         const SessionContext& ctx = rig.ctx();
         DG_CHECK_EQ(top_name(rig), std::string("Ending_01"));

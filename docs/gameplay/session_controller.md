@@ -34,7 +34,7 @@ original game files are committed.
 | 22 `BCS_MainGameStateAbility` states on the d08 `StateMachine` | Yes | `src/gameplay/main_game_session.*` |
 | `LV_Sandbox_MainGame` map-entry flow G06-G08 + G09 gate | Yes | `MapEntryState`, `parse_map_entry_options`, `maybe_start_game_phase` |
 | GameOver growth/save/choice dialog + Retry (G10) / Title (G11) | Yes | `GameOverState`; scoring formulas come from g02 |
-| Ending family `Ending` / `Ending_01` / `Ending_02` (T28/T29 seam) | Yes (host seam) | `MainGameSession::enter_state(Ending_01/Ending_02/Ending)`; event-script endings live in `native_script_effects.*` (legacy T29 `enter_ending` hook removed in fix12d) |
+| Ending family `Ending` / `Ending_01` / `Ending_02` (WB_Ending_Kari seam) | Yes (host seam) | `Ending01State` / `Ending02State` / `EndingState` reached via `enter_state`; the legacy T29 `enter_ending` hook was removed in fix12d; event-script endings live in `native_script_effects.*` |
 | Pause / `WB_GameMenu` gate (`bBlocksGameMenu` on Cheer and DrawCard) | Yes | `SessionStateBase::handle_event`; native menu flow in `game_menu_flow.*` |
 | Script execution (`CS_*` scripts) | No | `ScriptRunner` service seam; r14 adapter plugs in here |
 | Story/script VM | No | r14 owns `src/event_runtime` + `src/runtime` |
@@ -83,8 +83,12 @@ until a state waits for input/events.
 | --- | --- |
 | `enter_from_map(machine, options)` | Pushes `MapEntryState` (G06-G09). Options examples: `"From=NewGame?"`, `"From=Continue?"`, `""` |
 | `install(machine)` | Direct G09 entry: queues `Start` without map entry |
-| `enter_state(machine, StateIndex)` | Debug/variant hook: pushes one gameplay state directly (including `Ending_01`, `Ending_02`, `Ending`; the legacy T29 `enter_ending(machine, ending_id)` hook was removed in fix12d) |
+| `enter_state(machine, StateIndex)` | Debug/variant hook: pushes one gameplay state directly (also used by tests/tools to push `Ending`, `Ending_01`, `Ending_02`) |
 | `pump(machine)` | Completes deferred async scripts and applies `maybe_start_game_phase` |
+
+The legacy T29 `enter_ending(machine, ending_id)` test hook was removed in
+fix12d; it emitted an `ending_trigger ... T29 blocked_reclassified` trace row and
+has no production caller.
 
 Map entry (`MapEntryState::on_enter`):
 
@@ -197,9 +201,9 @@ parity.
 | 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; default `bIsRecoverCoinFlip=false` takes Bust @6168: `mark_fam_won` returns true on the fresh save (original exe 0x144e0d530) and SwitchValue @4546 selects the single async `CS_EVENT_010_00` (@4410; repeat win false -> `CS_Battle_Win` @4429); WB_CoinFlip_C @4963 is only on the `bIsRecoverCoinFlip=true` recover path; decoded result commands run `ShowOverkillBonus`/`AddCoinBattleWin` (victory coin via scoring `evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`, `add_coin`, coin display, no `CurveFloat_WinItemDrop`)/`HideCoinUI` (calls `WB_MainGame.OutCoinUI`, not hiding the widget)/`HideOverkillBonus`/`ShowLevelUp`/`StartSearchMode`, then `Delay(3.0)`/Out Coin UI/`Turn.End`; T26 replace `ChoiseSkillItem`. |
 | 18 | `BustBoth` | `main_game_result` | Tag `.Camera.Mode.Near`; `CS_Battle_Draw` async (`K[4]`), records recovered restart chain, clears board glasses/slots, sets `start_game_phase_finished_opening=true`, records `StartGamePhase 0x144df8240 -> GA_MainGameState_Start`, T27 replace `Start` (recovered `RestartMainGame` resume; no longer terminal). Legacy `terminal` spec flag remains in b05 parity JSON. |
 | 19 | `GameOver` | `game_over` | `CS_Battle_GameOver` async, `WB_GameOver`; growth via scoring `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; retry label via `retry_text_override_key` (default empty -> scoring reference key), `WB_Choise` left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`. Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !challenge_choice_only`, `retry_open_level_options` (default F6 recovered precedence via `SessionContext::retry_*`: no GI/subsystem -> `From=NewGame?`, challenge (`challenge_choice_only` or `+0x3f0 == 1`) -> `""`, continue `+0x1b7` -> `From=Continue?`, block `+0x1d4`/`+0x1b5` -> `""`, else `From=NewGame?`), `OpenLevel LV_Sandbox_MainGame` (G10), clear. Title event -> fade 0.6, `OpenLevel Boot From=Menu?` (G11), clear. |
-| 20 | `Ending` | `ending` | Template host seam (`Ending ID=-1`): `ending_template`, no successor; entered directly via `enter_state(StateIndex::Ending)` (the legacy T29 `enter_ending` hook was removed in fix12d). Event-script endings are Q8 `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11; Blueprint Ending assets have zero external refs and T29 inbound trigger stays blocked. |
-| 21 | `Ending_01` | `ending` | `Ending ID=1` host parity seam: `WB_Ending_Kari`, `CS_Battle_GameOver`, `Delay`, `AchieveEnding(1)`, T28 -> `GameOver`. Blueprint asset unreferenced (`B-T29-BLUEPRINT-ENDING-TRIGGER`). |
-| 22 | `Ending_02` | `ending` | `Ending ID=2` CDO-only child of `Ending_C`; host growth-screen/retry-map seam (`resolve_ending_presentation`), T28 inherited -> `GameOver`; Blueprint asset unreferenced. |
+| 20 | `Ending` | `ending` | Template host seam (`Ending ID=-1`): `ending_template`, no successor; reached via `enter_state(Ending)`. Event-script endings are Q8 `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11; Blueprint Ending assets have zero external refs and the T29 inbound trigger stays blocked. |
+| 21 | `Ending_01` | `ending` | `Ending ID=1` WB_Ending_Kari flow (fix12 F7): `WB_Ending_Kari` localized message key `D7C4F3C04187C6B2839848BE2A35306E`, sync `CS_Battle_GameOver` once on the state-machine clock (decoded `ShowEnding`/fades/`HideEnding` tick 127), `Delay(5.0)` record, `AchieveEnding(1)`, direct `WB_GameOver` show, `WB_Ending_Kari` hide — no `GameOver` state transition; `WB_GameOver` On Retry (G10) / On Title (G11) stay live. Blueprint asset unreferenced (`B-T29-BLUEPRINT-ENDING-TRIGGER`). |
+| 22 | `Ending_02` | `ending` | `Ending ID=2` CDO-only child of `Ending_C`; host growth-screen/retry-map seam (`resolve_ending_presentation`); inherited family surface with `CS_Battle_GameOver` sync call record and decoded Ending_01 effects suppressed (Q2), direct `WB_GameOver` show (no `GameOver` state transition), Retry/Title live; Blueprint asset unreferenced. |
 
 CDO facts cross-checked in tests: `bBlocksGameMenu` true only on `DrawCard`
 and `Cheer`; `bEndsFamSkillOnBegin` true only on `DrawCard`;
@@ -246,8 +250,8 @@ for API compatibility.
 | T25 | BustPlayer -> ChoiseSkillItem | confirmed | LP!=0 K2 coin true -> `Shuffle(false)@3965`, restart glasses `@2504`, `Turn.End@2857`, `ChoiseSkillItem_C@3070`. |
 | T26 | BustBartender -> ChoiseSkillItem | confirmed | `Turn.End` (`K[28] @875`) then `ChoiseSkillItem_C` (`K[30] @1088`). |
 | T27 | BustBoth -> Start (restart) | confirmed | `CS_Battle_Draw` export18 `RestartMainGame_1` -> `CmdRestartMainGame 0x144d735c0` -> `RestartMainGame 0x144df5ed0` -> EndGamePhase -> `StartGamePhase` `0x144df8240`/`0x144dd6b90` -> `GA_MainGameState_Start`; implemented in `BustBothState`. |
-| T28 | Ending_01 -> WB_GameOver (UI) | confirmed | `AchieveEnding`, then To GameOver (`WB_Ending_Kari` 33 exprs); used for Ending_02 via Q2 seam. |
-| T29 | Ending trigger -> Ending_01/02 | blocked_reclassified | Blueprint Ending assets have zero external refs; shipped endings are event-script `AchieveEnding`/`ShowEnding` IDs 1..11. Inbound Blueprint trigger remains blocked (`B-T29-BLUEPRINT-ENDING-TRIGGER`); the legacy host `enter_ending` hook was removed in fix12d (tests use `enter_state`). |
+| T28 | Ending_01 -> WB_GameOver (UI) | confirmed | WB_Ending_Kari widget hook (`WB_Ending_Kari` 33 exprs): `AchieveEnding`, then To GameOver = direct `WB_GameOver_C` create + `AddToPlayerScreen(0)` + `RemoveFromParent`; no `GameOver` state transition and no second `CS_Battle_GameOver` (fix12 F7). Also used for Ending_02 via Q2 seam. |
+| T29 | Ending trigger -> Ending_01/02 | blocked_reclassified | Blueprint Ending assets have zero external refs; shipped endings are event-script `AchieveEnding`/`ShowEnding` IDs 1..11. Inbound Blueprint trigger remains blocked (`B-T29-BLUEPRINT-ENDING-TRIGGER`); the legacy `enter_ending` host seam was removed in fix12d (tests/tools push ending states via `enter_state`). |
 | G06 | Map -> CS_EVENT_000_00 (NewGame) | confirmed | `From=NewGame?`; OnCompleted clears `bStartNewGame=false` (`LV K[8]-K[39]`). |
 | G07 | Map -> CS_Search_Continue (Continue) | confirmed | `From=Continue?` (`LV K[11]/K[12]/K[31]`). |
 | G08 | Map -> StartGamePhase (direct) | confirmed | absent/other `From` -> `StartGamePhase` only (`LV K[13]-K[15]`); BeginPlay fade/dialogue kept separate. |

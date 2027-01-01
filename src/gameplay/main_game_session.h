@@ -988,9 +988,9 @@ public:
     void install(dg::core::StateMachine& machine);
 
     // Variant/debug hook: pushes a single gameplay state (CustomDeck,
-    // ReduceAlcohol, CoinFlip, Ending_01, ...). Does not touch the map-entry
-    // flow. fix12d removed the former T29 enter_ending(ending_id) hook: tests
-    // and probes enter Ending_01/Ending_02/Ending through this generic seam.
+    // ReduceAlcohol, CoinFlip, ...). Does not touch the map-entry flow.
+    // The legacy T29 enter_ending hook was removed in fix12d; tests/tools that
+    // need an ending state push Ending_01 / Ending_02 / Ending through here.
     void enter_state(dg::core::StateMachine& machine, StateIndex index);
 
     // Completes deferred async scripts and then applies maybe_start_game_phase.
