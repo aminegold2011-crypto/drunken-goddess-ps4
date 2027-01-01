@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 576,
+                "entries": 598,
                 "ticks": 153,
                 "visited_states": 15,
-                "trace_hash": "59cf0e5d7ee1cf6e",
+                "trace_hash": "ef22a5309b82f4c4",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 576)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 598)
         self.assertEqual(
             metrics["search"],
             {
@@ -318,12 +318,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        # Local ticks +17 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
+        # Local ticks +39 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
         # in the bar_round step stream, one extra p16 search-level event,
-        # 2 merged owner-WIP session rows and 8 a13 fix12 BustPlayer F3/F4
-        # rows (576 total on the a57 merged tree).
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 605)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 607)
+        # 2 merged owner-WIP session rows, 8 a13 fix12 BustPlayer F3/F4 rows
+        # and 22 combined-superset rows (598 total: a60 F7/F5/F6, a4/a53
+        # F1/F2/F7 result flow, a18 F5 GameOver lifecycle, a48 LP residual).
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 627)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 629)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)

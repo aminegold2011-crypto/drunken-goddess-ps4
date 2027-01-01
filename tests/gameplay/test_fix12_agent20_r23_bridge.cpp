@@ -123,11 +123,15 @@ DG_TEST(agent20_start_search_mode_events_match_native_model) {
     // a13 fix12 BustPlayer F3/F4 async coin flip: 32 -> 153 ticks (WaitDelay
     // 2.0 s = 120 ticks at 60 Hz after the coin press).
     DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
+    // Corrected F2 polarity (MarkFamWon 0->1 -> CS_EVENT_010_00, original
+    // Kismet GA_MainGameState_BustBartender @4349/@4546): the fresh-save full
+    // round no longer executes CS_Battle_Win at T26, so run CS_Battle_Win
+    // directly to keep its export 70 StartSearchMode payload under review.
+    runner->run_script("CS_Battle_Win", false, [] {});
     const std::vector<StartSearchEvent> events =
         collect_start_search_events(*runner);
-    // Current merged tree: CS_EVENT_000_00 exp 29, CS_EVENT_010_00 exp 28,
-    // CS_Battle_Win exp 70, CS_Battle_Lose exp 24 (at least these four; later
-    // script-wiring fixes may add more start_search_mode occurrences).
+    // Combined tree: CS_EVENT_000_00 exp 29, CS_EVENT_010_00 exp 28,
+    // CS_Battle_Win exp 70 (direct run), CS_Battle_Lose exp 24.
     DG_CHECK(events.size() >= 4);
     const StartSearchEvent* event_scene =
         find_export(events, 29);  // CS_EVENT_000_00 EventScene=true
@@ -306,14 +310,15 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // script-wiring fixes (F1/F2/F5/F7/fix03) that legitimately change the trace /
 // command / event totals do not need to edit this review test; the exact
 // merged-tree snapshot observed at delivery was: trace 568 entries
-// aa251774ca587d40 (a13 fix12 BustPlayer F3/F4 async coin flip moves this to
-// 576 entries / 153 ticks / 59cf0e5d7ee1cf6e without changing script totals),
-// 57 executions, 1096 commands, 721 events / 369 routed /
-// 0 unrouted (W1 adds 2 ShowOverkillBonus + 4 TiltBoard over base a49's
-// 715/364), 85 dialogue, 13 wait, 19 play_se, 7 play_bgm, 3 stop_bgm,
-// 1 achieve_ending/show_ending/hide_ending, 4 StartSearchMode -> 1 started
-// (CS_EVENT_010_00), 1 EventScene rejection (CS_EVENT_000_00), 2 already-active
-// rejections (CS_Battle_Win, CS_Battle_Lose).
+// aa251774ca587d40; on the combined superset (a13 async BustPlayer coin flip
+// + a53 corrected F2 polarity + a60/a4/a18/a48) the fresh-save round is 598
+// entries / 153 ticks / ef22a5309b82f4c4, 56 executions, 974 commands, 658
+// events / 333 routed / 0 unrouted (CS_Battle_Win is not run at T26 under the
+// corrected MarkFamWon polarity; W1 overkill proof on the round is
+// CS_EVENT_010_00's If_1: 1 ShowOverkillBonus + 2 TiltBoard), 78 dialogue, 54
+// wait, 17 play_se, 6 play_bgm, 2 stop_bgm, 1 achieve_ending/show_ending/
+// hide_ending, 3 StartSearchMode -> 1 started (CS_EVENT_010_00), 1 EventScene
+// rejection (CS_EVENT_000_00), 1 already-active rejection (CS_Battle_Lose).
 DG_TEST(agent20_merged_full_round_bridge_integration) {
     const auto library = bundle_library();
     DG_CHECK(library != nullptr);
@@ -349,10 +354,13 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
                     summary.control_events,
                 summary.events_dispatched);
 
-    // W1 overkill bridge proof: CS_EVENT_010_00 If_1 and CS_Battle_Win
-    // If_9/If_0 emit ShowOverkillBonus (2) + TiltBoard (4) on the merged tree.
-    DG_CHECK(summary.count_kind("show_overkill_bonus") >= 2);
-    DG_CHECK(summary.count_kind("tilt_board") >= 4);
+    // W1 overkill bridge proof: with corrected F2 polarity the fresh-save
+    // round runs CS_EVENT_010_00 (not CS_Battle_Win) at T26; its decoded
+    // If_1 bridge emits ShowOverkillBonus (1) + TiltBoard (2) on the combined
+    // tree (agent-49/51 W1; CS_Battle_Win's extra overkill commands are
+    // reviewed directly in agent20_start_search_mode_events_match_native_model).
+    DG_CHECK(summary.count_kind("show_overkill_bonus") >= 1);
+    DG_CHECK(summary.count_kind("tilt_board") >= 2);
     DG_CHECK(summary.count_kind("dialogue") >= 1);
     DG_CHECK(summary.count_kind("play_se") >= 1);
     DG_CHECK(summary.count_kind("play_bgm") >= 1);
@@ -391,7 +399,10 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
     // activating search, the first default request activates it, and later
     // requests are rejected by the already-active guard.
     const int searches = summary.count_kind("start_search_mode");
-    DG_CHECK(searches >= 4);
+    // Combined tree (56 executions, CS_Battle_Win not run on fresh save):
+    // CS_EVENT_000_00 exp 29 (EventScene rejection), CS_EVENT_010_00 exp 28
+    // (first default request, started), CS_Battle_Lose exp 24 (already active).
+    DG_CHECK(searches >= 3);
     DG_CHECK_EQ(state.search_command.start_requests, searches);
     DG_CHECK_EQ(state.search_command.started +
                     state.search_command.rejected_event_scene +
@@ -399,7 +410,7 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
                 searches);
     DG_CHECK_EQ(state.search_command.started, 1);
     DG_CHECK_EQ(state.search_command.rejected_event_scene, 1);
-    DG_CHECK(state.search_command.rejected_already_active >= 2);
+    DG_CHECK(state.search_command.rejected_already_active >= 1);
     DG_CHECK(!state.search_command.last_win);
     DG_CHECK(!state.search_command.last_event_scene);
     DG_CHECK_EQ(state.search_command.last_outcome,

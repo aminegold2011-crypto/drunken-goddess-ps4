@@ -198,16 +198,17 @@ int main() {
   // decoded story bundle (126 scripts). T26 runs a single async
   // CS_EVENT_010_00 (fresh save fam_won=false -> MarkFamWon=true -> original
   // SwitchValue @4546 true branch) instead of the old pair (57 -> 56), and
-  // the F1/F2 result flow produces the 577-entry trace c98f26a4ad3313af.
-  CHECK_STR(status.gameplay_trace_hash, std::string("c98f26a4ad3313af"));
+  // the combined superset trace (a13 async BustPlayer coin flip + a48 LP
+  // residual) is 598 entries / 153 ticks with hash ef22a5309b82f4c4.
+  CHECK_STR(status.gameplay_trace_hash, std::string("ef22a5309b82f4c4"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator reads a dg::event_runtime RuntimeState (game_level=1,
   // current_phase=0, ...) with the exe-backed omitted-Value default 1. With
-  // the corrected F2 polarity only CS_EVENT_010_00 (57 decoded commands) runs
-  // at T26 instead of CS_Battle_Win (117 commands): 1032 - 117 + 57 = 972
-  // decoded commands on this tree.
-  CHECK_EQ(status.gameplay_script_commands, 972LL);
+  // the corrected F2 polarity only CS_EVENT_010_00 runs at T26 instead of
+  // CS_Battle_Win: 59 decoded commands (57 + 2 W1 overkill commands) instead
+  // of CS_Battle_Win's 117; 915 other script commands -> 974 total.
+  CHECK_EQ(status.gameplay_script_commands, 974LL);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
   // executions is dispatched through the EventRouter into the bound runtime
@@ -226,20 +227,22 @@ int main() {
   CHECK(status.gameplay_se_plays >= 1);
   CHECK(status.gameplay_dialogue_events >= 1);
   CHECK(status.gameplay_wait_events >= 1);
-  // fix12 helper agent-55: decoded CS_Battle_Win result UI commands mutate
+  // fix12 helper agent-55: decoded T26 result UI commands mutate
   // story_state.presentation through the R2-3 routing instead of being
-  // record-only. The single T26 CS_Battle_Win (overkill Then branch) runs
-  // ShowOverkillBonus -> AddCoinBattleWin (PopCoinUI + latent resume) ->
-  // HideCoinUI (OutCoinUI) -> HideOverkillBonus -> ShowLevelUp. The BP host
-  // context supplies the WB_MainGame_C widget (count=1) that exists in the
-  // main-game states, so no widget action is skipped.
+  // record-only. With the corrected F2 polarity the single T26 script is
+  // CS_EVENT_010_00 (overkill Then branch): ShowOverkillBonus ->
+  // AddCoinBattleWin (PopCoinUI + latent resume) -> HideCoinUI (OutCoinUI) at
+  // decode @20 and @41 (two HideCoinUI commands) -> HideOverkillBonus ->
+  // ShowLevelUp. The BP host context supplies the WB_MainGame_C widget
+  // (count=1) that exists in the main-game states, so no widget action is
+  // skipped.
   CHECK_EQ(status.gameplay_overkill_bonus_shows, 1);
   CHECK_EQ(status.gameplay_overkill_bonus_hides, 1);
   CHECK(!status.gameplay_overkill_bonus_visible);
   CHECK_EQ(status.gameplay_level_up_shows, 1);
   CHECK(status.gameplay_level_up_visible);
   CHECK_EQ(status.gameplay_coin_ui_pops, 1);
-  CHECK_EQ(status.gameplay_coin_ui_hides, 1);
+  CHECK_EQ(status.gameplay_coin_ui_hides, 2);
   CHECK(!status.gameplay_coin_ui_visible);
   CHECK_EQ(status.gameplay_add_coin_battle_win_commands, 1);
   CHECK_EQ(status.gameplay_add_coin_battle_win_latent_resumes, 1);

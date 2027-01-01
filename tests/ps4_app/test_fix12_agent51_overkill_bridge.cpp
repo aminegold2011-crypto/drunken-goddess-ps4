@@ -231,23 +231,23 @@ int main() {
   // -----------------------------------------------------------------------
   // B. run_full_round_scenario with a decoded StoryScriptRunner: the scenario
   //    bridge mirrors the original live-subsystem condition read, so turn 4
-  //    (the single overkill Cheer) drives the Then branches. Session trace is
-  //    refreshed by fix12 F2 (agent-25): 577 entries / 9f4a407c8322093e, 56
-  //    scripts; par03 LP residual (agent-48) reset row lp=0 -> 5b6a5a16e2842be3.
-  //    F2 turns T26 into a single async script selected by the
-  //    pre-existing fam_won flag: this scenario (fam_won=false) dispatches
-  //    CS_Battle_Win only, so CS_EVENT_010_00 is no longer part of it (its
-  //    overkill Then branch is still asserted in section A and in the
-  //    fam-already-won session test). W1 drives CS_Battle_Win's overkill Then
-  //    branches (+5 decoded commands vs F2's 1032 -> 1037).
+  //    (the single overkill Cheer) drives the Then branches. Combined
+  //    superset session trace (a60+a4+a13+a53+a18+a48): 598 entries / 153
+  //    ticks / ef22a5309b82f4c4, 56 scripts,
+  //    974 decoded commands. With corrected MarkFamWon polarity (a53, original
+  //    Kismet GA_MainGameState_BustBartender @4349/@4546) a fresh save
+  //    (fam_won=false -> MarkFamWon=true) dispatches CS_EVENT_010_00 only;
+  //    CS_Battle_Win runs on a repeat win and is covered in section A. W1's
+  //    overkill Then branch of CS_EVENT_010_00 If_1 export 55 adds TiltBoard_0
+  //    (32) + ShowOverkillBonus_0 (27): 57 -> 59 commands (915 + 59 = 974).
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
-    CHECK_EQ(round.ticks, std::uint64_t(32));
-    CHECK_EQ(round.trace.size(), std::size_t(577));
-    CHECK_STR(round.trace_hash, std::string("5b6a5a16e2842be3"));
+    CHECK_EQ(round.ticks, std::uint64_t(153));
+    CHECK_EQ(round.trace.size(), std::size_t(598));
+    CHECK_STR(round.trace_hash, std::string("ef22a5309b82f4c4"));
     CHECK_EQ(runner->executions().size(), std::size_t(56));
     CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -260,20 +260,18 @@ int main() {
       commands += executedCommands(execution);
     }
     CHECK_EQ(faults, 0);
-    CHECK_EQ(commands, 1037LL);
+    CHECK_EQ(commands, 974LL);
     const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
     const ScriptExecution* event = runner->last_execution("CS_EVENT_010_00");
-    CHECK(win != nullptr && win->found && win->finished && !win->faulted);
-    CHECK(event == nullptr);  // F2: single CS_Battle_Win for fam_won=false
-    if (win != nullptr) {
-      CHECK_EQ(executedCommands(*win), 122LL);
-      CHECK(hasExport(*win, 78));
-      CHECK(hasExport(*win, 66));
-      CHECK(hasExport(*win, 13));
-      CHECK(hasExport(*win, 49));
-      CHECK(!hasExport(*win, 14));
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
+    CHECK(event != nullptr && event->found && event->finished && !event->faulted);
+    CHECK(win == nullptr);  // corrected F2: fresh save runs CS_EVENT_010_00
+    if (event != nullptr) {
+      CHECK_EQ(executedCommands(*event), 59LL);
+      CHECK(hasExport(*event, 55));  // If_1 FamOverkill condition true
+      CHECK(hasExport(*event, 32));  // TiltBoard_0 (overkill Then)
+      CHECK(hasExport(*event, 27));  // ShowOverkillBonus_0 (overkill Then)
+      CHECK_EQ(event->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
+      CHECK_EQ(event->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
     }
   }
 
@@ -282,8 +280,8 @@ int main() {
   //    StoryState with runtime_gameplay/story_state, so the a25
   //    on_overkill_evaluated -> apply_battle_overkill update is visible to
   //    the decoded scripts. Before the fix this reported 1089 commands (Else
-  //    branch, FamOverkill always false); on the F2 tree the fixed value is
-  //    1037 (F2 1032 + W1 overkill branches +5).
+  //    branch, FamOverkill always false); on the combined superset tree the
+  //    fixed value is 974 (915 other + 59 CS_EVENT_010_00 incl. W1 Then).
   // -----------------------------------------------------------------------
   {
     const std::filesystem::path repo_root = DG_FIX12_AGENT51_REPO_ROOT;
@@ -327,9 +325,9 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("5b6a5a16e2842be3"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("ef22a5309b82f4c4"));
       CHECK_EQ(status.gameplay_script_executions, 56);
-      CHECK_EQ(status.gameplay_script_commands, 1037LL);
+      CHECK_EQ(status.gameplay_script_commands, 974LL);
       CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
       CHECK_EQ(status.gameplay_script_faults, 0);
       CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));

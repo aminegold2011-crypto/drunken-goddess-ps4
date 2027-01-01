@@ -370,17 +370,16 @@ int main() {
   const dg::gameplay::session::ScenarioResult round_again =
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
-  CHECK(round.ticks == 32);
-  // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
-  // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
-  // flow): 577 trace entries, 32 ticks, hash c98f26a4ad3313af (agent-53 F2
-  // polarity correction; agent-25 inverted selection was 9f4a407c8322093e).
-  // fix12 F1/F2 (agent-25) rebuilds T26/T27 from the original Kismet and
-  // decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace: single async
-  // CS_EVENT_010_00 at T26 on the fresh save (MarkFamWon=true), decoded result
-  // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion
-  // drives AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
-  CHECK(round.trace.size() == 577);
+  CHECK(round.ticks == 153);
+  // Combined superset golden (a4/a60/a13/a53/a18/a48) on p95 merged + fix12
+  // (p20 recovered bar rules/state machine + p86 scoring + p87 level runtime
+  // + P03-C overkill wiring + F1/F2/F5/F7): 598 trace entries, 153 ticks,
+  // hash ef22a5309b82f4c4. The 577-entry / 32-tick a53 F2 tree
+  // (c98f26a4ad3313af) gains a13's async BustPlayer StartCoinFlip ->
+  // kCoinFlipPressed -> WB_CoinFlipResult -> WaitDelay(2.0 s) chain (+120
+  // ticks, +21 rows); a48's reset_progress_for_new_game row recomputes lp=0.
+  CHECK(round.trace.size() == 598);
+  CHECK(round.trace_hash == std::string("ef22a5309b82f4c4"));
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));
