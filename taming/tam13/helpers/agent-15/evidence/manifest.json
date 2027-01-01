@@ -2,7 +2,7 @@
   "task": "tam13",
   "helper": "agent-15",
   "il_dll_sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
-  "compile_command": "python -X utf8 C:\\taming\\tools\\compile_real.py --src C:\\taming\\trial_a15 --log C:\\taming\\logs\\trial_a15.log --json C:\\taming\\logs\\trial_a15.json",
+  "compile_command": "python -X utf8 C:\\taming\\tools\\compile_real.py --src C:\\taming\\trial_a15b --log C:\\taming\\logs\\trial_a15b.log --json C:\\taming\\logs\\trial_a15b.json",
   "baseline": {
     "rc": 1,
     "sources": 388,
@@ -16,12 +16,21 @@
     "rc": 1,
     "sources": 388,
     "refs": 271,
+    "errors": 11901,
+    "files_with_errors": 102,
+    "files_zero_error": 286,
+    "files_zero_error_zero_markers": 265
+  },
+  "intermediate_3_fresh_files": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
     "errors": 12113,
     "files_with_errors": 115,
     "files_zero_error": 273,
     "files_zero_error_zero_markers": 252
   },
-  "files": [
+  "fresh_reconstructions_this_session": [
     {
       "file": "ButtonHoverScale.cs",
       "baseline_errors": 16,
@@ -29,7 +38,8 @@
       "after_errors": 0,
       "after_markers": 0,
       "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
-      "bytes": 3656
+      "bytes": 3656,
+      "provenance": "new IL reconstruction by agent-15 on tam13"
     },
     {
       "file": "MassageModeUI.cs",
@@ -38,7 +48,8 @@
       "after_errors": 0,
       "after_markers": 0,
       "sha256": "c86c5b530eccd964d2e54ded0f53a930287e57e120026655928492fc54e8860b",
-      "bytes": 7706
+      "bytes": 7706,
+      "provenance": "new IL reconstruction by agent-15 on tam13"
     },
     {
       "file": "PainFlash.cs",
@@ -47,7 +58,179 @@
       "after_errors": 0,
       "after_markers": 0,
       "sha256": "8859f9d0a807497e6f47b7f68634e58037bf568c992182b544a0d8cc6b4ed7d4",
-      "bytes": 9873
+      "bytes": 9873,
+      "provenance": "new IL reconstruction by agent-15 on tam13"
+    }
+  ],
+  "carried_forward_tam02_overrides_reverified_here": [
+    {
+      "file": "BubbleLine.cs",
+      "baseline_errors": 17,
+      "baseline_markers": 49,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "220bcf4bd1798756da30bc9bbfd20f2eb56643ac75eee9a5ba4f096c84e5e120",
+      "bytes": 4513,
+      "provenance": "tam02 clean override from agent-agent-16 commit b705d2187b; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "b705d2187b",
+      "source_helper": "agent-agent-16",
+      "source_subject": "tam02 helper final: 10 IL-repaired zero-error overrides, manifest, compile evidence, report"
+    },
+    {
+      "file": "CustomerManager.cs",
+      "baseline_errors": 29,
+      "baseline_markers": 69,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "d0d1670ebc6da96ea11111a4199893a969ba1771eccd765168cd70532fe96781",
+      "bytes": 4817,
+      "provenance": "tam02 clean override from agent-agent-3 commit 582f0b003d; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "582f0b003d",
+      "source_helper": "agent-agent-3",
+      "source_subject": "tam02 helper: add IL-repaired 0-error overrides CustomerManager.cs and WRMY/Lobby/ArinChat.cs"
+    },
+    {
+      "file": "FaceZoom.cs",
+      "baseline_errors": 20,
+      "baseline_markers": 46,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "d8e8e409baf1f73df711aa7ca39c548c1a466ea5bf773e7ceea536f68e7ec62d",
+      "bytes": 6175,
+      "provenance": "tam02 clean override from agent-agent-16 commit b705d2187b; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "b705d2187b",
+      "source_helper": "agent-agent-16",
+      "source_subject": "tam02 helper final: 10 IL-repaired zero-error overrides, manifest, compile evidence, report"
+    },
+    {
+      "file": "Hstatus1Manager.cs",
+      "baseline_errors": 4,
+      "baseline_markers": 29,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "541d089133f2d7e735cb96ec3b5df996ba8bb726abeb97dacaefe90dfe622d0e",
+      "bytes": 10563,
+      "provenance": "tam02 clean override from agent-agent-6 commit 8cff26b73a; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "8cff26b73a",
+      "source_helper": "agent-agent-6",
+      "source_subject": "tam02 helper: marker-clean Hstatus1Manager/Hstatus2Manager overrides (0 err/0 markers) + XwitterPage"
+    },
+    {
+      "file": "LockerMiniGame/LockerEntryDoor.cs",
+      "baseline_errors": 7,
+      "baseline_markers": 32,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+      "bytes": 5573,
+      "provenance": "tam02 clean override from agent-agent-55 commit 280febba1e; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "280febba1e",
+      "source_helper": "agent-agent-55",
+      "source_subject": "LockerEntryDoor.cs IL reconstruction: 13->0 errors, 0 markers, 0 regressions"
+    },
+    {
+      "file": "MassageGaugeUI.cs",
+      "baseline_errors": 23,
+      "baseline_markers": 102,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "1634654db84cabe1c32a494c51f3f9ea6f0f966fbaecc6f68ff2f30c1f341522",
+      "bytes": 14946,
+      "provenance": "tam02 clean override from agent-agent-46 commit fabe80a0f6; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "fabe80a0f6",
+      "source_helper": "agent-agent-46",
+      "source_subject": "tam02 agent-46 batch4: MassageGaugeUI 23->0, scene-recovered defaults, marker cleanup 0 markers"
+    },
+    {
+      "file": "MassageRejection.cs",
+      "baseline_errors": 22,
+      "baseline_markers": 85,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "c0cf00ecac533239a58a76955e17e82cdd8c760903bca6db3603c38114e6bf1e",
+      "bytes": 4140,
+      "provenance": "tam02 clean override from agent-agent-16 commit b705d2187b; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "b705d2187b",
+      "source_helper": "agent-agent-16",
+      "source_subject": "tam02 helper final: 10 IL-repaired zero-error overrides, manifest, compile evidence, report"
+    },
+    {
+      "file": "Reception/Controllers/DanaAssShakeVisual.cs",
+      "baseline_errors": 10,
+      "baseline_markers": 25,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "4b8a35c0e93bbe7d6060555afeb5e5b76fea0960308107550f861ed96e660585",
+      "bytes": 4134,
+      "provenance": "tam02 clean override from agent-agent-39 commit d44b4d19f9; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "d44b4d19f9",
+      "source_helper": "agent-agent-39",
+      "source_subject": "tam02 agent-39: 4 clean IL-repaired overrides (MeasureManager, GuestDebugUI, DanaVoiceManager, DanaAssShakeVisual)"
+    },
+    {
+      "file": "Reception/Data/GameState.cs",
+      "baseline_errors": 17,
+      "baseline_markers": 55,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "f14e16f5ea8676092b918549cdea0e2edec43924e16dabceb95ccca6544f3796",
+      "bytes": 10604,
+      "provenance": "tam02 clean override from agent-agent-46 commit fabe80a0f6; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "fabe80a0f6",
+      "source_helper": "agent-agent-46",
+      "source_subject": "tam02 agent-46 batch4: MassageGaugeUI 23->0, scene-recovered defaults, marker cleanup 0 markers"
+    },
+    {
+      "file": "Reception/Utils/GuestDebugUI.cs",
+      "baseline_errors": 5,
+      "baseline_markers": 20,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "a5d03f8f0a0da78ca442ae6ebdefae15a1cd662b50ac54bf52632e48689328bc",
+      "bytes": 5428,
+      "provenance": "tam02 clean override from agent-agent-39 commit d44b4d19f9; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "d44b4d19f9",
+      "source_helper": "agent-agent-39",
+      "source_subject": "tam02 agent-39: 4 clean IL-repaired overrides (MeasureManager, GuestDebugUI, DanaVoiceManager, DanaAssShakeVisual)"
+    },
+    {
+      "file": "SaveLoadPanel.cs",
+      "baseline_errors": 17,
+      "baseline_markers": 36,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+      "bytes": 5011,
+      "provenance": "tam02 clean override from agent-agent-16 commit b705d2187b; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "b705d2187b",
+      "source_helper": "agent-agent-16",
+      "source_subject": "tam02 helper final: 10 IL-repaired zero-error overrides, manifest, compile evidence, report"
+    },
+    {
+      "file": "TMPro/Examples/Benchmark01_UGUI.cs",
+      "baseline_errors": 18,
+      "baseline_markers": 79,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+      "bytes": 4440,
+      "provenance": "tam02 clean override from agent-agent-46 commit 3edc9244bf; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "3edc9244bf",
+      "source_helper": "agent-agent-46",
+      "source_subject": "tam02 agent-46 final: TimerGauge 51->0, TMP_TextSelector_A 23->0, Benchmark01_UGUI 18->0"
+    },
+    {
+      "file": "TMPro/Examples/TMP_TextSelector_A.cs",
+      "baseline_errors": 23,
+      "baseline_markers": 84,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+      "bytes": 4067,
+      "provenance": "tam02 clean override from agent-agent-46 commit 3edc9244bf; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "3edc9244bf",
+      "source_helper": "agent-agent-46",
+      "source_subject": "tam02 agent-46 final: TimerGauge 51->0, TMP_TextSelector_A 23->0, Benchmark01_UGUI 18->0"
     }
   ],
   "regressions": {

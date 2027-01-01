@@ -1,30 +1,51 @@
 tam13 helper agent-15 - full-tree compile evidence
 
-IL source: C:\taming\il\Assembly-CSharp.dll (recovered Cpp2IL-lifted assembly)
+IL source: C:\taming\GameAssemblies\Assembly-CSharp.dll (recovered Cpp2IL-lifted assembly;
+same bytes as C:\taming\il\Assembly-CSharp.dll referenced by other helpers)
 IL SHA-256: 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
 IL size: 3,726,848 bytes
 
 Tree: C:\taming\combined_final (388 .cs sources, raw Cpp2IL-lifted output)
-Trial tree: C:\taming\trial_a15 (copy of combined_final with the 3 overrides swapped in;
-ButtonHoverScale.cs, MassageModeUI.cs, PainFlash.cs at the tree root)
+Trial trees:
+- C:\taming\trial_a15  = combined_final + 3 fresh agent-15 overrides
+- C:\taming\trial_a15b = trial_a15 + 13 carried-forward tam02 overrides (16 total)
 
 Commands:
 python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\combined_final --log C:\taming\logs\a15_base.log --json C:\taming\logs\a15_base.json
 python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\trial_a15 --log C:\taming\logs\trial_a15.log --json C:\taming\logs\trial_a15.json
+python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\trial_a15b --log C:\taming\logs\trial_a15b.log --json C:\taming\logs\trial_a15b.json
 
 Baseline harness output (a15_base JSON, refs 271):
 {"rc": 1, "sources": 388, "refs": 271, "errors": 12214, "files_with_errors": 118, "files_zero_error": 270, "files_zero_error_zero_markers": 249}
 
-After harness output (trial_a15 JSON, refs 271):
+After 3 fresh overrides only (trial_a15 JSON, refs 271):
 {"rc": 1, "sources": 388, "refs": 271, "errors": 12113, "files_with_errors": 115, "files_zero_error": 273, "files_zero_error_zero_markers": 252}
-top codes: [('CS0030', 7072), ('CS1061', 1300), ('CS0019', 1280), ('CS0266', 785), ('CS0037', 715), ('CS0029', 318), ('CS0023', 212), ('CS1503', 77), ('CS1510', 72), ('CS1950', 43), ('CS1678', 27), ('CS0234', 26)]
 
-Per-file check (baseline err/mk -> after err/mk, sha256):
-ButtonHoverScale.cs   16 / 23 -> 0 / 0   4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1  (3656 B)
-MassageModeUI.cs      53 / 73 -> 0 / 0   c86c5b530eccd964d2e54ded0f53a930287e57e120026655928492fc54e8860b  (7706 B)
-PainFlash.cs          32 / 48 -> 0 / 0   8859f9d0a807497e6f47b7f68634e58037bf568c992182b544a0d8cc6b4ed7d4  (9873 B)
+After all 16 overrides (trial_a15b JSON, refs 271):
+{"rc": 1, "sources": 388, "refs": 271, "errors": 11901, "files_with_errors": 102, "files_zero_error": 286, "files_zero_error_zero_markers": 265}
+top codes: [('CS0030', 6978), ('CS1061', 1274), ('CS0019', 1240), ('CS0266', 759), ('CS0037', 712), ('CS0029', 317), ('CS0023', 203), ('CS1503', 77), ('CS1510', 70), ('CS1950', 43), ('CS1678', 27), ('CS0165', 25)]
 
-Independent marker scan of the 3 files copied into this helper directory
+Per-file check (baseline err/mk -> after err/mk, sha256, provenance):
+-- new IL reconstructions by agent-15 --
+ButtonHoverScale.cs      16 / 23  -> 0 / 0  4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1  3656 B
+MassageModeUI.cs         53 / 73  -> 0 / 0  c86c5b530eccd964d2e54ded0f53a930287e57e120026655928492fc54e8860b  7706 B
+PainFlash.cs             32 / 48  -> 0 / 0  8859f9d0a807497e6f47b7f68634e58037bf568c992182b544a0d8cc6b4ed7d4  9873 B
+-- carried-forward tam02 clean overrides, re-verified here (unchanged from listed commits) --
+BubbleLine.cs            17 / 49  -> 0 / 0  220bcf4bd1798756da30bc9bbfd20f2eb56643ac75eee9a5ba4f096c84e5e120  4513 B  agent-16 b705d218
+CustomerManager.cs       29 / 69  -> 0 / 0  d0d1670ebc6da96ea11111a4199893a969ba1771eccd765168cd70532fe96781  4817 B  agent-3  582f0b00
+FaceZoom.cs              20 / 46  -> 0 / 0  d8e8e409baf1f73df711aa7ca39c548c1a466ea5bf773e7ceea536f68e7ec62d  6175 B  agent-16 b705d218
+Hstatus1Manager.cs        4 / 29  -> 0 / 0  541d089133f2d7e735cb96ec3b5df996ba8bb726abeb97dacaefe90dfe622d0e 10563 B  agent-6  8cff26b7
+LockerMiniGame/LockerEntryDoor.cs 7 / 32 -> 0 / 0  63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33  5573 B  agent-55 280febba
+MassageGaugeUI.cs        23 / 102 -> 0 / 0  1634654db84cabe1c32a494c51f3f9ea6f0f966fbaecc6f68ff2f30c1f341522 14946 B  agent-46 fabe80a0
+MassageRejection.cs      22 / 85  -> 0 / 0  c0cf00ecac533239a58a76955e17e82cdd8c760903bca6db3603c38114e6bf1e  4140 B  agent-16 b705d218
+Reception/Controllers/DanaAssShakeVisual.cs 10 / 25 -> 0 / 0  4b8a35c0e93bbe7d6060555afeb5e5b76fea0960308107550f861ed96e660585  4134 B  agent-39 d44b4d19
+Reception/Data/GameState.cs 17 / 55 -> 0 / 0  f14e16f5ea8676092b918549cdea0e2edec43924e16dabceb95ccca6544f3796 10604 B  agent-46 fabe80a0
+Reception/Utils/GuestDebugUI.cs 5 / 20 -> 0 / 0  a5d03f8f0a0da78ca442ae6ebdefae15a1cd662b50ac54bf52632e48689328bc  5428 B  agent-39 d44b4d19
+SaveLoadPanel.cs         17 / 36  -> 0 / 0  b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2  5011 B  agent-16 b705d218
+TMPro/Examples/Benchmark01_UGUI.cs 18 / 79 -> 0 / 0  0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5  4440 B  agent-46 3edc9244
+TMPro/Examples/TMP_TextSelector_A.cs 23 / 84 -> 0 / 0  99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1  4067 B  agent-46 3edc9244
+
+Independent marker scan of all 16 files copied into this helper directory
 (pattern: //IL_, NoteDecompilerIssue, "Method not found @"):
 0 matching files / 0 matching lines.
 
@@ -37,8 +58,10 @@ PainFlash.<Run>d__12 directly, so the nested state-machine class was preserved).
 
 Totals:
 baseline: 12214 errors / 118 files_with_errors / 270 files_zero_error / 249 files_zero_error_zero_markers
-after:    12113 errors / 115 files_with_errors / 273 files_zero_error / 252 files_zero_error_zero_markers
-delta:    -101 errors / -3 files_with_errors / +3 files_zero_error / +3 files_zero_error_zero_markers
+after 3:  12113 errors / 115 files_with_errors / 273 files_zero_error / 252 files_zero_error_zero_markers
+after 16: 11901 errors / 102 files_with_errors / 286 files_zero_error / 265 files_zero_error_zero_markers
+delta 16: -313 errors / -16 files_with_errors / +16 files_zero_error / +16 files_zero_error_zero_markers
+delta 3 fresh only: -101 errors / -3 files_with_errors / +3 files_zero_error / +3 files_zero_error_zero_markers
 
 Intermediate failure observed during PainFlash reconstruction:
 - First PainFlash draft converted Run() to a C# yield iterator and dropped the
