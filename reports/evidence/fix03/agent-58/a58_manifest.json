@@ -1,0 +1,672 @@
+{
+ "agent": "agent-58",
+ "task": "fix03 helper independent re-verification (reopened)",
+ "generated_utc": "2027-01-01T06:21:45Z",
+ "owner_head": "8a4bf1317a0d870c5e085b37bda5af19b97a8685",
+ "owner_head_parent": "f8a5d2362da7d66c30323d3606b5bae429c91606",
+ "original_exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000",
+  "sha256_matches_pin": true
+ },
+ "candidate_sha256": {
+  "tools/gameplay/p07_scoring_model.py": "6cd5664296fea3a5d3b5a02ba162217d958420434b0ce9bb03c3df6607160081",
+  "src/gameplay/scoring_recovered.cpp": "154c0faa431c2246bdb672353e9d826f64b556e747e99de6af15c5ae242e0a77",
+  "analysis/gameplay/scoring_vectors.json": "fca682672d049ac408e2218db10a9cef68993b454fdc0169532e336b074d9c51",
+  "analysis/gameplay/scoring_recovered.json": "ec10a4565a6d22267780ffcec65f9408b363c069bd485a8a93df285ab912c4e5"
+ },
+ "baseline_fa616d3c_sha256": {
+  "tools/gameplay/p07_scoring_model.py": "58fd719fcfa075470463481aa75078754759568bfe5b683a460c1d69e170f1ca",
+  "analysis/gameplay/scoring_vectors.json": "23a486d6a2a8abfcc8c57418d231bc716adea3aef5e68800d32d6650af8318d0"
+ },
+ "adapted_197_probe": {
+  "script": "a58_probe197.py",
+  "script_sha256": "8c0d37b74ca87b81f6035bb69c6b686c075ee534dd014c4e042b3d9c60400029",
+  "baseline_script": "a58_probe197_base.py",
+  "baseline_script_sha256": "4330283539a25980b45d8a3105ff9119d5c5e9cbbb90b890bb3adcbbcf40e18a",
+  "emu_sha256": "e2f8f78baf582b87b73fd89e2299e1bed0b792016886e2bd2ec5a5cfd9d07a11",
+  "note": "a58_probe197.py reads candidate from work/cand_fix03_a58 (8a4bf131); a58_probe197_base.py reads baseline fa616d3c model+rows from work/a58_base; the embedded 'candidate' label string in raw JSON output is inherited from the agent-43 adapted probe template and is not the source ref; candidate paths and sha256 values above are authoritative.",
+  "owner_results_file": "a58_owner_8a4bf131_results.json",
+  "owner_results_sha256": "61a87966ff7d673a67a559e5ff950c28a533f876dc12d857ec0231b7352e4aa2",
+  "owner_summary": {
+   "MATCH": 197
+  },
+  "owner_total": 197,
+  "owner_non_match": [],
+  "owner_return_value_mismatches_only": [
+   "old0_neg5_noop",
+   "old0_to_neg10_noop_return",
+   "old0_to_intmin_noop_return",
+   "old0_cap100_to_neg5_noop_return",
+   "old0_neg_cap100_to_5_noop_return"
+  ],
+  "baseline_results_file": "a58_base_fa616d3c_results.json",
+  "baseline_results_sha256": "0ec0b90eedf60df98b50bc1fff5497cc516eb579e32fa98408d00c3bc027726a",
+  "baseline_summary": {
+   "MATCH": 186,
+   "MISMATCH": 11
+  },
+  "baseline_total": 197,
+  "baseline_mismatches": [
+   {
+    "group": "effective_total_xp",
+    "name": "hard_posinf_37",
+    "exe_emulated": 37,
+    "port_model": 2147483647
+   },
+   {
+    "group": "effective_total_xp",
+    "name": "hard_posinf_0",
+    "exe_emulated": 0,
+    "port_model": 2147483647
+   },
+   {
+    "group": "effective_total_xp",
+    "name": "hard_posinf_neg5",
+    "exe_emulated": 0,
+    "port_model": 2147483647
+   },
+   {
+    "group": "get_difficulty_preview",
+    "name": "posinf_mult",
+    "exe_emulated": [
+     2,
+     20,
+     37,
+     50,
+     16,
+     0,
+     0,
+     3,
+     1,
+     0,
+     0,
+     1
+    ],
+    "port_model": [
+     20,
+     20,
+     2147483647,
+     50,
+     34,
+     3,
+     2,
+     7,
+     19,
+     3,
+     2,
+     5
+    ]
+   },
+   {
+    "group": "add_battle_xp",
+    "name": "posinf_mult_hard_broadcast_sequence",
+    "exe_emulated": {
+     "total_xp": 47,
+     "level": 2,
+     "lp": 0,
+     "max_lp": 0,
+     "alcohol_max": 16,
+     "trick_count": 0,
+     "hand_limit": 3,
+     "soul_capacity": 3,
+     "soul_variety": 7,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 1,
+     "effective_xp": 47,
+     "cached_1e8": 0,
+     "broadcast_seq": [
+      "0x158",
+      "0xb0",
+      "0x148"
+     ],
+     "broadcasts": [
+      {
+       "off": "0x158",
+       "dwords": [
+        47,
+        0
+       ],
+       "byte0": 47
+      },
+      {
+       "off": "0xb0",
+       "dwords": [
+        1,
+        0
+       ],
+       "byte0": 1
+      },
+      {
+       "off": "0x148",
+       "dwords": [
+        1,
+        2
+       ],
+       "byte0": 1
+      }
+     ],
+     "param_diff_calls": 1
+    },
+    "port_model": {
+     "total_xp": 47,
+     "level": 20,
+     "lp": 3,
+     "max_lp": 3,
+     "alcohol_max": 34,
+     "trick_count": 2,
+     "hand_limit": 7,
+     "soul_capacity": 7,
+     "soul_variety": 13,
+     "run_alcohol_consumed": 0,
+     "broadcast_flag": 1,
+     "cached_1e8": 0,
+     "effective_xp": 2147483647,
+     "leveled_up": true,
+     "level_up_params": [
+      {
+       "field": "AlcoholMax",
+       "row_offset": 16,
+       "parameter_name": "\u0398\u00e0\u00f6\u03c0\u00fc\u00e4\u03c3\u2551\u00aa\u03a3\u2555\u00e8\u0398\u00d6\u00c9",
+       "parameter_name_va": 5495835200,
+       "display_key": "SYS_05BTN_MNU_020",
+       "display_key_va": 5495835216,
+       "display_fallback": "\u0398\u00e0\u00f6\u03c0\u00fc\u00e4\u03c3\u2551\u00aa\u03a3\u2555\u00e8\u0398\u00d6\u00c9",
+       "old_value": 15,
+       "new_value": 34
+      },
+      {
+       "field": "TrickCount",
+       "row_offset": 20,
+       "parameter_name": "\u03c3\u00ea\u00a5\u00b5\u00a3\u0192\u03c0\u00e2\u00ea\u03c0\u00e2\u00ac\u03c0\u00e2\u00e2\u03c0\u00e9\u00bb\u03a3\u255c\u2510\u03c4\u00f6\u00bf\u03c3\u00c5\u00bb\u03a6\u00e2\u255c\u00b5\u00f2\u2591",
+       "parameter_name_va": 5495835256,
+       "display_key": "SYS_05BTN_MNU_022",
+       "display_key_va": 5495835280,
+       "display_fallback": "\u03c3\u00ea\u00a5\u00b5\u00a3\u0192\u03c0\u00e2\u00ea\u03c0\u00e2\u00ac\u03c0\u00e2\u00e2\u03c0\u00e9\u00bb\u03a3\u255c\u2510\u03c4\u00f6\u00bf\u03c3\u00c5\u00bb\u03a6\u00e2\u255c\u00b5\u00f2\u2591",
+       "old_value": 0,
+       "new_value": 2
+      },
+      {
+       "field": "HandLimit",
+       "row_offset": 24,
+       "parameter_name": "\u00b5\u00eb\u00ef\u00b5\u00a3\u00a1\u03a3\u2555\u00e8\u0398\u00d6\u00c9",
+       "parameter_name_va": 5495835320,
+       "display_key": "SYS_05BTN_MNU_023",
+       "display_key_va": 5495835336,
+       "display_fallback": "\u00b5\u00eb\u00ef\u00b5\u00a3\u00a1\u03a3\u2555\u00e8\u0398\u00d6\u00c9",
+       "old_value": 2,
+       "new_value": 7
+      },
+      {
+       "field": "LP",
+       "row_offset": 28,
+       "parameter_name": "\u00b5\u00ab\u00ef\u00b5\u2310\u0192\u2229\u255d\u00ea\u03c0\u00e2\u00a1\u03c0\u00e9\u00aa\u03c0\u00e9\u255c\u03c0\u00e9\u00bb\u03c0\u00fc\u00ab\u00b5\u00f2\u2591\u2229\u255d\u00eb",
+       "parameter_name_va": 5495835376,
+       "display_key": "SYS_05BTN_MNU_021",
+       "display_key_va": 5495835400,
+       "display_fallback": "\u00b5\u00ab\u00ef\u00b5\u2310\u0192\u2229\u255d\u00ea\u03c0\u00e2\u00a1\u03c0\u00e9\u00aa\u03c0\u00e9\u255c\u03c0\u00e9\u00bb\u03c0\u00fc\u00ab\u00b5\u00f2\u2591\u2229\u255d\u00eb",
+       "old_value": 0,
+       "new_value": 3
+      }
+     ],
+     "broadcast_seq": [
+      "0x158",
+      "0xb0",
+      "0xc0",
+      "0x148"
+     ]
+    }
+   },
+   {
+    "group": "add_coin_helper",
+    "name": "old100_to_0_coin_zero",
+    "exe_emulated": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        100,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       1
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ],
+     "early_return": null
+    },
+    "port_model": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        100,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       0
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ],
+     "early_return": null
+    }
+   },
+   {
+    "group": "add_coin_helper",
+    "name": "old100_neg10_to_0_coin_zero",
+    "exe_emulated": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        100,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       1
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ],
+     "early_return": null
+    },
+    "port_model": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        100,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       0
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ],
+     "early_return": null
+    }
+   },
+   {
+    "group": "add_coin_helper",
+    "name": "old50_neg_cap_to_0_store",
+    "exe_emulated": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        50,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       1
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ],
+     "early_return": null
+    },
+    "port_model": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        50,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       0
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ],
+     "early_return": null
+    }
+   },
+   {
+    "group": "set_coin_wrapper",
+    "name": "set_0_from_300_coin_zero",
+    "exe_emulated": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        300,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       1
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ]
+    },
+    "port_model": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        300,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       0
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "group": "set_coin_wrapper",
+    "name": "set_neg5_clamp0",
+    "exe_emulated": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        50,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       1
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ]
+    },
+    "port_model": {
+     "coin": 0,
+     "flag": 1,
+     "sequence": [
+      [
+       "broadcast",
+       "0x40",
+       [
+        50,
+        0
+       ]
+      ],
+      [
+       "stat",
+       "COIN_ZERO",
+       0
+      ],
+      [
+       "broadcast",
+       "0xb0",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "group": "calc_drink_deck_bonus",
+    "name": "special_raw_256_byte0",
+    "exe_emulated": [
+     30,
+     0,
+     1,
+     30
+    ],
+    "port_model": [
+     30,
+     1,
+     1,
+     35
+    ]
+   }
+  ]
+ },
+ "extra_edge_probe": {
+  "script": "a58_extra_probe.py",
+  "script_sha256": "750b68d31b8828e7318de86f8d3f854aecac0c62bd67949c95990b10613688c1",
+  "results_sha256": "19c8343457096dc3aa020e2b092fc59ed2d3fc19b2d55ff672f2caa57d2eb84e",
+  "summary": {
+   "MATCH": 43
+  },
+  "groups": {
+   "effective_total_xp_extra": {
+    "MATCH": 17
+   },
+   "calc_drink_deck_bonus_extra": {
+    "MATCH": 14
+   },
+   "add_coin_helper_extra": {
+    "MATCH": 8
+   },
+   "set_coin_wrapper_extra": {
+    "MATCH": 4
+   }
+  },
+  "total": 43
+ },
+ "residual_earlyout": {
+  "script": "a58_residual_earlyout.py",
+  "script_sha256": "a111128adacf45a8267de32ad092b6a46244b16680edd00833503b054e4aae7e",
+  "results_sha256": "f99e8d1da7b72733da2dedc25113e4277559e9c6cb5135cd9414ab137fd3f1c5",
+  "all_state_events_equal": true,
+  "return_rax_equal_cases": [
+   {
+    "edx": 0,
+    "gain": true
+   }
+  ],
+  "return_rax_diff_cases": [
+   {
+    "edx": -5,
+    "gain": true,
+    "exe_rax": -5,
+    "port_rax": 0
+   },
+   {
+    "edx": -1,
+    "gain": true,
+    "exe_rax": -1,
+    "port_rax": 0
+   },
+   {
+    "edx": -5,
+    "gain": false,
+    "exe_rax": -5,
+    "port_rax": 0
+   }
+  ]
+ },
+ "exe_anchors": {
+  "script_sha256": "9625023dfe0a49db9c61280a484e1e7eb5b7fecc0515c952f6b5752f6737fb7d",
+  "json_sha256": "0af5274b696113ddacf3f65ccbe3ac685f4babcd14c87d2d7f5f5881eed7d065",
+  "finite_call": {
+   "bytes": "ff15b3a9ae01",
+   "rip_target_va": "0x1468f2910",
+   "iat_entry_at_target": {
+    "dll": "api-ms-win-crt-math-l1-1-0.dll",
+    "name": "_finite"
+   },
+   "matches_iat_0x1468f2910": true
+  },
+  "finite_iat_entry": {
+   "dll": "api-ms-win-crt-math-l1-1-0.dll",
+   "name": "_finite"
+  },
+  "fallback_constant_1f": {
+   "va": "0x146926338",
+   "bytes": "0000803f",
+   "f32": 1.0
+  },
+  "coin_zero_imm_at_0x144e128c6": {
+   "bytes": "41b801000000",
+   "disasm": [
+    {
+     "va": "0x144e128c6",
+     "bytes": "41b801000000",
+     "mnemonic": "mov",
+     "op_str": "r8d, 1"
+    }
+   ]
+  },
+  "set_coin_wrapper_imm_at_0x144e12810": {
+   "bytes": "41b001e9080000",
+   "disasm": [
+    {
+     "va": "0x144e12810",
+     "bytes": "41b001",
+     "mnemonic": "mov",
+     "op_str": "r8b, 1"
+    }
+   ]
+  },
+  "deck_special_cmp_at_0x144deceb6": {
+   "bytes": "807e48007403",
+   "disasm": [
+    {
+     "va": "0x144deceb6",
+     "bytes": "807e4800",
+     "mnemonic": "cmp",
+     "op_str": "byte ptr [rsi + 0x48], 0"
+    }
+   ]
+  }
+ },
+ "owner_evidence_reruns": {
+  "fix03_probe": {
+   "rerun_sha256": "47f5a95fdb3224faf703ce4799504a24762bfb8e628b78ccf73d8ebfbaed1756",
+   "checked_in_sha256": "f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125",
+   "parsed_json_equal": true,
+   "summary": {
+    "total": 201,
+    "match": 200,
+    "mismatch": 0,
+    "other": 1
+   }
+  },
+  "extra_m5_m6": {
+   "rerun_sha256": "86f21cdf0083f4d092794c1a5bb428a3123ff6e00988eb1e14e188a69961252f",
+   "checked_in_sha256": "1b5207ead82fece5129f26355ae609890540af3be6f6c6a2229898736c872de7",
+   "parsed_json_equal": true,
+   "summary": {
+    "total": 6,
+    "match": 6,
+    "mismatch": 0
+   }
+  },
+  "cpp_probe_fix03": {
+   "rerun_crlf_normalized_sha256": "3d9de655a5e7a7d8c99f3aaf8a4b64cbb7ebd4cc88dc4f3f600dbdcfdcde01ec",
+   "checked_in_sha256": "3d9de655a5e7a7d8c99f3aaf8a4b64cbb7ebd4cc88dc4f3f600dbdcfdcde01ec",
+   "normalized_equal": true
+  }
+ },
+ "p07_validate_exe": {
+  "output_file": "a58_p07_validate_exe_output.txt",
+  "output_sha256": "23f13281943ed13fe04daa305a44935842f5803412de2aa7ac1999541d11405b",
+  "output_text": "[data]     hashes 5/5 PASS\n[vectors]  476/476 PASS units=30\n[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS\n[constants] 111/111 PASS\n[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS\n           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000\nOVERALL PASS"
+ },
+ "python_gameplay_unittests": {
+  "output_file": "a58_py_unittest_gameplay.txt",
+  "output_sha256": "2e8b9797324f8fcd72f5dffd9b400e893c3df84cc5fdf6726bcbfaa943a431dd",
+  "summary": "Ran 543 tests: 3 failures all in test_p16_agent52_generated_data_literals (expects 6 src/gameplay/*.inc, repo has 7 incl. scoring_recovered_data.inc; test file and 7-file set identical at baseline fa616d3c -> pre-existing, unrelated to scoring); 2 skipped."
+ },
+ "ctest": {
+  "command": "ctest --test-dir work/build_a58_fix03 -R \"^gameplay\\.(scoring|scoring_recovered|p16_agent47_scoring_facade|p16_agent5_scoring_conformance|scoring_ui|scoring_ui_recovered|scoring_ui_p16_agent7_crosscheck|scoring_ui_p16_agent29)$\" --output-on-failure",
+  "result": "100% tests passed out of 8",
+  "passed": 8,
+  "failed": 0,
+  "total_time_real_s": 8.53,
+  "tests": [
+   "gameplay.scoring",
+   "gameplay.scoring_recovered",
+   "gameplay.p16_agent47_scoring_facade",
+   "gameplay.p16_agent5_scoring_conformance",
+   "gameplay.scoring_ui",
+   "gameplay.scoring_ui_recovered",
+   "gameplay.scoring_ui_p16_agent7_crosscheck",
+   "gameplay.scoring_ui_p16_agent29"
+  ],
+  "build": "cmake 4.5.0 -G Ninja -DCMAKE_CXX_COMPILER=g++ 15.2.0 -DDG_CXX_STANDARD=20 -DCMAKE_BUILD_TYPE=Release (source work/cand_fix03_a58 @ 8a4bf131)"
+ }
+}

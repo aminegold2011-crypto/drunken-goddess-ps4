@@ -1,0 +1,78 @@
+{
+ "agent": "agent-58",
+ "candidate": "8a4bf131",
+ "results": [
+  {
+   "edx": -5,
+   "gain": true,
+   "exe": {
+    "ret_rax": -5,
+    "coin": 0,
+    "flag": 0,
+    "sequence": []
+   },
+   "port": {
+    "ret_rax": 0,
+    "coin": 0,
+    "flag": 0,
+    "sequence": []
+   },
+   "state_events_equal": true,
+   "ret_equal": false
+  },
+  {
+   "edx": -1,
+   "gain": true,
+   "exe": {
+    "ret_rax": -1,
+    "coin": 0,
+    "flag": 0,
+    "sequence": []
+   },
+   "port": {
+    "ret_rax": 0,
+    "coin": 0,
+    "flag": 0,
+    "sequence": []
+   },
+   "state_events_equal": true,
+   "ret_equal": false
+  },
+  {
+   "edx": -5,
+   "gain": false,
+   "exe": {
+    "ret_rax": -5,
+    "coin": 0,
+    "flag": 0,
+    "sequence": []
+   },
+   "port": {
+    "ret_rax": 0,
+    "coin": 0,
+    "flag": 0,
+    "sequence": []
+   },
+   "state_events_equal": true,
+   "ret_equal": false
+  },
+  {
+   "edx": 0,
+   "gain": true,
+   "exe": {
+    "ret_rax": 0,
+    "coin": 0,
+    "flag": 0,
+    "sequence": []
+   },
+   "port": {
+    "ret_rax": 0,
+    "coin": 0,
+    "flag": 0,
+    "sequence": []
+   },
+   "state_events_equal": true,
+   "ret_equal": true
+  }
+ ]
+}

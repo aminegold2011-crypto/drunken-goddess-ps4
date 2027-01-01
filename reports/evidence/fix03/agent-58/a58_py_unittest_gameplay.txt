@@ -1,0 +1,32 @@
+EVIDENCE_OK anchors=22 property_records=13 vtable_slots=4 vectors=110 exe_checks=86 RESULT=PASS
+.............................................................................................................................................................................................................................................................................................................................................s.................................................................................................................................FF.F.....................s......................................................
+p15 agent-46 U24 probe OK: functions=27 picker_steps=15 handler_steps=8 clear_steps=7 predicate_call_sites=11 traces=8
+p15 agent-46 U24 probe OK: functions=27 picker_steps=15 handler_steps=8 clear_steps=7 predicate_call_sites=11 traces=8
+======================================================================
+FAIL: test_cli_json_is_canonical_and_deterministic (tests.gameplay.test_p16_agent52_generated_data_literals.TestLiteralAudit.test_cli_json_is_canonical_and_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a58\work\cand_fix03_a58\tests\gameplay\test_p16_agent52_generated_data_literals.py", line 267, in test_cli_json_is_canonical_and_deterministic
+    self.assertEqual(data["summary"]["files"], 6)
+AssertionError: 7 != 6
+
+======================================================================
+FAIL: test_cli_subprocess_check_passes (tests.gameplay.test_p16_agent52_generated_data_literals.TestLiteralAudit.test_cli_subprocess_check_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a58\work\cand_fix03_a58\tests\gameplay\test_p16_agent52_generated_data_literals.py", line 274, in test_cli_subprocess_check_passes
+    self.assertIn("PASS files=6", proc.stdout)
+AssertionError: 'PASS files=6' not found in 'PASS files=7 raw_literals=14 max_raw_literal=12017 max_line=12021 violations=0\n'
+
+======================================================================
+FAIL: test_repo_generated_gameplay_includes_pass (tests.gameplay.test_p16_agent52_generated_data_literals.TestLiteralAudit.test_repo_generated_gameplay_includes_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a58\work\cand_fix03_a58\tests\gameplay\test_p16_agent52_generated_data_literals.py", line 201, in test_repo_generated_gameplay_includes_pass
+    self.assertEqual(report["summary"]["files"], 6)
+AssertionError: 7 != 6
+
+----------------------------------------------------------------------
+Ran 543 tests in 191.195s
+
+FAILED (failures=3, skipped=2)
