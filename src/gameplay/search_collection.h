@@ -74,8 +74,22 @@ struct UnresolvedMechanic {
   std::vector<std::string_view> rule_ids;
 };
 
+// unresolved_mechanics() now lists only the slots that still carry an open
+// residual blocker. The full 21-slot U01-U21 ledger (evidence + residual +
+// status) stays available through resolved_mechanics() with stable ids.
 const std::vector<UnresolvedMechanic>& unresolved_mechanics();
 const UnresolvedMechanic* find_unresolved(std::string_view id);
+
+struct ResolvedMechanic {
+  std::string_view id;        // "U01"..."U21"
+  std::string_view title;
+  std::string_view status;    // "resolved" | "resolved_with_residual"
+  std::string_view evidence;  // recovered exe addresses / cooked data
+  std::string_view residual;  // remaining caveat/blocker or "None; ..."
+  std::vector<std::string_view> rule_ids;
+};
+const std::vector<ResolvedMechanic>& resolved_mechanics();
+const ResolvedMechanic* find_resolved(std::string_view id);
 
 // ---------------------------------------------------------------------------
 // Catalog types (generated from extracted DataAssets + b10 tables)
@@ -915,6 +929,18 @@ struct NativeChallengePlayer {
   int level = 0;
   int win_count = 0;
   int coins = 0;
+  // 0x144e12a30 SetLevelWinCount state: progress+0x26c current round,
+  // byte+0x1a0 record flag and byte+0x41a dirty/broadcast latch (0x144e0d290).
+  int current_round = 0;
+  bool level_win_record_1a0 = false;
+  bool dirty_41a = false;
+};
+struct NativeSetWinCountOutcome {
+  bool changed = false;      // false -> early return at 0x144e12a41
+  int win_count = 0;         // clamped value written (or existing when unchanged)
+  int current_round = 0;
+  bool level_win_record_1a0 = false; // post-call byte[player+0x1a0]
+  bool marked_dirty_41a = false;     // set +0x41a and broadcast +0xb0
 };
 // 0x144e0a690 GetSkipCost: pair scan, -1 when missing.
 int native_get_skip_cost(const NativeChallengeRecord& record, int rounds);
@@ -934,21 +960,89 @@ struct NativeAdvanceRoundsOutcome {
   int coins = 0;
   int win_count = 0;
   int level = 0;
+  int coins_before = 0;
+  bool broadcast_40_coins = false; // +0x40 {old,new} broadcast, only if changed
   int cleared_1dc = 0;
   int cleared_1e0 = 0;
   int touched_41a = 0;
+  bool set_win_count_changed = false;
+  bool level_win_record_1a0 = false;
+  bool broadcast_b0_41a = false; // +0xb0 byte broadcast from SetLevelWinCount/0x144e0d290
 };
+// 0x144e12a30 SetLevelWinCount: clamp negative to 0, early return (no writes,
+// no +0x1a0 update, no +0x41a/+0xb0) when unchanged, else write +0x274,
+// byte+0x1a0 = (current_round % 10 == 0) (signed magic 0x66666667), and if
+// byte+0x41a == 0 set it to 1 and broadcast +0xb0 byte 1.
+NativeSetWinCountOutcome native_set_level_win_count(NativeChallengePlayer& player,
+                                                    int new_win_count);
 // 0x144e13590 AdvanceChallengeRounds: inlines all CanAdvanceChallenge gates
 // (data, max_level>1, level==max_level, record, enabled, GetSkipCost(N)==cost_arg,
 // win+1>=1, N>0, cost>=0, coins>=cost, required_wins>0, (win+1)+N<=required_wins)
-// before mutating; on success deducts cost, adds N wins, clears +0x1dc/+0x1e0
-// and marks +0x41a=1. Rejects leave player untouched and set reason.
+// before mutating; on success deducts cost, broadcasts +0x40 {old,new} only
+// when coins changed, calls SetLevelWinCount(win+N), clears +0x1dc/+0x1e0 and
+// calls 0x144e0d290 (+0x41a=1, broadcast +0xb0 if latch was clear). Rejects
+// leave player untouched and set reason.
 NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
                                                             const NativeChallengeData* data,
                                                             int rounds, int cost_arg);
 // Map the generated DA_GameLevel_* catalog / SearchState onto the native view.
 NativeChallengeData make_native_challenge_data(const Catalog& catalog);
 NativeChallengePlayer make_native_challenge_player(const SearchState& state);
+
+// U05 RabbitHasMemo native scan 0x144e1a340 (wrapper 0x144d92640): entries
+// sm+0x200 / count sm+0x208, stride 0x20. A query key of 0 never matches
+// (0x144e1a375 test rdi, je next); otherwise entry+0x14 must equal the key and
+// byte[entry+0x1c]==0, yielding qword[entry+0x04] (the wrapper turns a zero
+// result into false).
+struct NativeRabbitMemoEntry {
+  int rabbit = 0;            // entry+0x14 resolved key
+  bool flag_1c = false;      // byte[entry+0x1c] != 0 rejects the entry
+  std::uint64_t value_4 = 0; // qword[entry+0x04] returned on match
+};
+std::optional<std::uint64_t> native_rabbit_has_memo(
+    const std::vector<NativeRabbitMemoEntry>& entries, int rabbit_key);
+
+// U11 SoulEnduresRecall 0x144d92950: HasKeyItem 0x144e2e7e0 (current key
+// array +0xc8/+0xd0) with FName KEY_GODDESS_FRAGMENT (0x147939960).
+bool native_soul_endures_recall(const std::vector<std::string_view>& current_keys);
+
+// U11 HasEscapeSpecialSoul 0x144d91a70: subsystem array +0x238/+0x240 stride
+// 0x28; empty array returns false (0x144d91b34). Every entry must resolve
+// (0x1414ae5b0), match class descriptor 0x144d063e0, carry a nonzero
+// qword[obj+0x34] key, and satisfy IsSoulAcquired 0x144e2ea20 (acquired map
+// find at +0x78; count > 0, negative counts treated as 0). All entries AND.
+struct NativeEscapeSpecialSoulEntry {
+  bool resolved = true;          // soft object resolved
+  bool class_ok = true;          // class 0x144d063e0 matched
+  std::uint64_t soul_key_34 = 0; // qword[obj+0x34]; 0 -> false
+};
+bool native_has_escape_special_soul(
+    const std::vector<NativeEscapeSpecialSoulEntry>& entries,
+    const std::map<std::uint64_t, int>& acquired_counts);
+
+// U19 NotifyFamDefeatedBySkillItem: wrapper 0x144d24ba0 -> 0x144e2f190.
+// item_id 0 returns false immediately (0x144e2f1a9-0x144e2f1b6); lazily
+// refreshes +0x370 via 0x144e29da0 when byte[this+0x3c0]==0 or stale vs
+// DemoBuild 0x144480680; scans TSet this+0x370 (element stride 0x18), skips
+// null object, qword[obj+0x80]==0 or unresolved weak object at obj+0x78
+// (0x144df29e0), matches dword[obj+0x34]==item_id, collects element[0] keys,
+// then calls GrantKeyItem 0x144e2e240 for every matched key in order
+// (no short-circuit; OR accumulate).
+struct NativeFamDefeatGrantEntry {
+  std::string_view key;      // element[0] key item id
+  bool obj_null = false;     // element object pointer null
+  bool soft_flag_80 = true;  // qword[obj+0x80] != 0
+  bool resolved = true;      // weak object resolved via 0x144df29e0
+  int resolved_item_id = 0;  // dword[obj+0x34] SkillItemID
+};
+struct NativeFamDefeatGrantOutcome {
+  bool result = false;
+  std::vector<std::string_view> matched;
+  std::vector<std::string_view> calls;
+};
+NativeFamDefeatGrantOutcome native_notify_fam_defeated_by_skill_item(
+    int item_id, const std::vector<NativeFamDefeatGrantEntry>& entries,
+    const std::function<bool(std::string_view)>& grant_fn);
 
 // ---------------------------------------------------------------------------
 // Script references / UI message tokens
@@ -1341,6 +1435,15 @@ struct KeyGrantResult {
 };
 KeyGrantResult grant_key_item(const Catalog& catalog, SearchState& state,
                               std::string_view key_item_id);
+
+// U11 state projections of the recovered predicates.
+bool soul_endures_recall(const SearchState& state);
+bool has_escape_special_soul(const Catalog& catalog, const SearchState& state);
+
+// U19 catalog projection: catalog key items with grant_on_fam_defeated_by_skill
+// == item_id are scanned like the native TSet and granted via grant_key_item.
+NativeFamDefeatGrantOutcome notify_fam_defeated_by_skill_item(
+    const Catalog& catalog, SearchState& state, int item_id);
 
 struct PassiveTotals {
   int alcohol_max_bonus = 0;
