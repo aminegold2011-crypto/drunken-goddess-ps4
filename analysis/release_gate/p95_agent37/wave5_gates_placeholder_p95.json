@@ -1,0 +1,35 @@
+{
+  "gates": [
+    {
+      "detail": "tools/qa/placeholder_scan.py exited 1: placeholder gate: FAIL",
+      "id": "placeholder-scan",
+      "problems": [
+        "...",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | {\"U16\", \"Unresolved Base FText placeholders\",",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | \"Bar glass label Base:c4ca4238a0b923820dcc509a6f75849b and BP_InteractObjectReward CDO action text are placeholders without text-table entries.\",",
+        "  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | \"Check original localization tables at runtime; supply clean-room fallback labels if placeholders are intentional.\",",
+        "  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | // advertised coins, replaceable through RuleHooks::challenge_advance.",
+        "  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room search-mode and collection",
+        "  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='unresolved_mechanics' | // unresolved_mechanics() and replaceable via RuleHooks).",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | std::string_view unresolved_glass_label; // Base FText placeholder token from b10",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | catalog.limitations = {\"BlueprintGeneratedClass Kismet bytecode was not disassembled; only class defaults, component defaults, function names, imports and the referenced Chobi script assets are extracted.\", \"CBS_Command_Comment nodes car...",
+        "  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // precedence with the existing ScoringHooks kept as overrides. Non-result",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // \"+28\" placeholder. `hooks.deck_bonus_result` / `hooks.format_signed_number`",
+        "  ERROR: --strict-stale is set; refresh the baseline",
+        "placeholder gate: FAIL"
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "profile": "custom",
+  "schema": "dgps4.wave5-ci.v1",
+  "status": "fail",
+  "summary": {
+    "failed": 1,
+    "passed": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "tool": "tools/ci/wave5_gates.py",
+  "tool_version": "1.0.0"
+}

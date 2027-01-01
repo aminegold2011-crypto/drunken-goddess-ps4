@@ -1,0 +1,11 @@
+p90 ratchet audit: PASS
+  findings: 554 -> 522 (delta -32)
+  gate diff: new=28 stale=60 config_match=True unexplained_new_rules=0
+  new findings by change kind:
+    rule_exists_other_path: 6
+    same_path_rule_changed_line: 22
+  GAME-CLEANROOM-MARKER: 23 -> 16 (-7)
+  GAME-HYPOTHESIS: 82 -> 64 (-18)
+  GAME-RULEHOOK: 264 -> 256 (-8)
+  STUB-PS4-BUILD-GNM-OFF: 8 -> 7 (-1)
+  STUB-RENDER-BACKEND: 14 -> 16 (+2)

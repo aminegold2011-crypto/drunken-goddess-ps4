@@ -1,0 +1,20 @@
+{
+  "gates": [
+    {
+      "detail": "tools/qa/placeholder_scan.py: placeholder gate: PASS",
+      "id": "placeholder-scan",
+      "status": "PASS"
+    }
+  ],
+  "profile": "custom",
+  "schema": "dgps4.wave5-ci.v1",
+  "status": "pass",
+  "summary": {
+    "failed": 0,
+    "passed": 1,
+    "skipped": 0,
+    "total": 1
+  },
+  "tool": "tools/ci/wave5_gates.py",
+  "tool_version": "1.0.0"
+}

@@ -1,0 +1,480 @@
+{
+  "after": {
+    "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+    "files_scanned": 659,
+    "findings": 522,
+    "path": "C:/dgps4-a37/work/a37/a37_p77_scan_p95.json",
+    "sha256": "d46bb8e34e675f3f773541ca46f3073a4a6694545c2af16d0a4bb1feab989edb"
+  },
+  "audit_ok": true,
+  "before": {
+    "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+    "files_scanned": 627,
+    "findings": 554,
+    "path": "analysis/placeholder_scan.json",
+    "sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a"
+  },
+  "config_match": true,
+  "new_by_change_kind": {
+    "rule_exists_other_path": 6,
+    "same_path_rule_changed_line": 22
+  },
+  "new_by_path": {
+    "scripts/ps4/ci/build-ps4-runtime.sh": 2,
+    "src/gameplay/main_game_session.cpp": 2,
+    "src/gameplay/main_game_session.h": 2,
+    "src/gameplay/scoring.cpp": 6,
+    "src/gameplay/scoring.h": 1,
+    "src/gameplay/search_collection.cpp": 6,
+    "src/gameplay/search_collection.h": 1,
+    "src/playthrough/playthrough.cpp": 1,
+    "src/render/ps4/gnm_scene3d_ps4.h": 1,
+    "src/render/ps4/ps4_scene3d_main.cpp": 1,
+    "src/scoring_ui/scoring_ui.h": 1,
+    "src/ui/real/real_screen_renderer.cpp": 1,
+    "src/ui/runtime/ui_extracted.cpp": 1,
+    "src/ui/runtime/ui_model.h": 1,
+    "src/ui/runtime/ui_parse.h": 1
+  },
+  "new_by_rule": {
+    "GAME-HYPOTHESIS": 3,
+    "GAME-RULEHOOK": 16,
+    "PH-GENERIC-PLACEHOLDER": 5,
+    "STUB-PS4-BUILD-GNM-OFF": 2,
+    "STUB-RENDER-BACKEND": 2
+  },
+  "new_count": 28,
+  "new_findings": [
+    {
+      "category": "hypothesis",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 3,
+      "line_hash": "0886f02410975024",
+      "match": "hypotheses",
+      "path": "src/gameplay/main_game_session.cpp",
+      "path_in_before": true,
+      "rule": "GAME-HYPOTHESIS",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// scoring defaults with p07 recovered runtime and keeps remaining hypotheses"
+    },
+    {
+      "category": "hypothesis",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 23,
+      "line_hash": "47ad9f8360e42b90",
+      "match": "hypotheses",
+      "path": "src/gameplay/main_game_session.h",
+      "path_in_before": true,
+      "rule": "GAME-HYPOTHESIS",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// remaining hypotheses are: T06 player_glass_reselect, T08 both_glass_selected"
+    },
+    {
+      "category": "hypothesis",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 18,
+      "line_hash": "b3ac8491649e79d0",
+      "match": "Confidence::Low",
+      "path": "src/gameplay/scoring.h",
+      "path_in_before": true,
+      "rule": "GAME-HYPOTHESIS",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// * Confidence::Low/Blocked - explicit hook override signalling that a"
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 4,
+      "line_hash": "5c77c8c2c2afa4c2",
+      "match": "SessionPolicies",
+      "path": "src/gameplay/main_game_session.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// behind explicit SessionPolicies; see main_game_session.h)."
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 21,
+      "line_hash": "81de9d003e4ef759",
+      "match": "SessionPolicies",
+      "path": "src/gameplay/main_game_session.h",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// * Remaining policy-gated branches are isolated behind SessionPolicies or a"
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 762,
+      "line_hash": "023e0abda7092ca3",
+      "match": "ScoringHooks",
+      "path": "src/gameplay/scoring.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "\"CoinAnimator implements the recovered clamp and End state; ScoringHooks::coin_tick overrides.\","
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 751,
+      "line_hash": "2c992c22a58df701",
+      "match": "ScoringHooks",
+      "path": "src/gameplay/scoring.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "\"Default uses recovered evaluate_overkill and overkill-widget Tick state machine; ScoringHooks overrides remain available.\","
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 787,
+      "line_hash": "47e3451445c344af",
+      "match": "ScoringHooks",
+      "path": "src/gameplay/scoring.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "\"Default uses recovered trick_rank_thresholds/evaluate_trick_rank; ScoringHooks overrides remain.\","
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 9,
+      "line_hash": "b66fa01b34b2bf4b",
+      "match": "ScoringHooks",
+      "path": "src/gameplay/scoring.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// board play rate. Explicit ScoringHooks overrides still take precedence."
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 756,
+      "line_hash": "cabb93f0f6cd4ec9",
+      "match": "ScoringHooks",
+      "path": "src/gameplay/scoring.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "\"Catalog records recovered defaults and declared fields; ScoringHooks::hard_modifier_value supplies overrides.\","
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 22,
+      "line_hash": "e0b94be3f7b795d2",
+      "match": "unresolved_mechanics",
+      "path": "src/gameplay/scoring.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// unresolved_mechanics() with their remaining captures."
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 2854,
+      "line_hash": "140f58ca6f26d201",
+      "match": "RuleHooks",
+      "path": "src/gameplay/search_collection.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// GetSkipCost(N) == costArg and performs the mutation. RuleHooks::"
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 491,
+      "line_hash": "8560c2ec76e16930",
+      "match": "RuleHooks",
+      "path": "src/gameplay/search_collection.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "\"Caller supplies trace_hit/occluded/side_ok/front_ok per candidate; RuleHooks::front_facing_ok replaces the facing rule; catalog carries the serialized 5-task order and filter flags.\","
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 502,
+      "line_hash": "8b9f27247f987891",
+      "match": "RuleHooks",
+      "path": "src/gameplay/search_collection.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "\"Residual documented native side effect: SetLevelWinCount also writes record+0x1a0 = (CurrentRound % 10 == 0) and broadcasts progress+0x40 {old,new coins}/+0xb0; this module tracks coins/level_win_count/challenge_rounds_advanced only. Ru..."
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 501,
+      "line_hash": "b038bc670b2f0f0c",
+      "match": "RuleHooks",
+      "path": "src/gameplay/search_collection.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "\"native_get_skip_cost/native_challenge_lookup_cost/native_can_advance_challenge/native_advance_challenge_rounds implement the recovered native logic; native_advance_challenge_rounds enforces every inline gate with explicit reasons and le..."
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 456,
+      "line_hash": "fac70db09b37ab7a",
+      "match": "RuleHooks",
+      "path": "src/gameplay/search_collection.cpp",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "\"native_can_resume_from_save implements the save predicate; SearchState carries search_active/suspended_search/search_resumed and continue_search/start_search flow outcomes with RuleHooks::can_resume_search override. Persistence counterp..."
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 27,
+      "line_hash": "2d8a846489e84723",
+      "match": "unresolved_mechanics",
+      "path": "src/gameplay/search_collection.h",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// (unresolved_mechanics()) and replaceable via RuleHooks."
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "rule_exists_other_path",
+      "line": 470,
+      "line_hash": "4c8b148b4fa0baba",
+      "match": "ScoringHooks",
+      "path": "src/playthrough/playthrough.cpp",
+      "path_in_before": false,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "const scoring::ScoringHooks default_scoring_hooks;"
+    },
+    {
+      "category": "clean-room-rulehook",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 14,
+      "line_hash": "c4f4f5ba9d864da6",
+      "match": "ScoringHooks",
+      "path": "src/scoring_ui/scoring_ui.h",
+      "path_in_before": true,
+      "rule": "GAME-RULEHOOK",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// precedence with the existing ScoringHooks kept as overrides. Scoring"
+    },
+    {
+      "category": "placeholder",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 529,
+      "line_hash": "a481240f28f16d07",
+      "match": "placeholder",
+      "path": "src/gameplay/search_collection.cpp",
+      "path_in_before": true,
+      "rule": "PH-GENERIC-PLACEHOLDER",
+      "rule_in_before": true,
+      "severity": "medium",
+      "text": "{\"U16\", \"Base FText placeholders resolved\","
+    },
+    {
+      "category": "placeholder",
+      "change_kind": "rule_exists_other_path",
+      "line": 559,
+      "line_hash": "8834931c67fcd0c4",
+      "match": "placeholder",
+      "path": "src/ui/real/real_screen_renderer.cpp",
+      "path_in_before": false,
+      "rule": "PH-GENERIC-PLACEHOLDER",
+      "rule_in_before": true,
+      "severity": "medium",
+      "text": "// colors only; the magenta template placeholder is ignored)."
+    },
+    {
+      "category": "placeholder",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 1155,
+      "line_hash": "df6ab6369140005a",
+      "match": "placeholder",
+      "path": "src/ui/runtime/ui_extracted.cpp",
+      "path_in_before": true,
+      "rule": "PH-GENERIC-PLACEHOLDER",
+      "rule_in_before": true,
+      "severity": "medium",
+      "text": "// magenta UseColor_Foreground placeholder, which parsing ignores)."
+    },
+    {
+      "category": "placeholder",
+      "change_kind": "rule_exists_other_path",
+      "line": 96,
+      "line_hash": "1203267ecde99225",
+      "match": "placeholder",
+      "path": "src/ui/runtime/ui_model.h",
+      "path_in_before": false,
+      "rule": "PH-GENERIC-PLACEHOLDER",
+      "rule_in_before": true,
+      "severity": "medium",
+      "text": "// placeholder is not a real color)."
+    },
+    {
+      "category": "placeholder",
+      "change_kind": "rule_exists_other_path",
+      "line": 36,
+      "line_hash": "38f66530cd2ad5a4",
+      "match": "placeholder",
+      "path": "src/ui/runtime/ui_parse.h",
+      "path_in_before": false,
+      "rule": "PH-GENERIC-PLACEHOLDER",
+      "rule_in_before": true,
+      "severity": "medium",
+      "text": "// (ESlateColorStylingMode::UseColor_Specified). Template placeholders using"
+    },
+    {
+      "category": "renderer-stub",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 201,
+      "line_hash": "3a2ea01e13f69c12",
+      "match": "nullptr GCM hook",
+      "path": "scripts/ps4/ci/build-ps4-runtime.sh",
+      "path_in_before": true,
+      "rule": "STUB-PS4-BUILD-GNM-OFF",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "log \"GNM renderer disabled (DG_RENDER_PS4_GNM=OFF): using nullptr GCM hook stub\""
+    },
+    {
+      "category": "renderer-stub",
+      "change_kind": "same_path_rule_changed_line",
+      "line": 242,
+      "line_hash": "f7f49fc6f52e4938",
+      "match": "nullptr GCM hook",
+      "path": "scripts/ps4/ci/build-ps4-runtime.sh",
+      "path_in_before": true,
+      "rule": "STUB-PS4-BUILD-GNM-OFF",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "# the nullptr GCM hook stub for diagnostics."
+    },
+    {
+      "category": "renderer-stub",
+      "change_kind": "rule_exists_other_path",
+      "line": 14,
+      "line_hash": "5d32965e9b8dc79d",
+      "match": "stub",
+      "path": "src/render/ps4/gnm_scene3d_ps4.h",
+      "path_in_before": false,
+      "rule": "STUB-RENDER-BACKEND",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// Host builds (without DG_PS4_GNM) compile a nullptr stub factory so the"
+    },
+    {
+      "category": "renderer-stub",
+      "change_kind": "rule_exists_other_path",
+      "line": 12,
+      "line_hash": "d35c3e766c4469df",
+      "match": "stub",
+      "path": "src/render/ps4/ps4_scene3d_main.cpp",
+      "path_in_before": false,
+      "rule": "STUB-RENDER-BACKEND",
+      "rule_in_before": true,
+      "severity": "high",
+      "text": "// On a host build createGnmScene3DSink() resolves to the nullptr stub and the"
+    }
+  ],
+  "per_rule": {
+    "CLAIM-UNVERIFIED": {
+      "after": 18,
+      "before": 18,
+      "delta": 0
+    },
+    "GAME-CLEANROOM-MARKER": {
+      "after": 16,
+      "before": 23,
+      "delta": -7
+    },
+    "GAME-DIAGNOSTIC-CONTINUE": {
+      "after": 41,
+      "before": 41,
+      "delta": 0
+    },
+    "GAME-HYPOTHESIS": {
+      "after": 64,
+      "before": 82,
+      "delta": -18
+    },
+    "GAME-RULEHOOK": {
+      "after": 256,
+      "before": 264,
+      "delta": -8
+    },
+    "PH-GENERIC-PLACEHOLDER": {
+      "after": 19,
+      "before": 19,
+      "delta": 0
+    },
+    "PH-HASHED-BLOCK": {
+      "after": 2,
+      "before": 2,
+      "delta": 0
+    },
+    "PH-PLACEHOLDER-STATE": {
+      "after": 81,
+      "before": 81,
+      "delta": 0
+    },
+    "STUB-BLACK-FRAME-SHELL": {
+      "after": 1,
+      "before": 1,
+      "delta": 0
+    },
+    "STUB-DECODE-HOOK": {
+      "after": 1,
+      "before": 1,
+      "delta": 0
+    },
+    "STUB-PS4-BUILD-GNM-OFF": {
+      "after": 7,
+      "before": 8,
+      "delta": -1
+    },
+    "STUB-RENDER-BACKEND": {
+      "after": 16,
+      "before": 14,
+      "delta": 2
+    }
+  },
+  "schema": "dgps4.p90-ratchet-audit.v1",
+  "stale_count": 60,
+  "tool": "tools/qa/p90_ratchet_audit.py",
+  "total_delta": -32,
+  "unexplained_new_rules": []
+}

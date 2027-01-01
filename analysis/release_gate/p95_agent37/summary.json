@@ -1,0 +1,88 @@
+{
+  "schema": "dgps4.p95.agent37.verification/1",
+  "generated_utc": "2027-01-01T00:20:00Z",
+  "agent": "agent-37",
+  "role": "helper",
+  "task": "p95",
+  "scope": "independent strict/no-placeholder scanner + p77 ratchet + p90 UI/runtime test verification on latest p95 candidate and p90 head",
+  "candidate": {
+    "branch": "origin/agent-2/p95",
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "worktree": "work/a37/wt-a900566a"
+  },
+  "p90_head": {
+    "commit": "9837ec6aebc9847e5bef7eec8932bd9e929dd85a",
+    "worktree": "work/a37/wt-p90-9837ec6a",
+    "ancestor_of_candidate": true
+  },
+  "p90_commits_in_candidate_ancestry": [
+    "8b606fed",
+    "9667c8c3",
+    "ca30da08",
+    "6fe4e857",
+    "9837ec6a"
+  ],
+  "protected_files_sha256": {
+    "tools/ci/check_wave5_no_placeholders.py": "910d193ea77498c2a10c1d87b32fdb544f3e083b6df2ea240d56787a6f376d8a",
+    "tools/qa/placeholder_scan.py": "ef735d88b310ffc385987327076b24016321238b465d5dbb959ef270cb6ee012",
+    "analysis/ps4/wave5_no_placeholder_baseline.json": "751b4b22665b6e600cd5a62385cd2d118f2a73d2f2217756bcf2de70c08a1419",
+    "analysis/placeholder_scan.json@p90_head_and_candidate": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a",
+    "analysis/placeholder_scan.json@p95base_44401792": "2118ddf349e6cf4e31ab351165406d51511bcea89c28b81afb2b1d4d7cc45214"
+  },
+  "strict_scanner": {
+    "command": "python tools/ci/check_wave5_no_placeholders.py --root . --strict --json-out <file>",
+    "p85_df88f5dd": {"status": "FAIL", "blockers": 44, "warnings": 41, "findings": 85, "rules_triggered": 10, "files_scanned": 213, "exit": 1, "rerun_matches_committed_p90_evidence": true},
+    "p95base_44401792": {"status": "FAIL", "blockers": 45, "warnings": 36, "findings": 81, "rules_triggered": 10, "files_scanned": 273, "exit": 1, "rerun_matches_committed_p90_evidence": true},
+    "p90_9837ec6a": {"status": "PASS", "blockers": 0, "warnings": 0, "findings": 0, "rules_triggered": 0, "files_scanned": 273, "exit": 0, "rerun_byte_identical_to_committed_strict_after": true},
+    "p95_a900566a": {"status": "PASS", "blockers": 0, "warnings": 0, "findings": 0, "rules_triggered": 0, "files_scanned": 290, "exit": 0}
+  },
+  "p77_ratchet": {
+    "tool": "tools/qa/placeholder_scan.py --root . --gate --strict-stale",
+    "baseline_sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a",
+    "config_sha256": "117014065a6779ae8b27f00a111c41b72c79ed67fdb01d94570413649597320e",
+    "p90_9837ec6a": {"passed": true, "exit": 0, "baseline_findings": 554, "current_findings": 554, "new": 0, "stale": 0, "config_match": true},
+    "p95_a900566a": {
+      "passed": false,
+      "exit": 1,
+      "baseline_findings": 554,
+      "current_findings": 522,
+      "files_scanned": 659,
+      "suppressed_benign": 136,
+      "new": 28,
+      "stale": 60,
+      "config_match": true,
+      "new_by_rule": {"GAME-RULEHOOK": 16, "PH-GENERIC-PLACEHOLDER": 5, "GAME-HYPOTHESIS": 3, "STUB-PS4-BUILD-GNM-OFF": 2, "STUB-RENDER-BACKEND": 2},
+      "stale_by_rule": {"GAME-RULEHOOK": 24, "GAME-HYPOTHESIS": 21, "GAME-CLEANROOM-MARKER": 7, "PH-GENERIC-PLACEHOLDER": 5, "STUB-PS4-BUILD-GNM-OFF": 3},
+      "new_files_all_changed_after_p90": true,
+      "new_file_count": 15,
+      "diff_files_p90_to_candidate": 297
+    },
+    "ratchet_audit_tool": "tools/qa/p90_ratchet_audit.py --before analysis/placeholder_scan.json --after <fresh scan>",
+    "ratchet_audit_p95": {"result": "PASS", "exit": 0, "before": 554, "after": 522, "delta": -32, "new": 28, "stale": 60, "unexplained_new_rules": 0, "new_classification": {"same_path_rule_changed_line": 22, "rule_exists_other_path": 6}}
+  },
+  "host_build_and_tests": {
+    "compiler": "g++ (MinGW-w64) 14.2.0, CMake 3.31.6, Ninja, Release",
+    "p90_9837ec6a": {"build_exit": 0, "ctest": "184/184 passed, 0 failed", "dg_ui_tests": "114/114", "dg_scoring_ui_tests": "11/11", "dg_runtime_app_tests": "26/26", "drunken_goddess_exit": 0, "runtime_session": "ticks=120 final_state=boot_logo framebuffer_sha256=6eb8a5a28bfc265cae18371d38f0da40d99625dd6ed813846a555ab74aaa28ba"},
+    "p95_a900566a": {"build_exit": 0, "ctest": "197/197 passed, 0 failed", "dg_ui_tests": "122/122", "dg_scoring_ui_tests": "11/11", "dg_runtime_app_tests": "26/26", "dg_settings_ui_tests": "15/15", "dg_ps4_app_tests": "all checks passed", "dg_ps4_window_fallback_tests": "46 checks, 0 failures", "dg_ps4_runtime_real_flow_tests": "all checks passed", "dg_ps4_gnm_tests": "497 checks, 0 failures", "drunken_goddess_exit": 0, "runtime_session": "ticks=120 final_state=boot_logo framebuffer_sha256=6eb8a5a28bfc265cae18371d38f0da40d99625dd6ed813846a555ab74aaa28ba"}
+  },
+  "scanner_unit_tests": {
+    "tools.ci.test_wave5_no_placeholders": "10/10 OK",
+    "tools.qa.test_placeholder_scan": "35/35 OK",
+    "tools.ci.test_wave5_gates": "61 tests: 1 failed (test_real_repo_full_profile_passes), 12 skipped (PyYAML not installed); candidate full profile fails placeholder-scan (stale baseline) + artifact-budget; p90 head fails artifact-budget only"
+  },
+  "wave5_gates_full_profile_p95_a900566a": {
+    "command": "python tools/ci/wave5_gates.py run --root . --profile full",
+    "exit": 1,
+    "summary": {"total": 6, "passed": 3, "failed": 2, "skipped": 1},
+    "failed_gates": ["placeholder-scan (p77 baseline stale on merged candidate)", "artifact-budget (pre-existing: analysis/ 668 files/161.48 MiB over 400 files/120 MiB; also fails on p90 head)"],
+    "skipped_gates": ["workflow-policy (PyYAML not installed)"]
+  },
+  "final_gate_context_p95_a900566a": {
+    "release_gate": {"command": "python tools/ps4/release_gate/release_gate.py --root . --evidence-dir analysis/release_gate/final --json-out <file> --tree-label agent-2/p95@a900566a", "exit": 2, "verdict": "BLOCKED", "blockers": 15, "committed_evidence_bundle_origin": "p85 df88f5dd (stale vs a900566a)", "committed_final_verdict_tree_head": "df88f5dd0d5d06f03e421d0278679261cf76d727", "component_statuses": {"evidence_integrity": "PASS", "host_build_tests": "PASS", "release_artifacts": "BLOCKED", "parity_original": "BLOCKED", "no_placeholder": "FAIL", "device_evaluator_machinery": "PASS", "signoff_truth": "PASS", "release_pipeline": "PASS", "p28_runtime": "BLOCKED", "p29_device_markers": "PASS", "p30_release": "BLOCKED", "p31_hardware_attempt": "PASS", "p34_performance": "PASS", "docs_claims": "BLOCKED"}},
+    "release_truth_gate": {"command": "python tools/ci/release_truth_gate.py --root . --tree-label agent-2/p95@a900566a --out <file> --quiet", "exit": 3, "status": "pending", "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off", "truth_errors": 0, "static_marker_all_full": true, "static_marker_all_covered": true},
+    "verify_p30_release": {"command": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out <file>", "mode": "reference", "exit": 0, "checks": "37/37 PASS", "note": "reference metadata only, not final single-file PKG"},
+    "p93_final_single_file_pkg": {"verified_live": false, "note": "Final single-file v2.1 PKG not verified/live in repo evidence at 2027-01-01T00:11Z; chat reports rebuilt fixed ELF F5F288ED on agent-30 pending new PKG build/upload (peer-reported, not independently verified by agent-37)"},
+    "gofile_interim_crash": {"package": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg", "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191", "bytes": 2783248384, "root_cause_peer_reported": "3 missing boot-required /app0 files (blueprint_probe.json, extracted/event_scripts/title.json, video_inventory.json) + stale manifest + old ELF; fixed only in rebuilt final v2.1 candidate, not yet independently verified by this helper"}
+  },
+  "truthful_verdict": "BLOCKED (release gate exit 2; p90 strict 0 findings holds on candidate a900566a, but p77 placeholder gate FAILS on candidate due to stale 554-finding baseline: 28 new/60 stale; final p93 single-file PKG crash-fix evidence not yet verified; 0/12 console gates PASS)"
+}

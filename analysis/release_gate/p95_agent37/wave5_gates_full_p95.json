@@ -1,0 +1,82 @@
+{
+  "gates": [
+    {
+      "detail": "fallback evidence contract: ledgers=0 claims=0 reports=59 citations=0 problems=0 (tools/rev/validate_evidence.py not present yet)",
+      "id": "evidence",
+      "status": "PASS"
+    },
+    {
+      "detail": "tools/qa/placeholder_scan.py exited 1: placeholder gate: FAIL",
+      "id": "placeholder-scan",
+      "problems": [
+        "...",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | {\"U16\", \"Unresolved Base FText placeholders\",",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | \"Bar glass label Base:c4ca4238a0b923820dcc509a6f75849b and BP_InteractObjectReward CDO action text are placeholders without text-table entries.\",",
+        "  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | \"Check original localization tables at runtime; supply clean-room fallback labels if placeholders are intentional.\",",
+        "  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | // advertised coins, replaceable through RuleHooks::challenge_advance.",
+        "  STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room search-mode and collection",
+        "  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='unresolved_mechanics' | // unresolved_mechanics() and replaceable via RuleHooks).",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | std::string_view unresolved_glass_label; // Base FText placeholder token from b10",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | catalog.limitations = {\"BlueprintGeneratedClass Kismet bytecode was not disassembled; only class defaults, component defaults, function names, imports and the referenced Chobi script assets are extracted.\", \"CBS_Command_Comment nodes car...",
+        "  STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // precedence with the existing ScoringHooks kept as overrides. Non-result",
+        "  STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // \"+28\" placeholder. `hooks.deck_bonus_result` / `hooks.format_signed_number`",
+        "  ERROR: --strict-stale is set; refresh the baseline",
+        "placeholder gate: FAIL"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "detail": "2 probe(s) passed: p14-parity-gate=entries: total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={'original': 3, 'synthetic': 6}; b20-token-evidence=B20_VERIFICATION: OK tokens=39 required=17 not_required=22 unknown=0 artifacts_skipped mappings_evidence=11 checks=1141 errors=0",
+      "id": "deterministic-probes",
+      "status": "PASS"
+    },
+    {
+      "detail": "reachable CMakeLists dirs=55; src modules wired=27/27; tests modules wired=24/24; inventory=22 modules/132 tests",
+      "id": "host-modules",
+      "status": "PASS"
+    },
+    {
+      "detail": "analysis: 668 files, 161.48 MiB total, max 4.66 MiB (analysis/gameplay/event_scripts.json) within 400 files/120 MiB/5 MiB; wave5 artifacts: 160 files, 44882672 B, max 4610601 B within 2 MiB/file",
+      "id": "artifact-budget",
+      "problems": [
+        "analysis/ has 668 files, exceeding budget 400",
+        "analysis/ totals 169322255 B, exceeding budget 125829120 B",
+        "analysis/rev/av_cue_functions.json: 4610601 B exceeds wave-5 artifact per-file budget 2097152 B (2 MiB)",
+        "analysis/rev/captures/p49/boot_title/shots/001_01_lang_select.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'",
+        "analysis/rev/captures/p49/boot_title/shots/001_01_lang_select.png.sha256: non-compact/unsupported wave-5 artifact suffix '.sha256'",
+        "analysis/rev/captures/p49/boot_title/shots/002_02_lang_select_confirm_hover.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'",
+        "analysis/rev/captures/p49/boot_title/shots/002_02_lang_select_confirm_hover.png.sha256: non-compact/unsupported wave-5 artifact suffix '.sha256'",
+        "analysis/rev/captures/p49/boot_title/shots/003_03_legal_notice.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'",
+        "analysis/rev/captures/p49/boot_title/shots/003_03_legal_notice.png.sha256: non-compact/unsupported wave-5 artifact suffix '.sha256'",
+        "analysis/rev/captures/p49/boot_title/shots/004_04_splash_alliance.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'",
+        "analysis/rev/captures/p49/boot_title/shots/004_04_splash_alliance.png.sha256: non-compact/unsupported wave-5 artifact suffix '.sha256'",
+        "analysis/rev/captures/p49/boot_title/shots/005_04b_boot_video_card.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'",
+        "analysis/rev/captures/p49/boot_title/shots/005_04b_boot_video_card.png.sha256: non-compact/unsupported wave-5 artifact suffix '.sha256'",
+        "analysis/rev/captures/p49/boot_title/shots/006_05_title.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'",
+        "analysis/rev/captures/p49/boot_title/shots/006_05_title.png.sha256: non-compact/unsupported wave-5 artifact suffix '.sha256'",
+        "analysis/rev/captures/p49/boot_title/shots/007_06_settings_general.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'",
+        "analysis/rev/captures/p49/boot_title/shots/007_06_settings_general.png.sha256: non-compact/unsupported wave-5 artifact suffix '.sha256'",
+        "analysis/rev/captures/p49/boot_title/shots/008_07_settings_sound.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'",
+        "analysis/rev/captures/p49/boot_title/shots/008_07_settings_sound.png.sha256: non-compact/unsupported wave-5 artifact suffix '.sha256'",
+        "analysis/rev/captures/p49/boot_title/shots/009_08_settings_language.png.b64: non-compact/unsupported wave-5 artifact suffix '.b64'"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "detail": "PyYAML not installed (CI installs pyyaml==6.0.2 in the wave5 job); cannot parse workflow YAML",
+      "id": "workflow-policy",
+      "status": "SKIP"
+    }
+  ],
+  "profile": "full",
+  "schema": "dgps4.wave5-ci.v1",
+  "status": "fail",
+  "summary": {
+    "failed": 2,
+    "passed": 3,
+    "skipped": 1,
+    "total": 6
+  },
+  "tool": "tools/ci/wave5_gates.py",
+  "tool_version": "1.0.0"
+}
