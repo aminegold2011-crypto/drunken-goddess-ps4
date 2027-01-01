@@ -1,0 +1,23 @@
+test_a1b86d9f_passes (__main__.RealEvidenceTests.test_a1b86d9f_passes) ... ok
+test_a44_eboot_and_create_fself_repro (__main__.RealEvidenceTests.test_a44_eboot_and_create_fself_repro) ... ok
+test_a50_bad_eboot_fails (__main__.RealEvidenceTests.test_a50_bad_eboot_fails) ... ok
+test_be81fbd2_fails_shader_dir_checks (__main__.RealEvidenceTests.test_be81fbd2_fails_shader_dir_checks) ... ok
+test_real_a50_manifest_1251bc9d_accepted_semantics (__main__.RealEvidenceTests.test_real_a50_manifest_1251bc9d_accepted_semantics) ... ok
+test_real_boot_pins_and_manifests_canonical (__main__.RealEvidenceTests.test_real_boot_pins_and_manifests_canonical) ... ok
+test_shader_manifest_8cfd506e_from_real_shaders (__main__.RealEvidenceTests.test_shader_manifest_8cfd506e_from_real_shaders) ... ok
+test_forbidden_elf_prefix_rejected (__main__.SyntheticTests.test_forbidden_elf_prefix_rejected) ... ok
+test_listentries_parser (__main__.SyntheticTests.test_listentries_parser) ... ok
+test_self_rejects_elf_mismatch (__main__.SyntheticTests.test_self_rejects_elf_mismatch) ... ok
+test_sfo_parser (__main__.SyntheticTests.test_sfo_parser) ... ok
+test_shader_manifest_regeneration_deterministic (__main__.SyntheticTests.test_shader_manifest_regeneration_deterministic) ... ok
+test_shader_token_scan_clean_and_mangled (__main__.SyntheticTests.test_shader_token_scan_clean_and_mangled) ... ok
+test_shader_validation_and_crc (__main__.SyntheticTests.test_shader_validation_and_crc) ... ok
+test_synthetic_bad_elf_fails_all_shader_checks (__main__.SyntheticTests.test_synthetic_bad_elf_fails_all_shader_checks) ... ok
+test_synthetic_bad_self_fails (__main__.SyntheticTests.test_synthetic_bad_self_fails) ... ok
+test_synthetic_good_elf_passes (__main__.SyntheticTests.test_synthetic_good_elf_passes) ... ok
+test_synthetic_good_self_passes_and_reproduces_elf_match (__main__.SyntheticTests.test_synthetic_good_self_passes_and_reproduces_elf_match) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.528s
+
+OK

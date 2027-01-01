@@ -1,0 +1,225 @@
+{
+  "schema": "dgps4.p93.agent54.original-game-comparison/v1",
+  "task": "p93",
+  "agent": 54,
+  "generated_utc": "2027-01-01T00:55:12Z",
+  "original_root": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+  "original_files": {
+    "Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    "Content/Paks/global.ucas": {
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+    },
+    "Content/Paks/global.utoc": {
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    }
+  },
+  "repo_pins": {
+    "sha256": {
+      "video_inventory": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "extracted_manifest": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+      "audio_inventory": "18f9f21803b02af684bde6727481765a1e78bc4a3a76a4ef891dc1f71459210a",
+      "b20_token_evidence": "480c18595804c121ba218264532734be4fbf37cb9cbec54af9c7d78f1f9e1883"
+    }
+  },
+  "manifest_comparison": {
+    "manifest_path": "C:\\dgps4-a54\\work\\p93_agent54\\pkg_extract_c1d9a22a\\uroot\\movies\\prepared_movies_manifest.json",
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "manifest_bytes": 292017,
+    "videos": 85,
+    "verified_inline_data_headers": 85,
+    "verified_payloads": 85,
+    "verified_payload_bytes": 484012981,
+    "per_category": {
+      "Event": 14,
+      "Fam": 54,
+      "Logo": 3,
+      "Player": 14
+    },
+    "mismatches": {
+      "input": [],
+      "category": [],
+      "payload": []
+    }
+  },
+  "checks": [
+    {
+      "group": "original",
+      "name": "original.file.Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "ok": true,
+      "detail": "bytes=151393064 (want 151393064) sha=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (want 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082)"
+    },
+    {
+      "group": "original",
+      "name": "original.file.Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "ok": true,
+      "detail": "bytes=592471391 (want 592471391) sha=5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb (want 5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb)"
+    },
+    {
+      "group": "original",
+      "name": "original.file.Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "ok": true,
+      "detail": "bytes=390163568 (want 390163568) sha=03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b (want 03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b)"
+    },
+    {
+      "group": "original",
+      "name": "original.file.Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "ok": true,
+      "detail": "bytes=849459 (want 849459) sha=6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0 (want 6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0)"
+    },
+    {
+      "group": "original",
+      "name": "original.file.Content/Paks/global.ucas",
+      "ok": true,
+      "detail": "bytes=3485872 (want 3485872) sha=40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412 (want 40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412)"
+    },
+    {
+      "group": "original",
+      "name": "original.file.Content/Paks/global.utoc",
+      "ok": true,
+      "detail": "bytes=842 (want 842) sha=df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada (want df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "repo.video_inventory.sha_pinned",
+      "ok": true,
+      "detail": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    {
+      "group": "repo_pins",
+      "name": "repo.extracted_manifest.sha_pinned",
+      "ok": true,
+      "detail": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+    },
+    {
+      "group": "repo_pins",
+      "name": "repo.video_inventory.pak_pin",
+      "ok": true,
+      "detail": "592471391 5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    {
+      "group": "repo_pins",
+      "name": "repo.audio_inventory.containers_pin",
+      "ok": true,
+      "detail": "main/global pak+ucas+utoc hashes match pinned original files"
+    },
+    {
+      "group": "repo_pins",
+      "name": "repo.b20_token_evidence.exe_pin",
+      "ok": true,
+      "detail": "b20 original_artifacts.exe_sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "group": "repo_pins",
+      "name": "repo.extracted_manifest.ucas_pin",
+      "ok": true,
+      "detail": "{'file': 'PUKEY_GODDESS_SHOT_TRICK-Windows.ucas', 'path': 'C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas', 'bytes': 390163568, 'sha256': '03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b'}"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.sha_canonical_370f53cf",
+      "ok": true,
+      "detail": "sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f bytes=292017 path=C:\\dgps4-a54\\work\\p93_agent54\\pkg_extract_c1d9a22a\\uroot\\movies\\prepared_movies_manifest.json"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.85_videos",
+      "ok": true,
+      "detail": "videos=85"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.source_manifest_pin",
+      "ok": true,
+      "detail": "source_manifest=5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b videos=85"
+    },
+    {
+      "group": "original_inventory",
+      "name": "inventory.85_movies_in_pak",
+      "ok": true,
+      "detail": "count=85 all_mp4=True ext={'.mp4': 85}"
+    },
+    {
+      "group": "original_inventory",
+      "name": "inventory.total_bytes_484012981",
+      "ok": true,
+      "detail": "total_bytes=484012981"
+    },
+    {
+      "group": "original_inventory",
+      "name": "inventory.categories",
+      "ok": true,
+      "detail": "by_category={'Event': 14, 'Fam': 54, 'Logo': 3, 'Player': 14}"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.source_set_equals_original_pak_movies",
+      "ok": true,
+      "detail": "manifest=85 inventory=85 extracted=85 missing=[] extra=[]"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.all_under_original_movie_prefix",
+      "ok": true,
+      "detail": "prefix=PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.input_bytes_sha_match_original_extracted_manifest",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "group": "manifest",
+      "name": "manifest.filename_category_match_original_inventory",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "group": "original_pak",
+      "name": "pak.inline_data_headers_85_verified",
+      "ok": true,
+      "detail": "headers_verified=85/85"
+    },
+    {
+      "group": "original_pak",
+      "name": "pak.payloads_85_of_85_verified_from_original_pak",
+      "ok": true,
+      "detail": "verified=85/85 bad=[]"
+    },
+    {
+      "group": "original_pak",
+      "name": "pak.payload_bytes_total_484012981",
+      "ok": true,
+      "detail": "verified_bytes=484012981 want=484012981"
+    },
+    {
+      "group": "original_pak",
+      "name": "pak.payload_categories",
+      "ok": true,
+      "detail": "per_category={'Event': 14, 'Fam': 54, 'Logo': 3, 'Player': 14}"
+    }
+  ],
+  "failed_checks": [],
+  "summary": {
+    "passed": 26,
+    "failed": 0,
+    "verdict": "PASS"
+  }
+}

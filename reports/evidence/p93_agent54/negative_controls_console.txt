@@ -1,0 +1,4 @@
+agent-54 P93-19 negative controls: PASS (3 controls)
+  be81fbd2_elf: sha=be81fbd2 failed=['elf.not_forbidden', 'elf.declared_identity', 'elf.shader_token.clean_exactly_one', 'elf.shader_token.no_host_mangled', 'elf.no_windows_drive_paths', 'elf.machine_code.refs_clean_shader_token', 'elf.machine_code.no_refs_to_host_token']
+  f5f288ed_elf: sha=f5f288ed failed=['elf.declared_identity']
+  a50_bad_eboot: sha=ccda518a failed=['eboot.not_forbidden', 'eboot.shader_token.clean_exactly_one', 'eboot.shader_token.no_host_mangled', 'eboot.windows_paths_only_in_input_path', 'eboot.embedded_elf_available']

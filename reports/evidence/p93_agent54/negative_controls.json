@@ -1,0 +1,100 @@
+{
+  "schema": "dgps4.p93.agent54.negative-controls/v1",
+  "generated_utc": "2027-01-01T00:54:32Z",
+  "expected": "every legacy artifact is rejected by the fail-closed gates; f5f288ed passes shader-token gates but fails declared identity unless --allow-elf-sha256 is given",
+  "results": {
+    "be81fbd2_elf": {
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "bytes": 8424520,
+      "failed_checks": [
+        "elf.not_forbidden",
+        "elf.declared_identity",
+        "elf.shader_token.clean_exactly_one",
+        "elf.shader_token.no_host_mangled",
+        "elf.no_windows_drive_paths",
+        "elf.machine_code.refs_clean_shader_token",
+        "elf.machine_code.no_refs_to_host_token"
+      ],
+      "failed_details": {
+        "elf.not_forbidden": "sha=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8 prefix=be81fbd2 reason=p92 final ELF with MSYS-mangled shader dir C:/Program Files/Git/app0/assets/shaders",
+        "elf.declared_identity": "sha=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8 allowlist=['a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7']",
+        "elf.shader_token.clean_exactly_one": "clean=[] raw=['0x531044']",
+        "elf.shader_token.no_host_mangled": "Program Files=[5443635] git_app0=[5443649]",
+        "elf.no_windows_drive_paths": "drive offsets=['0x2131d3', '0x531030']",
+        "elf.machine_code.refs_clean_shader_token": "func@0x44df10 size=235 clean_va=None refs=[]",
+        "elf.machine_code.no_refs_to_host_token": "host refs=['0x81', '0x8c']"
+      },
+      "clean_token_offsets": [],
+      "host_mangled_offsets": [
+        "0x531033",
+        "0x531041"
+      ],
+      "shader_tokens": {
+        "raw_token_offsets": 1,
+        "clean_token_offsets": 0,
+        "host_program_files_offsets": 1,
+        "host_git_app0_offsets": 1,
+        "host_mangled_offsets": 2,
+        "drive_path_offsets": 2
+      },
+      "default_ps4_shader_dir": {
+        "symbol": "_ZN2dg6render22default_ps4_shader_dirEv",
+        "vaddr": "0x44df10",
+        "size": 235,
+        "file_offset": "0x451f10",
+        "clean_token_vaddr": null,
+        "clean_refs": [],
+        "host_mangled_refs": [
+          {
+            "offset": 129,
+            "kind": "0f10",
+            "target_vaddr": "0x52d040"
+          },
+          {
+            "offset": 140,
+            "kind": "0f10",
+            "target_vaddr": "0x52d030"
+          }
+        ]
+      },
+      "rejected": true
+    },
+    "f5f288ed_elf": {
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "bytes": 8424520,
+      "clean_token_offsets": [
+        "0x533a62"
+      ],
+      "host_mangled_offsets": [],
+      "failed_default_allowlist": [
+        "elf.declared_identity"
+      ],
+      "failed_with_explicit_allow": [],
+      "rejected_by_default": true,
+      "shader_gates_pass": true
+    },
+    "a50_bad_eboot": {
+      "sha256": "ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4",
+      "bytes": 6786192,
+      "failed_checks": [
+        "eboot.not_forbidden",
+        "eboot.shader_token.clean_exactly_one",
+        "eboot.shader_token.no_host_mangled",
+        "eboot.windows_paths_only_in_input_path",
+        "eboot.embedded_elf_available"
+      ],
+      "failed_details": {
+        "eboot.not_forbidden": "sha=ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4 reason=a50 eboot built from bad be81fbd2",
+        "eboot.shader_token.clean_exactly_one": "clean=[] raw=['0x5308c4']",
+        "eboot.shader_token.no_host_mangled": "Program Files=[5441715] git_app0=[5441729]",
+        "eboot.windows_paths_only_in_input_path": "drive offsets outside -in path=['0x212a53', '0x5308b0'] path_span=[('0x6400c9', '0x640104')]",
+        "eboot.embedded_elf_available": "no candidate ELF supplied (--elf) for embedded segment comparison"
+      },
+      "rejected": true
+    }
+  },
+  "summary": {
+    "verdict": "PASS",
+    "controls": 3
+  }
+}
