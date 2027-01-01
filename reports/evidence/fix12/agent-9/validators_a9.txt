@@ -1,0 +1,30 @@
+== run_parity validate ==
+VALID trace=analysis\parity\p20_full_playthrough.trace.jsonl records=741 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8
+rc=0
+
+== p20_trace_tool validate ==
+PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8 bytes=100664 records=741 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+rc=0
+
+== p20_trace_tool check-golden ==
+PASS golden=p20.full_playthrough trace_sha256=9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8 bytes=100664 records=741
+rc=0
+
+== p20_trace_tool determinism ==
+PASS determinism runs=2 identical=true sha256=9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8 bytes=100664 records=741
+rc=0
+
+== p20_build_av_cue_table --check ==
+OK <repo>\analysis\parity\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213
+rc=0
+
+== p20_agent47_scoring_flow_audit ==
+p20-agent47-scoring-flow-v1: trace=analysis\parity\p20_full_playthrough.trace.jsonl bytes=100664 sha256=9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8 records=741
+checks passed: 79/79
+RESULT: PASS (p86 scoring/result transitions conform)
+rc=0
+
+== p20_agent35 --self-test ==
+{"self_test": "PASS", "checks": 4}
+rc=0
+

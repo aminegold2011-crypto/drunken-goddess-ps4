@@ -273,12 +273,16 @@ Helper acceptance/integration audits are rerun against this branch:
   deterministic (`<repo>`, `<work>`, `<build_dir>`, `<playthrough_exe>`,
   `<boot_harness_cli>`, `<trace_tool>` tokens).
 - `tools/qa/p20_agent35_acceptance_audit.py` (helper agent-35; updated for
-  `dg_save` linkage and p73 GVAS/INI files and the merged p86 scoring slice):
-  self-test PASS, deliverables/recovered/trace/schema hard checks PASS; its
-  remaining items are the explicitly documented gaps in section 7
-  (`eventscript_vm_not_linked`, no post-title `input` records, hand-authored
+  `dg_save` linkage and p73 GVAS/INI files, the merged p86 scoring slice and
+  fix12 W1 EventScript VM linkage): self-test PASS, deliverables/recovered/
+  trace/schema hard checks PASS; the EventScript VM is now recognised as
+  linked through `dg_gameplay_session`'s PUBLIC `dg_story`/`dg_event_runtime`
+  dependencies (`linkage=transitive:dg_gameplay_session`, no false
+  `eventscript_vm_not_linked` gap); its remaining items are the explicitly
+  documented gaps in section 7 (no post-title `input` records, hand-authored
   stage transitions at fixed tick bases, growth-transition result inputs,
-  audio cue projection scope, original golden gate status); evidence in
+  p73 host save payload, audio cue projection scope, original golden gate
+  status, docs keyword scan); evidence in
   `analysis/parity/p20_agent35_acceptance_audit.json`.
 - `tools/parity/p20_agent47_scoring_flow_audit.py` (helper agent-47; fix12
   merged-tree pins refreshed by helper agent-52: 568 / `aa251774ca587d40` /

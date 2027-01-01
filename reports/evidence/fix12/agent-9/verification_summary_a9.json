@@ -1,0 +1,74 @@
+{
+  "agent": 9,
+  "role": "helper",
+  "task": "fix12",
+  "slice": "P93-12 host integration + save-load/trace debug on the integrated fix12 candidate",
+  "candidate_base": {
+    "head_before_agent9": "0e13547f485b85480bf3d1b3cf26f7b0835e6f50",
+    "composition": "owner agent-31/fix12 e2019bb3 + agent-22 bfffe9f8 + agent-33 30310232 + agent-51 62699dbe W1 + agent-57 f4875e14 + agent-52 7ed6b2ce + agent-9 P93-12 fixes",
+    "commit_a": "e7ab0f70ddff664d6eb45e663772399f2be874a6"
+  },
+  "artifacts": {
+    "analysis/parity/p20_full_playthrough.trace.jsonl": {
+      "bytes": 100664,
+      "records": 741,
+      "body_records": 739,
+      "sha256": "9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8",
+      "script_commands_executed": 1096,
+      "script_dispatches": 57,
+      "script_executions": 57,
+      "script_faults": 0,
+      "session_entries": 568,
+      "session_trace_hash": "aa251774ca587d40",
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    },
+    "analysis/parity/p20_trace_golden.json": {
+      "bytes": 2596,
+      "sha256": "f7048b52ff0453433965d9b825bf70c66474dbe28d501d1fa60f096ea5f97676"
+    },
+    "analysis/parity/p20_agent31_full_run_acceptance.json": {
+      "bytes": 10048,
+      "sha256": "5120422ab80513829e48770b183d5045c9c46738997534714d8650dc92036ef2"
+    },
+    "analysis/parity/p20_agent35_acceptance_audit.json": {
+      "bytes": 38684,
+      "sha256": "53dbc20b7bb781e77069b0f6744b95b6193fe14be2b3437f2d7aaf98884d3448",
+      "verdict": "PASS",
+      "gaps": 7,
+      "eventscript_linked": true,
+      "eventscript_linkage": "transitive:dg_gameplay_session"
+    },
+    "analysis/parity/p20_agent9_host_integration.json": {
+      "bytes": 35916,
+      "sha256": "6789d5432c6b91ff7f5a6546a6cf2b48b12444336c9823bf70ab7d73a462a112",
+      "schema": "dgps4.p20-agent9-host-integration/2",
+      "pass": true,
+      "checks": 13,
+      "failed": [],
+      "path_free": true,
+      "leaks": 0
+    },
+    "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json": {
+      "bytes": 17313,
+      "sha256": "25e5c896b84d8cd740cf3f1ad92abb10058b92a15fe12947cffd606aabf050a6"
+    }
+  },
+  "verification": {
+    "cmake_build": "Ninja Release, g++ 14.2.0, cmake 3.31.6, 662 targets, rc=0",
+    "ctest": "204/204 passed, 0 failed (ctest --test-dir build -C Release --output-on-failure -j 8)",
+    "pytest_p20_suite": "157 passed, 1 skipped, 46 subtests passed (tests/parity/test_p20*.py: 5 files)",
+    "pytest_agent9_unit": "36 passed (tests/parity/test_p20_agent9_host_integration.py)",
+    "pytest_gameplay_parity_full": "879 passed, 4 skipped, 725 subtests passed, 4 failed (all pre-existing p16_agent38 failures also reproduced on owner e2019bb3)",
+    "p20_trace_tool_check_golden": "PASS golden=p20.full_playthrough trace_sha256=9d15b82d... bytes=100664 records=741",
+    "p20_trace_tool_determinism": "PASS determinism runs=2 identical=true sha256=9d15b82d... bytes=100664 records=741",
+    "run_parity_validate": "VALID records=741 source=port scenario=p20.full_playthrough screens=..., sha256=9d15b82d...",
+    "p20_build_av_cue_table_check": "OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "p20_agent47_audit": "PASS checks 79/79",
+    "p20_agent35_audit": "PASS, self-test PASS, gaps 7, eventscript transitivity detected",
+    "seed_contract": "invalid seeds abc, 12x, -1, empty, 18446744073709551616 -> rc=2 and explicit error for both dg_playthrough and dg_gameplay_session_trace; valid --seed 12345 -> rc=0, trace sha256=394e133194cace9a435d62690729ecc9d50f347bb599e1737e51156ee840a0f6 (100661 B), r15 seed12345 hash=11582cb9482299e1 (568 rows, 32 ticks)",
+    "save_codec": "bcs_save_codec.py roundtrip + typed roundtrip + validate pass for GameData (BCS_SaveGame, 4623 B) and SystemData (BCS_SystemSaveGame, 1869 B), unknown fields 0, settings INI master volume match true; values match trace save_load_verified",
+    "portable_evidence": "final JSON byte-identical across two --work-dir paths; 0 host path leaks; source_state clean at commit e7ab0f70"
+  }
+}

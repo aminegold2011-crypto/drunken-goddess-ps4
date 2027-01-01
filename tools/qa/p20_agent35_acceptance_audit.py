@@ -254,9 +254,27 @@ def static_code_audit(repo_root: Path):
                       if re.search(rf"\b{re.escape(lib)}\b", cmake_no_comments)]
     missing_includes = [inc for inc in REQUIRED_SOURCE_INCLUDES
                         if inc not in includes]
-    eventscript_linked = bool(
+    eventscript_direct = bool(
         re.search(r"\bdg_event_runtime\b|\bdg_eventscript\b|\bdg_story\b", cmake_no_comments)
     )
+    # fix12 F8/W1: dg_playthrough_core may link the recovered EventScript VM
+    # transitively through dg_gameplay_session (whose CMake target links
+    # dg_story + dg_event_runtime PUBLIC). Treat that as VM linkage instead of
+    # reporting a false "eventscript_vm_not_linked" high gap.
+    eventscript_transitive = False
+    gameplay_cmake = repo_root / "src" / "gameplay" / "CMakeLists.txt"
+    if (not eventscript_direct
+            and re.search(r"\bdg_gameplay_session\b", cmake_no_comments)
+            and gameplay_cmake.is_file()):
+        gameplay_no_comments = re.sub(r"#[^\n]*", "", read_text(gameplay_cmake))
+        if "dg_gameplay_session" in gameplay_no_comments and all(
+            re.search(rf"\b{lib}\b", gameplay_no_comments)
+            for lib in ("dg_story", "dg_event_runtime")
+        ):
+            eventscript_transitive = True
+    eventscript_linked = eventscript_direct or eventscript_transitive
+    eventscript_linkage = ("direct" if eventscript_direct else
+                           "transitive:dg_gameplay_session" if eventscript_transitive else "none")
     eventscript_includes = [inc for inc in includes if "event" in inc.lower() or "story" in inc.lower()]
     suspicious = []
     for path in src_files:
@@ -285,10 +303,13 @@ def static_code_audit(repo_root: Path):
         },
         "eventscript": {
             "linked": eventscript_linked,
+            "linkage": eventscript_linkage,
             "includes": eventscript_includes,
             "note": "EventScript/event_runtime VM linkage is required by the p20 brief "
                     "'using recovered EventScript/gameplay/UI/save/input/AV cue logic'; "
-                    "absence is reported as a gap unless explicitly documented.",
+                    "a direct link or a transitive PUBLIC link through "
+                    "dg_gameplay_session counts, and absence is reported as a gap "
+                    "unless explicitly documented.",
         },
         "suspicious_code_markers": suspicious,
     }
