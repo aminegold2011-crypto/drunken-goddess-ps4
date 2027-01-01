@@ -122,6 +122,14 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
     mode = args.mode
     dry_run = bool(args.dry_run)
     extra_files = list(args.extra_file or [])
+    if getattr(args, "extra_file_list", None):
+        for raw in Path(args.extra_file_list).read_text(encoding="utf-8").splitlines():
+            if not raw.strip() or raw.lstrip().startswith("#"):
+                continue
+            parts = raw.split("\t")
+            if len(parts) != 2 or not parts[0] or not parts[1]:
+                raise SystemExit(f"--extra-file-list bad line: {raw!r}")
+            extra_files.append((parts[0], parts[1]))
     lines: list[str] = []
     add = lines.append
 
@@ -291,6 +299,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--extra-file", action="append", nargs=2, metavar=("HOST_PATH", "STAGE_REL"), default=None
     )
+    parser.add_argument("--extra-file-list", default=None, metavar="TSV")
     parser.add_argument("--split-release", type=int, choices=(0, 1), default=0)
     parser.add_argument("--split-chunk-bytes", type=int, default=DEFAULT_CHUNK_BYTES)
     parser.add_argument("--toolchain", required=True)
