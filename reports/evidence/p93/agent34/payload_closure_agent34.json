@@ -1,0 +1,699 @@
+{
+ "schema": "dgps4.p93.agent34-payload-closure/1",
+ "tool": "tools/ps4/p93/agent34/verify_payload_closure_agent34.py",
+ "version": "1.0.0",
+ "generated_utc": "2027-01-01T00:55:51Z",
+ "uroot": "D:\\work\\p93_agent34\\official\\extract\\uroot",
+ "repo_root": "C:\\dgps4-a34",
+ "expected_pkg": {
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "bytes": 2784952320
+ },
+ "file_inventory": {
+  "count": 422,
+  "bytes": 2762823233
+ },
+ "stage_compare": {
+  "stage_total": 423,
+  "stage_payload_total": 421,
+  "stage_metadata_total": 2,
+  "uroot_total": 422,
+  "matched_identical": 421,
+  "mismatched": [],
+  "missing_in_uroot": [],
+  "extra_in_uroot": [
+   "sce_sys/keystone"
+  ],
+  "unexpected_extra": []
+ },
+ "pkg_metadata_entries": {
+  "param_sfo": {
+   "bytes": 1076,
+   "sha256": "f2d9feb375ac29d17de815b426f2325c1c28d2ffdd0c861a5259d4a6e703af2a",
+   "semantic": {
+    "title_id_dgod00001": true,
+    "content_id": true,
+    "title": true,
+    "category_gd": true,
+    "version_100": true,
+    "size_1076": true
+   },
+   "stage_gp4_template_bytes": 504,
+   "ok": true
+  },
+  "icon0_png": {
+   "bytes": 38221,
+   "sha256": "594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e",
+   "expected": [
+    38221,
+    "594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e"
+   ],
+   "ok": true
+  }
+ },
+ "boot_pins": {
+  "analysis/gameplay/blueprint_probe.json": {
+   "expected": [
+    119926,
+    "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   ],
+   "got": [
+    119926,
+    "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   ],
+   "ok": true
+  },
+  "analysis/gameplay/extracted/event_scripts/title.json": {
+   "expected": [
+    8457,
+    "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   ],
+   "got": [
+    8457,
+    "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   ],
+   "ok": true
+  },
+  "analysis/video/video_inventory.json": {
+   "expected": [
+    491557,
+    "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+   ],
+   "got": [
+    491557,
+    "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+   ],
+   "ok": true
+  },
+  "data/config/boot_config.json": {
+   "expected": [
+    43321,
+    "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+   ],
+   "got": [
+    43321,
+    "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+   ],
+   "ok": true
+  }
+ },
+ "movies": {
+  "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "copies": {
+   "analysis/video/prepared_movies_manifest.json": [
+    292017,
+    "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   ],
+   "movies/prepared_movies_manifest.json": [
+    292017,
+    "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   ],
+   "assets/prepared_movies_manifest.json": [
+    292017,
+    "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   ]
+  },
+  "policy": "uniform720",
+  "videos": 85,
+  "summary": {
+   "inputs": 85,
+   "outputs": 85,
+   "passed": 85,
+   "failed": 0,
+   "actions": {
+    "transcode": 85
+   },
+   "output_bytes": 118386369,
+   "output_resolutions": {
+    "1280x720": 85
+   },
+   "output_video_profiles": {
+    "High@L4.0": 85
+   },
+   "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "movie_bad": [],
+  "asset_video_bad": [],
+  "mp4_box_bad": []
+ },
+ "logo_chain": {
+  "EN": {
+   "original": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+   "prepared": "movies/movie_68.mp4",
+   "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+   "ok": true
+  },
+  "JP": {
+   "original": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+   "prepared": "movies/movie_69.mp4",
+   "sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+   "ok": true
+  },
+  "SC": {
+   "original": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+   "prepared": "movies/movie_70.mp4",
+   "sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+   "ok": true
+  }
+ },
+ "assets": {
+  "schema": "dg.asset-manifest/1",
+  "build_id": "game-bundle-v2",
+  "asset_root": "/app0/assets",
+  "packs": 10,
+  "entries": 2681,
+  "loose": 85,
+  "loose_kinds": {
+   "video": 85
+  },
+  "packs_bad": [],
+  "loose_bad": [],
+  "packed_data_duplicates_matched": 5,
+  "packed_data_duplicates_bad": []
+ },
+ "fonts": {
+  "atlas_pages": 47,
+  "atlas_files": 47,
+  "total_page_bytes": 49283072,
+  "atlas_bad": [],
+  "faces": 17,
+  "face_bad": []
+ },
+ "ui": {
+  "layout_packages": 101,
+  "layout_valid_json": 101,
+  "layout_bad": [],
+  "widgets": 101,
+  "flows": 37,
+  "nav_rules": 14,
+  "texture_entries": 91,
+  "texture_runtime_paths": 93,
+  "texture_bad": [],
+  "text_files": 18,
+  "localization_entries": 1447
+ },
+ "audio_story": {
+  "audio_catalog_entries": 890,
+  "manifest_audio_entries": 890,
+  "audio_bad": [],
+  "story_assets": 126,
+  "title_assets": 4
+ },
+ "shaders": {
+  "payload_7_ok": true,
+  "elf_referenced": [
+   "clear.frag.sb",
+   "dg_2d.frag.sb",
+   "dg_2d.vert.sb"
+  ],
+  "payload_not_referenced_by_elf": [
+   "dg_scene3d.frag.sb",
+   "dg_scene3d.vert.sb",
+   "tri_static.frag.sb",
+   "tri_static.vert.sb"
+  ]
+ },
+ "elf": {
+  "bytes": 8561560,
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "host_tokens": [],
+  "nul_wrapped_app0_shaders": 1,
+  "substring_app0_shaders": 1,
+  "shader_name_strings": {
+   "clear.frag.sb": true,
+   "dg_2d.frag.sb": true,
+   "dg_2d.vert.sb": true
+  },
+  "e_type": 3,
+  "e_machine": 62
+ },
+ "eboot": {
+  "bytes": 6904240,
+  "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "magic": "4f153d1d",
+  "embedded_elf_segment_offset": 14656,
+  "embedded_elf_segment_len": 6504448,
+  "embedded_elf_segment_byte_exact": true,
+  "host_shader_path_program_files_git": 0,
+  "program_files": 0,
+  "nul_app0_shaders": 1,
+  "c_drive_slash_count": 1,
+  "host_dgps4_metadata_count": 1,
+  "c_drive_context": "ideoOut\u0000drunken_goddess\u0000C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf\u0000mkawd0NA9ts#B#B\u0000aPcyptbOiZs#B#B\u0000m"
+ },
+ "informational_unreferenced_payload_files": {
+  "count": 42,
+  "sample": [
+   "analysis/fonts/font_atlas_corpus.json",
+   "analysis/fonts/font_atlas_fragment.json",
+   "analysis/fonts/font_fragment.json",
+   "analysis/fonts/font_inventory.json",
+   "analysis/ui/layouts/README.md",
+   "data/audio/audio_catalog.json",
+   "data/config/audio_cues.json",
+   "data/config/boot_harness_scenarios.json",
+   "data/config/index.json",
+   "data/config/input_map.json",
+   "data/config/replay_version.json",
+   "data/config/save_schema.json",
+   "data/gameplay/asset_census.json",
+   "data/gameplay/audio_metadata.json",
+   "data/gameplay/bar_rules.json",
+   "data/gameplay/chobi_assets.json",
+   "data/gameplay/config.json",
+   "data/gameplay/curves.json",
+   "data/gameplay/decks.json",
+   "data/gameplay/diagnostics.json",
+   "data/gameplay/drinks.json",
+   "data/gameplay/fam_animations.json",
+   "data/gameplay/fam_mouth_table.json",
+   "data/gameplay/fam_rules.json",
+   "data/gameplay/index.json",
+   "data/gameplay/level_looks.json",
+   "data/gameplay/levels.json",
+   "data/gameplay/localization_keys.json",
+   "data/gameplay/nega_pulse.json",
+   "data/gameplay/r03_bundle.json"
+  ],
+  "note": "evidence/provenance inputs and loose-only data copies present in payload; none are required by the final ELF static closure (harmless, real files)."
+ },
+ "checks": [
+  {
+   "name": "uroot_exists",
+   "ok": true,
+   "detail": "D:\\work\\p93_agent34\\official\\extract\\uroot"
+  },
+  {
+   "name": "uroot_file_count_422",
+   "ok": true,
+   "detail": "got 422"
+  },
+  {
+   "name": "uroot_total_bytes_2762823233",
+   "ok": true,
+   "detail": "got 2762823233"
+  },
+  {
+   "name": "stage_payload_match",
+   "ok": true,
+   "detail": "421/421 identical; mismatched=0"
+  },
+  {
+   "name": "no_missing_staged_payload",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "uroot_extras_are_pkg_app_files_only",
+   "ok": true,
+   "detail": "extras=['sce_sys/keystone']"
+  },
+  {
+   "name": "uroot_has_pkg_app_extra_keystone",
+   "ok": true,
+   "detail": "['sce_sys/keystone']"
+  },
+  {
+   "name": "metadata_not_in_uroot:sce_sys/param.sfo",
+   "ok": true,
+   "detail": "in_uroot=False"
+  },
+  {
+   "name": "metadata_not_in_uroot:sce_sys/icon0.png",
+   "ok": true,
+   "detail": "in_uroot=False"
+  },
+  {
+   "name": "param_sfo_finalized_semantics",
+   "ok": true,
+   "detail": "{\"title_id_dgod00001\": true, \"content_id\": true, \"title\": true, \"category_gd\": true, \"version_100\": true, \"size_1076\": true}"
+  },
+  {
+   "name": "icon0_png_matches_stage",
+   "ok": true,
+   "detail": "38221 594aa72c10f0"
+  },
+  {
+   "name": "boot_pin:analysis/gameplay/blueprint_probe.json",
+   "ok": true,
+   "detail": "got=(119926, 'f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9')"
+  },
+  {
+   "name": "boot_pin:analysis/gameplay/extracted/event_scripts/title.json",
+   "ok": true,
+   "detail": "got=(8457, 'f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d')"
+  },
+  {
+   "name": "boot_pin:analysis/video/video_inventory.json",
+   "ok": true,
+   "detail": "got=(491557, 'a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817')"
+  },
+  {
+   "name": "boot_config_pin",
+   "ok": true,
+   "detail": "got=(43321, '79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2')"
+  },
+  {
+   "name": "three_manifests_identical_pin",
+   "ok": true,
+   "detail": "{\"analysis/video/prepared_movies_manifest.json\": [292017, \"370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f\"], \"movies/prepared_movies_manifest.json\": [292017, \"370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f\"], \"assets/prepared_movies_manifest.json\": [292017, \"370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f\"]}"
+  },
+  {
+   "name": "manifest_policy_uniform720",
+   "ok": true,
+   "detail": "uniform720"
+  },
+  {
+   "name": "manifest_85_videos",
+   "ok": true,
+   "detail": "85"
+  },
+  {
+   "name": "manifest_summary_85_0",
+   "ok": true,
+   "detail": "{\"inputs\": 85, \"outputs\": 85, \"passed\": 85, \"failed\": 0}"
+  },
+  {
+   "name": "manifest_all_1280x720_high_l4",
+   "ok": true,
+   "detail": "{'1280x720': 85} {'High@L4.0': 85}"
+  },
+  {
+   "name": "movies_85_match_manifest",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "assets_video_85_match_manifest",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "mp4_faststart_boxes_85",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "pack_digest_recomputed_a670e088",
+   "ok": true,
+   "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  {
+   "name": "video_inventory_85_names_match_prepared",
+   "ok": true,
+   "detail": "inventory=85 prepared=85"
+  },
+  {
+   "name": "boot_logo_chain:EN",
+   "ok": true,
+   "detail": "{\"original\": \"Movie/Logo/T_PRERENDER_OP_EN.mp4\", \"prepared\": \"movies/movie_68.mp4\", \"sha256\": \"6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05\", \"ok\": true}"
+  },
+  {
+   "name": "boot_logo_chain:JP",
+   "ok": true,
+   "detail": "{\"original\": \"Movie/Logo/T_PRERENDER_OP_JP.mp4\", \"prepared\": \"movies/movie_69.mp4\", \"sha256\": \"a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974\", \"ok\": true}"
+  },
+  {
+   "name": "boot_logo_chain:SC",
+   "ok": true,
+   "detail": "{\"original\": \"Movie/Logo/T_PRERENDER_OP_SC.mp4\", \"prepared\": \"movies/movie_70.mp4\", \"sha256\": \"bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a\", \"ok\": true}"
+  },
+  {
+   "name": "boot_logo_variants_EN_JP_SC",
+   "ok": true,
+   "detail": "['EN', 'JP', 'SC']"
+  },
+  {
+   "name": "asset_manifest_10_packs",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "packs_match_payload_bytes_sha",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "dgpack_10_header_magic_version_header_size",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "asset_manifest_2681_entries",
+   "ok": true,
+   "detail": "2681"
+  },
+  {
+   "name": "all_packed_entries_reference_real_pack",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "loose_entries_85_videos_match",
+   "ok": true,
+   "detail": "count=85 kinds={'video': 85} bad=[]"
+  },
+  {
+   "name": "packed_data_vs_loose_duplicates_match",
+   "ok": true,
+   "detail": "matched=5 bad=[]"
+  },
+  {
+   "name": "boot_config_packed_entry_matches_loose_pin",
+   "ok": true,
+   "detail": "{\"path\": \"data/config/boot_config\", \"type\": \"data\", \"format\": \"json\", \"storage\": \"pack\", \"pack\": \"core\", \"offset\": 496, \"size\": 43321, \"raw_size\": 43321, \"codec\": \"none\", \"align\": 16, \"residency\": \"re"
+  },
+  {
+   "name": "font_atlas_47_pages_manifest",
+   "ok": true,
+   "detail": "47"
+  },
+  {
+   "name": "font_atlas_pages_match_payload_sha",
+   "ok": true,
+   "detail": "pages=47 files=47 bad=[]"
+  },
+  {
+   "name": "font_atlas_pages_count_matches_files",
+   "ok": true,
+   "detail": "47 vs 47"
+  },
+  {
+   "name": "font_faces_17_resolve_to_font_pack",
+   "ok": true,
+   "detail": "faces=17 bad=[]"
+  },
+  {
+   "name": "ui_layout_index_101_packages_present_valid_json",
+   "ok": true,
+   "detail": "packages=101 valid=101 bad=[]"
+  },
+  {
+   "name": "ui_screens_json_schema",
+   "ok": true,
+   "detail": "dgps4.ui_layout_screens/1"
+  },
+  {
+   "name": "ui_widget_inventory_schema",
+   "ok": true,
+   "detail": "dgps4.ui_inventory/1 widgets=101"
+  },
+  {
+   "name": "ui_flow_bindings_schema",
+   "ok": true,
+   "detail": "dgps4.ui_flow_bindings/1 flows=37"
+  },
+  {
+   "name": "ui_nav_rules_schema",
+   "ok": true,
+   "detail": "dgps4.rev.ui_nav_rules/1"
+  },
+  {
+   "name": "ui_texture_entries_91_match_texture_packs",
+   "ok": true,
+   "detail": "entries=91 bad=[]"
+  },
+  {
+   "name": "ui_texture_runtime_paths_93_resolve",
+   "ok": true,
+   "detail": "paths=93 missing=[] unresolved=[]"
+  },
+  {
+   "name": "ui_screens_16_all_101_packages_resolve",
+   "ok": true,
+   "detail": "screens=16 pkgs=101 bad=[]"
+  },
+  {
+   "name": "ui_flow_state_targets_in_initial_state",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "text_tables_17_plus_index_present",
+   "ok": true,
+   "detail": "count=18"
+  },
+  {
+   "name": "text_table_required:UI",
+   "ok": true,
+   "detail": "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json"
+  },
+  {
+   "name": "text_table_required:System",
+   "ok": true,
+   "detail": "analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json"
+  },
+  {
+   "name": "text_table_required:Trick",
+   "ok": true,
+   "detail": "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json"
+  },
+  {
+   "name": "localization_index_localization_valid",
+   "ok": true,
+   "detail": "entries=1447"
+  },
+  {
+   "name": "localization_index_17_tables_have_text_files",
+   "ok": true,
+   "detail": "tables=17 missing=[]"
+  },
+  {
+   "name": "localization_1447_entries_match_index_totals",
+   "ok": true,
+   "detail": "entries=1447 index_keys=1447"
+  },
+  {
+   "name": "font_cmap_ranges_schema",
+   "ok": true,
+   "detail": "dg.font-cmaps/1"
+  },
+  {
+   "name": "audio_catalog_890_resolve_to_audio_packs",
+   "ok": true,
+   "detail": "catalog=890 manifest_audio=890 bad=[]"
+  },
+  {
+   "name": "audio_cue_manifest_schema",
+   "ok": true,
+   "detail": "dgps4.audio_cue_manifest/v1"
+  },
+  {
+   "name": "story_bundle_126_scripts",
+   "ok": true,
+   "detail": "dgps4.story_bundle/1 assets=126"
+  },
+  {
+   "name": "title_script_4_assets",
+   "ok": true,
+   "detail": "['CS_Title_Continue', 'CS_Title_Exit', 'CS_Title_NewGame', 'CS_Title_Settings']"
+  },
+  {
+   "name": "shaders_7_pinned_payload",
+   "ok": true,
+   "detail": "bad=[]"
+  },
+  {
+   "name": "elf_shader_present:clear.frag.sb",
+   "ok": true,
+   "detail": "got=(240, 'be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630')"
+  },
+  {
+   "name": "elf_shader_present:dg_2d.frag.sb",
+   "ok": true,
+   "detail": "got=(340, '411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192')"
+  },
+  {
+   "name": "elf_shader_present:dg_2d.vert.sb",
+   "ok": true,
+   "detail": "got=(228, '7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d')"
+  },
+  {
+   "name": "elf_runtime_files_all_present",
+   "ok": true,
+   "detail": "checked=23 missing=[]"
+  },
+  {
+   "name": "elf_runtime_literal_closure_23",
+   "ok": true,
+   "detail": "23"
+  },
+  {
+   "name": "elf_sha256_canonical_a1b86d9f",
+   "ok": true,
+   "detail": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  {
+   "name": "elf_bytes_8561560",
+   "ok": true,
+   "detail": "8561560"
+  },
+  {
+   "name": "elf_zero_host_path_tokens",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "elf_exactly_one_nul_app0_shaders",
+   "ok": true,
+   "detail": "nul=1 substring=1 offset=0x5459b5"
+  },
+  {
+   "name": "elf_references_3_runtime_shader_names",
+   "ok": true,
+   "detail": "{\"clear.frag.sb\": true, \"dg_2d.frag.sb\": true, \"dg_2d.vert.sb\": true}"
+  },
+  {
+   "name": "elf_x86_64_et_dyn",
+   "ok": true,
+   "detail": "machine=62 type=3"
+  },
+  {
+   "name": "eboot_sha256_canonical_38ff5b9e",
+   "ok": true,
+   "detail": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  {
+   "name": "eboot_bytes_6904240",
+   "ok": true,
+   "detail": "6904240"
+  },
+  {
+   "name": "uroot_eboot_matches_canonical_pin",
+   "ok": true,
+   "detail": "got=(6904240, '38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70')"
+  },
+  {
+   "name": "eboot_magic_4f153d1d",
+   "ok": true,
+   "detail": "4f153d1d"
+  },
+  {
+   "name": "eboot_embedded_elf_segment_byte_exact",
+   "ok": true,
+   "detail": "offset=0x3940 len=6504448"
+  },
+  {
+   "name": "eboot_zero_host_shader_path",
+   "ok": true,
+   "detail": "progfiles=0"
+  },
+  {
+   "name": "eboot_nul_app0_shaders_once",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "eboot_c_drive_only_fself_source_metadata",
+   "ok": true,
+   "detail": "c_drive=1 dgps4-a=1"
+  }
+ ],
+ "summary": {
+  "total": 82,
+  "passed": 82,
+  "failed": 0,
+  "verdict": "PASS"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "schema": "dgps4.p93.agent34.sha256sums-verify/1",
+ "live_a30_out": {
+  "file": "out/SHA256SUMS.txt",
+  "bytes": 1482,
+  "sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023",
+  "verified": 17,
+  "entries": 17,
+  "bad": []
+ },
+ "a44_evidence_branch": {
+  "file": "reports/evidence/p93/agent44/SHA256SUMS.txt",
+  "bytes": 1664,
+  "sha256": "b7e43bc2a00d32f13294652047dc7ff3c8737d020259b74c53f72c40626d1eec",
+  "verified": 19,
+  "entries": 19,
+  "bad": []
+ },
+ "lines_only_in_a44_evidence": [
+  "6466be040d0f1cfce72aa279eba0a60e2183ec92799e8f6609223e5a8ac2bdfd *agent6_extract_audit.json",
+  "cae88dafdcfab16508e07b9f68fccf5a00c73f78f9a9aa214aadf4ae3b614b74 *agent6_stage_audit.json"
+ ],
+ "lines_only_in_live_a30": [],
+ "note": "Live a30 out/SHA256SUMS.txt is 17 entries 1482 B 769eb36c; a44-reported 19-entry 1664 B b7e43bc2 exists only as the committed evidence copy (adds agent6_extract_audit.json 6466be04 and agent6_stage_audit.json cae88daf). Both variants validate 100% against the actual out files; PKG hash verified on the official gofile download."
+}
