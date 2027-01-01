@@ -1,0 +1,6 @@
+playback_prepared: movie_00.mp4 frames=52000 pad=224 fnv=65f1b509c0659983 tailZeroFrames=800
+playback_prepared: movie_01.mp4 frames=112000 pad=128 fnv=a2d00c698de50b83 tailZeroFrames=384
+playback_prepared: movie_68.mp4 frames=1946000 pad=112 fnv=b0ce52ee0aa98ed8 tailZeroFrames=400
+playback_originals: logo frames=1946000 grains=7602 sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+seek_audio_race: seeks=200 worker_grains=26740 mismatches=0 stale_epoch_frames=0
+checks=9986 failures=0
