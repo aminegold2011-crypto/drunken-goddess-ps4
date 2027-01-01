@@ -1,0 +1,610 @@
+{
+ "uroot": "D:\\p01a_a10\\uroot",
+ "file_count": 422,
+ "total_bytes": 2762823233,
+ "top_level": [
+  "analysis",
+  "assets",
+  "data",
+  "eboot.bin",
+  "movies",
+  "sce_module",
+  "sce_sys"
+ ],
+ "assets_manifest": {
+  "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "schema": "dg.asset-manifest/1",
+  "build_id": "game-bundle-v2",
+  "asset_root": "/app0/assets",
+  "packs": [
+   {
+    "id": "core",
+    "path": "packs/core.dgpack",
+    "bytes": 952163,
+    "sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+    "actual_sha256": "c8d12d878005567719495de78ebcedc6ab66bdc3459006d3c04dd8c621141940",
+    "actual_bytes": 952163,
+    "match": true
+   },
+   {
+    "id": "data",
+    "path": "packs/data.dgpack",
+    "bytes": 3393121,
+    "sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+    "actual_sha256": "504df306c3503dcd8bc285e1636442338d4c8d1e3011cbdb39866a4f08c9ec89",
+    "actual_bytes": 3393121,
+    "match": true
+   },
+   {
+    "id": "fonts",
+    "path": "packs/fonts.dgpack",
+    "bytes": 41789450,
+    "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+    "actual_sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+    "actual_bytes": 41789450,
+    "match": true
+   },
+   {
+    "id": "ui",
+    "path": "packs/ui.dgpack",
+    "bytes": 92409984,
+    "sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+    "actual_sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+    "actual_bytes": 92409984,
+    "match": true
+   },
+   {
+    "id": "audio",
+    "path": "packs/audio.dgpack",
+    "bytes": 5059540,
+    "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+    "actual_sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+    "actual_bytes": 5059540,
+    "match": true
+   },
+   {
+    "id": "audio_bgm",
+    "path": "packs/audio_bgm.dgpack",
+    "bytes": 566989288,
+    "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+    "actual_sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+    "actual_bytes": 566989288,
+    "match": true
+   },
+   {
+    "id": "audio_se",
+    "path": "packs/audio_se.dgpack",
+    "bytes": 59436256,
+    "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+    "actual_sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+    "actual_bytes": 59436256,
+    "match": true
+   },
+   {
+    "id": "audio_voice",
+    "path": "packs/audio_voice.dgpack",
+    "bytes": 358782048,
+    "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+    "actual_sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+    "actual_bytes": 358782048,
+    "match": true
+   },
+   {
+    "id": "textures",
+    "path": "packs/textures.dgpack",
+    "bytes": 1064824576,
+    "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+    "actual_sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+    "actual_bytes": 1064824576,
+    "match": true
+   },
+   {
+    "id": "misc",
+    "path": "packs/misc.dgpack",
+    "bytes": 251166996,
+    "sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+    "actual_sha256": "a898b9b9a1f837555318dadc9edb94b3657593e9fcc5445219194b3f48d4893a",
+    "actual_bytes": 251166996,
+    "match": true
+   }
+  ],
+  "entry_count": 2681,
+  "packs_all_match": true,
+  "entries_per_pack": {
+   "core": 6,
+   "audio": 6,
+   "audio_se": 144,
+   "audio_bgm": 31,
+   "data": 371,
+   "fonts": 15,
+   "ui": 178,
+   "textures": 1047,
+   "null": 85,
+   "audio_voice": 709,
+   "misc": 89
+  },
+  "entries_out_of_bounds": [],
+  "entry_sha_fields_present": [
+   "sha256"
+  ],
+  "spot_entries": {
+   "data/config/boot_config": {
+    "path": "data/config/boot_config",
+    "pack": "core",
+    "offset": 496,
+    "size": 43321,
+    "raw_size": 43321,
+    "format": "json",
+    "storage": "pack",
+    "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+    "raw_sha256": null
+   }
+  }
+ },
+ "movies": {
+  "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "policy": "uniform720",
+  "summary": {
+   "inputs": 85,
+   "outputs": 85,
+   "passed": 85,
+   "failed": 0,
+   "actions": {
+    "transcode": 85
+   },
+   "escalated": 0,
+   "input_audio_tracks": 84,
+   "input_bytes": 484012981,
+   "output_bytes": 118386369,
+   "output_ratio": 0.244593,
+   "input_duration_seconds": 354.18329,
+   "output_duration_seconds": 354.183332,
+   "output_resolutions": {
+    "1280x720": 85
+   },
+   "output_video_profiles": {
+    "High@L4.0": 85
+   },
+   "checks": {
+    "probe_ok": 85,
+    "faststart_ok": 85,
+    "decode_ok": 85,
+    "frames_ok": 85,
+    "fps_ok": 85,
+    "duration_ok": 85,
+    "audio_ok": 85,
+    "no_ctts_ok": 85
+   },
+   "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+   "wall_seconds": 14.341
+  },
+  "count": 85,
+  "mismatches": [],
+  "missing": [],
+  "logo_entries": [
+   {
+    "index": 60,
+    "filename": "T_FAM_STANDBY_A_TYPEC_07.mp4",
+    "category": "Fam",
+    "source_relpath": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+    "output_relpath": "movies/movie_60.mp4",
+    "action": "transcode",
+    "input": {
+     "bytes": 445146,
+     "sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550",
+     "width": 2560,
+     "height": 1440,
+     "video_codec": "h264",
+     "profile": "Main",
+     "level": 50,
+     "fps": "24/1",
+     "nb_frames": 24,
+     "duration": 1.0,
+     "has_audio": true
+    },
+    "output": {
+     "bytes": 84073,
+     "sha256": "559eeef4c83c522a056c20b9fdbb8903ec073406e3c38515ba5e2598cf030100",
+     "width": 1280,
+     "height": 720,
+     "video_codec": "h264",
+     "profile": "High",
+     "level": 40,
+     "fps": "24/1",
+     "nb_frames": 24,
+     "duration": 1.0,
+     "has_audio": true
+    }
+   },
+   {
+    "index": 68,
+    "filename": "T_PRERENDER_OP_EN.mp4",
+    "category": "Logo",
+    "source_relpath": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "output_relpath": "movies/movie_68.mp4",
+    "action": "transcode",
+    "input": {
+     "bytes": 83715183,
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "width": 1920,
+     "height": 1080,
+     "video_codec": "h264",
+     "profile": "High",
+     "level": 42,
+     "fps": "24/1",
+     "nb_frames": 973,
+     "duration": 40.541667,
+     "has_audio": true
+    },
+    "output": {
+     "bytes": 20567661,
+     "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+     "width": 1280,
+     "height": 720,
+     "video_codec": "h264",
+     "profile": "High",
+     "level": 40,
+     "fps": "24/1",
+     "nb_frames": 973,
+     "duration": 40.541667,
+     "has_audio": true
+    }
+   },
+   {
+    "index": 69,
+    "filename": "T_PRERENDER_OP_JP.mp4",
+    "category": "Logo",
+    "source_relpath": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4",
+    "output_relpath": "movies/movie_69.mp4",
+    "action": "transcode",
+    "input": {
+     "bytes": 83685215,
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "width": 1920,
+     "height": 1080,
+     "video_codec": "h264",
+     "profile": "High",
+     "level": 42,
+     "fps": "24/1",
+     "nb_frames": 973,
+     "duration": 40.541667,
+     "has_audio": true
+    },
+    "output": {
+     "bytes": 20693764,
+     "sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+     "width": 1280,
+     "height": 720,
+     "video_codec": "h264",
+     "profile": "High",
+     "level": 40,
+     "fps": "24/1",
+     "nb_frames": 973,
+     "duration": 40.541667,
+     "has_audio": true
+    }
+   },
+   {
+    "index": 70,
+    "filename": "T_PRERENDER_OP_SC.mp4",
+    "category": "Logo",
+    "source_relpath": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4",
+    "output_relpath": "movies/movie_70.mp4",
+    "action": "transcode",
+    "input": {
+     "bytes": 53918832,
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "width": 1920,
+     "height": 1080,
+     "video_codec": "h264",
+     "profile": "High",
+     "level": 42,
+     "fps": "24/1",
+     "nb_frames": 973,
+     "duration": 40.541667,
+     "has_audio": true
+    },
+    "output": {
+     "bytes": 20171956,
+     "sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+     "width": 1280,
+     "height": 720,
+     "video_codec": "h264",
+     "profile": "High",
+     "level": 40,
+     "fps": "24/1",
+     "nb_frames": 973,
+     "duration": 40.541667,
+     "has_audio": true
+    }
+   }
+  ]
+ },
+ "duplicates": {
+  "assets_video_vs_movies": {
+   "identical": 85,
+   "diff_or_missing": []
+  },
+  "manifests_equal": true,
+  "assets_shaders": [
+   {
+    "name": "clear.frag.sb",
+    "bytes": 240,
+    "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+   },
+   {
+    "name": "dg_2d.frag.sb",
+    "bytes": 340,
+    "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+   },
+   {
+    "name": "dg_2d.vert.sb",
+    "bytes": 228,
+    "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+   },
+   {
+    "name": "dg_scene3d.frag.sb",
+    "bytes": 384,
+    "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+   },
+   {
+    "name": "dg_scene3d.vert.sb",
+    "bytes": 308,
+    "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+   },
+   {
+    "name": "tri_static.frag.sb",
+    "bytes": 248,
+    "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+   },
+   {
+    "name": "tri_static.vert.sb",
+    "bytes": 304,
+    "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+   }
+  ],
+  "assets_video_count": 85,
+  "assets_video_names_sample": [
+   "movie_00.mp4",
+   "movie_01.mp4",
+   "movie_02.mp4",
+   "movie_03.mp4"
+  ]
+ },
+ "required_inputs": {
+  "eboot.bin": {
+   "kind": "file",
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "data/config/boot_config.json": {
+   "kind": "file",
+   "bytes": 43321,
+   "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+  },
+  "analysis/gameplay/blueprint_probe.json": {
+   "kind": "file",
+   "bytes": 119926,
+   "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+  },
+  "analysis/gameplay/extracted/event_scripts/title.json": {
+   "kind": "file",
+   "bytes": 8457,
+   "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+  },
+  "analysis/video/video_inventory.json": {
+   "kind": "file",
+   "bytes": 491557,
+   "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+  },
+  "analysis/fonts/font_atlas_manifest.json": {
+   "kind": "file",
+   "bytes": 4096679,
+   "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+  },
+  "analysis/fonts/atlas": {
+   "kind": "dir",
+   "files": 47
+  },
+  "data/ui/font_manifest.json": {
+   "kind": "file",
+   "bytes": 57142,
+   "sha256": "b5d3d6244db9f1866a293555e95b15df6dc62d181ca02d751fb67fd3aa2056f6"
+  },
+  "analysis/ui/runtime/ui_texture_index.json": {
+   "kind": "file",
+   "bytes": 56881,
+   "sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694"
+  },
+  "analysis/ui/runtime/p18_flow_bindings.json": {
+   "kind": "file",
+   "bytes": 294157,
+   "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+  },
+  "analysis/ui/layouts": {
+   "kind": "dir",
+   "files": 104
+  },
+  "analysis/gameplay/story_bundle.json": {
+   "kind": "file",
+   "bytes": 3475630,
+   "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+  },
+  "data/audio/audio_cue_manifest.json": {
+   "kind": "file",
+   "bytes": 125487,
+   "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+  },
+  "data/config/index.json": {
+   "kind": "file",
+   "bytes": 7019,
+   "sha256": "2e3924b5b687a5491ea7956db25b5472d74cbf67ce9eb304714f3bd67f1aeddd"
+  },
+  "data/config/input_map.json": {
+   "kind": "file",
+   "bytes": 255568,
+   "sha256": "7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b"
+  },
+  "movies/prepared_movies_manifest.json": {
+   "kind": "file",
+   "bytes": 292017,
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  "assets/manifest.json": {
+   "kind": "file",
+   "bytes": 1131680,
+   "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+  },
+  "assets/shaders": {
+   "kind": "dir",
+   "files": 7
+  },
+  "sce_sys/param.sfo": {
+   "kind": "MISSING"
+  },
+  "sce_module/libSceFios2.prx": {
+   "kind": "file",
+   "bytes": 52816,
+   "sha256": "3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01"
+  }
+ },
+ "source_literals_in_uroot": {
+  "analysis/audio/audio_fragment.json": "MISSING",
+  "analysis/audio/extracted_manifest.json": "MISSING",
+  "analysis/bundle/budget_report.json": "MISSING",
+  "analysis/bundle/manifest.json": "MISSING",
+  "analysis/flipbooks/flipbook_manifest.json": "MISSING",
+  "analysis/fonts/atlas": "dir",
+  "analysis/fonts/font_atlas_coverage.json": "file",
+  "analysis/fonts/font_atlas_coverage.json).": "MISSING",
+  "analysis/fonts/font_atlas_manifest.json": "file",
+  "analysis/fonts/nope.json": "MISSING",
+  "analysis/fonts/{font_atlas_manifest.json,font_atlas_coverage.json}": "MISSING",
+  "analysis/gameplay": "dir",
+  "analysis/gameplay/": "dir",
+  "analysis/gameplay/b20_token_evidence.json": "MISSING",
+  "analysis/gameplay/bar_rule_vectors.json": "MISSING",
+  "analysis/gameplay/bar_state_machine_recovered.json": "MISSING",
+  "analysis/gameplay/bar_state_machine_recovered.json:": "MISSING",
+  "analysis/gameplay/bcs_family_recovered.json": "MISSING",
+  "analysis/gameplay/blueprint_probe.json": "file",
+  "analysis/gameplay/boot_sequence.json": "MISSING",
+  "analysis/gameplay/event_command_schema.json": "MISSING",
+  "analysis/gameplay/event_command_schema.json.": "MISSING",
+  "analysis/gameplay/event_scripts_decoded.json": "MISSING",
+  "analysis/gameplay/event_scripts_decoded.json.": "MISSING",
+  "analysis/gameplay/eventscript_vm_recovered.json": "MISSING",
+  "analysis/gameplay/eventscript_vm_recovered.json).": "MISSING",
+  "analysis/gameplay/eventscript_vm_recovered.json.": "MISSING",
+  "analysis/gameplay/extracted": "dir",
+  "analysis/gameplay/extracted/audio/cues.json": "MISSING",
+  "analysis/gameplay/extracted/data/*.json": "MISSING",
+  "analysis/gameplay/extracted/data/*.json.": "MISSING",
+  "analysis/gameplay/extracted/data/deck_templates.json": "MISSING",
+  "analysis/gameplay/extracted/data/drinks.json": "MISSING",
+  "analysis/gameplay/extracted/data/fam_skills.json": "MISSING",
+  "analysis/gameplay/extracted/data/game_levels.json": "MISSING",
+  "analysis/gameplay/extracted/data/key_items.json": "MISSING",
+  "analysis/gameplay/extracted/data/main_game_rule.json": "MISSING",
+  "analysis/gameplay/extracted/data/skill_items.json": "MISSING",
+  "analysis/gameplay/extracted/data/souls.json": "MISSING",
+  "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json": "MISSING",
+  "analysis/gameplay/extracted/event_scripts/title.json": "file",
+  "analysis/gameplay/extracted/text": "dir",
+  "analysis/gameplay/extracted/text/*.json.": "MISSING",
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_*.json.": "MISSING",
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json": "file",
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json": "file",
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json": "file",
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json": "file",
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json": "file",
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json": "file",
+  "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json:": "MISSING",
+  "analysis/gameplay/extracted/{data,text,audio}.": "MISSING",
+  "analysis/gameplay/fam_animations.json": "MISSING",
+  "analysis/gameplay/fam_runtime_manifest.json": "MISSING",
+  "analysis/gameplay/fam_runtime_recovered.json": "MISSING",
+  "analysis/gameplay/fam_runtime_recovered.json):": "MISSING",
+  "analysis/gameplay/fam_runtime_recovered.json.": "MISSING",
+  "analysis/gameplay/p16_agent39_level_data_evidence.json": "MISSING",
+  "analysis/gameplay/p17_agent36_bcs_state_handlers.json": "MISSING",
+  "analysis/gameplay/r15_full_round_trace.txt": "MISSING",
+  "analysis/gameplay/save_schema.json": "MISSING",
+  "analysis/gameplay/scoring.json": "MISSING",
+  "analysis/gameplay/scoring_recovered.json": "MISSING",
+  "analysis/gameplay/scoring_recovered.json.": "MISSING",
+  "analysis/gameplay/scoring_vectors.json": "MISSING",
+  "analysis/gameplay/scoring_vectors.json.": "MISSING",
+  "analysis/gameplay/search_rules_recovered.json": "MISSING",
+  "analysis/gameplay/skill_items.json": "MISSING",
+  "analysis/gameplay/state_machine.json": "MISSING",
+  "analysis/gameplay/story_bundle.json": "file",
+  "analysis/input/ps4_mapping.json": "MISSING",
+  "analysis/input/ps4_mapping.json.": "MISSING",
+  "analysis/models/model_fragment.json": "MISSING",
+  "analysis/models/model_inventory.json": "MISSING",
+  "analysis/parity/": "MISSING",
+  "analysis/parity/p20_av_cue_table.json": "MISSING",
+  "analysis/ps4/device_markers.json": "MISSING",
+  "analysis/rendering/scene_manifest.json": "MISSING",
+  "analysis/rev/captures/shots/010": "MISSING",
+  "analysis/rev/input_vectors.json": "MISSING",
+  "analysis/rev/p15_agent52_startsearchmode_q3.json": "MISSING",
+  "analysis/text/loc_ui_integration_report.json": "MISSING",
+  "analysis/ui/inputs/p44/ui_nav_rules.json": "file",
+  "analysis/ui/layouts": "dir",
+  "analysis/ui/layouts/widgets/**/*.json": "MISSING",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/": "dir",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json": "file",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Coin.json": "file",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu.json": "file",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameMenu/WB_GameMenu.json:": "MISSING",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_SkillCard_Draw.json": "file",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/RunSkill/WB_MainGame_RunSkill.json": "file",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/SeachMode/WB_InteractInputButton.json": "file",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting*.json": "MISSING",
+  "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json": "file",
+  "analysis/ui/runtime/": "dir",
+  "analysis/ui/runtime/does_not_exist.json": "MISSING",
+  "analysis/ui/runtime/no_such_index.json": "MISSING",
+  "analysis/ui/runtime/p18_flow_bindings.json": "file",
+  "analysis/ui/runtime/ui_layouts_bundle.json": "MISSING",
+  "analysis/ui/runtime/ui_texture_index.json": "file",
+  "analysis/ui/umg_bytecode_lift.json": "MISSING",
+  "analysis/ui/umg_bytecode_lift.json.": "MISSING",
+  "analysis/ui/widget_inventory.json": "file",
+  "analysis/video/prepared_movies_manifest.json": "file",
+  "analysis/video/video_inventory.json": "file",
+  "assets/asset_registry.h": "MISSING",
+  "assets/dgpack.h": "MISSING",
+  "assets/sha256.h": "MISSING",
+  "data/CDO-only": "MISSING",
+  "data/audio/audio_*.json": "MISSING",
+  "data/audio/audio_catalog.json": "file",
+  "data/audio/audio_cue_manifest.json": "file",
+  "data/audio/audio_cue_manifest.json.": "file",
+  "data/config/boot_config.json": "file",
+  "data/config/boot_config.json.": "file",
+  "data/config/boot_harness_scenarios.json": "file",
+  "data/game_config.json": "MISSING",
+  "data/gameplay/*.json": "MISSING",
+  "data/gameplay/audio_metadata.json": "file",
+  "data/localization/*": "MISSING",
+  "data/localization/index.json": "file",
+  "data/localization/localization.json": "file",
+  "data/localization/localization.json).": "MISSING",
+  "data/localization/{index.json,localization.json}": "MISSING",
+  "data/models/materials/": "MISSING",
+  "data/models/materials/*.json": "MISSING",
+  "data/models/materials/<lower>": "MISSING",
+  "data/stride/sizeBytes.": "MISSING",
+  "data/ui/font_cmap_ranges.json": "file",
+  "data/ui/font_manifest.json": "file",
+  "data/ui/font_manifest.json.": "file",
+  "data/ui/{font_manifest.json,font_cmap_ranges.json}": "MISSING",
+  "movies/movie_00.mp4": "file",
+  "movies/movie_00.mp4).": "MISSING",
+  "movies/movie_XX.mp4": "MISSING"
+ }
+}

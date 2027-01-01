@@ -1,0 +1,118 @@
+{
+ "DefaultEngine.ini": {
+  "bytes": 31594,
+  "sha256": "ac22925ab4df4e7d8af1da520c006d22429ddb55fe28f8a6248a4077972c98f8",
+  "lines": [
+   {
+    "line": 2,
+    "text": "GameDefaultMap = /Game/Bacchus/Maps/Boot.Boot"
+   },
+   {
+    "line": 3,
+    "text": "EditorStartupMap = /Game/Bacchus/Maps/Boot.Boot"
+   },
+   {
+    "line": 79,
+    "text": "GameUserSettingsClassName = /Script/Bacchus.BCS_GameUserSettings"
+   },
+   {
+    "line": 268,
+    "text": "SaveGameSystemModule = MySaveModule"
+   }
+  ]
+ },
+ "DefaultGame.ini": {
+  "bytes": 52843,
+  "sha256": "186f5735ab6892844c82bda744f793a1d50d4d580d67b4abb608069d704d1881",
+  "lines": [
+   {
+    "line": 5,
+    "text": "ProjectID = 75CA79D8415260606CCAB1A6919772E3"
+   },
+   {
+    "line": 6,
+    "text": "ProjectName = PUKEY GODDESS SHOT TRICK"
+   },
+   {
+    "line": 10,
+    "text": "ProjectVersion=1.0.2"
+   },
+   {
+    "line": 295,
+    "text": "+MapsToCook=(FilePath=\"/Game/Bacchus/Maps/Boot\")"
+   },
+   {
+    "line": 296,
+    "text": "+MapsToCook=(FilePath=\"/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame\")"
+   },
+   {
+    "line": 526,
+    "text": "TitleMap=/Game/Bacchus/Maps/Boot.Boot"
+   },
+   {
+    "line": 527,
+    "text": "MainGameMap=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.LV_Sandbox_MainGame"
+   },
+   {
+    "line": 533,
+    "text": "+SupportedLanguages=(CultureName=\"en\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_000\"),SteamLanguage=\"english\")"
+   },
+   {
+    "line": 534,
+    "text": "+SupportedLanguages=(CultureName=\"ja\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_010\"),SteamLanguage=\"japanese\")"
+   },
+   {
+    "line": 535,
+    "text": "+SupportedLanguages=(CultureName=\"zh-Hans\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_020\"),SteamLanguage=\"schinese\")"
+   },
+   {
+    "line": 536,
+    "text": "+SupportedLanguages=(CultureName=\"zh-Hant\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_030\"),SteamLanguage=\"tchinese\")"
+   },
+   {
+    "line": 537,
+    "text": "+SupportedLanguages=(CultureName=\"ko\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_040\"),SteamLanguage=\"koreana\")"
+   },
+   {
+    "line": 538,
+    "text": "+SupportedLanguages=(CultureName=\"ru\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_050\"),SteamLanguage=\"russian\")"
+   },
+   {
+    "line": 539,
+    "text": "+SupportedLanguages=(CultureName=\"fr\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_060\"),SteamLanguage=\"french\")"
+   },
+   {
+    "line": 540,
+    "text": "+SupportedLanguages=(CultureName=\"de\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_070\"),SteamLanguage=\"german\")"
+   },
+   {
+    "line": 541,
+    "text": "+SupportedLanguages=(CultureName=\"es-ES\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_080\"),SteamLanguage=\"spanish\")"
+   },
+   {
+    "line": 542,
+    "text": "+SupportedLanguages=(CultureName=\"es-419\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_090\"),SteamLanguage=\"latam\")"
+   },
+   {
+    "line": 543,
+    "text": "+SupportedLanguages=(CultureName=\"it\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_100\"),SteamLanguage=\"italian\")"
+   },
+   {
+    "line": 544,
+    "text": "+SupportedLanguages=(CultureName=\"pt-BR\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_110\"),SteamLanguage=\"brazilian,portuguese\")"
+   },
+   {
+    "line": 545,
+    "text": "+SupportedLanguages=(CultureName=\"pl\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_120\"),SteamLanguage=\"polish\")"
+   },
+   {
+    "line": 546,
+    "text": "+SupportedLanguages=(CultureName=\"tr\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_130\"),SteamLanguage=\"turkish\")"
+   },
+   {
+    "line": 547,
+    "text": "+SupportedLanguages=(CultureName=\"th\",DisplayName=LOCTABLE(\"DA_LocalizeTextData_UI\", \"SYS_05BTN_LNG_140\"),SteamLanguage=\"thai\")"
+   }
+  ]
+ }
+}

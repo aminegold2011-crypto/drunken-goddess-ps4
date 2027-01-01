@@ -1,0 +1,394 @@
+{
+ "Boot.umap": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "c0961f9b9485d7ed00000001",
+    "type": "ExportBundleData",
+    "size": 12347,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Maps/Boot.umap"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/gameplay/blueprint_probe.json": {
+    "present": true,
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   },
+   "data/config/boot_config.json": {
+    "present": true,
+    "bytes": 43321,
+    "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+   }
+  },
+  "note": "UE cooked map; port replaces cooked map loading with converted blueprint_probe + boot_config + boot_slice"
+ },
+ "Entry.umap": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "d31cf458faf4915200000001",
+    "type": "ExportBundleData",
+    "size": 2115,
+    "path": "../../../Engine/Content/Maps/Entry.umap"
+   }
+  ],
+  "canonical_converted_inputs": {},
+  "note": "UE engine default startup map in IoStore; not the game boot map (GameDefaultMap/TitleMap=Boot.Boot) and not required by port"
+ },
+ "BP_GameMode_Boot": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "96150d720414cbef00000001",
+    "type": "ExportBundleData",
+    "size": 1535,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/System/BP_GameMode_Boot.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/gameplay/blueprint_probe.json": {
+    "present": true,
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   },
+   "data/config/boot_config.json": {
+    "present": true,
+    "bytes": 43321,
+    "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+   }
+  }
+ },
+ "BP_PlayerController_Boot": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "06fc7d0f1270825500000001",
+    "type": "ExportBundleData",
+    "size": 10146,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/System/BP_PlayerController_Boot.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/gameplay/blueprint_probe.json": {
+    "present": true,
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   }
+  }
+ },
+ "WB_Boot": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "116d7ee2077e16e400000001",
+    "type": "ExportBundleData",
+    "size": 15073,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/UI/Boot/WB_Boot.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json": {
+    "present": true,
+    "bytes": 38330,
+    "sha256": "52460b28317e60efd638e8904b4703e128fa5fd2be6df08a0b5f585413597d75"
+   }
+  }
+ },
+ "WB_LanguageSelect": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "2a0001789200e31c00000001",
+    "type": "ExportBundleData",
+    "size": 3709,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/UI/Boot/WB_LanguageSelect.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json": {
+    "present": true,
+    "bytes": 12439,
+    "sha256": "e29e34ec6ef72df41fed38954a5a9610e290931731f2da71e6e5229768b1a406"
+   }
+  }
+ },
+ "WB_Title": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "2748a54ae0775c4600000001",
+    "type": "ExportBundleData",
+    "size": 84060,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/UI/Title/WB_Title.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/ui/layouts/widgets/Bacchus/Art/UI/Title/WB_Title.json": {
+    "present": true,
+    "bytes": 218373,
+    "sha256": "1be7cd65857598857e65604dfafd5c12827d7dfa3561320131900a834c16f646"
+   }
+  }
+ },
+ "WB_Title_Logo": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "3ac9dbb58a01f21000000001",
+    "type": "ExportBundleData",
+    "size": 4587,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/UI/Logo/WB_Title_Logo.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/ui/layouts/widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json": {
+    "present": true,
+    "bytes": 7396,
+    "sha256": "b2fb8aba7e76380964efc8afb66a27645d48e678765251ad5ea4b3ed2b518cd4"
+   }
+  }
+ },
+ "WB_Setting": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "eac79930053bf21d00000001",
+    "type": "ExportBundleData",
+    "size": 18261,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Art/UI/Setting/WB_Setting.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json": {
+    "present": true,
+    "bytes": 81331,
+    "sha256": "569cd6d9cd49346cf3e6c2caa0bf6bfd9572c537f240f37dbf393b4d13f17b7b"
+   }
+  }
+ },
+ "CS_Title_NewGame": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "4ef59bec4a3fb16900000001",
+    "type": "ExportBundleData",
+    "size": 820,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Title/CS_Title_NewGame.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "present": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   }
+  }
+ },
+ "CS_Title_Continue": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "24ebd342ff24e6f500000001",
+    "type": "ExportBundleData",
+    "size": 2339,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Title/CS_Title_Continue.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "present": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   }
+  }
+ },
+ "CS_Title_Settings": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "1dec97b3b618329700000001",
+    "type": "ExportBundleData",
+    "size": 2344,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Title/CS_Title_Settings.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "present": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   }
+  }
+ },
+ "CS_Title_Exit": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "d647bf7769a620a000000001",
+    "type": "ExportBundleData",
+    "size": 2667,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/EventScript/Title/CS_Title_Exit.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "present": true,
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   }
+  }
+ },
+ "MP_Logo": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "da062d3d4db7fa7200000001",
+    "type": "ExportBundleData",
+    "size": 314,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/MP_Logo.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {},
+  "note": "UE MoviePlayer/media helper asset; no separate port binary - converted into video/audio manifests (no direct standalone file)"
+ },
+ "BP_TitleMediaSound": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "1a3ac046e6ff694b00000001",
+    "type": "ExportBundleData",
+    "size": 2023,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/BP_TitleMediaSound.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {},
+  "note": "UE MoviePlayer/media helper asset; no separate port binary - converted into video/audio manifests (no direct standalone file)"
+ },
+ "T_PRERENDER_OP_EN": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "eccf5a5e8ee5866300000001",
+    "type": "ExportBundleData",
+    "size": 401,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "movies/movie_68.mp4": {
+    "present": true,
+    "bytes": 20567661,
+    "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   "analysis/video/video_inventory.json": {
+    "present": true,
+    "bytes": 491557,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+   }
+  }
+ },
+ "T_PRERENDER_OP_JP": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "3a462e082ffceb2c00000001",
+    "type": "ExportBundleData",
+    "size": 401,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "movies/movie_69.mp4": {
+    "present": true,
+    "bytes": 20693764,
+    "sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   "analysis/video/video_inventory.json": {
+    "present": true,
+    "bytes": 491557,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+   }
+  }
+ },
+ "T_PRERENDER_OP_SC": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "077e04955c8b199500000001",
+    "type": "ExportBundleData",
+    "size": 401,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "movies/movie_70.mp4": {
+    "present": true,
+    "bytes": 20171956,
+    "sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   "analysis/video/video_inventory.json": {
+    "present": true,
+    "bytes": 491557,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+   }
+  }
+ },
+ "T_FAM_STANDBY_A_TYPEC_07": {
+  "original_utoc_hits": [
+   {
+    "container": "PUKEY_GODDESS_SHOT_TRICK-Windows",
+    "chunk_id": "0d0f48f8d4b1ff4300000001",
+    "type": "ExportBundleData",
+    "size": 407,
+    "path": "../../../PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.uasset"
+   }
+  ],
+  "canonical_converted_inputs": {
+   "movies/movie_60.mp4": {
+    "present": true,
+    "bytes": 84073,
+    "sha256": "559eeef4c83c522a056c20b9fdbb8903ec073406e3c38515ba5e2598cf030100"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "present": true,
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   "analysis/video/video_inventory.json": {
+    "present": true,
+    "bytes": 491557,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+   }
+  }
+ },
+ "_movie_name_sets": {
+  "original_pak_mp4_count": 85,
+  "prepared_manifest_count": 85,
+  "equal": true,
+  "only_original": [],
+  "only_prepared": [],
+  "sample": [
+   "T_EVENT_010_090.mp4",
+   "T_EVENT_030_030.mp4",
+   "T_FAM_BOW_A.mp4",
+   "T_FAM_CHEERS_A_TYPEA.mp4",
+   "T_FAM_CHEERS_A_TYPEA_Still.mp4"
+  ]
+ }
+}

@@ -1,0 +1,927 @@
+{
+ "uroot_file_count": 422,
+ "uroot_total_bytes": 2762823233,
+ "platform": [
+  "eboot.bin",
+  "sce_module/libSceFios2.prx",
+  "sce_module/libc.prx",
+  "sce_sys/about/right.sprx",
+  "sce_sys/keystone"
+ ],
+ "top_level_counts": {
+  "analysis": 184,
+  "assets": 104,
+  "data": 43,
+  "eboot.bin": 1,
+  "movies": 86,
+  "sce_module": 2,
+  "sce_sys": 2
+ },
+ "top_level_bytes": {
+  "analysis": 65050395,
+  "assets": 2564615540,
+  "data": 7366096,
+  "eboot.bin": 6904240,
+  "movies": 118678386,
+  "sce_module": 105616,
+  "sce_sys": 102960
+ },
+ "commits": {
+  "5ad3c14a": {
+   "direct": {
+    "status": {
+     "missing": 237,
+     "identical": 179,
+     "differs": 1
+    },
+    "differs": [
+     {
+      "uroot": "analysis/video/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     }
+    ],
+    "differs_count": 1,
+    "missing_sample": [
+     "analysis/fonts/atlas/font_atlas_000.r8",
+     "analysis/fonts/atlas/font_atlas_001.r8",
+     "analysis/fonts/atlas/font_atlas_002.r8",
+     "analysis/fonts/atlas/font_atlas_003.r8",
+     "analysis/fonts/atlas/font_atlas_004.r8",
+     "analysis/fonts/atlas/font_atlas_005.r8",
+     "analysis/fonts/atlas/font_atlas_006.r8",
+     "analysis/fonts/atlas/font_atlas_007.r8",
+     "analysis/fonts/atlas/font_atlas_008.r8",
+     "analysis/fonts/atlas/font_atlas_009.r8",
+     "analysis/fonts/atlas/font_atlas_010.r8",
+     "analysis/fonts/atlas/font_atlas_011.r8"
+    ]
+   },
+   "logical": {
+    "status": {
+     "missing": 235,
+     "identical": 179,
+     "differs": 3
+    },
+    "differs": [
+     {
+      "uroot": "analysis/video/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "assets/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "movies/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     }
+    ],
+    "differs_count": 3,
+    "missing_sample": [
+     "analysis/fonts/atlas/font_atlas_000.r8",
+     "analysis/fonts/atlas/font_atlas_001.r8",
+     "analysis/fonts/atlas/font_atlas_002.r8",
+     "analysis/fonts/atlas/font_atlas_003.r8",
+     "analysis/fonts/atlas/font_atlas_004.r8",
+     "analysis/fonts/atlas/font_atlas_005.r8",
+     "analysis/fonts/atlas/font_atlas_006.r8",
+     "analysis/fonts/atlas/font_atlas_007.r8",
+     "analysis/fonts/atlas/font_atlas_008.r8",
+     "analysis/fonts/atlas/font_atlas_009.r8",
+     "analysis/fonts/atlas/font_atlas_010.r8",
+     "analysis/fonts/atlas/font_atlas_011.r8"
+    ]
+   }
+  },
+  "2c594d42": {
+   "direct": {
+    "status": {
+     "missing": 237,
+     "identical": 154,
+     "differs": 26
+    },
+    "differs": [
+     {
+      "uroot": "analysis/video/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "data/gameplay/asset_census.json",
+      "git_path": "data/gameplay/asset_census.json",
+      "git_sha1": "8f45b5339962009778e7ee9d138804c11f593c0a",
+      "uroot_sha1": "ac20d97de4e8abb3dc48129fbd36796d2745664b"
+     },
+     {
+      "uroot": "data/gameplay/audio_metadata.json",
+      "git_path": "data/gameplay/audio_metadata.json",
+      "git_sha1": "bf91592748dcf4ed00cd410fded4bdc971e10a9f",
+      "uroot_sha1": "56c893448d661ba91a2715d01f1292be5d3f232e"
+     },
+     {
+      "uroot": "data/gameplay/bar_rules.json",
+      "git_path": "data/gameplay/bar_rules.json",
+      "git_sha1": "d912dbf6e7cc8648670f579c0a1ede40d912e24b",
+      "uroot_sha1": "6611b3c9bf39e7bb590215c2adc49137fd08264f"
+     },
+     {
+      "uroot": "data/gameplay/chobi_assets.json",
+      "git_path": "data/gameplay/chobi_assets.json",
+      "git_sha1": "9bfec6e2e2eb4a5a2b44bfc8333d7b7fcb912202",
+      "uroot_sha1": "1466eccf3d062e9044fe393f4084270d8373adfe"
+     },
+     {
+      "uroot": "data/gameplay/config.json",
+      "git_path": "data/gameplay/config.json",
+      "git_sha1": "6f98ab7fc25e8db29ddcb97d9f90e6ef9e7e334f",
+      "uroot_sha1": "5e9aa88ffdbfde20d350c6b86fd80e1f1434606b"
+     },
+     {
+      "uroot": "data/gameplay/curves.json",
+      "git_path": "data/gameplay/curves.json",
+      "git_sha1": "f9f7477f9aad5e3d78eb298314da782f8eb90b65",
+      "uroot_sha1": "186bcc07fbedceb235094a1fc50055cf634a8a44"
+     },
+     {
+      "uroot": "data/gameplay/decks.json",
+      "git_path": "data/gameplay/decks.json",
+      "git_sha1": "94a20fb52c4248d6241a8fd62afe8eb42a755038",
+      "uroot_sha1": "e8117f4a9c932883d465e200a775b2f337bd270a"
+     },
+     {
+      "uroot": "data/gameplay/diagnostics.json",
+      "git_path": "data/gameplay/diagnostics.json",
+      "git_sha1": "7ecb171ffcfb6c3869ee9bb451048c42e386a49a",
+      "uroot_sha1": "258f55786c18a89293ca8b45bbfa71459a5a4b63"
+     },
+     {
+      "uroot": "data/gameplay/drinks.json",
+      "git_path": "data/gameplay/drinks.json",
+      "git_sha1": "ac12846054b5bb8a8e799fd655dfb3ce4a771f07",
+      "uroot_sha1": "af6b380f61e2bb3bfd3a1f7c5cd793ee2bb87f63"
+     },
+     {
+      "uroot": "data/gameplay/fam_animations.json",
+      "git_path": "data/gameplay/fam_animations.json",
+      "git_sha1": "5ce7df6c6e9b60299dfdd8ceb4f11985c10dba10",
+      "uroot_sha1": "e04be19b699b5a57d0747dc6a5cc649cdac3d731"
+     },
+     {
+      "uroot": "data/gameplay/fam_mouth_table.json",
+      "git_path": "data/gameplay/fam_mouth_table.json",
+      "git_sha1": "18378d8181b49984492f44dc2a7e0c63583f17cd",
+      "uroot_sha1": "6db4614f1e2441be6ec70f74485c34e348986154"
+     },
+     {
+      "uroot": "data/gameplay/fam_rules.json",
+      "git_path": "data/gameplay/fam_rules.json",
+      "git_sha1": "ca48b0035df40601c437f7f8efbb7e9a68277608",
+      "uroot_sha1": "ce6748590110a491e8848f3694064a442da8060f"
+     },
+     {
+      "uroot": "data/gameplay/index.json",
+      "git_path": "data/gameplay/index.json",
+      "git_sha1": "f4e80a5753c6c0e3bbf211c90c7f2b250bfc52b6",
+      "uroot_sha1": "dd2ecd72f5f0e3bc935f28ef6872741dd4b28e43"
+     },
+     {
+      "uroot": "data/gameplay/level_looks.json",
+      "git_path": "data/gameplay/level_looks.json",
+      "git_sha1": "d4af4268d59cf4fbb1fa5f1d4494639806f23aab",
+      "uroot_sha1": "15247b826053ddbce139bfcfbe2a8c80ae8d1d3b"
+     },
+     {
+      "uroot": "data/gameplay/levels.json",
+      "git_path": "data/gameplay/levels.json",
+      "git_sha1": "e0601ae5d2d4307720c8d230641aaf1f947282f8",
+      "uroot_sha1": "f8f841b23fdd07fcafa7eadf19eadf9d900d46fd"
+     },
+     {
+      "uroot": "data/gameplay/localization_keys.json",
+      "git_path": "data/gameplay/localization_keys.json",
+      "git_sha1": "05906562841e60876660553b58088ff5a0d32d9b",
+      "uroot_sha1": "20645a724bf0225859ce525f3e9fb1cfbeec1368"
+     },
+     {
+      "uroot": "data/gameplay/nega_pulse.json",
+      "git_path": "data/gameplay/nega_pulse.json",
+      "git_sha1": "86342889ed56f85a9d33e9b35a91bc5100d4233d",
+      "uroot_sha1": "bd23813ed929bb96c073690c871cf929f560501c"
+     },
+     {
+      "uroot": "data/gameplay/scoring.json",
+      "git_path": "data/gameplay/scoring.json",
+      "git_sha1": "f42a9bbf2dcd21b207b60bb144978efd8e2b800f",
+      "uroot_sha1": "bb7cfc56edec5a9c9fe3c2cf09f3ecf5e2f33801"
+     },
+     {
+      "uroot": "data/gameplay/script_metadata.json",
+      "git_path": "data/gameplay/script_metadata.json",
+      "git_sha1": "fbc32a3e68a4aac4b826a5a841b12f9c052f034c",
+      "uroot_sha1": "0d36b184a85bafb21a18314485e3666ab4aee8bc"
+     },
+     {
+      "uroot": "data/gameplay/search_mode.json",
+      "git_path": "data/gameplay/search_mode.json",
+      "git_sha1": "65db12711a10c4143cae9be2ca9ae835f5df0b8f",
+      "uroot_sha1": "799f1118d96724d3c948e6e448c0625f6ebe2d65"
+     },
+     {
+      "uroot": "data/gameplay/skill_items.json",
+      "git_path": "data/gameplay/skill_items.json",
+      "git_sha1": "8a3ddfa3a5d18fe33841a6cb59551f7a89d5f9c6",
+      "uroot_sha1": "a59eb33a974bf72245b854a089f4ea37589cf987"
+     },
+     {
+      "uroot": "data/gameplay/souls.json",
+      "git_path": "data/gameplay/souls.json",
+      "git_sha1": "cc6551b70a38c295291253f9a4f5a1af3809bc3a",
+      "uroot_sha1": "f7179bf612611e37c8c93bb94c96638e427956eb"
+     },
+     {
+      "uroot": "data/gameplay/text.json",
+      "git_path": "data/gameplay/text.json",
+      "git_sha1": "a511fa84174faff716686f44d78b7b5665948235",
+      "uroot_sha1": "c43ed4b2f473321ec8df96216f10d6fbc17c751f"
+     },
+     {
+      "uroot": "data/gameplay/tips.json",
+      "git_path": "data/gameplay/tips.json",
+      "git_sha1": "93954d29fa41a915476ad4648f750ba5abaad332",
+      "uroot_sha1": "b66328ed9b9c8270fc139e698082999c80bfac8e"
+     },
+     {
+      "uroot": "data/gameplay/ui_metadata.json",
+      "git_path": "data/gameplay/ui_metadata.json",
+      "git_sha1": "fba56cb4be815baf9d37f34f0ea7773e16200055",
+      "uroot_sha1": "292cf796728ed807aa67679d80ab64ed546b958d"
+     }
+    ],
+    "differs_count": 26,
+    "missing_sample": [
+     "analysis/fonts/atlas/font_atlas_000.r8",
+     "analysis/fonts/atlas/font_atlas_001.r8",
+     "analysis/fonts/atlas/font_atlas_002.r8",
+     "analysis/fonts/atlas/font_atlas_003.r8",
+     "analysis/fonts/atlas/font_atlas_004.r8",
+     "analysis/fonts/atlas/font_atlas_005.r8",
+     "analysis/fonts/atlas/font_atlas_006.r8",
+     "analysis/fonts/atlas/font_atlas_007.r8",
+     "analysis/fonts/atlas/font_atlas_008.r8",
+     "analysis/fonts/atlas/font_atlas_009.r8",
+     "analysis/fonts/atlas/font_atlas_010.r8",
+     "analysis/fonts/atlas/font_atlas_011.r8"
+    ]
+   },
+   "logical": {
+    "status": {
+     "missing": 235,
+     "identical": 154,
+     "differs": 28
+    },
+    "differs": [
+     {
+      "uroot": "analysis/video/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "assets/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "data/gameplay/asset_census.json",
+      "git_path": "data/gameplay/asset_census.json",
+      "git_sha1": "8f45b5339962009778e7ee9d138804c11f593c0a",
+      "uroot_sha1": "ac20d97de4e8abb3dc48129fbd36796d2745664b"
+     },
+     {
+      "uroot": "data/gameplay/audio_metadata.json",
+      "git_path": "data/gameplay/audio_metadata.json",
+      "git_sha1": "bf91592748dcf4ed00cd410fded4bdc971e10a9f",
+      "uroot_sha1": "56c893448d661ba91a2715d01f1292be5d3f232e"
+     },
+     {
+      "uroot": "data/gameplay/bar_rules.json",
+      "git_path": "data/gameplay/bar_rules.json",
+      "git_sha1": "d912dbf6e7cc8648670f579c0a1ede40d912e24b",
+      "uroot_sha1": "6611b3c9bf39e7bb590215c2adc49137fd08264f"
+     },
+     {
+      "uroot": "data/gameplay/chobi_assets.json",
+      "git_path": "data/gameplay/chobi_assets.json",
+      "git_sha1": "9bfec6e2e2eb4a5a2b44bfc8333d7b7fcb912202",
+      "uroot_sha1": "1466eccf3d062e9044fe393f4084270d8373adfe"
+     },
+     {
+      "uroot": "data/gameplay/config.json",
+      "git_path": "data/gameplay/config.json",
+      "git_sha1": "6f98ab7fc25e8db29ddcb97d9f90e6ef9e7e334f",
+      "uroot_sha1": "5e9aa88ffdbfde20d350c6b86fd80e1f1434606b"
+     },
+     {
+      "uroot": "data/gameplay/curves.json",
+      "git_path": "data/gameplay/curves.json",
+      "git_sha1": "f9f7477f9aad5e3d78eb298314da782f8eb90b65",
+      "uroot_sha1": "186bcc07fbedceb235094a1fc50055cf634a8a44"
+     },
+     {
+      "uroot": "data/gameplay/decks.json",
+      "git_path": "data/gameplay/decks.json",
+      "git_sha1": "94a20fb52c4248d6241a8fd62afe8eb42a755038",
+      "uroot_sha1": "e8117f4a9c932883d465e200a775b2f337bd270a"
+     },
+     {
+      "uroot": "data/gameplay/diagnostics.json",
+      "git_path": "data/gameplay/diagnostics.json",
+      "git_sha1": "7ecb171ffcfb6c3869ee9bb451048c42e386a49a",
+      "uroot_sha1": "258f55786c18a89293ca8b45bbfa71459a5a4b63"
+     },
+     {
+      "uroot": "data/gameplay/drinks.json",
+      "git_path": "data/gameplay/drinks.json",
+      "git_sha1": "ac12846054b5bb8a8e799fd655dfb3ce4a771f07",
+      "uroot_sha1": "af6b380f61e2bb3bfd3a1f7c5cd793ee2bb87f63"
+     },
+     {
+      "uroot": "data/gameplay/fam_animations.json",
+      "git_path": "data/gameplay/fam_animations.json",
+      "git_sha1": "5ce7df6c6e9b60299dfdd8ceb4f11985c10dba10",
+      "uroot_sha1": "e04be19b699b5a57d0747dc6a5cc649cdac3d731"
+     },
+     {
+      "uroot": "data/gameplay/fam_mouth_table.json",
+      "git_path": "data/gameplay/fam_mouth_table.json",
+      "git_sha1": "18378d8181b49984492f44dc2a7e0c63583f17cd",
+      "uroot_sha1": "6db4614f1e2441be6ec70f74485c34e348986154"
+     },
+     {
+      "uroot": "data/gameplay/fam_rules.json",
+      "git_path": "data/gameplay/fam_rules.json",
+      "git_sha1": "ca48b0035df40601c437f7f8efbb7e9a68277608",
+      "uroot_sha1": "ce6748590110a491e8848f3694064a442da8060f"
+     },
+     {
+      "uroot": "data/gameplay/index.json",
+      "git_path": "data/gameplay/index.json",
+      "git_sha1": "f4e80a5753c6c0e3bbf211c90c7f2b250bfc52b6",
+      "uroot_sha1": "dd2ecd72f5f0e3bc935f28ef6872741dd4b28e43"
+     },
+     {
+      "uroot": "data/gameplay/level_looks.json",
+      "git_path": "data/gameplay/level_looks.json",
+      "git_sha1": "d4af4268d59cf4fbb1fa5f1d4494639806f23aab",
+      "uroot_sha1": "15247b826053ddbce139bfcfbe2a8c80ae8d1d3b"
+     },
+     {
+      "uroot": "data/gameplay/levels.json",
+      "git_path": "data/gameplay/levels.json",
+      "git_sha1": "e0601ae5d2d4307720c8d230641aaf1f947282f8",
+      "uroot_sha1": "f8f841b23fdd07fcafa7eadf19eadf9d900d46fd"
+     },
+     {
+      "uroot": "data/gameplay/localization_keys.json",
+      "git_path": "data/gameplay/localization_keys.json",
+      "git_sha1": "05906562841e60876660553b58088ff5a0d32d9b",
+      "uroot_sha1": "20645a724bf0225859ce525f3e9fb1cfbeec1368"
+     },
+     {
+      "uroot": "data/gameplay/nega_pulse.json",
+      "git_path": "data/gameplay/nega_pulse.json",
+      "git_sha1": "86342889ed56f85a9d33e9b35a91bc5100d4233d",
+      "uroot_sha1": "bd23813ed929bb96c073690c871cf929f560501c"
+     },
+     {
+      "uroot": "data/gameplay/scoring.json",
+      "git_path": "data/gameplay/scoring.json",
+      "git_sha1": "f42a9bbf2dcd21b207b60bb144978efd8e2b800f",
+      "uroot_sha1": "bb7cfc56edec5a9c9fe3c2cf09f3ecf5e2f33801"
+     },
+     {
+      "uroot": "data/gameplay/script_metadata.json",
+      "git_path": "data/gameplay/script_metadata.json",
+      "git_sha1": "fbc32a3e68a4aac4b826a5a841b12f9c052f034c",
+      "uroot_sha1": "0d36b184a85bafb21a18314485e3666ab4aee8bc"
+     },
+     {
+      "uroot": "data/gameplay/search_mode.json",
+      "git_path": "data/gameplay/search_mode.json",
+      "git_sha1": "65db12711a10c4143cae9be2ca9ae835f5df0b8f",
+      "uroot_sha1": "799f1118d96724d3c948e6e448c0625f6ebe2d65"
+     },
+     {
+      "uroot": "data/gameplay/skill_items.json",
+      "git_path": "data/gameplay/skill_items.json",
+      "git_sha1": "8a3ddfa3a5d18fe33841a6cb59551f7a89d5f9c6",
+      "uroot_sha1": "a59eb33a974bf72245b854a089f4ea37589cf987"
+     },
+     {
+      "uroot": "data/gameplay/souls.json",
+      "git_path": "data/gameplay/souls.json",
+      "git_sha1": "cc6551b70a38c295291253f9a4f5a1af3809bc3a",
+      "uroot_sha1": "f7179bf612611e37c8c93bb94c96638e427956eb"
+     },
+     {
+      "uroot": "data/gameplay/text.json",
+      "git_path": "data/gameplay/text.json",
+      "git_sha1": "a511fa84174faff716686f44d78b7b5665948235",
+      "uroot_sha1": "c43ed4b2f473321ec8df96216f10d6fbc17c751f"
+     },
+     {
+      "uroot": "data/gameplay/tips.json",
+      "git_path": "data/gameplay/tips.json",
+      "git_sha1": "93954d29fa41a915476ad4648f750ba5abaad332",
+      "uroot_sha1": "b66328ed9b9c8270fc139e698082999c80bfac8e"
+     },
+     {
+      "uroot": "data/gameplay/ui_metadata.json",
+      "git_path": "data/gameplay/ui_metadata.json",
+      "git_sha1": "fba56cb4be815baf9d37f34f0ea7773e16200055",
+      "uroot_sha1": "292cf796728ed807aa67679d80ab64ed546b958d"
+     },
+     {
+      "uroot": "movies/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     }
+    ],
+    "differs_count": 28,
+    "missing_sample": [
+     "analysis/fonts/atlas/font_atlas_000.r8",
+     "analysis/fonts/atlas/font_atlas_001.r8",
+     "analysis/fonts/atlas/font_atlas_002.r8",
+     "analysis/fonts/atlas/font_atlas_003.r8",
+     "analysis/fonts/atlas/font_atlas_004.r8",
+     "analysis/fonts/atlas/font_atlas_005.r8",
+     "analysis/fonts/atlas/font_atlas_006.r8",
+     "analysis/fonts/atlas/font_atlas_007.r8",
+     "analysis/fonts/atlas/font_atlas_008.r8",
+     "analysis/fonts/atlas/font_atlas_009.r8",
+     "analysis/fonts/atlas/font_atlas_010.r8",
+     "analysis/fonts/atlas/font_atlas_011.r8"
+    ]
+   }
+  },
+  "a520f1f1": {
+   "direct": {
+    "status": {
+     "missing": 237,
+     "identical": 154,
+     "differs": 26
+    },
+    "differs": [
+     {
+      "uroot": "analysis/video/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "data/gameplay/asset_census.json",
+      "git_path": "data/gameplay/asset_census.json",
+      "git_sha1": "8f45b5339962009778e7ee9d138804c11f593c0a",
+      "uroot_sha1": "ac20d97de4e8abb3dc48129fbd36796d2745664b"
+     },
+     {
+      "uroot": "data/gameplay/audio_metadata.json",
+      "git_path": "data/gameplay/audio_metadata.json",
+      "git_sha1": "bf91592748dcf4ed00cd410fded4bdc971e10a9f",
+      "uroot_sha1": "56c893448d661ba91a2715d01f1292be5d3f232e"
+     },
+     {
+      "uroot": "data/gameplay/bar_rules.json",
+      "git_path": "data/gameplay/bar_rules.json",
+      "git_sha1": "d912dbf6e7cc8648670f579c0a1ede40d912e24b",
+      "uroot_sha1": "6611b3c9bf39e7bb590215c2adc49137fd08264f"
+     },
+     {
+      "uroot": "data/gameplay/chobi_assets.json",
+      "git_path": "data/gameplay/chobi_assets.json",
+      "git_sha1": "9bfec6e2e2eb4a5a2b44bfc8333d7b7fcb912202",
+      "uroot_sha1": "1466eccf3d062e9044fe393f4084270d8373adfe"
+     },
+     {
+      "uroot": "data/gameplay/config.json",
+      "git_path": "data/gameplay/config.json",
+      "git_sha1": "6f98ab7fc25e8db29ddcb97d9f90e6ef9e7e334f",
+      "uroot_sha1": "5e9aa88ffdbfde20d350c6b86fd80e1f1434606b"
+     },
+     {
+      "uroot": "data/gameplay/curves.json",
+      "git_path": "data/gameplay/curves.json",
+      "git_sha1": "f9f7477f9aad5e3d78eb298314da782f8eb90b65",
+      "uroot_sha1": "186bcc07fbedceb235094a1fc50055cf634a8a44"
+     },
+     {
+      "uroot": "data/gameplay/decks.json",
+      "git_path": "data/gameplay/decks.json",
+      "git_sha1": "94a20fb52c4248d6241a8fd62afe8eb42a755038",
+      "uroot_sha1": "e8117f4a9c932883d465e200a775b2f337bd270a"
+     },
+     {
+      "uroot": "data/gameplay/diagnostics.json",
+      "git_path": "data/gameplay/diagnostics.json",
+      "git_sha1": "7ecb171ffcfb6c3869ee9bb451048c42e386a49a",
+      "uroot_sha1": "258f55786c18a89293ca8b45bbfa71459a5a4b63"
+     },
+     {
+      "uroot": "data/gameplay/drinks.json",
+      "git_path": "data/gameplay/drinks.json",
+      "git_sha1": "ac12846054b5bb8a8e799fd655dfb3ce4a771f07",
+      "uroot_sha1": "af6b380f61e2bb3bfd3a1f7c5cd793ee2bb87f63"
+     },
+     {
+      "uroot": "data/gameplay/fam_animations.json",
+      "git_path": "data/gameplay/fam_animations.json",
+      "git_sha1": "5ce7df6c6e9b60299dfdd8ceb4f11985c10dba10",
+      "uroot_sha1": "e04be19b699b5a57d0747dc6a5cc649cdac3d731"
+     },
+     {
+      "uroot": "data/gameplay/fam_mouth_table.json",
+      "git_path": "data/gameplay/fam_mouth_table.json",
+      "git_sha1": "18378d8181b49984492f44dc2a7e0c63583f17cd",
+      "uroot_sha1": "6db4614f1e2441be6ec70f74485c34e348986154"
+     },
+     {
+      "uroot": "data/gameplay/fam_rules.json",
+      "git_path": "data/gameplay/fam_rules.json",
+      "git_sha1": "ca48b0035df40601c437f7f8efbb7e9a68277608",
+      "uroot_sha1": "ce6748590110a491e8848f3694064a442da8060f"
+     },
+     {
+      "uroot": "data/gameplay/index.json",
+      "git_path": "data/gameplay/index.json",
+      "git_sha1": "f4e80a5753c6c0e3bbf211c90c7f2b250bfc52b6",
+      "uroot_sha1": "dd2ecd72f5f0e3bc935f28ef6872741dd4b28e43"
+     },
+     {
+      "uroot": "data/gameplay/level_looks.json",
+      "git_path": "data/gameplay/level_looks.json",
+      "git_sha1": "d4af4268d59cf4fbb1fa5f1d4494639806f23aab",
+      "uroot_sha1": "15247b826053ddbce139bfcfbe2a8c80ae8d1d3b"
+     },
+     {
+      "uroot": "data/gameplay/levels.json",
+      "git_path": "data/gameplay/levels.json",
+      "git_sha1": "e0601ae5d2d4307720c8d230641aaf1f947282f8",
+      "uroot_sha1": "f8f841b23fdd07fcafa7eadf19eadf9d900d46fd"
+     },
+     {
+      "uroot": "data/gameplay/localization_keys.json",
+      "git_path": "data/gameplay/localization_keys.json",
+      "git_sha1": "05906562841e60876660553b58088ff5a0d32d9b",
+      "uroot_sha1": "20645a724bf0225859ce525f3e9fb1cfbeec1368"
+     },
+     {
+      "uroot": "data/gameplay/nega_pulse.json",
+      "git_path": "data/gameplay/nega_pulse.json",
+      "git_sha1": "86342889ed56f85a9d33e9b35a91bc5100d4233d",
+      "uroot_sha1": "bd23813ed929bb96c073690c871cf929f560501c"
+     },
+     {
+      "uroot": "data/gameplay/scoring.json",
+      "git_path": "data/gameplay/scoring.json",
+      "git_sha1": "f42a9bbf2dcd21b207b60bb144978efd8e2b800f",
+      "uroot_sha1": "bb7cfc56edec5a9c9fe3c2cf09f3ecf5e2f33801"
+     },
+     {
+      "uroot": "data/gameplay/script_metadata.json",
+      "git_path": "data/gameplay/script_metadata.json",
+      "git_sha1": "fbc32a3e68a4aac4b826a5a841b12f9c052f034c",
+      "uroot_sha1": "0d36b184a85bafb21a18314485e3666ab4aee8bc"
+     },
+     {
+      "uroot": "data/gameplay/search_mode.json",
+      "git_path": "data/gameplay/search_mode.json",
+      "git_sha1": "65db12711a10c4143cae9be2ca9ae835f5df0b8f",
+      "uroot_sha1": "799f1118d96724d3c948e6e448c0625f6ebe2d65"
+     },
+     {
+      "uroot": "data/gameplay/skill_items.json",
+      "git_path": "data/gameplay/skill_items.json",
+      "git_sha1": "8a3ddfa3a5d18fe33841a6cb59551f7a89d5f9c6",
+      "uroot_sha1": "a59eb33a974bf72245b854a089f4ea37589cf987"
+     },
+     {
+      "uroot": "data/gameplay/souls.json",
+      "git_path": "data/gameplay/souls.json",
+      "git_sha1": "cc6551b70a38c295291253f9a4f5a1af3809bc3a",
+      "uroot_sha1": "f7179bf612611e37c8c93bb94c96638e427956eb"
+     },
+     {
+      "uroot": "data/gameplay/text.json",
+      "git_path": "data/gameplay/text.json",
+      "git_sha1": "a511fa84174faff716686f44d78b7b5665948235",
+      "uroot_sha1": "c43ed4b2f473321ec8df96216f10d6fbc17c751f"
+     },
+     {
+      "uroot": "data/gameplay/tips.json",
+      "git_path": "data/gameplay/tips.json",
+      "git_sha1": "93954d29fa41a915476ad4648f750ba5abaad332",
+      "uroot_sha1": "b66328ed9b9c8270fc139e698082999c80bfac8e"
+     },
+     {
+      "uroot": "data/gameplay/ui_metadata.json",
+      "git_path": "data/gameplay/ui_metadata.json",
+      "git_sha1": "fba56cb4be815baf9d37f34f0ea7773e16200055",
+      "uroot_sha1": "292cf796728ed807aa67679d80ab64ed546b958d"
+     }
+    ],
+    "differs_count": 26,
+    "missing_sample": [
+     "analysis/fonts/atlas/font_atlas_000.r8",
+     "analysis/fonts/atlas/font_atlas_001.r8",
+     "analysis/fonts/atlas/font_atlas_002.r8",
+     "analysis/fonts/atlas/font_atlas_003.r8",
+     "analysis/fonts/atlas/font_atlas_004.r8",
+     "analysis/fonts/atlas/font_atlas_005.r8",
+     "analysis/fonts/atlas/font_atlas_006.r8",
+     "analysis/fonts/atlas/font_atlas_007.r8",
+     "analysis/fonts/atlas/font_atlas_008.r8",
+     "analysis/fonts/atlas/font_atlas_009.r8",
+     "analysis/fonts/atlas/font_atlas_010.r8",
+     "analysis/fonts/atlas/font_atlas_011.r8"
+    ]
+   },
+   "logical": {
+    "status": {
+     "missing": 235,
+     "identical": 154,
+     "differs": 28
+    },
+    "differs": [
+     {
+      "uroot": "analysis/video/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "assets/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "data/gameplay/asset_census.json",
+      "git_path": "data/gameplay/asset_census.json",
+      "git_sha1": "8f45b5339962009778e7ee9d138804c11f593c0a",
+      "uroot_sha1": "ac20d97de4e8abb3dc48129fbd36796d2745664b"
+     },
+     {
+      "uroot": "data/gameplay/audio_metadata.json",
+      "git_path": "data/gameplay/audio_metadata.json",
+      "git_sha1": "bf91592748dcf4ed00cd410fded4bdc971e10a9f",
+      "uroot_sha1": "56c893448d661ba91a2715d01f1292be5d3f232e"
+     },
+     {
+      "uroot": "data/gameplay/bar_rules.json",
+      "git_path": "data/gameplay/bar_rules.json",
+      "git_sha1": "d912dbf6e7cc8648670f579c0a1ede40d912e24b",
+      "uroot_sha1": "6611b3c9bf39e7bb590215c2adc49137fd08264f"
+     },
+     {
+      "uroot": "data/gameplay/chobi_assets.json",
+      "git_path": "data/gameplay/chobi_assets.json",
+      "git_sha1": "9bfec6e2e2eb4a5a2b44bfc8333d7b7fcb912202",
+      "uroot_sha1": "1466eccf3d062e9044fe393f4084270d8373adfe"
+     },
+     {
+      "uroot": "data/gameplay/config.json",
+      "git_path": "data/gameplay/config.json",
+      "git_sha1": "6f98ab7fc25e8db29ddcb97d9f90e6ef9e7e334f",
+      "uroot_sha1": "5e9aa88ffdbfde20d350c6b86fd80e1f1434606b"
+     },
+     {
+      "uroot": "data/gameplay/curves.json",
+      "git_path": "data/gameplay/curves.json",
+      "git_sha1": "f9f7477f9aad5e3d78eb298314da782f8eb90b65",
+      "uroot_sha1": "186bcc07fbedceb235094a1fc50055cf634a8a44"
+     },
+     {
+      "uroot": "data/gameplay/decks.json",
+      "git_path": "data/gameplay/decks.json",
+      "git_sha1": "94a20fb52c4248d6241a8fd62afe8eb42a755038",
+      "uroot_sha1": "e8117f4a9c932883d465e200a775b2f337bd270a"
+     },
+     {
+      "uroot": "data/gameplay/diagnostics.json",
+      "git_path": "data/gameplay/diagnostics.json",
+      "git_sha1": "7ecb171ffcfb6c3869ee9bb451048c42e386a49a",
+      "uroot_sha1": "258f55786c18a89293ca8b45bbfa71459a5a4b63"
+     },
+     {
+      "uroot": "data/gameplay/drinks.json",
+      "git_path": "data/gameplay/drinks.json",
+      "git_sha1": "ac12846054b5bb8a8e799fd655dfb3ce4a771f07",
+      "uroot_sha1": "af6b380f61e2bb3bfd3a1f7c5cd793ee2bb87f63"
+     },
+     {
+      "uroot": "data/gameplay/fam_animations.json",
+      "git_path": "data/gameplay/fam_animations.json",
+      "git_sha1": "5ce7df6c6e9b60299dfdd8ceb4f11985c10dba10",
+      "uroot_sha1": "e04be19b699b5a57d0747dc6a5cc649cdac3d731"
+     },
+     {
+      "uroot": "data/gameplay/fam_mouth_table.json",
+      "git_path": "data/gameplay/fam_mouth_table.json",
+      "git_sha1": "18378d8181b49984492f44dc2a7e0c63583f17cd",
+      "uroot_sha1": "6db4614f1e2441be6ec70f74485c34e348986154"
+     },
+     {
+      "uroot": "data/gameplay/fam_rules.json",
+      "git_path": "data/gameplay/fam_rules.json",
+      "git_sha1": "ca48b0035df40601c437f7f8efbb7e9a68277608",
+      "uroot_sha1": "ce6748590110a491e8848f3694064a442da8060f"
+     },
+     {
+      "uroot": "data/gameplay/index.json",
+      "git_path": "data/gameplay/index.json",
+      "git_sha1": "f4e80a5753c6c0e3bbf211c90c7f2b250bfc52b6",
+      "uroot_sha1": "dd2ecd72f5f0e3bc935f28ef6872741dd4b28e43"
+     },
+     {
+      "uroot": "data/gameplay/level_looks.json",
+      "git_path": "data/gameplay/level_looks.json",
+      "git_sha1": "d4af4268d59cf4fbb1fa5f1d4494639806f23aab",
+      "uroot_sha1": "15247b826053ddbce139bfcfbe2a8c80ae8d1d3b"
+     },
+     {
+      "uroot": "data/gameplay/levels.json",
+      "git_path": "data/gameplay/levels.json",
+      "git_sha1": "e0601ae5d2d4307720c8d230641aaf1f947282f8",
+      "uroot_sha1": "f8f841b23fdd07fcafa7eadf19eadf9d900d46fd"
+     },
+     {
+      "uroot": "data/gameplay/localization_keys.json",
+      "git_path": "data/gameplay/localization_keys.json",
+      "git_sha1": "05906562841e60876660553b58088ff5a0d32d9b",
+      "uroot_sha1": "20645a724bf0225859ce525f3e9fb1cfbeec1368"
+     },
+     {
+      "uroot": "data/gameplay/nega_pulse.json",
+      "git_path": "data/gameplay/nega_pulse.json",
+      "git_sha1": "86342889ed56f85a9d33e9b35a91bc5100d4233d",
+      "uroot_sha1": "bd23813ed929bb96c073690c871cf929f560501c"
+     },
+     {
+      "uroot": "data/gameplay/scoring.json",
+      "git_path": "data/gameplay/scoring.json",
+      "git_sha1": "f42a9bbf2dcd21b207b60bb144978efd8e2b800f",
+      "uroot_sha1": "bb7cfc56edec5a9c9fe3c2cf09f3ecf5e2f33801"
+     },
+     {
+      "uroot": "data/gameplay/script_metadata.json",
+      "git_path": "data/gameplay/script_metadata.json",
+      "git_sha1": "fbc32a3e68a4aac4b826a5a841b12f9c052f034c",
+      "uroot_sha1": "0d36b184a85bafb21a18314485e3666ab4aee8bc"
+     },
+     {
+      "uroot": "data/gameplay/search_mode.json",
+      "git_path": "data/gameplay/search_mode.json",
+      "git_sha1": "65db12711a10c4143cae9be2ca9ae835f5df0b8f",
+      "uroot_sha1": "799f1118d96724d3c948e6e448c0625f6ebe2d65"
+     },
+     {
+      "uroot": "data/gameplay/skill_items.json",
+      "git_path": "data/gameplay/skill_items.json",
+      "git_sha1": "8a3ddfa3a5d18fe33841a6cb59551f7a89d5f9c6",
+      "uroot_sha1": "a59eb33a974bf72245b854a089f4ea37589cf987"
+     },
+     {
+      "uroot": "data/gameplay/souls.json",
+      "git_path": "data/gameplay/souls.json",
+      "git_sha1": "cc6551b70a38c295291253f9a4f5a1af3809bc3a",
+      "uroot_sha1": "f7179bf612611e37c8c93bb94c96638e427956eb"
+     },
+     {
+      "uroot": "data/gameplay/text.json",
+      "git_path": "data/gameplay/text.json",
+      "git_sha1": "a511fa84174faff716686f44d78b7b5665948235",
+      "uroot_sha1": "c43ed4b2f473321ec8df96216f10d6fbc17c751f"
+     },
+     {
+      "uroot": "data/gameplay/tips.json",
+      "git_path": "data/gameplay/tips.json",
+      "git_sha1": "93954d29fa41a915476ad4648f750ba5abaad332",
+      "uroot_sha1": "b66328ed9b9c8270fc139e698082999c80bfac8e"
+     },
+     {
+      "uroot": "data/gameplay/ui_metadata.json",
+      "git_path": "data/gameplay/ui_metadata.json",
+      "git_sha1": "fba56cb4be815baf9d37f34f0ea7773e16200055",
+      "uroot_sha1": "292cf796728ed807aa67679d80ab64ed546b958d"
+     },
+     {
+      "uroot": "movies/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     }
+    ],
+    "differs_count": 28,
+    "missing_sample": [
+     "analysis/fonts/atlas/font_atlas_000.r8",
+     "analysis/fonts/atlas/font_atlas_001.r8",
+     "analysis/fonts/atlas/font_atlas_002.r8",
+     "analysis/fonts/atlas/font_atlas_003.r8",
+     "analysis/fonts/atlas/font_atlas_004.r8",
+     "analysis/fonts/atlas/font_atlas_005.r8",
+     "analysis/fonts/atlas/font_atlas_006.r8",
+     "analysis/fonts/atlas/font_atlas_007.r8",
+     "analysis/fonts/atlas/font_atlas_008.r8",
+     "analysis/fonts/atlas/font_atlas_009.r8",
+     "analysis/fonts/atlas/font_atlas_010.r8",
+     "analysis/fonts/atlas/font_atlas_011.r8"
+    ]
+   }
+  },
+  "eb38eb2d": {
+   "direct": {
+    "status": {
+     "missing": 241,
+     "identical": 175,
+     "differs": 1
+    },
+    "differs": [
+     {
+      "uroot": "analysis/video/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     }
+    ],
+    "differs_count": 1,
+    "missing_sample": [
+     "analysis/fonts/atlas/font_atlas_000.r8",
+     "analysis/fonts/atlas/font_atlas_001.r8",
+     "analysis/fonts/atlas/font_atlas_002.r8",
+     "analysis/fonts/atlas/font_atlas_003.r8",
+     "analysis/fonts/atlas/font_atlas_004.r8",
+     "analysis/fonts/atlas/font_atlas_005.r8",
+     "analysis/fonts/atlas/font_atlas_006.r8",
+     "analysis/fonts/atlas/font_atlas_007.r8",
+     "analysis/fonts/atlas/font_atlas_008.r8",
+     "analysis/fonts/atlas/font_atlas_009.r8",
+     "analysis/fonts/atlas/font_atlas_010.r8",
+     "analysis/fonts/atlas/font_atlas_011.r8"
+    ]
+   },
+   "logical": {
+    "status": {
+     "missing": 239,
+     "identical": 175,
+     "differs": 3
+    },
+    "differs": [
+     {
+      "uroot": "analysis/video/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "assets/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     },
+     {
+      "uroot": "movies/prepared_movies_manifest.json",
+      "git_path": "analysis/video/prepared_movies_manifest.json",
+      "git_sha1": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "uroot_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+     }
+    ],
+    "differs_count": 3,
+    "missing_sample": [
+     "analysis/fonts/atlas/font_atlas_000.r8",
+     "analysis/fonts/atlas/font_atlas_001.r8",
+     "analysis/fonts/atlas/font_atlas_002.r8",
+     "analysis/fonts/atlas/font_atlas_003.r8",
+     "analysis/fonts/atlas/font_atlas_004.r8",
+     "analysis/fonts/atlas/font_atlas_005.r8",
+     "analysis/fonts/atlas/font_atlas_006.r8",
+     "analysis/fonts/atlas/font_atlas_007.r8",
+     "analysis/fonts/atlas/font_atlas_008.r8",
+     "analysis/fonts/atlas/font_atlas_009.r8",
+     "analysis/fonts/atlas/font_atlas_010.r8",
+     "analysis/fonts/atlas/font_atlas_011.r8"
+    ]
+   }
+  }
+ }
+}

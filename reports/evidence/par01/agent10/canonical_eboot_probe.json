@@ -1,0 +1,146 @@
+{
+ "path": "eboot.bin",
+ "bytes": 6904240,
+ "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+ "ascii_probes": {
+  "/app0/assets/shaders": {
+   "count": 1,
+   "offsets": [
+    "0x5452f5"
+   ]
+  },
+  "/app0/movies/prepared_movies_manifest.json": {
+   "count": 1,
+   "offsets": [
+    "0x50cf72"
+   ]
+  },
+  "/app0/assets/prepared_movies_manifest.json": {
+   "count": 1,
+   "offsets": [
+    "0x547db0"
+   ]
+  },
+  "/app0/analysis/video/prepared_movies_manifest.json": {
+   "count": 0,
+   "offsets": []
+  },
+  "/app0/prepared_movies_manifest.json": {
+   "count": 1,
+   "offsets": [
+    "0x520b87"
+   ]
+  },
+  "/app0/repo-root": {
+   "count": 0,
+   "offsets": []
+  },
+  "/data/DrunkenGoddessReflux": {
+   "count": 0,
+   "offsets": []
+  },
+  "unknown option:": {
+   "count": 1,
+   "offsets": [
+    "0x51681a"
+   ]
+  },
+  "sceGnm": {
+   "count": 148,
+   "offsets": [
+    "0x4cb78b",
+    "0x4cb79d",
+    "0x4cb7bf",
+    "0x4cb895",
+    "0x4cb8bb",
+    "0x4cb8e7"
+   ]
+  },
+  "sceVideoOut": {
+   "count": 23,
+   "offsets": [
+    "0x4cb7d0",
+    "0x4cb7e0",
+    "0x4cb7ff",
+    "0x4cb81c",
+    "0x4cb834",
+    "0x4cb845"
+   ]
+  },
+  "OpenH264": {
+   "count": 4,
+   "offsets": [
+    "0x5095db",
+    "0x50ff66",
+    "0x54c3d6",
+    "0x54e602"
+   ]
+  },
+  "openh264": {
+   "count": 6,
+   "offsets": [
+    "0x50ff43",
+    "0x5162f3",
+    "0x525f78",
+    "0x5381b0",
+    "0x549e3d",
+    "0x55da94"
+   ]
+  },
+  "[OpenH264]": {
+   "count": 0,
+   "offsets": []
+  },
+  "Wels": {
+   "count": 0,
+   "offsets": []
+  },
+  "SDecodeFrame": {
+   "count": 0,
+   "offsets": []
+  },
+  "ISVCDecoder": {
+   "count": 0,
+   "offsets": []
+  },
+  "OpenH264 version": {
+   "count": 0,
+   "offsets": []
+  },
+  "DG_VIDEO_ENABLE_OPENH264=ON": {
+   "count": 1,
+   "offsets": [
+    "0x509623"
+   ]
+  },
+  "DG_VIDEO_ENABLE_OPENH264=OFF": {
+   "count": 1,
+   "offsets": [
+    "0x54e5e4"
+   ]
+  },
+  "software-openh264": {
+   "count": 6,
+   "offsets": [
+    "0x50ff3a",
+    "0x5162ea",
+    "0x525f6f",
+    "0x5381a7",
+    "0x549e34",
+    "0x55da8b"
+   ]
+  },
+  "OpenH264 v2.6.0": {
+   "count": 1,
+   "offsets": [
+    "0x5095db"
+   ]
+  }
+ },
+ "contexts": {
+  "/app0/assets/shaders": "e_manifest/v1\u0000gain\u0000unresolved.pending_conversion\u0000SeStarted\u0000VoiceStarted\u0000VoiceRejected\u0000BC7\u0000/app0/assets/shaders\u0000ps4 gnm device resize failed\u0000  texture=\u0000nummiplevels must be greater ",
+  "OpenH264 v2.6.0": "\u0000host video path does not exist: \u0000directory source dimensions are too large\u0000 (expected 0)\u0000OpenH264 v2.6.0 software decode hook + in-tree MP4 demuxer compiled in (DG_VIDEO_ENABLE_OP",
+  "DG_VIDEO_ENABLE_OPENH264=OFF": "itFor failed\u0000DGFV writer: width and height must be positive\u0000DGFV dimensions are too large\u0000DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not compiled in this build\u0000sce",
+  "unknown option:": "dle\u0000fail\u0000teardown-incomplete\u0000--telemetry-file\u0000saves\u0000clock_gettime(CLOCK_MONOTONIC) failed\u0000unknown option: \u0000  -h, --help             Show this help and exit\n\u0000core\u0000geometry\u0000 mean_ms="
+ }
+}

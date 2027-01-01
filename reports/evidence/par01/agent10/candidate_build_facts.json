@@ -1,0 +1,77 @@
+{
+ "pinned_candidate_branch": "origin/agent-2/p95",
+ "pinned_commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+ "head_checked": "a520f1f1 (no changes to src/, data/, analysis/, movies/ vs 2c594d42; only p93/p95 reports/release metadata/gate files)",
+ "candidate_artifact": {
+  "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_bytes": 2784952320,
+  "repo_commit_at_build_from_reproduce_sh": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": 8561560,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "eboot_bytes": 6904240,
+  "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "oelf_bytes": 8797320
+ },
+ "git_blob_sha256": {
+  "reports/evidence/p93/release_metadata/build-info.txt@a520f1f1": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+  "reports/evidence/p93/release_metadata/package-report.json@a520f1f1": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+  "reports/tasks/p93.md@a520f1f1": "e873096f117045c43cacac3bf53ffa8a8cba335a24040617d269ed9c17b7601c"
+ },
+ "build_info_facts_exact_from_build_info_txt": {
+  "openorbis_version": "v0.5.4",
+  "render_ps4_gnm": "ON",
+  "compiler": "unused",
+  "linker": "unused",
+  "cmake": "unused",
+  "package_mode": "full",
+  "bundle_dir": "/c/dgps4-a30/work/p93/bundle_v2",
+  "shader_dir": "/c/dgps4-a30/work/p93_a48/shaders",
+  "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+  "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "extra_file_count": 321,
+  "extra_file_list_count": 313,
+  "extra_file_list": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv",
+  "extra_asset_total_bytes": 191388946,
+  "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "bundle_packs": 10,
+  "bundle_entries": 2681,
+  "bundle_loose_entries": 85,
+  "bundle_pack_bytes": 2444803422,
+  "bundle_loose_bytes": 118386369,
+  "bundle_total_bytes": 2563189791,
+  "bundle_budget_bytes": 2684354560,
+  "bundle_budget_headroom": 121164769,
+  "app_fself": "created-from-elf",
+  "pkg_validate_ok_checks": 28,
+  "pkg_validate_fail_checks": 0,
+  "pkg_extract_checked_files": 421,
+  "pkg_extract_matched_files": 421
+ },
+ "p93_report_residual_gap_video_decode": "Final ELF a1b86d9f built with DG_VIDEO_ENABLE_OPENH264=OFF; movie catalog/manifest loads (85) but runtime decode returns stub 'PS4 decode hook factory returned null'; OpenH264 ON variant built but not adopted; console video playback follow-up.",
+ "p93_report_residual_gap_console": "PS4 install/boot, GNM rendering, video decode on console PENDING; no hardware run observed.",
+ "p93_report_other_residuals": [
+  "p16 delta not in 5ad3c14a (7fbce423 not adopted)",
+  "tracked repo prepared_movies_manifest.json stale 1df0c144 (165744 B) vs canonical 370f53cf (292017 B)",
+  "extras live outside git"
+ ],
+ "source_default_movies_manifest": {
+  "commit_5ad3c14a": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "commit_2c594d42": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "commit_a520f1f1": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "commit_origin_main_eb38eb2d": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  }
+ }
+}

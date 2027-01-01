@@ -1,0 +1,140 @@
+==== NOSPLASH 0x15cdd3d
+  0x15cdd3b: mov ecx, eax
+  0x15cdd3d: lea rdx, [rip + 0x541b754]
+  0x15cdd44: call 0x12d38c0
+  0x15cdd49: cmp al, 1
+  0x15cdd4b: je 0x15cdefd
+  0x15cdd51: mov rcx, qword ptr [rip + 0x7351be0]
+  0x15cdd58: mov rax, qword ptr [rcx]
+  0x15cdd5b: call qword ptr [rax + 0xc0]
+  0x15cdd61: test al, al
+==== NoEOS-1 0x446c698
+  0x446c696: mov ecx, eax
+  0x446c698: lea rdx, [rip + 0x30e9231]
+  0x446c69f: call 0x12d38c0
+  0x446c6a4: test al, al
+  0x446c6a6: jne 0x446c6b4
+  0x446c6a8: lea rcx, [rip + 0x30e9231]
+  0x446c6af: call 0x1278dd0
+  0x446c6b4: mov rcx, qword ptr [rip + 0x43cc6ed]
+  0x446c6bb: xor edi, edi
+==== space-NoEOS 0x446c6a8
+  0x446c6a6: jne 0x446c6b4
+  0x446c6a8: lea rcx, [rip + 0x30e9231]
+  0x446c6af: call 0x1278dd0
+  0x446c6b4: mov rcx, qword ptr [rip + 0x43cc6ed]
+  0x446c6bb: xor edi, edi
+  0x446c6bd: mov qword ptr [rsp + 0x40], rdi
+  0x446c6c2: mov qword ptr [rsp + 0x48], rdi
+  0x446c6c7: test rcx, rcx
+  0x446c6ca: je 0x446c891
+==== NoEOS-2 0x59574ca
+  0x59574c8: mov ecx, eax
+  0x59574ca: lea rdx, [rip + 0x1bfe3ff]
+  0x59574d1: call 0x12d38c0
+  0x59574d6: movzx edi, al
+  0x59574d9: call 0x1168260
+  0x59574de: mov r8d, dword ptr [rip + 0x321be0b]
+  0x59574e5: mov rbx, rax
+  0x59574e8: mov rdx, qword ptr gs:[0x58]
+==== SaveGames/ 0x2c7ce66
+  0x2c7ce64: add byte ptr [rax], al
+  0x2c7ce66: lea rdx, [rip + 0x43e2c4b]
+  0x2c7ce6d: lea rcx, [rsp + 0x40]
+  0x2c7ce72: call 0x1174930
+  0x2c7ce77: call 0x11b0700
+  0x2c7ce7c: cmp dword ptr [rsp + 0x48], r15d
+  0x2c7ce81: lea r8, [rip + 0x3ca5b98]
+==== %sSaveGames/%s.sav 0x2c7cfca
+  0x2c7cfc9: iretd 
+  0x2c7cfca: lea rdx, [rip + 0x43e2b0f]
+  0x2c7cfd1: mov rcx, rbx
+  0x2c7cfd4: call 0x11756b0
+  0x2c7cfd9: mov rax, rbx
+  0x2c7cfdc: mov rbx, qword ptr [rsp + 0x30]
+  0x2c7cfe1: add rsp, 0x20
+  0x2c7cfe5: pop rdi
+  0x2c7cfe6: ret 
+  0x2c7cfe7: int3 
+  0x2c7cfe8: int3 
+  0x2c7cfe9: int3 
+==== DrunkenGoddessReflux 0x61b10cc
+  0x61b10ca: mov bh, 0
+  0x61b10cc: lea rax, [rip + 0x1c9c10d]
+  0x61b10d3: lea rcx, [rip + 0x771946]
+  0x61b10da: mov qword ptr [rbp - 0x41], rax
+  0x61b10de: cmovne rcx, qword ptr [rbp - 0x51]
+  0x61b10e3: xor esi, esi
+  0x61b10e5: mov qword ptr [rbp - 0x19], rcx
+  0x61b10e9: mov eax, esi
+  0x61b10eb: test rcx, rcx
+  0x61b10ee: je 0x61b10f5
+==== %s.sav 0x61b1156
+  0x61b1154: mov eax, edi
+  0x61b1156: lea rdx, [rip + 0x1c9c0b3]
+  0x61b115d: lea rcx, [rbp - 0x79]
+  0x61b1161: call 0x11756b0
+  0x61b1166: mov rax, qword ptr [rbp - 0x61]
+  0x61b116a: lea rdx, [rbp - 0x39]
+  0x61b116e: mov qword ptr [rbp - 0x39], rax
+  0x61b1172: mov r8d, 2
+  0x61b1178: mov rax, qword ptr [rbp - 0x59]
+  0x61b117c: test eax, eax
+==== GameDefaultMap 0x1fda82e
+  0x1fda82c: and al, 0x30
+  0x1fda82e: lea r8, [rip + 0x4c3afdb]
+  0x1fda835: mov r9d, 1
+  0x1fda83b: mov qword ptr [rsp + 0x40], rdi
+  0x1fda840: mov edx, 0xe
+  0x1fda845: lea rcx, [rsp + 0x38]
+  0x1fda84a: call 0x1303e40
+  0x1fda84f: lea rdx, [rip + 0x49a2f92]
+==== ServerDefaultMap 0x1fda89c
+  0x1fda89a: add byte ptr [rax], al
+  0x1fda89c: lea r8, [rip + 0x4c3af7d]
+  0x1fda8a3: mov edx, 0x10
+  0x1fda8a8: lea rcx, [rsp + 0x38]
+  0x1fda8ad: call 0x1303e40
+  0x1fda8b2: lea rdx, [rip + 0x49a2f2f]
+  0x1fda8b9: mov rcx, rbp
+  0x1fda8bc: mov rdi, qword ptr [rax]
+  0x1fda8bf: call 0x12aff60
+==== MySaveModule 0x113ae34
+  0x113ae31: sub esp, 0x38
+  0x113ae34: lea rcx, [rip + 0x6d1242d]
+  0x113ae3b: mov edx, 0xc
+  0x113ae40: mov qword ptr [rsp + 0x20], rcx
+  0x113ae45: call 0x13011a0
+  0x113ae4a: mov dword ptr [rsp + 0x28], eax
+  0x113ae4e: lea rdx, [rip + 0x507642b]
+  0x113ae55: mov byte ptr [rsp + 0x2c], 3
+image_base 0x140000000 sections [('.text', '0x1000', '0x68efc00', '0x600'), ('.rdata', '0x68f1000', '0x1d3ae00', '0x68f0200'), ('.data', '0x862c000', '0x1cb600', '0x862b000'), ('.pdata', '0x8b74000', '0x53fc00', '0x87f6600'), ('.msvcjmc', '0x90b4000', '0x200', '0x8d36200'), ('_RDATA', '0x90b5000', '0x5d600', '0x8d36400'), ('.rsrc', '0x9113000', '0x8c800', '0x8d93a00'), ('.reloc', '0x91a0000', '0x23d400', '0x8e20200')]
+target 'NoEOS' file_off=0x7554ad0 rva=0x75558d0 sec=.rdata
+target 'NoEOS' file_off=0x7554ae4 rva=0x75558e4 sec=.rdata
+target ' -NoEOS' file_off=0x7554ae0 rva=0x75558e0 sec=.rdata
+target 'NOSPLASH' file_off=0x69e8698 rva=0x69e9498 sec=.rdata
+target 'SaveGames/' file_off=0x705ecb8 rva=0x705fab8 sec=.rdata
+target 'SaveGames/' file_off=0x705ece4 rva=0x705fae4 sec=.rdata
+target '%sSaveGames/%s.sav' file_off=0x705ece0 rva=0x705fae0 sec=.rdata
+target '%s.sav' file_off=0x705ecf8 rva=0x705faf8 sec=.rdata
+target '%s.sav' file_off=0x7e4c410 rva=0x7e4d210 sec=.rdata
+target 'MySaveModule' file_off=0x7e4c468 rva=0x7e4d268 sec=.rdata
+target 'DrunkenGoddessReflux' file_off=0x7e4c3e0 rva=0x7e4d1e0 sec=.rdata
+target 'GameDefaultMap' file_off=0x6c14a10 rva=0x6c15810 sec=.rdata
+target 'TitleMap' file_off=0x78a5288 rva=0x78a6088 sec=.rdata
+target 'ServerDefaultMap' file_off=0x6c14a20 rva=0x6c15820 sec=.rdata
+target 'GameInstanceClass' file_off=0x6c149f8 rva=0x6c157f8 sec=.rdata
+target 'GlobalDefaultGameMode' file_off=0x6c14a38 rva=0x6c15838 sec=.rdata
+target 'FEngineLoop::PreInitPreStartupScreen' file_off=0x7552b00 rva=0x7553900 sec=.rdata
+XREF ['NOSPLASH'] target_rva 0x69e9498 insns 1 ['0x15cdd3d']
+XREF ['GameDefaultMap'] target_rva 0x6c15810 insns 1 ['0x1fda82e']
+XREF ['ServerDefaultMap'] target_rva 0x6c15820 insns 1 ['0x1fda89c']
+XREF ['SaveGames/'] target_rva 0x705fab8 insns 1 ['0x2c7ce66']
+XREF ['%sSaveGames/%s.sav'] target_rva 0x705fae0 insns 1 ['0x2c7cfca']
+XREF ['FEngineLoop::PreInitPreStartupScreen'] target_rva 0x7553900 insns 1 ['0x44679f3']
+XREF ['NoEOS'] target_rva 0x75558d0 insns 2 ['0x446c698', '0x59574ca']
+XREF [' -NoEOS'] target_rva 0x75558e0 insns 1 ['0x446c6a8']
+XREF ['DrunkenGoddessReflux'] target_rva 0x7e4d1e0 insns 1 ['0x61b10cc']
+XREF ['%s.sav'] target_rva 0x7e4d210 insns 1 ['0x61b1156']
+XREF ['MySaveModule'] target_rva 0x7e4d268 insns 1 ['0x113ae34']
+done xref scan; targets with xrefs: 11 of 17

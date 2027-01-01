@@ -1,0 +1,699 @@
+{
+ "launcher_exe": {
+  "pe": {
+   "characteristics": "0x22",
+   "entry_file_offset": "0x1c48",
+   "entry_rva": "0x2848",
+   "image_base": "0x140000000",
+   "machine": "0x8664",
+   "opt_header_size": 240,
+   "optional_magic": "0x20b",
+   "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK.exe",
+   "pe_offset": 272,
+   "pe_sections": [
+    {
+     "name": ".text",
+     "raw": "0x400",
+     "rsize": "0x15200",
+     "vaddr": "0x1000",
+     "vsize": "0x15020"
+    },
+    {
+     "name": ".rdata",
+     "raw": "0x15600",
+     "rsize": "0xb600",
+     "vaddr": "0x17000",
+     "vsize": "0xb572"
+    },
+    {
+     "name": ".data",
+     "raw": "0x20c00",
+     "rsize": "0xc00",
+     "vaddr": "0x23000",
+     "vsize": "0x1830"
+    },
+    {
+     "name": ".pdata",
+     "raw": "0x21800",
+     "rsize": "0x1400",
+     "vaddr": "0x25000",
+     "vsize": "0x12a8"
+    },
+    {
+     "name": ".rsrc",
+     "raw": "0x22c00",
+     "rsize": "0x8ca00",
+     "vaddr": "0x27000",
+     "vsize": "0x8c8f0"
+    },
+    {
+     "name": ".reloc",
+     "raw": "0xaf600",
+     "rsize": "0x800",
+     "vaddr": "0xb4000",
+     "vsize": "0x680"
+    }
+   ],
+   "sections": 6,
+   "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a",
+   "size": 736048,
+   "timestamp": 194470029
+  },
+  "strings": {
+   "--": {
+    "ascii_count": 12,
+    "ascii_offsets": [
+     "0x16cd0",
+     "0x3ffa5",
+     "0x41cad",
+     "0x4bb70",
+     "0x4de0e",
+     "0x7bf88",
+     "0x86e1b",
+     "0x89bb4"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "BootstrapPackagedGame": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x1ead4"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   }
+  }
+ },
+ "launcher_extra": {
+  "-NoEOS": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "-NoSplash": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "-dx12": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "-language": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "-vulkan": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "Binaries/Win64": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "Binaries\\Win64": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 1,
+   "utf16le_offsets": [
+    "0xaeb86"
+   ]
+  },
+  "CommandLine": {
+   "ascii_count": 2,
+   "ascii_offsets": [
+    "0x20a27",
+    "0x20a39"
+   ],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "CreateProcessW": {
+   "ascii_count": 1,
+   "ascii_offsets": [
+    "0x20518"
+   ],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "GetModuleFileNameW": {
+   "ascii_count": 1,
+   "ascii_offsets": [
+    "0x20538"
+   ],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 1,
+   "utf16le_offsets": [
+    "0xaeba4"
+   ]
+  },
+  "Steam": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "argv": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "cmdline": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  },
+  "steam": {
+   "ascii_count": 0,
+   "ascii_offsets": [],
+   "utf16le_count": 0,
+   "utf16le_offsets": []
+  }
+ },
+ "original_hashes": {
+  "PUKEY_GODDESS_SHOT_TRICK.exe": {
+   "bytes": 736048,
+   "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/tbb12.dll": {
+   "bytes": 342456,
+   "sha256": "c489b6bd4dd2be18d4f8778e3f86caa7672ec8a206c9a54228b3bb60e2923f76"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/tbbmalloc.dll": {
+   "bytes": 117176,
+   "sha256": "aca208101bba1e440e6fae6580eedd45508ec405c9674063baf7ca23d29316bd"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+   "bytes": 592471391,
+   "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+   "bytes": 390163568,
+   "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+  },
+  "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+   "bytes": 849459,
+   "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+  }
+ },
+ "shipping_exe": {
+  "pe": {
+   "characteristics": "0x22",
+   "entry_file_offset": "0x67cac28",
+   "entry_rva": "0x67cb628",
+   "image_base": "0x140000000",
+   "machine": "0x8664",
+   "opt_header_size": 240,
+   "optional_magic": "0x20b",
+   "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "pe_offset": 544,
+   "pe_sections": [
+    {
+     "name": ".text",
+     "raw": "0x600",
+     "rsize": "0x68efc00",
+     "vaddr": "0x1000",
+     "vsize": "0x68efbac"
+    },
+    {
+     "name": ".rdata",
+     "raw": "0x68f0200",
+     "rsize": "0x1d3ae00",
+     "vaddr": "0x68f1000",
+     "vsize": "0x1d3adec"
+    },
+    {
+     "name": ".data",
+     "raw": "0x862b000",
+     "rsize": "0x1cb600",
+     "vaddr": "0x862c000",
+     "vsize": "0x5478e8"
+    },
+    {
+     "name": ".pdata",
+     "raw": "0x87f6600",
+     "rsize": "0x53fc00",
+     "vaddr": "0x8b74000",
+     "vsize": "0x53fa0c"
+    },
+    {
+     "name": ".msvcjmc",
+     "raw": "0x8d36200",
+     "rsize": "0x200",
+     "vaddr": "0x90b4000",
+     "vsize": "0x8"
+    },
+    {
+     "name": "_RDATA",
+     "raw": "0x8d36400",
+     "rsize": "0x5d600",
+     "vaddr": "0x90b5000",
+     "vsize": "0x5d410"
+    },
+    {
+     "name": ".rsrc",
+     "raw": "0x8d93a00",
+     "rsize": "0x8c800",
+     "vaddr": "0x9113000",
+     "vsize": "0x8c6ec"
+    },
+    {
+     "name": ".reloc",
+     "raw": "0x8e20200",
+     "rsize": "0x23d400",
+     "vaddr": "0x91a0000",
+     "vsize": "0x23d218"
+    }
+   ],
+   "sections": 8,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "size": 151393064,
+   "timestamp": 2396626175
+  },
+  "strings": {
+   "%s.sav": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x705ecf8",
+     "0x7e4c410"
+    ]
+   },
+   "--": {
+    "ascii_count": 64,
+    "ascii_offsets": [
+     "0xd92c6",
+     "0x28230d",
+     "0x2b230e",
+     "0x2ba70e",
+     "0x2e486e",
+     "0x379793",
+     "0x392ec8",
+     "0x3960de"
+    ],
+    "utf16le_count": 64,
+    "utf16le_offsets": [
+     "0x103391f",
+     "0x694b8b8",
+     "0x694b8ba",
+     "0x694b8bc",
+     "0x694b8be",
+     "0x694b8c0",
+     "0x694b8c2",
+     "0x694bb40"
+    ]
+   },
+   "-NoEOS": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 1,
+    "utf16le_offsets": [
+     "0x7554ae2"
+    ]
+   },
+   "-d3d11": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x7197708"
+    ],
+    "utf16le_count": 1,
+    "utf16le_offsets": [
+     "0x71975ca"
+    ]
+   },
+   "-d3d12": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x7197700"
+    ],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x71975b0",
+     "0x7197b9a"
+    ]
+   },
+   "-dx12": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 1,
+    "utf16le_offsets": [
+     "0x7197b88"
+    ]
+   },
+   "-fullscreen": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 1,
+    "utf16le_offsets": [
+     "0x692d77e"
+    ]
+   },
+   "-language": {
+    "ascii_count": 2,
+    "ascii_offsets": [
+     "0x807b52e",
+     "0x807b5cf"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "-log": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 4,
+    "utf16le_offsets": [
+     "0x6c58c6a",
+     "0x6c59588",
+     "0x718660e",
+     "0x71867d2"
+    ]
+   },
+   "-nullrhi": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x6965bf2",
+     "0x6a1507c"
+    ]
+   },
+   "-vulkan": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x7197710"
+    ],
+    "utf16le_count": 1,
+    "utf16le_offsets": [
+     "0x71975e4"
+    ]
+   },
+   ".sav": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 4,
+    "utf16le_offsets": [
+     "0x705ecd2",
+     "0x705ecfc",
+     "0x793a55c",
+     "0x7e4c414"
+    ]
+   },
+   "BCS_AsyncAction_FirstLanguageSelect": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x784f342",
+     "0x78582e0"
+    ]
+   },
+   "BCS_BootNoticeWidget": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x784b7da",
+     "0x785c368"
+    ]
+   },
+   "BCS_GameUserSettings": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x78d37d2",
+     "0x79059e0"
+    ]
+   },
+   "BCS_UserSettingsSubsystem": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 4,
+    "utf16le_offsets": [
+     "0x75549d0",
+     "0x792aa0a",
+     "0x79339f0",
+     "0x7939c30"
+    ]
+   },
+   "DefaultEngine.ini": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 5,
+    "utf16le_offsets": [
+     "0x695568e",
+     "0x6a5b362",
+     "0x72a7802",
+     "0x733d718",
+     "0x7df6ce0"
+    ]
+   },
+   "ElectraPlayer": {
+    "ascii_count": 14,
+    "ascii_offsets": [
+     "0x7be9f30",
+     "0x7bea5c8",
+     "0x7bf1ac8",
+     "0x7bf1ae0",
+     "0x7bf1b00",
+     "0x7c02468",
+     "0x7c02df8",
+     "0x7c02e70"
+    ],
+    "utf16le_count": 9,
+    "utf16le_offsets": [
+     "0x7be7718",
+     "0x7be7738",
+     "0x7bece50",
+     "0x7becf30",
+     "0x7bed040",
+     "0x7c06868",
+     "0x7c06890",
+     "0x7c069b8"
+    ]
+   },
+   "Engine.ini": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 16,
+    "utf16le_offsets": [
+     "0x693122e",
+     "0x695569c",
+     "0x6a5b370",
+     "0x709ee8c",
+     "0x709f12a",
+     "0x709f340",
+     "0x709f536",
+     "0x709f80e"
+    ]
+   },
+   "FEngineLoop::Init": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x7553fe8"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "FEngineLoop::PreInit": {
+    "ascii_count": 2,
+    "ascii_offsets": [
+     "0x7552b00",
+     "0x75539b0"
+    ],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x75530d0",
+     "0x7553360"
+    ]
+   },
+   "FEngineLoop::PreInitPreStartupScreen": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x7552b00"
+    ],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x75530d0",
+     "0x7553360"
+    ]
+   },
+   "FPlatformSplash::Show": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x75534b0"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "GameDefaultMap": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x6c14a10"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "GameInstanceClass": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x6c149f8"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "GlobalDefaultGameMode": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x6c14a38"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "IFileManager": {
+    "ascii_count": 2,
+    "ascii_offsets": [
+     "0x7552c98",
+     "0x7554478"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "InitializeNewAsyncIO": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x7552cc8"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "LaunchSetGameName": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x7552b70"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "LoadProjectFile": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x7552f07"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "MoviePlayer": {
+    "ascii_count": 5,
+    "ascii_offsets": [
+     "0x716c788",
+     "0x716d15a",
+     "0x716d179",
+     "0x75537e6",
+     "0x7553a73"
+    ],
+    "utf16le_count": 10,
+    "utf16le_offsets": [
+     "0x69dc5f8",
+     "0x716c528",
+     "0x716c70a",
+     "0x716c748",
+     "0x716d0c4",
+     "0x716d100",
+     "0x716d2a0",
+     "0x716d2b8"
+    ]
+   },
+   "MoviePlayerProxy": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 1,
+    "utf16le_offsets": [
+     "0x69dc5f8"
+    ]
+   },
+   "MySaveModule": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 1,
+    "utf16le_offsets": [
+     "0x7e4c468"
+    ]
+   },
+   "NOSPLASH": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 1,
+    "utf16le_offsets": [
+     "0x69e8698"
+    ]
+   },
+   "NoEOS": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x7554ad0",
+     "0x7554ae4"
+    ]
+   },
+   "ProcessCommandLineOptions": {
+    "ascii_count": 2,
+    "ascii_offsets": [
+     "0x7552cac",
+     "0x755448c"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "SaveGames": {
+    "ascii_count": 0,
+    "ascii_offsets": [],
+    "utf16le_count": 2,
+    "utf16le_offsets": [
+     "0x705ecb8",
+     "0x705ece4"
+    ]
+   },
+   "ServerDefaultMap": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x6c14a20"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   },
+   "TitleMap": {
+    "ascii_count": 1,
+    "ascii_offsets": [
+     "0x78a5288"
+    ],
+    "utf16le_count": 0,
+    "utf16le_offsets": []
+   }
+  }
+ }
+}

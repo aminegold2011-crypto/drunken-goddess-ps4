@@ -1,0 +1,66 @@
+{
+ "uroot_file_count": 422,
+ "uroot_total_bytes": 2762823233,
+ "app_files_excluding_platform": 417,
+ "platform_files": [
+  "eboot.bin",
+  "sce_module/libSceFios2.prx",
+  "sce_module/libc.prx",
+  "sce_sys/about/right.sprx",
+  "sce_sys/keystone"
+ ],
+ "candidate_compare_2c594d42": {
+  "direct_same_path": {
+   "identical": 154,
+   "differs": 26,
+   "missing": 237
+  },
+  "logical_mapping": {
+   "identical": 154,
+   "differs": 28,
+   "missing": 235,
+   "note": "movies/prepared_movies_manifest.json + assets/prepared_movies_manifest.json mapped to analysis/video/prepared_movies_manifest.json; assets/video/movie_XX.mp4 mapped to movies/movie_XX.mp4 (still absent in git tree)"
+  }
+ },
+ "build_source_compare_5ad3c14a": {
+  "direct_same_path": {
+   "identical": 179,
+   "differs": 1,
+   "missing": 237
+  },
+  "logical_mapping": {
+   "identical": 179,
+   "differs": 3,
+   "missing": 235
+  },
+  "note": "only differing file is analysis/video/prepared_movies_manifest.json (repo stale 1df0c144 vs canonical 370f53cf 292017 B)"
+ },
+ "origin_main_eb38eb2d": {
+  "direct_same_path": {
+   "identical": 175,
+   "differs": 1,
+   "missing": 241
+  },
+  "note": "lacks RuntimeEngine and 4 runtime/data files present in candidate 2c594d42/5ad3c14a: src/ps4_app/runtime_engine.cpp, analysis/ui/inputs/p44/ui_nav_rules.json, analysis/ui/runtime/p18_flow_bindings.json, analysis/ui/runtime/ui_texture_index.json, data/config/boot_harness_scenarios.json (src runtime_engine absent; 4 data/analysis files absent)"
+ },
+ "missing_buckets_at_same_path_in_repo": {
+  "analysis/fonts/atlas/*.r8": 47,
+  "assets/manifest.json": 1,
+  "assets/packs/*.dgpack": 10,
+  "assets/shaders/*.sb": 7,
+  "assets/video/movie_XX.mp4 (loose bundle copy)": 85,
+  "movies/movie_XX.mp4": 85,
+  "movies/prepared_movies_manifest.json": 1,
+  "assets/prepared_movies_manifest.json": 1
+ },
+ "differs_2c594d42": {
+  "prepared_manifest": {
+   "uroot": "analysis/video/prepared_movies_manifest.json",
+   "uroot_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "uroot_bytes": 292017,
+   "candidate_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+   "candidate_bytes": 165744
+  },
+  "data_gameplay": "25 JSON files differ only in provenance hash fields; see gameplay_provenance_diff.json"
+ }
+}

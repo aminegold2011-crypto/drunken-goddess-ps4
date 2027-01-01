@@ -1,0 +1,25 @@
+# Agent-10 P01-A original container verification summary (derived; no original binaries committed)
+Original inventory: 108 files, 1,195,382,739 bytes (C:\dgps4-cache\original)
+  PUKEY_GODDESS_SHOT_TRICK.exe 736048 sha256 dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a
+  Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak 592471391 sha256 5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb
+  Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas 390163568 sha256 03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b
+  Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc 849459 sha256 6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0
+  Content/Paks/global.ucas 3485872 sha256 40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412
+  Content/Paks/global.utoc 842 sha256 df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada
+
+repak-v0.2.3 repak.exe info PUKEY_GODDESS_SHOT_TRICK-Windows.pak:
+  mount point: ../../../; version: V11; version major: Fnv64BugFix; encrypted index: false; compression: Oodle; path hash seed: Some(0C0D6196); 4633 file entries
+  repak list lines: 4633; mp4 entries: 85 (85 unique basenames match canonical prepared manifest)
+
+retoc-v0.1.5 retoc.exe info PUKEY_GODDESS_SHOT_TRICK-Windows.utoc:
+  container_id: FIoContainerId(d974a3e09175fabc); flags: Compressed | Indexed; version: ReplaceIoChunkHashWithIoHash; mount_point: ../../../; chunks: 5970; packages: 4201; container_header_version: Some(SoftPackageReferencesOffset); compression_methods: [Oodle]
+  retoc list --size --path line count: 5970
+
+python tools/iostore/utoc_parser.py parse <original utoc>:
+  PUKEY_GODDESS_SHOT_TRICK-Windows.utoc: utoc=849459 ucas=390163568 chunks=5970 blocks=24930 types={'ExportBundleData': 4201, 'BulkData': 1162, 'ContainerHeader': 1, 'ShaderCodeLibrary': 2, 'ShaderCode': 604} validation=OK failures=[]
+  20 validation checks PASS (header, section layout, unique chunks, block ranges, perfect hash seeds=2985 resolved=5970/5970)
+
+Loose originals extracted by repak get into work/orig_loose (hashes in orig_key_inventory.json):
+  DefaultEngine.ini 31594 sha256 ac22925a...; DefaultGame.ini 52843 sha256 186f5735...; DefaultGameplayTags.ini sha256 bea22fc4...; DefaultInput.ini sha256 846ec092...; DefaultScalability.ini sha256 1dec35ea...; DefaultUINavSettings.ini sha256 caaceb01...; .uproject 14006 sha256 d86affad...
+  Original logo/Fam mp4s extracted: T_PRERENDER_OP_EN.mp4 83715183 sha256 3fa30081...; JP 83685215 d71372d4...; SC 53918832 a9d4badb...; T_FAM_STANDBY_A_TYPEC_07.mp4 445146 b57ec5a2... (all match canonical manifest input sha256)

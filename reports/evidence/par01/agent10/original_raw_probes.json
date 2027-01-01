@@ -1,0 +1,408 @@
+{
+ "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+ "exe_bytes": 151393064,
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "switch_strings": {
+  "NoEOS": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x7554ad0",
+    "0x7554ae4"
+   ]
+  },
+  " -NoEOS": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x7554ae0"
+   ]
+  },
+  "NOSPLASH": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x69e8698"
+   ]
+  },
+  "-NoSplash": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "-ReplayBootFlow": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "ReplayBootFlow": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "replay-boot-flow": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "nosplash": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "no-splash": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "skip-splash": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "noeos": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "no-eos": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "-nullrhi": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x6965bf2",
+    "0x6a1507c"
+   ]
+  },
+  "-log": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x6c58c6a",
+    "0x6c59588",
+    "0x718660e",
+    "0x71867d2"
+   ]
+  },
+  "-fullscreen": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x692d77e"
+   ]
+  },
+  "-d3d11": {
+   "ascii_offsets": [
+    "0x7197708"
+   ],
+   "utf16_offsets": [
+    "0x71975ca"
+   ]
+  },
+  "-d3d12": {
+   "ascii_offsets": [
+    "0x7197700"
+   ],
+   "utf16_offsets": [
+    "0x71975b0",
+    "0x7197b9a"
+   ]
+  },
+  "-dx12": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x7197b88"
+   ]
+  },
+  "-vulkan": {
+   "ascii_offsets": [
+    "0x7197710"
+   ],
+   "utf16_offsets": [
+    "0x71975e4"
+   ]
+  },
+  "-SkipStartupPaksWildCard=": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x69dfb48"
+   ]
+  }
+ },
+ "language_flag_probe": {
+  "-language": {
+   "ascii_offsets": [
+    "0x807b52e",
+    "0x807b5cf"
+   ],
+   "utf16_offsets": [],
+   "ascii_contexts": [
+    "deflate|||accept-language|accept-ranges|||accept||access",
+    "g||||||||content-language||||||||content-location|||||||"
+   ]
+  },
+  "-language=": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "-culture": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "-locale": {
+   "ascii_offsets": [
+    "0x862adec"
+   ],
+   "utf16_offsets": [
+    "0x80ce3dc"
+   ],
+   "ascii_contexts": [
+    "l|api-ms-win-crt-locale-l1-1-0.dll||api-ms-win-crt-envir"
+   ]
+  },
+  "language=": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "culture=": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "-Language": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "-Culture": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "accept-language": {
+   "ascii_offsets": [
+    "0x807b528"
+   ],
+   "utf16_offsets": [],
+   "ascii_contexts": [
+    "gzip, deflate|||accept-language|accept-ranges|||accept||"
+   ]
+  },
+  "content-language": {
+   "ascii_offsets": [
+    "0x807b5c8"
+   ],
+   "utf16_offsets": [],
+   "ascii_contexts": [
+    "encoding||||||||content-language||||||||content-location"
+   ]
+  }
+ },
+ "save_strings": {
+  "SaveGames/": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x705ecb8",
+    "0x705ece4"
+   ],
+   "utf16_context_first": "\u0001|䋘\u0001|忐䋘\u0001|抰䋘\u0001|ꧠ䋗\u0001|Ұ䋘\u0001|䧠䋘\u0001|쾠䋇\u0001|SaveGames/||*.sav|||%sSaveGames/%s.sav||䠠䄔\u0001|�䋇\u0001|廠䄻\u0001|誐䋆\u0001|踰䄔\u0001|쪠䄓\u0001|쪠䄓\u0001|踰䄔"
+  },
+  "%sSaveGames/%s.sav": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x705ece0"
+   ],
+   "utf16_context_first": "\u0001|䧠䋘\u0001|쾠䋇\u0001|SaveGames/||*.sav|||%sSaveGames/%s.sav||䠠䄔\u0001|�䋇\u0001|廠䄻\u0001|誐䋆\u0001|踰䄔\u0001|쪠䄓\u0001|쪠䄓\u0001|踰䄔\u0001|踰䄔\u0001|쬐䄓\u0001|쬐䄓\u0001|盐䄙\u0001|踰䄔"
+  },
+  "*.sav": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x705ecd0"
+   ],
+   "utf16_context_first": "\u0001|ꧠ䋗\u0001|Ұ䋘\u0001|䧠䋘\u0001|쾠䋇\u0001|SaveGames/||*.sav|||%sSaveGames/%s.sav||䠠䄔\u0001|�䋇\u0001|廠䄻\u0001|誐䋆\u0001|踰䄔\u0001|쪠䄓\u0001|쪠䄓\u0001|踰䄔\u0001|踰䄔\u0001|쬐䄓\u0001|쬐䄓"
+  },
+  "%s.sav": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x705ecf8",
+    "0x7e4c410"
+   ],
+   "utf16_context_first": "veGames/||*.sav|||%sSaveGames/%s.sav||䠠䄔\u0001|�䋇\u0001|廠䄻\u0001|誐䋆\u0001|踰䄔\u0001|쪠䄓\u0001|쪠䄓\u0001|踰䄔\u0001|踰䄔\u0001|쬐䄓\u0001|쬐䄓\u0001|盐䄙\u0001|踰䄔\u0001|쬐䄓\u0001|Player"
+  },
+  "DrunkenGoddessReflux": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x7e4c3e0"
+   ],
+   "utf16_context_first": "tDelay||||ButtonRepeatDelay|||DrunkenGoddessReflux||||%s.sav||죀䑆\u0001|頰䑇\u0001|踰䄔\u0001|踰䄔\u0001|頰䑇\u0001|쬰䄓\u0001|쬰䄓\u0001|쪠䄓\u0001|ተ䘛\u0001|My"
+  },
+  "MySaveModule": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x7e4c468"
+   ],
+   "utf16_context_first": "\u0001|踰䄔\u0001|踰䄔\u0001|頰䑇\u0001|쬰䄓\u0001|쬰䄓\u0001|쪠䄓\u0001|ተ䘛\u0001|MySaveModule||||쪠䄓\u0001|쪠䄓\u0001|愰䋇\u0001|慐䋇\u0001|췐䋇\u0001|섐䋈\u0001|᠐䋈\u0001|䤐䋇\u0001|잠䋗\u0001|䋘\u0001|忐䋘\u0001|抰䋘\u0001|ꧠ䋗\u0001|Ұ䋘"
+  }
+ },
+ "config_key_strings": {
+  "GameDefaultMap": {
+   "ascii_offsets": [
+    "0x6c14a10"
+   ],
+   "utf16_offsets": []
+  },
+  "EditorStartupMap": {
+   "ascii_offsets": [],
+   "utf16_offsets": []
+  },
+  "TitleMap": {
+   "ascii_offsets": [
+    "0x78a5288"
+   ],
+   "utf16_offsets": []
+  },
+  "MainGameMap": {
+   "ascii_offsets": [
+    "0x78a52b0"
+   ],
+   "utf16_offsets": []
+  },
+  "GameInstanceClass": {
+   "ascii_offsets": [
+    "0x6c149f8"
+   ],
+   "utf16_offsets": []
+  },
+  "GlobalDefaultGameMode": {
+   "ascii_offsets": [
+    "0x6c14a38"
+   ],
+   "utf16_offsets": []
+  },
+  "ServerDefaultMap": {
+   "ascii_offsets": [
+    "0x6c14a20"
+   ],
+   "utf16_offsets": []
+  },
+  "SaveGameSystemModule": {
+   "ascii_offsets": [],
+   "utf16_offsets": [
+    "0x754f1a0"
+   ]
+  }
+ },
+ "boot_identity_in_exe": {
+  "Boot.Boot": {
+   "ascii": [],
+   "utf16": []
+  },
+  "Boot.umap": {
+   "ascii": [],
+   "utf16": []
+  },
+  "/Game/Bacchus/Maps/Boot": {
+   "ascii": [],
+   "utf16": []
+  },
+  "BP_GameMode_Boot": {
+   "ascii": [],
+   "utf16": []
+  },
+  "BP_PlayerController_Boot": {
+   "ascii": [],
+   "utf16": []
+  },
+  "WB_Boot": {
+   "ascii": [],
+   "utf16": []
+  },
+  "WB_LanguageSelect": {
+   "ascii": [],
+   "utf16": []
+  },
+  "WB_Title": {
+   "ascii": [],
+   "utf16": []
+  },
+  "WB_Title_Logo": {
+   "ascii": [],
+   "utf16": []
+  },
+  "WB_Setting": {
+   "ascii": [],
+   "utf16": []
+  },
+  "CS_Title_NewGame": {
+   "ascii": [],
+   "utf16": []
+  },
+  "MP_Logo": {
+   "ascii": [],
+   "utf16": []
+  },
+  "T_PRERENDER_OP_EN": {
+   "ascii": [],
+   "utf16": []
+  },
+  "T_PRERENDER_OP_JP": {
+   "ascii": [],
+   "utf16": []
+  },
+  "T_PRERENDER_OP_SC": {
+   "ascii": [],
+   "utf16": []
+  }
+ },
+ "entry_stage_labels": {
+  "FEngineLoop::PreInitPreStartupScreen": {
+   "ascii": [
+    "0x7552b00"
+   ],
+   "utf16": [
+    "0x75530d0",
+    "0x7553360"
+   ]
+  },
+  "LoadProjectFile": {
+   "ascii": [
+    "0x7552f07"
+   ],
+   "utf16": []
+  },
+  "FPlatformSplash::Show()": {
+   "ascii": [
+    "0x75534b0"
+   ],
+   "utf16": []
+  },
+  "FEngineLoop::Init": {
+   "ascii": [
+    "0x7553fe8"
+   ],
+   "utf16": []
+  },
+  "IFileManager::Get().ProcessCommandLineOptions": {
+   "ascii": [
+    "0x7552c98",
+    "0x7554478"
+   ],
+   "utf16": []
+  },
+  "ProcessCommandLineOptions()": {
+   "ascii": [
+    "0x755448c"
+   ],
+   "utf16": []
+  },
+  "LaunchSetGameName": {
+   "ascii": [
+    "0x7552b70"
+   ],
+   "utf16": []
+  },
+  "FPlatformSplash::Show": {
+   "ascii": [
+    "0x75534b0"
+   ],
+   "utf16": []
+  },
+  "FEngineLoop::PreInit": {
+   "ascii": [
+    "0x7552b00",
+    "0x75539b0"
+   ],
+   "utf16": [
+    "0x75530d0",
+    "0x7553360"
+   ]
+  }
+ },
+ "note_language_flag_correction": "Raw exe ASCII hits for '-language' are substrings of HTTP headers accept-language (0x807b528) and content-language (0x807b5c8), not command-line switches; no UTF-16 -language/-culture strings and no -language=/-culture= tokens exist. Do not treat -language as a confirmed original switch."
+}
