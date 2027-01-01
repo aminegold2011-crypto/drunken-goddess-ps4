@@ -377,6 +377,7 @@ def main():
         for a in agents:
             if a not in agent_task:
                 agent_task[a] = (tid, {"agent": a, "progress": 0}, "helper")
+    reserved_idle = []
     idle = sorted(a for a in active_nums if a not in agent_task)
 
     remaining = [t for t in tasks if t["id"] not in done_ids]
@@ -420,9 +421,10 @@ def main():
         f"Progress: {len(done_ids)}/{len(tasks)} done · " + " · ".join(progress_bits)
     )
     if big_team_tasks or par_total:
+        reserved_bit = f" + {len(reserved_idle)} reserved" if reserved_idle else ""
         lines.append(
-            f"Team: {len(owners)} owners + {helper_total} helpers + {len(idle)} idle = "
-            f"{len(owners) + helper_total + len(idle)}/{total_agents}"
+            f"Team: {len(owners)} owners + {helper_total} helpers + {len(idle)} idle{reserved_bit} = "
+            f"{len(owners) + helper_total + len(idle) + len(reserved_idle)}/{total_agents}"
         )
     else:
         lines.append(
@@ -634,6 +636,8 @@ def main():
         attention.append(f"Stale refs (runner off): {stale_helper_refs}")
     if idle:
         attention.append(f"Idle ({len(idle)}): " + ", ".join(f"a{a}" for a in idle))
+    if reserved_idle:
+        attention.append("Reserved test RDP: " + ", ".join(f"a{a}" for a in reserved_idle))
     if offline:
         groups = []
         for name in ("fleet1", "fleet2", "canonical"):
