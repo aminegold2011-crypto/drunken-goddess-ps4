@@ -1012,6 +1012,8 @@ TEST_CASE("event_router.runtime_presentation_bp_commands") {
            3);
   CHECK_EQ(state.search.coins, search_coins_before);
   CHECK_EQ(state.profile.coins, profile_coins_before);
+}
+
 // fix12 helper agent-49 (R2-3 residual flagged by agent-20): ShowEnding and
 // HideEnding carry independent FadeSeconds properties (BCS_ChobiCommand_
 // ShowEnding / HideEnding). HideEnding must not overwrite the ShowEnding fade.

@@ -960,3 +960,148 @@ DG_TEST(fix12_agent6_end_to_end_runner_state_shared_with_session) {
         }
     }
 }
+
+DG_TEST(fix12d_a33_ending_retry_applies_retry_save_state_like_gameover) {
+    // fix12d integration (agent-33): WB_GameOver On Retry lives on the widget
+    // (UMG 3956) and is reached both from GameOverState and from
+    // Ending_01/Ending_02 (WB_Ending_Kari creates WB_GameOver directly). The
+    // fix12 agent-6 recovered ResetProgressForNewGame 0x144e106f0 retry-state
+    // transition must therefore run identically in all three states.
+    {
+        // Ending_01, retry_state not engaged: no retry_reset_state row,
+        // legacy From=NewGame? options, row detail matches GameOverState.
+        Rig rig;
+        rig.enter(StateIndex::Ending_01);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(!trace_has(ctx, "retry_reset_state", "Ending_01"));
+        DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_01",
+                           "fade_out_delay=0.600000 fade_out_choice=0.500000 "
+                           "K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
+                           "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+    }
+    for (const StateIndex ending : {StateIndex::Ending_01, StateIndex::Ending_02}) {
+        const std::string state_name =
+            ending == StateIndex::Ending_01 ? "Ending_01" : "Ending_02";
+        {
+            // RetryFromLastBattle -> RestoredLastBattle -> +1b5=1 -> "".
+            Rig rig;
+            rig.ctx().retry_state->retry_from_last_battle_on_retry();
+            rig.enter(ending);
+            rig.push(session_events::kGameOverRetry);
+            rig.step();
+            const SessionContext& ctx = rig.ctx();
+            DG_CHECK(trace_has(
+                ctx, "retry_reset_state", state_name,
+                "ResetProgressForNewGame 0x144e106f0 branch=RestoredLastBattle "
+                "returned=true continue_1b7=false block_1d4=false block_1b5=true"));
+            DG_CHECK(ctx.retry_state->flag_41c);
+            DG_CHECK(ctx.retry_block_flag_1b5);
+            DG_CHECK(!ctx.retry_continue_flag_1b7);
+            DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+            if (!rig.navigation->requests().empty()) {
+                DG_CHECK(rig.navigation->requests()[0].options.empty());
+            }
+        }
+        {
+            // RetryFromSearch(true) -> ConsumedContinue -> +1b7=1 ->
+            // From=Continue?.
+            Rig rig;
+            rig.ctx().retry_state->retry_from_search_on_retry(true);
+            rig.enter(ending);
+            rig.push(session_events::kGameOverRetry);
+            rig.step();
+            const SessionContext& ctx = rig.ctx();
+            DG_CHECK(trace_has(
+                ctx, "retry_reset_state", state_name,
+                "branch=ConsumedContinue returned=true continue_1b7=true "
+                "block_1d4=false block_1b5=false"));
+            DG_CHECK(ctx.retry_continue_flag_1b7);
+            DG_CHECK(!ctx.retry_block_flag_1d4);
+            DG_CHECK(!ctx.retry_block_flag_1b5);
+            DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+            if (!rig.navigation->requests().empty()) {
+                DG_CHECK_EQ(rig.navigation->requests()[0].options,
+                            std::string("From=Continue?"));
+            }
+        }
+    }
+    {
+        // Challenge flag (+0x3f0==1 from the context mirror) -> Challenge
+        // tail sets +1d4=1, clears +41c and +1b7; options stay empty.
+        Rig rig;
+        rig.ctx().retry_challenge_flag_3f0 = 1;
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.enter(StateIndex::Ending_01);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(
+            ctx, "retry_reset_state", "Ending_01",
+            "branch=Challenge returned=true continue_1b7=false "
+            "block_1d4=true block_1b5=false"));
+        DG_CHECK(ctx.retry_block_flag_1d4);
+        DG_CHECK(!ctx.retry_continue_flag_1b7);
+        DG_CHECK(!ctx.retry_state->flag_41c);
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK(rig.navigation->requests()[0].options.empty());
+        }
+    }
+    {
+        // On Title never runs the retry reset transition even when engaged.
+        Rig rig;
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.enter(StateIndex::Ending_01);
+        rig.push(session_events::kGameOverTitle);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(!trace_has(ctx, "retry_reset_state", "Ending_01"));
+        DG_CHECK(ctx.retry_state->byte_1b6);
+        DG_CHECK(!ctx.retry_state->byte_1b7);
+        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
+                           "to=Boot G11 options=From=Menu?"));
+    }
+    {
+        // Rows recorded by Ending_01 and GameOverState for the same engaged
+        // retry state are identical (same widget handler).
+        Rig ending;
+        ending.ctx().retry_state->retry_from_search_on_retry(true);
+        ending.enter(StateIndex::Ending_01);
+        ending.push(session_events::kGameOverRetry);
+        ending.step();
+        Rig gameover;
+        gameover.ctx().retry_state->retry_from_search_on_retry(true);
+        gameover.enter(StateIndex::GameOver);
+        gameover.push(session_events::kGameOverRetry);
+        gameover.step();
+        // GameOverState also records an async_save_data row on entry
+        // (run_completion "K[32] AsyncSaveData"), so compare the Retry rows
+        // by taking the LAST matching row (the navigation handler's output).
+        auto find_row = [](const SessionContext& ctx, std::string_view action,
+                           std::string_view state) -> int {
+            int found = -1;
+            for (std::size_t i = 0; i < ctx.trace.size(); ++i) {
+                if (ctx.trace[i].action == action && ctx.trace[i].state == state) {
+                    found = static_cast<int>(i);
+                }
+            }
+            return found;
+        };
+        for (const char* action : {"gameover_retry", "reset_progress_for_new_game",
+                                   "retry_reset_state", "async_save_data",
+                                   "set_b_start_new_game", "transition"}) {
+            const int e = find_row(ending.ctx(), action, "Ending_01");
+            const int g = find_row(gameover.ctx(), action, "GameOver");
+            DG_CHECK(e >= 0);
+            DG_CHECK(g >= 0);
+            if (e >= 0 && g >= 0) {
+                DG_CHECK_EQ(ending.ctx().trace[e].detail,
+                            gameover.ctx().trace[g].detail);
+            }
+        }
+    }
+}
