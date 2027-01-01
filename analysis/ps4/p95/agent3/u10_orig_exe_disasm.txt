@@ -1,0 +1,90 @@
+
+C:\dgps4-a3\work\p95a3_out\u10_orig_exe.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000144e08170 <.data>:
+   144e08170:	48 89 5c 24 08       	mov    %rbx,0x8(%rsp)
+   144e08175:	48 89 74 24 10       	mov    %rsi,0x10(%rsp)
+   144e0817a:	57                   	push   %rdi
+   144e0817b:	48 83 ec 20          	sub    $0x20,%rsp
+   144e0817f:	48 63 da             	movslq %edx,%rbx
+   144e08182:	48 8b f9             	mov    %rcx,%rdi
+   144e08185:	e8 f6 84 67 ff       	call   0x144480680
+   144e0818a:	84 c0                	test   %al,%al
+   144e0818c:	75 62                	jne    0x144e081f0
+   144e0818e:	48 8b 87 d0 02 00 00 	mov    0x2d0(%rdi),%rax
+   144e08195:	48 85 c0             	test   %rax,%rax
+   144e08198:	74 56                	je     0x144e081f0
+   144e0819a:	8b 88 20 01 00 00    	mov    0x120(%rax),%ecx
+   144e081a0:	83 f9 01             	cmp    $0x1,%ecx
+   144e081a3:	7e 4b                	jle    0x144e081f0
+   144e081a5:	8b 97 9c 01 00 00    	mov    0x19c(%rdi),%edx
+   144e081ab:	3b d1                	cmp    %ecx,%edx
+   144e081ad:	75 41                	jne    0x144e081f0
+   144e081af:	48 8b cf             	mov    %rdi,%rcx
+   144e081b2:	e8 09 2d 00 00       	call   0x144e0aec0
+   144e081b7:	48 8b f0             	mov    %rax,%rsi
+   144e081ba:	48 85 c0             	test   %rax,%rax
+   144e081bd:	74 31                	je     0x144e081f0
+   144e081bf:	8b 97 9c 01 00 00    	mov    0x19c(%rdi),%edx
+   144e081c5:	48 8b cf             	mov    %rdi,%rcx
+   144e081c8:	e8 f3 2c 00 00       	call   0x144e0aec0
+   144e081cd:	48 85 c0             	test   %rax,%rax
+   144e081d0:	74 1e                	je     0x144e081f0
+   144e081d2:	48 8b 50 40          	mov    0x40(%rax),%rdx
+   144e081d6:	48 63 48 48          	movslq 0x48(%rax),%rcx
+   144e081da:	4c 8d 04 ca          	lea    (%rdx,%rcx,8),%r8
+   144e081de:	49 3b d0             	cmp    %r8,%rdx
+   144e081e1:	74 0d                	je     0x144e081f0
+   144e081e3:	39 1a                	cmp    %ebx,(%rdx)
+   144e081e5:	74 1b                	je     0x144e08202
+   144e081e7:	48 83 c2 08          	add    $0x8,%rdx
+   144e081eb:	49 3b d0             	cmp    %r8,%rdx
+   144e081ee:	75 f3                	jne    0x144e081e3
+   144e081f0:	32 c0                	xor    %al,%al
+   144e081f2:	48 8b 5c 24 30       	mov    0x30(%rsp),%rbx
+   144e081f7:	48 8b 74 24 38       	mov    0x38(%rsp),%rsi
+   144e081fc:	48 83 c4 20          	add    $0x20,%rsp
+   144e08200:	5f                   	pop    %rdi
+   144e08201:	c3                   	ret
+   144e08202:	8b 4a 04             	mov    0x4(%rdx),%ecx
+   144e08205:	85 c9                	test   %ecx,%ecx
+   144e08207:	78 e7                	js     0x144e081f0
+   144e08209:	80 be 90 00 00 00 00 	cmpb   $0x0,0x90(%rsi)
+   144e08210:	74 de                	je     0x144e081f0
+   144e08212:	8b 87 74 02 00 00    	mov    0x274(%rdi),%eax
+   144e08218:	ff c0                	inc    %eax
+   144e0821a:	83 f8 01             	cmp    $0x1,%eax
+   144e0821d:	7c d1                	jl     0x144e081f0
+   144e0821f:	85 db                	test   %ebx,%ebx
+   144e08221:	7e cd                	jle    0x144e081f0
+   144e08223:	39 8f 38 02 00 00    	cmp    %ecx,0x238(%rdi)
+   144e08229:	7c c5                	jl     0x144e081f0
+   144e0822b:	48 63 96 a8 00 00 00 	movslq 0xa8(%rsi),%rdx
+   144e08232:	85 d2                	test   %edx,%edx
+   144e08234:	7e ba                	jle    0x144e081f0
+   144e08236:	48 63 c8             	movslq %eax,%rcx
+   144e08239:	48 03 cb             	add    %rbx,%rcx
+   144e0823c:	48 3b ca             	cmp    %rdx,%rcx
+   144e0823f:	7f af                	jg     0x144e081f0
+   144e08241:	48 8b 5c 24 30       	mov    0x30(%rsp),%rbx
+   144e08246:	b0 01                	mov    $0x1,%al
+   144e08248:	48 8b 74 24 38       	mov    0x38(%rsp),%rsi
+   144e0824d:	48 83 c4 20          	add    $0x20,%rsp
+   144e08251:	5f                   	pop    %rdi
+   144e08252:	c3                   	ret
+   144e08253:	cc                   	int3
+   144e08254:	cc                   	int3
+   144e08255:	cc                   	int3
+   144e08256:	cc                   	int3
+   144e08257:	cc                   	int3
+   144e08258:	cc                   	int3
+   144e08259:	cc                   	int3
+   144e0825a:	cc                   	int3
+   144e0825b:	cc                   	int3
+   144e0825c:	cc                   	int3
+   144e0825d:	cc                   	int3
+   144e0825e:	cc                   	int3
+   144e0825f:	cc                   	int3

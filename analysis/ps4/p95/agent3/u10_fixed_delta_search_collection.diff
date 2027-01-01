@@ -1,0 +1,38 @@
+diff --git a/src/gameplay/search_collection.cpp b/src/gameplay/search_collection.cpp
+index 92c5a480..5227ec73 100644
+--- a/src/gameplay/search_collection.cpp
++++ b/src/gameplay/search_collection.cpp
+@@ -1532,12 +1532,30 @@ bool native_can_advance_challenge(const NativeChallengePlayer& player,
+   if (!find_skip_cost_impl(it->second, rounds, cost)) return false;
+   if (cost < 0) return false;
+   if (!it->second.enabled) return false;
+-  const int win = player.win_count;
+-  if (win + 1 < 1) return false;
++  // 0x144e08212..0x144e0823f (re-verified from the shipping exe):
++  //   144e08212  mov eax, [rdi+0x274]   ; win
++  //   144e08218  inc eax                ; 32-bit wrap of win+1
++  //   144e0821a  cmp eax, 1
++  //   144e0821d  jl  fail               ; signed win+1 < 1 -> fail
++  //   ...
++  //   144e08236  movsxd rcx, eax        ; sign-extend wrapped win+1 to i64
++  //   144e08239  add rcx, rbx           ; + sign-extended rounds (i64)
++  //   144e0823c  cmp rcx, rdx           ; vs sign-extended required_wins
++  //   144e0823f  jg  fail               ; signed 64-bit compare
++  // Use explicit wrap + 64-bit arithmetic so signed overflow UB cannot fold
++  // the gate (Release g++ previously folded win+1<1 to win<0 and wrapped the
++  // sum in 32 bits; see p16-agent-6 parity and p16-agent-20 helper report).
++  const std::uint32_t win_plus_one_bits =
++      static_cast<std::uint32_t>(player.win_count) + 1u;
++  int win_plus_one = 0;
++  std::memcpy(&win_plus_one, &win_plus_one_bits, sizeof(win_plus_one));
++  if (win_plus_one < 1) return false;
+   if (rounds <= 0) return false;
+   if (player.coins < cost) return false;
+   if (it->second.required_wins <= 0) return false;
+-  if ((win + 1) + rounds > it->second.required_wins) return false;
++  const long long win_sum =
++      static_cast<long long>(win_plus_one) + static_cast<long long>(rounds);
++  if (win_sum > static_cast<long long>(it->second.required_wins)) return false;
+   return true;
+ }
+ 

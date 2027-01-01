@@ -1,0 +1,292 @@
+{
+  "schema": "dgps4.p95.agent3.v21-tag-package-evidence.v1",
+  "refs": {
+    "origin/main": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97",
+    "origin/agent-2/p95": "393df311c31d61910f020ac22d059e5ecaea4d24",
+    "origin/agent-51/p93": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "tag/ps4-fake-pkg-v2.1": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "tag/ps4-fake-pkg-v2.0": "744040a64907f18900d57cb252c30f858677607b",
+    "tag/bundle-uniform720-v2": "744040a64907f18900d57cb252c30f858677607b",
+    "commit/5ad3c14a": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "commit/7fbce423": "7fbce423ac8fcf804cc7fcaa832cff859052bac0",
+    "commit/393df311": "393df311c31d61910f020ac22d059e5ecaea4d24",
+    "commit/35e15dee": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "commit/d8d0a25f": "d8d0a25f634d0058f6997891dc3a73ffde1f6945"
+  },
+  "tag_v21_commit_metadata": {
+    "sha": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "author": "agent-51",
+    "date": "Fri Jan 1 00:59:59 2027 +0000",
+    "subject": "p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report"
+  },
+  "ancestry_and_tree_checks": {
+    "tag_v21_is_ancestor_of_candidate_393df311": false,
+    "candidate_393df311_is_ancestor_of_tag_v21": false,
+    "tag_v21_is_ancestor_of_origin_agent51_p93": true,
+    "merge_base_tag_v21_candidate_393df311": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "merge_base_tag_v21_branch_agent51_p93": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "p87_file_in_tag_tree": false,
+    "p16_search_native_rules_in_tag_tree": false,
+    "p16_search_native_rules_in_candidate_393df311": false,
+    "p30_verifier_lines_candidate_393df311": 1556,
+    "p30_verifier_lines_tag_v21": 1954,
+    "p30_verifier_blob_candidate_393df311": "b25eb89de3dae178d80d30f5c13359e485471ef3",
+    "p30_verifier_blob_tag_v21": "e3906a4dbc0f14d839122d201a66255c7ab4a456",
+    "p30_verifier_test_lines_candidate_393df311": 743,
+    "p30_verifier_test_lines_tag_v21": 882,
+    "p30_verifier_test_blob_candidate_393df311": "14a3d5650ad9953c5f1bb8322886b1c51ae1f27e",
+    "p30_verifier_test_blob_tag_v21": "529d4a5a24d0185de305bc5e270e420b4e31517c"
+  },
+  "tag_final_delivery_json": {
+    "schema": "dgps4.p93.final-delivery/1",
+    "generated_utc": "2027-01-01T01:00:00Z",
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "size": 2784952320,
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic": "7f434e54",
+    "label": "ps4-fake-pkg-v2.1 final single-file",
+    "host": "gofile.io",
+    "downloadPage": "https://gofile.io/d/mIkbc6ge",
+    "url": "https://gofile.io/d/mIkbc6ge",
+    "content_code": "EEzPvoWF",
+    "folder_code": "mIkbc6ge",
+    "file_id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+    "server": "store-eu-par-22",
+    "uploaded_utc": "2027-01-01T00:44:22Z",
+    "single_file": true,
+    "split_release": "0",
+    "release_tag": "ps4-fake-pkg-v2.1",
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "embedded_elf_bytes": 8561560,
+    "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "embedded_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "bundle_reference_label": "bundle-uniform720-v2",
+    "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "bundle_reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+    "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+    "extra_asset_file_count": 321,
+    "mirrors": [
+      {
+        "url": "https://gofile.io/d/shdjU7So",
+        "content_code": "RaahfQic",
+        "note": "identical bytes c1d9a22a (agent-25 upload)"
+      },
+      {
+        "url": "https://gofile.io/d/bIQhZEZ8",
+        "content_code": "p5vuES7j",
+        "note": "identical bytes c1d9a22a (agent-38 upload)"
+      }
+    ],
+    "supersedes": {
+      "tag": "ps4-fake-pkg-v2.0",
+      "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866"
+    }
+  },
+  "tag_committed_artifact_verifier_evidence": {
+    "file": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+    "verdict": "PASS",
+    "ok": true,
+    "mode": "release",
+    "counts": {
+      "failed": 0,
+      "passed": 160,
+      "total": 160
+    },
+    "errors_count": 0,
+    "warnings_count": 0,
+    "note": "Committed tag evidence; not independently re-run by agent-3 (requires the 2,784,952,320 B PKG and full release staging dir)."
+  },
+  "tag_committed_live_verification_evidence": {
+    "file": "reports/evidence/p93/live_release_verification_v21.json",
+    "verdict": "PASS",
+    "ok": true,
+    "mode": "final",
+    "checks_total": 64,
+    "checks_passed": 64,
+    "checks_failed": 0,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "bytes": 2784952320,
+    "download_page": "https://gofile.io/d/mIkbc6ge",
+    "note": "Committed tag evidence from prior live re-download; agent-3 did not re-download the 2.78 GB PKG."
+  },
+  "local_a44_metadata_vs_tag": {
+    "package_report_sha256_local": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "package_report_sha256_tag_committed": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "package_report_bytes_equal": true,
+    "build_info_sha256_local": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "build_info_sha256_tag_committed": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "build_info_bytes_equal": true,
+    "build_info_version_fields": {
+      "package_mode": "full",
+      "elf_bytes": "8561560",
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "pkg_bytes": "2784952320",
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "packaging": "ok",
+      "split_release": "0",
+      "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "extra_file_count": "321",
+      "extra_file_list_count": "313",
+      "report_status": "ok",
+      "bundle_build_id": "game-bundle-v2",
+      "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "bundle_packs": "10",
+      "bundle_entries": "2681",
+      "bundle_total_bytes": "2563189791",
+      "bundle_reference_label": "bundle-uniform720-v2",
+      "extra_asset_file_count": "321",
+      "app_fself": "created-from-elf",
+      "pkg_validate_ok_checks": "28",
+      "pkg_validate_fail_checks": "0",
+      "pkg_extract_checked_files": "421",
+      "pkg_extract_matched_files": "421"
+    }
+  },
+  "local_a44_package_report_facts": {
+    "package": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "magic": "7f434e54"
+    },
+    "elf": {
+      "bytes": 8561560,
+      "magic": "7f454c46",
+      "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    "eboot": {
+      "bytes": 6904240,
+      "magic": "4f153d1d",
+      "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.eboot.bin",
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    "fs_elf": "created-from-elf",
+    "oelf": null,
+    "extra_asset_file_count": 321,
+    "staging": {
+      "file_count": 423,
+      "asset_file_count": 96,
+      "extra_asset_file_count": 321,
+      "total_bytes": 2762861862
+    },
+    "bundle_counts": {
+      "entries": 2681,
+      "loose_entries": 85,
+      "loose_hashes_verified": 85,
+      "packed_entries": 2596,
+      "packs": 10
+    },
+    "validation": {
+      "pkg_extract": {
+        "checked_files": 421,
+        "matched_files": 421,
+        "mismatches": [],
+        "exit_code": 0
+      },
+      "pkg_validate": {
+        "exit_code": 0,
+        "ok_checks": 28,
+        "fail_checks": 0
+      },
+      "pkg_listentries": {
+        "entries": 14,
+        "has_icon0_png": true,
+        "has_param_sfo": true,
+        "log": "pkg-listentries.txt",
+        "log_sha256": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0"
+      },
+      "budget": {
+        "budget_bytes": 2684354560,
+        "compliant": true,
+        "headroom_bytes": 121164769,
+        "total_bytes": 2563189791
+      }
+    },
+    "boot_required_pins_present_in_staging_files": {
+      "blueprint_probe.json": [
+        {
+          "path": "analysis/gameplay/blueprint_probe.json",
+          "bytes": 119926,
+          "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+          "kind": "extra"
+        }
+      ],
+      "event_scripts/title.json": [
+        {
+          "path": "analysis/gameplay/extracted/event_scripts/title.json",
+          "bytes": 8457,
+          "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+          "kind": "extra"
+        }
+      ],
+      "video_inventory.json": [
+        {
+          "path": "analysis/video/video_inventory.json",
+          "bytes": 491557,
+          "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+          "kind": "extra"
+        }
+      ]
+    },
+    "uniform720_manifest_sha256_370f53cf_present_in_staging": true,
+    "stale_action_policy_manifest_1df0c144_present_in_package_report": false
+  },
+  "local_a44_elf_scan": {
+    "path": "C:\\dgps4-a3\\work\\incoming\\a44\\drunken_goddess.elf",
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "pattern_counts": {
+      "WelsCreateDecoder": 0,
+      "avcodec": 0,
+      "C:/Program Files/Git": 0,
+      "/app0/assets/shaders": 1,
+      "PS4 decode hook factory returned null": 1,
+      "libdg_openh264": 0,
+      "C_drive_strings_regex_count": 0
+    },
+    "conclusion": "ELF sha256 matches package-report/tag (a1b86d9f...). No MSYS host path (C:/ strings 0, C:/Program Files/Git 0); one clean /app0/assets/shaders reference; OpenH264/WelsCreateDecoder hooks absent (0) and the runtime string 'PS4 decode hook factory returned null' is present (1). Software video decode not compiled in."
+  },
+  "p93_report_documented_gaps": {
+    "source_commit_recorded": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "report_sha256_tag": "81b0ab33610e1fd1d8ee0a7193a5e1153fc4339a0ce7375af6d999371efc82be",
+    "report_sha256_branch_d8d0a25f": "e873096f117045c43cacac3bf53ffa8a8cba335a24040617d269ed9c17b7601c",
+    "gaps": [
+      "OpenH264 OFF in final ELF a1b86d9f; movie catalog/manifest loads (85 movies) but runtime decode returns stub 'PS4 decode hook factory returned null'. ON variant 8A3B199B... (9,092,056 B) built by agent-29 but NOT adopted.",
+      "p16 post-closure delta (b713d4ef -> merged 7fbce423) not in 5ad3c14a; U10 overflow fix and U11/U18/U19 search_native_rules not shipped. Confirmed independently by agent-3 u10 evidence.",
+      "Console/hardware execution PENDING: no PS4 install/boot/GNM/video run of final package observed by owner.",
+      "Tracked repo default analysis/video/prepared_movies_manifest.json is still stale action-policy manifest 1df0c144...; final PKG carries uniform720 370f53cf... only via external PS4_PREPARED_MOVIES_MANIFEST override and external 313-row extra file TSV; rebuild from repo defaults would re-embed stale manifest.",
+      "Successor candidates not adopted: agent-19 post-p16 PKG 515bfc8f (ELF 9f39fd06) and combined merged-tree + OpenH264 ON ELF 881542f9 (9,092,056 B) built afterwards but excluded due to verification race."
+    ]
+  },
+  "crash_closure_assessment": {
+    "interim_pkg_sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "root_causes_per_p93_report": [
+      "interim extracted 415/421 files, 318/321 extras; missing 3 boot-required pins: analysis/gameplay/blueprint_probe.json (f65d1295...), analysis/gameplay/extracted/event_scripts/title.json (f393fbe3...), analysis/video/video_inventory.json (a706f8b9...)",
+      "stale action-policy movie manifest 1df0c144 (3 copies) instead of uniform720 370f53cf",
+      "host boot-slice on interim failed AssetMissing: Boot.umap; adding 3 pins reaches title (12/12 checks, 2482 ticks); negative control removing pins from final a44 uroot fails Boot.umap (reports/evidence/p93/agent13/closure_a44.json 50/50 and closure_negctl_missing3.json per p93 report)"
+    ],
+    "verified_by_agent3_from_local_artifacts": [
+      "local a44 package-report.json sha256 acecfb6f... equals tag committed metadata bytes; staging.files lists all 3 boot pins with exact expected sha256 and 423 total staged files (96 assets + 321 extras + eboot/bin entries)",
+      "uniform720 manifest sha256 370f53cf appears in package-report staging; stale 1df0c144 does not appear",
+      "local a44 ELF sha256 a1b86d9f... (8,561,560 B) matches package-report and tag delivery; clean shader path; no MSYS mangling"
+    ],
+    "not_verified_by_agent3": [
+      "did not download or extract the 2,784,952,320 B final PKG; package contents verified via matching local a44 package-report/build-info plus committed tag evidence",
+      "no PS4 console installation/boot/title run of the final package exists; console crash closure is PENDING",
+      "candidate tip 393df311 is not the artifact source tree (tag/source_commit 5ad3c14a vs candidate 393df311; tag commit unmerged)"
+    ],
+    "verdict": "Interim crash root causes are fixed at package-content/host-closure level in v2.1 (c1d9a22a, ELF a1b86d9f) per matching metadata + committed closure evidence, but PS4 hardware confirmation is PENDING and the artifact's source commit 5ad3c14a is not the evaluated p95 candidate 393df311; release remains BLOCKED."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "dgps4.p95.agent3.validate-repo-quick-summary.v1",
+  "source_evidence": "analysis/release_gate/final/validate_repo_quick.json",
+  "source_sha256": "45062d7d255819254686e3dee8ede1b2fac4527deead3023ecb8620a569f9549",
+  "summary": {
+    "total": 45,
+    "passed": 27,
+    "failed": 8,
+    "skipped": 10,
+    "elapsed_s": 349.079
+  },
+  "failed_checks": [
+    {
+      "id": "json-files",
+      "category": "static",
+      "detail": "1 JSON/JSONL error(s)"
+    },
+    {
+      "id": "asset-pipeline-gate",
+      "category": "python",
+      "detail": "exit 1"
+    },
+    {
+      "id": "asset-pipeline-unittest",
+      "category": "python",
+      "detail": "exit 1"
+    },
+    {
+      "id": "repo-hygiene-tests",
+      "category": "python",
+      "detail": "exit 1"
+    },
+    {
+      "id": "repo-hygiene-audit",
+      "category": "python",
+      "detail": "exit 1"
+    },
+    {
+      "id": "ui-recovery-validate",
+      "category": "python",
+      "detail": "exit 1"
+    },
+    {
+      "id": "parity-harness-tests",
+      "category": "python",
+      "detail": "exit 1"
+    },
+    {
+      "id": "placeholder-gate",
+      "category": "python",
+      "detail": "exit 1"
+    }
+  ],
+  "unexpected_failures_reported_by_refresh_gate": [
+    "json-files",
+    "asset-pipeline-gate",
+    "asset-pipeline-unittest",
+    "ui-recovery-validate",
+    "parity-harness-tests",
+    "placeholder-gate"
+  ],
+  "known_allowlisted_failures": [
+    "repo-hygiene-tests",
+    "repo-hygiene-audit"
+  ],
+  "direct_reproduction_notes": {
+    "json-files": "analysis/parity/p89_live_capture_a34/run_config.json has UTF-8 BOM (first bytes EF BB BF) on both 5ad3c14a and 393df311; not touched by 393df311 (pre-existing).",
+    "asset-pipeline-gate": "FAIL metadata: same BOM file; 5 subchecks, 1 failed (reproduced rc=1).",
+    "asset-pipeline-unittest": "test_committed_metadata_gate_passes FAIL (reproduced rc=1) due to same BOM; pre-existing.",
+    "ui-recovery-validate": "FAIL determinism-build expected_sha256=cf3ce81b... on_disk_sha256=abe9336b... (reproduced rc=1). Baseline 5ad3c14a PASS 33/33; NEW regression from 393df311 pin refresh. After regenerating UI outputs with build_recovered_ui_flow.py + render_recovered_ui_flow_doc.py -> PASS 33/33.",
+    "parity-harness-tests": "4 failures in tests.parity p16 suites reproduced on baseline 5ad3c14a (pre-existing).",
+    "placeholder-gate": "tools/qa/placeholder_scan.py --gate --strict-stale fails with stale baseline on both 5ad3c14a and 393df311 (pre-existing); wave-5 strict scanner passes 0 findings in refreshed gate."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "dgps4.p95.agent3.u10-evidence.v1",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "window_file_offset": "0x4e07770",
+    "window_bytes": "0xf0",
+    "window_va_adjust": "0x144e08170",
+    "key_va_range": "0x144e08212..0x144e0823f",
+    "disassembly_artifact": "u10_orig_exe_disasm.txt",
+    "native_semantics": "mov eax,[rdi+0x274]; inc eax (32-bit wrap); cmp $1,eax; jl fail; test ebx,ebx; jle fail; cmp ecx,[rdi+0x238]; jl fail; movslq edx,[rsi+0xa8]; test edx,edx; jle fail; movslq rcx,eax; add rcx,rbx; cmp rdx,rcx; jg fail"
+  },
+  "candidate_393df311": {
+    "search_collection_cpp_blob": "92c5a4807e6ecfba413a1e79473aeafb73b522c8",
+    "search_native_rules_present": false,
+    "probe_results": [
+      "normal_win0_r2_req10 cpp=1 native=1 MATCH",
+      "overflow_sum_win2147483646_r2_req10 cpp=1 native=0 MISMATCH",
+      "overflow_sum_win2147483640_r2_req10 cpp=0 native=0 MATCH",
+      "normal_win8_r2_req10 cpp=0 native=0 MATCH"
+    ],
+    "result": "overflow_sum_win2147483646_r2_req10 cpp=1 native=0 MISMATCH; 3 other vectors MATCH"
+  },
+  "fixed_tree_7fbce423": {
+    "search_collection_cpp_blob": "5227ec7319b335a48400ceb581c12c0fcfe0a25b",
+    "search_native_rules_present": true,
+    "probe_results": [
+      "normal_win0_r2_req10 cpp=1 native=1 MATCH",
+      "overflow_sum_win2147483646_r2_req10 cpp=0 native=0 MATCH",
+      "overflow_sum_win2147483640_r2_req10 cpp=0 native=0 MATCH",
+      "normal_win8_r2_req10 cpp=0 native=0 MATCH"
+    ],
+    "result": "4/4 vectors MATCH native semantics",
+    "delta_diff_artifact": "u10_fixed_delta_search_collection.diff"
+  },
+  "probe_source": "u10_probe.cpp",
+  "conclusion": "Candidate tip 393df311 still diverges from the original shipping exe on U10 native_can_advance_challenge 32-bit win+1 wrap + 64-bit sum comparison; p16 post-closure delta 7fbce423 (b713d4ef) fixes it but is absent from 393df311 and from the v2.1 source commit 5ad3c14a (as p93 report also states)."
+}

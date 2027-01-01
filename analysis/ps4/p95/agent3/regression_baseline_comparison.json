@@ -1,0 +1,50 @@
+{
+  "schema": "dgps4.p95.agent3.regression-comparison.v1",
+  "trees": {
+    "baseline_5ad3c14a": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "candidate_393df311": "393df311c31d61910f020ac22d059e5ecaea4d24"
+  },
+  "candidate_diff_scope": "26 files changed, all data/gameplay/*.json + analysis/gameplay/gameplay_fragment.json (source pin refresh only); content equal after stripping embedded source/extracted pins for 25/26 datasets, diagnostics.json differs only in embedded pin values.",
+  "checks": {
+    "host_ctest": {
+      "baseline": "not rerun in this session (prior merged p87 tip report recorded 198/198 on 5ad3c14a)",
+      "candidate_393df311": "197/198 PASS, 1 FAIL (#95 dg_bar_runtime_tests), ctest exit 8; fresh log direct_ctest_393df311.log",
+      "classification": "candidate-regression introduced by 393df311 (hardcoded old pin in tests/test_bar_runtime.cpp:496)"
+    },
+    "tests_assets_test_compile_gameplay_data": {
+      "baseline": "FAILED (failures=5) of 22; includes test_check_cli_succeeds dataset drift",
+      "candidate_393df311": "FAILED (failures=4) of 22",
+      "classification": "both fail with different hardcoded expectations; candidate changed which assertions fail"
+    },
+    "compile_gameplay_data_check_cli": {
+      "baseline": "rc=1 dataset drift (5ad3c14a log)",
+      "candidate_393df311": "rc=0 check ok: 25 datasets, index, fragment match expected bytes (index ce1c8587cbdf, fragment 75ca8457adcf)",
+      "classification": "393df311 fixes source-pin drift check"
+    },
+    "tests_ps4_test_p34_python_suite": {
+      "baseline": "FAILED (failures=1) of 47 (test_source_hash_matches_current_source)",
+      "candidate_393df311": "FAILED (failures=1) of 47 (same test)",
+      "classification": "pre-existing stale analysis/perf/p34_ps4_build_evidence.json: source sha256 80db1c7b..., bytes 33475 vs actual src/render/software_backend.cpp sha256 7179a4b9..., bytes 33526"
+    },
+    "tools_ui_validate_ui_recovery": {
+      "baseline": "PASS 33/33",
+      "candidate_393df311": "FAIL 32/33 determinism-build mismatch; NEW regression from tips.json pin change",
+      "classification": "candidate-regression; fixed by regenerating analysis/ui/recovered_ui_flow.json, analysis/ui/widget_assets_map.json, tests/ui/goldens/screen_trees.json and docs/ui/recovered_ui_flow.md (validate 33/33 PASS)"
+    },
+    "parity_p16_unit_suites": {
+      "baseline": "FAILED (failures=4) of 18",
+      "candidate_393df311": "included in parity-harness-tests validate_repo failure",
+      "classification": "pre-existing"
+    },
+    "validate_repo_placeholder_gate_strict_stale": {
+      "baseline": "rc=1 stale baseline",
+      "candidate_393df311": "rc=1 stale baseline (refreshed gate reports 6 unexpected failures including ui-recovery-validate)",
+      "classification": "pre-existing"
+    },
+    "json_files_bom": {
+      "baseline": "analysis/parity/p89_live_capture_a34/run_config.json starts EF BB BF",
+      "candidate_393df311": "same BOM",
+      "classification": "pre-existing"
+    }
+  }
+}
