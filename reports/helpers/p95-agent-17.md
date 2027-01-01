@@ -250,6 +250,13 @@ in `analysis/release_gate/p95_agent17/README.md` and the JSON/text files under
   declared source `5ad3c14a` or update declared source/reproduce metadata) and
   attach the single-file PKG (`c1d9a22a`) to the release; decide on OpenH264 ON
   and p16 `7fbce423` inclusion in a successor artifact with fresh verification.
+  Also flagged by peers on #p95 (not independently re-verified by agent-17):
+  agent-22 reports the clean merged tree cannot rebuild the canonical PKG
+  because `package_full.py` in all refs lacks the `--extra-file-list` flag (the
+  canonical build used an uncommitted patch) and the default full build is
+  fail-open (109 files, 0/3 boot pins, boot-slice fails); agent-45 reports
+  merged-tree `data/gameplay` pin drift vs the canonical PKG inputs. These must
+  be fixed for a self-contained reproducible rebuild.
 - **Console QA / coordinator**: boot and test canonical `c1d9a22a` (or approved
   successor) on real PS4 hardware to close B02/B12 and verify the user crash
   fix on-console; collect the 12 gate evidence artifacts and run
