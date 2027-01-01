@@ -31,8 +31,18 @@ class VideoServiceBootLogoBackend final : public dg::bootslice::BootLogoVideoBac
   using PreloadFn =
       std::function<bool(std::string_view movieKey, std::string* error)>;
 
+  // Optional per-tick display hook. When set, update() calls this instead of
+  // service.update(dt): the hook must advance the shared service AND present
+  // the decoded frame (for example Ps4VideoPresentation::tick with a
+  // boot-safe overlay), so the boot logo is actually visible while the
+  // synchronous boot slice runs. Returns false + *error when advancing or
+  // presenting failed.
+  using TickFn =
+      std::function<bool(double deltaSeconds, std::string* error)>;
+
   explicit VideoServiceBootLogoBackend(dg::runtime::VideoService& service,
-                                       PreloadFn preload = {});
+                                       PreloadFn preload = {},
+                                       TickFn tick = {});
 
   bool start(const std::string& variant, const std::string& uri,
              double fallback_duration_seconds, std::string* error) override;
@@ -48,6 +58,7 @@ class VideoServiceBootLogoBackend final : public dg::bootslice::BootLogoVideoBac
  private:
   dg::runtime::VideoService* service_ = nullptr;
   PreloadFn preload_;
+  TickFn tick_;
   std::string movie_key_;
   double fallback_duration_ = 0.0;
   std::uint64_t ends_at_start_ = 0;

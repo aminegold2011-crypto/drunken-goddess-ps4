@@ -103,3 +103,28 @@ endif()
 
 add_test(NAME dg_ps4_video_presentation_tests
   COMMAND dg_ps4_video_presentation_tests)
+
+# Task fix05: production movie audio playback chain
+# (Mp4MovieAudioPcmSource -> MovieAudioGrainFeeder -> MovieAudioPlayback ->
+# mixMovieAudio -> VideoService lifecycle). Separate executable so the pinned
+# dg_runtime_tests check count/hash stays untouched. Real-media tests are
+# env-gated: DG_VIDEO_ORIGINAL_DIR (shipping originals) and optional
+# DG_VIDEO_MOVIE_DIR (prepared uniform720 pack); without them only the
+# fail-closed contract runs. Adapted by agent-59 to the owner 58eb89f8
+# Mp4MovieAudioPcmSource(Mp4Demuxer&) API.
+add_executable(dg_movie_audio_playback_tests
+  movie_audio_playback_tests.cpp
+)
+target_link_libraries(dg_movie_audio_playback_tests PRIVATE
+  dg_video_runtime dg_avsync dg_video dg_render dg_text dg::audio dg::platform
+  ${_dg_runtime_core_target})
+if(MSVC)
+  target_compile_options(dg_movie_audio_playback_tests PRIVATE
+    /W4 /permissive- /utf-8 /Zc:__cplusplus)
+else()
+  target_compile_options(dg_movie_audio_playback_tests PRIVATE
+    -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(NAME dg_movie_audio_playback_tests
+  COMMAND dg_movie_audio_playback_tests)

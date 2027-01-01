@@ -178,6 +178,14 @@ class Ps4RuntimePorts final : public RuntimePorts {
   // Real movie playback: preloadMovie() then VideoService::play(); every
   // presentation tick decodes/uploads the active frame through the presenter.
   bool playMovie(std::string_view movie_key, std::string* error = nullptr);
+  // One presentation tick outside the pumped frame loop (fix05 boot logo):
+  // advances the shared VideoService, uploads the decoded frame through the
+  // unified presenter and presents it with a boot-safe overlay. The engine's
+  // ports overlay_callback is intentionally not invoked because this runs
+  // inside RuntimeEngine::start()'s synchronous boot slice (re-entering
+  // engine.tick()/input flow there is invalid). Returns false + *error when
+  // presentation fails.
+  bool tickBootVideo(double deltaSeconds, std::string* error = nullptr);
   // Plays the localized boot logo via the shared service: variant "EN", "JP"
   // or "SC" maps to the catalog movie T_PRERENDER_OP_<VARIANT>.mp4.
   bool playBootLogo(std::string_view variant, std::string* error = nullptr);

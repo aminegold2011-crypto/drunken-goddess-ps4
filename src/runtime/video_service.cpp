@@ -119,9 +119,15 @@ VideoService::VideoService(VideoServiceConfig config)
   audioBridge_.setEnabled(false);
   hostAudioClock_.setAvailable(false);
   hostAudioClock_.setPlaying(false);
+  // The movie audio feeder submits grains to this service's clock (stable
+  // address for the lifetime of the service).
+  movieAudio_.setClock(&ps4AudioClock_);
 }
 
 VideoService::~VideoService() {
+  // Detach movie audio first so no audio thread can still hold the PCM source
+  // while the player/clocks are torn down.
+  movieAudio_.stop();
   // Close the player (notifies the uploader) before the owned renderer
   // uploader / clocks are destroyed.
   player_.close();
@@ -355,6 +361,7 @@ void VideoService::closePlayerAndAudio() { (void)stopInternal(false); }
 bool VideoService::stopInternal(bool explicitCall) {
   const bool wasActive = state_ != VideoServiceState::Idle &&
                          state_ != VideoServiceState::Error;
+  movieAudio_.stop();
   player_.close();
   audioMasterClock_->pause();
   audioBridge_.setEnabled(false);
@@ -434,6 +441,11 @@ bool VideoService::preloadImpl(std::string_view movieKey,
     return fail("video preload failed: External audio sync mode requires "
                 "config.externalAudioClock");
   }
+  if (config_.movieAudioEnabled &&
+      config_.audioSync != AudioSyncMode::Ps4AudioOutClock) {
+    return fail("video preload failed: movieAudioEnabled requires "
+                "AudioSyncMode::Ps4AudioOutClock");
+  }
   if (!(options.playbackRate > 0.0) || !std::isfinite(options.playbackRate)) {
     return fail("video preload failed: playbackRate must be finite and > 0");
   }
@@ -480,6 +492,20 @@ bool VideoService::preloadImpl(std::string_view movieKey,
   if (!player_.open(std::move(source), uri, effective, activeUploader_,
                     activeClock_, &openError)) {
     return fail("video preload failed: " + openError);
+  }
+
+  // fix05 agent-43: open the movie's AAC-LC audio track for the real audio
+  // callback path. Fail closed with the decoder diagnostic if a track that
+  // the manifest declares as audio-bearing cannot be decoded (no silent
+  // fallback pretending audio works).
+  if (hasAudio && config_.movieAudioEnabled) {
+    std::string audioError;
+    if (!movieAudio_.prepare(resolved.filesystemPath, &audioError)) {
+      return fail("video preload failed: " +
+                  (audioError.empty()
+                       ? std::string("movie audio prepare failed")
+                       : audioError));
+    }
   }
 
   currentMovie_ = movie;
@@ -534,6 +560,30 @@ bool VideoService::play(double fadeInSeconds) {
     return false;
   }
 
+  const VideoServiceState previousState = state_;
+  if (previousState == VideoServiceState::Ready ||
+      previousState == VideoServiceState::Ended) {
+    // First start or replay after Ended: position the PCM source while the
+    // device clock is still paused so the first grain after startAudioClock()
+    // carries the right PCM (frame 0 after Ended, the current/seeked position
+    // from Ready). Resuming from Paused must NOT restart the source: it stayed
+    // at the exact cursor because the paused clock gated grain rendering.
+    if (currentHasAudio_ && config_.movieAudioEnabled &&
+        movieAudio_.isPrepared()) {
+      const double audioStart =
+          previousState == VideoServiceState::Ended
+              ? 0.0
+              : player_.positionSeconds();
+      std::string audioError;
+      if (!movieAudio_.start(audioStart, &audioError)) {
+        lastError_ = "play failed: " +
+                     (audioError.empty()
+                          ? std::string("movie audio start failed")
+                          : audioError);
+        return false;
+      }
+    }
+  }
   ++stats_.playCalls;
   // d11 play() restarts from t=0 with a fresh loop allowance when Ended and
   // notifies the audio clock via onSeek(0).
@@ -656,9 +706,30 @@ bool VideoService::seek(double seconds) {
     return false;
   }
   const bool fromEnded = state_ == VideoServiceState::Ended;
+  const double clamped =
+      std::min(std::max(seconds, 0.0), player_.durationSeconds());
+  // Reposition the decoded movie audio before player_.seek() resets the PTS
+  // clock (onSeek) so the audio thread cannot mix old-position PCM into the
+  // new clock epoch. The feeder lock waits out an in-flight grain.
+  if (currentHasAudio_ && config_.movieAudioEnabled &&
+      movieAudio_.isPrepared()) {
+    std::string audioError;
+    if (!movieAudio_.seek(clamped, &audioError)) {
+      lastError_ = "seek failed: " +
+                   (audioError.empty()
+                        ? std::string("movie audio seek failed")
+                        : audioError);
+      return false;
+    }
+  }
   if (!player_.seek(seconds)) {
     lastError_ = player_.lastError();
     return false;
+  }
+  if (config_.movieAudioEnabled && movieAudio_.isPrepared()) {
+    // Together with player_.seek() -> clock.onSeek(): drop pending underrun
+    // repayment for the new epoch.
+    movieAudio_.clearRepayment();
   }
   ++stats_.seeks;
   if (fromEnded) {
@@ -856,6 +927,21 @@ VideoServiceUpdateResult VideoService::update(double deltaSeconds) {
   }
   const double playerPosition = player_.positionSeconds();
   const double playerDuration = player_.durationSeconds();
+
+  // 2b. Loop wrap: restart the movie audio source at the loop head while the
+  // device clock timeline stays monotonic (VideoPlayer computes the lap from
+  // the unwrapped audio master time). Not needed when this update ends
+  // playback; play() from Ended restarts the source at t=0 itself.
+  if (upd.loopsCrossed > 0 && !upd.ended && currentHasAudio_ &&
+      config_.movieAudioEnabled && movieAudio_.isPrepared()) {
+    std::string audioError;
+    if (!movieAudio_.start(0.0, &audioError)) {
+      lastError_ = "loop restart failed: " +
+                   (audioError.empty()
+                        ? std::string("movie audio restart failed")
+                        : audioError);
+    }
+  }
 
   // 3. Fade envelope (real-time seconds, independent of playback rate).
   if (state_ == VideoServiceState::FadingIn) {
@@ -1055,6 +1141,37 @@ std::string VideoService::makeReport() const {
     out << "audio_clock_available=false\n";
     out << "audio_clock_playing=false\n";
     out << "audio_clock_media_time=0.000000\n";
+  }
+  if (config_.movieAudioEnabled) {
+    const dg::video::MovieAudioGrainFeederStats mas = movieAudio_.stats();
+    out << "movie_audio.enabled=true\n";
+    out << "movie_audio.prepared="
+        << (movieAudio_.isPrepared() ? "true" : "false") << "\n";
+    out << "movie_audio.path=" << movieAudio_.path() << "\n";
+    out << "movie_audio.duration_seconds=" << movieAudio_.durationSeconds()
+        << "\n";
+    out << "movie_audio.presented_frames=" << movieAudio_.presentedFrames()
+        << "\n";
+    out << "movie_audio.grains_rendered=" << mas.grainsRendered << "\n";
+    out << "movie_audio.full_grains=" << mas.fullGrains << "\n";
+    out << "movie_audio.partial_grains=" << mas.partialGrains << "\n";
+    out << "movie_audio.starved_grains=" << mas.starvedGrains << "\n";
+    out << "movie_audio.paused_grains=" << mas.pausedGrains << "\n";
+    out << "movie_audio.frames_rendered=" << mas.framesRendered << "\n";
+    out << "movie_audio.content_frames=" << mas.contentFrames << "\n";
+    out << "movie_audio.silence_frames=" << mas.silenceFrames << "\n";
+    out << "movie_audio.restarts=" << mas.restarts << "\n";
+    out << "movie_audio.seeks=" << mas.seeks << "\n";
+    out << "movie_audio.eof_grains=" << mas.eofGrains << "\n";
+    out << "movie_audio.source_access_units_decoded="
+        << movieAudio_.source().stats().decodedAccessUnits << "\n";
+    out << "movie_audio.source_decode_errors="
+        << movieAudio_.source().stats().decodeErrors << "\n";
+    out << "movie_audio.source_seeks="
+        << movieAudio_.source().stats().seeks << "\n";
+    out << "movie_audio.source_decoded_raw_frames="
+        << movieAudio_.source().stats().decodedRawFrames << "\n";
+    out << "movie_audio.last_error=" << movieAudio_.lastError() << "\n";
   }
   out << "duration_seconds=" << durationSeconds() << "\n";
   out << "position_seconds=" << positionSeconds() << "\n";

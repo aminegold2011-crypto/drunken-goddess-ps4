@@ -1,0 +1,13 @@
+toolchain:
+g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0
+cmake version 3.31.6
+ninja 1.13.2
+base: owner agent-44/fix05 58eb89f855b82ab05df3da43f07bc35754390bfb + a33 d78ed761 F1 patch + a43 a676018f playback layer adapted
+host libs:
+  libdg_openh264.a sha256=a3fe5980000321662d3c3baabe3454ca992315cf4fad069473d7c31115fa0c73
+  libdg_aac.a sha256=0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e
+originals: count=85 bytes=484012981
+configure: cmake -S repo -B work/fix05_a59/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON -DDG_VIDEO_ENABLE_OPENH264=ON -DDG_OPENH264_INCLUDE_DIR=C:/dgps4-a59/work/fix05_a59/deps/src/openh264-2.6.0/codec/api/wels -DDG_OPENH264_LIBRARY=C:/dgps4-a59/work/fix05_a59/deps/out/openh264-host/libdg_openh264.a -DDG_VIDEO_ENABLE_AAC=ON -DDG_AAC_INCLUDE_DIR=C:/dgps4-a59/work/fix05_a59/deps/src/fdk-aac-2.0.3 -DDG_AAC_LIBRARY=C:/dgps4-a59/work/fix05_a59/deps/out/aac-host/libdg_aac.a
+configure status: OpenH264 software decode hook enabled; FDK-AAC software audio decoder enabled; FFmpeg dev files not found (hook not compiled)
+ps4_runtime_ports.cpp DG_TARGET_PS4=1 host syntax-check rc=0
+ps4_entry.cpp DG_TARGET_PS4=1 host syntax-check rc=0

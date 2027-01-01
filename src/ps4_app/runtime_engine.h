@@ -162,6 +162,13 @@ struct RuntimeEngineConfig {
   // Ps4VideoPresentation::preload so the presenter texture is configured);
   // empty -> shared_video_service->preload(key, error).
   std::function<bool(std::string_view, std::string*)> shared_video_preload;
+  // Optional per-tick display callback for shared-service boot-logo playback
+  // (e.g. Ps4VideoPresentation::tick with a boot-safe overlay, without
+  // RuntimeEngine::tick re-entry). When set, every boot-logo tick calls this
+  // instead of shared_video_service->update(dt), so decoded frames are
+  // presented while the synchronous boot slice runs. Returns false + *error
+  // on failure.
+  std::function<bool(double, std::string*)> shared_video_tick;
 
   // Logical viewport used for UI flow layout/render; PS4 ports may override
   // this to the 1920x1080 design surface.
