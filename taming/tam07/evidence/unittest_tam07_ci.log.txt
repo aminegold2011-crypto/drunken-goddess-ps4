@@ -1,0 +1,39 @@
+test_apply_deletes_records_manifest_and_is_idempotent (test_tam07_ci.ApplyOverlayDeletionTests.test_apply_deletes_records_manifest_and_is_idempotent) ... ok
+test_deletions_json_symlink_or_wrong_type_rejected (test_tam07_ci.ApplyOverlayDeletionTests.test_deletions_json_symlink_or_wrong_type_rejected) ... ok
+test_directory_deletion_target_rejected_before_writes (test_tam07_ci.ApplyOverlayDeletionTests.test_directory_deletion_target_rejected_before_writes) ... ok
+test_dry_run_plans_deletions_without_removing (test_tam07_ci.ApplyOverlayDeletionTests.test_dry_run_plans_deletions_without_removing) ... ok
+test_overlap_between_copy_and_delete_rejected_before_writes (test_tam07_ci.ApplyOverlayDeletionTests.test_overlap_between_copy_and_delete_rejected_before_writes) ... ok
+test_overlay_without_deletions_is_backward_compatible (test_tam07_ci.ApplyOverlayDeletionTests.test_overlay_without_deletions_is_backward_compatible) ... ok
+test_invalid_deletions_manifests_rejected (test_tam07_ci.DeletionManifestTests.test_invalid_deletions_manifests_rejected) ... ok
+test_list_and_object_forms_accepted (test_tam07_ci.DeletionManifestTests.test_list_and_object_forms_accepted) ... ok
+test_sample_deletions_manifest_matches_tam05_removed_files (test_tam07_ci.DeletionManifestTests.test_sample_deletions_manifest_matches_tam05_removed_files) ... ok
+test_committed_simulation_evidence_meets_acceptance (test_tam07_ci.EvidenceArtifactTests.test_committed_simulation_evidence_meets_acceptance) ... ok
+test_committed_workflow_audit_evidence_passes (test_tam07_ci.EvidenceArtifactTests.test_committed_workflow_audit_evidence_passes) ... ok
+test_analyze_extracted_files_summarizes_artifacts (test_tam07_ci.EvidenceToolTests.test_analyze_extracted_files_summarizes_artifacts) ... ok
+test_scan_log_text_extracts_compile_and_iosbuild_markers (test_tam07_ci.EvidenceToolTests.test_scan_log_text_extracts_compile_and_iosbuild_markers) ... ok
+test_baseline_workflow_fails_known_gaps (test_tam07_ci.WorkflowInvariantTests.test_baseline_workflow_fails_known_gaps) ... ok
+test_candidate_workflow_every_run_block_valid_bash (test_tam07_ci.WorkflowInvariantTests.test_candidate_workflow_every_run_block_valid_bash) ... ok
+test_candidate_workflow_passes_all_invariants (test_tam07_ci.WorkflowInvariantTests.test_candidate_workflow_passes_all_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.676s
+
+OK
+overlay: add Assets/New.cs (21 bytes, sha256 13dad149272ed55acdef1a6382ea49c415e60b471cdf20bb00fe40559e02b608)
+overlay: delete Assets/Shader/Stub.shader (18 bytes, sha256 40fd2761e8bc9940fc8a6c5c36d7119dbcc169db973f611027ddd0ef84cd0f10)
+overlay: delete Assets/Shader/Stub.shader.meta (22 bytes, sha256 a9fe04a45e61cc31980d21230174d4d67d32ae5a0ae1c08fac6e40eb812e77e4)
+overlay: already_missing Assets/Shader/Missing.shader
+overlay OK: files=1 bytes=21 deletions=2 already_missing=1 dry_run=False manifest=C:\Users\RDP\AppData\Local\Temp\tmpsamlaapr\overlay-manifest.json
+overlay: replace Assets/New.cs (21 bytes, sha256 13dad149272ed55acdef1a6382ea49c415e60b471cdf20bb00fe40559e02b608)
+overlay: already_missing Assets/Shader/Stub.shader
+overlay: already_missing Assets/Shader/Stub.shader.meta
+overlay: already_missing Assets/Shader/Missing.shader
+overlay OK: files=1 bytes=21 deletions=0 already_missing=3 dry_run=False manifest=(not written)
+overlay: add Assets/New.cs (21 bytes, sha256 13dad149272ed55acdef1a6382ea49c415e60b471cdf20bb00fe40559e02b608)
+overlay: delete Assets/Keep.txt (6 bytes, sha256 22b784046459eb891928885bcdf9f71f9089a33179f4797e4d5c04ffc48ea173)
+overlay OK: files=1 bytes=21 deletions=1 already_missing=0 dry_run=False manifest=(not written)
+overlay: add Assets/New.cs (21 bytes, sha256 13dad149272ed55acdef1a6382ea49c415e60b471cdf20bb00fe40559e02b608)
+overlay: delete Assets/Shader/Stub.shader (18 bytes, sha256 40fd2761e8bc9940fc8a6c5c36d7119dbcc169db973f611027ddd0ef84cd0f10)
+overlay OK: files=1 bytes=21 deletions=1 already_missing=0 dry_run=True manifest=(not written)
+overlay: add Assets/New.cs (21 bytes, sha256 13dad149272ed55acdef1a6382ea49c415e60b471cdf20bb00fe40559e02b608)
+overlay OK: files=1 bytes=21 deletions=0 already_missing=0 dry_run=False manifest=(not written)

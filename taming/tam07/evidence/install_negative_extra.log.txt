@@ -1,0 +1,18 @@
+{
+  "schema": "tam07-install-candidate/1",
+  "mdrg": "C:\\taming\\installtest",
+  "check_only": true,
+  "copied": 0,
+  "candidate_files": 425,
+  "candidate_bytes": 2970006,
+  "ok": false,
+  "missing_count": 0,
+  "mismatch_count": 0,
+  "extra_count": 1,
+  "missing": [],
+  "mismatch": [],
+  "extra": [
+    "taming-overrides/EXTRA.txt"
+  ]
+}
+install_candidate: FAILED files=425 bytes=2970006 copied=0 missing=0 mismatch=0 extra=1

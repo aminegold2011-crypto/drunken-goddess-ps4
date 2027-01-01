@@ -1,0 +1,44 @@
+test_apply_overlay_replaces_adds_and_writes_manifest (__main__.OverlayTests.test_apply_overlay_replaces_adds_and_writes_manifest) ... ok
+test_dry_run_does_not_modify_target (__main__.OverlayTests.test_dry_run_does_not_modify_target) ... ok
+test_rejects_binary_extension (__main__.OverlayTests.test_rejects_binary_extension) ... ok
+test_rejects_empty_overlay (__main__.OverlayTests.test_rejects_empty_overlay) ... ok
+test_rejects_nul_text_file (__main__.OverlayTests.test_rejects_nul_text_file) ... ok
+test_rejects_symlink (__main__.OverlayTests.test_rejects_symlink) ... ok
+test_rejects_unknown_root_entry (__main__.OverlayTests.test_rejects_unknown_root_entry) ... ok
+test_iosbuild_uses_project_relative_scene_check_and_verification (__main__.PatchAssetTests.test_iosbuild_uses_project_relative_scene_check_and_verification) ... ok
+test_workflow_yaml_and_expected_steps (__main__.PatchAssetTests.test_workflow_yaml_and_expected_steps) ... ok
+test_clean_fixture_passes (__main__.PreflightTests.test_clean_fixture_passes) ... ok
+test_detects_editor_disabled_plugin_meta (__main__.PreflightTests.test_detects_editor_disabled_plugin_meta) ... ok
+test_detects_il_recovery_marker (__main__.PreflightTests.test_detects_il_recovery_marker) ... ok
+test_detects_missing_scene (__main__.PreflightTests.test_detects_missing_scene) ... ok
+test_dummy_stub_and_shader_are_warnings (__main__.PreflightTests.test_dummy_stub_and_shader_are_warnings) ... ok
+test_selftest_exercises_crlf_meta (__main__.PrepareProjectTests.test_selftest_exercises_crlf_meta) ... ok
+test_selftest_passes_on_current_platform (__main__.PrepareProjectTests.test_selftest_passes_on_current_platform) ... ok
+test_cli_exit_codes (__main__.VerifyIpaTests.test_cli_exit_codes) ... ok
+test_fat_macho_with_arm64_slice_passes (__main__.VerifyIpaTests.test_fat_macho_with_arm64_slice_passes) ... ok
+test_missing_device_family_fails (__main__.VerifyIpaTests.test_missing_device_family_fails) ... ok
+test_missing_executable_fails (__main__.VerifyIpaTests.test_missing_executable_fails) ... ok
+test_missing_ipad_orientations_fails (__main__.VerifyIpaTests.test_missing_ipad_orientations_fails) ... ok
+test_missing_metadata_key_fails (__main__.VerifyIpaTests.test_missing_metadata_key_fails) ... ok
+test_missing_supported_platforms_fails (__main__.VerifyIpaTests.test_missing_supported_platforms_fails) ... ok
+test_non_arm64_executable_fails (__main__.VerifyIpaTests.test_non_arm64_executable_fails) ... ok
+test_portrait_orientation_fails (__main__.VerifyIpaTests.test_portrait_orientation_fails) ... ok
+test_signed_ipa_fails (__main__.VerifyIpaTests.test_signed_ipa_fails) ... ok
+test_unexpected_root_member_fails (__main__.VerifyIpaTests.test_unexpected_root_member_fails) ... ok
+test_valid_binary_plist_passes (__main__.VerifyIpaTests.test_valid_binary_plist_passes) ... ok
+test_valid_xml_ipa_passes (__main__.VerifyIpaTests.test_valid_xml_ipa_passes) ... ok
+test_wrong_bundle_id_fails (__main__.VerifyIpaTests.test_wrong_bundle_id_fails) ... ok
+overlay: add Assets/Scripts/Assembly-CSharp/NewScript.cs (27 bytes, sha256 388cfc2bd8733484b8d13eb5b268e77defcd253d5f6a5a266f25302a4addcf7f)
+test_wrong_min_os_fails (__main__.VerifyIpaTests.test_wrong_min_os_fails) ... ok
+overlay: replace Assets/Scripts/Assembly-CSharp/Script000.cs (65 bytes, sha256 f9aef5baa92e2b4b92f16cc63a300a2958f6bbaf9b0f9bf499146284d92e3121)
+overlay: add ProjectSettings/OverlayMarker.txt (4 bytes, sha256 9f2a59a60e65fbcd5a3e1b7248adf92890ce3a32b19e43fb4751c2657196de13)
+overlay OK: files=3 bytes=96 deletions=0 already_missing=0 dry_run=False manifest=C:\Users\RDP\AppData\Local\Temp\taming-overlay-test-yyf48w1u\overlay-manifest.json
+overlay: add Assets/Scripts/Assembly-CSharp/NewScript.cs (27 bytes, sha256 388cfc2bd8733484b8d13eb5b268e77defcd253d5f6a5a266f25302a4addcf7f)
+overlay: replace Assets/Scripts/Assembly-CSharp/Script000.cs (65 bytes, sha256 f9aef5baa92e2b4b92f16cc63a300a2958f6bbaf9b0f9bf499146284d92e3121)
+overlay: add ProjectSettings/OverlayMarker.txt (4 bytes, sha256 9f2a59a60e65fbcd5a3e1b7248adf92890ce3a32b19e43fb4751c2657196de13)
+overlay OK: files=3 bytes=96 deletions=0 already_missing=0 dry_run=True manifest=(not written)
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.792s
+
+OK

@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "detail": "parsed taming-ios.yml (40821 bytes)",
+      "id": "yaml_parse",
+      "ok": true
+    },
+    {
+      "detail": "triggers=['workflow_dispatch'] mode.options=['compile', 'build']",
+      "id": "workflow_dispatch_inputs",
+      "ok": true
+    },
+    {
+      "detail": "input default='52770793666' env.EXPORT_RUN_ID=\"${{ inputs.export_run_id || '52770793666' }}\" (expected 52770793666 for successful decompile run)",
+      "id": "export_run_id_default",
+      "ok": true
+    },
+    {
+      "detail": "input default='2' env.OVERLAY_REVISION=\"${{ inputs.overlay_revision || '2' }}\" (expected 2)",
+      "id": "overlay_revision_default",
+      "ok": true
+    },
+    {
+      "detail": "key='Library-Taming-iOS-${{ runner.arch }}-${{ env.EXPORT_RUN_ID }}-ov${{ env.OVERLAY_REVISION }}-v2' restore-keys=1 bad_fallbacks=[]",
+      "id": "library_cache_key_scoped",
+      "ok": true
+    },
+    {
+      "detail": "indices overlay=8 preflight=9 unity=13; validate split out of overlay step",
+      "id": "overlay_before_preflight_before_unity",
+      "ok": true
+    },
+    {
+      "detail": "overlay script apply_taming_overlay.py missing tokens=[]",
+      "id": "deletions_support",
+      "ok": true
+    },
+    {
+      "detail": "paths=6 missing=[] extra=[] duplicates=0",
+      "id": "deletions_manifest_sample",
+      "ok": true
+    },
+    {
+      "detail": "if='always()' if-no-files-found='ignore' missing_paths=[]",
+      "id": "diagnostics_upload_complete",
+      "ok": true
+    },
+    {
+      "detail": "if=\"always() && steps.prepare.outcome == 'success' && steps.unity-import.outcome == 'success' && steps.library-cache.outputs.cache-hit != 'true'\" key='${{ steps.library-cache.outputs.cache-primary-key }}'",
+      "id": "library_cache_saved_on_success",
+      "ok": true
+    },
+    {
+      "detail": "compile-error grep=error CS[0-9]+|Scripts have compiler errors iOSBuild marker grep=[iOSBuild] Verified configured iOS PlayerSettings. summarize-step=True",
+      "id": "unity_compile_log_gates",
+      "ok": true
+    }
+  ],
+  "failed": 0,
+  "meta": {
+    "deletions_sha256": "8fa5b9a5b0262f307e13b6edd22d98500062ad61ba15382dd0738425e06e33cd",
+    "overlay_script_sha256": "8a82c17e327efec0ad0216e0e9a591d8bb0d280d62835f7cfef29deeb27c88a5",
+    "workflow_sha256": "e5ff105a46e07ae98231d215d08ae09c410fbddc2e357d2a58802e22f1e3af85"
+  },
+  "ok": true,
+  "passed": 11,
+  "total": 11,
+  "workflow": "C:\\taming\\mdrg\\.github\\workflows\\taming-ios.yml"
+}

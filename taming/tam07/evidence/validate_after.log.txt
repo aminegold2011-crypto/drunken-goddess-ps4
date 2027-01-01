@@ -1,0 +1,5 @@
+[preflight] Unity 6000.0.85f1 scripts=386 firstpass=9 plugin_dlls=24 scenes=9
+[preflight] hard_marker_files=4 hard_marker_occurrences=5 dummy_cs=0 zero_byte=0 missing_cs_meta=0 dummy_shaders=2
+[preflight] WARN: 2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs
+[preflight] FAIL: 4 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs
+[preflight] RESULT: FAILED (1 error(s), 1 warning(s))

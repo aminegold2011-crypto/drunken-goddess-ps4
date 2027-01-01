@@ -1,0 +1,17 @@
+local MDRG clone: C:/taming/mdrg (no write access to origin)
+origin: https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS
+branch: tam07/candidate
+head: d51144318c4f2574b606a40ed7e67c96419fcec6
+tree: dee4587305938996e880f96d86621f9f3063c79d
+parent/main: 4fcdb108046176bd626e7ed0981ce727f546e13f
+commit_date: 2027-01-01T03:01:48Z
+commit_subject: tam07 candidate: unify tam01-tam06 taming overlay (420 files + 6 deletions), deletions-aware applier, hardened taming-ios workflow (run 52770793666, overlay_revision 2)
+shortstat vs main: 425 files changed, 108768 insertions(+), 44 deletions(-)
+numstat entries: 425
+name-status counts: A=422, M=3
+candidate files: overlay=423 (420 payload + deletions.json + manifest.json + README.md), workflow, applier
+sha256 .github/workflows/taming-ios.yml 40821 e5ff105a46e07ae98231d215d08ae09c410fbddc2e357d2a58802e22f1e3af85
+sha256 scripts/taming/apply_taming_overlay.py 12054 8a82c17e327efec0ad0216e0e9a591d8bb0d280d62835f7cfef29deeb27c88a5
+sha256 taming-overrides/deletions.json 404 8fa5b9a5b0262f307e13b6edd22d98500062ad61ba15382dd0738425e06e33cd
+sha256 taming-overrides/manifest.json 103415 9a2a555ae88c5e33b73598b40d0194b582fee2eead5809e2e3f2f919f2952c60
+sha256 taming-overrides/README.md 2849 16a3bc33501e5328fc6df085c6c96aa2a2b62d5187ee7bfb6d486d7159ed2a97

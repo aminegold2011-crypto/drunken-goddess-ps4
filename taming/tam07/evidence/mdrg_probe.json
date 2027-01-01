@@ -1,0 +1,72 @@
+{
+  "schema": "tam07-mdrg-probe/1",
+  "checked_at_utc": "2027-01-01T03:02:53Z",
+  "repository": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+  "repo_get_status": 200,
+  "repo": {
+    "full_name": "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS",
+    "default_branch": "main",
+    "private": false,
+    "pushed_at": "2026-12-30T14:32:07Z"
+  },
+  "permissions": {
+    "admin": false,
+    "maintain": false,
+    "push": false,
+    "triage": false,
+    "pull": true
+  },
+  "workflow_get_status": 200,
+  "workflow": {
+    "id": 474306483,
+    "name": "Taming Massage Parlor - iOS unsigned IPA (native Unity port)",
+    "path": ".github/workflows/taming-ios.yml",
+    "state": "active"
+  },
+  "workflow_runs_status": 200,
+  "workflow_runs": {
+    "total_count": 0,
+    "runs": []
+  },
+  "candidate_branch_get_status": 404,
+  "candidate_branch_get_body": {
+    "message": "Not Found",
+    "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+    "status": "404"
+  },
+  "branches_listed": 100,
+  "branches_matching_tam07_or_candidate": [],
+  "main_sha": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+  "dispatch_attempt": {
+    "method": "POST",
+    "path": "/actions/workflows/taming-ios.yml/dispatches",
+    "ref": "tam07/candidate",
+    "status": 403,
+    "body": {
+      "message": "Must have admin rights to Repository.",
+      "documentation_url": "https://docs.github.com/rest/actions/workflows#create-a-workflow-dispatch-event",
+      "status": "403"
+    }
+  },
+  "create_ref_attempt": {
+    "method": "POST",
+    "path": "/git/refs",
+    "ref": "refs/heads/tam07/candidate-probe",
+    "status": 404,
+    "body": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#create-a-reference",
+      "status": "404"
+    }
+  },
+  "contents_put_attempt": {
+    "method": "PUT",
+    "path": "/contents/tam07-probe.txt",
+    "status": 404,
+    "body": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/repos/contents#create-or-update-file-contents",
+      "status": "404"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[PASS] yaml_parse: parsed taming-ios.yml (40821 bytes)
+[PASS] workflow_dispatch_inputs: triggers=['workflow_dispatch'] mode.options=['compile', 'build']
+[PASS] export_run_id_default: input default='52770793666' env.EXPORT_RUN_ID="${{ inputs.export_run_id || '52770793666' }}" (expected 52770793666 for successful decompile run)
+[PASS] overlay_revision_default: input default='2' env.OVERLAY_REVISION="${{ inputs.overlay_revision || '2' }}" (expected 2)
+[PASS] library_cache_key_scoped: key='Library-Taming-iOS-${{ runner.arch }}-${{ env.EXPORT_RUN_ID }}-ov${{ env.OVERLAY_REVISION }}-v2' restore-keys=1 bad_fallbacks=[]
+[PASS] overlay_before_preflight_before_unity: indices overlay=8 preflight=9 unity=13; validate split out of overlay step
+[PASS] deletions_support: overlay script apply_taming_overlay.py missing tokens=[]
+[PASS] deletions_manifest_sample: paths=6 missing=[] extra=[] duplicates=0
+[PASS] diagnostics_upload_complete: if='always()' if-no-files-found='ignore' missing_paths=[]
+[PASS] library_cache_saved_on_success: if="always() && steps.prepare.outcome == 'success' && steps.unity-import.outcome == 'success' && steps.library-cache.outputs.cache-hit != 'true'" key='${{ steps.library-cache.outputs.cache-primary-key }}'
+[PASS] unity_compile_log_gates: compile-error grep=error CS[0-9]+|Scripts have compiler errors iOSBuild marker grep=[iOSBuild] Verified configured iOS PlayerSettings. summarize-step=True
+RESULT: PASS (11/11 checks passed)
