@@ -317,7 +317,11 @@ DG_TEST(fix12_bridge_full_round_endings_recorded_is_deduplicated) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
-    DG_CHECK(round.ticks == 32ULL);
+    // Tick-count / trace-hash pins belong to the full-round session tests; on
+    // the fix12d base the recovered F3/F4 BustPlayer coin-flip chain makes the
+    // scenario 153 ticks (was 32 on the earlier bf31797d base where r4 was
+    // written). Keep this dedup test tick-agnostic.
+    DG_CHECK(round.ticks > 0ULL);
     const gsearch::Catalog& catalog = gsearch::default_catalog();
     er::RuntimeState state = er::make_runtime_state(&catalog);
     er::EventRouter router;
