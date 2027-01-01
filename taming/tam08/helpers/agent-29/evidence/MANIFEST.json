@@ -1,0 +1,126 @@
+{
+  "schema": "tam08-helper-evidence-v1",
+  "task": "tam08",
+  "agent": 29,
+  "role": "helper",
+  "target": "Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+  "branch": "agent-29/help-tam08",
+  "base_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "override": {
+    "path": "taming/tam08/helpers/agent-29/Assets/Scripts/Assembly-CSharp/FacePartTransitions.cs",
+    "bytes": 22125,
+    "lines": 982,
+    "sha256": "5a4ceb0a9c4400b1822591cd38f96effc961272a9de634efebd931c4058abab0"
+  },
+  "before": {
+    "source": "C:\\taming\\combined\\FacePartTransitions.cs",
+    "bytes": 109458,
+    "lines": 3458,
+    "sha256": "734157b97e0e0e1b0f6a162e7536b08650523022c345c762445980ac8b152018",
+    "errors": 423,
+    "errors_by_code": {
+      "CS0030": 169,
+      "CS1061": 168,
+      "CS0037": 34,
+      "CS0266": 25,
+      "CS0029": 13,
+      "CS0019": 10,
+      "CS0023": 2,
+      "CS1661": 1,
+      "CS1678": 1
+    },
+    "markers": {
+      "total": 446,
+      "il_comments": 267,
+      "note_decompiler_issue": 160,
+      "method_not_found": 19
+    },
+    "tree": {
+      "sources": 388,
+      "refs": 167,
+      "errors": 13968,
+      "files_with_errors": 139,
+      "files_zero_error": 249,
+      "files_zero_error_zero_markers": 226,
+      "per_file_errors_entry": "combined\\FacePartTransitions.cs = 423",
+      "per_file_markers_entry": "FacePartTransitions.cs = 446"
+    }
+  },
+  "after": {
+    "source": "C:\\taming\\work_29b\\FacePartTransitions.cs",
+    "bytes": 22125,
+    "lines": 982,
+    "sha256": "5a4ceb0a9c4400b1822591cd38f96effc961272a9de634efebd931c4058abab0",
+    "errors": 0,
+    "markers": {
+      "total": 0,
+      "il_comments": 0,
+      "note_decompiler_issue": 0,
+      "method_not_found": 0
+    },
+    "tree": {
+      "sources": 388,
+      "refs": 167,
+      "errors": 13545,
+      "files_with_errors": 138,
+      "files_zero_error": 250,
+      "files_zero_error_zero_markers": 227,
+      "per_file_errors_entry": null,
+      "per_file_markers_entry": "FacePartTransitions.cs = 0"
+    }
+  },
+  "delta": {
+    "target_errors": -423,
+    "target_markers": -446,
+    "tree_errors": -423,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1,
+    "other_files_changed_in_error_or_marker_counts": 0,
+    "regressions": 0,
+    "regression_check": "C:\\taming\\cmp_29.py: normalized per-file error and marker maps (stripped tree prefix). Only diffs: error FacePartTransitions.cs 423->0; markers FacePartTransitions.cs 446->0; sum of per-file error diffs = -423 = tree error delta. No other file changed."
+  },
+  "compile": {
+    "tool": "C:\\taming\\tools\\compile_real.py (owner agent-16 harness copy)",
+    "python": "3.12.10",
+    "csc": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "csc_version": "4.14.0-3.26064.1 (450493a9)",
+    "refs": "C:\\taming\\unityrefs\\refs2 (167 refs incl. real System.Runtime.CompilerServices.Unsafe.dll)",
+    "baseline_command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\base_29.log --json C:\\taming\\base_29.json",
+    "after_command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_29b --log C:\\taming\\work_29b.log --json C:\\taming\\work_29b.json",
+    "baseline_log": {"path": "C:\\taming\\base_29.log", "bytes": 2166640, "lines": 15045},
+    "after_log": {"path": "C:\\taming\\work_29b.log", "bytes": 2074011, "lines": 14552}
+  },
+  "provenance": {
+    "baseline_source": "C:\\taming\\combined\\FacePartTransitions.cs (copied from taming harness provisioned by owner agent-16)",
+    "typed_il": {
+      "path": "C:\\taming\\refs_il\\FacePartTransitions.il.txt",
+      "bytes": 314918,
+      "lines": 10997,
+      "sha256": "d324408261e1653915e8af0a76cb7484cc7ae6098c357ec65fcf122e82bb932c"
+    },
+    "ilspy_reference": {
+      "path": "C:\\taming\\refs_cs\\FacePartTransitions.ilspy.cs",
+      "bytes": 112820,
+      "lines": 3457,
+      "sha256": "9d6d4bd998ef493ea973baf0f9f3abbc7710d3a42af11cd7a512cf79a3d6bb92"
+    },
+    "original_assembly": {
+      "file": "Assembly-CSharp.dll",
+      "bytes": 3724800,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "spine_api_reference": [
+      "C:\\taming\\refs2_src\\spine-csharp\\Spine\\*.cs",
+      "C:\\taming\\refs2_src\\spine-unity\\Spine.Unity\\SkeletonGraphic.cs"
+    ]
+  },
+  "evidence_files": [
+    "before_compile.json",
+    "after_compile.json",
+    "before_FacePartTransitions_errors.log.txt",
+    "after_FacePartTransitions_errors.log.txt",
+    "MANIFEST.json",
+    "NOTES.md"
+  ]
+}
