@@ -1,0 +1,51 @@
+{
+  "traces": {
+    "ef7": {
+      "lines": 563,
+      "sha256_16": "f4abcb962a96ecba",
+      "line359": "358|20|script_completed|BustBartender|CS_Battle_Win",
+      "line360": "359|20|victory_coin|BustBartender|base=100 coins=200 resolved=true unresolved=U08"
+    },
+    "a900": {
+      "lines": 563,
+      "sha256_16": "7662038d4acb948b",
+      "line359": "358|20|script_completed|BustBartender|CS_Battle_Win",
+      "line360": "359|20|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved="
+    }
+  },
+  "candidate_elfs": {
+    "elf_ef7_F5F288ED.elf": {
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "bytes": 8424520,
+      "C:/": 0,
+      "Program Files": 0,
+      "dgps4-a": 0,
+      "app0_shader_dir": 1,
+      "nul_app0_shader_dir": 1,
+      "p87_agent43": 0,
+      "refresh_recovered_level_state": 0
+    },
+    "elf_p95tip_a900566a.elf": {
+      "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+      "bytes": 8539832,
+      "C:/": 0,
+      "Program Files": 0,
+      "dgps4-a": 0,
+      "app0_shader_dir": 1,
+      "nul_app0_shader_dir": 1,
+      "p87_agent43": 0,
+      "refresh_recovered_level_state": 0
+    },
+    "elf_p95p87_5ad3c14a.elf": {
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "bytes": 8561560,
+      "C:/": 0,
+      "Program Files": 0,
+      "dgps4-a": 0,
+      "app0_shader_dir": 1,
+      "nul_app0_shader_dir": 1,
+      "p87_agent43": 42,
+      "refresh_recovered_level_state": 1
+    }
+  }
+}

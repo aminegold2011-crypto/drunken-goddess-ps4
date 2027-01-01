@@ -1,0 +1,80 @@
+PASS elf.sha256 == canonical a1b86d9f :: a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7
+PASS elf.bytes == 8561560 :: 8561560
+PASS elf.magic ELF64 x86-64
+PASS elf.not forbidden (be81fbd2/f5f288ed/d6942f9a) :: a1b86d9f9535428e
+PASS elf.zero host path tokens :: {"C:/": 0, "C:\\": 0, "D:/": 0, "Program Files": 0, "Users\\": 0, "dgps4-a": 0, "/app0/assets/shaders": 1, "NUL /app0/assets/shaders NUL": 1}
+PASS elf.exactly 1 NUL-wrapped /app0/assets/shaders :: {"C:/": 0, "C:\\": 0, "D:/": 0, "Program Files": 0, "Users\\": 0, "dgps4-a": 0, "/app0/assets/shaders": 1, "NUL /app0/assets/shaders NUL": 1}
+PASS elf.contains p87 recovered level symbol
+PASS eboot.sha256 == declared 38ff5b9e :: 38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70
+PASS eboot.bytes == 6904240 :: 6904240
+PASS eboot.magic fSELF 4f153d1d :: 4f153d1d
+PASS eboot.zero 'C:/Program Files' + 'Program Files' + 'dgps4-a30/work' only metadata :: {"C:/": 1, "C:\\": 0, "D:/": 0, "Program Files": 0, "Users\\": 0, "dgps4-a": 1, "/app0/assets/shaders": 1, "NUL /app0/assets/shaders NUL": 1}
+PASS eboot.C:/ occurrence is create-fself input path metadata :: @0x65c1a9 C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf
+PASS eboot.1 NUL-wrapped /app0/assets/shaders :: {"C:/": 1, "C:\\": 0, "D:/": 0, "Program Files": 0, "Users\\": 0, "dgps4-a": 1, "/app0/assets/shaders": 1, "NUL /app0/assets/shaders NUL": 1}
+PASS eboot.embedded ELF header @0x120 matches standalone except EI_OSABI 0->9 + e_type 3->0xFE10 :: osabi=9 e_type=0xfe10 entry=0xb9b98
+PASS eboot.segment @0x3940 len 0x634000 == ELF[0x4000:0x638000] byte-exact :: sha256(seg)=54bcec59ddeca91b
+PASS eboot.segment @0x637a60 len 0x24000 == ELF[0x638000:0x65c000] byte-exact :: sha256(seg3)=5cbbcd56edce4db0
+PASS eboot.SELF header file_len == 6904240 and 8 entry descriptors @0x20..0x120 :: file_len=6904240 entries=8
+PASS eboot.embedded ELF e_entry == 0xb9b98 (standalone identical) :: 0xb9b98
+PASS pkg.sha256 == canonical c1d9a22a :: c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755
+PASS pkg.bytes == 2784952320 :: 2784952320
+PASS pkg.single file > 2 GiB :: 2784952320
+PASS pkg.magic 7f434e54 :: 7f434e54
+PASS PkgTool pkg_validate has exactly 28 [OK] and 0 FAIL :: ok=28 fail=0
+PASS PkgTool listentries 14 entries incl PARAM_SFO + ICON0_PNG + DIGESTS + LICENSE :: entries=14
+PASS uroot.all 421 PFS-staged files match package-report hash+bytes :: staging=421 actual=422 mismatches=[]
+PASS uroot.contains 321 extras (7 shader + 314 extra) :: top={'analysis': 184, 'assets': 104, 'data': 43, 'eboot.bin': 1, 'movies': 86, 'sce_module': 2, 'sce_sys': 2}
+PASS uroot.total files == 422 (421 PFS-staged + sce_sys/keystone) :: 422
+PASS uroot.sce_sys/keystone present :: ('d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac', 96)
+PASS uroot/eboot.bin == canonical eboot 38ff5b9e byte-exact (PKG-delivered fSELF) :: ('38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70', 6904240)
+PASS uroot.PARAM_SFO and ICON0_PNG are NOT in PFS uroot (they are PKG header entries)
+PASS uroot.all 321 extra+shader paths present :: extras=321 missing=[]
+PASS boot pin analysis/gameplay/blueprint_probe.json == f65d1295 (119926 B) :: ('f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9', 119926)
+PASS boot pin analysis/gameplay/extracted/event_scripts/title.json == f393fbe3 (8457 B) :: ('f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d', 8457)
+PASS boot pin analysis/video/video_inventory.json == a706f8b9 (491557 B) :: ('a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817', 491557)
+PASS boot pin blueprint_probe contains Boot.umap/BP_GameMode_Boot/BP_PlayerController_Boot
+PASS boot pin title.json parses JSON non-empty :: type=dict
+PASS 3 prepared_movies_manifest copies present with pin 370f53cf/292017 :: [('assets/prepared_movies_manifest.json', ('370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 292017)), ('analysis/video/prepared_movies_manifest.json', ('370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 292017)), ('movies/prepared_movies_manifest.json', ('370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', 292017))]
+PASS 3 manifest copies byte-identical
+PASS manifest schema/policy :: dgps4.prepared-movies.v1 uniform720
+PASS manifest 85 videos indices 0..84 :: 85
+PASS manifest 85/85 outputs 1280x720 High@L4.0 h264 ok=true
+PASS manifest output_bytes sum == 118386369 :: 118386369
+PASS manifest pack_digest recomputed == a670e088 :: a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
+PASS manifest summary outputs=85/passed=85/failed=0 :: {"inputs": 85, "outputs": 85, "passed": 85, "failed": 0}
+PASS manifest source_manifest sha == 5a3c8e2b :: 5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b
+PASS 170 extracted movie copies (movies/+assets/video/) match manifest sha+bytes :: mismatches=[]
+PASS assets/video total bytes == 118386369 :: 118386369
+PASS assets/manifest.json sha256 == bundle manifest e74af7a2 :: e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953
+PASS assets/manifest.json schema/build_id game-bundle-v2 :: dg.asset-manifest/1 game-bundle-v2
+PASS assets/manifest.json 10 packs / 2681 entries / pack bytes sum 2444803422 :: packs=10 entries=2681 bytes=2444803422
+PASS assets/packs all 10 pack files match manifest sha256+bytes :: bad=[]
+PASS all packaged .json files parse as UTF-8 JSON :: count=182 bad=[]
+PASS shader pin assets/shaders/clear.frag.sb == be391a2b (240 B) :: ('be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630', 240)
+PASS shader pin assets/shaders/dg_2d.frag.sb == 411de9fa (340 B) :: ('411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192', 340)
+PASS shader pin assets/shaders/dg_2d.vert.sb == 7a93aa8f (228 B) :: ('7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d', 228)
+PASS shader pin assets/shaders/dg_scene3d.frag.sb == 3bde9545 (384 B) :: ('3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb', 384)
+PASS shader pin assets/shaders/dg_scene3d.vert.sb == 78423400 (308 B) :: ('7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3', 308)
+PASS shader pin assets/shaders/tri_static.frag.sb == a85b5ac8 (248 B) :: ('a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f', 248)
+PASS shader pin assets/shaders/tri_static.vert.sb == dbc2c7f4 (304 B) :: ('dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c', 304)
+PASS validate_sb.py validates 7/7 base and regen manifest sha == 8cfd506e :: rc=0 sha=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2
+PASS param.sfo TITLE == 'Drunken Goddess Reflux' :: Drunken Goddess Reflux
+PASS param.sfo label clean (no TEST/INCOMPLETE/INTERIM/NOT-RELEASE in parsed values or raw) :: Drunken Goddess Reflux
+PASS param.sfo TITLE_ID == DGOD00001 :: DGOD00001
+PASS param.sfo CONTENT_ID == IV0000-DGOD00001_00-DRUNKENGODDESS00 :: IV0000-DGOD00001_00-DRUNKENGODDESS00
+PASS param.sfo APP_VER/VERSION == 1.00, CATEGORY == gd, APP_TYPE == 1, PUBTOOLVER == 00008902 :: 1.00 gd 01000000 00008902
+PASS param.sfo PUBTOOLINFO present with c_date=20270101 :: c_date=20270101,img0_l0_size=2656,img0_l1_size=0,img0_sc_ksize=512,img0_pc_ksize=832
+PASS param.sfo header-entry normalized size 1076 != 504 staging size (documented PkgTool normalization) :: raw=1076 staging_minimal_sha=f8b6ad25/504
+PASS staging param.sfo sha256 == f8b6ad25 and 504 B :: f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a 504
+PASS embedded PARAM_SFO preserves all 10 staging fields and adds only PUBTOOLINFO/PUBTOOLVER :: common_same=True added=['PUBTOOLINFO', 'PUBTOOLVER']
+PASS ICON0_PNG sha256 == 594aa72c and 38221 B and PNG magic :: 594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e 38221
+PASS build-info elf_sha256 == a1b86d9f :: a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7
+PASS build-info pkg_sha256 == c1d9a22a and pkg_bytes == 2784952320 :: c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 2784952320
+PASS build-info split_release=0 packaging=ok :: 0 ok
+PASS build-info extra_file_count=321 :: 321
+PASS build-info prepared_movies_manifest_sha256 == 370f53cf :: 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+PASS build-info pkg_validate 28 OK/0 FAIL + extract 421/421 :: 28/0 421/421
+PASS report.status == ok and extra_asset_file_count == 321 :: ok 321
+PASS report.package.sha256 == pkg bytes sha (self-consistency only) :: c1d9a22a29b881b2
+PASS report.elf.sha256 == a1b86d9f :: a1b86d9f9535428e
+SUMMARY passed=79 failed=0 total=79
