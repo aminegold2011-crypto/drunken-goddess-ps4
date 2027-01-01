@@ -1,0 +1,376 @@
+{
+ "source": "origin/agent-23/help-fix12:reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json",
+ "source_sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae",
+ "note": "Compact F7 excerpt from agent-23 original UE5.8 shipping Kismet extraction (states/assets: GA_MainGameState_Ending_01, WB_Ending_Kari, GA_MainGameState_Ending, GA_MainGameState_Ending_02). No original bytes.",
+ "findings": {
+  "GA_MainGameState_Ending_01.uasset": {
+   "functions": {
+    "ExecuteUbergraph_GA_MainGameState_Ending_01": {
+     "export_index": 1,
+     "entry_offset": 0,
+     "expression_count": 11
+    },
+    "K2_ActivateAbility": {
+     "export_index": 2,
+     "entry_offset": 328,
+     "expression_count": 3
+    }
+   },
+   "exports": null,
+   "statements": [
+    {
+     "key": "create_wb_ending_kari",
+     "offset": 10,
+     "statement_index": 1,
+     "expr_kind": "EX_LetObj",
+     "meaning": "Create WB_Ending_Kari_C",
+     "verified_tokens": [
+      "WidgetBlueprintGeneratedClass",
+      "WB_Ending_Kari",
+      "Create"
+     ],
+     "excerpt": "EX_LetObj<EX_LetObj>@10 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.WB_Ending_Kari_C'), EX_NoObject()] StackNode=Clas"
+    },
+    {
+     "key": "set_ending_id",
+     "offset": 63,
+     "statement_index": 2,
+     "expr_kind": "EX_CallMath",
+     "meaning": "SetIntPropertyByName(Ending ID)",
+     "verified_tokens": [
+      "SetIntPropertyByName",
+      "Ending ID"
+     ],
+     "excerpt": "EX_CallMath<EX_CallMath>@63 Parameters=[EX_LocalVariable(Variable={CallFunc_Create_ReturnValue}), EX_NameConst(Value=Ending ID), EX_InstanceVariable(Variable={Ending ID})] StackNode=Class'/Script/Engine.KismetSystemLibrary:SetIntPropertyByName'"
+    },
+    {
+     "key": "ending_message_text",
+     "offset": 104,
+     "statement_index": 3,
+     "expr_kind": "EX_Let",
+     "meaning": "Ending_01 message TextConst key D7C4F3C04187C6B2839848BE2A35306E",
+     "verified_tokens": [
+      "D7C4F3C04187C6B2839848BE2A35306E",
+      "EX_TextConst"
+     ],
+     "excerpt": "EX_Let<EX_Let>@104 Assignment=EX_TextConst(Value={KeyString:EX_StringConst(Value=\"D7C4F3C04187C6B2839848BE2A35306E\") Namespace:EX_StringConst(Value=\"\") SourceString:EX_UnicodeStringConst(Value=\"アハハハハ！ 死は救い！ 死は救い！\\r\\nまったくもって、死は救いだねえ！\") TextLiteralType:{value__:"
+    },
+    {
+     "key": "set_message",
+     "offset": 235,
+     "statement_index": 4,
+     "expr_kind": "EX_CallMath",
+     "meaning": "SetTextPropertyByName(Message)",
+     "verified_tokens": [
+      "SetTextPropertyByName",
+      "Message"
+     ],
+     "excerpt": "EX_CallMath<EX_CallMath>@235 Parameters=[EX_LocalVariable(Variable={CallFunc_Create_ReturnValue}), EX_NameConst(Value=Message), EX_LocalVariable(Variable={Temp_text_Variable})] StackNode=Class'/Script/Engine.KismetSystemLibrary:SetTextPropertyByName'"
+    },
+    {
+     "key": "add_to_player_screen",
+     "offset": 276,
+     "statement_index": 5,
+     "expr_kind": "EX_LetBool",
+     "meaning": "WB_Ending_Kari AddToPlayerScreen(0)",
+     "verified_tokens": [
+      "AddToPlayerScreen",
+      "EX_IntConst(Value=0)"
+     ],
+     "excerpt": "EX_LetBool<EX_LetBool>@276 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_IntConst(Value=0)] StackNode=Class'/Script/UMG.UserWidget:AddToPlayerScreen') ObjectExpression=EX_LocalVariable(Variable={CallFunc_Create_ReturnValue}) Offset=15"
+    },
+    {
+     "key": "jump_323_to_343",
+     "offset": 323,
+     "statement_index": 6,
+     "expr_kind": "EX_Jump",
+     "meaning": "jump to return @343",
+     "verified_tokens": [
+      "EX_Jump",
+      "CodeOffset=343"
+     ],
+     "excerpt": "EX_Jump<EX_Jump>@323 CodeOffset=343 ObjectName=\"ExecuteUbergraph_GA_MainGameState_Ending_01\""
+    },
+    {
+     "key": "k2_activate_stub_328",
+     "offset": 328,
+     "statement_index": 7,
+     "expr_kind": "EX_LocalFinalFunction",
+     "meaning": "K2_ActivateAbility thunk (export 2 entry 328)",
+     "verified_tokens": [
+      "K2_ActivateAbility"
+     ],
+     "excerpt": "EX_LocalFinalFunction<EX_LocalFinalFunction>@328 Parameters=[] StackNode=Class'/Script/GameplayAbilities.GameplayAbility:K2_ActivateAbility'"
+    },
+    {
+     "key": "jump_338_to_10",
+     "offset": 338,
+     "statement_index": 8,
+     "expr_kind": "EX_Jump",
+     "meaning": "K2_ActivateAbility thunk -> @10 create WB_Ending_Kari",
+     "verified_tokens": [
+      "EX_Jump",
+      "CodeOffset=10"
+     ],
+     "excerpt": "EX_Jump<EX_Jump>@338 CodeOffset=10 ObjectName=\"ExecuteUbergraph_GA_MainGameState_Ending_01\""
+    }
+   ]
+  },
+  "WB_Ending_Kari.uasset": {
+   "functions": {
+    "Construct": {
+     "export_index": 3,
+     "entry_offset": 146,
+     "expression_count": 3
+    },
+    "ExecuteUbergraph_WB_Ending_Kari": {
+     "export_index": 4,
+     "entry_offset": 1859942267,
+     "expression_count": 33
+    },
+    "To GameOver": {
+     "export_index": 5,
+     "entry_offset": 885,
+     "expression_count": 3
+    }
+   },
+   "exports": null,
+   "statements": [
+    {
+     "key": "run_script_cs_battle_gameover",
+     "offset": 244,
+     "statement_index": 10,
+     "expr_kind": "EX_LetObj",
+     "meaning": "RunScript(CS_Battle_GameOver) - synchronous call, once, from Construct flow",
+     "verified_tokens": [
+      "RunScript",
+      "CS_Battle_GameOver"
+     ],
+     "excerpt": "EX_LetObj<EX_LetObj>@244 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver.CS_Battle_GameOver'), EX_NoObject(), EX_LocalVariable(Variable={Temp_struct_Variable})] StackNode=Cl"
+    },
+    {
+     "key": "format_ending_id",
+     "offset": 563,
+     "statement_index": 20,
+     "expr_kind": "EX_Let",
+     "meaning": "Format text key A277EB524F4944BE08AEC28EB59328A1 'Ending ID {ID}'",
+     "verified_tokens": [
+      "A277EB524F4944BE08AEC28EB59328A1",
+      "Ending ID {ID}"
+     ],
+     "excerpt": "EX_Let<EX_Let>@563 Assignment=EX_CallMath(Parameters=[EX_TextConst(Value={KeyString:EX_StringConst(Value=\"A277EB524F4944BE08AEC28EB59328A1\") Namespace:EX_StringConst(Value=\"\") SourceString:EX_StringConst(Value=\"Ending ID {ID}\") TextLiteralType:{value__:1}}), E"
+    },
+    {
+     "key": "set_endid_text",
+     "offset": 654,
+     "statement_index": 21,
+     "expr_kind": "EX_Context",
+     "meaning": "TextBlock_EndingID.SetText(formatted ID)",
+     "verified_tokens": [
+      "SetText",
+      "TextBlock_EndingID"
+     ],
+     "excerpt": "EX_Context<EX_Context>@654 ContextExpression=EX_VirtualFunction(Parameters=[EX_LocalVariable(Variable={CallFunc_Format_ReturnValue})] VirtualFunctionName=SetText) ObjectExpression=EX_InstanceVariable(Variable={TextBlock_EndingID}) Offset=23 RValuePointer={}"
+    },
+    {
+     "key": "set_message_text",
+     "offset": 699,
+     "statement_index": 22,
+     "expr_kind": "EX_Context",
+     "meaning": "TextBlock_EndingMessage.SetText(Message)",
+     "verified_tokens": [
+      "SetText",
+      "TextBlock_EndingMessage"
+     ],
+     "excerpt": "EX_Context<EX_Context>@699 ContextExpression=EX_VirtualFunction(Parameters=[EX_InstanceVariable(Variable={Message})] VirtualFunctionName=SetText) ObjectExpression=EX_InstanceVariable(Variable={TextBlock_EndingMessage}) Offset=23 RValuePointer={}"
+    },
+    {
+     "key": "delay_5s",
+     "offset": 744,
+     "statement_index": 23,
+     "expr_kind": "EX_CallMath",
+     "meaning": "Delay(5.0) @744 SkipOffset=30 -> resumes at @30 'To GameOver'",
+     "verified_tokens": [
+      "Delay",
+      "EX_FloatConst(Value=5)",
+      "EX_SkipOffsetConst(Value=30)"
+     ],
+     "excerpt": "EX_CallMath<EX_CallMath>@744 Parameters=[EX_Self(), EX_FloatConst(Value=5), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=30), EX_IntConst(Value=1859942267), EX_NameConst(Value=ExecuteUbergraph_WB_Ending_Kari), EX_Self()] Struct=Class'/Script/Engine.Late"
+    },
+    {
+     "key": "pop_798",
+     "offset": 798,
+     "statement_index": 24,
+     "expr_kind": "EX_PopExecutionFlow",
+     "meaning": "pop execution flow",
+     "verified_tokens": [
+      "PopExecutionFlow"
+     ],
+     "excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@798"
+    },
+    {
+     "key": "get_progress_subsystem",
+     "offset": 799,
+     "statement_index": 25,
+     "expr_kind": "EX_LetObj",
+     "meaning": "GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem)",
+     "verified_tokens": [
+      "GetGameInstanceSubsystem",
+      "BCS_PlayerProgressSubsystem"
+     ],
+     "excerpt": "EX_LetObj<EX_LetObj>@799 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem')] StackNode=Class'/Script/Engine.SubsystemBlueprintLibrary:GetGameInstanceSubsystem') Variable=EX_LocalVariable(Varia"
+    },
+    {
+     "key": "achieve_ending",
+     "offset": 829,
+     "statement_index": 26,
+     "expr_kind": "EX_Context",
+     "meaning": "AchieveEnding(Ending ID)",
+     "verified_tokens": [
+      "AchieveEnding",
+      "Ending ID"
+     ],
+     "excerpt": "EX_Context<EX_Context>@829 ContextExpression=EX_FinalFunction(Parameters=[EX_InstanceVariable(Variable={Ending ID})] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AchieveEnding') ObjectExpression=EX_LocalVariable(Variable={CallFunc_GetGameInstanc"
+    },
+    {
+     "key": "jump_870_to_45",
+     "offset": 870,
+     "statement_index": 27,
+     "expr_kind": "EX_Jump",
+     "meaning": "jump to @45 WB_GameOver creation",
+     "verified_tokens": [
+      "EX_Jump",
+      "CodeOffset=45"
+     ],
+     "excerpt": "EX_Jump<EX_Jump>@870 CodeOffset=45 ObjectName=\"ExecuteUbergraph_WB_Ending_Kari\""
+    },
+    {
+     "key": "push_15",
+     "offset": 875,
+     "statement_index": 28,
+     "expr_kind": "EX_PushExecutionFlow",
+     "meaning": "push execution flow to @15 RemoveFromParent",
+     "verified_tokens": [
+      "PushExecutionFlow",
+      "15"
+     ],
+     "excerpt": "EX_PushExecutionFlow<EX_PushExecutionFlow>@875 ObjectPath=/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.ExecuteUbergraph_WB_Ending_Kari[15] PushingAddress=15"
+    },
+    {
+     "key": "jump_880_to_799",
+     "offset": 880,
+     "statement_index": 29,
+     "expr_kind": "EX_Jump",
+     "meaning": "jump to @799 AchieveEnding path",
+     "verified_tokens": [
+      "EX_Jump",
+      "CodeOffset=799"
+     ],
+     "excerpt": "EX_Jump<EX_Jump>@880 CodeOffset=799 ObjectName=\"ExecuteUbergraph_WB_Ending_Kari\""
+    },
+    {
+     "key": "jump_885_to_875",
+     "offset": 885,
+     "statement_index": 30,
+     "expr_kind": "EX_Jump",
+     "meaning": "To GameOver entry 885 -> 875 -> 799",
+     "verified_tokens": [
+      "EX_Jump",
+      "CodeOffset=875"
+     ],
+     "excerpt": "EX_Jump<EX_Jump>@885 CodeOffset=875 ObjectName=\"ExecuteUbergraph_WB_Ending_Kari\""
+    },
+    {
+     "key": "create_wb_gameover",
+     "offset": 45,
+     "statement_index": 6,
+     "expr_kind": "EX_LetObj",
+     "meaning": "Create WB_GameOver_C directly (no GA_MainGameState_GameOver state)",
+     "verified_tokens": [
+      "WidgetBlueprintGeneratedClass",
+      "WB_GameOver",
+      "Create"
+     ],
+     "excerpt": "EX_LetObj<EX_LetObj>@45 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/GameOver/WB_GameOver.WB_GameOver_C'), EX_NoObject()] StackNode=Class'/Script/UMG.Wid"
+    },
+    {
+     "key": "add_wb_gameover_to_screen",
+     "offset": 98,
+     "statement_index": 7,
+     "expr_kind": "EX_LetBool",
+     "meaning": "WB_GameOver AddToPlayerScreen(0)",
+     "verified_tokens": [
+      "AddToPlayerScreen",
+      "EX_IntConst(Value=0)"
+     ],
+     "excerpt": "EX_LetBool<EX_LetBool>@98 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_IntConst(Value=0)] StackNode=Class'/Script/UMG.UserWidget:AddToPlayerScreen') ObjectExpression=EX_LocalVariable(Variable={CallFunc_Create_ReturnValue}) Offset=15 "
+    },
+    {
+     "key": "to_game_over_label",
+     "offset": 30,
+     "statement_index": 4,
+     "expr_kind": "EX_LocalVirtualFunction",
+     "meaning": "To GameOver local function call (export 5 -> ExecuteUbergraph(885))",
+     "verified_tokens": [
+      "To GameOver"
+     ],
+     "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@30 Parameters=[] VirtualFunctionName=To GameOver"
+    },
+    {
+     "key": "remove_from_parent",
+     "offset": 15,
+     "statement_index": 2,
+     "expr_kind": "EX_VirtualFunction",
+     "meaning": "WB_Ending_Kari RemoveFromParent",
+     "verified_tokens": [
+      "RemoveFromParent"
+     ],
+     "excerpt": "EX_VirtualFunction<EX_VirtualFunction>@15 Parameters=[] VirtualFunctionName=RemoveFromParent"
+    },
+    {
+     "key": "return_890",
+     "offset": 890,
+     "statement_index": 31,
+     "expr_kind": "EX_Return",
+     "meaning": "ubergraph return",
+     "verified_tokens": [
+      "EX_Return"
+     ],
+     "excerpt": "EX_Return<EX_Return>@890 ReturnExpression=EX_Nothing()"
+    }
+   ]
+  },
+  "GA_MainGameState_Ending.uasset": {
+   "functions": {
+    "GetDisplayText": {
+     "export_index": 1,
+     "entry_offset": null,
+     "expression_count": 21
+    }
+   },
+   "exports": [
+    "GA_MainGameState_Ending_C",
+    "GetDisplayText",
+    "Default__GA_MainGameState_Ending_C"
+   ],
+   "note": "No ExecuteUbergraph/K2_ActivateAbility state logic (only CDO/helper GetDisplayText); endings are driven by WB_Ending_Kari_C (see WB_Ending_Kari/Ending_01)."
+  },
+  "GA_MainGameState_Ending_02.uasset": {
+   "functions": {},
+   "exports": [
+    "GA_MainGameState_Ending_02_C",
+    "Default__GA_MainGameState_Ending_02_C"
+   ],
+   "note": "No ExecuteUbergraph/K2_ActivateAbility state logic (only CDO/helper GetDisplayText); endings are driven by WB_Ending_Kari_C (see WB_Ending_Kari/Ending_01)."
+  }
+ },
+ "par03_corrections": [
+  {
+   "id": "F7-ending01-single-script-direct-gameover",
+   "par03_claim": "Endings / T29 / CS_Battle_GameOver legacy hook duplicates",
+   "original_evidence": "GA_MainGameState_Ending_01 K2_ActivateAbility 328 -> @10 Create WB_Ending_Kari_C, @63 set Ending ID, @104 message key D7C4F3C04187C6B2839848BE2A35306E, @235 set Message, @276 AddToPlayerScreen(0). WB_Ending_Kari Construct entry 146 -> @146 args -> @244 RunScript(CS_Battle_GameOver) once (sync) -> @563 Format 'Ending ID {ID}' -> @654/@699 SetText -> @744 Delay(5.0) SkipOffset=30 -> @30 To GameOver (export 5 -> 885 -> 875 push 15 -> 880 jump 799) -> @799 GetGameInstanceSubsystem -> @829 AchieveEnding -> @870 jump 45 -> @45 Create WB_GameOver_C -> @98 AddToPlayerScreen(0) -> @145 pop -> @15 RemoveFromParent -> @29 pop -> return 890. GA_MainGameState_Ending has only GetDisplayText; Ending_02 has no functions.",
+   "correction": "Ending_01 runs CS_Battle_GameOver once (sync) and creates WB_GameOver directly; it does not enter GameOver/GA_MainGameState_GameOver and must not run CS_Battle_GameOver a second time. Port currently invokes CS_Battle_GameOver sync in Ending_01 and async again via GameOverState transition (2 calls, WB_GameOver shown twice).",
+   "classification": "confirmed-with-precise-model"
+  }
+ ]
+}

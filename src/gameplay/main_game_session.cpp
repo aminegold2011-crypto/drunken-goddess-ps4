@@ -85,8 +85,8 @@ const std::array<StateSpec, kStateCount>& state_specs() {
         {StateIndex::BustBoth, "BustBoth", "GA_MainGameState_BustBoth.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.GA_MainGameState_BustBoth_C", "嘔吐 両者:", "", StateIndex::Count, 18, GamePhase::MainGameResult, StatusCheckPhase::None, false, false, true, "", 0, {"Bacchus.MainGame.Camera.Mode.Near"}, -99, "CDO terminal tag Camera.Mode.Near; K[4] @127 RunScriptAsync(CS_Battle_Draw), K[1] @10 K2_EndAbility (T27)"},
         {StateIndex::GameOver, "GameOver", "GA_MainGameState_GameOver.uasset", "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.GA_MainGameState_GameOver_C", "ゲームオーバー:", "", StateIndex::Count, 19, GamePhase::GameOver, StatusCheckPhase::None, false, false, true, "", 0, {}, -99, "CDO terminal; K[2] @108 RunScriptAsync(CS_Battle_GameOver), creates WB_GameOver_C; WB_GameOver K[9]-K[32] growth/AddBattleXP/AsyncSaveData, K[40]-K[47] Retry (G10), K[49] Title Boot From=Menu? (G11)"},
         {StateIndex::Ending, "Ending", "GA_MainGameState_Ending.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.GA_MainGameState_Ending_C", "", "", StateIndex::Count, 20, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, -1, "CDO Ending ID=-1; GetDisplayText formats Name/ID; no transition calls observed (abstract template, Q2)"},
-        {StateIndex::Ending_01, "Ending_01", "GA_MainGameState_Ending_01.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C", "敗北", "", StateIndex::Count, 21, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 1, "CDO Ending ID=1 Ending Name=Defeat; WB_Ending_Kari creates WB_GameOver, runs CS_Battle_GameOver, formats message, AchieveEnding, To GameOver (T28)"},
-        {StateIndex::Ending_02, "Ending_02", "GA_MainGameState_Ending_02.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.GA_MainGameState_Ending_02_C", "通常勝利", "", StateIndex::Count, 22, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 2, "CDO Ending ID=2 Ending Name=Normal victory; package data/CDO-only (2 exports); inherits ending family behavior (hypothesized, Q2)"},
+        {StateIndex::Ending_01, "Ending_01", "GA_MainGameState_Ending_01.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.GA_MainGameState_Ending_01_C", "敗北", "", StateIndex::Count, 21, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 1, "CDO Ending ID=1 Ending Name=Defeat; WB_Ending_Kari runs CS_Battle_GameOver once sync @244, formats message, Delay(5.0) @744, AchieveEnding @829, To GameOver creates WB_GameOver_C directly @45/@98 (T28 UI choreography; no GameOver state transition)"},
+        {StateIndex::Ending_02, "Ending_02", "GA_MainGameState_Ending_02.uasset", "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.GA_MainGameState_Ending_02_C", "通常勝利", "", StateIndex::Count, 22, GamePhase::Ending, StatusCheckPhase::None, false, false, true, "", 0, {}, 2, "CDO Ending ID=2 Ending Name=Normal victory; package data/CDO-only (2 exports); host seam reuses ending family (single sync CS_Battle_GameOver, direct WB_GameOver; hypothesized, Q2)"},
     }};
     return table;
 }
@@ -2212,9 +2212,14 @@ void run_ending_family(StateMachine& sm, const std::shared_ptr<SessionContext>& 
     SessionContext& ctx = *ctx_ptr;
     const std::string_view trace_state = state_id(index);
     ctx.last_ending_id = ending_id;
+    // GA_MainGameState_Ending_01 K2_ActivateAbility: Create WB_Ending_Kari_C,
+    // set Ending ID/Message, AddToPlayerScreen(0). WB_Ending_Kari::Construct
+    // then runs CS_Battle_GameOver synchronously (Kismet @244, once) before
+    // formatting/setting TextBlock_EndingID and TextBlock_EndingMessage.
     if (ctx.presentation) {
         ctx.presentation->show_widget("WB_Ending_Kari");
     }
+    ctx.run_script("CS_Battle_GameOver", false);
     ctx.ending_message = "Ending ID " + std::to_string(ending_id);
     if (ctx.presentation) {
         ctx.presentation->set_text("WB_Ending_Kari.Message", ctx.ending_message);
@@ -2228,22 +2233,28 @@ void run_ending_family(StateMachine& sm, const std::shared_ptr<SessionContext>& 
                    " growth_left_only=" + bool_text(presentation.growth_left_only) +
                    " growth_retry_key=" + std::string(presentation.growth_retry_text_key) +
                    " command_none=" + bool_text(presentation.growth_command_none));
-    // WB_Ending_Kari: Create WB_GameOver_C + AddToPlayerScreen; RunScript(CS_Battle_GameOver);
-    // Format message; Delay; AchieveEnding; vcall To GameOver.
-    ctx.run_script("CS_Battle_GameOver", false);
-    if (ctx.presentation) {
-        ctx.presentation->show_widget("WB_GameOver");
-    }
-    ctx.record("delay", trace_state, sm.tick_index(), "WB_Ending_Kari Delay before AchieveEnding");
+    // WB_Ending_Kari @744 Delay(5.0) SkipOffset=30 -> @30 To GameOver ->
+    // @799 AchieveEnding(Ending ID) -> @45 Create WB_GameOver_C +
+    // @98 AddToPlayerScreen(0) -> @15 RemoveFromParent. The ending widget
+    // creates WB_GameOver directly: GA_MainGameState_GameOver is NOT
+    // activated and CS_Battle_GameOver is not replayed through GameOverState
+    // (T28 is UI choreography, not a main-game state transition).
+    ctx.record("delay", trace_state, sm.tick_index(),
+               "WB_Ending_Kari @744 Delay(5.0) SkipOffset=30 before AchieveEnding");
     ctx.progress->achieve_ending(ending_id);
     ctx.record("achieve_ending", trace_state, sm.tick_index(),
                "ending_id=" + std::to_string(ending_id));
-    std::string detail = "to=GameOver T28";
-    if (!note.empty()) {
-        detail += " " + std::string(note);
+    if (ctx.presentation) {
+        ctx.presentation->show_widget("WB_GameOver");
     }
-    ctx.record("transition", trace_state, sm.tick_index(), std::move(detail));
-    sm.request_replace(make_state_impl(StateIndex::GameOver, ctx_ptr));
+    std::string detail =
+        "WB_Ending_Kari To GameOver: @799 AchieveEnding(" + std::to_string(ending_id) +
+        ") -> @45 Create WB_GameOver_C + @98 AddToPlayerScreen(0) + @15 RemoveFromParent;"
+        " no GameOver state transition";
+    if (!note.empty()) {
+        detail += " (" + std::string(note) + ")";
+    }
+    ctx.record("ending_to_gameover", trace_state, sm.tick_index(), std::move(detail));
 }
 
 class Ending01State final : public SessionStateBase {

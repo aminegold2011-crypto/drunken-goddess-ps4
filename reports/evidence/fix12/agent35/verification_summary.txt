@@ -1,0 +1,62 @@
+fix12 helper agent-35 — F7 verification summary (observed commands/outputs)
+Branch: agent-35/help-fix12 (base origin/agent-31/fix12 e2019bb368bbc7bafa36161aa157658d698625ba)
+
+Toolchain: CMake + Ninja (Release), MinGW g++ 14.2.0 (C:/mingw64/bin/g++.exe)
+
+1. Configure/build
+  cmake -S repo -B work\build-a35 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+  ninja -C work\build-a35        -> 517/517 steps, rc 0
+
+2. dg_gameplay_session_tests
+  .\work\build-a35\bin\dg_gameplay_session_tests.exe
+  -> Summary: 37/39 tests passed, 10 failed checks
+  New/changed tests passing:
+    [  OK  ] r15_ending_family_flows
+    [  OK  ] fix12_f7_ending_single_sync_script_with_deferred_runner
+  Only failing tests (all inherited stale full-round pins from base e2019bb3, not F7):
+    [ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)
+             test_story_script_runner.cpp:514 trace.size()==562 got 568; :515 hash 0518e3a233655d38 got aa251774ca587d40
+    [ FAIL ] r15_full_round_scenario_golden (8 failed checks)
+             test_main_game_session_scenario.cpp:84/85 size 562 vs 568; :101 hash; :114 last line; :172 victory_coin; etc.
+  (base e2019bb3: 36/38 tests passed, same 10 failed checks)
+
+3. ctest full suite
+  ctest --test-dir work\build-a35 --output-on-failure -j 4
+  -> 194/198 passed, 4 failed (same 4 inherited failures as base e2019bb3):
+     dg_gameplay_session_tests (2 inherited stale-pin tests above)
+     dg_ps4_runtime_real_flow_tests (test_runtime_real_flow.cpp:380 expects 562, got 568)
+     dg_ps4_runtime_engine_tests (test_runtime_engine.cpp:195 expects hash 0518e3a233655d38, got aa251774ca587d40)
+  Log: work/probe-a35/ctest.log (sha256 75b38cd282b1850ff73bed5575891dffa0bef8bed9d8e59c862badb35571ab8d)
+
+4. Independent agent-23 lifecycle probe (unmodified)
+  Source: origin/agent-23/help-fix12:tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp
+          git blob 300fdc52a50d2c3a10fb00e9a05ceecc77ac8505, file sha256 589d0c1ea7f1bf601d5aa3a4d46ddd9d5fffcb4d718ef25c31a830db826447a8 (38398 B)
+  run_probe.ps1: origin/agent-23/help-fix12:tools/gameplay/fix12_lifecycle_probe/run_probe.ps1
+  powershell -File work\probe-a35\run_probe.ps1 -BuildDir C:\dgps4-a35\work\build-a35 -CandidateRoot C:\dgps4-a35\repo -OutJson C:\dgps4-a35\work\probe-a35\results.json -WorkDir C:\dgps4-a35\work\probe-a35\tmp
+  -> summary {"checks": 36, "passed": 18, "failed": 18}   (base e2019bb3: 14/36)
+     f5_gameover 6/8; f7_ending_01 6/6; f1_f7_bustboth_t27 2/6; f2_bustbartender_t26 2/8; f2_bustbartender_t26_fam_already_won 2/8
+  f7_ending_01 checks (all PASS):
+     ending_script_once               calls=1
+     ending_script_sync               sync=1 async=0
+     ending_widget_shown              count=1
+     ending_achieves_id_1             yes
+     ending_wb_gameover_shown_once    count=1
+     ending_no_gameover_state_transition top=Ending_01 transition=no
+  JSON: reports/evidence/fix12/agent35/lifecycle_probe_results.json (sha256 959e6f56b876c3ea9bc120f94388de499f14eda10f6c2df0ca0298351251a868)
+
+5. Full-round trace pins (unchanged vs base e2019bb3)
+  dg_gameplay_session_trace.exe full_round
+  -> 572 lines, 568 trace entries, ticks=32, hash=aa251774ca587d40, file sha256 bace472a66569c3b1b3662a0fc5ea8dd162f59318a7c0d602283fe802e3bb1c2
+     states end ...BustPlayer,GameOver (endings are not exercised by full_round)
+  dg_gameplay_session_trace.exe full_round --seed 12345
+  -> 572 lines, 568 trace entries, hash=11582cb9482299e1, file sha256 7cf876aa0ff883c40657a16b0c6ca859a58e09cd09106f5fb2aa00d0b6dc5a44
+
+6. Playthrough (unchanged vs base e2019bb3)
+  .\work\build-a35\bin\dg_playthrough.exe --repo-root C:\dgps4-a35\repo --out work\probe-a35\pt\summary.json --trace work\probe-a35\pt\trace.jsonl --seed 20261229
+  -> ok=1 records=741 body_records=739 final_tick=2674 final_screen=load
+     sha256 f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926 (100664 B)
+
+7. Original Kismet evidence excerpt
+  reports/evidence/fix12/agent35/original_f7_kismet_excerpt.json (15208 B, sha256 1730f2b69d70be5cca372c1781aa41cf8d9c9dbca3908bcf6deb5a9aa8ac167c)
+  Derived from origin/agent-23/help-fix12:reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json
+  (sha256 b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae). No original game bytes.

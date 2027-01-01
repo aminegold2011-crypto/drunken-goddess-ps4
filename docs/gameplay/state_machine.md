@@ -180,7 +180,7 @@ Confidence labels: **C** = confirmed (call/transition present in Kismet and cond
 | T25 | BustPlayer -> ChoiseSkillItem | K2 LP!=0 -> CS_Battle_Lose -> coin flip -> OnFinish_37D1 true; Shuffle + restart glasses + Turn.End + activate | OnFinish_37D1 @4114, @3965 Shuffle, @2504 glass Restart, K[108] @2857, K[110] @3070, K[111] @3260; b16 resolved | C |
 | T26 | BustBartender → ChoiseSkillItem | Turn.End then activate | K[28] @875, K[30] @1088, end K[31] @1278 | C |
 | T27 | BustBoth -> StartGamePhase -> Start (p05 recovered, implemented in `BustBothState`) | `CS_Battle_Draw` export 18 `RestartMainGame_1` -> `CmdRestartMainGame 0x144d735c0` -> `RestartMainGame 0x144df5ed0` -> EndGamePhase -> reset slots -> `StartGamePhase 0x144df8240`/`0x144dd6b90` -> `GA_MainGameState_Start` (`FinishedOpening=true`) | K[4] @127, K[1] @10; CS_Battle_Draw export 18 | C (p05) |
-| T28 | Ending_01 → WB_GameOver (UI) | AchieveEnding then To GameOver | WB_Ending_Kari 33 exprs | C |
+| T28 | Ending_01 → WB_GameOver (UI) | single sync CS_Battle_GameOver -> AchieveEnding then direct WB_GameOver_C create (no GameOver state transition) | WB_Ending_Kari 33 exprs | C |
 | T29 | Ending trigger (unobserved) -> Ending_01/02 | `blocked_reclassified` (p05): Blueprint Ending assets have zero external refs across 3672 packages; shipped endings are event-script driven via `AchieveEnding`/`ShowEnding` IDs 1..11 (native `0x144e051a0`/`0x144d86610`/`0x144d7f010`); inbound Blueprint trigger blocked as `B-T29-BLUEPRINT-ENDING-TRIGGER` | CDO IDs; 3672-package scan; event_scripts_decoded.json | blocked_reclassified (p05) |
 
 ### 4.2 Macro/global transitions (13)
