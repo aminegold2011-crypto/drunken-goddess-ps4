@@ -16,6 +16,12 @@ import tam23_lib as L
 def build_baseline_tree(dst: Path, verbose=False):
     if dst.exists():
         shutil.rmtree(dst)
+    # Use the calibrated wave-3 merged baseline tree when available (raw388 +
+    # parse fixtures + tam02/09/10/11/12/13 overrides; compile = 12849e/111f/23496mk).
+    # Otherwise reconstruct it from the extracted override inputs.
+    if L.BASELINE_WAVE3.is_dir():
+        shutil.copytree(L.BASELINE_WAVE3, dst)
+        return {"baseline_wave3": len(list(dst.rglob("*.cs")))}
     shutil.copytree(L.RAW, dst)
     counts = {}
     for label, root in [("fixtures", L.FIX)] + [(n, L.INPUTS / n) for n in L.BASELINES]:

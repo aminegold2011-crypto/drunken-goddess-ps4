@@ -8,6 +8,7 @@ WORK = ROOT / "work" / "tam23"
 INPUTS = WORK / "inputs"
 RAW = Path(r"C:\taming\raw388")
 FIX = Path(r"C:\taming\parse_fixtures")
+BASELINE_WAVE3 = Path(r"C:\taming\baseline_wave3")
 COMPILE = Path(r"C:\taming\tools\compile_real.py")
 REF_AFTER = WORK / "compile_after.json"
 MARKERS = ("//IL_", "NoteDecompilerIssue", "Method not found @")
