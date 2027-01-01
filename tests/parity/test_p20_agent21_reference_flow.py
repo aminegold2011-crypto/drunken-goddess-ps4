@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 566,
+                "entries": 568,
                 "ticks": 32,
                 "visited_states": 15,
-                "trace_hash": "1f78bbcd77032a08",
+                "trace_hash": "aa251774ca587d40",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 566)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 568)
         self.assertEqual(
             metrics["search"],
             {
@@ -318,10 +318,11 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        # Local ticks +7 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
-        # in the bar_round step stream and one extra p16 search-level event.
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 595)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 597)
+        # Local ticks +9 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
+        # in the bar_round step stream, one extra p16 search-level event and
+        # 2 more merged owner-WIP session rows (568 total on e2019bb3+a22).
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 597)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 599)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)
