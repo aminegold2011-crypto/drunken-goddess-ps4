@@ -1,0 +1,51 @@
+{
+  "code": "bIQhZEZ8",
+  "share_url": "https://gofile.io/d/bIQhZEZ8",
+  "role": "mirror agent-38",
+  "folder_id": "abf20562-1edf-4d12-8b11-168ac58c6322",
+  "file_id": "119d3ec0-dd6d-4ffd-b2ec-b0240d536818",
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "advertised": {
+    "bytes": 2784952320,
+    "md5": "2ff15c6578807a96f54cb398f18ca41a"
+  },
+  "observed": {
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "magic_hex": "7f434e54"
+  },
+  "expected": {
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "bytes": 2784952320,
+    "md5": "2ff15c6578807a96f54cb398f18ca41a"
+  },
+  "checks": {
+    "bytes_eq_expected": true,
+    "md5_eq_expected": true,
+    "md5_eq_advertised": true,
+    "sha256_eq_expected": true,
+    "magic_ps4_pkg_7f434e54": true
+  },
+  "elapsed_s": 17.09,
+  "http": [
+    {
+      "attempt": 1,
+      "http_status": 200,
+      "server": "nginx",
+      "content_range": null,
+      "content_length": "2784952320",
+      "resumed_from": 0,
+      "bytes_after": 2784952320,
+      "elapsed_s": 17.09
+    }
+  ],
+  "downloaded_at_utc": "2027-01-01T04:01:13Z",
+  "fresh_transfer": {
+    "http_attempts": 1,
+    "bytes_after": 2784952320,
+    "fresh_download_confirmed": true
+  },
+  "is_canonical_release_sha256": true,
+  "verdict": "PASS"
+}

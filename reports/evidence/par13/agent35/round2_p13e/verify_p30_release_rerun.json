@@ -1,0 +1,14 @@
+{
+  "curated_6_files": {
+    "rc": 0,
+    "tail": "[p30-verify] PASS mode=release checks=160/160 failed=0 errors=0 warnings=0",
+    "files": 6,
+    "evidence_json": "verify_p30_curated_6_files.json"
+  },
+  "as_downloaded_9_files": {
+    "rc": 1,
+    "tail": "[p30-verify] FAIL mode=release checks=159/160 failed=1 errors=1 warnings=0\n\n[p30-verify] FAIL release.dir.contents: extras=['final_delivery.json', 'live_release_verification_v21.json', 'verify_p30_release_v21_artifact.json'] missing=[] subdirs=[] other=[]",
+    "files": 9,
+    "evidence_json": "verify_p30_as_downloaded_9_files.json"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "sha256sums": [
+    {
+      "entry": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "listed_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "observed_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "bytes": 2784952320,
+      "match": true
+    },
+    {
+      "entry": "package-report.json",
+      "listed_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "observed_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "bytes": 272190,
+      "match": true
+    },
+    {
+      "entry": "build-info.txt",
+      "listed_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "observed_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "bytes": 2776,
+      "match": true
+    },
+    {
+      "entry": "reproduce.sh",
+      "listed_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "observed_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "bytes": 96268,
+      "match": true
+    },
+    {
+      "entry": "release-manifest.json",
+      "listed_sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+      "observed_sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+      "bytes": 789,
+      "match": true
+    }
+  ],
+  "sha256sums_all_match": true,
+  "release_manifest_files": [
+    {
+      "name": "package-report.json",
+      "manifest_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "observed_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "manifest_bytes": 272190,
+      "observed_bytes": 272190,
+      "match": true
+    },
+    {
+      "name": "build-info.txt",
+      "manifest_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "observed_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "manifest_bytes": 2776,
+      "observed_bytes": 2776,
+      "match": true
+    },
+    {
+      "name": "reproduce.sh",
+      "manifest_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "observed_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "manifest_bytes": 96268,
+      "observed_bytes": 96268,
+      "match": true
+    }
+  ],
+  "release_manifest_all_match": true,
+  "release_manifest_pkg": {
+    "manifest_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "manifest_bytes": 2784952320,
+    "observed_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "observed_pkg_bytes": 2784952320,
+    "match": true
+  },
+  "release_assets": [
+    "SHA256SUMS.txt",
+    "build-info.txt",
+    "final_delivery.json",
+    "live_release_verification_v21.json",
+    "package-report.json",
+    "release-manifest.json",
+    "reproduce.sh",
+    "verify_p30_release_v21_artifact.json"
+  ],
+  "assets_not_in_manifest_files": [
+    "SHA256SUMS.txt",
+    "final_delivery.json",
+    "live_release_verification_v21.json",
+    "release-manifest.json",
+    "verify_p30_release_v21_artifact.json"
+  ],
+  "committed_p93_vs_fresh": [
+    {
+      "name": "final_delivery.json",
+      "committed_bytes": 2331,
+      "fresh_bytes": 2383,
+      "committed_sha256": "4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a",
+      "fresh_sha256": "c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+      "committed_crlf": 0,
+      "fresh_crlf": 52,
+      "normalized_equal": true
+    },
+    {
+      "name": "live_release_verification_v21.json",
+      "committed_bytes": 14358,
+      "fresh_bytes": 14826,
+      "committed_sha256": "aa60cfe684a5641ae753a4416bd04710c7b9d939dbfc6657b052ab834a44251c",
+      "fresh_sha256": "d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1",
+      "committed_crlf": 0,
+      "fresh_crlf": 468,
+      "normalized_equal": true
+    },
+    {
+      "name": "verify_p30_release_v21_artifact.json",
+      "committed_bytes": 37201,
+      "fresh_bytes": 38239,
+      "committed_sha256": "624cb67f8d2cc18f709be38f7043052cff53f7e5a6d89d4c8426c00b20f28605",
+      "fresh_sha256": "18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127",
+      "committed_crlf": 0,
+      "fresh_crlf": 1038,
+      "normalized_equal": true
+    }
+  ]
+}

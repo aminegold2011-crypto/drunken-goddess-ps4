@@ -1,0 +1,346 @@
+{
+  "schema": "dgps4.par13.agent35.p13e-fresh-download/1",
+  "generated_utc": "2027-01-01T04:02:44Z",
+  "pins": {
+    "candidate_p95": "a520f1f1",
+    "p93": "d8d0a25f",
+    "final_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "final_pkg_bytes": 2784952320,
+    "mirrors": [
+      "https://gofile.io/d/shdjU7So",
+      "https://gofile.io/d/bIQhZEZ8"
+    ],
+    "wt_script_sha256": "a072169f1ff39b1121c54f5b9b93aa3818ee57c08bbcadab1168d00640fe0691"
+  },
+  "downloads": [
+    {
+      "code": "mIkbc6ge",
+      "role": "official final single-file PKG",
+      "share_url": "https://gofile.io/d/mIkbc6ge",
+      "file_id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "observed": {
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "magic_hex": "7f434e54"
+      },
+      "expected": {
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "bytes": 2784952320,
+        "md5": "2ff15c6578807a96f54cb398f18ca41a"
+      },
+      "verdict": "PASS",
+      "elapsed_s": 16.84
+    },
+    {
+      "code": "shdjU7So",
+      "role": "mirror agent-25",
+      "share_url": "https://gofile.io/d/shdjU7So",
+      "file_id": "f57a35be-86df-45b7-ac72-e65309bafde8",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "observed": {
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "magic_hex": "7f434e54"
+      },
+      "expected": {
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "bytes": 2784952320,
+        "md5": "2ff15c6578807a96f54cb398f18ca41a"
+      },
+      "verdict": "PASS",
+      "elapsed_s": 16.35
+    },
+    {
+      "code": "bIQhZEZ8",
+      "role": "mirror agent-38",
+      "share_url": "https://gofile.io/d/bIQhZEZ8",
+      "file_id": "119d3ec0-dd6d-4ffd-b2ec-b0240d536818",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "observed": {
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "magic_hex": "7f434e54"
+      },
+      "expected": {
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "bytes": 2784952320,
+        "md5": "2ff15c6578807a96f54cb398f18ca41a"
+      },
+      "verdict": "PASS",
+      "elapsed_s": 17.09
+    },
+    {
+      "code": "izfkEH6A",
+      "role": "interim TEST-ONLY crash package",
+      "share_url": "https://gofile.io/d/izfkEH6A",
+      "file_id": "786d9496-5335-458a-90e4-f586e373f8c4",
+      "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+      "observed": {
+        "bytes": 2783248384,
+        "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+        "md5": "b969116a7c79717b5c768f4bb501d628",
+        "magic_hex": "7f434e54"
+      },
+      "expected": {
+        "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+        "bytes": 2783248384,
+        "md5": "b969116a7c79717b5c768f4bb501d628"
+      },
+      "verdict": "PASS_INTERIM_MATCH_NON_RELEASE",
+      "elapsed_s": 16.63
+    },
+    {
+      "code": "3riUYlij",
+      "role": "withdrawn earlier upload (rejected bad-ELF)",
+      "share_url": "https://gofile.io/d/3riUYlij",
+      "file_id": "d76f1e9a-90c9-4dc6-881d-650335d49cdd",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "observed": {
+        "bytes": 2784821248,
+        "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+        "md5": "068c5fb7a6d4ea13e96bf32caa93220a",
+        "magic_hex": "7f434e54"
+      },
+      "expected": {
+        "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+        "bytes": 2784821248,
+        "md5": "068c5fb7a6d4ea13e96bf32caa93220a"
+      },
+      "verdict": "REJECTED_ARTIFACT_STILL_LIVE",
+      "elapsed_s": 16.85
+    }
+  ],
+  "checks": [
+    {
+      "check": "gofile_bridge_rc0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "metadata_mIkbc6ge_resolves",
+      "ok": true,
+      "detail": "size=2784952320 md5=2ff15c6578807a96f54cb398f18ca41a child_id=e0e540b3-c54d-4588-8dbd-55a3aa9aa773 host=store-eu-par-22.gofile.io"
+    },
+    {
+      "check": "metadata_mIkbc6ge_md5_advertised",
+      "ok": true,
+      "detail": "md5=2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "check": "metadata_shdjU7So_resolves",
+      "ok": true,
+      "detail": "size=2784952320 md5=2ff15c6578807a96f54cb398f18ca41a child_id=f57a35be-86df-45b7-ac72-e65309bafde8 host=store-eu-par-22.gofile.io"
+    },
+    {
+      "check": "metadata_shdjU7So_md5_advertised",
+      "ok": true,
+      "detail": "md5=2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "check": "metadata_bIQhZEZ8_resolves",
+      "ok": true,
+      "detail": "size=2784952320 md5=2ff15c6578807a96f54cb398f18ca41a child_id=119d3ec0-dd6d-4ffd-b2ec-b0240d536818 host=store-eu-par-22.gofile.io"
+    },
+    {
+      "check": "metadata_bIQhZEZ8_md5_advertised",
+      "ok": true,
+      "detail": "md5=2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "check": "metadata_izfkEH6A_resolves",
+      "ok": true,
+      "detail": "size=2783248384 md5=b969116a7c79717b5c768f4bb501d628 child_id=786d9496-5335-458a-90e4-f586e373f8c4 host=store-eu-par-20.gofile.io"
+    },
+    {
+      "check": "metadata_izfkEH6A_md5_advertised",
+      "ok": true,
+      "detail": "md5=b969116a7c79717b5c768f4bb501d628"
+    },
+    {
+      "check": "metadata_3riUYlij_resolves",
+      "ok": true,
+      "detail": "size=2784821248 md5=068c5fb7a6d4ea13e96bf32caa93220a child_id=d76f1e9a-90c9-4dc6-881d-650335d49cdd host=store-eu-par-22.gofile.io"
+    },
+    {
+      "check": "metadata_3riUYlij_md5_advertised",
+      "ok": true,
+      "detail": "md5=068c5fb7a6d4ea13e96bf32caa93220a"
+    },
+    {
+      "check": "download_mIkbc6ge_sha256",
+      "ok": true,
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "download_mIkbc6ge_bytes_md5_magic",
+      "ok": true,
+      "detail": "bytes=2784952320 md5=2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "check": "download_mIkbc6ge_fresh_transfer",
+      "ok": true,
+      "detail": "http_attempts=1 bytes_after=2784952320 elapsed_s=16.84"
+    },
+    {
+      "check": "download_shdjU7So_sha256",
+      "ok": true,
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "download_shdjU7So_bytes_md5_magic",
+      "ok": true,
+      "detail": "bytes=2784952320 md5=2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "check": "download_shdjU7So_fresh_transfer",
+      "ok": true,
+      "detail": "http_attempts=1 bytes_after=2784952320 elapsed_s=16.35"
+    },
+    {
+      "check": "download_bIQhZEZ8_sha256",
+      "ok": true,
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "download_bIQhZEZ8_bytes_md5_magic",
+      "ok": true,
+      "detail": "bytes=2784952320 md5=2ff15c6578807a96f54cb398f18ca41a"
+    },
+    {
+      "check": "download_bIQhZEZ8_fresh_transfer",
+      "ok": true,
+      "detail": "http_attempts=1 bytes_after=2784952320 elapsed_s=17.09"
+    },
+    {
+      "check": "download_izfkEH6A_sha256",
+      "ok": true,
+      "detail": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+    },
+    {
+      "check": "download_izfkEH6A_bytes_md5_magic",
+      "ok": true,
+      "detail": "bytes=2783248384 md5=b969116a7c79717b5c768f4bb501d628"
+    },
+    {
+      "check": "download_izfkEH6A_fresh_transfer",
+      "ok": true,
+      "detail": "http_attempts=1 bytes_after=2783248384 elapsed_s=16.63"
+    },
+    {
+      "check": "download_3riUYlij_sha256",
+      "ok": true,
+      "detail": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82"
+    },
+    {
+      "check": "download_3riUYlij_bytes_md5_magic",
+      "ok": true,
+      "detail": "bytes=2784821248 md5=068c5fb7a6d4ea13e96bf32caa93220a"
+    },
+    {
+      "check": "download_3riUYlij_fresh_transfer",
+      "ok": true,
+      "detail": "http_attempts=1 bytes_after=2784821248 elapsed_s=16.85"
+    },
+    {
+      "check": "mirror_shdjU7So_byte_identical_to_official",
+      "ok": true,
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "mirror_bIQhZEZ8_byte_identical_to_official",
+      "ok": true,
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "official_final_sha256_canonical",
+      "ok": true,
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "interim_sha256_matches_user_crash_report",
+      "ok": true,
+      "detail": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191"
+    },
+    {
+      "check": "withdrawn_link_still_live_serving_rejected_artifact",
+      "ok": true,
+      "detail": "sha256=14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82 bytes=2784821248"
+    },
+    {
+      "check": "gh_release_assets_all_digests_match",
+      "ok": true,
+      "detail": "assets=8 updated=2027-01-01T01:03:49Z"
+    },
+    {
+      "check": "sha256sums_all_match_fresh_artifacts",
+      "ok": true,
+      "detail": "entries=5"
+    },
+    {
+      "check": "release_manifest_files_match_fresh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "as_downloaded_assets_not_all_in_manifest",
+      "ok": true,
+      "detail": "SHA256SUMS.txt,final_delivery.json,live_release_verification_v21.json,release-manifest.json,verify_p30_release_v21_artifact.json"
+    },
+    {
+      "check": "committed_p93_evidence_normalized_equal_fresh",
+      "ok": true,
+      "detail": "final_delivery.json:2331/2383 crlf=0/52;live_release_verification_v21.json:14358/14826 crlf=0/468;verify_p30_release_v21_artifact.json:37201/38239 crlf=0/1038"
+    },
+    {
+      "check": "build_info_pkg_report_sha256_mislabeled_M4",
+      "ok": true,
+      "detail": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    {
+      "check": "reproduce_host_path_leak_M7",
+      "ok": true,
+      "detail": "dgps4-a30=636 commit=5ad3c14af19980e608cbaf7f840f82773c52d967"
+    },
+    {
+      "check": "original_exe_pin_matches_fresh_cache",
+      "ok": true,
+      "detail": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "check": "original_pak_pin_matches_fresh_cache",
+      "ok": true,
+      "detail": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    {
+      "check": "tracked_p95_video_inventory_sha_and_pak_pin",
+      "ok": true,
+      "detail": "sha=a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 pak_match=True movies=85 bytes=484012981"
+    },
+    {
+      "check": "declared_source_5ad3c14a_absent_from_tag_M7",
+      "ok": true,
+      "detail": "tag_has_source=False p93_has_source=False"
+    },
+    {
+      "check": "verify_p30_curated_6_files_PASS_160",
+      "ok": true,
+      "detail": "[p30-verify] PASS mode=release checks=160/160 failed=0 errors=0 warnings=0"
+    },
+    {
+      "check": "verify_p30_as_downloaded_9_files_FAIL_159",
+      "ok": true,
+      "detail": "[p30-verify] FAIL mode=release checks=159/160 failed=1 errors=1 warnings=0 |  | [p30-verify] FAIL release.dir.contents: extras=['final_delivery.json', 'live_release_verification_v21.json', 'verify_p30_release_v21_artifact.json'] missing=[] subdirs=[] other=[]"
+    }
+  ],
+  "checks_total": 44,
+  "checks_passed": 44,
+  "verdict": "PASS",
+  "notes": [
+    "withdrawn 3riUYlij is still live and serves the rejected bad-ELF PKG sha256 14681c9e... (matches p95 README/p93 retraction hash)",
+    "as-downloaded GitHub release dir = 8 API assets + Gofile-hosted PKG = 9 files; verify_p30 expects curated 6 files and flags 3 extras"
+  ]
+}

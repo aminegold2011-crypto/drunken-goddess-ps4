@@ -1,0 +1,51 @@
+{
+  "code": "3riUYlij",
+  "share_url": "https://gofile.io/d/3riUYlij",
+  "role": "withdrawn earlier upload (rejected bad-ELF)",
+  "folder_id": "26792ca6-de80-4745-8697-1a84fafb49c9",
+  "file_id": "d76f1e9a-90c9-4dc6-881d-650335d49cdd",
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "advertised": {
+    "bytes": 2784821248,
+    "md5": "068c5fb7a6d4ea13e96bf32caa93220a"
+  },
+  "observed": {
+    "bytes": 2784821248,
+    "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+    "md5": "068c5fb7a6d4ea13e96bf32caa93220a",
+    "magic_hex": "7f434e54"
+  },
+  "expected": {
+    "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+    "bytes": 2784821248,
+    "md5": "068c5fb7a6d4ea13e96bf32caa93220a"
+  },
+  "checks": {
+    "bytes_eq_expected": true,
+    "md5_eq_expected": true,
+    "md5_eq_advertised": true,
+    "sha256_eq_expected": true,
+    "magic_ps4_pkg_7f434e54": true
+  },
+  "elapsed_s": 16.85,
+  "http": [
+    {
+      "attempt": 1,
+      "http_status": 200,
+      "server": "nginx",
+      "content_range": null,
+      "content_length": "2784821248",
+      "resumed_from": 0,
+      "bytes_after": 2784821248,
+      "elapsed_s": 16.85
+    }
+  ],
+  "downloaded_at_utc": "2027-01-01T04:02:02Z",
+  "fresh_transfer": {
+    "http_attempts": 1,
+    "bytes_after": 2784821248,
+    "fresh_download_confirmed": true
+  },
+  "is_canonical_release_sha256": false,
+  "verdict": "REJECTED_ARTIFACT_STILL_LIVE"
+}

@@ -1,0 +1,51 @@
+{
+  "code": "izfkEH6A",
+  "share_url": "https://gofile.io/d/izfkEH6A",
+  "role": "interim TEST-ONLY crash package",
+  "folder_id": "d2b89a49-99a7-40b4-b179-1a48d0adeb59",
+  "file_id": "786d9496-5335-458a-90e4-f586e373f8c4",
+  "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+  "advertised": {
+    "bytes": 2783248384,
+    "md5": "b969116a7c79717b5c768f4bb501d628"
+  },
+  "observed": {
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "md5": "b969116a7c79717b5c768f4bb501d628",
+    "magic_hex": "7f434e54"
+  },
+  "expected": {
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "bytes": 2783248384,
+    "md5": "b969116a7c79717b5c768f4bb501d628"
+  },
+  "checks": {
+    "bytes_eq_expected": true,
+    "md5_eq_expected": true,
+    "md5_eq_advertised": true,
+    "sha256_eq_expected": true,
+    "magic_ps4_pkg_7f434e54": true
+  },
+  "elapsed_s": 16.63,
+  "http": [
+    {
+      "attempt": 1,
+      "http_status": 200,
+      "server": "nginx",
+      "content_range": null,
+      "content_length": "2783248384",
+      "resumed_from": 0,
+      "bytes_after": 2783248384,
+      "elapsed_s": 16.63
+    }
+  ],
+  "downloaded_at_utc": "2027-01-01T04:01:37Z",
+  "fresh_transfer": {
+    "http_attempts": 1,
+    "bytes_after": 2783248384,
+    "fresh_download_confirmed": true
+  },
+  "is_canonical_release_sha256": false,
+  "verdict": "PASS_INTERIM_MATCH_NON_RELEASE"
+}

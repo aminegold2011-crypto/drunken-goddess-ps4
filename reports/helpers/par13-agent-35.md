@@ -1,11 +1,24 @@
-# par13 (P13-D) — Blocker closure vs original
+# par13 (helper agent-35) — Round 1 P13-D blocker closure vs original + Round 2 P13-E fresh download, mirror byte-identity & release-asset verification
 
-Agent: agent-35 (helper, row P13-D of `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md`)
+Agent: agent-35 (helper; round 1 = row P13-D, round 2 = row P13-E of `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md`)
 Branch: `agent-35/help-par13`
-Candidate pins audited: `origin/agent-2/p95` @ `2c594d427ecd8ce812937b0572227aa940326d69`,
+Candidate pins audited (round 1, P13-D): `origin/agent-2/p95` @ `2c594d427ecd8ce812937b0572227aa940326d69`,
 `origin/agent-51/p93` @ `d8d0a25f634d0058f6997891dc3a73ffde1f6945`,
 `origin/agent-17/help-p95`, `origin/agent-17/help-p93`, `origin/agent-12/help-p93`.
-Original cache: `C:\dgps4-cache\original`.
+Candidate pins audited (round 2, P13-E, run 2027-01-01 03:59:57–04:02:44 UTC): `origin/agent-2/p95` @
+`a520f1f10b4615923f5560f90e2937974afea171`, `origin/agent-51/p93` @ `d8d0a25f…`,
+tag `ps4-fake-pkg-v2.1` = `35e15deebadc136b9ad76ed51be3d407c6d2afa2`, owner par13 report
+`origin/agent-19/par13` @ `a8f17d36`, helper P13-A `origin/agent-33/help-par13` @ `e0a65128` (round 1)
+and @ `662a7461` (round 2, 03:48:08 UTC).
+Original cache: `C:\dgps4-cache\original` (round 2 re-fetched fresh with `python bin\ps4-fetch.py ensure`).
+
+> Round 2 (P13-E) is appended at the bottom under **"Round 2 — P13-E"**. Round 1
+> (P13-D) content below is unchanged. Round 2 verdict: **P13-E PASS** for the
+> official link + both mirrors (byte-identical `c1d9a22a…`), GitHub release
+> assets and original pins; one new **OPEN release-truth mismatch E-M1**
+> (retracted link `3riUYlij` is still live and serves the rejected bad-ELF PKG
+> `14681c9e…`), plus two owner-report ledger nits E-M2/E-M3. Overall par13
+> remains **NOT RELEASE_READY** (owner gates BLOCKED, 0/12 console PENDING).
 
 ## Summary
 
@@ -452,3 +465,291 @@ python tools\ps4\par13\agent35\audit_blocker_closure_vs_original.py `
   --evidence-dir reports\evidence\par13\agent35 `
   --candidate-root <new-candidate-worktree>
 ```
+
+---
+
+# Round 2 — P13-E: fresh download, mirror byte-identity, withdrawn-link liveness, GitHub release asset & original-pin verification
+
+Agent-35 (helper, round 2, dispatched 2027-01-01 after par13 was already marked
+`done` by owner agent-19 @ `a8f17d36`). Row **P13-E** = *fresh download &
+mirror verification* (plus release-asset truth and the original-vs-port pin
+cross-check). Round 1 P13-D is above and unchanged. All work is on
+`agent-35/help-par13` on top of `53576168`.
+
+## Round 2 Summary
+
+**Verdict: P13-E PASS for delivery integrity; one new OPEN release-truth
+mismatch (E-M1); overall par13 remains NOT RELEASE_READY.**
+
+I independently re-ran the complete P13-E row with my own downloader (not the
+owner's or agent-38's `verify_delivery_download.py`), from a fresh guest gofile
+session and a freshly re-fetched `C:\dgps4-cache\original`:
+
+- **All three distribution links serve the exact canonical single-file PKG.**
+  Fresh full-byte downloads of official `mIkbc6ge` and both mirrors
+  `shdjU7So` (agent-25) and `bIQhZEZ8` (agent-38) are **byte-identical**:
+  2,784,952,320 B, sha256
+  `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755`,
+  md5 `2ff15c6578807a96f54cb398f18ca41a`, magic `7f434e54`, each in 16.4–17.1 s.
+  This closes the owner report's "mirrors metadata-only (not re-downloaded)"
+  limitation with full-byte evidence (agent-33 round 2 `662a7461` independently
+  closed the same limitation with a different downloader).
+- **Interim crash package `izfkEH6A`:** fresh download is byte-identical to the
+  user-reported crashing package — 2,783,248,384 B, sha256
+  `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`,
+  md5 `b969116a7c79717b5c768f4bb501d628`, magic `7f434e54`, 16.63 s. The
+  download is valid; the **payload is rejected** (agent-33 P13-A: 13 pin
+  failures, `PASS_WITH_CAVEATS`-style `MISMATCH_REJECTED`).
+- **E-M1 (NEW, OPEN, release-truth): the retracted/withdrawn upload
+  `https://gofile.io/d/3riUYlij` is still live and downloadable** and serves the
+  rejected bad-ELF PKG sha256
+  `14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82`,
+  2,784,821,248 B (131,072 B smaller than canonical), md5
+  `068c5fb7a6d4ea13e96bf32caa93220a`, magic `7f434e54`. That hash matches the
+  p95 owner README (`analysis/release_gate/p95_owner/README.md:43-44`) and p93
+  report (`reports/tasks/p93.md:275`) description of the rejected a50 upload
+  ("host-mangled ELF `be81fbd2…` with `C:/Program Files/Git/app0/assets/shaders`").
+  Both reports say retracted / "do not distribute", but the share page still
+  resolves and transfers the wrong PKG. It is not the canonical artifact and is
+  not referenced as a delivery link anywhere, but leaving a retracted bad
+  package publicly downloadable is a live release-truth/distribution risk;
+  owner/uploader (a50) should delete the gofile content and re-probe until
+  404/removed.
+- **GitHub release `ps4-fake-pkg-v2.1` fresh verification:** API returns **8
+  assets** (not 9; see E-M2), all 8 fresh downloads match both the GitHub API
+  `digest` and API `size`; `SHA256SUMS.txt` 5/5 entries and
+  `release-manifest.json` package + 3 file entries match fresh bytes; the 3
+  committed p93 evidence copies differ from the GitHub assets only by CRLF/LF
+  (normalized-equal, confirms owner N3 / E-M4).
+- **`verify_p30_release.py` artifact mode rerun on the fresh canonical PKG:**
+  curated 6-file dir (PKG + `package-report.json`, `build-info.txt`,
+  `reproduce.sh`, `release-manifest.json`, `SHA256SUMS.txt`) → **PASS 160/160
+  rc=0**; as-downloaded GitHub release dir (8 assets + PKG = 9 files) → **FAIL
+  159/160 rc=1**, `release.dir.contents` extras =
+  `final_delivery.json`, `live_release_verification_v21.json`,
+  `verify_p30_release_v21_artifact.json` (confirms owner M6/E-M4).
+- **Metadata claims re-confirmed on fresh assets:** `build-info.txt`
+  `pkg_report_sha256` = canonical PKG sha `c1d9a22a…`, not
+  `package-report.json` sha `acecfb6f…` (owner M4, E-M5); `reproduce.sh` has
+  **636** `dgps4-a30` host-path occurrences, `repo_commit_at_build=5ad3c14a…`,
+  `PS4_PACKAGE_MODE=full`, `PS4_SPLIT_RELEASE=0`, 313 `extra_file_at_build=`
+  entries, 0 `C:/Program Files/Git` refs (owner M7).
+- **Original-vs-port pins:** fresh `ps4-fetch.py ensure` original cache
+  re-hashed: original exe 151,393,064 B
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`; original
+  pak 592,471,391 B
+  `5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb` — both
+  match declared pins; tracked `origin/agent-2/p95:analysis/video/video_inventory.json`
+  sha256 `a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817`
+  (matches p95 README pin `a706f8b9…`), its `source.pak.sha256` equals the
+  original pak hash, 85 movies / 484,012,981 B.
+- **Git provenance (confirms M7):** declared build source `5ad3c14a…` is
+  **not** an ancestor of tag commit `35e15dee…` (the p93 artifact commit)
+  nor of `origin/agent-51/p93` (`d8d0a25f`); tag is an ancestor of both p93 and
+  p95 (`a520f1f1`).
+- **Owner report nits:** E-M2 `reports/tasks/par13.md` line 80 says "GitHub
+  release v2.1 assets: 9 files" and M6 (line 109) says "(9 assets)", while the
+  API returns **8** assets and the owner's own verification line 131 says "the 8
+  GitHub v2.1 assets + downloaded PKG" (9 = 8 GitHub assets + Gofile PKG). E-M3
+  `reports/tasks/par13.md:19` says "agent-33 (P13-A): no agent-33/help-par13
+  branch or report was pushed at cutoff" — stale/incorrect: origin branch
+  exists with P13-A commit `e0a65128` timestamped `2027-01-01 03:24:12 +0000`,
+  before owner commit `a8f17d36` at `03:25:35 +0000`, and now round 2
+  `662a7461`.
+
+Row/ledger status after round 2: **P13-E PASS**; new **E-M1 OPEN** (withdrawn
+link live); confirmations of existing owner M4/M6/M7 and N3; nits E-M2/E-M3;
+0/12 PS4 console gates remain PENDING/BLOCKED (no hardware; console boot of the
+canonical PKG still unverified).
+
+## Round 2 Changes
+
+Added on top of `agent-35/help-par13` @ `53576168` (no candidate-tree edits; no
+original binaries/media committed; no secrets/tokens/signed URLs committed):
+
+- `tools/ps4/par13/agent35/verify_p13e_fresh_download.py` (29,958 B, sha256
+  `60ab6b3760f160ea22ca88150c80ce99dd7952410f60d5c7d366f44f1fbccd18`) —
+  stdlib end-to-end P13-E tool: fetches gofile `wt.obf.js`, runs the Node
+  bridge, full-downloads the 5 codes (fresh transfer per code, Range-resume
+  fallback, MD5/SHA-256/magic), fresh-downloads all GitHub v2.1 assets and
+  verifies API digests + `SHA256SUMS` + `release-manifest.json` + committed p93
+  evidence (CRLF-normalized), checks `build-info.txt`/`reproduce.sh` claims,
+  re-hashes original exe/pak and p95 video_inventory (git blob + pak pin), checks
+  git provenance, optionally reruns `verify_p30_release.py` artifact mode on the
+  curated 6-file staging dir and the as-downloaded 9-file dir, writes sanitized
+  evidence JSONs + summary, then deletes downloaded PKGs. Exit 0 iff all checks
+  pass (44/44 in the committed run).
+- `tools/ps4/par13/agent35/p13e_gofile_bridge.js` (4,402 B, sha256
+  `d47f569911cb84d83a681fb5860c1a4148e74c01957b00db1447ff497e01ce7a`) — Node
+  vm bridge that loads gofile's current `/js/wt.obf.js` to call `generateWT`
+  and resolves share codes via `api.gofile.io` (guest account; token and signed
+  links written only to the scratch runtime file, never to evidence).
+- Evidence `reports/evidence/par13/agent35/round2_p13e/` (17 files, 119,208 B):
+  `p13e_summary.json` (verdict/checks), `gofile_wt_script.json`,
+  `gofile_metadata.json`, `download_{mIkbc6ge,shdjU7So,bIQhZEZ8,izfkEH6A,3riUYlij}.json`,
+  `gh_release_fresh.json`, `release_consistency.json`,
+  `release_meta_claims.json`, `verify_p30_release_rerun.json`,
+  `verify_p30_curated_6_files.json`, `verify_p30_as_downloaded_9_files.json`,
+  `original_pins_fresh.json`, `git_provenance.json`, `p13e_tool_run.log`.
+- Updated this report (round 2 section only; round 1 P13-D content unchanged).
+
+## Round 2 Verification
+
+Command run on this RDP (Windows, Python 3.12.10, Node):
+
+```powershell
+python bin\ps4-fetch.py ensure    # refresh C:\dgps4-cache\original (107 files, SHA256 verified)
+python tools\ps4\par13\agent35\verify_p13e_fresh_download.py `
+  --work-dir C:\dgps4-a35\work\par13e\run2 `
+  --evidence-dir C:\dgps4-a35\repo\reports\evidence\par13\agent35\round2_p13e `
+  --repo C:\dgps4-a35\repo `
+  --p95-worktree C:\dgps4-a35\work\par13e\wt-p95 `
+  --original-dir C:\dgps4-cache\original
+```
+
+Observed: **exit 0, `P13E_SUMMARY verdict=PASS checks=44/44`**, evidence written
+at `2027-01-01T04:02:44Z`; all 5 PKG downloads removed after hashing (one
+leftover locked by AV was deleted manually afterward; `run2\dl` is empty). The
+committed `p13e_tool_run.log` is the stdout/stderr of that run; the cleanup
+warning for the AV-locked interim file appears in the log after the summary.
+
+Fresh gofile metadata (probed `2027-01-01T03:59:57Z`, `wt.obf.js` 46,751 B
+sha256 `a072169f1ff39b1121c54f5b9b93aa3818ee57c08bbcadab1168d00640fe0691`
+— script is served dynamically and changed across runs; only the run hash is
+recorded):
+
+| Code | Role | Folder / file id | Server | File name | Advertised & observed bytes / md5 |
+| --- | --- | --- | --- | --- | --- |
+| `mIkbc6ge` | official final | `a5b9843e-b779-4745-a24a-d22c8471d248` / `e0e540b3-c54d-4588-8dbd-55a3aa9aa773` | store-eu-par-22 | IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg | 2,784,952,320 / `2ff15c65…` |
+| `shdjU7So` | mirror agent-25 | `fef32021-6e76-4114-ae69-c6a96e2da61b` / `f57a35be-86df-45b7-ac72-e65309bafde8` | store-eu-par-22 | IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg | 2,784,952,320 / `2ff15c65…` |
+| `bIQhZEZ8` | mirror agent-38 | `abf20562-1edf-4d12-8b11-168ac58c6322` / `119d3ec0-dd6d-4ffd-b2ec-b0240d536818` | store-eu-par-22 | IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg | 2,784,952,320 / `2ff15c65…` |
+| `izfkEH6A` | interim TEST-ONLY | `d2b89a49-99a7-40b4-b179-1a48d0adeb59` / `786d9496-5335-458a-90e4-f586e373f8c4` | store-eu-par-20 | TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg | 2,783,248,384 / `b969116a…` |
+| `3riUYlij` | withdrawn/rejected | `26792ca6-de80-4745-8697-1a84fafb49c9` / `d76f1e9a-90c9-4dc6-881d-650335d49cdd` | store-eu-par-22 | IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg | 2,784,821,248 / `068c5fb7…` |
+
+Fresh full-download result (all HTTP 200, one attempt each, magic `7f434e54`):
+
+| Code | Verdict | Bytes | sha256 | md5 | Transfer s |
+| --- | --- | --- | --- | --- | --- |
+| `mIkbc6ge` | PASS | 2,784,952,320 | `c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755` | `2ff15c6578807a96f54cb398f18ca41a` | 16.84 |
+| `shdjU7So` | PASS (byte-identical to official) | 2,784,952,320 | `c1d9a22a…` (same) | `2ff15c65…` | 16.35 |
+| `bIQhZEZ8` | PASS (byte-identical to official) | 2,784,952,320 | `c1d9a22a…` (same) | `2ff15c65…` | 17.09 |
+| `izfkEH6A` | PASS_INTERIM_MATCH_NON_RELEASE (download valid, payload rejected by P13-A) | 2,783,248,384 | `6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191` | `b969116a7c79717b5c768f4bb501d628` | 16.63 |
+| `3riUYlij` | **REJECTED_ARTIFACT_STILL_LIVE** (E-M1) | 2,784,821,248 | `14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82` | `068c5fb7a6d4ea13e96bf32caa93220a` | 16.85 |
+
+GitHub release `ps4-fake-pkg-v2.1` fresh (release id 504364633, target
+`35e15deebadc136b9ad76ed51be3d407c6d2afa2`, created `2027-01-01T00:59:59Z`,
+published `01:00:42Z`, updated `01:03:49Z`, **assets_count=8**; every asset
+`digest_matches=True` and `size_matches_api=True`):
+
+| Asset | Bytes | sha256 |
+| --- | --- | --- |
+| build-info.txt | 2,776 | `2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc` |
+| final_delivery.json | 2,383 | `c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b` |
+| live_release_verification_v21.json | 14,826 | `d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1` |
+| package-report.json | 272,190 | `acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51` |
+| release-manifest.json | 789 | `732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf` |
+| reproduce.sh | 96,268 | `7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c` |
+| SHA256SUMS.txt | 646 | `ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3` |
+| verify_p30_release_v21_artifact.json | 38,239 | `18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127` |
+
+Cross-checks and reruns (exact outputs in the evidence JSONs):
+
+1. **`SHA256SUMS.txt`** 5/5 entries match fresh artifacts: PKG `c1d9a22a…`
+   2,784,952,320 B, `package-report.json` `acecfb6f…`, `build-info.txt`
+   `2f973fc0…`, `reproduce.sh` `7f539d3a…`, `release-manifest.json` `73240031…`.
+2. **`release-manifest.json`** package sha/bytes match; 3/3 `files` entries
+   match; 5 GitHub assets are not in `files` (`SHA256SUMS.txt`,
+   `final_delivery.json`, `live_release_verification_v21.json`,
+   `release-manifest.json`, `verify_p30_release_v21_artifact.json`).
+3. **Committed p93 evidence vs GitHub assets** (CRLF-normalized equal; committed
+   blobs have 0 CRLF, GitHub assets have CRLF): `final_delivery.json`
+   2,331 B `4bdaa760aa33…` vs 2,383 B `c0cc0e1b055e…` (52 CRLF);
+   `live_release_verification_v21.json` 14,358 B `aa60cfe684a5…` vs 14,826 B
+   `d3caf85c06a8…` (468 CRLF); `verify_p30_release_v21_artifact.json` 37,201 B
+   `624cb67f8d2c…` vs 38,239 B `18245bd2ab5e…` (1,038 CRLF).
+4. **`build-info.txt`**: `pkg_report_sha256=c1d9a22a…` (equals PKG sha, not
+   `package-report.json` `acecfb6f…`) — E-M5/owner M4 confirmation.
+   Key facts: `elf_sha256=a1b86d9f…` 8,561,560 B, `eboot_sha256=38ff5b9e…`
+   6,904,240 B, `openorbis_sha256=3c7cd5bb…`, compiler/linker/cmake `unused`.
+5. **`reproduce.sh`**: 96,268 B, 636 occurrences of `dgps4-a30`,
+   `repo_commit_at_build=5ad3c14af19980e608cbaf7f840f82773c52d967`,
+   `PS4_PACKAGE_MODE=full`, `PS4_SPLIT_RELEASE=0`, 313 `extra_file_at_build=`
+   entries, 0 `C:/Program Files/Git` refs — owner M7 confirmation.
+6. **`verify_p30_release.py`** (`work\par13e\wt-p95` @ candidate `a520f1f1`;
+   `--reference-dir analysis/bundle_v2 --full-pkg … --expected-sha256 c1d9a22a…
+   --expected-bytes 2784952320 --expected-label bundle-uniform720-v2
+   --expected-bundle-packs 10 --expected-bundle-entries 2681
+   --expected-bundle-loose 85 --expected-bundle-pack-bytes 2444803422
+   --expected-bundle-loose-bytes 118386369 --expected-bundle-total-bytes
+   2563189791`):
+   - curated 6-file dir → `[p30-verify] PASS mode=release checks=160/160
+     failed=0 errors=0 warnings=0`, rc 0;
+   - as-downloaded 9-file dir → `[p30-verify] FAIL mode=release checks=159/160
+     failed=1 errors=1 warnings=0`, rc 1, `release.dir.contents:
+     extras=['final_delivery.json', 'live_release_verification_v21.json',
+     'verify_p30_release_v21_artifact.json'] missing=[] subdirs=[] other=[]`.
+7. **Original pins** (fresh `C:\dgps4-cache\original`):
+   exe 151,393,064 B `9c657b78…` match; pak 592,471,391 B `5ce71aed…` match;
+   `origin/agent-2/p95:analysis/video/video_inventory.json` git-blob sha256
+   `a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817`
+   (491,557 B) prefix `a706f8b9` matches p95 pin, `source.pak.sha256` =
+   original pak hash, `movie_count=85`, `total_bytes=484,012,981`.
+8. **Git provenance:** `5ad3c14a…` ancestor of tag `35e15dee` = **False**;
+   ancestor of `origin/agent-51/p93` = **False**; tag ancestor of p93 = True;
+   tag ancestor of p95 (`a520f1f1`) = True. Tag commit subject: "p93 final v2.1
+   single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30
+   single-file PASS 160/160, live 64/64, final evidence/report".
+
+Evidence file hashes (round 2, under
+`reports/evidence/par13/agent35/round2_p13e/`, sha256 of committed bytes):
+
+| File | Bytes | sha256 |
+| --- | --- | --- |
+| p13e_summary.json | 12,476 | `bb69d8fad353f4730d8b0bc9bbb5dfacc6d7f2523e2cea6c02a966862e6a12c7` |
+| p13e_tool_run.log | 7,521 | `9b9b1b0788a8fcca72499c670d0e0c5fd296435e95314ea4f39140781bb60fa7` |
+| gofile_wt_script.json | 147 | `d1aa2eb22ad8fb89381e845569c05d7597a5b89c1c0fe243b9f6677b72670aa5` |
+| gofile_metadata.json | 4,448 | `43653730792f123317df1ffdaf43ea623b2d40d4c85838a3c536095c096ca1fb` |
+| download_mIkbc6ge.json | 1,473 | `a1e7506fcc3b620abb21e4ef1493713de08fb95f5cd9a5318b40535238e5879a` |
+| download_shdjU7So.json | 1,458 | `09cd759fd28b087d288556631396f2e43df9ae051ea79762ec7ae82e6033eefc` |
+| download_bIQhZEZ8.json | 1,458 | `3fb657b312619d7cbba812f2c1aea7c8aa1cbb1b9d2bf4b3d823dc02a484aeab` |
+| download_izfkEH6A.json | 1,509 | `5a1b18f2c29a5ecb1df63de19a26409fe45c863fb03f41f21dd24bfe96876060` |
+| download_3riUYlij.json | 1,511 | `a79ee586b0ccd806233cf69d3a255701d598691714838874029f122a8fd3e1fb` |
+| gh_release_fresh.json | 3,537 | `1d7f5b17b1e489f4e10f907f4511574e474dcbbb3a02082ff05451524965df05` |
+| release_consistency.json | 4,558 | `07117c4b3f27dbf2740d6dd375158ff67d8ca086ea6dfc1ec03b1600ebc8f96b` |
+| release_meta_claims.json | 576 | `0588a6a72bf3f8ecc07a0bc2a97b255b1bce8a37fdbf9f0b897b231b5b9df5fc` |
+| verify_p30_release_rerun.json | 614 | `b018994333ad6ec46355f1b6be600c0804c271dd517f00253ec996a68fe394a5` |
+| verify_p30_curated_6_files.json | 37,855 | `294994b1989defb30c9e53e4db105ddf0774546f048d1253445b549671b4e133` |
+| verify_p30_as_downloaded_9_files.json | 38,155 | `1564b433939b8f8259e1767a5fe796b0d209a2a0c44ce0b0c58d50f944a81017` |
+| original_pins_fresh.json | 1,502 | `39456d893ec1fb5a9e9ca8f0ce15c877444837b0279dc5667f93488ad5f4eb33` |
+| git_provenance.json | 410 | `f5bf07367a6a73946c71d57b34c119ea2881ab0c9ce1c5e6199ef5820020bf5a` |
+
+Leak scan over the evidence dir for `Bearer `, `accountToken=`, `/download/web/`,
+`creditCode`, `eyJ`, `guestToken` returned 0 matches; downloaded PKGs (~14 GB)
+were deleted and never committed.
+
+## Round 2 Handoff / Next steps
+
+1. **E-M1 (owner agent-19 / agent-2 / a50 / release owner):** delete/withdraw
+   the retracted gofile content `3riUYlij` (folder
+   `26792ca6-de80-4745-8697-1a84fafb49c9`, file
+   `d76f1e9a-90c9-4dc6-881d-650335d49cdd`) and re-probe until the share page no
+   longer serves `14681c9e…`; add a `withdrawn link` row to the release ledger
+   recording the probe result. Only canonical `c1d9a22a…` (official
+   `mIkbc6ge` and mirrors `shdjU7So`/`bIQhZEZ8`) should be distributed.
+2. **E-M2/E-M3 (owner agent-19, report-only nits):** correct "9 GitHub assets"
+   (lines 80/109) to "8 GitHub assets + Gofile PKG = 9 files", and update the stale agent-33 line
+   (P13-A branch `e0a65128` existed at 03:24:12 UTC; round 2 is `662a7461`).
+3. **E-M4/M6 (p93/p30 owner):** decide curation: either keep the 3 extra
+   evidence JSONs out of the as-downloaded release directory (curated 6-file
+   set = 160/160 PASS) or extend `verify_p30_release.py` `release.dir.contents`
+   contract explicitly; do not ship a release dir that fails its own gate.
+4. **Carry-over (unchanged):** E-M5/M4 `build-info.txt` `pkg_report_sha256`
+   mislabel; M7 provenance (`5ad3c14a` not ancestor of tag/p93; `reproduce.sh`
+   636 host-path tokens); M3/M12 manifest/duplicate layout; and all round-1
+   P13-D items (parity gap M6, console 0/12 PENDING). Release remains
+   **BLOCKED / NOT RELEASE_READY** until console boot of `c1d9a22a…` is proven
+   on real PS4 hardware (no hardware exists in the fleet).
+
+Re-run round 2 with the command in "Round 2 Verification" (requires Node,
+~14 GB free disk for the 5 PKG downloads, `C:\dgps4-cache\original`, and a
+candidate worktree at `agent-2/p95` for `verify_p30_release.py`).
