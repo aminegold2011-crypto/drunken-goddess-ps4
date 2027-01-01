@@ -1,0 +1,248 @@
+{
+  "schema": "dgps4.p95.agent25.exact-commands/1",
+  "generated_utc": "2027-01-01T02:08:20Z",
+  "host": "agent-25 RDP (C:\\dgps4-a25)",
+  "toolchain": {
+    "python": "Python 3.12.10",
+    "git": "git version 2.56.1.windows.2",
+    "cmake": "cmake version 3.31.6",
+    "ninja": "1.13.2",
+    "gxx": "g++ (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0"
+  },
+  "candidate": {
+    "note": "local-only review merge aa757c1c of p95 tip 4bf6eace and p93 tip d8d0a25f; not pushed; plus TEMP local commit 6dfa0669 adding only the refreshed evidence bundle",
+    "review_merge": "aa757c1cd25fb2b1b77f04d7c5a6aefa7e6c4d91",
+    "review_merge_parents": [
+      "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "d8d0a25f634d0058f6997891dc3a73ffde1f6945"
+    ],
+    "review_merge_tree": "68264561cb7e4fade552b32022549cdeff0e8746",
+    "temp_refresh_commit": "6dfa06694271f3f40ad9fc3bab9cf7db68562a0b",
+    "temp_refresh_parent": "aa757c1cd25fb2b1b77f04d7c5a6aefa7e6c4d91",
+    "temp_refresh_files_changed": 55
+  },
+  "commands": [
+    {
+      "id": "refresh_final_evidence",
+      "command": "python tools\\ps4\\release_gate\\p95_refresh_final_evidence_agent4.py --repo-root . --out-dir analysis\\release_gate\\final --tree-label p95_4bf6eace_p93_d8d0a25f_agent25 --build-dir C:\\dgps4-a25\\work\\build_p95_a25 --build-timeout 1800 --ctest-timeout 1200",
+      "cwd": "C:\\dgps4-a25\\work\\wt_p95_a25",
+      "exit_code": 0,
+      "result": "REFRESHED; 44 evidence files + components.json + evidence_manifest.json; component statuses 6 PASS / 5 BLOCKED / 3 FAIL; 18 blockers (tool exits 0 after writing truthfully-failing bundle)",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\repo\\reports\\evidence\\p95\\agent25\\refresh_a25.log",
+          "bytes": 1103,
+          "sha256": "077829dfb6ab87688003b3363bb5c32db6988c90fbc4f2c1c624594627f6f5bc"
+        }
+      ]
+    },
+    {
+      "id": "release_gate",
+      "command": "python tools\\ps4\\release_gate\\release_gate.py --root . --evidence-dir analysis\\release_gate\\final --json-out C:\\dgps4-a25\\work\\gates_a25\\release_gate_refreshed.json",
+      "cwd": "C:\\dgps4-a25\\work\\wt_p95_a25",
+      "exit_code": 2,
+      "result": "BLOCKED not RELEASE_READY: 18 blockers, 12 console PENDING, 0 advisories; components 6 PASS / 5 BLOCKED / 3 FAIL; evidence_integrity PASS (44 files)",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\release_gate_refreshed.json",
+          "bytes": 49476,
+          "sha256": "0fac2c85bfa60af7c70385a1024148ea4229ec2d18fc1305c3f99c2948e28bd4"
+        },
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\release_gate_refreshed.txt",
+          "bytes": 8061,
+          "sha256": "23ff1b9b9b3c9408956ab810a6cc218b148bfc8ec62168c0b6c0ad08cc5393d3"
+        }
+      ]
+    },
+    {
+      "id": "release_truth_gate",
+      "command": "python tools\\ci\\release_truth_gate.py --root . --with-device-selftest --out C:\\dgps4-a25\\work\\gates_a25\\release_truth_gate_refreshed.json --md C:\\dgps4-a25\\work\\gates_a25\\release_truth_gate_refreshed.md",
+      "cwd": "C:\\dgps4-a25\\work\\wt_p95_a25",
+      "exit_code": 3,
+      "result": "PENDING (truthful): 12/12 console gates PENDING, 0 verified PASS, 0 truth errors, 0 warnings, device selftest 116/116",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\release_truth_gate_refreshed.json",
+          "bytes": 12135,
+          "sha256": "582e1a8075fddb7f3ca65c90838c5a7598f25eedb0b30e60404746504557ebbe"
+        },
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\release_truth_gate_refreshed.md",
+          "bytes": 4447,
+          "sha256": "716f0f0d1e935c61fd2848a946fb40471346112a21e77b0f25e90b82fe4574ce"
+        },
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\release_truth_gate_refreshed.txt",
+          "bytes": 1073,
+          "sha256": "33f8c3f1f3eca0e10ede32c670e8379db9c8b2e1cb2b4330eea55fd1d148397e"
+        }
+      ]
+    },
+    {
+      "id": "verify_p30_reference",
+      "command": "python tools\\ps4\\release_gate\\verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out C:\\dgps4-a25\\work\\gates_a25\\verify_p30_reference_refreshed.json",
+      "cwd": "C:\\dgps4-a25\\work\\wt_p95_a25",
+      "exit_code": 0,
+      "result": "ok=True mode=release 37/37 checks passed, 0 errors; reference bundle-uniform720-v2 manifest e74af7a2 1131680 B, 10 packs / 2681 entries / 85 loose, total 2563189791 B",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\verify_p30_reference_refreshed.json",
+          "bytes": 8136,
+          "sha256": "4f8a6f1acbe6400b1df7fa5da8de27c82fc10e8ffd7813e23783952bcaa880da"
+        },
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\verify_p30_reference_refreshed.txt",
+          "bytes": 76,
+          "sha256": "e104da25f8d043968d2eda8ed51326a4f0c19d49c57c3a086c86b83bccfc6da7"
+        }
+      ]
+    },
+    {
+      "id": "check_wave5_no_placeholders_strict",
+      "command": "python tools\\ci\\check_wave5_no_placeholders.py --root . --strict --json-out C:\\dgps4-a25\\work\\gates_a25\\wave5_no_placeholders_refreshed.json",
+      "cwd": "C:\\dgps4-a25\\work\\wt_p95_a25",
+      "exit_code": 0,
+      "result": "PASS strict: 292 files scanned, 10 rules, 0 findings, 0 blockers",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\wave5_no_placeholders_refreshed.json",
+          "bytes": 3497,
+          "sha256": "a0d6cbb85f6409db9b3d408eb8ffcb41b2fc9f5385331f1ebc86d7914dcbbf52"
+        },
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\wave5_no_placeholders_refreshed.txt",
+          "bytes": 761,
+          "sha256": "5d5830a79fd930af6646c74db9d6ab51c66843f5b74c20bffcf6ba947a5db6f1"
+        }
+      ]
+    },
+    {
+      "id": "ctest_release",
+      "command": "ctest --test-dir C:\\dgps4-a25\\work\\build_p95_a25 -C Release --output-on-failure",
+      "cwd": "C:\\dgps4-a25\\work\\wt_p95_a25",
+      "exit_code": 0,
+      "result": "198/198 tests passed, 0 failed (see ctest_refreshed.txt)",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\ctest_refreshed.txt",
+          "bytes": 31073,
+          "sha256": "9b73e35e86aa77cca72f4b45d3cef98d05b060327406aa49f6e8ef7284ca5171"
+        }
+      ]
+    },
+    {
+      "id": "ui_recovery_build_check",
+      "command": "python tools\\ui\\build_recovered_ui_flow.py --check",
+      "cwd": "C:\\dgps4-a25\\work\\wt_p95_a25",
+      "exit_code": 1,
+      "result": "3 sha256 mismatches: recovered_ui_flow.json, widget_assets_map.json, tests/ui/goldens/screen_trees.json (stale generated UI artifacts on candidate)",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\ui_recovery_check_a25.txt",
+          "bytes": 618,
+          "sha256": "03e0c986428ad9f2303c3dc8f1c171e7cc38bf9abd4ab305dafe594306f96752"
+        }
+      ]
+    },
+    {
+      "id": "p34_source_hash_test",
+      "command": "python -m unittest tests.ps4.test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_source_hash_matches_current_source",
+      "cwd": "C:\\dgps4-a25\\work\\wt_p95_a25",
+      "exit_code": 1,
+      "result": "FAIL: committed p34 source sha 80db1c7b... != current src/render/software_backend.cpp sha 7179a4b9...",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\work\\gates_a25\\p34_source_hash_test.txt",
+          "bytes": 945,
+          "sha256": "5aed8245b3d89b92e931091f26c0b7500fb5198a823aa46d950087a4342b5fad"
+        }
+      ]
+    },
+    {
+      "id": "audit_release_delivery_tool",
+      "command": "python tools\\ps4\\p95\\agent25\\audit_release_delivery_a25.py --release-dir C:\\dgps4-a25\\work\\rel_v21_a25 --release-json C:\\dgps4-a25\\work\\rel_v21_a25_release.json --repo C:\\dgps4-a25\\work\\wt_p95_a25 --out C:\\dgps4-a25\\work\\audit_release_delivery_a25.json",
+      "cwd": "C:\\dgps4-a25\\repo",
+      "exit_code": 2,
+      "result": "BLOCKED / TRUTHFUL_BLOCKED: 51/60 checks passed, 8 blocker failures, 1 warn; groups release_metadata_integrity PASS_WITH_WARN, package_payload_crash_fix PASS, provenance_tag_vs_source BLOCKED, release_notes_truth PASS, original_game_pins PASS, console_verification BLOCKED",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\repo\\reports\\evidence\\p95\\agent25\\audit_release_delivery_a25.json",
+          "bytes": 25510,
+          "sha256": "e20f415344727d057abf2936ab9de60566958b257cee0ffa4299ad229c61efd0"
+        }
+      ]
+    },
+    {
+      "id": "audit_release_delivery_tests",
+      "command": "python -m unittest tools.ps4.p95.agent25.test_audit_release_delivery_a25 -v",
+      "cwd": "C:\\dgps4-a25\\repo",
+      "exit_code": 0,
+      "result": "Ran 5 tests OK (fail-closed empty dir, non-git repo, real release TRUTHFUL_BLOCKED, tampered build-info, tampered package-report)",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\repo\\reports\\evidence\\p95\\agent25\\test_audit_release_delivery_a25.txt",
+          "bytes": 970,
+          "sha256": "40660007a07023d99d871879e4e39227895dfaff74def86d8d1ae3fa5b378203"
+        }
+      ]
+    },
+    {
+      "id": "stale_bundle_gate_replay",
+      "command": "python tools\\ps4\\release_gate\\release_gate.py --root . --evidence-dir analysis\\release_gate\\final --json-out C:\\dgps4-a25\\work\\stale_bundle_release_gate_a25.json",
+      "cwd": "C:\\dgps4-a25\\work\\wt_stale_a25 (clean checkout of aa757c1c)",
+      "exit_code": 2,
+      "result": "BLOCKED: stale p85 bundle accepted by evidence_integrity PASS (36 files anchored); 15 blockers, 14 components 8 PASS / 5 BLOCKED / 1 FAIL; evidence generated 2026-12-30T15:41:38Z tree_label p85",
+      "outputs": [
+        {
+          "path": "C:\\dgps4-a25\\repo\\reports\\evidence\\p95\\agent25\\stale_bundle_release_gate.json",
+          "bytes": 25805,
+          "sha256": "b457e9adc9969585cddc4d97828ab5c31166a6649de0d8479e0912159ba6757f"
+        },
+        {
+          "path": "C:\\dgps4-a25\\repo\\reports\\evidence\\p95\\agent25\\stale_bundle_release_gate.txt",
+          "bytes": 10813,
+          "sha256": "fb097a73f94d88b25a936379095113548e84680393a6eaa82ceebdfe02501c30"
+        }
+      ]
+    }
+  ],
+  "original_game_compare": {
+    "original_cache_present_on_host": false,
+    "method": "No local C:\\dgps4-cache\\original on this RDP; compared original-derived pins recorded in release metadata/package-report and committed p93 evidence at tag 35e15dee against original values pinned in the audit tool and prior original-capture evidence",
+    "pins": {
+      "original_exe": {
+        "bytes": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "original_pak": {
+        "bytes": 592471391,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+      },
+      "boot_pins": {
+        "analysis/gameplay/blueprint_probe.json": {
+          "bytes": 119926,
+          "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+        },
+        "analysis/gameplay/extracted/event_scripts/title.json": {
+          "bytes": 8457,
+          "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+        },
+        "analysis/video/video_inventory.json": {
+          "bytes": 491557,
+          "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+        }
+      },
+      "uniform720_manifest": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "uniform720_movie_bytes": {
+        "source_input": 484012981,
+        "output": 118386369,
+        "movies": 85
+      }
+    },
+    "audit_checks_passed": "e01-e05 5/5 PASS"
+  }
+}

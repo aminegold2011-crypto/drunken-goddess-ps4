@@ -1,0 +1,425 @@
+{
+  "schema": "dgps4.p95.agent25.refreshed-gate-summary/1",
+  "generated_utc": "2027-01-01T02:08:20Z",
+  "host": "agent-25 RDP",
+  "candidate": {
+    "note": "local-only review merge aa757c1c of p95 tip 4bf6eace and p93 tip d8d0a25f; not pushed; plus TEMP local commit 6dfa0669 adding only the refreshed evidence bundle",
+    "review_merge": "aa757c1cd25fb2b1b77f04d7c5a6aefa7e6c4d91",
+    "review_merge_parents": [
+      "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "d8d0a25f634d0058f6997891dc3a73ffde1f6945"
+    ],
+    "review_merge_tree": "68264561cb7e4fade552b32022549cdeff0e8746",
+    "temp_refresh_commit": "6dfa06694271f3f40ad9fc3bab9cf7db68562a0b",
+    "temp_refresh_parent": "aa757c1cd25fb2b1b77f04d7c5a6aefa7e6c4d91",
+    "temp_refresh_files_changed": 55
+  },
+  "bundle": {
+    "archive_dir": "analysis/release_gate/p95_agent25/refreshed_final",
+    "files": 46,
+    "bytes": 1569824,
+    "manifest_file_count": 44,
+    "components_generated_utc": "2027-01-01T01:38:43Z",
+    "components_manifest_sha256": "75dbc293d07a6bd84eea6cc49a66ec7f0b11b8c3f43ead46c86fd1bda986c69a"
+  },
+  "stale_committed_bundle_on_as_pushed_candidate": {
+    "components_generated_utc": "2026-12-30T15:41:38Z",
+    "components_tree_label": "agent-2/p85 candidate: 21941ba + integrated p29/p30/p31/p34/p36/p32/p33/p85-helper files (uncommitted WIP snapshot)",
+    "stale_gate_schema": "dgps4.p85.release-gate-verdict.v1",
+    "stale_gate_exit_code": 2,
+    "stale_gate_status": "BLOCKED",
+    "stale_gate_blockers": 15,
+    "evidence_integrity_component": {
+      "id": "evidence_integrity",
+      "status": "PASS",
+      "summary": "evidence hashes verified (36 file(s), anchored=True)",
+      "blockers": [],
+      "evidence_paths": [
+        "components.json"
+      ],
+      "details": {
+        "anchored": true,
+        "components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+        "manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+        "verified_files": {
+          "branch_heads.json": "5109814041b660ab1e9a7323abdac4a1b07dba80c2926df0c7c85630b2c01dbb",
+          "bundle_release_verification_agent56.json": "362529ea6a6c643db5b61cd3b4fb203d304968fbc881087a08f878fad1bed74b",
+          "device_evaluator_evidence.json": "a645f866f7abc8b6189b442261560a5d89431196d1449661c7a272488f2d4c98",
+          "device_evaluator_evidence_agent58.json": "370fad6553072a7d51aee8e89827e10451638d95ac180e989a3dbfc3b6a176af",
+          "device_evaluator_gate_final.json": "77402d5b99c31130e41c29290862bccc2aefae895da9002512ac7c4b04eea446",
+          "device_evaluator_negatives_agent16.json": "d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949",
+          "device_evaluator_negatives_agent16.txt": "d471a70a0b39c966f1ce08fce8b05f961cfdc0e91a6d747c91ff4817e785b949",
+          "device_selftest.txt": "b8d8e33e68f19364c6bfdeb525faa6fc8fcbc74f6c54028e8e1bd5f309d69571",
+          "doc_audit_agent8.json": "d7e95b18943e8501bdc37cd44b154243aa69b3b17a3fde7ba7b1304836d92786",
+          "doc_audit_agent8.txt": "949919a62d4ac6a1e2945317017714eaf8d5111c722a5e925abfdac4a42a7b7f",
+          "docs_claims_agent11.json": "33982a0cecd532e4de1b24705c9742b30fe21472d0b3a42d23a0ad8ba04078e2",
+          "host_build_ctest.json": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44",
+          "host_build_p85.txt": "0c3a5d46c00e5dcfb32ff405552dbe0afac5c66d9d1de747cfebe5c5ff1721b6",
+          "host_ctest_final.txt": "16bcd5a051de28ba8ee01506d550db4afb966c3406b042482ce324f0567ed391",
+          "live_release_verification_agent51.json": "46d79674a9d8a5a581aaf0ee1bd61c5f5c14ecf92a0ae68fea92a57670a5e0fe",
+          "p28_runtime_audit.json": "36b3900af097701c93deb272ccb940d4c29d56f38b242e6ba96384c687b2bfdb",
+          "p29_verify.json": "de2fd52b585da9bbea9ff58a2f0953455a98aea33f04e412b0382dcd78dc3450",
+          "p29_verify.txt": "5e6a8d82b429a10ae53364ad89332416a75f220619e209bee979c7802d63e039",
+          "p30_reference_verify.json": "92a31af5e6614ba79cb355028a8364e583d22709f9bc98f5a49cdfd3a44e9284",
+          "p31_verify.json": "c44fe1a5335018f918b315467a65f52f5c9f3e671835b8107e1b363798f8e740",
+          "p31_verify.txt": "38263755fd340f0010f8c5fb6a4ea7dd4c4dac15c61a6da55a351331cc62ee7a",
+          "p34_opt_recheck.json": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e",
+          "p36_hardening_evidence.json": "4fa902425dbb6e9478ac7537968ae85f524d61c82951b6be9aca9ab928f37eab",
+          "parity_placeholder_evidence.json": "026cd13a1ef68f42aa9a48e17009febc47f646cf18ad91e43be87773e6e89d05",
+          "release_gaps_wave5_agent11.json": "36cf8186e92b86811084a6f2fbf070394383aabaa7806280f318101d9091f4a4",
+          "release_gaps_wave5_evidence_agent11.json": "25c2367e5cb232fdf61f0cac064f3c9ab8b952493d60a598e0f48c5ad90499ee",
+          "release_gate_audit_agent41.json": "65499a762a3cee6d2ab7f7f083aa5c875e45f560a7653ca018b771769d1a0504",
+          "release_gate_selftest_agent35.json": "0d821ba746ed503c06557910a6c4caaad8ce7c6d3c52f8d447f5b209f6dde4a2",
+          "release_pipeline_preflight.json": "19db3d8d273b5a69df152ad69c74186786ee05f870787d418d27a1fcc19ad8c0",
+          "signoff_12gate_truth_agent58.json": "00dfc2fed6298d9a90c9fa76b3c954c3e11e918cfc5439bb87f38920806dc0c2",
+          "truth_gate.json": "ea8ec944f045566984d5b8a7a55caf0853402bba9a9f21bf18132a30412c6e5e",
+          "truth_gate.txt": "ed8d6932e18eea7cd0efe3531ab82ab138bb40148a71979267ade0ad26250fd0",
+          "validate_repo_quick.json": "cfa4c5b8bf114d002a09972b6f1c10973cd9317b9acdda1b0bb5df8f75206f84",
+          "wave5_no_placeholders.json": "0e281750b4f64e7bd71a7f52c794a968c33367304da10370c842d450b6b8928a",
+          "wave5_no_placeholders.txt": "2cac6caa0394f92ec81f608f26054f65c622540a0c63150123760d67800efe39",
+          "components.json": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+        }
+      }
+    }
+  },
+  "release_gate": {
+    "exit_code": 2,
+    "schema": "dgps4.p85.release-gate-verdict.v1",
+    "generated_utc": "2027-01-01T02:04:36Z",
+    "tree": {
+      "head": "6dfa06694271f3f40ad9fc3bab9cf7db68562a0b",
+      "branch": "a25_review_candidate",
+      "dirty": false,
+      "error": ""
+    },
+    "status": "BLOCKED",
+    "release_ready": false,
+    "host_checks_passed": false,
+    "exit_code_field": 2,
+    "blockers_total": 18,
+    "console_pending_total": 12,
+    "console_gates_summary": {
+      "status": "PENDING",
+      "gates_pass": 0,
+      "gates_pending": 12,
+      "gates_fail": 0
+    },
+    "advisories": [],
+    "component_counts": {
+      "PASS": 6,
+      "FAIL": 3,
+      "BLOCKED": 5
+    },
+    "components": [
+      {
+        "id": "evidence_integrity",
+        "status": "PASS",
+        "blockers": [],
+        "advisories": []
+      },
+      {
+        "id": "host_build_tests",
+        "status": "FAIL",
+        "blockers": [
+          "p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+          "validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']"
+        ],
+        "advisories": []
+      },
+      {
+        "id": "release_artifacts",
+        "status": "BLOCKED",
+        "blockers": [
+          "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+          "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)"
+        ],
+        "advisories": []
+      },
+      {
+        "id": "parity_original",
+        "status": "BLOCKED",
+        "blockers": [
+          "parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+          "original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)"
+        ],
+        "advisories": []
+      },
+      {
+        "id": "no_placeholder",
+        "status": "PASS",
+        "blockers": [],
+        "advisories": []
+      },
+      {
+        "id": "device_evaluator_machinery",
+        "status": "PASS",
+        "blockers": [],
+        "advisories": []
+      },
+      {
+        "id": "signoff_truth",
+        "status": "PASS",
+        "blockers": [],
+        "advisories": []
+      },
+      {
+        "id": "release_pipeline",
+        "status": "PASS",
+        "blockers": [],
+        "advisories": []
+      },
+      {
+        "id": "p28_runtime",
+        "status": "BLOCKED",
+        "blockers": [
+          "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+        ],
+        "advisories": []
+      },
+      {
+        "id": "p29_device_markers",
+        "status": "FAIL",
+        "blockers": [
+          "verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}"
+        ],
+        "advisories": []
+      },
+      {
+        "id": "p30_release",
+        "status": "BLOCKED",
+        "blockers": [
+          "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+          "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+          "v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)"
+        ],
+        "advisories": []
+      },
+      {
+        "id": "p31_hardware_attempt",
+        "status": "PASS",
+        "blockers": [],
+        "advisories": []
+      },
+      {
+        "id": "p34_performance",
+        "status": "FAIL",
+        "blockers": [
+          "p34 python tests not OK rc=1 failures=1 errors=0"
+        ],
+        "advisories": []
+      },
+      {
+        "id": "docs_claims",
+        "status": "BLOCKED",
+        "blockers": [
+          "0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+          "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (aa757c1); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+          "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+          "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+          "original-vs-port parity criterion unmet",
+          "doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+        ],
+        "advisories": []
+      }
+    ],
+    "blockers": [
+      "[host_build_tests] p34_python_tests not OK rc=1 ran=47 failures=1 errors=0",
+      "[host_build_tests] validate_repo.py --quick unexpected failures: ['json-files', 'asset-pipeline-gate', 'asset-pipeline-unittest', 'ui-recovery-validate', 'parity-harness-tests', 'placeholder-gate']",
+      "[release_artifacts] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "[release_artifacts] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+      "[parity_original] parity gate failed/not passing: rc=1 pass=False coverage_ok=True require_original=True",
+      "[parity_original] original-vs-port parity not demonstrated (analysis/parity/p89_port_vs_original.json: verdict=ORIGINAL_PARITY_GAP; Port dg_runtime replays vs real original goldens: 2 port replays (60 records, 60 records), 3 source=original goldens; exact-profile diffs 0/6 pass, runtime-profile diffs 0/6 pass, semantic matches 0/6, port screenshots 0 vs original 66. Original screens absent from port replays: ['bar_round', 'cutsc...)",
+      "[p28_runtime] entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens",
+      "[p29_device_markers] verify_p29 not PASS: rc=1 overall=FAIL exit_code=1 summary={\"PASS\": 5, \"FAIL\": 1, \"PENDING\": 0, \"SKIP\": 0, \"BLOCKED\": 0}",
+      "[p30_release] 0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+      "[p30_release] no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)",
+      "[p30_release] v2.1 repack with final candidate runtime not verified/published in this refresh (p30 release artifact gate remains BLOCKED; fail-closed)",
+      "[p34_performance] p34 python tests not OK rc=1 failures=1 errors=0",
+      "[docs_claims] 0/12 console gates PASS (12 PENDING, 0 FAIL; no PS4 hardware evidence)",
+      "[docs_claims] WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (aa757c1); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+      "[docs_claims] OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+      "[docs_claims] HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).",
+      "[docs_claims] original-vs-port parity criterion unmet",
+      "[docs_claims] doc_audit_agent8: wave5_deliverables_merged_on_tree=false on candidate tree"
+    ]
+  },
+  "truth_gate": {
+    "exit_code": 3,
+    "verdict": {
+      "status": "pending",
+      "exit_code": 3,
+      "release_ready": false,
+      "release_signed_off": false,
+      "summary": "PENDING: 12 gate(s) documented PENDING, 0 verified PASS; truthful, not release-signed-off",
+      "truth_error_count": 0,
+      "doc_counts": {
+        "pass": 0,
+        "pending": 12,
+        "fail": 0,
+        "unknown": 0
+      },
+      "verified_passes": 0,
+      "pending_rows": 12,
+      "doc_fail_rows": 0,
+      "static_marker_all_full": true,
+      "static_marker_all_covered": true,
+      "static_marker_missing": []
+    },
+    "truth_errors": [],
+    "warnings": [],
+    "device_selftest": {
+      "returncode": 0,
+      "passed": 116,
+      "total": 116,
+      "ok": true
+    }
+  },
+  "p30_reference_verify": {
+    "exit_code": 0,
+    "schema": "dg.ps4-p30-verification-result/1",
+    "ok": true,
+    "mode": "reference",
+    "verdict": "PASS",
+    "counts": {
+      "failed": 0,
+      "passed": 37,
+      "total": 37
+    },
+    "errors": [],
+    "summary_reference": {
+      "build_id": "game-bundle-v2",
+      "counts": {
+        "entries": 2681,
+        "loose_entries": 85,
+        "packs": 10
+      },
+      "files": {
+        "SHA256SUMS": {
+          "bytes": 8165,
+          "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+        },
+        "bundle_lock.json": {
+          "bytes": 21630,
+          "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+        },
+        "manifest.json": {
+          "bytes": 1131680,
+          "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+        },
+        "sha256_index.json": {
+          "bytes": 15061,
+          "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+        }
+      },
+      "label": "bundle-uniform720-v2",
+      "reference_dir": "analysis\\bundle_v2",
+      "reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+      "totals": {
+        "loose_bytes": 118386369,
+        "pack_bytes": 2444803422,
+        "total_bytes": 2563189791
+      }
+    }
+  },
+  "no_placeholders_strict": {
+    "exit_code": 0,
+    "schema": "dgps4.no-placeholder-audit/1",
+    "summary": {
+      "strict": true,
+      "status": "PASS",
+      "rules": 10,
+      "rules_triggered": 0,
+      "blockers": 0,
+      "warnings": 0,
+      "findings": 0,
+      "files_scanned": 292
+    }
+  },
+  "ctest": {
+    "exit_code": 0,
+    "summary_lines": "100% tests passed, 0 tests failed out of 198"
+  },
+  "ui_recovery_check": {
+    "exit_code": 1,
+    "mismatches": [
+      "MISMATCH analysis/ui/recovered_ui_flow.json expected_sha256=f32029ea62ee3fb684bf42ef72202faaba89d66275fc4e3de4a69cdb35151ade on_disk_sha256=ad9441479075dc23849226b34ac0243b330202e4ef3e2f700c16e2178e094e5b",
+      "MISMATCH analysis/ui/widget_assets_map.json expected_sha256=da3af9ea4c4817fef3e9d98d433f51d7b0918e003590850ac53b6aae7d2a062b on_disk_sha256=d0b11c2dcbc0d80ba806dc42497c4e0788941398add32701143ae5b4674a155c",
+      "MISMATCH tests/ui/goldens/screen_trees.json expected_sha256=cf3ce81b4265e93ff7811fc5d8d3109d868253cc50484c7db6282a0108b9f0b6 on_disk_sha256=abe9336b317e97569414d53ea2c69a02d5866482def18fab60698408ab689dd9"
+    ]
+  },
+  "p34_source_hash_test": {
+    "exit_code": 1,
+    "assertion": "AssertionError: '80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc' != '7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8'"
+  },
+  "release_delivery_audit_tool": {
+    "status": "BLOCKED",
+    "release_truth": "TRUTHFUL_BLOCKED",
+    "metadata_groups_consistent": true,
+    "checks_total": 60,
+    "checks_passed": 51,
+    "blocker_failures": 8,
+    "warn_failures": 1,
+    "groups": {
+      "release_metadata_integrity": {
+        "status": "PASS_WITH_WARN",
+        "checks": 20,
+        "passed": 19,
+        "failed_blocker": 0,
+        "failed_warn": 1
+      },
+      "package_payload_crash_fix": {
+        "status": "PASS",
+        "checks": 10,
+        "passed": 10,
+        "failed_blocker": 0,
+        "failed_warn": 0
+      },
+      "provenance_tag_vs_source": {
+        "status": "BLOCKED",
+        "checks": 13,
+        "passed": 6,
+        "failed_blocker": 7,
+        "failed_warn": 0
+      },
+      "release_notes_truth": {
+        "status": "PASS",
+        "checks": 9,
+        "passed": 9,
+        "failed_blocker": 0,
+        "failed_warn": 0
+      },
+      "original_game_pins": {
+        "status": "PASS",
+        "checks": 5,
+        "passed": 5,
+        "failed_blocker": 0,
+        "failed_warn": 0
+      },
+      "console_verification": {
+        "status": "BLOCKED",
+        "checks": 3,
+        "passed": 2,
+        "failed_blocker": 1,
+        "failed_warn": 0
+      }
+    },
+    "blockers": [
+      "[provenance_tag_vs_source] c03_declared_source_is_ancestor_of_tag: is_ancestor(5ad3c14a, tag 35e15dee)=False merge_base=a8fc9f2a99a2",
+      "[provenance_tag_vs_source] c04_tag_src_tree_equals_declared_source: tag src tree=67d2a5020355fb3ccc97cb1746e9c4da537937e4 declared source src tree=53332a9c6d1301bb21cdf30ecb58964aaa1a188d diff=294 files changed, 3604 insertions(+), 79952 deletions(-)",
+      "[provenance_tag_vs_source] c06_tag_tree_has_wave5_gate_and_p87_p95_files: missing at tag: ['tools/ps4/release_gate/release_gate.py', 'src/gameplay/fam_rules.cpp', 'src/runtime/runtime_engine.cpp', 'reports/tasks/p87.md', 'reports/tasks/p95.md']",
+      "[provenance_tag_vs_source] c07_declared_source_has_p93_single_file_verifier_and_delivery: single_file_mode_in_verify_p30=False p93_final_delivery_present=False",
+      "[provenance_tag_vs_source] c08_tag_tree_self_contained_rebuild_inputs: tag reproduce.sh external a30 host refs=636 external extra-file inputs=313 (build inputs outside git: runtime_inputs + uniform720 manifest + shader dir)",
+      "[provenance_tag_vs_source] c09_tag_is_ancestor_of_p95_tip: is_ancestor(tag 35e15dee, p95 tip 4bf6eace)=False merge_base=a8fc9f2a99a2",
+      "[provenance_tag_vs_source] c12_main_contains_release_or_source: main 71fa26fe: contains_tag=False contains_declared_source=False",
+      "[console_verification] f02_ps4_console_evidence_run_present: no committed PS4 device run evidence directory found at tag/p95 tip (0/12 console gates PENDING)"
+    ],
+    "warn_failures_list": [
+      {
+        "id": "a14_build_info_pkg_report_sha_key",
+        "severity": "warn",
+        "detail": "build-info pkg_report_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 vs package-report.json sha=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 (key currently carries PKG sha c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755; key misnomer, non-blocking)"
+      }
+    ]
+  },
+  "original_cache_present_on_host": false
+}

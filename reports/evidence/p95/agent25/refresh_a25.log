@@ -1,0 +1,17 @@
+REFRESHED C:\dgps4-a25\work\wt_p95_a25\analysis\release_gate\final
+  tree head=aa757c1cd25fb2b1b77f04d7c5a6aefa7e6c4d91 branch=a25_review_candidate dirty_at_start=False
+  host_build_tests               FAIL     evidence=6 blockers=2
+  release_artifacts              BLOCKED  evidence=4 blockers=2
+  parity_original                BLOCKED  evidence=3 blockers=2
+  no_placeholder                 PASS     evidence=2 blockers=0
+  device_evaluator_machinery     PASS     evidence=13 blockers=0
+  signoff_truth                  PASS     evidence=3 blockers=0
+  release_pipeline               PASS     evidence=2 blockers=0
+  p28_runtime                    BLOCKED  evidence=1 blockers=1
+  p29_device_markers             FAIL     evidence=2 blockers=1
+  p30_release                    BLOCKED  evidence=4 blockers=3
+  p31_hardware_attempt           PASS     evidence=2 blockers=0
+  p34_performance                FAIL     evidence=3 blockers=1
+  docs_claims                    BLOCKED  evidence=5 blockers=6
+  evidence files=44 components.json + evidence_manifest.json written
+REFRESH_EXIT=0

@@ -1,0 +1,599 @@
+{
+  "schema": "dgps4.p95.agent25.release-delivery-audit.v1",
+  "generated_utc": "2027-01-01T01:48:03Z",
+  "tool": "tools/ps4/p95/agent25/audit_release_delivery_a25.py",
+  "inputs": {
+    "release_dir": "C:\\dgps4-a25\\work\\rel_v21_a25",
+    "repo": "C:\\dgps4-a25\\repo",
+    "release_json": "C:\\dgps4-a25\\work\\rel_v21_a25_release.json",
+    "tag": "ps4-fake-pkg-v2.1",
+    "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "p95_tip": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "p93_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "main_ref": "origin/main"
+  },
+  "verdict": {
+    "status": "BLOCKED",
+    "release_truth": "TRUTHFUL_BLOCKED",
+    "metadata_groups_consistent": true,
+    "checks_total": 60,
+    "checks_passed": 51,
+    "blocker_failures": 8,
+    "warn_failures": 1,
+    "groups": {
+      "release_metadata_integrity": {
+        "status": "PASS_WITH_WARN",
+        "checks": 20,
+        "passed": 19,
+        "failed_blocker": 0,
+        "failed_warn": 1
+      },
+      "package_payload_crash_fix": {
+        "status": "PASS",
+        "checks": 10,
+        "passed": 10,
+        "failed_blocker": 0,
+        "failed_warn": 0
+      },
+      "provenance_tag_vs_source": {
+        "status": "BLOCKED",
+        "checks": 13,
+        "passed": 6,
+        "failed_blocker": 7,
+        "failed_warn": 0
+      },
+      "release_notes_truth": {
+        "status": "PASS",
+        "checks": 9,
+        "passed": 9,
+        "failed_blocker": 0,
+        "failed_warn": 0
+      },
+      "original_game_pins": {
+        "status": "PASS",
+        "checks": 5,
+        "passed": 5,
+        "failed_blocker": 0,
+        "failed_warn": 0
+      },
+      "console_verification": {
+        "status": "BLOCKED",
+        "checks": 3,
+        "passed": 2,
+        "failed_blocker": 1,
+        "failed_warn": 0
+      }
+    },
+    "blockers": [
+      "[provenance_tag_vs_source] c03_declared_source_is_ancestor_of_tag: is_ancestor(5ad3c14a, tag 35e15dee)=False merge_base=a8fc9f2a99a2",
+      "[provenance_tag_vs_source] c04_tag_src_tree_equals_declared_source: tag src tree=67d2a5020355fb3ccc97cb1746e9c4da537937e4 declared source src tree=53332a9c6d1301bb21cdf30ecb58964aaa1a188d diff=294 files changed, 3604 insertions(+), 79952 deletions(-)",
+      "[provenance_tag_vs_source] c06_tag_tree_has_wave5_gate_and_p87_p95_files: missing at tag: ['tools/ps4/release_gate/release_gate.py', 'src/gameplay/fam_rules.cpp', 'src/runtime/runtime_engine.cpp', 'reports/tasks/p87.md', 'reports/tasks/p95.md']",
+      "[provenance_tag_vs_source] c07_declared_source_has_p93_single_file_verifier_and_delivery: single_file_mode_in_verify_p30=False p93_final_delivery_present=False",
+      "[provenance_tag_vs_source] c08_tag_tree_self_contained_rebuild_inputs: tag reproduce.sh external a30 host refs=636 external extra-file inputs=313 (build inputs outside git: runtime_inputs + uniform720 manifest + shader dir)",
+      "[provenance_tag_vs_source] c09_tag_is_ancestor_of_p95_tip: is_ancestor(tag 35e15dee, p95 tip 4bf6eace)=False merge_base=a8fc9f2a99a2",
+      "[provenance_tag_vs_source] c12_main_contains_release_or_source: main 71fa26fe: contains_tag=False contains_declared_source=False",
+      "[console_verification] f02_ps4_console_evidence_run_present: no committed PS4 device run evidence directory found at tag/p95 tip (0/12 console gates PENDING)"
+    ],
+    "warn_failures_list": [
+      {
+        "id": "a14_build_info_pkg_report_sha_key",
+        "severity": "warn",
+        "detail": "build-info pkg_report_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 vs package-report.json sha=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 (key currently carries PKG sha c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755; key misnomer, non-blocking)"
+      }
+    ]
+  },
+  "facts": {
+    "release_json": {
+      "tag_name": "ps4-fake-pkg-v2.1",
+      "draft": false,
+      "prerelease": true,
+      "target_commitish": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "published_at": "2027-01-01T01:00:42Z",
+      "name": "Drunken Goddess Reflux PS4 fake PKG v2.1 - final single-file"
+    },
+    "reproduce": {
+      "lines": 409,
+      "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "split_release": "0",
+      "mode": [
+        "full",
+        "0"
+      ],
+      "external_a30_refs": 636,
+      "extra_file_at_build_lines": 313,
+      "has_ps4_split_release_0": true
+    },
+    "json_asset_byte_differences": [
+      "final_delivery.json: raw_equal=False release_size=2383 tag_blob_size=2331",
+      "live_release_verification_v21.json: raw_equal=False release_size=14826 tag_blob_size=14358",
+      "verify_p30_release_v21_artifact.json: raw_equal=False release_size=38239 tag_blob_size=37201"
+    ],
+    "package_report": {
+      "generated_utc": "2027-01-01T00:26:57Z",
+      "package_path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "staging_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\stage",
+      "extras_kinds": {
+        "extra": 314,
+        "shader": 7
+      }
+    },
+    "tag": {
+      "name": "ps4-fake-pkg-v2.1",
+      "object_type": "commit",
+      "commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+    },
+    "tag_vs_source": {
+      "source_is_ancestor_of_tag": false,
+      "merge_base": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+      "tag_src_tree": "67d2a5020355fb3ccc97cb1746e9c4da537937e4",
+      "source_src_tree": "53332a9c6d1301bb21cdf30ecb58964aaa1a188d",
+      "src_diff": "294 files changed, 3604 insertions(+), 79952 deletions(-)"
+    },
+    "tag_tree_paths": {
+      "tools/ps4/release_gate/release_gate.py": false,
+      "tools/ps4/release_gate/verify_p30_release.py": true,
+      "src/gameplay/fam_rules.cpp": false,
+      "src/runtime/runtime_engine.cpp": false,
+      "reports/tasks/p87.md": false,
+      "reports/tasks/p95.md": false,
+      "reports/tasks/p93.md": true,
+      "reports/evidence/p93/final_delivery.json": true
+    },
+    "p95_tip": {
+      "commit": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "tag_is_ancestor": false,
+      "merge_base": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+      "subject": "p95 owner: refresh claim reconciliation pins, truthful release_signoff/signoff docs (BLOCKED, 12/12 console PENDING), gameplay docs pins, and p95 report draft",
+      "declared_source_is_ancestor": true
+    },
+    "main": {
+      "ref": "origin/main",
+      "commit": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97",
+      "contains_tag": false,
+      "contains_source": false
+    },
+    "p93_tip": {
+      "commit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+      "contains_tag": true,
+      "subject": "p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance"
+    },
+    "file_counts": {
+      "tag_tree": 1588,
+      "p95_tip_tree": 2824
+    }
+  },
+  "notes": [
+    {
+      "id": "b11_pkg_bytes_not_reverified_locally",
+      "group": "package_payload_crash_fix",
+      "detail": "the 2.78 GB PKG binary itself was NOT re-downloaded in this run; payload closure is derived from the attached package-report.json (sha256 acecfb6f pinned) and prior p93 agent-25 fresh-download/boot-slice evidence on branch agent-25/help-p93@1700f1cf"
+    },
+    {
+      "id": "e06_original_cache_not_provisioned",
+      "group": "original_game_pins",
+      "detail": "C:\\dgps4-cache\\original is not present on agent-25 RDP; original-game comparison is via pinned original-derived hashes (exe 9c657b78, pak 5ce71aed, 3 boot pins, 85/85 uniform720 movies) and prior p93 agent-25 boot-slice run on the freshly downloaded official payload (title trace f476557f2ade1144, branch agent-25/help-p93@1700f1cf)"
+    }
+  ],
+  "checks": [
+    {
+      "id": "a01_release_json_fields",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "tag_name='ps4-fake-pkg-v2.1' draft=False prerelease=True target_commitish='35e15deebadc136b9ad76ed51be3d407c6d2afa2' published_at='2027-01-01T01:00:42Z' (expect prerelease=true, draft=false, tag=ps4-fake-pkg-v2.1, target=35e15deebadc136b9ad76ed51be3d407c6d2afa2, published)"
+    },
+    {
+      "id": "a02_release_asset_set",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "release JSON assets=8 local files=8 missing=[] extra=[] expected_set_match=True"
+    },
+    {
+      "id": "a03_release_assets_sha_match_github_digest",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "all assets match GitHub digest"
+    },
+    {
+      "id": "a04_release_assets_sizes_match_github",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "all asset sizes match GitHub metadata"
+    },
+    {
+      "id": "a05_pinned_release_assets",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "8/8 pinned assets match"
+    },
+    {
+      "id": "a06_package_report_sha_self",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "package-report sha=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 expected=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+    },
+    {
+      "id": "a07_sha256sums_pkg_pin",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "pkg_pinned=True full_package_comment=1 single_file_comment=1 bad_lines=[]"
+    },
+    {
+      "id": "a08_sha256sums_local_entries",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "entries=5 mismatches=[] missing_files=[] required_missing=[]"
+    },
+    {
+      "id": "a09_release_manifest_valid",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "schema=dg.ps4-release-single/1 package=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg/2784952320/c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 files=['build-info.txt', 'package-report.json', 'reproduce.sh'] parts_present=False"
+    },
+    {
+      "id": "a10_release_manifest_files_match_actual",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "all manifest-listed files match actual bytes/sha"
+    },
+    {
+      "id": "a11_final_delivery_identity",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "all final_delivery identity fields match"
+    },
+    {
+      "id": "a12_final_delivery_mirrors_supersession",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "mirrors=['https://gofile.io/d/bIQhZEZ8', 'https://gofile.io/d/shdjU7So'] supersedes={'tag': 'ps4-fake-pkg-v2.0', 'sha256': '9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866'}"
+    },
+    {
+      "id": "a13_build_info_identity",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "all build-info fields match"
+    },
+    {
+      "id": "a14_build_info_pkg_report_sha_key",
+      "group": "release_metadata_integrity",
+      "ok": false,
+      "severity": "warn",
+      "detail": "build-info pkg_report_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 vs package-report.json sha=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 (key currently carries PKG sha c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755; key misnomer, non-blocking)"
+    },
+    {
+      "id": "a15_metadata_cross_consistency",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "final_delivery / package-report / build-info agree on pkg+ELF+eboot+extras+report sha"
+    },
+    {
+      "id": "a16_reproduce_script_pins",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "repo_commit=5ad3c14af19980e608cbaf7f840f82773c52d967 split=0 mode=('full', '0') external_a30_refs=636 extra_inputs=313"
+    },
+    {
+      "id": "a17_tag_committed_raw_assets_match",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "5/5 raw release assets byte-identical to tag blobs"
+    },
+    {
+      "id": "a18_tag_committed_json_assets_semantically_equal",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "final_delivery.json: raw_equal=False release_size=2383 tag_blob_size=2331; live_release_verification_v21.json: raw_equal=False release_size=14826 tag_blob_size=14358; verify_p30_release_v21_artifact.json: raw_equal=False release_size=38239 tag_blob_size=37201"
+    },
+    {
+      "id": "a19_attached_p30_artifact_verifier_claim",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "verdict=PASS ok=True mode=release counts={'failed': 0, 'passed': 160, 'total': 160} errors=0"
+    },
+    {
+      "id": "a20_attached_live_download_verifier_claim",
+      "group": "release_metadata_integrity",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "verdict=PASS checks=64/64 sha=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 bytes=2784952320 md5=2ff15c6578807a96f54cb398f18ca41a mode=final"
+    },
+    {
+      "id": "b01_package_report_identity",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "schema=dg.ps4-package-report/1 status=ok mode=full dry_run=False pkg=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755/2784952320 elf=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7/8561560 eboot=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70/6904240"
+    },
+    {
+      "id": "b02_staging_counts",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "extras=321/321 files=423/423 assets=96/96 extra_bytes=191388946 total_bytes=2762861862"
+    },
+    {
+      "id": "b03_pkg_validate_listentries_extract",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "pkg_validate ok=28 fail=0 listentries=14 extract checked=421 matched=421 mismatches=0 reference_verified=True budget_compliant=True"
+    },
+    {
+      "id": "b04_bundle_identity_and_budget",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "manifest=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953 packs=10 entries=2681 loose=85 verified=85 total=2563189791 budget_ok=True ref=bundle-uniform720-v2/True"
+    },
+    {
+      "id": "b05_boot_pin_blueprint_probe_json",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "analysis/gameplay/blueprint_probe.json: sha=f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9 bytes=119926 expected=f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9/119926; in_files=True"
+    },
+    {
+      "id": "b06_boot_pin_title_json",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "analysis/gameplay/extracted/event_scripts/title.json: sha=f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d bytes=8457 expected=f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d/8457; in_files=True"
+    },
+    {
+      "id": "b07_boot_pin_video_inventory_json",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "analysis/video/video_inventory.json: sha=a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 bytes=491557 expected=a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817/491557; in_files=True"
+    },
+    {
+      "id": "b08_uniform720_manifest_3paths",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "3 paths with sha=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f bytes=292017"
+    },
+    {
+      "id": "b09_stale_action_policy_manifest_absent",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "raw occurrences of 1df0c144=0 stale_sha_count=0 entries=[]"
+    },
+    {
+      "id": "b10_shader_binaries_7_pinned",
+      "group": "package_payload_crash_fix",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "extras shader entries=7 files shader entries=7 all_pinned_match=True"
+    },
+    {
+      "id": "c01_tag_commit_resolves",
+      "group": "provenance_tag_vs_source",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "tag ps4-fake-pkg-v2.1 type=commit commit=35e15deebadc136b9ad76ed51be3d407c6d2afa2 expected=35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+    },
+    {
+      "id": "c02_declared_source_commit_exists",
+      "group": "provenance_tag_vs_source",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "declared source_commit 5ad3c14af19980e608cbaf7f840f82773c52d967 present=True"
+    },
+    {
+      "id": "c03_declared_source_is_ancestor_of_tag",
+      "group": "provenance_tag_vs_source",
+      "ok": false,
+      "severity": "blocker",
+      "detail": "is_ancestor(5ad3c14a, tag 35e15dee)=False merge_base=a8fc9f2a99a2"
+    },
+    {
+      "id": "c04_tag_src_tree_equals_declared_source",
+      "group": "provenance_tag_vs_source",
+      "ok": false,
+      "severity": "blocker",
+      "detail": "tag src tree=67d2a5020355fb3ccc97cb1746e9c4da537937e4 declared source src tree=53332a9c6d1301bb21cdf30ecb58964aaa1a188d diff=294 files changed, 3604 insertions(+), 79952 deletions(-)"
+    },
+    {
+      "id": "c05_tag_tree_has_p93_report_and_final_delivery",
+      "group": "provenance_tag_vs_source",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "p93_report=True final_delivery=True"
+    },
+    {
+      "id": "c06_tag_tree_has_wave5_gate_and_p87_p95_files",
+      "group": "provenance_tag_vs_source",
+      "ok": false,
+      "severity": "blocker",
+      "detail": "missing at tag: ['tools/ps4/release_gate/release_gate.py', 'src/gameplay/fam_rules.cpp', 'src/runtime/runtime_engine.cpp', 'reports/tasks/p87.md', 'reports/tasks/p95.md']"
+    },
+    {
+      "id": "c07_declared_source_has_p93_single_file_verifier_and_delivery",
+      "group": "provenance_tag_vs_source",
+      "ok": false,
+      "severity": "blocker",
+      "detail": "single_file_mode_in_verify_p30=False p93_final_delivery_present=False"
+    },
+    {
+      "id": "c08_tag_tree_self_contained_rebuild_inputs",
+      "group": "provenance_tag_vs_source",
+      "ok": false,
+      "severity": "blocker",
+      "detail": "tag reproduce.sh external a30 host refs=636 external extra-file inputs=313 (build inputs outside git: runtime_inputs + uniform720 manifest + shader dir)"
+    },
+    {
+      "id": "c09_tag_is_ancestor_of_p95_tip",
+      "group": "provenance_tag_vs_source",
+      "ok": false,
+      "severity": "blocker",
+      "detail": "is_ancestor(tag 35e15dee, p95 tip 4bf6eace)=False merge_base=a8fc9f2a99a2"
+    },
+    {
+      "id": "c10_p95_tip_contains_declared_source",
+      "group": "provenance_tag_vs_source",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "is_ancestor(source 5ad3c14a, p95 tip 4bf6eace)=True merge_base=5ad3c14af199"
+    },
+    {
+      "id": "c11_p95_tip_src_equals_declared_source",
+      "group": "provenance_tag_vs_source",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "p95 tip src tree=53332a9c6d1301bb21cdf30ecb58964aaa1a188d source src tree=53332a9c6d1301bb21cdf30ecb58964aaa1a188d"
+    },
+    {
+      "id": "c12_main_contains_release_or_source",
+      "group": "provenance_tag_vs_source",
+      "ok": false,
+      "severity": "blocker",
+      "detail": "main 71fa26fe: contains_tag=False contains_declared_source=False"
+    },
+    {
+      "id": "c13_p93_tip_contains_tag",
+      "group": "provenance_tag_vs_source",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "is_ancestor(tag 35e15dee, p93 tip d8d0a25f)=True"
+    },
+    {
+      "id": "d01_body_discloses_console_pending",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "release body discloses PS4 console/hardware verification is PENDING"
+    },
+    {
+      "id": "d02_body_discloses_openh264_off",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "release body discloses OpenH264 OFF / null decode hook"
+    },
+    {
+      "id": "d03_body_discloses_p16_absent",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "release body discloses p16 delta not in 5ad3c14a"
+    },
+    {
+      "id": "d04_body_discloses_stale_repo_manifest",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "release body discloses tracked repo default manifest 1df0c144 is stale vs package 370f53cf"
+    },
+    {
+      "id": "d05_body_no_false_release_or_console_claims",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "no RELEASE_READY/console-verified overclaim in release body"
+    },
+    {
+      "id": "d06_body_retires_interim_package",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "release body names interim package 6c411665 as retired/crash package"
+    },
+    {
+      "id": "d07_tag_p93_report_discloses_residual_gaps",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "HTTP-residual-gaps OpenH264=True p16=True console_pending=True stale_manifest=True"
+    },
+    {
+      "id": "d08_tag_p93_report_no_false_release_claims",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "no forbidden overclaims in tag p93 report"
+    },
+    {
+      "id": "d09_p95_report_declares_blocked_truthfully",
+      "group": "release_notes_truth",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "p95 report says BLOCKED (NOT RELEASE_READY) + 0/12 console PENDING"
+    },
+    {
+      "id": "e01_original_key_file_pins",
+      "group": "original_game_pins",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "original exe pin=(151393064, '9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082') expected=(151393064, '9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082'); original pak pin=(592471391, '5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb') expected=(592471391, '5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb')"
+    },
+    {
+      "id": "e02_boot_pins_match_original_derived_hashes",
+      "group": "original_game_pins",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "3 boot pins match original-derived pins f65d1295/f393fbe3/a706f8b9"
+    },
+    {
+      "id": "e03_uniform720_85_movies_match_original_derived_bytes",
+      "group": "original_game_pins",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "loose movie entries=85 loose_bytes=118386369 expected_output_bytes=118386369"
+    },
+    {
+      "id": "e04_tag_p93_report_states_original_media_compare",
+      "group": "original_game_pins",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "tag p93 report records original media compare: 85/85 uniform720 1280x720, input 484,012,981 B, output 118,386,369 B, pack_digest a670e088, source_manifest 5a3c8e2b"
+    },
+    {
+      "id": "e05_tag_committed_boot_slice_positive_and_negative_controls",
+      "group": "original_game_pins",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "closure_a44 passed=True 50/50; negctl passed=False 14/20 error=boot slice failed: AssetMissing: missing asset: Boot.umap: AssetMissing: missing asset: Bo"
+    },
+    {
+      "id": "f01_tag_signoff_table_truthful_pending",
+      "group": "console_verification",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "tag signoff rows=12 statuses={'PENDING': 12}"
+    },
+    {
+      "id": "f01_p95_tip_signoff_table_truthful_pending",
+      "group": "console_verification",
+      "ok": true,
+      "severity": "blocker",
+      "detail": "p95_tip signoff rows=12 statuses={'PENDING': 12}"
+    },
+    {
+      "id": "f02_ps4_console_evidence_run_present",
+      "group": "console_verification",
+      "ok": false,
+      "severity": "blocker",
+      "detail": "no committed PS4 device run evidence directory found at tag/p95 tip (0/12 console gates PENDING)"
+    }
+  ]
+}

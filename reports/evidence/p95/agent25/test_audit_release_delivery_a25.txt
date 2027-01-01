@@ -1,0 +1,11 @@
+test_empty_release_dir_fails_closed (tools.ps4.p95.agent25.test_audit_release_delivery_a25.TestAuditFailClosed.test_empty_release_dir_fails_closed)
+No release assets => INCONSISTENT_OR_FALSE (exit 3), never PASS. ... ok
+test_non_git_repo_fails_provenance (tools.ps4.p95.agent25.test_audit_release_delivery_a25.TestAuditFailClosed.test_non_git_repo_fails_provenance) ... ok
+test_real_release_is_truthful_blocked (tools.ps4.p95.agent25.test_audit_release_delivery_a25.TestAuditRealRelease.test_real_release_is_truthful_blocked) ... ok
+test_tampered_build_info_detected (tools.ps4.p95.agent25.test_audit_release_delivery_a25.TestAuditRealRelease.test_tampered_build_info_detected) ... ok
+test_tampered_package_report_payload_detected (tools.ps4.p95.agent25.test_audit_release_delivery_a25.TestAuditRealRelease.test_tampered_package_report_payload_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.613s
+
+OK

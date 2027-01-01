@@ -1,0 +1,3 @@
+# Archived refreshed evidence bundle must stay byte-identical to the run that produced it
+# (evidence_manifest.json pins raw sha256 of CRLF-generating tool outputs).
+refreshed_final/** -text !eol
