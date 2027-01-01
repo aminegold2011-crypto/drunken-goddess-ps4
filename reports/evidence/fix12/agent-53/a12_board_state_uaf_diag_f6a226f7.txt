@@ -1,0 +1,60 @@
+DIAG(runner alive) CS_Battle_Win found=1 finished=1 faulted=0 events=59 tilt_board=1 remove_all_glasses=1
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:301: count_event_kind(*run.execution, "tilt_board") == 1 (got 0 vs 1)
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:302: count_event_kind(*run.execution, "remove_all_glasses") == 1 (got 0 vs 1)
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:305: reset_event != nullptr
+DIAG(runner alive) CS_Battle_Win found=1 finished=1 faulted=0 events=63 tilt_board=2 remove_all_glasses=1
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:328: count_event_kind(*run.execution, "tilt_board") == 2 (got 0 vs 2)
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:333: tilt_event != nullptr
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:334: reset_event != nullptr
+DIAG(runner alive) CS_EVENT_010_00 found=1 finished=1 faulted=0 events=42 tilt_board=1 remove_all_glasses=1
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:370: count_event_kind(*run.execution, "tilt_board") == 1 (got 0 vs 1)
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:373: reset_event != nullptr
+DIAG(runner alive) CS_EVENT_010_00 found=1 finished=1 faulted=0 events=44 tilt_board=2 remove_all_glasses=1
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:394: count_event_kind(*run.execution, "tilt_board") == 2 (got 0 vs 2)
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:399: tilt_event != nullptr
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:400: reset_event != nullptr
+DIAG(runner alive) CS_EVENT_110_00 found=1 finished=1 faulted=0 events=21 tilt_board=0 remove_all_glasses=0
+DIAG(runner alive) CS_EVENT_110_00 found=1 finished=1 faulted=0 events=30 tilt_board=1 remove_all_glasses=0
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:453: count_event_kind(*run.execution, "tilt_board") == 1 (got 0 vs 1)
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:456: tilt_event != nullptr
+DIAG(runner alive) CS_Battle_Draw found=1 finished=1 faulted=0 events=32 tilt_board=0 remove_all_glasses=1
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:477: count_event_kind(*run.execution, "remove_all_glasses") == 1 (got 0 vs 1)
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:480: remove_event != nullptr
+DIAG(runner alive) CS_Battle_Lose found=1 finished=1 faulted=0 events=16 tilt_board=0 remove_all_glasses=1
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:494: count_event_kind(*run.execution, "remove_all_glasses") == 1 (got 0 vs 1)
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:497: remove_event != nullptr
+DIAG(runner alive) CS_Battle_Start found=1 finished=1 faulted=0 events=11 tilt_board=0 remove_all_glasses=0
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:555: event != nullptr
+DIAG(runner alive) CS_EVENT_000_01 found=1 finished=1 faulted=0 events=140 tilt_board=0 remove_all_glasses=1
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:578: hide != nullptr
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:579: show != nullptr
+DIAG(runner alive) CS_EVENT_020_00 found=1 finished=1 faulted=0 events=80 tilt_board=0 remove_all_glasses=0
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:601: hide != nullptr
+DIAG(runner alive) CS_EVENT_END08_00 found=1 finished=1 faulted=0 events=74 tilt_board=0 remove_all_glasses=0
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:623: show != nullptr
+    FAIL C:\dgps4-a53\work\a53\wt_owner\tests\gameplay\test_fix12_agent12_board_state.cpp:624: hide != nullptr
+Running 6 dg_fix12_agent12_board_state_tests tests
+[ RUN  ] fix12_a12_board_tilt_and_reset_state_machine
+[  OK  ] fix12_a12_board_tilt_and_reset_state_machine
+[ RUN  ] fix12_a12_cs_battle_win_tilt_board_state
+[ FAIL ] fix12_a12_cs_battle_win_tilt_board_state (6 failed checks)
+[ RUN  ] fix12_a12_cs_event_010_00_tilt_board_state
+[ FAIL ] fix12_a12_cs_event_010_00_tilt_board_state (5 failed checks)
+[ RUN  ] fix12_a12_overkill_event_110_and_draw_lose_board_commands
+[ FAIL ] fix12_a12_overkill_event_110_and_draw_lose_board_commands (6 failed checks)
+[ RUN  ] fix12_a12_board_show_hide_visibility_state
+[ FAIL ] fix12_a12_board_show_hide_visibility_state (6 failed checks)
+[ RUN  ] fix12_a12_full_round_board_state_matches_routed_events
+  board event: script=CS_EVENT_000_00 export=11 kind=hide_board speed_key=0 speed=1.000
+  board event: script=CS_EVENT_000_00 export=28 kind=hide_board speed_key=1 speed=10.000
+  board event: script=CS_EVENT_000_00 export=53 kind=remove_all_glasses
+  board event: script=CS_EVENT_000_00 export=64 kind=show_board speed_key=0 speed=1.000
+  board event: script=CS_Battle_Start export=4 kind=show_board speed_key=0 speed=1.000
+  board event: script=CS_EVENT_010_00 export=22 kind=remove_all_glasses
+  board event: script=CS_EVENT_010_00 export=32 kind=tilt_board reset_key=0 reset=0
+  board event: script=CS_EVENT_010_00 export=31 kind=tilt_board reset_key=1 reset=1
+  board event: script=CS_Battle_Lose export=16 kind=remove_all_glasses
+  board event: script=CS_EVENT_020_00 export=15 kind=hide_board speed_key=0 speed=1.000
+board state full round: executions=56 tilt_events=2 tilt_cmds=1 baseline_saves=1 reset_cmds=1 restored=1 noops=0 baseline_saved=0 tilted=0 remove_all_glasses=3 show_board=2 hide_board=3 visible=0 last_show_speed=1.000 last_hide_speed=1.000
+[  OK  ] fix12_a12_full_round_board_state_matches_routed_events
+Summary: 2/6 tests passed, 23 failed checks
