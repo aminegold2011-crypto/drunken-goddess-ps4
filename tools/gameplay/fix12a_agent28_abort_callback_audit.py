@@ -467,10 +467,18 @@ def main() -> int:
     check("gameover_call_found", r is not None, detail)
     if r is not None:
         a = r["args"]
-        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
-              a[4] == "on_done")
+        # fix12b (a21) made OnFailed explicit (6-arg run_script with a[5] =
+        # on_failed) while keeping the same shared @508 handler on_done for
+        # OnCompleted/OnAborted/OnFailed (Kismet @279/@343/@407 -> @508).
+        # Accept the legacy 5-arg form and the explicit 6-arg form.
+        ok5 = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
+               a[4] == "on_done")
+        ok6 = (len(a) == 6 and a[1] == "true" and a[2] == "on_done" and
+               a[4] == "on_done" and a[5] == "on_done")
+        ok = ok5 or ok6
+        failed_detail = a[5] if len(a) > 5 else "(same as complete)"
         check("gameover_callbacks_shared_completion", ok,
-              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
+              f"complete={a[2]} aborted={a[4]} failed={failed_detail} (Kismet all callbacks -> @508)")
         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
         check("gameover_completion_real_work",
               pos >= 0 and "run_completion(" in body,

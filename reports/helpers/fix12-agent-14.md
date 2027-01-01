@@ -270,3 +270,141 @@ capstone was pip-installed for the independent exe audit.
 4. Console/PS4 hardware parity and live original-runtime capture remain
    BLOCKED (`B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`, `B_RETRY_OPTION_BYTES`); no
    console PASS is claimed by this report.
+
+---
+
+# fix12 — helper agent-14: independent verification of final owner tree `af2ddd78` + stale a28 audit fix
+
+## Summary
+
+Independent helper verification of owner final tree `origin/agent-20/fix12` @
+`af2ddd78` (source tree `5cb71c28`, verified content `628b8e40`) on a fresh
+worktree `C:\dgps4-a14\work\wt_fix12_a14` and fresh Release Ninja build
+`C:\dgps4-a14\work\build_fix12_a14` (MinGW g++ 14.2.0, CMake 3.31.6, Python
+3.12.10), with the original shipping exe at `C:\dgps4-cache\original`
+(sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`).
+
+Baseline `af2ddd78` reproduces the owner's host claims on this RDP: build
+673/673 OK, ctest **205/205**, session **69/69**, pin audit **PASS 40/0**,
+p20 fresh playthrough **770 records / 768 body / 106,429 B / sha256
+`a079ce1b...`** x2 byte-identical, par03 boundary 171/171 + 7/7, par03
+independent exe audit 216/216, p20 scoring audit 79/79, a9 26/26, a52 42/42,
+a53 36/36, a56 26/26, a6 93/93, a19 7/0, spec 81+7, condition 11+7, a57 PASS.
+
+Not a rubber stamp — findings on `af2ddd78`:
+
+1. **Stale a28 abort audit check on final tree** — `tools/gameplay/fix12a_agent28_abort_callback_audit.py`
+   failed **44/45** on `af2ddd78`: `gameover_callbacks_shared_completion`
+   expected the old 5-arg `run_script("CS_Battle_GameOver", ...)` while the
+   merged fix12b F5 path is the 6-arg form with explicit `OnFailed=on_done`
+   (all three original Kismet callbacks converge on shared block `@508`, so
+   passing `on_done` for `OnCompleted`/`OnAborted`/`OnFailed` is semantically
+   correct). Fixed on this helper branch (accept 5-arg legacy or 6-arg with
+   `a[2]==a[4]==a[5]=="on_done"`, detail prints failed callback) → **45/45**.
+2. **IsFamOverkill player-busted `+0x120` gate still OPEN on `af2ddd78`** —
+   agent-16's audit (from `1a51af47`) on `af2ddd78`: **26 passed / 14 failed**.
+   `src/gameplay/scoring.cpp:1887` and `:2152` still hardcode
+   `status_obj["byte_0x120"]=0`; original `IsFamOverkill 0x144df26b0` checks
+   `cmp byte ptr [rdx+0x120],0` and `CalcVictoryCoinReward 0x144ded2b0` uses
+   it. A BustBoth/T27 simultaneous player+Fam bust with Fam excess >= margin
+   still over-awards `+5*excess` and `ShowOverkillBonus` vs original. The
+   `reports/tasks/fix12.md` F2 "FIXED" row is therefore not true on
+   `af2ddd78` for this sub-item. Fix commits available from helpers:
+   agent-16 `1a51af47` (fix12a) / `1dda000e` (re-based on `af2ddd78`) or
+   agent-21 `9480e9de` (single commit on `af2ddd78`, reported by a31).
+3. **Missing agent-14 fix12a commit `5c0b84ec`** (pushed after owner's tree):
+   checked `search_runtime->persist()` result in `launch_gameplay` (no false
+   `gameplay_progress_written_back=true` on save failure) and signed-int32
+   ending-token round-trip/dedupe in `SearchRuntime`; a52 audit updated to
+   require the checked persist call. Details/regressions:
+   `reports/helpers/fix12a-agent-14.md` on `agent-14/help-fix12a`.
+4. **Combined local tree green** — `af2ddd78` + agent-14 `5c0b84ec` diff +
+   agent-16 `1a51af47` diff (only `tests/gameplay/test_scoring.cpp` tail
+   context conflict; kept both tests by appending the a16 `DG_TEST` before
+   `int main`) + a28 audit fix: incremental build OK, ctest **205/205**,
+   session **70/70**, bridge test all passed, scoring 19/19, a16 audit
+   **40/40**, a52 updated **42/42**, a28 **45/45**, a19 PASS (7/0), a6 93/93,
+   pin audit **PASS 40/0**, a9 26/26. Source changes were then reverted from
+   the helper worktree; only the audit fix + report/evidence are committed.
+5. **Environment note** — bare Python without `capstone` fails
+   `tests/parity/test_fix12_agent40_retry_writers_probe.py`
+   (`test_full_exe_check_when_original_available`, writer_scan SKIPPED) and
+   `par03_independent_exe_audit.py` ("No module named 'capstone'"); after
+   `pip install capstone pefile` (capstone 5.0.7, pefile 2024.8.26) the probe
+   test class is 10/10 OK and par03 independent exe audit is 216/216 PASS.
+   Full parity suite rerun with capstone recorded in evidence.
+
+## Changes
+
+Branch `agent-14/help-fix12` @ `af2ddd78` + this helper commit:
+
+- `tools/gameplay/fix12a_agent28_abort_callback_audit.py` — GameOver shared
+  callback check accepts legacy 5-arg or explicit 6-arg `on_failed=on_done`
+  form; prints failed callback. `af2ddd78` pre-fix 44/45 → 45/45.
+- `reports/evidence/fix12/agent-14/` — baseline audit JSON/text outputs,
+  ctest/session logs, fresh playthrough outputs, a28 pre/post-fix JSON,
+  a16 audit on `af2ddd78`, combined-tree logs/audits, `audit_summary.txt`.
+- `reports/helpers/fix12-agent-14.md` — this report.
+
+No product source changes are committed on this helper branch (already
+delivered separately as `5c0b84ec` on `agent-14/help-fix12a` for fix12a).
+
+## Verification
+
+```powershell
+# Fresh worktree/build of af2ddd78
+cmake -S work\wt_fix12_a14 -B work\build_fix12_a14 -G Ninja -DCMAKE_BUILD_TYPE=Release ...
+ninja -C work\build_fix12_a14            # 673/673, exit 0
+ctest --test-dir work\build_fix12_a14 --output-on-failure -j 4   # 205/205, exit 0
+work\build_fix12_a14\bin\dg_gameplay_session_tests.exe          # 69/69
+work\build_fix12_a14\bin\dg_playthrough.exe ... x2              # 770 rec, 106429 B,
+  # sha256 a079ce1b... identical=True, final_tick 2795, final_screen load
+python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir ...  # PASS 40/0
+python tools\parity\fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir ... # 26/26
+python tools\parity\fix12a_agent52_polarity_bridge_audit.py --repo-root . --original-root C:\dgps4-cache\original # 42/42
+python tools\parity\fix12_agent53_f2_markfamwon_polarity_audit.py --repo . --exe <orig.exe> # 36/36
+python tools\gameplay\fix12a_agent56_restart_audit.py --exe <orig.exe> --repo . --json # 26/26
+python tools\parity\fix12_script_command_spec.py --repo . --exe <orig.exe> --quiet # 81+7 PASS
+python tools\parity\fix12_condition_default_probe.py --repo . --exe <orig.exe> --json-out ... # 11+7 PASS
+python tools\parity\fix12_agent6_coin_flow_order_audit.py --repo . --quiet --json ... # 93/93
+python tools\parity\fix12a_agent19_result_command_audit.py --repo . --json-out ... # 7/0 hash 84d8b725fc947348
+python tools\parity\fix12_agent57_overkill_branch_audit.py --json-out ... # PASS
+python tools\parity\par03_boundary_audit.py ... # 171/171 + 7/7 BOUNDARY_PASS
+python tools\parity\par03_independent_exe_audit.py --exe <orig.exe> --candidate-root . --data-dir analysis\gameplay\extracted\data # 216/216 PASS
+python tools\parity\p20_trace_tool.py validate / check-golden # PASS a079ce1b...
+python tools\parity\p20_agent47_scoring_flow_audit.py --trace analysis\parity\p20_full_playthrough.trace.jsonl # 79/79
+python tools\gameplay\fix12a_agent28_abort_callback_audit.py --json ... # pre-fix 44/45 exit 1 -> post-fix 45/45 exit 0
+python <a16 audit from 1a51af47> --exe <orig.exe> --repo . --json # af2ddd78 26/40 failed=14
+python -m unittest discover -s tests\parity -p "test_*.py" # bare: 407 ran, 1 env failure (capstone); after pip install capstone: a40 probe class 10/10 OK, full rerun in evidence
+
+# Combined local test (af2ddd78 + 5c0b84ec diff + 1a51af47 diff w/ test_scoring union + a28 audit fix)
+ninja -C work\build_fix12_a14           # 81 targets, exit 0
+ctest --test-dir work\build_fix12_a14 --output-on-failure -j 4  # 205/205
+dg_gameplay_session_tests.exe           # 70/70
+dg_fix12_agent9_saved_progress_bridge_tests.exe                 # all passed
+dg_scoring_tests.exe                    # 19/19
+a16 audit 40/40; a52 updated 42/42; a28 45/45; a19 PASS; a6 93/93; pin PASS 40/0; a9 26/26
+```
+
+Evidence: `reports/evidence/fix12/agent-14/` (`audit_summary.txt`, logs/JSON
+listed above). Console/live original runtime capture remains BLOCKED (no
+hardware on this RDP).
+
+## Handoff / Next steps
+
+- Owner agent-20 before `done/fix12`:
+  1. Cherry-pick the a28 audit fix from this branch (same fix independently
+     delivered by a33 `433895ca` and a6 `6c9f9af7`; take one).
+  2. Integrate the IsFamOverkill `+0x120` gate: agent-16 `1dda000e` (or
+     `1a51af47` resolved as above) or agent-21 `9480e9de` (clean on
+     `af2ddd78`); combined with agent-14 `5c0b84ec` this gives ctest 205/205,
+     session 70/70, a16 audit 40/40, a52 42/42, a28 45/45, pins 40/0.
+  3. Include `5c0b84ec` + updated `fix12a_agent52_polarity_bridge_audit.py`
+     from `agent-14/help-fix12a` (persist-failure truthfulness + int32 ending
+     token round-trip) and refresh `reports/tasks/fix12.md` F2 status/evidence
+     accordingly.
+  4. Consider merging fix12b tip `2d999c83` guard/corrected report (a6/a33
+     reported missing; non-behavioral).
+- Re-run helper verification on the new final SHA after those merges;
+  `fix12a` helper work is complete (`agent-14/help-fix12a` @ `f0c19d23`,
+  helper-done recorded).

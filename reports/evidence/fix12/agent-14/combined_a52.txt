@@ -1,0 +1,43 @@
+[PASS] exe.present: original shipping exe read
+[PASS] exe.sha256: shipping exe sha256 pinned
+[PASS] exe.table_entry_markfamwon: exec table entry 101 = MarkFamWon -> thunk 0x144d248f0
+[PASS] exe.thunk_calls_impl: thunk 0x144d248f0 callq rel32 resolves to impl 0x144e0d530
+[PASS] exe.thunk_stores_return_bool: movb %al,(%rbx) after call returns MarkFamWon bool
+[PASS] exe.impl.load_save_ptr: movq 0x3d8(%rcx),%rbx (load save data ptr) @ 0x144e0d53a
+[PASS] exe.impl.cmp_bfamwon: cmpb $0x0,0x1b8(%rbx) (test bFamWon) @ 0x144e0d5d2
+[PASS] exe.impl.je_set_path: je 0x144e0d5e8 (not set -> set path) @ 0x144e0d5d9
+[PASS] exe.impl.already_set_returns_false: xor al,al (already set -> return false) @ 0x144e0d5db
+[PASS] exe.impl.already_set_ret: retq after xor al,al @ 0x144e0d5e7
+[PASS] exe.impl.newly_sets_bfamwon: movb $0x1,0x1b8(%rbx) (set bFamWon) @ 0x144e0d5e8
+[PASS] exe.impl.jne_return_true: jne 0x144e0d615 (return true after set/broadcast) @ 0x144e0d5f6
+[PASS] exe.impl.newly_returns_true: movb $0x1,%al (newly set -> return true) @ 0x144e0d61a
+[PASS] exe.impl.ret_true: retq after mov al,1 @ 0x144e0d621
+[PASS] exe.reset.xor_esi: xorl %esi,%esi (reset zero value) @ 0x144e10700
+[PASS] exe.reset.clears_bfamwon: movb %sil,0x1b8(%rdi) (bFamWon = 0) @ 0x144e1075a
+[PASS] exe.impl.branch_targets: je -> 0x144e0d5e8 (set path), jne -> 0x144e0d615 (true return)
+[PASS] exe.reset_fn: ResetOrTransitionCore impl VA 0x144e106f0 maps to file bytes
+[PASS] kismet.provenance_matches_a53: state_probe excerpt source blob matches a53 polarity audit provenance
+[PASS] kismet.4349_markfamwon_into_return_var: @4349 calls MarkFamWon into CallFunc_MarkFamWon_ReturnValue
+[PASS] kismet.4391_temp_bool_gets_return: @4391 Temp_bool_Variable = MarkFamWon return
+[PASS] kismet.4410_var1_event010: @4410 Temp_object_Variable_1 = CS_EVENT_010_00
+[PASS] kismet.4429_var2_battlewin: @4429 Temp_object_Variable_2 = CS_Battle_Win
+[PASS] kismet.4546_switch_true_event010_false_battlewin: @4546 SwitchValue(Temp_bool_Variable): true->CS_EVENT_010_00, false->CS_Battle_Win, RunScriptAsync
+[PASS] kismet.recover_gate_default_skips_coinflip: @6117 JumpIfNot bIsRecoverCoinFlip -> @6168 Bust (Start CoinFlip @6153 opt-in only)
+[PASS] kismet.a53_evidence_consistent: a53 polarity audit evidence: 36/36 checks pass, mapping true->CS_EVENT_010_00 false->CS_Battle_Win
+[PASS] port.bustbartender_block_found: BustBartenderState::on_enter body extracted
+[PASS] port.single_markfamwon_call_assigned_to_bool: exactly one MarkFamWon call sampled once into a named bool
+[PASS] port.selector_newly_won_true_cs_event_010_00: script_id = mark_fam_won_result ? CS_EVENT_010_00 : CS_Battle_Win; trace records MarkFamWon=<mark_fam_won_result> -> <script>
+[PASS] port.no_inverted_selector: no already-won / negated selector maps to CS_Battle_Win on MarkFamWon true
+[PASS] port.recover_gate_before_mark_path: bIsRecoverCoinFlip opt-in Start CoinFlip branch precedes MarkFamWon; default path creates no WB_CoinFlip
+[PASS] port.out_coin_ui_sink: HideCoinUI decoded command reaches out_coin_ui(WB_MainGame) sink
+[PASS] bridge.restore_impl_semantics: MemoryProgressService::restore_saved_progress sets fam_won and dedup-appends endings
+[PASS] bridge.reset_clears_fam_won_keeps_endings: ResetProgressForNewGame / StartNewGameWithDifficulty clear fam_won only (endings persist)
+[PASS] bridge.search_apply_round_progress_semantics: SearchRuntime::apply_round_progress_to_saved_profile writes fam_won both ways + appends endings
+[PASS] bridge.search_reset_helper: SearchRuntime::reset_saved_fam_won_for_new_game clears only has_won_against_fam
+[PASS] bridge.header_contract: saved_progress_bridge.h provides BCS/Profile mappers + restore_saved_progress
+[PASS] bridge.runtime_newgame_resets_before_save: begin_new_game resets saved fam_won before persistence->save_profile
+[PASS] bridge.runtime_launch_seeds_progress: launch_gameplay seeds MemoryProgressService from saved profile before run_full_round_scenario
+[PASS] bridge.runtime_round_writeback_persists: launch_gameplay writes round fam_won/endings back to SearchRuntime, syncs story_state, persists profile (checked result)
+[PASS] bridge.status_fields: RuntimeEngineStatus exposes seeded + persisted bridge fields
+[PASS] bridge.test_pins_bridge_and_writeback: bridge regression test pins polarity, GVAS roundtrip, engine seeding/reset + post-round write-back
+fix12a-agent52-polarity-bridge: checked=42 passed=42 failed=0 -> PASS

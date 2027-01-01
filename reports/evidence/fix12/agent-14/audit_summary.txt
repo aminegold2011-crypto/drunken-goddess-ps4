@@ -1,0 +1,102 @@
+fix12 helper agent-14 independent verification evidence
+======================================================
+Owner tree verified: origin/agent-20/fix12 @ af2ddd78 (report commit)
+Source tree: 5cb71c28 (content of 628b8e40 + fix12a report/evidence; diff
+628b8e40..5cb71c28 = reports/tasks/fix12a.md + 3 agent-25 evidence files only;
+diff 5cb71c28..af2ddd78 = reports/tasks/fix12.md only)
+Fresh worktree: C:\dgps4-a14\work\wt_fix12_a14 (branch agent-14/help-fix12)
+Fresh Release build dir: C:\dgps4-a14\work\build_fix12_a14
+(MinGW g++ 14.2.0 / CMake 3.31.6 / Ninja / Python 3.12.10)
+Original exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+Original exe sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+
+1. BASELINE af2ddd78 (fresh worktree + fresh build)
+   cmake configure: exit 0; ninja: 673/673 targets, BUILD_EXIT=0
+   ctest --test-dir work\build_fix12_a14 --output-on-failure -j 4:
+     exit 0, 100% tests passed, 0 failed out of 205 (33.81 s)
+   dg_gameplay_session_tests.exe: exit 0, 69/69 tests passed
+   fix12_pin_consistency_audit.py --repo-root . --build-dir ...:
+     exit 0, verdict=PASS, 40 pins checked, 0 stale/missing, 3 artifacts OK
+     r15 598/153/84d8b725fc947348 (sha256 4417b1ab...), seed12345
+     598/e8295db5d337a882, p20 770/768/106429/a079ce1b... final_tick 2795
+   fix12_agent9_save_load_f2_f7_audit.py --build-dir ...:
+     exit 0, pass=1 checks=26/26 skipped=0 errors=0
+   fresh dg_playthrough.exe x2 (out work\a14_fix12_audit\pt1/pt2):
+     both ok=1 records=770 body_records=768 final_tick=2795
+     final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+     106429 bytes, byte-identical (identical=True)
+   p20_trace_tool validate: PASS (sha256 a079ce1b..., 770 records)
+   p20_trace_tool check-golden: PASS (sha256 a079ce1b..., golden 2624 B)
+   p20_agent47_scoring_flow_audit.py: 79/79 PASS
+   par03_boundary_audit.py: boundary 171/171, 7/7 defect probes, BOUNDARY_PASS
+   par03_independent_exe_audit.py: first run exit 2 "capstone not available";
+     after pip install capstone==5.0.7 pefile==2024.8.26 -> 216/216 PASS
+   fix12a_agent52_polarity_bridge_audit.py (pre-marge tree/tool): 42/42 PASS
+   fix12_agent53_f2_markfamwon_polarity_audit.py --exe: 36/36 PASS
+   fix12a_agent56_restart_audit.py --exe: 26/26 PASS
+   fix12_script_command_spec.py --exe: 81 script + 7 exe PASS
+   fix12_condition_default_probe.py --exe: 11 offline + 7 exe PASS
+   fix12_agent6_coin_flow_order_audit.py: 93/93 PASS
+   fix12a_agent19_result_command_audit.py: 1 run, 7 checks, 0 mismatches,
+     trace hash 84d8b725fc947348
+   fix12_agent57_overkill_branch_audit.py: PASS
+   parity unittests (bare host, no capstone): Ran 407, FAILED (failures=1,
+     skipped=4); only failure test_fix12_agent40_retry_writers_probe.
+     test_full_exe_check_when_original_available (writer_scan SKIPPED "No
+     module named 'capstone'"). After pip install capstone, that test class:
+     Ran 10 tests, OK.
+
+2. DEFECT FOUND ON af2ddd78 #1: a28 abort audit stale GameOver arg count
+   python tools\gameplay\fix12a_agent28_abort_callback_audit.py --json ...
+     af2ddd78 pre-fix: EXIT=1, 44/45 passed; FAIL
+     gameover_callbacks_shared_completion (expects len(args)==5).
+     Final tree after fix12b F5 calls
+     ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{},
+                    on_done, on_done) (6 args, explicit OnFailed=on_done;
+     original Kismet OnCompleted @279 / OnAborted @343 / OnFailed @407 all
+     converge on shared block @508, so passing on_done for all three is
+     semantically correct).
+   Evidence: a28.txt / a28.json (44/45 pre-fix).
+   Fix on helper branch: accept legacy 5-arg or explicit 6-arg with
+     a[2]==a[4]==a[5]=="on_done".
+   After fix: EXIT=0, 45/45 (a28_fixed.txt / a28_fixed.json).
+
+3. DEFECT FOUND ON af2ddd78 #2: IsFamOverkill player-busted (+0x120) gate absent
+   a16 audit (from agent-16 1a51af47) on af2ddd78:
+     passed=26 failed=14, EXIT=1 (a16_af2ddd78.json).
+   scoring.cpp:1887 and :2152 still hardcode status_obj["byte_0x120"]=0;
+   main_game_session.cpp evaluates overkill before player_busted; original
+   IsFamOverkill 0x144df26b0 checks cmp byte ptr [rdx+0x120],0 and rejects a
+   busted player; CalcVictoryCoinReward 0x144ded2b0 uses it. So a
+   BustBoth/T27 simultaneous player+fam bust with fam excess>=margin still
+   over-awards +5*excess + ShowOverkillBonus vs original. F2 disposition
+   "FIXED" in reports/tasks/fix12.md is therefore not true on af2ddd78 for
+   this sub-item.
+   agent-14 5c0b84ec (persist-failure truthfulness + int32 ending tokens) and
+   agent-16 1a51af47 are also NOT ancestors of af2ddd78.
+
+4. COMBINED TREE LOCAL TEST (not committed as product code by agent-14)
+   af2ddd78 + agent-14 5c0b84ec diff (applied cleanly) + agent-16 1a51af47
+   diff (applied cleanly except test_scoring.cpp tail context; both tests kept
+   by appending a16 DG_TEST before int main) + a28 audit fix:
+     incremental ninja 81 targets: BUILD_EXIT=0
+     ctest: 205/205 exit 0 (combined_ctest.txt)
+     dg_gameplay_session_tests: 70/70 (combined_session.txt)
+     dg_fix12_agent9_saved_progress_bridge_tests: all passed (combined_bridge.txt)
+     dg_scoring_tests: 19/19 (combined_scoring.txt)
+     a16 audit: 40/40 EXIT=0 (combined_a16.json)
+     a52 audit updated (checked persist): 42/42 PASS (combined_a52.*)
+     a28 audit fixed: 45/45 (combined_a28.*)
+     a19: PASS 7 checks 0 mismatches (combined_a19.txt)
+     a6: 93/93 PASS (combined_a6.txt)
+     pin audit: PASS 40/0 (combined_pin.*)
+     a9 audit: 26/26 (combined_a9.txt)
+   Source changes were then reverted from the helper worktree; only the a28
+   audit bugfix + report/evidence are committed on agent-14/help-fix12.
+
+5. ADDITIONAL CROSS-CHECK
+   fix12b tip 2d999c83 (check_duplicate_dg_tests.py + corrected fix12b.md) is
+   not in af2ddd78 (confirmed by tree file listing; other helpers a6/a33/a16
+   reported same).
+   Full parity unittest rerun with capstone installed: see
+   unittest_parity_capstone.txt appended after completion.
