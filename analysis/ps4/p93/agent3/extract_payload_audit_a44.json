@@ -1,0 +1,58 @@
+{
+ "schema": "dgps4.p93.agent3.extract_payload_audit/1",
+ "root": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+ "inventory_sha256": "2e3e77eecf7fb74bc1c19379f3b8ef916421273a4606812629e6c901b33591f8",
+ "inventory_files": 321,
+ "inventory_total_bytes": 191388946,
+ "extras_matched": 321,
+ "missing": [],
+ "missing_count": 0,
+ "bad_bytes": [],
+ "bad_sha": [],
+ "prepared_manifest_copies": [
+  {
+   "path": "analysis/video/prepared_movies_manifest.json",
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017,
+   "known_uniform720": true
+  },
+  {
+   "path": "assets/prepared_movies_manifest.json",
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017,
+   "known_uniform720": true
+  },
+  {
+   "path": "movies/prepared_movies_manifest.json",
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017,
+   "known_uniform720": true
+  }
+ ],
+ "prepared_manifests_identical": true,
+ "asset_info": {
+  "manifest_present": true,
+  "manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "manifest_bytes": 1131680,
+  "packs_checked": 10,
+  "packs_bad": [],
+  "loose_checked": 85,
+  "loose_bad": []
+ },
+ "eboot": {
+  "present": true,
+  "bytes": 6904240,
+  "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+ },
+ "movies_in_payload": {
+  "movies_extras_present": 85,
+  "assets_video_loose_present": 85
+ },
+ "extract_file_count": 422,
+ "extract_total_bytes": 2762823233,
+ "extract_top_level_sample": [
+  "eboot.bin"
+ ],
+ "passed": true,
+ "problems": []
+}

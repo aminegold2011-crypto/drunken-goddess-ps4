@@ -1,0 +1,759 @@
+{
+ "schema": "dgps4.p93.agent3.runtime_completeness_verifier/2",
+ "task": "p93",
+ "subtask": "P93-08",
+ "verifier_sha256": "da7364a3f976a8dd1f8785b9837c9e30f762d2e62c7f15d081ea4eb5cc3773c5",
+ "inventory_sha256": "2e3e77eecf7fb74bc1c19379f3b8ef916421273a4606812629e6c901b33591f8",
+ "inputs": {
+  "source_tree": "C:\\dgps4-a3\\work\\tree_src",
+  "asset_manifest": "C:\\dgps4-a3\\work\\incoming\\a30\\manifest.json",
+  "ui_texture_index": "C:\\dgps4-a3\\work\\tree_src\\analysis\\ui\\runtime\\ui_texture_index.json",
+  "uniform_manifest": {
+   "path": "C:\\dgps4-a3\\work\\final_inputs\\prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+   "file_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "sha256": "07cc762b27e2af416fc50018af7ebb0eeeba2fcda8d877301db543fccf805ad0",
+   "policy": "uniform720",
+   "generated_utc": "2026-12-31T23:57:58Z",
+   "wall_seconds": 14.341,
+   "videos": 85,
+   "problems": []
+  },
+  "reference_uniform_manifest": {
+   "path": "C:\\dgps4-a3\\work\\incoming\\a30\\prepared_movies_manifest.uniform720.json",
+   "file_sha256": "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9",
+   "sha256": "38902d34810d6de19014aab48aa638fc444698064f115314540b215903504b0b",
+   "policy": "uniform720",
+   "generated_utc": "2026-12-31T23:57:16Z",
+   "wall_seconds": 11.519,
+   "videos": 85,
+   "problems": [],
+   "semantic_equal_to_primary": true,
+   "semantic_diff_keys": []
+  },
+  "shader_dir": "C:\\dgps4-a3\\work\\incoming\\a30\\shaders",
+  "elf": {
+   "path": "C:\\dgps4-a3\\work\\incoming\\a44\\drunken_goddess.elf",
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "host_tokens": {
+    "C:/": 0,
+    "C:\\": 0,
+    "D:/": 0,
+    "Program Files": 0,
+    "\\Users\\": 0
+   },
+   "app0_shader_anchor_count": 1,
+   "expected_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "problems": [],
+   "video_decode_probe": {
+    "symtab_note": "16401 symtab symbols",
+    "hook_status": {
+     "openh264": "stub_returns_false",
+     "ffmpeg": "stub_returns_false"
+    },
+    "functions": {
+     "openh264_hook_compiled_fn": {
+      "value": 4951568,
+      "size": 8,
+      "bytes_head_hex": "554889e531c05dc3",
+      "returns_zero_stub": true,
+      "writes_null_sret_stub": false
+     },
+     "openh264_create_hook_fn": {
+      "value": 4951584,
+      "size": 16,
+      "bytes_head_hex": "554889e54889f848c707000000005dc3",
+      "returns_zero_stub": false,
+      "writes_null_sret_stub": true
+     },
+     "ffmpeg_hook_compiled_fn": {
+      "value": 4951536,
+      "size": 8,
+      "bytes_head_hex": "554889e531c05dc3",
+      "returns_zero_stub": true,
+      "writes_null_sret_stub": false
+     },
+     "ffmpeg_create_hook_fn": {
+      "value": 4951552,
+      "size": 16,
+      "bytes_head_hex": "554889e54889f848c707000000005dc3",
+      "returns_zero_stub": false,
+      "writes_null_sret_stub": true
+     }
+    },
+    "strings": {
+     "OpenH264 compiled-in banner": 1,
+     "OpenH264 OFF banner": 1,
+     "FFmpeg compiled-in banner": 1,
+     "decode hook factory returned null": 1,
+     "ps4-openh264-software-decode backend name": 0,
+     "WelsCreateDecoder references": 0
+    },
+    "video_decode_hook_compiled": false,
+    "note": "Both ON/OFF banner strings appear in every build via the queryPs4VideoBackendAvailability() ternary; the compiled hook function bodies decide."
+   }
+  },
+  "build_info": {
+   "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+   "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "elf_bytes": "8561560",
+   "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "pkg_bytes": "2784952320",
+   "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "extra_asset_file_count": "321",
+   "extra_asset_total_bytes": "191388946",
+   "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "pkg_validate": "28 ok / 0 fail",
+   "pkg_extract": "421/421 matched"
+  },
+  "package_report": {
+   "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+   "generated_utc": "2027-01-01T00:26:57Z",
+   "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "pkg_bytes": 2784952320,
+   "prepared_manifest_sha256": [
+    "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   ],
+   "pkg_validate": "28 ok / 0 fail",
+   "pkg_extract": "421/421 matched"
+  }
+ },
+ "checks": [
+  {
+   "name": "inventory_shape_321",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "total": 321,
+    "by_class": {
+     "font_atlas_page": 47,
+     "repo": 179,
+     "prepared_manifest": 3,
+     "shader": 7,
+     "movie": 85
+    },
+    "by_staged_by": {
+     "tsv": 313,
+     "prepared_env": 1,
+     "shader_dir": 7
+    },
+    "problems": []
+   }
+  },
+  {
+   "name": "repo_source_179_files_match_inventory",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "checked": 179,
+    "matched_in_repo": 175,
+    "matched_in_source_tree_pending_main": [
+     "analysis/ui/inputs/p44/ui_nav_rules.json",
+     "analysis/ui/runtime/p18_flow_bindings.json",
+     "analysis/ui/runtime/ui_texture_index.json",
+     "data/config/boot_harness_scenarios.json"
+    ],
+    "missing": [],
+    "mismatched": []
+   }
+  },
+  {
+   "name": "boot_pins_present_in_inventory_and_repo",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "pins": {
+     "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+     "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+     "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    "problems": []
+   }
+  },
+  {
+   "name": "asset_manifest_game_bundle_v2_available",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "source": "C:\\dgps4-a3\\work\\incoming\\a30\\manifest.json",
+    "entries": 2681,
+    "build_id": "game-bundle-v2"
+   }
+  },
+  {
+   "name": "fonts_atlas_complete_and_unbaked_faces_unneeded",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "pages": 47,
+    "page_bytes": 49283072,
+    "baked_faces": 15,
+    "unbaked_faces": {
+     "noto_emoji": "no_required_codepoints",
+     "noto_serif_tibetan": "no_required_codepoints"
+    },
+    "glyph_records": 92157,
+    "kerning_pairs": 11595,
+    "corpus_strings": 44857,
+    "corpus_chars": 1755764,
+    "corpus_astral_emoji": 0,
+    "corpus_tibetan": 0,
+    "font_manifest_validation": {
+     "all_language_smoke_tests_pass": true,
+     "all_selected_sfnt_checks_passed": true,
+     "selected_faces": 17,
+     "selected_unique_payloads": 17,
+     "languages": 15,
+     "stack_cultures": [
+      "default",
+      "en",
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+     ]
+    },
+    "problems": []
+   }
+  },
+  {
+   "name": "audio_890_cue_assets_map_to_manifest_lowercase",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "cue_manifest_assets": 890,
+    "asset_manifest_audio_entries": 890,
+    "case_differing_ids": 853,
+    "case_collisions": 0,
+    "cues": 100,
+    "cue_asset_refs": 24,
+    "cue_asset_refs_unresolved": [],
+    "source_sha256": "33fe93edb902ff91a24e10769ab98b7c3647f544fbba6da206bdd681e9e226aa",
+    "problems": []
+   }
+  },
+  {
+   "name": "story_bundle_126_scripts_known_gaps_only",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "counts": {
+     "scripts": 126,
+     "roots": 126,
+     "commands": 6054,
+     "conditions": 367,
+     "entry_nodes": 3057,
+     "properties": 6541,
+     "command_classes": 173,
+     "run_script_targets": 153,
+     "run_script_targets_resolved": 152,
+     "missing_run_script_targets": 1,
+     "jump_targets": 65,
+     "jump_targets_resolved": 65,
+     "localization_refs": 1108,
+     "localization_keys": 774
+    },
+    "missing_run_script_target": {
+     "asset_index": 101,
+     "script_id": "cs_serach_confirmfinishsearch",
+     "normalized": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00",
+     "raw": "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_00.CS_EVENT_060_00"
+    },
+    "localization_refs_total": 1108,
+    "localization_refs_resolved": 1107,
+    "unresolved_localization_ref": [
+     {
+      "export_index": 31,
+      "node_id": "cs_search_bardrink#31",
+      "property": "Text",
+      "history_type": "Base",
+      "table_id": null,
+      "key": "c4ca4238a0b923820dcc509a6f75849b",
+      "source_string": "1"
+     }
+    ],
+    "problems": []
+   }
+  },
+  {
+   "name": "ui_texture_index_91_and_layouts_101",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "texture_entries": 91,
+    "texture_unresolved": 0,
+    "layout_textures": 93,
+    "texture_manifest_problems": [],
+    "layout_packages": 101,
+    "staged_widgets": 101,
+    "layout_counts": {
+     "packages": 101,
+     "packages_failed": 0,
+     "exports": 3696,
+     "widgets": 1028,
+     "widgets_reachable": 1028,
+     "widget_slots": 928,
+     "slot_exports": 928,
+     "texts": 279,
+     "animations": 77,
+     "asset_refs": 381,
+     "unresolved_refs": 0,
+     "issues": 0
+    },
+    "screens": 16,
+    "problems": []
+   }
+  },
+  {
+   "name": "video_inventory_85_matches_inventory_and_pins",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "movies": 85,
+    "total_bytes": 484012981,
+    "duration_seconds": 354.18329,
+    "all_mp4_entries_in_pak": true,
+    "by_category": {
+     "Event": {
+      "movie_count": 14,
+      "total_bytes": 114515253,
+      "total_duration_seconds": 74.566666
+     },
+     "Fam": {
+      "movie_count": 54,
+      "total_bytes": 70432027,
+      "total_duration_seconds": 91.08329
+     },
+     "Logo": {
+      "movie_count": 3,
+      "total_bytes": 221319230,
+      "total_duration_seconds": 121.625001
+     },
+     "Player": {
+      "movie_count": 14,
+      "total_bytes": 77746471,
+      "total_duration_seconds": 66.908333
+     }
+    },
+    "staged_movies": 85,
+    "problems": []
+   }
+  },
+  {
+   "name": "prepared_manifest_3_copies_identical_in_inventory",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "entries": [
+     "analysis/video/prepared_movies_manifest.json",
+     "assets/prepared_movies_manifest.json",
+     "movies/prepared_movies_manifest.json"
+    ],
+    "sha256": [
+     "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    ],
+    "bytes": [
+     292017
+    ],
+    "known_uniform720_shas": [
+     "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9",
+     "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    ]
+   }
+  },
+  {
+   "name": "uniform720_manifest_semantics_85_outputs_match_staged_movies",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "details": {
+     "primary": {
+      "sha256": "07cc762b27e2af416fc50018af7ebb0eeeba2fcda8d877301db543fccf805ad0",
+      "policy": "uniform720",
+      "generated_utc": "2026-12-31T23:57:58Z",
+      "wall_seconds": 14.341,
+      "videos": 85,
+      "problems": []
+     },
+     "reference": {
+      "sha256": "38902d34810d6de19014aab48aa638fc444698064f115314540b215903504b0b",
+      "policy": "uniform720",
+      "generated_utc": "2026-12-31T23:57:16Z",
+      "wall_seconds": 11.519,
+      "videos": 85,
+      "problems": []
+     }
+    },
+    "problems": []
+   }
+  },
+  {
+   "name": "shaders_7_match_runtime_loads",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "shaders": {
+     "clear.frag.sb": {
+      "bytes": 240,
+      "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+     },
+     "dg_2d.frag.sb": {
+      "bytes": 340,
+      "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+     },
+     "dg_2d.vert.sb": {
+      "bytes": 228,
+      "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+     },
+     "dg_scene3d.frag.sb": {
+      "bytes": 384,
+      "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+     },
+     "dg_scene3d.vert.sb": {
+      "bytes": 308,
+      "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+     },
+     "tri_static.frag.sb": {
+      "bytes": 248,
+      "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+     },
+     "tri_static.vert.sb": {
+      "bytes": 304,
+      "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+     }
+    },
+    "expected_load_sites": {
+     "clear.frag.sb": [
+      "gnm_backend.cpp",
+      "ps4_gnm_device_ps4.cpp",
+      "gnm_scene3d_ps4.cpp"
+     ],
+     "tri_static.vert.sb": [
+      "gnm_backend.cpp"
+     ],
+     "tri_static.frag.sb": [
+      "gnm_backend.cpp"
+     ],
+     "dg_2d.vert.sb": [
+      "ps4_gnm_device_ps4.cpp",
+      "gnm_scene3d_ps4.cpp"
+     ],
+     "dg_2d.frag.sb": [
+      "ps4_gnm_device_ps4.cpp",
+      "gnm_scene3d_ps4.cpp"
+     ],
+     "dg_scene3d.vert.sb": [
+      "gnm_scene3d_ps4.cpp"
+     ],
+     "dg_scene3d.frag.sb": [
+      "gnm_scene3d_ps4.cpp"
+     ]
+    },
+    "derived_set_digest_sha256": "0bb6fa5c3794fd51ec18fcc566b3f0d657f0314f1314fe5b03efc02a6df56ebc",
+    "note": "derived digest hashes 'name bytes sha256' sorted by path; the '8cfd506e' label in fleet docs has no reproducible recipe in repo tooling",
+    "problems": []
+   }
+  },
+  {
+   "name": "tsv_313_rows_cover_all_staged_by_tsv_paths",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "rows": 313,
+    "unique_dests": 313,
+    "non_tsv_extras": [
+     "assets/prepared_movies_manifest.json",
+     "assets/shaders/clear.frag.sb",
+     "assets/shaders/dg_2d.frag.sb",
+     "assets/shaders/dg_2d.vert.sb",
+     "assets/shaders/dg_scene3d.frag.sb",
+     "assets/shaders/dg_scene3d.vert.sb",
+     "assets/shaders/tri_static.frag.sb",
+     "assets/shaders/tri_static.vert.sb"
+    ],
+    "problems": []
+   }
+  },
+  {
+   "name": "bundle_v2_metadata_lock_sums_index_report_consistent",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "bundle_dir": "C:\\dgps4-a3\\work\\incoming\\a30",
+    "manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "entries": 2681,
+    "packs": 10,
+    "loose": 85,
+    "pack_bytes": 2444803422,
+    "loose_bytes": 118386369,
+    "by_type": {
+     "data": 375,
+     "font": 17,
+     "audio": 890,
+     "texture": 1225,
+     "video": 85,
+     "raw": 89
+    },
+    "sha256sums_rows": 96,
+    "sha256_index_totals": {
+     "bytes": 2564321471,
+     "files": 96
+    },
+    "problems": []
+   }
+  },
+  {
+   "name": "elf_clean_shader_path_no_host_tokens",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "path": "C:\\dgps4-a3\\work\\incoming\\a44\\drunken_goddess.elf",
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "host_tokens": {
+     "C:/": 0,
+     "C:\\": 0,
+     "D:/": 0,
+     "Program Files": 0,
+     "\\Users\\": 0
+    },
+    "app0_shader_anchor_count": 1,
+    "expected_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "problems": [],
+    "video_decode_probe": {
+     "symtab_note": "16401 symtab symbols",
+     "hook_status": {
+      "openh264": "stub_returns_false",
+      "ffmpeg": "stub_returns_false"
+     },
+     "functions": {
+      "openh264_hook_compiled_fn": {
+       "value": 4951568,
+       "size": 8,
+       "bytes_head_hex": "554889e531c05dc3",
+       "returns_zero_stub": true,
+       "writes_null_sret_stub": false
+      },
+      "openh264_create_hook_fn": {
+       "value": 4951584,
+       "size": 16,
+       "bytes_head_hex": "554889e54889f848c707000000005dc3",
+       "returns_zero_stub": false,
+       "writes_null_sret_stub": true
+      },
+      "ffmpeg_hook_compiled_fn": {
+       "value": 4951536,
+       "size": 8,
+       "bytes_head_hex": "554889e531c05dc3",
+       "returns_zero_stub": true,
+       "writes_null_sret_stub": false
+      },
+      "ffmpeg_create_hook_fn": {
+       "value": 4951552,
+       "size": 16,
+       "bytes_head_hex": "554889e54889f848c707000000005dc3",
+       "returns_zero_stub": false,
+       "writes_null_sret_stub": true
+      }
+     },
+     "strings": {
+      "OpenH264 compiled-in banner": 1,
+      "OpenH264 OFF banner": 1,
+      "FFmpeg compiled-in banner": 1,
+      "decode hook factory returned null": 1,
+      "ps4-openh264-software-decode backend name": 0,
+      "WelsCreateDecoder references": 0
+     },
+     "video_decode_hook_compiled": false,
+     "note": "Both ON/OFF banner strings appear in every build via the queryPs4VideoBackendAvailability() ternary; the compiled hook function bodies decide."
+    }
+   }
+  },
+  {
+   "name": "elf_has_compiled_video_decode_hook",
+   "ok": false,
+   "severity": "advisory",
+   "details": {
+    "hook_status": {
+     "openh264": "stub_returns_false",
+     "ffmpeg": "stub_returns_false"
+    },
+    "functions": {
+     "openh264_hook_compiled_fn": {
+      "value": 4951568,
+      "size": 8,
+      "bytes_head_hex": "554889e531c05dc3",
+      "returns_zero_stub": true,
+      "writes_null_sret_stub": false
+     },
+     "openh264_create_hook_fn": {
+      "value": 4951584,
+      "size": 16,
+      "bytes_head_hex": "554889e54889f848c707000000005dc3",
+      "returns_zero_stub": false,
+      "writes_null_sret_stub": true
+     },
+     "ffmpeg_hook_compiled_fn": {
+      "value": 4951536,
+      "size": 8,
+      "bytes_head_hex": "554889e531c05dc3",
+      "returns_zero_stub": true,
+      "writes_null_sret_stub": false
+     },
+     "ffmpeg_create_hook_fn": {
+      "value": 4951552,
+      "size": 16,
+      "bytes_head_hex": "554889e54889f848c707000000005dc3",
+      "returns_zero_stub": false,
+      "writes_null_sret_stub": true
+     }
+    },
+    "video_decode_hook_compiled": false,
+    "staged_movies_affected": 85,
+    "source_trace": [
+     "src/video/ps4_decode_hook.cpp:98-116 createPs4VideoDecodeHook() returns nullptr when neither software hook is compiled",
+     "src/video/ps4_decode_hook.cpp:112-113 'No real software decoder is compiled into this build: return nullptr'",
+     "src/runtime/video_service.cpp:322 'video preload failed: PS4 decode hook factory returned null'",
+     "src/ps4_app/ps4_runtime_ports.cpp:419-441 VideoService configured with the Ps4Decode backend"
+    ],
+    "consequence": "85 uniform720 movies are staged and manifest-correct but cannot preload/decode/play on PS4 with this ELF; title/boot catalog load is unaffected."
+   }
+  },
+  {
+   "name": "pkg_build_info_321_closure_matches_inventory_and_bundle_pins",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "build_info": "C:\\dgps4-a3\\work\\incoming\\a44\\build-info.txt",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": "2784952320",
+    "extra_asset_file_count": "321",
+    "extra_asset_total_bytes": "191388946",
+    "problems": []
+   }
+  },
+  {
+   "name": "pkg_package_report_extras_321_match_inventory_and_assets_96",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "package_report": "C:\\dgps4-a3\\work\\incoming\\a44\\package-report.json",
+    "report_extras": 321,
+    "matched_inventory_paths": 321,
+    "matched_bytes": 321,
+    "matched_sha256_excluding_prepared_copies": 318,
+    "prepared_manifest_sha256": [
+     "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    ],
+    "staged_assets": 96,
+    "staged_asset_bytes": 2564321471,
+    "movie_extras_duplicating_loose_assets": 85,
+    "movie_duplicate_bytes_note": "85 extras movies/ files (118,386,369 B) are byte-identical to the 85 bundle loose assets/video/ files; the staging report marks all 417 assets+extras as hardlinks, so one inode is counted in both lists",
+    "problems": []
+   }
+  },
+  {
+   "name": "original_game_root_key_file_pins_match",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "original_root": "C:\\dgps4-cache\\original",
+    "files": 107,
+    "bytes": 1195382651,
+    "cache_markers_excluded": [
+     {
+      "name": ".dgps4-core-ready-v1",
+      "bytes": 88
+     }
+    ],
+    "key_files_checked": 8,
+    "verified": [
+     {
+      "path": "PUKEY_GODDESS_SHOT_TRICK.exe",
+      "bytes": 736048,
+      "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"
+     },
+     {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+     },
+     {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+     },
+     {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+     },
+     {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+     },
+     {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+     },
+     {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+     },
+     {
+      "path": "Engine/Binaries/ThirdParty/Steamworks/Steamv164/Win64/steam_api64.dll",
+      "bytes": 22777768,
+      "sha256": "36aacb0ebfaa2e2e585a16d26a43e56b71c31afdc7d0e06477b6e75665fdb163"
+     }
+    ],
+    "problems": []
+   }
+  },
+  {
+   "name": "data_extras_43_30_match_pack_entries_13_loose_classified",
+   "ok": true,
+   "severity": "blocking",
+   "details": {
+    "data_extras": 43,
+    "pack_matched": 30,
+    "loose_only": 13,
+    "loose_classification": {
+     "data/audio/audio_catalog.json": "host_tooling",
+     "data/audio/audio_cue_manifest.json": "runtime_required",
+     "data/config/boot_harness_scenarios.json": "harness_tooling",
+     "data/config/index.json": "staging_index",
+     "data/gameplay/index.json": "staging_index",
+     "data/input/steaminput_manifest.json": "host_tooling",
+     "data/localization/index.json": "staging_index",
+     "data/localization/localization.json": "runtime_required",
+     "data/text/localization_extract_subset.compact.json": "extract_tooling",
+     "data/text/localization_extract_subset.coverage.json": "extract_tooling",
+     "data/text/localization_extract_subset.manifest.json": "extract_tooling",
+     "data/ui/font_cmap_ranges.json": "optional_loc_ui",
+     "data/ui/font_manifest.json": "runtime_required"
+    },
+    "problems": []
+   }
+  }
+ ],
+ "passed": true,
+ "all_checks_ok": false,
+ "failed_checks": [],
+ "advisory_failures": [
+  "elf_has_compiled_video_decode_hook"
+ ],
+ "check_count": 20,
+ "blocking_checks": {
+  "ok": 19,
+  "total": 19
+ },
+ "advisory_checks": {
+  "ok": 0,
+  "total": 1
+ }
+}
