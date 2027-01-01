@@ -192,15 +192,20 @@ int main() {
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
   // fix12 F8: launch_gameplay ran the 57 session scripts through
   // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
+  // a22 AddBattleXP + a25 P03-C + a49 R2-1 on top of the a16 round: 568
+  // entries / aa251774ca587d40 (seed 20261229).
   CHECK_STR(status.gameplay_trace_hash, std::string("aa251774ca587d40"));
   CHECK_EQ(status.gameplay_script_executions, 57);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
   // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
-  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130) and the
-  // scenario executes 1089 decoded commands (previously 1012 with every
-  // non-RemainLife condition hard-false).
-  CHECK_EQ(status.gameplay_script_commands, 1089LL);
+  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130).
+  // fix12 helper agent-51 (a33 W1): the session StoryScriptRunner now shares
+  // RuntimeState with the P03-C on_overkill_evaluated bridge, so turn 4 drives
+  // the BCS_ChobiCondition_FamOverkill Then branches in CS_Battle_Win If_0
+  // (export 235, +5 cmds) / If_9 (export 237, TiltBoard_0+ShowOverkillBonus_0)
+  // and CS_EVENT_010_00 If_1 (export 55, +2 cmds): 1089 -> 1096 commands.
+  CHECK_EQ(status.gameplay_script_commands, 1096LL);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // P03-C: each Cheer forwarded its recovered overkill evaluation into the
   // event-runtime RuntimeState via RuntimeGameplayService::apply_battle_overkill.
