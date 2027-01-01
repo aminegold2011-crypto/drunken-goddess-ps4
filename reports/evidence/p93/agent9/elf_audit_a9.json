@@ -1,0 +1,118 @@
+{
+  "tool": "audit_elf_shader_tokens.py",
+  "results": [
+    {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "magic_hex": "7f454c46",
+      "count_clean_nul_wrapped": 1,
+      "offset_clean_nul_wrapped": [
+        5527988
+      ],
+      "count_clean_substring": 1,
+      "offset_clean_substring": [
+        5527989
+      ],
+      "count_clean_standalone_nul_bounded": 1,
+      "count_host_mangled_shader_dir": 0,
+      "offset_host_mangled": [],
+      "forbidden_token_counts": {
+        "C:/": 0,
+        "C:\\": 0,
+        "D:/": 0,
+        "D:\\": 0,
+        "/c/": 0,
+        "/cygdrive/": 0,
+        "Program Files": 0,
+        "/Git/": 0,
+        "\\Users\\": 0,
+        "/Users/": 0,
+        "AppData": 0,
+        "OneDrive": 0,
+        "dgps4-a": 0,
+        "dgps4-cache": 0
+      },
+      "self_create_fself_in_paths": [],
+      "failures": [],
+      "verdict": "PASS",
+      "path": "elf\\p95p87_a1b86d9f.elf"
+    },
+    {
+      "bytes": 8424520,
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "magic_hex": "7f454c46",
+      "count_clean_nul_wrapped": 0,
+      "offset_clean_nul_wrapped": [],
+      "count_clean_substring": 1,
+      "offset_clean_substring": [
+        5443652
+      ],
+      "count_clean_standalone_nul_bounded": 0,
+      "count_host_mangled_shader_dir": 1,
+      "offset_host_mangled": [
+        5443632
+      ],
+      "forbidden_token_counts": {
+        "C:/": 1,
+        "C:\\": 0,
+        "D:/": 0,
+        "D:\\": 0,
+        "/c/": 0,
+        "/cygdrive/": 0,
+        "Program Files": 1,
+        "/Git/": 1,
+        "\\Users\\": 0,
+        "/Users/": 0,
+        "AppData": 0,
+        "OneDrive": 0,
+        "dgps4-a": 0,
+        "dgps4-cache": 0
+      },
+      "self_create_fself_in_paths": [],
+      "failures": [
+        "host-mangled shader dir present (1)",
+        "forbidden host-path tokens: {\"/Git/\": 1, \"C:/\": 1, \"Program Files\": 1}",
+        "expected exactly 1 NUL-delimited /app0/assets/shaders token, found 0"
+      ],
+      "verdict": "FAIL",
+      "path": "elf\\bad_be81fbd2.elf"
+    },
+    {
+      "bytes": 8424520,
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "magic_hex": "7f454c46",
+      "count_clean_nul_wrapped": 1,
+      "offset_clean_nul_wrapped": [
+        5454433
+      ],
+      "count_clean_substring": 1,
+      "offset_clean_substring": [
+        5454434
+      ],
+      "count_clean_standalone_nul_bounded": 1,
+      "count_host_mangled_shader_dir": 0,
+      "offset_host_mangled": [],
+      "forbidden_token_counts": {
+        "C:/": 0,
+        "C:\\": 0,
+        "D:/": 0,
+        "D:\\": 0,
+        "/c/": 0,
+        "/cygdrive/": 0,
+        "Program Files": 0,
+        "/Git/": 0,
+        "\\Users\\": 0,
+        "/Users/": 0,
+        "AppData": 0,
+        "OneDrive": 0,
+        "dgps4-a": 0,
+        "dgps4-cache": 0
+      },
+      "self_create_fself_in_paths": [],
+      "failures": [],
+      "verdict": "PASS",
+      "path": "elf\\fixed_F5F288ED.elf"
+    }
+  ],
+  "verdict": "FAIL"
+}

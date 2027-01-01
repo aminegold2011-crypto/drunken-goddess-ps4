@@ -1,0 +1,25 @@
+{
+  "manifest": "extract_a44_final\\uroot\\analysis\\video\\prepared_movies_manifest.json",
+  "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "manifest_bytes": 292017,
+  "payload_root": "extract_a44_final\\uroot\\assets",
+  "entries": 85,
+  "payload_total_bytes": 118386369,
+  "resolutions": [
+    "1280x720"
+  ],
+  "profiles": [
+    "High@L40"
+  ],
+  "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "pack_digest_summary": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "generated_utc": "2026-12-31T23:57:58Z",
+  "summary_wall_seconds": 14.341,
+  "sample_locations": {
+    "movie_00.mp4": "video\\movie_00.mp4",
+    "movie_01.mp4": "video\\movie_01.mp4",
+    "movie_02.mp4": "video\\movie_02.mp4"
+  },
+  "errors": [],
+  "verdict": "PASS"
+}
