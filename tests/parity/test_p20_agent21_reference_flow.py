@@ -240,7 +240,7 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
                 "entries": 598,
                 "ticks": 153,
                 "visited_states": 15,
-                "trace_hash": "c187ff5fc44a2794",
+                "trace_hash": "84d8b725fc947348",
             },
         )
         self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 598)
@@ -318,13 +318,10 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        # Local ticks +1 vs the previous 626/628 pins: the fix12 F1/F2 union
-        # adds 8 bar_round step rows over the a57+a13+a60+a18 tree (589 -> 597
-        # entries, 153 ticks; fix12c LP residual keeps the same row count to
-        # a6ce4727d645f155) and the decoded second HideCoinUI occurrence in
-        # CS_EVENT_010_00 completion (agent-44 r3) adds one script_command row
-        # -> 598 entries / c187ff5fc44a2794, moving the slot 2 save/load ticks
-        # by +1 (delta 627/629).
+        # fix12a integration (a47): decoded body-before-completed + HideCoinUI x2
+        # interleave + saved-progress bridge; the bar_round stage is 598 entries
+        # / 153 ticks / 84d8b725fc947348 (was 597 / a6ce4727d645f155 before a47),
+        # which shifts the local save/load ticks by +1 (626/628 -> 627/629).
         self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 627)
         self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 629)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")

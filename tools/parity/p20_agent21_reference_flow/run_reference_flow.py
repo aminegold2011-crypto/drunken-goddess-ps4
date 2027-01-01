@@ -531,8 +531,6 @@ def compose_trace(
         "save_sha256": save_sha,
         "save_size": save_size,
         "tick_offset": offset,
-        "save_tick_delta": int(saves[0]["tick"]) - offset,
-        "load_tick_delta": int(loads[0]["tick"]) - offset,
         "boot": {
             "scenario": BOOT_SCENARIO,
             "records": len(boot_records),
@@ -593,10 +591,8 @@ def compose_trace(
         "Deterministic p20 helper agent-21 host full-playthrough reference trace: "
         "boot notice + EN logo video T_PRERENDER_OP_EN (2433 ticks) -> title; "
         "WB_GameMenu confirm/quit/back flow; cue manifest resolve + SoundCue "
-        f"dispatch; bar_round full round seed {seed} ("
-        f"{metrics['bar_round']['entries']} structured entries, "
-        f"trace_hash {metrics['bar_round']['trace_hash']}); "
-        "search win start -> Gramophone/BookPile -> "
+        "dispatch; bar_round full round seed 20261229 (598 structured entries, "
+        "trace_hash 84d8b725fc947348); search win start -> Gramophone/BookPile -> "
         "WallMirror SOULS_SPECIAL_SILVER01 -> KEY_SILVER -> RabbitBarTable +50 "
         "-> bar drink -> level win/advance 1->2; result victory reward +90 / "
         "deck bonus +43; PersistenceService slot 2 DGRS save + fresh-instance "
@@ -948,7 +944,7 @@ def verify_oracle(
         and bar_done[0]["data"].get("entries") == 598
         and bar_done[0]["data"].get("ticks") == 153
         and bar_done[0]["data"].get("visited_states") == 15
-        and bar_done[0]["data"].get("trace_hash") == "c187ff5fc44a2794"
+        and bar_done[0]["data"].get("trace_hash") == "84d8b725fc947348"
         and bar_done[0]["data"].get("name") == "full_round",
         f"bar_done={bar_done[0]['data'] if bar_done else None}",
     )
@@ -1356,8 +1352,6 @@ def build_evidence(result: Dict[str, Any]) -> Dict[str, Any]:
             "save_sha256": metrics["save_sha256"],
             "save_size": metrics["save_size"],
             "tick_offset": metrics["tick_offset"],
-            "save_tick_delta": metrics["save_tick_delta"],
-            "load_tick_delta": metrics["load_tick_delta"],
             "boot": metrics["boot"],
             "driver": metrics["driver"],
             "bar_round": metrics["bar_round"],

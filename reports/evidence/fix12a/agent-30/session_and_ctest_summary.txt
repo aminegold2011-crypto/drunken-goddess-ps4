@@ -1,0 +1,29 @@
+=== ctest (edited tree) ===
+  actual:   4ad6ae2c8637439e
+  expected: a6ce4727d645f155
+  actual:   598
+  expected: 597
+  actual:   4ad6ae2c8637439e
+  expected: a6ce4727d645f155
+  actual:   4ad6ae2c8637439e
+  expected: a6ce4727d645f155
+97% tests passed, 6 tests failed out of 204
+	139 - gameplay.session_controller (Failed)
+	188 - dg_ps4_runtime_real_flow_tests (Failed)
+	189 - dg_ps4_runtime_engine_tests (Failed)
+	193 - dg_fix12_agent51_overkill_bridge_tests (Failed)
+	202 - dg_playthrough_tests (Failed)
+	203 - dg_playthrough_cli (Failed)
+
+=== dg_gameplay_session_tests.exe (edited tree) ===
+[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
+[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
+[ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)
+[ FAIL ] r15_full_round_scenario_golden (6 failed checks)
+[ RUN  ] r15_cheer_bust_routing_bartender_and_both
+[  OK  ] r15_cheer_bust_routing_bartender_and_both
+[ RUN  ] fix12_bust_both_draw_coin_flow_deferred
+[  OK  ] fix12_bust_both_draw_coin_flow_deferred
+[ RUN  ] fix12_bustbartender_result_lifecycle_and_script_choice
+[  OK  ] fix12_bustbartender_result_lifecycle_and_script_choice
+Summary: 55/57 tests passed, 8 failed checks
