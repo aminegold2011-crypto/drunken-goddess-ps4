@@ -31,9 +31,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\gameplay\fix12_lifecyc
 `run_probe.ps1` reads the exact compile include/flag set and link libraries of
 the candidate's `dg_gameplay_session_trace` target from `<build-dir>/build.ninja`;
 it never edits the candidate tree. It also inspects
-`<candidate-tree>/src/gameplay/main_game_session.h` and selects the two optional
+`<candidate-tree>/src/gameplay/main_game_session.h` and selects optional
 interface shims the probe needs to compile against both the base tree and newer
-helper candidates:
+candidates:
 
 - `FIX12_PROBE_MARK_FAM_WON_BOOL` — `ProgressService::mark_fam_won()` is `void`
   on base candidates and `bool` on candidates mirroring original
@@ -42,6 +42,24 @@ helper candidates:
 - `FIX12_PROBE_HAS_OUT_COIN_UI` — candidates that expose the decoded HideCoinUI
   sink `PresentationService::out_coin_ui()` (original
   `WB_MainGame.Out Coin UI` → `WB_Coin.End`).
+- `FIX12_PROBE_HAS_POP_COIN_UI` — candidates that expose the decoded
+  AddCoinBattleWin `PresentationService::pop_coin_ui()` sink (fix12a a30).
+- `FIX12_PROBE_HAS_INITIAL_LP` — older candidates with
+  `ProgressSnapshot::initial_lp`; removed by fix12c a48 (LP is the level row's
+  value).
+- `FIX12_PROBE_HAS_ENTER_ENDING` — older candidates with
+  `MainGameSession::enter_ending()`; removed by fix12d a60 (tests and tools
+  push `StateIndex::Ending_01`/`Ending_02` via `enter_state`).
+
+Final merged-tree ordering note (a45 helper review): fix12a a34 (a46 finding C)
+moved the decoded result-script commands (`AddCoinBattleWin`/`victory_coin`,
+`HideCoinUI`, `RestartMainGame`, `StartGamePhase`) inside the script before
+`script_completed`, because the original runs them inside `RunScriptAsync`
+before `OnCompleted`. The BustBoth state transition to `Start` and the
+BustBartender continuation (`wait_delay`/`coin_ui`/`Turn.End`/T26) still happen
+after `script_completed` in the `OnCompleted` callback. The probe asserts this
+final-tree ordering; pre-a34 evidence (e.g. the carried-over a60 61/61 JSON)
+shows the old inverted order.
 
 ## Scenarios (61 checks)
 
@@ -49,14 +67,14 @@ helper candidates:
 |---|---:|---|
 | `f5_gameover` | 8 | `RunScriptAsync(CS_Battle_GameOver)`; OnStarted is a no-op; WB_GameOver created / growth / save only after completion |
 | `f7_ending_01` | 6 | one sync `CS_Battle_GameOver`, `AchieveEnding(1)`, direct WB_GameOver, no GameOver state transition |
-| `f1_f7_bustboth_t27` | 11 | async `CS_Battle_Draw`, completion before RestartMainGame, AddCoinBattleWin → HideCoinUI → RestartMainGame, single victory_coin award after completion, no WinItemDrop sequence, HideCoinUI is `Out Coin UI` (not `hide_widget WB_MainGame`), `Out Coin UI` sink called |
-| `f2_bustbartender_t26` | 18 | single async script selected by MarkFamWon polarity (first fam win → `CS_EVENT_010_00`, already won → `CS_Battle_Win`), MarkFamWon before script/add-coin, no WB_CoinFlip on default `bIsRecoverCoinFlip=false` entry, single award after completion, no WinItemDrop, HideCoinUI is Out Coin UI sink, command order AddCoinBattleWin → HideCoinUI → HideOverkillBonus → ShowLevelUp → StartSearchMode, HideOverkillBonus without ShowOverkillBonus when overkill=0 |
+| `f1_f7_bustboth_t27` | 11 | async `CS_Battle_Draw`, no restart before pump, decoded commands (`AddCoinBattleWin`/single `victory_coin` → `HideCoinUI` → `RestartMainGame` → `StartGamePhase`) execute inside the script before `script_completed`, OnCompleted transitions to `Start` after `script_completed`, no WinItemDrop sequence, HideCoinUI is `Out Coin UI` (not `hide_widget WB_MainGame`), `Out Coin UI` sink called |
+| `f2_bustbartender_t26` | 18 | single async script selected by MarkFamWon polarity (first fam win → `CS_EVENT_010_00`, already won → `CS_Battle_Win`), MarkFamWon before script/add-coin, no WB_CoinFlip on default `bIsRecoverCoinFlip=false` entry, decoded commands and single award inside the script before `script_completed`, continuation after `script_completed`, no WinItemDrop, HideCoinUI is Out Coin UI sink, command order AddCoinBattleWin → HideCoinUI → HideOverkillBonus → ShowLevelUp → StartSearchMode, HideOverkillBonus without ShowOverkillBonus when overkill=0 |
 | `f2_bustbartender_t26_fam_already_won` | 18 | same as above with `ProgressSnapshot::fam_won=true` (expects `CS_Battle_Win`) |
 
-Out-of-slice F5/F7 failures (6 checks) are reported for transparency; F1/F2
-checks are counted separately in `reports/evidence/fix12/agent-23/round2_candidate_matrix.json`.
-
-Expected on a fully corrected F1/F2 tree: all `f1_f7_bustboth_t27` and both
-`f2_bustbartender_t26*` scenarios pass (47 in-slice checks); the 8
-`f5_gameover` + 6 `f7_ending_01` checks pass once F5/F7 fixes land. With F5/F7
-also fixed the probe reports 61/61.
+On the final fix12 tree (`af2ddd784`) all 61 checks pass (8 `f5_gameover`, 6
+`f7_ending_01`, 11 `f1_f7_bustboth_t27`, 18 `f2_bustbartender_t26`, 18
+`f2_bustbartender_t26_fam_already_won`). Before the a45 ordering update, the
+same probe failed 6 F1/F2 checks that still asserted the pre-a34 inverted order
+(`script_completed` before decoded result commands/award). The carried-over a60
+evidence JSON was produced on a pre-a34 tree (`df3e2406`) and is not valid
+evidence for the final merged ordering.
