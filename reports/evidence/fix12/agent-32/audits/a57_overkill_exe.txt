@@ -1,0 +1,10 @@
+wrote C:\dgps4-a32\work\a32-fix12-preview-audits\a57_overkill_exe.json bytes=18680 sha256=b2f9ac0cd8e1c0303e18e1822bdf5be17f4864464f6937a9ec95c004d57c60b3
+checks=8 passed=8 failed=0 verdict=PASS
+  [PASS] exe_identity
+  [PASS] condition_entry_prologue
+  [PASS] condition_calls_is_fam_overkill
+  [PASS] get_excess_alcohol_max0_intox_minus_max
+  [PASS] is_fam_overkill_reads_fam_pointer_and_excess
+  [PASS] is_fam_overkill_margin_rule_default10_min1
+  [PASS] is_fam_overkill_player_status_byte_0x120_must_be_zero
+  [PASS] is_fam_overkill_excess_ge_margin

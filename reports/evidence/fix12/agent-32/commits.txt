@@ -1,0 +1,63 @@
+agent-32 fix12 helper preview branch (agent-32/help-fix12)
+base: af2ddd78 (owner origin/agent-20/fix12)
+
+f84f6f09 fix12 helper agent-32: merge a49 retry ResetProgressForNewGame branch gating (33532a05) onto final tree
+ .../agent-49/retry_branch_progress_audit.json      | 499 +++++++++++++++++++++
+ reports/helpers/fix12-agent-49.md                  | 291 ++++++++++++
+ src/gameplay/main_game_session.cpp                 |  93 +++-
+ src/gameplay/main_game_session.h                   |  17 +-
+ src/gameplay/saved_progress_bridge.h               |  13 +-
+ tests/gameplay/test_main_game_session_results.cpp  | 173 +++++++
+ tests/gameplay/test_story_script_runner.cpp        |  11 +-
+ tests/ps4_app/test_runtime_engine.cpp              |   6 +-
+ tools/parity/README.md                             |   1 +
+ .../fix12_agent49_retry_branch_progress_audit.py   | 424 +++++++++++++++++
+ 10 files changed, 1488 insertions(+), 40 deletions(-)
+2ebe2d18 fix12 helper agent-32: merge a13 duplicate-DG_TEST guard tool + corrected fix12b report (2d999c83) onto final tree
+ reports/tasks/fix12b.md                    | 247 ++++++++++++++++++++++++-----
+ tools/gameplay/check_duplicate_dg_tests.py |  94 +++++++++++
+ 2 files changed, 298 insertions(+), 43 deletions(-)
+99a67528 fix12 helper agent-33: accept final 6-arg CS_Battle_GameOver callback routing in a28 abort audit (45/45 on af2ddd78)
+ tools/gameplay/fix12a_agent28_abort_callback_audit.py | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+5f8ab45b fix12 helper agent-2 r4: make RuntimeEngineStatus.gameplay_endings_recorded a per-launch delta of RuntimeSaveService::new_endings_recorded (lifetime counter on shared EventRouter reported cumulative 1/2 on second/third launchGameplay; original AchieveEnding 0x144e051a0 dedups ids already in profile); regression test for launch2/launch3
+ src/ps4_app/runtime_engine.cpp        | 17 ++++++++++++++---
+ tests/ps4_app/test_runtime_engine.cpp | 24 ++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+), 3 deletions(-)
+beea36e4 fix12a helper agent-14: int32 ending token round-trip + persist-failure writeback truthfulness (a52 audit updated)
+ src/gameplay/search_runtime.cpp                    | 34 ++++++++++-
+ src/ps4_app/runtime_engine.cpp                     | 15 ++++-
+ .../test_fix12_agent9_saved_progress_bridge.cpp    | 67 ++++++++++++++++++++++
+ .../parity/fix12a_agent52_polarity_bridge_audit.py |  6 +-
+ 4 files changed, 114 insertions(+), 8 deletions(-)
+01c67e5d fix12 helper a21: independent verification of owner final head af2ddd78 + IsFamOverkill player-busted (+0x120) parity fix with tests/evidence; ctest 205/205, pins unchanged
+ reports/evidence/fix12/agent-21/README.md          |  128 ++
+ .../agent-21/condition_default_probe_after_fix.txt |   10 +
+ .../evidence/fix12/agent-21/ctest_fixed_tree.txt   |  419 +++++
+ .../agent-21/extract_overkill_exe_evidence.py      |  167 ++
+ ...iginal_exe_overkill_player_busted_evidence.json | 1736 ++++++++++++++++++++
+ .../overkill_bust_probe_before_fix_output.txt      |   16 +
+ .../agent-21/overkill_player_busted_probe.cpp      |  212 +++
+ ...erkill_player_busted_probe_after_fix_output.txt |   38 +
+ .../fix12/agent-21/p07_validate_after_fix.txt      |    7 +
+ .../fix12/agent-21/par03_boundary_after_fix.txt    |    2 +
+ .../fix12/agent-21/pin_consistency_after_fix.txt   |   28 +
+ .../agent-21/script_command_spec_after_fix.txt     |    1 +
+ reports/helpers/fix12-agent-21.md                  |  281 ++++
+ .../dg/event_runtime/condition_providers.hpp       |    5 +-
+ .../include/dg/event_runtime/event_router.hpp      |    3 +-
+ src/event_runtime/src/condition_providers.cpp      |    5 +-
+ src/event_runtime/src/event_router.cpp             |    5 +-
+ src/gameplay/main_game_session.cpp                 |   28 +-
+ src/gameplay/scoring.cpp                           |   17 +-
+ src/gameplay/scoring.h                             |   13 +-
+ src/ps4_app/runtime_engine.cpp                     |    3 +-
+ src/scoring_ui/scoring_ui.cpp                      |   10 +-
+ src/scoring_ui/scoring_ui.h                        |    5 +-
+ tests/event_runtime/test_event_conditions.cpp      |    9 +
+ tests/event_runtime/test_event_router.cpp          |   11 +
+ tests/gameplay/test_main_game_session_results.cpp  |   69 +
+ tests/gameplay/test_scoring.cpp                    |   29 +
+ .../ps4_app/test_fix12_agent51_overkill_bridge.cpp |    8 +
+ tests/scoring_ui/test_scoring_ui.cpp               |    5 +
+ 29 files changed, 3245 insertions(+), 25 deletions(-)

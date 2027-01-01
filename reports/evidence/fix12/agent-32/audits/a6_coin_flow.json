@@ -1,0 +1,647 @@
+{
+  "checks": [
+    {
+      "detail": "exec indices [20, 41] vs expected [20, 41]",
+      "id": "decoded.CS_EVENT_010_00.hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "exports [35, 36] vs expected [35, 36]",
+      "id": "decoded.CS_EVENT_010_00.hide_coin_ui_exports",
+      "ok": true
+    },
+    {
+      "detail": "after_count 1 vs expected 1",
+      "id": "decoded.CS_EVENT_010_00.hide_after_overkill",
+      "ok": true
+    },
+    {
+      "detail": "order ['ShowOverkillBonus@7', 'AddCoinBattleWin@8', 'HideCoinUI@20', 'HideOverkillBonus@21', 'HideCoinUI@41', 'ShowLevelUp@44', 'StartSearchMode@46'] vs expected ['ShowOverkillBonus@7', 'AddCoinBattleWin@8', 'HideCoinUI@20', 'HideOverkillBonus@21', 'HideCoinUI@41', 'ShowLevelUp@44', 'StartSearchMode@46']",
+      "id": "decoded.CS_EVENT_010_00.order",
+      "ok": true
+    },
+    {
+      "detail": "exec indices [53] vs expected [53]",
+      "id": "decoded.CS_Battle_Win.hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "exports [126] vs expected [126]",
+      "id": "decoded.CS_Battle_Win.hide_coin_ui_exports",
+      "ok": true
+    },
+    {
+      "detail": "after_count 0 vs expected 0",
+      "id": "decoded.CS_Battle_Win.hide_after_overkill",
+      "ok": true
+    },
+    {
+      "detail": "order ['ShowOverkillBonus@25', 'AddCoinBattleWin@26', 'HideCoinUI@53', 'HideOverkillBonus@54', 'ShowLevelUp@60', 'StartSearchMode@66', 'StartSearchMode@79', 'StartSearchMode@92'] vs expected ['ShowOverkillBonus@25', 'AddCoinBattleWin@26', 'HideCoinUI@53', 'HideOverkillBonus@54', 'ShowLevelUp@60', 'StartSearchMode@66', 'StartSearchMode@79', 'StartSearchMode@92']",
+      "id": "decoded.CS_Battle_Win.order",
+      "ok": true
+    },
+    {
+      "detail": "exec indices [30] vs expected [30]",
+      "id": "decoded.CS_Battle_Draw.hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "exports [27] vs expected [27]",
+      "id": "decoded.CS_Battle_Draw.hide_coin_ui_exports",
+      "ok": true
+    },
+    {
+      "detail": "after_count 0 vs expected 0",
+      "id": "decoded.CS_Battle_Draw.hide_after_overkill",
+      "ok": true
+    },
+    {
+      "detail": "order ['AddCoinBattleWin@26', 'HideCoinUI@30', 'RestartMainGame@45'] vs expected ['AddCoinBattleWin@26', 'HideCoinUI@30', 'RestartMainGame@45']",
+      "id": "decoded.CS_Battle_Draw.order",
+      "ok": true
+    },
+    {
+      "detail": "exec indices [10] vs expected [10]",
+      "id": "decoded.CS_Search_GetKey_Gold.hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "exports [32] vs expected [32]",
+      "id": "decoded.CS_Search_GetKey_Gold.hide_coin_ui_exports",
+      "ok": true
+    },
+    {
+      "detail": "after_count 0 vs expected 0",
+      "id": "decoded.CS_Search_GetKey_Gold.hide_after_overkill",
+      "ok": true
+    },
+    {
+      "detail": "order ['HideCoinUI@10'] vs expected ['HideCoinUI@10']",
+      "id": "decoded.CS_Search_GetKey_Gold.order",
+      "ok": true
+    },
+    {
+      "detail": "exec indices [10] vs expected [10]",
+      "id": "decoded.CS_Search_GetKey_Silver.hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "exports [29] vs expected [29]",
+      "id": "decoded.CS_Search_GetKey_Silver.hide_coin_ui_exports",
+      "ok": true
+    },
+    {
+      "detail": "after_count 0 vs expected 0",
+      "id": "decoded.CS_Search_GetKey_Silver.hide_after_overkill",
+      "ok": true
+    },
+    {
+      "detail": "order ['HideCoinUI@10'] vs expected ['HideCoinUI@10']",
+      "id": "decoded.CS_Search_GetKey_Silver.order",
+      "ok": true
+    },
+    {
+      "detail": "exec indices [] vs expected []",
+      "id": "decoded.CS_Battle_Lose.hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "exports [] vs expected []",
+      "id": "decoded.CS_Battle_Lose.hide_coin_ui_exports",
+      "ok": true
+    },
+    {
+      "detail": "after_count 0 vs expected 0",
+      "id": "decoded.CS_Battle_Lose.hide_after_overkill",
+      "ok": true
+    },
+    {
+      "detail": "order ['StartSearchMode@18'] vs expected ['StartSearchMode@18']",
+      "id": "decoded.CS_Battle_Lose.order",
+      "ok": true
+    },
+    {
+      "detail": "plan_battle_coin_flow branch located",
+      "id": "port.CS_Battle_Win.branch_found",
+      "ok": true
+    },
+    {
+      "detail": "port=1 decoded=1",
+      "id": "port.CS_Battle_Win.hide_coin_ui_count",
+      "ok": true
+    },
+    {
+      "detail": "port=0 decoded=0",
+      "id": "port.CS_Battle_Win.hide_coin_ui_after_overkill_count",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Win.runs_add_coin_battle_win",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Win.runs_hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Win.runs_hide_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Win.runs_show_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Win.runs_show_level_up",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Win.runs_start_search_mode",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Win.runs_restart_main_game",
+      "ok": true
+    },
+    {
+      "detail": "port=True expected=True",
+      "id": "port.CS_Battle_Win.start_search_mode_win",
+      "ok": true
+    },
+    {
+      "detail": "plan_battle_coin_flow branch located",
+      "id": "port.CS_Battle_Draw.branch_found",
+      "ok": true
+    },
+    {
+      "detail": "port=1 decoded=1",
+      "id": "port.CS_Battle_Draw.hide_coin_ui_count",
+      "ok": true
+    },
+    {
+      "detail": "port=0 decoded=0",
+      "id": "port.CS_Battle_Draw.hide_coin_ui_after_overkill_count",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Draw.runs_add_coin_battle_win",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Draw.runs_hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Draw.runs_hide_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Draw.runs_show_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Draw.runs_show_level_up",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Draw.runs_start_search_mode",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Draw.runs_restart_main_game",
+      "ok": true
+    },
+    {
+      "detail": "plan_battle_coin_flow branch located",
+      "id": "port.CS_Battle_Lose.branch_found",
+      "ok": true
+    },
+    {
+      "detail": "port=0 decoded=0",
+      "id": "port.CS_Battle_Lose.hide_coin_ui_count",
+      "ok": true
+    },
+    {
+      "detail": "port=0 decoded=0",
+      "id": "port.CS_Battle_Lose.hide_coin_ui_after_overkill_count",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Lose.runs_add_coin_battle_win",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Lose.runs_hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Lose.runs_hide_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Lose.runs_show_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Lose.runs_show_level_up",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Battle_Lose.runs_start_search_mode",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Battle_Lose.runs_restart_main_game",
+      "ok": true
+    },
+    {
+      "detail": "port=False expected=False",
+      "id": "port.CS_Battle_Lose.start_search_mode_win",
+      "ok": true
+    },
+    {
+      "detail": "plan_battle_coin_flow branch located",
+      "id": "port.CS_EVENT_010_00.branch_found",
+      "ok": true
+    },
+    {
+      "detail": "port=2 decoded=2",
+      "id": "port.CS_EVENT_010_00.hide_coin_ui_count",
+      "ok": true
+    },
+    {
+      "detail": "port=1 decoded=1",
+      "id": "port.CS_EVENT_010_00.hide_coin_ui_after_overkill_count",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_EVENT_010_00.runs_add_coin_battle_win",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_EVENT_010_00.runs_hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_EVENT_010_00.runs_hide_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_EVENT_010_00.runs_show_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_EVENT_010_00.runs_show_level_up",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_EVENT_010_00.runs_start_search_mode",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_EVENT_010_00.runs_restart_main_game",
+      "ok": true
+    },
+    {
+      "detail": "port=True expected=True",
+      "id": "port.CS_EVENT_010_00.start_search_mode_win",
+      "ok": true
+    },
+    {
+      "detail": "plan_battle_coin_flow branch located",
+      "id": "port.CS_Search_GetKey_Gold.branch_found",
+      "ok": true
+    },
+    {
+      "detail": "port=1 decoded=1",
+      "id": "port.CS_Search_GetKey_Gold.hide_coin_ui_count",
+      "ok": true
+    },
+    {
+      "detail": "port=0 decoded=0",
+      "id": "port.CS_Search_GetKey_Gold.hide_coin_ui_after_overkill_count",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Gold.runs_add_coin_battle_win",
+      "ok": true
+    },
+    {
+      "detail": "port=True decoded=True",
+      "id": "port.CS_Search_GetKey_Gold.runs_hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Gold.runs_hide_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Gold.runs_show_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Gold.runs_show_level_up",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Gold.runs_start_search_mode",
+      "ok": true
+    },
+    {
+      "detail": "port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Gold.runs_restart_main_game",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=1 decoded=1",
+      "id": "port.CS_Search_GetKey_Silver.hide_coin_ui_count",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=0 decoded=0",
+      "id": "port.CS_Search_GetKey_Silver.hide_coin_ui_after_overkill_count",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Silver.runs_add_coin_battle_win",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=True decoded=True",
+      "id": "port.CS_Search_GetKey_Silver.runs_hide_coin_ui",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Silver.runs_hide_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Silver.runs_show_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Silver.runs_show_level_up",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Silver.runs_start_search_mode",
+      "ok": true
+    },
+    {
+      "detail": "shared branch port=False decoded=False",
+      "id": "port.CS_Search_GetKey_Silver.runs_restart_main_game",
+      "ok": true
+    },
+    {
+      "detail": "apply_battle_result_script_commands located",
+      "id": "port.session.apply_fn_found",
+      "ok": true
+    },
+    {
+      "detail": "hide_coin_ui_count + hide_coin_ui_after_overkill_count read",
+      "id": "port.session.counts_plan_occurrences",
+      "ok": true
+    },
+    {
+      "detail": "first HideCoinUI occurrences run before HideOverkillBonus",
+      "id": "port.session.hide_coin_before_overkill",
+      "ok": true
+    },
+    {
+      "detail": "remaining HideCoinUI occurrences run after HideOverkillBonus",
+      "id": "port.session.hide_coin_after_overkill",
+      "ok": true
+    },
+    {
+      "detail": "BP_ChobiCommand_HideCoinUI_C -> out_coin_ui(WB_MainGame)",
+      "id": "port.session.out_coin_ui_sink",
+      "ok": true
+    },
+    {
+      "detail": "HideCoinUI never hides the WB_MainGame widget itself",
+      "id": "port.session.no_widget_hide",
+      "ok": true
+    },
+    {
+      "detail": "after-overkill HideCoinUI runs before ShowLevelUp",
+      "id": "port.session.hide_coin_before_levelup",
+      "ok": true
+    }
+  ],
+  "decoded": {
+    "CS_Battle_Draw": {
+      "hide_after_overkill": 0,
+      "hide_coin_ui": [
+        30
+      ],
+      "hide_coin_ui_exports": [
+        27
+      ],
+      "hide_overkill": null,
+      "nested_show_overkill": false,
+      "order": [
+        "AddCoinBattleWin@26",
+        "HideCoinUI@30",
+        "RestartMainGame@45"
+      ],
+      "restart": 45
+    },
+    "CS_Battle_Lose": {
+      "hide_after_overkill": 0,
+      "hide_coin_ui": [],
+      "hide_coin_ui_exports": [],
+      "hide_overkill": null,
+      "nested_show_overkill": false,
+      "order": [
+        "StartSearchMode@18"
+      ],
+      "restart": null
+    },
+    "CS_Battle_Win": {
+      "hide_after_overkill": 0,
+      "hide_coin_ui": [
+        53
+      ],
+      "hide_coin_ui_exports": [
+        126
+      ],
+      "hide_overkill": 54,
+      "nested_show_overkill": true,
+      "order": [
+        "ShowOverkillBonus@25",
+        "AddCoinBattleWin@26",
+        "HideCoinUI@53",
+        "HideOverkillBonus@54",
+        "ShowLevelUp@60",
+        "StartSearchMode@66",
+        "StartSearchMode@79",
+        "StartSearchMode@92"
+      ],
+      "restart": null
+    },
+    "CS_EVENT_010_00": {
+      "hide_after_overkill": 1,
+      "hide_coin_ui": [
+        20,
+        41
+      ],
+      "hide_coin_ui_exports": [
+        35,
+        36
+      ],
+      "hide_overkill": 21,
+      "nested_show_overkill": true,
+      "order": [
+        "ShowOverkillBonus@7",
+        "AddCoinBattleWin@8",
+        "HideCoinUI@20",
+        "HideOverkillBonus@21",
+        "HideCoinUI@41",
+        "ShowLevelUp@44",
+        "StartSearchMode@46"
+      ],
+      "restart": null
+    },
+    "CS_Search_GetKey_Gold": {
+      "hide_after_overkill": 0,
+      "hide_coin_ui": [
+        10
+      ],
+      "hide_coin_ui_exports": [
+        32
+      ],
+      "hide_overkill": null,
+      "nested_show_overkill": false,
+      "order": [
+        "HideCoinUI@10"
+      ],
+      "restart": null
+    },
+    "CS_Search_GetKey_Silver": {
+      "hide_after_overkill": 0,
+      "hide_coin_ui": [
+        10
+      ],
+      "hide_coin_ui_exports": [
+        29
+      ],
+      "hide_overkill": null,
+      "nested_show_overkill": false,
+      "order": [
+        "HideCoinUI@10"
+      ],
+      "restart": null
+    }
+  },
+  "port_plans": {
+    "CS_Battle_Draw": {
+      "hide_coin_ui_after_overkill_count": 0,
+      "hide_coin_ui_count": 1,
+      "runs_add_coin_battle_win": true,
+      "runs_hide_coin_ui": true,
+      "runs_hide_overkill_bonus": null,
+      "runs_restart_main_game": true,
+      "runs_show_level_up": null,
+      "runs_show_overkill_bonus": null,
+      "runs_start_search_mode": null,
+      "start_search_mode_win": null
+    },
+    "CS_Battle_Lose": {
+      "hide_coin_ui_after_overkill_count": 0,
+      "hide_coin_ui_count": 0,
+      "runs_add_coin_battle_win": null,
+      "runs_hide_coin_ui": null,
+      "runs_hide_overkill_bonus": null,
+      "runs_restart_main_game": null,
+      "runs_show_level_up": null,
+      "runs_show_overkill_bonus": null,
+      "runs_start_search_mode": true,
+      "start_search_mode_win": false
+    },
+    "CS_Battle_Win": {
+      "hide_coin_ui_after_overkill_count": 0,
+      "hide_coin_ui_count": 1,
+      "runs_add_coin_battle_win": true,
+      "runs_hide_coin_ui": true,
+      "runs_hide_overkill_bonus": true,
+      "runs_restart_main_game": null,
+      "runs_show_level_up": true,
+      "runs_show_overkill_bonus": true,
+      "runs_start_search_mode": true,
+      "start_search_mode_win": true
+    },
+    "CS_EVENT_010_00": {
+      "hide_coin_ui_after_overkill_count": 1,
+      "hide_coin_ui_count": 2,
+      "runs_add_coin_battle_win": true,
+      "runs_hide_coin_ui": true,
+      "runs_hide_overkill_bonus": true,
+      "runs_restart_main_game": null,
+      "runs_show_level_up": true,
+      "runs_show_overkill_bonus": true,
+      "runs_start_search_mode": true,
+      "start_search_mode_win": true
+    },
+    "CS_Search_GetKey_Gold": {
+      "hide_coin_ui_after_overkill_count": 0,
+      "hide_coin_ui_count": 1,
+      "runs_add_coin_battle_win": null,
+      "runs_hide_coin_ui": true,
+      "runs_hide_overkill_bonus": null,
+      "runs_restart_main_game": null,
+      "runs_show_level_up": null,
+      "runs_show_overkill_bonus": null,
+      "runs_start_search_mode": null,
+      "start_search_mode_win": null
+    }
+  },
+  "schema": "dgps4.fix12a.agent6_coin_flow_order_audit/1",
+  "source": {
+    "event_scripts_decoded_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "main_game_session_cpp_sha256": "6594611897b92041c50f92ab34d36d4833d82aa1455e8b99de5395c89aea7add",
+    "scoring_cpp_sha256": "dc4acd57f8a248ac94583242c5429849b1d27f14ffa8e000c6907078d62cc518"
+  },
+  "summary": {
+    "ok": true,
+    "passed": 93,
+    "total": 93
+  }
+}
