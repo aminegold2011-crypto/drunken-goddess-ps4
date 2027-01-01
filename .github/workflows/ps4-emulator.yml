@@ -42,9 +42,9 @@ on:
         default: shadps4-linux-sdl-0.21.0.zip
         type: string
       gnm:
-        description: "DG_RENDER_PS4_GNM value (ON/OFF)"
+        description: "DG_RENDER_PS4_GNM value (ON/OFF; ON needs OpenGNM include/lib)"
         required: false
-        default: "ON"
+        default: "OFF"
         type: string
       run_seconds:
         description: "Seconds to keep shadPS4 running before stopping it"
@@ -150,7 +150,14 @@ jobs:
           set -euo pipefail
           mkdir -p "$BUNDLE_DIR"
           gh release download "$BUNDLE_RELEASE" --repo "$GITHUB_REPOSITORY" --dir "$BUNDLE_DIR" --clobber
+          # Release assets are flat; rebuild the bundle directory layout the manifest expects.
+          cd "$BUNDLE_DIR"
+          mkdir -p packs video
+          for f in *.dgpack; do [ -f "$f" ] && mv "$f" packs/; done
+          for f in movie_*.mp4; do [ -f "$f" ] && mv "$f" video/; done
           echo "bundle files: $(find "$BUNDLE_DIR" -type f | wc -l), size: $(du -sh "$BUNDLE_DIR" | cut -f1)"
+          echo "packs=$(ls packs | wc -l) videos=$(ls video | wc -l)"
+          sha256sum -c SHA256SUMS --quiet && echo "bundle SHA256SUMS OK"
           df -h / "$RUNNER_TEMP"
 
       - name: Build PS4 app + bundle + fake PKG + extract
@@ -163,6 +170,7 @@ jobs:
           PS4_REFERENCE_DIR: ${{ github.workspace }}/analysis/bundle
           PS4_PACKAGE_KEEP_EXTRACT: "1"
           PS4_RENDER_PS4_GNM: ${{ inputs.gnm }}
+          PS4_ALLOW_NONREFERENCE_BUNDLE: "1"
         run: bash scripts/ps4/ci/build-ps4-full-package.sh
 
       - name: Locate extracted PKG payload
@@ -299,6 +307,7 @@ jobs:
         run: |
           set -uo pipefail
           EMU_OUT="$GITHUB_WORKSPACE/emulator-out"
+          mkdir -p "$EMU_OUT"
           echo "### Screenshots" | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```text' | tee -a "$GITHUB_STEP_SUMMARY"
           for f in "$EMU_OUT"/screen-*.png; do
