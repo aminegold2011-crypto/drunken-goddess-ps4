@@ -1,0 +1,719 @@
+// r15 variant states, bust routing, game-over, ending and pause tests.
+#include <cstddef>
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+
+#include "gameplay/bar_rules.h"
+#include "gameplay/main_game_session.h"
+#include "gameplay_test_runner.h"
+#include "session_test_helpers.h"
+#include "test_harness.h"
+
+namespace bar = dg::gameplay::bar;
+namespace scoring = dg::gameplay::scoring;
+using namespace dg::gameplay::session;
+using namespace dg::test::session_helpers;
+
+namespace {
+
+SessionDependencies deck_deps() {
+    SessionDependencies deps;
+    deps.rule_hooks.classify_drink = [](int drink_id) {
+        return (drink_id == 10 || drink_id == 30) ? bar::DrinkStrength::Weak
+                                                  : bar::DrinkStrength::Strong;
+    };
+    return deps;
+}
+
+MemoryScriptRunner::Call last_script_call(const MemoryScriptRunner& runner) {
+    if (runner.calls().empty()) {
+        return {};
+    }
+    return runner.calls().back();
+}
+
+}  // namespace
+
+DG_TEST(r15_reduce_alcohol_primary_and_secondary_flow) {
+    {
+        Rig rig;
+        rig.ctx().current_turn = 2;
+        rig.enter(StateIndex::ReduceAlcohol);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(ctx.current_turn, 2);
+        DG_CHECK(trace_has(ctx, "skip_secondary_flow", "ReduceAlcohol",
+                           "bIsFinished1stCheer=false"));
+        DG_CHECK(!trace_has(ctx, "add_current_turn", "ReduceAlcohol"));
+        DG_CHECK(!trace_has(ctx, "send_event", "ReduceAlcohol", "CoolOff.Finish"));
+        DG_CHECK(trace_has(ctx, "transition", "ReduceAlcohol",
+                           "to=PlayDrinkToBoard T15"));
+        DG_CHECK(trace_has(ctx, "enter", "PlayDrinkToBoard"));
+    }
+    {
+        Rig rig;
+        rig.ctx().current_turn = 2;
+        rig.ctx().b_is_finished_1st_cheer = true;
+        rig.enter(StateIndex::ReduceAlcohol);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(ctx.current_turn, 3);
+        DG_CHECK(trace_has(ctx, "add_current_turn", "ReduceAlcohol",
+                           "bIsFinished1stCheer=true current_turn=3"));
+        DG_CHECK(trace_has(ctx, "send_event", "ReduceAlcohol", "CoolOff.Finish"));
+        DG_CHECK(trace_has(ctx, "transition", "ReduceAlcohol",
+                           "to=PlayDrinkToBoard T15"));
+        DG_CHECK(!trace_has(ctx, "skip_secondary_flow", "ReduceAlcohol"));
+    }
+}
+
+DG_TEST(r15_custom_deck_and_first_cheers) {
+    {
+        SessionDependencies deps = deck_deps();
+        Rig rig(std::move(deps));
+        rig.enter(StateIndex::CustomDeck);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("1stCheers"));
+        DG_CHECK(ctx.active_state == StateIndex::FirstCheers);
+        DG_CHECK(ctx.current_phase == GamePhase::MainGameFirstRound);
+        DG_CHECK_EQ(ctx.reroll_cost, 10);
+        DG_CHECK_EQ(ctx.board_glass_count, 3);
+        DG_CHECK_EQ(ctx.board_glasses.size(), static_cast<std::size_t>(3));
+        DG_CHECK(trace_has(ctx, "enter", "CustomDeck"));
+        DG_CHECK(trace_has(ctx, "variable", "CustomDeck", "RerollCost=10"));
+        DG_CHECK(trace_has(ctx, "setup_drink_deck", "CustomDeck",
+                           "ok=true pattern="));
+        DG_CHECK(trace_has(ctx, "setup_drink_deck", "CustomDeck", "glasses=3"));
+        DG_CHECK(trace_has(ctx, "transition", "CustomDeck",
+                           "to=1stCheers T16"));
+        DG_CHECK(trace_has(ctx, "enter", "1stCheers"));
+        DG_CHECK(trace_has(ctx, "shuffle_drink_deck", "1stCheers", "ShuffleDrinkDeck"));
+        DG_CHECK(trace_has(ctx, "add_glass_to_board", "1stCheers", "AddGlassToBoard"));
+        DG_CHECK(trace_has(ctx, "sequence", "1stCheers", "WB_PlayerAnimation"));
+        DG_CHECK(trace_has(ctx, "watch_input", "1stCheers", "CurrentIndex=-1"));
+        DG_CHECK_EQ(ctx.first_cheers_index, -1);
+        DG_CHECK(rig.presentation->has("sequence", "WB_PlayerAnimation"));
+    }
+    {
+        // Reroll is handled on CustomDeck itself (RerollCost=10). Because the
+        // machine replaces CustomDeck with 1stCheers in the same tick, drive the
+        // raw state handler to exercise its own reroll branch.
+        SessionDependencies deps = deck_deps();
+        Rig rig(std::move(deps));
+        auto custom = make_state(StateIndex::CustomDeck, rig.ctx_ptr());
+        custom->on_enter(rig.machine);
+        DG_CHECK_EQ(rig.ctx().reroll_cost, 10);
+        rig.ctx().progress->add_coin(9);
+        dg::core::Event reroll;
+        reroll.type = session_events::kReroll;
+        DG_CHECK(custom->handle_event(rig.machine, reroll) ==
+                 dg::core::EventResult::Consumed);
+        DG_CHECK_EQ(rig.progress->coin(), 9);
+        DG_CHECK_EQ(rig.ctx().reroll_count, 0);
+        DG_CHECK_EQ(rig.ctx().last_coin_delta, 0);
+        DG_CHECK(trace_has(rig.ctx(), "reroll_rejected", "CustomDeck", "cost=10 coin=9"));
+
+        rig.ctx().progress->add_coin(16); // 9 + 16 = 25
+        DG_CHECK(custom->handle_event(rig.machine, reroll) ==
+                 dg::core::EventResult::Consumed);
+        DG_CHECK_EQ(rig.progress->coin(), 15);
+        DG_CHECK_EQ(rig.ctx().reroll_count, 1);
+        DG_CHECK_EQ(rig.ctx().last_coin_delta, -10);
+        DG_CHECK(trace_has(rig.ctx(), "reroll", "CustomDeck",
+                           "cost=10 coin=25->15 count=1"));
+        DG_CHECK(rig.presentation->has("coin_display", "old=25 new=15"));
+    }
+    {
+        // 1stCheers glass pick with payload.
+        SessionDependencies deps = deck_deps();
+        Rig rig(std::move(deps));
+        rig.enter(StateIndex::CustomDeck);
+        rig.push_payload(session_events::kGlassSelected, GlassSelection{2, 30});
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("SelectGlassBartender"));
+        DG_CHECK_EQ(ctx.first_cheers_index, 2);
+        DG_CHECK(ctx.b_is_finished_1st_cheer);
+        DG_CHECK(trace_has(ctx, "select_glass", "1stCheers",
+                           "slot=2 CurrentIndex=2 bIsFinished1stCheer=true"));
+        DG_CHECK(trace_has(ctx, "transition", "1stCheers",
+                           "to=SelectGlassBartender T17"));
+        DG_CHECK(trace_has(ctx, "enter", "SelectGlassBartender"));
+    }
+    {
+        // Confirm default pick {0, 10}.
+        SessionDependencies deps = deck_deps();
+        Rig rig(std::move(deps));
+        rig.enter(StateIndex::CustomDeck);
+        rig.push(session_events::kConfirm);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("SelectGlassBartender"));
+        DG_CHECK_EQ(ctx.first_cheers_index, 0);
+        DG_CHECK(ctx.b_is_finished_1st_cheer);
+        DG_CHECK(trace_has(ctx, "select_glass", "1stCheers",
+                           "slot=0 CurrentIndex=0 bIsFinished1stCheer=true"));
+        DG_CHECK(trace_has(ctx, "transition", "1stCheers",
+                           "to=SelectGlassBartender T17"));
+    }
+    {
+        // Without classify_drink the deck build reports U01 instead of guessing.
+        Rig rig;
+        rig.enter(StateIndex::CustomDeck);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("1stCheers"));
+        DG_CHECK_EQ(ctx.board_glass_count, 0);
+        DG_CHECK(trace_has(ctx, "setup_drink_deck", "CustomDeck",
+                           "ok=false unresolved=U01 glasses=0"));
+    }
+}
+
+DG_TEST(r15_coin_flip_branches) {
+    {
+        Rig rig;
+        rig.enter(StateIndex::CoinFlip);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("SelectGlassPlayer"));
+        DG_CHECK(ctx.active_state == StateIndex::SelectGlassPlayer);
+        DG_CHECK(trace_has(ctx, "enter", "CoinFlip"));
+        DG_CHECK(trace_has(ctx, "tag", "CoinFlip", "Bacchus.MainGame.State.CoinFlip"));
+        DG_CHECK(trace_has(ctx, "coin_flip", "CoinFlip", "Start CoinFlip"));
+        DG_CHECK(trace_has(ctx, "send_event", "CoinFlip", "CoinFlip.Finish"));
+        DG_CHECK(trace_has(ctx, "transition", "CoinFlip",
+                           "to=SelectGlassPlayer T18"));
+        DG_CHECK(!has_transition(ctx, "T19"));
+        DG_CHECK(trace_has(ctx, "enter", "SelectGlassPlayer"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+        DG_CHECK(rig.presentation->has("sequence", "Start CoinFlip"));
+    }
+    {
+        SessionDependencies deps;
+        deps.policies.coin_flip_bartender_first = [](const SessionContext&) {
+            return true;
+        };
+        Rig rig(std::move(deps));
+        rig.enter(StateIndex::CoinFlip);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("SelectGlassBartender"));
+        DG_CHECK(ctx.active_state == StateIndex::SelectGlassBartender);
+        DG_CHECK(trace_has(ctx, "transition", "CoinFlip",
+                           "to=SelectGlassBartender T19 "
+                           "dynamic_class=SelectGlassBartender_C (hypothesized)"));
+        DG_CHECK(!has_transition(ctx, "T18"));
+        DG_CHECK(trace_has(ctx, "enter", "SelectGlassBartender"));
+    }
+}
+
+DG_TEST(r15_cheer_bust_routing_player) {
+    Rig rig;
+    rig.ctx().player_intoxication = 8;
+    rig.ctx().fam_intoxication = 0;
+    rig.ctx().player_drink_id = 40;
+    rig.ctx().fam_drink_id = 10;
+    rig.enter(StateIndex::Cheer);
+
+    const SessionContext& ctx = rig.ctx();
+    DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+    DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+    DG_CHECK(ctx.active_state == StateIndex::ChoiseSkillItem);
+    DG_CHECK(ctx.last_player_busted);
+    DG_CHECK(!ctx.last_fam_busted);
+    DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustPlayer"));
+    DG_CHECK_EQ(ctx.last_bust_transition, std::string("T25"));
+    DG_CHECK(!ctx.cheer_safe);
+    DG_CHECK_EQ(ctx.cheer_count, 1);
+    DG_CHECK_EQ(ctx.player_intoxication, 17);
+    DG_CHECK_EQ(ctx.fam_intoxication, 1);
+
+    DG_CHECK(trace_has(ctx, "drink", "Cheer",
+                       "actor=Player drink=40 delta=9 outcome=Busted intoxication=17/14"));
+    DG_CHECK(trace_has(ctx, "drink", "Cheer",
+                       "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14"));
+    DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
+                       "isBustedPlayer=true isBustedBartender=false"));
+    DG_CHECK(trace_has(ctx, "transition", "Cheer",
+                       "to=BustPlayer T20 (K2Node_Select Busted)"));
+    DG_CHECK(!trace_has(ctx, "cheer_safe", "Cheer"));
+    DG_CHECK(trace_has(ctx, "enter", "BustPlayer"));
+    DG_CHECK(trace_has(ctx, "achievement_stat", "BustPlayer", "FAM_LOSE"));
+    DG_CHECK(trace_has(ctx, "script", "BustPlayer", "CS_EVENT_020_00 async"));
+    DG_CHECK(trace_has(ctx, "script", "BustPlayer", "CS_Battle_Lose async"));
+    DG_CHECK(trace_has(ctx, "restart_glasses", "BustPlayer", "RestartGlassLoop"));
+    DG_CHECK(trace_has(ctx, "send_event", "BustPlayer", "Turn.End"));
+    DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
+                       "GetLP=3 EqualEqual_IntInt(0)=false"));
+    DG_CHECK(trace_has(ctx, "bust_player_decision", "BustPlayer", "ChoiceSkillItem"));
+    DG_CHECK(trace_has(ctx, "transition", "BustPlayer",
+                       "to=ChoiseSkillItem T25 K[110] after Turn.End"));
+    DG_CHECK(trace_has(ctx, "enter", "ChoiseSkillItem"));
+    DG_CHECK(rig.scripts->has_call("CS_EVENT_020_00"));
+    DG_CHECK(rig.scripts->has_call("CS_Battle_Lose"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_MainGame_SelectSkillItem"));
+}
+
+DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
+    {
+        SessionDependencies deps;
+        deps.scoring_hooks.victory_coin_reward =
+            [](const scoring::VictoryCoinInput&) -> std::optional<int> { return 100; };
+        Rig rig(std::move(deps));
+        rig.progress->set_coin(5);
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK(!ctx.last_player_busted);
+        DG_CHECK(ctx.last_fam_busted);
+        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBartender"));
+        DG_CHECK_EQ(ctx.last_bust_transition, std::string("T26"));
+        DG_CHECK_EQ(ctx.player_intoxication, 1);
+        DG_CHECK_EQ(ctx.fam_intoxication, 17);
+        DG_CHECK(trace_has(ctx, "drink", "Cheer",
+                           "actor=Player drink=10 delta=1 outcome=Safe intoxication=1/14"));
+        DG_CHECK(trace_has(ctx, "drink", "Cheer",
+                           "actor=Fam drink=40 delta=9 outcome=Busted intoxication=17/14"));
+        DG_CHECK(trace_has(ctx, "transition", "Cheer",
+                           "to=BustBartender T21 (K2Node_Select Busted)"));
+        DG_CHECK(trace_has(ctx, "enter", "BustBartender"));
+        DG_CHECK(trace_has(ctx, "achievement_stat", "BustBartender", "FAM_WIN"));
+        DG_CHECK(trace_has(ctx, "script", "BustBartender", "CS_EVENT_010_00 async"));
+        DG_CHECK(trace_has(ctx, "script", "BustBartender", "CS_Battle_Win sync"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
+                           "base=100 coins=100 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBartender",
+                           "amount=100 coin=5->105"));
+        DG_CHECK(trace_has(ctx, "mark_fam_won", "BustBartender", "fam_won=true"));
+        DG_CHECK(trace_has(ctx, "send_event", "BustBartender", "Turn.End"));
+        DG_CHECK(trace_has(ctx, "transition", "BustBartender",
+                           "to=ChoiseSkillItem T26"));
+        DG_CHECK(!has_transition(ctx, "T20"));
+        DG_CHECK(!has_transition(ctx, "T22"));
+        DG_CHECK(rig.progress->coin() == 105);
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(ctx.last_coin_delta, 100);
+        DG_CHECK(rig.presentation->has("coin_display", "old=5 new=105"));
+        DG_CHECK(rig.presentation->has("sequence", "CurveFloat_WinItemDrop"));
+        DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(4));
+        const MemoryScriptRunner::Call last = last_script_call(*rig.scripts);
+        DG_CHECK_EQ(last.script, std::string("CS_Battle_Win"));
+        DG_CHECK(!last.async);
+    }
+    {
+        Rig rig;
+        rig.ctx().player_intoxication = 8;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 40;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("BustBoth"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK(ctx.active_state == StateIndex::BustBoth);
+        DG_CHECK(ctx.last_player_busted);
+        DG_CHECK(ctx.last_fam_busted);
+        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBoth"));
+        DG_CHECK(ctx.last_bust_transition.empty());
+        DG_CHECK(!ctx.menu_blocked);
+        DG_CHECK_EQ(ctx.player_intoxication, 17);
+        DG_CHECK_EQ(ctx.fam_intoxication, 17);
+        DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
+                           "isBustedPlayer=true isBustedBartender=true"));
+        DG_CHECK(trace_has(ctx, "transition", "Cheer",
+                           "to=BustBoth T22 (K2Node_Select Busted)"));
+        DG_CHECK(trace_has(ctx, "enter", "BustBoth"));
+        DG_CHECK(trace_has(ctx, "script", "BustBoth", "CS_Battle_Draw async"));
+        DG_CHECK(trace_has(ctx, "terminal", "BustBoth", "no successor activation"));
+        DG_CHECK(trace_has(ctx, "end_ability", "BustBoth", "K[1] @10 K2_EndAbility"));
+        DG_CHECK(!has_transition(ctx, "T20"));
+        DG_CHECK(!has_transition(ctx, "T21"));
+        DG_CHECK(rig.scripts->has_call("CS_Battle_Draw"));
+        DG_CHECK(!rig.scripts->has_call("CS_Battle_GameOver"));
+        // No successor after BustBoth: it stays active on further ticks.
+        rig.step(3);
+        DG_CHECK_EQ(top_name(rig), std::string("BustBoth"));
+        DG_CHECK_EQ(rig.ctx().cheer_count, 1);
+    }
+}
+
+DG_TEST(r15_bust_player_decision_branches) {
+    {
+        // LP exhausted -> T23 -> GameOver chain.
+        Rig rig;
+        rig.progress->set_lp(0);
+        rig.enter(StateIndex::BustPlayer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK(ctx.active_state == StateIndex::GameOver);
+        DG_CHECK_EQ(ctx.last_bust_transition, std::string("T23"));
+        DG_CHECK(trace_has(ctx, "achievement_stat", "BustPlayer", "FAM_LOSE"));
+        DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
+                           "GetLP=0 EqualEqual_IntInt(0)=true"));
+        DG_CHECK(trace_has(ctx, "bust_player_decision", "BustPlayer", "GameOver"));
+        DG_CHECK(trace_has(ctx, "transition", "BustPlayer",
+                           "to=GameOver T23 "
+                           "GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_GameOver_C)"));
+        DG_CHECK(trace_has(ctx, "enter", "GameOver"));
+        DG_CHECK(trace_has(ctx, "growth_transition", "GameOver"));
+        DG_CHECK(rig.scripts->has_call("CS_Battle_GameOver"));
+    }
+    {
+        // LP remaining, no search mode -> T25 -> ChoiseSkillItem.
+        Rig rig;
+        rig.progress->set_lp(2);
+        rig.enter(StateIndex::BustPlayer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(ctx.last_bust_transition, std::string("T25"));
+        DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
+                           "GetLP=2 EqualEqual_IntInt(0)=false"));
+        DG_CHECK(trace_has(ctx, "bust_player_decision", "BustPlayer", "ChoiceSkillItem"));
+        DG_CHECK(trace_has(ctx, "transition", "BustPlayer",
+                           "to=ChoiseSkillItem T25 K[110] after Turn.End"));
+        DG_CHECK(!has_transition(ctx, "T23"));
+        DG_CHECK(!has_transition(ctx, "T24"));
+    }
+    {
+        // LP remaining + search-mode branch -> T24 pops back to the caller state.
+        Rig rig;
+        rig.enter(StateIndex::PlayDrinkToBoard);
+        rig.progress->set_lp(1);
+        rig.ctx().bust_player_search_mode = true;
+        rig.enter(StateIndex::BustPlayer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(ctx.last_bust_transition, std::string("T24"));
+        DG_CHECK(trace_has(ctx, "transition", "BustPlayer",
+                           "to=SearchMode T24 (subsystem sub-loop)"));
+        DG_CHECK(trace_has(ctx, "search_mode_start", "BustPlayer", "Start(true,false)"));
+        DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K[78] K2_EndAbility"));
+        DG_CHECK(!has_transition(ctx, "T23"));
+        DG_CHECK(!has_transition(ctx, "T25"));
+        DG_CHECK_EQ(rig.search_mode->calls().size(), static_cast<std::size_t>(1));
+        if (!rig.search_mode->calls().empty()) {
+            DG_CHECK(rig.search_mode->calls()[0].arg_a);
+            DG_CHECK(!rig.search_mode->calls()[0].arg_b);
+        }
+    }
+    {
+        // Policy override can force GameOver with LP > 0.
+        SessionDependencies deps;
+        deps.policies.bust_player_decision = [](const SessionContext&) {
+            return BustPlayerDecision::GameOver;
+        };
+        Rig rig(std::move(deps));
+        rig.progress->set_lp(5);
+        rig.enter(StateIndex::BustPlayer);
+        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK_EQ(rig.ctx().last_bust_transition, std::string("T23"));
+    }
+}
+
+DG_TEST(r15_game_over_growth_and_navigation) {
+    {
+        // Growth, choice dialog, save on enter.
+        Rig rig;
+        rig.progress->set_run_alcohol_consumed(10);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK(ctx.active_state == StateIndex::GameOver);
+        DG_CHECK(ctx.current_phase == GamePhase::GameOver);
+        DG_CHECK_EQ(ctx.last_xp_granted, 10);
+        DG_CHECK_EQ(rig.progress->total_xp(), 10);
+        DG_CHECK_EQ(rig.progress->player_level(),
+                    scoring::player_level_for_total_xp(scoring::Difficulty::Normal, 10));
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK(trace_has(ctx, "enter", "GameOver"));
+        DG_CHECK(trace_has(ctx, "script", "GameOver", "CS_Battle_GameOver async"));
+        DG_CHECK(trace_has(ctx, "growth_transition", "GameOver",
+                           "xp_granted=10 total_xp=0->10 level=1->1 ticks=11 "
+                           "finished=true"));
+        DG_CHECK(trace_has(ctx, "add_battle_xp", "GameOver", "xp=10 total_xp=10"));
+        DG_CHECK(trace_has(ctx, "choice_dialog", "GameOver",
+                           "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 "
+                           "use_money=true retry_text_resolved=false"));
+        DG_CHECK(trace_has(ctx, "growth_layout", "GameOver",
+                           "retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame "
+                           "title_map=/Game/Bacchus/Maps/Boot.Boot "
+                           "title_option=From=Menu? fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "async_save_data", "GameOver",
+                           "K[32] AsyncSaveData"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+        DG_CHECK(rig.presentation->has(
+            "choice_dialog",
+            "left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=true "
+            "retry_text_resolved=false"));
+    }
+    {
+        // Retry (G10): fade, reset, save, start-new-game flag, navigation, clear.
+        Rig rig;
+        rig.progress->set_lp(1);
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.enter(StateIndex::GameOver);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(ctx.level_exited);
+        DG_CHECK(rig.progress->b_start_new_game());
+        DG_CHECK_EQ(rig.progress->get_lp(), 3);
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+        DG_CHECK_EQ(rig.progress->save_count(), 2);
+        DG_CHECK(trace_has(ctx, "gameover_retry", "GameOver",
+                           "On Retry WB_Choise right button fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "GameOver",
+                           "K[40] @1252 lp=3"));
+        DG_CHECK(trace_has(ctx, "async_save_data", "GameOver",
+                           "K[42] @1324 AsyncSaveData"));
+        DG_CHECK(trace_has(ctx, "set_b_start_new_game", "GameOver",
+                           "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"));
+        DG_CHECK(trace_has(ctx, "transition", "GameOver",
+                           "to=LV_Sandbox_MainGame G10 options=<empty>"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            const MemoryMapNavigationService::Request& req =
+                rig.navigation->requests()[0];
+            DG_CHECK_EQ(req.map_path,
+                        std::string("/Game/Bacchus/Maps/Sandbox/MainGame/"
+                                    "LV_Sandbox_MainGame"));
+            DG_CHECK(req.absolute);
+            DG_CHECK(req.options.empty());
+        }
+        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
+    }
+    {
+        // Challenge mode retry clears bStartNewGame and forwards policy options.
+        SessionDependencies deps;
+        deps.policies.retry_open_level_options = [](const SessionContext&) {
+            return std::string("From=NewGame?");
+        };
+        Rig rig(std::move(deps));
+        rig.ctx().challenge_choice_only = true;
+        rig.enter(StateIndex::GameOver);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(!rig.progress->b_start_new_game());
+        DG_CHECK(trace_has(ctx, "set_b_start_new_game", "GameOver",
+                           "value=false K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"));
+        DG_CHECK(trace_has(ctx, "transition", "GameOver",
+                           "to=LV_Sandbox_MainGame G10 options=From=NewGame?"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK_EQ(rig.navigation->requests()[0].options,
+                        std::string("From=NewGame?"));
+        }
+    }
+    {
+        // Title (G11): fade, navigation to Boot with From=Menu?, clear, no reset/save.
+        Rig rig;
+        rig.progress->set_lp(1);
+        rig.enter(StateIndex::GameOver);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        rig.push(session_events::kGameOverTitle);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(ctx.level_exited);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->save_count(), 1);
+        DG_CHECK_EQ(rig.progress->get_lp(), 1);
+        DG_CHECK(!rig.progress->b_start_new_game());
+        DG_CHECK(trace_has(ctx, "gameover_title", "GameOver",
+                           "On Title WB_Choise left button fade_out_delay=0.600000"));
+        DG_CHECK(trace_has(ctx, "transition", "GameOver",
+                           "to=Boot G11 options=From=Menu?"));
+        DG_CHECK(!trace_has(ctx, "gameover_retry", "GameOver"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            const MemoryMapNavigationService::Request& req =
+                rig.navigation->requests()[0];
+            DG_CHECK_EQ(req.map_path, std::string("/Game/Bacchus/Maps/Boot.Boot"));
+            DG_CHECK(req.absolute);
+            DG_CHECK_EQ(req.options, std::string("From=Menu?"));
+        }
+        DG_CHECK(rig.presentation->has("camera_fade", "0.60"));
+    }
+    {
+        // Retry text override policy key flows into the choice dialog.
+        SessionDependencies deps;
+        deps.policies.retry_text_override_key = [](const SessionContext&) {
+            return std::string("SYS_05BTN_END_020");
+        };
+        Rig rig(std::move(deps));
+        rig.enter(StateIndex::GameOver);
+        DG_CHECK(trace_has(rig.ctx(), "choice_dialog", "GameOver",
+                           "right=SYS_05BTN_END_020 use_money=true "
+                           "retry_text_resolved=false"));
+    }
+    {
+        // Custom dialog resolution hook marks retry_text_resolved=true.
+        SessionDependencies deps;
+        deps.policies.retry_text_override_key = [](const SessionContext&) {
+            return std::string("SYS_05BTN_END_020");
+        };
+        deps.scoring_hooks.resolve_retry_text =
+            [](std::string_view override_key, std::string_view fallback) {
+                (void)fallback;
+                return override_key;
+            };
+        Rig rig(std::move(deps));
+        rig.enter(StateIndex::GameOver);
+        DG_CHECK(trace_has(rig.ctx(), "choice_dialog", "GameOver",
+                           "right=SYS_05BTN_END_020 use_money=true "
+                           "retry_text_resolved=true"));
+    }
+}
+
+DG_TEST(r15_ending_family_flows) {
+    {
+        Rig rig;
+        rig.session.enter_ending(rig.machine, 1);
+        DG_CHECK(trace_has(rig.ctx(), "ending_trigger", "Ending",
+                           "ending_id=1 -> Ending_01 T29 (trigger unobserved, Q2)"));
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK(ctx.active_state == StateIndex::GameOver);
+        DG_CHECK_EQ(ctx.last_ending_id, 1);
+        DG_CHECK_EQ(ctx.ending_message, std::string("Ending ID 1"));
+        DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+        if (!rig.progress->achieved_endings().empty()) {
+            DG_CHECK_EQ(rig.progress->achieved_endings()[0], 1);
+        }
+        DG_CHECK(trace_has(ctx, "enter", "Ending_01"));
+        DG_CHECK(trace_has(ctx, "ending_message", "Ending_01", "Ending ID 1"));
+        DG_CHECK(trace_has(ctx, "ending_presentation", "Ending_01",
+                           "ending_id=1 growth_screen=false growth_left_only=false "
+                           "growth_retry_key= command_none=true"));
+        DG_CHECK(trace_has(ctx, "script", "Ending_01", "CS_Battle_GameOver sync"));
+        DG_CHECK(trace_has(ctx, "delay", "Ending_01",
+                           "WB_Ending_Kari Delay before AchieveEnding"));
+        DG_CHECK(trace_has(ctx, "achieve_ending", "Ending_01", "ending_id=1"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_01",
+                           "to=GameOver T28 WB_Ending_Kari To GameOver"));
+        DG_CHECK(trace_has(ctx, "enter", "GameOver"));
+        DG_CHECK(trace_has(ctx, "growth_transition", "GameOver"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
+        DG_CHECK(rig.presentation->has("set_text",
+                                       "WB_Ending_Kari.Message=Ending ID 1"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    }
+    {
+        Rig rig;
+        rig.session.enter_ending(rig.machine, 2);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("GameOver"));
+        DG_CHECK_EQ(ctx.last_ending_id, 2);
+        DG_CHECK_EQ(ctx.ending_message, std::string("Ending ID 2"));
+        DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+        if (!rig.progress->achieved_endings().empty()) {
+            DG_CHECK_EQ(rig.progress->achieved_endings()[0], 2);
+        }
+        DG_CHECK(trace_has(ctx, "ending_presentation", "Ending_02",
+                           "ending_id=2 growth_screen=true growth_left_only=false "
+                           "growth_retry_key=SYS_05BTN_END_020 command_none=false"));
+        DG_CHECK(trace_has(ctx, "transition", "Ending_02",
+                           "to=GameOver T28 hypothesized inherited ending "
+                           "family behavior (Q2)"));
+        DG_CHECK(rig.presentation->has("set_text",
+                                       "WB_Ending_Kari.Message=Ending ID 2"));
+    }
+    {
+        // Unknown ending id -> Ending template, no successor (terminal).
+        Rig rig;
+        rig.session.enter_ending(rig.machine, 99);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("Ending"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK(ctx.active_state == StateIndex::Ending);
+        DG_CHECK_EQ(ctx.last_ending_id, -1);
+        DG_CHECK(ctx.ending_message.empty());
+        DG_CHECK(rig.progress->achieved_endings().empty());
+        DG_CHECK(trace_has(ctx, "ending_trigger", "Ending",
+                           "ending_id=99 -> Ending T29 (trigger unobserved, Q2)"));
+        DG_CHECK(trace_has(ctx, "enter", "Ending"));
+        DG_CHECK(trace_has(ctx, "ending_template", "Ending",
+                           "Ending ID=-1 GetDisplayText formats Name/ID; "
+                           "no transition observed (Q2)"));
+        DG_CHECK(!has_transition(ctx, "T28"));
+        DG_CHECK(rig.scripts->calls().empty());
+        rig.step(2);
+        DG_CHECK_EQ(top_name(rig), std::string("Ending"));
+    }
+}
+
+DG_TEST(r15_pause_menu_block_and_open) {
+    {
+        Rig rig;
+        rig.session.install(rig.machine);
+        rig.step();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        rig.push(session_events::kPause);
+        rig.step();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(rig.game_menu->open_count(), 1);
+        DG_CHECK(trace_has(rig.ctx(), "open_game_menu", "PlayDrinkToBoard", "game_menu"));
+
+        rig.ctx().menu_blocked = true;
+        rig.push(session_events::kPause);
+        rig.step();
+        DG_CHECK_EQ(rig.game_menu->open_count(), 1);
+        DG_CHECK(trace_has(rig.ctx(), "menu_blocked", "PlayDrinkToBoard",
+                           "bBlocksGameMenu=true pause_ignored"));
+    }
+    {
+        // Cheer carries bBlocksGameMenu=true; a pause event delivered to the
+        // raw state handler before its safe-pop is applied is ignored.
+        Rig rig;
+        auto cheer = make_state(StateIndex::Cheer, rig.ctx_ptr());
+        rig.ctx().menu_blocked = true;
+        dg::core::Event pause;
+        pause.type = session_events::kPause;
+        const dg::core::EventResult result = cheer->handle_event(rig.machine, pause);
+        DG_CHECK(result == dg::core::EventResult::Consumed);
+        DG_CHECK(trace_has(rig.ctx(), "menu_blocked", "Cheer",
+                           "bBlocksGameMenu=true pause_ignored"));
+        DG_CHECK_EQ(rig.game_menu->open_count(), 0);
+
+        rig.ctx().menu_blocked = false;
+        const dg::core::EventResult open_result = cheer->handle_event(rig.machine, pause);
+        DG_CHECK(open_result == dg::core::EventResult::Consumed);
+        DG_CHECK(trace_has(rig.ctx(), "open_game_menu", "Cheer", "game_menu"));
+        DG_CHECK_EQ(rig.game_menu->open_count(), 1);
+    }
+    {
+        // Entering Cheer through the machine records menu_block and sets the flag;
+        // the safe Cheer pops back to the caller and restores its menu policy.
+        Rig rig;
+        rig.session.install(rig.machine);
+        rig.step();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        rig.session.enter_state(rig.machine, StateIndex::Cheer);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+        DG_CHECK(ctx.active_state == StateIndex::PlayDrinkToBoard);
+        DG_CHECK(trace_has(ctx, "enter", "Cheer"));
+        DG_CHECK(trace_has(ctx, "menu_block", "Cheer", "bBlocksGameMenu=true"));
+        DG_CHECK(!ctx.menu_blocked);
+    }
+}
