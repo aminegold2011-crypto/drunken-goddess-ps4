@@ -1,0 +1,56 @@
+{
+  "tool": "python C:\\taming\\tools\\compile_real.py --src <tree> --log <log> --json <json>",
+  "compiler": "Roslyn csc (dotnet SDK, see C:\\taming\\tools\\compile_real.py) against Unity 6000.0.85f1 references + DOTween.dll",
+  "sources": 388,
+  "trees": {
+    "baseline_combined": {
+      "totals": {"errors": 13968, "files_with_errors": 139, "files_zero_error": 249, "files_zero_error_zero_markers": 226, "markers_sum": 27540},
+      "per_file": {
+        "Reception/UI/HeartGauge.cs": {"errors": 1, "markers": 12},
+        "Reception/UI/StatusHeartsUI.cs": {"errors": 0, "markers": 40},
+        "Reception/Controllers/TouchMenuBuilder.cs": {"errors": 2, "markers": 8},
+        "LockerMiniGame/LockerCutscene.cs": {"errors": 32, "markers": 127},
+        "WRMY/Lobby/HintTooltip.cs": {"errors": 75, "markers": 167}
+      },
+      "log_sha256": "60b253c4f395dfbc63c40eeddb193a44dbbf8749ad197e2f048648bf4c0765a4"
+    },
+    "helper_agent55": {
+      "description": "combined baseline + helper overrides Reception/UI/HeartGauge.cs + Reception/UI/StatusHeartsUI.cs",
+      "totals": {"errors": 13967, "files_with_errors": 138, "files_zero_error": 250, "files_zero_error_zero_markers": 228, "markers_sum": 27488},
+      "delta_vs_baseline": {"errors": -1, "files_with_errors": -1, "files_zero_error": 1, "files_zero_error_zero_markers": 2, "worsened_files": []},
+      "per_file": {
+        "Reception/UI/HeartGauge.cs": {"errors": 0, "markers": 0},
+        "Reception/UI/StatusHeartsUI.cs": {"errors": 0, "markers": 0}
+      },
+      "log_sha256": "427d3ad854a4fcc42c759cc5a0f869e1624ebf9619b5938ce4ff51de61c82400",
+      "override_sha256": {
+        "Reception/UI/HeartGauge.cs": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+        "Reception/UI/StatusHeartsUI.cs": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862"
+      }
+    },
+    "owner_tip_agent18_19dca64e": {
+      "description": "combined baseline + 5 overrides from origin/agent-18/tam11 @19dca64e (HeartGauge, StatusHeartsUI, TouchMenuBuilder, LockerCutscene, HintTooltip)",
+      "totals": {"errors": 13858, "files_with_errors": 135, "files_zero_error": 253, "files_zero_error_zero_markers": 231, "markers_sum": 27186},
+      "delta_vs_baseline": {"errors": -110, "files_with_errors": -4, "files_zero_error": 4, "files_zero_error_zero_markers": 5, "worsened_files": [], "worsened_markers": []},
+      "per_file": {
+        "Reception/UI/HeartGauge.cs": {"errors": 0, "markers": 0},
+        "Reception/UI/StatusHeartsUI.cs": {"errors": 0, "markers": 0},
+        "Reception/Controllers/TouchMenuBuilder.cs": {"errors": 0, "markers": 0},
+        "LockerMiniGame/LockerCutscene.cs": {"errors": 0, "markers": 0},
+        "WRMY/Lobby/HintTooltip.cs": {"errors": 0, "markers": 0}
+      },
+      "log_sha256": "0c602dda4a3a6b67828cd476a30c4e28a26c2a28a8eb8652bb8d9021f4f1d8e3"
+    }
+  },
+  "il_evidence_sha256": {
+    "C:/taming/ilref/HeartGauge.il.txt": "7f4ab8003181a232412cf8be32d78dfcd9e60a8ab8c3b1c2ea303fcdc7d967ca",
+    "C:/taming/ilref/StatusHeartsUI.il.txt": "bb0f7395f0ad5e66fa6b5ce5852257611885a2b3912c39469d11e8dc4caf86fb",
+    "C:/taming/ilref/HintTooltip.il.txt": "1938983702ce70d1694c16534a51a1f42b33189857aaf6f9cc0b9ac52827198b"
+  },
+  "owner_tip_commit": "19dca64e",
+  "owner_tip_git_blob_sha1": {
+    "Reception/UI/HeartGauge.cs": "58d5b8c317fb2ba3a7be1bad8d902aaf045e6ee5",
+    "Reception/UI/StatusHeartsUI.cs": "316f2adab85a3611932460e809253b04164083e4",
+    "WRMY/Lobby/HintTooltip.cs": "d41220b5d048f45e718ff7a256038dae352dfff7"
+  }
+}
