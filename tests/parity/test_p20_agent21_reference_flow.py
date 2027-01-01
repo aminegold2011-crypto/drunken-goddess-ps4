@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 589,
+                "entries": 597,
                 "ticks": 153,
                 "visited_states": 15,
-                "trace_hash": "571eb369dfbe3c52",
+                "trace_hash": "d4693f732f73531a",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 589)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 597)
         self.assertEqual(
             metrics["search"],
             {
@@ -322,9 +322,9 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         # in the bar_round step stream, one extra p16 search-level event,
         # 2 merged owner-WIP session rows and 8 a13 fix12 BustPlayer F3/F4
         # rows (576 on the a57+a13 tree) and a18 F5 GameOver lifecycle rows
-        # (589 total on the a57+a13+a60+a18 tree).
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 618)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 620)
+        # (597 total on the merged a57+a13+a60+a18+a20 F1/F2 tree).
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 626)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 628)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)

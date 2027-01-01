@@ -377,10 +377,12 @@ int main() {
   // scoring + p87 level runtime + a16 F3/F4/F8 decoded scripts + a25 P03-C
   // overkill wiring + a49 R2-1/R2-2 condition defaults + a13 BustPlayer async
   // coin flip / explicit K2_EndAbility + a60 F7 Ending_01 + a18 F5 GameOver):
-  // 589 trace entries, 153 ticks, hash 571eb369dfbe3c52 (a13: 576 / 153 /
-  // 59cf0e5d7ee1cf6e; pre-a13 568 / 32 ticks / aa251774ca587d40; a18 F5 adds
-  // 13 GameOver lifecycle rows).
-  CHECK(round.trace.size() == 589);
+  // a18 F5 adds 13 GameOver lifecycle rows -> 589 / 153 / 571eb369dfbe3c52;
+  // helper agent-47 merged the a20 F1/F2 union (T26 single CS_EVENT_010_00,
+  // 56 scripts / 974 commands, +8 rows) -> 597 trace entries, 153 ticks, hash
+  // d4693f732f73531a (a13: 576 / 153 / 59cf0e5d7ee1cf6e; pre-a13 568 / 32
+  // ticks / aa251774ca587d40).
+  CHECK(round.trace.size() == 597);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

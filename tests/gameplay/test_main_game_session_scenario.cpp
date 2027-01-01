@@ -81,8 +81,8 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(589));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(589));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(597));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(597));
     DG_CHECK_EQ(first.ticks, 153ULL);
     DG_CHECK_EQ(second.ticks, 153ULL);
     // Combined golden on the a57+a13+a60+a18 tree (p20 recovered bar rules/
@@ -102,8 +102,12 @@ DG_TEST(r15_full_round_scenario_golden) {
     // 59cf0e5d7ee1cf6e. a18 F5 GameOver adds 13 lifecycle rows (WB_GameOver and
     // growth only after RunScriptAsync(CS_Battle_GameOver) completion, Gauge/
     // delay/GetLevelParams/AddBattleXP/skip/StartUpdate/AsyncSaveData rows):
-    // 589 entries, same 153 ticks, hash 571eb369dfbe3c52.
-    DG_CHECK_EQ(first.trace_hash, std::string("571eb369dfbe3c52"));
+    // 589 entries, same 153 ticks, hash 571eb369dfbe3c52. Merged candidate
+    // (a57 R3 + a20 F1/F2 union, corrected MarkFamWon polarity / default
+    // bIsRecoverCoinFlip=false): T26 runs only CS_EVENT_010_00 (57 -> 56
+    // scripts, 974 commands, +8 rows): 597 entries, 153 ticks, hash
+    // d4693f732f73531a.
+    DG_CHECK_EQ(first.trace_hash, std::string("d4693f732f73531a"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -114,7 +118,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "589|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -214,11 +218,12 @@ DG_TEST(r15_full_round_scenario_golden) {
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 153ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(589));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(597));
     // Combined golden seed 12345 refreshed by a13 fix12 BustPlayer F3/F4 (576 /
     // 703b4651f574a8a0; pre-a13: 568 / 11582cb9482299e1) then a18 F5 GameOver
     // (+13 rows): 589 entries, 153 ticks, hash 0d71289b94f44938.
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("0d71289b94f44938"));
+    // Merged candidate seed 12345: 597 entries, hash d0bde3b8aeb579cc.
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("d0bde3b8aeb579cc"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

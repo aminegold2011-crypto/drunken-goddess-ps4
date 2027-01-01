@@ -357,7 +357,10 @@ public:
     virtual int get_lp() const = 0;
     virtual void add_coin(int amount) = 0;
     virtual int coin() const = 0;
-    virtual void mark_fam_won() = 0;
+    // Original BCS_PlayerProgressSubsystem::MarkFamWon 0x144e0d530: returns
+    // true only when the saved bFamWon byte (+0x1b8) was 0 and is now set to
+    // 1; returns false when the FAM was already marked won this run.
+    virtual bool mark_fam_won() = 0;
     virtual bool fam_won() const = 0;
     virtual int get_run_alcohol_consumed() const = 0;
     virtual int add_battle_xp(int amount) = 0; // returns new total XP
@@ -410,7 +413,15 @@ public:
     int get_lp() const override { return snapshot_.lp; }
     void add_coin(int amount) override { snapshot_.coin += amount; }
     int coin() const override { return snapshot_.coin; }
-    void mark_fam_won() override { snapshot_.fam_won = true; }
+    bool mark_fam_won() override {
+        // Mirrors 0x144e0d530: already-set bFamWon (+0x1b8) -> false; first win
+        // sets the flag and returns true.
+        if (snapshot_.fam_won) {
+            return false;
+        }
+        snapshot_.fam_won = true;
+        return true;
+    }
     bool fam_won() const override { return snapshot_.fam_won; }
     int get_run_alcohol_consumed() const override { return snapshot_.run_alcohol_consumed; }
     int add_battle_xp(int amount) override;
@@ -470,6 +481,11 @@ public:
     virtual ~PresentationService() = default;
     virtual void show_widget(std::string_view widget) = 0;
     virtual void hide_widget(std::string_view widget) = 0;
+    // BP_ChobiCommand_HideCoinUI_C @208 calls WB_MainGame_C.Out Coin UI()
+    // (a Blueprint function on the existing WB_MainGame widget), not a widget
+    // hide. Distinct sink so the host implements WB_MainGame_C::Out Coin UI()
+    // exactly and never hides/removes WB_MainGame.
+    virtual void out_coin_ui(std::string_view widget) = 0;
     virtual void set_text(std::string_view target, std::string_view value) = 0;
     virtual void play_audio(std::string_view cue) = 0;
     virtual void play_sequence(std::string_view sequence) = 0;
@@ -489,6 +505,7 @@ public:
 
     void show_widget(std::string_view widget) override;
     void hide_widget(std::string_view widget) override;
+    void out_coin_ui(std::string_view widget) override;
     void set_text(std::string_view target, std::string_view value) override;
     void play_audio(std::string_view cue) override;
     void play_sequence(std::string_view sequence) override;
@@ -664,6 +681,13 @@ struct SessionContext {
     int current_turn = 0;
     bool b_is_finished_1st_cheer = false;
     bool b_is_reverse_glass_select = false;
+    // F2: BCS_MainGameSubsystem.bIsRecoverCoinFlip (BoolProperty on the
+    // subsystem; original live snapshot analysis/rev/snapshots/bar_round.jsonl
+    // shows false). GA_MainGameState_BustBartender @6117 JumpIfNot
+    // bIsRecoverCoinFlip: true -> Start CoinFlip @6153 (WB_CoinFlip @4963),
+    // false -> Bust @6168 -> @6909 MarkFamWon() @4349 -> RunScriptAsync @4546
+    // -> PopExecutionFlow @4962 (no WB_CoinFlip on the Bust path).
+    bool b_is_recover_coin_flip = false;
     bool b_is_event_scene = false;
     int fam_rule_gauge = 0;
     int fam_rule_gauge_max = 3; // reference threshold used by bar::advance_fam_rule_gauge
@@ -818,6 +842,18 @@ struct SessionContext {
     // -> Shuffle(false)/glass Restart/Turn.End/ChoiseSkillItem (T25); false
     // -> Bust() re-reads GetLP: 0 -> GameOver (T23, DoOnce), else
     // SearchModeSubsystem::Start(false,false) (T24).
+    // F2 recover-CoinFlip path (b_is_recover_coin_flip == true):
+    // WB_CoinFlipResult IsFront = RandomBool() @6919 drawn from ctx.rng unless
+    // a host test fixes the outcome here.
+    bool recover_coin_flip_result = false;
+    bool recover_coin_flip_fix_result = false;
+    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> WB_CoinFlip Result
+    // (OnFinish_37D1): RandomBool() -> CoinFlipResult; true -> T25
+    // Turn.End/ChoiseSkillItem, false -> T24
+    // SearchModeSubsystem::Start(false,false). By default the host draws from
+    // ctx.rng (deterministic SplitMix64) and stores the outcome here; set
+    // bust_coin_flip_fix_result=true with bust_coin_flip_result=<value> to
+    // inject a recovered/deterministic input (host tests).
     bool bust_coin_flip_result = false;
     bool bust_coin_flip_fix_result = false;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.

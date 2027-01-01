@@ -232,19 +232,22 @@ int main() {
   // B. run_full_round_scenario with a decoded StoryScriptRunner: the scenario
   //    bridge mirrors the original live-subsystem condition read, so turn 4
   //    (the single overkill Cheer) drives the Then branches. Script totals are
-  //    unchanged (57 scripts / 1096 commands); a13 fix12 BustPlayer F3/F4 moves
-  //    the session trace 568/32 -> 576/153 / 59cf0e5d7ee1cf6e, and a18 F5
-  //    GameOver adds 13 lifecycle rows -> 589/153 / 571eb369dfbe3c52.
+  //    a13 fix12 BustPlayer F3/F4 moves the session trace 568/32 -> 576/153 /
+  //    59cf0e5d7ee1cf6e, and a18 F5 GameOver adds 13 lifecycle rows ->
+  //    589/153 / 571eb369dfbe3c52. Helper agent-47 merged the a20 F1/F2 union
+  //    (corrected MarkFamWon polarity 0x144e0d530): T26 runs a single async
+  //    CS_EVENT_010_00, so 56 scripts / 974 commands and 597/153 /
+  //    d4693f732f73531a.
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
     CHECK_EQ(round.ticks, std::uint64_t(153));
-    CHECK_EQ(round.trace.size(), std::size_t(589));
-    CHECK_STR(round.trace_hash, std::string("571eb369dfbe3c52"));
-    CHECK_EQ(runner->executions().size(), std::size_t(57));
-    CHECK_EQ(runner->completed().size(), std::size_t(57));
+    CHECK_EQ(round.trace.size(), std::size_t(597));
+    CHECK_STR(round.trace_hash, std::string("d4693f732f73531a"));
+    CHECK_EQ(runner->executions().size(), std::size_t(56));
+    CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
     long long commands = 0;
     int faults = 0;
@@ -255,22 +258,14 @@ int main() {
       commands += executedCommands(execution);
     }
     CHECK_EQ(faults, 0);
-    CHECK_EQ(commands, 1096LL);
-    const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
+    CHECK_EQ(commands, 974LL);
+    // Corrected F2 MarkFamWon polarity (0x144e0d530 returns TRUE on the
+    // fresh save): T26 runs only CS_EVENT_010_00; CS_Battle_Win is not
+    // executed by the full round.
+    CHECK(runner->last_execution("CS_Battle_Win") == nullptr);
     const ScriptExecution* event = runner->last_execution("CS_EVENT_010_00");
-    CHECK(win != nullptr && win->found && win->finished && !win->faulted);
     CHECK(event != nullptr && event->found && event->finished &&
           !event->faulted);
-    if (win != nullptr) {
-      CHECK_EQ(executedCommands(*win), 122LL);
-      CHECK(hasExport(*win, 78));
-      CHECK(hasExport(*win, 66));
-      CHECK(hasExport(*win, 13));
-      CHECK(hasExport(*win, 49));
-      CHECK(!hasExport(*win, 14));
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
-    }
     if (event != nullptr) {
       CHECK_EQ(executedCommands(*event), 59LL);
       CHECK(hasExport(*event, 32));
@@ -329,9 +324,9 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("571eb369dfbe3c52"));
-      CHECK_EQ(status.gameplay_script_executions, 57);
-      CHECK_EQ(status.gameplay_script_commands, 1096LL);
+      CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
+      CHECK_EQ(status.gameplay_script_executions, 56);
+      CHECK_EQ(status.gameplay_script_commands, 974LL);
       CHECK_EQ(status.gameplay_script_faults, 0);
       CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));
       CHECK_EQ(status.gameplay_overkill_true_count, std::uint64_t(1));

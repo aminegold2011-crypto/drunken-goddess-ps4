@@ -125,16 +125,23 @@ DG_TEST(agent20_start_search_mode_events_match_native_model) {
     DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
     const std::vector<StartSearchEvent> events =
         collect_start_search_events(*runner);
-    // Current merged tree: CS_EVENT_000_00 exp 29, CS_EVENT_010_00 exp 28,
-    // CS_Battle_Win exp 70, CS_Battle_Lose exp 24 (at least these four; later
-    // script-wiring fixes may add more start_search_mode occurrences).
-    DG_CHECK(events.size() >= 4);
+    // Corrected F2 polarity (original MarkFamWon 0x144e0d530 returns TRUE on
+    // the first win): the fresh-save full round runs CS_EVENT_000_00 exp 29,
+    // CS_EVENT_010_00 exp 28 and CS_Battle_Lose exp 24; CS_Battle_Win is only
+    // selected on a repeat win, so its default StartSearchMode exp 70 is taken
+    // from a standalone decoded execution of the same script.
+    DG_CHECK(events.size() >= 3);
+    DG_CHECK(find_export(events, 70) == nullptr);
     const StartSearchEvent* event_scene =
         find_export(events, 29);  // CS_EVENT_000_00 EventScene=true
     const StartSearchEvent* event_010 =
         find_export(events, 28);  // CS_EVENT_010_00 defaults
-    const StartSearchEvent* win = find_export(events, 70);  // CS_Battle_Win
     const StartSearchEvent* lose = find_export(events, 24);  // CS_Battle_Lose
+    StoryScriptRunner win_standalone(library);
+    win_standalone.run_script("CS_Battle_Win", false, {});
+    const std::vector<StartSearchEvent> win_events =
+        collect_start_search_events(win_standalone);
+    const StartSearchEvent* win = find_export(win_events, 70);  // CS_Battle_Win
     DG_CHECK(event_scene != nullptr);
     DG_CHECK(event_010 != nullptr);
     DG_CHECK(win != nullptr);
@@ -350,10 +357,11 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
                     summary.control_events,
                 summary.events_dispatched);
 
-    // W1 overkill bridge proof: CS_EVENT_010_00 If_1 and CS_Battle_Win
-    // If_9/If_0 emit ShowOverkillBonus (2) + TiltBoard (4) on the merged tree.
-    DG_CHECK(summary.count_kind("show_overkill_bonus") >= 2);
-    DG_CHECK(summary.count_kind("tilt_board") >= 4);
+    // W1 overkill bridge proof: CS_EVENT_010_00 If_1 emits ShowOverkillBonus
+    // (1) + TiltBoard (1) on the corrected F2 tree; CS_Battle_Win is not run
+    // by the fresh-save full round and is covered standalone above.
+    DG_CHECK(summary.count_kind("show_overkill_bonus") >= 1);
+    DG_CHECK(summary.count_kind("tilt_board") >= 1);
     DG_CHECK(summary.count_kind("dialogue") >= 1);
     DG_CHECK(summary.count_kind("play_se") >= 1);
     DG_CHECK(summary.count_kind("play_bgm") >= 1);
@@ -392,7 +400,7 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
     // activating search, the first default request activates it, and later
     // requests are rejected by the already-active guard.
     const int searches = summary.count_kind("start_search_mode");
-    DG_CHECK(searches >= 4);
+    DG_CHECK(searches >= 3);
     DG_CHECK_EQ(state.search_command.start_requests, searches);
     DG_CHECK_EQ(state.search_command.started +
                     state.search_command.rejected_event_scene +
@@ -400,7 +408,7 @@ DG_TEST(agent20_merged_full_round_bridge_integration) {
                 searches);
     DG_CHECK_EQ(state.search_command.started, 1);
     DG_CHECK_EQ(state.search_command.rejected_event_scene, 1);
-    DG_CHECK(state.search_command.rejected_already_active >= 2);
+    DG_CHECK(state.search_command.rejected_already_active >= 1);
     DG_CHECK(!state.search_command.last_win);
     DG_CHECK(!state.search_command.last_event_scene);
     DG_CHECK_EQ(state.search_command.last_outcome,
