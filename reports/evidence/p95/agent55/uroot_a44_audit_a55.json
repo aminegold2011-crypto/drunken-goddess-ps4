@@ -1,0 +1,123 @@
+{
+ "schema": "dgps4.p95-truth-audit/1.uroot",
+ "tool": "tools/ps4/release_gate/p95_truth_audit_agent55.py",
+ "generated_utc": "2027-01-01T00:37:42Z",
+ "uroot": {
+  "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+  "exists": true,
+  "reasons": [],
+  "file_count": 422,
+  "total_bytes": 2762823233,
+  "boot_pins": {
+   "files": {
+    "analysis/gameplay/blueprint_probe.json": {
+     "exists": true,
+     "bytes": 119926,
+     "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+     "expected_bytes": 119926,
+     "expected_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+     "ok": true
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+     "exists": true,
+     "bytes": 8457,
+     "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+     "expected_bytes": 8457,
+     "expected_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+     "ok": true
+    },
+    "analysis/video/video_inventory.json": {
+     "exists": true,
+     "bytes": 491557,
+     "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+     "expected_bytes": 491557,
+     "expected_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+     "ok": true
+    }
+   },
+   "all_ok": true
+  },
+  "shaders": {
+   "expected_count": 7,
+   "present_count": 7,
+   "all_present": true,
+   "present": {
+    "clear.frag.sb": {
+     "bytes": 240,
+     "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+    },
+    "dg_2d.frag.sb": {
+     "bytes": 340,
+     "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192"
+    },
+    "dg_2d.vert.sb": {
+     "bytes": 228,
+     "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d"
+    },
+    "dg_scene3d.frag.sb": {
+     "bytes": 384,
+     "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+    },
+    "dg_scene3d.vert.sb": {
+     "bytes": 308,
+     "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+    },
+    "tri_static.frag.sb": {
+     "bytes": 248,
+     "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+    },
+    "tri_static.vert.sb": {
+     "bytes": 304,
+     "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+    }
+   }
+  },
+  "manifest_copies": [
+   {
+    "path": "analysis/video/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   {
+    "path": "assets/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   {
+    "path": "movies/prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   }
+  ],
+  "manifest_semantics": {
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\analysis\\video\\prepared_movies_manifest.json",
+   "reasons": [],
+   "bytes": 292017,
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "policy": "uniform720",
+   "generated_utc": "2026-12-31T23:57:58Z",
+   "videos_count": 85,
+   "input_provenance_ok": 85,
+   "input_provenance_bad": 0,
+   "output_profile_ok": 85,
+   "output_profile_bad": [],
+   "input_bytes": 484012981,
+   "output_bytes": 118386369,
+   "recomputed_pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "summary_pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "summary_inputs": 85,
+   "summary_outputs": 85,
+   "summary_passed": 85,
+   "summary_failed": 0,
+   "movies_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot\\movies",
+   "movie_files_matched": 85,
+   "movie_files_bad": [],
+   "ok": true
+  },
+  "eboot": {
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "ok": true
+ }
+}

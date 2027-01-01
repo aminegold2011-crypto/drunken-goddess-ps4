@@ -1,0 +1,128 @@
+{
+  "a44_chat_claim": {
+    "bytes": 1664,
+    "entries": 19,
+    "includes_agent6_audits": true,
+    "matches_actual": false,
+    "sha256": "b7e43bc2a00d32f13294652047dc7ff3c8737d020259b74c53f72c40626d1eec"
+  },
+  "canonical_pkg": {
+    "bytes": 2784952320,
+    "path_remote": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "elf_scans_by_tool": [
+    {
+      "bytes": 8561560,
+      "clean": true,
+      "clean_shader_dir_nul_wrapped": 1,
+      "clean_shader_dir_occurrences": 1,
+      "contaminated": false,
+      "drive_c_path_occurrences": 0,
+      "host_git_path_occurrences": 0,
+      "known": "clean_default",
+      "path": "C:\\dgps4-a55\\work\\final_a44\\drunken_goddess.elf",
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    {
+      "bytes": 8424520,
+      "clean": false,
+      "clean_shader_dir_nul_wrapped": 0,
+      "clean_shader_dir_occurrences": 1,
+      "contaminated": true,
+      "drive_c_path_occurrences": 1,
+      "host_git_path_occurrences": 1,
+      "known": "bad_be81fbd2",
+      "path": "C:\\dgps4-a55\\work\\elf\\bad_be81fbd2.elf",
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+    },
+    {
+      "bytes": 8561560,
+      "clean": true,
+      "clean_shader_dir_nul_wrapped": 1,
+      "clean_shader_dir_occurrences": 1,
+      "contaminated": false,
+      "drive_c_path_occurrences": 0,
+      "host_git_path_occurrences": 0,
+      "known": "clean_default",
+      "path": "C:\\dgps4-a55\\work\\elf\\a19_p16_9f39fd06.elf",
+      "sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3"
+    },
+    {
+      "bytes": 9092056,
+      "clean": true,
+      "clean_shader_dir_nul_wrapped": 1,
+      "clean_shader_dir_occurrences": 1,
+      "contaminated": false,
+      "drive_c_path_occurrences": 0,
+      "host_git_path_occurrences": 0,
+      "known": "clean_default",
+      "path": "C:\\dgps4-a55\\work\\elf\\a29_openh264_8a3b199b.elf",
+      "sha256": "8a3b199b44d062ad45c901a848828d5caa5d237df615eeab492f4c823650f7d4"
+    }
+  ],
+  "local_file_checks": {
+    "build-info.txt": {
+      "match": true,
+      "observed_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+      "sha256sums_pin": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+    },
+    "drunken_goddess.elf": {
+      "match": true,
+      "observed_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "sha256sums_pin": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    "package-report.json": {
+      "match": true,
+      "observed_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "sha256sums_pin": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+    },
+    "pkg-extract.log": {
+      "match": true,
+      "observed_sha256": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+      "sha256sums_pin": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5"
+    },
+    "pkg-listentries.txt": {
+      "match": true,
+      "observed_sha256": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0",
+      "sha256sums_pin": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0"
+    },
+    "reproduce.sh": {
+      "match": true,
+      "observed_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+      "sha256sums_pin": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+    }
+  },
+  "observed_utc": "2027-01-01",
+  "reproduce_fixed": {
+    "bytes": 96268,
+    "matches_candidate_5ad3c14a_head": true,
+    "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  },
+  "schema": "dgps4.p95.agent55.artifact_metadata_checks.v1",
+  "sha256sums_actual_on_a30": {
+    "bytes": 1482,
+    "entries": 17,
+    "entries_list": [
+      "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "build-info.txt",
+      "create-fself.log",
+      "drunken_goddess.eboot.bin",
+      "drunken_goddess.elf",
+      "drunken_goddess.oelf",
+      "drunken_goddess.oelf-header.txt",
+      "drunken_goddess.readelf-header.txt",
+      "full-package.pkg-build.txt",
+      "icon.log",
+      "manifest-validator.log",
+      "package-full.log",
+      "package-report.json",
+      "pkg-extract.log",
+      "pkg-listentries.txt",
+      "pkg.gp4",
+      "reproduce.sh"
+    ],
+    "sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023"
+  }
+}
