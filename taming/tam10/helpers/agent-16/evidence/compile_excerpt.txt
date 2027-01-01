@@ -1,0 +1,36 @@
+TAM10 agent-16 ActionOrderManager.cs (OnActionStarted..AnnounceUnlocks) compile evidence
+====================================================================================
+
+== Baseline (C:\taming\work: 388-file tree, 10 clean peer overrides already applied) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\work --log C:\taming\a16_work.log --json C:\taming\a16_work.json
+rc=1 sources=388 refs=167 errors=13391 files_with_errors=129 files_zero_error=259 files_zero_error_zero_markers=236 total_markers=26524
+ActionOrderManager.cs: errors=264 markers=400
+Region 2757-3325 (OnActionStarted..AnnounceUnlocks, raw work line numbers): errors=49 markers=61
+First 12 baseline region compiler diagnostics:
+  work\ActionOrderManager.cs(2779,12): error CS0030: Cannot convert type 'string*' to 'UnityEngine.Color'
+  work\ActionOrderManager.cs(2781,31): error CS0030: Cannot convert type 'UnityEngine.Color?*' to 'object'
+  work\ActionOrderManager.cs(2876,20): error CS1061: 'List<int>' does not contain a definition for 'AddWithResize' and no accessible extension method 'AddWithResize' accepting a first argument of type 'List<int>' could be found (are you missing a using directive or an assembly reference?)
+  work\ActionOrderManager.cs(2906,17): error CS0426: The type name '_003C_003Ec__DisplayClass102_0' does not exist in the type 'ArinRequest'
+  work\ActionOrderManager.cs(2906,94): error CS0426: The type name '_003C_003Ec__DisplayClass102_0' does not exist in the type 'ArinRequest'
+  work\ActionOrderManager.cs(2921,85): error CS1661: Cannot convert lambda expression to type 'Predicate<object>' because the parameter types do not match the delegate parameter types
+  work\ActionOrderManager.cs(2921,82): error CS1678: Parameter 1 is declared as type 'ArinRequest.Entry' but should be 'object'
+  work\ActionOrderManager.cs(2963,14): error CS0030: Cannot convert type 'int' to 'string'
+  work\ActionOrderManager.cs(2967,15): error CS0030: Cannot convert type 'int' to 'string'
+  work\ActionOrderManager.cs(3009,48): error CS0030: Cannot convert type 'UnityEngine.Color?*' to 'object'
+  work\ActionOrderManager.cs(3015,12): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+  work\ActionOrderManager.cs(3017,37): error CS0030: Cannot convert type 'object*' to 'object'
+
+== After reconstruction (C:\taming\sub_a16: work copy with ONLY ActionOrderManager.cs replaced) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\sub_a16 --log C:\taming\a16_sub.log --json C:\taming\a16_sub.json
+rc=1 sources=388 refs=167 errors=13342 files_with_errors=129 files_zero_error=259 files_zero_error_zero_markers=236 total_markers=26463
+ActionOrderManager.cs: errors=215 markers=339
+Region 2757-3022 (OnActionStarted..AnnounceUnlocks, reconstructed line numbers): errors=0 markers=0
+
+== Per-file differential (normalized paths; before.json vs after.json) ==
+files with any error/marker delta: 1
+  ActionOrderManager.cs      errors  264 ->  215   markers  400 ->  339
+No other file changed. Totals: errors 13391 -> 13342 (-49); markers 26524 -> 26463 (-61); files_with_errors 129; zero-error 259; zero-error+zero-marker 236.
+
+== Deliverable hash ==
+taming/tam10/helpers/agent-16/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs
+sha256=d169c8582c1773ffd6d4476f400e3151c6ea6606d2b27c62bece5908fa2f05d7 bytes=102659 lines=3721 (LF only, no CRLF)

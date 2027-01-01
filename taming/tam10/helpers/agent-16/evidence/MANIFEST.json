@@ -1,0 +1,115 @@
+{
+ "task": "tam10",
+ "helper": "agent-16",
+ "owner": "agent-9",
+ "role": "helper",
+ "branch": "agent-16/help-tam10",
+ "base_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+ "target_file": "ActionOrderManager.cs",
+ "slice": "OnActionStarted..AnnounceUnlocks (raw work lines 2757-3325)",
+ "delivered_file": "taming/tam10/helpers/agent-16/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+ "sha256": "d169c8582c1773ffd6d4476f400e3151c6ea6606d2b27c62bece5908fa2f05d7",
+ "bytes": 102659,
+ "lines": 3721,
+ "methods": [
+  "OnActionStarted",
+  "SetHighlight",
+  "FadeBackground",
+  "FadeBackgroundRoutine",
+  "ShowAfterDelay",
+  "RestoreControls",
+  "AnnounceUnlocks"
+ ],
+ "baseline": {
+  "tree": "C:\\taming\\work (388 sources: pass5 combined tree + 10 verified clean tam10/tam02 overrides)",
+  "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work --log C:\\taming\\a16_work.log --json C:\\taming\\a16_work.json",
+  "rc": 1,
+  "sources": 388,
+  "refs": 167,
+  "errors": 13391,
+  "files_with_errors": 129,
+  "files_zero_error": 259,
+  "files_zero_error_zero_markers": 236,
+  "total_markers": 26524,
+  "target": {
+   "name": "ActionOrderManager.cs",
+   "errors": 264,
+   "markers": 400
+  },
+  "target_region": {
+   "start_line": 2757,
+   "end_line": 3325,
+   "methods": "OnActionStarted..AnnounceUnlocks",
+   "errors": 49,
+   "markers": 61
+  }
+ },
+ "after": {
+  "tree": "C:\\taming\\sub_a16 (copy of C:\\taming\\work with ONLY ActionOrderManager.cs replaced)",
+  "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\sub_a16 --log C:\\taming\\a16_sub.log --json C:\\taming\\a16_sub.json",
+  "rc": 1,
+  "sources": 388,
+  "refs": 167,
+  "errors": 13342,
+  "files_with_errors": 129,
+  "files_zero_error": 259,
+  "files_zero_error_zero_markers": 236,
+  "total_markers": 26463,
+  "target": {
+   "name": "ActionOrderManager.cs",
+   "errors": 215,
+   "markers": 339
+  },
+  "target_region": {
+   "start_line": 2757,
+   "end_line": 3022,
+   "methods": "OnActionStarted..AnnounceUnlocks",
+   "errors": 0,
+   "markers": 0
+  }
+ },
+ "delta": {
+  "files_changed": [
+   "ActionOrderManager.cs"
+  ],
+  "errors": -49,
+  "markers": -61,
+  "target_errors": -49,
+  "target_markers": -61,
+  "other_file_regressions": 0
+ },
+ "residuals_outside_slice": {
+  "ActionOrderManager_errors_before_2757": 154,
+  "ActionOrderManager_errors_after_3022": 61
+ },
+ "hypotheses": [
+  "PartCondition.OnActionStarted args rejected=isRejectedAction and timeAtActionEnd=massageState.time-actionCostSeconds/60f (stores + ldfld dropped by Cpp2IL; derived from UpdatePain/GetPainRemaining gauge-time math)",
+  "pain bool = PartCondition.Instance != null && (PainStartedThisAction || PainContinuedThisAction) (adjacent bool fields +0x88/+0x89; declaration order)",
+  "FadeBackground color = new Color(value.r, value.g, value.b, currentImage.color.a) (constructor operands dropped; iterator lerps alpha only)",
+  "ArinRequest predicate closure inlined because recovered IL names nonexistent ArinRequest/+<>c__DisplayClass102_0",
+  "AnnounceUnlocks ready delegate inlined as () => ArinRequest.Instance == null || !ArinRequest.Instance.IsShowingResult (cached <>9__77_0 lives in a42/a29's damaged lines 16-104)",
+  "if (0f > comboStartTime - costMinutes*(index+1)) has an empty body in recovered IL and is preserved as a no-op"
+ ],
+ "files": {
+  "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs": {
+   "sha256": "d169c8582c1773ffd6d4476f400e3151c6ea6606d2b27c62bece5908fa2f05d7",
+   "bytes": 102659
+  },
+  "evidence/before.json": {
+   "sha256": "235895b7ef89aa320b4363d9482a6d9ed10be62dc2f1b2eccf1c27a77b4c432f",
+   "bytes": 11302
+  },
+  "evidence/after.json": {
+   "sha256": "eb40e6d0713a3da223f311bd717ec40ef7134a9272a7ed77f62ad1c6b88bb071",
+   "bytes": 11284
+  },
+  "evidence/compile_excerpt.txt": {
+   "sha256": "03230797e345c06ce4b2632ddeb6b7f4492d6966dabe476ea70fc803abcc7dba",
+   "bytes": 3380
+  },
+  "evidence/NOTES.md": {
+   "sha256": "7f0e718e6cb7d907a1a36ddb5f5337db7ec4053916be5f8897ec2b80bb5b5613",
+   "bytes": 11299
+  }
+ }
+}
