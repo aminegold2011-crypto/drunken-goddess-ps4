@@ -491,6 +491,12 @@ public:
     virtual void play_sequence(std::string_view sequence) = 0;
     virtual void set_camera_mode(std::string_view mode) = 0;
     virtual void start_camera_fade(double seconds) = 0;
+    // Decoded BCS_ChobiCommand_SetBGMVolume Volume value (story_bundle.json
+    // cs_battle_gameover export 3: 0.3, Duration 0.3). Optional adapter hook:
+    // the event router's RuntimeAudioService already carries the same state on
+    // the playthrough path; the default keeps third-party PresentationService
+    // wrappers source-compatible.
+    virtual void set_bgm_volume(double volume) { (void)volume; }
     virtual void show_choice_dialog(const scoring::ChoiceDialogModel& dialog) = 0;
     virtual void update_coin_display(int old_coin, int new_coin) = 0;
     virtual void set_draw_cards(int count) = 0;
@@ -511,6 +517,7 @@ public:
     void play_sequence(std::string_view sequence) override;
     void set_camera_mode(std::string_view mode) override;
     void start_camera_fade(double seconds) override;
+    void set_bgm_volume(double volume) override;
     void show_choice_dialog(const scoring::ChoiceDialogModel& dialog) override;
     void update_coin_display(int old_coin, int new_coin) override;
     void set_draw_cards(int count) override;
@@ -648,6 +655,24 @@ struct SessionTraceEntry {
     std::string action;
     std::string state;
     std::string detail;
+};
+
+// One decoded ending-command effect replayed against the session services.
+// Events that follow a decoded wait (CBS_Command_Wait / WaitScriptTime /
+// WaitMovieTime or a WaitNext/WaitConfirm/... UI barrier) are queued with a
+// due time on the state-machine clock instead of firing in the same call
+// (fix12 F7 cross-review: CS_Battle_GameOver ShowEnding -> FadeIn(0.5) ->
+// SetBGMVolume(0.3) -> Wait(2.0) -> WaitNext -> HideEnding(0.3)).
+struct PendingScriptEffect {
+    double due_seconds = 0.0;
+    std::string kind;
+    int ending_id = 0;
+    std::string heading_key;
+    std::string name_key;
+    std::string voice_key;
+    double duration = 0.0;
+    bool has_volume = false;
+    double volume = 0.0;
 };
 
 struct SessionContext {
@@ -794,6 +819,15 @@ struct SessionContext {
     const ScriptRunner* applied_script_runner = nullptr;
     std::size_t applied_script_executions = 0;
     bool applying_script_effects = false;
+    // State-machine clock (seconds) at the latest state/event/update point;
+    // decoded wait effects are scheduled against this timeline.
+    double current_seconds = 0.0;
+    // Ending_02 is a CDO-only package (2 exports, no functions, Q2): its
+    // inherited family hypothesis still records the sync CS_Battle_GameOver
+    // call, but Ending_01's decoded ending effects (AchieveEnding(1),
+    // WB_Ending END_HEADING_BAD, HideEnding) must not be applied to id 2.
+    bool suppress_decoded_ending_script_effects = false;
+    std::vector<PendingScriptEffect> pending_script_effects;
     int last_coin_delta = 0;
     int last_xp_granted = 0;
     bool challenge_choice_only = false;
@@ -876,10 +910,15 @@ struct SessionContext {
     //                     Voice audio cue (name-convention hypothesis)
     //   hide_ending    -> hide_widget WB_Ending
     //   fade_in/out    -> presentation->start_camera_fade(duration)
+    //   set_bgm_volume -> presentation->set_bgm_volume(volume)
     // Only applies to StoryScriptRunner (MemoryScriptRunner/RecordingRunner
     // stand-ins emit no decoded events); consumed-index tracking makes it
     // idempotent across synchronous callbacks, pump() and nested run_script.
+    // Events after a decoded wait are queued on the state-machine clock
+    // (current_seconds) and flushed by apply_script_effects_due() from
+    // state updates, events and MainGameSession::pump().
     void apply_script_execution_effects();
+    void apply_script_effects_due();
 
     const bar::RulesCatalog& rules_catalog() const;
     const scoring::ScoringCatalog& scoring_catalog() const;
