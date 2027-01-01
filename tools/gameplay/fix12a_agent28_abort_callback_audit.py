@@ -342,10 +342,20 @@ def main() -> int:
         check(f"{cls}_async_true", len(a) > 1 and a[1] == "true",
               f"async arg={a[1] if len(a) > 1 else ''}")
         check(f"{cls}_abort_handler_distinct",
-              len(a) > 4 and a[4] == "on_script_aborted" and a[2] == "on_script_finished",
+              len(a) > 4 and a[4] == "on_script_aborted" and a[2] == "on_script_completed",
               f"complete={a[2] if len(a) > 2 else ''} aborted={a[4] if len(a) > 4 else ''}")
-        check(f"{cls}_no_on_failed_fallback_to_abort", len(a) == 5,
-              f"argc={len(a)} (no distinct OnFailed: runner falls back to on_aborted)")
+        # Head's 7-argument contract: (script, async, on_complete, args,
+        # on_aborted, on_failed, on_executed). fix12a integration keeps the
+        # explicit empty ScriptDone{} on_failed (so failure falls back to the
+        # Kismet-noop on_aborted, never to the decoded body) and passes the
+        # decoded command body as the trailing on_executed lambda (adapts
+        # agent-34 e604718c: commands run inside the script before
+        # script_completed and are skipped on abort/failure).
+        check(f"{cls}_no_on_failed_fallback_to_abort",
+              len(a) == 7 and a[5] == "ScriptDone{}" and a[6] == "execute_script_body",
+              f"argc={len(a)} failed={a[5] if len(a) > 5 else ''} "
+              f"executed={a[6] if len(a) > 6 else ''} "
+              "(explicit empty OnFailed -> runner falls back to on_aborted)")
         call_off = offset_of_line(row["line"])
         pos, abort_body = find_lambda_body(text, "on_script_aborted", call_off)
         check(f"{cls}_abort_lambda_present", pos >= 0, f"offset={pos}")
@@ -358,20 +368,39 @@ def main() -> int:
                   f"record() calls in abort lambda={records}")
             check(f"{cls}_abort_lambda_evidence_detail", expected_detail in abort_body,
                   f"detail mentions {expected_detail!r}")
-        # Completion must be real work, not a recorded-only no-op.
-        cpos, comp_body = find_lambda_body(text, "on_script_finished", call_off)
-        check(f"{cls}_completion_lambda_present", cpos >= 0, f"offset={cpos}")
-        if comp_body:
-            required = ["apply_battle_result_script_commands", "replace_with"]
+        # The decoded-command body (on_executed, runs on success before
+        # script_completed) and the OnCompleted continuation must be real work,
+        # not recorded-only no-ops, and distinct from the abort handler.
+        bpos, body_body = find_lambda_body(text, "execute_script_body", call_off)
+        check(f"{cls}_completion_lambda_present", bpos >= 0, f"body_offset={bpos}")
+        if body_body:
+            missing = [r for r in ["apply_battle_result_script_commands"]
+                       if r not in body_body]
             if cls == "BustBothState":
-                required += ["restart_main_game", "start_game_phase"]
-            else:
-                required += ["broadcast", "kTurnEnd"]
-            missing = [r for r in required if r not in comp_body]
+                missing += [r for r in ["restart_main_game", "start_game_phase"]
+                            if r not in body_body]
             check(f"{cls}_completion_lambda_real_work", not missing,
-                  f"required tokens missing={missing}")
+                  f"body required tokens missing={missing}")
             check(f"{cls}_completion_lambda_not_same_as_abort",
-                  comp_body != abort_body, "completion and abort bodies differ")
+                  body_body != abort_body, "decoded body and abort bodies differ")
+        cpos, comp_body = find_lambda_body(text, "on_script_completed", call_off)
+        if comp_body:
+            cont_required = ["replace_with"]
+            if cls == "BustBothState":
+                cont_required += ["StateIndex::Start", "T27"]
+            else:
+                cont_required += ["broadcast", "kTurnEnd"]
+            cont_missing = [r for r in cont_required if r not in comp_body]
+            check(f"{cls}_completion_continuation_real_work", not cont_missing,
+                  f"continuation ({'offset=%d' % cpos}) tokens missing={cont_missing}")
+            check(f"{cls}_completion_continuation_not_abort",
+                  comp_body != abort_body and comp_body != body_body,
+                  "continuation distinct from decoded body and abort")
+        else:
+            check(f"{cls}_completion_continuation_real_work", False,
+                  "on_script_completed lambda not found")
+            check(f"{cls}_completion_continuation_not_abort", False,
+                  "on_script_completed lambda not found")
 
     # --- 2. run_script failure fallback semantics --------------------------
     check("run_script_has_on_failed_arg",

@@ -1967,6 +1967,10 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
   } else if (script_name == "CS_EVENT_110_00") {
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
+    // Both ShowOverkillBonus_0 @39 and AddCoinBattleWin_C_0 @40 sit on the
+    // FamOverkill true branch (If_1 @7 -> Jump_0 -> Label_2); the false path
+    // Jump_1 @22 -> Label_3 @48 skips them.
+    out.add_coin_battle_win_requires_overkill = true;
     out.runs_show_overkill_bonus = true;
     out.coin_award_unresolved = true;
   } else if (script_name == "CS_EVENT_000_00") {
@@ -1991,6 +1995,13 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
                                  out.direct_script_coin_amount ? out.direct_coin_amount
                                                                : (out.runs_hide_coin_ui ? 1 : 0)));
   return out;
+}
+
+bool battle_coin_flow_runs_add_coin(const BattleCoinFlowPlan& plan, int overkill_excess) {
+  if (!plan.runs_add_coin_battle_win) {
+    return false;
+  }
+  return !plan.add_coin_battle_win_requires_overkill || overkill_excess > 0;
 }
 
 // ---------------------------------------------------------------------------
