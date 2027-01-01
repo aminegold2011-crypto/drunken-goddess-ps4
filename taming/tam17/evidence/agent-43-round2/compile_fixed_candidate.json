@@ -1,0 +1,32 @@
+{
+ "candidate": {
+  "path": "taming/tam17/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+  "bytes": 80063,
+  "sha256": "c5470601230561d883aca665917ed32cb1326fa813926d8ec3bb2c8950475aad"
+ },
+ "source_override_sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+ "patch": "oss_typed_fix.patch",
+ "patch_lines": 116,
+ "compile": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12275,
+  "files_with_errors": 109,
+  "files_zero_error": 279,
+  "files_zero_error_zero_markers": 273
+ },
+ "equal_to_final_compile": {
+  "per_file_errors": true,
+  "per_file_markers": true,
+  "per_code": true
+ },
+ "override_file_errors": 0,
+ "override_file_markers": 0,
+ "override_mentions_in_log": 0,
+ "fixes": [
+  "8 invalid generic casts replaced by typed calls in ApplyLayers, ApplyEffect, ShakesOnEntry, LoadStageFile (x3), LoadColumns, MakeRow",
+  "LoadColumns row key num2 -> num (sequential row index; HYPOTHESIS)",
+  "Switch guard object boxed bool -> if (!(sway & on)) return (HYPOTHESIS)"
+ ]
+}

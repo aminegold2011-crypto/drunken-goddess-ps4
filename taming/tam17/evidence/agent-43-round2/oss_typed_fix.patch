@@ -1,0 +1,116 @@
+--- a/taming/tam17/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs
++++ b/taming/tam17/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs
+@@ -2108,8 +2108,11 @@
+ 				component.alpha = 1f;
+ 			}
+ 			go.SetActive(on);
+-			object obj = sway & on;
+-			if (obj == null)
++			// HYPOTHESIS (agent-43): lifted IL boxed `sway & on` into an object local and tested
++			// it against 0/ceq (IL_005e-007e), which is the boolean guard `if (!(sway & on)) return;`.
++			// The delivered `object obj = sway & on; if (obj == null) return;` never returned
++			// (boxed bool is never null) and always started Sway even when sway == false.
++			if (!(sway & on))
+ 			{
+ 				return;
+ 			}
+@@ -2220,7 +2223,6 @@
+ 		private static void ApplyLayers(Dictionary<string, GameObject> members, string spec, string line)
+ 		{
+ 			string[] array = spec.Split(new char[2] { ' ', ',' }, StringSplitOptions.RemoveEmptyEntries);
+-			object value = null;
+ 			int obj = 47;
+ 			int obj2 = 0;
+ 			int obj3 = 0;
+@@ -2231,9 +2233,9 @@
+ 				char[] trimChars = new char[2] { '+', '-' };
+ 				string text = array[obj2].TrimStart(trimChars);
+ 				string[] array2 = text.Split(new char[1] { (char)(int)obj }, 2);
+-				if (array2.Length >= 2 && ((Dictionary<object, object>)(object)members).TryGetValue((object)array2[0], out value))
+-				{
+-					Transform transform = ((GameObject)value).transform;
++				if (array2.Length >= 2 && members.TryGetValue(array2[0], out GameObject target))
++				{
++					Transform transform = target.transform;
+ 					Transform transform2 = FindDeep(transform, array2[1]);
+ 					if (transform2 == null)
+ 					{
+@@ -2581,7 +2583,6 @@
+ 		private static void ApplyEffect(MonoBehaviour host, RectTransform dialogueLayer, Dictionary<string, GameObject> members, string spec, string line)
+ 		{
+ 			string[] array = spec.Split(new char[3] { ' ', ',', '+' }, StringSplitOptions.RemoveEmptyEntries);
+-			object value = null;
+ 			string text2 = default;
+ 			string text = text2;
+ 			int obj = 0;
+@@ -2592,9 +2593,9 @@
+ 				if (array2.Length > 1)
+ 				{
+ 					string key = array2[0].Trim();
+-					if (((Dictionary<object, object>)(object)members).TryGetValue((object)key, out value))
+-					{
+-						Transform transform = ((GameObject)value).transform;
++					if (members.TryGetValue(key, out GameObject target))
++					{
++						Transform transform = target.transform;
+ 						bool flag = (object)transform == null;
+ 						RectTransform rt = null;
+ 						if (!flag)
+@@ -2810,7 +2811,7 @@
+ 		public static bool ShakesOnEntry(string dialogueFile, string member)
+ 		{
+ 			Dictionary<string, Row> dictionary = Load(dialogueFile);
+-			if (dictionary != null && ((Dictionary<object, object>)(object)dictionary).TryGetValue((object)"0", out object value))
++			if (dictionary != null && dictionary.TryGetValue("0", out Row value))
+ 			{
+ 				if (value != null)
+ 				{
+@@ -2859,10 +2860,10 @@
+ 					{
+ 						string text2 = list[num];
+ 						string value = text2.TrimStart('\ufeff');
+-						((List<object>)(object)list)[num] = value;
++						list[num] = value;
+ 						num++;
+ 					}
+-					int num3 = ((List<object>)(object)list).IndexOf((object)"Line");
++					int num3 = list.IndexOf("Line");
+ 					if (num3 >= 0)
+ 					{
+ 						dictionary = new Dictionary<string, Row>(StringComparer.OrdinalIgnoreCase);
+@@ -2886,7 +2887,7 @@
+ 										if (char.IsDigit(c))
+ 										{
+ 											Row value3 = MakeRow(list, list2);
+-											((Dictionary<object, object>)(object)dictionary)[(object)text4] = value3;
++											dictionary[text4] = value3;
+ 										}
+ 									}
+ 									continue;
+@@ -2946,12 +2947,15 @@
+ 									continue;
+ 								}
+ 								num3 = num + 1;
+-								string key = num2.ToString();
++								// HYPOTHESIS (agent-43): lifted IL passed stale local num2 (loc9) to ToString(),
++								// colliding row 1/2 on key "0" (3 rows -> keys 0,1 / count 2). num (loc8) is the
++								// sequential non-blank row index; keys 0,1,2 verified in runtime repro.
++								string key = num.ToString();
+ 								List<string> fields = ParseLine(array[obj]);
+ 								Row value2 = MakeRow(header, fields);
+ 								if (dictionary != null)
+ 								{
+-									((Dictionary<object, object>)(object)dictionary)[(object)key] = value2;
++									dictionary[key] = value2;
+ 									num2 = num;
+ 									continue;
+ 								}
+@@ -3006,7 +3010,7 @@
+ 							{
+ 								break;
+ 							}
+-							((Dictionary<object, object>)(object)row)[(object)text3] = value;
++							row[text3] = value;
+ 						}
+ 						num++;
+ 						num2 = num;

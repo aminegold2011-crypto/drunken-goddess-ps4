@@ -419,3 +419,163 @@ audit). All numeric claims above come from the committed JSON/CSV outputs, not e
   at audit time (no `agent-58/tam17` branch in the 14:45Z `ls-remote` snapshot; helper refs
   unchanged). Agent-43 is available for independent verification if those overrides are
   pushed.
+
+---
+
+# Round 2 addendum (2027-01-01) — independent verification of owner final delivery
+
+## Summary
+
+Owner delivery audited: `origin/agent-58/tam17` @ `3490870` (claim
+`claims/tam17` @ `6dd51e1`, 90%, in_progress) containing clean PNE override
+(owner a58), clean OSS override (helper a42, copied unchanged) and the round-1
+AR/ER blocker audit. Independent fresh-harness rebuild and full-tree Roslyn
+compiles on this RDP **reproduce every compile/marker/hash/manifest number in
+the owner report exactly**.
+
+Code review + runtime execution of the delivered OSS override, however,
+found **3 runtime-behaviour defects that pass the compile/marker gate** (the
+delivered OSS override crashes with `InvalidCastException` on its own
+dialogue-script loading path). Details, IL references, reproduction logs and
+a reviewed patch are in `taming/tam17/evidence/agent-43-round2/`.
+
+**Round-2 verdict:**
+
+- Owner compile/marker/hash/conservation/manifest claims: **VERIFIED exact**.
+- PNE override: **PASS on IL spot-checks** (no runtime-invalid generic casts
+  or exception-object returns; inferred visuals consistently HYPOTHESIS).
+- OSS override `930a4bfd...`: **FAIL on runtime review as delivered** (F1
+  fatal, F2 wrong row keys on fallback, F3 `Switch` guard never returns). The
+  reported "independently verified" status covers compile/marker/hash only;
+  no runtime/playthrough evidence exists in the owner delivery.
+- AR/ER blockers: unchanged, still BLOCKED (round 1 audit stands; no override
+  files present).
+
+## Round-2 Findings
+
+1. **Verified exactly (my fresh compiles vs owner JSONs).**
+   Baseline 12,849 errors / 111 files with errors / 277 zero-error / 271 strict
+   / 23,496 markers; final (PNE+OSS) 12,275 / 109 / 279 / 273 / 22,476.
+   Summary, `per_file_errors`, `per_file_markers` and `per_code` are equal
+   between my compiles and `evidence/baseline_compile.json` /
+   `evidence/final_compile.json`. Conservation exact (PNE -272/-393, OSS
+   -302/-627, total -574/-1,020); 0 regressions and 0 unmapped keys across the
+   other 386 files. Manifest: 39 entries (37 evidence = 853,275 B + 2
+   overrides = 97,874 B; 951,149 B total), 0 sha256/byte mismatches, 0 missing.
+   Override hashes match: PNE `b500a63d...` 21,112 B; OSS `930a4bfd...`
+   76,762 B, byte-identical to `agent-42/help-tam17`. Final compile log has 0
+   mentions of either override. No AR/ER override files; baseline AR
+   `1f58c3e7...` 224,111 B and ER `3f6e91ed...` 118,755 B unchanged.
+2. **F1 (HIGH, fatal) — 8 invalid generic casts in OSS override.**
+   Lines 2234, 2595 (`(Dictionary<object,object>)(object)members`),
+   2813, 2889, 2954 (`...dictionary`), 2862/2865 (`(List<object>)(object)list`),
+   3009 (`...row` where `Row : Dictionary<string,string>`). They compile but
+   throw `InvalidCastException` at runtime; the recovered IL has corrupted
+   call tokens (`List`1<object>::set_Item`, `Dictionary`2<object,object>::set_Item`
+   in `LoadStageFile`/`MakeRow`/`LoadColumns`) while locals/fields are typed
+   (`List<string>`, `Dictionary<string,Row>`, `Dictionary<string,GameObject>`).
+   Runtime repro from **verbatim** delivered excerpts (`runtime_repro/`):
+   `ShakesOnEntry`/`LoadStageFile` throws
+   `InvalidCastException: Unable to cast List<string> to List<object>`;
+   `LoadColumns` fallback throws `Row` -> `Dictionary<object,object>`. So
+   `Load()` fails for any real resource, and `Events()` calls `Load()` first.
+3. **F2 (HIGH) — `LoadColumns` row keys from stale local.**
+   Line 2949 `string key = num2.ToString();` with `num2 = num` after each
+   store (matching corrupt IL `ldloca 9`/`stloc 9`/`stloc 8`). Empirically
+   3 data rows → `keys=[0,1] count=2` (row 1 overwritten; rows shifted), so
+   `rows.TryGetValue(line.ToString())` in `Events` closures misses/mis-maps
+   lines on the no-`_stage` fallback. Changing to `key = num.ToString()`
+   gives `keys=[0,1,2] count=3` (HYPOTHESIS-labelled in patch).
+4. **F3 (MEDIUM, visual) — `Switch` guard never returns.**
+   Lines 2111-2115 `object obj = sway & on; if (obj == null) return;`: boxed
+   bool is never null, so Sway starts even when `sway == false`. IL
+   `Switch` IL_005e-007e is the boolean test `sway & on` (`ldc.i4 0; ceq;
+   brtrue IL_010e` = ret). Fix `if (!(sway & on)) return;`.
+5. **F4 (residual, low/medium) — fake-NRE artifacts kept in OSS.**
+   33 `new NullReferenceException()` + 3 `new IndexOutOfRangeException()`
+   (baseline 92/16), including `(Transform)(object)new NullReferenceException()`
+   (2334), `(Row)(object)new NullReferenceException()` (3018),
+   `(string)(object)new NullReferenceException()` (3037) and iterator/factory
+   returns; casting an exception to another type throws `InvalidCastException`.
+   Most paths are unreachable in normal flow (Cpp2IL artifacts preserved, not
+   introduced), but `RootOf`/`ShakesOnEntry` tails likely mean "return
+   null/false" in the original. Clean up with runtime evidence in follow-up.
+6. **PNE spot-checks pass.** Fresh IL (`ilspycmd 11.3.0.10298`, 6,002 lines,
+   sha256 `e7297e4a...`): `MaxLengthByLanguage = {7,12,5,6,6}` from
+   `InitializeArray` blob `3F47267C...`; `Allowed` ranges U+AC00..U+D7A3
+   (wrapped `(ushort)(c+0x5400) <= 0x2BA3`, constants 21504/11171), U+3041..3096,
+   U+30A1..30FA, U+30FC, U+4E00..9FFF, U+3005; key codes 13/271; `lineSpacing
+   = 1.3f`; all `ui.name.*` keys. `onSubmit` listener identity is HYPOTHESIS.
+   No runtime-invalid casts/exception returns like OSS. Inferred visual
+   constants remain explicitly HYPOTHESIS in source + ledger.
+7. **Reviewed fix candidate compiles identically.** `oss_typed_fix.patch`
+   (116 lines) fixes F1+F2+F3. Patched OSS = 80,063 B, sha256
+   `c5470601230561d883aca665917ed32cb1326fa813926d8ec3bb2c8950475aad`;
+   full 388-source compile gives 12,275 / 109 / 279 / 273 with per-file and
+   per-code dicts identical to the delivered final tree, OSS 0/0, 0 log lines.
+
+## Round-2 Changes
+
+Branch `agent-43/help-tam17` adds only (no owner/override/board edits):
+
+- `taming/tam17/evidence/agent-43-round2/README.md` — round-2 summary/verdict.
+- `taming/tam17/evidence/agent-43-round2/review_findings.md` — F1-F4, PNE
+  spot-checks, IL references, repro output, patch rationale.
+- `taming/tam17/evidence/agent-43-round2/r2_verification.json` — my compile JSON
+  vs owner JSON equality, delta/conservation, manifest audit, marker/HYPOTHESIS
+  scans, baseline hashes, log scans.
+- `taming/tam17/evidence/agent-43-round2/oss_typed_fix.patch` — reviewed OSS
+  patch (F1+F2+F3).
+- `taming/tam17/evidence/agent-43-round2/compile_fixed_candidate.json` — patched
+  candidate hash + full-tree compile proof (same dicts as final).
+- `taming/tam17/evidence/agent-43-round2/runtime_repro/` — `make_repro.py`,
+  `make_fixed_oss.py`, `delivered_repro.cs`, `typed_fix_repro.cs`,
+  `full_fix_repro.cs`, `REPRO_OUTPUT.txt`, `README.md`.
+- This addendum in `reports/helpers/tam17-agent-43.md`.
+
+## Round-2 Verification
+
+Commands (this RDP, `C:\dgps4-a43\work\tam17_r2`, Python 3.12.10, dotnet
+11.0.101 / SDK 10.0.405, `ilspycmd 11.3.0.10298`):
+
+```text
+cd C:\taming; python -X utf8 C:\taming\tools\compile_real.py --src C:\dgps4-a43\work\tam17_r2\tree_baseline --json ...\r2_baseline.json --log ...\r2_baseline.log
+  -> rc=1, sources=388, refs=271, errors=12849, files_with_errors=111, files_zero_error=277, files_zero_error_zero_markers=271
+cd C:\taming; python -X utf8 C:\taming\tools\compile_real.py --src C:\dgps4-a43\work\tam17_r2\tree_final --json ...\r2_final.json --log ...\r2_final.log
+  -> rc=1, sources=388, refs=271, errors=12275, files_with_errors=109, files_zero_error=279, files_zero_error_zero_markers=273
+python -X utf8 verify_r2.py -> out\r2_verification.json (all owner JSON dicts equal; manifest 39/0 mismatches; changed_files=2; regressions 0/0)
+cd runtime_repro; dotnet run delivered_repro.cs / typed_fix_repro.cs / full_fix_repro.cs -> REPRO_OUTPUT.txt (F1/F2 reproduced; full fix passes)
+cd C:\taming; python -X utf8 C:\taming\tools\compile_real.py --src C:\dgps4-a43\work\tam17_r2\tree_final_fix --json ...\r2_final_fix.json --log ...\r2_final_fix.log
+  -> rc=1, 12275/109/279/273; per_file_errors/markers/per_code equal to r2_final; OSS 0 err / 0 markers; 0 log mentions
+```
+
+Repro output (verbatim in `runtime_repro/REPRO_OUTPUT.txt`): delivered
+`ShakesOnEntry` stage path throws `InvalidCastException: Unable to cast
+'List`1[System.String]' to 'List`1[System.Object]'`; columns path throws
+`Row` → `Dictionary`2[System.Object,System.Object]`; typed fix returns
+`True/True/False` and `LoadColumns` keys `[0,1]` count 2; full fix keys
+`[0,1,2]` count 3. `r2_verification.json` also confirms 0 marker hits for
+`//IL_`, `NoteDecompilerIssue`, `Method not found @` in both overrides, PNE 15
+HYPOTHESIS lines, OSS 35, and no `(Dictionary<object`/`(List<object` in PNE.
+
+## Handoff / Next steps
+
+- **Owner agent-58:** before marking `tam17` done / merging `origin/agent-58/tam17`,
+  apply `taming/tam17/evidence/agent-43-round2/oss_typed_fix.patch` (or
+  equivalent typed-call fixes for F1/F2/F3) to the OSS override, re-run the
+  full-tree compile (expected unchanged 12,275/22,476 and OSS 0/0), and run a
+  host/Unity playthrough of opening-stage dialogue (both `_stage` CSV and
+  columns-CSV fallback) to confirm F1/F2/F3 at runtime. Update the override
+  hash/manifest/report accordingly (patched file sha256 `c5470601...`).
+- **Owner report wording:** scope OSS status to "compiles with 0 errors/0
+  markers and passes compile/marker/hash verification; runtime verification
+  pending patch + playthrough". The manifest sentence should note 951,149 B
+  includes the two overrides (evidence-only 853,275 B).
+- **Follow-up F4:** replace fake-NRE exception-object returns/casts in OSS with
+  explicit HYPOTHESIS dead-code/null-return handling during the runtime pass.
+- **PNE:** accepted on IL spot-checks; no blocking findings. Its HYPOTHESIS
+  visual/layout values remain to be compared against original-game captures
+  when available (not present on this RDP).
+- **AR/ER:** unchanged BLOCKED per round 1; do not ship overrides.
+- Round-2 evidence total: 12 files, 79,573 B under
+  `taming/tam17/evidence/agent-43-round2/` (text only, no game binaries).

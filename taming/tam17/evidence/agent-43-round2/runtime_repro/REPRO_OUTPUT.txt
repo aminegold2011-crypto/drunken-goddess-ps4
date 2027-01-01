@@ -1,0 +1,18 @@
+===== delivered_repro.cs
+A ShakesOnEntry(stage1, LoadStageFile path): THREW System.InvalidCastException: Unable to cast object of type 'System.Collections.Generic.List`1[System.String]' to type 'System.Collections.Generic.List`1[System.Object]'.
+B ShakesOnEntry(stage2, LoadColumns fallback): THREW System.InvalidCastException: Unable to cast object of type 'Row' to type 'System.Collections.Generic.Dictionary`2[System.Object,System.Object]'.
+C ShakesOnEntry(missing): result=False
+D LoadColumns(stage2, 3 data rows) keys: THREW System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+E LoadStageFile(stage1, 1 data row) keys: THREW System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+===== typed_fix_repro.cs
+A ShakesOnEntry(stage1, LoadStageFile path): result=True
+B ShakesOnEntry(stage2, LoadColumns fallback): result=True
+C ShakesOnEntry(missing): result=False
+D LoadColumns(stage2, 3 data rows) keys: keys=[0,1] count=2
+E LoadStageFile(stage1, 1 data row) keys: keys=[0] count=1
+===== full_fix_repro.cs
+A ShakesOnEntry(stage1, LoadStageFile path): result=True
+B ShakesOnEntry(stage2, LoadColumns fallback): result=True
+C ShakesOnEntry(missing): result=False
+D LoadColumns(stage2, 3 data rows) keys: keys=[0,1,2] count=3
+E LoadStageFile(stage1, 1 data row) keys: keys=[0] count=1

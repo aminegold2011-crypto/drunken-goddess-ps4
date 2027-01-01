@@ -1,0 +1,273 @@
+{
+ "fresh_compare": {
+  "baseline_summary": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271
+  },
+  "final_summary": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12275,
+   "files_with_errors": 109,
+   "files_zero_error": 279,
+   "files_zero_error_zero_markers": 273
+  },
+  "baseline_norm": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "zero_error": 277,
+   "zero_marker": 275,
+   "markers_total": 23496,
+   "strict_zero_error_zero_marker": 271,
+   "unmapped": []
+  },
+  "final_norm": {
+   "errors": 12275,
+   "files_with_errors": 109,
+   "zero_error": 279,
+   "zero_marker": 277,
+   "markers_total": 22476,
+   "strict_zero_error_zero_marker": 273,
+   "unmapped": []
+  },
+  "changed_files": [
+   {
+    "file": "WRMY/Lobby/OpeningStageScript.cs",
+    "errors_before": 302,
+    "errors_after": 0,
+    "markers_before": 627,
+    "markers_after": 0,
+    "delta_errors": -302,
+    "delta_markers": -627
+   },
+   {
+    "file": "WRMY/Opening/PlayerNameEntry.cs",
+    "errors_before": 272,
+    "errors_after": 0,
+    "markers_before": 393,
+    "markers_after": 0,
+    "delta_errors": -272,
+    "delta_markers": -393
+   }
+  ],
+  "regressions_errors": [],
+  "regressions_markers": [],
+  "conservation": {
+   "sum_delta_errors": -574,
+   "total_delta_errors": -574,
+   "sum_delta_markers": -1020,
+   "total_delta_markers": -1020
+  },
+  "per_code_equal_to_owner": null
+ },
+ "owner_evidence_compile": {
+  "baseline_summary_owner": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271
+  },
+  "baseline_summary_mine": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271
+  },
+  "baseline_errors_dict_equal": true,
+  "baseline_markers_dict_equal": true,
+  "baseline_per_code_equal": true,
+  "final_summary_owner": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12275,
+   "files_with_errors": 109,
+   "files_zero_error": 279,
+   "files_zero_error_zero_markers": 273
+  },
+  "final_summary_mine": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 271,
+   "errors": 12275,
+   "files_with_errors": 109,
+   "files_zero_error": 279,
+   "files_zero_error_zero_markers": 273
+  },
+  "final_errors_dict_equal": true,
+  "final_markers_dict_equal": true,
+  "final_per_code_equal": true,
+  "owner_markers_total": {
+   "baseline": 23496,
+   "final": 22476
+  },
+  "mine_markers_total": {
+   "baseline": 23496,
+   "final": 22476
+  }
+ },
+ "manifest_audit": {
+  "schema": "tam17-owner-manifest/1",
+  "entries": 39,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "missing_manifest_files": [],
+  "unlisted_actual_files_excluding_reports": [
+   "reports/taming/tam17.md",
+   "taming/tam17/evidence/manifest.json"
+  ],
+  "evidence_total_bytes_manifest": 951149,
+  "overrides_entries": [
+   {
+    "path": "taming/tam17/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/OpeningStageScript.cs",
+    "bytes": 76762,
+    "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71"
+   },
+   {
+    "path": "taming/tam17/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Opening/PlayerNameEntry.cs",
+    "bytes": 21112,
+    "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50"
+   }
+  ]
+ },
+ "overrides": {
+  "PNE": {
+   "bytes": 21112,
+   "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+   "lines": 524,
+   "marker_counts": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "markers_total": 0,
+   "hypothesis_lines": 15,
+   "inline_hypothesis_markers": 13,
+   "placeholder_hits": {
+    "NotImplementedException": 0,
+    "\\bTODO\\b": 0,
+    "\\bFIXME\\b": 0,
+    "placeholder": 8,
+    "NotSupportedException": 0,
+    "throw new Exception": 0,
+    "return null;\\s*//\\s*stub": 0
+   }
+  },
+  "OSS": {
+   "bytes": 76762,
+   "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+   "lines": 3096,
+   "marker_counts": {
+    "//IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "Method not found @": 0
+   },
+   "markers_total": 0,
+   "hypothesis_lines": 35,
+   "inline_hypothesis_markers": 35,
+   "placeholder_hits": {
+    "NotImplementedException": 0,
+    "\\bTODO\\b": 0,
+    "\\bFIXME\\b": 0,
+    "placeholder": 0,
+    "NotSupportedException": 22,
+    "throw new Exception": 0,
+    "return null;\\s*//\\s*stub": 0
+   }
+  }
+ },
+ "oss_equals_a42_branch": true,
+ "baseline_hashes": {
+  "WRMY/Opening/PlayerNameEntry.cs": {
+   "bytes": 115894,
+   "sha256": "8e85bbb68412facc965207bc33a4d06449029c87cab5e4fa9d67894b973790f4"
+  },
+  "WRMY/Lobby/OpeningStageScript.cs": {
+   "bytes": 173458,
+   "sha256": "a1f6890d8e8384e3927ce78c2d30869fb356d77f05aae1e9e69e960878e9a1dd"
+  },
+  "ArinRequest.cs": {
+   "bytes": 224111,
+   "sha256": "1f58c3e76ca3ac2f130774bb41a388539e4ee635d0050dc105ef7dce852b4bb4"
+  },
+  "Reception/Controllers/ExpressionResolver.cs": {
+   "bytes": 118755,
+   "sha256": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c"
+  }
+ },
+ "ar_er_override_files": [],
+ "log_scans": {
+  "r2_baseline.log": {
+   "total_lines": 13785,
+   "error_lines": 12849,
+   "warning_lines": 935,
+   "warning_examples": [
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\ActionEntryButton.cs(1320,38): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\ArinMood.cs(653,25): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\ArinMood.cs(862,59): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\ArinMood.cs(864,21): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\ArinMood.cs(873,46): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')"
+   ],
+   "override_mentions": [
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(1867,20): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(1924,11): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(1931,8): error CS0122: 'PlayerNameEntry._003CRun_003Ed__13._003C_003E1__state' is inaccessible due to its protection level",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(1952,59): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(1961,25): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(1994,19): error CS0030: Cannot convert type 'System.Text.StringBuilder' to 'nint'",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(2022,15): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(2024,32): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(2162,49): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_baseline\\WRMY\\Opening\\PlayerNameEntry.cs(2165,42): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'"
+   ],
+   "override_mention_count": 627
+  },
+  "r2_final.log": {
+   "total_lines": 13158,
+   "error_lines": 12275,
+   "warning_lines": 882,
+   "warning_examples": [
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_final\\ActionEntryButton.cs(1320,38): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_final\\ArinMood.cs(653,25): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_final\\ArinMood.cs(862,59): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_final\\ArinMood.cs(864,21): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')",
+    "C:\\dgps4-a43\\work\\tam17_r2\\tree_final\\ArinMood.cs(873,46): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('object')"
+   ],
+   "override_mentions": [],
+   "override_mention_count": 0
+  }
+ },
+ "owner_compare_json": {
+  "changed_files": [
+   "WRMY/Lobby/OpeningStageScript.cs",
+   "WRMY/Opening/PlayerNameEntry.cs"
+  ],
+  "conservation": {
+   "sum_per_file_delta_errors": -574,
+   "sum_per_file_delta_markers": -1020,
+   "matches_total_delta_errors": true,
+   "matches_total_delta_markers": true
+  },
+  "regressions_errors": [],
+  "regressions_markers": [],
+  "delta": {
+   "errors": -574,
+   "files_with_errors": -2,
+   "files_zero_error": 2,
+   "files_zero_error_zero_markers": 2,
+   "markers_total": -1020
+  }
+ }
+}
