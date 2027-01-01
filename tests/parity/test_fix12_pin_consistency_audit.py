@@ -320,6 +320,22 @@ class RegistryTests(unittest.TestCase):
             files.add(rel)
         self.assertGreaterEqual(len(files), 8)
 
+    def test_registry_covers_a9_saved_progress_bridge_and_audit(self) -> None:
+        # fix12 helper a29 r3: a9/a17 saved-progress bridge test + audit tool
+        # literals (fresh 598/84d8b725fc947348, seeded e8295db5d337a882,
+        # playthrough sha256/records, script executions/commands) are registered
+        # so check/refresh keep them in sync with the derived r15/p20 values.
+        a9_files = {
+            "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+            "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+        }
+        registered = [rel for rel, _p, _k, _f in audit.PINS if rel in a9_files]
+        self.assertEqual(set(registered), a9_files)
+        self.assertGreaterEqual(len(registered), 10)
+        files = {rel for rel, _p, _k, _f in audit.PINS}
+        for rel in a9_files:
+            self.assertIn(rel, files)
+
     def test_registry_matches_repository_files(self) -> None:
         if not (REPO / "docs" / "ps4").is_dir():
             self.skipTest("not a repository checkout")

@@ -531,6 +531,11 @@ def compose_trace(
         "save_sha256": save_sha,
         "save_size": save_size,
         "tick_offset": offset,
+        # fix12 helper a29: publish the save/load tick deltas so the pin audit
+        # can check the slot 2 tick pins (627/629 on the final tree) against
+        # fresh evidence instead of relying on untracked literals.
+        "save_tick_delta": int(saves[0]["tick"]) - offset,
+        "load_tick_delta": int(loads[0]["tick"]) - offset,
         "boot": {
             "scenario": BOOT_SCENARIO,
             "records": len(boot_records),
@@ -1352,6 +1357,8 @@ def build_evidence(result: Dict[str, Any]) -> Dict[str, Any]:
             "save_sha256": metrics["save_sha256"],
             "save_size": metrics["save_size"],
             "tick_offset": metrics["tick_offset"],
+            "save_tick_delta": metrics["save_tick_delta"],
+            "load_tick_delta": metrics["load_tick_delta"],
             "boot": metrics["boot"],
             "driver": metrics["driver"],
             "bar_round": metrics["bar_round"],
