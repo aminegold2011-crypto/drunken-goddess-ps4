@@ -1,0 +1,93 @@
+{
+  "task": "fix12d",
+  "helper": "agent-48",
+  "branch": "agent-48/help-fix12d",
+  "base": {
+    "ref": "origin/agent-20/fix12",
+    "sha": "f6a226f79b36752053781daa6dfc04982862a1cf"
+  },
+  "owner_reference": {
+    "ref": "origin/agent-60/fix12d",
+    "final_sha": "df3e2406",
+    "code_head_included": "d5f5df9b",
+    "tick_agnostic_bridge_commit_included": "78cc11b1"
+  },
+  "stack_commits_oldest_first": [
+    "44761267 fix12 helper agent-50 r2: shared WB_GameOver On Retry/On Title handler in Ending_01/Ending_02",
+    "182d16bd fix12 helper agent-11: F7 residuals (clock-scheduled decoded ending effects, Ending_02 suppression)",
+    "a9c671f8 fix12 helper agent-49 round 4: separate ShowEnding/HideEnding fades + deduplicated endings counters (conflict union resolution in tests/event_runtime/test_event_router.cpp)",
+    "278d9f4d fix12d helper agent-50: clear pending decoded ending effects on WB_GameOver Retry/Title exit + F7/F2 polarity assertions",
+    "8071e188 fix12d owner a60: remove legacy T29 enter_ending hook/ending_trigger row + align GameOverState to shared WB_GameOver nav handler trace text",
+    "2c4c10ad fix12d helper agent-49: tick-agnostic bridge dedup test + original-exe fade/AchieveEnding dedup audit tool/evidence",
+    "14c94e6e fix12d helper agent-48: keep a6 retry_state projection in shared WB_GameOver nav handler, align Ending_01/02 LP=0 assertions with recovered ResetProgressForNewGame, add Ending_01/02 retry-state projection regression test"
+  ],
+  "conflicts_resolved": [
+    {
+      "file": "tests/event_runtime/test_event_router.cpp",
+      "cause": "f6a226f7 P03-C test block and a49 r4 two ending test cases both appended at end of file; merged union and restored the closing brace of the P03-C TEST_CASE lost by the textual union."
+    },
+    {
+      "file": "src/gameplay/main_game_session.cpp",
+      "cause": "a50 r2 shared handle_wb_gameover_navigation vs a6 retry_state projection only present in GameOverState inline; owner d5f5df9b replaced GameOverState inline body with delegation to shared handler.",
+      "resolution": "Single shared handle_wb_gameover_navigation (used by GameOverState, Ending_01, Ending_02) now executes a6's engaged RetrySaveState::reset_progress_for_new_game() 0x144e106f0 transition, projects +1b7/+1d4/+1b5 into SessionContext mirrors, emits retry_reset_state, and keeps rich fade_out_choice/K@3956/K@4276/K@4312/K@4116/K@1710/K@1746 trace detail plus pending_script_effects.clear() at both Retry and Title exits."
+    },
+    {
+      "file": "tests/gameplay/test_story_script_runner.cpp, tests/gameplay/test_main_game_session_results.cpp",
+      "cause": "a50 Retry assertions expected LP=3 from c73d1677 host initial_lp; f6a226f7 a6/a48 LP residual recomputes XP0/level1 and sets LP=MaxLP=DT row1 LP=0.",
+      "resolution": "Retry assertions updated to LP=0 (max_lp=0, trace 'K[40] @1252 lp=0'); Title cases still assert LP preserved (1)."
+    }
+  ],
+  "build": {
+    "cmake": "4.5.0",
+    "ninja": "1.13.2",
+    "compiler": "MinGW g++ 15.2.0 (x86_64-posix-seh-rev1)",
+    "config": "Release, DG_BUILD_TESTS=ON",
+    "result": "OK"
+  },
+  "tests": {
+    "dg_gameplay_session_tests": {
+      "passed": 60,
+      "total": 62,
+      "failed_checks": 8,
+      "failed_check_cause": "stale r15/seed trace pins inherited from base f6a226f7: expected 597/a6ce4727d645f155 seed 581e1b878bc2cfbb vs actual 598/c187ff5fc44a2794 seed 607f895985e17c6e",
+      "new_test_fix12d_agent48_ending_retry_applies_retry_state_projection": "PASS",
+      "mutation_without_shared_retry_state_projection": "new test fails 6 checks (restored afterwards)"
+    },
+    "ctest": {
+      "passed": 198,
+      "total": 204,
+      "failed": [
+        "139 gameplay.session_controller",
+        "188 dg_ps4_runtime_real_flow_tests",
+        "189 dg_ps4_runtime_engine_tests",
+        "193 dg_fix12_agent51_overkill_bridge_tests",
+        "202 dg_playthrough_tests",
+        "203 dg_playthrough_cli"
+      ],
+      "failed_cause": "same 6 stale-pin test targets as base f6a226f7 (a21 on base 15d87891: ctest 198/204 with identical 6 failures)"
+    },
+    "event_runtime_tests": "98/98",
+    "story_event_bridge_tests": "6/6",
+    "r23_bridge_tests": "3/3"
+  },
+  "trace_neutrality_vs_f6a226f7_base": {
+    "full_round": "598 entries / 153 ticks / c187ff5fc44a2794",
+    "seed12345": "598 entries / 153 ticks / 607f895985e17c6e",
+    "playthrough_cli": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2",
+    "matches_base_reports": "a21/a35 on f6a226f7: 598/c187ff5fc44a2794 seed 607f895985e17c6e; a33/a37: playthrough 770/768/106429 B/bedc572f"
+  },
+  "original_exe_audits": {
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_size": 151393064,
+    "a49_fade_dedup_audit": "22/22 checks PASS",
+    "p07_validate_exe": "OVERALL PASS (data hashes 5/5, vectors 476/476, constants 111/111, exe fingerprints 88/88 + data checks 14/14)",
+    "a6_retry_state_probe": "PASS (byte_checks 100/100, call_checks 17/17, jmp_checks 2/2, model_cases 23/23, bundle_commands_ok True)"
+  },
+  "residuals": [
+    "Stale r15/seed/playthrough pins inherited from f6a226f7 must be refreshed once on the final merged tree (a20 fix12_pin_consistency_audit.py --refresh).",
+    "Ending_02 uses suppressed CS_Battle_GameOver decoded effects rather than original CS_EVENT_100_00 (agent-17 slice on separate branch).",
+    "Original WB_Ending_Kari Delay(5.0) before AchieveEnding is still collapsed to tick 1 in host timeline.",
+    "T28/T29 static evidence rows and legacy UI screen_manager.cpp:1853-1865 ending_kari_finished -> game_over UI overlay model retained by owner disposition (no CS_Battle_GameOver runtime caller).",
+    "Original runtime capture and PS4 console verification BLOCKED/PENDING (host + static + original-exe evidence only)."
+  ]
+}
