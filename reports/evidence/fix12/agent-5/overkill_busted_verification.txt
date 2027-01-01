@@ -1,0 +1,97 @@
+fix12 helper agent-5 — owner final tree independent verification + IsFamOverkill player-busted gate fix
+Date: 2027-01-01
+Host: C:\dgps4-a5, MinGW g++ 14.2.0, CMake/Ninja Release build dir work\a5_r5
+
+[1] Base = origin/agent-20/fix12 @ af2ddd78458ae5eb3d7feb75f4518c10e05eeb44
+  git checkout -B a5_owner_final origin/agent-20/fix12
+  cmake --build work\a5_r5 -j 8  -> exit 0
+  ctest --test-dir work\a5_r5 -j 8 --output-on-failure -> 100% tests passed, 0 failed out of 205
+
+[2] Bug reproduction BEFORE source fix (new session test added, source unpatched)
+  dg_gameplay_session_tests.exe -> exit 1, Summary: 69/70 tests passed, 4 failed checks
+    FAIL tests/gameplay/test_main_game_session_results.cpp:2051: ctx.overkill_excess == 0 (got 11 vs 0)
+    FAIL ...:2053: trace_has(ctx, "overkill", "Cheer", "player=17/14 fam=17/6 excess=11 margin=10 overkill=false alcohol_score=34")
+    FAIL ...:2056: trace_has(ctx, "victory_coin", "BustBoth", "base=68 coins=68 resolved=true")
+    FAIL ...:2058: trace_has(ctx, "add_coin", "BustBoth", "amount=68")
+  -> On af2ddd78 a BustBoth (player 17/14, fam 17/6, excess 11 >= margin 10) reported overkill=true and paid 68+55=123 coins instead of 68.
+
+[3] Original shipping exe evidence (see original_exe_overkill_busted_disasm.txt)
+  sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size 151393064 image_base 0x140000000
+  IsFamOverkill 0x144df26b0:
+    0x144df273c cmp byte ptr [rdx + 0x120], 0   (rdx = player status; 0x144df2745 mov dl,1 when non-zero)
+    0x144df275f cmp esi, eax                    (esi = GetExcessAlcohol(fam), eax = rule[+0xec] min 1 / default 10)
+    0x144df2763 test dl, dl ; 0x144df2765 jne 0x144df2779 (false)
+    => true only when fam/player status present AND excess >= margin AND player status byte +0x120 == 0.
+  CalcVictoryCoinReward 0x144ded2b0:
+    0x144ded350 call 0x144df26b0 ; 0x144ded355 test al, al ; 0x144ded357 je 0x144ded3a1
+    => +5*excess overkill term is skipped when IsFamOverkill is false (base = level_multiplier * (player[+0x124] + fam[+0x124])).
+  apply_intoxication_delta 0x144da9b50:
+    0x144daa3a2 mov byte ptr [rsi + 0x120], 1  when current (+0x124) >= max (+0x12c) on a bust.
+
+[4] After fix (af2ddd78 + helper commit):
+  build -> exit 0
+  ctest -> 100% tests passed, 0 failed out of 205
+  dg_gameplay_session_tests.exe -> Summary: 70/70 tests passed, 0 failed checks
+    [ RUN ] fix12_agent5_overkill_player_busted_gate -> [ OK ]
+  dg_scoring_tests.exe -> Summary: 18/18 tests passed, 0 failed checks
+  dg_scoring_ui_tests.exe -> Summary: 11/11 tests passed, 0 failed checks
+  dg_scoring_ui_p16_agent29_tests.exe -> Summary: 10/10 tests passed, 0 failed checks
+  dg_playthrough_tests.exe -> [==========] 2 test(s) run, 0 failed
+  Regression behavior:
+    BustBoth 17/14 + 17/6 (both bust) -> overkill=false, base/coins=68, add_coin=68, no WB_OverkillBonus widget
+    BustBartender 1/14 + 17/6 (player not busted) -> overkill=true, excess=11, base/coins=91, add_coin=91, WB_OverkillBonus shown
+  Traces unchanged (no bust+overkill round in default scenarios):
+    r15 seed 20261229: 598 entries / 153 ticks / hash 84d8b725fc947348 / 37580 B / sha256 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+    r15 seed 12345:    hash e8295db5d337a882 / sha256 d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+    p20 playthrough:   ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 (106429 B)
+    reference flow:    records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
+    pin audit:         verdict=PASS pins 40 checked, 0 stale/missing; 3 artifacts OK
+
+[5] Audits on fixed tree (all exit 0):
+  fix12_script_command_spec.py --exe -> 81 script checks, 7 exe checks PASS
+  fix12_condition_default_probe.py --exe -> 11/11 offline checks, 7/7 exe checks PASS
+  p07_validate.py --exe -> OVERALL PASS (476/476 vectors, 30/30 dossier, 111/111 constants, 88/88 exe + 14/14 data_checks)
+  par03_independent_exe_audit.py -> checks=216 passed=216 failed=0 verdict=PASS
+  par03_boundary_audit.py -> boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 BOUNDARY_PASS
+  fix12a_agent19_result_command_audit.py -> 7/7 checks, 0 mismatches, trace hash 84d8b725fc947348
+  fix12a_agent28_abort_callback_audit.py -> 45/45 passed (after helper tool fix; see [6])
+  fix12a_agent52_polarity_bridge_audit.py --original-root C:\dgps4-cache\original -> checked=42 passed=42 failed=0 PASS
+  fix12_agent53_f2_markfamwon_polarity_audit.py --exe -> checked=36 passed=36 failed=0 skipped=0 PASS
+  fix12_agent57_event_id_audit.py -> 7/7 PASS
+  fix12_agent57_overkill_branch_audit.py -> all PASS
+  fix12_agent57_overkill_exe_audit.py --exe -> 8/8 PASS (incl. is_fam_overkill_player_status_byte_0x120_must_be_zero)
+  fix12_agent6_coin_flow_order_audit.py -> 93/93 PASS decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+  fix12_agent9_save_load_f2_f7_audit.py --build-dir ..\work\a5_r5 -> checks=26/26 PASS
+  fix12a_agent56_restart_audit.py --exe -> 26/26 checks passed, 0 failed
+  p20_trace_tool.py validate / check-golden -> PASS sha256 a079ce1b... 770 records 106429 B
+  p20_agent47_scoring_flow_audit.py -> checks passed 79/79 RESULT PASS
+  p20_agent9_host_integration_check.py --build-dir -> checks=10 failed=[] skipped=[] gaps=[] PASS
+
+[6] Owner final tree stale audit (fixed on helper branch)
+  On unmodified af2ddd78: python tools\gameplay\fix12a_agent28_abort_callback_audit.py -> exit 1
+    [FAIL] gameover_callbacks_shared_completion: complete=on_done aborted=on_done (Kismet all callbacks -> @508)
+    because the audit expected len(args)==5 while owner final tree (merged fix12b a21 F5) passes the
+    explicit 6th OnFailed argument: ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done, on_done)
+  Helper fix: accept len(args) in (5,6), require async=true, complete/aborted=on_done and (if present) failed=on_done.
+  After fix: exit 0, passed=45 total=45.
+
+[7] Independent fix12a verification earlier the same session (91579662)
+  ctest 205/205; dg_gameplay_session_tests 62/62; dg_scoring_tests 17/17;
+  r15 seed 20261229 598/153/84d8b725fc947348 37580 B sha256 4417b1ab...; seed 12345 e8295db5d337a882;
+  p20 770/768/106429/a079ce1b...; pin audit PASS 40/0/3;
+  script spec 81/81+7/7, condition 11/11+7/7, p07 OVERALL PASS, par03 exe 216/216, boundary 171/171+7/7,
+  a19 7/7, a28 exit 0 (5-arg form), a52 42/42, a53 36/36, a6 93/93, a9 26/26, a57 event_id/branch/exe PASS.
+  HiddenCoinUI order observed on r15 trace: rows 363 ShowOverkillBonus, 364 AddCoinBattleWin, 367 HideCoinUI,
+  368 HideOverkillBonus, 369 HideCoinUI, 370 ShowLevelUp, 371 StartSearchMode -> confirms a6/a19 original order.
+  Probe v2 (patched with pop_coin_ui sink) on fixed tree: 55/61, 6 failures are legacy probe expectations
+  (restart_after_script, draw_award_once_after_completion, result_award_once_after_completion,
+  result_commands_after_script_completion x2 scenarios) that expect commands AFTER script_completed, which
+  contradicts the a34 fix (commands BEFORE script_completed per original RunScriptAsync semantics).
+
+[8] Cross-reference: origin/agent-16/help-fix12a @ 1a51af47 ("fix12a helper agent-16: IsFamOverkill
+  player-busted (+0x120) gating in overkill/victory coin", based on 91579662) independently implements the same
+  gate and also updates scoring_ui bind_overkill. Not present in af2ddd78 at the time of this verification.
+  This helper branch implements the equivalent gate on top of af2ddd78 including the scoring_ui binding.
+
+[9] Known blocked residuals unchanged (host-only verification): PS4 hardware 0/12 pending, B_RUNTIME_CAPTURE,
+  B_BP_BYTECODE, B_RETRY_OPTION_BYTES, B_SHOW_GROWTH_LEFT. No console/live capture claims are made here.

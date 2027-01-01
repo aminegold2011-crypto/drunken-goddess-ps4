@@ -2029,6 +2029,63 @@ DG_TEST(p86_recovered_victory_coin_default_in_session) {
     }
 }
 
+DG_TEST(fix12_agent5_overkill_player_busted_gate) {
+    // Original IsFamOverkill 0x144df26b0 requires PlayerStatus byte +0x120 == 0
+    // and CalcVictoryCoinReward 0x144ded2b0 passes the live player status.
+    // Both actors bust (BustBoth T27 CS_Battle_Draw) with Fam 17/6 => excess
+    // 11 >= margin 10: overkill must be false and the +5*excess bonus skipped
+    // (base = 2*(17+17) = 68; the buggy port computed 68 + 55 = 123).
+    {
+        Rig rig;
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 8;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 40;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(ctx.last_player_busted);
+        DG_CHECK(ctx.last_fam_busted);
+        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBoth"));
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 34);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=17/14 fam=17/6 excess=11 margin=10 "
+                           "overkill=false alcohol_score=34"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
+                           "base=68 coins=68 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBoth", "amount=68"));
+        DG_CHECK(!rig.presentation->has("show_widget", "WB_OverkillBonus"));
+    }
+    // Same Fam excess 11 with only the Fam busted (BustBartender T26,
+    // player 1/14 not busted) keeps overkill true:
+    // 2*(1+17) + 5*11 = 36 + 55 = 91.
+    {
+        Rig rig;
+        rig.ctx().active_fam_rule_id = 0;
+        rig.ctx().has_miser_soul = false;
+        rig.ctx().player_intoxication = 0;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 10;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(StateIndex::Cheer);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(!ctx.last_player_busted);
+        DG_CHECK(ctx.last_fam_busted);
+        DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBartender"));
+        DG_CHECK_EQ(ctx.overkill_excess, 11);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 18);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "player=1/14 fam=17/6 excess=11 margin=10 "
+                           "overkill=true alcohol_score=18"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBartender",
+                           "base=91 coins=91 resolved=true"));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBartender", "amount=91"));
+        DG_CHECK(rig.presentation->has("show_widget", "WB_OverkillBonus"));
+    }
+}
+
 DG_TEST(fix12_cheer_overkill_wiring_states_hooks_and_observer) {
     // Safe round: overkill is evaluated every Cheer even when nobody busts.
     {

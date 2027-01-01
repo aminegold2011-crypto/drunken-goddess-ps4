@@ -274,7 +274,11 @@ struct OverkillUiResult {
 // WB_OverkillBonus has no extracted widget tree (0 widgets in
 // analysis/ui/layouts), so no ScreenRuntime binding is attempted; the recovered
 // ctor/CDO layout, brush and 4 native children are exposed in the result.
+// player_busted sets the live PlayerStatus byte_0x120 non-zero; original
+// IsFamOverkill 0x144df26b0 requires that byte == 0, so a busted player
+// suppresses the overkill flag even when excess >= margin.
 OverkillUiResult bind_overkill(const ScoringUiBinder& texts, int intoxication, int alcohol_max,
-                               const scoring::ScoringHooks& hooks = {});
+                               const scoring::ScoringHooks& hooks = {},
+                               bool player_busted = false);
 
 }  // namespace dg::scoring_ui

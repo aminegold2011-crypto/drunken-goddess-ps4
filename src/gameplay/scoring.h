@@ -361,6 +361,11 @@ struct VictoryCoinInput {
   Difficulty difficulty = Difficulty::Normal;
   int fam_rule_coin_multiplier = 1;
   bool has_miser_soul = false;
+  // Live PlayerStatus byte_0x120 != 0 when the player busted this Cheer.
+  // CalcVictoryCoinReward 0x144ded2b0 passes the live player status into
+  // IsFamOverkill 0x144df26b0, which requires byte_0x120 == 0; a busted player
+  // therefore never receives the +5*excess Fam overkill bonus.
+  bool player_busted = false;
 };
 
 struct LevelProgress {
@@ -904,8 +909,13 @@ struct OverkillEvaluation {
   std::vector<ScoringEvent> events;
 };
 
+// IsFamOverkill 0x144df26b0 requires the live PlayerStatus byte_0x120 == 0
+// (player not busted) as well as excess >= margin. player_busted sets that
+// status byte to non-zero, so a BustBoth / player-busted round never reports
+// FamOverkill even when the Fam overflow reaches the margin.
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
-                                     const ScoringHooks& hooks = ScoringHooks{});
+                                     const ScoringHooks& hooks = ScoringHooks{},
+                                     bool player_busted = false);
 
 // ---------------------------------------------------------------------------
 // WB_MainGame_Board_Score

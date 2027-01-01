@@ -467,10 +467,17 @@ def main() -> int:
     check("gameover_call_found", r is not None, detail)
     if r is not None:
         a = r["args"]
-        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
-              a[4] == "on_done")
+        # Owner final tree (fix12b a21 F5) passes the explicit 6th OnFailed
+        # argument `on_done` so a missing/faulted CS_Battle_GameOver still runs
+        # the shared completion block @508 once; accept both the legacy 5-arg
+        # form (empty OnFailed -> runner fallback to on_aborted) and the 6-arg
+        # form, but every callback must be the shared on_done handler.
+        ok = (len(a) in (5, 6) and a[1] == "true" and a[2] == "on_done" and
+              a[4] == "on_done" and (len(a) == 5 or a[5] == "on_done"))
+        failed = a[5] if len(a) == 6 else "<empty -> runner fallback>"
         check("gameover_callbacks_shared_completion", ok,
-              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
+              f"complete={a[2]} aborted={a[4]} failed={failed} "
+              "(Kismet all callbacks -> @508)")
         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
         check("gameover_completion_real_work",
               pos >= 0 and "run_completion(" in body,
