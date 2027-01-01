@@ -185,8 +185,8 @@ Added on branch `agent-35/help-p93` (no production/game binary changes):
   verifier (ELF/eboot/PKG/uroot/payload/SFO/icon/manifest/build-info/report).
 - `reports/evidence/p93/agent35/` —
   `canonical_a44_verify_agent35.json` (full check results + artifact hashes),
-  `verify_stdout.txt`, `pkg_validate.log`, `pkg_listentries.log`, `build-info.txt`,
-  `param_staging_504.sfo`, `shader-manifest-regen.json`,
+  `verify_stdout.txt`, `pkg_validate_log.txt`, `pkg_listentries_log.txt`,
+  `build-info.txt`, `param_staging_504_sfo.json`, `shader-manifest-regen.json`,
   `source_and_elf_audit_agent35.json`,
   `fresh_download_official_mIkbc6ge_delivery.json`,
   `fresh_download_shdjU7So_delivery.json`, `SHA256SUMS.txt`.
