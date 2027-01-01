@@ -386,6 +386,7 @@ int main() {
   CHECK(round.visited_states.back() == std::string("GameOver"));
   CHECK(round.trace_hash ==
         dg::gameplay::session::MainGameSession::hash_trace(round.trace));
+  CHECK_STR(round.trace_hash, std::string("aa251774ca587d40"));
   CHECK_STR(round_again.trace_hash, round.trace_hash);
   CHECK_STR(round_again.trace_text, round.trace_text);
   CHECK(round.trace_text.rfind(

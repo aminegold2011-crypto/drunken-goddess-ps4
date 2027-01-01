@@ -174,6 +174,9 @@ DG_TEST(r15_full_round_scenario_golden) {
                           "rule=1 fam_intoxication=3"));
     DG_CHECK(scenario_has(first, "transition", "Cheer",
                           "to=BustBartender T21 (K2Node_Select Busted)"));
+    DG_CHECK(scenario_has(first, "overkill", "Cheer",
+                          "player=2/14 fam=118/6 excess=112 margin=10 "
+                          "overkill=true alcohol_score=120"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
                           "base=800 coins=1600 resolved=true"));
     DG_CHECK(scenario_has(first, "add_coin", "BustBartender",
