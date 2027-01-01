@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-45",
   "branch": "agent-45/session-log",
-  "latest": "20270101T033209Z-sesd30c8",
-  "updated_at": "2027-01-01T03:32:10Z",
+  "latest": "20270101T040402Z-sesd30af",
+  "updated_at": "2027-01-01T04:04:03Z",
   "seasons": [
     {
       "id": "20261231T134005Z-sesd33ab",
@@ -74,6 +74,20 @@
       "json": "history/20270101T033209Z-sesd30c8.json",
       "md_bytes": 441642,
       "json_bytes": 471991
+    },
+    {
+      "id": "20270101T040402Z-sesd30af",
+      "archived_at": "2027-01-01T04:04:02Z",
+      "session_id": "ses_d30afcaa5ffe4AIRgul5A8FjcT",
+      "title": "fix09 movie manifest and PS4 crash",
+      "reason": "task_complete:fix09",
+      "run_id": "53078569105",
+      "session_updated": "2027-01-01T04:00:01Z",
+      "message_count": 105,
+      "md": "history/20270101T040402Z-sesd30af.md",
+      "json": "history/20270101T040402Z-sesd30af.json",
+      "md_bytes": 703154,
+      "json_bytes": 752456
     }
   ]
 }
