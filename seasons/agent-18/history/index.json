@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "agent": "agent-18",
+  "branch": "agent-18/session-log",
+  "latest": "20270101T004126Z-sesd3183",
+  "updated_at": "2027-01-01T00:41:27Z",
+  "seasons": [
+    {
+      "id": "20261231T134131Z-sesd33aa",
+      "archived_at": "2026-12-31T13:41:31Z",
+      "session_id": "ses_d33aa8c08ffecTCLdiQQkxtimh",
+      "title": "",
+      "reason": "free_limit_replace",
+      "run_id": "52974248287",
+      "session_updated": "2026-12-31T13:41:24Z",
+      "message_count": 3,
+      "md": "history/20261231T134131Z-sesd33aa.md",
+      "json": "history/20261231T134131Z-sesd33aa.json",
+      "md_bytes": 5662,
+      "json_bytes": 5868
+    },
+    {
+      "id": "20270101T004126Z-sesd3183",
+      "archived_at": "2027-01-01T00:41:26Z",
+      "session_id": "ses_d31830dcbffelt9N1LKZkN09qm",
+      "title": "p95 PS4 release-gate crash",
+      "reason": "task_complete:p95",
+      "run_id": "53056548699",
+      "session_updated": "2027-01-01T00:40:46Z",
+      "message_count": 133,
+      "md": "history/20270101T004126Z-sesd3183.md",
+      "json": "history/20270101T004126Z-sesd3183.json",
+      "md_bytes": 1184274,
+      "json_bytes": 1247821
+    }
+  ]
+}
