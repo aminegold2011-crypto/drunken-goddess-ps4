@@ -1,0 +1,26 @@
+1|1|enter|boot_checks
+2|1|load_system_data|boot_checks|not_found_defaults
+3|1|online_init|boot_checks|skipped_offline
+4|1|gate|boot_checks|boot_flow=play language_select=show splash=skip
+5|1|exit|boot_checks
+6|1|enter|loading
+7|3|advance|loading|assets_loaded=12/12
+8|3|exit|loading
+9|3|enter|boot_notice
+10|3|notice_text|boot_notice|text=A Request from Hell's Bar
+
+This game contains depictions of alcohol and drinking.
+
+When it comes to Hell's liquor, drink as much as you like.
+With real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.
+
+In your match against the demon, wager your soul if you must, but never your life.
+
+And now, cheers to Hell.
+11|3|auto_advance|boot_notice|on
+12|48|advance|boot_notice|hold_time
+13|48|exit|boot_notice
+14|48|enter|boot_logo
+15|48|exit|boot_logo
+16|48|enter|error
+17|48|error|error|MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a42/work/p93-a42/neg_payload_missing_video_inventory/analysis/video/video_inventory.json
