@@ -258,6 +258,10 @@ DG_TEST(r15_coin_flip_branches) {
 
 DG_TEST(r15_cheer_bust_routing_player) {
     Rig rig;
+    // Host setup: LP remaining for the coin-flip retry branch.  A fresh
+    // recovered subsystem starts with LP=0 (ctor 0x144d11460 @0x144d11683).
+    rig.progress->set_lp(3);
+    rig.progress->set_max_lp(3);
     rig.ctx().player_intoxication = 8;
     rig.ctx().fam_intoxication = 0;
     rig.ctx().player_drink_id = 40;
@@ -699,14 +703,18 @@ DG_TEST(r15_game_over_growth_and_navigation) {
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
         DG_CHECK(ctx.level_exited);
         DG_CHECK(rig.progress->b_start_new_game());
-        DG_CHECK_EQ(rig.progress->get_lp(), 3);
+        // fix12/par03 LP residual: ResetProgressForNewGame 0x144d273e0 ->
+        // ResetOrTransitionCore 0x144e106f0 recomputes level 1 from XP<30 and
+        // ApplyLevelRow 0x144e05e50 sets LP=MaxLP=DT row 1 LP=0 (was host 3).
+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
+        DG_CHECK_EQ(rig.progress->max_lp(), 0);
         DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
         DG_CHECK_EQ(rig.progress->reset_count(), 1);
         DG_CHECK_EQ(rig.progress->save_count(), 2);
         DG_CHECK(trace_has(ctx, "gameover_retry", "GameOver",
                            "On Retry WB_Choise right button fade_out_delay=0.600000"));
         DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "GameOver",
-                           "K[40] @1252 lp=3"));
+                           "K[40] @1252 lp=0"));
         DG_CHECK(trace_has(ctx, "async_save_data", "GameOver",
                            "K[42] @1324 AsyncSaveData"));
         DG_CHECK(trace_has(ctx, "set_b_start_new_game", "GameOver",
@@ -1574,22 +1582,98 @@ DG_TEST(r15_progress_add_battle_xp_recovered_semantics) {
         DG_CHECK(!progress.last_battle_xp().leveled_up);
     }
     {
-        // reset_progress_for_new_game / start_new_game_with_difficulty restore
-        // current LP and MaxLP to the initial LP (host mirror of the reset
-        // helper; native ResetProgressForNewGame is audited separately).
-        ProgressSnapshot snap;
-        snap.initial_lp = 2;
-        snap.lp = 1;
-        snap.max_lp = 3;
-        MemoryProgressService progress(snap);
-        progress.reset_progress_for_new_game();
-        DG_CHECK_EQ(progress.get_lp(), 2);
-        DG_CHECK_EQ(progress.max_lp(), 2);
-        progress.set_max_lp(3);
-        progress.start_new_game_with_difficulty(scoring::Difficulty::Hard);
-        DG_CHECK_EQ(progress.get_lp(), 2);
-        DG_CHECK_EQ(progress.max_lp(), 2);
-        DG_CHECK(progress.difficulty() == scoring::Difficulty::Hard);
+        // fix12/par03 LP residual: ResetProgressForNewGame 0x144d273e0 ->
+        // ResetOrTransitionCore 0x144e106f0 reset path and
+        // StartNewGameWithDifficulty 0x144e13350 recompute the level from saved
+        // XP/difficulty (CalcLevelForXP 0x144e07fb0), then ApplyLevelRow
+        // 0x144e05e50 sets MaxLP=LP=DT_PlayerLevelStatus row.LP raw
+        // (row 1-2=0, 3-5=1, 6-9=2, 10-20=3; evidence
+        // p16_agent10_lp_start_evidence.json).  No initial_lp constant.
+        {
+            // Fresh XP=0 -> level 1 -> row 1 LP=0.
+            ProgressSnapshot snap;
+            DG_CHECK_EQ(snap.lp, 0);
+            DG_CHECK_EQ(snap.max_lp, 0);
+            snap.lp = 2;
+            snap.max_lp = 3;
+            MemoryProgressService progress(snap);
+            progress.reset_progress_for_new_game();
+            DG_CHECK_EQ(progress.player_level(), 1);
+            DG_CHECK_EQ(progress.get_lp(), 0);
+            DG_CHECK_EQ(progress.max_lp(), 0);
+        }
+        {
+            // Normal cumulative XP: [0,30,63,...]; XP=63 -> level 3 -> row 3
+            // LP=1.  Reset clamps LP/MaxLP to the row (old lp=2/max_lp=3).
+            ProgressSnapshot snap;
+            snap.total_xp = 63;
+            snap.player_level = 2;  // reset recomputes from XP even if stale
+            snap.lp = 2;
+            snap.max_lp = 3;
+            snap.difficulty = scoring::Difficulty::Normal;
+            MemoryProgressService progress(snap);
+            progress.reset_progress_for_new_game();
+            DG_CHECK_EQ(progress.total_xp(), 63);
+            DG_CHECK_EQ(progress.player_level(), 3);
+            DG_CHECK_EQ(progress.get_lp(), 1);
+            DG_CHECK_EQ(progress.max_lp(), 1);
+
+            // start_new_game_with_difficulty(Hard) uses the new difficulty
+            // byte (+0x254 written before ResetOrTransitionCore): Hard
+            // cumulative is [0,33,71,...]; XP=63 -> level 2 -> row 2 LP=0.
+            progress.start_new_game_with_difficulty(scoring::Difficulty::Hard);
+            DG_CHECK(progress.difficulty() == scoring::Difficulty::Hard);
+            DG_CHECK_EQ(progress.total_xp(), 63);
+            DG_CHECK_EQ(progress.player_level(), 2);
+            DG_CHECK_EQ(progress.get_lp(), 0);
+            DG_CHECK_EQ(progress.max_lp(), 0);
+        }
+        {
+            // Hard cumulative: row 3 threshold 71 -> level 3 -> row LP=1;
+            // Normal would give level 3 at XP=63 but Hard does not.
+            ProgressSnapshot snap;
+            snap.total_xp = 71;
+            snap.player_level = 1;
+            snap.lp = 3;
+            snap.max_lp = 3;
+            snap.difficulty = scoring::Difficulty::Hard;
+            MemoryProgressService progress(snap);
+            progress.reset_progress_for_new_game();
+            DG_CHECK_EQ(progress.player_level(), 3);
+            DG_CHECK_EQ(progress.get_lp(), 1);
+            DG_CHECK_EQ(progress.max_lp(), 1);
+        }
+        {
+            // Normal level 10 (cumulative 413) -> LP band 3; max level 20.
+            ProgressSnapshot snap;
+            snap.total_xp = 413;
+            snap.player_level = 9;
+            snap.lp = 0;
+            snap.max_lp = 2;
+            MemoryProgressService progress(snap);
+            progress.reset_progress_for_new_game();
+            DG_CHECK_EQ(progress.player_level(), 10);
+            DG_CHECK_EQ(progress.get_lp(), 3);
+            DG_CHECK_EQ(progress.max_lp(), 3);
+            progress.start_new_game_with_difficulty(scoring::Difficulty::Normal);
+            DG_CHECK_EQ(progress.player_level(), 10);
+            DG_CHECK_EQ(progress.get_lp(), 3);
+        }
+        {
+            // Negative stored XP clamps to 0 (ResetOrTransitionCore
+            // +0x250 = max(0, saved.xp)) -> level 1, row 1 LP=0.
+            ProgressSnapshot snap;
+            snap.total_xp = -25;
+            snap.player_level = 6;
+            snap.lp = 2;
+            snap.max_lp = 2;
+            MemoryProgressService progress(snap);
+            progress.reset_progress_for_new_game();
+            DG_CHECK_EQ(progress.total_xp(), 0);
+            DG_CHECK_EQ(progress.player_level(), 1);
+            DG_CHECK_EQ(progress.get_lp(), 0);
+            DG_CHECK_EQ(progress.max_lp(), 0);
+        }
     }
     {
         // GameOver end-to-end: WB_GameOver calls AddBattleXP(GetRunAlcoholConsumed()).
