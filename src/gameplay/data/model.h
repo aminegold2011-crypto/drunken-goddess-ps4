@@ -70,16 +70,35 @@ enum class FamTrickCategory : std::uint8_t {
 
 const char* fam_trick_category_name(FamTrickCategory category);
 
+// EBCS_FamSkillWeightScaling, decoded from the original shipping executable's
+// UEnum entry table at VA 0x1478ea2c8 (3 records, evidence in
+// analysis/parity/fix07_weight_scaling_enum.json):
+//   None=0, FamAlcoholRatio=1, FamAlcoholHalfDouble=2.
+// Native weight scaling 0x144ded240 consumes the enum value as its mode byte:
+//   0 (None)                -> 1.0f
+//   1 (FamAlcoholRatio)     -> clamp(f32(fam_alcohol)/f32(fam_alcohol_max),
+//                              0, 1); 0.0f when fam_alcohol_max <= 0
+//   2 (FamAlcoholHalfDouble)-> 2.0f when int64(fam_alcohol)*2 >=
+//                              fam_alcohol_max and fam_alcohol_max > 0,
+//                              else 1.0f
+//   other                   -> 1.0f
+// The shipped game_levels 03-05 assets serialize only None and
+// FamAlcoholHalfDouble (9 entries: DA_FamSkillItem_0014 item and three combos
+// in levels 03/04, plus the item in level 05); FamAlcoholRatio is defined by
+// the original enum and handled by the loader/rules consumer.
 enum class WeightScaling : std::uint8_t {
     None = 0,
-    // WeightScaling enum value observed in game_levels 03-05 (skill 0014 and
-    // three combos per level). Recovered formula (p08, native 0x144ded240):
-    // mode 1 scales weight by clamp(f32(fam_alcohol)/f32(fam_alcohol_max), 0, 1)
-    // (0 when max <= 0); see rules::fam_weight_scaling_multiplier. Other
-    // native modes (0 -> 1.0, 2 -> 2.0 when alcohol*2 >= max else 1.0) are not
-    // serialized by the shipped assets.
-    FamAlcoholHalfDouble,
+    FamAlcoholRatio = 1,
+    FamAlcoholHalfDouble = 2,
 };
+
+static_assert(static_cast<std::uint8_t>(WeightScaling::None) == 0,
+              "EBCS_FamSkillWeightScaling::None must be 0");
+static_assert(static_cast<std::uint8_t>(WeightScaling::FamAlcoholRatio) == 1,
+              "EBCS_FamSkillWeightScaling::FamAlcoholRatio must be 1");
+static_assert(
+    static_cast<std::uint8_t>(WeightScaling::FamAlcoholHalfDouble) == 2,
+    "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble must be 2");
 
 const char* weight_scaling_name(WeightScaling scaling);
 

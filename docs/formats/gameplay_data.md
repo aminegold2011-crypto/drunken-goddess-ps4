@@ -104,7 +104,7 @@ and `analysis/gameplay/gameplay_fragment.json`:
 | `fam_mouth_table` | `data/gameplay/fam_mouth_table.json` | `dgps4.gameplay.fam_mouth_table/1` | preload | 36 | 13822 | `7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c` |
 | `fam_rules` | `data/gameplay/fam_rules.json` | `dgps4.gameplay.fam_rules/1` | preload | 20 | 30122 | `8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9` |
 | `level_looks` | `data/gameplay/level_looks.json` | `dgps4.gameplay.level_looks/1` | preload | 36 | 2491 | `84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215` |
-| `levels` | `data/gameplay/levels.json` | `dgps4.gameplay.levels/1` | preload | 24 | 31352 | `a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c` |
+| `levels` | `data/gameplay/levels.json` | `dgps4.gameplay.levels/1` | preload | 24 | 31352 | `51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e` |
 | `localization_keys` | `data/gameplay/localization_keys.json` | `dgps4.gameplay.localization_keys/1` | preload | 30 | 101397 | `b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714` |
 | `nega_pulse` | `data/gameplay/nega_pulse.json` | `dgps4.gameplay.nega_pulse/1` | preload | 36 | 1004 | `dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe` |
 | `r03_bundle` | `data/gameplay/r03_bundle.json` | `dgps4.gameplay.r03_bundle/1` | preload | 60 | 364372 | `ac94e0f7ea11d323609e6e1d33f49d458de65aca478de3671812e2a5c91cf8c8` |

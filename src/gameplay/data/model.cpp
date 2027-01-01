@@ -61,6 +61,8 @@ const char* weight_scaling_name(WeightScaling scaling) {
     switch (scaling) {
     case WeightScaling::None:
         return "None";
+    case WeightScaling::FamAlcoholRatio:
+        return "FamAlcoholRatio";
     case WeightScaling::FamAlcoholHalfDouble:
         return "FamAlcoholHalfDouble";
     }

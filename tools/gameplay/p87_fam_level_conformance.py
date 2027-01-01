@@ -69,7 +69,7 @@ RAW_SHA256 = "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
 DOSSIER_REL = "analysis/gameplay/fam_runtime_recovered.json"
 DOSSIER_SHA256 = "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"
 LEVELS_REL = "data/gameplay/levels.json"
-LEVELS_SHA256 = "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
+LEVELS_SHA256 = "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e"
 MODEL_REL = "tools/gameplay/fam_runtime_model.py"
 MODEL_SHA256 = "3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b"
 

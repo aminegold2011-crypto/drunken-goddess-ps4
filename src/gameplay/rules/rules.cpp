@@ -330,16 +330,19 @@ double fam_combo_weight_multiplier(const MainGameRuleData& rule,
     return multiplier;
 }
 
-// Recovered from native WeightScaling 0x144ded240 (p08). The mode byte is
-// masked with 0xFF and the intermediate ratio is computed in float32.
+// Recovered from native WeightScaling 0x144ded240 (p08). The mode byte is the
+// EBCS_FamSkillWeightScaling value decoded from the original executable UEnum
+// table (VA 0x1478ea2c8): None=0, FamAlcoholRatio=1, FamAlcoholHalfDouble=2.
+// The mode byte is masked with 0xFF and the intermediate ratio is computed in
+// float32.
 double fam_weight_scaling_multiplier(data::WeightScaling scaling,
                                      int fam_alcohol, int fam_alcohol_max) {
     const int mode = static_cast<int>(
         static_cast<std::uint8_t>(static_cast<unsigned int>(scaling)));
-    if (mode == 0) {
+    if (mode == 0) {  // WeightScaling::None
         return 1.0;
     }
-    if (mode == 1) {
+    if (mode == 1) {  // WeightScaling::FamAlcoholRatio
         if (fam_alcohol_max <= 0) {
             return 0.0;
         }
@@ -347,7 +350,7 @@ double fam_weight_scaling_multiplier(data::WeightScaling scaling,
             static_cast<float>(fam_alcohol) / static_cast<float>(fam_alcohol_max);
         return static_cast<double>(std::min(std::max(ratio, 0.0f), 1.0f));
     }
-    if (mode == 2) {
+    if (mode == 2) {  // WeightScaling::FamAlcoholHalfDouble
         if (fam_alcohol_max <= 0) {
             return 1.0;
         }

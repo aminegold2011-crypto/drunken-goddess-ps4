@@ -1,0 +1,89 @@
+{
+ "agent": 55,
+ "checks": {
+  "entries": true,
+  "native_fn_len_sha": true,
+  "short_names": true,
+  "type_name": true
+ },
+ "enum": {
+  "array_va": "0x1478ea2c8",
+  "count": 3,
+  "entries": [
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::None",
+    "index": 0,
+    "name": "None",
+    "name_file_offset": 126784872,
+    "name_ptr_va": "0x1478ea368",
+    "name_section": ".rdata",
+    "record_file_offset": 126784712,
+    "record_hex": "68a38e47010000000000000000000000",
+    "record_va": "0x1478ea2c8",
+    "value": 0
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+    "index": 1,
+    "name": "FamAlcoholRatio",
+    "name_file_offset": 126784912,
+    "name_ptr_va": "0x1478ea390",
+    "name_section": ".rdata",
+    "record_file_offset": 126784728,
+    "record_hex": "90a38e47010000000100000000000000",
+    "record_va": "0x1478ea2d8",
+    "value": 1
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+    "index": 2,
+    "name": "FamAlcoholHalfDouble",
+    "name_file_offset": 126784960,
+    "name_ptr_va": "0x1478ea3c0",
+    "name_section": ".rdata",
+    "record_file_offset": 126784744,
+    "record_hex": "c0a38e47010000000200000000000000",
+    "record_va": "0x1478ea2e8",
+    "value": 2
+   }
+  ],
+  "record_bytes_sha256": "6cff4058f1d36100edf04587c6e064e42d30133b62ef1415184cbc4df58e6b0b",
+  "record_size": 16,
+  "type_name": "EBCS_FamSkillWeightScaling",
+  "type_name_va": "0x1478ea460"
+ },
+ "exe": {
+  "bytes": 151393064,
+  "image_base": "0x140000000",
+  "path": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "expected": {
+  "entries": [
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::None",
+    "value": 0
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholRatio",
+    "value": 1
+   },
+   {
+    "full_name": "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble",
+    "value": 2
+   }
+  ],
+  "native_sha256": "57f5a89c5d0ff80e7afb2c6148cdb0599bda44b5f762c06f903360a7337503d5",
+  "type_name": "EBCS_FamSkillWeightScaling"
+ },
+ "native_weight_scaling_function": {
+  "bytes_sha256": "57f5a89c5d0ff80e7afb2c6148cdb0599bda44b5f762c06f903360a7337503d5",
+  "file_offset": 81709120,
+  "length": 107,
+  "section": ".text",
+  "va": "0x144ded240"
+ },
+ "ok": true,
+ "schema": "dgps4.fix07.weight_scaling_enum_probe.v1",
+ "task": "fix07"
+}

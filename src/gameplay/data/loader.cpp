@@ -647,6 +647,9 @@ WeightScaling req_weight_scaling(const JsonValue& obj, const char* key,
     if (value->as_string() == "EBCS_FamSkillWeightScaling::None") {
         return WeightScaling::None;
     }
+    if (value->as_string() == "EBCS_FamSkillWeightScaling::FamAlcoholRatio") {
+        return WeightScaling::FamAlcoholRatio;
+    }
     if (value->as_string() ==
         "EBCS_FamSkillWeightScaling::FamAlcoholHalfDouble") {
         return WeightScaling::FamAlcoholHalfDouble;

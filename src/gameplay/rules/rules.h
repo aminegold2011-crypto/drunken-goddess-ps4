@@ -231,21 +231,25 @@ double fam_combo_weight_multiplier(const MainGameRuleData& rule,
                                    bool hard_mode);
 
 // [confirmed] Fam skill WeightScaling, recovered from native 0x144ded240
-// (p08 analysis/gameplay/fam_runtime_recovered.json):
-//   mode 0 -> 1.0f
-//   mode 1 -> clamp(f32(fam_alcohol) / f32(fam_alcohol_max), 0, 1); 0.0f when
-//             fam_alcohol_max <= 0
-//   mode 2 -> 2.0f when int64(fam_alcohol) * 2 >= fam_alcohol_max and
-//             fam_alcohol_max > 0, else 1.0f
-//   other  -> 1.0f
+// (p08 analysis/gameplay/fam_runtime_recovered.json) with the enum values from
+// the original shipping executable's UEnum table (VA 0x1478ea2c8):
+//   None=0                -> 1.0f
+//   FamAlcoholRatio=1     -> clamp(f32(fam_alcohol) / f32(fam_alcohol_max),
+//                                 0, 1); 0.0f when fam_alcohol_max <= 0
+//   FamAlcoholHalfDouble=2-> 2.0f when int64(fam_alcohol) * 2 >=
+//                            fam_alcohol_max and fam_alcohol_max > 0,
+//                            else 1.0f
+//   any other mode value  -> 1.0f
 // The returned value is the native float32 scale widened to double.
 double fam_weight_scaling_multiplier(data::WeightScaling scaling,
                                      int fam_alcohol, int fam_alcohol_max);
 
 // [confirmed] Effective combo weight = Weight * WeightScaling(0x144ded240) *
 // fam_combo_weight_multiplier (hard-mode FamSkillComboWeightMultipliers).
-// WeightScaling::FamAlcoholHalfDouble appears on combo entries in levels 03-05
-// and on single skill 0014; callers supply the live Fam alcohol/max context.
+// WeightScaling::FamAlcoholHalfDouble (=2) appears on combo entries in levels
+// 03-04 and on single skill 0014 in levels 03-05; callers supply the live Fam
+// alcohol/max context. FamAlcoholRatio (=1) is supported by the enum/native
+// function but not serialized by the shipped level assets.
 double fam_combo_effective_weight(const MainGameRuleData& rule,
                                   const FamSkillCombo& combo, bool hard_mode,
                                   int fam_alcohol, int fam_alcohol_max);

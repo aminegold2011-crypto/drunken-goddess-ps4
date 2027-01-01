@@ -39,6 +39,26 @@ target_compile_definitions(dg_gameplay_rules_tests PRIVATE
   "DG_R03_FIXTURE_PATH=\"${DG_R03_FIXTURE}\"")
 target_link_libraries(dg_gameplay_rules_tests PRIVATE dg_gameplay_rules dg_gameplay_data dg_warnings)
 
+# fix07 agent-55 WeightScaling enum consumer + original cooked-data vectors
+# conformance harness (UEnum evidence 0x1478ea2c8, 81 entries, 486 vectors).
+if(TARGET dg_gameplay_rules AND TARGET dg_gameplay_data AND TARGET dg_text)
+  add_executable(dg_fix07_weight_scaling_conformance
+    fix07_weight_scaling_conformance.cpp)
+  target_include_directories(dg_fix07_weight_scaling_conformance PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/.."
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src")
+  target_compile_definitions(dg_fix07_weight_scaling_conformance PRIVATE
+    "DG_FIX07_ENUM_EVIDENCE_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/parity/fix07_weight_scaling_enum.json\""
+    "DG_FIX07_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../tests/vectors/fix07_weight_scaling_vectors.json\""
+    "DG_FIX07_FIXTURE_PATH=\"${DG_R03_FIXTURE}\""
+    "DG_FIX07_REPO_ROOT=\"${CMAKE_CURRENT_SOURCE_DIR}/../..\"")
+  target_link_libraries(dg_fix07_weight_scaling_conformance PRIVATE
+    dg_gameplay_rules
+    dg_gameplay_data
+    dg_text
+    dg_warnings)
+endif()
+
 # g03 search-mode and collection mechanics tests.
 # p15 helper: p05 Q6 WB_GameMenu native flow tests (pure host).
 add_executable(dg_game_menu_flow_tests test_game_menu_flow.cpp)
@@ -418,5 +438,9 @@ if(NOT DG_TARGET_PS4)
     add_test(NAME gameplay.p87_agent43_level_state_tests
       COMMAND dg_p87_agent43_level_state_tests
         "${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p87_agent43_level_state_vectors.json")
+  endif()
+  if(TARGET dg_fix07_weight_scaling_conformance)
+    add_test(NAME gameplay.fix07_weight_scaling_conformance
+      COMMAND dg_fix07_weight_scaling_conformance)
   endif()
 endif()
