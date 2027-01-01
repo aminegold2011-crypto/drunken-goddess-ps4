@@ -1,0 +1,109 @@
+
+0000000141f9c040 <src_strerror>:
+144daa350:     	std
+144daa351:     	leaq	0x100(%rsi), %rcx
+144daa358:     	movq	%r12, %r8
+144daa35b:     	xorl	%edx, %edx
+144daa35d:     	callq	0x144da8b30 <src_strerror+0x2e0caf0>
+144daa362:     	movl	0x124(%rsi), %eax
+144daa368:     	leaq	0x110(%rsi), %rcx
+144daa36f:     	leaq	0x6f(%rbp), %rdx
+144daa373:     	movl	%eax, 0x6f(%rbp)
+144daa376:     	movl	%r13d, 0x73(%rbp)
+144daa37a:     	callq	0x142302eb0 <src_strerror+0x366e70>
+144daa37f:     	cmpb	$0x0, 0x7f(%rbp)
+144daa383:     	jne	0x144daa46a <src_strerror+0x2e0e42a>
+144daa389:     	movl	0x12c(%rsi), %eax
+144daa38f:     	cmpl	%eax, 0x124(%rsi)
+144daa395:     	jl	0x144daa46a <src_strerror+0x2e0e42a>
+144daa39b:     	leaq	0x1c8(%rsi), %rcx
+144daa3a2:     	movb	$0x1, 0x120(%rsi)
+144daa3a9:     	callq	0x141504aa0 <.text+0x1503aa0>
+144daa3ae:     	movq	%rax, %rbx
+144daa3b1:     	testq	%rax, %rax
+144daa3b4:     	je	0x144daa404 <src_strerror+0x2e0e3c4>
+144daa3b6:     	xorl	%ecx, %ecx
+144daa3b8:     	callq	0x144ceb590 <src_strerror+0x2d4f550>
+144daa3bd:     	movq	0x10(%rbx), %rdx
+144daa3c1:     	leaq	0x30(%rax), %r8
+144daa3c5:     	movslq	0x38(%rax), %rax
+144daa3c9:     	cmpl	0x38(%rdx), %eax
+144daa3cc:     	jg	0x144daa404 <src_strerror+0x2e0e3c4>
+144daa3ce:     	movq	%rax, %rcx
+144daa3d1:     	movq	0x30(%rdx), %rax
+144daa3d5:     	cmpq	%r8, (%rax,%rcx,8)
+144daa3d9:     	jne	0x144daa404 <src_strerror+0x2e0e3c4>
+144daa3db:     	movq	0xb0(%rsi), %rax
+144daa3e2:     	testq	%rax, %rax
+144daa3e5:     	jne	0x144daa3ef <src_strerror+0x2e0e3af>
+144daa3e7:     	movq	%rsi, %rcx
+144daa3ea:     	callq	0x142629a30 <src_strerror+0x68d9f0>
+144daa3ef:     	movq	%rax, %rcx
+144daa3f2:     	callq	0x144d49b10 <src_strerror+0x2dadad0>
+144daa3f7:     	testq	%rax, %rax
+144daa3fa:     	je	0x144daa404 <src_strerror+0x2e0e3c4>
+144daa3fc:     	movq	%rax, %rcx
+144daa3ff:     	callq	0x144df4960 <src_strerror+0x2e58920>
+144daa404:     	leaq	0x1c8(%rsi), %rcx
+144daa40b:     	callq	0x141504aa0 <.text+0x1503aa0>
+144daa410:     	leaq	0xc0(%rsi), %rcx
+144daa417:     	movq	%rax, 0x6f(%rbp)
+144daa41b:     	leaq	0x6f(%rbp), %rdx
+144daa41f:     	callq	0x142302eb0 <src_strerror+0x366e70>
+144daa424:     	movq	-0x21(%rbp), %rcx
+144daa428:     	movb	$0x0, 0x121(%rsi)
+144daa42f:     	testq	%rcx, %rcx
+144daa432:     	je	0x144daa439 <src_strerror+0x2e0e3f9>
+144daa434:     	callq	0x1411c4430 <.text+0x11c3430>
+144daa439:     	movq	-0x11(%rbp), %rcx
+144daa43d:     	testq	%rcx, %rcx
+144daa440:     	je	0x144daa447 <src_strerror+0x2e0e407>
+144daa442:     	callq	0x1411c4430 <.text+0x11c3430>
+144daa447:     	movq	(%r12), %rcx
+144daa44b:     	testq	%rcx, %rcx
+144daa44e:     	je	0x144daa455 <src_strerror+0x2e0e415>
+144daa450:     	callq	0x1411c4430 <.text+0x11c3430>
+144daa455:     	movq	0x77(%rbp), %rcx
+144daa459:     	movq	(%rcx), %rcx
+144daa45c:     	testq	%rcx, %rcx
+144daa45f:     	je	0x144daa466 <src_strerror+0x2e0e426>
+144daa461:     	callq	0x1411c4430 <.text+0x11c3430>
+144daa466:     	xorb	%al, %al
+144daa468:     	jmp	0x144daa4ae <src_strerror+0x2e0e46e>
+144daa46a:     	movq	-0x21(%rbp), %rcx
+144daa46e:     	movb	$0x0, 0x121(%rsi)
+144daa475:     	testq	%rcx, %rcx
+144daa478:     	je	0x144daa47f <src_strerror+0x2e0e43f>
+144daa47a:     	callq	0x1411c4430 <.text+0x11c3430>
+144daa47f:     	movq	-0x11(%rbp), %rcx
+144daa483:     	testq	%rcx, %rcx
+144daa486:     	je	0x144daa48d <src_strerror+0x2e0e44d>
+144daa488:     	callq	0x1411c4430 <.text+0x11c3430>
+144daa48d:     	movq	(%r12), %rcx
+144daa491:     	testq	%rcx, %rcx
+144daa494:     	je	0x144daa49b <src_strerror+0x2e0e45b>
+144daa496:     	callq	0x1411c4430 <.text+0x11c3430>
+144daa49b:     	movq	0x77(%rbp), %rcx
+144daa49f:     	movq	(%rcx), %rcx
+144daa4a2:     	testq	%rcx, %rcx
+144daa4a5:     	je	0x144daa4ac <src_strerror+0x2e0e46c>
+144daa4a7:     	callq	0x1411c4430 <.text+0x11c3430>
+144daa4ac:     	movb	$0x1, %al
+144daa4ae:     	addq	$0x98, %rsp
+144daa4b5:     	popq	%r15
+144daa4b7:     	popq	%r14
+144daa4b9:     	popq	%r13
+144daa4bb:     	popq	%r12
+144daa4bd:     	popq	%rdi
+144daa4be:     	popq	%rsi
+144daa4bf:     	popq	%rbx
+144daa4c0:     	popq	%rbp
+144daa4c1:     	retq
+144daa4c2:     	movq	%rbx, %rcx
+144daa4c5:     	callq	0x141173e50 <.text+0x1172e50>
+144daa4ca:     	int3
+144daa4cb:     	int3
+144daa4cc:     	int3
+144daa4cd:     	int3
+144daa4ce:     	int3
+144daa4cf:     	int3
