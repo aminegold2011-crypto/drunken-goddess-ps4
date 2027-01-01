@@ -766,8 +766,10 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     DG_CHECK_EQ(with_runner.ticks, 153ULL);
     DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(598));
-    // 597 entries after the a57/a60/a18 union + fix12c LP residual
-    // (fresh-subsystem GameOver reset row lp=0; ctor 0x144d11460 LP=MaxLP=0).
+    // 598 entries after the a57/a60/a18 union + fix12c LP residual
+    // (fresh-subsystem GameOver reset row lp=0; ctor 0x144d11460 LP=MaxLP=0)
+    // + the a19 postfix CS_EVENT_010_00 command ordering row (fix12a final,
+    // 91579662: r15 598 / 84d8b725fc947348; fix12 helper a49 merge preview).
     DG_CHECK_EQ(with_runner.trace_hash, std::string("84d8b725fc947348"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
@@ -1489,8 +1491,9 @@ DG_TEST(fix12d_f7_retry_title_clears_pending_ending_effects) {
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
         DG_CHECK(rig.ctx().level_exited);
         DG_CHECK_EQ(rig.progress->reset_count(), c.retry ? 1 : 0);
-        // fix12c LP residual: reset/new-game recomputes level-row LP from saved
-        // XP (xp=0 -> level 1 -> DT_PlayerLevelStatus row1 LP=0); title keeps lp=1.
+        // Retry's recovered ResetProgressForNewGame rebuild applies DT row 1
+        // LP=0 (ApplyLevelRow 0x144e05e50; fix12/par03); 3 was the old host
+        // initial_lp placeholder.  Helper a49 merge-preview fix.
         DG_CHECK_EQ(rig.progress->get_lp(), c.retry ? 0 : 1);
         // Next run reuses the same MainGameSession/SessionContext after the
         // navigation request; no stale HideEnding may fire in the new run.

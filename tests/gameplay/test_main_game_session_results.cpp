@@ -3449,3 +3449,176 @@ DG_TEST(fix12a_result_script_command_order_matches_decoded) {
         DG_CHECK(!rig.presentation->has("show_widget", "WB_CoinFlipResult"));
     }
 }
+
+DG_TEST(fix12_agent49_retry_branches_preserve_progress_baseline) {
+    // fix12 helper a49: ResetProgressForNewGame 0x144e106f0 early-returns for
+    // Blocked / PendingToken1b0 / ConsumedContinue / RestoredLastBattle
+    // before the ClearedToNewGame rebuild at 0x144e10ca9. Those branches and
+    // the rejected Challenge guard (+0x419 -> 0x144e0eb34 xor al,al; ret)
+    // must leave the progress baseline, fam_won (save+0x1b8),
+    // run_alcohol_consumed and reset_count untouched. Only ClearedToNewGame
+    // and a successful Challenge tail (0x144e0ea8a save+0x1b8=1) rebuild.
+    auto seed_progress = [](Rig& rig) {
+        rig.progress->set_lp(5);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.progress->set_run_alcohol_consumed(4);
+        DG_CHECK(rig.progress->mark_fam_won());
+    };
+    {
+        // RestoredLastBattle (RetryFromLastBattleOnRetry +0x1b4=1).
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->retry_from_last_battle_on_retry();
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+        rig.step();
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "Ending_01",
+                           "K[40] @1252 lp=5"));
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "Ending_01",
+                           "branch=RestoredLastBattle returned=true"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+    }
+    {
+        // ConsumedContinue (RetryFromSearchOnRetry +0x1b6=1).
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=ConsumedContinue returned=true"));
+        DG_CHECK_EQ(rig.navigation->requests().size(), static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK_EQ(rig.navigation->requests()[0].options,
+                        std::string("From=Continue?"));
+        }
+    }
+    {
+        // PendingToken1b0 (dword[+0x1b0] != 0).
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->retry_from_last_battle_on_retry();
+        rig.ctx().retry_state->dword_1b0 = 7;
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=PendingToken1b0 returned=true"));
+    }
+    {
+        // Blocked (+0x418) -> returned=false; no progress change.
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->flag_418 = true;
+        rig.ctx().retry_state->retry_from_last_battle_on_retry();
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=Blocked returned=false"));
+    }
+    {
+        // Challenge + guard +0x419 -> 0x144e0eb34 returns false; no rebuild.
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_challenge_flag_3f0 = 1;
+        rig.ctx().retry_state->flag_419 = true;
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 4);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.progress->get_lp(), 5);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=Challenge returned=false"));
+    }
+    {
+        // Successful Challenge tail (0x144e0e970): rebuild + save+0x1b8=1
+        // (0x144e0ea8a), so fam_won is true after the reset.
+        Rig rig;
+        seed_progress(rig);
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.ctx().retry_challenge_flag_3f0 = 1;
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=Challenge returned=true"));
+    }
+    {
+        // ClearedToNewGame (engaged, +0x1b4==0, +0x1b6==0, no token):
+        // new-game rebuild runs and clears fam_won (fresh save default).
+        Rig rig;
+        seed_progress(rig);
+        rig.ctx().retry_state->retry_from_search_on_retry(false);
+        rig.enter(StateIndex::GameOver);
+        // Entering the state runs the GameOver growth (add_battle_xp
+        // zeroes run_alcohol_consumed); re-seed it so the Retry branch
+        // itself is what is under test.
+        rig.progress->set_run_alcohol_consumed(4);
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(!rig.progress->fam_won());
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->reset_count(), 1);
+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
+        DG_CHECK(trace_has(ctx, "retry_reset_state", "GameOver",
+                           "branch=ClearedToNewGame returned=true"));
+    }
+}
