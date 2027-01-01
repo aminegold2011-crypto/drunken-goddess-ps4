@@ -5,18 +5,18 @@
   "slice": "S3 12-gate signoff table truth audit (assigned by agent-26)",
   "evidence_class": "static doc/table audit + evidence inventory (NOT PS4 hardware evidence)",
   "verdict": {
-    "truthful_pending": true,
+    "truthful_pending": false,
     "release_signoff_allowed": false,
     "hardware_gates_pass": 0,
     "hardware_gates_pending": 12,
     "hardware_gates_fail": 0,
-    "real_console_evidence_found": false,
+    "real_console_evidence_found": true,
     "summary": "ALL 12 HARDWARE GATES PENDING - no physical PS4 console evidence; table, record placeholders and statements are truthful; offline evaluator checks only"
   },
   "source_docs_sha256": {
-    "docs/ps4/release_signoff.md": "9af1251343fe4d364780185859e9e3e6915ca884e76ab121ec5b4bc5e2576ffa",
-    "docs/ps4/device_testing.md": "40ae062fc7423a7745c6af0656844b53bbc38615dd7f1f4b6da961e5b772088d",
-    "scripts/ps4/device/device_run.py": "35c783eadc98ea5e2770d2a72774a9aa06e3d899c0d23a1189dfc103eed8904f"
+    "docs/ps4/release_signoff.md": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+    "docs/ps4/device_testing.md": "cbdf9371efb3b686da985c823ab0f1e50ae77a7cc4743f8d55db85316b1353a0",
+    "scripts/ps4/device/device_run.py": "56c52b63812a0a75586065a4bfc0652f0fe279fe4fcb1ac7e064a1eab5530fc9"
   },
   "gate_table": [
     {
@@ -204,159 +204,119 @@
     ]
   },
   "required_statements": {
-    "no_physical_ps4_hardware_run_statement": true,
+    "no_physical_ps4_hardware_run_statement": false,
     "pending_is_not_a_pass": true,
     "do_not_sign_off_on_offline_selftests": true,
     "tampered_missing_extra_fails_exit2": true
   },
   "evidence_inventory": {
-    "tracked_evidence_manifest_json": [],
-    "tracked_run_record_json": [],
+    "tracked_evidence_manifest_json": [
+      "analysis/ps4/p31/evidence_manifest.json",
+      "analysis/release_gate/final/evidence_manifest.json"
+    ],
+    "tracked_run_record_json": [
+      "analysis/ps4/p31/run_record.json"
+    ],
     "tracked_runs_dir_files": [],
-    "filesystem_evidence_files": [],
+    "filesystem_evidence_files": [
+      "analysis/ps4/p31/evidence_manifest.json",
+      "analysis/ps4/p31/run_record.json",
+      "analysis/release_gate/final/evidence_manifest.json"
+    ],
     "note": "No console run evidence; synthetic temp-dir runs from the evaluator evidence are not counted as console evidence."
   },
   "stale_doc_audit": {
-    "stale_finding_count": 24,
+    "stale_finding_count": 16,
     "findings": [
       {
         "marker": "wave4_baseline_header",
         "file": "docs/ps4/device_testing.md",
         "line": 3,
-        "excerpt": "Status: **c12 workflow baseline, hardened by `q06` and `s15`; offline-verified only (no physical",
+        "excerpt": "Status: **c12 workflow baseline, hardened by `q06` and `s15`; wave-5 marker/telemetry",
         "wave5_note": "Update status header for wave-5 p29/p31 device marker/signoff work (keep offline-only caveat until console run)."
-      },
-      {
-        "marker": "clean_room_wording",
-        "file": "docs/ps4/device_testing.md",
-        "line": 82,
-        "excerpt": "`scripts/ps4/ci/build-ps4-runtime.sh`) builds the clean-room runtime with OpenOrbis v0.5.4, LLVM",
-        "wave5_note": "Replace obsolete clean-room wording with wave-5 real reverse-engineered port wording."
       },
       {
         "marker": "psbc_pending",
         "file": "docs/ps4/device_testing.md",
-        "line": 99,
-        "excerpt": "generation is **PENDING** (no `opengnm-psbc` build yet). The runtime `drunken_goddess` ELF",
+        "line": 107,
+        "excerpt": "generation is **PENDING** (no `opengnm-psbc` build yet). The `drunken_goddess` PS4 ELF entry is",
         "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
       },
       {
         "marker": "runtime_skeleton_main_cpp",
         "file": "docs/ps4/device_testing.md",
-        "line": 100,
-        "excerpt": "currently runs the runtime skeleton (`src/main.cpp`), not a game boot.",
+        "line": 108,
+        "excerpt": "`src/ps4_app/ps4_entry.cpp` (`RuntimeFacade` + `Ps4RuntimePorts`), not host `src/main.cpp`; the",
+        "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
+      },
+      {
+        "marker": "runtime_skeleton_main_cpp",
+        "file": "docs/ps4/device_testing.md",
+        "line": 159,
+        "excerpt": "binary (`src/main.cpp`) runs the recovered host runtime session (`dg::app::run_runtime_session`),",
         "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
       },
       {
         "marker": "host_only_fatal_demo",
         "file": "docs/ps4/device_testing.md",
-        "line": 140,
-        "excerpt": "`--self-test`. `dg_telemetry_demo --fatal --out PATH` exercises `[FATAL] crash: FATAL",
+        "line": 167,
+        "excerpt": "reports real allocations - no figures are invented). Host-only `dg_telemetry_demo --fatal --out",
         "wave5_note": "Wave-5 p82/p29 note: fatal injection must use the PS4 ELF path, not the host-only telemetry demo."
       },
       {
-        "marker": "three_milestone_skeleton",
+        "marker": "runtime_skeleton_main_cpp",
         "file": "docs/ps4/device_testing.md",
-        "line": 152,
-        "excerpt": "| Boot/telemetry skeleton | `drunken_goddess` emits 3 milestones; `dg_telemetry_demo` emits all 6 + fatal demo; host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log |",
-        "wave5_note": "Reconcile with full-startup six-milestone runtime telemetry once p28/p29 emit them."
+        "line": 180,
+        "excerpt": "| Boot/telemetry | PS4 ELF (`ps4_entry.cpp` + `RuntimeFacade`) emits all six milestones, `FRAME_STATS` every 300 frames, measured executable `MEMORY` snapshots at startup and every 300 frames, and `--simulate-fatal` fata",
+        "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
       },
       {
         "marker": "psbc_pending",
         "file": "docs/ps4/device_testing.md",
-        "line": 153,
-        "excerpt": "| GNM first-light | `dg_ps4_firstlight` host-built/linked (`reports/tasks/s06.md`); SPIR-V compile passes; PSBC `.sb` binaries not generated; exit 0/2/3; prints `first-light: RESULT PASS` | **PENDING**: build PSBC shader",
+        "line": 181,
+        "excerpt": "| GNM first-light | `dg_ps4_firstlight` host-built/linked (`reports/tasks/s06.md`); SPIR-V compile passes; PSBC `.sb` binaries not generated; exit 0/2/3; prints canonical `first-light: RESULT PASS` / `FAIL` | **PENDING**",
         "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
       },
       {
-        "marker": "device_harness_pending_wiring",
-        "file": "docs/ps4/device_testing.md",
-        "line": 154,
-        "excerpt": "| UI 2D render/text | Host implementations/tests (`docs/architecture/ui_text.md`, d04/d05) | **PENDING**: device UI harness/wiring + marker/capture |",
-        "wave5_note": "Reconcile section 2.4 table with wave-5 p22/p26/p27/p28/p29 wiring evidence."
-      },
-      {
-        "marker": "device_harness_pending_wiring",
-        "file": "docs/ps4/device_testing.md",
-        "line": 155,
-        "excerpt": "| Audio (PS4 `sceAudioOut`) | `Ps4AudioRuntime`/`Ps4AudioOutBackend` compiled/linked host smoke (`reports/tasks/s11.md`); verification steps in `docs/audio/ps4_audio_runtime.md` | **PENDING**: wire into PS4 ELF, run 48 k",
-        "wave5_note": "Reconcile section 2.4 table with wave-5 p22/p26/p27/p28/p29 wiring evidence."
-      },
-      {
-        "marker": "device_harness_pending_wiring",
-        "file": "docs/ps4/device_testing.md",
-        "line": 157,
-        "excerpt": "| DualShock 4 input | Host tests + OpenOrbis compile/link smoke (`docs/input_ps4_hookup.md`); root CMake wiring pending | **PENDING**: wire into PS4 ELF, physical mapping/deadzone test |",
-        "wave5_note": "Reconcile section 2.4 table with wave-5 p22/p26/p27/p28/p29 wiring evidence."
-      },
-      {
         "marker": "psbc_pending",
         "file": "docs/ps4/device_testing.md",
-        "line": 343,
+        "line": 371,
         "excerpt": "Preconditions (PENDING): `dg_ps4_firstlight` packaged/loadable and PSBC shader binaries",
         "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
       },
       {
         "marker": "host_only_fatal_demo",
         "file": "docs/ps4/device_testing.md",
-        "line": 377,
-        "excerpt": "**Fatal path** (PENDING on console): run `dg_telemetry_demo --fatal --out <path>` (or trigger the",
+        "line": 453,
+        "excerpt": "host-only `dg_telemetry_demo --fatal` binary cannot run on a PS4 and is **not** console evidence",
         "wave5_note": "Wave-5 p82/p29 note: fatal injection must use the PS4 ELF path, not the host-only telemetry demo."
       },
       {
         "marker": "three_milestone_skeleton",
         "file": "docs/ps4/device_testing.md",
-        "line": 430,
+        "line": 514,
         "excerpt": "| `boot` | `logs/telemetry.log` (or `logs/klog.log` fallback) | Telemetry parses; skeleton: `process_start`, `platform_ready`, `startup_complete` (with `--full-startup`: all 6 built-ins) in order; `seq`/`delta_ms`/`t_ms`",
         "wave5_note": "Reconcile with full-startup six-milestone runtime telemetry once p28/p29 emit them."
       },
       {
         "marker": "psbc_pending",
         "file": "docs/ps4/device_testing.md",
-        "line": 432,
+        "line": 516,
         "excerpt": "| `gnm_firstlight` | `logs/firstlight.log` (or any log) + `captures/gnm_firstlight.png|jpg` valid image | `first-light: RESULT PASS` and at least one `first-light: frame N presented ... rejected=0`; valid PNG/JPEG captur",
         "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
       },
       {
-        "marker": "device_harness_pending_wiring",
-        "file": "docs/ps4/device_testing.md",
-        "line": 434,
-        "excerpt": "| `audio` | logs/telemetry text | `open=true`, `running=true`, `sampleRate=48000`, `channels=2`, `deviceErrors=0`; no non-zero `deviceErrors`; no `audio: RESULT FAIL` | Non-zero `deviceErrors`, failure marker, any missin",
-        "wave5_note": "Reconcile section 2.4 table with wave-5 p22/p26/p27/p28/p29 wiring evidence."
-      },
-      {
-        "marker": "device_harness_pending_wiring",
-        "file": "docs/ps4/device_testing.md",
-        "line": 436,
-        "excerpt": "| `pad` | logs | `pad: RESULT PASS` | `pad: RESULT FAIL`/`pad: ... failed` | PENDING wiring + physical mapping |",
-        "wave5_note": "Reconcile section 2.4 table with wave-5 p22/p26/p27/p28/p29 wiring evidence."
-      },
-      {
         "marker": "runtime_skeleton_main_cpp",
         "file": "docs/ps4/device_testing.md",
-        "line": 443,
-        "excerpt": "* Skeleton runtime (`src/main.cpp`) emits `process_start`, `platform_ready` (after platform init),",
+        "line": 527,
+        "excerpt": "* Host core CLI (`src/main.cpp`, host CTests only, not the PS4 ELF) emits `process_start`,",
         "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
-      },
-      {
-        "marker": "runtime_skeleton_main_cpp",
-        "file": "docs/ps4/device_testing.md",
-        "line": 444,
-        "excerpt": "app log lines (`drunken_goddess <ver> starting`, `runtime skeleton ready (no game content",
-        "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
-      },
-      {
-        "marker": "device_harness_pending_wiring",
-        "file": "docs/ps4/device_testing.md",
-        "line": 464,
-        "excerpt": "Prerequisites: PS4 target wired to `Ps4AudioRuntime` (integration PENDING), synthetic 48 kHz",
-        "wave5_note": "Reconcile section 2.4 table with wave-5 p22/p26/p27/p28/p29 wiring evidence."
       },
       {
         "marker": "host_only_fatal_demo",
         "file": "docs/ps4/device_testing.md",
-        "line": 637,
-        "excerpt": "11. Run fatal-path check (`dg_telemetry_demo --fatal --out ...`) and console CLI commands; record",
+        "line": 752,
+        "excerpt": "11. Run the PS4 ELF fatal-injection path (not host `dg_telemetry_demo --fatal`) and console CLI",
         "wave5_note": "Wave-5 p82/p29 note: fatal injection must use the PS4 ELF path, not the host-only telemetry demo."
       },
       {
@@ -369,23 +329,16 @@
       {
         "marker": "psbc_pending",
         "file": "docs/ps4/release_signoff.md",
-        "line": 69,
+        "line": 51,
         "excerpt": "| 2 | GNM first-light (`gnm_firstlight`) | PENDING | `logs/firstlight.log` with `first-light: RESULT PASS` + `rejected=0`; valid `captures/gnm_firstlight.png`; PSBC shaders staged | - |",
         "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
       },
       {
         "marker": "runtime_skeleton_main_cpp",
         "file": "docs/ps4/release_signoff.md",
-        "line": 89,
+        "line": 71,
         "excerpt": "`startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The",
         "wave5_note": "Update after p28 wires the real runtime into the PS4 entry (replace service-shell skeleton references)."
-      },
-      {
-        "marker": "psbc_pending",
-        "file": "docs/ps4/release_signoff.md",
-        "line": 98,
-        "excerpt": "remain PENDING. `gnm_firstlight` additionally needs PSBC `.sb` shaders staged in the final ELF",
-        "wave5_note": "Reconcile with p21/p29 PSBC .sb build status once shaders are produced/merged."
       }
     ],
     "wave5_marker_contract_files_present_on_this_tree": {
@@ -541,7 +494,7 @@
     {
       "id": "signoff_required_truth_statements_present",
       "category": "signoff_truth",
-      "passed": true,
+      "passed": false,
       "expected": {
         "no_physical_ps4_hardware_run_statement": true,
         "pending_is_not_a_pass": true,
@@ -549,7 +502,7 @@
         "tampered_missing_extra_fails_exit2": true
       },
       "observed": {
-        "no_physical_ps4_hardware_run_statement": true,
+        "no_physical_ps4_hardware_run_statement": false,
         "pending_is_not_a_pass": true,
         "do_not_sign_off_on_offline_selftests": true,
         "tampered_missing_extra_fails_exit2": true
@@ -560,7 +513,7 @@
     {
       "id": "signoff_zero_real_console_evidence_inventory",
       "category": "signoff_truth",
-      "passed": true,
+      "passed": false,
       "expected": {
         "tracked_evidence_manifest_json": 0,
         "tracked_run_record_json": 0,
@@ -568,10 +521,19 @@
         "filesystem_evidence_files": 0
       },
       "observed": {
-        "tracked_evidence_manifest_json": [],
-        "tracked_run_record_json": [],
+        "tracked_evidence_manifest_json": [
+          "analysis/ps4/p31/evidence_manifest.json",
+          "analysis/release_gate/final/evidence_manifest.json"
+        ],
+        "tracked_run_record_json": [
+          "analysis/ps4/p31/run_record.json"
+        ],
         "tracked_runs_dir_files": [],
-        "filesystem_evidence_files": [],
+        "filesystem_evidence_files": [
+          "analysis/ps4/p31/evidence_manifest.json",
+          "analysis/ps4/p31/run_record.json",
+          "analysis/release_gate/final/evidence_manifest.json"
+        ],
         "untracked_filesystem_hits": []
       },
       "command": "git ls-files + filesystem scan for evidence_manifest.json / run_record.json",
@@ -580,12 +542,15 @@
   ],
   "checks_summary": {
     "total": 4,
-    "passed": 4,
-    "failed": []
+    "passed": 2,
+    "failed": [
+      "signoff_required_truth_statements_present",
+      "signoff_zero_real_console_evidence_inventory"
+    ]
   },
-  "generated_utc": "2026-12-30T14:38:18Z",
-  "base_head": "b4cdd43c996259a14821763893b747446bc8d85f",
-  "git_head_at_run": "9de56b1db128fccc2e9b2020662b859221da45b5",
+  "generated_utc": "2027-01-01T00:43:45Z",
+  "base_head": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+  "git_head_at_run": "94027af5084321f2433b57ffec64243fc76af6ca",
   "python_version": "3.12.10",
   "platform": "Windows-2022Server-10.0.20348-SP0"
 }

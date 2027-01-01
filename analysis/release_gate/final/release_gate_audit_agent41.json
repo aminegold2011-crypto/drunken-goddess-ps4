@@ -1,13 +1,13 @@
 {
   "schema": "dgps4.p85.release-gate-independent-audit.v1",
-  "generated_utc": "2026-12-30T14:25:37Z",
+  "generated_utc": "2027-01-01T00:44:39Z",
   "agent": "agent-41",
   "task": "p85",
   "role": "helper",
   "gate": {
     "path": "tools/ps4/release_gate/release_gate.py",
-    "sha256": "a5e74a95fa1fb16d4a5565f3d50a9240d1b60321436f3fcff50ebbc097d76a23",
-    "ref": "origin/agent-2/p85@21941ba2f35aac351bf7cf1c9632696402fa1878 (tools/ps4/release_gate/release_gate.py)"
+    "sha256": "ed806a66007abdd20c0c13560d137b9e1782371e8110bc5c3e500d6370d4adcc",
+    "ref": ""
   },
   "summary": {
     "selftest_checks": 3,
@@ -16,10 +16,10 @@
     "contract_passed": 51,
     "contract_failed": 0,
     "hardening_probes": 11,
-    "hardening_gaps_open": 11,
+    "hardening_gaps_open": 0,
     "strict_hardened": false,
     "result": "CONTRACT_OK",
-    "hardening_verdict": "HARDENING_GAPS_OPEN"
+    "hardening_verdict": "HARDENED_OK"
   },
   "checks": [
     {
@@ -27,7 +27,7 @@
       "category": "selftest",
       "ok": true,
       "expected": "exit=0 SELFTEST n/n",
-      "observed": "exit=0 SELFTEST 14/14 checks passed",
+      "observed": "exit=0 SELFTEST 27/27 checks passed",
       "detail": ""
     },
     {
@@ -457,158 +457,91 @@
     {
       "id": "h01_empty_components_evidence_files_anchor",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=3 status=PENDING_CONSOLE reason=",
-      "detail": "observed PENDING_CONSOLE with empty evidence_files anchor and no evidence files"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h02_empty_manifest_anchor",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=3 status=PENDING_CONSOLE reason=",
-      "detail": "observed PENDING_CONSOLE with zero-file evidence_manifest anchor"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h03_component_evidence_path_missing_unverified",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=3 status=PENDING_CONSOLE reason=",
-      "detail": "observed PENDING_CONSOLE with nonexistent unhashed component evidence path"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h04_run_record_manifest_sha_absent_accepted",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY when run_record.manifest.sha256 is absent"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h05_record_manifest_sha_not_cross_checked",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with record manifest SHA != actual manifest SHA"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h06_record_run_id_not_cross_checked",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with record Run ID != run_record.run_id"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h07_record_missing_4_canonical_fields",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY when 4 canonical record fields are absent"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h08_run_record_extra_failing_subsystem",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with extra failing subsystem in run_record"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h09_run_record_summary_total_ignored",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with run_record.summary.total=99"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h10_manifest_record_run_id_mismatch",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with manifest.run_id != run_record.run_id"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     },
     {
       "id": "h11_pass_rows_without_manifest_sha_column",
       "category": "hardening",
-      "ok": false,
+      "ok": true,
       "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY when PASS rows carry '-' instead of run/manifest SHA"
+      "observed": "exit=2 status=BLOCKED",
+      "detail": ""
     }
   ],
-  "hardening_gaps": [
-    {
-      "id": "h01_empty_components_evidence_files_anchor",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=3 status=PENDING_CONSOLE reason=",
-      "detail": "observed PENDING_CONSOLE with empty evidence_files anchor and no evidence files"
-    },
-    {
-      "id": "h02_empty_manifest_anchor",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=3 status=PENDING_CONSOLE reason=",
-      "detail": "observed PENDING_CONSOLE with zero-file evidence_manifest anchor"
-    },
-    {
-      "id": "h03_component_evidence_path_missing_unverified",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=3 status=PENDING_CONSOLE reason=",
-      "detail": "observed PENDING_CONSOLE with nonexistent unhashed component evidence path"
-    },
-    {
-      "id": "h04_run_record_manifest_sha_absent_accepted",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY when run_record.manifest.sha256 is absent"
-    },
-    {
-      "id": "h05_record_manifest_sha_not_cross_checked",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with record manifest SHA != actual manifest SHA"
-    },
-    {
-      "id": "h06_record_run_id_not_cross_checked",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with record Run ID != run_record.run_id"
-    },
-    {
-      "id": "h07_record_missing_4_canonical_fields",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY when 4 canonical record fields are absent"
-    },
-    {
-      "id": "h08_run_record_extra_failing_subsystem",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with extra failing subsystem in run_record"
-    },
-    {
-      "id": "h09_run_record_summary_total_ignored",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with run_record.summary.total=99"
-    },
-    {
-      "id": "h10_manifest_record_run_id_mismatch",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY with manifest.run_id != run_record.run_id"
-    },
-    {
-      "id": "h11_pass_rows_without_manifest_sha_column",
-      "expected": "exit=2 status=BLOCKED",
-      "observed": "exit=0 status=RELEASE_READY reason=",
-      "detail": "observed RELEASE_READY when PASS rows carry '-' instead of run/manifest SHA"
-    }
-  ]
+  "hardening_gaps": []
 }

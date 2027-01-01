@@ -46,8 +46,13 @@
   ],
   "gaps_found": 0,
   "inventory": {
-    "real_evidence_manifests_in_repo": [],
-    "real_run_records_in_repo": [],
+    "real_evidence_manifests_in_repo": [
+      "analysis/ps4/p31/evidence_manifest.json",
+      "analysis/release_gate/final/evidence_manifest.json"
+    ],
+    "real_run_records_in_repo": [
+      "analysis/ps4/p31/run_record.json"
+    ],
     "release_signoff_rows": 12,
     "release_signoff_pending": 12,
     "release_signoff_pass": 0,
@@ -406,7 +411,7 @@
       "expect_exit": 0,
       "exit": 0,
       "ok": true,
-      "detail": "repo evidence manifests=0 run_records=0; signoff rows=12 PENDING=12 PASS=0 FAIL=0; 0 real hardware runs exist so all 12 hardware gates legitimately remain PENDING"
+      "detail": "repo evidence manifests=2 run_records=1; signoff rows=12 PENDING=12 PASS=0 FAIL=0; 0 real hardware runs exist so all 12 hardware gates legitimately remain PENDING"
     }
   ]
 }

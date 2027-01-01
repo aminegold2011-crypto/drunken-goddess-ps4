@@ -1,1 +1,4 @@
-P31 VERIFY verdict=VERIFIED_TRUTHFUL branch=agent-7/p31 sha=58e74e593261 gates_found=12/12 gate_counts={'PENDING': 12} errors=0 warnings=1 out=C:\dgps4-a2\repo\analysis\release_gate\final\p31_verify.json
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe verify_p31.py --repo . --ref HEAD --skip-hardware-probe --out p31_verify.json --skip-tests
+P31 VERIFY verdict=VERIFIED_TRUTHFUL branch=agent-7/p31 sha=94027af50843 gates_found=12/12 gate_counts={'PENDING': 12} errors=0 warnings=2 out=.\analysis\release_gate\final.refresh_staging\p31_verify.json
+
+[exit_code=0]
