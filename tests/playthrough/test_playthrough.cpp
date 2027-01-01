@@ -142,8 +142,11 @@ TEST_CASE("playthrough.compose_full_flow") {
                         CHECK_EQ(counters->get_number("audio_cue_scripts", 0), 4.0);
                         // fix12 helper agent-50 (corrected F2 tree): T26 runs
                         // one async CS_EVENT_010_00 (56 session scripts, 59
-                        // commands incl. W1 +2), and the merged F1/F2 + F5 +
-                        // fix12c LP-residual full-round trace has 597 entries / 153 ticks.
+                        // commands incl. W1 +2). On the integrated fix12a tree
+                        // (decoded body-before-completed + HideCoinUI x2
+                        // interleaved with HideOverkillBonus + saved-progress
+                        // bridge) the full-round trace has 598 entries / 153
+                        // ticks / hash 84d8b725fc947348.
                         CHECK_EQ(counters->get_number("script_executions", 0), 56.0);
                         CHECK_EQ(counters->get_number("script_commands_executed", 0),
                                  974.0);

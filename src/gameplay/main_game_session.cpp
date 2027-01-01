@@ -451,6 +451,24 @@ void MemoryProgressService::achieve_ending(int ending_id) {
     }
 }
 
+void MemoryProgressService::restore_saved_progress(
+    bool saved_has_won_against_fam,
+    const std::vector<int>& saved_achieved_endings) {
+    // BCS_SaveGame bHasWonAgainstFam (+0x1b8) restored as-is: Continue keeps
+    // the loaded value; New Game / Retry reset 0x144e106f0 clears it.
+    snapshot_.fam_won = saved_has_won_against_fam;
+    // AchievedEndingIDs (+0x168): the native subsystem array mirrors the saved
+    // array and AchieveEnding 0x144e051a0 only appends when absent, so keep
+    // first-seen order and drop duplicate ids.
+    snapshot_.achieved_endings.clear();
+    for (const int ending_id : saved_achieved_endings) {
+        if (std::find(snapshot_.achieved_endings.begin(), snapshot_.achieved_endings.end(),
+                      ending_id) == snapshot_.achieved_endings.end()) {
+            snapshot_.achieved_endings.push_back(ending_id);
+        }
+    }
+}
+
 void MemoryProgressService::reset_recovered_progress_baseline() {
     // Recovered BCS_PlayerProgressSubsystem::ResetOrTransitionCore 0x144e106f0
     // reset path (@0x144e10cb7..0x144e111ff, p16_agent10_lp_start_evidence.json;
@@ -548,6 +566,10 @@ void MemoryPresentationService::hide_widget(std::string_view widget) {
 
 void MemoryPresentationService::out_coin_ui(std::string_view widget) {
     push("out_coin_ui", std::string(widget));
+}
+
+void MemoryPresentationService::pop_coin_ui(std::string_view widget) {
+    push("pop_coin_ui", std::string(widget));
 }
 
 void MemoryPresentationService::set_text(std::string_view target, std::string_view value) {
@@ -2420,9 +2442,17 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
             ctx.presentation->show_widget("WB_OverkillBonus");
         }
     }
-    if (plan.runs_add_coin_battle_win) {
+    if (scoring::battle_coin_flow_runs_add_coin(plan, ctx.overkill_excess)) {
         ctx.record("script_command", state, tick,
                    "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
+        if (ctx.presentation) {
+            // BP_ChobiCommand_AddCoinBattleWin_C: GetAllWidgetsOfClass(
+            // WB_MainGame_C) -> Array_Get(0) @255 -> local virtual Pop Coin UI
+            // @310 -> WB_MainGame pc60 -> WB_Coin.Start. The latent resume
+            // @26 (after Delay 0.5) then runs CalcVictoryCoinReward/AddCoin;
+            // the host grants synchronously in the same result tick.
+            ctx.presentation->pop_coin_ui("WB_MainGame");
+        }
         award_victory_coin(ctx, state, tick);
     }
     // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
@@ -2641,7 +2671,7 @@ public:
                          "PopExecutionFlow (no continuation)");
         };
         ctx.run_script(script_id, true, on_script_completed, ScriptRunArgs{},
-                       on_script_aborted, {}, execute_script_body);
+                       on_script_aborted, ScriptDone{}, execute_script_body);
     }
 };
 
@@ -2740,7 +2770,7 @@ public:
                      "K2_EndAbility @10 (no script commands)");
         };
         ctx.run_script("CS_Battle_Draw", true, on_script_completed, ScriptRunArgs{},
-                       on_script_aborted, {}, execute_script_body);
+                       on_script_aborted, ScriptDone{}, execute_script_body);
     }
 };
 
@@ -3639,11 +3669,24 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                                        std::shared_ptr<ScriptRunner> script_runner,
                                        SessionPolicies policies) {
+    return run_full_round_scenario(rng_seed, std::move(script_runner), std::move(policies),
+                                   std::shared_ptr<MemoryProgressService>{});
+}
+
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                                       std::shared_ptr<ScriptRunner> script_runner,
+                                       SessionPolicies policies,
+                                       std::shared_ptr<MemoryProgressService> progress) {
     using namespace session_events;
 
     SessionDependencies deps;
     deps.policies = std::move(policies);
-    auto progress = std::make_shared<MemoryProgressService>();
+    if (!progress) {
+        progress = std::make_shared<MemoryProgressService>();
+    }
+    // Host deterministic LP setup of the synthetic round (unchanged from the
+    // original 3-argument form; saved-progress callers keep fam_won /
+    // achieved_endings restored by restore_saved_progress()).
     progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
     deps.progress = progress;
     std::shared_ptr<StoryScriptRunner> story_retry_runner =

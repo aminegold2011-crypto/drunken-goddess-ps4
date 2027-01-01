@@ -449,6 +449,24 @@ public:
         snapshot_.level_advanced_on_this_start = value;
     }
 
+    // fix12 F2/F7 saved-progress bridge (P93-12 host save-load integration):
+    // restores the two BCS_SaveGame-persisted progress fields loaded from a
+    // save into this session:
+    //   * bHasWonAgainstFam [save+0x1b8] -> snapshot_.fam_won. Original
+    //     MarkFamWon 0x144e0d530 tests/updates that save byte and returns true
+    //     only on 0->1, so a Continue from a save with bFamWon=true must see
+    //     fam_won()==true before the next T26 (CS_Battle_Win, not
+    //     CS_EVENT_010_00). Continue (PrepareNormalContinueFromTitle) never
+    //     clears the byte; New Game / Retry reset 0x144e106f0 clears it
+    //     (start_new_game_with_difficulty / reset_progress_for_new_game).
+    //   * AchievedEndingIDs [save+0x168] -> snapshot_.achieved_endings with
+    //     order-preserving dedupe (AchieveEnding 0x144e051a0 appends only when
+    //     absent; the arrays survive New Game / Retry reset 0x144e106f0).
+    // Only these two fields are restored; LP/level/XP remain governed by the
+    // existing host scenario and progress services.
+    void restore_saved_progress(bool saved_has_won_against_fam,
+                                const std::vector<int>& saved_achieved_endings);
+
     // Host/test configuration helpers (not part of the service interface).
     void set_lp(int lp) { snapshot_.lp = lp; }
     int max_lp() const { return snapshot_.max_lp; }
@@ -495,6 +513,12 @@ public:
     // (ubergraph pc15 -> WB_Coin.End()). Unlike hide_widget("WB_MainGame")
     // this ends the coin widget only, not the whole main HUD.
     virtual void out_coin_ui(std::string_view widget) = 0;
+    // Decoded AddCoinBattleWin sink: BP_ChobiCommand_AddCoinBattleWin_C
+    // (CBS_Command::Execute @182) enumerates WB_MainGame_C @203, calls
+    // Array_Get(0) @255 and the local virtual Pop Coin UI @310
+    // (WB_MainGame ubergraph pc60 -> WB_Coin.Start), then Delay(0.5) @346
+    // before the latent resume @26 computes/grants the reward.
+    virtual void pop_coin_ui(std::string_view widget) = 0;
     virtual void set_text(std::string_view target, std::string_view value) = 0;
     virtual void play_audio(std::string_view cue) = 0;
     virtual void play_sequence(std::string_view sequence) = 0;
@@ -515,6 +539,7 @@ public:
     void show_widget(std::string_view widget) override;
     void hide_widget(std::string_view widget) override;
     void out_coin_ui(std::string_view widget) override;
+    void pop_coin_ui(std::string_view widget) override;
     void set_text(std::string_view target, std::string_view value) override;
     void play_audio(std::string_view cue) override;
     void play_sequence(std::string_view sequence) override;
@@ -1036,5 +1061,17 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
 ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                                        std::shared_ptr<ScriptRunner> script_runner,
                                        SessionPolicies policies);
+
+// Same combined scenario with caller-provided session progress (fix12 helper
+// agent-9 saved-progress bridge): the host save-load / Continue path seeds
+// MemoryProgressService::restore_saved_progress() from the loaded save before
+// entering the round so T26/T28 observe the persisted bHasWonAgainstFam /
+// AchievedEndingIDs. A null pointer keeps the default fresh progress (LP set
+// to 1 by the scenario; fam_won=false, achieved_endings empty), byte-identical
+// to the 3-argument form.
+ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
+                                       std::shared_ptr<ScriptRunner> script_runner,
+                                       SessionPolicies policies,
+                                       std::shared_ptr<MemoryProgressService> progress);
 
 } // namespace dg::gameplay::session
