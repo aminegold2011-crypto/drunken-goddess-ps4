@@ -1,0 +1,232 @@
+{
+  "schema": "dgps4.p93.agent50.verifier-results/1",
+  "artifact": {
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "source": "fresh gofile download of official link https://gofile.io/d/mIkbc6ge on agent-21"
+  },
+  "verify_full_file_delivery_agent58": {
+    "mode": "generic",
+    "verdict": "FULL_FILE_DELIVERY_PASS",
+    "checks": 9,
+    "passed": 9,
+    "failed": 0,
+    "failures": [],
+    "exit_code": 0
+  },
+  "verify_v21_release_agent58": {
+    "mode": "full-file-offline",
+    "verdict": "PASS",
+    "checks": 286,
+    "passed": 286,
+    "failed": 0,
+    "failures": [],
+    "exit_code": 0,
+    "elapsed_seconds": 37.02,
+    "groups": {
+      "api": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "build_info": {
+        "failed": 0,
+        "passed": 35,
+        "total": 35
+      },
+      "bundle": {
+        "failed": 0,
+        "passed": 11,
+        "total": 11
+      },
+      "delivery": {
+        "failed": 0,
+        "passed": 17,
+        "total": 17
+      },
+      "extras": {
+        "failed": 0,
+        "passed": 57,
+        "total": 57
+      },
+      "files": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "final": {
+        "failed": 0,
+        "passed": 22,
+        "total": 22
+      },
+      "pkg": {
+        "failed": 0,
+        "passed": 15,
+        "total": 15
+      },
+      "pkgtool": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      },
+      "report": {
+        "failed": 0,
+        "passed": 51,
+        "total": 51
+      },
+      "reproduce": {
+        "failed": 0,
+        "passed": 10,
+        "total": 10
+      },
+      "runtime": {
+        "failed": 0,
+        "passed": 20,
+        "total": 20
+      },
+      "split": {
+        "failed": 0,
+        "passed": 36,
+        "total": 36
+      }
+    },
+    "final_elf_embedded": true,
+    "full_pkg": {
+      "bytes": 2784952320,
+      "magic": "7f434e54",
+      "md5": "2ff15c6578807a96f54cb398f18ca41a",
+      "path": "C:\\dgps4-a21\\work_gofile\\official\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+    },
+    "pkgtool": {
+      "extract": {
+        "exit": 0,
+        "log_bytes": 63176
+      },
+      "listentries": {
+        "entries": 14,
+        "exit": 0
+      },
+      "validate": {
+        "exit": 0,
+        "fail": 0,
+        "ok": 28,
+        "types": {
+          "Hash": 25,
+          "Limit": 1,
+          "Signature": 2
+        }
+      }
+    },
+    "extract": {
+      "eboot": {
+        "bytes": 6904240,
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      },
+      "files": 422,
+      "mismatches": []
+    },
+    "elf_proof": {
+      "eboot_bytes": 6904240,
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "input_path": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+      "oelf_bytes": 8797320,
+      "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "staging_path_length": 62
+    },
+    "reproduce": {
+      "bytes": 96268,
+      "repo_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+    },
+    "expected_final_elf": {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "source": "cli"
+    }
+  },
+  "verify_final_v21_agent12_local_copy": {
+    "verdict": "PASS",
+    "total": 161,
+    "passed": 161,
+    "failed": 0,
+    "by_group": {
+      "delivery": {
+        "passed": 17,
+        "failed": 0
+      },
+      "metadata": {
+        "passed": 55,
+        "failed": 0
+      },
+      "label": {
+        "passed": 4,
+        "failed": 0
+      },
+      "pkgtool": {
+        "passed": 19,
+        "failed": 0
+      },
+      "staging": {
+        "passed": 47,
+        "failed": 0
+      },
+      "final": {
+        "passed": 19,
+        "failed": 0
+      }
+    },
+    "failures": [],
+    "note": "agent-50 local copy of agent-12 verifier run with --declared-elf-sha256 a1b86d9f... (agent-12 own updated run on canonical: 163/163)",
+    "runtime_staging": {
+      "extra_prefix_counts": {
+        "assets": 8,
+        "analysis": 184,
+        "data": 43,
+        "movies": 86
+      },
+      "movie_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "movie_manifest_bytes": 292017
+    },
+    "final_identity": {
+      "report_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "report_elf_bytes": 8561560,
+      "report_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "report_eboot_bytes": 6904240,
+      "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+    }
+  },
+  "verify_p30_release_artifact_mode": {
+    "verdict": "FAIL",
+    "ok": false,
+    "counts": {
+      "failed": 1,
+      "passed": 0,
+      "total": 1
+    },
+    "errors": [
+      {
+        "check": "manifest.exists",
+        "detail": "missing file: C:\\dgps4-a21\\work_gofile\\official\\verify\\release_full\\release-manifest.json"
+      }
+    ],
+    "warnings": [],
+    "note": "verify_p30_release.py (73,150 B identical across origin/agent-2/p95, origin/agent-51/p93, origin/agent-58/help-p93) is a v2.0 split-release verifier: it requires release-manifest.json (dg.ps4-release-split/1) plus PS4_SPLIT_RELEASE=1/split parts. The p93 final is a single-file v2.1 release (PS4_SPLIT_RELEASE=0, no split parts), so artifact mode cannot validate it; the v2.1 single-file gate is verify_v21_release_agent58.py (286/286 PASS) / agent-12 verifier."
+  },
+  "superseded_candidate_agent50_3riUYlij": {
+    "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+    "bytes": 2784821248,
+    "elf": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "status": "RETRACTED by owner a51 (ELF be81fbd2 leaks C:/Program Files/Git/app0/assets/shaders host path)",
+    "agent50_pre_retraction_runs": {
+      "verify_v21_release_agent58": "285/286, single failure reproduce.commit (repo_commit_at_build=unknown because build tree was non-git)",
+      "verify_final_v21_agent12": "161/161",
+      "verify_full_file_delivery_agent58": "9/9"
+    }
+  }
+}

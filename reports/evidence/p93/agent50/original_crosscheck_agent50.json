@@ -1,0 +1,162 @@
+{
+  "schema": "dgps4.p93.agent50.original-crosscheck/1",
+  "original_root": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+  "original_files": {
+    "exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "exists": true,
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "pak": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "exists": true,
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "utoc": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "exists": true,
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    "ucas": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "exists": true,
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    }
+  },
+  "inputs": {
+    "blueprint_probe": {
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "packages_scanned": 4201,
+      "packages_ok": 4201,
+      "blueprint_classes": 275,
+      "entries": 275
+    },
+    "title": {
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "assetCount": 4,
+      "assets": [
+        "CS_Title_Continue",
+        "CS_Title_Exit",
+        "CS_Title_NewGame",
+        "CS_Title_Settings"
+      ]
+    },
+    "video_inventory": {
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "movie_count": 85,
+      "summary_movie_count": 85
+    },
+    "prepared_movies_manifest": {
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "videos": 85
+    }
+  },
+  "pak_identity_match": {
+    "recorded_size": 592471391,
+    "original_size": 592471391,
+    "recorded_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "original_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "size_match": true,
+    "sha256_match": true
+  },
+  "blueprint_probe_vs_original_utoc": {
+    "entries": 275,
+    "utoc_format_note": "original .utoc stores bare object names (no /Game/ prefix); full package/asset path strings are not stored verbatim",
+    "full_package_path_hits_in_utoc": 0,
+    "full_asset_path_hits_in_utoc": 0,
+    "bare_object_name_hits_in_utoc": 275,
+    "bare_object_name_plus_uasset_hits_in_utoc": 272,
+    "entries_hit": 275,
+    "misses_sample": []
+  },
+  "title_assets_vs_original": {
+    "assets": [
+      {
+        "name": "CS_Title_Continue",
+        "in_utoc": true,
+        "in_ucas": true
+      },
+      {
+        "name": "CS_Title_Exit",
+        "in_utoc": true,
+        "in_ucas": false
+      },
+      {
+        "name": "CS_Title_NewGame",
+        "in_utoc": true,
+        "in_ucas": true
+      },
+      {
+        "name": "CS_Title_Settings",
+        "in_utoc": true,
+        "in_ucas": false
+      }
+    ],
+    "found_in_utoc": 4,
+    "found_in_ucas": 2,
+    "total": 4
+  },
+  "movies_vs_original_ucas": {
+    "movies": 85,
+    "relative_path_hits_in_ucas": 85,
+    "bacchus_movie_path_hits_in_ucas": 85,
+    "ucas_bacchus_mp4_path_count": 85,
+    "inventory_paths_equal_ucas_path_set": true,
+    "pak_index_raw_mp4_hits": 0,
+    "pak_index_note": "original .pak directory index is compressed/oodle; no raw ASCII paths (pak identity proven by sha256/size)",
+    "misses_sample": [],
+    "logo_movies": [
+      {
+        "name": "T_PRERENDER_OP_EN",
+        "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+        "in_ucas": true,
+        "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+        "data_size": 83715183
+      },
+      {
+        "name": "T_PRERENDER_OP_JP",
+        "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+        "in_ucas": true,
+        "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+        "data_size": 83685215
+      },
+      {
+        "name": "T_PRERENDER_OP_SC",
+        "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+        "in_ucas": true,
+        "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+        "data_size": 53918832
+      }
+    ]
+  },
+  "prepared_manifest_vs_video_inventory": {
+    "prepared_videos": 85,
+    "source_relpath_matched_to_inventory": 85,
+    "input_sha256_matched_to_original_inventory": 85,
+    "output_sha256_present": 85,
+    "input_bytes": 484012981,
+    "output_bytes": 118386369,
+    "output_resolutions": {
+      "1280x720": 85
+    },
+    "policy": "uniform720"
+  },
+  "notice_heading_in_original": {
+    "utf-8": {
+      "in_utoc": false,
+      "in_ucas": false
+    },
+    "utf-16-le": {
+      "in_utoc": false,
+      "in_ucas": false
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "dgps4.p93.agent50.boot-slice-crash-proof/1",
+  "generated_utc": "2027-01-01T01:03:18Z",
+  "tool": {
+    "exe": "dg_boot_slice_cli.exe",
+    "exe_sha256": "75e5e4c978453a192b51d58be9c5e57177aad761024ecf8b474b3d75b8ded97e",
+    "source_commit": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf (origin/agent-51/p93)",
+    "boot_slice_cpp_sha256": "660ffc3d2c70e7b834274d3b770c85a420f7a77c043db6e1a344fc9b9adeb6d5",
+    "invocation": "dg_boot_slice_cli.exe --repo-root <uroot> --output-dir <out> --memory-save --fresh"
+  },
+  "root_cause": "Interim 6c411665 package omitted the 3 boot-pin files (blueprint_probe.json, title.json, video_inventory.json). BootSlice runs before the title screen and requires them; without blueprint_probe.json the first tick fails closed with AssetMissing: Boot.umap (trace 8aa089cfd8f274bd), without title.json with AssetMissing: CS_Title_NewGame (trace 7a16c07247bdba74), and without video_inventory.json logo playback fails at tick 48 with MediaPlaybackFailed (trace e0ee01734e2d814b). With all 3 present the slice reaches title (ticks 2482, 12/12 assets, trace f476557f2ade1144).",
+  "cases": {
+    "interim": {
+      "description": "interim TEST-INCOMPLETE package extract (missing 3 boot data files)",
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "assets_loaded": "0/12",
+      "trace_hash": "8aa089cfd8f274bd",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "error_code": "AssetMissing",
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "error"
+      ],
+      "logo_uri": "",
+      "logo_played": false,
+      "save_writes": 0,
+      "title_new_game_label": ""
+    },
+    "final_a13c_be81fbd2": {
+      "description": "final_a13c extract (be81fbd2 ELF build; retracted artifact, same runtime boot data shape)",
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "assets_loaded": "12/12",
+      "trace_hash": "f476557f2ade1144",
+      "error": "",
+      "error_code": "",
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title"
+      ],
+      "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "logo_played": true,
+      "save_writes": 2,
+      "title_new_game_label": "New Game"
+    },
+    "no3_omit_boot_pins": {
+      "description": "hardlink tree of final extract omitting all 3 boot files",
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "assets_loaded": "0/12",
+      "trace_hash": "8aa089cfd8f274bd",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "error_code": "AssetMissing",
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "error"
+      ],
+      "logo_uri": "",
+      "logo_played": false,
+      "save_writes": 0,
+      "title_new_game_label": ""
+    },
+    "notitle_omit_title_json": {
+      "description": "hardlink tree omitting analysis/gameplay/extracted/event_scripts/title.json",
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "assets_loaded": "0/12",
+      "trace_hash": "7a16c07247bdba74",
+      "error": "AssetMissing: missing asset: CS_Title_NewGame",
+      "error_code": "AssetMissing",
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "error"
+      ],
+      "logo_uri": "",
+      "logo_played": false,
+      "save_writes": 0,
+      "title_new_game_label": ""
+    },
+    "novideo_omit_video_inventory": {
+      "description": "hardlink tree omitting analysis/video/video_inventory.json",
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 48,
+      "assets_loaded": "12/12",
+      "trace_hash": "e0ee01734e2d814b",
+      "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a30/work/p93_a50_proof/tree_novideo/analysis/video/video_inventory.json",
+      "error_code": "MediaPlaybackFailed",
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "error"
+      ],
+      "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "logo_played": true,
+      "save_writes": 0,
+      "title_new_game_label": ""
+    },
+    "official_c1d9a22a_fresh_extract_agent21": {
+      "description": "official c1d9a22a fresh gofile download extracted on agent-21 (422 files, 2,762,823,233 B)",
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "assets_loaded": "12/12",
+      "trace_hash": "f476557f2ade1144",
+      "error": "",
+      "error_code": "",
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title"
+      ],
+      "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "logo_played": true,
+      "save_writes": 2,
+      "title_new_game_label": "New Game"
+    }
+  }
+}

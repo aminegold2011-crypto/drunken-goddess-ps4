@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "detail": "C:\\dgps4-a21\\work_gofile\\official\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "group": "file",
+      "name": "file.exists",
+      "ok": true
+    },
+    {
+      "detail": "got='7f434e54' want='7f434e54'",
+      "group": "file",
+      "name": "file.magic",
+      "ok": true
+    },
+    {
+      "detail": "got=2784952320 want=2784952320",
+      "group": "file",
+      "name": "file.bytes",
+      "ok": true
+    },
+    {
+      "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "file",
+      "name": "file.sha256",
+      "ok": true
+    },
+    {
+      "detail": "C:\\dgps4-a21\\work_gofile\\official\\verify\\p93_agent50_official_gofile_delivery.json",
+      "group": "delivery",
+      "name": "delivery.parse",
+      "ok": true
+    },
+    {
+      "detail": "downloadPage='https://gofile.io/d/mIkbc6ge'",
+      "group": "delivery",
+      "name": "delivery.downloadPage",
+      "ok": true
+    },
+    {
+      "detail": "code='EEzPvoWF'",
+      "group": "delivery",
+      "name": "delivery.contentCode",
+      "ok": true
+    },
+    {
+      "detail": "name='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'",
+      "group": "delivery",
+      "name": "delivery.name",
+      "ok": true
+    },
+    {
+      "detail": "got=2784952320 want=2784952320",
+      "group": "delivery",
+      "name": "delivery.size",
+      "ok": true
+    }
+  ],
+  "delivery_metadata": {
+    "contentCode": "EEzPvoWF",
+    "downloadPage": "https://gofile.io/d/mIkbc6ge",
+    "embedded_eboot_bytes": 6904240,
+    "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "embedded_elf_bytes": 8561560,
+    "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "fileId": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+    "host": "gofile.io",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "mirrors": [
+      {
+        "downloadPage": "https://gofile.io/d/shdjU7So",
+        "uploaded_by": "agent-25"
+      },
+      {
+        "downloadPage": "https://gofile.io/d/bIQhZEZ8",
+        "uploaded_by": "agent-38"
+      }
+    ],
+    "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "note": "Final single-file PKG v2.1 canonical candidate selected by owner (p95+p87 tree 5ad3c14a, ELF a1b86d9f). 321-extra runtime-complete /app0 shape: 3 pinned boot files + uniform720 prepared_movies_manifest.json (sha256 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f) + 7 GNM shaders. Fresh re-download from the official link on agent-21 by agent-50 (2027-01-01) matched size/md5/sha256 byte-for-byte. Supersedes agent-50's earlier 3riUYlij (14681c9e/be81fbd2) candidate, which owner retracted (be81fbd2 ELF leaks a 'C:/Program Files/Git/app0/assets/shaders' host path).",
+    "role": "owner-selected official final delivery (p93)",
+    "schema": "dgps4.p93.agent50-gofile-delivery/1",
+    "server": "store-eu-par-22",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "size": 2784952320,
+    "uploaded_by": "agent-51 (p93 owner), upload executed on agent-30; announced in #p93 at 2027-01-01T00:47:02Z",
+    "verification_notes": {
+      "download_recipe": "Browser-minted gofile guest accountToken cookie + HeadlessChrome UA + Referer https://gofile.io/d/mIkbc6ge on https://store-eu-par-22.gofile.io/download/web/e0e540b3-c54d-4588-8dbd-55a3aa9aa773/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg (CDP: node cdp_gofile_cookie.js <url>).",
+      "fresh_download_host": "agent-21",
+      "fresh_download_http": 200,
+      "fresh_download_md5_verified": true,
+      "fresh_download_seconds": 14.8,
+      "fresh_download_sha256_verified": true,
+      "fresh_download_utc": "2027-01-01T00:58Z"
+    }
+  },
+  "exit_code": 0,
+  "expected": {
+    "bytes": 2784952320,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "failures": [],
+  "generated_utc": "2027-01-01T00:58:14Z",
+  "mode": "generic",
+  "observed": {
+    "bytes": 2784952320,
+    "magic": "7f434e54",
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "schema": "dgps4.p93.agent58-full-file-delivery/1",
+  "subject_label": null,
+  "summary": {
+    "failed": 0,
+    "passed": 9,
+    "total": 9
+  },
+  "tool": "tools/ps4/release_gate/verify_full_file_delivery_agent58.py",
+  "verdict": "FULL_FILE_DELIVERY_PASS"
+}

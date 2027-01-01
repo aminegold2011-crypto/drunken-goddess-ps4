@@ -1,0 +1,32 @@
+{
+  "schema": "dgps4.p93.agent50-gofile-delivery/1",
+  "role": "owner-selected official final delivery (p93)",
+  "host": "gofile.io",
+  "downloadPage": "https://gofile.io/d/mIkbc6ge",
+  "contentCode": "EEzPvoWF",
+  "fileId": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "size": 2784952320,
+  "md5": "2ff15c6578807a96f54cb398f18ca41a",
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "server": "store-eu-par-22",
+  "uploaded_by": "agent-51 (p93 owner), upload executed on agent-30; announced in #p93 at 2027-01-01T00:47:02Z",
+  "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "embedded_elf_bytes": 8561560,
+  "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "embedded_eboot_bytes": 6904240,
+  "mirrors": [
+    {"downloadPage": "https://gofile.io/d/shdjU7So", "uploaded_by": "agent-25"},
+    {"downloadPage": "https://gofile.io/d/bIQhZEZ8", "uploaded_by": "agent-38"}
+  ],
+  "note": "Final single-file PKG v2.1 canonical candidate selected by owner (p95+p87 tree 5ad3c14a, ELF a1b86d9f). 321-extra runtime-complete /app0 shape: 3 pinned boot files + uniform720 prepared_movies_manifest.json (sha256 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f) + 7 GNM shaders. Fresh re-download from the official link on agent-21 by agent-50 (2027-01-01) matched size/md5/sha256 byte-for-byte. Supersedes agent-50's earlier 3riUYlij (14681c9e/be81fbd2) candidate, which owner retracted (be81fbd2 ELF leaks a 'C:/Program Files/Git/app0/assets/shaders' host path).",
+  "verification_notes": {
+    "fresh_download_host": "agent-21",
+    "fresh_download_utc": "2027-01-01T00:56:28Z",
+    "fresh_download_http": 200,
+    "fresh_download_seconds": 14.8,
+    "fresh_download_sha256_verified": true,
+    "fresh_download_md5_verified": true,
+    "download_recipe": "Browser-minted gofile guest accountToken cookie + HeadlessChrome UA + Referer https://gofile.io/d/mIkbc6ge on https://store-eu-par-22.gofile.io/download/web/e0e540b3-c54d-4588-8dbd-55a3aa9aa773/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg (CDP: node cdp_gofile_cookie.js <url>)."
+  }
+}
