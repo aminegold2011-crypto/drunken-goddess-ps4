@@ -464,6 +464,82 @@ DG_TEST(fix12_bust_player_t23_waits_for_on_completed_and_on_aborted) {
     }
 }
 
+DG_TEST(fix12_result_scripts_missing_fault_routes_to_abort_without_commands) {
+    // fix12a helper agent-28: a missing/faulted result script is routed by
+    // StoryScriptRunner to OnAborted (the 5-argument SessionContext::run_script
+    // call supplies no distinct OnFailed, matching the original Kismet
+    // callbacks), never OnCompleted. Original Kismet (shipping uasset probe
+    // sha256 8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c):
+    // GA_MainGameState_BustBoth OnFailed @508 -> @527 jump @10 K2_EndAbility
+    // and GA_MainGameState_BustBartender OnFailed @4239 -> @4258 store
+    // Instance + EX_PopExecutionFlow never execute the decoded script
+    // commands, award a coin, run HideCoinUI, restart or transition.
+    std::shared_ptr<const story::ScriptLibrary> missing_library;
+    {
+        auto runner = std::make_shared<StoryScriptRunner>(missing_library);
+        SessionRig rig(runner);
+        rig.progress->set_coin(5);
+        rig.session.enter_state(rig.machine, StateIndex::BustBoth);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustBoth"));
+        DG_CHECK(ctx.active_state == StateIndex::BustBoth);
+        DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(runner->aborted()[0], std::string("CS_Battle_Draw"));
+        DG_CHECK(runner->completed().empty());
+        const ScriptExecution* exec = runner->last_execution("CS_Battle_Draw");
+        DG_CHECK(exec != nullptr && !exec->found);
+        DG_CHECK(exec != nullptr && exec->faulted);
+        DG_CHECK(exec != nullptr && exec->final_status == story::VmStatus::Fault);
+        DG_CHECK(trace_has(ctx, "script_aborted", "BustBoth", "CS_Battle_Draw"));
+        DG_CHECK(trace_has(ctx, "script_abort_handler", "BustBoth", "K2_EndAbility @10"));
+        DG_CHECK_EQ(trace_count(ctx, "script_completed", "BustBoth"), 0);
+        DG_CHECK(!trace_has(ctx, "script_command", "BustBoth"));
+        DG_CHECK(!trace_has(ctx, "victory_coin", "BustBoth"));
+        DG_CHECK(!trace_has(ctx, "add_coin", "BustBoth"));
+        DG_CHECK(!trace_has(ctx, "restart_main_game", "BustBoth"));
+        DG_CHECK(!has_transition(ctx, "T27"));
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+        DG_CHECK(ctx.last_bust_transition.empty());
+        DG_CHECK_EQ(rig.progress->coin(), 5);
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+    }
+    {
+        auto runner = std::make_shared<StoryScriptRunner>(missing_library);
+        SessionRig rig(runner);
+        rig.progress->set_coin(5);
+        rig.session.enter_state(rig.machine, StateIndex::BustBartender);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(std::string(rig.machine.top_name()),
+                    std::string("BustBartender"));
+        DG_CHECK(ctx.active_state == StateIndex::BustBartender);
+        DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(runner->aborted()[0], std::string("CS_EVENT_010_00"));
+        DG_CHECK(runner->completed().empty());
+        const ScriptExecution* exec = runner->last_execution("CS_EVENT_010_00");
+        DG_CHECK(exec != nullptr && !exec->found);
+        DG_CHECK(exec != nullptr && exec->faulted);
+        DG_CHECK(exec != nullptr && exec->final_status == story::VmStatus::Fault);
+        DG_CHECK(trace_has(ctx, "script_aborted", "BustBartender", "CS_EVENT_010_00"));
+        DG_CHECK(trace_has(ctx, "script_abort_handler", "BustBartender",
+                           "PopExecutionFlow"));
+        DG_CHECK_EQ(trace_count(ctx, "script_completed", "BustBartender"), 0);
+        DG_CHECK(!trace_has(ctx, "script_command", "BustBartender"));
+        DG_CHECK_EQ(trace_count(ctx, "victory_coin", "BustBartender"), 0);
+        DG_CHECK_EQ(trace_count(ctx, "add_coin", "BustBartender"), 0);
+        DG_CHECK(!trace_has(ctx, "wait_delay", "BustBartender"));
+        DG_CHECK(!trace_has(ctx, "coin_ui", "BustBartender"));
+        DG_CHECK(!has_transition(ctx, "T26"));
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+        DG_CHECK(ctx.last_bust_transition.empty());
+        DG_CHECK_EQ(rig.progress->coin(), 5);
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+    }
+}
+
 DG_TEST(fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed) {
     // a54 callback table for GA_MainGameState_BustPlayer:
     //   8DE (LP==0, CS_EVENT_020_00): OnCompleted@305 / OnAborted@61 ->
@@ -636,8 +712,10 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
     DG_CHECK_EQ(with_runner.ticks, 153ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(597));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("f0f93c9e53e82cc6"));
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(598));
+    // 597 entries after the a57/a60/a18 union + fix12c LP residual
+    // (fresh-subsystem GameOver reset row lp=0; ctor 0x144d11460 LP=MaxLP=0).
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("84d8b725fc947348"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2

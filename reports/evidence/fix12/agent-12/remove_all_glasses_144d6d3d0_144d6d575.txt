@@ -1,0 +1,117 @@
+
+C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000144d6d3d0 <.text+0x4d6c3d0>:
+   144d6d3d0:	48 83 ec 58          	sub    $0x58,%rsp
+   144d6d3d4:	e8 67 93 fe ff       	call   0x144d56740
+   144d6d3d9:	48 85 c0             	test   %rax,%rax
+   144d6d3dc:	0f 84 8c 01 00 00    	je     0x144d6d56e
+   144d6d3e2:	48 8b c8             	mov    %rax,%rcx
+   144d6d3e5:	e8 b6 98 fe ff       	call   0x144d56ca0
+   144d6d3ea:	48 85 c0             	test   %rax,%rax
+   144d6d3ed:	0f 84 7b 01 00 00    	je     0x144d6d56e
+   144d6d3f3:	80 3d c6 b5 ba 03 00 	cmpb   $0x0,0x3bab5c6(%rip)        # 0x1489189c0
+   144d6d3fa:	48 89 7c 24 50       	mov    %rdi,0x50(%rsp)
+   144d6d3ff:	48 8b b8 e8 01 00 00 	mov    0x1e8(%rax),%rdi
+   144d6d406:	74 11                	je     0x144d6d419
+   144d6d408:	48 85 ff             	test   %rdi,%rdi
+   144d6d40b:	0f 84 51 01 00 00    	je     0x144d6d562
+   144d6d411:	48 8b cf             	mov    %rdi,%rcx
+   144d6d414:	e8 87 ce 6a fc       	call   0x14141a2a0
+   144d6d419:	48 85 ff             	test   %rdi,%rdi
+   144d6d41c:	0f 84 40 01 00 00    	je     0x144d6d562
+   144d6d422:	8b 47 0c             	mov    0xc(%rdi),%eax
+   144d6d425:	3b 05 dd e6 ba 03    	cmp    0x3bae6dd(%rip),%eax        # 0x14891bb08
+   144d6d42b:	7d 1e                	jge    0x144d6d44b
+   144d6d42d:	8b c8                	mov    %eax,%ecx
+   144d6d42f:	0f b7 c0             	movzwl %ax,%eax
+   144d6d432:	48 c1 e9 10          	shr    $0x10,%rcx
+   144d6d436:	48 8d 14 40          	lea    (%rax,%rax,2),%rdx
+   144d6d43a:	48 8b 05 bf e6 ba 03 	mov    0x3bae6bf(%rip),%rax        # 0x14891bb00
+   144d6d441:	48 8b 0c c8          	mov    (%rax,%rcx,8),%rcx
+   144d6d445:	48 8d 04 d1          	lea    (%rcx,%rdx,8),%rax
+   144d6d449:	eb 02                	jmp    0x144d6d44d
+   144d6d44b:	33 c0                	xor    %eax,%eax
+   144d6d44d:	48 8b 00             	mov    (%rax),%rax
+   144d6d450:	48 c1 f8 20          	sar    $0x20,%rax
+   144d6d454:	a9 00 00 20 10       	test   $0x10200000,%eax
+   144d6d459:	0f 85 03 01 00 00    	jne    0x144d6d562
+   144d6d45f:	48 89 5c 24 60       	mov    %rbx,0x60(%rsp)
+   144d6d464:	33 db                	xor    %ebx,%ebx
+   144d6d466:	48 89 6c 24 68       	mov    %rbp,0x68(%rsp)
+   144d6d46b:	48 89 5c 24 40       	mov    %rbx,0x40(%rsp)
+   144d6d470:	48 8b af 10 03 00 00 	mov    0x310(%rdi),%rbp
+   144d6d477:	48 89 74 24 70       	mov    %rsi,0x70(%rsp)
+   144d6d47c:	8b b7 18 03 00 00    	mov    0x318(%rdi),%esi
+   144d6d482:	89 74 24 48          	mov    %esi,0x48(%rsp)
+   144d6d486:	85 f6                	test   %esi,%esi
+   144d6d488:	75 06                	jne    0x144d6d490
+   144d6d48a:	89 5c 24 4c          	mov    %ebx,0x4c(%rsp)
+   144d6d48e:	eb 43                	jmp    0x144d6d4d3
+   144d6d490:	48 8d 44 24 4c       	lea    0x4c(%rsp),%rax
+   144d6d495:	ba 08 00 00 00       	mov    $0x8,%edx
+   144d6d49a:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+   144d6d49f:	45 33 c9             	xor    %r9d,%r9d
+   144d6d4a2:	48 8d 44 24 40       	lea    0x40(%rsp),%rax
+   144d6d4a7:	89 74 24 28          	mov    %esi,0x28(%rsp)
+   144d6d4ab:	44 8b c6             	mov    %esi,%r8d
+   144d6d4ae:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+   144d6d4b3:	8b ca                	mov    %edx,%ecx
+   144d6d4b5:	e8 66 00 3f fc       	call   0x14115d520
+   144d6d4ba:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+   144d6d4bf:	44 8b c6             	mov    %esi,%r8d
+   144d6d4c2:	48 8b d5             	mov    %rbp,%rdx
+   144d6d4c5:	e8 c6 85 d8 ff       	call   0x144af5a90
+   144d6d4ca:	8b 74 24 48          	mov    0x48(%rsp),%esi
+   144d6d4ce:	48 8b 5c 24 40       	mov    0x40(%rsp),%rbx
+   144d6d4d3:	48 8b 6c 24 68       	mov    0x68(%rsp),%rbp
+   144d6d4d8:	48 63 c6             	movslq %esi,%rax
+   144d6d4db:	48 8d 34 c3          	lea    (%rbx,%rax,8),%rsi
+   144d6d4df:	48 3b de             	cmp    %rsi,%rbx
+   144d6d4e2:	74 5b                	je     0x144d6d53f
+   144d6d4e4:	4c 8b 03             	mov    (%rbx),%r8
+   144d6d4e7:	4d 85 c0             	test   %r8,%r8
+   144d6d4ea:	74 45                	je     0x144d6d531
+   144d6d4ec:	41 8b 40 0c          	mov    0xc(%r8),%eax
+   144d6d4f0:	3b 05 12 e6 ba 03    	cmp    0x3bae612(%rip),%eax        # 0x14891bb08
+   144d6d4f6:	7d 1e                	jge    0x144d6d516
+   144d6d4f8:	8b c8                	mov    %eax,%ecx
+   144d6d4fa:	0f b7 c0             	movzwl %ax,%eax
+   144d6d4fd:	48 c1 e9 10          	shr    $0x10,%rcx
+   144d6d501:	48 8d 14 40          	lea    (%rax,%rax,2),%rdx
+   144d6d505:	48 8b 05 f4 e5 ba 03 	mov    0x3bae5f4(%rip),%rax        # 0x14891bb00
+   144d6d50c:	48 8b 0c c8          	mov    (%rax,%rcx,8),%rcx
+   144d6d510:	48 8d 04 d1          	lea    (%rcx,%rdx,8),%rax
+   144d6d514:	eb 02                	jmp    0x144d6d518
+   144d6d516:	33 c0                	xor    %eax,%eax
+   144d6d518:	48 8b 00             	mov    (%rax),%rax
+   144d6d51b:	48 c1 f8 20          	sar    $0x20,%rax
+   144d6d51f:	a9 00 00 20 10       	test   $0x10200000,%eax
+   144d6d524:	75 0b                	jne    0x144d6d531
+   144d6d526:	49 8b d0             	mov    %r8,%rdx
+   144d6d529:	48 8b cf             	mov    %rdi,%rcx
+   144d6d52c:	e8 0f 95 05 00       	call   0x144dc6a40
+   144d6d531:	48 83 c3 08          	add    $0x8,%rbx
+   144d6d535:	48 3b de             	cmp    %rsi,%rbx
+   144d6d538:	75 aa                	jne    0x144d6d4e4
+   144d6d53a:	48 8b 5c 24 40       	mov    0x40(%rsp),%rbx
+   144d6d53f:	48 8b 74 24 70       	mov    0x70(%rsp),%rsi
+   144d6d544:	48 85 db             	test   %rbx,%rbx
+   144d6d547:	74 08                	je     0x144d6d551
+   144d6d549:	48 8b cb             	mov    %rbx,%rcx
+   144d6d54c:	e8 df 6e 45 fc       	call   0x1411c4430
+   144d6d551:	48 8b 5c 24 60       	mov    0x60(%rsp),%rbx
+   144d6d556:	32 c0                	xor    %al,%al
+   144d6d558:	48 8b 7c 24 50       	mov    0x50(%rsp),%rdi
+   144d6d55d:	48 83 c4 58          	add    $0x58,%rsp
+   144d6d561:	c3                   	ret
+   144d6d562:	48 8b 7c 24 50       	mov    0x50(%rsp),%rdi
+   144d6d567:	32 c0                	xor    %al,%al
+   144d6d569:	48 83 c4 58          	add    $0x58,%rsp
+   144d6d56d:	c3                   	ret
+   144d6d56e:	32 c0                	xor    %al,%al
+   144d6d570:	48 83 c4 58          	add    $0x58,%rsp
+   144d6d574:	c3                   	ret

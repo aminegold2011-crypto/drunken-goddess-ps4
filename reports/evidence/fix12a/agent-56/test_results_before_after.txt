@@ -1,0 +1,21 @@
+=== pre-fix session run (src patch reverted, new test present) ===
+[ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)
+[ FAIL ] r15_full_round_scenario_golden (6 failed checks)
+[ RUN  ] fix12a_bust_both_restart_keeps_round_and_level_runtime
+[ FAIL ] fix12a_bust_both_restart_keeps_round_and_level_runtime (21 failed checks)
+Summary: 55/58 tests passed, 29 failed checks
+
+=== post-fix session run (full) ===
+[ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)
+[ FAIL ] r15_full_round_scenario_golden (6 failed checks)
+[ RUN  ] fix12a_bust_both_restart_keeps_round_and_level_runtime
+[  OK  ] fix12a_bust_both_restart_keeps_round_and_level_runtime
+Summary: 56/58 tests passed, 8 failed checks
+
+=== post-fix dg_native_script_effects_tests ===
+Summary: 17/17 tests passed, 0 failed checks
+
+=== post-fix build log ===
+[1/4] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/main_game_session.cpp.obj
+[2/4] Linking CXX static library lib\libdg_gameplay_session.a
+[3/4] Linking CXX executable bin\dg_gameplay_session_tests.exe

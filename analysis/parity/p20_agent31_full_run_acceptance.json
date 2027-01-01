@@ -1,8 +1,8 @@
 {
   "baseline": {
     "cues_present": {
-      "audio": 14,
-      "event": 566,
+      "audio": 13,
+      "event": 596,
       "input": 39,
       "save": 8,
       "ui": 32,
@@ -62,14 +62,14 @@
     ],
     "tool_version": "p20-agent31-acceptance-v1",
     "trace": {
-      "bytes": 100664,
+      "bytes": 106429,
       "canonical": true,
       "first_tick": 0,
-      "last_tick": 2674,
-      "record_count": 741,
+      "last_tick": 2795,
+      "record_count": 770,
       "record_counts": {
-        "audio": 14,
-        "event": 566,
+        "audio": 13,
+        "event": 596,
         "header": 1,
         "input": 39,
         "save": 8,
@@ -79,7 +79,7 @@
         "ui": 32,
         "video": 2
       },
-      "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     }
   },
   "checks": [
@@ -99,14 +99,14 @@
   "determinism": {
     "all_found": true,
     "bytes": [
-      100664,
-      100664
+      106429,
+      106429
     ],
     "identical": true,
     "runs": 2,
     "sha256": [
-      "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
-      "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+      "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+      "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     ]
   },
   "golden_check": null,
@@ -116,9 +116,9 @@
       "exit_code": 0,
       "found": true,
       "output_bytes": 215,
-      "output_sha256": "e2ed088124d84a3ab2c820d5e3921ca1451cb73a0496538d6dcc7bda2c5e3c6f",
+      "output_sha256": "6fcac525fb492bc55ab1eef3a564edf450db78e6fe4033d7493ac25bd4d78960",
       "report": {
-        "bytes": 100664,
+        "bytes": 106429,
         "canonical": true,
         "checks": [
           {
@@ -163,8 +163,8 @@
         ],
         "cues_missing": [],
         "cues_present": {
-          "audio": 14,
-          "event": 566,
+          "audio": 13,
+          "event": 596,
           "input": 39,
           "save": 8,
           "ui": 32,
@@ -187,10 +187,10 @@
         "label": "run1/trace.jsonl",
         "load_records_ok": 4,
         "pass": true,
-        "record_count": 741,
+        "record_count": 770,
         "record_counts": {
-          "audio": 14,
-          "event": 566,
+          "audio": 13,
+          "event": 596,
           "header": 1,
           "input": 39,
           "save": 8,
@@ -246,10 +246,10 @@
           "save",
           "load"
         ],
-        "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
         "ticks": {
           "first": 0,
-          "last": 2674
+          "last": 2795
         },
         "tool_version": "p20-agent31-acceptance-v1",
         "unmatched_loads": [
@@ -263,17 +263,17 @@
       "run": 1,
       "runner_error": "",
       "timed_out": false,
-      "trace_bytes": 100664,
+      "trace_bytes": 106429,
       "trace_rel": "trace.jsonl",
-      "trace_sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+      "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     },
     {
       "exit_code": 0,
       "found": true,
       "output_bytes": 215,
-      "output_sha256": "5c6e61787cacd4191d2582e254665eb5c98fd928037a144fc632c0cc531a8c3b",
+      "output_sha256": "7d886a6cac1484055dbcee9a213153650cb4af332e5f9557121e16594c76e99c",
       "report": {
-        "bytes": 100664,
+        "bytes": 106429,
         "canonical": true,
         "checks": [
           {
@@ -318,8 +318,8 @@
         ],
         "cues_missing": [],
         "cues_present": {
-          "audio": 14,
-          "event": 566,
+          "audio": 13,
+          "event": 596,
           "input": 39,
           "save": 8,
           "ui": 32,
@@ -342,10 +342,10 @@
         "label": "run2/trace.jsonl",
         "load_records_ok": 4,
         "pass": true,
-        "record_count": 741,
+        "record_count": 770,
         "record_counts": {
-          "audio": 14,
-          "event": 566,
+          "audio": 13,
+          "event": 596,
           "header": 1,
           "input": 39,
           "save": 8,
@@ -401,10 +401,10 @@
           "save",
           "load"
         ],
-        "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
         "ticks": {
           "first": 0,
-          "last": 2674
+          "last": 2795
         },
         "tool_version": "p20-agent31-acceptance-v1",
         "unmatched_loads": [
@@ -418,9 +418,9 @@
       "run": 2,
       "runner_error": "",
       "timed_out": false,
-      "trace_bytes": 100664,
+      "trace_bytes": 106429,
       "trace_rel": "trace.jsonl",
-      "trace_sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+      "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
     }
   ],
   "runs_requested": 2,

@@ -1930,6 +1930,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1; // HideCoinUI export 126 @exec 53
     out.runs_show_overkill_bonus = true;
     out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
@@ -1940,6 +1941,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1; // HideCoinUI export 27 @exec 30
     out.runs_restart_main_game = true;
     out.coin_award_unresolved = true;
   } else if (script_name == "CS_Battle_Lose") {
@@ -1951,6 +1953,11 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 2; // HideCoinUI export 35 @exec 20 + export 36 @exec 41
+    // Original top-level order: HideCoinUI @20, HideOverkillBonus @21,
+    // HideCoinUI @41, ShowLevelUp @44, StartSearchMode @46. The second
+    // occurrence therefore follows HideOverkillBonus.
+    out.hide_coin_ui_after_overkill_count = 1;
     out.runs_show_overkill_bonus = true;
     out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
@@ -1960,6 +1967,10 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
   } else if (script_name == "CS_EVENT_110_00") {
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
+    // Both ShowOverkillBonus_0 @39 and AddCoinBattleWin_C_0 @40 sit on the
+    // FamOverkill true branch (If_1 @7 -> Jump_0 -> Label_2); the false path
+    // Jump_1 @22 -> Label_3 @48 skips them.
+    out.add_coin_battle_win_requires_overkill = true;
     out.runs_show_overkill_bonus = true;
     out.coin_award_unresolved = true;
   } else if (script_name == "CS_EVENT_000_00") {
@@ -1971,6 +1982,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
              script_name == "CS_Search_GetKey_Silver") {
     out.known_script = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1;
     out.coin_award_unresolved = false;
   } else if (script_name == "CS_Search_StartFromLose") {
     out.known_script = true;
@@ -1983,6 +1995,13 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
                                  out.direct_script_coin_amount ? out.direct_coin_amount
                                                                : (out.runs_hide_coin_ui ? 1 : 0)));
   return out;
+}
+
+bool battle_coin_flow_runs_add_coin(const BattleCoinFlowPlan& plan, int overkill_excess) {
+  if (!plan.runs_add_coin_battle_win) {
+    return false;
+  }
+  return !plan.add_coin_battle_win_requires_overkill || overkill_excess > 0;
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,2152 @@
+{
+  "schema": "dgps4.par03.independent-exe-audit.v1",
+  "task": "par03",
+  "row": "P03-E",
+  "owner": "agent-60",
+  "pinned_candidate": "origin/agent-2/p95 @ a520f1f10b4615923f5560f90e2937974afea171",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size_bytes": 151393064,
+    "image_base": "0x140000000",
+    "sections": [
+      {
+        "name": ".text",
+        "vaddr": 4096,
+        "vsize": 110033836,
+        "rawptr": 1536,
+        "rawsize": 110033920
+      },
+      {
+        "name": ".rdata",
+        "vaddr": 110039040,
+        "vsize": 30649836,
+        "rawptr": 110035456,
+        "rawsize": 30649856
+      },
+      {
+        "name": ".data",
+        "vaddr": 140689408,
+        "vsize": 5535976,
+        "rawptr": 140685312,
+        "rawsize": 1881600
+      },
+      {
+        "name": ".pdata",
+        "vaddr": 146227200,
+        "vsize": 5503500,
+        "rawptr": 142566912,
+        "rawsize": 5504000
+      },
+      {
+        "name": ".msvcjmc",
+        "vaddr": 151732224,
+        "vsize": 8,
+        "rawptr": 148070912,
+        "rawsize": 512
+      },
+      {
+        "name": "_RDATA",
+        "vaddr": 151736320,
+        "vsize": 381968,
+        "rawptr": 148071424,
+        "rawsize": 382464
+      },
+      {
+        "name": ".rsrc",
+        "vaddr": 152121344,
+        "vsize": 575212,
+        "rawptr": 148453888,
+        "rawsize": 575488
+      },
+      {
+        "name": ".reloc",
+        "vaddr": 152698880,
+        "vsize": 2347544,
+        "rawptr": 149029376,
+        "rawsize": 2348032
+      }
+    ]
+  },
+  "inputs": {
+    "candidate_root": "C:\\dgps4-a60\\work\\cand_par03",
+    "fresh_data_dir": "C:\\dgps4-a60\\work\\ge_out\\data",
+    "fresh_data_file_count": 23,
+    "recovered_sha256": "4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341",
+    "model_sha256": "cd6943953b9fbdfd6063a249125385cb94ef0bb43056468e88faec0769249264",
+    "fresh_data_hashes": {
+      "character_setup.json": "c5498c8f2f767edb22bc3a1607fbcc851cf690c4c40dc9788a0f7b902ae5fb54",
+      "characters.json": "d5c0564af2a8939c1db804173d4c278902a2b77030947d5811f9d2a051453a5c",
+      "chobi_asset_table.json": "3ba0587999e5fbf21f48bc9d5c7f961c66322b68281de9437abcb0b6d4c982da",
+      "curves.json": "cd4ecc396caf96f7d9f12014c3b2444ae6b1c113b04068eacd2dac708f0fe885",
+      "deck_templates.json": "7d34d7c095f54eed4fef97bfaa501cce42df313182fe335e3f2aab6b2225865d",
+      "drinks.json": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+      "fam_animations.json": "a582a82fa61818f8a04f6d79949cf9412393fe5b4706ca483c9040ad0d319970",
+      "fam_mouth_table.json": "2b4990f9105301c43155030ec5ab3f150289bea5070ec2d9709aba90ffd3e19a",
+      "fam_skill_deck.json": "defc51da415345c4d08204a247230f299af4452983bfec37d7a25e33f317df43",
+      "fam_skills.json": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6",
+      "fam_trick_cutin.json": "414a2244833bf89dc05ed33bfcd5c37dea5174b7642fa507adb14daf3db85dc2",
+      "game_levels.json": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+      "interact_points.json": "d1f0a786cf6e1544d2669a8c9f8c3f49213f31b84e29c916a1b584c92e12bf55",
+      "key_items.json": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e",
+      "level_looks.json": "2315da3e915399037d04fc747ec05e6b39ee96937ec5510416d88e6f80abdcdc",
+      "main_game_rule.json": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+      "nega_pulse.json": "b518ee942c82a228c7d51c25499a21235b638035d3b1ae53af0eba958b277060",
+      "skill_items.json": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+      "souls.json": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25",
+      "tables/DT_PlayerLevelStatus.json": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf",
+      "tables/DT_StaffRoll.json": "5976875f7e3ce16e6151abb05e4e3d4efd0441217c3540ed4465178226b68c28",
+      "tables/DT_StaffRoll_Ending.json": "9ede9b7b80d9acf0e92a9199d4be09e3e1ad92c954d3f1d98c78e5964df7e591",
+      "tips.json": "f3e56059e246b74bfac816b1fbcb8c00d9526eb40d5b595ea6a214eeb1e7a97c"
+    },
+    "candidate_data_hashes": {
+      "character_setup.json": "c5498c8f2f767edb22bc3a1607fbcc851cf690c4c40dc9788a0f7b902ae5fb54",
+      "characters.json": "d5c0564af2a8939c1db804173d4c278902a2b77030947d5811f9d2a051453a5c",
+      "chobi_asset_table.json": "3ba0587999e5fbf21f48bc9d5c7f961c66322b68281de9437abcb0b6d4c982da",
+      "curves.json": "cd4ecc396caf96f7d9f12014c3b2444ae6b1c113b04068eacd2dac708f0fe885",
+      "deck_templates.json": "7d34d7c095f54eed4fef97bfaa501cce42df313182fe335e3f2aab6b2225865d",
+      "drinks.json": "78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e",
+      "fam_animations.json": "a582a82fa61818f8a04f6d79949cf9412393fe5b4706ca483c9040ad0d319970",
+      "fam_mouth_table.json": "2b4990f9105301c43155030ec5ab3f150289bea5070ec2d9709aba90ffd3e19a",
+      "fam_skill_deck.json": "defc51da415345c4d08204a247230f299af4452983bfec37d7a25e33f317df43",
+      "fam_skills.json": "7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6",
+      "fam_trick_cutin.json": "414a2244833bf89dc05ed33bfcd5c37dea5174b7642fa507adb14daf3db85dc2",
+      "game_levels.json": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+      "interact_points.json": "d1f0a786cf6e1544d2669a8c9f8c3f49213f31b84e29c916a1b584c92e12bf55",
+      "key_items.json": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e",
+      "level_looks.json": "2315da3e915399037d04fc747ec05e6b39ee96937ec5510416d88e6f80abdcdc",
+      "main_game_rule.json": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+      "nega_pulse.json": "b518ee942c82a228c7d51c25499a21235b638035d3b1ae53af0eba958b277060",
+      "skill_items.json": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+      "souls.json": "2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25",
+      "tables/DT_PlayerLevelStatus.json": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf",
+      "tables/DT_StaffRoll.json": "5976875f7e3ce16e6151abb05e4e3d4efd0441217c3540ed4465178226b68c28",
+      "tables/DT_StaffRoll_Ending.json": "9ede9b7b80d9acf0e92a9199d4be09e3e1ad92c954d3f1d98c78e5964df7e591",
+      "tips.json": "f3e56059e246b74bfac816b1fbcb8c00d9526eb40d5b595ea6a214eeb1e7a97c"
+    }
+  },
+  "recomputed": {
+    "normal_row_xp": [
+      0,
+      30,
+      33,
+      37,
+      41,
+      45,
+      50,
+      54,
+      59,
+      64,
+      69,
+      75,
+      80,
+      86,
+      92,
+      98,
+      105,
+      111,
+      118,
+      125
+    ],
+    "hard_row_xp": [
+      0,
+      33,
+      38,
+      44,
+      50,
+      57,
+      64,
+      71,
+      79,
+      87,
+      96,
+      105,
+      114,
+      124,
+      134,
+      145,
+      156,
+      167,
+      179,
+      191
+    ],
+    "cumulative_normal": [
+      0,
+      30,
+      63,
+      100,
+      141,
+      186,
+      236,
+      290,
+      349,
+      413,
+      482,
+      557,
+      637,
+      723,
+      815,
+      913,
+      1018,
+      1129,
+      1247,
+      1372
+    ],
+    "cumulative_hard": [
+      0,
+      33,
+      71,
+      115,
+      165,
+      222,
+      286,
+      357,
+      436,
+      523,
+      619,
+      724,
+      838,
+      962,
+      1096,
+      1241,
+      1397,
+      1564,
+      1743,
+      1934
+    ],
+    "rule_initial_alcohol_max": 14,
+    "rule_hard_fam_alcohol_max_multiplier": 1.5,
+    "rule_game_level_count": 5,
+    "skill_item_0001_rank_required_alcohol": [
+      1,
+      13,
+      25,
+      37
+    ]
+  },
+  "disassembly_anchors": [
+    {
+      "id": "slot_GetEffectiveTotalXP_impl",
+      "va": "0x144e07f00",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 8], rbx",
+      "bytes": "48895c2408"
+    },
+    {
+      "id": "M1_GetEffectiveTotalXP_movzx_dl",
+      "va": "0x144e07f17",
+      "size": 3,
+      "mnemonic": "movzx",
+      "op_str": "ebx, dl",
+      "bytes": "0fb6da"
+    },
+    {
+      "id": "M1_CalcLevelForXP_movzx_r8b",
+      "va": "0x144e07fc8",
+      "size": 4,
+      "mnemonic": "movzx",
+      "op_str": "ebx, r8b",
+      "bytes": "410fb6d8"
+    },
+    {
+      "id": "M1_GetCumulativeXPTable_movzx_r8b",
+      "va": "0x144e0a7c4",
+      "size": 4,
+      "mnemonic": "movzx",
+      "op_str": "esi, r8b",
+      "bytes": "410fb6f0"
+    },
+    {
+      "id": "M1_GetDifficultyPreview_movzx_r8b",
+      "va": "0x144e0abd0",
+      "size": 4,
+      "mnemonic": "movzx",
+      "op_str": "esi, r8b",
+      "bytes": "410fb6f0"
+    },
+    {
+      "id": "slot_GetEffectiveTotalXP_ret",
+      "va": "0x144e07fb0",
+      "size": 4,
+      "mnemonic": "mov",
+      "op_str": "dword ptr [rsp + 0x10], edx",
+      "bytes": "89542410"
+    },
+    {
+      "id": "M6_CalcDrinkDeckBonus_cmp_byte",
+      "va": "0x144deceb6",
+      "size": 4,
+      "mnemonic": "cmp",
+      "op_str": "byte ptr [rsi + 0x48], 0",
+      "bytes": "807e4800"
+    },
+    {
+      "id": "M5_AddCoinHelper_mov_r8d_1",
+      "va": "0x144e128c6",
+      "size": 6,
+      "mnemonic": "mov",
+      "op_str": "r8d, 1",
+      "bytes": "41b801000000"
+    },
+    {
+      "id": "AddCoin_wrapper_mov_r8b_1",
+      "va": "0x144e12810",
+      "size": 3,
+      "mnemonic": "mov",
+      "op_str": "r8b, 1",
+      "bytes": "41b001"
+    },
+    {
+      "id": "slot_AddCoinHelper",
+      "va": "0x144e12820",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 0x20], rbx",
+      "bytes": "48895c2420"
+    },
+    {
+      "id": "slot_SetCoin",
+      "va": "0x144d28010",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 8], rbx",
+      "bytes": "48895c2408"
+    },
+    {
+      "id": "slot_AddCoin",
+      "va": "0x144d1b310",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 0x10], rbx",
+      "bytes": "48895c2410"
+    },
+    {
+      "id": "slot_AddBattleXP",
+      "va": "0x144e05570",
+      "size": 3,
+      "mnemonic": "mov",
+      "op_str": "r11, rsp",
+      "bytes": "4c8bdc"
+    },
+    {
+      "id": "slot_ApplyLevelRow",
+      "va": "0x144e05e50",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 0x10], rbx",
+      "bytes": "48895c2410"
+    },
+    {
+      "id": "slot_CalcDrinkDeckBonus",
+      "va": "0x144decde0",
+      "size": 3,
+      "mnemonic": "mov",
+      "op_str": "r11, rsp",
+      "bytes": "4c8bdc"
+    },
+    {
+      "id": "slot_GetDifficulty",
+      "va": "0x144e0aad0",
+      "size": 2,
+      "mnemonic": "push",
+      "op_str": "rbx",
+      "bytes": "4053"
+    },
+    {
+      "id": "slot_GetCumulativeXPTable",
+      "va": "0x144e0a7b0",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 0x18], rbx",
+      "bytes": "48895c2418"
+    },
+    {
+      "id": "slot_GetDifficultyPreview",
+      "va": "0x144e0abb0",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 8], rbx",
+      "bytes": "48895c2408"
+    },
+    {
+      "id": "slot_GetLevelRow",
+      "va": "0x144e0b130",
+      "size": 2,
+      "mnemonic": "push",
+      "op_str": "rdi",
+      "bytes": "4057"
+    },
+    {
+      "id": "slot_GetMaxPlayerLevel",
+      "va": "0x144e0b670",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 0x10], rbx",
+      "bytes": "48895c2410"
+    },
+    {
+      "id": "slot_BuildRankThresholds",
+      "va": "0x144dcfc10",
+      "size": 5,
+      "mnemonic": "mov",
+      "op_str": "qword ptr [rsp + 8], rbx",
+      "bytes": "48895c2408"
+    },
+    {
+      "id": "slot_GetDefaultDifficultyModifiers",
+      "va": "0x144de61c0",
+      "size": 4,
+      "mnemonic": "sub",
+      "op_str": "rsp, 0x28",
+      "bytes": "4883ec28"
+    },
+    {
+      "id": "slot_CalcLevelForXP",
+      "va": "0x144e07fb0",
+      "size": 4,
+      "mnemonic": "mov",
+      "op_str": "dword ptr [rsp + 0x10], edx",
+      "bytes": "89542410"
+    },
+    {
+      "id": "ApplyCoinGainedMultiplier_mult_a_0x398",
+      "va": "0x144deb61a",
+      "size": 8,
+      "mnemonic": "movss",
+      "op_str": "xmm7, dword ptr [rcx + 0x398]",
+      "bytes": "f30f10b998030000"
+    },
+    {
+      "id": "ApplyCoinGainedMultiplier_finite_a",
+      "va": "0x144deb62b",
+      "size": 6,
+      "mnemonic": "call",
+      "op_str": "qword ptr [rip + 0x1b072df]",
+      "bytes": "ff15df72b001"
+    },
+    {
+      "id": "ApplyCoinGainedMultiplier_mult_b_0x3a0",
+      "va": "0x144deb647",
+      "size": 8,
+      "mnemonic": "movss",
+      "op_str": "xmm6, dword ptr [rdi + 0x3a0]",
+      "bytes": "f30f10b7a0030000"
+    },
+    {
+      "id": "ApplyCoinGainedMultiplier_finite_b",
+      "va": "0x144deb652",
+      "size": 6,
+      "mnemonic": "call",
+      "op_str": "qword ptr [rip + 0x1b072b8]",
+      "bytes": "ff15b872b001"
+    },
+    {
+      "id": "GetEffectiveTotalXP_finite_call",
+      "va": "0x144e07f57",
+      "size": 6,
+      "mnemonic": "call",
+      "op_str": "qword ptr [rip + 0x1aea9b3]",
+      "bytes": "ff15b3a9ae01"
+    }
+  ],
+  "defect_anchors": {
+    "M1_uint8_difficulty": {
+      "sites": [
+        "0x144e07f17 movzx ebx, dl",
+        "0x144e07fc8 movzx ebx, r8b",
+        "0x144e0a7c4 movzx esi, r8b",
+        "0x144e0abd0 movzx esi, r8b"
+      ],
+      "claim": "difficulty arguments are truncated to the low byte"
+    },
+    "M2_apply_level_row_flags": {
+      "sites": [
+        "0x144e05e50 ApplyLevelRow"
+      ],
+      "claim": "ApplyLevelRow sets +0x41a / broadcasts +0xb0 and +0xa0"
+    },
+    "M3_add_battle_xp_order": {
+      "sites": [
+        "0x144e05570 AddBattleXP"
+      ],
+      "claim": "AddBattleXP broadcast order (+0x158,+0xb0,+0xa0,+0xc0,+0x148)"
+    },
+    "M5_coin_zero_value": {
+      "sites": [
+        "0x144e128c6 mov r8d, 1",
+        "0x144e12810 mov r8b, 1"
+      ],
+      "claim": "COIN_ZERO save-stat payload value is 1 in the original exe"
+    },
+    "M6_is_special_byte": {
+      "sites": [
+        "0x144deceb6 cmp byte ptr [rsi + 0x48], 0"
+      ],
+      "claim": "is_special is tested as a single byte"
+    }
+  },
+  "summary": {
+    "checks_total": 216,
+    "checks_passed": 216,
+    "checks_failed": 0,
+    "by_group": {
+      "exe_identity": {
+        "total": 5,
+        "pass": 5,
+        "fail": 0
+      },
+      "rodata": {
+        "total": 31,
+        "pass": 31,
+        "fail": 0
+      },
+      "fresh_data_hash": {
+        "total": 24,
+        "pass": 24,
+        "fail": 0
+      },
+      "source_of_truth": {
+        "total": 10,
+        "pass": 10,
+        "fail": 0
+      },
+      "cooked_data": {
+        "total": 93,
+        "pass": 93,
+        "fail": 0
+      },
+      "candidate_metadata": {
+        "total": 17,
+        "pass": 17,
+        "fail": 0
+      },
+      "instruction_anchor": {
+        "total": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "defect_anchor": {
+        "total": 4,
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    "verdict": "PASS"
+  },
+  "failures": [],
+  "checks": [
+    {
+      "id": "A01_exe_size",
+      "group": "exe_identity",
+      "description": "original exe size",
+      "status": "PASS"
+    },
+    {
+      "id": "A02_exe_sha256",
+      "group": "exe_identity",
+      "description": "original exe sha256",
+      "status": "PASS"
+    },
+    {
+      "id": "A03_image_base",
+      "group": "exe_identity",
+      "description": "PE image base",
+      "status": "PASS"
+    },
+    {
+      "id": "A04_pe_sections",
+      "group": "exe_identity",
+      "description": "8 PE sections with .text/.rdata/.data present",
+      "status": "PASS"
+    },
+    {
+      "id": "A05_pe_header",
+      "group": "exe_identity",
+      "description": "PE32+ magic 0x20b and MZ/PE signatures",
+      "status": "PASS",
+      "detail": {
+        "magic": "0x20b"
+      }
+    },
+    {
+      "id": "B_max_int_double",
+      "group": "rodata",
+      "description": "rodata max_int_double @0x14695a190 (8 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14695a190",
+        "size": 8
+      }
+    },
+    {
+      "id": "B_neg_half_f32",
+      "group": "rodata",
+      "description": "rodata neg_half_f32 @0x146926430 (4 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146926430",
+        "size": 4
+      }
+    },
+    {
+      "id": "B_pct_fallback_0_02f",
+      "group": "rodata",
+      "description": "rodata pct_fallback_0_02f @0x146a81350 (4 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146a81350",
+        "size": 4
+      }
+    },
+    {
+      "id": "B_one_f32",
+      "group": "rodata",
+      "description": "rodata one_f32 @0x146926338 (4 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146926338",
+        "size": 4
+      }
+    },
+    {
+      "id": "B_default_modifiers_block",
+      "group": "rodata",
+      "description": "rodata default_modifiers_block @0x14874f600 (80 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14874f600",
+        "size": 80
+      }
+    },
+    {
+      "id": "B_signed_format",
+      "group": "rodata",
+      "description": "rodata signed_format @0x147120488 (18 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x147120488",
+        "size": 18
+      }
+    },
+    {
+      "id": "B_signed_plus",
+      "group": "rodata",
+      "description": "rodata signed_plus @0x1469372b8 (4 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x1469372b8",
+        "size": 4
+      }
+    },
+    {
+      "id": "B_signed_minus",
+      "group": "rodata",
+      "description": "rodata signed_minus @0x1469372b0 (4 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x1469372b0",
+        "size": 4
+      }
+    },
+    {
+      "id": "B_signed_space",
+      "group": "rodata",
+      "description": "rodata signed_space @0x146925788 (4 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146925788",
+        "size": 4
+      }
+    },
+    {
+      "id": "B_signed_empty",
+      "group": "rodata",
+      "description": "rodata signed_empty @0x146922a20 (4 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146922a20",
+        "size": 4
+      }
+    },
+    {
+      "id": "B_level_param_descriptor_table",
+      "group": "rodata",
+      "description": "rodata level_param_descriptor_table @0x14793c9e0 (96 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793c9e0",
+        "size": 96
+      }
+    },
+    {
+      "id": "B_param_key_020",
+      "group": "rodata",
+      "description": "rodata param_key_020 @0x14793ca50 (34 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793ca50",
+        "size": 34
+      }
+    },
+    {
+      "id": "B_param_key_022",
+      "group": "rodata",
+      "description": "rodata param_key_022 @0x14793ca90 (34 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793ca90",
+        "size": 34
+      }
+    },
+    {
+      "id": "B_param_key_023",
+      "group": "rodata",
+      "description": "rodata param_key_023 @0x14793cac8 (34 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793cac8",
+        "size": 34
+      }
+    },
+    {
+      "id": "B_param_key_021",
+      "group": "rodata",
+      "description": "rodata param_key_021 @0x14793cb08 (34 B)",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793cb08",
+        "size": 34
+      }
+    },
+    {
+      "id": "B_max_int_double_value",
+      "group": "rodata",
+      "description": "0x14695a190 decodes to double 2147483647.0",
+      "status": "PASS"
+    },
+    {
+      "id": "B_neg_half_f32_value",
+      "group": "rodata",
+      "description": "0x146926430 decodes to f32 -0.5",
+      "status": "PASS"
+    },
+    {
+      "id": "B_pct_fallback_0_02f_value",
+      "group": "rodata",
+      "description": "0x146a81350 decodes to f32 ~0.02 (|x-0.02|<1e-6)",
+      "status": "PASS",
+      "detail": {
+        "actual": 0.019999999552965164
+      }
+    },
+    {
+      "id": "B_one_f32_value",
+      "group": "rodata",
+      "description": "0x146926338 decodes to f32 1.0",
+      "status": "PASS"
+    },
+    {
+      "id": "B_default_modifiers_layout",
+      "group": "rodata",
+      "description": "default modifiers block = 12 zero dwords, 7 x 1.0f, 1 zero dword",
+      "status": "PASS"
+    },
+    {
+      "id": "B_default_modifiers_float_0x30",
+      "group": "rodata",
+      "description": "default modifiers +0x30 = 1.0f",
+      "status": "PASS"
+    },
+    {
+      "id": "B_default_modifiers_float_0x34",
+      "group": "rodata",
+      "description": "default modifiers +0x34 = 1.0f",
+      "status": "PASS"
+    },
+    {
+      "id": "B_default_modifiers_float_0x38",
+      "group": "rodata",
+      "description": "default modifiers +0x38 = 1.0f",
+      "status": "PASS"
+    },
+    {
+      "id": "B_default_modifiers_float_0x3c",
+      "group": "rodata",
+      "description": "default modifiers +0x3c = 1.0f",
+      "status": "PASS"
+    },
+    {
+      "id": "B_default_modifiers_float_0x40",
+      "group": "rodata",
+      "description": "default modifiers +0x40 = 1.0f",
+      "status": "PASS"
+    },
+    {
+      "id": "B_default_modifiers_float_0x44",
+      "group": "rodata",
+      "description": "default modifiers +0x44 = 1.0f",
+      "status": "PASS"
+    },
+    {
+      "id": "B_default_modifiers_float_0x48",
+      "group": "rodata",
+      "description": "default modifiers +0x48 = 1.0f",
+      "status": "PASS"
+    },
+    {
+      "id": "B_fallback_AlcoholMax",
+      "group": "rodata",
+      "description": "UTF-16 fallback label @0x14793ca40",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793ca40"
+      }
+    },
+    {
+      "id": "B_fallback_TrickCount",
+      "group": "rodata",
+      "description": "UTF-16 fallback label @0x14793ca78",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793ca78"
+      }
+    },
+    {
+      "id": "B_fallback_HandLimit",
+      "group": "rodata",
+      "description": "UTF-16 fallback label @0x14793cab8",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793cab8"
+      }
+    },
+    {
+      "id": "B_fallback_LP",
+      "group": "rodata",
+      "description": "UTF-16 fallback label @0x14793caf0",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793caf0"
+      }
+    },
+    {
+      "id": "C_file_character_setup.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: character_setup.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_characters.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: characters.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_chobi_asset_table.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: chobi_asset_table.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_curves.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: curves.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_deck_templates.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: deck_templates.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_drinks.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: drinks.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_fam_animations.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: fam_animations.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_fam_mouth_table.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: fam_mouth_table.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_fam_skill_deck.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: fam_skill_deck.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_fam_skills.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: fam_skills.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_fam_trick_cutin.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: fam_trick_cutin.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_game_levels.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: game_levels.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_interact_points.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: interact_points.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_key_items.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: key_items.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_level_looks.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: level_looks.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_main_game_rule.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: main_game_rule.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_nega_pulse.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: nega_pulse.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_skill_items.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: skill_items.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_souls.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: souls.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_tables_DT_PlayerLevelStatus.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: tables/DT_PlayerLevelStatus.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_tables_DT_StaffRoll.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: tables/DT_StaffRoll.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_tables_DT_StaffRoll_Ending.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: tables/DT_StaffRoll_Ending.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_tips.json",
+      "group": "fresh_data_hash",
+      "description": "fresh extraction vs candidate extracted/data: tips.json",
+      "status": "PASS"
+    },
+    {
+      "id": "C_file_count",
+      "group": "fresh_data_hash",
+      "description": "fresh cooked-data JSON count",
+      "status": "PASS"
+    },
+    {
+      "id": "C_recovered_exe_sha256",
+      "group": "source_of_truth",
+      "description": "scoring_recovered.json exe_sha256 matches fresh exe",
+      "status": "PASS"
+    },
+    {
+      "id": "C_recovered_exe_size",
+      "group": "source_of_truth",
+      "description": "scoring_recovered.json exe_size_bytes matches fresh exe",
+      "status": "PASS"
+    },
+    {
+      "id": "C_recovered_image_base",
+      "group": "source_of_truth",
+      "description": "scoring_recovered.json image_base matches fresh exe",
+      "status": "PASS"
+    },
+    {
+      "id": "C_sot_data_game_levels.json",
+      "group": "source_of_truth",
+      "description": "source_of_truth data hash vs fresh extraction: game_levels.json",
+      "status": "PASS",
+      "detail": {
+        "declared_path": "analysis/gameplay/extracted/data/game_levels.json"
+      }
+    },
+    {
+      "id": "C_sot_data_key_items.json",
+      "group": "source_of_truth",
+      "description": "source_of_truth data hash vs fresh extraction: key_items.json",
+      "status": "PASS",
+      "detail": {
+        "declared_path": "analysis/gameplay/extracted/data/key_items.json"
+      }
+    },
+    {
+      "id": "C_sot_data_main_game_rule.json",
+      "group": "source_of_truth",
+      "description": "source_of_truth data hash vs fresh extraction: main_game_rule.json",
+      "status": "PASS",
+      "detail": {
+        "declared_path": "analysis/gameplay/extracted/data/main_game_rule.json"
+      }
+    },
+    {
+      "id": "C_sot_data_skill_items.json",
+      "group": "source_of_truth",
+      "description": "source_of_truth data hash vs fresh extraction: skill_items.json",
+      "status": "PASS",
+      "detail": {
+        "declared_path": "analysis/gameplay/extracted/data/skill_items.json"
+      }
+    },
+    {
+      "id": "C_sot_data_tables_DT_PlayerLevelStatus.json",
+      "group": "source_of_truth",
+      "description": "source_of_truth data hash vs fresh extraction: tables/DT_PlayerLevelStatus.json",
+      "status": "PASS",
+      "detail": {
+        "declared_path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+      }
+    },
+    {
+      "id": "D_dt_row_count",
+      "group": "cooked_data",
+      "description": "DT_PlayerLevelStatus rowCount == 20",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_keys_1_to_20",
+      "group": "cooked_data",
+      "description": "row keys exactly '1'..'20'",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_row1",
+      "group": "cooked_data",
+      "description": "DT row 1 exact fields",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_row20",
+      "group": "cooked_data",
+      "description": "DT row 20 exact fields",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row01",
+      "group": "cooked_data",
+      "description": "DT row 1 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row01",
+      "group": "cooked_data",
+      "description": "DT row 1 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row02",
+      "group": "cooked_data",
+      "description": "DT row 2 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row02",
+      "group": "cooked_data",
+      "description": "DT row 2 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row03",
+      "group": "cooked_data",
+      "description": "DT row 3 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row03",
+      "group": "cooked_data",
+      "description": "DT row 3 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row04",
+      "group": "cooked_data",
+      "description": "DT row 4 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row04",
+      "group": "cooked_data",
+      "description": "DT row 4 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row05",
+      "group": "cooked_data",
+      "description": "DT row 5 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row05",
+      "group": "cooked_data",
+      "description": "DT row 5 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row06",
+      "group": "cooked_data",
+      "description": "DT row 6 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row06",
+      "group": "cooked_data",
+      "description": "DT row 6 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row07",
+      "group": "cooked_data",
+      "description": "DT row 7 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row07",
+      "group": "cooked_data",
+      "description": "DT row 7 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row08",
+      "group": "cooked_data",
+      "description": "DT row 8 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row08",
+      "group": "cooked_data",
+      "description": "DT row 8 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row09",
+      "group": "cooked_data",
+      "description": "DT row 9 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row09",
+      "group": "cooked_data",
+      "description": "DT row 9 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row10",
+      "group": "cooked_data",
+      "description": "DT row 10 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row10",
+      "group": "cooked_data",
+      "description": "DT row 10 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row11",
+      "group": "cooked_data",
+      "description": "DT row 11 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row11",
+      "group": "cooked_data",
+      "description": "DT row 11 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row12",
+      "group": "cooked_data",
+      "description": "DT row 12 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row12",
+      "group": "cooked_data",
+      "description": "DT row 12 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row13",
+      "group": "cooked_data",
+      "description": "DT row 13 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row13",
+      "group": "cooked_data",
+      "description": "DT row 13 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row14",
+      "group": "cooked_data",
+      "description": "DT row 14 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row14",
+      "group": "cooked_data",
+      "description": "DT row 14 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row15",
+      "group": "cooked_data",
+      "description": "DT row 15 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row15",
+      "group": "cooked_data",
+      "description": "DT row 15 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row16",
+      "group": "cooked_data",
+      "description": "DT row 16 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row16",
+      "group": "cooked_data",
+      "description": "DT row 16 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row17",
+      "group": "cooked_data",
+      "description": "DT row 17 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row17",
+      "group": "cooked_data",
+      "description": "DT row 17 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row18",
+      "group": "cooked_data",
+      "description": "DT row 18 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row18",
+      "group": "cooked_data",
+      "description": "DT row 18 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row19",
+      "group": "cooked_data",
+      "description": "DT row 19 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row19",
+      "group": "cooked_data",
+      "description": "DT row 19 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_row20",
+      "group": "cooked_data",
+      "description": "DT row 20 XPToThisLevel",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_row20",
+      "group": "cooked_data",
+      "description": "DT row 20 XPToThisLevelHard",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_norm_monotonic",
+      "group": "cooked_data",
+      "description": "Normal XP column non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "D_dt_xp_hard_monotonic",
+      "group": "cooked_data",
+      "description": "Hard XP column non-decreasing and >= Normal per row",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_normal_list",
+      "group": "cooked_data",
+      "description": "recomputed Normal cumulative XP table (20 rows)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_list",
+      "group": "cooked_data",
+      "description": "recomputed Hard cumulative XP table (20 rows)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx00",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[0] (level 1)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx00",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[0] (level 1)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx01",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[1] (level 2)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx01",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[1] (level 2)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx02",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[2] (level 3)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx02",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[2] (level 3)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx03",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[3] (level 4)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx03",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[3] (level 4)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx04",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[4] (level 5)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx04",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[4] (level 5)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx05",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[5] (level 6)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx05",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[5] (level 6)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx06",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[6] (level 7)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx06",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[6] (level 7)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx07",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[7] (level 8)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx07",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[7] (level 8)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx08",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[8] (level 9)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx08",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[8] (level 9)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx09",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[9] (level 10)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx09",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[9] (level 10)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx10",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[10] (level 11)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx10",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[10] (level 11)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx11",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[11] (level 12)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx11",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[11] (level 12)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx12",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[12] (level 13)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx12",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[12] (level 13)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx13",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[13] (level 14)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx13",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[13] (level 14)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx14",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[14] (level 15)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx14",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[14] (level 15)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx15",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[15] (level 16)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx15",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[15] (level 16)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx16",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[16] (level 17)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx16",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[16] (level 17)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx17",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[17] (level 18)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx17",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[17] (level 18)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx18",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[18] (level 19)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx18",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[18] (level 19)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_norm_idx19",
+      "group": "cooked_data",
+      "description": "cumulative Normal XP[19] (level 20)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_cum_hard_idx19",
+      "group": "cooked_data",
+      "description": "cumulative Hard XP[19] (level 20)",
+      "status": "PASS"
+    },
+    {
+      "id": "D_recovered_H1_normal_table_text",
+      "group": "source_of_truth",
+      "description": "scoring_recovered H1 text embeds recomputed Normal table",
+      "status": "PASS"
+    },
+    {
+      "id": "D_recovered_H1_hard_table_text",
+      "group": "source_of_truth",
+      "description": "scoring_recovered H1 text embeds recomputed Hard table",
+      "status": "PASS"
+    },
+    {
+      "id": "D_rule_InitialAlcoholMax",
+      "group": "cooked_data",
+      "description": "DA_MainGameRule InitialAlcoholMax == 14",
+      "status": "PASS"
+    },
+    {
+      "id": "D_rule_HardModifiers_FamAlcoholMaxMultiplier",
+      "group": "cooked_data",
+      "description": "HardModifiers.FamAlcoholMaxMultiplier == 1.5",
+      "status": "PASS"
+    },
+    {
+      "id": "D_rule_GameLevelDatas_count",
+      "group": "cooked_data",
+      "description": "DA_MainGameRule GameLevelDatas count == 5",
+      "status": "PASS"
+    },
+    {
+      "id": "D_rule_PlayerLevelDataTable",
+      "group": "cooked_data",
+      "description": "DA_MainGameRule PlayerLevelDataTable references DT_PlayerLevelStatus",
+      "status": "PASS"
+    },
+    {
+      "id": "D_skill_item1_RankRequiredAlcohol",
+      "group": "cooked_data",
+      "description": "DA_SkillItemV2_0001 RankRequiredAlcohol == [1,13,25,37]",
+      "status": "PASS"
+    },
+    {
+      "id": "E_data_default_modifiers_block",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS default_modifiers_block @0x14874f600 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14874f600",
+        "size": 80
+      }
+    },
+    {
+      "id": "E_data_level_param_descriptor_table",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS level_param_descriptor_table @0x14793c9e0 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793c9e0",
+        "size": 96
+      }
+    },
+    {
+      "id": "E_data_max_int_double",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS max_int_double @0x14695a190 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14695a190",
+        "size": 8
+      }
+    },
+    {
+      "id": "E_data_param_key_020",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS param_key_020 @0x14793ca50 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793ca50",
+        "size": 34
+      }
+    },
+    {
+      "id": "E_data_param_key_021",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS param_key_021 @0x14793cb08 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793cb08",
+        "size": 34
+      }
+    },
+    {
+      "id": "E_data_param_key_022",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS param_key_022 @0x14793ca90 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793ca90",
+        "size": 34
+      }
+    },
+    {
+      "id": "E_data_param_key_023",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS param_key_023 @0x14793cac8 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x14793cac8",
+        "size": 34
+      }
+    },
+    {
+      "id": "E_data_percent_fallback_const_a",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS percent_fallback_const_a @0x146926430 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146926430",
+        "size": 4
+      }
+    },
+    {
+      "id": "E_data_percent_fallback_const_b",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS percent_fallback_const_b @0x146a81350 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146a81350",
+        "size": 4
+      }
+    },
+    {
+      "id": "E_data_signed_empty",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS signed_empty @0x146922a20 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146922a20",
+        "size": 4
+      }
+    },
+    {
+      "id": "E_data_signed_format",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS signed_format @0x147120488 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x147120488",
+        "size": 18
+      }
+    },
+    {
+      "id": "E_data_signed_minus",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS signed_minus @0x1469372b0 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x1469372b0",
+        "size": 4
+      }
+    },
+    {
+      "id": "E_data_signed_plus",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS signed_plus @0x1469372b8 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x1469372b8",
+        "size": 4
+      }
+    },
+    {
+      "id": "E_data_signed_space",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS signed_space @0x146925788 matches fresh exe",
+      "status": "PASS",
+      "detail": {
+        "va": "0x146925788",
+        "size": 4
+      }
+    },
+    {
+      "id": "E_data_checks_count",
+      "group": "candidate_metadata",
+      "description": "model EXE_DATA_CHECKS entry count",
+      "status": "PASS"
+    },
+    {
+      "id": "E_fingerprints_88",
+      "group": "candidate_metadata",
+      "description": "88 declared function entry16 bytes match fresh exe (sha256 over entries)",
+      "status": "PASS",
+      "detail": {
+        "total": 88,
+        "bad": [],
+        "entry_sha256": "edeb83393c1c278da01c5703f59eba77ae25128dc777c387643d8d42146156e9"
+      }
+    },
+    {
+      "id": "E_fingerprints_count",
+      "group": "candidate_metadata",
+      "description": "model FUNCTION_FINGERPRINTS entry count",
+      "status": "PASS"
+    },
+    {
+      "id": "F_slot_GetEffectiveTotalXP_impl",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e07f00 == 'mov qword ptr [rsp + 8], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 8], rbx",
+        "size": 5,
+        "bytes": "48895c2408"
+      }
+    },
+    {
+      "id": "F_M1_GetEffectiveTotalXP_movzx_dl",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e07f17 == 'movzx ebx, dl'",
+      "status": "PASS",
+      "detail": {
+        "actual": "movzx ebx, dl",
+        "size": 3,
+        "bytes": "0fb6da"
+      }
+    },
+    {
+      "id": "F_M1_CalcLevelForXP_movzx_r8b",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e07fc8 == 'movzx ebx, r8b'",
+      "status": "PASS",
+      "detail": {
+        "actual": "movzx ebx, r8b",
+        "size": 4,
+        "bytes": "410fb6d8"
+      }
+    },
+    {
+      "id": "F_M1_GetCumulativeXPTable_movzx_r8b",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e0a7c4 == 'movzx esi, r8b'",
+      "status": "PASS",
+      "detail": {
+        "actual": "movzx esi, r8b",
+        "size": 4,
+        "bytes": "410fb6f0"
+      }
+    },
+    {
+      "id": "F_M1_GetDifficultyPreview_movzx_r8b",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e0abd0 == 'movzx esi, r8b'",
+      "status": "PASS",
+      "detail": {
+        "actual": "movzx esi, r8b",
+        "size": 4,
+        "bytes": "410fb6f0"
+      }
+    },
+    {
+      "id": "F_slot_GetEffectiveTotalXP_ret",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e07fb0 == 'mov dword ptr [rsp + 0x10], edx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov dword ptr [rsp + 0x10], edx",
+        "size": 4,
+        "bytes": "89542410"
+      }
+    },
+    {
+      "id": "F_M6_CalcDrinkDeckBonus_cmp_byte",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144deceb6 == 'cmp byte ptr [rsi + 0x48], 0'",
+      "status": "PASS",
+      "detail": {
+        "actual": "cmp byte ptr [rsi + 0x48], 0",
+        "size": 4,
+        "bytes": "807e4800"
+      }
+    },
+    {
+      "id": "F_M5_AddCoinHelper_mov_r8d_1",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e128c6 == 'mov r8d, 1'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov r8d, 1",
+        "size": 6,
+        "bytes": "41b801000000"
+      }
+    },
+    {
+      "id": "F_AddCoin_wrapper_mov_r8b_1",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e12810 == 'mov r8b, 1'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov r8b, 1",
+        "size": 3,
+        "bytes": "41b001"
+      }
+    },
+    {
+      "id": "F_slot_AddCoinHelper",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e12820 == 'mov qword ptr [rsp + 0x20], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 0x20], rbx",
+        "size": 5,
+        "bytes": "48895c2420"
+      }
+    },
+    {
+      "id": "F_slot_SetCoin",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144d28010 == 'mov qword ptr [rsp + 8], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 8], rbx",
+        "size": 5,
+        "bytes": "48895c2408"
+      }
+    },
+    {
+      "id": "F_slot_AddCoin",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144d1b310 == 'mov qword ptr [rsp + 0x10], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 0x10], rbx",
+        "size": 5,
+        "bytes": "48895c2410"
+      }
+    },
+    {
+      "id": "F_slot_AddBattleXP",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e05570 == 'mov r11, rsp'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov r11, rsp",
+        "size": 3,
+        "bytes": "4c8bdc"
+      }
+    },
+    {
+      "id": "F_slot_ApplyLevelRow",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e05e50 == 'mov qword ptr [rsp + 0x10], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 0x10], rbx",
+        "size": 5,
+        "bytes": "48895c2410"
+      }
+    },
+    {
+      "id": "F_slot_CalcDrinkDeckBonus",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144decde0 == 'mov r11, rsp'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov r11, rsp",
+        "size": 3,
+        "bytes": "4c8bdc"
+      }
+    },
+    {
+      "id": "F_slot_GetDifficulty",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e0aad0 == 'push rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "push rbx",
+        "size": 2,
+        "bytes": "4053"
+      }
+    },
+    {
+      "id": "F_slot_GetCumulativeXPTable",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e0a7b0 == 'mov qword ptr [rsp + 0x18], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 0x18], rbx",
+        "size": 5,
+        "bytes": "48895c2418"
+      }
+    },
+    {
+      "id": "F_slot_GetDifficultyPreview",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e0abb0 == 'mov qword ptr [rsp + 8], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 8], rbx",
+        "size": 5,
+        "bytes": "48895c2408"
+      }
+    },
+    {
+      "id": "F_slot_GetLevelRow",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e0b130 == 'push rdi'",
+      "status": "PASS",
+      "detail": {
+        "actual": "push rdi",
+        "size": 2,
+        "bytes": "4057"
+      }
+    },
+    {
+      "id": "F_slot_GetMaxPlayerLevel",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e0b670 == 'mov qword ptr [rsp + 0x10], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 0x10], rbx",
+        "size": 5,
+        "bytes": "48895c2410"
+      }
+    },
+    {
+      "id": "F_slot_BuildRankThresholds",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144dcfc10 == 'mov qword ptr [rsp + 8], rbx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov qword ptr [rsp + 8], rbx",
+        "size": 5,
+        "bytes": "48895c2408"
+      }
+    },
+    {
+      "id": "F_slot_GetDefaultDifficultyModifiers",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144de61c0 == 'sub rsp, 0x28'",
+      "status": "PASS",
+      "detail": {
+        "actual": "sub rsp, 0x28",
+        "size": 4,
+        "bytes": "4883ec28"
+      }
+    },
+    {
+      "id": "F_slot_CalcLevelForXP",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e07fb0 == 'mov dword ptr [rsp + 0x10], edx'",
+      "status": "PASS",
+      "detail": {
+        "actual": "mov dword ptr [rsp + 0x10], edx",
+        "size": 4,
+        "bytes": "89542410"
+      }
+    },
+    {
+      "id": "F_ApplyCoinGainedMultiplier_mult_a_0x398",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144deb61a == 'movss xmm7, dword ptr [rcx + 0x398]'",
+      "status": "PASS",
+      "detail": {
+        "actual": "movss xmm7, dword ptr [rcx + 0x398]",
+        "size": 8,
+        "bytes": "f30f10b998030000"
+      }
+    },
+    {
+      "id": "F_ApplyCoinGainedMultiplier_finite_a",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144deb62b == 'call qword ptr [rip + 0x1b072df]'",
+      "status": "PASS",
+      "detail": {
+        "actual": "call qword ptr [rip + 0x1b072df]",
+        "size": 6,
+        "bytes": "ff15df72b001"
+      }
+    },
+    {
+      "id": "F_ApplyCoinGainedMultiplier_mult_b_0x3a0",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144deb647 == 'movss xmm6, dword ptr [rdi + 0x3a0]'",
+      "status": "PASS",
+      "detail": {
+        "actual": "movss xmm6, dword ptr [rdi + 0x3a0]",
+        "size": 8,
+        "bytes": "f30f10b7a0030000"
+      }
+    },
+    {
+      "id": "F_ApplyCoinGainedMultiplier_finite_b",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144deb652 == 'call qword ptr [rip + 0x1b072b8]'",
+      "status": "PASS",
+      "detail": {
+        "actual": "call qword ptr [rip + 0x1b072b8]",
+        "size": 6,
+        "bytes": "ff15b872b001"
+      }
+    },
+    {
+      "id": "F_GetEffectiveTotalXP_finite_call",
+      "group": "instruction_anchor",
+      "description": "capstone @0x144e07f57 == 'call qword ptr [rip + 0x1aea9b3]'",
+      "status": "PASS",
+      "detail": {
+        "actual": "call qword ptr [rip + 0x1aea9b3]",
+        "size": 6,
+        "bytes": "ff15b3a9ae01"
+      }
+    },
+    {
+      "id": "F_finite_slot_GetEffectiveTotalXP_0x144e07f57",
+      "group": "instruction_anchor",
+      "description": "RIP-relative call @0x144e07f57 resolves to IAT 0x1468f2910",
+      "status": "PASS",
+      "detail": {
+        "op_str": "qword ptr [rip + 0x1aea9b3]"
+      }
+    },
+    {
+      "id": "F_finite_slot_ApplyCoinGainedMultiplier_0x144deb62b",
+      "group": "instruction_anchor",
+      "description": "RIP-relative call @0x144deb62b resolves to IAT 0x1468f2910",
+      "status": "PASS",
+      "detail": {
+        "op_str": "qword ptr [rip + 0x1b072df]"
+      }
+    },
+    {
+      "id": "F_finite_slot_ApplyCoinGainedMultiplier_0x144deb652",
+      "group": "instruction_anchor",
+      "description": "RIP-relative call @0x144deb652 resolves to IAT 0x1468f2910",
+      "status": "PASS",
+      "detail": {
+        "op_str": "qword ptr [rip + 0x1b072b8]"
+      }
+    },
+    {
+      "id": "F_finite_iat_slot",
+      "group": "instruction_anchor",
+      "description": "IAT slot 0x1468f2910 is inside .rdata and holds a non-zero qword",
+      "status": "PASS",
+      "detail": {
+        "qword": "0x862b314"
+      }
+    },
+    {
+      "id": "G_defect_M1_bytes",
+      "group": "defect_anchor",
+      "description": "M1: 4 movzx low-byte difficulty loads present in fresh exe",
+      "status": "PASS"
+    },
+    {
+      "id": "G_defect_M5_bytes",
+      "group": "defect_anchor",
+      "description": "M5: AddCoinHelper sets r8d=1 at 0x144e128c6 and wrapper r8b=1",
+      "status": "PASS"
+    },
+    {
+      "id": "G_defect_M6_bytes",
+      "group": "defect_anchor",
+      "description": "M6: CalcDrinkDeckBonus tests only byte [rsi+0x48]",
+      "status": "PASS"
+    },
+    {
+      "id": "G_agent43_crossref",
+      "group": "defect_anchor",
+      "description": "agent-43 P03-E verdict recorded for cross-reference (informational)",
+      "status": "PASS",
+      "detail": {
+        "agent43_mismatch_classes": [
+          "M1",
+          "M2",
+          "M3",
+          "M5",
+          "M6"
+        ],
+        "note": "agent-43 emulation evidence lives on branch agent-43/help-par03"
+      }
+    }
+  ]
+}

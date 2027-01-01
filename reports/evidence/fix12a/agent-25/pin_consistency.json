@@ -1,0 +1,318 @@
+{
+  "actual": {
+    "p20.audio_cue_bgm": 4,
+    "p20.audio_cue_one_shot": 9,
+    "p20.audio_cue_records": 13,
+    "p20.audio_cue_scripts": 4,
+    "p20.av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+    "p20.body_records": 768,
+    "p20.boot_harness_records": 108,
+    "p20.boot_harness_ticks": 2550,
+    "p20.bytes": 106429,
+    "p20.deterministic": true,
+    "p20.final_screen": "load",
+    "p20.final_tick": 2795,
+    "p20.menu_bound": 27,
+    "p20.records": 770,
+    "p20.result_bound": 37,
+    "p20.result_status_rows": 4,
+    "p20.save_profile_bytes": 4623,
+    "p20.save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "p20.save_settings_bytes": 464,
+    "p20.save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+    "p20.save_system_bytes": 1869,
+    "p20.save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+    "p20.script_bgm_plays": 6,
+    "p20.script_bgm_stops": 2,
+    "p20.script_commands": 974,
+    "p20.script_dialogue_events": 78,
+    "p20.script_dispatches": 56,
+    "p20.script_ending_hides": 1,
+    "p20.script_ending_shows": 1,
+    "p20.script_endings_recorded": 1,
+    "p20.script_events_control": 158,
+    "p20.script_events_dispatched": 658,
+    "p20.script_events_lifecycle": 167,
+    "p20.script_events_routed": 333,
+    "p20.script_events_unrouted": 0,
+    "p20.script_executions": 56,
+    "p20.script_faults": 0,
+    "p20.script_se_plays": 17,
+    "p20.script_wait_events": 13,
+    "p20.search_coins": 50,
+    "p20.search_events": 8,
+    "p20.search_log_hash": "6851bd110e522968",
+    "p20.search_log_hash_low32": 240265576,
+    "p20.search_rabbit_coin": 50,
+    "p20.session_entries": 598,
+    "p20.session_hash": "84d8b725fc947348",
+    "p20.session_score_records": 1,
+    "p20.session_states": 15,
+    "p20.session_ticks": 153,
+    "p20.sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "r15.bytes": 37580,
+    "r15.entries": 598,
+    "r15.hash": "84d8b725fc947348",
+    "r15.seed_entries": 598,
+    "r15.seed_hash": "e8295db5d337a882",
+    "r15.seed_ticks": 153,
+    "r15.sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+    "r15.ticks": 153
+  },
+  "artifacts": [
+    {
+      "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+      "committed": {
+        "bytes": 37580,
+        "entries": 598,
+        "hash": "84d8b725fc947348",
+        "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+        "ticks": 153
+      },
+      "expected": {
+        "bytes": 37580,
+        "entries": 598,
+        "hash": "84d8b725fc947348",
+        "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+        "ticks": 153
+      },
+      "ok": true
+    },
+    {
+      "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "committed": {
+        "body_records": 768,
+        "bytes": 106429,
+        "records": 770,
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      },
+      "expected": {
+        "body_records": 768,
+        "bytes": 106429,
+        "records": 770,
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      },
+      "ok": true
+    },
+    {
+      "artifact": "analysis/parity/p20_trace_golden.json",
+      "check": {
+        "errors": [],
+        "golden": "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "golden_bytes": 106429,
+        "golden_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+        "identical_bytes": true,
+        "identical_sha256": true,
+        "mismatches": [],
+        "pass": true,
+        "records": 770,
+        "schema": "dg-p20-trace-golden-check-v1",
+        "tool_version": "p20-trace-tool-v1",
+        "trace": "fresh_trace.jsonl",
+        "trace_bytes": 106429,
+        "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+        "validation_pass": true
+      },
+      "expected": {
+        "records": 770,
+        "trace_bytes": 106429,
+        "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      },
+      "ok": true,
+      "refresh_error": null
+    }
+  ],
+  "build_dir": "C:\\dgps4-a25\\work\\build_fix12a",
+  "legacy_pin_scan": [
+    {
+      "file": "docs/parity_playthrough.md",
+      "line": 26,
+      "preview": "| bar_round | 2570-2723 | `dg_gameplay_session` r15 `run_full_round_scenario(seed=20261229)`, `dg_ui` scenario `bar_hud` (`WB_MainGame`, `WB_MainGame_Board`), r",
+      "token": "571eb369dfbe3c52"
+    },
+    {
+      "file": "tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
+      "line": 328,
+      "preview": "// 3a80607ffc002bcb; on the merged fix12c F1/F2 + LP-residual tree the same",
+      "token": "3a80607ffc002bcb"
+    },
+    {
+      "file": "tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
+      "line": 320,
+      "preview": "// 589 entries / 153 ticks / 571eb369dfbe3c52, script totals unchanged),",
+      "token": "571eb369dfbe3c52"
+    },
+    {
+      "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+      "line": 85,
+      "preview": "'CHECK_HASH(\"3a80607ffc002bcb\");\\n'",
+      "token": "3a80607ffc002bcb"
+    },
+    {
+      "file": "tests/parity/test_fix12_pin_consistency_audit.py",
+      "line": 113,
+      "preview": "self.assertIn((\"tests/pins.cpp\", 3, \"3a80607ffc002bcb\",",
+      "token": "3a80607ffc002bcb"
+    },
+    {
+      "file": "tools/parity/fix12_pin_consistency_audit.py",
+      "line": 173,
+      "preview": "\"3a80607ffc002bcb\",",
+      "token": "3a80607ffc002bcb"
+    },
+    {
+      "file": "tools/parity/fix12_pin_consistency_audit.py",
+      "line": 174,
+      "preview": "\"571eb369dfbe3c52\",",
+      "token": "571eb369dfbe3c52"
+    },
+    {
+      "file": "tools/parity/fix12_pin_consistency_audit.py",
+      "line": 175,
+      "preview": "\"4e4b5d9d06901372\",",
+      "token": "4e4b5d9d06901372"
+    },
+    {
+      "file": "tools/parity/fix12_pin_consistency_audit.py",
+      "line": 176,
+      "preview": "\"0d71289b94f44938\",",
+      "token": "0d71289b94f44938"
+    },
+    {
+      "file": "tools/parity/fix12_pin_consistency_audit.py",
+      "line": 177,
+      "preview": "\"b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc\",",
+      "token": "b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc"
+    }
+  ],
+  "p20": {
+    "body_records": 768,
+    "bytes": 106429,
+    "final_screen": "load",
+    "final_tick": 2795,
+    "records": 770,
+    "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "summary_counters": {
+      "audio_cue_bgm": 4,
+      "audio_cue_one_shot": 9,
+      "audio_cue_records": 13,
+      "audio_cue_scripts": 4,
+      "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+      "body_records": 768,
+      "boot_harness_records": 108,
+      "boot_harness_ticks": 2550,
+      "final_tick": 2795,
+      "menu_bound": 27,
+      "records": 770,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 4623,
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "save_settings_bytes": 464,
+      "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+      "save_system_bytes": 1869,
+      "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "script_bgm_plays": 6,
+      "script_bgm_stops": 2,
+      "script_commands_executed": 974,
+      "script_dialogue_events": 78,
+      "script_dispatches": 56,
+      "script_ending_hides": 1,
+      "script_ending_shows": 1,
+      "script_endings_recorded": 1,
+      "script_events_control": 158,
+      "script_events_dispatched": 658,
+      "script_events_lifecycle": 167,
+      "script_events_routed": 333,
+      "script_events_unrouted": 0,
+      "script_executions": 56,
+      "script_faults": 0,
+      "script_se_plays": 17,
+      "script_wait_events": 13,
+      "search_coins": 50,
+      "search_events": 8,
+      "search_log_hash": "6851bd110e522968",
+      "search_log_hash_low32": 240265576,
+      "search_rabbit_coin": 50,
+      "session_entries": 598,
+      "session_score_records": 1,
+      "session_states": 15,
+      "session_ticks": 153,
+      "session_trace_hash": "84d8b725fc947348"
+    }
+  },
+  "p20_deterministic": true,
+  "pins": {
+    "mismatches": [],
+    "total": 40
+  },
+  "r15": {
+    "bytes": 37580,
+    "entries": 598,
+    "has_cr": false,
+    "hash": "84d8b725fc947348",
+    "scenario": "full_round",
+    "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+    "ticks": 153
+  },
+  "r15_seed12345": {
+    "bytes": 37580,
+    "entries": 598,
+    "has_cr": false,
+    "hash": "e8295db5d337a882",
+    "scenario": "full_round",
+    "sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+    "ticks": 153
+  },
+  "reference_flow_pins": {
+    "note": "advisory; regenerate with a MinGW/Unix build tree and the p20 agent-21 reference flow run",
+    "stale": [],
+    "verified": [
+      {
+        "captured": "598",
+        "expected": "598",
+        "file": "tests/parity/test_p20_agent21_reference_flow.py",
+        "key": "r15.entries",
+        "line": 240,
+        "ok": true
+      },
+      {
+        "captured": "84d8b725fc947348",
+        "expected": "84d8b725fc947348",
+        "file": "tests/parity/test_p20_agent21_reference_flow.py",
+        "key": "r15.hash",
+        "line": 243,
+        "ok": true
+      },
+      {
+        "captured": "598",
+        "expected": "598",
+        "file": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+        "key": "r15.entries",
+        "line": 944,
+        "ok": true
+      },
+      {
+        "captured": "84d8b725fc947348",
+        "expected": "84d8b725fc947348",
+        "file": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+        "key": "r15.hash",
+        "line": 947,
+        "ok": true
+      },
+      {
+        "captured": "598",
+        "expected": "598",
+        "file": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+        "key": "r15.entries",
+        "line": 952,
+        "ok": true
+      }
+    ]
+  },
+  "refresh": false,
+  "repo_root": "C:\\dgps4-a25\\repo",
+  "schema": "fix12-pin-consistency-audit-v1",
+  "updated_files": [],
+  "verdict": "PASS"
+}
