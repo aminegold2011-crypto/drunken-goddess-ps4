@@ -24,7 +24,7 @@
       "bytes": 1812,
       "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
       "provenance": "synthetic",
-      "description": "BCS_SaveGame SaveDataVersion=4; generic parse OK, typed load refuses UNSUPPORTED_VERSION (matches 0 captures)"
+      "description": "BCS_SaveGame SaveDataVersion=4; generic and typed round-trip OK and the value is preserved (no host cap; live original writer emits GameData v19, SystemData v1; matches 0 captures)"
     },
     {
       "name": "bcs_savegame_map_int_int.sav",
