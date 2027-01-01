@@ -1,0 +1,579 @@
+{
+  "schema": "dgps4.fix12d.agent49.ending_fade_dedup_exe/1",
+  "tool": "tools/parity/fix12d_agent49_ending_fade_dedup_exe.py",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "checks": [
+    {
+      "check": "exe_identity_matches",
+      "ok": true,
+      "detail": {
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "size": 151393064
+      }
+    },
+    {
+      "check": "show_ending_ctor_fadeseconds_default_0.5_at_0xd8",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d8656a",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rbx + 0xd8], 0x3f000000",
+          "text": "mov dword ptr [rbx + 0xd8], 0x3f000000"
+        }
+      }
+    },
+    {
+      "check": "show_ending_ctor_wait_default_false_at_0xdc",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d86585",
+          "mnemonic": "mov",
+          "op_str": "byte ptr [rbx + 0xdc], 0",
+          "text": "mov byte ptr [rbx + 0xdc], 0"
+        }
+      }
+    },
+    {
+      "check": "show_ending_execute_loads_fadeseconds_0xd8_before_apply",
+      "ok": true,
+      "detail": {
+        "load": {
+          "addr": "0x144d868aa",
+          "mnemonic": "movss",
+          "op_str": "xmm0, dword ptr [rbx + 0xd8]",
+          "text": "movss xmm0, dword ptr [rbx + 0xd8]"
+        },
+        "apply_call": {
+          "addr": "0x144d868c4",
+          "mnemonic": "call",
+          "op_str": "0x144d99e70",
+          "text": "call 0x144d99e70"
+        }
+      }
+    },
+    {
+      "check": "hide_ending_ctor_zeroes_fade_and_keepback_at_0x98",
+      "ok": true,
+      "detail": {
+        "xor": {
+          "addr": "0x144d7ef9f",
+          "mnemonic": "xor",
+          "op_str": "eax, eax",
+          "text": "xor eax, eax"
+        },
+        "store": {
+          "addr": "0x144d7efa1",
+          "mnemonic": "mov",
+          "op_str": "qword ptr [rbx + 0x98], rax",
+          "text": "mov qword ptr [rbx + 0x98], rax"
+        }
+      }
+    },
+    {
+      "check": "hide_ending_ctor_wait_default_true_at_0xa0",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d7ef95",
+          "mnemonic": "mov",
+          "op_str": "byte ptr [rbx + 0xa0], 1",
+          "text": "mov byte ptr [rbx + 0xa0], 1"
+        }
+      }
+    },
+    {
+      "check": "hide_ending_execute_loads_keepback_0x9c_fade_0x98_before_apply",
+      "ok": true,
+      "detail": {
+        "keep_back_load": {
+          "addr": "0x144d7f15f",
+          "mnemonic": "movss",
+          "op_str": "xmm2, dword ptr [rbx + 0x9c]",
+          "text": "movss xmm2, dword ptr [rbx + 0x9c]"
+        },
+        "fade_load": {
+          "addr": "0x144d7f16a",
+          "mnemonic": "movss",
+          "op_str": "xmm1, dword ptr [rbx + 0x98]",
+          "text": "movss xmm1, dword ptr [rbx + 0x98]"
+        },
+        "apply_call": {
+          "addr": "0x144d7f172",
+          "mnemonic": "call",
+          "op_str": "0x144d99770",
+          "text": "call 0x144d99770"
+        }
+      }
+    },
+    {
+      "check": "bundle_show_ending_exports_x11",
+      "ok": true,
+      "detail": {
+        "count": 11
+      }
+    },
+    {
+      "check": "bundle_hide_ending_exports_x11",
+      "ok": true,
+      "detail": {
+        "count": 11
+      }
+    },
+    {
+      "check": "bundle_show_ending_fadeseconds_present_all",
+      "ok": true,
+      "detail": {
+        "distinct": [
+          0.0,
+          0.3
+        ]
+      }
+    },
+    {
+      "check": "bundle_hide_ending_fadeseconds_keepback_present_all",
+      "ok": true,
+      "detail": {
+        "fade_distinct": [
+          0.3
+        ],
+        "keep_back_distinct": [
+          0.2,
+          0.7,
+          1.0
+        ]
+      }
+    },
+    {
+      "check": "wrapper_reads_ending_id_0x98",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d722b1",
+          "mnemonic": "mov",
+          "op_str": "edi, dword ptr [rsi + 0x98]",
+          "text": "mov edi, dword ptr [rsi + 0x98]"
+        }
+      }
+    },
+    {
+      "check": "wrapper_rejects_nonpositive",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d722b9",
+          "mnemonic": "jle",
+          "op_str": "0x144d7235d",
+          "text": "jle 0x144d7235d"
+        }
+      }
+    },
+    {
+      "check": "wrapper_entry_stride_0x38",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d72328",
+          "mnemonic": "imul",
+          "op_str": "rdx, rax, 0x38",
+          "text": "imul rdx, rax, 0x38"
+        }
+      }
+    },
+    {
+      "check": "wrapper_scans_entry_flag_0x18",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d72334",
+          "mnemonic": "cmp",
+          "op_str": "byte ptr [rcx + 0x18], bl",
+          "text": "cmp byte ptr [rcx + 0x18], bl"
+        }
+      }
+    },
+    {
+      "check": "wrapper_scans_entry_id_0x20",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d72339",
+          "mnemonic": "cmp",
+          "op_str": "dword ptr [rcx + 0x20], edi",
+          "text": "cmp dword ptr [rcx + 0x20], edi"
+        }
+      }
+    },
+    {
+      "check": "wrapper_calls_achieve_impl",
+      "ok": true,
+      "detail": {
+        "insn": {
+          "addr": "0x144d72391",
+          "mnemonic": "call",
+          "op_str": "0x144e051a0",
+          "text": "call 0x144e051a0"
+        }
+      }
+    },
+    {
+      "check": "impl_zero_ending_guard",
+      "ok": true,
+      "detail": {
+        "test": {
+          "addr": "0x144e051a0",
+          "mnemonic": "test",
+          "op_str": "edx, edx",
+          "text": "test edx, edx"
+        },
+        "branch": {
+          "addr": "0x144e051a2",
+          "mnemonic": "je",
+          "op_str": "0x144e05387",
+          "text": "je 0x144e05387"
+        }
+      }
+    },
+    {
+      "check": "impl_first_ending_array_dedups_before_append",
+      "ok": true,
+      "detail": {
+        "cmp": {
+          "addr": "0x144e05280",
+          "mnemonic": "cmp",
+          "op_str": "dword ptr [rcx], edi",
+          "text": "cmp dword ptr [rcx], edi"
+        },
+        "skip_branch": {
+          "addr": "0x144e05282",
+          "mnemonic": "je",
+          "op_str": "0x144e052ee",
+          "text": "je 0x144e052ee"
+        },
+        "append": {
+          "addr": "0x144e052b0",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rax + rcx*4], edi",
+          "text": "mov dword ptr [rax + rcx*4], edi"
+        }
+      }
+    },
+    {
+      "check": "impl_persisted_ending_array_dedups_before_append",
+      "ok": true,
+      "detail": {
+        "cmp": {
+          "addr": "0x144e05310",
+          "mnemonic": "cmp",
+          "op_str": "dword ptr [rdx], edi",
+          "text": "cmp dword ptr [rdx], edi"
+        },
+        "skip_branch": {
+          "addr": "0x144e05312",
+          "mnemonic": "je",
+          "op_str": "0x144e05369",
+          "text": "je 0x144e05369"
+        },
+        "append_count": 2
+      }
+    },
+    {
+      "check": "impl_final_notify_uses_deduped_id",
+      "ok": true,
+      "detail": {
+        "call": {
+          "addr": "0x144e05372",
+          "mnemonic": "call",
+          "op_str": "0x14211c740",
+          "text": "call 0x14211c740"
+        }
+      }
+    },
+    {
+      "check": "achieve_impl_e8_callers",
+      "ok": true,
+      "detail": {
+        "callers": [
+          "0x144d1abde",
+          "0x144d72391"
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "passed": 22,
+  "total": 22,
+  "bundle": {
+    "present": true,
+    "show_count": 11,
+    "hide_count": 11,
+    "show_fade_distinct": [
+      0.0,
+      0.3
+    ],
+    "hide_fade_distinct": [
+      0.3
+    ],
+    "hide_keep_back_distinct": [
+      0.2,
+      0.7,
+      1.0
+    ],
+    "shows": [
+      {
+        "script": "CS_Battle_GameOver",
+        "export_index": 4,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      },
+      {
+        "script": "CS_EVENT_100_00",
+        "export_index": 15,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      },
+      {
+        "script": "CS_EVENT_CHALLENGE_100_00",
+        "export_index": 34,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Layout",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.0
+      },
+      {
+        "script": "CS_EVENT_END02_00",
+        "export_index": 61,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      },
+      {
+        "script": "CS_EVENT_END03_00",
+        "export_index": 32,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      },
+      {
+        "script": "CS_EVENT_END05_00",
+        "export_index": 15,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.0
+      },
+      {
+        "script": "CS_EVENT_END06_00",
+        "export_index": 24,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      },
+      {
+        "script": "CS_EVENT_END07_01",
+        "export_index": 38,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      },
+      {
+        "script": "CS_EVENT_END08_00",
+        "export_index": 41,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      },
+      {
+        "script": "CS_EVENT_END09_00",
+        "export_index": 31,
+        "properties": [
+          "FadeSeconds",
+          "Heading",
+          "Image",
+          "Name",
+          "Voice"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      },
+      {
+        "script": "CS_EVENT_END10_00",
+        "export_index": 45,
+        "properties": [
+          "FadeSeconds",
+          "FocusX",
+          "FocusY",
+          "Heading",
+          "Image",
+          "Layout",
+          "Name",
+          "Voice",
+          "Zoom"
+        ],
+        "FadeSeconds": 0.30000001192092896
+      }
+    ],
+    "hides": [
+      {
+        "script": "CS_Battle_GameOver",
+        "export_index": 2,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.20000000298023224
+      },
+      {
+        "script": "CS_EVENT_100_00",
+        "export_index": 7,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      },
+      {
+        "script": "CS_EVENT_CHALLENGE_100_00",
+        "export_index": 18,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 1.0
+      },
+      {
+        "script": "CS_EVENT_END02_00",
+        "export_index": 34,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      },
+      {
+        "script": "CS_EVENT_END03_00",
+        "export_index": 17,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      },
+      {
+        "script": "CS_EVENT_END05_00",
+        "export_index": 7,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      },
+      {
+        "script": "CS_EVENT_END06_00",
+        "export_index": 7,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      },
+      {
+        "script": "CS_EVENT_END07_01",
+        "export_index": 14,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      },
+      {
+        "script": "CS_EVENT_END08_00",
+        "export_index": 20,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      },
+      {
+        "script": "CS_EVENT_END09_00",
+        "export_index": 13,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      },
+      {
+        "script": "CS_EVENT_END10_00",
+        "export_index": 28,
+        "properties": [
+          "FadeSeconds",
+          "KeepBackSeconds"
+        ],
+        "FadeSeconds": 0.30000001192092896,
+        "KeepBackSeconds": 0.699999988079071
+      }
+    ]
+  }
+}
