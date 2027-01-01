@@ -1,38 +1,42 @@
 {
-  "schema": "dgps4.p85.p28-runtime-audit.v1",
-  "generated_utc": "2026-12-30T15:40:04Z",
-  "branch": "agent-13/p28",
-  "tip": "20ad5406c69a530dd7d48cb55086854796d623eb",
-  "report_present": false,
-  "report_path": "reports/tasks/p28.md",
-  "owner_branch_modules": {
-    "RuntimeStateTelemetry": "present on agent-13/p28 (src/ps4_app/runtime_state_telemetry.cpp)",
-    "bcs_runtime": "present on agent-13/p28",
-    "scene3d": "present on agent-13/p28",
-    "bcs_save": "present on agent-13/p28",
-    "runtime_engine": "absent on owner branch",
-    "docs/ps4/runtime_entry_v2.md": "absent on owner branch"
-  },
-  "candidate_tree_has_p28_modules": false,
-  "helper_branches": {
-    "agent-9/help-p28": {
-      "tip": "de2a75649c5a2c797839926925e92ab33556d68a",
-      "delivered": "host real-flow integration test tests/ps4_app/test_runtime_real_flow.cpp + additive CMake + report; 163/163 ctest on helper host; not merged by owner"
+  "schema": "dgps4.p95.p28-runtime-audit-refresh.v1",
+  "generated_utc": "2027-01-01T01:48:26Z",
+  "checks": [
+    {
+      "id": "runtime_engine_sources",
+      "ok": true,
+      "detail": "runtime_engine.h=True runtime_engine.cpp=True"
     },
-    "agent-16/help-p28": {
-      "tip": "109ad3208990fac652e245f381b79364b5c9dd22",
-      "delivered": "strict entry acceptance audit against 20ad5406: source 2/10 with host_flow_tests, real_flow_symbols gaps remain (boot/gameplay/ui/story_event); no runtime_entry_v2.md"
+    {
+      "id": "entry_references_runtime_engine",
+      "ok": true,
+      "detail": "ps4_entry.cpp references RuntimeEngine"
     },
-    "agent-48/help-p28": {
-      "tip": null,
-      "delivered": "no branch pushed to origin at audit time"
+    {
+      "id": "entry_binds_state_telemetry",
+      "ok": true,
+      "detail": "entry binds AppTelemetry/attachTelemetry/finishStateTelemetry"
+    },
+    {
+      "id": "host_runtime_tests",
+      "ok": true,
+      "detail": "test_runtime_engine.cpp=True test_runtime_real_flow.cpp=True"
+    },
+    {
+      "id": "runtime_entry_doc",
+      "ok": true,
+      "detail": "bytes=14105 missing_states=[]"
+    },
+    {
+      "id": "entry_has_console_command_support",
+      "ok": false,
+      "detail": "ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
     }
-  },
-  "status": "BLOCKED",
+  ],
+  "entry_audit_agent16": null,
+  "advisories": [],
   "blockers": [
-    "origin/agent-13/p28 @ 20ad5406c6 is WIP with no reports/tasks/p28.md",
-    "ps4_entry.cpp on owner branch does not wire RuntimeEngine / real-flow host driver; entry audit remains 2/10 source (boot/gameplay/ui/story_event real-flow symbols missing)",
-    "p28 recovered runtime modules (RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save) are on owner branch only and absent from the p85 candidate tree",
-    "no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated"
-  ]
+    "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+  ],
+  "status": "BLOCKED"
 }

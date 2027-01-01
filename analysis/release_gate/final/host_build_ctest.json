@@ -1,47 +1,78 @@
 {
-  "schema": "dgps4.p85.host-build-ctest.v1",
-  "generated_utc": "2026-12-30T15:31:58Z",
-  "compiler": "g++ 14.2.0 (MinGW-w64 x86_64-posix-seh-rev2)",
-  "cmake": "3.31.6",
-  "ninja": "1.13.2",
-  "generator": "Ninja",
+  "schema": "dgps4.p95.host-build-ctest-refresh.v1",
+  "generated_utc": "2027-01-01T01:17:34Z",
   "config": "Release",
   "cxx_standard": 20,
-  "python": "3.12.10",
-  "clean_build": {
-    "command": "pwsh -NoProfile -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\\\dgps4-build-a2\\\\host",
-    "exit_code": 0,
-    "configure_seconds": 8.4,
-    "build_steps": 467,
-    "tests_registered": 144,
-    "log": "host_build_p85.txt",
-    "verbatim_log_copy": true
+  "generator": "Ninja",
+  "build_dir": "<build_dir>",
+  "build": {
+    "ran": true,
+    "rc": 0,
+    "steps": 658,
+    "duration_s": 794.125,
+    "error": null
   },
-  "ctest_final": {
-    "command": "ctest --test-dir C:\\\\dgps4-build-a2\\\\host --output-on-failure (run by scripts/build_host.ps1)",
-    "exit_code": 0,
-    "tests_passed": 144,
-    "tests_failed": 0,
-    "tests_total": 144,
-    "elapsed_s": 32.08,
-    "log": "host_ctest_final.txt"
+  "ctest": {
+    "ran": true,
+    "rc": 0,
+    "total": 198,
+    "passed": 198,
+    "failed": 0,
+    "duration_s": 794.125,
+    "error": null
   },
-  "p34_python_tests": {
-    "command": "python -m unittest discover -s tests/ps4 -p test_p34_*.py",
-    "ran": 47,
-    "ok": true
+  "python_tests": {
+    "p34_python_tests": {
+      "ran": 47,
+      "passed": 46,
+      "failures": 1,
+      "errors": 0,
+      "rc": 1,
+      "ok": false,
+      "pattern": "test_p34_*.py",
+      "duration_s": 0.516,
+      "tail": "test_auxiliary_controls_three_runs_each (test_p34_compare.P34CommittedEvidenceTests.test_auxiliary_controls_three_runs_each) ... ok\ntest_before_after_improves_and_budgets_clear (test_p34_compare.P34CommittedEvidenceTests.test_before_after_improves_and_budgets_clear) ... ok\ntest_frame_pacing_headroom (test_p34_compare.P34CommittedEvidenceTests.test_frame_pacing_headroom) ... ok\ntest_markdown_has_no_unchecked_boxes (test_p34_compare.P34CommittedEvidenceTests.test_markdown_has_no_unchecked_boxes) ... ok\ntest_missing_run_returns_error (test_p34_compare.P34CommittedEvidenceTests.test_missing_run_returns_error) ... ok\ntest_ps4_build_path_summary_embedded (test_p34_compare.P34CommittedEvidenceTests.test_ps4_build_path_summary_embedded) ... ok\ntest_regenerated_json_and_markdown_byte_identical (test_p34_compare.P34CommittedEvidenceTests.test_regenerated_json_and_markdown_byte_identical) ... ok\ntest_schema_labels_and_inputs (test_p34_compare.P34CommittedEvidenceTests.test_schema_labels_and_inputs) ... ok\ntest_trace_parity_identical (test_p34_compare.P34CommittedEvidenceTests.test_trace_parity_identical) ... ok\ntest_combine_snapshots_median_and_runs (test_p34_compare.P34CompareParserTests.test_combine_snapshots_median_and_runs) ... ok\ntest_parse_kv_types (test_p34_compare.P34CompareParserTests.test_parse_kv_types) ... ok\ntest_parse_perf_log_rejects_missing_session (test_p34_compare.P34CompareParserTests.test_parse_perf_log_rejects_missing_session) ... ok\ntest_parse_perf_log_synthetic (t..."
+    },
+    "agent51_live_release_tests": {
+      "ran": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "rc": 0,
+      "ok": true,
+      "pattern": "test_live_release_verifier_agent51.py",
+      "duration_s": 0.109,
+      "tail": "test_checks_counter (test_live_release_verifier_agent51.JoinAndManifestTests.test_checks_counter) ... ok\ntest_join_and_tamper (test_live_release_verifier_agent51.JoinAndManifestTests.test_join_and_tamper) ... ok\ntest_manifest_detects_pinned_pack_mismatch (test_live_release_verifier_agent51.JoinAndManifestTests.test_manifest_detects_pinned_pack_mismatch) ... ok\ntest_manifest_rejects_bogus (test_live_release_verifier_agent51.JoinAndManifestTests.test_manifest_rejects_bogus) ... ok\ntest_sha256_file (test_live_release_verifier_agent51.JoinAndManifestTests.test_sha256_file) ... ok\ntest_listentries (test_live_release_verifier_agent51.PkgToolParserTests.test_listentries) ... ok\ntest_validate_counts (test_live_release_verifier_agent51.PkgToolParserTests.test_validate_counts) ... ok\ntest_validate_detects_fail (test_live_release_verifier_agent51.PkgToolParserTests.test_validate_detects_fail) ... ok\ntest_psf_bad_magic (test_live_release_verifier_agent51.PsfAndReleaseApiTests.test_psf_bad_magic) ... ok\ntest_psf_roundtrip (test_live_release_verifier_agent51.PsfAndReleaseApiTests.test_psf_roundtrip) ... ok\ntest_release_api_rejects_draft_and_bad_digest (test_live_release_verifier_agent51.PsfAndReleaseApiTests.test_release_api_rejects_draft_and_bad_digest) ... ok\ntest_release_api_valid (test_live_release_verifier_agent51.PsfAndReleaseApiTests.test_release_api_valid) ... ok\ntest_build_info (test_live_release_verifier_agent51.SumsAndBuildInfoTests.test_build_info) ... ok\ntest_sums_duplicate (t..."
+    },
+    "agent56_bundle_tests": {
+      "ran": 11,
+      "passed": 11,
+      "failures": 0,
+      "errors": 0,
+      "rc": 0,
+      "ok": true,
+      "pattern": "test_verify_bundle_release_agent56.py",
+      "duration_s": 0.938,
+      "tail": "test_cli_rejects_missing_inputs (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_cli_rejects_missing_inputs) ... error: --flat-dir not found: C:\\Users\\RDP\\AppData\\Local\\Temp\\agent56_vbr_b419p1qc\\nope\nerror: --release-json not found: C:\\Users\\RDP\\AppData\\Local\\Temp\\agent56_vbr_b419p1qc\\nope.json\nerror: --reference-tree lacks analysis/bundle_v2: C:\\Users\\RDP\\AppData\\Local\\Temp\\agent56_vbr_b419p1qc\nok\ntest_happy_path_and_determinism (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_happy_path_and_determinism) ... ok\ntest_missing_asset_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_missing_asset_detected) ... ok\ntest_no_bundle_dir_fails_payload_validation (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_no_bundle_dir_fails_payload_validation) ... ok\ntest_stale_metadata_pin_detected_even_if_release_json_updated (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_stale_metadata_pin_detected_even_if_release_json_updated) ... ok\ntest_tampered_flat_asset_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_tampered_flat_asset_detected) ... ok\ntest_tampered_manifest_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_tampered_manifest_detected) ... ok\ntest_tampered_reference_sums_detected (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_tampered_reference_sums_detected) ... ok\ntest_tampered_release_digest_detected (test_verify_bundle_..."
+    }
   },
-  "agent51_live_release_tests": {
-    "command": "python -m unittest discover -s tests/ps4 -p test_live_release_verifier_agent51.py",
-    "ran": 17,
-    "ok": true
+  "validate_repo_quick": {
+    "rc": 1,
+    "passed": 27,
+    "failed": 8,
+    "skipped": 10,
+    "total": 45,
+    "failed_ids": [
+      "json-files",
+      "asset-pipeline-gate",
+      "asset-pipeline-unittest",
+      "repo-hygiene-tests",
+      "repo-hygiene-audit",
+      "ui-recovery-validate",
+      "parity-harness-tests",
+      "placeholder-gate"
+    ],
+    "duration_s": 601.437
   },
-  "p34_compare_recheck": {
-    "command": "python tools/ps4/perf/p34_compare.py --repo-root . --runs-dir analysis/perf/p34_runs --json-out <tmp> --md-out <tmp>",
-    "exit_code": 0,
-    "committed_sha256": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e",
-    "recheck_sha256": "c36220d8b9ad1cc83a50f2985a7ea60ef480033aeb5aec5ae0f69e7e0a8d359e",
-    "identical_to_committed": true
-  },
-  "host_build_note": "Clean build+ctest on the p85 candidate tree (uncommitted WIP snapshot on agent-2/p85@21941ba + integrated p29/p30/p31/p34/p36/helper files); 144 tests (new vs earlier 143: dg_perf_tests + p31-related additions)."
+  "notes": []
 }
