@@ -46,12 +46,12 @@
   "recomputed_zero_err_zero_mk_from_per_file_arrays": 271,
   "zero_err_zero_mk_note": "Published tam13 compile_after.json summary field is 275, but its own per_file_markers have 6 zero-error files with markers (TouchPoseTable 17, TouchEffectTable 8, TouchPermissionTable 5, TMP_PhoneNumberValidator 3, PCManager 2, Cpp2ILHelpers 1), so 277 zero-error files - 6 = 271 recomputed; per-file error/marker arrays match tam13 exactly.",
   "log_sha256": {
-   "before": "6912758df2722b0dca1043166359478a4cec1a10a390bf5336fe93691d325b4b",
-   "after": "b0b696598a67823105a6641cdc5d787fbee160f50034c5724344a9348456f641"
+   "before": "27a70eb988e4b60e5fa02dcc4776495a5dffdb88f93f45a2dfb50f59ef3d7125",
+   "after": "cf8f7a48d1bc59bc07c7c805b7fe46a7b64f2d12d94250d41c1151f11a490116"
   },
   "log_bytes": {
    "before": 2356248,
-   "after": 2320581
+   "after": 2299636
   }
  },
  "before": {
@@ -84,40 +84,50 @@
   "rc": 1,
   "sources": 388,
   "refs": 271,
-  "errors": 12715,
-  "files_with_errors": 110,
-  "files_zero_error": 278,
-  "files_zero_error_zero_markers": 272,
-  "markers_total": 23246,
+  "errors": 12584,
+  "files_with_errors": 109,
+  "files_zero_error": 279,
+  "files_zero_error_zero_markers": 273,
+  "markers_total": 23003,
   "hard_markers_total": 0,
   "hard_marker_files": [],
   "per_code_top": {
-   "CS0030": 6706,
-   "CS1061": 1453,
-   "CS0019": 1227,
-   "CS0266": 762,
-   "CS0122": 680,
-   "CS0037": 671,
-   "CS0029": 291,
-   "CS0023": 211,
-   "CS0104": 169,
-   "CS0117": 145,
+   "CS0030": 6612,
+   "CS1061": 1451,
+   "CS0019": 1222,
+   "CS0266": 748,
+   "CS0122": 678,
+   "CS0037": 663,
+   "CS0029": 290,
+   "CS0023": 209,
+   "CS0104": 168,
+   "CS0117": 144,
    "CS1503": 77,
    "CS1510": 66
   }
  },
  "delta": {
-  "errors": -134,
-  "files_with_errors": -1,
-  "files_zero_error": 1,
-  "files_zero_error_zero_markers": 1,
-  "markers": -250,
+  "errors": -265,
+  "files_with_errors": -2,
+  "files_zero_error": 2,
+  "files_zero_error_zero_markers": 2,
+  "markers": -493,
   "hard_markers": 0
  },
  "overrides_applied": [
+  "WRMY/Lobby/MeasureDatabasePage.cs",
   "WRMY/Lobby/SensitivityPage.cs"
  ],
  "override_quality_scan": {
+  "WRMY/Lobby/MeasureDatabasePage.cs": {
+   "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+   "bytes": 25015,
+   "lines": 759,
+   "forbidden_hits": {},
+   "marker_hits": 0,
+   "hypothesis_labels": 20,
+   "clean": true
+  },
   "WRMY/Lobby/SensitivityPage.cs": {
    "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
    "bytes": 18730,
@@ -129,6 +139,7 @@
   }
  },
  "overrides_clean_zero_err_zero_markers_zero_hard": [
+  "WRMY/Lobby/MeasureDatabasePage.cs",
   "WRMY/Lobby/SensitivityPage.cs"
  ],
  "targets": {
@@ -289,17 +300,17 @@
    "clean_zero_err_zero_markers_zero_hard": false
   },
   "WRMY/Lobby/MeasureDatabasePage.cs": {
-   "override_applied": false,
+   "override_applied": true,
    "before_errors": 131,
-   "after_errors": 131,
+   "after_errors": 0,
    "before_markers": 243,
-   "after_markers": 243,
+   "after_markers": 0,
    "before_hard": 0,
    "after_hard": 0,
-   "delta_errors": 0,
-   "delta_markers": 0,
+   "delta_errors": -131,
+   "delta_markers": -243,
    "delta_hard": 0,
-   "clean_zero_err_zero_markers_zero_hard": false
+   "clean_zero_err_zero_markers_zero_hard": true
   },
   "WRMY/Lobby/SensitivityPage.cs": {
    "override_applied": true,
@@ -335,12 +346,12 @@
  "non_target_marker_improvements": [],
  "non_target_hard_marker_improvements": [],
  "conservation": {
-  "total_error_delta": -134,
-  "sum_target_error_delta": -134,
+  "total_error_delta": -265,
+  "sum_target_error_delta": -265,
   "sum_non_target_error_delta": 0,
   "error_delta_conserved": true,
-  "total_marker_delta": -250,
-  "sum_target_marker_delta": -250,
+  "total_marker_delta": -493,
+  "sum_target_marker_delta": -493,
   "sum_non_target_marker_delta": 0,
   "marker_delta_conserved": true,
   "total_hard_marker_delta": 0,

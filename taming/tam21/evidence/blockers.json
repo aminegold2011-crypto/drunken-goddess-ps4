@@ -1,0 +1,2408 @@
+{
+ "schema": "tam21-blocker-ledger/1",
+ "sources": {
+  "baseline_dir": "C:\\taming\\baseline_wave3",
+  "ilspy_dir": "C:\\taming\\ilspy_all",
+  "compile_before_summary": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271
+  },
+  "compile_after_summary": {
+   "sources": 388,
+   "refs": 271,
+   "errors": 12584,
+   "files_with_errors": 109,
+   "files_zero_error": 279,
+   "files_zero_error_zero_markers": 273
+  },
+  "markers_before_total": 23496,
+  "markers_after_total": 23003
+ },
+ "targets": {
+  "Reception/Controllers/GuestController.cs": {
+   "baseline": {
+    "sha256": "6bdaf91f05d47fe195b858b8127cb41ed731609c3365fb40d1c273c85e7d4f70",
+    "bytes": 77492,
+    "lines": 2706,
+    "errors": 150,
+    "markers": 271,
+    "hard_markers": 0,
+    "note_sites": 85,
+    "notes": {
+     "note_sites": 85,
+     "by_category": {
+      "indirect_call_or_jump": 1,
+      "method_not_found_boilerplate_type_or_ctor": 10,
+      "method_not_found_real": 2,
+      "unmanaged_memory_load": 72
+     },
+     "real_method_not_found_addresses": {
+      "18041E2F0": 1,
+      "180433310": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A6AF7]",
+      "Unmanaged memory load: [1829A6AFB]",
+      "Unmanaged memory load: [1829A6AFC]",
+      "Unmanaged memory load: [1829A6AFD]",
+      "Unmanaged memory load: [1829A6AFE]",
+      "Unmanaged memory load: [1829A6B03]",
+      "Unmanaged memory load: [1829A6B04]",
+      "Unmanaged memory load: [1829A6B05]",
+      "Unmanaged memory load: [1829A6B06]",
+      "Unmanaged memory load: [1829A6B08]",
+      "Unmanaged memory load: [this @ rcx (Reception.Controllers.GuestController+<WiggleTarget>d__25)+5C]",
+      "Unmanaged memory load: [v168 @ rax_v8 (System.Collections.Generic.List`1<System.Int32>)+18]",
+      "Unmanaged memory load: [v178 @ rcx_v24+47789C+v99 @ rcx_v21*4]",
+      "Unmanaged memory load: [v209 @ rax_v6 (Reception.Data.GuestGender[])+20+v221 @ rbx_v8*4]",
+      "Unmanaged memory load: [v235 @ rax_v29+50]",
+      "Unmanaged memory load: [v29 @ rax_v2 (System.Collections.Generic.List`1<System.Int32>)+18]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+10]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+20]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+28]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+30]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+38]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+40]",
+      "Unmanaged memory load: [v382 @ rax_v5 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+      "Unmanaged memory load: [v383 @ rcx_v6 (Il2CppStaticFields<UnityEngine.Vector3>)+20]",
+      "Unmanaged memory load: [v417 @ rcx_v28+18]",
+      "Unmanaged memory load: [v429 @ rax_v9 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+      "Unmanaged memory load: [v430 @ rax_v22 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+      "Unmanaged memory load: [v432 @ rcx_v11 (Il2CppStaticFields<UnityEngine.Vector3>)+20]",
+      "Unmanaged memory load: [v433 @ rcx_v22 (Il2CppStaticFields<UnityEngine.Vector3>)+20]",
+      "Unmanaged memory load: [v64 @ rsi_v6 (System.Collections.Generic.List`1<System.Int32>)+18]"
+     ],
+     "indirect_sites": [
+      "Indirect jump: v174 @ r8_v10 (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 163,
+     "note_decompiler_issue_calls": 96,
+     "nint_zero_casts": 26,
+     "bogus_value_casts": 6,
+     "new_nullref_exception": 13,
+     "goto_il_labels": 36,
+     "il_labels": 15,
+     "default_initialized_locals": 47,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 150,
+    "markers": 271,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "GuestController.cs",
+    "sha256": "50079e53a149e854274cec66af78e7e0c78984c6d8b497f54c1618dcede22ec7",
+    "bytes": 83200,
+    "lines": 2755,
+    "notes": {
+     "note_sites": 85,
+     "by_category": {
+      "indirect_call_or_jump": 1,
+      "method_not_found_boilerplate_type_or_ctor": 10,
+      "method_not_found_real": 2,
+      "unmanaged_memory_load": 72
+     },
+     "real_method_not_found_addresses": {
+      "18041E2F0": 1,
+      "180433310": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A6AF7]",
+      "Unmanaged memory load: [1829A6AFB]",
+      "Unmanaged memory load: [1829A6AFC]",
+      "Unmanaged memory load: [1829A6AFD]",
+      "Unmanaged memory load: [1829A6AFE]",
+      "Unmanaged memory load: [1829A6B03]",
+      "Unmanaged memory load: [1829A6B04]",
+      "Unmanaged memory load: [1829A6B05]",
+      "Unmanaged memory load: [1829A6B06]",
+      "Unmanaged memory load: [1829A6B08]",
+      "Unmanaged memory load: [this @ rcx (Reception.Controllers.GuestController+<WiggleTarget>d__25)+5C]",
+      "Unmanaged memory load: [v168 @ rax_v8 (System.Collections.Generic.List`1<System.Int32>)+18]",
+      "Unmanaged memory load: [v178 @ rcx_v24+47789C+v99 @ rcx_v21*4]",
+      "Unmanaged memory load: [v209 @ rax_v6 (Reception.Data.GuestGender[])+20+v221 @ rbx_v8*4]",
+      "Unmanaged memory load: [v235 @ rax_v29+50]",
+      "Unmanaged memory load: [v29 @ rax_v2 (System.Collections.Generic.List`1<System.Int32>)+18]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+10]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+20]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+28]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+30]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+38]",
+      "Unmanaged memory load: [v35 @ stack_8_v2 (System.Int32)+40]",
+      "Unmanaged memory load: [v382 @ rax_v5 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+      "Unmanaged memory load: [v383 @ rcx_v6 (Il2CppStaticFields<UnityEngine.Vector3>)+20]",
+      "Unmanaged memory load: [v417 @ rcx_v28+18]",
+      "Unmanaged memory load: [v429 @ rax_v9 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+      "Unmanaged memory load: [v430 @ rax_v22 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+      "Unmanaged memory load: [v432 @ rcx_v11 (Il2CppStaticFields<UnityEngine.Vector3>)+20]",
+      "Unmanaged memory load: [v433 @ rcx_v22 (Il2CppStaticFields<UnityEngine.Vector3>)+20]",
+      "Unmanaged memory load: [v64 @ rsi_v6 (System.Collections.Generic.List`1<System.Int32>)+18]"
+     ],
+     "indirect_sites": [
+      "Indirect jump: v174 @ r8_v10 (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 205,
+     "note_decompiler_issue_calls": 96,
+     "nint_zero_casts": 26,
+     "bogus_value_casts": 6,
+     "new_nullref_exception": 13,
+     "goto_il_labels": 36,
+     "il_labels": 15,
+     "default_initialized_locals": 47,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "MoveNext": 59,
+     "SetGuestBareta": 5,
+     "_003C_003Em__Finally1": 4,
+     "SetStep3Variant": 3,
+     "Awake": 2,
+     "CompleteGuestRoute1": 2,
+     "HideSlotVisuals": 2,
+     "HideStep1Visual": 2,
+     "RestackCounterStep2": 2,
+     "StartGuestRoute1": 2,
+     "StartGuestRoute2": 2,
+     "TryEnterStep3": 2,
+     "AdvanceGuestToCounter": 1,
+     "CacheStep2Originals": 1,
+     "EnterGuestStep3": 1,
+     "GetCounterQueueHead": 1,
+     "GetGuestName": 1,
+     "GetStep1FaceNames": 1,
+     "SetGuestFace1State": 1,
+     "SpawnGuest": 1,
+     "StartGuestReturning": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 85 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 72 unmanaged loads, 1 indirect call/jump sites, 10 Type/ctor boilerplate) plus 150 wave-3 compile errors / 271 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "SelfActions.cs": {
+   "baseline": {
+    "sha256": "bec960f8effcf8f102d4937f2b1e3faabfe8cdc374c4c578dfb2c3cc77e58ad0",
+    "bytes": 79916,
+    "lines": 2777,
+    "errors": 149,
+    "markers": 363,
+    "hard_markers": 0,
+    "note_sites": 109,
+    "notes": {
+     "note_sites": 109,
+     "by_category": {
+      "indirect_call_or_jump": 1,
+      "method_not_found_boilerplate_type_or_ctor": 23,
+      "method_not_found_real": 25,
+      "unmanaged_memory_load": 60
+     },
+     "real_method_not_found_addresses": {
+      "180002430": 3,
+      "180003CD0": 4,
+      "1803EDE40": 7,
+      "180502750": 1,
+      "180502790": 1,
+      "180512670": 9
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44CC0]",
+      "Unmanaged memory load: [this @ rdx (SelfActions)+98]",
+      "Unmanaged memory load: [this @ rdx (SelfActions)+A0]",
+      "Unmanaged memory load: [v10 @ rbp_v1+80]",
+      "Unmanaged memory load: [v100 @ rbx_v4 (System.Boolean)+20+v249 @ rax_v9 (System.Boolean[])]",
+      "Unmanaged memory load: [v1003 @ rax_v56 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v1004 @ rcx_v51 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v1059 @ rcx_v57 (UnityEngine.Color[])+v1343 @ rax_v71*8]",
+      "Unmanaged memory load: [v1071 @ rax_v68 (TooltipPanel+Style)+40]",
+      "Unmanaged memory load: [v1071 @ rax_v68 (TooltipPanel+Style)+50]",
+      "Unmanaged memory load: [v114 @ rax_v17+24]",
+      "Unmanaged memory load: [v1149 @ rdx_v55 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v116 @ rax_v19+24]",
+      "Unmanaged memory load: [v1179 @ rdx_v53 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v119 @ rax_v19+28]",
+      "Unmanaged memory load: [v119 @ rsi_v4 (System.Boolean)+20+v418 @ rax_v13 (System.Boolean[])]",
+      "Unmanaged memory load: [v120 @ rax_v27+18]",
+      "Unmanaged memory load: [v222 @ rax_v25+38]",
+      "Unmanaged memory load: [v223 @ rax_v26+18]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+20]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+30]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+40]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+50]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+58]",
+      "Unmanaged memory load: [v32 @ rcx_v2 (System.Collections.Generic.List`1<System.Int32>)+1C]",
+      "Unmanaged memory load: [v372 @ rdx_v34 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v411 @ rcx_v46 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v561 @ rdx_v55 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v644 @ rdx_v61 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v7 @ rsp+10]",
+      "Unmanaged memory load: [v7 @ rsp-40]",
+      "Unmanaged memory load: [v712 @ rdx_v53 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v73 @ rbx_v4 (UnityEngine.Object)+90]",
+      "Unmanaged memory load: [v742 @ rdx_v59 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v887 @ rax_v36 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v888 @ rcx_v32 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v989 @ rdx_v57 (Il2CppClass<System.Object[]>)+40]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v921 @ r8_v17 (System.IntPtr)+2C8] (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 199,
+     "note_decompiler_issue_calls": 116,
+     "nint_zero_casts": 15,
+     "bogus_value_casts": 12,
+     "new_nullref_exception": 14,
+     "goto_il_labels": 69,
+     "il_labels": 28,
+     "default_initialized_locals": 60,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 149,
+    "markers": 363,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "SelfActions.cs",
+    "sha256": "dfdd4481da1ddb799d9e3c1306b639dd6a370da01e1d23b1f0f94f07ba5c4a24",
+    "bytes": 91932,
+    "lines": 2894,
+    "notes": {
+     "note_sites": 109,
+     "by_category": {
+      "indirect_call_or_jump": 1,
+      "method_not_found_boilerplate_type_or_ctor": 23,
+      "method_not_found_real": 25,
+      "unmanaged_memory_load": 60
+     },
+     "real_method_not_found_addresses": {
+      "180002430": 3,
+      "180003CD0": 4,
+      "1803EDE40": 7,
+      "180502750": 1,
+      "180502790": 1,
+      "180512670": 9
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44CC0]",
+      "Unmanaged memory load: [this @ rdx (SelfActions)+98]",
+      "Unmanaged memory load: [this @ rdx (SelfActions)+A0]",
+      "Unmanaged memory load: [v10 @ rbp_v1+80]",
+      "Unmanaged memory load: [v100 @ rbx_v4 (System.Boolean)+20+v249 @ rax_v9 (System.Boolean[])]",
+      "Unmanaged memory load: [v1003 @ rax_v56 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v1004 @ rcx_v51 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v1059 @ rcx_v57 (UnityEngine.Color[])+v1343 @ rax_v71*8]",
+      "Unmanaged memory load: [v1071 @ rax_v68 (TooltipPanel+Style)+40]",
+      "Unmanaged memory load: [v1071 @ rax_v68 (TooltipPanel+Style)+50]",
+      "Unmanaged memory load: [v114 @ rax_v17+24]",
+      "Unmanaged memory load: [v1149 @ rdx_v55 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v116 @ rax_v19+24]",
+      "Unmanaged memory load: [v1179 @ rdx_v53 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v119 @ rax_v19+28]",
+      "Unmanaged memory load: [v119 @ rsi_v4 (System.Boolean)+20+v418 @ rax_v13 (System.Boolean[])]",
+      "Unmanaged memory load: [v120 @ rax_v27+18]",
+      "Unmanaged memory load: [v222 @ rax_v25+38]",
+      "Unmanaged memory load: [v223 @ rax_v26+18]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+20]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+30]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+40]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+50]",
+      "Unmanaged memory load: [v229 @ rax_v6 (TooltipPanel+Style)+58]",
+      "Unmanaged memory load: [v32 @ rcx_v2 (System.Collections.Generic.List`1<System.Int32>)+1C]",
+      "Unmanaged memory load: [v372 @ rdx_v34 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v411 @ rcx_v46 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v561 @ rdx_v55 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v644 @ rdx_v61 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v7 @ rsp+10]",
+      "Unmanaged memory load: [v7 @ rsp-40]",
+      "Unmanaged memory load: [v712 @ rdx_v53 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v73 @ rbx_v4 (UnityEngine.Object)+90]",
+      "Unmanaged memory load: [v742 @ rdx_v59 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v887 @ rax_v36 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v888 @ rcx_v32 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v989 @ rdx_v57 (Il2CppClass<System.Object[]>)+40]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v921 @ r8_v17 (System.IntPtr)+2C8] (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 300,
+     "note_decompiler_issue_calls": 116,
+     "nint_zero_casts": 15,
+     "bogus_value_casts": 12,
+     "new_nullref_exception": 14,
+     "goto_il_labels": 69,
+     "il_labels": 28,
+     "default_initialized_locals": 61,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "FillPanel": 41,
+     "BuildBadge": 18,
+     "SelfActions": 16,
+     "MoveNext": 12,
+     "OnActionStarted": 9,
+     "AsleepAt": 7,
+     "PlanCombo": 4,
+     "Update": 4,
+     "GetDetectPercent": 3,
+     "RefreshDetectChance": 2
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 109 NoteDecompilerIssue loss sites (6 real unresolved method addresses, 60 unmanaged loads, 1 indirect call/jump sites, 23 Type/ctor boilerplate) plus 149 wave-3 compile errors / 363 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "FaceController.cs": {
+   "baseline": {
+    "sha256": "781111b3b09fc596a7c190441dabd51c2f7cbbadacc29876a2d2d2a8adfb21e0",
+    "bytes": 52651,
+    "lines": 1949,
+    "errors": 147,
+    "markers": 185,
+    "hard_markers": 0,
+    "note_sites": 58,
+    "notes": {
+     "note_sites": 58,
+     "by_category": {
+      "method_not_found_boilerplate_type_or_ctor": 12,
+      "method_not_found_real": 4,
+      "unmanaged_memory_load": 42
+     },
+     "real_method_not_found_addresses": {
+      "1804E8E70": 1,
+      "180502650": 2,
+      "180ED5740": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44CD0]",
+      "Unmanaged memory load: [1829A7169]",
+      "Unmanaged memory load: [1829A716D]",
+      "Unmanaged memory load: [1829A7170]",
+      "Unmanaged memory load: [1829A7173]",
+      "Unmanaged memory load: [1829A7177]",
+      "Unmanaged memory load: [1829A7178]",
+      "Unmanaged memory load: [1829A7179]",
+      "Unmanaged memory load: [1829A717A]",
+      "Unmanaged memory load: [this @ rcx (FaceController)+40]",
+      "Unmanaged memory load: [v1019 @ rdx_v77 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1146 @ r8_v20 (Il2CppClass<UnityEngine.UI.Image>)+2B0]",
+      "Unmanaged memory load: [v1171 @ rdx_v75 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1199 @ rdx_v73 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1301 @ rax_v82 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v1302 @ rdx_v62 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v1313 @ r8_v32 (Il2CppClass<UnityEngine.UI.Graphic>)+2B0]",
+      "Unmanaged memory load: [v1315 @ r8_v35 (Il2CppClass<UnityEngine.UI.Graphic>)+2D0]",
+      "Unmanaged memory load: [v188 @ rax_v18+20]",
+      "Unmanaged memory load: [v189 @ rax_v19+20]",
+      "Unmanaged memory load: [v295 @ stack_-30+10]",
+      "Unmanaged memory load: [v353 @ rax_v46+20]",
+      "Unmanaged memory load: [v765 @ rdx_v81 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v945 @ rdx_v79 (Il2CppClass<System.Type[]>)+40]"
+     ],
+     "indirect_sites": [],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 106,
+     "note_decompiler_issue_calls": 63,
+     "nint_zero_casts": 23,
+     "bogus_value_casts": 7,
+     "new_nullref_exception": 13,
+     "goto_il_labels": 37,
+     "il_labels": 15,
+     "default_initialized_locals": 21,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 147,
+    "markers": 185,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "FaceController.cs",
+    "sha256": "18804182cdc1fac6d46ab934a449e13a3ff62a9140bb2a7d324d3a9b1c9f2e18",
+    "bytes": 58265,
+    "lines": 2015,
+    "notes": {
+     "note_sites": 58,
+     "by_category": {
+      "method_not_found_boilerplate_type_or_ctor": 12,
+      "method_not_found_real": 4,
+      "unmanaged_memory_load": 42
+     },
+     "real_method_not_found_addresses": {
+      "1804E8E70": 1,
+      "180502650": 2,
+      "180ED5740": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44CD0]",
+      "Unmanaged memory load: [1829A7169]",
+      "Unmanaged memory load: [1829A716D]",
+      "Unmanaged memory load: [1829A7170]",
+      "Unmanaged memory load: [1829A7173]",
+      "Unmanaged memory load: [1829A7177]",
+      "Unmanaged memory load: [1829A7178]",
+      "Unmanaged memory load: [1829A7179]",
+      "Unmanaged memory load: [1829A717A]",
+      "Unmanaged memory load: [this @ rcx (FaceController)+40]",
+      "Unmanaged memory load: [v1019 @ rdx_v77 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1146 @ r8_v20 (Il2CppClass<UnityEngine.UI.Image>)+2B0]",
+      "Unmanaged memory load: [v1171 @ rdx_v75 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1199 @ rdx_v73 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1301 @ rax_v82 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v1302 @ rdx_v62 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v1313 @ r8_v32 (Il2CppClass<UnityEngine.UI.Graphic>)+2B0]",
+      "Unmanaged memory load: [v1315 @ r8_v35 (Il2CppClass<UnityEngine.UI.Graphic>)+2D0]",
+      "Unmanaged memory load: [v188 @ rax_v18+20]",
+      "Unmanaged memory load: [v189 @ rax_v19+20]",
+      "Unmanaged memory load: [v295 @ stack_-30+10]",
+      "Unmanaged memory load: [v353 @ rax_v46+20]",
+      "Unmanaged memory load: [v765 @ rdx_v81 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v945 @ rdx_v79 (Il2CppClass<System.Type[]>)+40]"
+     ],
+     "indirect_sites": [],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 142,
+     "note_decompiler_issue_calls": 63,
+     "nint_zero_casts": 23,
+     "bogus_value_casts": 7,
+     "new_nullref_exception": 13,
+     "goto_il_labels": 37,
+     "il_labels": 15,
+     "default_initialized_locals": 21,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "BuildToggle": 23,
+     "FindNewFace": 5,
+     "Update": 5,
+     "UpdateBlush": 5,
+     "?": 3,
+     "ApplyPoseSlots": 3,
+     "PlayIdleHold": 2,
+     "ResolveAnimation": 2,
+     "ResolveName": 2,
+     "Start": 2,
+     "ApplyBottom": 1,
+     "ApplyTop": 1,
+     "GetCurrentFacePath": 1,
+     "GetFacePath": 1,
+     "PlayFaceThenLoop": 1,
+     "PlayOnceThenIdle": 1,
+     "PlayReaction": 1,
+     "ResolveBodyAttachment": 1,
+     "ResolveBottomAttachment": 1,
+     "ResolvePillowAttachment": 1,
+     "ResolveTopAttachment": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 58 NoteDecompilerIssue loss sites (3 real unresolved method addresses, 42 unmanaged loads, 0 indirect call/jump sites, 12 Type/ctor boilerplate) plus 147 wave-3 compile errors / 185 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "SRouteMassage.cs": {
+   "baseline": {
+    "sha256": "d60db9c47e8880d6ee1f17fefd15673983dfea7b68581085b3bd7d8c4b1a0403",
+    "bytes": 76090,
+    "lines": 2728,
+    "errors": 140,
+    "markers": 253,
+    "hard_markers": 0,
+    "note_sites": 68,
+    "notes": {
+     "note_sites": 68,
+     "by_category": {
+      "indirect_call_or_jump": 4,
+      "method_not_found_boilerplate_type_or_ctor": 22,
+      "method_not_found_real": 13,
+      "unmanaged_memory_load": 29
+     },
+     "real_method_not_found_addresses": {
+      "1803B1560": 1,
+      "1803EDEC0": 1,
+      "1803F2F90": 1,
+      "180502790": 3,
+      "1805027D0": 2,
+      "180512670": 1,
+      "18101C140": 4
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44CD0]",
+      "Unmanaged memory load: [1829A7401]",
+      "Unmanaged memory load: [v103 @ rbx_v3 (UnityEngine.Object)+5C]",
+      "Unmanaged memory load: [v1359 @ rax_v37 (Il2CppClass<MassageStateManager>)+B8]",
+      "Unmanaged memory load: [v164 @ rdx_v28 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v178 @ r13_v9+18]",
+      "Unmanaged memory load: [v178 @ r13_v9+20+v161 @ r12_v10*8]",
+      "Unmanaged memory load: [v1847 @ rax_v64 (Il2CppClass<SRouteMassage+<>c>)+B8]",
+      "Unmanaged memory load: [v216 @ rcx_v10 (BodyPoseController)+1C]",
+      "Unmanaged memory load: [v32 @ rsi_v1 (System.Object)+40]",
+      "Unmanaged memory load: [v32 @ rsi_v1 (System.Object)+44]",
+      "Unmanaged memory load: [v32 @ rsi_v1 (System.Object)+A8]",
+      "Unmanaged memory load: [v331 @ rdx_v26 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v425 @ r8_v12 (Il2CppClass<UnityEngine.UI.Image>)+2A8]",
+      "Unmanaged memory load: [v430 @ r8_v14 (Il2CppClass<UnityEngine.UI.Image>)+2C8]",
+      "Unmanaged memory load: [v430 @ r8_v14 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+      "Unmanaged memory load: [v443 @ rcx_v5 (ActionOrderManager)+20+index @ rdx (System.Int32)*8]",
+      "Unmanaged memory load: [v63 @ rdx_v1+5C17BC+v31 @ rax_v2 (System.Int32)*4]",
+      "Unmanaged memory load: [v634 @ stack_-50+20]",
+      "Unmanaged memory load: [v67 @ rax_v30+20]",
+      "Unmanaged memory load: [v68 @ rax_v31+D9]",
+      "Unmanaged memory load: [v69 @ rax_v28+B0]",
+      "Unmanaged memory load: [v732 @ rdx_v36 (Il2CppClass<System.Type[]>)+40]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v248 @ rcx_v7 (System.Action`1<System.Single>)+18] (should have been resolved before IL gen)",
+      "Indirect jump: v309 @ rax_v32 (should have been resolved before IL gen)",
+      "Indirect jump: v67 @ rcx_v3 (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 146,
+     "note_decompiler_issue_calls": 72,
+     "nint_zero_casts": 7,
+     "bogus_value_casts": 22,
+     "new_nullref_exception": 28,
+     "goto_il_labels": 58,
+     "il_labels": 23,
+     "default_initialized_locals": 38,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 140,
+    "markers": 253,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "SRouteMassage.cs",
+    "sha256": "a95d0b6bc7509b6bfa8822bb648cc31d497d5d50d4ede770e10b307d835c84ea",
+    "bytes": 86363,
+    "lines": 2820,
+    "notes": {
+     "note_sites": 68,
+     "by_category": {
+      "indirect_call_or_jump": 4,
+      "method_not_found_boilerplate_type_or_ctor": 22,
+      "method_not_found_real": 13,
+      "unmanaged_memory_load": 29
+     },
+     "real_method_not_found_addresses": {
+      "1803B1560": 1,
+      "1803EDEC0": 1,
+      "1803F2F90": 1,
+      "180502790": 3,
+      "1805027D0": 2,
+      "180512670": 1,
+      "18101C140": 4
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44CD0]",
+      "Unmanaged memory load: [1829A7401]",
+      "Unmanaged memory load: [v103 @ rbx_v3 (UnityEngine.Object)+5C]",
+      "Unmanaged memory load: [v1359 @ rax_v37 (Il2CppClass<MassageStateManager>)+B8]",
+      "Unmanaged memory load: [v164 @ rdx_v28 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v178 @ r13_v9+18]",
+      "Unmanaged memory load: [v178 @ r13_v9+20+v161 @ r12_v10*8]",
+      "Unmanaged memory load: [v1847 @ rax_v64 (Il2CppClass<SRouteMassage+<>c>)+B8]",
+      "Unmanaged memory load: [v216 @ rcx_v10 (BodyPoseController)+1C]",
+      "Unmanaged memory load: [v32 @ rsi_v1 (System.Object)+40]",
+      "Unmanaged memory load: [v32 @ rsi_v1 (System.Object)+44]",
+      "Unmanaged memory load: [v32 @ rsi_v1 (System.Object)+A8]",
+      "Unmanaged memory load: [v331 @ rdx_v26 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v425 @ r8_v12 (Il2CppClass<UnityEngine.UI.Image>)+2A8]",
+      "Unmanaged memory load: [v430 @ r8_v14 (Il2CppClass<UnityEngine.UI.Image>)+2C8]",
+      "Unmanaged memory load: [v430 @ r8_v14 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+      "Unmanaged memory load: [v443 @ rcx_v5 (ActionOrderManager)+20+index @ rdx (System.Int32)*8]",
+      "Unmanaged memory load: [v63 @ rdx_v1+5C17BC+v31 @ rax_v2 (System.Int32)*4]",
+      "Unmanaged memory load: [v634 @ stack_-50+20]",
+      "Unmanaged memory load: [v67 @ rax_v30+20]",
+      "Unmanaged memory load: [v68 @ rax_v31+D9]",
+      "Unmanaged memory load: [v69 @ rax_v28+B0]",
+      "Unmanaged memory load: [v732 @ rdx_v36 (Il2CppClass<System.Type[]>)+40]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v248 @ rcx_v7 (System.Action`1<System.Single>)+18] (should have been resolved before IL gen)",
+      "Indirect jump: v309 @ rax_v32 (should have been resolved before IL gen)",
+      "Indirect jump: v67 @ rcx_v3 (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 207,
+     "note_decompiler_issue_calls": 72,
+     "nint_zero_casts": 7,
+     "bogus_value_casts": 22,
+     "new_nullref_exception": 28,
+     "goto_il_labels": 58,
+     "il_labels": 23,
+     "default_initialized_locals": 38,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "MoveNext": 28,
+     "BuildCombo": 15,
+     "AddEdge": 11,
+     "CanStart": 7,
+     "GetFrame": 7,
+     "OnSMExitDark": 1,
+     "ResolveOn": 1,
+     "Update": 1,
+     "_003CPlayAction_003Eb__0": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 68 NoteDecompilerIssue loss sites (7 real unresolved method addresses, 29 unmanaged loads, 4 indirect call/jump sites, 22 Type/ctor boilerplate) plus 140 wave-3 compile errors / 253 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "WRMY/Lobby/LobbyToast.cs": {
+   "baseline": {
+    "sha256": "da11a9867802bd9edfe23faf8eff4cc19454f1fdb99e616ec7dc165ca799f4fb",
+    "bytes": 49305,
+    "lines": 1263,
+    "errors": 137,
+    "markers": 267,
+    "hard_markers": 0,
+    "note_sites": 75,
+    "notes": {
+     "note_sites": 75,
+     "by_category": {
+      "method_not_found_boilerplate_type_or_ctor": 27,
+      "method_not_found_real": 7,
+      "unmanaged_memory_load": 41
+     },
+     "real_method_not_found_addresses": {
+      "1803B36D8": 1,
+      "1803EDE40": 6
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44C90]",
+      "Unmanaged memory load: [181F44CC0]",
+      "Unmanaged memory load: [181F44CD0]",
+      "Unmanaged memory load: [181F44D70]",
+      "Unmanaged memory load: [181F45310]",
+      "Unmanaged memory load: [v1087 @ rdx_v143 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1486 @ rdx_v141 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1514 @ rdx_v139 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1542 @ rdx_v137 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v155 @ rdx_v26 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1570 @ rdx_v135 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1792 @ rdx_v127 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1820 @ rdx_v125 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1848 @ rdx_v123 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1891 @ r8_v48 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+      "Unmanaged memory load: [v1997 @ rax_v147 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v1998 @ rcx_v130 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v274 @ rdx_v108 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v318 @ rdx_v24 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+20]",
+      "Unmanaged memory load: [v327 @ rcx_v115 (Il2CppClass<WRMY.Lobby.LobbyToast>)+B8]",
+      "Unmanaged memory load: [v331 @ rcx_v125 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v546 @ rdx_v147 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v857 @ rdx_v145 (Il2CppClass<System.Type[]>)+40]"
+     ],
+     "indirect_sites": [],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 156,
+     "note_decompiler_issue_calls": 77,
+     "nint_zero_casts": 3,
+     "bogus_value_casts": 33,
+     "new_nullref_exception": 4,
+     "goto_il_labels": 14,
+     "il_labels": 6,
+     "default_initialized_locals": 42,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 137,
+    "markers": 267,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "LobbyToast.cs",
+    "sha256": "a5b7b0008e0279550d5a7f71c95d7e88507da210f28b6dbd6f8212f75c934569",
+    "bytes": 49446,
+    "lines": 1264,
+    "notes": {
+     "note_sites": 75,
+     "by_category": {
+      "method_not_found_boilerplate_type_or_ctor": 27,
+      "method_not_found_real": 7,
+      "unmanaged_memory_load": 41
+     },
+     "real_method_not_found_addresses": {
+      "1803B36D8": 1,
+      "1803EDE40": 6
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44C90]",
+      "Unmanaged memory load: [181F44CC0]",
+      "Unmanaged memory load: [181F44CD0]",
+      "Unmanaged memory load: [181F44D70]",
+      "Unmanaged memory load: [181F45310]",
+      "Unmanaged memory load: [v1087 @ rdx_v143 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1486 @ rdx_v141 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1514 @ rdx_v139 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1542 @ rdx_v137 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v155 @ rdx_v26 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1570 @ rdx_v135 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1792 @ rdx_v127 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1820 @ rdx_v125 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1848 @ rdx_v123 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1891 @ r8_v48 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+      "Unmanaged memory load: [v1997 @ rax_v147 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v1998 @ rcx_v130 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v274 @ rdx_v108 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v318 @ rdx_v24 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v32 @ rbx_v1 (UnityEngine.Component)+20]",
+      "Unmanaged memory load: [v327 @ rcx_v115 (Il2CppClass<WRMY.Lobby.LobbyToast>)+B8]",
+      "Unmanaged memory load: [v331 @ rcx_v125 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v546 @ rdx_v147 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v857 @ rdx_v145 (Il2CppClass<System.Type[]>)+40]"
+     ],
+     "indirect_sites": [],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 158,
+     "note_decompiler_issue_calls": 77,
+     "nint_zero_casts": 3,
+     "bogus_value_casts": 34,
+     "new_nullref_exception": 4,
+     "goto_il_labels": 14,
+     "il_labels": 6,
+     "default_initialized_locals": 42,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "Show": 55,
+     "MoveNext": 8,
+     "NewText": 6,
+     "Pad": 4,
+     "RingSprite": 3,
+     "LobbyToast": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 75 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 41 unmanaged loads, 0 indirect call/jump sites, 27 Type/ctor boilerplate) plus 137 wave-3 compile errors / 267 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "WRMY/Lobby/SensitivityPage.cs": {
+   "baseline": {
+    "sha256": "3c3c8947768e7ba6a83006f89df2e02f722b3d2391f3be18c68c813101f9605f",
+    "bytes": 43292,
+    "lines": 1487,
+    "errors": 134,
+    "markers": 250,
+    "hard_markers": 0,
+    "note_sites": 75,
+    "notes": {
+     "note_sites": 75,
+     "by_category": {
+      "method_not_found_boilerplate_type_or_ctor": 11,
+      "unmanaged_memory_load": 64
+     },
+     "real_method_not_found_addresses": {},
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44AA0]",
+      "Unmanaged memory load: [181F44CB0]",
+      "Unmanaged memory load: [181F45950]",
+      "Unmanaged memory load: [1829A7035]",
+      "Unmanaged memory load: [1829A7038]",
+      "Unmanaged memory load: [v1083 @ rdx_v92 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v137 @ rdx_v19 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v151 @ r15_v4+10]",
+      "Unmanaged memory load: [v151 @ r15_v4+68]",
+      "Unmanaged memory load: [v151 @ r15_v4+6C]",
+      "Unmanaged memory load: [v151 @ r15_v4+70]",
+      "Unmanaged memory load: [v151 @ r15_v4+80]",
+      "Unmanaged memory load: [v151 @ r15_v4+88]",
+      "Unmanaged memory load: [v151 @ r15_v4+8C]",
+      "Unmanaged memory load: [v151 @ r15_v4+94]",
+      "Unmanaged memory load: [v151 @ r15_v4+98]",
+      "Unmanaged memory load: [v1565 @ rax_v67 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v159 @ r9_v11 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v1652 @ rdx_v78 (Il2CppClass<UnityEngine.UI.Text[]>)+40]",
+      "Unmanaged memory load: [v1684 @ rdx_v76 (Il2CppClass<UnityEngine.UI.Text[]>)+40]",
+      "Unmanaged memory load: [v1762 @ rcx_v73 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+10]",
+      "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]",
+      "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+C]",
+      "Unmanaged memory load: [v2015 @ rcx_v88 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v2017 @ rax_v107 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+10]",
+      "Unmanaged memory load: [v2017 @ rax_v107 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+C]",
+      "Unmanaged memory load: [v360 @ rax_v68 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]",
+      "Unmanaged memory load: [v43 @ rax_v3 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v46 @ rax_v4 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]",
+      "Unmanaged memory load: [v56 @ rbx_v1 (UnityEngine.Object)+28]",
+      "Unmanaged memory load: [v604 @ rdx_v30 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v644 @ rax_v43 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v645 @ rax_v60 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v973 @ rdx_v12 (System.String)+20+v509 @ stack_8_v10 (System.Int32)*4]"
+     ],
+     "indirect_sites": [],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 162,
+     "note_decompiler_issue_calls": 77,
+     "nint_zero_casts": 12,
+     "bogus_value_casts": 10,
+     "new_nullref_exception": 9,
+     "goto_il_labels": 22,
+     "il_labels": 9,
+     "default_initialized_locals": 28,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "SensitivityPage.cs",
+    "sha256": "d59508c0040d7693a42feee3eb10b9aa69ca7d95ffd1a9bf7073198ff6d22084",
+    "bytes": 45748,
+    "lines": 1503,
+    "notes": {
+     "note_sites": 75,
+     "by_category": {
+      "method_not_found_boilerplate_type_or_ctor": 11,
+      "unmanaged_memory_load": 64
+     },
+     "real_method_not_found_addresses": {},
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44AA0]",
+      "Unmanaged memory load: [181F44CB0]",
+      "Unmanaged memory load: [181F45950]",
+      "Unmanaged memory load: [1829A7035]",
+      "Unmanaged memory load: [1829A7038]",
+      "Unmanaged memory load: [v1083 @ rdx_v92 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v137 @ rdx_v19 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v151 @ r15_v4+10]",
+      "Unmanaged memory load: [v151 @ r15_v4+68]",
+      "Unmanaged memory load: [v151 @ r15_v4+6C]",
+      "Unmanaged memory load: [v151 @ r15_v4+70]",
+      "Unmanaged memory load: [v151 @ r15_v4+80]",
+      "Unmanaged memory load: [v151 @ r15_v4+88]",
+      "Unmanaged memory load: [v151 @ r15_v4+8C]",
+      "Unmanaged memory load: [v151 @ r15_v4+94]",
+      "Unmanaged memory load: [v151 @ r15_v4+98]",
+      "Unmanaged memory load: [v1565 @ rax_v67 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v159 @ r9_v11 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v1652 @ rdx_v78 (Il2CppClass<UnityEngine.UI.Text[]>)+40]",
+      "Unmanaged memory load: [v1684 @ rdx_v76 (Il2CppClass<UnityEngine.UI.Text[]>)+40]",
+      "Unmanaged memory load: [v1762 @ rcx_v73 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+10]",
+      "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]",
+      "Unmanaged memory load: [v1763 @ rax_v91 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+C]",
+      "Unmanaged memory load: [v2015 @ rcx_v88 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v2017 @ rax_v107 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+10]",
+      "Unmanaged memory load: [v2017 @ rax_v107 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+C]",
+      "Unmanaged memory load: [v360 @ rax_v68 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]",
+      "Unmanaged memory load: [v43 @ rax_v3 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v46 @ rax_v4 (Il2CppStaticFields<WRMY.Lobby.SensitivityPage>)+14]",
+      "Unmanaged memory load: [v56 @ rbx_v1 (UnityEngine.Object)+28]",
+      "Unmanaged memory load: [v604 @ rdx_v30 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v644 @ rax_v43 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v645 @ rax_v60 (Il2CppClass<WRMY.Lobby.SensitivityPage>)+B8]",
+      "Unmanaged memory load: [v973 @ rdx_v12 (System.String)+20+v509 @ stack_8_v10 (System.Int32)*4]"
+     ],
+     "indirect_sites": [],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 178,
+     "note_decompiler_issue_calls": 77,
+     "nint_zero_casts": 12,
+     "bogus_value_casts": 12,
+     "new_nullref_exception": 9,
+     "goto_il_labels": 22,
+     "il_labels": 9,
+     "default_initialized_locals": 28,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "Refresh": 40,
+     "Build": 25,
+     "Place": 5,
+     "SensitivityPage": 3,
+     "FitDescription": 2,
+     "Pct": 1,
+     "TraitKey": 1
+    }
+   },
+   "override": {
+    "path": "taming/tam21/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/SensitivityPage.cs",
+    "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+    "bytes": 18730,
+    "lines": 574,
+    "hypothesis_label_lines": 10,
+    "clean": true
+   },
+   "verdict": "clean_override"
+  },
+  "MassageEnding.cs": {
+   "baseline": {
+    "sha256": "ed7564175862776b0262af8efaf733949c2bc443acdb8d72bb0185f2d1352579",
+    "bytes": 51281,
+    "lines": 1915,
+    "errors": 131,
+    "markers": 255,
+    "hard_markers": 0,
+    "note_sites": 61,
+    "notes": {
+     "note_sites": 61,
+     "by_category": {
+      "indirect_call_or_jump": 5,
+      "method_not_found_boilerplate_type_or_ctor": 19,
+      "method_not_found_real": 10,
+      "unmanaged_memory_load": 27
+     },
+     "real_method_not_found_addresses": {
+      "180335080": 3,
+      "1803F2F90": 3,
+      "180566280": 1,
+      "180ED5740": 1,
+      "18101C140": 2
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A7236]",
+      "Unmanaged memory load: [v116 @ r10_v8 (Il2CppClass<ResultPanel+LevelUp>)+12E]",
+      "Unmanaged memory load: [v116 @ r10_v8 (Il2CppClass<ResultPanel+LevelUp>)+B0]",
+      "Unmanaged memory load: [v157 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v180 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v248 @ r10_v9 (Il2CppClass<ResultPanel+LevelUp>)+12E]",
+      "Unmanaged memory load: [v248 @ r10_v9 (Il2CppClass<ResultPanel+LevelUp>)+B0]",
+      "Unmanaged memory load: [v340 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v352 @ r8_v8+8+v771 @ rcx_v76*8]",
+      "Unmanaged memory load: [v352 @ r8_v8+v739 @ rax_v106*8]",
+      "Unmanaged memory load: [v374 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v49 @ stack_8_v2+10]",
+      "Unmanaged memory load: [v539 @ rax_v33 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v561 @ r10_v6 (Il2CppClass<ResultPanel+LevelUp>)+12E]",
+      "Unmanaged memory load: [v561 @ r10_v6 (Il2CppClass<ResultPanel+LevelUp>)+B0]",
+      "Unmanaged memory load: [v58 @ rdx_v1+593838+v33 @ rax_v2 (System.Int32)*4]",
+      "Unmanaged memory load: [v63 @ rax_v4 (Il2CppClass<MassageStateManager>)+B8]",
+      "Unmanaged memory load: [v646 @ r8_v6+8+v641 @ rcx_v82*8]",
+      "Unmanaged memory load: [v646 @ r8_v6+v605 @ rax_v111*8]",
+      "Unmanaged memory load: [v69 @ r8_v1+590F70+v52 @ rax_v3*4]",
+      "Unmanaged memory load: [v815 @ r8_v33+8+v908 @ rcx_v70*8]",
+      "Unmanaged memory load: [v815 @ r8_v33+v842 @ rax_v101*8]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v647 @ rdx_v8] (should have been resolved before IL gen)",
+      "Indirect call: [v776 @ rdx_v12] (should have been resolved before IL gen)",
+      "Indirect call: [v913 @ r8_v26] (should have been resolved before IL gen)",
+      "Indirect jump: v60 @ rcx_v3 (should have been resolved before IL gen)",
+      "Indirect jump: v71 @ rcx_v3 (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 154,
+     "note_decompiler_issue_calls": 72,
+     "nint_zero_casts": 8,
+     "bogus_value_casts": 7,
+     "new_nullref_exception": 21,
+     "goto_il_labels": 35,
+     "il_labels": 17,
+     "default_initialized_locals": 35,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 131,
+    "markers": 255,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "MassageEnding.cs",
+    "sha256": "9e649ea2d547281f4e1a1cfe865a75f532fab38f149ae84a736bd457d1a88b48",
+    "bytes": 56510,
+    "lines": 1964,
+    "notes": {
+     "note_sites": 61,
+     "by_category": {
+      "indirect_call_or_jump": 5,
+      "method_not_found_boilerplate_type_or_ctor": 19,
+      "method_not_found_real": 10,
+      "unmanaged_memory_load": 27
+     },
+     "real_method_not_found_addresses": {
+      "180335080": 3,
+      "1803F2F90": 3,
+      "180566280": 1,
+      "180ED5740": 1,
+      "18101C140": 2
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A7236]",
+      "Unmanaged memory load: [v116 @ r10_v8 (Il2CppClass<ResultPanel+LevelUp>)+12E]",
+      "Unmanaged memory load: [v116 @ r10_v8 (Il2CppClass<ResultPanel+LevelUp>)+B0]",
+      "Unmanaged memory load: [v157 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v180 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v248 @ r10_v9 (Il2CppClass<ResultPanel+LevelUp>)+12E]",
+      "Unmanaged memory load: [v248 @ r10_v9 (Il2CppClass<ResultPanel+LevelUp>)+B0]",
+      "Unmanaged memory load: [v340 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v352 @ r8_v8+8+v771 @ rcx_v76*8]",
+      "Unmanaged memory load: [v352 @ r8_v8+v739 @ rax_v106*8]",
+      "Unmanaged memory load: [v374 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v49 @ stack_8_v2+10]",
+      "Unmanaged memory load: [v539 @ rax_v33 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v561 @ r10_v6 (Il2CppClass<ResultPanel+LevelUp>)+12E]",
+      "Unmanaged memory load: [v561 @ r10_v6 (Il2CppClass<ResultPanel+LevelUp>)+B0]",
+      "Unmanaged memory load: [v58 @ rdx_v1+593838+v33 @ rax_v2 (System.Int32)*4]",
+      "Unmanaged memory load: [v63 @ rax_v4 (Il2CppClass<MassageStateManager>)+B8]",
+      "Unmanaged memory load: [v646 @ r8_v6+8+v641 @ rcx_v82*8]",
+      "Unmanaged memory load: [v646 @ r8_v6+v605 @ rax_v111*8]",
+      "Unmanaged memory load: [v69 @ r8_v1+590F70+v52 @ rax_v3*4]",
+      "Unmanaged memory load: [v815 @ r8_v33+8+v908 @ rcx_v70*8]",
+      "Unmanaged memory load: [v815 @ r8_v33+v842 @ rax_v101*8]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v647 @ rdx_v8] (should have been resolved before IL gen)",
+      "Indirect call: [v776 @ rdx_v12] (should have been resolved before IL gen)",
+      "Indirect call: [v913 @ r8_v26] (should have been resolved before IL gen)",
+      "Indirect jump: v60 @ rcx_v3 (should have been resolved before IL gen)",
+      "Indirect jump: v71 @ rcx_v3 (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 188,
+     "note_decompiler_issue_calls": 72,
+     "nint_zero_casts": 8,
+     "bogus_value_casts": 8,
+     "new_nullref_exception": 21,
+     "goto_il_labels": 35,
+     "il_labels": 17,
+     "default_initialized_locals": 35,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "BuildResult": 28,
+     "MoveNext": 14,
+     "NewForeverImage": 8,
+     "NewForeverText": 6,
+     "ArinFader": 3,
+     "LevelPrefix": 3,
+     "PickLine": 3,
+     "OnDestroy": 2,
+     "SetFadeFactor": 2,
+     "_003C_003Em__Finally1": 2,
+     "IsBackgroundSlot": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 61 NoteDecompilerIssue loss sites (5 real unresolved method addresses, 27 unmanaged loads, 5 indirect call/jump sites, 19 Type/ctor boilerplate) plus 131 wave-3 compile errors / 255 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "WRMY/Lobby/XwitterFeed.cs": {
+   "baseline": {
+    "sha256": "9e8a6c2bdb57edb830b1071663026bcc0a1ea5654f18f631eb5c580d16746508",
+    "bytes": 40239,
+    "lines": 1501,
+    "errors": 131,
+    "markers": 162,
+    "hard_markers": 0,
+    "note_sites": 38,
+    "notes": {
+     "note_sites": 38,
+     "by_category": {
+      "indirect_call_or_jump": 2,
+      "method_not_found_boilerplate_type_or_ctor": 2,
+      "method_not_found_real": 7,
+      "unmanaged_memory_load": 27
+     },
+     "real_method_not_found_addresses": {
+      "1803320F0": 2,
+      "1803B1F0C": 2,
+      "1803EDE40": 1,
+      "18101C140": 2
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A704B]",
+      "Unmanaged memory load: [1829A7051]",
+      "Unmanaged memory load: [1829A705C]",
+      "Unmanaged memory load: [v103 @ stack_10_v6 (System.Object)+18]",
+      "Unmanaged memory load: [v154 @ rcx_v6 (Il2CppClass<WRMY.Lobby.XwitterFeed>)+B8]",
+      "Unmanaged memory load: [v411 @ stack_-A0_v13 (System.Object)+18]",
+      "Unmanaged memory load: [v62 @ stack_8_v4 (System.Object)+30]",
+      "Unmanaged memory load: [v64 @ stack_8_v3 (System.Object)+20]",
+      "Unmanaged memory load: [v74 @ stack_10_v3 (System.Object)+18]",
+      "Unmanaged memory load: [v75 @ rax_v18+18]",
+      "Unmanaged memory load: [v75 @ rax_v18+20]",
+      "Unmanaged memory load: [v75 @ rax_v18+28]",
+      "Unmanaged memory load: [v77 @ rcx_v10+18]",
+      "Unmanaged memory load: [v77 @ rcx_v10+20+v89 @ rbx_v6 (System.Int32)*8]",
+      "Unmanaged memory load: [v79 @ rcx_v14+18]",
+      "Unmanaged memory load: [v79 @ rcx_v14+28]",
+      "Unmanaged memory load: [v81 @ rcx_v13+18]",
+      "Unmanaged memory load: [v81 @ rcx_v13+20+v89 @ rbx_v6 (System.Int32)*8]"
+     ],
+     "indirect_sites": [
+      "Indirect jump: v136 @ rax_v26 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v86 @ rax_v12 (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 111,
+     "note_decompiler_issue_calls": 42,
+     "nint_zero_casts": 13,
+     "bogus_value_casts": 10,
+     "new_nullref_exception": 21,
+     "goto_il_labels": 15,
+     "il_labels": 6,
+     "default_initialized_locals": 19,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 131,
+    "markers": 162,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "XwitterFeed.cs",
+    "sha256": "14d77a33d5a44835491cad24605d5a1b7da75a13db91afee79d5928685c0a170",
+    "bytes": 41395,
+    "lines": 1513,
+    "notes": {
+     "note_sites": 38,
+     "by_category": {
+      "indirect_call_or_jump": 2,
+      "method_not_found_boilerplate_type_or_ctor": 2,
+      "method_not_found_real": 7,
+      "unmanaged_memory_load": 27
+     },
+     "real_method_not_found_addresses": {
+      "1803320F0": 2,
+      "1803B1F0C": 2,
+      "1803EDE40": 1,
+      "18101C140": 2
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A704B]",
+      "Unmanaged memory load: [1829A7051]",
+      "Unmanaged memory load: [1829A705C]",
+      "Unmanaged memory load: [v103 @ stack_10_v6 (System.Object)+18]",
+      "Unmanaged memory load: [v154 @ rcx_v6 (Il2CppClass<WRMY.Lobby.XwitterFeed>)+B8]",
+      "Unmanaged memory load: [v411 @ stack_-A0_v13 (System.Object)+18]",
+      "Unmanaged memory load: [v62 @ stack_8_v4 (System.Object)+30]",
+      "Unmanaged memory load: [v64 @ stack_8_v3 (System.Object)+20]",
+      "Unmanaged memory load: [v74 @ stack_10_v3 (System.Object)+18]",
+      "Unmanaged memory load: [v75 @ rax_v18+18]",
+      "Unmanaged memory load: [v75 @ rax_v18+20]",
+      "Unmanaged memory load: [v75 @ rax_v18+28]",
+      "Unmanaged memory load: [v77 @ rcx_v10+18]",
+      "Unmanaged memory load: [v77 @ rcx_v10+20+v89 @ rbx_v6 (System.Int32)*8]",
+      "Unmanaged memory load: [v79 @ rcx_v14+18]",
+      "Unmanaged memory load: [v79 @ rcx_v14+28]",
+      "Unmanaged memory load: [v81 @ rcx_v13+18]",
+      "Unmanaged memory load: [v81 @ rcx_v13+20+v89 @ rbx_v6 (System.Int32)*8]"
+     ],
+     "indirect_sites": [
+      "Indirect jump: v136 @ rax_v26 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v86 @ rax_v12 (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 124,
+     "note_decompiler_issue_calls": 42,
+     "nint_zero_casts": 13,
+     "bogus_value_casts": 10,
+     "new_nullref_exception": 21,
+     "goto_il_labels": 15,
+     "il_labels": 6,
+     "default_initialized_locals": 19,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "Text": 14,
+     "_003CPick_003Eb__1": 6,
+     "FollowersOn": 4,
+     "Pick": 3,
+     "CountText": 2,
+     "EnsureHistory": 2,
+     "Image": 2,
+     "OnNewDay": 2,
+     "Roll": 2,
+     "GetReactions": 1,
+     "MarkRead": 1,
+     "SpecialKind": 1,
+     "_003CEnsureHistory_003Eb__34_0": 1,
+     "_003CEnsureHistory_003Eb__34_1": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 38 NoteDecompilerIssue loss sites (4 real unresolved method addresses, 27 unmanaged loads, 2 indirect call/jump sites, 2 Type/ctor boilerplate) plus 131 wave-3 compile errors / 162 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "WRMY/Lobby/MeasureDatabasePage.cs": {
+   "baseline": {
+    "sha256": "5805ef3de8e7ecb373f0e18ee63ea43fb10bac7daee7c7e17c13f6eb662860d6",
+    "bytes": 52740,
+    "lines": 1783,
+    "errors": 131,
+    "markers": 243,
+    "hard_markers": 0,
+    "note_sites": 45,
+    "notes": {
+     "note_sites": 45,
+     "by_category": {
+      "indirect_call_or_jump": 3,
+      "method_not_found_boilerplate_type_or_ctor": 18,
+      "method_not_found_real": 1,
+      "unmanaged_memory_load": 23
+     },
+     "real_method_not_found_addresses": {
+      "1803B1560": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44CC0]",
+      "Unmanaged memory load: [181F456B0]",
+      "Unmanaged memory load: [181F45960]",
+      "Unmanaged memory load: [v1115 @ rcx_v46 (Il2CppClass<WRMY.Lobby.MeasureDatabasePage>)+B8]",
+      "Unmanaged memory load: [v1116 @ rax_v57 (Il2CppStaticFields<WRMY.Lobby.MeasureDatabasePage>)+8]",
+      "Unmanaged memory load: [v1116 @ rax_v57 (Il2CppStaticFields<WRMY.Lobby.MeasureDatabasePage>)+C]",
+      "Unmanaged memory load: [v1181 @ rdx_v58 (Il2CppClass<Card[]>)+40]",
+      "Unmanaged memory load: [v137 @ rdx_v19 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v243 @ rax_v7 (UnityEngine.Vector3[])+38]",
+      "Unmanaged memory load: [v30 @ rax_v3 (Il2CppClass<WRMY.Lobby.MeasureDatabasePage>)+B8]",
+      "Unmanaged memory load: [v452 @ rdx_v19+40]",
+      "Unmanaged memory load: [v60 @ rcx_v3 (Il2CppClass<WRMY.Lobby.MeasureDatabasePage>)+B8]",
+      "Unmanaged memory load: [v63 @ rax_v4 (Il2CppStaticFields<WRMY.Lobby.MeasureDatabasePage>)+8]",
+      "Unmanaged memory load: [v63 @ rax_v4 (Il2CppStaticFields<WRMY.Lobby.MeasureDatabasePage>)+C]",
+      "Unmanaged memory load: [v66 @ r13_v1 (UnityEngine.Object)+28]",
+      "Unmanaged memory load: [v837 @ rdx_v52 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v946 @ rax_v36 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v947 @ rcx_v32 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v601 @ r8_v10 (Il2CppClass<UnityEngine.Object>)+298] (should have been resolved before IL gen)",
+      "Indirect call: [v715 @ r8_v8 (Il2CppClass<UnityEngine.Object>)+2A8] (should have been resolved before IL gen)",
+      "Indirect call: [v967 @ r8_v23 (Il2CppClass<UnityEngine.Object>)+5E8] (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 178,
+     "note_decompiler_issue_calls": 46,
+     "nint_zero_casts": 1,
+     "bogus_value_casts": 13,
+     "new_nullref_exception": 8,
+     "goto_il_labels": 28,
+     "il_labels": 13,
+     "default_initialized_locals": 56,
+     "decompile_error_placeholders": 1
+    }
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "MeasureDatabasePage.cs",
+    "sha256": "8758935628fa88872cb18ee2cf7245413f010cbe289317830b0e2db35eee746d",
+    "bytes": 57670,
+    "lines": 1823,
+    "notes": {
+     "note_sites": 45,
+     "by_category": {
+      "indirect_call_or_jump": 3,
+      "method_not_found_boilerplate_type_or_ctor": 18,
+      "method_not_found_real": 1,
+      "unmanaged_memory_load": 23
+     },
+     "real_method_not_found_addresses": {
+      "1803B1560": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44CC0]",
+      "Unmanaged memory load: [181F456B0]",
+      "Unmanaged memory load: [181F45960]",
+      "Unmanaged memory load: [v1115 @ rcx_v46 (Il2CppClass<WRMY.Lobby.MeasureDatabasePage>)+B8]",
+      "Unmanaged memory load: [v1116 @ rax_v57 (Il2CppStaticFields<WRMY.Lobby.MeasureDatabasePage>)+8]",
+      "Unmanaged memory load: [v1116 @ rax_v57 (Il2CppStaticFields<WRMY.Lobby.MeasureDatabasePage>)+C]",
+      "Unmanaged memory load: [v1181 @ rdx_v58 (Il2CppClass<Card[]>)+40]",
+      "Unmanaged memory load: [v137 @ rdx_v19 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v243 @ rax_v7 (UnityEngine.Vector3[])+38]",
+      "Unmanaged memory load: [v30 @ rax_v3 (Il2CppClass<WRMY.Lobby.MeasureDatabasePage>)+B8]",
+      "Unmanaged memory load: [v452 @ rdx_v19+40]",
+      "Unmanaged memory load: [v60 @ rcx_v3 (Il2CppClass<WRMY.Lobby.MeasureDatabasePage>)+B8]",
+      "Unmanaged memory load: [v63 @ rax_v4 (Il2CppStaticFields<WRMY.Lobby.MeasureDatabasePage>)+8]",
+      "Unmanaged memory load: [v63 @ rax_v4 (Il2CppStaticFields<WRMY.Lobby.MeasureDatabasePage>)+C]",
+      "Unmanaged memory load: [v66 @ r13_v1 (UnityEngine.Object)+28]",
+      "Unmanaged memory load: [v837 @ rdx_v52 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v946 @ rax_v36 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v947 @ rcx_v32 (Il2CppStaticFields<UnityEngine.Vector2>)+4]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v601 @ r8_v10 (Il2CppClass<UnityEngine.Object>)+298] (should have been resolved before IL gen)",
+      "Indirect call: [v715 @ r8_v8 (Il2CppClass<UnityEngine.Object>)+2A8] (should have been resolved before IL gen)",
+      "Indirect call: [v967 @ r8_v23 (Il2CppClass<UnityEngine.Object>)+5E8] (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 219,
+     "note_decompiler_issue_calls": 46,
+     "nint_zero_casts": 1,
+     "bogus_value_casts": 14,
+     "new_nullref_exception": 8,
+     "goto_il_labels": 28,
+     "il_labels": 13,
+     "default_initialized_locals": 56,
+     "decompile_error_placeholders": 1
+    },
+    "notes_by_method_heuristic": {
+     "CreateLayout": 10,
+     "CreateCard": 9,
+     "Tint": 7,
+     "Bind": 6,
+     "Place": 5,
+     "MeasureDatabasePage": 3,
+     "MoveNext": 3,
+     "Refresh": 2,
+     "FitTitleLine": 1
+    }
+   },
+   "override": {
+    "path": "taming/tam21/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDatabasePage.cs",
+    "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+    "bytes": 25015,
+    "lines": 759,
+    "hypothesis_label_lines": 20,
+    "clean": true
+   },
+   "verdict": "clean_override"
+  },
+  "WRMY/Lobby/FertilityCycle.cs": {
+   "baseline": {
+    "sha256": "20a71712f7032a58427e4dd7c44ef6bc4a179fe4905ee09ca310c833e9179109",
+    "bytes": 37159,
+    "lines": 1254,
+    "errors": 130,
+    "markers": 252,
+    "hard_markers": 0,
+    "note_sites": 44,
+    "notes": {
+     "note_sites": 44,
+     "by_category": {
+      "indirect_call_or_jump": 6,
+      "method_not_found_boilerplate_type_or_ctor": 2,
+      "method_not_found_real": 10,
+      "unmanaged_memory_load": 26
+     },
+     "real_method_not_found_addresses": {
+      "180003030": 5,
+      "18032B990": 2,
+      "1803320F0": 2,
+      "1804EC260": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A6E73]",
+      "Unmanaged memory load: [v154 @ rcx_v6 (Il2CppClass<WRMY.Lobby.FertilityCycle>)+B8]",
+      "Unmanaged memory load: [v209 @ rcx_v6 (System.Single[2])+10]",
+      "Unmanaged memory load: [v209 @ rcx_v6 (System.Single[2])+20+v263 @ rdx_v5*4]",
+      "Unmanaged memory load: [v233 @ rax_v11+10]",
+      "Unmanaged memory load: [v264 @ rdx_v8 (System.Single[2])+10]",
+      "Unmanaged memory load: [v264 @ rdx_v8 (System.Single[2])+24+v281 @ rcx_v11*4]",
+      "Unmanaged memory load: [v265 @ rdx_v9 (System.Single[2])+10]",
+      "Unmanaged memory load: [v265 @ rdx_v9 (System.Single[2])+24+v282 @ rcx_v13*4]",
+      "Unmanaged memory load: [v266 @ rdx_v10 (System.Single[2])+10]",
+      "Unmanaged memory load: [v266 @ rdx_v10 (System.Single[2])+28+v283 @ rcx_v15*4]",
+      "Unmanaged memory load: [v267 @ rdx_v11 (System.Single[2])+10]",
+      "Unmanaged memory load: [v267 @ rdx_v11 (System.Single[2])+28+v522 @ rcx_v17*4]",
+      "Unmanaged memory load: [v280 @ rcx_v9 (System.Single[2])+10]",
+      "Unmanaged memory load: [v280 @ rcx_v9 (System.Single[2])+20+v551 @ rdx_v7*4]",
+      "Unmanaged memory load: [v300 @ r9_v1 (Il2CppClass<System.Random>)+198]",
+      "Unmanaged memory load: [v300 @ r9_v1 (Il2CppClass<System.Random>)+1A0]",
+      "Unmanaged memory load: [v374 @ rax_v13+10]",
+      "Unmanaged memory load: [v375 @ rax_v16+10]",
+      "Unmanaged memory load: [v376 @ rax_v18+10]",
+      "Unmanaged memory load: [v377 @ rax_v21+10]",
+      "Unmanaged memory load: [v378 @ rax_v23+10]"
+     ],
+     "indirect_sites": [
+      "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v104 @ rax_v13 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v284 @ rax_v18 (should have been resolved before IL gen)",
+      "Indirect jump: v53 @ rax_v5 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v83 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v89 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 183,
+     "note_decompiler_issue_calls": 57,
+     "nint_zero_casts": 3,
+     "bogus_value_casts": 0,
+     "new_nullref_exception": 3,
+     "goto_il_labels": 12,
+     "il_labels": 6,
+     "default_initialized_locals": 18,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 130,
+    "markers": 252,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "FertilityCycle.cs",
+    "sha256": "f8345b1ae3b5d96532a36a384095e1361cc5d6ff7043ef4edee6c9c29c3ec1c6",
+    "bytes": 37330,
+    "lines": 1253,
+    "notes": {
+     "note_sites": 44,
+     "by_category": {
+      "indirect_call_or_jump": 6,
+      "method_not_found_boilerplate_type_or_ctor": 2,
+      "method_not_found_real": 10,
+      "unmanaged_memory_load": 26
+     },
+     "real_method_not_found_addresses": {
+      "180003030": 5,
+      "18032B990": 2,
+      "1803320F0": 2,
+      "1804EC260": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A6E73]",
+      "Unmanaged memory load: [v154 @ rcx_v6 (Il2CppClass<WRMY.Lobby.FertilityCycle>)+B8]",
+      "Unmanaged memory load: [v209 @ rcx_v6 (System.Single[2])+10]",
+      "Unmanaged memory load: [v209 @ rcx_v6 (System.Single[2])+20+v263 @ rdx_v5*4]",
+      "Unmanaged memory load: [v233 @ rax_v11+10]",
+      "Unmanaged memory load: [v264 @ rdx_v8 (System.Single[2])+10]",
+      "Unmanaged memory load: [v264 @ rdx_v8 (System.Single[2])+24+v281 @ rcx_v11*4]",
+      "Unmanaged memory load: [v265 @ rdx_v9 (System.Single[2])+10]",
+      "Unmanaged memory load: [v265 @ rdx_v9 (System.Single[2])+24+v282 @ rcx_v13*4]",
+      "Unmanaged memory load: [v266 @ rdx_v10 (System.Single[2])+10]",
+      "Unmanaged memory load: [v266 @ rdx_v10 (System.Single[2])+28+v283 @ rcx_v15*4]",
+      "Unmanaged memory load: [v267 @ rdx_v11 (System.Single[2])+10]",
+      "Unmanaged memory load: [v267 @ rdx_v11 (System.Single[2])+28+v522 @ rcx_v17*4]",
+      "Unmanaged memory load: [v280 @ rcx_v9 (System.Single[2])+10]",
+      "Unmanaged memory load: [v280 @ rcx_v9 (System.Single[2])+20+v551 @ rdx_v7*4]",
+      "Unmanaged memory load: [v300 @ r9_v1 (Il2CppClass<System.Random>)+198]",
+      "Unmanaged memory load: [v300 @ r9_v1 (Il2CppClass<System.Random>)+1A0]",
+      "Unmanaged memory load: [v374 @ rax_v13+10]",
+      "Unmanaged memory load: [v375 @ rax_v16+10]",
+      "Unmanaged memory load: [v376 @ rax_v18+10]",
+      "Unmanaged memory load: [v377 @ rax_v21+10]",
+      "Unmanaged memory load: [v378 @ rax_v23+10]"
+     ],
+     "indirect_sites": [
+      "Indirect call: v59.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v104 @ rax_v13 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v284 @ rax_v18 (should have been resolved before IL gen)",
+      "Indirect jump: v53 @ rax_v5 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v83 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v89 @ rax_v6 (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 183,
+     "note_decompiler_issue_calls": 57,
+     "nint_zero_casts": 3,
+     "bogus_value_casts": 0,
+     "new_nullref_exception": 3,
+     "goto_il_labels": 12,
+     "il_labels": 6,
+     "default_initialized_locals": 17,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "Sizes": 25,
+     "?": 6,
+     "Pheromone": 4,
+     "AddSemen": 2,
+     "FertilityCycle": 2,
+     "ScaleAffection": 2,
+     "ScaleArousal": 2,
+     "Week": 2,
+     "Weight": 2,
+     "CupKey": 1,
+     "EggFor": 1,
+     "Half": 1,
+     "MarkNightChecked": 1,
+     "MarkSeen": 1,
+     "NotifyChanged": 1,
+     "RiskKey": 1,
+     "Unlock": 1,
+     "Unlocked": 1,
+     "WeekProgress": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 44 NoteDecompilerIssue loss sites (4 real unresolved method addresses, 26 unmanaged loads, 6 indirect call/jump sites, 2 Type/ctor boilerplate) plus 130 wave-3 compile errors / 252 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "WRMY/Lobby/EEPRoomTooltip.cs": {
+   "baseline": {
+    "sha256": "05680cfbdca76f9430c64176eadefa720c2a33c0ab95c1fe8e60f22a5dc11a72",
+    "bytes": 41735,
+    "lines": 1238,
+    "errors": 129,
+    "markers": 255,
+    "hard_markers": 0,
+    "note_sites": 78,
+    "notes": {
+     "note_sites": 78,
+     "by_category": {
+      "indirect_call_or_jump": 2,
+      "method_not_found_boilerplate_type_or_ctor": 19,
+      "method_not_found_real": 2,
+      "unmanaged_memory_load": 55
+     },
+     "real_method_not_found_addresses": {
+      "1804A2640": 1,
+      "181BBCFA0": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F45420]",
+      "Unmanaged memory load: [181F454D0]",
+      "Unmanaged memory load: [181F454E0]",
+      "Unmanaged memory load: [181F454F0]",
+      "Unmanaged memory load: [181F45500]",
+      "Unmanaged memory load: [181F45510]",
+      "Unmanaged memory load: [181F45520]",
+      "Unmanaged memory load: [181F45530]",
+      "Unmanaged memory load: [181F45540]",
+      "Unmanaged memory load: [181F45580]",
+      "Unmanaged memory load: [v1253 @ r8_v19 (Il2CppClass<UnityEngine.UI.Image>)+2A8]",
+      "Unmanaged memory load: [v1258 @ r8_v21 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+      "Unmanaged memory load: [v1291 @ rdx_v100 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1319 @ rdx_v98 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1416 @ r8_v32 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+      "Unmanaged memory load: [v1434 @ rdx_v92 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1462 @ rdx_v90 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1595 @ rax_v101 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v1605 @ r8_v41 (System.IntPtr)+2B0]",
+      "Unmanaged memory load: [v193 @ rax_v7 (Il2CppStaticFields<WRMY.Lobby.EEPRoomTooltip>)+3C]",
+      "Unmanaged memory load: [v200 @ rcx_v25 (Room[])+28+v432 @ r8_v11*8]",
+      "Unmanaged memory load: [v200 @ rcx_v25 (Room[])+2C+v432 @ r8_v11*8]",
+      "Unmanaged memory load: [v200 @ rcx_v25 (Room[])+30+v432 @ r8_v11*8]",
+      "Unmanaged memory load: [v200 @ rcx_v25 (Room[])+34+v432 @ r8_v11*8]",
+      "Unmanaged memory load: [v211 @ rax_v106 (Il2CppClass<WRMY.Lobby.EEPRoomTooltip>)+B8]",
+      "Unmanaged memory load: [v297 @ rax_v12 (Il2CppStaticFields<WRMY.Lobby.EEPRoomTooltip>)+3C]",
+      "Unmanaged memory load: [v299 @ rcx_v10 (Il2CppClass<WRMY.Lobby.EEPRoomTooltip>)+B8]",
+      "Unmanaged memory load: [v330 @ rax_v39 (Il2CppClass<WRMY.Lobby.EEPRoomTooltip>)+B8]",
+      "Unmanaged memory load: [v4 @ rbp_v1+18]",
+      "Unmanaged memory load: [v4 @ rbp_v1+20]",
+      "Unmanaged memory load: [v4 @ rbp_v1+30]",
+      "Unmanaged memory load: [v4 @ rbp_v1+38]",
+      "Unmanaged memory load: [v4 @ rbp_v1+48]",
+      "Unmanaged memory load: [v4 @ rbp_v1+8]",
+      "Unmanaged memory load: [v4 @ rbp_v1-10]",
+      "Unmanaged memory load: [v4 @ rbp_v1-18]",
+      "Unmanaged memory load: [v4 @ rbp_v1-28]",
+      "Unmanaged memory load: [v4 @ rbp_v1-30]",
+      "Unmanaged memory load: [v4 @ rbp_v1-40]",
+      "Unmanaged memory load: [v4 @ rbp_v1-48]",
+      "Unmanaged memory load: [v4 @ rbp_v1-58]",
+      "Unmanaged memory load: [v4 @ rbp_v1-60]",
+      "Unmanaged memory load: [v4 @ rbp_v1-70]",
+      "Unmanaged memory load: [v4 @ rbp_v1-78]",
+      "Unmanaged memory load: [v459 @ rdx_v108 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v47 @ rcx_v8 (Room[])+28+v41 @ r8_v2*8]",
+      "Unmanaged memory load: [v47 @ rcx_v8 (Room[])+2C+v41 @ r8_v2*8]",
+      "Unmanaged memory load: [v47 @ rcx_v8 (Room[])+30+v41 @ r8_v2*8]",
+      "Unmanaged memory load: [v47 @ rcx_v8 (Room[])+34+v41 @ r8_v2*8]",
+      "Unmanaged memory load: [v735 @ rdx_v106 (Il2CppClass<System.Type[]>)+40]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v1605 @ r8_v41 (System.IntPtr)+2A8] (should have been resolved before IL gen)",
+      "Indirect call: [v1607 @ r8_v46 (System.IntPtr)+2C8] (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 155,
+     "note_decompiler_issue_calls": 79,
+     "nint_zero_casts": 0,
+     "bogus_value_casts": 7,
+     "new_nullref_exception": 4,
+     "goto_il_labels": 13,
+     "il_labels": 7,
+     "default_initialized_locals": 33,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 129,
+    "markers": 255,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "EEPRoomTooltip.cs",
+    "sha256": "190a76071d038d226c01ce6d9d7ed20c40e6c2f2c245f1f5d6cc216e679e5b31",
+    "bytes": 51345,
+    "lines": 1353,
+    "notes": {
+     "note_sites": 78,
+     "by_category": {
+      "indirect_call_or_jump": 2,
+      "method_not_found_boilerplate_type_or_ctor": 19,
+      "method_not_found_real": 2,
+      "unmanaged_memory_load": 55
+     },
+     "real_method_not_found_addresses": {
+      "1804A2640": 1,
+      "181BBCFA0": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F45420]",
+      "Unmanaged memory load: [181F454D0]",
+      "Unmanaged memory load: [181F454E0]",
+      "Unmanaged memory load: [181F454F0]",
+      "Unmanaged memory load: [181F45500]",
+      "Unmanaged memory load: [181F45510]",
+      "Unmanaged memory load: [181F45520]",
+      "Unmanaged memory load: [181F45530]",
+      "Unmanaged memory load: [181F45540]",
+      "Unmanaged memory load: [181F45580]",
+      "Unmanaged memory load: [v1253 @ r8_v19 (Il2CppClass<UnityEngine.UI.Image>)+2A8]",
+      "Unmanaged memory load: [v1258 @ r8_v21 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+      "Unmanaged memory load: [v1291 @ rdx_v100 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1319 @ rdx_v98 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1416 @ r8_v32 (Il2CppClass<UnityEngine.UI.Image>)+2D0]",
+      "Unmanaged memory load: [v1434 @ rdx_v92 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1462 @ rdx_v90 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1595 @ rax_v101 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v1605 @ r8_v41 (System.IntPtr)+2B0]",
+      "Unmanaged memory load: [v193 @ rax_v7 (Il2CppStaticFields<WRMY.Lobby.EEPRoomTooltip>)+3C]",
+      "Unmanaged memory load: [v200 @ rcx_v25 (Room[])+28+v432 @ r8_v11*8]",
+      "Unmanaged memory load: [v200 @ rcx_v25 (Room[])+2C+v432 @ r8_v11*8]",
+      "Unmanaged memory load: [v200 @ rcx_v25 (Room[])+30+v432 @ r8_v11*8]",
+      "Unmanaged memory load: [v200 @ rcx_v25 (Room[])+34+v432 @ r8_v11*8]",
+      "Unmanaged memory load: [v211 @ rax_v106 (Il2CppClass<WRMY.Lobby.EEPRoomTooltip>)+B8]",
+      "Unmanaged memory load: [v297 @ rax_v12 (Il2CppStaticFields<WRMY.Lobby.EEPRoomTooltip>)+3C]",
+      "Unmanaged memory load: [v299 @ rcx_v10 (Il2CppClass<WRMY.Lobby.EEPRoomTooltip>)+B8]",
+      "Unmanaged memory load: [v330 @ rax_v39 (Il2CppClass<WRMY.Lobby.EEPRoomTooltip>)+B8]",
+      "Unmanaged memory load: [v4 @ rbp_v1+18]",
+      "Unmanaged memory load: [v4 @ rbp_v1+20]",
+      "Unmanaged memory load: [v4 @ rbp_v1+30]",
+      "Unmanaged memory load: [v4 @ rbp_v1+38]",
+      "Unmanaged memory load: [v4 @ rbp_v1+48]",
+      "Unmanaged memory load: [v4 @ rbp_v1+8]",
+      "Unmanaged memory load: [v4 @ rbp_v1-10]",
+      "Unmanaged memory load: [v4 @ rbp_v1-18]",
+      "Unmanaged memory load: [v4 @ rbp_v1-28]",
+      "Unmanaged memory load: [v4 @ rbp_v1-30]",
+      "Unmanaged memory load: [v4 @ rbp_v1-40]",
+      "Unmanaged memory load: [v4 @ rbp_v1-48]",
+      "Unmanaged memory load: [v4 @ rbp_v1-58]",
+      "Unmanaged memory load: [v4 @ rbp_v1-60]",
+      "Unmanaged memory load: [v4 @ rbp_v1-70]",
+      "Unmanaged memory load: [v4 @ rbp_v1-78]",
+      "Unmanaged memory load: [v459 @ rdx_v108 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v47 @ rcx_v8 (Room[])+28+v41 @ r8_v2*8]",
+      "Unmanaged memory load: [v47 @ rcx_v8 (Room[])+2C+v41 @ r8_v2*8]",
+      "Unmanaged memory load: [v47 @ rcx_v8 (Room[])+30+v41 @ r8_v2*8]",
+      "Unmanaged memory load: [v47 @ rcx_v8 (Room[])+34+v41 @ r8_v2*8]",
+      "Unmanaged memory load: [v735 @ rdx_v106 (Il2CppClass<System.Type[]>)+40]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v1605 @ r8_v41 (System.IntPtr)+2A8] (should have been resolved before IL gen)",
+      "Indirect call: [v1607 @ r8_v46 (System.IntPtr)+2C8] (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 266,
+     "note_decompiler_issue_calls": 79,
+     "nint_zero_casts": 1,
+     "bogus_value_casts": 6,
+     "new_nullref_exception": 4,
+     "goto_il_labels": 15,
+     "il_labels": 8,
+     "default_initialized_locals": 34,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "Build": 31,
+     "EEPRoomTooltip": 27,
+     "RoomAt": 6,
+     "Update": 6,
+     "PlaceTip": 4,
+     "Awake": 2,
+     "RoundedSprite": 2,
+     "Attach": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 78 NoteDecompilerIssue loss sites (2 real unresolved method addresses, 55 unmanaged loads, 2 indirect call/jump sites, 19 Type/ctor boilerplate) plus 129 wave-3 compile errors / 255 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "ActionEntryButton.cs": {
+   "baseline": {
+    "sha256": "71cb24228b8e37573c47965bad59d8c57c8283b26ae2f6ac473a6a5dea0876e9",
+    "bytes": 42954,
+    "lines": 1408,
+    "errors": 124,
+    "markers": 187,
+    "hard_markers": 0,
+    "note_sites": 56,
+    "notes": {
+     "note_sites": 56,
+     "by_category": {
+      "indirect_call_or_jump": 7,
+      "method_not_found_boilerplate_type_or_ctor": 18,
+      "unmanaged_memory_load": 31
+     },
+     "real_method_not_found_addresses": {},
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44A6C]",
+      "Unmanaged memory load: [181F44D70]",
+      "Unmanaged memory load: [1829A6EF4]",
+      "Unmanaged memory load: [1829A6EF7]",
+      "Unmanaged memory load: [1829A6EFC]",
+      "Unmanaged memory load: [v104 @ r8_v18 (Il2CppClass<UnityEngine.UI.Text>)+2D0]",
+      "Unmanaged memory load: [v1100 @ rdx_v79 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1128 @ rdx_v77 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1156 @ rdx_v75 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1184 @ rdx_v73 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1208 @ r8_v12 (Il2CppClass<UnityEngine.UI.LayoutElement>)+2F8]",
+      "Unmanaged memory load: [v1208 @ r8_v12 (Il2CppClass<UnityEngine.UI.LayoutElement>)+300]",
+      "Unmanaged memory load: [v1361 @ r8_v24 (Il2CppClass<UnityEngine.Component>)+5F0]",
+      "Unmanaged memory load: [v1363 @ r8_v26 (Il2CppClass<UnityEngine.Component>)+2B0]",
+      "Unmanaged memory load: [v153 @ rdx_v24 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v154 @ rdx_v26 (Il2CppStaticFields<UnityEngine.Vector2>)+C]",
+      "Unmanaged memory load: [v155 @ rdx_v28 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v169 @ rax_v33 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v170 @ rax_v36 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v171 @ rax_v39 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v216 @ rax_v54 (UnityEngine.Vector3[])+20]",
+      "Unmanaged memory load: [v359 @ rdx_v39 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v587 @ rdx_v37 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v615 @ rdx_v35 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v699 @ r8_v13 (Il2CppClass<UnityEngine.UI.LayoutElement>)+2F8]",
+      "Unmanaged memory load: [v699 @ r8_v13 (Il2CppClass<UnityEngine.UI.LayoutElement>)+300]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v1361 @ r8_v24 (Il2CppClass<UnityEngine.Component>)+5E8] (should have been resolved before IL gen)",
+      "Indirect call: [v1363 @ r8_v26 (Il2CppClass<UnityEngine.Component>)+2A8] (should have been resolved before IL gen)",
+      "Indirect call: [v1365 @ r8_v30 (Il2CppClass<UnityEngine.Component>)+2C8] (should have been resolved before IL gen)",
+      "Indirect jump: v104 @ rax_v4 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v155 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v33 @ rax_v1 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v65 @ rax_v2 (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 112,
+     "note_decompiler_issue_calls": 57,
+     "nint_zero_casts": 3,
+     "bogus_value_casts": 3,
+     "new_nullref_exception": 4,
+     "goto_il_labels": 22,
+     "il_labels": 9,
+     "default_initialized_locals": 33,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 124,
+    "markers": 187,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "ActionEntryButton.cs",
+    "sha256": "83f22cf4967b14c84e49e9c1dc0fbc6870cf9428183dd8b661da03444c18a98b",
+    "bytes": 54679,
+    "lines": 1527,
+    "notes": {
+     "note_sites": 57,
+     "by_category": {
+      "indirect_call_or_jump": 8,
+      "method_not_found_boilerplate_type_or_ctor": 18,
+      "unmanaged_memory_load": 31
+     },
+     "real_method_not_found_addresses": {},
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [181F44A6C]",
+      "Unmanaged memory load: [181F44D70]",
+      "Unmanaged memory load: [1829A6EF4]",
+      "Unmanaged memory load: [1829A6EF7]",
+      "Unmanaged memory load: [1829A6EFC]",
+      "Unmanaged memory load: [v104 @ r8_v18 (Il2CppClass<UnityEngine.UI.Text>)+2D0]",
+      "Unmanaged memory load: [v1100 @ rdx_v79 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1128 @ rdx_v77 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1156 @ rdx_v75 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1184 @ rdx_v73 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v1208 @ r8_v12 (Il2CppClass<UnityEngine.UI.LayoutElement>)+2F8]",
+      "Unmanaged memory load: [v1208 @ r8_v12 (Il2CppClass<UnityEngine.UI.LayoutElement>)+300]",
+      "Unmanaged memory load: [v1361 @ r8_v24 (Il2CppClass<UnityEngine.Component>)+5F0]",
+      "Unmanaged memory load: [v1363 @ r8_v26 (Il2CppClass<UnityEngine.Component>)+2B0]",
+      "Unmanaged memory load: [v153 @ rdx_v24 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v154 @ rdx_v26 (Il2CppStaticFields<UnityEngine.Vector2>)+C]",
+      "Unmanaged memory load: [v155 @ rdx_v28 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v169 @ rax_v33 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v170 @ rax_v36 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v171 @ rax_v39 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v216 @ rax_v54 (UnityEngine.Vector3[])+20]",
+      "Unmanaged memory load: [v359 @ rdx_v39 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v587 @ rdx_v37 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v615 @ rdx_v35 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v699 @ r8_v13 (Il2CppClass<UnityEngine.UI.LayoutElement>)+2F8]",
+      "Unmanaged memory load: [v699 @ r8_v13 (Il2CppClass<UnityEngine.UI.LayoutElement>)+300]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v1361 @ r8_v24 (Il2CppClass<UnityEngine.Component>)+5E8] (should have been resolved before IL gen)",
+      "Indirect call: [v1363 @ r8_v26 (Il2CppClass<UnityEngine.Component>)+2A8] (should have been resolved before IL gen)",
+      "Indirect call: [v1365 @ r8_v30 (Il2CppClass<UnityEngine.Component>)+2C8] (should have been resolved before IL gen)",
+      "Indirect jump: v104 @ rax_v4 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v155 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v33 @ rax_v1 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v59 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v65 @ rax_v2 (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 231,
+     "note_decompiler_issue_calls": 58,
+     "nint_zero_casts": 3,
+     "bogus_value_casts": 3,
+     "new_nullref_exception": 4,
+     "goto_il_labels": 22,
+     "il_labels": 9,
+     "default_initialized_locals": 34,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "BuildHoverMarker": 28,
+     "BuildHitArea": 18,
+     "MoveNext": 2,
+     "OnDisable": 2,
+     "ActionEntryButton": 1,
+     "ApplyLabel": 1,
+     "HandleClick": 1,
+     "KeepHitAreaInPlace": 1,
+     "OnPointerDown": 1,
+     "OnPointerEnter": 1,
+     "OnPointerUp": 1,
+     "Release": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 56 NoteDecompilerIssue loss sites (0 real unresolved method addresses, 31 unmanaged loads, 7 indirect call/jump sites, 18 Type/ctor boilerplate) plus 124 wave-3 compile errors / 187 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "DialogueTrigger.cs": {
+   "baseline": {
+    "sha256": "448bf77b40007de594cf10900112292b235f79b5b5df6f0955ab9deb651c9918",
+    "bytes": 58228,
+    "lines": 2006,
+    "errors": 118,
+    "markers": 173,
+    "hard_markers": 0,
+    "note_sites": 49,
+    "notes": {
+     "note_sites": 49,
+     "by_category": {
+      "indirect_call_or_jump": 8,
+      "method_not_found_boilerplate_type_or_ctor": 16,
+      "method_not_found_real": 4,
+      "unmanaged_memory_load": 21
+     },
+     "real_method_not_found_addresses": {
+      "180002430": 2,
+      "180335080": 1,
+      "1803F2F90": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A6726]",
+      "Unmanaged memory load: [1829A6777]",
+      "Unmanaged memory load: [1829A6780]",
+      "Unmanaged memory load: [v100 @ rcx_v8 (Il2CppClass<WRMY.Lobby.ArinChat>)+E4]",
+      "Unmanaged memory load: [v124 @ rbx_v3 (UnityEngine.Object)+40]",
+      "Unmanaged memory load: [v365 @ r10_v9+12E]",
+      "Unmanaged memory load: [v365 @ r10_v9+B0]",
+      "Unmanaged memory load: [v389 @ rcx_v52 (Il2CppClass<UnityEngine.Transform>)+130]",
+      "Unmanaged memory load: [v522 @ r9_v5 (Il2CppClass<System.Collections.IEnumerator>)+130]",
+      "Unmanaged memory load: [v522 @ r9_v5 (Il2CppClass<System.Collections.IEnumerator>)+C8]",
+      "Unmanaged memory load: [v53 @ rbx_v1 (UnityEngine.Object)+40]",
+      "Unmanaged memory load: [v535 @ rax_v66+FFFFFFF8+v534 @ rax_v65*8]",
+      "Unmanaged memory load: [v540 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v58 @ rcx_v5 (Il2CppClass<DataManager>)+B8]",
+      "Unmanaged memory load: [v592 @ rdx_v27 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v64 @ rsi_v1 (UnityEngine.Object)+40]",
+      "Unmanaged memory load: [v882 @ rax_v40 (Il2CppClass<DialogueTrigger+<>c>)+B8]",
+      "Unmanaged memory load: [v968 @ r8_v19+8+v960 @ rcx_v59*8]",
+      "Unmanaged memory load: [v968 @ r8_v19+v901 @ rax_v73*8]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v33 @ rcx_v3 (System.Action`1<System.Int32>)+18] (should have been resolved before IL gen)",
+      "Indirect call: [v8 @ rcx_v1 (System.Action`1<System.Int32>)+18] (should have been resolved before IL gen)",
+      "Indirect call: [v967 @ rdx_v34] (should have been resolved before IL gen)",
+      "Indirect call: v102.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v217.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v37 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 99,
+     "note_decompiler_issue_calls": 54,
+     "nint_zero_casts": 8,
+     "bogus_value_casts": 4,
+     "new_nullref_exception": 14,
+     "goto_il_labels": 35,
+     "il_labels": 14,
+     "default_initialized_locals": 25,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 118,
+    "markers": 173,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "DialogueTrigger.cs",
+    "sha256": "cd0ea9f0baecd4f791c02b206ac1450e2a1975ea631cb8e198b82bd40aae6c5e",
+    "bytes": 61822,
+    "lines": 2023,
+    "notes": {
+     "note_sites": 49,
+     "by_category": {
+      "indirect_call_or_jump": 8,
+      "method_not_found_boilerplate_type_or_ctor": 16,
+      "method_not_found_real": 4,
+      "unmanaged_memory_load": 21
+     },
+     "real_method_not_found_addresses": {
+      "180002430": 2,
+      "180335080": 1,
+      "1803F2F90": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [1829A6726]",
+      "Unmanaged memory load: [1829A6777]",
+      "Unmanaged memory load: [1829A6780]",
+      "Unmanaged memory load: [v100 @ rcx_v8 (Il2CppClass<WRMY.Lobby.ArinChat>)+E4]",
+      "Unmanaged memory load: [v124 @ rbx_v3 (UnityEngine.Object)+40]",
+      "Unmanaged memory load: [v365 @ r10_v9+12E]",
+      "Unmanaged memory load: [v365 @ r10_v9+B0]",
+      "Unmanaged memory load: [v389 @ rcx_v52 (Il2CppClass<UnityEngine.Transform>)+130]",
+      "Unmanaged memory load: [v522 @ r9_v5 (Il2CppClass<System.Collections.IEnumerator>)+130]",
+      "Unmanaged memory load: [v522 @ r9_v5 (Il2CppClass<System.Collections.IEnumerator>)+C8]",
+      "Unmanaged memory load: [v53 @ rbx_v1 (UnityEngine.Object)+40]",
+      "Unmanaged memory load: [v535 @ rax_v66+FFFFFFF8+v534 @ rax_v65*8]",
+      "Unmanaged memory load: [v540 @ rdx_v29 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v58 @ rcx_v5 (Il2CppClass<DataManager>)+B8]",
+      "Unmanaged memory load: [v592 @ rdx_v27 (Il2CppClass<System.Object[]>)+40]",
+      "Unmanaged memory load: [v64 @ rsi_v1 (UnityEngine.Object)+40]",
+      "Unmanaged memory load: [v882 @ rax_v40 (Il2CppClass<DialogueTrigger+<>c>)+B8]",
+      "Unmanaged memory load: [v968 @ r8_v19+8+v960 @ rcx_v59*8]",
+      "Unmanaged memory load: [v968 @ r8_v19+v901 @ rax_v73*8]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v33 @ rcx_v3 (System.Action`1<System.Int32>)+18] (should have been resolved before IL gen)",
+      "Indirect call: [v8 @ rcx_v1 (System.Action`1<System.Int32>)+18] (should have been resolved before IL gen)",
+      "Indirect call: [v967 @ rdx_v34] (should have been resolved before IL gen)",
+      "Indirect call: v102.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v217.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect jump: v37 @ rax_v3 (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 116,
+     "note_decompiler_issue_calls": 54,
+     "nint_zero_casts": 8,
+     "bogus_value_casts": 4,
+     "new_nullref_exception": 14,
+     "goto_il_labels": 35,
+     "il_labels": 14,
+     "default_initialized_locals": 25,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "OpeningDialogue": 19,
+     "MoveNext": 11,
+     "FirstMassageReview": 7,
+     "ArinTalk": 4,
+     "Chat_Arin": 3,
+     "Approach_Dana_ArinWaiting": 1,
+     "Approach_Dana_Intro": 1,
+     "Approach_Dana_RageBlocked": 1,
+     "Arin_LobbyTalk": 1,
+     "Dana_LobbyTalk": 1,
+     "Dana_OrgasmResult": 1,
+     "Dana_PotBroken": 1,
+     "LockerDialogue": 1,
+     "OnLockerClicked": 1,
+     "ShowArinPesterChoice": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 49 NoteDecompilerIssue loss sites (3 real unresolved method addresses, 21 unmanaged loads, 8 indirect call/jump sites, 16 Type/ctor boilerplate) plus 118 wave-3 compile errors / 173 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "PartCondition.cs": {
+   "baseline": {
+    "sha256": "fa295b229150966391c19d0c5ed0678e9eb8cb64a9307ea5aaf572d88141fe3f",
+    "bytes": 47655,
+    "lines": 1638,
+    "errors": 118,
+    "markers": 194,
+    "hard_markers": 0,
+    "note_sites": 60,
+    "notes": {
+     "note_sites": 60,
+     "by_category": {
+      "indirect_call_or_jump": 7,
+      "method_not_found_boilerplate_type_or_ctor": 6,
+      "method_not_found_real": 18,
+      "unmanaged_memory_load": 29
+     },
+     "real_method_not_found_addresses": {
+      "1803320F0": 2,
+      "180335080": 2,
+      "1803F2F90": 3,
+      "180512670": 1,
+      "180566280": 1,
+      "180C6BDF0": 3,
+      "18101C140": 6
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [returnVal3 @ rax_v9 (System.Int32)+18]",
+      "Unmanaged memory load: [v120 @ rax_v19+1C]",
+      "Unmanaged memory load: [v120 @ rax_v6 (Il2CppClass<PartCondition>)+B8]",
+      "Unmanaged memory load: [v133 @ rcx_v10 (System.Collections.Generic.List`1<System.Object>)+28]",
+      "Unmanaged memory load: [v311 @ rcx_v8 (System.Collections.Generic.List`1<System.String>+Enumerator<System.String>)+20]",
+      "Unmanaged memory load: [v311 @ rcx_v8 (System.Collections.Generic.List`1<System.String>+Enumerator<System.String>)+28]",
+      "Unmanaged memory load: [v346 @ rdi_v10 (UnityEngine.Behaviour)+20]",
+      "Unmanaged memory load: [v346 @ rdi_v10 (UnityEngine.Behaviour)+40]",
+      "Unmanaged memory load: [v346 @ rdi_v10 (UnityEngine.Behaviour)+48]",
+      "Unmanaged memory load: [v350 @ r10_v8 (Il2CppClass<System.Collections.Generic.IEnumerable`1<System.String>>)+12E]",
+      "Unmanaged memory load: [v350 @ r10_v8 (Il2CppClass<System.Collections.Generic.IEnumerable`1<System.String>>)+B0]",
+      "Unmanaged memory load: [v58 @ rax_v5 (Il2CppClass<DataManager>)+E4]",
+      "Unmanaged memory load: [v621 @ r8_v9+8+v616 @ rcx_v44*8]",
+      "Unmanaged memory load: [v621 @ r8_v9+v560 @ rax_v61*8]",
+      "Unmanaged memory load: [v82 @ r8_v7+8+v486 @ rcx_v50*8]",
+      "Unmanaged memory load: [v82 @ r8_v7+v430 @ rax_v66*8]",
+      "Unmanaged memory load: [v89 @ r10_v6 (Il2CppClass<System.Collections.Generic.IEnumerable`1<System.String>>)+12E]",
+      "Unmanaged memory load: [v89 @ r10_v6 (Il2CppClass<System.Collections.Generic.IEnumerable`1<System.String>>)+B0]",
+      "Unmanaged memory load: [v963 @ rax_v32 (Il2CppClass<MassageStateManager>)+B8]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v491 @ rdx_v9] (should have been resolved before IL gen)",
+      "Indirect call: [v622 @ rdx_v14] (should have been resolved before IL gen)",
+      "Indirect call: v1222.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v154.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v431.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v86.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v895.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 103,
+     "note_decompiler_issue_calls": 67,
+     "nint_zero_casts": 15,
+     "bogus_value_casts": 8,
+     "new_nullref_exception": 39,
+     "goto_il_labels": 32,
+     "il_labels": 14,
+     "default_initialized_locals": 39,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 118,
+    "markers": 194,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "PartCondition.cs",
+    "sha256": "b0422d0dbb976f7e991eddc6d91c9465ee96a2d82ce4b4e53ea76f5175b29132",
+    "bytes": 50952,
+    "lines": 1701,
+    "notes": {
+     "note_sites": 60,
+     "by_category": {
+      "indirect_call_or_jump": 7,
+      "method_not_found_boilerplate_type_or_ctor": 6,
+      "method_not_found_real": 18,
+      "unmanaged_memory_load": 29
+     },
+     "real_method_not_found_addresses": {
+      "1803320F0": 2,
+      "180335080": 2,
+      "1803F2F90": 3,
+      "180512670": 1,
+      "180566280": 1,
+      "180C6BDF0": 3,
+      "18101C140": 6
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [returnVal3 @ rax_v9 (System.Int32)+18]",
+      "Unmanaged memory load: [v120 @ rax_v19+1C]",
+      "Unmanaged memory load: [v120 @ rax_v6 (Il2CppClass<PartCondition>)+B8]",
+      "Unmanaged memory load: [v133 @ rcx_v10 (System.Collections.Generic.List`1<System.Object>)+28]",
+      "Unmanaged memory load: [v311 @ rcx_v8 (System.Collections.Generic.List`1<System.String>+Enumerator<System.String>)+20]",
+      "Unmanaged memory load: [v311 @ rcx_v8 (System.Collections.Generic.List`1<System.String>+Enumerator<System.String>)+28]",
+      "Unmanaged memory load: [v346 @ rdi_v10 (UnityEngine.Behaviour)+20]",
+      "Unmanaged memory load: [v346 @ rdi_v10 (UnityEngine.Behaviour)+40]",
+      "Unmanaged memory load: [v346 @ rdi_v10 (UnityEngine.Behaviour)+48]",
+      "Unmanaged memory load: [v350 @ r10_v8 (Il2CppClass<System.Collections.Generic.IEnumerable`1<System.String>>)+12E]",
+      "Unmanaged memory load: [v350 @ r10_v8 (Il2CppClass<System.Collections.Generic.IEnumerable`1<System.String>>)+B0]",
+      "Unmanaged memory load: [v58 @ rax_v5 (Il2CppClass<DataManager>)+E4]",
+      "Unmanaged memory load: [v621 @ r8_v9+8+v616 @ rcx_v44*8]",
+      "Unmanaged memory load: [v621 @ r8_v9+v560 @ rax_v61*8]",
+      "Unmanaged memory load: [v82 @ r8_v7+8+v486 @ rcx_v50*8]",
+      "Unmanaged memory load: [v82 @ r8_v7+v430 @ rax_v66*8]",
+      "Unmanaged memory load: [v89 @ r10_v6 (Il2CppClass<System.Collections.Generic.IEnumerable`1<System.String>>)+12E]",
+      "Unmanaged memory load: [v89 @ r10_v6 (Il2CppClass<System.Collections.Generic.IEnumerable`1<System.String>>)+B0]",
+      "Unmanaged memory load: [v963 @ rax_v32 (Il2CppClass<MassageStateManager>)+B8]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v491 @ rdx_v9] (should have been resolved before IL gen)",
+      "Indirect call: [v622 @ rdx_v14] (should have been resolved before IL gen)",
+      "Indirect call: v1222.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v154.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v431.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v86.invoke_impl (System.IntPtr) (should have been resolved before IL gen)",
+      "Indirect call: v895.invoke_impl (System.IntPtr) (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 102,
+     "note_decompiler_issue_calls": 67,
+     "nint_zero_casts": 15,
+     "bogus_value_casts": 8,
+     "new_nullref_exception": 39,
+     "goto_il_labels": 32,
+     "il_labels": 14,
+     "default_initialized_locals": 39,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "MoveNext": 22,
+     "SaveNeglect": 15,
+     "PickStiffParts": 10,
+     "UpdatePain": 8,
+     "WouldOverfill": 5,
+     "Update": 3,
+     "CountStiff": 1,
+     "GetNeglect": 1,
+     "OnActionStarted": 1,
+     "UpdateStiff": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 60 NoteDecompilerIssue loss sites (7 real unresolved method addresses, 29 unmanaged loads, 7 indirect call/jump sites, 6 Type/ctor boilerplate) plus 118 wave-3 compile errors / 194 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  },
+  "WRMY/Lobby/LobbyCuts.cs": {
+   "baseline": {
+    "sha256": "c49e5a016844ffdfc2e4a2301ac12184efcaff5b9a931c6de7e83aab96c0e8bf",
+    "bytes": 53201,
+    "lines": 1820,
+    "errors": 116,
+    "markers": 227,
+    "hard_markers": 0,
+    "note_sites": 70,
+    "notes": {
+     "note_sites": 70,
+     "by_category": {
+      "indirect_call_or_jump": 4,
+      "method_not_found_boilerplate_type_or_ctor": 16,
+      "method_not_found_real": 15,
+      "unmanaged_memory_load": 35
+     },
+     "real_method_not_found_addresses": {
+      "18049CD00": 2,
+      "180B69100": 1,
+      "180BBF3C0": 10,
+      "181004BF0": 1,
+      "18101C140": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [v131 @ rdx_v17 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v147 @ r15_v3 (System.ValueTuple`5<System.String, System.Int32, System.Int32, System.Int32, System.Int32>[])+20+v479 @ rcx_v14*8]",
+      "Unmanaged memory load: [v154 @ rax_v20 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+      "Unmanaged memory load: [v305 @ rax_v17 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v307 @ rcx_v14 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v350 @ rdx_v3 (UnityEngine.Object)+18]",
+      "Unmanaged memory load: [v371 @ rdx_v28 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v4 @ rbp_v1+10]",
+      "Unmanaged memory load: [v4 @ rbp_v1+18]",
+      "Unmanaged memory load: [v4 @ rbp_v1+28]",
+      "Unmanaged memory load: [v4 @ rbp_v1-18]",
+      "Unmanaged memory load: [v4 @ rbp_v1-20]",
+      "Unmanaged memory load: [v4 @ rbp_v1-30]",
+      "Unmanaged memory load: [v4 @ rbp_v1-38]",
+      "Unmanaged memory load: [v4 @ rbp_v1-48]",
+      "Unmanaged memory load: [v4 @ rbp_v1-50]",
+      "Unmanaged memory load: [v4 @ rbp_v1-60]",
+      "Unmanaged memory load: [v4 @ rbp_v1-68]",
+      "Unmanaged memory load: [v4 @ rbp_v1-78]",
+      "Unmanaged memory load: [v4 @ rbp_v1-80]",
+      "Unmanaged memory load: [v4 @ rbp_v1-8]",
+      "Unmanaged memory load: [v402 @ rdx_v10 (UnityEngine.Vector2[])+24+v307 @ rbx_v6*8]",
+      "Unmanaged memory load: [v565 @ rcx_v14 (UnityEngine.Vector2[])+2C+v307 @ rbx_v6*8]",
+      "Unmanaged memory load: [v94 @ rcx_v2 (UnityEngine.UI.Graphic)+1C]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v514 @ r8_v7 (Il2CppClass<System.Object>)+298] (should have been resolved before IL gen)",
+      "Indirect call: [v521 @ r8_v9 (Il2CppClass<System.Object>)+2A8] (should have been resolved before IL gen)",
+      "Indirect call: [v619 @ r8_v15 (Il2CppClass<System.Object>)+298] (should have been resolved before IL gen)",
+      "Indirect call: [v626 @ r8_v17 (Il2CppClass<System.Object>)+2A8] (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 124,
+     "note_decompiler_issue_calls": 72,
+     "nint_zero_casts": 3,
+     "bogus_value_casts": 11,
+     "new_nullref_exception": 15,
+     "goto_il_labels": 56,
+     "il_labels": 26,
+     "default_initialized_locals": 27,
+     "decompile_error_placeholders": 0
+    }
+   },
+   "after": {
+    "errors": 116,
+    "markers": 227,
+    "hard_markers": 0
+   },
+   "ilspy_reference": {
+    "path": "LobbyCuts.cs",
+    "sha256": "323a619b497d131c44ba059c2a963fb0f1762e1df563afebe61af4350b14a801",
+    "bytes": 57196,
+    "lines": 1872,
+    "notes": {
+     "note_sites": 70,
+     "by_category": {
+      "indirect_call_or_jump": 4,
+      "method_not_found_boilerplate_type_or_ctor": 16,
+      "method_not_found_real": 15,
+      "unmanaged_memory_load": 35
+     },
+     "real_method_not_found_addresses": {
+      "18049CD00": 2,
+      "180B69100": 1,
+      "180BBF3C0": 10,
+      "181004BF0": 1,
+      "18101C140": 1
+     },
+     "unmanaged_load_sites": [
+      "Unmanaged memory load: [v131 @ rdx_v17 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v147 @ r15_v3 (System.ValueTuple`5<System.String, System.Int32, System.Int32, System.Int32, System.Int32>[])+20+v479 @ rcx_v14*8]",
+      "Unmanaged memory load: [v154 @ rax_v20 (Il2CppClass<UnityEngine.Vector3>)+B8]",
+      "Unmanaged memory load: [v305 @ rax_v17 (Il2CppClass<UnityEngine.Vector2>)+B8]",
+      "Unmanaged memory load: [v307 @ rcx_v14 (Il2CppStaticFields<UnityEngine.Vector2>)+4]",
+      "Unmanaged memory load: [v350 @ rdx_v3 (UnityEngine.Object)+18]",
+      "Unmanaged memory load: [v371 @ rdx_v28 (Il2CppClass<System.Type[]>)+40]",
+      "Unmanaged memory load: [v4 @ rbp_v1+10]",
+      "Unmanaged memory load: [v4 @ rbp_v1+18]",
+      "Unmanaged memory load: [v4 @ rbp_v1+28]",
+      "Unmanaged memory load: [v4 @ rbp_v1-18]",
+      "Unmanaged memory load: [v4 @ rbp_v1-20]",
+      "Unmanaged memory load: [v4 @ rbp_v1-30]",
+      "Unmanaged memory load: [v4 @ rbp_v1-38]",
+      "Unmanaged memory load: [v4 @ rbp_v1-48]",
+      "Unmanaged memory load: [v4 @ rbp_v1-50]",
+      "Unmanaged memory load: [v4 @ rbp_v1-60]",
+      "Unmanaged memory load: [v4 @ rbp_v1-68]",
+      "Unmanaged memory load: [v4 @ rbp_v1-78]",
+      "Unmanaged memory load: [v4 @ rbp_v1-80]",
+      "Unmanaged memory load: [v4 @ rbp_v1-8]",
+      "Unmanaged memory load: [v402 @ rdx_v10 (UnityEngine.Vector2[])+24+v307 @ rbx_v6*8]",
+      "Unmanaged memory load: [v565 @ rcx_v14 (UnityEngine.Vector2[])+2C+v307 @ rbx_v6*8]",
+      "Unmanaged memory load: [v94 @ rcx_v2 (UnityEngine.UI.Graphic)+1C]"
+     ],
+     "indirect_sites": [
+      "Indirect call: [v514 @ r8_v7 (Il2CppClass<System.Object>)+298] (should have been resolved before IL gen)",
+      "Indirect call: [v521 @ r8_v9 (Il2CppClass<System.Object>)+2A8] (should have been resolved before IL gen)",
+      "Indirect call: [v619 @ r8_v15 (Il2CppClass<System.Object>)+298] (should have been resolved before IL gen)",
+      "Indirect call: [v626 @ r8_v17 (Il2CppClass<System.Object>)+2A8] (should have been resolved before IL gen)"
+     ],
+     "other_sites": []
+    },
+    "artifacts": {
+     "ilspy_il_offset_comments": 162,
+     "note_decompiler_issue_calls": 72,
+     "nint_zero_casts": 3,
+     "bogus_value_casts": 11,
+     "new_nullref_exception": 15,
+     "goto_il_labels": 56,
+     "il_labels": 26,
+     "default_initialized_locals": 27,
+     "decompile_error_placeholders": 0
+    },
+    "notes_by_method_heuristic": {
+     "LobbyCuts": 24,
+     "MoveNext": 14,
+     "Build": 9,
+     "NewRect": 5,
+     "Get": 4,
+     "Show": 4,
+     "Update": 4,
+     "FinishSequence": 3,
+     "Burst": 2,
+     "ClearBursts": 2,
+     "HideAll": 1
+    }
+   },
+   "override": null,
+   "verdict": "blocked_il_loss",
+   "blocker_reason": "No clean full-file override delivered in this wave. Recovered Assembly-CSharp.dll IL retains 70 NoteDecompilerIssue loss sites (5 real unresolved method addresses, 35 unmanaged loads, 4 indirect call/jump sites, 16 Type/ctor boilerplate) plus 116 wave-3 compile errors / 227 marker occurrences; reconstructing the lost instruction semantics would require guessing absent logic beyond admissible HYPOTHESIS labelling."
+  }
+ },
+ "summary": {
+  "targets": 15,
+  "clean_overrides": 2,
+  "blocked_or_not_clean": 13,
+  "baseline_errors_in_targets": 1985,
+  "baseline_markers_in_targets": 3537,
+  "after_errors_in_targets": 1720,
+  "after_markers_in_targets": 3044,
+  "non_target_error_delta": 0,
+  "non_target_marker_delta": 0,
+  "conservation_all_deltas_conserved_with_0_regressions": true
+ }
+}

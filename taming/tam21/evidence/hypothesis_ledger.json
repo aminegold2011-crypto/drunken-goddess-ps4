@@ -1,0 +1,129 @@
+{
+ "schema": "tam21-hypothesis-ledger/1",
+ "overrides": {
+  "WRMY/Lobby/SensitivityPage.cs": [
+   {
+    "line": 33,
+    "text": "// HYPOTHESIS: the lifted IL reports the original GameAssembly memory operands as zero"
+   },
+   {
+    "line": 36,
+    "text": "// marked individually with \"HYPOTHESIS\" comments:"
+   },
+   {
+    "line": 225,
+    "text": "// HYPOTHESIS: the assignments to the tier local (uninitialized local 116 at the"
+   },
+   {
+    "line": 278,
+    "text": "// HYPOTHESIS: the clamp branches around Math.Floor only kept their"
+   },
+   {
+    "line": 344,
+    "text": "// HYPOTHESIS: tier digits 1/2/3, see DescKey."
+   },
+   {
+    "line": 451,
+    "text": "// HYPOTHESIS: only the 0.5 literal survives for the root vectors; sizeDelta"
+   },
+   {
+    "line": 471,
+    "text": "// HYPOTHESIS: NewText's w/h/size/color arguments are lost in the lifted call"
+   },
+   {
+    "line": 476,
+    "text": "// HYPOTHESIS values inferred from the layout and sibling label/value pattern."
+   },
+   {
+    "line": 521,
+    "text": "// HYPOTHESIS: the lifted body loads one uninitialized Vector2 local for all"
+   },
+   {
+    "line": 558,
+    "text": "// HYPOTHESIS: the original .cctor read these readonly statics from GameAssembly"
+   }
+  ],
+  "WRMY/Lobby/MeasureDatabasePage.cs": [
+   {
+    "line": 28,
+    "text": "// Sin-based shake formula come from lossy sites and are marked HYPOTHESIS below;"
+   },
+   {
+    "line": 118,
+    "text": "// HYPOTHESIS: the recovered IL computes a float product (t * 55f) and calls a"
+   },
+   {
+    "line": 135,
+    "text": "// HYPOTHESIS: the IL falls through to a synthetic NullReferenceException when the"
+   },
+   {
+    "line": 148,
+    "text": "// HYPOTHESIS: the recovered IL creates and throws a runtime exception through an"
+   },
+   {
+    "line": 179,
+    "text": "// HYPOTHESIS: static Rect literal collapsed to 0 in the recovered static constructor."
+   },
+   {
+    "line": 191,
+    "text": "// HYPOTHESIS: the four palette Color values are read from unresolved static data addresses."
+   },
+   {
+    "line": 226,
+    "text": "// HYPOTHESIS: LockedTint is loaded from unresolved static data; a desaturating grey multiplier"
+   },
+   {
+    "line": 297,
+    "text": "// is observable in the lifted IL, so it is treated as a redundant null probe (HYPOTHESIS)."
+   },
+   {
+    "line": 312,
+    "text": "// HYPOTHESIS: the age literal is not present in the lifted IL (local defaults to 0);"
+   },
+   {
+    "line": 347,
+    "text": "// HYPOTHESIS: the IL collapses the pivot/anchors/position/size Vector2 values of the"
+   },
+   {
+    "line": 400,
+    "text": "// HYPOTHESIS: Graphics.color getter is behind the unresolved indirect call in the IL;"
+   },
+   {
+    "line": 411,
+    "text": "// HYPOTHESIS: locked graphics are darkened by component-wise multiplication with"
+   },
+   {
+    "line": 560,
+    "text": "// HYPOTHESIS: the display-class lambda body in the IL ends in an unresolved indirect"
+   },
+   {
+    "line": 580,
+    "text": "// HYPOTHESIS: pivot/anchors/anchoredPosition are collapsed into one unresolved Vector2"
+   },
+   {
+    "line": 599,
+    "text": "// HYPOTHESIS: all text/sprite layout arguments below are lost in the lifted IL"
+   },
+   {
+    "line": 622,
+    "text": "// first (x, y) slot and stepping vertically is HYPOTHESIS layout interpretation."
+   },
+   {
+    "line": 642,
+    "text": "// HYPOTHESIS: child layout rects, sprite bindings and palette choices for the card"
+   },
+   {
+    "line": 682,
+    "text": "// HYPOTHESIS: the IL places the file label at x+49 with a 72 offset and calls"
+   },
+   {
+    "line": 696,
+    "text": "// HYPOTHESIS: the IL collapses all five RectTransform geometry setters into one"
+   },
+   {
+    "line": 718,
+    "text": "// the opaque default for a sprite-less graphic (HYPOTHESIS: guards near-white)."
+   }
+  ]
+ }
+}
