@@ -1,0 +1,50 @@
+{
+ "candidate_pin": "origin/agent-2/p95 @ 2c594d427ecd8ce812937b0572227aa940326d69",
+ "original_exe": {
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "bytes": 151393064,
+  "source": "analysis/rev/captures/p49 manifest + helper a6 fresh capture env; cache cleared on owner RDP at report time"
+ },
+ "canonical_pkg": {
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "bytes": 2784952320,
+  "source": "p95 canonical release artifact; PKG file removed from owner work dir at report time"
+ },
+ "extracted_eboot": {
+  "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "bytes": 6904240
+ },
+ "packs": {
+  "ui.dgpack": {
+   "sha256": "b4ed9ca442f781261eafcf3930ec756920da10e095184123a0d53748bce73662",
+   "bytes": 92409984,
+   "manifest_match": true
+  },
+  "fonts.dgpack": {
+   "sha256": "fe50a97bad93d036ef6a0a1578c653825cd39edf2fbe916aeab3ca36016d600e",
+   "bytes": 41789450,
+   "manifest_match": true
+  },
+  "textures.dgpack": {
+   "sha256": "7806707ccba4a0076285041f707e539558ae687fa253d006a15d9fd16035de94",
+   "bytes": 1064824576,
+   "manifest_match": true
+  }
+ },
+ "atlas_manifest": {
+  "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+  "bytes": 4096679
+ },
+ "binaries": {
+  "dg_ui_tests.exe": "d84582fb6fd0d9a5a7ee1367e232d6c11a73bf149b4ebfb7caa010e8cdc54dad",
+  "dg_ui_real_flow_demo.exe": "6027b8b745fd09f5aa17fae68781af28d968430085900ba41d1cac447e1df92d",
+  "dg_scoring_ui_tests.exe": "029ea7c35aa345b104483df5d0dbb0e63d4b7e92f97c64a17bb70746f29357bf",
+  "dg_settings_ui_tests.exe": "de8a22efdc6385384a5872a6c6821039d93b8b4de2086d0877882a6f3784599c",
+  "dgpack_probe.exe": "62791633826a3d85e26ee4177ec4b453f33a7c22412d837c3a60bb4a0173e604"
+ },
+ "render_inputs": {
+  "path": "analysis/ui/runtime/p18_flow_bindings.json",
+  "sha256": "33400a83c4982088ff95917b4bec00e843b061e33ecf8e16cd6e59bedaa8adb4"
+ },
+ "p88_committed_baseline_sha256": "9ad5c993273db9b525a8222a8e83d445d64f4a7cd7af13e99a9309f65b7c543e"
+}

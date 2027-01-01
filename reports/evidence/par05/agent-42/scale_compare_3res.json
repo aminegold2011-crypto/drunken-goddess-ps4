@@ -1,0 +1,422 @@
+{
+ "1280x720": [
+  {
+   "scenario": "bar_hud",
+   "label": "1280x720",
+   "downscale_mae": 0.674,
+   "changed_gt8_pct": 1.719,
+   "changed_gt32_pct": 0.677,
+   "bbox960": [
+    0,
+    16,
+    958,
+    352
+   ],
+   "bbox_norm": [
+    0.0,
+    16.5,
+    958.5,
+    352.5
+   ],
+   "viewport": [
+    1280,
+    720
+   ],
+   "statdiffs": {},
+   "fnv960": "0xFEF5B98E6658FE0D",
+   "fnv_target": "0x7A70A32D1596D72F"
+  },
+  {
+   "scenario": "difficulty_select",
+   "label": "1280x720",
+   "downscale_mae": 2.003,
+   "changed_gt8_pct": 5.17,
+   "changed_gt32_pct": 1.119,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.5,
+    0.0,
+    958.5,
+    538.5
+   ],
+   "viewport": [
+    1280,
+    720
+   ],
+   "statdiffs": {},
+   "fnv960": "0xEB1E74E2D3DCF0DA",
+   "fnv_target": "0x3B26F8E11A114F57"
+  },
+  {
+   "scenario": "game_menu",
+   "label": "1280x720",
+   "downscale_mae": 1.987,
+   "changed_gt8_pct": 5.667,
+   "changed_gt32_pct": 1.247,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.5,
+    0.0,
+    958.5,
+    538.5
+   ],
+   "viewport": [
+    1280,
+    720
+   ],
+   "statdiffs": {},
+   "fnv960": "0xB669895AAB078784",
+   "fnv_target": "0x3EB50B08CCA6FAB7"
+  },
+  {
+   "scenario": "language_select",
+   "label": "1280x720",
+   "downscale_mae": 1.246,
+   "changed_gt8_pct": 3.352,
+   "changed_gt32_pct": 1.408,
+   "bbox960": [
+    0,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    0.0,
+    0.0,
+    958.5,
+    538.5
+   ],
+   "viewport": [
+    1280,
+    720
+   ],
+   "statdiffs": {},
+   "fnv960": "0xF0ACCA55C75FF84C",
+   "fnv_target": "0xA58E02811A142F34"
+  },
+  {
+   "scenario": "search_mode",
+   "label": "1280x720",
+   "downscale_mae": 0.478,
+   "changed_gt8_pct": 1.27,
+   "changed_gt32_pct": 0.504,
+   "bbox960": [
+    0,
+    16,
+    958,
+    328
+   ],
+   "bbox_norm": [
+    0.0,
+    16.5,
+    958.5,
+    328.5
+   ],
+   "viewport": [
+    1280,
+    720
+   ],
+   "statdiffs": {},
+   "fnv960": "0x4AC5AFF84FF6F65A",
+   "fnv_target": "0x31C78F69ED51A8D7"
+  },
+  {
+   "scenario": "settings_basic",
+   "label": "1280x720",
+   "downscale_mae": 2.46,
+   "changed_gt8_pct": 7.123,
+   "changed_gt32_pct": 1.391,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.5,
+    0.0,
+    958.5,
+    538.5
+   ],
+   "viewport": [
+    1280,
+    720
+   ],
+   "statdiffs": {},
+   "fnv960": "0x2120D0E89DFF8E83",
+   "fnv_target": "0xB6B2D0BE7C7FADE8"
+  },
+  {
+   "scenario": "title_default",
+   "label": "1280x720",
+   "downscale_mae": 2.12,
+   "changed_gt8_pct": 7.016,
+   "changed_gt32_pct": 2.339,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.5,
+    0.0,
+    958.5,
+    538.5
+   ],
+   "viewport": [
+    1280,
+    720
+   ],
+   "statdiffs": {},
+   "fnv960": "0xC3521084E0878B53",
+   "fnv_target": "0x1CDA019998F956E8"
+  },
+  {
+   "scenario": "title_has_save",
+   "label": "1280x720",
+   "downscale_mae": 2.111,
+   "changed_gt8_pct": 7.004,
+   "changed_gt32_pct": 2.343,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.5,
+    0.0,
+    958.5,
+    538.5
+   ],
+   "viewport": [
+    1280,
+    720
+   ],
+   "statdiffs": {},
+   "fnv960": "0x27E00E9446DA95E8",
+   "fnv_target": "0x40CE2D19F5722CDA"
+  }
+ ],
+ "1920x1080": [
+  {
+   "scenario": "bar_hud",
+   "label": "1920x1080",
+   "downscale_mae": 0.666,
+   "changed_gt8_pct": 1.75,
+   "changed_gt32_pct": 0.646,
+   "bbox960": [
+    0,
+    16,
+    958,
+    352
+   ],
+   "bbox_norm": [
+    0.0,
+    16.0,
+    959.0,
+    353.0
+   ],
+   "viewport": [
+    1920,
+    1080
+   ],
+   "statdiffs": {},
+   "fnv960": "0xFEF5B98E6658FE0D",
+   "fnv_target": "0x2ADA9CDCA13EEEBE"
+  },
+  {
+   "scenario": "difficulty_select",
+   "label": "1920x1080",
+   "downscale_mae": 1.925,
+   "changed_gt8_pct": 4.918,
+   "changed_gt32_pct": 1.031,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.0,
+    0.0,
+    959.0,
+    539.0
+   ],
+   "viewport": [
+    1920,
+    1080
+   ],
+   "statdiffs": {},
+   "fnv960": "0xEB1E74E2D3DCF0DA",
+   "fnv_target": "0x53B01CAA79FE79E3"
+  },
+  {
+   "scenario": "game_menu",
+   "label": "1920x1080",
+   "downscale_mae": 1.884,
+   "changed_gt8_pct": 5.328,
+   "changed_gt32_pct": 1.125,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.0,
+    0.0,
+    959.0,
+    539.0
+   ],
+   "viewport": [
+    1920,
+    1080
+   ],
+   "statdiffs": {},
+   "fnv960": "0xB669895AAB078784",
+   "fnv_target": "0xC755C6732809E41E"
+  },
+  {
+   "scenario": "language_select",
+   "label": "1920x1080",
+   "downscale_mae": 1.22,
+   "changed_gt8_pct": 3.375,
+   "changed_gt32_pct": 1.346,
+   "bbox960": [
+    0,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    0.0,
+    0.0,
+    959.0,
+    539.0
+   ],
+   "viewport": [
+    1920,
+    1080
+   ],
+   "statdiffs": {},
+   "fnv960": "0xF0ACCA55C75FF84C",
+   "fnv_target": "0x51A6E2982985543B"
+  },
+  {
+   "scenario": "search_mode",
+   "label": "1920x1080",
+   "downscale_mae": 0.452,
+   "changed_gt8_pct": 1.255,
+   "changed_gt32_pct": 0.444,
+   "bbox960": [
+    0,
+    16,
+    958,
+    328
+   ],
+   "bbox_norm": [
+    0.0,
+    16.0,
+    959.0,
+    328.0
+   ],
+   "viewport": [
+    1920,
+    1080
+   ],
+   "statdiffs": {},
+   "fnv960": "0x4AC5AFF84FF6F65A",
+   "fnv_target": "0xD364A1ADDA20BA73"
+  },
+  {
+   "scenario": "settings_basic",
+   "label": "1920x1080",
+   "downscale_mae": 2.489,
+   "changed_gt8_pct": 6.923,
+   "changed_gt32_pct": 1.423,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.0,
+    0.0,
+    959.0,
+    539.0
+   ],
+   "viewport": [
+    1920,
+    1080
+   ],
+   "statdiffs": {},
+   "fnv960": "0x2120D0E89DFF8E83",
+   "fnv_target": "0xC21341417A337B61"
+  },
+  {
+   "scenario": "title_default",
+   "label": "1920x1080",
+   "downscale_mae": 2.009,
+   "changed_gt8_pct": 6.742,
+   "changed_gt32_pct": 2.087,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.0,
+    0.0,
+    959.0,
+    539.0
+   ],
+   "viewport": [
+    1920,
+    1080
+   ],
+   "statdiffs": {},
+   "fnv960": "0xC3521084E0878B53",
+   "fnv_target": "0x53C3B5E0B57C33FB"
+  },
+  {
+   "scenario": "title_has_save",
+   "label": "1920x1080",
+   "downscale_mae": 1.999,
+   "changed_gt8_pct": 6.725,
+   "changed_gt32_pct": 2.093,
+   "bbox960": [
+    2,
+    0,
+    958,
+    538
+   ],
+   "bbox_norm": [
+    1.0,
+    0.0,
+    959.0,
+    539.0
+   ],
+   "viewport": [
+    1920,
+    1080
+   ],
+   "statdiffs": {},
+   "fnv960": "0x27E00E9446DA95E8",
+   "fnv_target": "0xFA5687BEEB53BA33"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "dgps4.par05.agent42.verify_a6/1",
+ "helper_branch": "origin/agent-6/help-par05 @ c40495d7",
+ "helper_report": "reports/helpers/par05-agent-6.md",
+ "checks": {
+  "working_tree_sha_matches_helper_readme_on_agent6": true,
+  "git_blob_sha_differs_due_to_crlf_lf_normalization": true,
+  "sidecar_fnv_28_of_28_match_owner_render": true,
+  "port_png_sha_match_owner_render_11_of_11": true,
+  "committed_p88_port_png_sha_match_11_of_11": true,
+  "fresh_png_downloaded_7_sha_match_helper_manifest_7": true,
+  "recomputed_pairs_7": [
+   {
+    "tag": "01_lang_select",
+    "ui_verdict": "UI_RESIDUAL",
+    "mae_delta": 0.0
+   },
+   {
+    "tag": "03_legal_notice",
+    "ui_verdict": "UI_RESIDUAL",
+    "mae_delta": 0.0
+   },
+   {
+    "tag": "05_title",
+    "ui_verdict": "UI_NEAR_MATCH",
+    "mae_delta": 0.0
+   },
+   {
+    "tag": "06_settings_general",
+    "ui_verdict": "UI_RESIDUAL",
+    "mae_delta": 0.0
+   },
+   {
+    "tag": "10_difficulty",
+    "ui_verdict": "UI_RESIDUAL",
+    "mae_delta": 0.0
+   },
+   {
+    "tag": "11_opening_quote",
+    "ui_verdict": "UI_RESIDUAL",
+    "mae_delta": 0.0
+   },
+   {
+    "tag": "12_opening_cutscene",
+    "ui_verdict": "UI_RESIDUAL",
+    "mae_delta": 0.0
+   }
+  ],
+  "recompute_mae_delta_max": 0.0
+ }
+}

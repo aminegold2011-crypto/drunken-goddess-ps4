@@ -1,0 +1,138 @@
+{
+ "schema": "dgps4.par05.agent42.pscan/1",
+ "command": "python tools/qa/placeholder_scan.py --root . --gate --strict-stale --json-out C:/dgps4-a42/work/par05/pscan_fresh.json --summary-only",
+ "result": "placeholder gate: FAIL (rc=1)",
+ "scanner_summary": {
+  "files_scanned": 661,
+  "rules": 15,
+  "allowlist_entries": 10,
+  "findings": 525,
+  "suppressed_benign": 136,
+  "by_rule": {
+   "CLAIM-UNVERIFIED": 19,
+   "GAME-CLEANROOM-MARKER": 16,
+   "GAME-DIAGNOSTIC-CONTINUE": 41,
+   "GAME-HYPOTHESIS": 64,
+   "GAME-RULEHOOK": 256,
+   "PH-GENERIC-PLACEHOLDER": 21,
+   "PH-HASHED-BLOCK": 2,
+   "PH-PLACEHOLDER-STATE": 81,
+   "STUB-BLACK-FRAME-SHELL": 1,
+   "STUB-DECODE-HOOK": 1,
+   "STUB-PS4-BUILD-GNM-OFF": 7,
+   "STUB-RENDER-BACKEND": 16
+  },
+  "by_category": {
+   "clean-room-reimplementation": 16,
+   "clean-room-rulehook": 256,
+   "decode-stub": 1,
+   "diagnostic-continue": 41,
+   "hashed-placeholder-block": 2,
+   "hypothesis": 64,
+   "placeholder": 21,
+   "placeholder-flow": 81,
+   "renderer-stub": 23,
+   "runtime-shell-stub": 1,
+   "unchecked-claim": 19
+  },
+  "by_severity": {
+   "blocker": 83,
+   "high": 402,
+   "medium": 40
+  },
+  "suppressed_by_rule": {
+   "PH-GENERIC-PLACEHOLDER": 133,
+   "PH-PLACEHOLDER-STATE": 1,
+   "STUB-DECODE-HOOK": 1,
+   "STUB-RENDER-BACKEND": 1
+  },
+  "suppressed_by_allowlist": {
+   "AL-01": 115,
+   "AL-02": 1,
+   "AL-03": 6,
+   "AL-04": 6,
+   "AL-05": 1,
+   "AL-06": 1,
+   "AL-07": 1,
+   "AL-08": 3,
+   "AL-09": 1,
+   "AL-10": 1
+  }
+ },
+ "gate": {
+  "passed": false,
+  "exit_code": 1,
+  "strict_stale": true,
+  "baseline_path": "analysis/placeholder_scan.json",
+  "baseline_sha256": "1be35d7ba1379aa25d3f0cfd584769543284e31a8fc970dffb338fb63ff8d12a",
+  "baseline_findings": 554,
+  "current_findings": 525,
+  "new_count": 32,
+  "stale_count": 61,
+  "config_match": true
+ },
+ "new_by_rule": {
+  "STUB-PS4-BUILD-GNM-OFF": 2,
+  "GAME-RULEHOOK": 17,
+  "GAME-HYPOTHESIS": 3,
+  "PH-GENERIC-PLACEHOLDER": 7,
+  "CLAIM-UNVERIFIED": 1,
+  "STUB-RENDER-BACKEND": 2
+ },
+ "new_ui_files": [
+  {
+   "path": "src/scoring_ui/scoring_ui.h",
+   "line": 14,
+   "rule": "GAME-RULEHOOK",
+   "text": "// precedence with the existing ScoringHooks kept as overrides. Scoring"
+  },
+  {
+   "path": "src/ui/real/real_screen_renderer.cpp",
+   "line": 559,
+   "rule": "PH-GENERIC-PLACEHOLDER",
+   "text": "// colors only; the magenta template placeholder is ignored)."
+  },
+  {
+   "path": "src/ui/runtime/ui_extracted.cpp",
+   "line": 1155,
+   "rule": "PH-GENERIC-PLACEHOLDER",
+   "text": "// magenta UseColor_Foreground placeholder, which parsing ignores)."
+  },
+  {
+   "path": "src/ui/runtime/ui_model.h",
+   "line": 96,
+   "rule": "PH-GENERIC-PLACEHOLDER",
+   "text": "// placeholder is not a real color)."
+  },
+  {
+   "path": "src/ui/runtime/ui_parse.h",
+   "line": 36,
+   "rule": "PH-GENERIC-PLACEHOLDER",
+   "text": "// (ESlateColorStylingMode::UseColor_Specified). Template placeholders using"
+  }
+ ],
+ "new_paths": {
+  "scripts/ps4/ci/build-ps4-runtime.sh": 2,
+  "src/gameplay/bar_rules.cpp": 1,
+  "src/gameplay/main_game_session.cpp": 2,
+  "src/gameplay/main_game_session.h": 3,
+  "src/gameplay/p87_agent43_fam_level_state.h": 2,
+  "src/gameplay/scoring.cpp": 6,
+  "src/gameplay/scoring.h": 1,
+  "src/gameplay/search_collection.cpp": 6,
+  "src/gameplay/search_collection.h": 1,
+  "src/playthrough/playthrough.cpp": 1,
+  "src/render/ps4/gnm_scene3d_ps4.h": 1,
+  "src/render/ps4/ps4_scene3d_main.cpp": 1,
+  "src/scoring_ui/scoring_ui.h": 1,
+  "src/ui/real/real_screen_renderer.cpp": 1,
+  "src/ui/runtime/ui_extracted.cpp": 1,
+  "src/ui/runtime/ui_model.h": 1,
+  "src/ui/runtime/ui_parse.h": 1
+ },
+ "strict_wave5_checker": {
+  "command": "python tools/ci/check_wave5_no_placeholders.py --root . --strict",
+  "result": "RESULT: PASS (no wave-5 placeholder blockers)",
+  "summary": "status=PASS blockers=0 warnings=0 findings=0 rules_triggered=0/10 files_scanned=292 strict=True"
+ }
+}

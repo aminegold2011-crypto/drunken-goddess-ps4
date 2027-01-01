@@ -1,0 +1,204 @@
+[
+ {
+  "id": "seq_title_settings_back",
+  "scenario": "title_default",
+  "events_arg": "title.setting@0.0,settings.tab_sound@0.25,settings.tab_language@0.5,settings.tab_basic@0.75,settings.back@1.0",
+  "rc": 0,
+  "final_stack": [
+   "title"
+  ],
+  "expected_final_stack": [
+   "title"
+  ],
+  "stack_matches": true,
+  "dispatch_entries": 5,
+  "p18_dispatch": 5,
+  "dispatch_count_matches_p18": true,
+  "dispatch_event_names_match_p18": true,
+  "all_events_accepted": true,
+  "rejected_events": [],
+  "fnv1a64_fresh": "0xC3521084E0878B53",
+  "fnv1a64_p18": "0xCBEC7AA0624A2798",
+  "hash_matches_p18": false,
+  "png_sha256_fresh": "fcb5a20609fe3aa3b193ab1887e8daf0fddbf7839e3db00b3bf51189cb3aa6aa",
+  "png_sha256_p18": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+  "png_matches_p18": false,
+  "last_errors": [],
+  "unresolved_resources": [],
+  "stats": {
+   "text_missing_glyphs": 0,
+   "text_missing_boxes": 0,
+   "text_replacement_glyphs": 0,
+   "unresolved": 0,
+   "glyph_quads": 119,
+   "texture_lookups": 13,
+   "video_brushes": 1,
+   "visited": 54
+  },
+  "video_brush_resources": [
+   "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+  ]
+ },
+ {
+  "id": "seq_title_save_newgame_cancel",
+  "scenario": "title_has_save",
+  "events_arg": "title.new_game@0.0,settings_confirm.no@0.5",
+  "rc": 0,
+  "final_stack": [
+   "title"
+  ],
+  "expected_final_stack": [
+   "title"
+  ],
+  "stack_matches": true,
+  "dispatch_entries": 2,
+  "p18_dispatch": 2,
+  "dispatch_count_matches_p18": true,
+  "dispatch_event_names_match_p18": true,
+  "all_events_accepted": true,
+  "rejected_events": [],
+  "fnv1a64_fresh": "0x27E00E9446DA95E8",
+  "fnv1a64_p18": "0xCBEC7AA0624A2798",
+  "hash_matches_p18": false,
+  "png_sha256_fresh": "e500bc16c23838eb95811f3864d2b7918bcbde01be6a0cde16d1fdbb6f8f8efb",
+  "png_sha256_p18": "2e7a7306e8c348d864eae28a4ce985407a71dac23122fd9c36aec10b9d4081fe",
+  "png_matches_p18": false,
+  "last_errors": [],
+  "unresolved_resources": [],
+  "stats": {
+   "text_missing_glyphs": 0,
+   "text_missing_boxes": 0,
+   "text_replacement_glyphs": 0,
+   "unresolved": 0,
+   "glyph_quads": 119,
+   "texture_lookups": 13,
+   "video_brushes": 1,
+   "visited": 54
+  },
+  "video_brush_resources": [
+   "/Game/Bacchus/Movie/Event/M_EventScript.M_EventScript"
+  ]
+ },
+ {
+  "id": "seq_title_newgame_difficulty_confirm",
+  "scenario": "title_default",
+  "events_arg": "title.new_game@0.0,difficulty.card_hard@0.25,difficulty.confirm@0.5",
+  "rc": 0,
+  "final_stack": [
+   "main_hud"
+  ],
+  "expected_final_stack": [
+   "main_hud"
+  ],
+  "stack_matches": true,
+  "dispatch_entries": 3,
+  "p18_dispatch": 3,
+  "dispatch_count_matches_p18": true,
+  "dispatch_event_names_match_p18": true,
+  "all_events_accepted": true,
+  "rejected_events": [],
+  "fnv1a64_fresh": "0x562D98880B8DFB61",
+  "fnv1a64_p18": "0xB3C09E92BB17929C",
+  "hash_matches_p18": false,
+  "png_sha256_fresh": "9d669ebaca03c316bc6d0f6065b196e925ac7fea80688e946a4d55a089bf7b79",
+  "png_sha256_p18": "09e0a5ba6d2395a4963d152d4d3255f501fea77262ba889dda4c67fef13f78b9",
+  "png_matches_p18": false,
+  "last_errors": [],
+  "unresolved_resources": [],
+  "stats": {
+   "text_missing_glyphs": 0,
+   "text_missing_boxes": 0,
+   "text_replacement_glyphs": 0,
+   "unresolved": 0,
+   "glyph_quads": 50,
+   "texture_lookups": 8,
+   "video_brushes": 0,
+   "visited": 35
+  },
+  "video_brush_resources": []
+ },
+ {
+  "id": "seq_pause_tricklist",
+  "scenario": "main_hud",
+  "events_arg": "main_hud.open_game_menu@0.0,game_menu.trick_list@0.5",
+  "rc": 0,
+  "final_stack": [
+   "main_hud",
+   "game_menu",
+   "trick_list"
+  ],
+  "expected_final_stack": [
+   "main_hud",
+   "game_menu",
+   "trick_list"
+  ],
+  "stack_matches": true,
+  "dispatch_entries": 2,
+  "p18_dispatch": 2,
+  "dispatch_count_matches_p18": true,
+  "dispatch_event_names_match_p18": true,
+  "all_events_accepted": true,
+  "rejected_events": [],
+  "fnv1a64_fresh": "0x124EFC4AF52C67AE",
+  "fnv1a64_p18": "0x8DDA125FA4225B49",
+  "hash_matches_p18": false,
+  "png_sha256_fresh": "dcf8d3053283f8aaf47c418df2f6870c0667b2ef737b9e4dddc685cd96bddc12",
+  "png_sha256_p18": "4ec5f95a1e83ebf6ce8499939f7afbf6899103f99e78a3b3bdbfd4ace67154f6",
+  "png_matches_p18": false,
+  "last_errors": [],
+  "unresolved_resources": [],
+  "stats": {
+   "text_missing_glyphs": 0,
+   "text_missing_boxes": 0,
+   "text_replacement_glyphs": 0,
+   "unresolved": 0,
+   "glyph_quads": 309,
+   "texture_lookups": 34,
+   "video_brushes": 0,
+   "visited": 167
+  },
+  "video_brush_resources": []
+ },
+ {
+  "id": "seq_game_over_skip_choice",
+  "scenario": "main_hud",
+  "events_arg": "game_over_triggered@0.0,game_over.skip@0.5",
+  "rc": 0,
+  "final_stack": [
+   "main_hud",
+   "game_over",
+   "choice"
+  ],
+  "expected_final_stack": [
+   "main_hud",
+   "game_over",
+   "choice"
+  ],
+  "stack_matches": true,
+  "dispatch_entries": 2,
+  "p18_dispatch": 2,
+  "dispatch_count_matches_p18": true,
+  "dispatch_event_names_match_p18": true,
+  "all_events_accepted": true,
+  "rejected_events": [],
+  "fnv1a64_fresh": "0xE79F02847278546A",
+  "fnv1a64_p18": "0xBF01FBB3AB5BD880",
+  "hash_matches_p18": false,
+  "png_sha256_fresh": "a20feceb9eb5f2665b7b1efe953171c037e097b00797de892b41d3b33e7db183",
+  "png_sha256_p18": "181143dc12bf014113edb7b20c287eaf4b1f245819c442751e99df209e9bb4a4",
+  "png_matches_p18": false,
+  "last_errors": [],
+  "unresolved_resources": [],
+  "stats": {
+   "text_missing_glyphs": 0,
+   "text_missing_boxes": 0,
+   "text_replacement_glyphs": 0,
+   "unresolved": 0,
+   "glyph_quads": 92,
+   "texture_lookups": 20,
+   "video_brushes": 0,
+   "visited": 104
+  },
+  "video_brush_resources": []
+ }
+]
