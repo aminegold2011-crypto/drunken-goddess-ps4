@@ -179,6 +179,21 @@ if(TARGET dg_gameplay_session)
     dg_gameplay_session
     dg_event_runtime
     dg_warnings)
+
+  # fix12 helper agent-20: independent review regression tests for the R2-3
+  # decoded event bridge (StartSearchMode Win/EventScene guard vs original
+  # SearchMode::Start 0x144e200f0 and merged full-round bridge pins).
+  add_executable(dg_fix12_agent20_r23_bridge_tests
+    test_fix12_agent20_r23_bridge.cpp)
+  target_include_directories(dg_fix12_agent20_r23_bridge_tests PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/..")
+  target_compile_definitions(dg_fix12_agent20_r23_bridge_tests PRIVATE
+    "DG_STORY_BUNDLE_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/story_bundle.json\"")
+  target_link_libraries(dg_fix12_agent20_r23_bridge_tests PRIVATE
+    dg_gameplay_session
+    dg_event_runtime
+    dg_native_script_effects
+    dg_warnings)
 endif()
 
 # p16 agent-12 recovered-Fam session adapter tests (new files only).
@@ -424,6 +439,10 @@ if(NOT DG_TARGET_PS4)
   if(TARGET dg_story_event_bridge_tests)
     add_test(NAME gameplay.story_event_bridge
       COMMAND dg_story_event_bridge_tests)
+  endif()
+  if(TARGET dg_fix12_agent20_r23_bridge_tests)
+    add_test(NAME gameplay.fix12_agent20_r23_bridge
+      COMMAND dg_fix12_agent20_r23_bridge_tests)
   endif()
   if(TARGET dg_p16_agent12_fam_session_test)
     add_test(NAME gameplay.p16_agent12_fam_session
