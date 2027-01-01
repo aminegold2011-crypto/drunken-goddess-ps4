@@ -241,3 +241,104 @@ Not verified here (honest limits):
    `dg_ps4_boot_logo_present_tests` with originals to confirm no regression
    (expect 973/0 audio-driven, and 962/11 only when the audio clock is
    deliberately not consumed).
+
+## Round 2 (helper round 2 on fix05 — extended coverage, same branch)
+
+After round 1 was delivered (`d6706ea8`) the board re-assigned agent-26 as
+fix05 helper round 2. No production source changes were needed; round 2
+extends the integration test from 480 to **772 checks** and re-verifies the
+full host suite.
+
+### Round 2 changes
+
+`tests/ps4_app/test_boot_logo_av_integration.cpp`:
+
+- Refactored the boot-logo case into `runRealBootLogoCase(BootLogoCase)` and
+  added the three localized boot logos selected by the recovered
+  `logo_variant_for_language()` switch (`boot_sequence.cpp`: exact
+  case-insensitive `en` -> EN, `ja` -> JP, `zh-Hans` -> SC):
+  - EN: `system_language="en"` -> URI `Movie/Logo/T_PRERENDER_OP_EN.mp4`,
+    catalog key `T_PRERENDER_OP_EN.mp4` -> `movies/movie_68.mp4`
+  - JP: `system_language="ja"` -> URI `Movie/Logo/T_PRERENDER_OP_JP.mp4`,
+    catalog key `T_PRERENDER_OP_JP.mp4` -> `movies/movie_69.mp4`
+  - SC: `system_language="zh-Hans"` -> URI
+    `Movie/Logo/T_PRERENDER_OP_SC.mp4`, catalog key `T_PRERENDER_OP_SC.mp4`
+    -> `movies/movie_70.mp4`
+- Added a **late-audio-callback jitter** case (`EN-jitter`): every 5th boot
+  tick calls `presentation.tick()` before rendering that tick's 800-frame
+  device chunk (audio output thread scheduled after the video tick). Asserts
+  drift equals one 1/60 s tick on those ticks (max 0.0166667 s, near
+  `1/60` within 1e-8) with zero drops and zero stall fallbacks.
+- Captures SHA-256 of the mid-logo presenter surface (64x36 RGBA, frame 480)
+  per localization and asserts the EN/JP/SC hashes are pairwise distinct, so
+  each localization's decoded pixels (not just its catalog key) reach the
+  presenter.
+- New evidence: `reports/evidence/fix05/agent26/round2/README.txt`,
+  `round2/dg_boot_logo_av_integration_tests_localized_jitter.log`,
+  `round2/ctest_all_206.log`.
+
+### Round 2 verification
+
+Original localized files (from `C:\dgps4-cache\original`, extracted to
+`work/fix05_media/originals`, never committed):
+`T_PRERENDER_OP_EN.mp4` 83,715,183 B sha256 `3fa30081...`,
+`T_PRERENDER_OP_JP.mp4` 83,685,215 B sha256
+`d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57`,
+`T_PRERENDER_OP_SC.mp4` 53,918,832 B sha256
+`a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a`
+(all 1920x1080 24 fps 973 frames 40.541667 s AAC-LC 48 kHz stereo; manifest
+indices 68/69/70 copy actions). Agent-33's independent FFmpeg reference gives
+identical PCM sha `4a828b2f...` for all three, matching the identical FDK PCM
+sha `ca3949c3...` observed for EN/JP/SC.
+
+`dg_boot_logo_av_integration_tests` run (same env/build as round 1):
+
+```
+[test] real original boot logo EN ...              boot_language=en   uri=Movie/Logo/T_PRERENDER_OP_EN.mp4
+  logo[EN]: 973 presented / 0 dropped, audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=1.01608e-12, ends=1
+  logo[EN] audio: content_frames=1946000 silence_frames=400 grains=9732 full=9729 partial=1 starved=2 paused=0 ref_pcm_sha256=ca3949c3...
+  logo[EN] surface: mid_frame=480 mid_media_time=20 mid_nonblack=2304/2304 mid_surface_sha256=9df956f5f9d55c93ef76d5381e54bae13b8b6dca55c58470ec263da454692acc final_nonblack=0/2304
+[test] real original boot logo JP ...              boot_language=ja   uri=Movie/Logo/T_PRERENDER_OP_JP.mp4
+  logo[JP]: 973 presented / 0 dropped, audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=1.01608e-12, ends=1
+  logo[JP] audio: content_frames=1946000 silence_frames=400 grains=9732 full=9729 partial=1 starved=2 paused=0 ref_pcm_sha256=ca3949c3...
+  logo[JP] surface: mid_frame=480 mid_media_time=20 mid_nonblack=2304/2304 mid_surface_sha256=cc0bcce3f1559dee84b8330ab4732db76c16dbd66ad9afd4dae32f486f170f0f final_nonblack=0/2304
+[test] real original boot logo SC ...              boot_language=zh-Hans uri=Movie/Logo/T_PRERENDER_OP_SC.mp4
+  logo[SC]: 973 presented / 0 dropped, audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=1.01608e-12, ends=1
+  logo[SC] audio: content_frames=1946000 silence_frames=400 grains=9732 full=9729 partial=1 starved=2 paused=0 ref_pcm_sha256=ca3949c3...
+  logo[SC] surface: mid_frame=480 mid_media_time=20 mid_nonblack=2304/2304 mid_surface_sha256=c0866ac2395fa43d8d2919d13c70cd62cdee1ac2114936ef6bce16fc4fd99428 final_nonblack=0/2304
+[test] real original boot logo EN-jitter ... [audio callback late every 5th tick]
+  logo[EN-jitter]: 973 presented / 0 dropped, audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=0.0166667, ends=1
+  logo[EN-jitter] audio: content_frames=1946000 silence_frames=400 grains=9732 full=9729 partial=1 starved=2 paused=0 ref_pcm_sha256=ca3949c3...
+  logo[EN-jitter] surface: mid_frame=480 mid_media_time=20.0167 mid_nonblack=2304/2304 mid_surface_sha256=9df956f5... final_nonblack=0/2304
+movie0: 26/26 presented, 0 dropped, PCM sha 6c723ebf...; replay 35 ticks, 28,000 frames bit-exact from offset 24,000
+movie_51: 42/42 presented, 0 dropped, wall_updates=105, audio_updates=0, clock_hw=0, reason=movie has no audio track
+dg_boot_logo_av_integration_tests: PASS checks=772
+```
+
+Elapsed 171.8 s standalone (four 973-frame OpenH264 decodes). Full root ctest
+with originals: **100% tests passed, 0 failed out of 206**, total 218.67 s
+(`dg_boot_logo_av_integration_tests` 218.63 s PASS,
+`dg_ps4_boot_logo_video_tests` 75.83 s PASS,
+`dg_ps4_boot_logo_present_tests` 76.16 s PASS,
+`dg_video_ps4_tests` 113.99 s PASS).
+
+Findings from round 2:
+
+- Localization selection works end-to-end: `ja` and `zh-Hans` resolve to the
+  JP/SC catalog keys and their original `movie_69`/`movie_70` files, and the
+  presenter surfaces at frame 480 are genuinely different
+  (`9df956f5...` / `cc0bcce3...` / `c0866ac2...`), so the localized logos are
+  not silently falling back to the EN movie.
+- All three localizations share the same AAC stream (identical FDK PCM
+  `ca3949c3...`), consistent with agent-33's FFmpeg PCM equality; the clock
+  and grain feeder behave identically across all three (2,433 ticks,
+  1,946,400 rendered frames, 1,946,000 content + 400 silence, 1 partial and 2
+  starved grains in the final tick).
+- The merged A/V path tolerates a late audio callback: scheduling the audio
+  render after the present tick every 5th tick yields a bounded 1/60 s drift
+  (0.0166667 s) and still 973/973 presented, 0 dropped, 0 stall fallbacks, all
+  ticks audio-driven. This is the closest host model of the asynchronous
+  `sceAudioOut` output thread scheduling on console.
+- Residual limits are unchanged: PS4 Orbis compile/link and on-console
+  GNM/AudioOut timing/audible sync remain console-PENDING (no toolchain or
+  hardware on this RDP).
