@@ -336,13 +336,8 @@ BustBartender T21/T26, BustPlayer T25 with LP remaining, BustPlayer T23 with LP
 path when `cheer_count % 3 != 0`, forcing the T13 main path after the third
 Cheer. p87 level runtime refreshes the Start-state `fam_alcohol_max`
 (L1R1 = 6) and `reroll_cost` (10) and records the `level_runtime` trace line;
-p86 removed the synthetic 100-coin victory hook and fix12 P03-C wires the
-recovered `IsFamOverkill`/`GetExcessAlcohol` evaluation into `Cheer`, so
-BustBartender uses the recovered CalcVictoryCoinReward with the turn-4 round
-state (base=800, coins=1600). fix12 agent-16 F3/F4 adds the decoded BustPlayer
-`CS_Battle_Lose` `RemainLife=1` argument and the `WB_CoinFlip` /
-`WB_CoinFlipResult` / `WaitDelay(2.0)` rows; agent-49 R2-1/R2-2 evaluates the
-decoded conditions (1089 script commands, 57 executions, 0 faults).
+p86 removed the synthetic 100-coin victory hook so BustBartender uses the
+recovered CalcVictoryCoinReward default (base=0, coins=0).
 
 Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
 
