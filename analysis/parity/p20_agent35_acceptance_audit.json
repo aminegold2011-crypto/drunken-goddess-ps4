@@ -31,7 +31,7 @@
       "sha256": "dc83305987ed8739735871c447b36ab99096d5367267cd0f8444309e6894675a"
     },
     "docs_keywords": {
-      "docs_bytes": 25145,
+      "docs_bytes": 25249,
       "keywords": {
         "audio_cues": {
           "found": [
@@ -125,29 +125,18 @@
     },
     "git": {
       "branch": "agent-10/help-fix12",
-      "head": "82528d87116c45a82166f508a9c70ec8c390d297",
+      "head": "25d5d2189dacc7457055d467ddb06083a7031ae5",
       "status_porcelain": [
         "M analysis/gameplay/r15_full_round_trace.txt",
-        " M analysis/parity/p20_agent21_reference_flow_evidence.json",
-        " M analysis/parity/p20_agent31_full_run_acceptance.json",
-        " M analysis/parity/p20_agent35_acceptance_audit.json",
-        " M analysis/parity/p20_agent35_verification.json",
-        " M analysis/parity/p20_agent9_host_integration.json",
-        " M analysis/parity/p20_full_playthrough.trace.jsonl",
-        " M analysis/parity/p20_trace_golden.json",
-        " M tests/gameplay/test_main_game_session_scenario.cpp",
-        " M tests/gameplay/test_story_event_bridge.cpp",
-        " M tests/gameplay/test_story_script_runner.cpp",
-        " M tests/parity/test_p20_agent21_reference_flow.py",
-        " M tests/parity/test_p20_agent47_scoring_flow_audit.py",
-        " M tests/playthrough/CMakeLists.txt",
-        " M tests/playthrough/test_playthrough.cpp",
-        " M tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
-        " M tests/ps4_app/test_runtime_engine.cpp",
-        " M tests/ps4_app/test_runtime_real_flow.cpp",
-        " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
-        " M tools/parity/p20_agent47_scoring_flow_audit.py",
-        "?? reports/evidence/fix12/agent-10/"
+        " M analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
+        " M docs/gameplay/session_controller.md",
+        " M docs/parity_playthrough.md",
+        "?? reports/evidence/fix12/agent-10/fix12_agent17_f2_award_reach.json",
+        "?? reports/evidence/fix12/agent-10/fix12_agent36_p16_corpus_anchors.json",
+        "?? reports/evidence/fix12/agent-10/fix12_agent57_event_id_audit.json",
+        "?? reports/evidence/fix12/agent-10/fix12_condition_default_probe.json",
+        "?? reports/evidence/fix12/agent-10/fix12_python_tests.txt",
+        "?? reports/evidence/fix12/agent-10/fix12_script_command_spec.json"
       ]
     },
     "golden_manifest": {
@@ -198,9 +187,9 @@
         "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
       },
       "docs": {
-        "bytes": 25145,
+        "bytes": 25249,
         "path": "docs/parity_playthrough.md",
-        "sha256": "1d3645337cd2a36a4d982e9aa2a5f7485c4e6b4306dd9bcf68fb875d7b6913f7"
+        "sha256": "fd90bf98a98e809304652c80527dcc4d754ee704a0be68c8f759463a8ca6e511"
       },
       "golden_manifest": {
         "bytes": 10278,
@@ -260,7 +249,7 @@
       "ok": true
     },
     "docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=25145 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=25249 (min 900)",
       "ok": true
     },
     "runner_source": {
@@ -476,7 +465,7 @@
       "ok": true
     },
     "deliverables.docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=25145 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=25249 (min 900)",
       "ok": true
     },
     "deliverables.reference_trace_and_golden": {

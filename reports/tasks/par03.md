@@ -549,3 +549,88 @@ Independent helper verification (full commands in each helper report on its bran
    `dg_playthrough`; then update this report's verdicts with the new candidate commit.
 6. **Console:** PS4 hardware/PKG verification and live-original capture remain PENDING; do not
    mark runtime/console parity PASS without console evidence.
+
+## Addendum (2027-01-01) - fix12 merged superset candidate (helper agent-10)
+
+Everything above records the owner's original verdicts on `a520f1f1` / `fa616d3c`.
+This addendum records a fresh re-run of the par03 verification matrix on the merged fix12
+superset tree delivered on helper branch `agent-10/help-fix12` (base commit `25d5d218`,
+merging `agent-57/help-fix12` R3 (a57+a13+a60+a18), `agent-20`, `agent-36`, `agent-5`,
+`agent-49`, `agent-46`, `agent-40`, `agent-23`, `agent-17`, `agent-48`, `agent-15`).
+All results are host/static evidence (original exe bytes/pseudocode + cooked data + host
+binaries); no PS4 console or live-original runtime capture exists.
+
+| Row | Verdict on merged superset `agent-10/help-fix12` (host/static) |
+|---|---|
+| P03-A | **PASS (host/static)**: `p07_validate.py --exe` OVERALL PASS - data hashes 5/5, vectors **476/476** (units=30), dossier 30/30 (resolved=18 partial=12 blocked=0), constants 111/111, exe sha256/size + image_base + fingerprints 88/88 + data_checks 14/14. |
+| P03-B | **FIXED (host/static) for F1-F8; runtime multiplicity BLOCKED**: all eight findings now have production code plus tests/trace rows (details below). The original-vs-port double-award multiplicity and retry-option extra bytes still require a live-original runtime capture (`B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`, `B_BUST_BRANCH`, `B_RETRY_OPTION_BYTES`). |
+| P03-C | **PASS (host/static)**: overkill bridge wired (6 `overkill` rows), LP residual reset `lp=0` (not 3), result UI decoded effects present; fresh r15 `full_round` = **597 entries / 153 ticks / hash `a6ce4727d645f155`** (seed 12345: 597 / 153 / `581e1b878bc2cfbb`), CLI fresh bytes byte-identical to committed `analysis/gameplay/r15_full_round_trace.txt` (37,533 B LF, sha256 `c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606`); fresh `dg_playthrough` = **769 records / 767 body / 106,311 B / sha256 `f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12`** (run1 == run2), `final_tick 2795`, `final_screen load`; p20 golden `analysis/parity/p20_trace_golden.json` sha256 `734a32b10917646555c58264f38dff470428b826bfcc93d9fa1b2fc94f206437`; p20 agent-47 audit **79/79 PASS**; agent-31 acceptance check pass; agent-35 acceptance audit verdict **PASS** (8 low/medium informational gaps); agent-9 host integration **10/10 PASS**; agent-21 reference flow **63/63 checks**, 817 records, deterministic, trace sha256 `f0c5b60007553506c10d9625bdb341284e18518f20c3feade9fabca0cb0fdcb5`. |
+| P03-D | **PASS (host/static)**: `par03_boundary_audit.py` on the superset harness -> vectors=171 checks=178 boundary **171/171 pass**, **defect_probes_fixed=7/7** (M1 1/1, M2 1/1, M3 1/1, M5 3/3, M6 1/1), open=0, verdict `BOUNDARY_PASS`. |
+| P03-E | **PASS (host/static)**: `par03_independent_exe_audit.py` -> **216/216 checks PASS** (17 candidate metadata, 93 cooked data, 4 defect anchor, 5 exe identity, 24 fresh data hash, 32 instruction anchor, 31 rodata, 10 source of truth); adapted agent-43 197-case exe differential -> **197/197 MATCH, 0 MISMATCH** (the 5 `return_value_mismatches` are the informational void-return RAX notes already documented by fix03, status MATCH). `fix03` `_finite` gate / M5 / M6 state is carried in `scoring_recovered.*` on this tree. |
+
+F1-F8 status on the superset tree (original par03 numbering, evidence in
+`reports/evidence/fix12/agent-10/` and the merged helper reports):
+
+1. **F1 BustBoth/T27 `CS_Battle_Draw`** - FIXED: `BustBothState` runs the decoded
+   `CS_Battle_Draw` coin flow (`plan_battle_coin_flow` + `apply_battle_result_script_commands`,
+   `AddCoinBattleWin` / `HideCoinUI` / restart) before `RestartMainGame -> Start`; covered by
+   `tests/gameplay/test_main_game_session_results.cpp` (lines 482, 2086-2122).
+2. **F2 BustBartender/T26 order + result semantics** - FIXED (host/static): a50/a20 polarity
+   `MarkFamWon=true -> CS_EVENT_010_00`, `false -> CS_Battle_Win`; a46/a30 T26 order and
+   `HideCoinUI` now calls the `WB_MainGame.OutCoinUI` widget function (not a widget hide);
+   a17 probe confirms single-award static (`single_award=CONFIRMED_STATIC`,
+   `polarity=CONFIRMED`, evidence `fix12_agent17_f2_award_reach.json`). Double-award runtime
+   multiplicity remains BLOCKED.
+3. **F3 BustPlayer/T23 async gating** - FIXED: `CS_EVENT_020_00` completion is awaited
+   (`OnCompleted`/`OnFailed`/`WaitNext`/`K2_EndAbility`) before GameOver, adding the async
+   rows and WaitDelay ticks (two-seed trace 597/153).
+4. **F4 BustPlayer T24/T25 args + async coin flip** - FIXED: coin flip is async
+   (`WaitDelay(2.0)` = 120 ticks, tick 26 -> 147), `CS_Battle_Lose` receives
+   `RemainLife=GetLP()` and other args through the decoded bridge; `restart_glass` and
+   `K2_EndAbility` rows appear in the trace.
+5. **F5 GameOver lifecycle** - FIXED: `WB_GameOver` / growth / status rows are gated on
+   `RunScriptAsync(CS_Battle_GameOver)` completion; 13 lifecycle rows (create, skip button,
+   gauge init/update, status-up item, xp, finish_update, choice UI) present in the p20 trace.
+6. **F6 retry-options** - FIXED for the traced/default path: `retry_open_level_options`
+   returns `From=NewGame?` (a22 policy + test), final trace line
+   `597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?`; untraced
+   extra branch bytes remain PARTIAL/BLOCKED (`B_RETRY_OPTION_BYTES`).
+7. **F7 endings / T29 / legacy hook duplicates** - FIXED: a60 F7 `Ending_01` path and legacy
+   GameOver hook de-duplication merged; parity harness rows and session tests pass.
+8. **F8 `MemoryScriptRunner` command execution** - FIXED: a49 R2-3 decoded EventScript event
+   bridge + a20 review: decoded commands execute with arguments (`script_executions=56`,
+   `script_commands_executed=974`, `script_faults=0`, `script_events_routed=333`,
+   `script_events_unrouted=0`; 16 distinct EventScripts dispatched).
+
+`MemoryProgressService::add_battle_xp` (agent-22 `be83b8a3`) is functionally equivalent to
+what is already in this tree's `src/gameplay/main_game_session.cpp:403` (recovered
+`rec::add_battle_xp` semantics), verified by the 197/197 exe differential and 476/476 p07
+vectors; no separate cherry-pick was required.
+
+Re-run evidence (helper agent-10, branch `agent-10/help-fix12`, 2027-01-01):
+- `cmake --build work\build_repo -j 4` rc=0; `ctest --test-dir work\build_repo --output-on-failure -j 4`
+  -> **100% tests passed, 0 tests failed out of 201** (`reports/evidence/fix12/agent-10/ctest_final_201.txt`).
+- `python tools\gameplay\p07_validate.py --exe` -> OVERALL PASS (`p07_validate_exe.txt`).
+- `python tools\parity\par03_boundary_audit.py --harness work\build_repo\bin\dg_p16_agent5_scoring_conformance.exe ...`
+  -> `BOUNDARY_PASS`, defect 7/7 fixed (`par03_boundary_audit.{json,txt}`).
+- `python tools\parity\par03_independent_exe_audit.py --exe <original> --candidate-root repo ...`
+  -> checks=216 passed=216 failed=0 verdict=PASS (`par03_independent_exe_audit.{json,txt}`).
+- `python -X utf8 reports\evidence\fix03\par03_probe43_fix03b.py` -> `MATCH 197`, 0 mismatch
+  (`adapted_probe_results_197.json`, `agent43_adapted_probe_stdout.txt`).
+- `python tools\parity\p20_agent47_scoring_flow_audit.py --trace analysis\parity\p20_full_playthrough.trace.jsonl`
+  -> 79/79 checks PASS.
+- `python tools\parity\fix12_condition_default_probe.py --exe <original>` -> 11/11 offline,
+  7/7 exe PASS (`fix12_condition_default_probe.json`).
+- `python tools\parity\fix12_script_command_spec.py --exe <original>` -> 81/81 script,
+  7/7 exe PASS (`fix12_script_command_spec.json`).
+- `python tools\parity\fix12_agent57_event_id_audit.py` -> 7/7 PASS
+  (`fix12_agent57_event_id_audit.json`); `fix12_agent36_p16_corpus_anchors.py --exe <original>`
+  -> pass (`fix12_agent36_p16_corpus_anchors.json`); `fix12_agent17_f2_award_reach.py` ->
+  CONFIRMED_STATIC (`fix12_agent17_f2_award_reach.json`).
+- `python -X utf8 -m unittest discover -s tests/parity -p "test_fix12*.py"` -> 78 tests OK
+  (`fix12_python_tests.txt`); `test_p20*.py` -> 150 tests OK (1 skipped);
+  `run_reference_flow.py` -> 63/63 checks, deterministic trace `f0c5b600...`.
+
+Console-PENDING / BLOCKED: PS4 hardware/PKG execution and a live-original runtime capture
+remain unavailable; runtime Blueprint/VM semantics, double-award multiplicity and untraced
+retry-option bytes stay BLOCKED (not PASS).
