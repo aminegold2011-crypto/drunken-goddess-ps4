@@ -1,0 +1,133 @@
+{
+  "schema": "tam08-helper-evidence-v1",
+  "task": "tam08",
+  "agent": 21,
+  "role": "helper",
+  "target": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs",
+  "branch": "agent-21/help-tam08",
+  "base_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "override": {
+    "path": "taming/tam08/helpers/agent-21/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs",
+    "bytes": 43776,
+    "lines": 1874,
+    "sha256": "187cd2604d618e09da4d84be67ef1ef8c3a54c405d7ff293fafe0fb9e893c507"
+  },
+  "before": {
+    "source": "C:\\taming\\combined\\LockerMiniGame\\ChangingRoomManager.cs",
+    "bytes": 183770,
+    "lines": 6486,
+    "sha256": "4c469033a5713f6dbcaa6c07fa4dc96c15e9e4c3fee72ed532236a5727739d04",
+    "errors": 422,
+    "errors_by_code": {
+      "CS0030": 161,
+      "CS0266": 78,
+      "CS0037": 71,
+      "CS0019": 54,
+      "CS0029": 30,
+      "CS0023": 14,
+      "CS1061": 12,
+      "CS0269": 2
+    },
+    "markers": {
+      "total": 825,
+      "il_comments": 517,
+      "note_decompiler_issue": 232,
+      "method_not_found": 76
+    },
+    "tree": {
+      "sources": 388,
+      "refs": 167,
+      "errors": 13968,
+      "files_with_errors": 139,
+      "files_zero_error": 249,
+      "files_zero_error_zero_markers": 226,
+      "per_file_errors_entry": "LockerMiniGame/ChangingRoomManager.cs = 422",
+      "per_file_markers_entry": "LockerMiniGame/ChangingRoomManager.cs = 825"
+    }
+  },
+  "after": {
+    "source": "C:\\taming\\work_21\\LockerMiniGame\\ChangingRoomManager.cs",
+    "bytes": 43776,
+    "lines": 1874,
+    "sha256": "187cd2604d618e09da4d84be67ef1ef8c3a54c405d7ff293fafe0fb9e893c507",
+    "errors": 0,
+    "markers": {
+      "total": 0,
+      "il_comments": 0,
+      "note_decompiler_issue": 0,
+      "method_not_found": 0
+    },
+    "tree": {
+      "sources": 388,
+      "refs": 167,
+      "errors": 13546,
+      "files_with_errors": 138,
+      "files_zero_error": 250,
+      "files_zero_error_zero_markers": 227,
+      "per_file_errors_entry": null,
+      "per_file_markers_entry": "LockerMiniGame/ChangingRoomManager.cs = 0"
+    }
+  },
+  "delta": {
+    "target_errors": -422,
+    "target_markers": -825,
+    "tree_errors": -422,
+    "files_with_errors": -1,
+    "files_zero_error": 1,
+    "files_zero_error_zero_markers": 1,
+    "other_files_changed_in_error_or_marker_counts": 0,
+    "regressions": 0,
+    "regression_check": "C:\\taming\\cmp_cur.py: normalized per-file error and marker maps (stripped tree prefix). Only diffs: error LockerMiniGame/ChangingRoomManager.cs 422->0; markers LockerMiniGame/ChangingRoomManager.cs 825->0; sum of per-file error diffs = -422 = tree error delta. No other file changed."
+  },
+  "compile": {
+    "tool": "C:\\taming\\tools\\compile_real.py (owner agent-16 harness copy)",
+    "python": "3.12.10",
+    "csc": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll",
+    "csc_version": "4.14.0-3.26064.1 (450493a9)",
+    "refs": "C:\\taming\\unityrefs\\refs2 (167 refs incl. real System.Runtime.CompilerServices.Unsafe.dll)",
+    "baseline_command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\work_21_base.log --json C:\\taming\\work_21_base.json",
+    "after_command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_21 --log C:\\taming\\work_21_cur.log --json C:\\taming\\work_21_cur.json",
+    "baseline_log": {
+      "path": "C:\\taming\\work_21_base.log",
+      "bytes": 2542740,
+      "lines": 15045,
+      "sha256": "286a3c675be63f315c41f4abeec37f319bd2919b0a64fde198f3d1a4f7c1d24c"
+    },
+    "after_log": {
+      "path": "C:\\taming\\work_21_cur.log",
+      "bytes": 2453884,
+      "lines": 14617,
+      "sha256": "3c54bf0c605f0937ca461584ac68269778f50502640ff53f79689febf45a69f9"
+    }
+  },
+  "provenance": {
+    "baseline_source": "C:\\taming\\combined\\LockerMiniGame\\ChangingRoomManager.cs (copied from taming harness provisioned by owner agent-16)",
+    "typed_il": {
+      "path": "C:\\taming\\refs_il\\ChangingRoomManager.il.txt",
+      "bytes": 619464,
+      "lines": 20030,
+      "sha256": "a470b455e68473ccf8fe3cf097de0f7565daf4fe5e2444dd5cc8749b15f0c972"
+    },
+    "ilspy_reference": {
+      "path": "C:\\taming\\refs_cs\\ChangingRoomManager.ilspy.cs",
+      "bytes": 179868,
+      "lines": 6500,
+      "sha256": "d6e901ba5d787707192c1e4a288b2e2ec0f8b8806ff4ec6b2e9962514f682a7f"
+    },
+    "original_assembly": {
+      "file": "Assembly-CSharp.dll",
+      "bytes": 3724800,
+      "lines": 39686,
+      "sha256": "2b28d3016b0c2fdfa91c6be8b4d6a93bd07c0222724f1fc929c0a7995c6c3f8d"
+    },
+    "prior_checkpoint_summary": "C:\\dgps4-a21\\.agent\\progress\\tam08_prev_session_summary.txt"
+  },
+  "evidence_files": [
+    "before_compile.json",
+    "after_compile.json",
+    "before_ChangingRoomManager_errors.log.txt",
+    "after_ChangingRoomManager_errors.log.txt",
+    "MANIFEST.json",
+    "NOTES.md"
+  ]
+}
