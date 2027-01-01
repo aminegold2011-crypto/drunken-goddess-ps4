@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-50",
   "branch": "agent-50/session-log",
-  "latest": "20270101T160655Z-sesd2e0a",
-  "updated_at": "2027-01-01T16:06:57Z",
+  "latest": "20270101T165753Z-sesd2df4",
+  "updated_at": "2027-01-01T16:57:56Z",
   "seasons": [
     {
       "id": "20261231T134051Z-sesd33ab",
@@ -340,6 +340,20 @@
       "json": "history/20270101T160655Z-sesd2e0a.json",
       "md_bytes": 624367,
       "json_bytes": 663476
+    },
+    {
+      "id": "20270101T165753Z-sesd2df4",
+      "archived_at": "2027-01-01T16:57:53Z",
+      "session_id": "ses_d2df45e29ffehB2os1hSHluI76",
+      "title": "tam20 cluster F error fixes",
+      "reason": "task_complete:tam20",
+      "run_id": "53163507561",
+      "session_updated": "2027-01-01T16:56:37Z",
+      "message_count": 224,
+      "md": "history/20270101T165753Z-sesd2df4.md",
+      "json": "history/20270101T165753Z-sesd2df4.json",
+      "md_bytes": 1086704,
+      "json_bytes": 1184030
     }
   ]
 }
