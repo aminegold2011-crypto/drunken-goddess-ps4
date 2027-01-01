@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-55",
   "branch": "agent-55/session-log",
-  "latest": "20270101T163614Z-sesd2e02",
-  "updated_at": "2027-01-01T16:36:17Z",
+  "latest": "20270101T164231Z-sesd2de1",
+  "updated_at": "2027-01-01T16:42:35Z",
   "seasons": [
     {
       "id": "20261231T134103Z-sesd33aa",
@@ -396,6 +396,20 @@
       "json": "history/20270101T163614Z-sesd2e02.json",
       "md_bytes": 1263078,
       "json_bytes": 1351130
+    },
+    {
+      "id": "20270101T164231Z-sesd2de1",
+      "archived_at": "2027-01-01T16:42:31Z",
+      "session_id": "ses_d2de16990ffejoy11F4zKFLg00",
+      "title": "Agent-55 tam22 recompile crash",
+      "reason": "free_limit_replace",
+      "run_id": "53157985141",
+      "session_updated": "2027-01-01T16:42:08Z",
+      "message_count": 15,
+      "md": "history/20270101T164231Z-sesd2de1.md",
+      "json": "history/20270101T164231Z-sesd2de1.json",
+      "md_bytes": 122908,
+      "json_bytes": 131316
     }
   ]
 }
