@@ -1,0 +1,59 @@
+{
+ "schema": "tam22-agent-44-manifest/1",
+ "task": "tam22",
+ "helper": "agent-44",
+ "branch": "agent-44/help-tam22",
+ "override": {
+  "unity_relpath": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs",
+  "canonical_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs",
+  "helper_drop_path": "taming/tam22/helpers/agent-44/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatTable.cs",
+  "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+  "bytes": 6266,
+  "lines": 276,
+  "baseline_sha256": "c62492e73cc0b639850993ff65540df7e209ab40f5ac20ce5fe9609d8f96afb7",
+  "baseline_bytes": 22756,
+  "baseline_lines": 760
+ },
+ "il_evidence": {
+  "assembly": "Assembly-CSharp.dll (Cpp2IL-recovered IL2CPP assembly, host-only, not committed)",
+  "assembly_sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9",
+  "assembly_bytes": 3726848,
+  "ilspycmd_version": "11.3.0.10298",
+  "il_dump": "C:\\dgps4-a44\\work\\tam22\\ChatTable.il",
+  "il_dump_bytes": 61794,
+  "method_rvas": {
+   "ChatTable::Next": "0x14ff24",
+   "ChatTable::CountNow": "0x150e04",
+   "ChatTable::State": "0x150f4c",
+   "ChatTable::.cctor": "0x15125c",
+   "ChatTable/<>c::<.cctor>b__9_0": "0x21fec8",
+   "ChatTable/<>c::<.cctor>b__9_1": "0x21ff4c",
+   "ChatTable/<>c__DisplayClass6_0::<Next>b__0": "0x21ffc0"
+  },
+  "sources": [
+   "raw388 baseline WRMY/Lobby/ChatTable.cs (Wave-3 merged baseline, sha256 c62492e73cc0b639850993ff65540df7e209ab40f5ac20ce5fe9609d8f96afb7)",
+   "C:\\taming\\ilspy_all\\WRMY.Lobby\\ChatTable.cs (ILSpy 11 decompile, 22,827 B)",
+   "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll IL dump (ilspycmd -il -t WRMY.Lobby.ChatTable)"
+  ]
+ },
+ "hypotheses": [
+  "Next: lifted IL splits Pick into several locals (loc1/loc68/loc69/loc81); unified into one Pick result as in the recovered C# structure. Empty-filter path returns result (default file/showCharacter, count=state.count).",
+  "Next: Cpp2IL null-check/branch artifacts (goto NRE return block) normalized to normal C# null guards/early returns; no behavior change on non-null PlayerData.",
+  "Next: lost indirect delegate invocation (`Indirect call: ... Func<PlayerData,bool>`) restored as chatEntry.When(playerData) guard matching the lifted null-check/branch pair.",
+  "Next: lifted List<T>.FindAll pattern with closure predicate `<Next>b__0` restored as inline lambda e => e.File != state.lastFile; lifted List<T> internals mapped to standard List<T> methods (Add/Clear/AddRange semantics).",
+  "Next: lifted weighted loop (`Method not found @18101C140` / `@1803F2F90`) restored as foreach over candidates with total-weight sum, Random.value*totalWeight, subtract weight, choose first roll<0, fallback last candidate.",
+  "State: lifted List<ChatState>.Enumerator/List.Add internals restored to foreach/List.Add; ChatState constructor explicit field assignments (-1/''/-1) preserved exactly.",
+  ".cctor: lifted compiler-generated <>c delegate-cache blocks normalized to direct lambdas; ChatEntry readonly ctor args restored as ('Dana', file) with identical field defaults/overrides. Entry 3 Chat/Dana/1 has no When predicate in lifted IL (no stfld ChatEntry::When) and is kept predicate-free.",
+  "When predicates: lifted null dereference artifact normalized to p != null guard; b__9_0 kept as currentChapter == 1 && !(affection < 10f) matching clt+ceq IL; b__9_1 kept as currentChapter - 1 == 0 matching sub+ceq IL."
+ ],
+ "il_loss_blocks": [],
+ "evidence_files": [
+  "compile_before.json",
+  "compile_after.json",
+  "verification.json",
+  "manifest.json",
+  "compile_run.txt",
+  "baseline_ChatTable_errors.txt",
+  "build_evidence.py"
+ ]
+}

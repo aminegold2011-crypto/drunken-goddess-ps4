@@ -1,0 +1,30 @@
+# tam22 agent-44 ChatTable Roslyn verification (fresh, 2027-01-01)
+
+## Command
+python C:\dgps4-a44\work\tam22\verify_agent44.py --name agent44_chattable --override "WRMY/Lobby/ChatTable.cs=C:\dgps4-a44\work\tam22\out\WRMY\Lobby\ChatTable.cs"
+
+## Fresh baseline compile (wave-3 baseline_w3, 388 sources, 271 refs)
+rc=1 sources=388 refs=271 errors=12849 files_with_errors=111 files_zero_error=277 files_zero_error_zero_markers=275 markers_total=23496
+ChatTable baseline: errors=76 markers=95
+
+## After override compile (388 sources, 271 refs)
+rc=1 sources=388 refs=271 errors=12773 files_with_errors=110 files_zero_error=278 files_zero_error_zero_markers=276 markers_total=23401
+TARGET WRMY/Lobby/ChatTable.cs err 76 -> 0 mk 95 -> 0 clean=True
+regressions=0 improvements=0 hard_markers=0 all_clean=True
+
+## Conservation
+errors: 12849 -> 12773 (delta -76, target delta -76)
+markers: 23496 -> 23401 (delta -95, target delta -95)
+other 387 .cs files byte-identical: True
+
+## Baseline ChatTable error-code histogram
+CS0019: 2
+CS0023: 2
+CS0029: 3
+CS0030: 28
+CS0191: 8
+CS0266: 4
+CS1061: 27
+CS1661: 1
+CS1678: 1
+
