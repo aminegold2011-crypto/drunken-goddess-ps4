@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-52",
   "branch": "agent-52/session-log",
-  "latest": "20270101T002722Z-sesd3183",
-  "updated_at": "2027-01-01T00:27:23Z",
+  "latest": "20270101T015123Z-sesd3146",
+  "updated_at": "2027-01-01T01:51:24Z",
   "seasons": [
     {
       "id": "20261231T134242Z-sesd33a9",
@@ -32,6 +32,20 @@
       "json": "history/20270101T002722Z-sesd3183.json",
       "md_bytes": 2677145,
       "json_bytes": 2834355
+    },
+    {
+      "id": "20270101T015123Z-sesd3146",
+      "archived_at": "2027-01-01T01:51:23Z",
+      "session_id": "ses_d31460d35ffegGccKE5Oku6s7o",
+      "title": "p16 conformance and DG crash",
+      "reason": "free_limit_replace",
+      "run_id": "53062172088",
+      "session_updated": "2027-01-01T01:51:16Z",
+      "message_count": 289,
+      "md": "history/20270101T015123Z-sesd3146.md",
+      "json": "history/20270101T015123Z-sesd3146.json",
+      "md_bytes": 2731841,
+      "json_bytes": 2883224
     }
   ]
 }
