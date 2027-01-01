@@ -1,0 +1,166 @@
+{
+  "schema": "dgps4.p93.agent44.runtime-entry-verification.v1",
+  "agent": "agent-44",
+  "task": "p93",
+  "generated_utc": "2027-01-01T00:39:55Z",
+  "inputs": {
+    "uroot": null,
+    "stage": null,
+    "elf": null,
+    "repo": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p20tree",
+    "report": null,
+    "build_info": null,
+    "pkg": null,
+    "expect_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "expect_elf_bytes": 8561560
+  },
+  "p20": {
+    "analysis/parity/p20_full_playthrough.trace.jsonl": {
+      "bytes": 99102,
+      "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+    },
+    "analysis/parity/p20_trace_golden.json": {
+      "bytes": 2595,
+      "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+    },
+    "analysis/parity/p20_av_cue_table.json": {
+      "bytes": 25213,
+      "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+    }
+  },
+  "checks": [
+    {
+      "group": "p20",
+      "id": "p20.p20_full_playthrough.trace.jsonl.bytes",
+      "ok": true,
+      "detail": "got=99102 want=99102"
+    },
+    {
+      "group": "p20",
+      "id": "p20.p20_full_playthrough.trace.jsonl.sha256",
+      "ok": true,
+      "detail": "got='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' want='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.p20_trace_golden.json.bytes",
+      "ok": true,
+      "detail": "got=2595 want=2595"
+    },
+    {
+      "group": "p20",
+      "id": "p20.p20_trace_golden.json.sha256",
+      "ok": true,
+      "detail": "got='48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76' want='48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.p20_av_cue_table.json.bytes",
+      "ok": true,
+      "detail": "got=25213 want=25213"
+    },
+    {
+      "group": "p20",
+      "id": "p20.p20_av_cue_table.json.sha256",
+      "ok": true,
+      "detail": "got='5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052' want='5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.schema",
+      "ok": true,
+      "detail": "got='dg-p20-trace-golden-v1' want='dg-p20-trace-golden-v1'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.trace_sha256",
+      "ok": true,
+      "detail": "got='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' want='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.trace_bytes",
+      "ok": true,
+      "detail": "got=99102 want=99102"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.records",
+      "ok": true,
+      "detail": "got=732 want=732"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.label",
+      "ok": true,
+      "detail": "got='p20.full_playthrough' want='p20.full_playthrough'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.source",
+      "ok": true,
+      "detail": "got='port' want='port'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.required_screens",
+      "ok": true,
+      "detail": "got=['boot', 'title', 'menu', 'bar_round', 'search', 'result', 'pause', 'settings', 'save', 'load'] want=['boot', 'title', 'menu', 'bar_round', 'search', 'result', 'pause', 'settings', 'save', 'load']"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.covered_screens",
+      "ok": true,
+      "detail": "got={'settings', 'pause', 'save', 'load', 'boot', 'bar_round', 'menu', 'title', 'search', 'result'} want={'settings', 'pause', 'save', 'load', 'boot', 'bar_round', 'menu', 'title', 'search', 'result'}"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.header_screens",
+      "ok": true,
+      "detail": "got={'settings', 'gameplay', 'pause', 'save', 'load', 'boot', 'bar_round', 'menu', 'video', 'title', 'search', 'result'} want={'settings', 'gameplay', 'pause', 'save', 'load', 'boot', 'bar_round', 'menu', 'video', 'title', 'search', 'result'}"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.record_counts",
+      "ok": true,
+      "detail": "got={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} want={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.tick_rate",
+      "ok": true,
+      "detail": "got=60 want=60"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.schema",
+      "ok": true,
+      "detail": "got='dg-p20-trace-golden-v1' want='dg-p20-trace-golden-v1'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.scenario",
+      "ok": true,
+      "detail": "got='p20.full_playthrough' want='p20.full_playthrough'"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.save_load_slots",
+      "ok": true,
+      "detail": "saves/loads/matches slots=[3, 3, 3]"
+    },
+    {
+      "group": "p20",
+      "id": "p20.golden.cue_categories",
+      "ok": true,
+      "detail": "got=['audio', 'event', 'input', 'save', 'ui', 'video'] want=['audio', 'event', 'input', 'save', 'ui', 'video']"
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0
+  },
+  "failed_checks": [],
+  "passed": true
+}
