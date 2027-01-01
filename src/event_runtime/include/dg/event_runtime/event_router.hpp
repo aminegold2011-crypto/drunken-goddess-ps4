@@ -220,7 +220,10 @@ class RuntimeAudioService final : public AudioService {
 
 // Presentation service that records every routed presentation-category event
 // and applies the decoded ShowEnding/HideEnding (BCS_ChobiCommand_ShowEnding
-// 0x144d86610 / HideEnding 0x144d7f010), fade_in/fade_out, and the 4 decoded
+// 0x144d86610 / HideEnding 0x144d7f010), fade_in/fade_out, the decoded
+// growth-widget commands (show_growth_screen 0x144d86f30 /
+// show_growth_screen_left_only +0x2e8 0x144d872c0 / show_level_up 0x144d890b0
+// -> RuntimeState.presentation.growth_widget), and the 4 decoded
 // BP_ChobiCommand_*_C command events (bp_addcoinbattlewin / bp_hidecoinui /
 // bp_showselectglassguide / bp_hideselectglassguide) to
 // RuntimeState.presentation.

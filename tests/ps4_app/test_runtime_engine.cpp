@@ -265,6 +265,36 @@ int main() {
   CHECK(status.gameplay_board_visibility_known);
   CHECK(status.gameplay_board_last_show_speed > 0.0);
   CHECK(status.gameplay_board_last_hide_speed > 0.0);
+  // fix12 helper agent-37: routed decoded growth-widget command state
+  // (ShowGrowthScreen 0x144d86f30 / ShowGrowthScreenLeftOnly 0x144d872c0 /
+  // ShowLevelUp 0x144d890b0). The full round executes CS_EVENT_010_00 which
+  // carries ShowLevelUp, so the fresh widget reports IsLevelUpOnly=true with
+  // no retry override/hide and resolves the default retry key.
+  CHECK(status.gameplay_show_level_up_commands >= 1);
+  CHECK_EQ(status.gameplay_growth_widget_commands,
+           status.gameplay_growth_screen_commands +
+               status.gameplay_growth_screen_left_only_commands +
+               status.gameplay_show_level_up_commands);
+  CHECK_STR(status.gameplay_growth_widget_command,
+            std::string("ShowLevelUp"));
+  CHECK(status.gameplay_growth_widget_is_level_up_only);
+  CHECK_STR(status.gameplay_growth_widget_retry_override_key, std::string(""));
+  CHECK(!status.gameplay_growth_widget_retry_hidden);
+  CHECK_STR(status.gameplay_growth_widget_retry_text_key,
+            std::string("SYS_05BTN_TTL_000"));
+  std::printf(
+      "runtime engine growth widget: commands=%d growth_screen=%d "
+      "left_only=%d show_level_up=%d last=%s level_up_only=%d "
+      "override='%s' hidden=%d resolved='%s'\n",
+      status.gameplay_growth_widget_commands,
+      status.gameplay_growth_screen_commands,
+      status.gameplay_growth_screen_left_only_commands,
+      status.gameplay_show_level_up_commands,
+      status.gameplay_growth_widget_command.c_str(),
+      status.gameplay_growth_widget_is_level_up_only ? 1 : 0,
+      status.gameplay_growth_widget_retry_override_key.c_str(),
+      status.gameplay_growth_widget_retry_hidden ? 1 : 0,
+      status.gameplay_growth_widget_retry_text_key.c_str());
   std::printf(
       "runtime engine board state: tilt_cmds=%d baseline_saves=%d "
       "reset_cmds=%d restored=%d noops=%d baseline_saved=%d tilted=%d "

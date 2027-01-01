@@ -152,6 +152,22 @@ struct RuntimeEngineStatus {
   bool gameplay_board_visible = false;
   double gameplay_board_last_show_speed = 0.0;
   double gameplay_board_last_hide_speed = 0.0;
+  // fix12 helper agent-37: decoded growth-widget command state applied from
+  // routed show_growth_screen / show_growth_screen_left_only / show_level_up
+  // events (RuntimeState.presentation.growth_widget). Each decoded command
+  // creates a fresh WB_GameOver_C (CreateWidget 0x143dc77f0), so
+  // is_level_up_only / retry override / hide never inherit from a previous
+  // command; retry_text_key is ResolveRetryButtonText 0x144e65ec0 applied to
+  // the latest widget (hidden -> "", override -> override, else default key).
+  int gameplay_growth_widget_commands = 0;
+  int gameplay_growth_screen_commands = 0;
+  int gameplay_growth_screen_left_only_commands = 0;
+  int gameplay_show_level_up_commands = 0;
+  bool gameplay_growth_widget_is_level_up_only = false;
+  std::string gameplay_growth_widget_command = "None";
+  std::string gameplay_growth_widget_retry_override_key;
+  bool gameplay_growth_widget_retry_hidden = false;
+  std::string gameplay_growth_widget_retry_text_key = "SYS_05BTN_TTL_000";
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;
