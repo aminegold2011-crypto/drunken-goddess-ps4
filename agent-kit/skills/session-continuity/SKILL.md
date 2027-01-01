@@ -23,7 +23,16 @@ stop/cancel and record status, then reply. See the `user-instructions-first`
 skill. Explicit user instructions override this skill's auto-resume trigger.
 
 OpenCode sessions start with fresh context. Persistent memory lives in
-`/var/jb/var/mobile/.local/share/opencode/files/memory/`.
+`/var/jb/var/mobile/.local/share/opencode/files/memory/` on the phone. On RDP
+agents the share folder is synced into the repo at `repo\agent-kit\files\` and
+copied fresh into `%USERPROFILE%\.local\share\opencode\files\memory\` (a real
+local copy, not restored across replacement RDPs — re-provisioned from the repo;
+keep durable progress in `repo\` and `.agent\progress\`), and the previous-session
+transcripts (all previous seasons) are fetched externally to
+`.agent\session-log\latest.md` + `.json` and `.agent\session-log\history\`; every season is saved in the repo at
+`seasons/agent-<N>/history/<season-id>.md` + `.json` with `history/index.json` and `latest.md` on branch
+`agent-<N>/session-log` (previous seasons are preserved, never overwritten). List/read previous seasons with
+`python bin\session_archive.py list --agent <N>` and `python bin\session_archive.py read --agent <N> --season <id|latest>`.
 
 ## 🔴 FIRST ACTION — big/long task gets its own taskN.txt; small tasks skip progress files; continuations keep the active one (also see the task-progress skill)
 

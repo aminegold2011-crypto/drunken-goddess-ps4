@@ -20,9 +20,9 @@ import time
 
 PROJECT = "aminegold2011-crypto/drunken-goddess-ps4"
 TOKENS = {
-    "canonical": pathlib.Path("/var/jb/var/mobile/deepseek/aminegold2011-crypto.token"),
-    "fleet1": pathlib.Path("/var/jb/var/mobile/deepseek/aminegold202-crypto.token"),
-    "fleet2": pathlib.Path("/var/jb/var/mobile/deepseek/aminegold1970-bot.token"),
+    "canonical": pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold2011-crypto.token"),
+    "fleet1": pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold202-crypto.token"),
+    "fleet2": pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold1970-bot.token"),
 }
 REPOS = {
     "fleet1": ("aminegold202-crypto/drunken-goddess-ps4-fleet1", range(1, 21)),

@@ -36,7 +36,7 @@ function Write-Log {
   } catch {}
 }
 
-Write-Log "Configuring Windows RDP for $agentName (Tailscale access only; provider egress via Tailscale proxy)..."
+Write-Log "Configuring Windows RDP for $agentName (Tailscale access only; direct provider egress)..."
 
 # Defensive user ensure (setup-rdp-user.ps1 normally ran earlier in the workflow).
 $securePass = ConvertTo-SecureString $rdpPass -AsPlainText -Force
@@ -535,6 +535,7 @@ $start = Get-Date
 $lastLog = Get-Date
 $lastAddressPrint = Get-Date
 $lastShutdownLook = Get-Date
+$shutdownGraceLoggedFor = ""
 
 try {
   while ($true) {
@@ -545,12 +546,27 @@ try {
       $lastShutdownLook = $now
       if (Test-Path -LiteralPath $shutdownRequestPath) {
         $reason = ""
+        $notBefore = $null
+        $notBeforeText = ""
         try {
           $sr = Get-Content -Raw -LiteralPath $shutdownRequestPath -ErrorAction Stop | ConvertFrom-Json
           $reason = [string]$sr.reason
+          if ($sr.PSObject.Properties["notBefore"] -and $sr.notBefore) {
+            $notBeforeText = [string]$sr.notBefore
+            $notBefore = [datetime]::Parse($notBeforeText).ToUniversalTime()
+          }
         } catch {}
-        Write-Log "$($now.ToString('o')) Shutdown requested ($reason); ending workflow run for replacement."
-        break
+        $nowUtc = $now.ToUniversalTime()
+        if ($notBefore -and $nowUtc -lt $notBefore) {
+          if ($shutdownGraceLoggedFor -ne $notBeforeText) {
+            $shutdownGraceLoggedFor = $notBeforeText
+            $remain = [int][math]::Ceiling(($notBefore - $nowUtc).TotalSeconds)
+            Write-Log "$($now.ToString('o')) Shutdown requested ($reason) with grace: keeping RDP alive $($remain)s until $($notBeforeText) UTC."
+          }
+        } else {
+          Write-Log "$($now.ToString('o')) Shutdown requested ($reason); ending workflow run for replacement."
+          break
+        }
       }
     }
 
