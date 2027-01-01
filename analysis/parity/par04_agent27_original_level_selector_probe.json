@@ -1,0 +1,1020 @@
+{
+  "schema": "dgps4.parity.par04_original_level_selector_probe/1",
+  "task": "par04",
+  "agent": 27,
+  "rows": [
+    "P04-E",
+    "P04-A"
+  ],
+  "candidate_head": "a520f1f10b4615923f5560f90e2937974afea171",
+  "exe": {
+    "name": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "expected_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "addresses": {
+    "cdo_ctor_va": "0x144de6880",
+    "selector_va": "0x144df35a0",
+    "selector_random_loop_va": "0x144df3ad0",
+    "selector_pair_cost_va": "0x144df3bea",
+    "weighted_pick_va": "0x144df3e30",
+    "compat_predicate_va": "0x144ded3f0",
+    "compat_set_builder_va": "0x144dcdc30",
+    "single_change_cost_va": "0x144df0840"
+  },
+  "cdo_constructor": {
+    "va": "0x144de6880",
+    "zero_ebp_va": "0x144de689b",
+    "writes": [
+      {
+        "va": "0x144de689d",
+        "offset": "0x28",
+        "value": 1,
+        "source": "imm",
+        "text": "mov dword ptr [rbx + 0x28], 1"
+      },
+      {
+        "va": "0x144de68a8",
+        "offset": "0x50",
+        "value": 10,
+        "source": "imm",
+        "text": "mov dword ptr [rbx + 0x50], 0xa"
+      },
+      {
+        "va": "0x144de68b6",
+        "offset": "0x54",
+        "value": 2,
+        "source": "imm",
+        "text": "mov dword ptr [rbx + 0x54], 2"
+      },
+      {
+        "va": "0x144de68bd",
+        "offset": "0x58",
+        "value": 3,
+        "source": "imm",
+        "text": "mov dword ptr [rbx + 0x58], 3"
+      },
+      {
+        "va": "0x144de6918",
+        "offset": "0xa8",
+        "value": 0,
+        "source": "zero_reg:ebp",
+        "text": "mov dword ptr [rbx + 0xa8], ebp"
+      },
+      {
+        "va": "0x144de693a",
+        "offset": "0x5c",
+        "value": 80,
+        "source": "imm",
+        "text": "mov dword ptr [rbx + 0x5c], 0x50"
+      },
+      {
+        "va": "0x144de69b6",
+        "offset": "0x148",
+        "value": 0,
+        "source": "zero_reg:ebp",
+        "text": "mov dword ptr [rbx + 0x148], ebp"
+      },
+      {
+        "va": "0x144de69bc",
+        "offset": "0x14c",
+        "value": 70,
+        "source": "imm",
+        "text": "mov dword ptr [rbx + 0x14c], 0x46"
+      },
+      {
+        "va": "0x144de6a09",
+        "offset": "0x48",
+        "value": 0,
+        "source": "zero_reg:edx",
+        "text": "mov dword ptr [rbx + 0x48], edx"
+      },
+      {
+        "va": "0x144de6a4e",
+        "offset": "0x48",
+        "value": 0,
+        "source": "zero_reg:ecx",
+        "text": "mov dword ptr [rbx + 0x48], ecx"
+      }
+    ],
+    "defaults": {
+      "LevelIndex": {
+        "offset": "0x28",
+        "value": 1,
+        "va": "0x144de689d",
+        "text": "mov dword ptr [rbx + 0x28], 1"
+      },
+      "RerollCostBase": {
+        "offset": "0x50",
+        "value": 10,
+        "va": "0x144de68a8",
+        "text": "mov dword ptr [rbx + 0x50], 0xa"
+      },
+      "FamSkillComboBaseChance": {
+        "offset": "0x148",
+        "value": 0,
+        "va": "0x144de69b6",
+        "text": "mov dword ptr [rbx + 0x148], ebp"
+      },
+      "RandomFamSkillPairCostPercent": {
+        "offset": "0x14c",
+        "value": 70,
+        "va": "0x144de69bc",
+        "text": "mov dword ptr [rbx + 0x14c], 0x46"
+      }
+    },
+    "ok": true,
+    "interpretation": "BCS_GameLevelDataAsset CDO defaults: LevelIndex(+0x28)=1, RerollCostBase(+0x50)=10, FamSkillComboBaseChance(+0x148)=0.0f, RandomFamSkillPairCostPercent(+0x14c)=70 (0x46)"
+  },
+  "property_offsets": {
+    "fields": {
+      "RandomFamSkillPairCostPercent": {
+        "expected_offset": 332,
+        "string_occurrences": 1,
+        "property_name_pointer_hits": [
+          {
+            "string_va": "0x1478f13a0",
+            "name_ptr_va": "0x1478f04e8",
+            "offset_field_va": "0x1478f051a",
+            "offset_internal": 332
+          }
+        ],
+        "matched_hit": {
+          "string_va": "0x1478f13a0",
+          "name_ptr_va": "0x1478f04e8",
+          "offset_field_va": "0x1478f051a",
+          "offset_internal": 332
+        },
+        "ok": true
+      },
+      "FamSkillComboBaseChance": {
+        "expected_offset": 328,
+        "string_occurrences": 1,
+        "property_name_pointer_hits": [
+          {
+            "string_va": "0x1478f1340",
+            "name_ptr_va": "0x1478f04b0",
+            "offset_field_va": "0x1478f04e2",
+            "offset_internal": 328
+          }
+        ],
+        "matched_hit": {
+          "string_va": "0x1478f1340",
+          "name_ptr_va": "0x1478f04b0",
+          "offset_field_va": "0x1478f04e2",
+          "offset_internal": 328
+        },
+        "ok": true
+      },
+      "RerollCostBase": {
+        "expected_offset": 80,
+        "string_occurrences": 2,
+        "property_name_pointer_hits": [
+          {
+            "string_va": "0x1478f0b70",
+            "name_ptr_va": "0x1478efd88",
+            "offset_field_va": "0x1478efdba",
+            "offset_internal": 80
+          }
+        ],
+        "matched_hit": {
+          "string_va": "0x1478f0b70",
+          "name_ptr_va": "0x1478efd88",
+          "offset_field_va": "0x1478efdba",
+          "offset_internal": 80
+        },
+        "ok": true
+      },
+      "LevelIndex": {
+        "expected_offset": 40,
+        "string_occurrences": 3,
+        "property_name_pointer_hits": [
+          {
+            "string_va": "0x1471058f0",
+            "name_ptr_va": "0x1471050d0",
+            "offset_field_va": "0x147105102",
+            "offset_internal": 248
+          },
+          {
+            "string_va": "0x1471058f0",
+            "name_ptr_va": "0x1478efc48",
+            "offset_field_va": "0x1478efc7a",
+            "offset_internal": 40
+          }
+        ],
+        "matched_hit": {
+          "string_va": "0x1471058f0",
+          "name_ptr_va": "0x1478efc48",
+          "offset_field_va": "0x1478efc7a",
+          "offset_internal": 40
+        },
+        "ok": true
+      }
+    },
+    "ok": true,
+    "note": "FProperty record: pointer to the name string at record+0 (as located by the VA reference); Offset_Internal dword read at name_ptr_va+0x32"
+  },
+  "selector": {
+    "function_va": "0x144df35a0",
+    "instruction_count_scanned": 579,
+    "calls": [
+      {
+        "va": "0x144df36fc",
+        "target": "qword ptr [rip + 0x1aff20e]"
+      },
+      {
+        "va": "0x144df3759",
+        "target": "0x14113f360"
+      },
+      {
+        "va": "0x144df379b",
+        "target": "0x144df2960"
+      },
+      {
+        "va": "0x144df37bd",
+        "target": "0x144de6360"
+      },
+      {
+        "va": "0x144df37d2",
+        "target": "0x144dcda50"
+      },
+      {
+        "va": "0x144df3803",
+        "target": "0x144df2960"
+      },
+      {
+        "va": "0x144df3836",
+        "target": "0x144de6360"
+      },
+      {
+        "va": "0x144df384c",
+        "target": "0x144dcda50"
+      },
+      {
+        "va": "0x144df3866",
+        "target": "0x144de6270"
+      },
+      {
+        "va": "0x144df387c",
+        "target": "0x144de6270"
+      },
+      {
+        "va": "0x144df388e",
+        "target": "0x144de6230"
+      },
+      {
+        "va": "0x144df38dd",
+        "target": "0x14113f360"
+      },
+      {
+        "va": "0x144df39d1",
+        "target": "qword ptr [rip + 0x1afef39]"
+      },
+      {
+        "va": "0x144df3a0f",
+        "target": "qword ptr [rip + 0x1aff413]"
+      },
+      {
+        "va": "0x144df3ada",
+        "target": "0x144df3e30"
+      },
+      {
+        "va": "0x144df3aec",
+        "target": "0x144df3e30"
+      },
+      {
+        "va": "0x144df3afa",
+        "target": "0x144ded3f0"
+      },
+      {
+        "va": "0x144df3b41",
+        "target": "0x1467d653b"
+      },
+      {
+        "va": "0x144df3b6c",
+        "target": "0x14113fd70"
+      },
+      {
+        "va": "0x144df3bd4",
+        "target": "0x1411c4430"
+      },
+      {
+        "va": "0x144df3bfb",
+        "target": "0x144df0840"
+      },
+      {
+        "va": "0x144df3c08",
+        "target": "0x144df0840"
+      },
+      {
+        "va": "0x144df3d6e",
+        "target": "qword ptr [rip + 0x1aff0b4]"
+      },
+      {
+        "va": "0x144df3e02",
+        "target": "0x141ea8830"
+      }
+    ],
+    "random_pair_loop": {
+      "start_va": "0x144df3ad0",
+      "attempt_bound": "cmp ebx, 0x20",
+      "loop_jump": "jl 0x144df3ad0",
+      "jne_to_pair_cost": "jne 0x144df3bea",
+      "calls_per_attempt": [
+        "0x144df3e30",
+        "0x144df3e30",
+        "0x144ded3f0"
+      ],
+      "weighted_pick_va": "0x144df3e30",
+      "predicate_va": "0x144ded3f0",
+      "instructions": [
+        "mov rdx, qword ptr [rbp + 0x57]",
+        "mov r8, r15",
+        "mov rcx, r12",
+        "call 0x144df3e30",
+        "mov rdx, qword ptr [rbp + 0x57]",
+        "mov r8, r15",
+        "mov rcx, r12",
+        "mov rsi, rax",
+        "call 0x144df3e30",
+        "mov rdx, rax",
+        "mov rcx, rsi",
+        "mov r14, rax",
+        "call 0x144ded3f0",
+        "test al, al",
+        "jne 0x144df3bea",
+        "inc ebx",
+        "cmp ebx, 0x20",
+        "jl 0x144df3ad0",
+        "cmp byte ptr [rbp + 0x5f], r13b"
+      ]
+    },
+    "zero_reg_r13_va": "0x144df3956",
+    "random_pair_cost": {
+      "start_va": "0x144df3bea",
+      "percent_read": {
+        "va": "0x144df3bf4",
+        "text": "mov edi, dword ptr [r15 + 0x14c]"
+      },
+      "percent_offset": "0x14c",
+      "single_change_cost_calls": [
+        "0x144df3bfb",
+        "0x144df3c08"
+      ],
+      "single_change_cost_va": "0x144df0840",
+      "negative_cost_clamp_zero": true,
+      "truncating_convert": true,
+      "min_with_int32_max": true,
+      "scale_0_01": {
+        "va": "0x146952d78",
+        "bits": "0x3f847ae147ae147b",
+        "double": 0.01
+      },
+      "int32_max_double": {
+        "va": "0x14695a190",
+        "bits": "0x41dfffffffc00000",
+        "double": 2147483647.0
+      },
+      "instructions": [
+        {
+          "va": "0x144df3bea",
+          "text": "mov r15, qword ptr [rbp + 0x2f]"
+        },
+        {
+          "va": "0x144df3bee",
+          "text": "mov rdx, r14"
+        },
+        {
+          "va": "0x144df3bf1",
+          "text": "mov rcx, r15"
+        },
+        {
+          "va": "0x144df3bf4",
+          "text": "mov edi, dword ptr [r15 + 0x14c]"
+        },
+        {
+          "va": "0x144df3bfb",
+          "text": "call 0x144df0840"
+        },
+        {
+          "va": "0x144df3c00",
+          "text": "mov rdx, rsi"
+        },
+        {
+          "va": "0x144df3c03",
+          "text": "mov rcx, r15"
+        },
+        {
+          "va": "0x144df3c06",
+          "text": "mov ebx, eax"
+        },
+        {
+          "va": "0x144df3c08",
+          "text": "call 0x144df0840"
+        },
+        {
+          "va": "0x144df3c0d",
+          "text": "mov r9, qword ptr [rsp + 0x30]"
+        },
+        {
+          "va": "0x144df3c12",
+          "text": "test ebx, ebx"
+        },
+        {
+          "va": "0x144df3c14",
+          "text": "cmovs ebx, r13d"
+        },
+        {
+          "va": "0x144df3c18",
+          "text": "test eax, eax"
+        },
+        {
+          "va": "0x144df3c1a",
+          "text": "cmovs eax, r13d"
+        },
+        {
+          "va": "0x144df3c1e",
+          "text": "test edi, edi"
+        },
+        {
+          "va": "0x144df3c20",
+          "text": "movd xmm1, ebx"
+        },
+        {
+          "va": "0x144df3c24",
+          "text": "cmovs edi, r13d"
+        },
+        {
+          "va": "0x144df3c28",
+          "text": "cvtdq2pd xmm1, xmm1"
+        },
+        {
+          "va": "0x144df3c2c",
+          "text": "movd xmm0, eax"
+        },
+        {
+          "va": "0x144df3c30",
+          "text": "cvtdq2pd xmm0, xmm0"
+        },
+        {
+          "va": "0x144df3c34",
+          "text": "addsd xmm1, xmm0"
+        },
+        {
+          "va": "0x144df3c38",
+          "text": "movd xmm0, edi"
+        },
+        {
+          "va": "0x144df3c3c",
+          "text": "cvtdq2pd xmm0, xmm0"
+        },
+        {
+          "va": "0x144df3c40",
+          "text": "mulsd xmm1, xmm0"
+        },
+        {
+          "va": "0x144df3c44",
+          "text": "mulsd xmm1, qword ptr [rip + 0x1b5f12c]"
+        },
+        {
+          "va": "0x144df3c4c",
+          "text": "minsd xmm1, qword ptr [rip + 0x1b6653c]"
+        },
+        {
+          "va": "0x144df3c54",
+          "text": "cvttsd2si ecx, xmm1"
+        },
+        {
+          "va": "0x144df3c58",
+          "text": "test rsi, rsi"
+        },
+        {
+          "va": "0x144df3c5b",
+          "text": "je 0x144df3b82"
+        },
+        {
+          "va": "0x144df3c61",
+          "text": "mov rax, qword ptr [rbp + 0x67]"
+        },
+        {
+          "va": "0x144df3c65",
+          "text": "mov bl, 1"
+        },
+        {
+          "va": "0x144df3c67",
+          "text": "mov qword ptr [rax], rsi"
+        },
+        {
+          "va": "0x144df3c6a",
+          "text": "mov rax, qword ptr [rbp + 0x6f]"
+        },
+        {
+          "va": "0x144df3c6e",
+          "text": "mov qword ptr [rax], r14"
+        },
+        {
+          "va": "0x144df3c71",
+          "text": "mov rax, qword ptr [rbp + 0x77]"
+        },
+        {
+          "va": "0x144df3c75",
+          "text": "mov dword ptr [rax], ecx"
+        }
+      ],
+      "formula": "costA=GetSingleChangeCost(level,pickA); costB=GetSingleChangeCost(level,pickB); clamp negative costA/costB/pct to 0; cost=trunc(min((double(costA)+double(costB))*double(pct)*0.01, 2147483647.0)) with pct=dword[level+0x14c]"
+    },
+    "ok": true
+  },
+  "compat_predicate": {
+    "va": "0x144ded3f0",
+    "builder_calls": [
+      "0x144ded438",
+      "0x144ded445"
+    ],
+    "builder_va": "0x144dcdc30",
+    "calls": [
+      {
+        "va": "0x144ded438",
+        "target": "0x144dcdc30"
+      },
+      {
+        "va": "0x144ded445",
+        "target": "0x144dcdc30"
+      },
+      {
+        "va": "0x144ded5e7",
+        "target": "0x141149f80"
+      },
+      {
+        "va": "0x144ded60c",
+        "target": "0x1411c4430"
+      },
+      {
+        "va": "0x144ded621",
+        "target": "0x1411c4430"
+      },
+      {
+        "va": "0x144ded62d",
+        "target": "0x141188830"
+      }
+    ],
+    "head": [
+      "mov r11, rsp",
+      "push rbp",
+      "push rbx",
+      "lea rbp, [r11 - 0x38]",
+      "sub rsp, 0x128",
+      "mov rax, qword ptr [rip + 0x3a019f9]",
+      "xor rax, rsp",
+      "mov qword ptr [rbp + 0x10], rax",
+      "mov rbx, rdx",
+      "test rcx, rcx",
+      "je 0x144ded661",
+      "test rdx, rdx",
+      "je 0x144ded661",
+      "cmp rcx, rdx",
+      "je 0x144ded661",
+      "mov qword ptr [r11 + 0x18], rsi",
+      "lea rdx, [rbp - 0x40]",
+      "mov qword ptr [r11 - 0x18], rdi",
+      "call 0x144dcdc30",
+      "lea rdx, [rsp + 0x70]",
+      "mov rcx, rbx",
+      "call 0x144dcdc30",
+      "mov r11d, dword ptr [rbp - 0x68]",
+      "lea rax, [rbp - 0x80]"
+    ],
+    "null_or_equal_rejected": true,
+    "ok": true,
+    "interpretation": "RandomPairCompatibilityPredicate(itemA,itemB): false if either is null or itemA==itemB; builds two sets via 0x144dcdc30 and returns true iff the two sets intersect (non-empty overlap)"
+  },
+  "single_change_cost": {
+    "va": "0x144df0840",
+    "reads_fam_skill_items_ptr_0x138": true,
+    "reads_fam_skill_items_count_0x140": true,
+    "stride_0x38_imul": true,
+    "mentions_combo_offsets_0x150_0x158_0x68_0x60": false,
+    "match_path_tail": [
+      "mov ebx, dword ptr [rbx + 0x30]",
+      "jmp 0x144df08fb",
+      "mov rbx, qword ptr [rsp + 0x58]",
+      "mov eax, 0xffffffff",
+      "mov rsi, qword ptr [rsp + 0x60]",
+      "add rsp, 0x40",
+      "pop rdi",
+      "ret",
+      "int3",
+      "int3",
+      "int3",
+      "int3",
+      "int3"
+    ],
+    "instructions": [
+      {
+        "va": "0x144df0840",
+        "text": "mov r11, rsp"
+      },
+      {
+        "va": "0x144df0843",
+        "text": "mov qword ptr [r11 + 0x10], rbx"
+      },
+      {
+        "va": "0x144df0847",
+        "text": "mov qword ptr [r11 + 0x18], rsi"
+      },
+      {
+        "va": "0x144df084b",
+        "text": "push rdi"
+      },
+      {
+        "va": "0x144df084c",
+        "text": "sub rsp, 0x40"
+      },
+      {
+        "va": "0x144df0850",
+        "text": "mov rsi, rdx"
+      },
+      {
+        "va": "0x144df0853",
+        "text": "mov rdi, rcx"
+      },
+      {
+        "va": "0x144df0856",
+        "text": "test rcx, rcx"
+      },
+      {
+        "va": "0x144df0859",
+        "text": "je 0x144df0926"
+      },
+      {
+        "va": "0x144df085f",
+        "text": "test rdx, rdx"
+      },
+      {
+        "va": "0x144df0862",
+        "text": "je 0x144df0926"
+      },
+      {
+        "va": "0x144df0868",
+        "text": "xor eax, eax"
+      },
+      {
+        "va": "0x144df086a",
+        "text": "mov qword ptr [r11 + 8], rbp"
+      },
+      {
+        "va": "0x144df086e",
+        "text": "lea rcx, [r11 - 0x28]"
+      },
+      {
+        "va": "0x144df0872",
+        "text": "mov qword ptr [r11 - 0x28], rax"
+      },
+      {
+        "va": "0x144df0876",
+        "text": "mov qword ptr [r11 - 0x20], rax"
+      },
+      {
+        "va": "0x144df087a",
+        "text": "mov qword ptr [r11 - 0x18], rax"
+      },
+      {
+        "va": "0x144df087e",
+        "text": "mov qword ptr [r11 - 0x10], rax"
+      },
+      {
+        "va": "0x144df0882",
+        "text": "call 0x1414d3910"
+      },
+      {
+        "va": "0x144df0887",
+        "text": "mov rbx, qword ptr [rdi + 0x138]"
+      },
+      {
+        "va": "0x144df088e",
+        "text": "movsxd rax, dword ptr [rdi + 0x140]"
+      },
+      {
+        "va": "0x144df0895",
+        "text": "imul rbp, rax, 0x38"
+      },
+      {
+        "va": "0x144df0899",
+        "text": "add rbp, rbx"
+      },
+      {
+        "va": "0x144df089c",
+        "text": "cmp rbx, rbp"
+      },
+      {
+        "va": "0x144df089f",
+        "text": "je 0x144df08f6"
+      },
+      {
+        "va": "0x144df08a1",
+        "text": "lea rcx, [rbx + 8]"
+      },
+      {
+        "va": "0x144df08a5",
+        "text": "lea rdx, [rsp + 0x20]"
+      },
+      {
+        "va": "0x144df08aa",
+        "text": "call 0x1414c51d0"
+      },
+      {
+        "va": "0x144df08af",
+        "text": "test al, al"
+      },
+      {
+        "va": "0x144df08b1",
+        "text": "jne 0x144df0921"
+      },
+      {
+        "va": "0x144df08b3",
+        "text": "mov rcx, rbx"
+      },
+      {
+        "va": "0x144df08b6",
+        "text": "call 0x1414ae5b0"
+      },
+      {
+        "va": "0x144df08bb",
+        "text": "mov rdi, rax"
+      },
+      {
+        "va": "0x144df08be",
+        "text": "test rax, rax"
+      },
+      {
+        "va": "0x144df08c1",
+        "text": "je 0x144df08ed"
+      },
+      {
+        "va": "0x144df08c3",
+        "text": "xor ecx, ecx"
+      },
+      {
+        "va": "0x144df08c5",
+        "text": "call 0x144cfc2d0"
+      },
+      {
+        "va": "0x144df08ca",
+        "text": "mov rdx, qword ptr [rdi + 0x10]"
+      },
+      {
+        "va": "0x144df08ce",
+        "text": "lea r8, [rax + 0x30]"
+      },
+      {
+        "va": "0x144df08d2",
+        "text": "movsxd rax, dword ptr [rax + 0x38]"
+      },
+      {
+        "va": "0x144df08d6",
+        "text": "cmp eax, dword ptr [rdx + 0x38]"
+      },
+      {
+        "va": "0x144df08d9",
+        "text": "jg 0x144df08ed"
+      },
+      {
+        "va": "0x144df08db",
+        "text": "mov rcx, rax"
+      },
+      {
+        "va": "0x144df08de",
+        "text": "mov rax, qword ptr [rdx + 0x30]"
+      },
+      {
+        "va": "0x144df08e2",
+        "text": "cmp qword ptr [rax + rcx*8], r8"
+      },
+      {
+        "va": "0x144df08e6",
+        "text": "jne 0x144df08ed"
+      },
+      {
+        "va": "0x144df08e8",
+        "text": "cmp rdi, rsi"
+      },
+      {
+        "va": "0x144df08eb",
+        "text": "je 0x144df0921"
+      },
+      {
+        "va": "0x144df08ed",
+        "text": "add rbx, 0x38"
+      },
+      {
+        "va": "0x144df08f1",
+        "text": "cmp rbx, rbp"
+      },
+      {
+        "va": "0x144df08f4",
+        "text": "jne 0x144df08a1"
+      },
+      {
+        "va": "0x144df08f6",
+        "text": "mov ebx, 0xffffffff"
+      },
+      {
+        "va": "0x144df08fb",
+        "text": "mov rcx, qword ptr [rsp + 0x30]"
+      },
+      {
+        "va": "0x144df0900",
+        "text": "mov rbp, qword ptr [rsp + 0x50]"
+      },
+      {
+        "va": "0x144df0905",
+        "text": "test rcx, rcx"
+      },
+      {
+        "va": "0x144df0908",
+        "text": "je 0x144df090f"
+      }
+    ],
+    "ok": true,
+    "interpretation": "GetSingleChangeCost(level,item) iterates level.FamSkillItems (ptr +0x138, count +0x140, stride 0x38), matches the soft-object reference to item and returns item.ChangeCost (+0x30); -1 when level/item is null or no match. It does not read FamSkillCombos."
+  },
+  "candidate_port": {
+    "candidate_files": {
+      "runtime_h": {
+        "path": "src/gameplay/fam_skill_runtime.h",
+        "sha256": "309e3f65a1d7d22427feeb88dfe6bc4c125c38490a0d41c2bbc176599f902d51",
+        "bytes": 15177
+      },
+      "runtime_cpp": {
+        "path": "src/gameplay/fam_skill_runtime.cpp",
+        "sha256": "7250f83098609a5bb3d7a7050c66dbadef8b63c9b3e2a6b6441ff5e9bc6b2f3b",
+        "bytes": 28275
+      },
+      "runtime_data_inc": {
+        "path": "src/gameplay/fam_skill_runtime_data.inc",
+        "sha256": "5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65",
+        "bytes": 23692
+      },
+      "deck_levels_inc": {
+        "path": "src/gameplay/p16_agent12_fam_levels_data.inc",
+        "sha256": "86d398668d8e16f315eacfe1ced448d411098ba17f5668e3d37e4cd325cf3816",
+        "bytes": 6981
+      },
+      "dossier": {
+        "path": "analysis/gameplay/fam_runtime_recovered.json",
+        "sha256": "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8",
+        "bytes": 137106
+      },
+      "model_py": {
+        "path": "tools/gameplay/fam_runtime_model.py",
+        "sha256": "3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b",
+        "bytes": 21229
+      },
+      "gen_levels_py": {
+        "path": "tools/gameplay/gen_p16_agent12_fam_levels.py",
+        "sha256": "4fbc47ee6b71b67da48e74e1eff9dba33bf874cc0cc89a1d166f128805db66b8",
+        "bytes": 12926
+      },
+      "a1_verify_py": {
+        "path": "tools/gameplay/p87_agent1_state_contract_verify.py",
+        "sha256": "dfe8935fc64d4dcb0ff93028cac14491f3d932e914d0727524ec46711c477614",
+        "bytes": 126660
+      },
+      "a59_vectors": {
+        "path": "analysis/gameplay/p16_agent59_fam_edge_vectors.json",
+        "sha256": "6d00044a3e976758db32a272ee93757dc7fa9aa966fe5df86a17410e427a60c7",
+        "bytes": 138812
+      },
+      "session_h": {
+        "path": "src/gameplay/p16_agent12_fam_session.h",
+        "sha256": "85288194120dbbe9582d31e29f1d5c00c454f8bb3675412bf345d79d47ae534d",
+        "bytes": 6532
+      }
+    },
+    "findings": [
+      {
+        "id": "C1_selector_random_pair_branch",
+        "file": "src/gameplay/fam_skill_runtime.cpp",
+        "line_start": 755,
+        "line_end": 781,
+        "excerpt": "if (singles.size() < 2) {\n      return std::nullopt;\n    }\n    std::size_t picked_items[2] = {0, 0};\n    for (int pick_index = 0; pick_index < 2; ++pick_index) {\n      std::vector<float> single_weights;\n      single_weights.reserve(singles.size());\n      for (const SingleEntry& single : singles) {\n        single_weights.push_back(single.weight);\n      }\n      const int picked = weighted_pick_index(\n          single_weights, params.rand15_single + pick_index);\n      if (picked < 0) {\n        return std::nullopt;\n      }\n      picked_items[pick_index] =\n          singles[static_cast<std::size_t>(picked)].item_index;\n    }\n    if (picked_items[0] == picked_items[1]) {\n      return std::nullopt;\n    }\n    FamSelectorResult result;\n    result.item_id = items[picked_items[0]].id;\n    result.partner_id = items[picked_items[1]].id;\n    result.is_combo = true;\n    result.combo_cost = -1;\n    retu",
+        "has_32_attempt_loop": false,
+        "has_compatibility_predicate_call": false,
+        "returns_nullopt_when_picks_equal": true,
+        "sets_combo_cost_minus1": true,
+        "expected_from_original": "up to 32 attempts of (WeightedPick x2 then predicate 0x144ded3f0); on success cost=trunc(min((costA+costB)*pct*0.01, INT32_MAX)) with pct=[level+0x14c]; port instead draws 2 singles once, fails on equal picks, sets combo_cost=-1, and never consults random_fam_skill_pair_cost_percent",
+        "mismatch": true
+      },
+      {
+        "id": "C2_pair_percent_default_100",
+        "runtime_h_lines": [
+          358
+        ],
+        "runtime_data_inc_entries_100": 5,
+        "p16_agent12_levels_inc_entries_100": 5,
+        "dossier_entries_100": 5,
+        "dossier_selector_random_pair_note": "bRandomPair[+0x00] requires >=2 eligible singles; attempts up to 32 pair draws via 0x144df3e30 + compatibility 0x144ded3f0; cost=floor((costA+costB)*RandomFamSkillPairCostPercent[+0x14c]/100) clamped",
+        "expected_from_original": "RandomFamSkillPairCostPercent is absent from raw serialized data for all 5 levels (raw cooked JSON) and the original CDO default is 70 (ctor 0x144de6880 writes [rbx+0x14c]=0x46); port data, header default, dossier and generators assume 100",
+        "mismatch": true
+      },
+      {
+        "id": "C3_generator_model_a1_default_100",
+        "gen_levels_py_lines": [
+          145,
+          146
+        ],
+        "model_py_lines": [],
+        "a1_verify_lines": [
+          174,
+          178
+        ],
+        "expected_from_original": "default must be 70 to match CDO [level+0x14c]=0x46",
+        "mismatch": true
+      },
+      {
+        "id": "C4_a59_vectors_random_pair_expectation",
+        "random_pair_vectors": [
+          {
+            "id": "selector.random_pair_same_picks_falls_back_single",
+            "expect": {
+              "item_id": 1,
+              "partner_id": null,
+              "is_combo": false,
+              "combo_cost": -1
+            }
+          },
+          {
+            "id": "selector.random_pair_different_picks_combo",
+            "expect": {
+              "item_id": 1,
+              "partner_id": 2,
+              "is_combo": true,
+              "combo_cost": -1
+            }
+          },
+          {
+            "id": "selector.random_pair_three_items_boundary",
+            "expect": {
+              "item_id": 1,
+              "partner_id": 2,
+              "is_combo": true,
+              "combo_cost": -1
+            }
+          },
+          {
+            "id": "selector.random_pair_requires_two_singles",
+            "expect": {
+              "item_id": 1,
+              "partner_id": null,
+              "is_combo": false,
+              "combo_cost": -1
+            }
+          }
+        ],
+        "catalog_level2_random_pair_cost_percent": 100,
+        "vectors_json_random_pair_line_numbers": [
+          5114,
+          5173,
+          5232,
+          5291,
+          5350,
+          5409,
+          5488,
+          5496,
+          5573,
+          5581,
+          5658,
+          5666
+        ],
+        "expected_from_original": "random-pair combo cost must be computed from GetSingleChangeCost of the two picks and pct (default 70), not -1; the a59 edge vectors expect combo_cost=-1 for random-pair combos and expect random_pair_cost_percent=100, encoding the port simplification as the native expectation and masking the mismatch",
+        "mismatch": true
+      },
+      {
+        "id": "C5_session_header_defaults_100",
+        "lines": [
+          51,
+          75
+        ],
+        "expected_from_original": "default pair percent 70",
+        "mismatch": true
+      }
+    ],
+    "mismatch_count": 5
+  },
+  "checks": {
+    "exe_sha256_matches_original": true,
+    "cdo_ctor_defaults": true,
+    "property_offsets": true,
+    "selector_random_pair_flow_and_cost": true,
+    "predicate_set_overlap": true,
+    "single_change_cost_reads_items": true
+  },
+  "original_probe_ok": true,
+  "summary": {
+    "original_probe_checks": 6,
+    "original_probe_failed": 0,
+    "candidate_mismatch_findings": 5,
+    "verdict": "MISMATCH: original CDO default RandomFamSkillPairCostPercent=70 and native random-pair cost/predicate flow are not implemented in the port; port hard-codes 100 and combo_cost=-1"
+  }
+}
