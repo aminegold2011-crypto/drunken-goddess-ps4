@@ -1,0 +1,57 @@
+--- owner_agent-52_6b6a0518
++++ helper_agent-58_b80b41e3
+@@ -902,5 +902,5 @@
+ 			// Reconstructed from the recovered CIL for MeasureDetailPage.Bind (RVA
+-			// 0x18a0d0, lifted IL lines 6384-10166) plus the out-of-line blocks at
+-			// IL_266a-2c60 and the two compiler-generated <Bind>b__75_0/1 delegates.
+-			// Every operand that Cpp2IL dropped is marked HYPOTHESIS or BLOCKER inline.
++			// 0x184f5c, code size 0x2c9a, lifted IL lines 6384-10166; out-of-line
++			// blocks IL_265e-2c95) and the two compiler-generated <Bind>b__75_0/1
++			// delegates. Every operand Cpp2IL dropped is marked HYPOTHESIS or BLOCKER inline.
+ 			Transform detail = base.transform.Find("Detail");
+@@ -954,5 +954,6 @@
+ 			}
+-			// HYPOTHESIS: lifted IL_285e-0957 builds "Table/Head" + i.ToString() for
+-			// i = 0..2 (bound ldc.i4 3), checks the Transform for null, resolves
+-			// GetComponent<Text>() and assigns _head[i] only when that Text is not null.
++			// HYPOTHESIS: lifted IL_07df-0957 (landing pads IL_285e-2887) builds
++			// "Table/Head" + i.ToString() for i = 0..2 (bound ldc.i4 3), checks the
++			// Transform for null, resolves GetComponent<Text>() and assigns _head[i]
++			// only when that Text is not null.
+ 			for (int i = 0; i < 3; i++)
+@@ -970,8 +971,8 @@
+ 			}
+-			// HYPOTHESIS: lifted IL_0957-0a2b / IL_288c-28c1 iterates row 0..3
+-			// (bound ldc.i4 4) and col 0..2 (bound ldc.i4 3), builds
+-			// "Table/Row" + row.ToString() + "/Col" + col.ToString() and stores the
+-			// FindText result in _cells[row, col]. The store itself was lost to the
+-			// unresolved array-store helper at 0x1800043E0, so it is written as a
+-			// direct 2-D index assignment consistent with the loop bounds and the
++			// HYPOTHESIS: lifted IL_0957-0a26 (landing pads IL_288c-28c1) iterates row
++			// 0..3 (bound ldc.i4 4 at IL_0a12) and col 0..2 (bound ldc.i4 3 at
++			// IL_09df), builds "Table/Row" + row.ToString() + "/Col" + col.ToString()
++			// and stores the FindText result in _cells[row, col]. The array store at
++			// IL_09c3 was lost to the unresolved helper 0x1800043E0, so it is written
++			// as a direct 2-D index assignment consistent with the loop bounds and the
+ 			// ctor type Text[4, 3].
+@@ -1004,4 +1005,4 @@
+ 			array[9] = _cells[3, 2];
+-			// HYPOTHESIS: lifted IL_1cd5-1e72 / IL_2a4c loops i over array.Length, skips
+-			// null entries (UnityEngine.Object op_Inequality), reads
++			// HYPOTHESIS: lifted IL_1cd5-1e72 (landing pad IL_2a4c) loops i over
++			// array.Length, skips null entries (UnityEngine.Object op_Inequality), reads
+ 			// array[i].rectTransform.anchoredPosition and writes the text's base X into
+@@ -1019,3 +1020,3 @@
+ 			}
+-			// Markers block: lifted IL_1e77-2487 / IL_2a6d-2ba5 fully decoded. One
++			// Markers block: lifted IL_1e77-2487 (landing pads IL_2a6d-2ba5) fully decoded. One
+ 			// display class is created per part (0..PartIds.Length-1, i.e. 4 parts),
+@@ -1051,3 +1052,3 @@
+ 			}
+-			// Tail: lifted IL_248c-2c60 / IL_2bff-2c4a. PagePrev/PageNext/BackButton
++			// Tail: lifted IL_248c-265d with out-of-line pads through IL_2c95. PagePrev/PageNext/BackButton
+ 			// children resolve to Images (null when missing), then OnClick binds the
+@@ -1078,2 +1079,3 @@
+ 		}
++
+ 		private static Image FindImage(Transform parent, string path)

@@ -1,0 +1,255 @@
+{
+ "schema": "a58-tam16-il-spotcheck/1",
+ "note": "Independent fresh IL dumps + parse_il counts reproduced by agent-58 helper on RDP a58; compared with committed owner audit il_loss_audit.json.",
+ "inputs": {
+  "assembly_csharp_dll": {
+   "path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+   "bytes": 3726848,
+   "sha256": "7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9"
+  },
+  "ilspycmd": "C:\\taming\\ilspycmd\\ilspycmd.cmd (ILSpy 11.3.0.10298) -il -t <type>",
+  "baseline_tree": "verify_override.py before_src (388 sources, 271 refs)"
+ },
+ "targets": {
+  "CommandExecutor": {
+   "baseline_source": {
+    "sha256": "6be16383fd1bf876f4f59a23424319d8d57add32745723ccde1aa42ab64de30d",
+    "bytes": 527872,
+    "compile_before": {
+     "errors": 422,
+     "markers": 1476
+    },
+    "compile_after_owner_override_tree": {
+     "errors": 422,
+     "markers": 1476
+    }
+   },
+   "regenerated_il_dump": {
+    "file": "ce_il_regen.cs",
+    "bytes": 2064316,
+    "sha256": "5f782c9bc6242f04748d7850b905902130bbe29509918eb1c6cc9e9a4437b3ac"
+   },
+   "parse_il_counts": {
+    "methods_total": 569,
+    "methods_with_note": 193,
+    "methods_without_note": 376,
+    "note_calls": 583,
+    "note_categories": {
+     "Unmanaged memory load": 179,
+     "Method not found @": 177,
+     "Warning": 170,
+     "Unknown call target": 30,
+     "Indirect jump": 9,
+     "Not implemented instruction": 9,
+     "Indirect call": 4,
+     "Invalid instruction": 4,
+     "other: Invalid numeric operand: \"pussy.soaked\"": 1
+    },
+    "unresolved_address_count": 59,
+    "worst_methods": [
+     [
+      "CommandExecutor::ExecuteOrder",
+      45
+     ],
+     [
+      "CommandExecutor::ExecuteTouch",
+      14
+     ],
+     [
+      "CommandExecutor::TriggerOutfitExpression",
+      14
+     ],
+     [
+      "CommandExecutor::GetRageQuitTokens",
+      9
+     ],
+     [
+      "'<WorkFocusFlowCoroutine>d__63'::System.Collections.IEnumerator.Reset",
+      7
+     ],
+     [
+      "CommandExecutor::ApplyTouchEffects",
+      7
+     ],
+     [
+      "CommandExecutor::OnSexTick",
+      7
+     ],
+     [
+      "CommandExecutor::OnStrainOutfitChoice",
+      7
+     ]
+    ]
+   },
+   "matches_committed_owner_audit": {
+    "il_dump_sha256": true,
+    "methods_total": true,
+    "methods_with_note": true,
+    "note_calls": true,
+    "note_categories": true,
+    "unresolved_address_count": true,
+    "baseline_sha256": true,
+    "baseline_compile_before": true
+   }
+  },
+  "MassageTutorial": {
+   "baseline_source": {
+    "sha256": "5ced5b85ef9dc9d2f44d6340bf18ed338f68c839a78cdf9336719e3a6be0a22c",
+    "bytes": 166704,
+    "compile_before": {
+     "errors": 420,
+     "markers": 639
+    },
+    "compile_after_owner_override_tree": {
+     "errors": 420,
+     "markers": 639
+    }
+   },
+   "regenerated_il_dump": {
+    "file": "mt_il_regen.cs",
+    "bytes": 577671,
+    "sha256": "d03848e84a0b28c3dd10ba534438cce88d4a6e5aa9d6718163b7921ce3525563"
+   },
+   "parse_il_counts": {
+    "methods_total": 158,
+    "methods_with_note": 55,
+    "methods_without_note": 103,
+    "note_calls": 233,
+    "note_categories": {
+     "Method not found @": 83,
+     "Unmanaged memory load": 78,
+     "Warning": 42,
+     "Indirect call": 17,
+     "Unknown call target": 6,
+     "Indirect jump": 4,
+     "Not implemented instruction": 2,
+     "Invalid instruction": 1
+    },
+    "unresolved_address_count": 19,
+    "worst_methods": [
+     [
+      "MassageTutorial::BuildUI",
+      48
+     ],
+     [
+      "MassageTutorial::ApplyTexts",
+      23
+     ],
+     [
+      "'<GuideTip>d__82'::MoveNext",
+      16
+     ],
+     [
+      "MassageTutorial::IsCalm",
+      14
+     ],
+     [
+      "MassageTutorial::VisibleRect",
+      11
+     ],
+     [
+      "'<DoStep>d__86'::MoveNext",
+      7
+     ],
+     [
+      "MassageTutorial::CreateImage",
+      6
+     ],
+     [
+      "MassageTutorial::CreateText",
+      6
+     ]
+    ]
+   },
+   "matches_committed_owner_audit": {
+    "il_dump_sha256": true,
+    "methods_total": true,
+    "methods_with_note": true,
+    "note_calls": true,
+    "note_categories": true,
+    "unresolved_address_count": true,
+    "baseline_sha256": true,
+    "baseline_compile_before": true
+   }
+  },
+  "MeasureDetailPage": {
+   "baseline_source": {
+    "sha256": "3aa4104bbdb51def8a222adbf44693109b515c44addd7c970c16f1f61223f04e",
+    "bytes": 165655,
+    "compile_before": {
+     "errors": 403,
+     "markers": 717
+    },
+    "compile_after_owner_override_tree": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   "regenerated_il_dump": {
+    "file": "mdp_il_regen.cs",
+    "bytes": 413509,
+    "sha256": "5bafb2e590e94fc88aa343bcb3d291e1a4e3165aa7b322304b3206c1cd380240"
+   },
+   "parse_il_counts": {
+    "methods_total": 47,
+    "methods_with_note": 23,
+    "methods_without_note": 24,
+    "note_calls": 255,
+    "note_categories": {
+     "Unmanaged memory load": 176,
+     "Method not found @": 46,
+     "Indirect call": 10,
+     "Not implemented instruction": 10,
+     "Warning": 9,
+     "Indirect jump": 3,
+     "Unknown call target": 1
+    },
+    "unresolved_address_count": 16,
+    "worst_methods": [
+     [
+      "MeasureDetailPage::Bind",
+      99
+     ],
+     [
+      "MeasureDetailPage::Refresh",
+      38
+     ],
+     [
+      "MeasureDetailPage::FitColumns",
+      37
+     ],
+     [
+      "MeasureDetailPage::CreateLayout",
+      25
+     ],
+     [
+      "MeasureDetailPage::Format",
+      14
+     ],
+     [
+      "MeasureDetailPage::Place",
+      6
+     ],
+     [
+      "MeasureDetailPage::Step",
+      6
+     ],
+     [
+      "MeasureDetailPage::CreateMarker",
+      5
+     ]
+    ]
+   },
+   "matches_committed_owner_audit": {
+    "il_dump_sha256": true,
+    "methods_total": true,
+    "methods_with_note": true,
+    "note_calls": true,
+    "note_categories": true,
+    "unresolved_address_count": true,
+    "baseline_sha256": true,
+    "baseline_compile_before": true
+   }
+  }
+ }
+}
