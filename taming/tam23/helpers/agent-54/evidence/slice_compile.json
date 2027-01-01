@@ -1,0 +1,81 @@
+{
+ "schema": "tam23-agent54-slice/1",
+ "baseline": {
+  "errors": 12849,
+  "markers": 23496,
+  "files_with_errors": 111
+ },
+ "after": {
+  "errors": 12794,
+  "markers": 22939,
+  "files_with_errors": 104
+ },
+ "targets": [
+  {
+   "rel": "ActionOrderManager.cs",
+   "before_errors": 15,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "sha256": "3b3922ae034c23bd314501b547c7373379ed3c5b838070d3f1487b7d2e456eb0",
+   "bytes": 54709
+  },
+  {
+   "rel": "CharacterInteractionMenu.cs",
+   "before_errors": 11,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "sha256": "86474e8cd4ef240d6a8093aafa7a92debd15522d125f15d8edce67d69a2280bc",
+   "bytes": 11874
+  },
+  {
+   "rel": "PoseChangeTalk.cs",
+   "before_errors": 15,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "sha256": "f024768d0bff6a33ed817fd23b03faa74216ef4c5d852cc3b3c45fcf08af7bf5",
+   "bytes": 10801
+  },
+  {
+   "rel": "Reception/Controllers/DanaArmSelector.cs",
+   "before_errors": 4,
+   "after_errors": 0,
+   "before_markers": 59,
+   "after_markers": 0,
+   "sha256": "850b60658baf2655b8834a7e01acbaada9dd29a8386d5ca3e61abdbb08019997",
+   "bytes": 15342
+  },
+  {
+   "rel": "Reception/Utils/GuestDebugUI.cs",
+   "before_errors": 5,
+   "after_errors": 0,
+   "before_markers": 20,
+   "after_markers": 0,
+   "sha256": "d31517bfcb38437bf710552813ce57141078dd1f0b46aae686a02ab9065831ca",
+   "bytes": 9448
+  },
+  {
+   "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "before_errors": 1,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "sha256": "3e0e3cfe2375a0e0e27bef0c7ac3b9bf797f4788e470e36c8623e658ca6b86f4",
+   "bytes": 18528
+  },
+  {
+   "rel": "WRMY/Lobby/MeasureBody.cs",
+   "before_errors": 4,
+   "after_errors": 0,
+   "before_markers": 72,
+   "after_markers": 0,
+   "sha256": "a890b34ad652792c658f98515d5d3394786fd5f6620889f27197c678c3dc2def",
+   "bytes": 11427
+  }
+ ],
+ "delta_errors": -55,
+ "delta_markers": -151,
+ "non_target_regressions": []
+}
