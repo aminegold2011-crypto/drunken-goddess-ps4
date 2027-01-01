@@ -1,0 +1,16 @@
+top=PlayDrinkToBoard
+player=17/14 fam=17/6 last_bust_outcome=BustBoth
+ctx.overkill_excess=11 battle_alcohol_score=34 last_coin_delta=123 progress_coin=123
+TRACE t=1 overkill|Cheer|player=17/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=34
+TRACE t=1 busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+TRACE t=1 script|BustBoth|CS_Battle_Draw async
+TRACE t=1 script_command|BustBoth|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+TRACE t=1 victory_coin|BustBoth|base=123 coins=123 resolved=true unresolved=
+TRACE t=1 add_coin|BustBoth|amount=123 coin=0->123
+TRACE t=1 script_command|BustBoth|HideCoinUI
+TRACE t=1 script_command|BustBoth|RestartMainGame
+has_ShowOverkillBonus=0
+evaluate_overkill(20,10): excess=10 margin=10 overkill=1
+rec calc byte0x120=0: overkill=1 reward=92 base=92
+rec calc byte0x120=1: overkill=0 reward=42 base=42
+port wrapper evaluate_victory_coin_reward(score=21,excess=10): coins_before=92 coins=92
