@@ -1,0 +1,402 @@
+{
+ "schema": "dg-fix12-pin-audit-v1",
+ "repo_root": "C:\\dgps4-a7\\work\\wt_a47",
+ "mode": "run",
+ "bin_dir": "D:\\fix12_a7\\build_a47\\bin",
+ "ground_truth": {
+  "r15": {
+   "entries": 597,
+   "ticks": 153,
+   "hash": "d4693f732f73531a",
+   "states": 15,
+   "seed12345": {
+    "hash": "d0bde3b8aeb579cc",
+    "entries": 597,
+    "ticks": 153
+   },
+   "committed_bytes": 37533,
+   "committed_sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c"
+  },
+  "p20": {
+   "records": 769,
+   "body_records": 767,
+   "bytes": 106311,
+   "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+   "final_tick": 2795,
+   "final_screen": "load"
+  },
+  "a21_reference_flow": {
+   "records": 817,
+   "sha256": "6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125"
+  }
+ },
+ "checks": [
+  {
+   "id": "r15.committed.parse",
+   "ok": true,
+   "skipped": false,
+   "detail": "entries=597 ticks=153 hash=d4693f732f73531a states=15 sequence_ok=True last_tick=153 bytes=37533 sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c lf_only=True"
+  },
+  {
+   "id": "p20.committed.parse",
+   "ok": true,
+   "skipped": false,
+   "detail": "error=None records=769 body=767 bytes=106311 sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 counts={'audio': 13, 'event': 595, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} final_screen=load"
+  },
+  {
+   "id": "runs.binaries",
+   "ok": true,
+   "skipped": false,
+   "detail": "bin_dir=D:\\fix12_a7\\build_a47\\bin trace=D:\\fix12_a7\\build_a47\\bin\\dg_gameplay_session_trace.exe playthrough=D:\\fix12_a7\\build_a47\\bin\\dg_playthrough.exe"
+  },
+  {
+   "id": "r15.run.full",
+   "ok": true,
+   "skipped": false,
+   "detail": "rc=0 entries=597 ticks=153 hash=d4693f732f73531a bytes=37533 stderr=''"
+  },
+  {
+   "id": "r15.committed.content",
+   "ok": true,
+   "skipped": false,
+   "detail": "actual_lf_trim_bytes=37532 actual_lf_trim_sha256=8171eb9f43554c517781ae56e4c07571a71b2e9486f1635cc261f1550e935769 committed_bytes=37533 committed_sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c"
+  },
+  {
+   "id": "r15.run.seed12345",
+   "ok": true,
+   "skipped": false,
+   "detail": "rc=0 entries=597 ticks=153 hash=d0bde3b8aeb579cc stderr=''"
+  },
+  {
+   "id": "p20.run",
+   "ok": true,
+   "skipped": false,
+   "detail": "run1 rc=0 cli={'ok': 1, 'records': 769, 'body_records': 767, 'final_tick': 2795, 'final_screen': 'load', 'sha256': 'a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7'} trace_bytes=106311 stderr=''"
+  },
+  {
+   "id": "p20.determinism",
+   "ok": true,
+   "skipped": false,
+   "detail": "run1_sha=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 run2_sha=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 cli2={'ok': 1, 'records': 769, 'body_records': 767, 'final_tick': 2795, 'final_screen': 'load', 'sha256': 'a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7'}"
+  },
+  {
+   "id": "p20.committed.content",
+   "ok": true,
+   "skipped": false,
+   "detail": "run1_bytes=106311 run1_sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 committed_bytes=106311 committed_sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"
+  },
+  {
+   "id": "golden.present",
+   "ok": true,
+   "skipped": false,
+   "detail": "loaded analysis/parity/p20_trace_golden.json"
+  },
+  {
+   "id": "golden.schema",
+   "ok": true,
+   "skipped": false,
+   "detail": "schema='dg-p20-trace-golden-v1'"
+  },
+  {
+   "id": "golden.scenario",
+   "ok": true,
+   "skipped": false,
+   "detail": "scenario='p20.full_playthrough'"
+  },
+  {
+   "id": "golden.records",
+   "ok": true,
+   "skipped": false,
+   "detail": "golden=769 committed=769"
+  },
+  {
+   "id": "golden.trace_bytes",
+   "ok": true,
+   "skipped": false,
+   "detail": "golden=106311 committed=106311"
+  },
+  {
+   "id": "golden.trace_sha256",
+   "ok": true,
+   "skipped": false,
+   "detail": "golden=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 committed=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"
+  },
+  {
+   "id": "golden.record_counts",
+   "ok": true,
+   "skipped": false,
+   "detail": "golden={'audio': 13, 'event': 595, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} committed={'audio': 13, 'event': 595, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}"
+  },
+  {
+   "id": "p20.summary.session_pins",
+   "ok": true,
+   "skipped": false,
+   "detail": "summary session_entries=597 (expected 597) session_ticks=153 (expected 153) session_trace_hash=d4693f732f73531a (expected d4693f732f73531a)"
+  },
+  {
+   "id": "a21.evidence.runs",
+   "ok": true,
+   "skipped": false,
+   "detail": "runs=2 sha256=6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125 records=817 bytes=146282 deterministic=True"
+  },
+  {
+   "id": "a21.evidence.bar_round",
+   "ok": true,
+   "skipped": false,
+   "detail": "bar_round={'entries': 597, 'ticks': 153, 'trace_hash': 'd4693f732f73531a', 'visited_states': 15} expected entries=597 ticks=153 hash=d4693f732f73531a states=15"
+  },
+  {
+   "id": "a21.evidence.oracle",
+   "ok": true,
+   "skipped": false,
+   "detail": "oracle_all_passed=True count=63 parsed=63"
+  },
+  {
+   "id": "pin.cpp.main_scenario.entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_main_game_session_scenario.cpp: got=['597', '597'] expected=597"
+  },
+  {
+   "id": "pin.cpp.main_scenario.ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_main_game_session_scenario.cpp: got=['153', '153'] expected=153"
+  },
+  {
+   "id": "pin.cpp.main_scenario.hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_main_game_session_scenario.cpp: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.cpp.main_scenario.last_line",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_main_game_session_scenario.cpp: g1: got=['597'] expected=597; g2: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.cpp.main_scenario.seed_ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_main_game_session_scenario.cpp: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.cpp.main_scenario.seed_entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_main_game_session_scenario.cpp: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.cpp.main_scenario.seed_hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_main_game_session_scenario.cpp: got=['d0bde3b8aeb579cc'] expected=d0bde3b8aeb579cc"
+  },
+  {
+   "id": "pin.cpp.story_runner.ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_story_script_runner.cpp: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.cpp.story_runner.entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_story_script_runner.cpp: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.cpp.story_runner.hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/gameplay/test_story_script_runner.cpp: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.cpp.overkill_bridge.ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.cpp.overkill_bridge.entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.cpp.overkill_bridge.hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.cpp.overkill_bridge.status_hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.cpp.runtime_engine.ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/ps4_app/test_runtime_engine.cpp: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.cpp.runtime_engine.hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/ps4_app/test_runtime_engine.cpp: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.cpp.runtime_real_flow.ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/ps4_app/test_runtime_real_flow.cpp: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.cpp.runtime_real_flow.entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/ps4_app/test_runtime_real_flow.cpp: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.cpp.playthrough.entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/playthrough/test_playthrough.cpp: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.cmake.playthrough_cli.regex",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/playthrough/CMakeLists.txt: g1: got=['769'] expected=769; g2: got=['767'] expected=767"
+  },
+  {
+   "id": "pin.tool.p20_agent47.hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent47_scoring_flow_audit.py: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.tool.p20_agent47.entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent47_scoring_flow_audit.py: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.tool.p20_agent47.ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent47_scoring_flow_audit.py: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.tool.p20_agent47.seed_hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent47_scoring_flow_audit.py: got=['d0bde3b8aeb579cc'] expected=d0bde3b8aeb579cc"
+  },
+  {
+   "id": "pin.tool.p20_agent47.seed_entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent47_scoring_flow_audit.py: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.test.p20_agent47.entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/parity/test_p20_agent47_scoring_flow_audit.py: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.test.p20_agent47.ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/parity/test_p20_agent47_scoring_flow_audit.py: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.test.p20_agent47.hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/parity/test_p20_agent47_scoring_flow_audit.py: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.test.p20_agent21.bar_round",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/parity/test_p20_agent21_reference_flow.py: g1: got=['597'] expected=597; g2: got=['153'] expected=153; g3: got=['15'] expected=15; g4: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.test.p20_agent21.bar_round_steps",
+   "ok": true,
+   "skipped": false,
+   "detail": "tests/parity/test_p20_agent21_reference_flow.py: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.tool.p20_agent21.entries",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.tool.p20_agent21.ticks",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py: got=['153'] expected=153"
+  },
+  {
+   "id": "pin.tool.p20_agent21.hash",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py: got=['d4693f732f73531a'] expected=d4693f732f73531a"
+  },
+  {
+   "id": "pin.tool.p20_agent21.steps",
+   "ok": true,
+   "skipped": false,
+   "detail": "tools/parity/p20_agent21_reference_flow/run_reference_flow.py: got=['597'] expected=597"
+  },
+  {
+   "id": "pin.docs.session_controller.tokens",
+   "ok": true,
+   "skipped": false,
+   "detail": "docs/gameplay/session_controller.md: all 3 tokens present"
+  },
+  {
+   "id": "pin.docs.session_controller.counts",
+   "ok": true,
+   "skipped": false,
+   "detail": "docs/gameplay/session_controller.md: all 2 regex tokens present"
+  },
+  {
+   "id": "pin.docs.parity_playthrough.tokens",
+   "ok": true,
+   "skipped": false,
+   "detail": "docs/parity_playthrough.md: all 8 tokens present"
+  },
+  {
+   "id": "stale.active_pins",
+   "ok": true,
+   "skipped": false,
+   "detail": "no active stale hash pins in tests/tools"
+  },
+  {
+   "id": "stale.evidence_json_mentions",
+   "ok": true,
+   "skipped": false,
+   "detail": "11 historical hash mentions in analysis/parity/*.json evidence (round outputs, not test/tool pins): analysis/parity/p20_agent35_acceptance_audit.json:1233: aa251774ca587d40; analysis/parity/p20_agent47_p86_scoring_flow_evidence.json:20: aa251774ca587d40; analysis/parity/p20_agent47_p86_scoring_flow_evidence.json:48: aa251774ca587d40; analysis/parity/p20_agent47_p86_scoring_flow_evidence.json:55: aa251774ca587d40; analysis/parity/p20_agent47_p86_scoring_flow_evidence.json:67: 11582cb9482299e1; analysis/parity/p20_agent47_p86_scoring_flow_evidence.json:80: 11582cb9482299e1; analysis/parity/p20_agent47_p86_scoring_flow_evidence.json:83: aa251774ca587d40; analysis/parity/p20_agent47_p86_scoring_flow_evidence.json:91: aa251774ca587d40; (+3 more)"
+  },
+  {
+   "id": "stale.narrative_mentions",
+   "ok": true,
+   "skipped": false,
+   "detail": "9 historical hash mentions in comments/prose (not pins): tools/parity/p20_agent47_scoring_flow_audit.py:23: 59cf0e5d7ee1cf6e; tools/parity/p20_agent47_scoring_flow_audit.py:25: 571eb369dfbe3c52; docs/parity_playthrough.md:26: 59cf0e5d7ee1cf6e; docs/parity_playthrough.md:26: 571eb369dfbe3c52; docs/parity_playthrough.md:26: aa251774ca587d40; docs/gameplay/session_controller.md:61: 59cf0e5d7ee1cf6e; docs/gameplay/session_controller.md:61: 571eb369dfbe3c52; docs/gameplay/session_controller.md:61: aa251774ca587d40; (+1 more)"
+  }
+ ],
+ "summary": {
+  "total": 60,
+  "pass": 60,
+  "fail": 0,
+  "skip": 0
+ },
+ "pass": true
+}
