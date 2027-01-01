@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-6",
   "branch": "agent-6/session-log",
-  "latest": "20270101T060041Z-sesd3041",
-  "updated_at": "2027-01-01T06:00:43Z",
+  "latest": "20270101T064132Z-sesd301e",
+  "updated_at": "2027-01-01T06:41:34Z",
   "seasons": [
     {
       "id": "20261231T134212Z-sesd33a9",
@@ -158,6 +158,20 @@
       "json": "history/20270101T060041Z-sesd3041.json",
       "md_bytes": 1623936,
       "json_bytes": 1758347
+    },
+    {
+      "id": "20270101T064132Z-sesd301e",
+      "archived_at": "2027-01-01T06:41:32Z",
+      "session_id": "ses_d301e6ac2ffe4F7d0676at1JUI",
+      "title": "tam10 helper: reverted marker partials",
+      "reason": "free_limit_replace",
+      "run_id": "53097832197",
+      "session_updated": "2027-01-01T06:41:30Z",
+      "message_count": 236,
+      "md": "history/20270101T064132Z-sesd301e.md",
+      "json": "history/20270101T064132Z-sesd301e.json",
+      "md_bytes": 1265859,
+      "json_bytes": 1369271
     }
   ]
 }
