@@ -179,14 +179,25 @@ int main() {
   const TempDir tmp("p28");
   const std::string save_dir = tmp.file("save_root");
   const std::string boot_script = tmp.file("boot_flow.script");
-  std::string boot_script_text = "idle 52\n";
-  for (int i = 0; i < 22; ++i) {
-    boot_script_text += "press confirm\n";
-  }
+  // Fresh-profile boot flow in the original user-gated order (fix01/par01):
+  // language select Confirm -> Legal Notice Confirm after 0.5 s min-input ->
+  // splash skip after 4.0 s dark lead-in -> logo skip after 0.5 s ->
+  // Title -> New Game -> gameplay (338 ticks total).
+  std::string boot_script_text = "idle 4\n";
+  boot_script_text += "press confirm\n";  // language select
+  boot_script_text += "idle 35\n";
+  boot_script_text += "press confirm\n";  // legal notice
+  boot_script_text += "idle 245\n";
+  boot_script_text += "press confirm\n";  // splash skip (white card)
+  boot_script_text += "idle 35\n";
+  boot_script_text += "press confirm\n";  // logo skip
+  boot_script_text += "idle 4\n";
+  boot_script_text += "press confirm\n";  // title New Game
+  boot_script_text += "idle 8\n";
   CHECK(write_text(boot_script, boot_script_text));
 
   AppOptions boot_opts;
-  boot_opts.ticks = 100;
+  boot_opts.ticks = 360;
   boot_opts.width = 96;
   boot_opts.height = 54;
   boot_opts.data_root = repo_root();

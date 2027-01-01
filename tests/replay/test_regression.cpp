@@ -141,12 +141,12 @@ void test_committed_corpus() {
     CHECK(replay_entry.input == "boot_flow.replay.json");
     CHECK(replay_entry.regenerate == "boot_flow");
     CHECK(replay_entry.expected_hash.size() == 64);
-    CHECK(replay_entry.replay_metrics.frames == 69);
-    CHECK(replay_entry.replay_metrics.events == 109);
-    CHECK(replay_entry.replay_metrics.ticks == 94);
-    CHECK(replay_entry.replay_metrics.events_dispatched == 19);
-    CHECK(replay_entry.replay_metrics.transitions == 7);
-    CHECK(replay_entry.replay_metrics.renders == 62);
+    CHECK(replay_entry.replay_metrics.frames == 132);
+    CHECK(replay_entry.replay_metrics.events == 116);
+    CHECK(replay_entry.replay_metrics.ticks == 695);
+    CHECK(replay_entry.replay_metrics.events_dispatched == 21);
+    CHECK(replay_entry.replay_metrics.transitions == 8);
+    CHECK(replay_entry.replay_metrics.renders == 125);
     CHECK(replay_entry.replay_metrics.quit == 1);
     CHECK(replay_entry.replay_metrics.stack_empty == 1);
 
@@ -172,8 +172,8 @@ void test_committed_corpus() {
     ReplayLoadResult decoded = decode_replay_json(replay_text);
     CHECK_MSG(decoded.ok, decoded.error.c_str());
     CHECK(decoded.data.header.scenario == "boot_flow");
-    CHECK(decoded.data.frames.size() == 69);
-    CHECK(decoded.data.event_count() == 109);
+    CHECK(decoded.data.frames.size() == 132);
+    CHECK(decoded.data.event_count() == 116);
     CHECK(decoded.data.header.expected_trace_hash == replay_entry.expected_hash);
     CHECK(encode_replay_json(decoded.data) == replay_text);
 
@@ -198,7 +198,7 @@ void test_committed_corpus() {
         CHECK(rr.expected_hash == replay_entry.expected_hash);
         CHECK(rr.actual_hash == replay_entry.expected_hash);
         CHECK(rr.replay_metrics == replay_entry.replay_metrics);
-        CHECK(rr.binary_bytes == 4067);
+        CHECK(rr.binary_bytes == 5427);
         CHECK(rr.json_bytes == replay_text.size());
 
         const GoldenEntryResult& ar = summary.results[1];
@@ -235,7 +235,7 @@ void test_committed_corpus() {
         CHECK(!full.results[0].trace_text.empty());
         CHECK(sha256_hex(full.results[0].trace_text) == full.results[0].actual_hash);
         CHECK(full.results[0].trace_text.rfind("HDR trace=1", 0) == 0);
-        CHECK(full.results[0].trace_text.find("END frames=69") != std::string::npos);
+        CHECK(full.results[0].trace_text.find("END frames=132") != std::string::npos);
         CHECK(!full.results[1].report_text.empty());
         CHECK(sha256_hex(full.results[1].report_text) == full.results[1].actual_hash);
         CHECK(full.results[1].report_text.find("PresentationScheduler report") == 0);
@@ -489,19 +489,19 @@ void test_manifest_validation() {
     // Metrics type/range and key-set strictness.
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": 33.5,"));
+        CHECK(replace_once(text, "\"frames\": 132,", "\"frames\": 33.5,"));
         const std::string err = expect_parse_failure(text, "metrics-fraction");
         CHECK(err.find("expected a non-negative integer") != std::string::npos);
     }
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": -1,"));
+        CHECK(replace_once(text, "\"frames\": 132,", "\"frames\": -1,"));
         const std::string err = expect_parse_failure(text, "metrics-negative");
         CHECK(err.find("expected a non-negative integer") != std::string::npos);
     }
     {
         std::string text = base;
-        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": 69,\n        \"bogus\": 0,"));
+        CHECK(replace_once(text, "\"frames\": 132,", "\"frames\": 132,\n        \"bogus\": 0,"));
         const std::string err = expect_parse_failure(text, "metrics-unknown-key");
         CHECK(err.find("unknown key 'bogus'") != std::string::npos);
     }
@@ -591,7 +591,7 @@ void test_tamper_detection() {
     // Tampered metric -> metrics mismatch only.
     {
         std::string text = good_manifest;
-        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": 70,"));
+        CHECK(replace_once(text, "\"frames\": 132,", "\"frames\": 70,"));
         CHECK(write_text_file(manifest_path, text));
         GoldenVerifySummary summary = verify_golden_corpus(manifest_path);
         CHECK(!summary.ok);
@@ -604,7 +604,7 @@ void test_tamper_detection() {
             bool saw_metric = false;
             for (const std::string& failure : rr.failures) {
                 if (failure.find("metrics mismatch") != std::string::npos &&
-                    failure.find("frames expected=70 actual=69") != std::string::npos) {
+                    failure.find("frames expected=70 actual=132") != std::string::npos) {
                     saw_metric = true;
                 }
             }
@@ -740,7 +740,7 @@ void test_tamper_detection() {
     // Filtered update only touches the selected entry.
     {
         std::string text = good_manifest;
-        CHECK(replace_once(text, "\"frames\": 69,", "\"frames\": 70,"));
+        CHECK(replace_once(text, "\"frames\": 132,", "\"frames\": 70,"));
         CHECK(write_text_file(manifest_path, text));
         GoldenVerifyOptions only_avsync;
         only_avsync.only_id = "avsync_manual_scheduler";

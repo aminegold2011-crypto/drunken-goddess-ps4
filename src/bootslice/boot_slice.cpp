@@ -2124,6 +2124,10 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
                     result.notice_text += body;
                 }
                 if (result.notice_text.empty()) result.notice_text = c.notice_text;
+                // Keep the BootFlow context text in sync with the displayed
+                // localization so the trace notice_text row records the same
+                // language that LanguageSelect/saved profile selected.
+                c.notice_text = result.notice_text;
                 upsert_screen(result.ui_screens,
                               capture_screen("notice", "WB_Boot", screen, runtime, 0, {}));
             } else if (c.phase == boot::BootPhase::Logo) {

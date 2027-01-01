@@ -50,12 +50,17 @@ using bh::detail::JVal;
 using bh::detail::Sha256;
 using Obj = std::map<std::string, JVal>;
 
-constexpr long long kBaseMenu = 2550;    // harness prefix ends at 2549
-constexpr long long kBaseBar = 2570;     // r15 session ticks 1..32 -> 2571..2602
-constexpr long long kBaseSearch = 2610;
-constexpr long long kBaseResult = 2630;
-constexpr long long kBaseSave = 2650;
-constexpr long long kBaseLoad = 2670;
+// Stage tick bases are derived from the actual harness-prefix end inside
+// run_playthrough(): kBaseMenu = harness_last_tick + 1, then +20 for the bar
+// stage (r15 session ticks 1..32 -> base+1..base+32), +60 search, +80 result,
+// +100 save, +120 load. This keeps the composed trace tick ordering valid when
+// the boot-flow timing (user-gated notice/splash/logo phases) changes.
+constexpr long long kMenuOffset = 1;
+constexpr long long kBarOffset = 20;
+constexpr long long kSearchOffset = 60;
+constexpr long long kResultOffset = 80;
+constexpr long long kSaveOffset = 100;
+constexpr long long kLoadOffset = 120;
 
 // Canonical screen id order from tools/parity/schema.py.
 const std::vector<std::string>& canonical_screens() {
@@ -442,6 +447,12 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
         body.push_back(line);
     }
     last_tick = harness_last_tick;
+    const long long kBaseMenu = harness_last_tick + kMenuOffset;
+    const long long kBaseBar = harness_last_tick + kBarOffset;
+    const long long kBaseSearch = harness_last_tick + kSearchOffset;
+    const long long kBaseResult = harness_last_tick + kResultOffset;
+    const long long kBaseSave = harness_last_tick + kSaveOffset;
+    const long long kBaseLoad = harness_last_tick + kLoadOffset;
     result.harness_records = static_cast<int>(harness_prefix.size());
     result.harness_ticks = static_cast<int>(harness_last_tick + 1);
     result.notes.push_back(
@@ -1437,8 +1448,9 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
             "-> bar_round -> search -> result -> save -> load) composed from the recovered "
             "port modules and the real extracted UI layouts/localization, with real audio "
             "cue records projected from the recovered p13 EventScript cue table. The p75 "
-            "harness exit tail after the final title_entered record (tick 2549) is omitted "
-            "because play continues Title -> menu. Reference port trace, not an original "
+            "harness exit tail after the final title_entered record (tick " +
+            std::to_string(harness_last_tick) +
+            ") is omitted because play continues Title -> menu. Reference port trace, not an original "
             "capture; see docs/parity_playthrough.md.");
         header["evidence"] = JVal::str(
             "Stage provenance: boot/title/pause/settings from dg_boot_harness "

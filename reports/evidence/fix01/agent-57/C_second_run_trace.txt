@@ -1,0 +1,10 @@
+1|1|enter|boot_checks
+2|1|load_system_data|boot_checks|ok
+3|1|online_init|boot_checks|skipped_offline
+4|1|gate|boot_checks|boot_flow=skip language_select=skip splash=show
+5|1|exit|boot_checks
+6|1|enter|loading
+7|3|advance|loading|assets_loaded=12/12
+8|3|exit|loading
+9|3|enter|title
+10|3|title_ready|title|language=en continue=disabled

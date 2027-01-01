@@ -150,11 +150,30 @@ bool write_flow_script(const std::string& path) {
                     "idle 2\n");
 }
 
+// Fresh-profile boot flow script (fix01 / original p49+a34 order): the port
+// must follow the original user-gated sequence
+//   loading -> language_select (Confirm) -> boot_notice (Confirm after the
+//   0.5 s min-input gate) -> splash (4.0 s dark lead-in, then Confirm skips the
+//   white Alliance Arts card) -> boot_logo (Confirm after its 0.5 s min-input
+//   gate completes the flow and saves has_played_boot_flow) -> title
+//   (Confirm -> NewGame -> gameplay).
+// Runtime ticks are 1/60 s.  Tick budget: idle 4 (tick 5 Confirm on language
+// select) + 35 ticks on notice (0.6 s >= 0.5 s) + 245 ticks on splash (4.1 s
+// >= 4.0 s lead-in) + 35 ticks on logo (0.6 s >= 0.5 s) + title Confirm.
+// Total 338 ticks; callers use >= 360 ticks.
 bool write_boot_script(const std::string& path) {
-  std::string script = "idle 52\n";
-  for (int i = 0; i < 22; ++i) {
-    script += "press confirm\n";
-  }
+  const std::string script =
+      "idle 4\n"
+      "press confirm\n"  // language select: confirm selection, save language
+      "idle 35\n"
+      "press confirm\n"  // legal notice: confirm after 0.5 s min-input gate
+      "idle 245\n"
+      "press confirm\n"  // splash: skip after 4.0 s lead-in (white card shown)
+      "idle 35\n"
+      "press confirm\n"  // logo movie: skip after 0.5 s, saves boot flow flag
+      "idle 4\n"
+      "press confirm\n"  // title: NewGame -> gameplay
+      "idle 8\n";
   return write_text(path, script);
 }
 
@@ -1178,14 +1197,10 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   const TempDir tmp("persist");
   const std::string save_dir = tmp.file("save_root");
   const std::string script_path = tmp.file("boot_flow.script");
-  std::string script = "idle 52\n";
-  for (int i = 0; i < 22; ++i) {
-    script += "press confirm\n";
-  }
-  DG_CHECK(write_text(script_path, script));
+  DG_CHECK(write_boot_script(script_path));
 
   AppOptions first_opts;
-  first_opts.ticks = 100;
+  first_opts.ticks = 360;
   first_opts.width = 96;
   first_opts.height = 54;
   first_opts.data_root = repo_root();
@@ -1957,7 +1972,7 @@ DG_TEST(runtime_save_refuses_newer_and_recovers_corrupt) {
   DG_CHECK(newer_bytes.size() > 100);
   DG_CHECK(write_text(newer_dir + "/SystemData.sav", newer_bytes));
   AppOptions newer_opts;
-  newer_opts.ticks = 100;
+  newer_opts.ticks = 360;
   newer_opts.width = 64;
   newer_opts.height = 36;
   newer_opts.data_root = repo_root();

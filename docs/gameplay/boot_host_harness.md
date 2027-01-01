@@ -38,7 +38,9 @@ The harness does not carry its own copies of boot data; every value comes from
 committed original-data compilations and recovered code:
 
 - **`data/config/boot_config.json`** (via `dg::bootslice::load_boot_config_from_repo`):
-  - `show_splash=false`, `splash_skippable=true`, `notice_auto_advance=true`
+  - `show_splash=true`, `splash_skippable=true`, `notice_auto_advance=false`
+    (fix01: fresh-launch splash enabled; Legal Notice waits for ENTER and never
+    auto-advances)
   - states/phases (`boot_checks`, `splash`, `loading`, `boot_notice`,
     `boot_logo`, `language_select`, `title`, `error`)
   - 15 languages (`en, ja, zh-Hans, zh-Hant, ko, ru, fr, de, es-ES, es-419, it,
@@ -48,8 +50,12 @@ committed original-data compilations and recovered code:
     CS_Title_NewGame, CS_Title_Continue, CS_Title_Settings, CS_Title_Exit`
   - logo URIs `Movie/Logo/T_PRERENDER_OP_{EN,JP,SC}.mp4` and variant rules
     `ja→JP`, `zh-Hans→SC`, fallback `EN`
-  - `timing_seconds`: `fade_in 0.25, hold 0.75, min_input 0.5, splash 0.1,
-    min_loading 0.05, timeout 5.0, load_timeout 10.0, logo_fallback 40.541667`
+  - `timing_seconds`: `fade_in 0.5, hold 4.5, min_input 0.5, splash_lead_in 4.0,
+    splash 11.5, min_loading 0.05, timeout 5.5, load_timeout 10.0,
+    logo_fallback 40.541667` (fix01: splash lead-in/white card bounded by the
+    observed p49/a34 original captures; notice fade-in/hold/timeout follow the
+    confirmed `WB_Boot Start_INST` timeline; `hold_seconds` is only used when
+    `notice_auto_advance=true`)
   - notice text tables (`SYS_ATTENTION_010` heading / `SYS_ATTENTION_020` body in
     the 15 languages)
 - **`dg::bootslice::ConvertedBootAssetSource`** — loads converted widget layout
@@ -120,16 +126,23 @@ committed original-data compilations and recovered code:
 
 Phases (`dg::boot_harness::Phase`, fixed 60 Hz, `kFixedDt = 1/60`):
 
-`boot_checks → language_select → [splash] → boot_notice → boot_logo → title →
+`boot_checks → [language_select] → [boot_notice → [splash] → boot_logo] → title →
 [gameplay] → [pause] → [settings] → … → error`
+
+The harness does not have a `loading` phase; its `boot_checks` performs the
+asset preflight/load like the `loading` state of `BootFlow`. Fresh launch order
+observed in the original (`p49`/`a34`) and reproduced here: Language Select →
+Legal Notice → dark lead-in + white Alliance Arts splash → localized logo ->
+Title (fix01). Returned profiles with `ShouldPlayBootFlow=false` go straight to
+Title; `replay_boot_flow=true` replays notice → splash → logo → Title.
 
 | Phase | Entry / guards | Behaviour | Exit |
 | --- | --- | --- | --- |
-| `boot_checks` | Every run start and error retry | Preflight required assets from `boot_config.json` (`ConvertedBootAssetSource`), load boot config, input map, layouts; emits `assets_loaded`/`asset_preflight_*` events; waits `min_loading_seconds` (0.05 s → 3 ticks) | Failure → `error`; `needs_language_select` → `language_select`; else `next_boot_after_entry()` |
-| `language_select` | `NeedsFirstLanguageSelect` true (no saved language and not `no_language_select`) | Instantiates real `WB_LanguageSelect` (84 nodes, 16 focusable, focus on `Lang_0`); 15 language buttons + `DecideButton`; Confirm on a language saves system language via boot save store (`save.system`), then `HandleLanguageDecided`; Cancel/Back on initial select stays | Confirm → save (failure → `error`) → `next_boot_after_entry()` |
-| `splash` | Only if `boot_config.show_splash=true` and not `skip_splash` and not done | `splash_started` event with `ticks`/`skippable`; length `ceil(splash_seconds×60)=6`; confirm/menu skips when `splash_skippable` | `splash_finished{skipped,ticks_in_state}` → `next_boot_after_entry()` |
-| `boot_notice` | Only when `ShouldPlayBootFlow` true (`!has_played_boot_flow` or `replay_boot_flow`) | Instantiates real `WB_Boot` layout (12 nodes), resolves localized `SYS_ATTENTION_010/020` text into heading/body; min-input gate `min_input_seconds×60 = 30` ticks (Confirm/Cancel before the gate is ignored and counted); auto gate `hold_seconds×60 = 45` ticks when `notice_auto_advance` (else `timeout_seconds×60 = 300`); Confirm/Cancel at/after gate or auto gate finishes | `notice_skipped{source=input,...}` or `notice_auto_advanced{source=auto,...}` → `boot_logo` |
-| `boot_logo` | After notice | Selects logo variant from language (`ja→JP`, `zh-Hans→SC`, else `EN`), instantiates `WB_Title_Logo` (4 nodes, screen `video`), resolves URI `Movie/Logo/T_PRERENDER_OP_<V>.mp4`, starts `ConvertedBootMediaPlayer` (duration from `video_inventory.json`, 2433 ticks; emits `video` play record); min-input gate 30 ticks | `logo_finished{reason=input_skip}` at/after gate or `logo_finished{reason=media_end}` at duration → `title`; `logo_play_failed` → `error` |
+| `boot_checks` | Every run start and error retry | Preflight required assets from `boot_config.json` (`ConvertedBootAssetSource`), load boot config, input map, layouts; emits `assets_loaded`/`asset_preflight_*` events; waits `min_loading_seconds` (0.05 s → 3 ticks) | Failure → `error`; `needs_language_select` → `language_select`; else `route_to_boot_stage()` (`boot_notice` when `ShouldPlayBootFlow`, else `title`) |
+| `language_select` | `NeedsFirstLanguageSelect` true (no saved language and not `no_language_select`); entered from `boot_checks` before the boot-flow stages | Instantiates real `WB_LanguageSelect` (84 nodes, 16 focusable, focus on `Lang_0`); 15 language buttons + `DecideButton`; Confirm on a language saves system language via boot save store (`save.system`), then `HandleLanguageDecided`; Cancel/Back on initial select stays | Confirm → save (failure → `error`) → `boot_notice` (when boot flow should play) else `title` |
+| `boot_notice` | Only when `ShouldPlayBootFlow` true (`!has_played_boot_flow` or `replay_boot_flow`) | Instantiates real `WB_Boot` layout (12 nodes), resolves localized `SYS_ATTENTION_010/020` text into heading/body; min-input gate `min_input_seconds×60 = 30` ticks (Confirm/Cancel before the gate is ignored and counted); `notice_auto_advance=false` → no auto gate and no timeout (waits for user input, like the original ENTER); opt-in auto gate `hold_seconds×60 = 270` ticks when `notice_auto_advance=true` | `notice_skipped{source=input,...}` (Confirm/Cancel at/after gate) or opt-in `notice_auto_advanced{source=auto,...}` → `splash` (when enabled) else `boot_logo` |
+| `splash` | Only if `boot_config.show_splash=true` and not `skip_splash`, after `boot_notice` | `splash_started` event with `lead_in_ticks=240`, `ticks=930`, `skippable=true`; dark lead-in `ceil(splash_lead_in_seconds×60)=240` ticks (runtime draws nothing/black) then white Alliance Arts card `ceil(splash_seconds×60)=690` ticks; Confirm/Cancel before lead-in is ignored and counted (`ignored_inputs`), at/after lead-in skips (when `splash_skippable`); auto timeout at 930 ticks | `splash_finished{skipped,ticks_in_state}` → `boot_logo` |
+| `boot_logo` | After notice (+ splash when enabled) | Selects logo variant from language (`ja→JP`, `zh-Hans→SC`, else `EN`), instantiates `WB_Title_Logo` (4 nodes, screen `video`), resolves URI `Movie/Logo/T_PRERENDER_OP_<V>.mp4`, starts `ConvertedBootMediaPlayer` (duration from `video_inventory.json`, 2433 ticks = 40.541667 s; emits `video` play record); min-input gate 30 ticks | `logo_finished{reason=input_skip}` at/after gate or `logo_finished{reason=media_end}` at duration → complete flow (`has_played_boot_flow` save) → `title`; `logo_play_failed` → `error` |
 | `title` | Boot flow done or skipped | Instantiates real `WB_Title` (73 nodes, 10 focusable, initial focus `Root/VerticalBox_0/Button_NewGame/NavButton`); actions filtered by `title_actions`: `Continue` disabled unless a game save exists; navigation via real focus graph (Up/Down wrap); `Enter` on New Game → title action `new_game`, Continue (if enabled) → `gameplay`, Settings → `settings` (push), Exit → quit | Transition as selected; title quit sets `result=quit` |
 | `gameplay` | Title Continue, or synthetic boundary for pause tests | Host gameplay boundary (no gameplay gameplay logic; `WB_Gameplay` out of scope); `Escape` opens `pause`; `gameplay_entered`/`gameplay_left` events | `Escape` → `pause` (push) |
 | `pause` | Escape from gameplay | Instantiates real r23 `PauseMenuController` (34 nodes; focus `…/TrickListButton`); buttons Trick List / Settings / Title (localized); Trick List → `trick_list_requested` event (host boundary, no `WB_TrickList`); Settings → `settings` (push, return=Pause); Title → confirm overlay (default No), Left/Right toggles, Left+Enter confirms Return to Title → replace `title` (depth 1); Cancel/Back restores focus; Escape resumes → `gameplay` | `Escape`/Back → `gameplay`; confirmed Title → `title`; Settings → `settings` |
@@ -138,9 +151,11 @@ Phases (`dg::boot_harness::Phase`, fixed 60 Hz, `kFixedDt = 1/60`):
 
 Additional fixed mappings:
 
-- `show_splash=false` in the real `boot_config.json`, so `splash` is never
-  entered by any committed scenario; `--skip-splash` / `options.skip_splash`
-  are parsed and plumbed but inert while `show_splash` is false.
+- `show_splash=true` in the real `boot_config.json`: every fresh/replay boot
+  flow runs `boot_notice → splash → boot_logo`; `--skip-splash` /
+  `options.skip_splash` (or `-nosplash` in the boot switches) bypasses the
+  `splash` phase; a returning profile with `ShouldPlayBootFlow=false` skips the
+  whole boot flow (notice/splash/logo) and goes straight to `title`.
 - `ShouldPlayBootFlow` is true when `replay_boot_flow` is set or the seed has
   not played the boot flow; `needs_language_select` mirrors `NoLanguageSelect`
   (`options.no_language_select`) and `!has_saved_language`.
@@ -194,53 +209,62 @@ Scenario file schema `dgps4.boot_harness_scenarios/1`:
 Committed scenarios:
 
 1. **`first_run`** — fresh profile (no saves), memory boot save store.
-   Language Select: Right to `Lang_1` (ja), Confirm highlights, 4×Down to
-   DecideButton, Confirm at the 30-tick min-input gate; notice skipped by
-   Confirm at 30 ticks; JP logo (`T_PRERENDER_OP_JP`) skipped at 30 ticks;
-   Title in ja with Continue disabled; Down to Settings, Enter; Settings General
-   tab: Down→Text Speed Prev, Right→Next, Enter steps Normal→Fast; 10×Down→
-   Default, Right→Confirm, Enter opens Apply overlay; Left→YES, Enter applies
-   (`settings_applied`, settings save written); Backspace closes settings to
-   Title with focus preserved on Settings; Down→Quit Game, Enter quits.
-   Observed: `result=quit ok=true final_state=title ticks=161 last_tick=160
-   records=131 trace_sha256=33eaadf0b9d24bf9f07eb7fe8312aecde9e04842ccb6bed2ba76910d79859764`;
-   state sequence `boot_checks,language_select,boot_notice,boot_logo,title,settings,title`;
-   6 snapshots; counters `events=32, input_presses=31, input_releases=30,
+   Language Select first (snapshot tick 11): Right to `Lang_1` (ja), Confirm
+   highlights, 4×Down to DecideButton, Confirm saves ja; notice at tick 31
+   (`notice_entered`, `auto_advance=false`, `min_input_ticks=30`), Confirm
+   30 ticks later (tick 61) skips the Legal Notice
+   (`notice_skipped{action=Confirm,source=input,ticks_in_state=30}`); splash
+   starts tick 61 (`lead_in_ticks=240,ticks=930,skippable=true`), dark lead-in
+   then white card, skipped by Confirm at tick 311 (`skipped=true,
+   ticks_in_state=250`); JP logo (`T_PRERENDER_OP_JP`) starts tick 311 and is
+   skipped at tick 341 (30 ticks); Title in ja at tick 341 with Continue
+   disabled; Down to Settings, Enter; Settings General tab: Down→Text Speed
+   Prev, Right→Next, Enter steps Normal→Fast; 10×Down→Default, Right→Confirm,
+   Enter opens Apply overlay; Left→YES, Enter applies (`settings_applied`,
+   settings save written); Backspace closes settings to Title with focus
+   preserved on Settings; Down→Quit Game, Enter quits.
+   Observed: `result=quit ok=true final_state=title ticks=411 last_tick=410
+   records=137 trace_sha256=f5ea74208825edb22ae446ade9c3fa448651029f4c20b6c9de876cf9f790a1bf`;
+   state sequence `boot_checks,language_select,boot_notice,splash,boot_logo,title,settings,title`;
+   6 snapshots; counters `events=35, input_presses=32, input_releases=31,
    language_select_confirms=1, notice_skips=1, logo_skips=1, save_writes=2,
    saves=4, settings_applies=1, settings_opens=1, title_actions=2, ui=23,
    videos=2`; `active_language=ja`, settings save 1142 B sha256
    `3f8a358c66e96bdb1627097cfcbc59ab5961b5b391f3e7bf23ed7113e2d8df69`, no
    system save.
 2. **`replay_boot_flow`** — played/saved profile (`language_code=en`,
-   `has_game_save=true`), `replay_boot_flow=true`, memory store. Notice
-   auto-advances at the 45-tick auto gate (no skip input); EN logo
-   (`T_PRERENDER_OP_EN`) plays to `media_end` (play tick 56, finish tick 2489,
-   duration 2433 ticks = 40.541667 s); Title Continue enabled (seeded game save);
-   Down→Continue, Enter → gameplay; Escape → pause; Trick List raises
-   `trick_list_requested`; Down→Settings, Enter → embedded Settings; `R`→Sound
-   tab, Down→Master Volume Prev, Enter steps 100→95 (draft only); Backspace
-   cancels (draft discarded, `pause_resumed_from_settings`, focus restored on
-   Settings); Down→Title, Enter → confirm overlay, Enter on Cancel restores
-   focus to Title; Escape resumes gameplay; Escape → pause again; Down×2 →
-   Title, Enter → confirm, Left→OK, Enter confirms `return_to_title` (replace);
-   Title reloaded, Up wraps New Game→Quit Game, Enter quits.
-   Observed: `ticks=2556 last_tick=2555 records=117
-   trace_sha256=4b44475ac54e9c953f6c4ae10d452cb2ec5a0d5ce441a1668927da5cab59efac`;
-   sequence `boot_checks,boot_notice,boot_logo,title,gameplay,pause,settings,pause,gameplay,pause,title`;
-   8 snapshots; counters `events=45, input_presses=22, pause_opens=2,
-   trick_list_requests=1, save_writes=1, settings_opens=1, title_actions=2,
-   ui=12, videos=2`; `notice_skips=0, logo_skips=0`;
-   `pause_final_action=return_to_title`; `active_language=en`.
+   `has_game_save=true`), `replay_boot_flow=true`, memory store. Notice at tick
+   11 (`auto_advance=false`), skipped by Confirm at tick 41 (30 ticks); splash
+   starts tick 41 (`lead_in_ticks=240,ticks=930`), runs the full timed path
+   (930 ticks = 4.0 s lead-in + 11.5 s white card, `skipped=false`) to tick
+   971; EN logo (`T_PRERENDER_OP_EN`) plays to `media_end` (play tick 971,
+   finish tick 3404, duration 2433 ticks = 40.541667 s); Title Continue
+   enabled (seeded game save); Down→Continue, Enter → gameplay; Escape →
+   pause; Trick List raises `trick_list_requested`; Down→Settings, Enter →
+   embedded Settings; `R`→Sound tab, Down→Master Volume Prev, Enter steps
+   100→95 (draft only); Backspace cancels (draft discarded,
+   `pause_resumed_from_settings`, focus restored on Settings); Down→Title,
+   Enter → confirm overlay, Enter on Cancel restores focus to Title; Escape
+   resumes gameplay; Escape → pause again; Down×2 → Title, Enter → confirm,
+   Left→OK, Enter confirms `return_to_title` (replace); Title reloaded at tick
+   3464, Up wraps New Game→Quit Game, Enter quits.
+   Observed: `ticks=3471 last_tick=3470 records=124
+   trace_sha256=4d923ea6de05444dd00d2a19eca446c5d853af8f0d9d78f3129826b19417e0de`;
+   sequence `boot_checks,boot_notice,splash,boot_logo,title,gameplay,pause,settings,pause,gameplay,pause,title`;
+   8 snapshots; counters `events=49, input_presses=23, input_releases=22,
+   notice_skips=1, pause_opens=2, trick_list_requests=1, save_writes=1,
+   saves=2, settings_opens=1, title_actions=2, ui=12, videos=2`;
+   `logo_skips=0`; `pause_final_action=return_to_title`; `active_language=en`.
 3. **`returning_player`** — played/saved profile, real persistence
    (`memory_save=false`); seed written through `PersistenceService` before the
-   run. `ShouldPlayBootFlow=false` → Title directly (no notice/logo); Down×2 →
-   Settings, Enter; `R`×2 → Language tab; Down×2 → `LangButton_ja`, Enter
-   selects ja in draft; 14×Down → Default, Right→Confirm, Enter opens Apply
-   overlay; Left→YES, Enter applies: system language ja + settings saves, UI
-   relocalized; Backspace closes settings to Title in ja with focus preserved;
-   Down→Quit Game, Enter quits.
+   run. `ShouldPlayBootFlow=false` → Title directly (no notice/splash/logo);
+   Down×2 → Settings, Enter; `R`×2 → Language tab; Down×2 → `LangButton_ja`,
+   Enter selects ja in draft; 14×Down → Default, Right→Confirm, Enter opens
+   Apply overlay; Left→YES, Enter applies: system language ja + settings
+   saves, UI relocalized; Backspace closes settings to Title in ja with focus
+   preserved; Down→Quit Game, Enter quits.
    Observed: `ticks=99 last_tick=98 records=113
-   trace_sha256=32ca8f251a8586d8f4b8ad77dc0f222fb2ebcd4f23b5a46e40c1b844fb8d4dc9`;
+   trace_sha256=d54cf515eec5d2a26bb6f98f0282e8c11a4891ed92d6a4d38c5c29e083b2ab68`;
    sequence `boot_checks,title,settings,title`; 3 snapshots; counters `events=22,
    input_presses=29, saves=3, settings_applies=1, settings_language_changes=1,
    settings_opens=1, title_actions=2, ui=25`; system save 172 B sha256

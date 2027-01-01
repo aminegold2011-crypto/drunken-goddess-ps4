@@ -1542,6 +1542,7 @@ void test_boot_bridge() {
   // language, localizes the notice, and confirm applies "es-ES" -> es.
   auto fast_config = []() {
     BootConfig cfg;
+    cfg.timing.splash_lead_in_seconds = 0.05;
     cfg.timing.splash_seconds = 0.05;
     cfg.timing.min_loading_seconds = 0.05;
     cfg.timing.load_timeout_seconds = 1.0;
@@ -1549,7 +1550,7 @@ void test_boot_bridge() {
     cfg.timing.hold_seconds = 0.1;
     cfg.timing.min_input_seconds = 0.2;
     cfg.timing.timeout_seconds = 0.5;
-    cfg.timing.logo_fallback_duration_seconds = 0.1;
+    cfg.timing.logo_fallback_duration_seconds = 1.0;
     return cfg;
   };
   auto run_until = [](dg::core::StateMachine& machine, auto predicate,
@@ -1598,7 +1599,39 @@ void test_boot_bridge() {
   CHECK_EQ(std::string(machine.top_name()), std::string("language_select"));
   CHECK_EQ(rt.selected_language(), std::string("es"));
 
-  // Confirm the seeded selection -> BootFlow calls apply_language("es-ES").
+  // Confirm the seeded selection -> BootFlow calls apply_language("es-ES") and
+  // routes through the user-gated original fresh-launch order: Legal Notice
+  // (waits for Confirm after min_input; never auto-advances) -> splash (Confirm
+  // after the dark lead-in skips the white card) -> logo (Confirm after
+  // min_input skips and persists the boot flow) -> Title.
+  auto step_ticks = [&machine](int count) {
+    for (int i = 0; i < count; ++i) {
+      machine.step(1.0 / 60.0);
+    }
+  };
+  machine.events().push(boot_events::kConfirm);
+  machine.step(1.0 / 60.0);
+  CHECK(ctx->phase == BootPhase::Notice);
+  CHECK(!ctx->title_reached);
+  CHECK(save->stored_data().has_saved_language);
+  CHECK_EQ(save->stored_data().language_code, std::string("es-ES"));
+  CHECK_EQ(boot_saved_language_ui_id(rt, save->stored_data()),
+           std::string("es"));
+  // Notice never auto-advances: even after the configured timeout (0.5 s)
+  // has elapsed it stays until explicit Confirm.
+  step_ticks(60);
+  CHECK(ctx->phase == BootPhase::Notice);
+  CHECK(!ctx->title_reached);
+  machine.events().push(boot_events::kConfirm);
+  machine.step(1.0 / 60.0);
+  CHECK(ctx->phase == BootPhase::Splash);
+  step_ticks(4); // > 0.05 s dark lead-in, < 0.1 s lead-in + white card total
+  CHECK(ctx->phase == BootPhase::Splash);
+  machine.events().push(boot_events::kConfirm);
+  machine.step(1.0 / 60.0);
+  CHECK(ctx->phase == BootPhase::Logo);
+  step_ticks(15); // > 0.2 s min_input
+  CHECK(ctx->phase == BootPhase::Logo);
   machine.events().push(boot_events::kConfirm);
   machine.step(1.0 / 60.0);
   CHECK(ctx->phase == BootPhase::Title);
@@ -1606,10 +1639,6 @@ void test_boot_bridge() {
   CHECK(!ctx->needs_language_select);
   CHECK_EQ(ctx->active_language_code, std::string("es-ES"));
   CHECK_EQ(rt.selected_language(), std::string("es"));
-  CHECK(save->stored_data().has_saved_language);
-  CHECK_EQ(save->stored_data().language_code, std::string("es-ES"));
-  CHECK_EQ(boot_saved_language_ui_id(rt, save->stored_data()),
-           std::string("es"));
 
   // Saved-language BootFlow: "fr" is stored -> no picker, notice remains
   // localized for the configured language.

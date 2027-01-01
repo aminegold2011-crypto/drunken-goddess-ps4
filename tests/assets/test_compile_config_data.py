@@ -680,9 +680,11 @@ class BootConfigTests(unittest.TestCase):
         self.assertEqual(sorted(partition), sorted(mapping))
 
     def test_switches_events_assets_and_questions(self):
-        self.assertFalse(self.p["show_splash"])
+        # fix01 / original p49+a34 fresh launch: the white Alliance Arts splash
+        # is shown (after the Legal Notice) and the notice waits for Confirm.
+        self.assertTrue(self.p["show_splash"])
         self.assertTrue(self.p["splash_skippable"])
-        self.assertTrue(self.p["notice_auto_advance"])
+        self.assertFalse(self.p["notice_auto_advance"])
         notice = self.p["notice_text"]
         self.assertEqual(notice["table"], "DA_LocalizeTextData_UI")
         self.assertEqual(notice["heading_key"], "SYS_ATTENTION_010")
@@ -835,7 +837,24 @@ class BootConfigTests(unittest.TestCase):
             "question_resolution_statuses_valid",
         ):
             self.assertTrue(checks[check], check)
-        self.assertEqual(len(self.p["timing_seconds"]), 8)
+        self.assertEqual(
+            sorted(self.p["timing_seconds"]),
+            sorted(
+                [
+                    "splash_lead_in_seconds",
+                    "splash_seconds",
+                    "min_loading_seconds",
+                    "load_timeout_seconds",
+                    "fade_in_seconds",
+                    "hold_seconds",
+                    "min_input_seconds",
+                    "timeout_seconds",
+                    "logo_fallback_duration_seconds",
+                ]
+            ),
+        )
+        self.assertEqual(self.p["timing_seconds"]["splash_lead_in_seconds"], 4.0)
+        self.assertEqual(self.p["timing_seconds"]["splash_seconds"], 11.5)
 
     def test_boot_system_data_maps_to_save_system_fields(self):
         system_fields = self.save["cross_references"]["system_fields"]

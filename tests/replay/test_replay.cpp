@@ -415,19 +415,19 @@ void test_boot_flow_record_and_replay() {
     if (!rec.ok) {
         return;
     }
-    CHECK(rec.frames == 69);
-    CHECK(rec.data.frames.size() == 69);
-    CHECK(rec.data.event_count() == 109);
+    CHECK(rec.frames == 132);
+    CHECK(rec.data.frames.size() == 132);
+    CHECK(rec.data.event_count() == 116);
     CHECK(rec.live_trace_hash.size() == 64);
     CHECK(rec.data.header.expected_trace_hash == rec.live_trace_hash);
     CHECK(rec.data.header.scenario == "boot_flow");
     CHECK(rec.quit_requested);
     CHECK(rec.stack_empty);
     CHECK(!rec.trace_text.empty());
-    CHECK(rec.ticks == 94);
-    CHECK(rec.events_dispatched == 19);
-    CHECK(rec.transitions_applied == 7);
-    CHECK(rec.renders == 62);
+    CHECK(rec.ticks == 695);
+    CHECK(rec.events_dispatched == 21);
+    CHECK(rec.transitions_applied == 8);
+    CHECK(rec.renders == 125);
 
     const std::string& trace = rec.trace_text;
     auto has = [&trace](const std::string& needle) {
@@ -435,17 +435,21 @@ void test_boot_flow_record_and_replay() {
     };
     CHECK(has("HDR trace=1 format=1 scenario=boot_flow"));
     CHECK(has("FB frame=0 "));
-    CHECK(has("FE frame=68 "));
+    CHECK(has("FE frame=131 "));
     CHECK(has("TXN frame=1 kind=Push subject=boot_checks replaced=- depth=0->1"));
+    // fix01 / original p49+a34 fresh-launch order: language_select ->
+    // boot_notice -> splash -> boot_logo -> title (all user-gated).
     CHECK(has("kind=Replace subject=loading replaced=boot_checks"));
-    CHECK(has("kind=Replace subject=boot_notice replaced=loading"));
-    CHECK(has("kind=Replace subject=boot_logo replaced=boot_notice"));
-    CHECK(has("kind=Replace subject=language_select replaced=boot_logo"));
-    CHECK(has("kind=Replace subject=title replaced=language_select"));
-    CHECK(has("TXN frame=65 kind=Clear subject=title"));
-    CHECK(has("state=boot_notice"));
-    CHECK(has("state=boot_logo"));
+    CHECK(has("kind=Replace subject=language_select replaced=loading"));
+    CHECK(has("kind=Replace subject=boot_notice replaced=language_select"));
+    CHECK(has("kind=Replace subject=splash replaced=boot_notice"));
+    CHECK(has("kind=Replace subject=boot_logo replaced=splash"));
+    CHECK(has("kind=Replace subject=title replaced=boot_logo"));
+    CHECK(has("TXN frame=128 kind=Clear subject=title"));
     CHECK(has("state=language_select"));
+    CHECK(has("state=boot_notice"));
+    CHECK(has("state=splash"));
+    CHECK(has("state=boot_logo"));
     CHECK(has("state=title"));
     CHECK(has("kind=action_set set=SearchControls"));
     CHECK(has("kind=action_set set=GameControls"));
@@ -456,9 +460,15 @@ void test_boot_flow_record_and_replay() {
     CHECK(has("kind=logical"));
     CHECK(has("paused=1"));
     CHECK(has("dropped=4"));
-    CHECK(has("EVT frame=11 type=10 "));
-    CHECK(has("EVT frame=65 type=10 "));
-    CHECK(has("END frames=69 "));
+    CHECK(has("EVT frame=2 type=10 "));    // early Confirm in loading (pass-through)
+    CHECK(has("EVT frame=16 type=10 "));   // language_select Confirm -> boot_notice
+    CHECK(has("EVT frame=18 type=10 "));   // notice early Confirm ignored (<0.5 s)
+    CHECK(has("EVT frame=65 type=10 "));   // notice Confirm after 6.0 s wait -> splash
+    CHECK(has("EVT frame=67 type=10 "));   // splash early Confirm ignored (<4.0 s)
+    CHECK(has("EVT frame=101 type=10 "));  // splash Confirm after lead-in -> boot_logo
+    CHECK(has("EVT frame=103 type=10 "));  // logo early Confirm ignored (<0.5 s)
+    CHECK(has("EVT frame=112 type=10 "));  // logo Confirm -> flow saved, title
+    CHECK(has("END frames=132 "));
 
     BootFlowReplayResult rep = replay_boot_flow_scenario(rec.data);
     CHECK_MSG(rep.ok, rep.error);

@@ -152,6 +152,19 @@ def main(argv=None) -> int:
     ap.add_argument("--traces-dir", default="analysis/parity/p89_port_traces")
     ap.add_argument("--out", default="analysis/parity/p89_port_vs_original.json")
     ap.add_argument("--generate-replays", action="store_true")
+    ap.add_argument(
+        "--agent",
+        default="agent-34 (p89 owner)",
+        help="agent/provenance label recorded in the audit JSON",
+    )
+    ap.add_argument(
+        "--host-note",
+        default=(
+            "Host binary built from agent-34/p89 HEAD (p14 + p20 originals + parity test fix) "
+            "with CMake/Ninja/MinGW Release; not committed (build artifact)."
+        ),
+        help="provenance note for the dg_runtime binary recorded in the audit JSON",
+    )
     args = ap.parse_args(argv)
 
     repo = Path(args.repo_root).resolve()
@@ -390,12 +403,18 @@ def main(argv=None) -> int:
         "binary_sha256": sha256_file(host_binary),
         "binary_bytes": host_binary.stat().st_size,
         "built_from_branch_head": True,
-        "note": "Host binary built from agent-34/p89 HEAD (p14 + p20 originals + parity test fix) with CMake/Ninja/MinGW Release; not committed (build artifact).",
+        "note": args.host_note,
     }
+
+    replay_reach = "; ".join(
+        f"{r['id']} reaches final screen {r['summary']['final_screen']} at tick "
+        f"{r['summary']['tick']} (state screens {r['state_screens_observed']})"
+        for r in replay_info
+    )
 
     payload = {
         "schema": "dgps4.p89_port_vs_original/1",
-        "agent": "agent-34 (p89 owner)",
+        "agent": args.agent,
         "verdict": "ORIGINAL_PARITY_GAP" if parity_gap else "ORIGINAL_PARITY_PASS",
         "summary": (
             f"Port dg_runtime replays vs real original goldens: {len(replay_info)} port replays "
@@ -451,7 +470,9 @@ def main(argv=None) -> int:
             "missing_screens_breakdown": [s for s in missing_port_screens],
         },
         "blockers_and_next_steps": [
-            "Port host replays currently reach only boot->title->gameplay from the original input timing; they do not emit state/screenshot records for menu/bar_round/search/result/load/settings/pause/cutscene screens observed in the original goldens.",
+            "Port host replays driven by the original curated keyboard input ticks follow the user-gated fresh-launch boot flow: "
+            + replay_reach
+            + ". The keyboard-only original goldens do not contain the original Language Select mouse click or the splash/logo Skip click, so reaching Title within the probe window depends on the auto-timed splash/logo path; the replays do not emit state/screenshot records for menu/bar_round/search/result/load/settings/pause/cutscene screens observed in the original goldens.",
             "Original goldens are reference-only (gate=false, no screenshots emitted by dg_runtime) and remain loaded-only entries in the p14 gate; gate PASS proves corpus/schema/host-smoke integrity, not gameplay parity.",
             "dg_runtime original-vs-port record schema differs structurally (port transcribes boot trace/runtime events, has no screenshot records, and emits summary counters); parity requires a dedicated shim mapping recovered runtime state/events/screenshots to the capture-trace semantics, or per-domain emitters gated against originals.",
             "Replay tick cap (runner validator ticks<=1000000) prevents tick-faithful replay of the 3,532,767 ms p02.full_flow capture; current p02 probe is truncated to 300,000 ms and covers only the first two ENTER inputs.",

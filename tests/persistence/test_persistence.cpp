@@ -308,6 +308,7 @@ constexpr double kDt = 1.0 / 60.0;
 
 boot::BootConfig fast_boot_config() {
     boot::BootConfig config;
+    config.timing.splash_lead_in_seconds = 0.05;
     config.timing.splash_seconds = 0.05;
     config.timing.min_loading_seconds = 0.05;
     config.timing.load_timeout_seconds = 1.0;
@@ -332,6 +333,19 @@ int run_until(dg::core::StateMachine& machine, Predicate predicate, int max_step
 void send_event(dg::core::StateMachine& machine, dg::core::EventType type) {
     machine.events().push(type);
     machine.step(kDt);
+}
+
+// Fresh-profile order after LanguageSelect Confirm: Legal Notice (waits for an
+// explicit Confirm once its min-input gate has elapsed; auto-advance is off),
+// then the fast splash and logo timings auto-advance to Title.
+template <typename CtxPtr>
+void drive_notice_and_finish_boot(dg::core::StateMachine& machine, const CtxPtr& ctx) {
+    run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::Notice; }, 200);
+    run_until(machine, [&ctx]() {
+        return ctx->phase == boot::BootPhase::Notice && ctx->phase_elapsed >= 0.15;
+    }, 200);
+    send_event(machine, boot::boot_events::kConfirm);
+    run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::Title; }, 2000);
 }
 
 std::string entered_states_joined(const boot::BootContext& ctx) {
@@ -2485,8 +2499,10 @@ DG_TEST(boot_flow_first_run_then_returning_run_with_profile) {
     const dp::PersistencePaths paths = dp::persistence_paths_for_root(tmp.sub("app"));
     const boot::BootConfig config = fast_boot_config();
 
-    // First run on a fresh root: logo completion persists bootFlowPlayed with
-    // no language; the picker then saves the chosen culture and mirrors it.
+    // First run on a fresh root (original p49/a34 order): Language Select is
+    // the first user-gated screen and saves the chosen culture; the Legal
+    // Notice waits for an explicit Confirm; the splash/logo completion then
+    // persists bootFlowPlayed=true before Title.
     {
         BootRig rig = make_boot_rig(paths, {}, config);
         boot::BootFlow flow(config, {}, rig.deps);
@@ -2501,32 +2517,36 @@ DG_TEST(boot_flow_first_run_then_returning_run_with_profile) {
         DG_CHECK(!ctx->save_recovered);
         DG_CHECK_EQ(ctx->selected_language_index, 0);
         DG_CHECK_EQ(ctx->active_language_code, std::string("en"));
-        DG_CHECK(ctx->system_data.has_played_boot_flow);
+        DG_CHECK(!ctx->system_data.has_played_boot_flow);
         DG_CHECK(!ctx->system_data.has_saved_language);
         DG_CHECK(!ctx->system_data.has_game_save);
-        DG_CHECK(ctx->boot_flow_persisted);
-        DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+        DG_CHECK(!ctx->boot_flow_persisted);
+        DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
         DG_CHECK(!ctx->title_continue_enabled);
 
         DG_CHECK_EQ(rig.store->load_calls(), 1);
-        DG_CHECK_EQ(rig.store->save_calls(), 1);
+        DG_CHECK_EQ(rig.store->save_calls(), 0);
         DG_CHECK_EQ(rig.store->last_load().status, boot::BootSaveStatus::NotFound);
-        DG_CHECK_EQ(rig.store->last_save_detail(), std::string("system save written"));
 
         const dp::PersistenceService disk(paths);
         const dp::SystemLoadResult sys = disk.load_system();
-        DG_CHECK_EQ(sys.status, ds::LoadStatus::Loaded);
-        DG_CHECK(sys.usable());
-        DG_CHECK(sys.value.boot_flow_played);
-        DG_CHECK(sys.value.language.empty());
-        DG_CHECK(sys.value.no_language_select);
+        DG_CHECK_EQ(sys.status, ds::LoadStatus::DefaultsFileMissing);
+        DG_CHECK(!sys.usable());
         DG_CHECK(!path_exists(paths.settings_path()));
         DG_CHECK(!disk.has_game_save());
 
         send_event(machine, boot::boot_events::kNavigateDown);
         DG_CHECK_EQ(ctx->selected_language_index, 1);
         send_event(machine, boot::boot_events::kConfirm);
-        run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::Title; });
+        DG_CHECK_EQ(ctx->phase, boot::BootPhase::Notice);
+        DG_CHECK(ctx->system_data.has_saved_language);
+        DG_CHECK_EQ(ctx->system_data.language_code, std::string("ja"));
+        DG_CHECK(!ctx->system_data.has_played_boot_flow);
+        DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+        DG_CHECK_EQ(rig.store->save_calls(), 1);
+        DG_CHECK_EQ(rig.store->last_save_detail(), std::string("system save written"));
+
+        drive_notice_and_finish_boot(machine, ctx);
 
         DG_CHECK_EQ(ctx->phase, boot::BootPhase::Title);
         DG_CHECK(!ctx->needs_language_select);
@@ -2538,6 +2558,8 @@ DG_TEST(boot_flow_first_run_then_returning_run_with_profile) {
         DG_CHECK_EQ(rig.store->last_save_detail(), std::string("system save written"));
         DG_CHECK(ctx->system_data.has_saved_language);
         DG_CHECK_EQ(ctx->system_data.language_code, std::string("ja"));
+        DG_CHECK(ctx->system_data.has_played_boot_flow);
+        DG_CHECK(ctx->boot_flow_persisted);
         DG_CHECK(has_trace(*ctx, "title_ready", "title", "language=ja continue=disabled"));
 
         const dp::SystemLoadResult sys2 = disk.load_system();
@@ -2608,21 +2630,27 @@ DG_TEST(boot_flow_recovers_from_corrupt_system_save) {
     DG_CHECK_EQ(rig.store->last_load().status, boot::BootSaveStatus::Corrupt);
     DG_CHECK(!rig.store->last_load().error.empty());
     DG_CHECK(rig.store->last_load().error.find("no backup") != std::string::npos);
+    // Nothing persisted yet: the corrupt primary stays untouched until the
+    // first user-gated save (Language Select Confirm).
+    DG_CHECK_EQ(rig.store->save_calls(), 0);
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
+
+    send_event(machine, boot::boot_events::kConfirm);
+    DG_CHECK_EQ(ctx->phase, boot::BootPhase::Notice);
     DG_CHECK_EQ(rig.store->save_calls(), 1);
     DG_CHECK_EQ(ctx->save_writes, std::uint64_t{1});
+    DG_CHECK(ctx->system_data.has_saved_language);
+    DG_CHECK(!ctx->system_data.has_played_boot_flow);
 
     const dp::PersistenceService disk(paths);
     const dp::SystemLoadResult recovered = disk.load_system();
     DG_CHECK_EQ(recovered.status, ds::LoadStatus::Loaded);
     DG_CHECK(recovered.usable());
-    DG_CHECK(recovered.value.boot_flow_played);
-    DG_CHECK(recovered.value.language.empty());
-    DG_CHECK(recovered.value.no_language_select);
+    DG_CHECK(!recovered.value.boot_flow_played);
     DG_CHECK_EQ(read_bytes(paths.system_path() + ".corrupt"), garbage);
     DG_CHECK(starts_with(read_bytes(paths.system_path()), "DGRS"));
 
-    send_event(machine, boot::boot_events::kConfirm);
-    run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::Title; });
+    drive_notice_and_finish_boot(machine, ctx);
 
     DG_CHECK_EQ(ctx->phase, boot::BootPhase::Title);
     DG_CHECK(!ctx->needs_language_select);
@@ -2696,10 +2724,16 @@ DG_TEST(boot_flow_preserves_newer_system_save_through_error_retry) {
     dg::core::StateMachine machine;
     flow.install(machine);
 
-    run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::Error; });
+    run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::LanguageSelect; });
+    DG_CHECK_EQ(ctx->phase, boot::BootPhase::LanguageSelect);
+    DG_CHECK(ctx->save_recovered);
+
+    // The first save attempt is the Language Select Confirm (fresh order):
+    // the store refuses to overwrite the newer schema and BootFlow errors.
+    send_event(machine, boot::boot_events::kConfirm);
     DG_CHECK_EQ(ctx->phase, boot::BootPhase::Error);
     DG_CHECK_EQ(ctx->error.code, boot::BootErrorCode::SaveWriteFailed);
-    DG_CHECK(ctx->error.detail.find("boot flow flag:") != std::string::npos);
+    DG_CHECK(ctx->error.detail.find("language en:") != std::string::npos);
     DG_CHECK(ctx->error.detail.find("refusing to overwrite newer system save") !=
              std::string::npos);
     DG_CHECK(ctx->save_recovered);
@@ -2713,10 +2747,16 @@ DG_TEST(boot_flow_preserves_newer_system_save_through_error_retry) {
     DG_CHECK(!path_exists(paths.system_path() + ".corrupt"));
     DG_CHECK(!path_exists(paths.system_path() + ".bak"));
 
-    // Retry from ErrorState runs the flow again and fails the same way.
+    // Retry from ErrorState reruns the load flow and stops at LanguageSelect
+    // again (user-gated); confirming hits the same SaveWriteFailed.
     send_event(machine, boot::boot_events::kConfirm);
-    run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::Error; });
+    run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::LanguageSelect; });
     DG_CHECK_EQ(ctx->error_retries, std::uint64_t{1});
+    DG_CHECK_EQ(ctx->phase, boot::BootPhase::LanguageSelect);
+    DG_CHECK_EQ(rig.store->load_calls(), 2);
+    DG_CHECK_EQ(rig.store->save_calls(), 1);
+    DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
+    send_event(machine, boot::boot_events::kConfirm);
     DG_CHECK_EQ(ctx->phase, boot::BootPhase::Error);
     DG_CHECK_EQ(ctx->error.code, boot::BootErrorCode::SaveWriteFailed);
     DG_CHECK_EQ(ctx->save_writes, std::uint64_t{0});
@@ -2803,7 +2843,8 @@ DG_TEST(boot_flow_honors_boot_config_default_language) {
     DG_CHECK_EQ(ctx->active_language_code, std::string("ja"));
 
     send_event(machine, boot::boot_events::kConfirm);
-    run_until(machine, [&ctx]() { return ctx->phase == boot::BootPhase::Title; });
+    DG_CHECK_EQ(ctx->phase, boot::BootPhase::Notice);
+    drive_notice_and_finish_boot(machine, ctx);
     DG_CHECK_EQ(ctx->phase, boot::BootPhase::Title);
     DG_CHECK_EQ(ctx->active_language_code, std::string("ja"));
     DG_CHECK(has_trace(*ctx, "title_ready", "title", "language=ja continue=disabled"));
