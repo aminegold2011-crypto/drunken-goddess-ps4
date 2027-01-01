@@ -1,0 +1,17 @@
+commands and results (agent-50, tam20, 2027-01-01)
+
+1) baseline full-tree compile (388 .cs / 271 refs)
+   python C:\taming\compile_real.py --src C:\taming\baseline --log out\baseline.log --json out\baseline.json
+   -> {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}
+   target CreditsMenu.cs diagnostics: 174 lines = 160 errors + 14 CS8500 warnings
+
+2) candidate full-tree compile (baseline copy with CreditsMenu.cs replaced by override sha256 aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c)
+   python C:\taming\compile_real.py --src C:\taming\candidate_a50 --log out\candidate.log --json out\candidate.json
+   -> {"rc": 1, "sources": 388, "refs": 271, "errors": 12689, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}
+   target CreditsMenu.cs diagnostics: 0 lines (0 errors, 0 warnings)
+   full-tree source diff vs baseline: 1 file changed, WRMY/Legal/CreditsMenu.cs
+
+3) verification
+   python tools\verify_helper.py --before-json out\baseline.json --after-json out\candidate.json `
+     --target WRMY/Legal/CreditsMenu.cs --before-src C:\taming\baseline --override CreditsMenu_override.cs --out out\verification.json
+   -> ok: true; delta errors -160, markers -270; conservation true; regressions []; non_target_changes []; forbidden_total 0; active_marker_count 0

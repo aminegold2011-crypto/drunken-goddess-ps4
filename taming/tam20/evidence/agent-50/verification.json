@@ -1,0 +1,96 @@
+{
+ "target": "WRMY/Legal/CreditsMenu.cs",
+ "baseline_sha256": "c1e121a4a0827dbf56e5c345cb7bac0b9bc1b13577f302b272f55a39c34f29f1",
+ "override_sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+ "override_bytes": 21898,
+ "override_lines": 790,
+ "baseline": {
+  "lines": 2239,
+  "bytes": 66154,
+  "marker_breakdown": {
+   "//IL_": 196,
+   "NoteDecompilerIssue": 54,
+   "Method not found @": 20
+  },
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "files_zero_error_zero_markers_reported": 271,
+  "markers_total": 23496
+ },
+ "after": {
+  "errors": 12689,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "files_zero_error_zero_markers_reported": 272,
+  "markers_total": 23226
+ },
+ "target_before": {
+  "errors": 160,
+  "markers": 270
+ },
+ "target_after": {
+  "errors": 0,
+  "markers": 0
+ },
+ "delta": {
+  "errors": 160,
+  "markers": 270,
+  "files_with_errors": 1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1
+ },
+ "conservation": {
+  "errors_delta_equals_target_before": true,
+  "markers_delta_equals_target_before": true,
+  "only_target_changed": true
+ },
+ "fixed_error_files": [
+  "WRMY/Legal/CreditsMenu.cs"
+ ],
+ "cleared_marker_files": [
+  "WRMY/Legal/CreditsMenu.cs"
+ ],
+ "regressions": [],
+ "non_target_changes": [],
+ "override_scan": {
+  "active_marker_count": 0,
+  "active_markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "hard_tokens": {
+   "TODO": 0,
+   "FIXME": 0,
+   "NotImplementedException": 0,
+   "NotSupportedException": 0
+  },
+  "throw_new": 0,
+  "forbidden_total": 0,
+  "hypothesis_occurrences": 18,
+  "hypothesis_lines": [
+   8,
+   122,
+   152,
+   280,
+   296,
+   323,
+   355,
+   365,
+   391,
+   404,
+   443,
+   531,
+   540,
+   586,
+   620,
+   654,
+   670,
+   699
+  ]
+ },
+ "ok": true
+}
