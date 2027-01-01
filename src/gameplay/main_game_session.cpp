@@ -987,25 +987,31 @@ void SessionContext::apply_script_execution_effects() {
                 // = decoded RetryText (8 exports, all SYS_05BTN_END_020) and
                 // hide byte +0x340 = 0. No trace row; the GameOver-state flag
                 // and the command-widget instance are separate.
+                // Growth-widget commands are immediate UI command effects
+                // (no wait timing in the decoded command stream): apply them
+                // at execution time so the SessionContext widget tracks the
+                // EventRouter stream (fix12 P03-C), while ending/fade/BGM
+                // effects keep the owner's wait-ordered PendingScriptEffect
+                // queue.
                 PendingScriptEffect effect;
                 effect.kind = event.kind;
                 effect.retry_text_key =
                     payload_text_key(event, "retry_text_key", "retry_text");
-                queue_effect(std::move(effect));
+                apply_script_effect(*this, effect);
             } else if (event.kind == "show_growth_screen_left_only") {
                 // BCS_ChobiCommand_ShowGrowthScreenLeftOnly virtual slot
                 // +0x2e8 -> 0x144d872c0: fresh WB_GameOver_C with
                 // IsLevelUpOnly=0, empty override, hide byte +0x340 = 1.
                 PendingScriptEffect effect;
                 effect.kind = event.kind;
-                queue_effect(std::move(effect));
+                apply_script_effect(*this, effect);
             } else if (event.kind == "show_level_up") {
                 // BCS_ChobiCommand_ShowLevelUp Execute 0x144d890b0: fresh
                 // WB_GameOver_C with IsLevelUpOnly=1, empty override, hide=0
                 // (OnGrowthFinished opens WB_LevelUpOk).
                 PendingScriptEffect effect;
                 effect.kind = event.kind;
-                queue_effect(std::move(effect));
+                apply_script_effect(*this, effect);
             }
         }
     }
