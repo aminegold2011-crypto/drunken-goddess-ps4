@@ -1,0 +1,377 @@
+{
+  "agent": 13,
+  "confirmed": {
+    "engine_media_notes": {
+      "default_log_category": "LogElectraPlayer=warning",
+      "logo_companions_carrying_electra_strings": 3,
+      "plugin": "ElectraPlayer",
+      "ps4_recommendation": "Keep/remux 1080p H.264 High@L4.2 + AAC-LC 48 kHz stereo faststart; downscale 2560x1440 Fam clip to 1920x1080 for conservative hardware decode.",
+      "runtime_decode_performed": false
+    },
+    "logo_media": {
+      "fam_clip": {
+        "audio": "AAC-LC 48000 Hz stereo",
+        "bytes": 445146,
+        "duration_seconds": 1.0,
+        "name": "T_FAM_STANDBY_A_TYPEC_07",
+        "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+        "sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550",
+        "video": "2560x1440 H.264 Main@L5.0 24fps 24 frames yuv420p"
+      },
+      "movie_duration_seconds": 40.541667,
+      "movies": {
+        "EN": {
+          "audio": "AAC-LC 48000 Hz stereo",
+          "bytes": 83715183,
+          "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset",
+          "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+          "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+          "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+        },
+        "JP": {
+          "audio": "AAC-LC 48000 Hz stereo",
+          "bytes": 83685215,
+          "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset",
+          "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+          "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+          "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+        },
+        "SC": {
+          "audio": "AAC-LC 48000 Hz stereo",
+          "bytes": 53918832,
+          "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset",
+          "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+          "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+          "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+        }
+      },
+      "variant_rule": "case-insensitive exact switch: en->EN, ja->JP, zh-Hans->SC, default->EN"
+    },
+    "logo_variant_rule": {
+      "bytecode_function": "WB_Title_Logo.Update Image",
+      "comparison": "KismetStringLibrary:NotEqual_StriStri (case-insensitive exact string equality switch)",
+      "default": "EN",
+      "non_aliases": [
+        "zh-Hant",
+        "zh",
+        "jp",
+        "zh-hans-CN",
+        "ja-JP"
+      ],
+      "switch_cases": {
+        "en": "EN",
+        "ja": "JP",
+        "zh-Hans": "SC"
+      },
+      "textures": {
+        "EN": "BACCHUS_logo_mihon_EN",
+        "JP": "BACCHUS_logo_mihon_JP_fix",
+        "SC": "BACCHUS_logo_A_RGB_SC_20260416"
+      },
+      "widget_switcher_index": {
+        "EN": 0,
+        "JP": 1,
+        "SC": 2
+      }
+    },
+    "notice_text": {
+      "body_en": "This game contains depictions of alcohol and drinking.\n\nWhen it comes to Hell's liquor, drink as much as you like.\nWith real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.\n\nIn your match against the demon, wager your soul if you must, but never your life.\n\nAnd now, cheers to Hell.",
+      "body_key": "SYS_ATTENTION_020",
+      "heading_en": "A Request from Hell's Bar",
+      "heading_key": "SYS_ATTENTION_010",
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "table": "DA_LocalizeTextData_UI",
+      "unrelated_system_keys": {
+        "SYS_STARTUP_000": "Pact sealed.",
+        "SYS_STARTUP_010": "Welcome to Hell."
+      }
+    },
+    "notice_timeline": {
+      "display_rate": "20/1",
+      "fade_in_end_ticks": 30000,
+      "fade_in_seconds": 0.5,
+      "fade_out_seconds": 0.5,
+      "fade_out_start_ticks": 300000,
+      "fam_clip": "T_FAM_STANDBY_A_TYPEC_07",
+      "fam_clip_seconds": 1.0,
+      "fam_transform": {
+        "rotation_end_deg": 90.0,
+        "rotation_hold_deg": 0.0,
+        "rotation_start_deg": 0.0,
+        "scale_end": 0.0,
+        "scale_hold": 1.0,
+        "scale_start": 1.0
+      },
+      "hold_end_ticks": 300000,
+      "hold_seconds": 4.5,
+      "playback_range_end_exclusive_ticks": 330001,
+      "source": "WB_Boot Start_INST export 41",
+      "ticks_per_second": 60000,
+      "total_seconds": 5.5,
+      "widgets": {
+        "AA_logo": {
+          "initial_visibility": "Collapsed",
+          "material": "MP_Logo_Video_Mat"
+        },
+        "Attention": {
+          "initial_opacity": 0.0
+        },
+        "Fam": {
+          "initial_opacity": 0.0,
+          "material": "MI_Boot_Fam_ChromaKey"
+        },
+        "SkipButton": "WB_Common_SkipButton_C"
+      }
+    },
+    "save_system_class": {
+      "api_or_flag_tokens_not_confirmed_persisted_keys": [
+        "HasPlayedBootFlow",
+        "ShouldPlayBootFlow",
+        "SkipBootFlow",
+        "NeedsFirstLanguageSelect",
+        "SaveCurrentLanguageIfNotSaved",
+        "DeleteSavedLanguage"
+      ],
+      "candidate_unconfirmed_strings": [
+        "SystemData",
+        "LastWindowTitle",
+        "NoLanguageSelect"
+      ],
+      "class": "BCS_SystemSaveGame",
+      "clean_room_projection_fields": [
+        "language",
+        "noLanguageSelect",
+        "bootFlowPlayed",
+        "lastWindowTitle"
+      ],
+      "confirmed_reflected_properties": [
+        {
+          "name": "SaveDataVersion",
+          "type": "IntProperty"
+        },
+        {
+          "name": "CultureName",
+          "type": "StrProperty"
+        }
+      ],
+      "slot_filenames_observed": []
+    },
+    "window_title": {
+      "exe_string_offsets": {
+        "BacchusBoot": [
+          "0x7554b20"
+        ],
+        "BacchusBootWindowTitle": [
+          "0x7554af0"
+        ],
+        "LastWindowTitle": [
+          "0x7554a70",
+          "0x7939c68"
+        ],
+        "NoEOS_switch": [
+          "0x7554ae0"
+        ],
+        "SYS_WINDOW_TITLE_010": [
+          "0x7939be0"
+        ],
+        "SystemData": [
+          "0x7939c88"
+        ]
+      },
+      "localization_key": "SYS_WINDOW_TITLE_010",
+      "status": "strings/offsets confirmed; override/restore logic unproven"
+    }
+  },
+  "probe_evidence": {
+    "analysis/gameplay/boot_b18_state_probe.json": {
+      "bytes": 40651,
+      "note": "Committed derived extract: state_probe asset/function summaries, --dump-mappings class properties, WB_Boot/WB_Title_Logo Kismet traces and shipping-exe UTF-16/ASCII string offsets. Original binaries/payloads are not committed.",
+      "sha256": "84914c99d9411c06b2b1de05e8c62021eca6013f55e138c3f2bdafb87e1d1505"
+    }
+  },
+  "questions": [
+    {
+      "confirmed": [
+        "WB_Boot TextBlock_Heading.Text and TextBlock_Body.Text are StringTableEntry references into DA_LocalizeTextData_UI (analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json).",
+        "SYS_ATTENTION_010 and SYS_ATTENTION_020 each carry 15 localized strings; en heading is \"A Request from Hell's Bar\" and en body is the alcohol/responsibility notice beginning \"This game contains depictions of alcohol and drinking.\".",
+        "DA_LocalizeTextData_System SYS_STARTUP_000 (\"Pact sealed.\") and SYS_STARTUP_010 (\"Welcome to Hell.\") are separate system-table entries with no WB_Boot heading/body binding."
+      ],
+      "evidence": [
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json#SYS_ATTENTION_010",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json#SYS_ATTENTION_020",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json#SYS_STARTUP_000",
+        "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json#texts"
+      ],
+      "id": "u1",
+      "remaining": "No other boot-map legal/health notice binding was found in WB_Boot; runtime font/line-wrap rendering is owned by the UI layer.",
+      "status": "resolved",
+      "summary": "The boot notice heading/body are DA_LocalizeTextData_UI keys SYS_ATTENTION_010 and SYS_ATTENTION_020, not SYS_STARTUP_000/010."
+    },
+    {
+      "confirmed": [
+        "BCS_GameUserSettings exposes 18 reflected properties and BCS_BootNoticeWidget exposes 9 (analysis/gameplay/boot_b18_state_probe.json#mappings).",
+        "BCS_BootNoticeWidget exposes Start, SkipButton, HoldTime, FadeInEndTime, MinInputTime, LogoMovieJP/EN/SC and LogoMediaPlayer; the WB_Boot CDO serializes only object references, not float timing values.",
+        "DefaultVolume=100 is the only compiled default value confirmed from shipped ini (inherited from b15 default_settings_summary).",
+        "WB_Boot Start_INST timeline is confirmed: 0.5 s fade-in, 4.5 s hold, 0.5 s fade-out at tick_resolution 60000 ticks/s (total 5.5 s; playback range 0..330001 exclusive)."
+      ],
+      "evidence": [
+        "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json#animations",
+        "analysis/gameplay/boot_sequence.json#default_settings_summary",
+        "analysis/gameplay/boot_b18_state_probe.json#mappings"
+      ],
+      "id": "u2",
+      "remaining": "Exact cooked CDO defaults for HoldTime/FadeInEndTime/MinInputTime/TimeoutSeconds and BCS_GameUserSettings numeric/boolean values remain unresolved; BootTiming keeps synthetic host defaults for unconfirmed slots.",
+      "status": "narrowed",
+      "summary": "BCS_GameUserSettings/BootNotice CDO numeric defaults are still absent from shipped ini and cooked widget defaults; only DefaultVolume=100 is evidenced from config. BootNotice timing metadata is now partly confirmed from WB_Boot Start_INST."
+    },
+    {
+      "confirmed": [
+        "WB_Boot RequestStart opens T_FAM_STANDBY_A_TYPEC_07 on FamMediaPlayer (MP_Boot_Fam, displayed by Fam via MI_Boot_Fam_ChromaKey) and plays Start_INST.",
+        "Start_INST animates Attention and Fam RenderOpacity 0.0 -> 1.0 -> 1.0 -> 0.0 at ticks 0/30000/300000/330000; Fam also rotates 0 -> 0 -> 90 degrees and scales 1 -> 1 -> 0 across the same keys.",
+        "On Start finished WB_Boot closes Fam, calls Play LogoMovie: GetLocalizedLogoMovie, OpenSourceLatent on the localized FileMediaSource, SetVisibility(AA_logo, HitTestInvisible=3), and BeginLogoMovie(MediaPlayer/MP_Logo).",
+        "AA_logo is Collapsed in the CDO/designer and uses material MP_Logo_Video_Mat; the three logo movies are FileMediaSource assets T_PRERENDER_OP_EN/JP/SC.",
+        "OnLogoMovieFinished(bSkipped) calls OnFinishFadeOut; logo skip path is part of the widget flow."
+      ],
+      "evidence": [
+        "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json#widgets",
+        "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json#animations",
+        "analysis/video/video_inventory.json#T_FAM_STANDBY_A_TYPEC_07",
+        "analysis/video/video_inventory.json#T_PRERENDER_OP_EN",
+        "analysis/gameplay/boot_b18_state_probe.json#kismet"
+      ],
+      "id": "u3",
+      "remaining": "No runtime frame capture was performed; exact skip-policy edge cases on later runs remain u5.",
+      "status": "resolved",
+      "summary": "Both media paths are used in sequence: FamMediaPlayer plays T_FAM_STANDBY_A_TYPEC_07 during Start_INST, then the localized T_PRERENDER_OP_* MP4 plays through MP_Logo and is displayed by AA_logo/MP_Logo_Video_Mat."
+    },
+    {
+      "confirmed": [
+        "StateProbe mappings for BCS_SystemSaveGame list only SaveDataVersion: IntProperty and CultureName: StrProperty (analysis/gameplay/boot_b18_state_probe.json#mappings.BCS_SystemSaveGame); no boot-flow property is reflected.",
+        "SystemData, LastWindowTitle and NoLanguageSelect appear only as candidate strings (analysis/gameplay/save_schema.json); HasPlayedBootFlow/ShouldPlayBootFlow/NeedsFirstLanguageSelect are API/flag tokens, not confirmed persisted keys.",
+        "Shipping exe strings expose SaveGames/ (UTF-16 0x705ecb8, 0x705ece4) and %s.sav (UTF-16 0x705ecf8, 0x7e4c410) plus SystemData/LastWindowTitle/NoLanguageSelect tokens; no system slot filename was observed."
+      ],
+      "evidence": [
+        "analysis/gameplay/save_schema.json",
+        "analysis/gameplay/boot_sequence.json#open_questions[u4]",
+        "analysis/gameplay/boot_b18_state_probe.json#mappings",
+        "analysis/gameplay/boot_b18_state_probe.json#source.exe_string_scan"
+      ],
+      "id": "u4",
+      "remaining": "Exact MySaveModule slot filename and native storage keys for boot-flow-played/language/NoLanguageSelect remain unverified; DGRS SystemSave keeps clean-room language/noLanguageSelect/bootFlowPlayed/lastWindowTitle fields.",
+      "status": "narrowed",
+      "summary": "BCS_SystemSaveGame reflects only SaveDataVersion (IntProperty) and CultureName (StrProperty); other boot/system save keys and slot filenames remain a clean-room projection."
+    },
+    {
+      "confirmed": [
+        "WB_Title_Logo ExecuteUbergraph binds BCS_PlayerProgressSubsystem.OnCultureChanged to Update Image and calls Update Image(GetCurrentCulture()) (analysis/gameplay/boot_b18_state_probe.json#kismet).",
+        "Update Image switches on KismetStringLibrary:NotEqual_StriStri against exact strings en (index 0/LogoEn), ja (index 1/LogoJp), zh-Hans (index 2/Logozn); any other culture falls through to index 0/EN.",
+        "BCS_BootFlowSubsystem reflects zero own properties; HasPlayedBootFlow/ShouldPlayBootFlow/SkipBootFlow/NeedsFirstLanguageSelect remain method/flag names."
+      ],
+      "evidence": [
+        "analysis/ui/layouts/widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json",
+        "analysis/gameplay/boot_b18_state_probe.json#kismet",
+        "analysis/gameplay/boot_b18_state_probe.json#mappings"
+      ],
+      "id": "u5",
+      "remaining": "Exact second-run branch behavior (whether boot notice/logo still flashes) and GetDefaultCulture policy when system language is unsupported remain unverified; clean-room policy keeps has_played_boot_flow skip plus en fallback.",
+      "status": "narrowed",
+      "summary": "WB_Title_Logo's culture switch is now confirmed: case-insensitive exact en->EN, ja->JP, zh-Hans->SC, default->EN (zh-Hant/jp/zh are not aliases). Second-run skip policy and unsupported-system-language fallback remain narrowed hypotheses."
+    },
+    {
+      "confirmed": [
+        "Shipping exe (sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082) UTF-16 strings: LastWindowTitle 0x7554a70 / 0x7939c68, -NoEOS 0x7554ae2 (0x7554ae0 incl. leading space), BacchusBootWindowTitle 0x7554af0, BacchusBoot 0x7554b20, SYS_WINDOW_TITLE_010 0x7939be0, SystemData 0x7939c88 (analysis/gameplay/boot_b18_state_probe.json#source.exe_string_scan; analysis/metadata/engine.json#command_line_note flags the -NoEOS/BacchusBoot cluster).",
+        "DA_LocalizeTextData_System SYS_WINDOW_TITLE_010 is the window title (en/zh-Hans etc. \"Drunken Goddess Reflux\", ja \"PUKEY GODDESS SHOT TRICK\"); SYS_WINDOW_TITLE_020 also exists.",
+        "Audio cues reference /Game/Bacchus/Audio/Voice/SYS_WINDOW_TITLE_0{10,20}.",
+        "BCS mappings contain no LastWindowTitle/WindowTitle property."
+      ],
+      "evidence": [
+        "analysis/metadata/engine.json",
+        "analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json#SYS_WINDOW_TITLE_010",
+        "analysis/gameplay/boot_sequence.json",
+        "analysis/gameplay/boot_b18_state_probe.json#mappings",
+        "analysis/gameplay/boot_b18_state_probe.json#source.exe_string_scan"
+      ],
+      "id": "u6",
+      "remaining": "Whether BacchusBootWindowTitle/BacchusBoot override the window title during boot and restore LastWindowTitle later is unproven; PS4 runtime does not mutate a window title and reserves lastWindowTitle empty.",
+      "status": "narrowed",
+      "summary": "Window-title strings and their .rdata/.text-adjacent offsets are documented, but no code xrefs or override/restore logic were observed; no BCS class reflects LastWindowTitle."
+    },
+    {
+      "confirmed": [
+        "T_PRERENDER_OP_EN/JP/SC: 1920x1080 H.264 High@L4.2 24 fps, 973 frames, 40.541667 s, AAC-LC 48 kHz stereo, moov-before-mdat; sizes 83715183/83685215/53918832 bytes.",
+        "T_FAM_STANDBY_A_TYPEC_07: 2560x1440 H.264 Main@L5.0 24 fps, 24 frames, 1.0 s, 445146 bytes, AAC-LC 48 kHz stereo; used by WB_Boot/WB_LanguageSelect via MP_Boot_Fam/MI_Boot_Fam_ChromaKey.",
+        "Logo companions carry ElectraPlayer strings and the project enables the ElectraPlayer plugin; default engine config has LogElectraPlayer=warning.",
+        "T_PRERENDER_TITLE (Event category) is 1920x1080 H.264 High@L4.2 30 fps, 113 frames, 3.766667 s, referenced by DA_ComicMovie_Title and WB_Title; it is not a boot-logo asset."
+      ],
+      "evidence": [
+        "analysis/video/video_inventory.json#T_PRERENDER_OP_EN",
+        "analysis/video/video_inventory.json#T_PRERENDER_OP_JP",
+        "analysis/video/video_inventory.json#T_PRERENDER_OP_SC",
+        "analysis/video/video_inventory.json#T_FAM_STANDBY_A_TYPEC_07",
+        "analysis/video/video_inventory.json#T_PRERENDER_TITLE"
+      ],
+      "id": "u7",
+      "remaining": "The exact Windows playback class per movie and the PS4 decoder backend were not proven by execution; PS4 plan keeps/remuxes 1080p H.264 High@L4.2 + AAC-LC faststart and downscales the 2560x1440 Fam clip to 1080p. Clean-room BootMediaPlayer remains the seam.",
+      "status": "narrowed",
+      "summary": "The boot/logo MP4 containers and codecs are confirmed (H.264 yuv420p + AAC-LC 48 kHz stereo, mp42 faststart), and the three Logo companions are the only video companions carrying ElectraPlayer strings; no runtime decode was performed."
+    }
+  ],
+  "schema": "dg.analysis.boot_b18_evidence/1",
+  "scope": "Clean-room evidence for docs/gameplay/boot_state_machine.md and data/config/boot_config.json. No original game files are embedded or committed.",
+  "source_artifacts": {
+    "analysis/gameplay/boot_sequence.json": {
+      "bytes": 83037,
+      "sha256": "e2ed7d67c43ed95b1d623d75a95f2d654b364b684d3ca4e7023a7cafa901b108"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_System.json": {
+      "bytes": 22549,
+      "entryCount": 33,
+      "languages": 15,
+      "sha256": "b4c3582c4426274ca431ec32c9cc253e5aeae2154b95c1734b76b447abf39f4a"
+    },
+    "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json": {
+      "bytes": 98405,
+      "entryCount": 172,
+      "languages": 15,
+      "sha256": "8597dcdc42094e83526af9441d7fca476b102d121fb623166719be3cdb636be6"
+    },
+    "analysis/gameplay/save_schema.json": {
+      "bytes": 322113,
+      "sha256": "c1290a611e45646d7d7ff282b86a97dff98400066a211b3bec1f9cc81579cbf7"
+    },
+    "analysis/metadata/engine.json": {
+      "bytes": 420840,
+      "sha256": "98f72c4cccccaaab086efebb144c86c05e60c3e3e839fede7b53101c70bf51d5"
+    },
+    "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_Boot.json": {
+      "bytes": 38330,
+      "sha256": "52460b28317e60efd638e8904b4703e128fa5fd2be6df08a0b5f585413597d75"
+    },
+    "analysis/ui/layouts/widgets/Bacchus/Art/UI/Logo/WB_Title_Logo.json": {
+      "bytes": 7396,
+      "sha256": "b2fb8aba7e76380964efc8afb66a27645d48e678765251ad5ea4b3ed2b518cd4"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "task": "b18",
+  "title": "Boot sequence open questions u1-u7 resolved or narrowed from original Windows UE5 build artifacts"
+}
