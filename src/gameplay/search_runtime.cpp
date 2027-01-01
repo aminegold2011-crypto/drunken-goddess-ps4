@@ -354,6 +354,42 @@ void SearchRuntime::reset_saved_fam_won_for_new_game() {
   base_profile_.has_won_against_fam = false;
 }
 
+void SearchRuntime::apply_round_progress_to_saved_profile(
+    bool has_won_against_fam, const std::vector<int>& achieved_ending_ids) {
+  // fix12 helper agent-17 (round 3 write-back): the session MemoryProgressService
+  // result was previously discarded at the end of launch_gameplay, so the
+  // saved profile never reflected the round (MarkFamWon 0x144e0d530 sets
+  // +0x1b8=1; ResetProgressForNewGame 0x144e106f0 clears +0x1b8 at
+  // 0x144e1075a on New Game/Retry; AchieveEnding 0x144e051a0 dedup-appends
+  // the id to +0x168). The session was seeded from the saved byte, so the
+  // final session fam_won is authoritative in both directions.
+  base_profile_.has_won_against_fam = has_won_against_fam;
+  for (const int id : achieved_ending_ids) {
+    // state_.endings_achieved is the authoritative exported list (export_into
+    // rebuilds achieved_ending_ids from it as sorted unique decimal tokens).
+    if (std::find(state_.endings_achieved.begin(), state_.endings_achieved.end(),
+                  id) == state_.endings_achieved.end()) {
+      state_.endings_achieved.push_back(id);
+    }
+    const std::string token = std::to_string(id);
+    bool present = false;
+    for (const std::string& existing : base_profile_.achieved_ending_ids) {
+      if (existing == token) {
+        present = true;
+        break;
+      }
+      int parsed = 0;
+      if (parse_uint_token(existing, parsed) && parsed == id) {
+        present = true;
+        break;
+      }
+    }
+    if (!present) {
+      base_profile_.achieved_ending_ids.push_back(token);
+    }
+  }
+}
+
 search::NativeCounterOutcome SearchRuntime::update_alcohol_search_count(
     bool drinker_ready, bool flag_1f2, bool flag_213) {
   search::NativeAlcoholRule rule;

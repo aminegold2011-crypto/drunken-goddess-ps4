@@ -845,6 +845,48 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     if (round.ticks == 0 || round.visited_states.empty()) {
       return fail(error, "main game full-round scenario produced no states");
     }
+    // fix12 helper agent-17 (round 3): write the round's recovered persisted
+    // progress back to the save mirror/profile. Original MarkFamWon
+    // 0x144e0d530 sets BCS_SaveGame.bHasWonAgainstFam [save+0x1b8] = 1,
+    // ResetProgressForNewGame 0x144e106f0 clears the same byte at 0x144e1075a
+    // on New Game / WB_GameOver Retry, and AchieveEnding 0x144e051a0
+    // dedup-appends the EndingID to AchievedEndingIDs [save+0x168]; SaveGame
+    // persists them. The session core was seeded from the saved byte before
+    // the round, so its final fam_won is authoritative in both directions
+    // (the p20 full_round ends with GameOver -> Retry -> reset, so the saved
+    // byte must end false; a won round without a reset must end true).
+    // Without this write-back the round result was discarded and profile.sav
+    // kept its pre-round byte.
+    if (!search_runtime) {
+      // enable_gameplay creates search_runtime in initialize(); this guards
+      // against a future config split without silently dropping the result.
+      return fail(error, "gameplay runtime unavailable for round write-back");
+    }
+    {
+      const bool round_fam_won = session_progress->fam_won();
+      const std::vector<int>& round_achieved =
+          session_progress->achieved_endings();
+      search_runtime->apply_round_progress_to_saved_profile(round_fam_won,
+                                                            round_achieved);
+      const dg::save::ProfileSave merged = search_runtime->export_profile();
+      if (story_state) {
+        dg::event_runtime::import_profile_save(
+            *story_state, merged,
+            dg::event_runtime::export_challenge_save(*story_state));
+      }
+      // RuntimeHooks::persist_profile -> PersistenceService::save_profile
+      // -> profile.sav; returns true (no-op) when persistence is disabled,
+      // sets status.last_error and returns false on a save failure.
+      (void)search_runtime->persist();
+      if (persistence) {
+        status.has_game_save = persistence->has_game_save();
+      }
+      status.gameplay_progress_written_back = true;
+      status.gameplay_persisted_has_won_against_fam =
+          merged.has_won_against_fam;
+      status.gameplay_persisted_achieved_ending_count =
+          static_cast<int>(merged.achieved_ending_ids.size());
+    }
   }
   return true;
 }

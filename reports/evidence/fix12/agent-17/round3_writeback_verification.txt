@@ -1,0 +1,157 @@
+fix12 helper agent-17 - round 3: saved-progress write-back (launch_gameplay)
+===========================================================================
+Date: 2027-01-01 (host agent-17, Windows; clang-cl 14.44.35207; CMake + Ninja;
+Python 3.12)
+Base: f8db4ee9 (agent-9 round-3 saved-progress bridge), merged into
+agent-17/help-fix12 as 9e62a4ee.
+Write-back commit: directly on top of 9e62a4ee on agent-17/help-fix12.
+Verified tree: <work>\wt17_wb (= f8db4ee9 + write-back diff, byte-identical
+5-file diff applied to the repo working tree; other a9 branch commits carried
+by the merge are unchanged).
+
+Original-game anchors
+---------------------
+From existing peer evidence (agent-9 bridge report/code, agent-46/a23 Kismet
+probes). Not re-disassembled this round; no exe bytes committed:
+- MarkFamWon impl 0x144e0d530 (thunk 0x144d248f0): tests BCS_SaveGame+0x1b8;
+  if 0 writes 1 and returns true (first win); if already 1 returns false with
+  no write (repeat win).
+- ResetProgressForNewGame 0x144e106f0: clears +0x1b8 at 0x144e1075a (called by
+  New Game StartNewGameWithDifficulty 0x144e13350 and WB_GameOver Retry);
+  AchievedEndingIDs +0x168 persist across the reset.
+- AchieveEnding 0x144e051a0: dedup-appends EndingID to AchievedEndingIDs
+  +0x168.
+- Host trace proof (dg_gameplay_session_trace.exe full_round --seed 20261229):
+    360|20|mark_fam_won|BustBartender|fam_won=true
+    573|32|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000
+    574|32|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+    hash=c98f26a4ad3313af
+  The scripted round wins at T26 (mark_fam_won sets fam_won=true at tick 20)
+  and then ends with GameOver Retry resetting fam_won=false at tick 32; it
+  emits no achieve_ending event.
+
+Bug on f8db4ee9 (baseline)
+--------------------------
+launch_gameplay seeds MemoryProgressService from
+search_runtime->export_profile() via saved_progress_from_profile_save /
+restore_saved_progress and passes it to run_full_round_scenario(...), but the
+post-round MemoryProgressService (fam_won, achieved_endings) is discarded.
+On a seeded won save (has_won_against_fam=true, achieved_ending_ids={"1","2"})
+the round's Retry resets fam_won in memory, yet:
+- profile.sav still has has_won_against_fam=true (the reset is never written);
+- the next Continue launch seeds fam_won=true and runs the repeat-win trace
+  9f4a407c8322093e (CS_Battle_Win);
+- the post-Retry save should have has_won_against_fam=false so the next launch
+  seeds false and runs the first-win trace c98f26a4ad3313af (CS_EVENT_010_00).
+- AchieveEnding results from a round were likewise never merged into
+  profile.sav (direct unit check below).
+
+Baseline probe (unmodified f8db4ee9 sources, test-only probe in <work>\wt17_base)
+---------------------------------------------------------------------------------
+The probe is the updated a9 test with only the new-API status/method assertions
+stripped so it compiles against f8db4ee9; the behavioral assertions are the
+same as the fixed test.
+Commands:
+  cmake -S <work>\wt17_base -B <work>\build_a17_base -G Ninja
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl
+    -DCMAKE_CXX_COMPILER=clang-cl -DDG_BUILD_TESTS=ON
+  cmake --build <work>\build_a17_base -j 12
+    --target dg_fix12_agent9_saved_progress_bridge_tests
+  <work>\build_a17_base\bin\dg_fix12_agent9_saved_progress_bridge_tests.exe
+Observed (exit 1):
+  FAIL ...\tests\ps4_app\test_fix12_agent9_saved_progress_bridge.cpp:535: !persisted.has_won_against_fam
+  FAIL ...:549: !rstatus.gameplay_saved_has_won_against_fam
+  FAIL ...:551: rstatus.gameplay_trace_hash == std::string("c98f26a4ad3313af")
+    actual:   9f4a407c8322093e
+    expected: c98f26a4ad3313af
+  dg_fix12_agent9_saved_progress_bridge_tests: 3 failure(s)
+Honesty note: a first baseline attempt compiled the full new test against
+f8db4ee9 and failed to compile (the new status fields/method do not exist
+there); its stale binary output ("all passed") was discarded as invalid. The
+probe was then stripped of only the new-API assertions, rebuilt cleanly on
+f8db4ee9, and produced the 3 behavioral failures above.
+
+Fix (5 files, +220/-2 lines)
+----------------------------
+- src/gameplay/search_runtime.h/.cpp: new
+  SearchRuntime::apply_round_progress_to_saved_profile(
+      bool has_won_against_fam, const std::vector<int>& achieved_ending_ids)
+  * sets base_profile_.has_won_against_fam to the post-round session value
+    (authoritative in both directions: true after MarkFamWon without a reset,
+    false after ResetProgressForNewGame on New Game / Retry);
+  * merges achieved_ending_ids into state_.endings_achieved and
+    base_profile_.achieved_ending_ids, dedup by decimal token / parsed id
+    (export_into rebuilds achieved_ending_ids from state_.endings_achieved, so
+    both are updated);
+  * does not call import_profile (does not reset state_, draw RNG or event
+    log).
+- src/ps4_app/runtime_engine.h: RuntimeEngineStatus adds
+  gameplay_progress_written_back, gameplay_persisted_has_won_against_fam,
+  gameplay_persisted_achieved_ending_count (pre-round seeded gameplay_saved_*
+  fields unchanged).
+- src/ps4_app/runtime_engine.cpp: launch_gameplay after the round applies
+  session_progress to the save mirror, syncs story_state via
+  event_runtime::import_profile_save(export_challenge_save), persists via
+  RuntimeHooks::persist_profile -> PersistenceService::save_profile ->
+  profile.sav (same pattern as complete_search), and records the status
+  fields. If search_runtime is null it returns fail("gameplay runtime
+  unavailable for round write-back") instead of dropping the result.
+- tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp: extended the
+  existing a9 bridge test:
+  * seeded won save + Continue-like round: gameplay_progress_written_back
+    true, persisted has_won_against_fam=false, endings {"1","2"} preserved
+    (dedup), reloaded save launches with seeded false and trace
+    c98f26a4ad3313af (56 executions, 974 commands);
+  * New Game round (beginNewGame resets +0x1b8, then round runs): persisted
+    false, endings {"1","2"} preserved, game_level 2;
+  * fresh runFullFlow: written back, persisted false; second launch on the
+    same save root deterministic c98f26a4ad3313af;
+  * direct SearchRuntime semantics: import seed {has_won=false, endings={"1"}};
+    apply(true,{1,2}) -> has_won=true, endings {"1","2"};
+    apply(false,{2}) -> has_won=false, endings {"1","2"}.
+
+Verification on final tree (wt17_wb; same 5-file diff applied to repo)
+----------------------------------------------------------------------
+1) Configure + full Release build:
+   cmake -S <work>\wt17_wb -B <work>\build_a17_wb -G Ninja
+     -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl
+     -DCMAKE_CXX_COMPILER=clang-cl -DDG_BUILD_TESTS=ON
+   cmake --build <work>\build_a17_wb -j 12
+   -> success; final relink pass 28 steps; 0 warnings in the 5 changed files
+      (only 2 pre-existing deprecated sscanf warnings in
+      src/playthrough/playthrough.cpp).
+2) Bridge test:
+   <work>\build_a17_wb\bin\dg_fix12_agent9_saved_progress_bridge_tests.exe
+   -> "dg_fix12_agent9_saved_progress_bridge_tests: all passed", exit 0.
+3) Full ctest:
+   ctest --test-dir <work>\build_a17_wb -C Release --output-on-failure -j 12
+   -> "100% tests passed, 0 tests failed out of 205"
+      Total Test time (real) = 30.61 sec.
+4) a9 audit tool on the fixed tree:
+   python -X utf8 tools/parity/fix12_agent9_save_load_f2_f7_audit.py
+     --repo-root <work>\wt17_wb --build-dir <work>\build_a17_wb
+     --work-dir <work>\audit_wb_work --out <work>\audit_a17_wb.json
+   -> "dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26
+       skipped=0 errors=0"; portable_evidence {"leaks":[],"pass":true}.
+
+Honest limits / non-claims
+--------------------------
+- The scripted full_round always ends with GameOver -> Retry ->
+  reset_progress_for_new_game, so its final session fam_won is false. The
+  engine-level delta proven here is persisting that reset on a previously-won
+  save (stale true -> false; next launch trace 9f4a407c8322093e ->
+  c98f26a4ad3313af). The MarkFamWon false->true persistence direction and
+  AchieveEnding append/dedup are pinned by the direct SearchRuntime unit check
+  and by a9's seeded-won launch test (trace 9f4a407c8322093e); no host scripted
+  round currently ends with fam_won=true without a Retry reset.
+- AchievedEndingIDs merge is unit-tested; full_round emits no achieve_ending
+  event (ending flows belong to the F7 tracks).
+- LP/XP/coins/level remain governed by the existing host scenario/progress
+  services (a9 limitation unchanged); only the two BCS_SaveGame-persisted
+  fields bHasWonAgainstFam (+0x1b8) and AchievedEndingIDs (+0x168) are written
+  back.
+- Original exe instruction addresses above are quoted from a9/a46 evidence in
+  existing code/reports; this round did not re-disassemble the original. No
+  original binaries were committed.
+- PS4 console execution and live original PC/PS4 runtime capture remain
+  BLOCKED on this host: host-only evidence, never a console PASS.

@@ -127,6 +127,14 @@ struct RuntimeEngineStatus {
   bool gameplay_progress_seeded_from_save = false;
   bool gameplay_saved_has_won_against_fam = false;
   int gameplay_saved_achieved_ending_count = 0;
+  // fix12 helper agent-17 round 3 write-back: after the round, the recovered
+  // MarkFamWon/AchieveEnding results are merged into the save mirror and
+  // persisted (profile.sav) so Continue sees the progressed saved state.
+  // gameplay_saved_has_won_against_fam/achieved_ending_count above remain the
+  // pre-round seeded values; these fields report the post-round saved state.
+  bool gameplay_progress_written_back = false;
+  bool gameplay_persisted_has_won_against_fam = false;
+  int gameplay_persisted_achieved_ending_count = 0;
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;

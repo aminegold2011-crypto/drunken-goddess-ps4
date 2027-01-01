@@ -51,6 +51,7 @@
 #include "dg/story/script.hpp"
 #include "gameplay/main_game_session.h"
 #include "gameplay/saved_progress_bridge.h"
+#include "gameplay/search_runtime.h"
 #include "gameplay/story_script_runner.h"
 
 #ifndef DG_FIX12_AGENT9_REPO_ROOT
@@ -521,7 +522,37 @@ int main() {
       CHECK_EQ(status.gameplay_script_commands, seeded_total_commands);
       CHECK_EQ(status.gameplay_script_faults, 0);
       CHECK(status.gameplay_script_show_overkill_bonus_commands >= 1);
+      // fix12 helper agent-17 round 3 write-back: the full_round scenario ends
+      // with Turn 6 BustPlayer LP==0 -> WB_GameOver Retry, and Retry's
+      // ResetProgressForNewGame 0x144e106f0 clears BCS_SaveGame +0x1b8 at
+      // 0x144e1075a. The seeded gameplay_saved_* fields above keep the
+      // pre-round value; the post-round session fam_won=false is written back
+      // to profile.sav.
+      CHECK(status.gameplay_progress_written_back);
+      CHECK(!status.gameplay_persisted_has_won_against_fam);
+      CHECK_EQ(status.gameplay_persisted_achieved_ending_count, 2);
       engine.shutdown();
+
+      dg::save::ProfileSave persisted = dg::save::default_profile_save();
+      CHECK(loadProfileFromRoot(full_won_continue, &persisted, &error));
+      CHECK(!persisted.has_won_against_fam);
+      CHECK(persisted.achieved_ending_ids ==
+            (std::vector<std::string>{"1", "2"}));
+
+      // The reloaded post-Retry save has bHasWonAgainstFam=false, so the next
+      // launch seeds fam_won=false and runs the first-win CS_EVENT_010_00
+      // path (same as original ResetProgressForNewGame clearing +0x1b8).
+      RuntimeEngine after_retry(engineConfig(repo_root, full_won_continue));
+      CHECK(after_retry.initialize(&error));
+      CHECK(after_retry.start(&error));
+      CHECK(after_retry.launchGameplay(&error));
+      const RuntimeEngineStatus& rstatus = after_retry.status();
+      CHECK(rstatus.gameplay_round_ran);
+      CHECK(rstatus.gameplay_progress_seeded_from_save);
+      CHECK(!rstatus.gameplay_saved_has_won_against_fam);
+      CHECK_STR(rstatus.gameplay_trace_hash,
+                std::string("c98f26a4ad3313af"));
+      after_retry.shutdown();
     }
 
     const std::filesystem::path full_won_newgame = root / "engine_won_newgame";
@@ -537,6 +568,14 @@ int main() {
       CHECK(engine.initialize(&error));
       CHECK(engine.start(&error));
       CHECK(engine.beginNewGame(&error));
+      // New Game reset persisted bHasWonAgainstFam=false before the round.
+      {
+        dg::save::ProfileSave after_new_game = dg::save::default_profile_save();
+        CHECK(loadProfileFromRoot(full_won_newgame, &after_new_game, &error));
+        CHECK(!after_new_game.has_won_against_fam);
+        CHECK(after_new_game.achieved_ending_ids ==
+              (std::vector<std::string>{"1", "2"}));
+      }
       CHECK(engine.launchGameplay(&error));
       if (!error.empty()) {
         std::printf("won newgame launchGameplay error: %s\n", error.c_str());
@@ -552,14 +591,92 @@ int main() {
       CHECK_EQ(status.gameplay_script_commands, 974LL);
       engine.shutdown();
 
-      // New Game persisted bHasWonAgainstFam=false (reset +0x1b8) while
-      // AchievedEndingIDs persisted across the reset.
+      // fix12 helper agent-17 round 3 write-back: after the New Game round
+      // (which also ends with Turn 6 Retry -> ResetProgressForNewGame clearing
+      // +0x1b8) the persisted profile ends with bHasWonAgainstFam=false while
+      // AchievedEndingIDs {"1","2"} persist across the reset (dedup, no
+      // duplicates appended).
+      CHECK(status.gameplay_progress_written_back);
+      CHECK(!status.gameplay_persisted_has_won_against_fam);
+      CHECK_EQ(status.gameplay_persisted_achieved_ending_count, 2);
       dg::save::ProfileSave persisted = dg::save::default_profile_save();
       CHECK(loadProfileFromRoot(full_won_newgame, &persisted, &error));
       CHECK(!persisted.has_won_against_fam);
       CHECK(persisted.achieved_ending_ids ==
             (std::vector<std::string>{"1", "2"}));
       CHECK_EQ(persisted.game_level, 2);
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. Write-back regression (fix12 helper agent-17 round 3): the finished
+    //    round's final MemoryProgressService state (fam_won after the Retry
+    //    reset / AchieveEnding list) is applied to the save mirror and
+    //    persisted to profile.sav; direct SearchRuntime semantics pin both
+    //    directions (MarkFamWon sets true, ResetProgressForNewGame clears).
+    // ---------------------------------------------------------------------
+    const std::filesystem::path wb_root = root / "engine_writeback";
+    {
+      RuntimeEngine engine(engineConfig(repo_root, wb_root));
+      std::string error;
+      CHECK(engine.initialize(&error));
+      CHECK(engine.start(&error));
+      CHECK(engine.runFullFlow(&error));
+      if (!error.empty()) {
+        std::printf("writeback runFullFlow error: %s\n", error.c_str());
+      }
+      const RuntimeEngineStatus& status = engine.status();
+      CHECK(status.gameplay_round_ran);
+      CHECK(!status.gameplay_saved_has_won_against_fam);
+      CHECK(status.gameplay_progress_written_back);
+      // full_round ends with WB_GameOver Retry -> ResetProgressForNewGame
+      // clears +0x1b8, so the persisted post-round byte is false.
+      CHECK(!status.gameplay_persisted_has_won_against_fam);
+      CHECK_STR(status.gameplay_trace_hash,
+                std::string("c98f26a4ad3313af"));
+      engine.shutdown();
+
+      dg::save::ProfileSave persisted = dg::save::default_profile_save();
+      CHECK(loadProfileFromRoot(wb_root, &persisted, &error));
+      CHECK(!persisted.has_won_against_fam);
+
+      // Same save root again: fresh first-win path (deterministic).
+      RuntimeEngine cont(engineConfig(repo_root, wb_root));
+      CHECK(cont.initialize(&error));
+      CHECK(cont.start(&error));
+      CHECK(cont.launchGameplay(&error));
+      if (!error.empty()) {
+        std::printf("writeback continue launchGameplay error: %s\n",
+                    error.c_str());
+      }
+      const RuntimeEngineStatus& cstatus = cont.status();
+      CHECK(cstatus.gameplay_round_ran);
+      CHECK(cstatus.gameplay_progress_seeded_from_save);
+      CHECK(!cstatus.gameplay_saved_has_won_against_fam);
+      CHECK(cstatus.gameplay_progress_written_back);
+      CHECK_STR(cstatus.gameplay_trace_hash,
+                std::string("c98f26a4ad3313af"));
+      CHECK_EQ(cstatus.gameplay_script_executions, 56);
+      CHECK_EQ(cstatus.gameplay_script_commands, 974LL);
+      cont.shutdown();
+
+      // Direct save-mirror semantics (MarkFamWon writes +0x1b8=1; Retry/New
+      // Game ResetProgressForNewGame clears it; AchieveEnding dedup-appends
+      // +0x168 against existing decimal id tokens).
+      dg::gameplay::search_runtime::SearchRuntime runtime;
+      dg::save::ProfileSave seed = dg::save::default_profile_save();
+      seed.has_won_against_fam = false;
+      seed.achieved_ending_ids = {"1"};
+      runtime.import_profile(seed);
+      runtime.apply_round_progress_to_saved_profile(true, {1, 2});
+      dg::save::ProfileSave out = runtime.export_profile();
+      CHECK(out.has_won_against_fam);
+      CHECK(out.achieved_ending_ids ==
+            (std::vector<std::string>{"1", "2"}));
+      runtime.apply_round_progress_to_saved_profile(false, {2});
+      out = runtime.export_profile();
+      CHECK(!out.has_won_against_fam);
+      CHECK(out.achieved_ending_ids ==
+            (std::vector<std::string>{"1", "2"}));
     }
   }
 
