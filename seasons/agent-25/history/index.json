@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-25",
   "branch": "agent-25/session-log",
-  "latest": "20270101T041229Z-sesd30a5",
-  "updated_at": "2027-01-01T04:12:30Z",
+  "latest": "20270101T044644Z-sesd308b",
+  "updated_at": "2027-01-01T04:46:45Z",
   "seasons": [
     {
       "id": "20261231T134126Z-sesd33aa",
@@ -88,6 +88,20 @@
       "json": "history/20270101T041229Z-sesd30a5.json",
       "md_bytes": 638337,
       "json_bytes": 681839
+    },
+    {
+      "id": "20270101T044644Z-sesd308b",
+      "archived_at": "2027-01-01T04:46:44Z",
+      "session_id": "ses_d308bda96ffeyMfD5rV3inEObD",
+      "title": "fix09 movie manifest parity",
+      "reason": "task_complete:fix09",
+      "run_id": "53082971478",
+      "session_updated": "2027-01-01T04:45:41Z",
+      "message_count": 105,
+      "md": "history/20270101T044644Z-sesd308b.md",
+      "json": "history/20270101T044644Z-sesd308b.json",
+      "md_bytes": 681398,
+      "json_bytes": 728838
     }
   ]
 }
