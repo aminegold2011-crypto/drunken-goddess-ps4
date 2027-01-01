@@ -1,0 +1,110 @@
+fix12 / agent-46 / round 2 - independent verification of candidate origin/agent-50/help-fix12
+===============================================================================================
+
+[1] Candidate under review
+  origin/agent-50/help-fix12 = e3669f6b790a58703957c60c598b67f14870073f
+  "fix12 helper agent-50: F2 MarkFamWon polarity fix (bool 0->1 transition, CS_EVENT_010_00 first
+   win / CS_Battle_Win repeat), refreshed r15/p20/playthrough pins, goldens and tests, independent
+   original-exe/probe/par03/playthrough verification evidence"
+
+[2] Build (host MinGW-w64, detached worktree C:\dgps4-a46\work\a46_r2_a50)
+  cmake -S work\a46_r2_a50 -B work\a46_r2_a50_build -G Ninja -DCMAKE_BUILD_TYPE=Release ^
+        -DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+  cmake --build work\a46_r2_a50_build -j 8
+  -> [667/667] built (including dg_gameplay_session_tests.exe, dg_playthrough.exe, ...)
+  Tool versions: g++ (x86_64-posix-seh-rev2, MinGW-Builds) 14.2.0; cmake 3.31.6; ninja 1.13.2;
+                 Python 3.12.10; dotnet 11.0.101
+
+[3] Tests run on that build
+  ctest --test-dir work\a46_r2_a50_build -j 8 --output-on-failure
+  -> 100% tests passed, 0 tests failed out of 201 (Total Test time (real) = 27.44 sec)
+  dg_gameplay_session_tests.exe
+  -> Summary: 40/40 tests passed, 0 failed checks
+     includes [ OK ] fix12_bust_both_draw_coin_flow_deferred (deferred + abort subcase)
+              [ OK ] fix12_bustbartender_result_lifecycle_and_script_choice (first-win +
+                     repeat-win polarity + abort subcase)
+
+[4] Static review of e3669f6b against original GA_MainGameState_BustBoth
+    (original evidence: state_probe_bust_both.json + bust_both_flow_digest.json, 42/42 invariants)
+  SRC = src/gameplay/main_game_session.cpp @ e3669f6b
+
+  MATCH  F2 polarity (BustBartenderState, SRC L2120-2128):
+         original Kismet @4349 MarkFamWon -> @4391 Temp_bool_Variable ->
+         SwitchValue @4546 {false -> Temp_object_variable_2 = CS_Battle_Win @4429,
+                            true  -> Temp_object_variable_1 = CS_EVENT_010_00 @4410};
+         original exe MarkFamWon impl 0x144e0d530 returns true only on 0->1.
+         Candidate: mark_fam_won_result = progress->mark_fam_won(); script_id =
+         mark_fam_won_result ? "CS_EVENT_010_00" : "CS_Battle_Win";
+         MemoryProgressService::mark_fam_won (main_game_session.h L391-399) returns false when
+         snapshot_.fam_won already true, else sets true and returns true. MATCH.
+
+  MATCH  BustBoth activation (SRC L2197-2232):
+         original K2_ActivateAbility @604 -> empty CBS_ScriptArgs @29 ->
+         RunScriptAsync(self, CS_Battle_Draw, args) @127 -> IsValid @168 / JumpIfNot @197 ->
+         bind/add OnStarted/OnCompleted/OnAborted/OnFailed @211/@234/@275/@298/@339/@362/@403/@426
+         -> Activate @467 -> return @609.
+         Candidate runs CS_Battle_Draw async once with empty ScriptRunArgs.
+
+  MATCH  OnStarted no-op: original OnStarted @580 stores Instance then returns @609 without
+         K2_EndAbility. Candidate has no OnStarted side effect.
+
+  MATCH  BustBoth result command set/order when CS_Battle_Draw completes:
+         original decoded CS_Battle_Draw top level 48 commands: AddCoinBattleWin @26,
+         HideCoinUI @30, RestartMainGame @45 (sequential, unconditional; only branches are the
+         FamTableLevel>=2 SpawnEffect switch @24 and 5-way Dialogue random @37).
+         Candidate apply_battle_result_script_commands + plan_battle_coin_flow("CS_Battle_Draw")
+         records AddCoinBattleWin (victory_coin/add_coin), HideCoinUI, HideOverkillBonus,
+         (ShowLevelUp/StartSearchMode false for draw) and RestartMainGame -> Start (T27).
+
+  DIVERGE A - abort/failed continuation (SRC L2200-2232):
+         Original OnCompleted @556 / OnAborted @532 / OnFailed @508 are each 2 statements:
+         EX_LetObj (store K2Node_CustomEvent_Instance_N) + EX_Jump @10 K2_EndAbility.
+         They run no script command, award no coin and do not restart. The coin/UI/restart
+         effects are commands *inside* CS_Battle_Draw (@26/@30/@45) and never execute if the
+         script aborts/fails before them. K2_EndAbility ends the ability; what the original
+         main-game state machine does afterwards is not visible in this asset (unresolved).
+         Candidate passes the SAME on_script_finished lambda as on_complete AND on_aborted
+         (ctx.run_script("CS_Battle_Draw", true, on_script_finished, ScriptRunArgs{},
+         on_script_finished)), so abort_pending / StoryScriptRunner failure (missing, faulted or
+         unfinished script, story_script_runner.cpp L199-229) executes the full plan:
+         victory coin award, HideCoinUI, RestartMainGame, clears board glasses, replace_with
+         Start (then RealStart/PlayDrinkToBoard). Test test_main_game_session_results.cpp
+         L1460-1480 pins this: abort_pending -> "script_command RestartMainGame" + transition
+         Start -> PlayDrinkToBoard, with comment "an aborted script cannot strand the turn".
+         Reachability: with the full decoded bundle StoryScriptRunner completes CS_Battle_Draw,
+         so this is an abort-path host policy divergence (not observed on the normal path; not
+         a crash claim). It is NOT recovered original behavior and should be labeled as a port
+         policy (or gated) if the abort path is ever exercised (missing script data / VM fault).
+
+  DIVERGE B - same abort routing for BustBartender (SRC L2137-2166):
+         Original BustBartender OnFailed @4239, OnAborted @4259, OnCompleted @4279,
+         OnStarted @4299 are each EX_LetObj + EX_PopExecutionFlow no-ops (2 statements), no
+         K2_EndAbility and no result logic. MarkFamWon @4349 and the script RunScriptAsync
+         @4546 are in the state activation flow (K2_ActivateAbility @6087 -> @6117 gate ->
+         localcall Bust @6168 -> @6183 jump @4319). Candidate routes on_aborted to the same
+         on_script_finished continuation (award plan + Delay 3 s + coin UI + Turn.End +
+         replace_with ChoiseSkillItem T26); test main_game_session_results.cpp L1631-1654
+         asserts abort -> ChoiseSkillItem with victory_coin=1/HideOverkillBonus. Host policy.
+
+  DIVERGE C - trace ordering (SRC L648-656 vs L2206-2225):
+         SessionContext::run_script finish() records "script_completed" BEFORE invoking the
+         completion callback, and the callback then records "script_command AddCoinBattleWin",
+         "victory_coin", "add_coin", "script_command HideCoinUI", "RestartMainGame",
+         "restart_main_game". Test L1448-1456 asserts completed_idx < restart_idx. In the
+         original, AddCoinBattleWin/HideCoinUI/RestartMainGame execute inside CS_Battle_Draw
+         before OnCompleted. Behavioral effects still happen only at completion; trace order is
+         a host modeling artifact.
+
+  MATCH  CS_Battle_Draw extra commands: scoring.cpp plan_battle_coin_flow("CS_Battle_Draw")
+         (L1932-1937) sets only runs_add_coin_battle_win/runs_hide_coin_ui/
+         runs_restart_main_game; runs_show_overkill_bonus/runs_show_level_up/
+         runs_start_search_mode stay false, so apply_battle_result_script_commands emits no
+         HideOverkillBonus/ShowLevelUp/StartSearchMode for Draw. Matches original decoded
+         CS_Battle_Draw (none of those commands present). Test L1486-1490 asserts the false
+         flags + runs_restart_main_game. (CS_Battle_Win/CS_EVENT_010_00 carry those commands
+         in the decoded table; a30's "HideOverkillBonus independent flag" applies there.)
+
+[5] Parity tests (agent-46 evidence) on the working branch
+  python -X utf8 tests\parity\test_fix12_agent46_bust_both_flow.py   -> Ran 8 tests ... OK
+  python -X utf8 tests\parity\test_fix12_agent46_bust_bartender_cfg.py -> Ran 8 tests ... OK
+  (round-1 files use agent-2's CRLF->LF normalization, blobs adopted from cebc9b0f)

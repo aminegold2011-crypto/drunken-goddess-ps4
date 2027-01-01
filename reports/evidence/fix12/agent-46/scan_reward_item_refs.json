@@ -1,0 +1,22 @@
+{
+  "schema": "dgps4.scan_refs/1",
+  "pattern": "Start Select Reward Item|Wait Item Select",
+  "packages_scanned": 3672,
+  "packages_failed": 0,
+  "matching_packages": 1,
+  "errors": [],
+  "matches": [
+    {
+      "file": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "matched_names": [
+        "Start Select Reward Item",
+        "Wait Item Select"
+      ],
+      "matched_imports": [],
+      "matched_exports": [
+        "Start Select Reward Item",
+        "Wait Item Select"
+      ]
+    }
+  ]
+}
