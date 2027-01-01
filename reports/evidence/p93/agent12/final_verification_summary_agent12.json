@@ -1,0 +1,162 @@
+{
+ "agent": "agent-12",
+ "task": "p93",
+ "role": "independent final-artifact verifier (helper)",
+ "generated_utc": "2027-01-01T00:42:11Z",
+ "artifact": {
+  "label": "canonical p95+p87 (5ad3c14a) single-file v2.1",
+  "pkg_filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "pkg_bytes": 2784952320,
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_magic": "7f434e54",
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": 8561560,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "eboot_bytes": 6904240,
+  "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+  "oelf_bytes": 8797320,
+  "source_tree_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "release_tag_expected": "ps4-fake-pkg-v2.1"
+ },
+ "metadata": {
+  "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+  "package_report_bytes": 272190,
+  "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+  "reproduce_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+  "reproduce_bytes": 96268,
+  "sha256sums_sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023"
+ },
+ "pkgtool": {
+  "pkg_validate": {
+   "exit": 0,
+   "ok": 28,
+   "fail": 0,
+   "ok_types": {
+    "Hash": 25,
+    "Limit": 1,
+    "Signature": 2
+   }
+  },
+  "listentries": 14,
+  "pkg_extract": {
+   "exit": 0,
+   "files": 422,
+   "bytes": 2762823233
+  }
+ },
+ "payload": {
+  "extra_asset_file_count": 321,
+  "extra_asset_total_bytes": 191388946,
+  "staged_files": 423,
+  "staging_assets": 96,
+  "extra_prefix_counts": {
+   "analysis": 184,
+   "movies": 86,
+   "data": 43,
+   "assets": 8
+  },
+  "boot_pins": {
+   "analysis/gameplay/blueprint_probe.json": {
+    "bytes": 119926,
+    "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+   },
+   "analysis/gameplay/extracted/event_scripts/title.json": {
+    "bytes": 8457,
+    "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+   },
+   "analysis/video/video_inventory.json": {
+    "bytes": 491557,
+    "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+   }
+  },
+  "movie_manifest": {
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017,
+   "copies": 3,
+   "policy": "uniform720",
+   "inputs": 85,
+   "outputs": 85,
+   "passed": 85,
+   "failed": 0,
+   "escalated": 0,
+   "output_bytes": 118386369,
+   "resolutions": {
+    "1280x720": 85
+   },
+   "profiles": {
+    "High@L4.0": 85
+   },
+   "pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "source_manifest": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+  },
+  "shaders_count": 7,
+  "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+ },
+ "elf_scan": {
+  "host_path_tokens_found": [],
+  "clean_shader_dir_token_count": 1,
+  "host_program_files_token_count": 0
+ },
+ "eboot_scan": {
+  "C:/Program Files/Git": 0,
+  "Program Files": 0,
+  "nul_wrapped_app0_shaders": 1,
+  "create_fself_input_path_metadata": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+ },
+ "create_fself_reproduction": {
+  "byte_identical_eboot": true,
+  "repro_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "repro_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+ },
+ "verifier": {
+  "tool": "tools/ps4/p93/agent12/verify_final_v21_agent12.py",
+  "branch": "agent-12/help-p93",
+  "commit": "165d518f",
+  "verdict": "PASS",
+  "total": 163,
+  "passed": 163,
+  "failed": 0,
+  "by_group": {
+   "delivery": {
+    "passed": 17,
+    "failed": 0
+   },
+   "metadata": {
+    "passed": 55,
+    "failed": 0
+   },
+   "label": {
+    "passed": 4,
+    "failed": 0
+   },
+   "pkgtool": {
+    "passed": 19,
+    "failed": 0
+   },
+   "staging": {
+    "passed": 47,
+    "failed": 0
+   },
+   "final": {
+    "passed": 21,
+    "failed": 0
+   }
+  },
+  "evidence_file": "reports/evidence/p93/agent12/verify_canonical_a1b86d9f_c1d9a22a_evidence.json",
+  "unit_tests": "22/22 OK"
+ },
+ "supporting_prior_candidate": {
+  "pkg_sha256": "85696293147fe7373374c93aed914cef5e0db5ca0f3d7753214d80dc7cba57e0",
+  "pkg_bytes": 2784821248,
+  "elf": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+  "verdict": "PASS 162/162 with --declared-elf-sha256",
+  "status": "superseded (tree ef7b95f4 is stale: lacks p86/p20/p90/p87, synthetic victory_coin_reward hook)"
+ },
+ "console_status": "PENDING (no PS4 hardware run)",
+ "open_items": [
+  "PS4 hardware boot/crash verification PENDING",
+  "DG_VIDEO_ENABLE_OPENH264=OFF in a1b86d9f: PS4 movie decode/playback not functional (owner decision: ship with declared gap or rebuild with 8a3b199b)",
+  "p16 post-closure delta absent in 5ad3c14a (a19/a6)",
+  "publish to gofile/release tag not yet observed by agent-12"
+ ]
+}
