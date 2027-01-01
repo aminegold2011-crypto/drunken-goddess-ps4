@@ -96,6 +96,13 @@ BcsPaths bcs_paths_for_ps4(const std::string& save_override,
     } else {
         paths.game_user_settings_ini = join_slash(paths.save_root, kBcsSettingsFileName);
     }
+    // Pre-BCS PS4/clean-room installs kept DGRS saves under <save_root>/save/
+    // (save/profile.sav, challenge.sav, system.sav, slots/slot_<n>.sav).  The
+    // Windows original scans <LocalLow>/AllianceArts/DrunkenGoddessReflux/*.sav
+    // once when the BCS root is missing (VA 0x1461b0cf0); the PS4 analogue is
+    // this nested legacy directory.  Console mount verification remains
+    // console-PENDING.
+    paths.legacy_save_root = join_slash(paths.save_root, "save");
     return paths;
 }
 

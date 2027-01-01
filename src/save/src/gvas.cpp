@@ -896,6 +896,10 @@ GvasDocument make_gvas_document(std::string_view class_name) {
 }
 
 Result<GvasDocument> parse_gvas(std::string_view bytes) {
+    return parse_gvas(bytes, GvasParseOptions{});
+}
+
+Result<GvasDocument> parse_gvas(std::string_view bytes, const GvasParseOptions& options) {
     ParseCtx ctx;
     Reader r(bytes);
     char magic[4];
@@ -907,7 +911,19 @@ Result<GvasDocument> parse_gvas(std::string_view bytes) {
     if (!r.read_i32(doc.header.file_version)) {
         return Result<GvasDocument>::failure(ErrorCode::ParseError, "truncated GVAS header");
     }
-    if (doc.header.file_version != kGvasFileVersion) {
+    if (options.tolerant_version) {
+        // Original loader 0x1428902f1: `cmp [rsp+0x54], 3; jl legacy`.  The
+        // legacy layout is not used by the shipping writer, so < 3 is
+        // rejected; >= 3 is parsed with the recovered v3 layout and the
+        // package-version floors are not enforced (probes accepted v4 with
+        // UE4 523 / UE5 1019).
+        if (doc.header.file_version < kGvasFileVersion) {
+            return Result<GvasDocument>::failure(
+                ErrorCode::UnsupportedVersion,
+                "GVAS FileVersion " + std::to_string(doc.header.file_version) +
+                    " is older than the recovered v3 layout");
+        }
+    } else if (doc.header.file_version != kGvasFileVersion) {
         return Result<GvasDocument>::failure(
             ErrorCode::UnsupportedVersion,
             "unsupported GVAS FileVersion " + std::to_string(doc.header.file_version) +
@@ -918,8 +934,9 @@ Result<GvasDocument> parse_gvas(std::string_view bytes) {
         !r.read_u16(doc.header.engine_patch) || !r.read_u32(doc.header.engine_changelist)) {
         return Result<GvasDocument>::failure(ErrorCode::ParseError, "truncated GVAS header");
     }
-    if (doc.header.ue4_version < kGvasPackageVersionUe4 ||
-        doc.header.ue5_version < kGvasPackageVersionUe5) {
+    if (!options.tolerant_version &&
+        (doc.header.ue4_version < kGvasPackageVersionUe4 ||
+         doc.header.ue5_version < kGvasPackageVersionUe5)) {
         return Result<GvasDocument>::failure(
             ErrorCode::UnsupportedVersion,
             "unsupported package file version UE4=" + std::to_string(doc.header.ue4_version) +

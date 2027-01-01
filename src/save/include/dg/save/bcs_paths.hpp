@@ -18,7 +18,13 @@
 //
 // PS4: /data/DrunkenGoddessReflux is the proposed save root agreed with the
 // persistence/PS4 squads (task p27/p65); it is host-testable but hardware
-// mount verification remains console-PENDING.
+// mount verification remains console-PENDING.  The pre-BCS DGRS layout lived
+// under <save_root>/save (/data/DrunkenGoddessReflux/save), so the PS4 builder
+// reports that nested directory as legacy_save_root.  Legacy scan policy
+// (recovered from the original at VA 0x1461b0cf0): only runs when the active
+// BCS root does not exist yet and the legacy root does; top-level *.sav files
+// are COPIED (never moved/deleted) into the active root; any copy failure
+// rolls back by deleting the active root; legacy files are left untouched.
 #pragma once
 
 #include <string>
@@ -39,7 +45,7 @@ constexpr const char* kBcsSettingsFileName = "GameUserSettings.ini";
 struct BcsPaths {
     std::string save_root;                // directory holding <slot>.sav
     std::string game_user_settings_ini;   // full path of GameUserSettings.ini
-    std::string legacy_save_root;         // host legacy dir, empty if unavailable
+    std::string legacy_save_root;         // legacy *.sav source dir (host LocalLow, PS4 <save_root>/save)
     SavePlatform platform = SavePlatform::Host;
 
     // Returns "" when the slot is empty or contains path separators / "..".

@@ -1055,13 +1055,9 @@ Result<BcsSaveGame> bcs_savegame_from_properties(
             path + ".SaveDataVersion is negative (" +
                 std::to_string(game.save_data_version) + ")");
     }
-    if (game.save_data_version > kCurrentBcsSaveDataVersion) {
-        return Result<BcsSaveGame>::failure(
-            ErrorCode::UnsupportedVersion,
-            path + ".SaveDataVersion " + std::to_string(game.save_data_version) +
-                " is newer than supported version " +
-                std::to_string(kCurrentBcsSaveDataVersion));
-    }
+    // No upper bound: the shipping original writes SaveDataVersion=19 and the
+    // recovered property layout is the same for every observed value, so any
+    // non-negative version is accepted and preserved on re-save.
     return Result<BcsSaveGame>::success(std::move(game));
 }
 
@@ -1070,13 +1066,6 @@ Result<std::vector<GvasProperty>> bcs_savegame_to_properties(
     if (game.save_data_version < 0) {
         return Result<std::vector<GvasProperty>>::failure(
             ErrorCode::ValidationFailed, "BCS_SaveGame.SaveDataVersion is negative");
-    }
-    if (game.save_data_version > kCurrentBcsSaveDataVersion) {
-        return Result<std::vector<GvasProperty>>::failure(
-            ErrorCode::UnsupportedVersion,
-            "refusing to serialize BCS_SaveGame with SaveDataVersion " +
-                std::to_string(game.save_data_version) + " (host supports up to " +
-                std::to_string(kCurrentBcsSaveDataVersion) + ")");
     }
     std::vector<GvasProperty> out;
     auto add_int = [&](std::string_view name, int32_t value, int32_t def) {
@@ -1195,13 +1184,8 @@ Result<BcsSystemSaveGame> bcs_system_savegame_from_properties(
         return Result<BcsSystemSaveGame>::failure(
             ErrorCode::ValidationFailed, path + ".SaveDataVersion is negative");
     }
-    if (save.save_data_version > kCurrentBcsSaveDataVersion) {
-        return Result<BcsSystemSaveGame>::failure(
-            ErrorCode::UnsupportedVersion,
-            path + ".SaveDataVersion " + std::to_string(save.save_data_version) +
-                " is newer than supported version " +
-                std::to_string(kCurrentBcsSaveDataVersion));
-    }
+    // No upper bound (see BCS_SaveGame comment above): the live original wrote
+    // SaveDataVersion=1 and the layout is unchanged for newer values.
     return Result<BcsSystemSaveGame>::success(std::move(save));
 }
 
@@ -1210,12 +1194,6 @@ Result<std::vector<GvasProperty>> bcs_system_savegame_to_properties(
     if (save.save_data_version < 0) {
         return Result<std::vector<GvasProperty>>::failure(
             ErrorCode::ValidationFailed, "BCS_SystemSaveGame.SaveDataVersion is negative");
-    }
-    if (save.save_data_version > kCurrentBcsSaveDataVersion) {
-        return Result<std::vector<GvasProperty>>::failure(
-            ErrorCode::UnsupportedVersion,
-            "refusing to serialize BCS_SystemSaveGame with SaveDataVersion " +
-                std::to_string(save.save_data_version));
     }
     std::vector<GvasProperty> out;
     if (save.save_data_version != 0)
@@ -1343,8 +1321,17 @@ Result<std::vector<GvasProperty>> bcs_game_user_settings_to_properties(
 // File-level load / save
 // ---------------------------------------------------------------------------
 
-Result<BcsSaveGameFile> load_bcs_savegame_file(std::string_view bytes) {
-    Result<GvasDocument> parsed = parse_gvas(bytes);
+namespace {
+
+GvasParseOptions gvas_options(bool tolerant) {
+    GvasParseOptions options;
+    options.tolerant_version = tolerant;
+    return options;
+}
+
+Result<BcsSaveGameFile> load_bcs_savegame_file_impl(std::string_view bytes,
+                                                    bool tolerant) {
+    Result<GvasDocument> parsed = parse_gvas(bytes, gvas_options(tolerant));
     if (!parsed.ok()) return Result<BcsSaveGameFile>::failure(parsed.error());
     const GvasDocument& doc = parsed.value();
     const std::string class_name = doc.class_name.text();
@@ -1393,6 +1380,16 @@ Result<BcsSaveGameFile> load_bcs_savegame_file(std::string_view bytes) {
     return Result<BcsSaveGameFile>::success(std::move(file));
 }
 
+}  // namespace
+
+Result<BcsSaveGameFile> load_bcs_savegame_file(std::string_view bytes) {
+    return load_bcs_savegame_file_impl(bytes, true);
+}
+
+Result<BcsSaveGameFile> load_bcs_savegame_file_tolerant(std::string_view bytes) {
+    return load_bcs_savegame_file_impl(bytes, true);
+}
+
 Result<std::string> save_bcs_savegame_file(const BcsSaveGameFile& file) {
     Result<std::vector<GvasProperty>> props =
         bcs_savegame_to_properties(file.game, file.unknown_properties);
@@ -1404,8 +1401,11 @@ Result<std::string> save_bcs_savegame_file(const BcsSaveGameFile& file) {
     return serialize_gvas(doc);
 }
 
-Result<BcsSystemSaveFile> load_bcs_system_save_file(std::string_view bytes) {
-    Result<GvasDocument> parsed = parse_gvas(bytes);
+namespace {
+
+Result<BcsSystemSaveFile> load_bcs_system_save_file_impl(std::string_view bytes,
+                                                         bool tolerant) {
+    Result<GvasDocument> parsed = parse_gvas(bytes, gvas_options(tolerant));
     if (!parsed.ok()) return Result<BcsSystemSaveFile>::failure(parsed.error());
     const GvasDocument& doc = parsed.value();
     const std::string class_name = doc.class_name.text();
@@ -1434,6 +1434,16 @@ Result<BcsSystemSaveFile> load_bcs_system_save_file(std::string_view bytes) {
     return Result<BcsSystemSaveFile>::success(std::move(file));
 }
 
+}  // namespace
+
+Result<BcsSystemSaveFile> load_bcs_system_save_file(std::string_view bytes) {
+    return load_bcs_system_save_file_impl(bytes, true);
+}
+
+Result<BcsSystemSaveFile> load_bcs_system_save_file_tolerant(std::string_view bytes) {
+    return load_bcs_system_save_file_impl(bytes, true);
+}
+
 Result<std::string> save_bcs_system_save_file(const BcsSystemSaveFile& file) {
     Result<std::vector<GvasProperty>> props =
         bcs_system_savegame_to_properties(file.data, file.unknown_properties);
@@ -1445,8 +1455,11 @@ Result<std::string> save_bcs_system_save_file(const BcsSystemSaveFile& file) {
     return serialize_gvas(doc);
 }
 
-Result<BcsGameUserSettingsFile> load_bcs_game_user_settings_file(std::string_view bytes) {
-    Result<GvasDocument> parsed = parse_gvas(bytes);
+namespace {
+
+Result<BcsGameUserSettingsFile> load_bcs_game_user_settings_file_impl(
+    std::string_view bytes, bool tolerant) {
+    Result<GvasDocument> parsed = parse_gvas(bytes, gvas_options(tolerant));
     if (!parsed.ok()) return Result<BcsGameUserSettingsFile>::failure(parsed.error());
     const GvasDocument& doc = parsed.value();
     const std::string class_name = doc.class_name.text();
@@ -1481,6 +1494,17 @@ Result<BcsGameUserSettingsFile> load_bcs_game_user_settings_file(std::string_vie
     file.unknown_properties = std::move(unknown_props);
     file.unknown_fields = std::move(unknown_fields);
     return Result<BcsGameUserSettingsFile>::success(std::move(file));
+}
+
+}  // namespace
+
+Result<BcsGameUserSettingsFile> load_bcs_game_user_settings_file(std::string_view bytes) {
+    return load_bcs_game_user_settings_file_impl(bytes, true);
+}
+
+Result<BcsGameUserSettingsFile> load_bcs_game_user_settings_file_tolerant(
+    std::string_view bytes) {
+    return load_bcs_game_user_settings_file_impl(bytes, true);
 }
 
 Result<std::string> save_bcs_game_user_settings_file(const BcsGameUserSettingsFile& file) {
@@ -1545,6 +1569,30 @@ Result<std::string> save_bcs_game_user_settings(
     file.settings = settings;
     file.unknown_properties = extra_properties;
     return save_bcs_game_user_settings_file(file);
+}
+
+Result<BcsSaveGame> load_bcs_savegame_tolerant(
+    std::string_view bytes, std::vector<std::string>* unknown_fields) {
+    Result<BcsSaveGameFile> file = load_bcs_savegame_file_tolerant(bytes);
+    if (!file.ok()) return Result<BcsSaveGame>::failure(file.error());
+    if (unknown_fields != nullptr) *unknown_fields = file.value().unknown_fields;
+    return Result<BcsSaveGame>::success(file.take().game);
+}
+
+Result<BcsSystemSaveGame> load_bcs_system_savegame_tolerant(
+    std::string_view bytes, std::vector<std::string>* unknown_fields) {
+    Result<BcsSystemSaveFile> file = load_bcs_system_save_file_tolerant(bytes);
+    if (!file.ok()) return Result<BcsSystemSaveGame>::failure(file.error());
+    if (unknown_fields != nullptr) *unknown_fields = file.value().unknown_fields;
+    return Result<BcsSystemSaveGame>::success(file.take().data);
+}
+
+Result<BcsGameUserSettings> load_bcs_game_user_settings_tolerant(
+    std::string_view bytes, std::vector<std::string>* unknown_fields) {
+    Result<BcsGameUserSettingsFile> file = load_bcs_game_user_settings_file_tolerant(bytes);
+    if (!file.ok()) return Result<BcsGameUserSettings>::failure(file.error());
+    if (unknown_fields != nullptr) *unknown_fields = file.value().unknown_fields;
+    return Result<BcsGameUserSettings>::success(file.take().settings);
 }
 
 }  // namespace save

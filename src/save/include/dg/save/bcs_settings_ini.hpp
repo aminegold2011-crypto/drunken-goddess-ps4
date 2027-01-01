@@ -101,5 +101,19 @@ Result<void> apply_bcs_game_user_settings_to_ini(IniDocument& document,
 // Parses and re-serializes the document; convenience for byte-exact checks.
 Result<std::string> serialize_ini_document(const IniDocument& document);
 
+// Exact bytes of the live original Windows GameUserSettings.ini capture
+// (2,232 B, 81 CRLF lines, 4 sections, 72 key=value lines, ";METADATA" first
+// line, trailing blank CRLF line, sha256
+// 270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d).
+// Fresh PS4/runtime writes use this template so a first launch produces the
+// original-faithful INI structure (the class defaults alone would emit only
+// the BCS section with BorderlessRenderResolution=(0,0)).  Existing documents
+// are never routed through this helper: apply_bcs_game_user_settings_to_ini
+// keeps its document-local behavior for byte-stable callers (playthrough).
+std::string fresh_bcs_game_user_settings_ini_bytes();
+
+// Parses fresh_bcs_game_user_settings_ini_bytes(); serialize() is byte-exact.
+Result<IniDocument> default_bcs_game_user_settings_ini();
+
 }  // namespace save
 }  // namespace dg

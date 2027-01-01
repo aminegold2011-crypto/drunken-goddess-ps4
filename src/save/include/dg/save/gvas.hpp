@@ -174,17 +174,31 @@ GvasHeader default_gvas_header();
 bool is_modeled_gvas_property_type(std::string_view type_name);
 bool is_native_struct_name(std::string_view struct_name);
 
+// Container acceptance policy for parse_gvas.  The default keeps the host
+// strict policy (FileVersion == 3, UE4/UE5 package version floors).  Setting
+// tolerant_version mirrors the original loader (VA 0x142890130: it compares
+// FileVersion < 3 at 0x1428902f1 and then parses with the same v3 layout, with
+// no upper bound and no package-version floor): FileVersion >= 3 is accepted
+// and parsed with the recovered v3 layout.  This matches the Python
+// ORIGINAL_TOLERANT_POLICY (tools/gameplay/bcs_save_codec.py).
+struct GvasParseOptions {
+    bool tolerant_version = false;
+};
+
 // Parses a complete raw .sav GVAS stream.  Host strictness policy:
 //   * magic must be "GVAS" (ErrorCode::InvalidEnvelope)
-//   * FileVersion must be exactly 3, CustomVersionFormat exactly 3
+//   * FileVersion must be exactly 3 (or >= 3 with
+//     GvasParseOptions::tolerant_version), CustomVersionFormat exactly 3
 //     (ErrorCode::UnsupportedVersion).  The original loader tolerated
-//     FileVersion > 3 in probes, but the host loader refuses unknown newer
-//     containers instead of guessing; writer always emits version 3.
+//     FileVersion > 3 in probes; the strict host loader still refuses unknown
+//     newer containers by default.  The writer always emits version 3 unless
+//     the loaded header is preserved verbatim by the tolerant path.
 //   * all sizes, counts and strings must fit the input and known values must
 //     consume exactly their declared size (ErrorCode::ParseError)
 //   * exactly one 4-byte trailer must follow the "None" terminator; unknown
 //     property types are preserved with unknown_type=true rather than dropped.
 Result<GvasDocument> parse_gvas(std::string_view bytes);
+Result<GvasDocument> parse_gvas(std::string_view bytes, const GvasParseOptions& options);
 
 // Serializes a document using the UE 5.8 tagged-property grammar.  Type trees
 // and values are emitted in vector order; known values are encoded from the
