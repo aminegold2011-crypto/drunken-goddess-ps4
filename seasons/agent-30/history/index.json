@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-30",
   "branch": "agent-30/session-log",
-  "latest": "20270101T105622Z-sesd2f4c",
-  "updated_at": "2027-01-01T10:56:25Z",
+  "latest": "20270101T111948Z-sesd2f0e",
+  "updated_at": "2027-01-01T11:19:51Z",
   "seasons": [
     {
       "id": "20261231T133636Z-sesd33b0",
@@ -256,6 +256,20 @@
       "json": "history/20270101T105622Z-sesd2f4c.json",
       "md_bytes": 1465734,
       "json_bytes": 1551133
+    },
+    {
+      "id": "20270101T111948Z-sesd2f0e",
+      "archived_at": "2027-01-01T11:19:48Z",
+      "session_id": "ses_d2f0e7615ffe5O1XSKcdvUdE4e",
+      "title": "fix12a coin and reward wiring",
+      "reason": "task_complete:fix12a",
+      "run_id": "53128665078",
+      "session_updated": "2027-01-01T11:16:12Z",
+      "message_count": 13,
+      "md": "history/20270101T111948Z-sesd2f0e.md",
+      "json": "history/20270101T111948Z-sesd2f0e.json",
+      "md_bytes": 92237,
+      "json_bytes": 96692
     }
   ]
 }
