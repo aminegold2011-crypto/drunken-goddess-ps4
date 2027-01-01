@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-46",
   "branch": "agent-46/session-log",
-  "latest": "20270101T024932Z-sesd30ff",
-  "updated_at": "2027-01-01T02:49:33Z",
+  "latest": "20270101T032319Z-sesd30ce",
+  "updated_at": "2027-01-01T03:23:21Z",
   "seasons": [
     {
       "id": "20261231T133722Z-sesd33ae",
@@ -60,6 +60,20 @@
       "json": "history/20270101T024932Z-sesd30ff.json",
       "md_bytes": 1365292,
       "json_bytes": 1461430
+    },
+    {
+      "id": "20270101T032319Z-sesd30ce",
+      "archived_at": "2027-01-01T03:23:19Z",
+      "session_id": "ses_d30ce08fcffeBzV0zESmH0pUB0",
+      "title": "Original-vs-port asset parity for par11",
+      "reason": "task_complete:par11",
+      "run_id": "53078347131",
+      "session_updated": "2027-01-01T03:22:22Z",
+      "message_count": 108,
+      "md": "history/20270101T032319Z-sesd30ce.md",
+      "json": "history/20270101T032319Z-sesd30ce.json",
+      "md_bytes": 540510,
+      "json_bytes": 579599
     }
   ]
 }
