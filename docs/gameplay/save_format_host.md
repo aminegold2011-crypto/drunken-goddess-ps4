@@ -187,7 +187,7 @@ Defaults come from live CDO probes (`probe32/33/34`).
 
 | # | Property | Type | Default | Notes |
 |---:|---|---|---|---|
-| 0 | `SaveDataVersion` | Int | 0 | captures carry 3; host supports 0..3 and refuses >3 |
+| 0 | `SaveDataVersion` | Int | 0 | any int32 >= 0 accepted and preserved verbatim (no upper bound; live original captures carry 19, synthetic fixtures carry 3/4); negative is `ValidationFailed` |
 | 1 | `ClearRoundIndex` | Int | 0 | |
 | 2 | `GameLevel` | Int | 1 | probe33 raw `01000000` |
 | 3 | `LevelWinCount` | Int | 0 | |
@@ -276,8 +276,13 @@ surfaced in `unknown_fields`.
 
 Default file is 1769 bytes (class-name string is 6 bytes longer than
 `BCS_SaveGame`). `bcs_system_culture.sav` carries `SaveDataVersion=3` and
-`CultureName="en-US"`. `SaveDataVersion > 3` is refused with
-`UnsupportedVersion` on both load and save; negative is `ValidationFailed`.
+`CultureName="en-US"`; the live original captures carry `SaveDataVersion=1`
+and `CultureName="en"` (1,866 B, sha256 `7f28e230...c67bcb0`), and the fresh
+PS4 writer emits those live values (`kFreshBcsSystemSaveDataVersion=1`,
+`kFreshBcsSystemCulture="en"`). Any `SaveDataVersion >= 0` is accepted with no
+upper bound and preserved verbatim on re-save; negative is `ValidationFailed`.
+The historical playthrough golden retains `3`/`en-US` through
+`kCurrentBcsSaveDataVersion` (SystemData 1,869 B) for that fixture only.
 
 ### 3.4 `BCS_GameUserSettings` (GVAS view, 18 properties)
 
@@ -324,36 +329,39 @@ resolution 8 zero bytes, `DialogueTextSpeedScale=0x3f800000` (1.0f),
 
 ## 4. Version, error and corruption policy
 
-Host policy is intentionally stricter than the original loader where the
-original tolerates newer containers:
+fix10 aligns the default typed loaders with the shipping loader
+(`GvasParseOptions::tolerant_version`, VA 0x142890130): `FileVersion >= 3` is
+accepted with no package-version floors and no `SaveDataVersion` upper bound,
+while strict `parse_gvas(bytes)` (default options) keeps the v3 package-version
+envelope for container validation. The live original writer emits
+`SaveDataVersion=19` (`BCS_SaveGame`, 2,190 B) and `1` (`BCS_SystemSaveGame`,
+1,866 B); both live captures load and re-save byte-exact.
 
-| Situation | Original loader (probe31) | Host (`parse_gvas` / typed loaders) |
-|---|---|---|
-| Magic != `GVAS` | rejects (`g_badmagic` -> null) | `ErrorCode::InvalidEnvelope` |
-| `FileVersion < 3` (e.g. 2) | rejects (`d_ver2` -> null) | `UnsupportedVersion` |
-| `FileVersion > 3` (e.g. 4) | tolerates (`c_ver4` saved 1763 B) | **`UnsupportedVersion`** (strict host policy; writer always 3) |
-| `CustomVersionFormat != 3` | not probed | `UnsupportedVersion` |
-| `UE4Version < 522` / `UE5Version < 1018` | not probed lower | `UnsupportedVersion` |
-| `UE4Version=523` / `UE5Version=1019` | tolerates | accepted (`>=` threshold) |
-| Wrong class name for typed file | rejects (`h_badclass` -> null) | `KindMismatch` |
-| Truncated header/body/trailer | rejects (`j_truncated` -> null) | `ParseError` (`InvalidEnvelope` if cut before 4 magic bytes) |
-| Extra bytes after 4-byte trailer | n/a | `ParseError` |
-| Declared payload size/count out of bounds | loader guards | `ParseError` (tested with huge array count, payload truncations at 16 cut points) |
-| `SaveDataVersion > 3` (e.g. 4) | not probed | `UnsupportedVersion` on load and save |
-| `SaveDataVersion < 0` | n/a | `ValidationFailed` |
-| Duplicate known property | n/a | `ParseError` |
-| Known property with wrong type (e.g. bool `SaveDataVersion`, str `GameLevel`) | n/a | `KindMismatch` |
-| Unknown enum member | n/a | `ValidationFailed` |
-| Unknown property name/type | would be skipped/ignored by game logic | preserved verbatim + reported explicitly (section 2.4) |
+| Situation | Original loader (probe31) | Host default typed loaders (`load_*_file`) | Strict `parse_gvas` default |
+|---|---|---|---|
+| Magic != `GVAS` | rejects (`g_badmagic` -> null) | `ErrorCode::InvalidEnvelope` | `InvalidEnvelope` |
+| `FileVersion < 3` (e.g. 2) | rejects (`d_ver2` -> null) | `UnsupportedVersion` | `UnsupportedVersion` |
+| `FileVersion > 3` (e.g. 4) | tolerates (`c_ver4` saved 1763 B) | accepted, header preserved verbatim | `UnsupportedVersion` |
+| `CustomVersionFormat != 3` | not probed | `UnsupportedVersion` | `UnsupportedVersion` |
+| `UE4Version < 522` / `UE5Version < 1018` | not probed lower | accepted (no floor in tolerant policy) | `UnsupportedVersion` |
+| `UE4Version=523` / `UE5Version=1019` | tolerates | accepted | accepted (`>=` threshold) |
+| Wrong class name for typed file | rejects (`h_badclass` -> null) | `KindMismatch` | n/a |
+| Truncated header/body/trailer | rejects (`j_truncated` -> null) | `ParseError` (`InvalidEnvelope` if cut before 4 magic bytes) | `ParseError` |
+| Extra bytes after 4-byte trailer | n/a | `ParseError` | `ParseError` |
+| Declared payload size/count out of bounds | loader guards | `ParseError` (tested with huge array count, payload truncations at 16 cut points) | `ParseError` |
+| `SaveDataVersion >= 0` (any value, e.g. 4, 19) | not compared | accepted, preserved verbatim on re-save | n/a |
+| `SaveDataVersion < 0` | n/a | `ValidationFailed` | n/a |
+| Duplicate known property | n/a | `ParseError` | `ParseError` |
+| Known property with wrong type (e.g. bool `SaveDataVersion`, str `GameLevel`) | n/a | `KindMismatch` | n/a |
+| Unknown enum member | n/a | `ValidationFailed` | n/a |
+| Unknown property name/type | would be skipped/ignored by game logic | preserved verbatim + reported explicitly (section 2.4) | preserved |
 
-The generic `parse_gvas` runs first, so a future `SaveDataVersion=4` file is
-still syntactically readable as a `GvasDocument` while the typed loader refuses
-it; the future fixture's header/generic parse is covered by tests.
-
-`bcs_savegame_future_data_version.sav` modifies only the property, so a generic
-document parse succeeds and `load_bcs_savegame` fails with `UnsupportedVersion`.
-`bcs_savegame_file_version4.sav` fails even at `parse_gvas` with
-`UnsupportedVersion` (and typed system load also refuses it).
+`bcs_savegame_future_data_version.sav` (SaveDataVersion=4) loads and re-saves
+byte-exact under the default tolerant loaders; `parse_gvas` still reads it as a
+`GvasDocument`. `bcs_savegame_file_version4.sav` (GVAS FileVersion=4, empty
+property list) is accepted by `load_bcs_savegame_file` (header file_version 4
+preserved), refused by strict `parse_gvas`, and typed system load reports
+`KindMismatch` (class is `BCS_SaveGame`).
 
 ## 5. `GameUserSettings.ini`
 
@@ -497,8 +505,8 @@ regenerates them deterministically using only the Python standard library, and
 | `bcs_savegame_map_int_int.sav` | 1924 | `MapProperty` Int->Int | **byte-identical** to `probe_out/map3_a_map_2pairs.sav` and `p31_b_map_reload.sav` | `a2236f0945be8f70a9bc045b351d531922bb8d4bbc4a43a00c8b6af860e634e4` |
 | `bcs_savegame_map_name_int.sav` | 1876 | `MapProperty` Name->Int | **byte-identical** to `probe_out/p31_a_name_int_map.sav` | `128b69d5679e1c5a4e0af62eda892b24c6f80688f14acb1ee0cc54f412d4650e` |
 | `bcs_savegame_unknown_field.sav` | 1804 | forward `FutureFlag` Bool | **synthetic** (host-policy fixture, built from recovered grammar; matches 0 captures) | `18063dfa9c5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c` |
-| `bcs_savegame_future_data_version.sav` | 1812 | `SaveDataVersion=4` refusal | **synthetic** (matches 0 captures) | `908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343` |
-| `bcs_savegame_file_version4.sav` | 1763 | header `FileVersion=4` refusal | **synthetic** (matches 0 captures; probe31's `p31_c_ver4.sav` was the original tolerating v4, not this fixture) | `37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de` |
+| `bcs_savegame_future_data_version.sav` | 1812 | `SaveDataVersion=4` accepted/preserved by default loaders (strict loader only for legacy tests) | **synthetic** (matches 0 captures) | `908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343` |
+| `bcs_savegame_file_version4.sav` | 1763 | header `FileVersion=4` accepted by tolerant loaders (strict `parse_gvas` refuses) | **synthetic** (matches 0 captures; probe31's `p31_c_ver4.sav` was the original tolerating v4, not this fixture) | `37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de` |
 | `bcs_system_default.sav` | 1769 | BCS_SystemSaveGame zero-prop default | **byte-identical** to `probe_out/BCS_SystemSaveGame_default2.sav` | `4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a` |
 | `bcs_system_culture.sav` | 1869 | system `SaveDataVersion=3`, `CultureName=en-US` | **byte-identical** to `probe_out/p31_i_system_class.sav` and `systemsave_culture.sav` | `d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071` |
 | `game_user_settings.ini` | 1386 | INI 4 sections, 27 keys in the BCS section (16 observed BCS + 11 inherited engine keys), CRLF, 51 lines | **synthetic text** mirroring observed section/key layout (no original capture committed) | `f0170b0810659efe1bb413205aac73003c869b82082a9c5c92931a77103215ce` |
@@ -551,9 +559,16 @@ Hypotheses / limits (documented, not presented as observed):
   names are not decoded and not needed for byte-exact round-trip. Host accepts
   any bounded custom version list as long as `CustomVersionFormat == 3`;
   whether the original loader validates individual entries is not probed.
-* Host strictness for `FileVersion > 3` deliberately differs from the original
-  loader's observed tolerance (probe31 `c_ver4`); this is a policy choice so a
-  newer save is never misread, and is covered by tests.
+* fix10 moved `FileVersion > 3` and `SaveDataVersion` acceptance in the default
+  typed loaders (`load_bcs_*_file`) onto the original shipping loader policy
+  (tolerant `FileVersion >= 3`, no `SaveDataVersion` cap, loaded header/version
+  preserved); strict `parse_gvas` remains available for v3 envelope checks.
+* Live original `GameData.sav` (v19, run1/run2) and `SystemData.sav` (v1/"en")
+  captures round-trip byte-exact; fresh PS4 runtime writers emit `GameData`
+  SDV=19 and `SystemData` SDV=1/"en", and the fresh `GameUserSettings.ini`
+  template is the exact 2,232 B / 81 CRLF lines / 4 sections / 72 keys live
+  layout (both C++ `fresh_bcs_game_user_settings_ini_bytes()` and Python
+  `fresh_settings_ini_bytes()`).
 * `dialogue_text_speed_scale`/`dialogue_ignore_user_text_speed` writing in INI
   only when keys already exist is a host policy based on their absence in the
   observed INI, not an observed writer branch for those two keys.

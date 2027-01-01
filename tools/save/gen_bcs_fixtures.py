@@ -15,8 +15,8 @@ Fixtures
   bcs_savegame_map_int_int.sav        MapProperty<IntProperty,IntProperty>
   bcs_savegame_map_name_int.sav       MapProperty<NameProperty,IntProperty>
   bcs_savegame_unknown_field.sav      forward BoolProperty FutureFlag
-  bcs_savegame_future_data_version.sav  SaveDataVersion=4 (host must refuse)
-  bcs_savegame_file_version4.sav      FileVersion=4 (host must refuse)
+  bcs_savegame_future_data_version.sav  SaveDataVersion=4 (host accepts/preserves; strict-only refusal)
+  bcs_savegame_file_version4.sav      FileVersion=4 (tolerant loader accepts; strict parse_gvas refuses)
   bcs_system_default.sav              zero-property BCS_SystemSaveGame
   bcs_system_culture.sav              SaveDataVersion + CultureName="en-US"
 3 INI files:
@@ -34,8 +34,10 @@ shipping build; see docs/gameplay/save_format_host.md):
     system_culture (p31_i_system_class.sav), system_default
     (BCS_SystemSaveGame_default2.sav).
   * 3 .sav fixtures are synthetic host-policy variants built from the same
-    recovered grammar: file_version4 (header FileVersion 4), future_data_version
-    (SaveDataVersion=4), unknown_field (forward FutureFlag BoolProperty).
+    recovered grammar: file_version4 (header FileVersion 4; accepted by the
+    tolerant typed loaders, refused by strict parse_gvas), future_data_version
+    (SaveDataVersion=4; accepted and preserved verbatim by default loaders),
+    unknown_field (forward FutureFlag BoolProperty).
   * 3 .ini fixtures are synthetic documents mirroring the observed
     GameUserSettings.ini section/key layout with test values; they are not
     original captures.

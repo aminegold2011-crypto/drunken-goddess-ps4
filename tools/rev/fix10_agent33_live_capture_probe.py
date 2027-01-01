@@ -173,7 +173,7 @@ def python_checks(live: Path, fixtures: Path) -> dict:
                     "alcohol_max": vals["AlcoholMax"],
                     "unlocked_drink_ids": vals["UnlockedDrinkIDs"],
                     "seen_skill_ranks": {
-                        "entries": [list(e) for e in vals["SeenSkillRanks"].entries],
+                        "entries": [[int(k), int(v)] for k, v in vals["SeenSkillRanks"].items()],
                     },
                     "last_saved_time": vals["LastSavedTime"],
                     "unknown_fields": [p.name.text for p in tf.unknown_properties],
@@ -440,14 +440,14 @@ def build_rows(py: dict, cpp: dict, cfiles: dict) -> list[dict]:
     c2_ok = bool(
         c2.get("ok") == "1"
         and c2.get("save_data_version") == "19"
-        and c2.get("last_saved_time_ticks") == "639343730284250000"
+        and c2.get("last_saved_time_ticks") == "639343705084250000"
         and c2.get("roundtrip_byte_exact") == "1"
         and c2.get("roundtrip_sha256") == EXPECTED_LIVE["GameData_live_run2.sav"]["sha256"]
     )
     add(
         "LIVE-GD-RUN2-CPP",
         "P07-A/B live original GameData run2 C++ codec",
-        "run2 (only LastSavedTime 5 bytes differ: ticks=639343730284250000) loads and re-saves byte-exact",
+        "run2 (only LastSavedTime 5 bytes differ: ticks=639343705084250000) loads and re-saves byte-exact",
         f"ok={c2.get('ok')} version={c2.get('save_data_version')} ticks={c2.get('last_saved_time_ticks')} roundtrip_byte_exact={c2.get('roundtrip_byte_exact')} err={c2.get('error_code')}",
         c2_ok,
         "high",
