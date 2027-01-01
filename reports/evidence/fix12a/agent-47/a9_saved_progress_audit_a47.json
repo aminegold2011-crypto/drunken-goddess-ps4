@@ -1,0 +1,211 @@
+{
+  "checks": {
+    "evidence": {
+      "checks": [
+        {
+          "detail": "committed a53 original-exe audit: MarkFamWon 0x144e0d530 true iff +0x1b8 0->1, reset 0x144e106f0 clears 0x144e1075a, Kismet true->CS_EVENT_010_00 / false->CS_Battle_Win",
+          "id": "evidence.a53_markfamwon_polarity",
+          "pass": true
+        },
+        {
+          "detail": "p16 pseudocode: StartNewGameWithDifficulty_impl_0x144e13350 calls ResetOrTransitionCore_0x144e106f0 which allocates a fresh save object",
+          "id": "evidence.p16_newgame_reset_path",
+          "pass": true
+        },
+        {
+          "detail": "b20 token evidence lists BCS_SaveGame.AchievedEndingIDs (ArrayProperty int32) and bHasWonAgainstFam (BoolProperty)",
+          "id": "evidence.b20_savegame_schema",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    "executables": {
+      "checks": [
+        {
+          "actual": {
+            "returncode": 0,
+            "stderr_tail": [],
+            "stdout_tail": [
+              "dg_fix12_agent9_saved_progress_bridge_tests: all passed"
+            ]
+          },
+          "detail": "saved-progress bridge regression test exits 0 with 'all passed'",
+          "id": "exe.bridge_tests",
+          "pass": true
+        },
+        {
+          "actual": "hash=84d8b725fc947348",
+          "detail": "dg_gameplay_session_trace full_round --seed 20261229 -> hash=84d8b725fc947348",
+          "expected": "hash=84d8b725fc947348",
+          "id": "exe.session_trace_fresh",
+          "pass": true
+        },
+        {
+          "actual": "hash=e8295db5d337a882",
+          "detail": "dg_gameplay_session_trace full_round --seed 12345 -> hash=e8295db5d337a882",
+          "expected": "hash=e8295db5d337a882",
+          "id": "exe.session_trace_12345",
+          "pass": true
+        },
+        {
+          "actual": {
+            "returncode": 0,
+            "stderr_tail": [],
+            "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=<work>/playthrough\\trace.jsonl"
+          },
+          "detail": "dg_playthrough host full playthrough (770/768 records incl. boot harness, final_screen=load, sha256 a079ce1b51189c0b...)",
+          "expected": "sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+          "id": "exe.playthrough",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "pass": true,
+      "skipped": false
+    },
+    "source": {
+      "checks": [
+        {
+          "detail": "MemoryProgressService::restore_saved_progress(bool, const vector<int>&) declared",
+          "id": "source.restore_declared",
+          "pass": true
+        },
+        {
+          "detail": "MemoryProgressService::restore_saved_progress definition found",
+          "id": "source.restore_impl_found",
+          "pass": true
+        },
+        {
+          "detail": "restore assigns fam_won and rebuilds achieved_endings with first-seen dedupe",
+          "id": "source.restore_impl_semantics",
+          "pass": true
+        },
+        {
+          "detail": "run_full_round_scenario(rng_seed, script_runner, policies, progress) declared",
+          "id": "source.scenario_overload_declared",
+          "pass": true
+        },
+        {
+          "detail": "3-arg run_full_round_scenario delegates with a null progress (fresh behavior)",
+          "id": "source.scenario_3arg_delegates",
+          "pass": true
+        },
+        {
+          "detail": "4-arg scenario builds fresh progress only when null and keeps LP=1 host setup",
+          "id": "source.scenario_4arg_uses_injected_progress",
+          "pass": true
+        },
+        {
+          "detail": "reset_progress_for_new_game clears fam_won and leaves achieved_endings",
+          "id": "source.reset_clears_fam_won_only",
+          "pass": true
+        },
+        {
+          "detail": "start_new_game_with_difficulty clears fam_won and leaves achieved_endings",
+          "id": "source.newgame_clears_fam_won_only",
+          "pass": true
+        },
+        {
+          "detail": "prepare_normal_continue_from_title leaves fam_won / achieved_endings untouched",
+          "id": "source.continue_preserves_saved_fields",
+          "pass": true
+        },
+        {
+          "detail": "SavedProgressBridge maps BCS_SaveGame + ProfileSave F2/F7 fields into restore_saved_progress",
+          "id": "source.bridge_header_contract",
+          "pass": true
+        },
+        {
+          "detail": "RuntimeEngine launch_gameplay seeds session progress from export_profile() and passes it to the 4-arg scenario",
+          "id": "source.runtime_launch_seeds_progress",
+          "pass": true
+        },
+        {
+          "detail": "RuntimeEngineStatus exposes seeded-progress diagnostics",
+          "id": "source.runtime_status_fields",
+          "pass": true
+        },
+        {
+          "detail": "begin_new_game resets saved bHasWonAgainstFam (search mirror + story_state) before saving the profile",
+          "id": "source.runtime_newgame_resets_before_save",
+          "pass": true
+        },
+        {
+          "detail": "SearchRuntime::reset_saved_fam_won_for_new_game declared",
+          "id": "source.search_reset_helper_declared",
+          "pass": true
+        },
+        {
+          "detail": "SearchRuntime reset clears base_profile_.has_won_against_fam only (endings persist)",
+          "id": "source.search_reset_helper_impl",
+          "pass": true
+        },
+        {
+          "detail": "BCS_SaveGame model carries AchievedEndingIDs + bHasWonAgainstFam",
+          "id": "source.bcs_savegame_fields",
+          "pass": true
+        },
+        {
+          "detail": "playthrough.cpp maps ProfileSave.has_won_against_fam / achieved_ending_ids into BCS_SaveGame",
+          "id": "source.playthrough_gvas_mapping",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    "tests": {
+      "checks": [
+        {
+          "detail": "tests/ps4_app/CMakeLists.txt registers the bridge regression test",
+          "id": "test.target_registered",
+          "pass": true
+        },
+        {
+          "detail": "regression test pins GVAS roundtrip, seeded CS_Battle_Win vs fresh CS_EVENT_010_00, fresh trace 84d8b725fc947348 and the RuntimeEngine Continue/New Game paths",
+          "id": "test.assertions_pin_f2_f7_bridge",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "pass": true
+    }
+  },
+  "errors": [],
+  "groups": {
+    "evidence": {
+      "errors": [],
+      "pass": true
+    },
+    "executables": {
+      "errors": [],
+      "pass": true,
+      "skipped": false
+    },
+    "source": {
+      "errors": [],
+      "pass": true
+    },
+    "tests": {
+      "errors": [],
+      "pass": true
+    }
+  },
+  "pass": true,
+  "portable_evidence": {
+    "leaks": [],
+    "pass": true
+  },
+  "schema": "dgps4.fix12-agent9-save-load-f2-f7-audit/1",
+  "summary": {
+    "checks_failed": 0,
+    "checks_passed": 26,
+    "checks_skipped": 0,
+    "checks_total": 26,
+    "executable_checks_skipped": false
+  },
+  "tool": "tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+  "tool_sha256": "be2956957d412872f4c89b9319aea03bbb177661a560968a4fa468fac11bab4f"
+}

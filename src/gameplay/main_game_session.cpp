@@ -2428,24 +2428,32 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
         award_victory_coin(ctx, state, tick);
     }
     // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
-    // and export 36 @41); Win/Draw run it once. Run the decoded occurrence
-    // count so the session trace/presentation matches the decoded script flow.
+    // and export 36 @41) with HideOverkillBonus between them (@21); Win runs
+    // HideCoinUI @53 then HideOverkillBonus @54; Draw runs HideCoinUI @30 then
+    // RestartMainGame @45. Emit occurrences in decoded execution order so the
+    // session trace/presentation matches the original script flow.
     const int hide_coin_ui_runs =
         plan.hide_coin_ui_count > 0 ? plan.hide_coin_ui_count
                                     : (plan.runs_hide_coin_ui ? 1 : 0);
-    for (int i = 0; i < hide_coin_ui_runs; ++i) {
+    auto run_hide_coin_ui = [&ctx, state, tick]() {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
             // (non-empty guard) and call their local virtual OutCoinUI().
             ctx.presentation->out_coin_ui("WB_MainGame");
         }
+    };
+    if (hide_coin_ui_runs > 0) {
+        run_hide_coin_ui();
     }
     if (plan.runs_hide_overkill_bonus) {
         ctx.record("script_command", state, tick, "HideOverkillBonus");
         if (ctx.presentation) {
             ctx.presentation->hide_widget("WB_OverkillBonus");
         }
+    }
+    for (int i = 1; i < hide_coin_ui_runs; ++i) {
+        run_hide_coin_ui();
     }
     if (plan.runs_show_level_up) {
         ctx.record("script_command", state, tick, "ShowLevelUp");
@@ -2630,7 +2638,7 @@ public:
                          "PopExecutionFlow (no continuation)");
         };
         ctx.run_script(script_id, true, on_script_completed, ScriptRunArgs{},
-                       on_script_aborted, execute_script_body);
+                       on_script_aborted, ScriptDone{}, execute_script_body);
     }
 };
 
@@ -2726,7 +2734,7 @@ public:
                      "K2_EndAbility @10 (no script commands)");
         };
         ctx.run_script("CS_Battle_Draw", true, on_script_completed, ScriptRunArgs{},
-                       on_script_aborted, execute_script_body);
+                       on_script_aborted, ScriptDone{}, execute_script_body);
     }
 };
 
