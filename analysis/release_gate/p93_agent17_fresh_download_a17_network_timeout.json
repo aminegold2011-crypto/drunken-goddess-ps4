@@ -1,0 +1,65 @@
+{
+  "schema": "dgps4.p93.agent38-delivery-download/1",
+  "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+  "tool_version": "1.3.0",
+  "generated_utc": "2027-01-01T00:52:01Z",
+  "mode": "final",
+  "work_dir": "C:\\dgps4-a17\\work\\p93\\pkg_final\\fresh_dl",
+  "expectations": {
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "bytes": 2784952320,
+    "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "win32"
+  },
+  "source": {
+    "kind": "gofile_page",
+    "url": "https://gofile.io/d/mIkbc6ge"
+  },
+  "resolve": {
+    "page_url": "https://gofile.io/d/mIkbc6ge",
+    "stage": "init",
+    "content_code": "mIkbc6ge",
+    "account": {
+      "http_status": -1,
+      "error": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected ho"
+    },
+    "ok": false,
+    "error": "guest account creation failed"
+  },
+  "checks": [
+    {
+      "group": "resolve",
+      "name": "gofile_page_code_parsed",
+      "ok": true,
+      "detail": "mIkbc6ge"
+    },
+    {
+      "group": "resolve",
+      "name": "guest_account_created",
+      "ok": false,
+      "detail": "{\"http_status\": -1, \"error\": \"URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected ho\"}"
+    },
+    {
+      "group": "resolve",
+      "name": "wt_script_fetched",
+      "ok": false,
+      "detail": "script_sha256=None"
+    },
+    {
+      "group": "resolve",
+      "name": "contents_api_ok",
+      "ok": false,
+      "detail": "guest account creation failed"
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "passed": 1,
+    "failed": 3
+  },
+  "verdict": "DELIVERY_DOWNLOAD_FAIL",
+  "elapsed_seconds": 21.18
+}

@@ -1,0 +1,383 @@
+{
+ "schema": "dgps4.p93.agent17-app0-runtime-staging/1",
+ "tool": "tools/ps4/p93/agent17/verify_app0_runtime_staging.py",
+ "summary": {
+  "verdict": "PASS",
+  "required_total": 349,
+  "required_ok": 349,
+  "required_missing": 0,
+  "required_mismatch": 0,
+  "optional_total": 2,
+  "optional_present": 2,
+  "optional_missing": 0,
+  "extract_files_total": 422,
+  "extract_files_required_present": 351,
+  "extract_files_extra": 71,
+  "extract_top_level": {
+   "analysis": 184,
+   "assets": 104,
+   "data": 43,
+   "eboot.bin": 1,
+   "movies": 86,
+   "sce_module": 2,
+   "sce_sys": 2
+  },
+  "extract_extra_top_level": {
+   "analysis": 25,
+   "assets": 1,
+   "data": 40,
+   "eboot.bin": 1,
+   "sce_module": 2,
+   "sce_sys": 2
+  },
+  "movie_manifest_payload_match": 85,
+  "movie_manifest_payload_mismatch": 0,
+  "warnings": 0,
+  "failures": 0
+ },
+ "source_inputs": {
+  "bundle_manifest": {
+   "path": "analysis/bundle_v2/manifest.json",
+   "bytes": 1131680,
+   "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+   "schema": "dg.asset-manifest/1",
+   "build_id": "game-bundle-v2"
+  },
+  "bundle_reference": {
+   "path": "analysis/bundle_v2/reference.json",
+   "sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+   "label": "bundle-uniform720-v2",
+   "files_checked": [
+    {
+     "name": "SHA256SUMS",
+     "bytes_ok": true,
+     "sha256_ok": true,
+     "bytes": 8165,
+     "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+    },
+    {
+     "name": "bundle_lock.json",
+     "bytes_ok": true,
+     "sha256_ok": true,
+     "bytes": 21630,
+     "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+    },
+    {
+     "name": "manifest.json",
+     "bytes_ok": true,
+     "sha256_ok": true,
+     "bytes": 1131680,
+     "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+    },
+    {
+     "name": "sha256_index.json",
+     "bytes_ok": true,
+     "sha256_ok": true,
+     "bytes": 15061,
+     "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+    }
+   ],
+   "ok": true
+  },
+  "prepared_movies_manifest": {
+   "path": "override:a12.json",
+   "bytes": 292017,
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "schema": "dgps4.prepared-movies.v1",
+   "videos": 85,
+   "policy": "uniform720",
+   "override": {
+    "override": true,
+    "override_name": "a12.json",
+    "override_bytes": 292017,
+    "override_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "source_tree_manifest_present": true,
+    "source_tree_manifest_bytes": 165744,
+    "source_tree_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+   }
+  },
+  "shader_manifest": {
+   "path": "shader-manifest-local-regen.json",
+   "bytes": 3059,
+   "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+   "shaders": 7
+  }
+ },
+ "sections": {
+  "assets_packs": {
+   "count": 10,
+   "packs": [
+    {
+     "id": "core",
+     "path": "assets/packs/core.dgpack",
+     "bytes": 952163
+    },
+    {
+     "id": "data",
+     "path": "assets/packs/data.dgpack",
+     "bytes": 3393121
+    },
+    {
+     "id": "fonts",
+     "path": "assets/packs/fonts.dgpack",
+     "bytes": 41789450
+    },
+    {
+     "id": "ui",
+     "path": "assets/packs/ui.dgpack",
+     "bytes": 92409984
+    },
+    {
+     "id": "audio",
+     "path": "assets/packs/audio.dgpack",
+     "bytes": 5059540
+    },
+    {
+     "id": "audio_bgm",
+     "path": "assets/packs/audio_bgm.dgpack",
+     "bytes": 566989288
+    },
+    {
+     "id": "audio_se",
+     "path": "assets/packs/audio_se.dgpack",
+     "bytes": 59436256
+    },
+    {
+     "id": "audio_voice",
+     "path": "assets/packs/audio_voice.dgpack",
+     "bytes": 358782048
+    },
+    {
+     "id": "textures",
+     "path": "assets/packs/textures.dgpack",
+     "bytes": 1064824576
+    },
+    {
+     "id": "misc",
+     "path": "assets/packs/misc.dgpack",
+     "bytes": 251166996
+    }
+   ]
+  },
+  "assets_loose": {
+   "count": 85
+  },
+  "font_atlas": {
+   "manifest_pages": 47,
+   "page_count": 47,
+   "total_page_bytes": 49283072,
+   "pixel_format": "r8"
+  },
+  "ui_layouts": {
+   "schema": "dgps4.ui_layout_index/1",
+   "packages": 101,
+   "widget_outputs_required": 101,
+   "widget_outputs_missing_from_source": 0
+  },
+  "ui_nav_rules": {
+   "present_in_source": true
+  },
+  "video": {
+   "candidates": [
+    "movies/prepared_movies_manifest.json",
+    "assets/prepared_movies_manifest.json",
+    "prepared_movies_manifest.json",
+    "analysis/video/prepared_movies_manifest.json"
+   ],
+   "source_prepared_manifest": {
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   "prepared_video_count": 85,
+   "payload_vs_manifest": {
+    "match": 85,
+    "mismatch": 0,
+    "mismatches": []
+   },
+   "unmapped_payloads": [],
+   "safe_rel_violations": [],
+   "winner": "movies/prepared_movies_manifest.json",
+   "present_candidates": [
+    "movies/prepared_movies_manifest.json",
+    "assets/prepared_movies_manifest.json",
+    "analysis/video/prepared_movies_manifest.json"
+   ]
+  },
+  "shaders": {
+   "count": 7,
+   "shaders": [
+    {
+     "file": "clear.frag.sb",
+     "bytes": 240,
+     "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+     "loaded_at_gnm_init": true
+    },
+    {
+     "file": "dg_2d.frag.sb",
+     "bytes": 340,
+     "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+     "loaded_at_gnm_init": true
+    },
+    {
+     "file": "dg_2d.vert.sb",
+     "bytes": 228,
+     "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+     "loaded_at_gnm_init": true
+    },
+    {
+     "file": "dg_scene3d.frag.sb",
+     "bytes": 384,
+     "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+     "loaded_at_gnm_init": false
+    },
+    {
+     "file": "dg_scene3d.vert.sb",
+     "bytes": 308,
+     "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+     "loaded_at_gnm_init": false
+    },
+    {
+     "file": "tri_static.frag.sb",
+     "bytes": 248,
+     "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+     "loaded_at_gnm_init": false
+    },
+    {
+     "file": "tri_static.vert.sb",
+     "bytes": 304,
+     "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+     "loaded_at_gnm_init": false
+    }
+   ]
+  }
+ },
+ "categories": {
+  "assets": {
+   "required": 11,
+   "optional": 0,
+   "ok": 11,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 2445935102
+  },
+  "assets_loose": {
+   "required": 85,
+   "optional": 0,
+   "ok": 85,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 118386369
+  },
+  "fonts": {
+   "required": 2,
+   "optional": 0,
+   "ok": 2,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 4153821
+  },
+  "fonts_pages": {
+   "required": 47,
+   "optional": 0,
+   "ok": 47,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 49283072
+  },
+  "ui": {
+   "required": 3,
+   "optional": 0,
+   "ok": 3,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 1436469
+  },
+  "ui_layouts": {
+   "required": 2,
+   "optional": 0,
+   "ok": 2,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 209350
+  },
+  "ui_layouts_widgets": {
+   "required": 101,
+   "optional": 0,
+   "ok": 101,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 3092679
+  },
+  "localization": {
+   "required": 3,
+   "optional": 1,
+   "ok": 4,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 1609958
+  },
+  "story": {
+   "required": 1,
+   "optional": 0,
+   "ok": 1,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 3475630
+  },
+  "audio": {
+   "required": 1,
+   "optional": 0,
+   "ok": 1,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 125487
+  },
+  "ui_optional_nav_rules": {
+   "required": 0,
+   "optional": 1,
+   "ok": 1,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 0
+  },
+  "movies_payload": {
+   "required": 85,
+   "optional": 0,
+   "ok": 85,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 118386369
+  },
+  "shaders": {
+   "required": 7,
+   "optional": 0,
+   "ok": 7,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 2052
+  },
+  "video_manifest": {
+   "required": 1,
+   "optional": 0,
+   "ok": 1,
+   "missing": 0,
+   "mismatch": 0,
+   "expected_bytes": 292017
+  }
+ },
+ "failures": [],
+ "warnings": [],
+ "notes": [
+  "Expected hashes for repo-committed analysis/data files are computed from --source-root; bundle assets come from analysis/bundle_v2/manifest.json (+ reference.json pins); shaders come from the p92 7-shader manifest; movie payloads are hashed against the bundle-uniform720-v2 loose entries declared by the same bundle manifest.",
+  "tiers: hard_fail = runtime init fails when absent; fidelity_required = required by the full runtime staging contract (lazy load, render/text/data fidelity); optional = source code has an explicit fallback."
+ ],
+ "extract_source": {
+  "kind": "root",
+  "root": "C:\\dgps4-a17\\work\\p93\\pkg_final\\local_uroot\\uroot",
+  "file_count": 422
+ },
+ "omitted_lists": [
+  "required_files",
+  "extra_files"
+ ]
+}

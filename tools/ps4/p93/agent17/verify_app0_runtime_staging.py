@@ -116,9 +116,11 @@ class Required:
 
 
 class StagingAudit:
-    def __init__(self, source_root: Path, shader_manifest_arg: str | None):
+    def __init__(self, source_root: Path, shader_manifest_arg: str | None,
+                 prepared_manifest_arg: str | None = None):
         self.source = source_root
         self.shader_manifest_arg = shader_manifest_arg
+        self.prepared_manifest_arg = prepared_manifest_arg
         self.req: "OrderedDict[str, Required]" = OrderedDict()
         self.conflicts: list[dict] = []
         self.source_missing: list[str] = []
@@ -358,7 +360,25 @@ class StagingAudit:
 
         # 9. Video manifest candidates + payloads.
         prepared_rel = "analysis/video/prepared_movies_manifest.json"
-        prepared_path = src / prepared_rel
+        tree_prepared_path = src / prepared_rel
+        prepared_path = tree_prepared_path
+        override_info = None
+        if self.prepared_manifest_arg:
+            override_path = Path(self.prepared_manifest_arg).resolve()
+            if not override_path.is_file():
+                raise RuntimeError(f"override prepared movies manifest not found: {override_path}")
+            prepared_path = override_path
+            override_info = {
+                "override": True,
+                "override_name": override_path.name,
+                "override_bytes": override_path.stat().st_size,
+                "override_sha256": sha256_file(override_path),
+                "source_tree_manifest_present": tree_prepared_path.is_file(),
+                "source_tree_manifest_bytes": (
+                    tree_prepared_path.stat().st_size if tree_prepared_path.is_file() else None),
+                "source_tree_manifest_sha256": (
+                    sha256_file(tree_prepared_path) if tree_prepared_path.is_file() else None),
+            }
         if not prepared_path.is_file():
             self.source_missing.append(prepared_rel)
             raise RuntimeError(f"missing source prepared movies manifest: {prepared_path}")
@@ -366,10 +386,16 @@ class StagingAudit:
         prepared_sha = sha256_file(prepared_path)
         prepared_bytes = prepared_path.stat().st_size
         self.source_inputs["prepared_movies_manifest"] = {
-            "path": prepared_rel, "bytes": prepared_bytes, "sha256": prepared_sha,
+            "path": ("override:" + override_info["override_name"]) if override_info else prepared_rel,
+            "bytes": prepared_bytes, "sha256": prepared_sha,
             "schema": prepared.get("schema"),
             "videos": len(prepared.get("videos") or []),
+            "policy": (prepared.get("policy") if isinstance(prepared.get("policy"), str)
+                       else (prepared.get("policy") or {}).get("name") if isinstance(prepared.get("policy"), dict)
+                       else None),
         }
+        if override_info:
+            self.source_inputs["prepared_movies_manifest"]["override"] = override_info
         videos = prepared.get("videos") or []
         if prepared.get("schema") != "dgps4.prepared-movies.v1":
             self.failures.append(f"prepared movies manifest schema unexpected: {prepared.get('schema')!r}")
@@ -527,7 +553,8 @@ class StagingAudit:
         for other in present[1:]:
             if extract[other]["sha256"] != psha or extract[other]["bytes"] != pbytes:
                 self.failures.append(
-                    f"staged movies manifest candidate {other} differs from source analysis/video/prepared_movies_manifest.json")
+                    f"staged movies manifest candidate {other} differs from the expected prepared movies manifest "
+                    f"({psha[:16]}, {pbytes} B)")
         if self.video["payload_vs_manifest"]["mismatch"]:
             msg = (f"staged movie payloads (bundle-uniform720-v2) differ from prepared_movies_manifest output "
                    f"sha256/bytes for {self.video['payload_vs_manifest']['mismatch']}/"
@@ -682,10 +709,17 @@ def main(argv=None) -> int:
     ap.add_argument("--shader-manifest", default=None,
                     help="p92 shader-manifest.json path (default: reports/evidence/p92/shader-manifest.json "
                          "or analysis/rendering/p23_captures/shader_manifest_base.json in source root)")
+    ap.add_argument("--prepared-movies-manifest", default=None,
+                    help="override the expected uniform prepared_movies_manifest.json (e.g. the release's "
+                         "canonical uniform720 manifest when the source tree still carries the stale "
+                         "action-policy manifest); its sha256/bytes become the expected /app0 manifest")
     ap.add_argument("--allow-prepared-manifest-payload-mismatch", action="store_true",
                     help="downgrade prepared_movies_manifest output sha/bytes mismatches vs staged payloads "
                          "to a warning (default: failure; VideoService does not hash payloads so the "
                          "mismatch is silent at runtime)")
+    ap.add_argument("--omit-file-lists", action="store_true",
+                    help="omit the verbose required_files (351 rows) and extra_files lists from the JSON "
+                         "evidence (summary/categories/sections/failures/warnings are kept)")
     ap.add_argument("--out", default=None, help="write JSON evidence to this path")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
@@ -695,7 +729,7 @@ def main(argv=None) -> int:
         print(f"error: source root not found: {source}", file=sys.stderr)
         return 1
     try:
-        audit = StagingAudit(source, args.shader_manifest)
+        audit = StagingAudit(source, args.shader_manifest, args.prepared_movies_manifest)
         audit.derive()
         extract_meta = {}
         if args.extract_root:
@@ -705,6 +739,10 @@ def main(argv=None) -> int:
         out = audit.verify(extract, extract_meta,
                            not args.allow_prepared_manifest_payload_mismatch)
         out["extract_source"] = extract_meta["extract_source"]
+        if args.omit_file_lists:
+            for k in ("required_files", "extra_files"):
+                out.pop(k, None)
+            out["omitted_lists"] = ["required_files", "extra_files"]
     except Exception as exc:  # IO / schema / configuration error
         print(f"error: {exc}", file=sys.stderr)
         return 1

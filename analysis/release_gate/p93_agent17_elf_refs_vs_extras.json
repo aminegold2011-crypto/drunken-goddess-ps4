@@ -1,0 +1,1003 @@
+{
+ "schema": "dgps4.p93.agent17-elf-refs-vs-extras/1",
+ "elf": {
+  "path": "elfs\\a44_p95p87_a1b86d9f.elf",
+  "bytes": 8561560,
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+ },
+ "tsv": {
+  "path": "manifest_cmp\\a12.tsv",
+  "rows": 313,
+  "sha256": "14d9804b06dd270a894718b07d5ac92f3ca1255c0acacbd4039ac53a3a3a858c",
+  "bytes": 40974
+ },
+ "extras": {
+  "count": 321,
+  "shaders": 7,
+  "tsv_destinations": 313,
+  "includes_assets_manifest": true
+ },
+ "source_root": "src_5ad3c14a",
+ "host_token_counts": {
+  "C:/": 0,
+  "C:\\": 0,
+  "D:/": 0,
+  "Program Files": 0,
+  "\\Users\\": 0,
+  "/Users/": 0,
+  "dgps4-a": 0,
+  "AppData": 0,
+  "OneDrive": 0,
+  "/Git/": 0
+ },
+ "host_tokens_clean": true,
+ "app0_strings": [
+  {
+   "offset": "0x50d632",
+   "text": "/app0/movies/prepared_movies_manifest.json"
+  },
+  {
+   "offset": "0x5139a8",
+   "text": "/app0/"
+  },
+  {
+   "offset": "0x516930",
+   "text": "/app0/eboot.bin"
+  },
+  {
+   "offset": "0x521247",
+   "text": "/app0/prepared_movies_manifest.json"
+  },
+  {
+   "offset": "0x5459b5",
+   "text": "/app0/assets/shaders"
+  },
+  {
+   "offset": "0x548470",
+   "text": "/app0/assets/prepared_movies_manifest.json"
+  },
+  {
+   "offset": "0x5592b6",
+   "text": "/app0/assets"
+  },
+  {
+   "offset": "0x55e281",
+   "text": "/app0"
+  },
+  {
+   "offset": "0x560bcb",
+   "text": "output.app0_prefix: expected '/app0/"
+  }
+ ],
+ "clean_shader_dir_exact_nul_string_count": 1,
+ "mangled_shader_dir_count": 0,
+ "relative_path_literals": {
+  "total": 46,
+  "exact_in_extras": [
+   "analysis/fonts/font_atlas_coverage.json",
+   "analysis/fonts/font_atlas_manifest.json",
+   "analysis/gameplay/blueprint_probe.json",
+   "analysis/gameplay/extracted/event_scripts/title.json",
+   "analysis/gameplay/extracted/text/DA_LocalizeTextData_Drink.json",
+   "analysis/gameplay/extracted/text/DA_LocalizeTextData_EndingCall.json",
+   "analysis/gameplay/extracted/text/DA_LocalizeTextData_FamRule.json",
+   "analysis/gameplay/extracted/text/DA_LocalizeTextData_Help.json",
+   "analysis/gameplay/extracted/text/DA_LocalizeTextData_Trick.json",
+   "analysis/gameplay/extracted/text/DA_LocalizeTextData_UI.json",
+   "analysis/gameplay/story_bundle.json",
+   "analysis/ui/inputs/p44/ui_nav_rules.json",
+   "analysis/ui/runtime/p18_flow_bindings.json",
+   "analysis/ui/runtime/ui_texture_index.json",
+   "analysis/ui/widget_inventory.json",
+   "analysis/video/prepared_movies_manifest.json",
+   "analysis/video/video_inventory.json",
+   "assets/prepared_movies_manifest.json",
+   "data/audio/audio_cue_manifest.json",
+   "data/config/boot_config.json",
+   "data/localization/index.json",
+   "data/localization/localization.json",
+   "data/ui/font_cmap_ranges.json",
+   "data/ui/font_manifest.json",
+   "movies/prepared_movies_manifest.json"
+  ],
+  "dir_prefix_covered": [
+   "analysis/ui/layouts/widgets/Bacchus/Art/UI/",
+   "analysis/ui/runtime/"
+  ],
+  "not_in_extras": [
+   {
+    "ref": "analysis/gameplay/event_scripts_decoded.json",
+    "elf_offsets": [
+     "0x532a8f"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/event_scripts_decoded.json",
+    "source_hits": [
+     {
+      "file": "src/gameplay/native_script_effects.h",
+      "line": 23,
+      "text": "//   * analysis/gameplay/event_scripts_decoded.json (decoded properties and"
+     },
+     {
+      "file": "src/gameplay/native_script_effects_data.inc",
+      "line": 2,
+      "text": "// Source: analysis/gameplay/event_scripts_decoded.json sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 387,
+      "text": "{kRuleFamRoomDoor, \"analysis/gameplay/event_scripts_decoded.json\", \"CS_Search_FamRoomDoor (U06/U17)\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 389,
+      "text": "{kRuleFamRoomExit, \"analysis/gameplay/event_scripts_decoded.json\", \"CS_Search_FamRoomExit (U06/U17)\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 401,
+      "text": "{kRuleDoorToBar, \"analysis/gameplay/event_scripts_decoded.json\", \"CS_Search_DoorToBar (U17)\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 409,
+      "text": "{kRuleBarDrink, \"analysis/gameplay/event_scripts_decoded.json\", \"CS_Search_BarDrink export 31 (U16)\", Confidence::Confirmed,"
+     }
+    ],
+    "hit_count": 11,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/native_script_effects.h",
+     "src/gameplay/native_script_effects_data.inc",
+     "src/gameplay/search_collection.cpp",
+     "src/scoring_ui/recovered_result_composition.cpp",
+     "src/story/include/dg/story/command_handlers.hpp",
+     "src/story/include/dg/story/recovered_core_handlers.hpp",
+     "src/story/include/dg/story/vm.hpp",
+     "src/story/src/command_table.cpp"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/audio/cues.json",
+    "elf_offsets": [
+     "0x54946c"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/extracted/audio/cues.json",
+    "source_hits": [
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 720,
+      "text": "{kRuleAudioCues, \"analysis/gameplay/extracted/audio/cues.json\","
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 15,
+      "text": "//   85fbebfa17fdcd92491606c4ad59623aa232b61f1535b349238b67e29eed1964    666166  analysis/gameplay/extracted/audio/cues.json"
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 102,
+      "text": "d.path = \"analysis/gameplay/extracted/audio/cues.json\";"
+     }
+    ],
+    "hit_count": 3,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/scoring.cpp",
+     "src/gameplay/scoring_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/deck_templates.json",
+    "elf_offsets": [
+     "0x5440b2"
+    ],
+    "full_string_in_elf": false,
+    "elf_context": "analysis/gameplay/extracted/data/deck_templates.json (e08; sha256 7d34d7c095f54eed...)",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1455,
+      "text": "\"analysis/gameplay/extracted/data/deck_templates.json (e08; sha256 7d34d7c095f54eed...)\","
+     },
+     {
+      "file": "src/gameplay/bar_rules_data.inc",
+      "line": 9,
+      "text": "//   7d34d7c095f54eed4fef97bfaa501cce42df313182fe335e3f2aab6b2225865d  analysis/gameplay/extracted/data/deck_templates.json"
+     }
+    ],
+    "hit_count": 2,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/drinks.json",
+    "elf_offsets": [
+     "0x54402d"
+    ],
+    "full_string_in_elf": false,
+    "elf_context": "analysis/gameplay/extracted/data/drinks.json (e08; sha256 78c42ba460970092...)",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1416,
+      "text": "\"analysis/gameplay/extracted/data/drinks.json (e08; sha256 78c42ba460970092...)\","
+     },
+     {
+      "file": "src/gameplay/bar_rules_data.inc",
+      "line": 4,
+      "text": "//   78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e  analysis/gameplay/extracted/data/drinks.json"
+     },
+     {
+      "file": "src/gameplay/search_collection_data.inc",
+      "line": 10,
+      "text": "//   78c42ba460970092e323acad9ccd6416222fe85465aa26d0d3f6b61d26562c4e  analysis/gameplay/extracted/data/drinks.json"
+     }
+    ],
+    "hit_count": 3,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules_data.inc",
+     "src/gameplay/search_collection_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/fam_skills.json",
+    "elf_offsets": [
+     "0x55c442"
+    ],
+    "full_string_in_elf": false,
+    "elf_context": "analysis/gameplay/extracted/data/fam_skills.json (e08; sha256 7d750338bc6abc16...)",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1431,
+      "text": "\"analysis/gameplay/extracted/data/fam_skills.json (e08; sha256 7d750338bc6abc16...)\","
+     },
+     {
+      "file": "src/gameplay/bar_rules_data.inc",
+      "line": 6,
+      "text": "//   7d750338bc6abc163a42675ffbd7c9b2c18f2c4060488a3ee13d99930e188cb6  analysis/gameplay/extracted/data/fam_skills.json"
+     }
+    ],
+    "hit_count": 2,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/game_levels.json",
+    "elf_offsets": [
+     "0x524ff4",
+     "0x53c9f4"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/extracted/data/game_levels.json",
+    "source_hits": [
+     {
+      "file": "src/gameplay/p16_agent12_fam_levels_data.inc",
+      "line": 2,
+      "text": "// Raw cooked source: analysis/gameplay/extracted/data/game_levels.json"
+     },
+     {
+      "file": "src/gameplay/p16_agent12_fam_session.cpp",
+      "line": 11,
+      "text": "// Generated from analysis/gameplay/extracted/data/game_levels.json (cooked"
+     },
+     {
+      "file": "src/gameplay/p87_agent43_fam_level_state.cpp",
+      "line": 192,
+      "text": "// Transcribed from analysis/gameplay/extracted/data/game_levels.json"
+     },
+     {
+      "file": "src/gameplay/p87_agent43_fam_level_state.h",
+      "line": 76,
+      "text": "// from analysis/gameplay/extracted/data/game_levels.json (SHA-256"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 693,
+      "text": "{kRuleProgressionLost, \"analysis/gameplay/extracted/data/game_levels.json\","
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 696,
+      "text": "{kRuleProgressionReturned, \"analysis/gameplay/extracted/data/game_levels.json\","
+     }
+    ],
+    "hit_count": 10,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/p16_agent12_fam_levels_data.inc",
+     "src/gameplay/p16_agent12_fam_session.cpp",
+     "src/gameplay/p87_agent43_fam_level_state.cpp",
+     "src/gameplay/p87_agent43_fam_level_state.h",
+     "src/gameplay/scoring.cpp",
+     "src/gameplay/scoring_data.inc",
+     "src/gameplay/scoring_recovered_data.inc",
+     "src/gameplay/search_collection_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/key_items.json",
+    "elf_offsets": [
+     "0x53ca6b",
+     "0x53e93a",
+     "0x55a681"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "{\"analysis/gameplay/extracted/data/game_levels.json\":\"d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705\",\"analysis/gameplay/extracted/data/key_items.json\":\"21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e\",\"an",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1449,
+      "text": "\"analysis/gameplay/extracted/data/key_items.json (e08; sha256 21b4458288c3a0c1...)\","
+     },
+     {
+      "file": "src/gameplay/bar_rules_data.inc",
+      "line": 8,
+      "text": "//   21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e  analysis/gameplay/extracted/data/key_items.json"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 684,
+      "text": "{kRuleProgressionKeyItems, \"analysis/gameplay/extracted/data/key_items.json\","
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 8,
+      "text": "//   21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e      1640  analysis/gameplay/extracted/data/key_items.json"
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 53,
+      "text": "d.path = \"analysis/gameplay/extracted/data/key_items.json\";"
+     },
+     {
+      "file": "src/gameplay/scoring_recovered_data.inc",
+      "line": 34,
+      "text": "inline constexpr const char* kDataSourceSha256Json = R\"DGJSON({\"analysis/gameplay/extracted/data/game_levels.json\":\"d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705\",\"analysis/gameplay"
+     }
+    ],
+    "hit_count": 8,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules_data.inc",
+     "src/gameplay/scoring.cpp",
+     "src/gameplay/scoring_data.inc",
+     "src/gameplay/scoring_recovered_data.inc",
+     "src/gameplay/search_collection.cpp",
+     "src/gameplay/search_collection_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/main_game_rule.json",
+    "elf_offsets": [
+     "0x50ef3e",
+     "0x521f5e",
+     "0x53cae0"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/extracted/data/main_game_rule.json",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1439,
+      "text": "\"analysis/gameplay/extracted/data/main_game_rule.json (e08; sha256 caa7ec3e0222765e...)\","
+     },
+     {
+      "file": "src/gameplay/bar_rules_data.inc",
+      "line": 7,
+      "text": "//   caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7  analysis/gameplay/extracted/data/main_game_rule.json"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 555,
+      "text": "{kRuleHardModifiersSerialized, \"analysis/gameplay/extracted/data/main_game_rule.json\","
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 681,
+      "text": "{kRuleProgressionInitialUnlocked, \"analysis/gameplay/extracted/data/main_game_rule.json\","
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 6,
+      "text": "//   caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7      4912  analysis/gameplay/extracted/data/main_game_rule.json"
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 39,
+      "text": "d.path = \"analysis/gameplay/extracted/data/main_game_rule.json\";"
+     }
+    ],
+    "hit_count": 8,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules_data.inc",
+     "src/gameplay/scoring.cpp",
+     "src/gameplay/scoring_data.inc",
+     "src/gameplay/scoring_recovered_data.inc",
+     "src/gameplay/search_collection_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/skill_items.json",
+    "elf_offsets": [
+     "0x5115b3",
+     "0x52d53b",
+     "0x53cb5a"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/extracted/data/skill_items.json (e08; sha256 c5107e1aa0ab4209...)",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1423,
+      "text": "\"analysis/gameplay/extracted/data/skill_items.json (e08; sha256 c5107e1aa0ab4209...)\","
+     },
+     {
+      "file": "src/gameplay/bar_rules_data.inc",
+      "line": 5,
+      "text": "//   c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215  analysis/gameplay/extracted/data/skill_items.json"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 702,
+      "text": "{kRuleTrickRankTable, \"analysis/gameplay/extracted/data/skill_items.json\","
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 9,
+      "text": "//   c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215     68653  analysis/gameplay/extracted/data/skill_items.json"
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 60,
+      "text": "d.path = \"analysis/gameplay/extracted/data/skill_items.json\";"
+     },
+     {
+      "file": "src/gameplay/scoring_recovered_data.inc",
+      "line": 34,
+      "text": "inline constexpr const char* kDataSourceSha256Json = R\"DGJSON({\"analysis/gameplay/extracted/data/game_levels.json\":\"d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705\",\"analysis/gameplay"
+     }
+    ],
+    "hit_count": 6,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules_data.inc",
+     "src/gameplay/scoring.cpp",
+     "src/gameplay/scoring_data.inc",
+     "src/gameplay/scoring_recovered_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/souls.json",
+    "elf_offsets": [
+     "0x53cd1c"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/extracted/data/souls.json",
+    "source_hits": [
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 423,
+      "text": "{kRuleSoulAvail, \"analysis/gameplay/extracted/data/souls.json\", \"AppearOn/AppearCondition/fixed spots/RequiredCoin\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection_data.inc",
+      "line": 9,
+      "text": "//   2def7b5edf0fa03bafd4a7f20f8527a10cc2db496df7e483d0405d596d79ab25  analysis/gameplay/extracted/data/souls.json"
+     }
+    ],
+    "hit_count": 2,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/search_collection.cpp",
+     "src/gameplay/search_collection_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+    "elf_offsets": [
+     "0x52ccbf",
+     "0x53c33a",
+     "0x53cbd1"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json (e08; sha256 f8f6cfe566181998...)",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1460,
+      "text": "\"analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json (e08; sha256 \""
+     },
+     {
+      "file": "src/gameplay/bar_rules_data.inc",
+      "line": 10,
+      "text": "//   f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf  analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 567,
+      "text": "{kRuleXpTable, \"analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json\","
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 5,
+      "text": "//   f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf      2891  analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json"
+     },
+     {
+      "file": "src/gameplay/scoring_data.inc",
+      "line": 32,
+      "text": "d.path = \"analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json\";"
+     },
+     {
+      "file": "src/gameplay/scoring_recovered_data.inc",
+      "line": 34,
+      "text": "inline constexpr const char* kDataSourceSha256Json = R\"DGJSON({\"analysis/gameplay/extracted/data/game_levels.json\":\"d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705\",\"analysis/gameplay"
+     }
+    ],
+    "hit_count": 6,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules_data.inc",
+     "src/gameplay/scoring.cpp",
+     "src/gameplay/scoring_data.inc",
+     "src/gameplay/scoring_recovered_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/scoring.json",
+    "elf_offsets": [
+     "0x5374cf"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/scoring.json",
+    "source_hits": [
+     {
+      "file": "src/event_runtime/include/dg/event_runtime/condition_providers.hpp",
+      "line": 96,
+      "text": "// extracted data (analysis/gameplay/scoring.json lists it as unresolved);"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 12,
+      "text": "// analysis/gameplay/scoring.json, analysis/gameplay/scoring_recovered.json and"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 543,
+      "text": "{kRuleDifficultyEnum, \"analysis/gameplay/scoring.json\","
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 549,
+      "text": "{kRuleDifficultySelect, \"analysis/gameplay/scoring.json\","
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 564,
+      "text": "{kRuleSaveFields, \"analysis/gameplay/scoring.json\","
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 579,
+      "text": "{kRuleGaugeInit, \"analysis/gameplay/scoring.json\","
+     }
+    ],
+    "hit_count": 33,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/event_runtime/include/dg/event_runtime/condition_providers.hpp",
+     "src/gameplay/scoring.cpp",
+     "src/gameplay/scoring.h",
+     "src/gameplay/scoring_data.inc",
+     "src/scoring_ui/scoring_ui.h"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/scoring_recovered.json",
+    "elf_offsets": [
+     "0x52a9c6"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/scoring_recovered.json",
+    "source_hits": [
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 5,
+      "text": "// analysis/gameplay/scoring_recovered.json) is authoritative for U01-U20:"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 12,
+      "text": "// analysis/gameplay/scoring.json, analysis/gameplay/scoring_recovered.json and"
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 552,
+      "text": "{kRuleDifficultyPreview, \"analysis/gameplay/scoring_recovered.json\","
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 558,
+      "text": "{kRuleHardModifiersUnserialized, \"analysis/gameplay/scoring_recovered.json\","
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 561,
+      "text": "{kRuleRuleUnserialized, \"analysis/gameplay/scoring_recovered.json\","
+     },
+     {
+      "file": "src/gameplay/scoring.cpp",
+      "line": 570,
+      "text": "{kRuleXpCumulative, \"analysis/gameplay/scoring_recovered.json\","
+     }
+    ],
+    "hit_count": 29,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/scoring.cpp",
+     "src/gameplay/scoring.h",
+     "src/gameplay/scoring_recovered.h",
+     "src/scoring_ui/scoring_ui.h"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/search_rules_recovered.json",
+    "elf_offsets": [
+     "0x530573"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "analysis/gameplay/search_rules_recovered.json",
+    "source_hits": [
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 419,
+      "text": "{kRuleFamTalkChoice, \"analysis/gameplay/search_rules_recovered.json\", \"U10 / CS_Search_FamTalk_Normal + 0x144e08170/0x144e13590\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 425,
+      "text": "{kRuleSoulPool, \"analysis/gameplay/search_rules_recovered.json\", \"U02 / DrawSearchAssignments 0x144e2c080 + BuildSearchAssignments 0x144e2a3f0\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 427,
+      "text": "{kRuleSoulAcquire, \"analysis/gameplay/search_rules_recovered.json\", \"U04 / AcquireSoul 0x144e293e0 + soul effect data\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 433,
+      "text": "{kRuleKeyLost, \"analysis/gameplay/search_rules_recovered.json\", \"U20 / TryAdvanceGameLevelOnRoundStart 0x144e35b20 + DA_GameLevel_03.KeyItemsLostOnLevelStart\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 435,
+      "text": "{kRuleKeyReturned, \"analysis/gameplay/search_rules_recovered.json\", \"U20 / GatherReturnKeys 0x144e2b060 + ReturnKeyItemOnCurrentWin 0x144e35a30\", Confidence::Confirmed,"
+     },
+     {
+      "file": "src/gameplay/search_collection.cpp",
+      "line": 437,
+      "text": "{kRuleLevel, \"analysis/gameplay/search_rules_recovered.json\", \"U15/U20 / LevelAdvanceGate 0x144e2e820 + ApproveLevelAdvance 0x144e29b80\", Confidence::Confirmed,"
+     }
+    ],
+    "hit_count": 6,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/search_collection.cpp"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/skill_items.json",
+    "elf_offsets": [
+     "0x534a8b"
+    ],
+    "full_string_in_elf": false,
+    "elf_context": "analysis/gameplay/skill_items.json (b09 raw extract; sha256 3310defb806711a4...)",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1505,
+      "text": "\"analysis/gameplay/skill_items.json (b09 raw extract; sha256 3310defb806711a4...)\","
+     },
+     {
+      "file": "src/gameplay/bar_rules_data.inc",
+      "line": 12,
+      "text": "//   3310defb806711a41c2c00b29e1be4148f40315bbdf38770f02e006c54199dbe  analysis/gameplay/skill_items.json"
+     }
+    ],
+    "hit_count": 2,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules_data.inc"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "analysis/gameplay/state_machine.json",
+    "elf_offsets": [
+     "0x55670b"
+    ],
+    "full_string_in_elf": false,
+    "elf_context": "analysis/gameplay/state_machine.json (b05) + reports/tasks/b05.md",
+    "source_hits": [
+     {
+      "file": "src/gameplay/bar_rules.cpp",
+      "line": 1867,
+      "text": "\"analysis/gameplay/state_machine.json (b05) + reports/tasks/b05.md\","
+     },
+     {
+      "file": "src/gameplay/bar_rules.h",
+      "line": 1166,
+      "text": "// Main-game transitions T01..T27 from analysis/gameplay/state_machine.json (b05),"
+     },
+     {
+      "file": "src/gameplay/main_game_session.cpp",
+      "line": 6,
+      "text": "// Evidence: analysis/gameplay/state_machine.json + docs/gameplay/state_machine.md"
+     },
+     {
+      "file": "src/gameplay/main_game_session.h",
+      "line": 5,
+      "text": "// (analysis/gameplay/state_machine.json + docs/gameplay/state_machine.md and"
+     },
+     {
+      "file": "src/gameplay/main_game_session.h",
+      "line": 173,
+      "text": "int b05_index = 0; // 1..22 in analysis/gameplay/state_machine.json"
+     }
+    ],
+    "hit_count": 5,
+    "reason": "provenance_no_io: literal is an evidence/provenance string or generated-.inc comment; no file-open API in any referencing TU (ifstream/fopen/load_file/read_file/filesystem/CreateFile/open)",
+    "ok": true,
+    "files": [
+     "src/gameplay/bar_rules.cpp",
+     "src/gameplay/bar_rules.h",
+     "src/gameplay/main_game_session.cpp",
+     "src/gameplay/main_game_session.h"
+    ],
+    "io_apis_in_referencing_tus": [],
+    "bundle_note": "gameplay runtime datasets are compiled into generated .inc tables or packed in bundle packs (gameplay/*)"
+   },
+   {
+    "ref": "config/achievements.sav",
+    "elf_offsets": [
+     "0x54c38d"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "config/achievements.sav",
+    "source_hits": [
+     {
+      "file": "src/persistence/include/dg/persistence/paths.hpp",
+      "line": 12,
+      "text": "//   <root>/config/achievements.sav       AchievementsSave (DGRS kind \"achievements\")"
+     },
+     {
+      "file": "src/persistence/include/dg/persistence/paths.hpp",
+      "line": 44,
+      "text": "std::string achievements_path() const;      // <root>/config/achievements.sav"
+     },
+     {
+      "file": "src/persistence/src/paths.cpp",
+      "line": 36,
+      "text": "return root_file(root, \"config/achievements.sav\");"
+     },
+     {
+      "file": "src/save/include/dg/save/paths.hpp",
+      "line": 40,
+      "text": "std::string achievements_path() const;      // <root>/config/achievements.sav"
+     },
+     {
+      "file": "src/save/src/paths.cpp",
+      "line": 60,
+      "text": "return join_path(root, \"config/achievements.sav\");"
+     },
+     {
+      "file": "src/save/tests/test_save.cpp",
+      "line": 2754,
+      "text": "const std::string path = dir.file(\"config/achievements.sav\");"
+     }
+    ],
+    "hit_count": 9,
+    "reason": "save_root_output_not_app0_input: persistence path relative to the writable save root (<root>/config/...; PS4 save root /data/DGR-PS4, overridable by --save-root/DG_SAVE_DIR); created/written at runtime by PersistenceService, not read as a staged /app0 input",
+    "ok": true,
+    "files": [
+     "src/persistence/include/dg/persistence/paths.hpp",
+     "src/persistence/src/paths.cpp",
+     "src/save/include/dg/save/paths.hpp",
+     "src/save/src/paths.cpp",
+     "src/save/tests/test_save.cpp"
+    ],
+    "ps4_save_root_evidence": [
+     "src/save/include/dg/save/paths.hpp:kPs4DgrsSaveRoot=/data/DGR-PS4",
+     "src/persistence/src/paths.cpp:root_file(root, \"config/...\")"
+    ]
+   },
+   {
+    "ref": "config/benchmark_in_progress.txt",
+    "elf_offsets": [
+     "0x50fd83"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "config/benchmark_in_progress.txt",
+    "source_hits": [
+     {
+      "file": "src/persistence/include/dg/persistence/paths.hpp",
+      "line": 13,
+      "text": "//   <root>/config/benchmark_in_progress.txt  reserved r04 marker (unused)"
+     },
+     {
+      "file": "src/persistence/include/dg/persistence/paths.hpp",
+      "line": 45,
+      "text": "std::string benchmark_marker_path() const;  // <root>/config/benchmark_in_progress.txt"
+     },
+     {
+      "file": "src/persistence/src/paths.cpp",
+      "line": 40,
+      "text": "return root_file(root, \"config/benchmark_in_progress.txt\");"
+     },
+     {
+      "file": "src/save/include/dg/save/paths.hpp",
+      "line": 8,
+      "text": "//     config/{settings,achievements}.sav + config/benchmark_in_progress.txt"
+     },
+     {
+      "file": "src/save/include/dg/save/paths.hpp",
+      "line": 41,
+      "text": "std::string benchmark_marker_path() const;  // <root>/config/benchmark_in_progress.txt"
+     },
+     {
+      "file": "src/save/src/paths.cpp",
+      "line": 64,
+      "text": "return join_path(root, \"config/benchmark_in_progress.txt\");"
+     }
+    ],
+    "hit_count": 8,
+    "reason": "save_root_output_not_app0_input: persistence path relative to the writable save root (<root>/config/...; PS4 save root /data/DGR-PS4, overridable by --save-root/DG_SAVE_DIR); created/written at runtime by PersistenceService, not read as a staged /app0 input",
+    "ok": true,
+    "files": [
+     "src/persistence/include/dg/persistence/paths.hpp",
+     "src/persistence/src/paths.cpp",
+     "src/save/include/dg/save/paths.hpp",
+     "src/save/src/paths.cpp",
+     "src/save/tests/test_save.cpp"
+    ],
+    "ps4_save_root_evidence": [
+     "src/save/include/dg/save/paths.hpp:kPs4DgrsSaveRoot=/data/DGR-PS4",
+     "src/persistence/src/paths.cpp:root_file(root, \"config/...\")"
+    ]
+   },
+   {
+    "ref": "config/settings.sav",
+    "elf_offsets": [
+     "0x5189bd"
+    ],
+    "full_string_in_elf": true,
+    "elf_context": "config/settings.sav",
+    "source_hits": [
+     {
+      "file": "src/persistence/include/dg/persistence/paths.hpp",
+      "line": 11,
+      "text": "//   <root>/config/settings.sav           GameUserSettings (DGRS kind \"settings\")"
+     },
+     {
+      "file": "src/persistence/include/dg/persistence/paths.hpp",
+      "line": 43,
+      "text": "std::string settings_path() const;          // <root>/config/settings.sav"
+     },
+     {
+      "file": "src/persistence/include/dg/persistence/service.hpp",
+      "line": 15,
+      "text": "//     legacy root, plus d09 FNV envelopes found at config/settings.sav) with"
+     },
+     {
+      "file": "src/persistence/include/dg/persistence/service.hpp",
+      "line": 73,
+      "text": "// True when a legacy d09 settings file was migrated into config/settings.sav."
+     },
+     {
+      "file": "src/persistence/include/dg/persistence/service.hpp",
+      "line": 227,
+      "text": "// when present, creates config/settings.sav with defaults when no settings"
+     },
+     {
+      "file": "src/persistence/src/paths.cpp",
+      "line": 32,
+      "text": "return root_file(root, \"config/settings.sav\");"
+     }
+    ],
+    "hit_count": 19,
+    "reason": "save_root_output_not_app0_input: persistence path relative to the writable save root (<root>/config/...; PS4 save root /data/DGR-PS4, overridable by --save-root/DG_SAVE_DIR); created/written at runtime by PersistenceService, not read as a staged /app0 input",
+    "ok": true,
+    "files": [
+     "src/persistence/include/dg/persistence/paths.hpp",
+     "src/persistence/include/dg/persistence/service.hpp",
+     "src/persistence/src/paths.cpp",
+     "src/runtime/bcs_runtime.h",
+     "src/runtime/runtime_app.cpp",
+     "src/save/include/dg/save/paths.hpp",
+     "src/save/src/paths.cpp",
+     "src/save/tests/test_save.cpp",
+     "src/settings_ui/include/dg/settings_ui/settings_ui_controller.hpp",
+     "src/settings_ui/src/settings_options.cpp"
+    ],
+    "ps4_save_root_evidence": [
+     "src/save/include/dg/save/paths.hpp:kPs4DgrsSaveRoot=/data/DGR-PS4",
+     "src/persistence/src/paths.cpp:root_file(root, \"config/...\")"
+    ]
+   }
+  ],
+  "exact_count": 25,
+  "dir_prefix_count": 2,
+  "not_in_extras_count": 19,
+  "not_in_extras_all_classified": true
+ },
+ "checks": {
+  "host_tokens_clean": true,
+  "exact_clean_shader_dir_present": true,
+  "no_mangled_shader_dir": true,
+  "extras_count_321": true,
+  "tsv_rows_313": true,
+  "all_app0_strings_expected": true,
+  "uncovered_literals_classified": true
+ },
+ "verdict": "PASS"
+}
