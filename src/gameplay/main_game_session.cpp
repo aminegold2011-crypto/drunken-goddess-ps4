@@ -1257,10 +1257,27 @@ public:
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::Start, sm);
-        ctx.round_index += 1;
-        // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
-        // current level and 1-based round (DA_GameLevel_01..05).
-        refresh_recovered_level_state(ctx);
+        // fix12a helper agent-56: original RestartMainGame 0x144df5ed0 sets
+        // +0x459=1 (0x144df5ef8) before calling StartGamePhase override
+        // 0x144df8240. StartGamePhase branches at 0x144df831b (cmp byte
+        // [rdi+0x459],r13b) / 0x144df8322 (jne 0x144df8600), skipping
+        // 0x144df8328..0x144df85dc: no round/level parameter recompute
+        // (progress+0x274+1 at 0x144df836c, 0x144e35b20 at 0x144df8428) and
+        // no 0x144e06a30/[0x644] reset. Keep the same round and runtime
+        // mirrors on the T27 restart; only a normal Start advances 0->1.
+        const bool restart_main_game = ctx.start_game_phase_restart;
+        ctx.start_game_phase_restart = false;
+        if (restart_main_game) {
+            ctx.record("start_game_phase_restart", name(), sm.tick_index(),
+                       "RestartMainGame [0x459]=1 -> skip round_index advance/level refresh "
+                       "(0x144df831b/0x144df8322 jne 0x144df8600) round_index=" +
+                           std::to_string(ctx.round_index));
+        } else {
+            ctx.round_index += 1;
+            // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
+            // current level and 1-based round (DA_GameLevel_01..05).
+            refresh_recovered_level_state(ctx);
+        }
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_MainGame");
         }
@@ -2643,6 +2660,10 @@ public:
                 c.both_glass_slot = -1;
                 c.fam_glass_selected = false;
                 c.start_game_phase_finished_opening = true;
+                // Native RestartMainGame 0x144df5ed0 sets +0x459=1 at
+                // 0x144df5ef8 around the StartGamePhase override; T27's
+                // Start consumes the flag and skips round recompute.
+                c.start_game_phase_restart = true;
                 c.record("start_game_phase", "BustBoth", tick,
                          "StartGamePhase 0x144df8240 -> GA_MainGameState_Start");
                 replace_with(*machine, self, StateIndex::BustBoth, StateIndex::Start, "T27",
