@@ -173,8 +173,10 @@ class VideoModelTests(unittest.TestCase):
         pm = self.video["prepared_movies"]
         self.assertTrue(pm["manifest_summary_matches"])
         self.assertEqual(pm["videos"], 85)
-        self.assertEqual(pm["total_output_bytes"], 376_766_973)
-        self.assertEqual(pm["output_resolution_counts"], {"1280x720": 66, "1320x600": 1, "1920x1080": 18})
+        # Wave-5 uniform720 prepared manifest (370f53cf): all 85 movies at
+        # 1280x720 (118,386,369 B total).
+        self.assertEqual(pm["total_output_bytes"], 118_386_369)
+        self.assertEqual(pm["output_resolution_counts"], {"1280x720": 85})
         self.assertLess(pm["hdd_read_model"]["max_movie_share_of_hdd_target_pct"], 20.0)
         self.assertLess(pm["buffer_ahead_at_max_bitrate"]["buffer_4s_bytes"], 16 * MIB)
 

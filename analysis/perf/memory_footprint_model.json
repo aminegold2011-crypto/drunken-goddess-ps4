@@ -1,19 +1,6 @@
 {
   "budget_profile": {
-    "budget_log_check": {
-      "categories_found": 11,
-      "mismatches": [],
-      "path": "C:\\dgps4-a60\\repo\\analysis\\perf\\runs\\render_2d_batch_software_run1.log",
-      "sha256": "3eb3361c5dd15a5ce609b7f8a8d0dc6f23164d5a2abcb66c38f4c5bb47298bae",
-      "totals": {
-        "0": {
-          "cap_bytes": 2483027968,
-          "profile": "base_ps4_8gb",
-          "target_bytes": 1753219072,
-          "video_active": "0"
-        }
-      }
-    },
+    "budget_log_check": null,
     "categories": {
       "audio": {
         "cap_bytes": 67108864,
@@ -240,19 +227,13 @@
       "headroom_to_target_bytes": 100663296,
       "needs_streaming": true,
       "notes": "Decode surfaces only count while a movie plays. Derived 12-frame 1080p NV12 ring = 35.60 MiB, inside the 96 MiB target / 128 MiB cap. Movie files are streamed from disk; bundle manifest video sizes (112.90 MiB) disagree with prepared movie outputs (359.31 MiB) - open finding.",
-      "prepared_movies_output_bytes": 376766973,
-      "prepared_movies_output_mib": 359.313,
+      "prepared_movies_output_bytes": 118386369,
+      "prepared_movies_output_mib": 112.902,
       "status": "within_target",
       "target_bytes": 100663296
     }
   },
   "checks": [
-    {
-      "detail": "all 11 category target/cap pairs match",
-      "name": "budget_profile_matches_compiled_harness",
-      "ok": true,
-      "severity": "error"
-    },
     {
       "detail": "pages=47 sum=49283072 total=49283072",
       "name": "font_atlas_pages_match_total",
@@ -260,9 +241,9 @@
       "severity": "error"
     },
     {
-      "detail": "bundle manifest video total=118386369 B vs prepared movies output=376766973 B (delta=258380604 B); bundle manifest needs regenerating or an explicit source decision (owner: p34/bundle pipeline)",
+      "detail": "bundle manifest video total=118386369 B vs prepared movies output=118386369 B (delta=0 B); bundle manifest needs regenerating or an explicit source decision (owner: p34/bundle pipeline)",
       "name": "video_bundle_matches_prepared_movies",
-      "ok": false,
+      "ok": true,
       "severity": "warning"
     },
     {
@@ -313,29 +294,25 @@
     },
     "prepared_movies": {
       "actions": {
-        "copy": 18,
-        "remux_faststart": 1,
-        "transcode": 66
+        "transcode": 85
       },
       "bundle_manifest_video_bytes": 118386369,
       "bundle_manifest_video_raw_bytes": 118386369,
-      "bundle_vs_prepared_consistent": false,
-      "bundle_vs_prepared_delta_bytes": 258380604,
+      "bundle_vs_prepared_consistent": true,
+      "bundle_vs_prepared_delta_bytes": 0,
       "input_bytes": 484012981,
-      "output_bytes": 376766973,
-      "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+      "output_bytes": 118386369,
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
       "resolutions": {
-        "1280x720": 66,
-        "1320x600": 1,
-        "1920x1080": 18
+        "1280x720": 85
       },
       "summary_input_bytes": 484012981,
-      "summary_output_bytes": 376766973,
+      "summary_output_bytes": 118386369,
       "videos": 85
     }
   },
   "errors": [],
-  "generated_utc": "2026-12-30T02:03:07Z",
+  "generated_utc": "2027-01-01T04:42:55Z",
   "manifest_inventory": {
     "build_id": "game-bundle-v1",
     "by_residency": {
@@ -551,9 +528,9 @@
       "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
     },
     {
-      "bytes": 165744,
+      "bytes": 292017,
       "path": "analysis/video/prepared_movies_manifest.json",
-      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
     },
     {
       "bytes": 2180785,
@@ -585,7 +562,5 @@
     "headroom_under_game_pool_at_target_bytes": 3615490048,
     "manifest_entries": 2633
   },
-  "warnings": [
-    "video_bundle_matches_prepared_movies: bundle manifest video total=118386369 B vs prepared movies output=376766973 B (delta=258380604 B); bundle manifest needs regenerating or an explicit source decision (owner: p34/bundle pipeline)"
-  ]
+  "warnings": []
 }

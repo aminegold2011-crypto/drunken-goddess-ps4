@@ -464,12 +464,12 @@
       "ok": true
     },
     {
-      "detail": "videos=85 total_bytes=376766973 duration=354.183332 s avg=8.510101 Mbps",
+      "detail": "videos=85 total_bytes=118386369 duration=354.183332 s avg=2.674013 Mbps",
       "id": "prepared_movies_summary_recomputed",
       "ok": true
     },
     {
-      "detail": "max movie 2.215593 MB/s = 11.077963% of 20 MB/s",
+      "detail": "max movie 1.283233 MB/s = 6.416164% of 20 MB/s",
       "id": "prepared_movies_read_within_hdd_target",
       "ok": true
     },
@@ -556,7 +556,7 @@
       "label": "DERIVED"
     },
     {
-      "detail": "85 prepared movies, 376766973 B, 354.183332 s, avg 8.510101 Mbps; peak video bitrate 17.72474 Mbps -> 2 s buffer 4431185 B / 4 s buffer 8862370 B; peak read 2.215593 MB/s = 11.077963% of the 20 MB/s HDD target. Resolutions: {'1280x720': 66, '1320x600': 1, '1920x1080': 18}.",
+      "detail": "85 prepared movies, 118386369 B, 354.183332 s, avg 2.674013 Mbps; peak video bitrate 10.265862 Mbps -> 2 s buffer 2566466 B / 4 s buffer 5132931 B; peak read 1.283233 MB/s = 6.416164% of the 20 MB/s HDD target. Resolutions: {'1280x720': 85}.",
       "id": "prepared_movies_streaming",
       "label": "DERIVED(manifest)"
     },
@@ -604,11 +604,6 @@
       "detail": "texture pool target=805306368 B / cap=1073741824 B; footprint textures=packed 1138178129 B (70.753984% fits at target, 94.338645% at cap), forced preload=115.04 MiB; BC7 2048^2 payload=4 MiB (+33% mips=5578424 B) -> 12/24 texture slots in 64/128 MiB staging rings; docs conservative 8 MiB figure -> 8/16 slots",
       "id": "texture_pool_streaming",
       "label": "DERIVED(manifest)"
-    },
-    {
-      "detail": "bundle manifest video total=118386369 B vs prepared movie outputs=376766973 B (delta=258380604 B); carried from p81 memory_footprint_model warning; needs bundle manifest regeneration or explicit source decision (prepared /app0/movies are the streamed files)",
-      "id": "video_manifest_mismatch",
-      "label": "DERIVED(mismatch)"
     },
     {
       "detail": "1080p 1920x1080: 3 runs x 120 frames; pooled frame mean/p95/p99/max=46.892575/49.848/53.523/61.307 ms; render mean=46.874089 ms; over-budget(16.667ms)=360/360, over-cap(33.333ms)=360/360; pure linear projection from 640x360 overestimates render mean by 14.200299% (53.53035 vs 46.874089 ms) because fixed per-frame draw overhead is not pixel-proportional; render_targets telemetry=8294400 B (single RGBA8 frame; full 3x scanout+UI+depth model is 39.550781 MiB); vsync sim medians 60fps: fps=19.723757 missed=245.0; 30fps: fps=15.0 missed=120.0",
@@ -5984,9 +5979,9 @@
       "sha256": "3405774243b7f710d3a3422bc79e74a9ed5ad9f09a00537a8181a75a3eb905ab"
     },
     "footprint": {
-      "bytes": 19057,
+      "bytes": 18102,
       "path": "memory_footprint_model.json",
-      "sha256": "d410011a99ac0b61b3de143b6b3d803510c360d634c63f7b58681c94733d68d6"
+      "sha256": "116b31ceaa41bb6d3962b99e5a17e049f0134a06a80f74ca8cfdf5c541303d22"
     },
     "frame_samples": {
       "bytes": 215232,
@@ -5999,9 +5994,9 @@
       "sha256": "84b9054c30e42476e9ce2e9607bfdb70ce8cd0633fbf11152cafd441dca89476"
     },
     "prepared_movies": {
-      "bytes": 165744,
+      "bytes": 292017,
       "path": "prepared_movies_manifest.json",
-      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
     },
     "resolution_samples": {
       "bytes": 32528,
@@ -6088,38 +6083,36 @@
       }
     },
     "prepared_movies": {
-      "avg_output_megabits_per_s": 8.510101,
+      "avg_output_megabits_per_s": 2.674013,
       "buffer_ahead_at_max_bitrate": {
-        "buffer_2s_bytes": 4431185,
-        "buffer_4s_bytes": 8862370,
-        "buffer_4s_kib": 8654.658203,
-        "max_video_byte_rate_bps": 2215592.5
+        "buffer_2s_bytes": 2566466,
+        "buffer_4s_bytes": 5132931,
+        "buffer_4s_kib": 5012.62793,
+        "max_video_byte_rate_bps": 1283232.75
       },
       "hdd_read_model": {
         "hdd_sustained_target_mb_s": 20.0,
-        "max_movie_mb_s": 2.215593,
-        "max_movie_share_of_hdd_target_pct": 11.077963
+        "max_movie_mb_s": 1.283233,
+        "max_movie_share_of_hdd_target_pct": 6.416164
       },
       "largest_output": {
-        "bytes": 83715183,
-        "filename": "T_PRERENDER_OP_EN.mp4",
-        "index": 68,
-        "mib": 79.83702
+        "bytes": 20693764,
+        "filename": "T_PRERENDER_OP_JP.mp4",
+        "index": 69,
+        "mib": 19.735111
       },
       "manifest_summary_matches": true,
       "output_resolution_counts": {
-        "1280x720": 66,
-        "1320x600": 1,
-        "1920x1080": 18
+        "1280x720": 85
       },
       "total_duration_seconds": 354.183332,
-      "total_output_bytes": 376766973,
-      "total_output_mib": 359.312985,
+      "total_output_bytes": 118386369,
+      "total_output_mib": 112.90204,
       "video_bitrate_bps": {
-        "max": 17724740.0,
-        "max_mbps": 17.72474,
-        "mean": 3665771.811765,
-        "p95": 15505484.0
+        "max": 10265862.0,
+        "max_mbps": 10.265862,
+        "mean": 1623328.388235,
+        "p95": 3927574.0
       },
       "videos": 85
     },

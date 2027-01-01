@@ -43,7 +43,22 @@
 #   PS4_CONTENT_ID / PS4_TITLE_ID / PS4_TITLE / PS4_VERSION
 #                                      package metadata (defaults below)
 #   PS4_REFERENCE_DIR                  full mode: reference metadata dir
-#                                      (default repo analysis/bundle)
+#                                      (default repo analysis/bundle_v2)
+#   PS4_PACKAGING_LOCK                 full mode: declared packaging-input lock
+#                                      (default analysis/packaging/release_inputs.lock.json);
+#                                      verified fail-closed before staging
+#   PS4_INPUTS_ROOT                   directory holding external locked inputs
+#                                      (baked font-atlas pages analysis/fonts/atlas/*.r8);
+#                                      required by the declared lock in full mode
+#   PS4_ALLOW_DIRTY_TREE               1 = accept a dirty checkout for full mode
+#                                      (non-release debugging only; default 0)
+#   PS4_VIDEO_ENABLE_OPENH264          ON = compile the OpenH264 decoder hook
+#                                      (requires PS4_OPENH264_INCLUDE_DIR/LIBRARY)
+#   PS4_OPENH264_INCLUDE_DIR           dir containing codec_api.h (wels headers)
+#   PS4_OPENH264_LIBRARY               libdg_openh264.a archive
+#   PS4_OPENGNM_INCLUDE_DIR            OpenGNM include dir (PS4_RENDER_PS4_GNM=ON)
+#   PS4_OPENGNM_LIBRARY                libopengnm.a archive (PS4_RENDER_PS4_GNM=ON)
+#   PS4_SHADER_INSTALL_DIR             DG_PS4_SHADER_DIR value (default /app0/assets/shaders)
 #   PS4_ALLOW_NONREFERENCE_BUNDLE      1 = full mode accepts another valid bundle
 #   PS4_PACKAGE_KEEP_EXTRACT           1 = keep verified pkg_extract tree in scratch
 #   PS4_PACKAGE_NO_HARDLINK            1 = copy bundle payloads into staging
@@ -52,12 +67,14 @@
 #                                      (default 0)
 #   PS4_SPLIT_CHUNK_BYTES              max bytes per split part (default 1992294400
 #                                      = 1,900 MiB; must be < 2 GiB)
-#   PS4_SHADER_DIR                     optional host dir of compiled GNM *.sb shaders
-#                                      staged at assets/shaders/<name>
-#   PS4_PREPARED_MOVIES_MANIFEST       optional host path of prepared_movies_manifest.json
-#                                      staged at assets/prepared_movies_manifest.json
+#   PS4_SHADER_DIR                     optional additive host dir of compiled GNM *.sb
+#                                      shaders staged at assets/shaders/<name>
+#   PS4_PREPARED_MOVIES_MANIFEST       optional additive host path of
+#                                      prepared_movies_manifest.json (declared builds
+#                                      get all three copies from the lock instead)
 #   PS4_EXTRA_FILES                    optional newline-separated HOST<TAB>STAGE_REL
 #                                      entries staged via --extra-file (assets/ or movies/)
+#   PS4_EXTRA_FILE_LIST                optional HOST<TAB>STAGE_REL TSV file
 #   PS4_COMPAT_LIBDIR                  optional libssl.so.1.1/libcrypto.so.1.1 dir
 #                                      for PkgTool.Core (Linux CI default below)
 set -euo pipefail
@@ -94,6 +111,15 @@ PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
 EXTRA_FILES="${PS4_EXTRA_FILES:-}"
 EXTRA_FILE_LIST="${PS4_EXTRA_FILE_LIST:-}"
 REFERENCE_DIR="${PS4_REFERENCE_DIR:-}"
+INPUTS_ROOT="${PS4_INPUTS_ROOT:-}"
+PACKAGING_LOCK="${PS4_PACKAGING_LOCK:-}"
+VIDEO_OPENH264="${PS4_VIDEO_ENABLE_OPENH264:-OFF}"
+OPENH264_INCLUDE_DIR="${PS4_OPENH264_INCLUDE_DIR:-}"
+OPENH264_LIBRARY="${PS4_OPENH264_LIBRARY:-}"
+OPENGNM_INCLUDE_DIR="${PS4_OPENGNM_INCLUDE_DIR:-}"
+OPENGNM_LIBRARY="${PS4_OPENGNM_LIBRARY:-}"
+SHADER_INSTALL_DIR="${PS4_SHADER_INSTALL_DIR:-/app0/assets/shaders}"
+ALLOW_DIRTY_TREE="${PS4_ALLOW_DIRTY_TREE:-0}"
 if [[ -n "$REFERENCE_DIR" && ! -d "$REFERENCE_DIR" && -d "$REPO_ROOT/$REFERENCE_DIR" ]]; then
     # Allow relative CI inputs such as analysis/bundle_v2 regardless of cwd.
     REFERENCE_DIR="$REPO_ROOT/$REFERENCE_DIR"
@@ -102,6 +128,34 @@ fi
 case "$MODE" in
     fixture | full) ;;
     *) die "PS4_PACKAGE_MODE must be 'fixture' or 'full' (got '$MODE')" ;;
+esac
+if [[ "$MODE" == full ]]; then
+    # Full release builds package from an explicit, declared source state:
+    # clean git checkout at the recorded commit + committed packaging lock.
+    if [[ -z "$PACKAGING_LOCK" ]]; then
+        PACKAGING_LOCK="$REPO_ROOT/analysis/packaging/release_inputs.lock.json"
+    elif [[ ! -f "$PACKAGING_LOCK" && -f "$REPO_ROOT/$PACKAGING_LOCK" ]]; then
+        PACKAGING_LOCK="$REPO_ROOT/$PACKAGING_LOCK"
+    fi
+    if [[ -f "$PACKAGING_LOCK" ]]; then
+        PACKAGING_LOCK="$(cd "$(dirname "$PACKAGING_LOCK")" && pwd)/$(basename "$PACKAGING_LOCK")"
+    fi
+    [[ -f "$PACKAGING_LOCK" ]] \
+        || die "PS4_PACKAGE_MODE=full requires the committed packaging lock (analysis/packaging/release_inputs.lock.json); not found: $PACKAGING_LOCK"
+    if [[ -z "$REFERENCE_DIR" && -d "$REPO_ROOT/analysis/bundle_v2" ]]; then
+        REFERENCE_DIR="$REPO_ROOT/analysis/bundle_v2"
+    fi
+fi
+if [[ -n "$INPUTS_ROOT" && ! -d "$INPUTS_ROOT" ]]; then
+    die "PS4_INPUTS_ROOT='$INPUTS_ROOT' is not a directory"
+fi
+case "$RENDER_GNM" in
+    ON | on | 1) RENDER_GNM=ON ;;
+    *) RENDER_GNM=OFF ;;
+esac
+case "$VIDEO_OPENH264" in
+    ON | on | 1 | true | TRUE) VIDEO_OPENH264=ON ;;
+    *) VIDEO_OPENH264=OFF ;;
 esac
 case "$DRY_RUN" in
     0 | 1) ;;
@@ -224,6 +278,34 @@ for rel in \
     "bin/$CDIR/readoelf$EXE"; do
     [[ -s "$TOOLCHAIN/$rel" ]] || die "OpenOrbis toolchain is missing '$rel' under $TOOLCHAIN"
 done
+TOOLCHAIN="$(cd "$TOOLCHAIN" && pwd)"
+
+REPO_HEAD=""
+REPO_DIRTY=""
+REPO_TREE_DIRTY=0
+if [[ "$MODE" == full ]]; then
+    REPO_HEAD="$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || true)"
+    [[ "$REPO_HEAD" =~ ^[0-9a-f]{40}$ ]] \
+        || die "PS4_PACKAGE_MODE=full requires a git checkout at the declared commit (cannot resolve HEAD under $REPO_ROOT)"
+    REPO_DIRTY="$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all 2>/dev/null || true)"
+    if [[ -n "$REPO_DIRTY" && "$ALLOW_DIRTY_TREE" != 1 ]]; then
+        die "PS4_PACKAGE_MODE=full requires a clean checkout at the declared commit (verified lock inputs are from HEAD; set PS4_ALLOW_DIRTY_TREE=1 only for non-release debugging). Dirty paths:
+$REPO_DIRTY"
+    fi
+    [[ -n "$REPO_DIRTY" ]] && REPO_TREE_DIRTY=1
+    REPO_COMMIT="${PS4_REPO_COMMIT:-$REPO_HEAD}"
+    if [[ "$REPO_COMMIT" != "$REPO_HEAD" ]]; then
+        die "PS4_REPO_COMMIT=$REPO_COMMIT does not match checkout HEAD=$REPO_HEAD"
+    fi
+else
+    REPO_COMMIT="${PS4_REPO_COMMIT:-$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || printf 'unknown')}"
+    REPO_HEAD="$REPO_COMMIT"
+fi
+if [[ -f "$PACKAGING_LOCK" && "$PACKAGING_LOCK" == "$REPO_ROOT/"* ]]; then
+    PACKAGING_LOCK_REL="${PACKAGING_LOCK#"$REPO_ROOT"/}"
+else
+    PACKAGING_LOCK_REL="$PACKAGING_LOCK"
+fi
 
 [[ -n "$OUT_DIR" && "$OUT_DIR" != "/" ]] \
     || die "PS4_OUT_DIR must be a non-root directory (got '$OUT_DIR')"
@@ -328,10 +410,42 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         GENERATOR_LABEL="Unix Makefiles"
     fi
     CMAKE_BUILD_DIR="$BUILD_ROOT/cmake-build"
+    EXTRA_CMAKE_ARGS=()
+    case "$RENDER_GNM" in
+        ON | on | 1) RENDER_GNM=ON ;;
+        *) RENDER_GNM=OFF ;;
+    esac
+    if [[ "$RENDER_GNM" == ON ]]; then
+        [[ -n "$OPENGNM_INCLUDE_DIR" && -d "$OPENGNM_INCLUDE_DIR" ]] \
+            || die "PS4_RENDER_PS4_GNM=ON requires PS4_OPENGNM_INCLUDE_DIR=<OpenGNM include dir>"
+        [[ -n "$OPENGNM_LIBRARY" && -f "$OPENGNM_LIBRARY" ]] \
+            || die "PS4_RENDER_PS4_GNM=ON requires PS4_OPENGNM_LIBRARY=<libopengnm.a>"
+        EXTRA_CMAKE_ARGS+=(
+            "-DDG_OPENGNM_INCLUDE_DIR=$(native "$OPENGNM_INCLUDE_DIR")"
+            "-DDG_OPENGNM_LIBRARY=$(native "$OPENGNM_LIBRARY")"
+            "-DDG_OPENORBIS_INCLUDE_DIR=$(native "$TOOLCHAIN/include")"
+            "-DDG_PS4_SHADER_DIR=$SHADER_INSTALL_DIR"
+        )
+    fi
+    case "$VIDEO_OPENH264" in
+        ON | on | 1 | true | TRUE) VIDEO_OPENH264=ON ;;
+        *) VIDEO_OPENH264=OFF ;;
+    esac
+    if [[ "$VIDEO_OPENH264" == ON ]]; then
+        [[ -n "$OPENH264_INCLUDE_DIR" && -d "$OPENH264_INCLUDE_DIR" ]] \
+            || die "PS4_VIDEO_ENABLE_OPENH264=ON requires PS4_OPENH264_INCLUDE_DIR=<dir containing codec_api.h>"
+        [[ -n "$OPENH264_LIBRARY" && -f "$OPENH264_LIBRARY" ]] \
+            || die "PS4_VIDEO_ENABLE_OPENH264=ON requires PS4_OPENH264_LIBRARY=<libdg_openh264.a>"
+        EXTRA_CMAKE_ARGS+=(
+            "-DDG_VIDEO_ENABLE_OPENH264=ON"
+            "-DDG_OPENH264_INCLUDE_DIR=$(native "$OPENH264_INCLUDE_DIR")"
+            "-DDG_OPENH264_LIBRARY=$(native "$OPENH264_LIBRARY")"
+        )
+    fi
     log "compiler: $CXX_BIN ($("$CXX_BIN" --version | sed -n '1p'))"
     log "linker:   $LD_BIN ($("$LD_BIN" --version | sed -n '1p'))"
     log "CMake:    $("$CMAKE_BIN" --version | sed -n '1p') [generator: $GENERATOR_LABEL]"
-    log "configuring PS4 app target '$CMAKE_TARGET' (DG_RENDER_PS4_GNM=$RENDER_GNM)"
+    log "configuring PS4 app target '$CMAKE_TARGET' (DG_RENDER_PS4_GNM=$RENDER_GNM DG_VIDEO_ENABLE_OPENH264=$VIDEO_OPENH264)"
     set +e
     "$CMAKE_BIN" -S "$REPO_NATIVE" -B "$(native "$CMAKE_BUILD_DIR")" "${GEN_ARGS[@]}" \
         "-DCMAKE_TOOLCHAIN_FILE=$REPO_NATIVE/cmake/toolchains/ps4.cmake" \
@@ -339,6 +453,7 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         "-DCMAKE_BUILD_TYPE=Release" \
         "-DDG_BUILD_TESTS=OFF" \
         "-DDG_RENDER_PS4_GNM=$RENDER_GNM" \
+        "${EXTRA_CMAKE_ARGS[@]}" \
         "-DPS4_CLANG=$(native "$CLANG_BIN")" \
         "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
         "-DPS4_LD=$(native "$LD_BIN")" \
@@ -374,13 +489,16 @@ fi
 CREATE_FSELF="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
 if [[ "$DRY_RUN" == 0 && "$HAVE_EBOOT" == 0 ]]; then
     [[ "$HAVE_ELF" == 1 ]] || die "no ELF available to create eboot.bin"
-    log "running create-fself -> oelf + eboot.bin"
+    log "running create-fself -> oelf + eboot.bin (relative -in=drunken_goddess.elf; no build-host path embedded)"
     set +e
-    "$CREATE_FSELF" \
-        "-in=$(native "$APP_ELF")" \
-        "-out=$(native "$OUT_DIR/drunken_goddess.oelf")" \
-        "-eboot=$(native "$APP_EBOOT")" \
-        --paid 0x3800000000000011 > "$OUT_DIR/create-fself.log" 2>&1
+    (
+        cd "$OUT_DIR"
+        "$CREATE_FSELF" \
+            "-in=drunken_goddess.elf" \
+            "-out=drunken_goddess.oelf" \
+            "-eboot=drunken_goddess.eboot.bin" \
+            --paid 0x3800000000000011
+    ) > "$OUT_DIR/create-fself.log" 2>&1
     fself_rc=$?
     set -e
     if [[ "$fself_rc" -ne 0 ]]; then
@@ -425,6 +543,12 @@ if [[ "$HAVE_EBOOT" == 1 ]]; then
 fi
 if [[ "$MODE" == full ]]; then
     PKG_ARGS+=(--bundle-dir "$(native "$BUNDLE_DIR")")
+    if [[ -f "$PACKAGING_LOCK" ]]; then
+        PKG_ARGS+=(--packaging-lock "$(native "$PACKAGING_LOCK")")
+        if [[ -n "$INPUTS_ROOT" ]]; then
+            PKG_ARGS+=(--inputs-root "$(native "$INPUTS_ROOT")")
+        fi
+    fi
 fi
 if [[ "$DRY_RUN" == 1 ]]; then
     # With only an ELF input package_full.py records the planned create-fself step.
@@ -542,7 +666,6 @@ toolchain_meta_value() {
 TOOLCHAIN_VERSION="$(toolchain_meta_value openorbis_version "${OPENORBIS_VERSION:-}")"
 TOOLCHAIN_SHA256="$(toolchain_meta_value openorbis_sha256 "${OPENORBIS_SHA256:-}")"
 
-REPO_COMMIT="${PS4_REPO_COMMIT:-$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || printf 'unknown')}"
 REPRO_ARGS=(
     --out "$(native "$OUT_DIR/reproduce.sh")"
     --repo-root "$REPO_ROOT"
@@ -559,7 +682,21 @@ REPRO_ARGS=(
     --split-release "$SPLIT_RELEASE"
     --split-chunk-bytes "$SPLIT_CHUNK_BYTES"
     --python "$PYTHON_BIN"
+    --render-ps4-gnm "$RENDER_GNM"
+    --video-enable-openh264 "$VIDEO_OPENH264"
 )
+if [[ -f "$PACKAGING_LOCK" ]]; then
+    REPRO_ARGS+=(--packaging-lock "$PACKAGING_LOCK_REL" --packaging-lock-sha256 "$(sha256_of "$PACKAGING_LOCK")")
+    if grep -q '"origin": "inputs"' "$PACKAGING_LOCK"; then
+        REPRO_ARGS+=(--requires-inputs 1)
+    fi
+fi
+if [[ -f "$OPENH264_LIBRARY" ]]; then
+    REPRO_ARGS+=(--pin "openh264_library_sha256=$(sha256_of "$OPENH264_LIBRARY")")
+fi
+if [[ -f "$OPENGNM_LIBRARY" ]]; then
+    REPRO_ARGS+=(--pin "opengnm_library_sha256=$(sha256_of "$OPENGNM_LIBRARY")")
+fi
 if [[ -n "$BUNDLE_DIR" ]]; then
     REPRO_ARGS+=(--bundle-dir "$BUNDLE_DIR")
 fi
@@ -596,6 +733,20 @@ log "writing reproduce.sh"
         printf 'openorbis_sha256=%s\n' "${OPENORBIS_SHA256:-unknown}"
     fi
     printf 'toolchain_root=%s\n' "$TOOLCHAIN"
+    printf 'repo_commit_at_build=%s\n' "$REPO_COMMIT"
+    printf 'repo_head=%s\n' "$REPO_HEAD"
+    printf 'repo_tree_dirty=%s\n' "$REPO_TREE_DIRTY"
+    if [[ "$NEED_BUILD" == 1 ]]; then
+        printf 'elf_origin=built-from-source\n'
+    elif [[ -n "$ELF_INPUT" ]]; then
+        printf 'elf_origin=provided-elf\n'
+        printf 'elf_input_sha256=%s\n' "$(sha256_of "$ELF_INPUT")"
+    else
+        printf 'elf_origin=provided-eboot\n'
+    fi
+    if [[ "$HAVE_EBOOT" == 1 && "$EBOOT_ORIGIN" == created-from-elf ]]; then
+        printf 'create_fself_input_path=drunken_goddess.elf\n'
+    fi
     printf 'host=%s\n' "$(uname -srm)"
     printf 'platform_tools=%s\n' "$CDIR"
     printf 'python=%s\n' "$("$PYTHON_BIN" --version 2>&1 | sed -n '1p')"
@@ -605,6 +756,22 @@ log "writing reproduce.sh"
     printf 'cmake_generator=%s\n' "$GENERATOR_LABEL"
     printf 'cmake_target=%s\n' "$CMAKE_TARGET"
     printf 'render_ps4_gnm=%s\n' "$RENDER_GNM"
+    printf 'video_enable_openh264=%s\n' "$VIDEO_OPENH264"
+    printf 'shader_install_dir=%s\n' "$SHADER_INSTALL_DIR"
+    if [[ -d "$OPENGNM_INCLUDE_DIR" ]]; then
+        printf 'opengnm_include_dir=%s\n' "$OPENGNM_INCLUDE_DIR"
+    fi
+    if [[ -f "$OPENGNM_LIBRARY" ]]; then
+        printf 'opengnm_library=%s\n' "$OPENGNM_LIBRARY"
+        printf 'opengnm_library_sha256=%s\n' "$(sha256_of "$OPENGNM_LIBRARY")"
+    fi
+    if [[ -d "$OPENH264_INCLUDE_DIR" ]]; then
+        printf 'openh264_include_dir=%s\n' "$OPENH264_INCLUDE_DIR"
+    fi
+    if [[ -f "$OPENH264_LIBRARY" ]]; then
+        printf 'openh264_library=%s\n' "$OPENH264_LIBRARY"
+        printf 'openh264_library_sha256=%s\n' "$(sha256_of "$OPENH264_LIBRARY")"
+    fi
     printf 'package_mode=%s\n' "$MODE"
     printf 'package_dry_run=%s\n' "$DRY_RUN"
     printf 'content_id=%s\n' "$CONTENT_ID"
@@ -624,14 +791,23 @@ log "writing reproduce.sh"
     printf 'pkg_name=%s\n' "$PKG_NAME"
     printf 'pkg_bytes=%s\n' "$(size_of "$OUT_DIR/$PKG_NAME")"
     printf 'pkg_sha256=%s\n' "$(sha256_of "$OUT_DIR/$PKG_NAME")"
+    printf 'pkg_report_sha256=%s\n' "$(sha256_of "$OUT_DIR/package-report.json")"
     printf 'packaging=%s\n' "$packaging_status"
     printf 'split_release=%s\n' "$SPLIT_RELEASE"
     printf 'split_chunk_bytes=%s\n' "$SPLIT_CHUNK_BYTES"
     printf 'reproduce_script=reproduce.sh\n'
-    printf 'shader_dir=%s\n' "${SHADER_DIR:-none}"
-    printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
-    if [[ -n "$PREPARED_MANIFEST" ]]; then
-        printf 'prepared_movies_manifest_sha256=%s\n' "$(sha256sum "$PREPARED_MANIFEST" | awk '{print $1}')"
+    if [[ "$MODE" == full && -f "$PACKAGING_LOCK" && -z "$SHADER_DIR" ]]; then
+        printf 'shader_dir=declared-lock:%s\n' "$PACKAGING_LOCK_REL"
+    else
+        printf 'shader_dir=%s\n' "${SHADER_DIR:-none}"
+    fi
+    if [[ "$MODE" == full && -f "$PACKAGING_LOCK" && -z "$PREPARED_MANIFEST" ]]; then
+        printf 'prepared_movies_manifest=declared-lock:%s\n' "$PACKAGING_LOCK_REL"
+    else
+        printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
+        if [[ -n "$PREPARED_MANIFEST" ]]; then
+            printf 'prepared_movies_manifest_sha256=%s\n' "$(sha256sum "$PREPARED_MANIFEST" | awk '{print $1}')"
+        fi
     fi
     if [[ -s "$OUT_DIR/package-report.json" ]]; then
         extra_total="$("$PYTHON_BIN" - "$(native "$OUT_DIR/package-report.json")" <<'PY'
@@ -701,8 +877,22 @@ emit("extra_asset_file_count", staging.get("extra_asset_file_count"))
 emit("extra_asset_total_bytes", staging.get("extra_asset_total_bytes"))
 emit("app_fself", app.get("fself"))
 emit("app_eboot_sha256", (app.get("eboot") or {}).get("sha256"))
-emit("pkg_report_sha256", package.get("sha256"))
 emit("pkg_magic", package.get("magic"))
+plock = staging.get("packaging_lock") or {}
+if plock:
+    counts = plock.get("counts") or {}
+    totals = plock.get("totals") or {}
+    emit("packaging_lock", plock.get("lock_path"))
+    emit("packaging_lock_sha256", plock.get("lock_sha256"))
+    emit("packaging_lock_bytes", plock.get("lock_bytes"))
+    emit("packaging_inputs_verified", plock.get("verified"))
+    emit("packaging_inputs_total_staged", counts.get("total_staged"))
+    emit("packaging_input_origin_repo", counts.get("origin_repo"))
+    emit("packaging_input_origin_bundle", counts.get("origin_bundle"))
+    emit("packaging_input_origin_inputs", counts.get("origin_inputs"))
+    emit("packaging_inputs_total_bytes", totals.get("total_bytes"))
+    emit("prepared_movies_manifest_sha256", (plock.get("prepared_movies_manifest") or {}).get("sha256"))
+    emit("shader_manifest_sha256", (plock.get("shader_manifest") or {}).get("sha256"))
 emit("pkg_validate_ok_checks", pv.get("ok_checks"))
 emit("pkg_validate_fail_checks", pv.get("fail_checks"))
 emit("pkg_listentries_entries", pl.get("entries"))

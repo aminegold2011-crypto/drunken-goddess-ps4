@@ -33,6 +33,7 @@ for _p in (str(SCRIPTS_PS4), str(SCRIPTS_CI)):
 
 import bundle_reference as br  # noqa: E402
 import package_full as pf  # noqa: E402
+import packaging_lock as plock  # noqa: E402
 import write_reproduce as wr  # noqa: E402
 
 MAKE_FIXTURE = SCRIPTS_CI / "make_fixture_bundle.py"
@@ -675,7 +676,11 @@ class WriteReproduceTests(unittest.TestCase):
         self.assertIn("export PS4_CONTENT_ID='IV0000-DGOD00001_00-DRUNKENGODDESS00'", text)
         self.assertIn("export PS4_SPLIT_RELEASE='1'", text)
         self.assertIn("export PS4_SPLIT_CHUNK_BYTES='1992294400'", text)
-        self.assertIn("export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-C:/dgps4-cache/openorbis}\"", text)
+        # Portable default: no build-host toolchain path embedded in active lines.
+        self.assertIn(
+            "export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-${OPENORBIS_ROOT:-/opt/pacbrew/ps4/openorbis}}\"",
+            text,
+        )
         self.assertIn("export OPENORBIS_VERSION=\"${OPENORBIS_VERSION:-v0.5.4}\"", text)
         self.assertIn("export OPENORBIS_SHA256=\"${OPENORBIS_SHA256:-3c7cd5bb}\"", text)
         self.assertIn("export PS4_SHADER_DIR=\"${PS4_SHADER_DIR:-C:/shaders dir/with space}\"", text)
@@ -734,9 +739,10 @@ class WriteReproduceTests(unittest.TestCase):
         text = out.read_text(encoding="utf-8")
         self.assertIn("export PS4_PACKAGE_MODE='full'", text)
         self.assertIn(': "${PS4_BUNDLE_DIR:?', text)
-        self.assertIn("# bundle_dir_at_build='/data/bundle_v2'", text)
+        self.assertNotIn("bundle_dir_at_build", text)
+        self.assertNotIn("/data/bundle_v2", text)  # build-host input path not embedded
         self.assertIn(
-            "export PS4_REFERENCE_DIR=\"${PS4_REFERENCE_DIR:-/repo/root/analysis/bundle_v2}\"", text
+            "export PS4_REFERENCE_DIR=\"${PS4_REFERENCE_DIR:-$REPO_ROOT/analysis/bundle_v2}\"", text
         )
         self.assertIn("Set PS4_BUNDLE_DIR", text)
         self.assertNotIn("PS4_OUT_DIR='", text)  # dynamic PWD default, not a frozen path
@@ -800,6 +806,176 @@ class WriteReproduceTests(unittest.TestCase):
         text = out.read_text(encoding="utf-8")
         self.assertIn(': "${PS4_BUNDLE_DIR:?', text)
         self.assertIn(': "${PS4_REFERENCE_DIR:?', text)
+
+
+class PackagingLockTests(unittest.TestCase):
+    """Declared packaging-input lock (fix11): fail-closed verify + packager integration."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory(prefix="dgps4-packaging-lock-")
+        self.tmp = Path(self._tmp.name)
+        self.repo = self.tmp / "repo"
+        self.bundle = self.tmp / "bundle"
+        self.inputs = self.tmp / "inputs"
+        for d in (self.repo, self.bundle, self.inputs):
+            d.mkdir()
+        # repo-origin file staged under repo-relative path
+        (self.repo / "data").mkdir()
+        (self.repo / "data" / "table.bin").write_bytes(b"repo-table-bytes")
+        (self.repo / "analysis" / "video").mkdir(parents=True)
+        self.prepared = b'{"schema":"dgps4.prepared-movies.v1"}\n'
+        (self.repo / "analysis" / "video" / "prepared_movies_manifest.json").write_bytes(self.prepared)
+        (self.repo / "analysis" / "fonts" / "atlas").mkdir(parents=True)
+        (self.inputs / "analysis" / "fonts" / "atlas").mkdir(parents=True)
+        page = self.inputs / "analysis" / "fonts" / "atlas" / "font_atlas_000.r8"
+        page.write_bytes(b"atlas-page-0")
+        # committed shaders + manifest
+        shader_dir = self.repo / "analysis" / "packaging" / "shaders" / "gnm"
+        shader_dir.mkdir(parents=True)
+        shaders = {"a.vert.sb": b"vert-sb", "b.frag.sb": b"frag-sb"}
+        manifest_entries = []
+        for name, data in shaders.items():
+            (shader_dir / name).write_bytes(data)
+            manifest_entries.append({"file": name, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)})
+        (shader_dir / "shader-manifest.json").write_text(
+            json.dumps({"shaders": manifest_entries}), encoding="utf-8"
+        )
+        # bundle-origin loose video
+        (self.bundle / "video").mkdir()
+        (self.bundle / "video" / "movie_00.mp4").write_bytes(b"movie-00-bytes")
+        # legacy host TSV: repo file, prepared manifest copies, bundle video, external input
+        tsv = self.tmp / "extras.tsv"
+        tsv.write_text(
+            f"{self.repo / 'data' / 'table.bin'}\tdata/table.bin\n"
+            f"{self.repo / 'analysis' / 'video' / 'prepared_movies_manifest.json'}"
+            "\tmovies/prepared_movies_manifest.json\n"
+            f"{self.bundle / 'video' / 'movie_00.mp4'}\tmovie_00_stage.mp4\n".replace(
+                "movie_00_stage.mp4", "movies/movie_00.mp4"
+            )
+            + f"{page}\tanalysis/fonts/atlas/font_atlas_000.r8\n",
+            encoding="utf-8",
+        )
+        lock = plock.build_lock(
+            repo_root=self.repo,
+            bundle_dir=self.bundle,
+            inputs_root=self.inputs,
+            extras_tsv=tsv,
+            label="unit-test-lock",
+            generated_utc="2027-01-01T00:00:00Z",
+        )
+        self.lock_path = self.repo / "analysis" / "packaging" / "release_inputs.lock.json"
+        plock.write_lock(lock, self.lock_path)
+        self.lock = lock
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_verify_lock_ok_and_public_summary_hides_host_paths(self) -> None:
+        summary = plock.verify_lock(
+            self.lock_path, repo_root=self.repo, bundle_dir=self.bundle, inputs_root=self.inputs
+        )
+        self.assertTrue(summary["verified"])
+        counts = summary["counts"]
+        self.assertEqual(counts["shaders"], 2)
+        self.assertEqual(counts["origin_repo"], 3)  # data/table.bin + 3 prepared copies? see below
+        # extras: data/table.bin, movies/prepared..., assets/prepared..., bundle movie, font atlas
+        self.assertEqual(counts["extras"], 5)
+        self.assertEqual(counts["origin_bundle"], 1)
+        self.assertEqual(counts["origin_inputs"], 1)
+        self.assertEqual(counts["total_staged"], 7)
+        # record fields
+        kinds = [r["kind"] for r in summary["shader_records"]]
+        self.assertEqual(kinds, ["shader", "shader"])
+        stages = [r["path"] for r in summary["shader_records"] + summary["extra_records"]]
+        self.assertIn("assets/shaders/a.vert.sb", stages)
+        self.assertIn("assets/prepared_movies_manifest.json", stages)
+        public = plock.public_summary(summary, repo_root=self.repo)
+        text = json.dumps(public)
+        self.assertNotIn(str(self.tmp).replace("\\", "\\\\"), text)
+        self.assertEqual(public["lock_path"], "analysis/packaging/release_inputs.lock.json")
+        self.assertEqual(public["lock_sha256"], hashlib.sha256(self.lock_path.read_bytes()).hexdigest())
+
+    def test_verify_lock_fails_closed_on_tamper_and_missing_inputs_root(self) -> None:
+        with self.assertRaises(plock.LockError) as ctx:
+            plock.verify_lock(self.lock_path, repo_root=self.repo, bundle_dir=self.bundle)
+        self.assertIn("PS4_INPUTS_ROOT", str(ctx.exception))
+        # tamper an external input byte
+        page = self.inputs / "analysis" / "fonts" / "atlas" / "font_atlas_000.r8"
+        page.write_bytes(b"atlas-page-X")
+        with self.assertRaises(plock.LockError) as ctx:
+            plock.verify_lock(
+                self.lock_path, repo_root=self.repo, bundle_dir=self.bundle, inputs_root=self.inputs
+            )
+        self.assertIn("extra[analysis/fonts/atlas/font_atlas_000.r8]", str(ctx.exception))
+        page.write_bytes(b"atlas-page-0")
+        # tamper a committed shader -> both file and manifest mismatch reported
+        shader = self.repo / "analysis" / "packaging" / "shaders" / "gnm" / "a.vert.sb"
+        shader.write_bytes(b"vert-sb-TAMPERED")
+        with self.assertRaises(plock.LockError) as ctx:
+            plock.verify_lock(
+                self.lock_path, repo_root=self.repo, bundle_dir=self.bundle, inputs_root=self.inputs
+            )
+        self.assertIn("shader[a.vert.sb]", str(ctx.exception))
+
+    def test_plan_extra_files_uses_lock_and_additive_extras_collide(self) -> None:
+        args = argparse.Namespace(
+            mode="full",
+            bundle_dir=str(self.bundle),
+            packaging_lock=str(self.lock_path),
+            inputs_root=str(self.inputs),
+            lock_repo_root=str(self.repo),
+            shader_dir=None,
+            extra_file=None,
+            extra_file_list=None,
+        )
+        records = pf.plan_extra_files(args)
+        self.assertEqual(len(records), 7)
+        self.assertEqual(sum(1 for r in records if r["kind"] == "shader"), 2)
+        self.assertTrue(all("origin" in r for r in records))
+        summary = getattr(args, "_packaging_lock_summary")
+        self.assertEqual(summary["lock_sha256"], hashlib.sha256(self.lock_path.read_bytes()).hexdigest())
+        # additive extra colliding with a locked path is rejected
+        args.extra_file = [[str(self.repo / "data" / "table.bin"), "data/table.bin"]]
+        with self.assertRaises(pf.PackageError) as ctx:
+            pf.plan_extra_files(args)
+        self.assertIn("duplicate staged path", str(ctx.exception))
+        # fixture mode never accepts a lock
+        fixture_args = argparse.Namespace(
+            mode="fixture", bundle_dir=None, packaging_lock=str(self.lock_path),
+            inputs_root=None, lock_repo_root=str(self.repo),
+            shader_dir=None, extra_file=None, extra_file_list=None,
+        )
+        with self.assertRaises(pf.PackageError):
+            pf.plan_extra_files(fixture_args)
+
+    def test_cli_verify_and_write_extra_list(self) -> None:
+        out_json = self.tmp / "verify.json"
+        out_tsv = self.tmp / "extras_resolved.tsv"
+        proc = subprocess.run(
+            [
+                sys.executable, str(SCRIPTS_PS4 / "packaging_lock.py"), "verify",
+                "--lock", str(self.lock_path), "--repo-root", str(self.repo),
+                "--bundle-dir", str(self.bundle), "--inputs-root", str(self.inputs),
+                "--out", str(out_json), "--extra-list-out", str(out_tsv),
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("verified", proc.stdout)
+        self.assertTrue(out_json.is_file())
+        rows = [l for l in out_tsv.read_text(encoding="utf-8").splitlines() if l.strip()]
+        self.assertEqual(len(rows), 7)
+        # verify with a wrong inputs root fails with rc 2 and a clear stderr
+        proc = subprocess.run(
+            [
+                sys.executable, str(SCRIPTS_PS4 / "packaging_lock.py"), "verify",
+                "--lock", str(self.lock_path), "--repo-root", str(self.repo),
+                "--bundle-dir", str(self.bundle), "--inputs-root", str(self.tmp / "nope"),
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("error:", proc.stderr)
 
 
 if __name__ == "__main__":

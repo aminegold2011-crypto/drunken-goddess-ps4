@@ -1641,16 +1641,21 @@ def run_analysis(args: argparse.Namespace) -> tuple[dict[str, Any], str]:
         bundle_v = vcm.get("bundle_video_on_disk_bytes")
         if bundle_v is not None and video.get("prepared_movies"):
             prepared_bytes = video["prepared_movies"]["total_output_bytes"]
-            findings.append(
-                {
-                    "id": "video_manifest_mismatch",
-                    "label": "DERIVED(mismatch)",
-                    "detail": f"bundle manifest video total={bundle_v} B vs prepared movie outputs="
-                    f"{prepared_bytes} B (delta={prepared_bytes - int(bundle_v)} B); carried from p81 "
-                    f"memory_footprint_model warning; needs bundle manifest regeneration or explicit "
-                    f"source decision (prepared /app0/movies are the streamed files)",
-                }
-            )
+            delta = prepared_bytes - int(bundle_v)
+            # Wave-5 uniform720: bundle manifest video entries and the committed
+            # prepared_movies_manifest (370f53cf) agree byte-for-byte (delta=0),
+            # so there is no mismatch finding to emit. Only report when the two
+            # sources actually disagree.
+            if delta != 0:
+                findings.append(
+                    {
+                        "id": "video_manifest_mismatch",
+                        "label": "DERIVED(mismatch)",
+                        "detail": f"bundle manifest video total={bundle_v} B vs prepared movie outputs="
+                        f"{prepared_bytes} B (delta={delta} B); needs bundle manifest regeneration or "
+                        f"explicit source decision (prepared /app0/movies are the streamed files)",
+                    }
+                )
     if resolution_samples is not None:
         for label, row in sorted(resolution_validation["by_resolution"].items()):
             fs = row["frame_summary_all_frames"]

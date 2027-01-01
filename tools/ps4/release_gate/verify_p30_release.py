@@ -587,6 +587,7 @@ def _validate_build_info(
     report_summary: dict[str, Any],
     expected_label: str,
     single_file: bool = False,
+    report_sha256: str | None = None,
 ) -> dict[str, str]:
     values = _parse_kv(text)
     pkg_name = package.get("name")
@@ -650,9 +651,29 @@ def _validate_build_info(
                 values.get("app_fself") == report_app.get("fself"),
                 f"got {values.get('app_fself')!r}, report {report_app.get('fself')!r}")
     if "pkg_report_sha256" in values:
+        # pkg_report_sha256 is the SHA-256 of package-report.json bytes, NOT
+        # the PKG hash (the pre-fix canonical build-info wrongly stored the PKG
+        # sha256 here; see fix11 / par02 P02-E M2).
         v.check("build_info.pkg_report_sha256.match",
-                values.get("pkg_report_sha256") == report_pkg.get("sha256"),
-                f"got {values.get('pkg_report_sha256')!r}, report {report_pkg.get('sha256')!r}")
+                report_sha256 is not None and values.get("pkg_report_sha256") == report_sha256,
+                f"got {values.get('pkg_report_sha256')!r}, package-report.json sha256 {report_sha256!r}")
+    if "repo_commit_at_build" in values:
+        rc = values.get("repo_commit_at_build") or ""
+        v.check("build_info.repo_commit_at_build", bool(re.match(r"^[0-9a-f]{40}$", rc)),
+                f"got {rc!r}, expected 40-hex declared commit")
+    if "repo_tree_dirty" in values:
+        v.check("build_info.repo_tree_dirty",
+                values.get("repo_tree_dirty") in ("0", "false", "False"),
+                f"got {values.get('repo_tree_dirty')!r}, expected 0/false")
+    if "packaging_lock_sha256" in values:
+        lock_sha = values.get("packaging_lock_sha256") or ""
+        v.check("build_info.packaging_lock_sha256",
+                bool(re.match(r"^[0-9a-f]{64}$", lock_sha)),
+                f"got {lock_sha!r}, expected 64-hex lock digest")
+        if "packaging_inputs_verified" in values:
+            v.check("build_info.packaging_inputs_verified",
+                    values.get("packaging_inputs_verified") == "true",
+                    f"got {values.get('packaging_inputs_verified')!r}, expected 'true'")
     if "bundle_reference_verified" in report_ref:
         v.check("build_info.bundle_reference_label.match_ref",
                 values.get("bundle_reference_label") == report_ref.get("reference_label"),
@@ -673,6 +694,17 @@ def _validate_reproduce(
     v.check("reproduce.reference_script",
             bool(re.search(r"build-ps4-full-package\.sh|package_full\.py", text)),
             "does not reference build-ps4-full-package.sh/package_full.py")
+    active_lines = [
+        line for line in text.splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    host_lines = [
+        line for line in active_lines
+        if re.search(r"(?<![A-Za-z0-9_])[A-Za-z]:[\\/]", line)
+    ]
+    v.check("reproduce.no_build_host_paths", not host_lines,
+            f"active lines embed drive-letter build-host paths: {host_lines[:3]!r}")
+    commit_comment = re.search(r"^#\s*repo_commit_at_build='([^']*)'$", text, re.M)
     v.check("reproduce.full_mode",
             bool(re.search(r"export\s+PS4_PACKAGE_MODE=['\"]?full['\"]?", text)),
             "missing PS4_PACKAGE_MODE=full")
@@ -705,7 +737,54 @@ def _validate_reproduce(
     v.check("reproduce.chunk_matches_manifest",
             bool(match) and int(match.group(1)) == chunk_bytes,
             f"script chunk={match.group(1) if match else None!r}, manifest chunk={chunk_bytes}")
-    return {"bytes": len(text.encode("utf-8", errors="replace")), "chunk": int(match.group(1)) if match else None}
+    return {
+        "bytes": len(text.encode("utf-8", errors="replace")),
+        "chunk": int(match.group(1)) if match else None,
+        "repo_commit": commit_comment.group(1) if commit_comment else None,
+    }
+
+
+def _validate_provenance(
+    v: Verifier,
+    build_info: dict[str, str],
+    reproduce_text: str,
+    reproduce_summary: dict[str, Any],
+) -> None:
+    """Cross-check declared source/input provenance between build-info and reproduce.sh."""
+    if not build_info or not reproduce_text:
+        return
+    bi_commit = build_info.get("repo_commit_at_build")
+    rep_commit = reproduce_summary.get("repo_commit")
+    if bi_commit:
+        v.check("provenance.reproduce_repo_commit",
+                bool(rep_commit and re.match(r"^[0-9a-f]{40}$", rep_commit)),
+                "reproduce.sh must record 40-hex '# repo_commit_at_build=<commit>' matching build-info")
+    if bi_commit and rep_commit:
+        v.check("provenance.repo_commit_match", bi_commit == rep_commit,
+                f"build-info repo_commit_at_build={bi_commit!r}, reproduce.sh={rep_commit!r}")
+    lock_path = build_info.get("packaging_lock")
+    if lock_path:
+        lock_ok = bool(re.search(
+            r"export\s+PS4_PACKAGING_LOCK=['\"]?" + re.escape(lock_path) + r"['\"]?",
+            reproduce_text,
+        ))
+        v.check("provenance.reproduce_packaging_lock", lock_ok,
+                f"reproduce.sh does not export PS4_PACKAGING_LOCK={lock_path!r}")
+    inputs = build_info.get("packaging_input_origin_inputs")
+    if inputs and inputs.isdigit() and int(inputs) > 0:
+        uses_inputs = bool(re.search(r"PS4_INPUTS_ROOT[:=?]", reproduce_text))
+        v.check("provenance.reproduce_inputs_root", uses_inputs,
+                "build-info declares external inputs but reproduce.sh does not require PS4_INPUTS_ROOT")
+    gnm = build_info.get("render_ps4_gnm")
+    if gnm == "ON":
+        gnm_ok = bool(re.search(r"export\s+PS4_RENDER_PS4_GNM=['\"]?ON['\"]?", reproduce_text))
+        v.check("provenance.reproduce_render_gnm", gnm_ok,
+                "build-info render_ps4_gnm=ON but reproduce.sh does not export PS4_RENDER_PS4_GNM=ON")
+    openh264 = build_info.get("video_enable_openh264")
+    if openh264 == "ON":
+        oh_ok = bool(re.search(r"export\s+PS4_VIDEO_ENABLE_OPENH264=['\"]?ON['\"]?", reproduce_text))
+        v.check("provenance.reproduce_openh264", oh_ok,
+                "build-info video_enable_openh264=ON but reproduce.sh does not export PS4_VIDEO_ENABLE_OPENH264=ON")
 
 
 def verify_reference_dir(
@@ -1272,6 +1351,7 @@ def verify_release_single(
     else:
         v.check("build_info.exists", False, f"missing file: {build_info_path}")
     build_info_values: dict[str, str] = {}
+    report_file_sha = sha256_file(report_path) if report_path.is_file() else None
     if build_info_text and report_summary:
         build_info_values = _validate_build_info(
             v,
@@ -1281,9 +1361,11 @@ def verify_release_single(
             report_summary=report_summary,
             expected_label=expected_label,
             single_file=True,
+            report_sha256=report_file_sha,
         )
 
     reproduce_summary: dict[str, Any] = {}
+    reproduce_text = ""
     reproduce_path = release_dir / REPRODUCE_NAME
     if require_reproduce:
         if reproduce_path.is_file():
@@ -1295,6 +1377,7 @@ def verify_release_single(
                 v.check("reproduce.read", False, str(exc))
         else:
             v.check("reproduce.exists", False, f"missing file: {reproduce_path}")
+    _validate_provenance(v, build_info_values, reproduce_text, reproduce_summary)
 
     # Full PKG path: the single package itself unless caller points elsewhere.
     full_pkg_effective = full_pkg if full_pkg is not None else pkg_path
@@ -1712,6 +1795,7 @@ def verify_release(
     else:
         v.check("build_info.exists", False, f"missing file: {build_info_path}")
     build_info_values: dict[str, str] = {}
+    report_file_sha = sha256_file(report_path) if report_path.is_file() else None
     if build_info_text and report_summary and chunk_ok:
         build_info_values = _validate_build_info(
             v,
@@ -1720,9 +1804,11 @@ def verify_release(
             manifest=manifest,
             report_summary=report_summary,
             expected_label=expected_label,
+            report_sha256=report_file_sha,
         )
 
     reproduce_summary: dict[str, Any] = {}
+    reproduce_text = ""
     reproduce_path = release_dir / REPRODUCE_NAME
     if require_reproduce:
         if reproduce_path.is_file():
@@ -1736,6 +1822,7 @@ def verify_release(
                 v.check("reproduce.read", False, str(exc))
         else:
             v.check("reproduce.exists", False, f"missing file: {reproduce_path}")
+    _validate_provenance(v, build_info_values, reproduce_text, reproduce_summary)
 
     # Optional joined full PKG verification.
     if full_pkg is not None:
