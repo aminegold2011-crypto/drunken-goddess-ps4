@@ -736,13 +736,16 @@ def build_search_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
 
     # -- U10 challenge rounds ------------------------------------------------
     b.next_tick()
+    # Recovered gate 0x144e13590 requires (win_count + 1) + N <= required_wins
+    # (p06 oracle exact gates).  required_wins=20 lets both skip_5 calls below
+    # pass while still exercising the cost-mismatch rejection first.
     challenge_data = {
         "max_level": 3,
         "cur_level": 3,
         "records": {
             "3": {
                 "enabled": True,
-                "required_wins": 10,
+                "required_wins": 20,
                 "skip_options": {"5": 400, "10": 800},
             }
         },
@@ -785,9 +788,11 @@ def build_search_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
         {
             "case": "skip_5",
             "ok": advanced_ch["ok"],
-            "reason": "",
-            "coins": advanced_ch["coins"],
-            "win_count": advanced_ch["win_count"],
+            "reason": advanced_ch.get("reason", ""),
+            # p06 advance_challenge_rounds returns {"ok", "reason"} only; the
+            # recovered command mutates the player dict in place.
+            "coins": challenge_player["coins"],
+            "win_count": challenge_player["win_count"],
             "touched_41a": challenge_player["touched_41a"],
         },
     )
@@ -808,9 +813,9 @@ def build_search_flow(b: TraceBuilder, m: Any) -> Dict[str, Any]:
         {
             "case": "skip_5_second",
             "ok": advanced_ch["ok"],
-            "reason": "",
-            "coins": advanced_ch["coins"],
-            "win_count": advanced_ch["win_count"],
+            "reason": advanced_ch.get("reason", ""),
+            "coins": challenge_player["coins"],
+            "win_count": challenge_player["win_count"],
             "touched_41a": challenge_player["touched_41a"],
         },
     )
