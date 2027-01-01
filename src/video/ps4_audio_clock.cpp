@@ -210,22 +210,8 @@ void Ps4AudioOutClock::setPlaying(bool playing) noexcept {
   endWrite();
 }
 
-uint32_t Ps4AudioOutClock::submitGrain(uint32_t frames,
-                                       uint32_t contentFrames) {
-  if (frames == 0) {
-    return 0;
-  }
-  beginWrite();
-  const uint8_t flags = flags_.load(std::memory_order_relaxed);
-  const bool available =
-      (flags & (kFlagAnchored | kFlagDeviceAvailable)) ==
-      (kFlagAnchored | kFlagDeviceAvailable);
-  const bool playing = (flags & kFlagPlaying) != 0;
-  if (!available || !playing) {
-    pausedGrains_.fetch_add(1, std::memory_order_relaxed);
-    endWrite();
-    return 0;
-  }
+uint32_t Ps4AudioOutClock::submitPlayingGrainLocked(uint32_t frames,
+                                                    uint32_t contentFrames) {
   if (contentFrames > frames) {
     contentFrames = frames;
   }
@@ -265,6 +251,57 @@ uint32_t Ps4AudioOutClock::submitGrain(uint32_t frames,
       }
     }
   }
+  return repay;
+}
+
+uint32_t Ps4AudioOutClock::submitGrain(uint32_t frames,
+                                       uint32_t contentFrames) {
+  if (frames == 0) {
+    return 0;
+  }
+  beginWrite();
+  const uint8_t flags = flags_.load(std::memory_order_relaxed);
+  const bool available =
+      (flags & (kFlagAnchored | kFlagDeviceAvailable)) ==
+      (kFlagAnchored | kFlagDeviceAvailable);
+  const bool playing = (flags & kFlagPlaying) != 0;
+  if (!available || !playing) {
+    pausedGrains_.fetch_add(1, std::memory_order_relaxed);
+    endWrite();
+    return 0;
+  }
+  const uint32_t repay = submitPlayingGrainLocked(frames, contentFrames);
+  endWrite();
+  return repay;
+}
+
+void Ps4AudioOutClock::notePausedGrain(uint32_t frames) {
+  if (frames == 0) {
+    return;
+  }
+  beginWrite();
+  pausedGrains_.fetch_add(1, std::memory_order_relaxed);
+  endWrite();
+}
+
+uint32_t Ps4AudioOutClock::submitPlayingGrain(uint32_t frames,
+                                              uint32_t contentFrames) {
+  if (frames == 0) {
+    return 0;
+  }
+  beginWrite();
+  const uint8_t flags = flags_.load(std::memory_order_relaxed);
+  const bool available =
+      (flags & (kFlagAnchored | kFlagDeviceAvailable)) ==
+      (kFlagAnchored | kFlagDeviceAvailable);
+  if (!available) {
+    // Device went away before the grain was submitted: do not advance the
+    // frozen timeline.
+    pausedGrains_.fetch_add(1, std::memory_order_relaxed);
+    endWrite();
+    return 0;
+  }
+  const uint32_t repay = submitPlayingGrainLocked(frames, contentFrames);
   endWrite();
   return repay;
 }

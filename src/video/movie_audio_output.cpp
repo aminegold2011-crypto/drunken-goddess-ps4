@@ -156,7 +156,10 @@ uint32_t MovieAudioGrainFeeder::renderGrainLocked(int16_t* dstStereo,
     stats_.framesRendered += frames;
     stats_.silenceFrames += frames;
     // The clock counts the paused grain and keeps the device timeline frozen.
-    (void)clock->submitGrain(frames, 0);
+    // State-explicit call: submitGrain() would re-check the playing flag and
+    // could count this paused grain after a concurrent resume(), advancing
+    // hardwareFrames with silence and creating false underrun debt.
+    clock->notePausedGrain(frames);
     return 0;
   }
 
@@ -237,9 +240,11 @@ uint32_t MovieAudioGrainFeeder::renderGrainLocked(int16_t* dstStereo,
   }
 
   // 5. Report the grain to the device clock; remember the repayment drop for
-  //    the next grain.
+  //    the next grain. State-explicit call: this grain was rendered as playing
+  //    PCM, so a concurrent pause() after the playing check must not drop its
+  //    frames from the timeline while the PCM cursor already advanced.
   if (clockGates) {
-    pendingRepay_ = clock->submitGrain(frames, content);
+    pendingRepay_ = clock->submitPlayingGrain(frames, content);
   }
   return content;
 }

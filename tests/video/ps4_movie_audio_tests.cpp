@@ -441,6 +441,31 @@ void testClockLegacySemantics() {
   CHECK(capClock.debtFrames() == 24000u);
   CHECK(capClock.stats().droppedDebtFrames == 100u * 256u - 24000u);
 
+  // State-explicit grain accounting: the feeder decides once per grain
+  // whether it rendered playing PCM or paused silence. A concurrent
+  // pause()/resume() must not reclassify an in-flight grain.
+  {
+    Ps4AudioOutClock raceClock;
+    CHECK(raceClock.anchor(0.0));
+    raceClock.setPlaying(false);
+    raceClock.notePausedGrain(256);  // rendered paused; resume races in
+    raceClock.setPlaying(true);
+    CHECK(raceClock.hardwareFrames() == 0u);
+    CHECK(raceClock.stats().pausedGrains == 1u);
+    // Rendered playing; pause races in before submission. PCM was consumed
+    // for this grain, so the device timeline must still account for it.
+    CHECK(raceClock.submitPlayingGrain(256, 256) == 0u);
+    raceClock.setPlaying(false);
+    CHECK(raceClock.submitPlayingGrain(256, 128) == 0u);
+    CHECK(raceClock.hardwareFrames() == 512u);
+    CHECK(raceClock.debtFrames() == 128u);
+    // Unavailable clock never advances even for a playing grain.
+    raceClock.markUnavailable("device lost");
+    CHECK(raceClock.submitPlayingGrain(256, 256) == 0u);
+    CHECK(raceClock.hardwareFrames() == 512u);
+    CHECK(raceClock.stats().pausedGrains == 2u);
+  }
+
   // Seek resets hardware count and debt, keeps base.
   capClock.onSeek(12.5);
   CHECK(capClock.hardwareFrames() == 0u);

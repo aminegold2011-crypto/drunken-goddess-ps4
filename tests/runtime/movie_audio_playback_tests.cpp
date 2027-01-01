@@ -16,6 +16,7 @@
 #endif
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -25,6 +26,7 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "runtime/movie_audio_playback.h"
@@ -1188,6 +1190,69 @@ void testServiceMovieAudioIntegration() {
     err.clear();
     CHECK(!svc4.preload("T_EVENT_BAD_AUDIO.mp4", &err));
     CHECK(containsText(err, "movie audio"));
+  }
+
+  // --- e6: concurrent audio-thread grain during seek -----------------------
+  // While the game thread repositions the PCM source and then resets the
+  // clock epoch via player_.seek()->onSeek(), a live audio thread can render
+  // a grain in between. The PCM source must not deliver frames for that
+  // grain: it would be mixed under the pre-seek clock epoch while the PCM
+  // cursor moves ahead of the new anchor, leaving a permanent audio lead for
+  // the rest of playback. Invariant after every seek: PCM cursor minus the
+  // seek target equals the frames counted by the clock's new epoch.
+  {
+    VideoServiceConfig cfg = fx.makeConfig(20);
+    VideoService svc(cfg);
+    svc.setCatalog(fx.catalog);
+    std::string err;
+    CHECK_MSG(svc.preload("T_EVENT_010_090.mp4", &err), err);
+    auto& clock = svc.ps4AudioClock();
+    CHECK(svc.play(0.0));
+    renderOne(svc);
+    CHECK(clock.hardwareFrames() == kGrain);
+    constexpr int kSeekIterations = 200;
+    uint64_t mismatches = 0;
+    uint64_t staleEpochFrames = 0;
+    uint64_t totalWorkerGrains = 0;
+    for (int i = 0; i < kSeekIterations; ++i) {
+      const bool half = (i % 2) == 0;
+      const double target = half ? 0.5 : 0.25;
+      const uint64_t targetFrame = half ? 24000u : 12000u;
+      std::atomic<bool> stopWorker{false};
+      std::atomic<uint64_t> workerGrains{0};
+      std::vector<float> workerBuf(kGrain * kMovieAudioChannels, 0.0f);
+      std::thread worker([&]() {
+        do {
+          svc.movieAudio().renderFloat(workerBuf.data(), kGrain);
+          workerGrains.fetch_add(1, std::memory_order_relaxed);
+        } while (!stopWorker.load(std::memory_order_acquire));
+      });
+      const bool seekOk = svc.seek(target);
+      stopWorker.store(true, std::memory_order_release);
+      worker.join();
+      CHECK(seekOk);
+      const uint64_t pos = svc.movieAudio().source().timelinePositionFrames();
+      const uint64_t hw = clock.hardwareFrames();
+      if (pos != targetFrame + hw) {
+        ++mismatches;
+        if (pos > targetFrame + hw) {
+          staleEpochFrames += pos - (targetFrame + hw);
+        }
+      }
+      totalWorkerGrains += workerGrains.load();
+    }
+    std::cout << "seek_audio_race: seeks=" << kSeekIterations
+              << " worker_grains=" << totalWorkerGrains
+              << " mismatches=" << mismatches
+              << " stale_epoch_frames=" << staleEpochFrames << "\n";
+    CHECK_MSG(totalWorkerGrains > 0,
+              "worker thread rendered no grains during seeks");
+    CHECK_MSG(mismatches == 0,
+              "seek race: " + std::to_string(mismatches) + "/" +
+                  std::to_string(kSeekIterations) +
+                  " seeks consumed PCM under the stale clock epoch (" +
+                  std::to_string(staleEpochFrames) + " frames)");
+    CHECK(svc.stop());
   }
 }
 

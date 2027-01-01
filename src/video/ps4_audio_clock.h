@@ -104,7 +104,23 @@ class Ps4AudioOutClock final : public AudioClock {
   // additional decoded content frames the caller should drop/resample-consume
   // on this grain to repay underrun debt (0 unless this was a full-content
   // grain with outstanding debt). Safe to call from the audio thread.
+  //
+  // submitGrain() evaluates available/playing at submission time. Callers
+  // that already decided per grain whether they rendered playing PCM or
+  // paused silence (MovieAudioGrainFeeder) should instead use the two
+  // state-explicit calls below so a concurrent pause()/resume() cannot
+  // reclassify an in-flight grain (silence counted as device frames, or
+  // decoded PCM consumed while the timeline stays frozen).
   uint32_t submitGrain(uint32_t frames, uint32_t contentFrames);
+
+  // Counts a grain that was rendered as paused silence (device timeline and
+  // hardwareFrames stay frozen even if setPlaying(true) races in).
+  void notePausedGrain(uint32_t frames);
+
+  // Counts a grain that was rendered as playing PCM. Advances the device
+  // timeline whenever the clock is available, even if setPlaying(false) races
+  // in after the PCM was consumed; if unavailable, counts as paused.
+  uint32_t submitPlayingGrain(uint32_t frames, uint32_t contentFrames);
 
   void setPlaying(bool playing) noexcept;
   bool playing() const noexcept {
@@ -156,6 +172,9 @@ class Ps4AudioOutClock final : public AudioClock {
   void endWrite() noexcept;
   bool readSnapshot(Snapshot* out) const noexcept;
   void setReason(std::string* reason, const std::string& value) const noexcept;
+  // Timeline bookkeeping for an accepted playing grain; caller holds the
+  // writer lock and has already verified the clock is available.
+  uint32_t submitPlayingGrainLocked(uint32_t frames, uint32_t contentFrames);
 
   // Setup-time configuration (written only by configure()).
   Ps4AudioOutClockConfig config_;

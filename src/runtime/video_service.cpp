@@ -711,10 +711,28 @@ bool VideoService::seek(double seconds) {
   // Reposition the decoded movie audio before player_.seek() resets the PTS
   // clock (onSeek) so the audio thread cannot mix old-position PCM into the
   // new clock epoch. The feeder lock waits out an in-flight grain.
+  //
+  // Gate the PS4 device clock for the whole reposition window. Otherwise a
+  // live audio thread that renders a grain after movieAudio_.seek() unlocks
+  // and before player_.seek()->clock.onSeek() consumes new-position PCM
+  // under the old clock epoch; onSeek then resets hardwareFrames to 0 while
+  // the PCM cursor is already ahead, leaving a permanent audio lead (and the
+  // grain itself mixed into the stale device timeline). Paused grains emit
+  // silence and consume no PCM, so resume only after onSeek and repayment
+  // reset.
+  bool pausedClockForSeek = false;
   if (currentHasAudio_ && config_.movieAudioEnabled &&
       movieAudio_.isPrepared()) {
+    if (config_.audioSync == AudioSyncMode::Ps4AudioOutClock &&
+        ps4AudioClock_.isPlaying()) {
+      ps4AudioClock_.setPlaying(false);
+      pausedClockForSeek = true;
+    }
     std::string audioError;
     if (!movieAudio_.seek(clamped, &audioError)) {
+      if (pausedClockForSeek) {
+        ps4AudioClock_.setPlaying(true);
+      }
       lastError_ = "seek failed: " +
                    (audioError.empty()
                         ? std::string("movie audio seek failed")
@@ -723,13 +741,20 @@ bool VideoService::seek(double seconds) {
     }
   }
   if (!player_.seek(seconds)) {
+    if (pausedClockForSeek) {
+      ps4AudioClock_.setPlaying(true);
+    }
     lastError_ = player_.lastError();
     return false;
   }
   if (config_.movieAudioEnabled && movieAudio_.isPrepared()) {
     // Together with player_.seek() -> clock.onSeek(): drop pending underrun
-    // repayment for the new epoch.
+    // repayment for the new epoch. Still gated here: a grain rendered between
+    // resume and this reset would repay old-epoch debt from the new PCM.
     movieAudio_.clearRepayment();
+  }
+  if (pausedClockForSeek) {
+    ps4AudioClock_.setPlaying(true);
   }
   ++stats_.seeks;
   if (fromEnded) {
