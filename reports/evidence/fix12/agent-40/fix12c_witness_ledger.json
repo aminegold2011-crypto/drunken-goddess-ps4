@@ -1,0 +1,956 @@
+{
+  "schema": "dgps4.fix12c.agent40.independent_witness_ledger.v1",
+  "task": "fix12c",
+  "agent": 40,
+  "role": "helper",
+  "tool": "tools/parity/fix12c_agent40_independent_witness_ledger.py",
+  "host_harness": "tools/parity/fix12c_agent40_host_witness.cpp",
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "image_base": "0x140000000",
+    "pinned_size": 151393064,
+    "pinned_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "pinned_image_base": "0x140000000",
+    "size_ok": true,
+    "sha256_ok": true,
+    "image_base_ok": true,
+    "capstone_version": "5.0.7",
+    "pefile_version": "2024.8.26"
+  },
+  "datatable": {
+    "path": "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json",
+    "sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf",
+    "pinned_sha256": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf",
+    "row_count": 20,
+    "lp_by_level": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 2,
+      "10": 3,
+      "11": 3,
+      "12": 3,
+      "13": 3,
+      "14": 3,
+      "15": 3,
+      "16": 3,
+      "17": 3,
+      "18": 3,
+      "19": 3,
+      "20": 3
+    },
+    "lp_bands": {
+      "0": [
+        "1-2"
+      ],
+      "1": [
+        "3-5"
+      ],
+      "2": [
+        "6-9"
+      ],
+      "3": [
+        "10-20"
+      ]
+    },
+    "rows": [
+      {
+        "level": 1,
+        "xp_to_this_level": 0,
+        "xp_to_this_level_hard": 0,
+        "lp": 0
+      },
+      {
+        "level": 2,
+        "xp_to_this_level": 30,
+        "xp_to_this_level_hard": 33,
+        "lp": 0
+      },
+      {
+        "level": 3,
+        "xp_to_this_level": 33,
+        "xp_to_this_level_hard": 38,
+        "lp": 1
+      },
+      {
+        "level": 4,
+        "xp_to_this_level": 37,
+        "xp_to_this_level_hard": 44,
+        "lp": 1
+      },
+      {
+        "level": 5,
+        "xp_to_this_level": 41,
+        "xp_to_this_level_hard": 50,
+        "lp": 1
+      },
+      {
+        "level": 6,
+        "xp_to_this_level": 45,
+        "xp_to_this_level_hard": 57,
+        "lp": 2
+      },
+      {
+        "level": 7,
+        "xp_to_this_level": 50,
+        "xp_to_this_level_hard": 64,
+        "lp": 2
+      },
+      {
+        "level": 8,
+        "xp_to_this_level": 54,
+        "xp_to_this_level_hard": 71,
+        "lp": 2
+      },
+      {
+        "level": 9,
+        "xp_to_this_level": 59,
+        "xp_to_this_level_hard": 79,
+        "lp": 2
+      },
+      {
+        "level": 10,
+        "xp_to_this_level": 64,
+        "xp_to_this_level_hard": 87,
+        "lp": 3
+      },
+      {
+        "level": 11,
+        "xp_to_this_level": 69,
+        "xp_to_this_level_hard": 96,
+        "lp": 3
+      },
+      {
+        "level": 12,
+        "xp_to_this_level": 75,
+        "xp_to_this_level_hard": 105,
+        "lp": 3
+      },
+      {
+        "level": 13,
+        "xp_to_this_level": 80,
+        "xp_to_this_level_hard": 114,
+        "lp": 3
+      },
+      {
+        "level": 14,
+        "xp_to_this_level": 86,
+        "xp_to_this_level_hard": 124,
+        "lp": 3
+      },
+      {
+        "level": 15,
+        "xp_to_this_level": 92,
+        "xp_to_this_level_hard": 134,
+        "lp": 3
+      },
+      {
+        "level": 16,
+        "xp_to_this_level": 98,
+        "xp_to_this_level_hard": 145,
+        "lp": 3
+      },
+      {
+        "level": 17,
+        "xp_to_this_level": 105,
+        "xp_to_this_level_hard": 156,
+        "lp": 3
+      },
+      {
+        "level": 18,
+        "xp_to_this_level": 111,
+        "xp_to_this_level_hard": 167,
+        "lp": 3
+      },
+      {
+        "level": 19,
+        "xp_to_this_level": 118,
+        "xp_to_this_level_hard": 179,
+        "lp": 3
+      },
+      {
+        "level": 20,
+        "xp_to_this_level": 125,
+        "xp_to_this_level_hard": 191,
+        "lp": 3
+      }
+    ],
+    "rule_cdo": {
+      "source": "src/gameplay/scoring_recovered_data.inc",
+      "source_sha256": "0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c",
+      "present": true,
+      "game_level_count": 5,
+      "xp_multiplier": 1.0,
+      "max_player_level_override": 0,
+      "rule_keys_checked": [
+        "0x84",
+        "0x120",
+        "0x180"
+      ],
+      "rule_raw_subset": {
+        "0x84": 1.0,
+        "0x120": 5,
+        "0x180": 0
+      }
+    }
+  },
+  "original_disasm": {
+    "f6": {
+      "functions": {
+        "thunk": "0x144d208e0",
+        "impl": "0x144e65a70",
+        "challenge_check": "0x144e0c370",
+        "shipping_demo_flag": "0x144480680"
+      },
+      "instruction_counts": {
+        "thunk": 41,
+        "impl": 119,
+        "challenge_check": 21,
+        "shipping_demo_flag": 2
+      },
+      "strings": {
+        "continue": {
+          "label": "From=Continue?",
+          "lea_va": "0x144e65af3",
+          "target_va": "0x14793e968",
+          "text": "From=Continue?"
+        },
+        "newgame": {
+          "label": "From=NewGame?",
+          "lea_va": "0x144e65b2c",
+          "target_va": "0x14793e988",
+          "text": "From=NewGame?"
+        }
+      },
+      "shipping_demo_flag_bytes": "32c0c3",
+      "derived_precedence": [
+        "!has_game_instance || !has_subsystem -> From=NewGame?",
+        "ChallengeCheck(+0x3f0 == 1 and ShippingDemoFlag false) -> empty string",
+        "byte [+0x1b7] != 0 -> From=Continue? (checked before +0x1d4/+0x1b5)",
+        "byte [+0x1d4] != 0 || byte [+0x1b5] != 0 -> empty string",
+        "else -> From=NewGame?"
+      ]
+    },
+    "lp": {
+      "functions": {
+        "ctor": "0x144d11460",
+        "apply_level_row": "0x144e05e50",
+        "reset_progress_for_new_game": "0x144d273e0",
+        "reset_or_transition_core": "0x144e106f0",
+        "start_new_game_with_difficulty": "0x144e13350"
+      },
+      "instruction_counts": {
+        "ctor": 94,
+        "apply_level_row": 125,
+        "reset_progress_for_new_game": 19,
+        "reset_or_transition_core": 821,
+        "start_new_game_with_difficulty": 62
+      },
+      "ctor_zeroed_rdi_va": "0x144d11472",
+      "apply_level_row_calls_in_reset_core": [
+        "0x144e111ff"
+      ],
+      "reset_path_direct_lp_writes": [],
+      "derived_semantics": [
+        "ctor: LP=MaxLP=0 (+0x244 qword 0), level=1/XP=0 (+0x24c qword 1), difficulty=0 (+0x254)",
+        "ApplyLevelRow: row.LP (row+0x1c) stored raw into MaxLP (+0x248) and LP (+0x244)",
+        "ResetProgressForNewGame wrapper delegates to ResetOrTransitionCore 0x144e106f0",
+        "ResetOrTransitionCore restore path: save level/xp/diff; DeleteOldSave; restore diff; XP=max(0,XP);",
+        "  effective difficulty = Hard if GameLevelCount>1 and current_game_level(+0x19c)==GameLevelCount(+0x120), else diff byte;",
+        "  GetEffectiveTotalXP -> CalcLevelForXP -> clamp[1,GetMaxPlayerLevel] -> store level -> ApplyLevelRow (LP=MaxLP=row.LP)",
+        "StartNewGameWithDifficulty: clear +0x1b0/+0x1d4, write difficulty arg (Shipping demo flag false), call ResetOrTransitionCore"
+      ]
+    },
+    "anchor_checks": {
+      "total": 83,
+      "passed": 83,
+      "rows": [
+        {
+          "va": "0x144d20905",
+          "expected": "call 0x144e65a70",
+          "observed": "call 0x144e65a70",
+          "ok": true
+        },
+        {
+          "va": "0x144e65a90",
+          "expected": "call 0x143d87310",
+          "observed": "call 0x143d87310",
+          "ok": true
+        },
+        {
+          "va": "0x144e65a95",
+          "expected": "test rax, rax",
+          "observed": "test rax, rax",
+          "ok": true
+        },
+        {
+          "va": "0x144e65a98",
+          "expected": "je 0x144e65acf",
+          "observed": "je 0x144e65acf",
+          "ok": true
+        },
+        {
+          "va": "0x144e65a9d",
+          "expected": "call 0x144da8e20",
+          "observed": "call 0x144da8e20",
+          "ok": true
+        },
+        {
+          "va": "0x144e65aa8",
+          "expected": "je 0x144e65ad2",
+          "observed": "je 0x144e65ad2",
+          "ok": true
+        },
+        {
+          "va": "0x144e65aad",
+          "expected": "call 0x144e0c370",
+          "observed": "call 0x144e0c370",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ab2",
+          "expected": "test al, al",
+          "observed": "test al, al",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ab4",
+          "expected": "je 0x144e65ac2",
+          "observed": "je 0x144e65ac2",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ab6",
+          "expected": "mov qword ptr [rdi], r14",
+          "observed": "mov qword ptr [rdi], r14",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ab9",
+          "expected": "mov qword ptr [rdi + 8], r14",
+          "observed": "mov qword ptr [rdi + 8], r14",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ac2",
+          "expected": "cmp byte ptr [rbx + 0x1b7], r14b",
+          "observed": "cmp byte ptr [rbx + 0x1b7], r14b",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ac9",
+          "expected": "je 0x144e65ad2",
+          "observed": "je 0x144e65ad2",
+          "ok": true
+        },
+        {
+          "va": "0x144e65acb",
+          "expected": "mov al, 1",
+          "observed": "mov al, 1",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ad9",
+          "expected": "cmp byte ptr [rbx + 0x1d4], r14b",
+          "observed": "cmp byte ptr [rbx + 0x1d4], r14b",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ae0",
+          "expected": "jne 0x144e65aef",
+          "observed": "jne 0x144e65aef",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ae2",
+          "expected": "cmp byte ptr [rbx + 0x1b5], r14b",
+          "observed": "cmp byte ptr [rbx + 0x1b5], r14b",
+          "ok": true
+        },
+        {
+          "va": "0x144e65ae9",
+          "expected": "jne 0x144e65aef",
+          "observed": "jne 0x144e65aef",
+          "ok": true
+        },
+        {
+          "va": "0x144e65aeb",
+          "expected": "test al, al",
+          "observed": "test al, al",
+          "ok": true
+        },
+        {
+          "va": "0x144e65aed",
+          "expected": "je 0x144e65b2c",
+          "observed": "je 0x144e65b2c",
+          "ok": true
+        },
+        {
+          "va": "0x144e65af3",
+          "expected": "lea rdx, [rip + 0x2ad8e6e]",
+          "observed": "lea rdx, [rip + 0x2ad8e6e]",
+          "ok": true
+        },
+        {
+          "va": "0x144e65b2c",
+          "expected": "lea rdx, [rip + 0x2ad8e55]",
+          "observed": "lea rdx, [rip + 0x2ad8e55]",
+          "ok": true
+        },
+        {
+          "va": "0x144e0c379",
+          "expected": "call 0x144480680",
+          "observed": "call 0x144480680",
+          "ok": true
+        },
+        {
+          "va": "0x144e0c37e",
+          "expected": "test al, al",
+          "observed": "test al, al",
+          "ok": true
+        },
+        {
+          "va": "0x144e0c380",
+          "expected": "jne 0x144e0c393",
+          "observed": "jne 0x144e0c393",
+          "ok": true
+        },
+        {
+          "va": "0x144e0c382",
+          "expected": "cmp byte ptr [rbx + 0x3f0], 1",
+          "observed": "cmp byte ptr [rbx + 0x3f0], 1",
+          "ok": true
+        },
+        {
+          "va": "0x144e0c389",
+          "expected": "jne 0x144e0c393",
+          "observed": "jne 0x144e0c393",
+          "ok": true
+        },
+        {
+          "va": "0x144e0c38b",
+          "expected": "mov al, 1",
+          "observed": "mov al, 1",
+          "ok": true
+        },
+        {
+          "va": "0x144e0c392",
+          "expected": "ret",
+          "observed": "ret",
+          "ok": true
+        },
+        {
+          "va": "0x144e0c393",
+          "expected": "xor al, al",
+          "observed": "xor al, al",
+          "ok": true
+        },
+        {
+          "va": "0x144480680",
+          "expected": "32 c0 c3 (xor al,al; ret)",
+          "observed": "32c0c3",
+          "ok": true
+        },
+        {
+          "va": "0x144e65af3",
+          "expected": "UTF-16LE \"From=Continue?\"",
+          "observed": "0x14793e968: 'From=Continue?'",
+          "ok": true
+        },
+        {
+          "va": "0x144e65b2c",
+          "expected": "UTF-16LE \"From=NewGame?\"",
+          "observed": "0x14793e988: 'From=NewGame?'",
+          "ok": true
+        },
+        {
+          "va": "0x144d11472",
+          "expected": "xor edi, edi",
+          "observed": "xor edi, edi",
+          "ok": true
+        },
+        {
+          "va": "0x144d11683",
+          "expected": "mov qword ptr [rbx + 0x244], rdi",
+          "observed": "mov qword ptr [rbx + 0x244], rdi",
+          "ok": true
+        },
+        {
+          "va": "0x144d1168a",
+          "expected": "mov qword ptr [rbx + 0x24c], 1",
+          "observed": "mov qword ptr [rbx + 0x24c], 1",
+          "ok": true
+        },
+        {
+          "va": "0x144d11695",
+          "expected": "mov byte ptr [rbx + 0x254], dil",
+          "observed": "mov byte ptr [rbx + 0x254], dil",
+          "ok": true
+        },
+        {
+          "va": "0x144e05efc",
+          "expected": "mov eax, dword ptr [rdi + 0x1c]",
+          "observed": "mov eax, dword ptr [rdi + 0x1c]",
+          "ok": true
+        },
+        {
+          "va": "0x144e05f04",
+          "expected": "mov dword ptr [rbx + 0x248], eax",
+          "observed": "mov dword ptr [rbx + 0x248], eax",
+          "ok": true
+        },
+        {
+          "va": "0x144e05f0a",
+          "expected": "mov eax, dword ptr [rdi + 0x1c]",
+          "observed": "mov eax, dword ptr [rdi + 0x1c]",
+          "ok": true
+        },
+        {
+          "va": "0x144e05f0d",
+          "expected": "mov dword ptr [rbx + 0x244], eax",
+          "observed": "mov dword ptr [rbx + 0x244], eax",
+          "ok": true
+        },
+        {
+          "va": "0x144d273fe",
+          "expected": "call 0x144e106f0",
+          "observed": "call 0x144e106f0",
+          "ok": true
+        },
+        {
+          "va": "0x144d27403",
+          "expected": "mov byte ptr [rbx], al",
+          "observed": "mov byte ptr [rbx], al",
+          "ok": true
+        },
+        {
+          "va": "0x144e10700",
+          "expected": "xor esi, esi",
+          "observed": "xor esi, esi",
+          "ok": true
+        },
+        {
+          "va": "0x144e10cb7",
+          "expected": "mov eax, dword ptr [rdi + 0x24c]",
+          "observed": "mov eax, dword ptr [rdi + 0x24c]",
+          "ok": true
+        },
+        {
+          "va": "0x144e10cc1",
+          "expected": "mov eax, dword ptr [rdi + 0x250]",
+          "observed": "mov eax, dword ptr [rdi + 0x250]",
+          "ok": true
+        },
+        {
+          "va": "0x144e10ccb",
+          "expected": "movzx eax, byte ptr [rdi + 0x254]",
+          "observed": "movzx eax, byte ptr [rdi + 0x254]",
+          "ok": true
+        },
+        {
+          "va": "0x144e11135",
+          "expected": "call 0x144e11540",
+          "observed": "call 0x144e11540",
+          "ok": true
+        },
+        {
+          "va": "0x144e11142",
+          "expected": "mov byte ptr [rdi + 0x254], al",
+          "observed": "mov byte ptr [rdi + 0x254], al",
+          "ok": true
+        },
+        {
+          "va": "0x144e1114c",
+          "expected": "test eax, eax",
+          "observed": "test eax, eax",
+          "ok": true
+        },
+        {
+          "va": "0x144e1114e",
+          "expected": "cmovs eax, esi",
+          "observed": "cmovs eax, esi",
+          "ok": true
+        },
+        {
+          "va": "0x144e11151",
+          "expected": "mov dword ptr [rdi + 0x250], eax",
+          "observed": "mov dword ptr [rdi + 0x250], eax",
+          "ok": true
+        },
+        {
+          "va": "0x144e11157",
+          "expected": "call 0x144e0b670",
+          "observed": "call 0x144e0b670",
+          "ok": true
+        },
+        {
+          "va": "0x144e1115f",
+          "expected": "cmp qword ptr [rdi + 0x2d8], rsi",
+          "observed": "cmp qword ptr [rdi + 0x2d8], rsi",
+          "ok": true
+        },
+        {
+          "va": "0x144e11166",
+          "expected": "je 0x144e111cc",
+          "observed": "je 0x144e111cc",
+          "ok": true
+        },
+        {
+          "va": "0x144e1118d",
+          "expected": "mov ecx, dword ptr [rax + 0x120]",
+          "observed": "mov ecx, dword ptr [rax + 0x120]",
+          "ok": true
+        },
+        {
+          "va": "0x144e11193",
+          "expected": "cmp ecx, 1",
+          "observed": "cmp ecx, 1",
+          "ok": true
+        },
+        {
+          "va": "0x144e11196",
+          "expected": "jle 0x144e111a7",
+          "observed": "jle 0x144e111a7",
+          "ok": true
+        },
+        {
+          "va": "0x144e11198",
+          "expected": "cmp dword ptr [rdi + 0x19c], ecx",
+          "observed": "cmp dword ptr [rdi + 0x19c], ecx",
+          "ok": true
+        },
+        {
+          "va": "0x144e1119e",
+          "expected": "jne 0x144e111a7",
+          "observed": "jne 0x144e111a7",
+          "ok": true
+        },
+        {
+          "va": "0x144e111a0",
+          "expected": "mov byte ptr [rsp + 0x40], 1",
+          "observed": "mov byte ptr [rsp + 0x40], 1",
+          "ok": true
+        },
+        {
+          "va": "0x144e111b5",
+          "expected": "call 0x144e0ad70",
+          "observed": "call 0x144e0ad70",
+          "ok": true
+        },
+        {
+          "va": "0x144e111c5",
+          "expected": "call 0x144e07fb0",
+          "observed": "call 0x144e07fb0",
+          "ok": true
+        },
+        {
+          "va": "0x144e111d0",
+          "expected": "cmp eax, r15d",
+          "observed": "cmp eax, r15d",
+          "ok": true
+        },
+        {
+          "va": "0x144e111d6",
+          "expected": "cmovl r15d, eax",
+          "observed": "cmovl r15d, eax",
+          "ok": true
+        },
+        {
+          "va": "0x144e111da",
+          "expected": "mov eax, 1",
+          "observed": "mov eax, 1",
+          "ok": true
+        },
+        {
+          "va": "0x144e111df",
+          "expected": "cmp r15d, 1",
+          "observed": "cmp r15d, 1",
+          "ok": true
+        },
+        {
+          "va": "0x144e111e3",
+          "expected": "cmovg eax, r15d",
+          "observed": "cmovg eax, r15d",
+          "ok": true
+        },
+        {
+          "va": "0x144e111e9",
+          "expected": "mov dword ptr [rdi + 0x24c], eax",
+          "observed": "mov dword ptr [rdi + 0x24c], eax",
+          "ok": true
+        },
+        {
+          "va": "0x144e111ef",
+          "expected": "call 0x144e0b130",
+          "observed": "call 0x144e0b130",
+          "ok": true
+        },
+        {
+          "va": "0x144e111ff",
+          "expected": "call 0x144e05e50",
+          "observed": "call 0x144e05e50",
+          "ok": true
+        },
+        {
+          "va": "0x144e1338c",
+          "expected": "mov qword ptr [rsp + 0x30], rbp",
+          "observed": "mov qword ptr [rsp + 0x30], rbp",
+          "ok": true
+        },
+        {
+          "va": "0x144e13391",
+          "expected": "xor ebp, ebp",
+          "observed": "xor ebp, ebp",
+          "ok": true
+        },
+        {
+          "va": "0x144e13398",
+          "expected": "movzx edi, byte ptr [rbx + 0x254]",
+          "observed": "movzx edi, byte ptr [rbx + 0x254]",
+          "ok": true
+        },
+        {
+          "va": "0x144e1339f",
+          "expected": "mov dword ptr [rbx + 0x1b0], ebp",
+          "observed": "mov dword ptr [rbx + 0x1b0], ebp",
+          "ok": true
+        },
+        {
+          "va": "0x144e133a5",
+          "expected": "mov byte ptr [rbx + 0x1d4], bpl",
+          "observed": "mov byte ptr [rbx + 0x1d4], bpl",
+          "ok": true
+        },
+        {
+          "va": "0x144e133ac",
+          "expected": "call 0x144480680",
+          "observed": "call 0x144480680",
+          "ok": true
+        },
+        {
+          "va": "0x144e133b3",
+          "expected": "mov ecx, esi",
+          "observed": "mov ecx, esi",
+          "ok": true
+        },
+        {
+          "va": "0x144e133b5",
+          "expected": "cmovne ecx, ebp",
+          "observed": "cmovne ecx, ebp",
+          "ok": true
+        },
+        {
+          "va": "0x144e133b8",
+          "expected": "mov byte ptr [rbx + 0x254], cl",
+          "observed": "mov byte ptr [rbx + 0x254], cl",
+          "ok": true
+        },
+        {
+          "va": "0x144e133c1",
+          "expected": "call 0x144e106f0",
+          "observed": "call 0x144e106f0",
+          "ok": true
+        },
+        {
+          "va": "0x144e133cd",
+          "expected": "jne 0x144e133e6",
+          "observed": "jne 0x144e133e6",
+          "ok": true
+        },
+        {
+          "va": "0x144e133cf",
+          "expected": "mov byte ptr [rbx + 0x254], dil",
+          "observed": "mov byte ptr [rbx + 0x254], dil",
+          "ok": true
+        }
+      ]
+    },
+    "problems": []
+  },
+  "host_witness": {
+    "schema": "fix12c.agent40.host_witness.v1",
+    "source": "reports\\evidence\\fix12\\agent-40\\host_witness.json",
+    "bytes": 26917,
+    "sha256": "1df25627404b6b8f61ac22741288432427e4e0e6c5bce62cf10d3735922a63c4",
+    "summary": {
+      "base_rows": {
+        "checked": 64,
+        "matched": 64,
+        "counts": {
+          "From=NewGame?": 49,
+          "From=Continue?": 4,
+          "empty": 11
+        },
+        "expected_counts": {
+          "From=NewGame?": 49,
+          "From=Continue?": 4,
+          "empty": 11
+        },
+        "input_domain_ok": true,
+        "harness_disagreements": 0,
+        "mismatches": []
+      },
+      "challenge_checks": {
+        "checked": 40,
+        "matched": 40,
+        "harness_disagreements": 0,
+        "mismatches": []
+      },
+      "raw_edge_rows": {
+        "checked": 95,
+        "matched": 95,
+        "counts": {
+          "From=NewGame?": 40,
+          "From=Continue?": 16,
+          "empty": 39
+        },
+        "expected_counts": {
+          "From=NewGame?": 40,
+          "From=Continue?": 16,
+          "empty": 39
+        },
+        "input_domain_ok": true,
+        "harness_disagreements": 0,
+        "mismatches": []
+      },
+      "precedence_witnesses": {
+        "checked": 17,
+        "matched": 17,
+        "names": [
+          "all_zero",
+          "block_1b5_only",
+          "block_1d4_only",
+          "challenge_byte_0x100_not_challenge",
+          "challenge_byte_0x101_challenges",
+          "challenge_byte_2_not_challenge",
+          "challenge_over_continue",
+          "continue_before_blocks",
+          "continue_byte_0x100_ignored",
+          "continue_byte_0x101_continues",
+          "demo_bypass_challenge",
+          "demo_challenge_continue",
+          "forced_choice_demo",
+          "forced_choice_no_subsystem",
+          "forced_choice_present",
+          "no_game_instance",
+          "no_subsystem"
+        ],
+        "mismatches": []
+      },
+      "policies": {
+        "present": true,
+        "default_ctx_output": "From=NewGame?",
+        "forced_default_ctx_output": "",
+        "default_ctx_fields": {
+          "retry_has_game_instance": true,
+          "retry_subsystem_present": true,
+          "retry_demo_build": false,
+          "retry_challenge_flag_3f0": 0,
+          "retry_continue_flag_1b7": false,
+          "retry_block_flag_1d4": false,
+          "retry_block_flag_1b5": false,
+          "challenge_choice_only": false
+        }
+      },
+      "ctor_defaults": {
+        "ok": true,
+        "observed": {
+          "snapshot": {
+            "coin": 0,
+            "lp": 0,
+            "max_lp": 0,
+            "total_xp": 0,
+            "player_level": 1,
+            "current_game_level": 1,
+            "run_alcohol_consumed": 0,
+            "difficulty": 0,
+            "fam_won": false,
+            "start_new_game": false,
+            "save_exists": false
+          },
+          "service": {
+            "get_lp": 0,
+            "max_lp": 0,
+            "total_xp": 0,
+            "player_level": 1,
+            "current_game_level": 1,
+            "difficulty": 0,
+            "run_alcohol_consumed": 0
+          }
+        }
+      },
+      "level_rows": {
+        "checked": 20,
+        "matched": 20
+      },
+      "reset_cases": {
+        "checked": 18,
+        "matched": 18,
+        "mismatches": []
+      },
+      "battle_xp_cases": {
+        "checked": 16,
+        "matched": 16,
+        "mismatches": []
+      }
+    }
+  },
+  "checks": {
+    "total": 111,
+    "passed": 111,
+    "failed": 0,
+    "groups": {
+      "host_witness_input": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "datatable": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "exe_pins": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "f6_disasm": {
+        "total": 33,
+        "passed": 33,
+        "failed": 0
+      },
+      "lp_disasm": {
+        "total": 52,
+        "passed": 52,
+        "failed": 0
+      },
+      "f6_witness": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      "lp_witness": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0
+      }
+    },
+    "failures": []
+  },
+  "problems": [],
+  "residuals_blocked": {
+    "B_RETRY_OPTION_BYTES": "Host SessionContext retry_* flags are mirrors; the live writer timing of subsystem +0x3f0/+0x1b7/+0x1d4/+0x1b5 after reset/save transitions has no captured original runtime trace.",
+    "B_RUNTIME_CAPTURE": "No live original Shipping runtime capture / PS4 console trace is available; F6/LP/XP evidence is static exe disassembly + host witness.",
+    "B_SHOW_GROWTH_LEFT": "ShowGrowthScreen / growth UI residual remains outside fix12c scope and is not claimed resolved here.",
+    "PS4_CONSOLE": "No PS4 hardware or emulator console run was performed for this helper ledger; console validation remains PENDING."
+  },
+  "verdict": "PASS"
+}
