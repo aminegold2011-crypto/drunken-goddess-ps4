@@ -1,0 +1,71 @@
+fix12 agent-24 — host probe: simultaneous player+Fam bust on owner final af2ddd78
+===============================================================================
+
+Purpose: exercise production session path when both player and Fam bust on the
+same Cheer drink (BustBoth), where the port evaluates FamOverkill with a
+hardcoded playerStatus.byte_0x120 = 0.
+
+Probe source (work\fix12_a24\probe_overkill.cpp), built against the fresh Release
+build_final static libs of owner tree af2ddd78 with MinGW g++ 14.2 (`-std=c++20
+-O2 -DNDEBUG`, linking libdg_gameplay_session.a + dependency libs; see
+work\fix12_a24\run_probe_overkill.py):
+
+    #include <iostream>
+    #include <string>
+    #include "session_test_helpers.h"
+
+    namespace sess = dg::gameplay::session;
+    using namespace dg::test::session_helpers;
+
+    int main() {
+        Rig rig;
+        rig.progress->set_coin(5);
+        rig.ctx().player_intoxication = 8;
+        rig.ctx().fam_intoxication = 8;
+        rig.ctx().player_drink_id = 40;
+        rig.ctx().fam_drink_id = 40;
+        rig.enter(sess::StateIndex::Cheer);
+        const sess::SessionContext& ctx = rig.ctx();
+        std::cout << "top=" << top_name(rig)
+                  << " coin=" << rig.progress->coin()
+                  << " overkill_excess=" << ctx.overkill_excess
+                  << " battle_alcohol_score=" << ctx.battle_alcohol_score
+                  << " player_busted=" << ctx.last_player_busted
+                  << " fam_busted=" << ctx.last_fam_busted
+                  << " outcome=" << ctx.last_bust_outcome << "\n";
+        for (const auto& e : ctx.trace) {
+            if (e.action == "drink" || e.action == "overkill" ||
+                e.action == "busted_select" || e.action == "victory_coin" ||
+                e.action == "add_coin" || e.action == "script_command") {
+                std::cout << e.action << "|" << e.state << "|" << e.detail << "\n";
+            }
+        }
+        return 0;
+    }
+
+Observed output (compile rc=0, run rc=0; work\fix12_a24\probe_overkill_output.txt):
+
+top=PlayDrinkToBoard coin=128 overkill_excess=11 battle_alcohol_score=34 player_busted=1 fam_busted=1 outcome=BustBoth
+drink|Cheer|actor=Player drink=40 delta=9 outcome=Busted intoxication=17/14
+drink|Cheer|actor=Fam drink=40 delta=9 outcome=Busted intoxication=17/6
+overkill|Cheer|player=17/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=34
+busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+script_command|BustBoth|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+victory_coin|BustBoth|base=123 coins=123 resolved=true unresolved=
+add_coin|BustBoth|amount=123 coin=5->128
+script_command|BustBoth|HideCoinUI
+script_command|BustBoth|RestartMainGame
+
+Interpretation:
+- Player 8 + 9 = 17 > max 14 -> player busted; Fam 8 + 9 = 17 > max 6 -> Fam busted;
+  busted_select isBustedPlayer=true isBustedBartender=true -> BustBoth.
+- Port emits overkill=true, excess=11 (margin 10), alcohol_score=34.
+- Port's BustBoth decoded CS_Battle_Draw flow executes AddCoinBattleWin ->
+  CalcVictoryCoinReward -> AddCoin and awards 123 coins:
+  reward arithmetic = 2 * 34 (level mult * sum) + 5 * 11 (overkill per-alcohol * excess)
+  = 68 + 55 = 123, i.e. it includes the +55 overkill bonus that original
+  IsFamOverkill blocks when playerStatus.byte_0x120 != 0 (player busted).
+- Original-logic expectation for this same simultaneous-bust state (per
+  original IsFamOverkill/CalcVictoryCoinReward, see original_overkill_coin_audit.txt):
+  overkill=false, overkill_excess=0, base/reward = 68 coins (no +55).
+  This is a real coin-reward and trace/witness divergence on an untraced path.

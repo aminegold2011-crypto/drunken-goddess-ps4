@@ -1,0 +1,66 @@
+fix12 agent-24 — stale historical pin literals outside refreshed assertions (owner final af2ddd78)
+=================================================================================================
+
+Owner pin audit verdict is PASS: 40 pins checked, 0 stale/missing; committed
+artifacts r15/p20/golden OK; --refresh is a no-op (artifact content unchanged).
+The literals below are in comments/docs only and do not fail any test/audit;
+they are historical chain-of-values prose or stale comments. Owner tool's
+LEGACY_HASHES list only contains 5 tokens (3a80607ffc002bcb, 571eb369dfbe3c52,
+4e4b5d9d06901372, 0d71289b94f44938, b4422c30...0e7dc) and does not include the
+597-era hash a6ce4727d645f155, so the audit reports only 10 advisory hits and
+misses the a6ce stale comments below.
+
+Active source/doc stale literal scan (final tree):
+- tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320  [571eb369dfbe3c52]
+    "// 589 entries / 153 ticks / 571eb369dfbe3c52, script totals unchanged),"
+- tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328  [3a80607ffc002bcb]
+    "// 3a80607ffc002bcb; on the merged fix12c F1/F2 + LP-residual tree the same"
+- tests/gameplay/test_fix12_agent20_r23_bridge.cpp:329  [a6ce4727d645f155]
+    "// counts hold with trace 597 entries / 153 ticks / a6ce4727d645f155), whose"
+- tests/gameplay/test_main_game_session_scenario.cpp:102  [a6ce4727d645f155]
+    "// ticks, hash a6ce4727d645f155."
+- tests/parity/test_p20_agent21_reference_flow.py:323  [a6ce4727d645f155]
+    "# / 153 ticks / 84d8b725fc947348 (was 597 / a6ce4727d645f155 before a47),"
+    (comment explicitly says "was", historical note)
+- tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:240,289  [a6ce4727d645f155]
+    "// is 597 entries / 153 ticks / a6ce4727d645f155 after the a57/a60/a18 union"
+    "// 597 entries / 153 ticks / a6ce4727d645f155."
+- tests/ps4_app/test_runtime_engine.cpp:203  [a6ce4727d645f155]
+    "// a6ce4727d645f155."
+- tests/ps4_app/test_runtime_real_flow.cpp:377  [a6ce4727d645f155]
+    "// gate): 597 trace entries, 153 ticks, hash a6ce4727d645f155 (a57/a60/a18"
+    (while line 384 asserts CHECK(round.trace.size() == 598))
+- tools/parity/p20_agent47_scoring_flow_audit.py:25  [571eb369dfbe3c52]
+    "and adds 13 GameOver lifecycle rows (+13 -> 589 / 571eb369dfbe3c52), then"
+- tools/parity/p20_agent47_scoring_flow_audit.py:27  [a6ce4727d645f155]
+    "refresh the hash -> 597 / a6ce4727d645f155; the fix12a slices + final owner"
+- tools/parity/p20_agent47_scoring_flow_audit.py:80  [a6ce4727d645f155]
+    "#    trace_hash a6ce4727d645f155; seed 12345 -> 597 / 581e1b878bc2cfbb)"
+- docs/parity_playthrough.md:26  [571eb369dfbe3c52]
+    bar_round table row still cites old trace hash 571eb369dfbe3c52.
+- tools/parity/fix12_pin_consistency_audit.py:172-178  [LEGACY_HASHES]
+    intentional legacy token list (lacks a6ce4727d645f155).
+- tests/parity/test_fix12_pin_consistency_audit.py:55,85,98,113,114,123
+    intentional stale-pin unit-test fixtures (3a806.../d469...).
+(reports/evidence/** and reports/helpers/** historical files intentionally contain
+old hashes and are not active source/docs.)
+
+Pin-tool coverage gap vs agent-29 helper branch 4377fd8996d79e1d3ecea2941f0862bc9b2decb0
+(origin/agent-29/help-fix12, not ancestor of owner final af2ddd78 or current main):
+- Owner tools/parity/fix12_pin_consistency_audit.py:
+  * REFERENCE_FLOW_PINS has 5 entries (entries/hash in test_p20_agent21_reference_flow.py
+    and entries/hash/len in run_reference_flow.py), checked advisory only; comment
+    lines 156-157: "They are not rewritten here."
+  * no save_tick_delta / load_tick_delta pins; no refresh_reference_flow_pins(),
+    reference_flow_build_ready(), verify_reference_flow_evidence(), or
+    refresh_reference_flow() functions.
+  * --refresh refreshes r15/p20/golden and tool/test pins, but not reference-flow
+    pins or analysis/parity/p20_agent21_reference_flow_evidence.json.
+- a29 branch tool adds refresh_reference_flow_pins, reference_flow_build_ready,
+  verify_reference_flow_evidence, refresh_reference_flow, and ref.save_tick_delta /
+  ref.load_tick_delta pin entries; a29 report claims 40 pins + 10 reference-flow pins
+  and refreshes reference-flow evidence. Not merged in owner final.
+- Current state nevertheless verified independently by helper: fresh reference flow
+  tool run gives 818 records/146463 B/sha e11f4bbe.../63 checks passed; fresh evidence
+  sha 00012d1f... equals committed evidence; unit test 16 OK. So this is a refresh-
+  automation/coverage gap, not a currently stale artifact.

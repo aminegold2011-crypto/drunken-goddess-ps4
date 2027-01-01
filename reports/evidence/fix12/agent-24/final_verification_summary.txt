@@ -1,0 +1,108 @@
+fix12 helper agent-24 — independent verification summary of owner final tree
+==========================================================================
+
+Owner tree verified: origin/agent-20/fix12 @ af2ddd78458ae5eb3d7feb75f4518c10e05eeb44
+(commit "fix12: final integration report (F1-F8 + P03-C dispositions, final pins,
+verification, truthful blockers)").
+Remote head matched af2ddd78 at verification time (no later commit, no done/fix12 ref).
+Detached clean worktree: C:\dgps4-a24\work\fix12_a24\final
+Fresh Release build:        C:\dgps4-a24\work\fix12_a24\build_final
+Original exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+              sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+              151,393,064 bytes, image base 0x140000000
+
+Toolchain: CMake 3.31.6, Ninja 1.13.2, MinGW g++ 14.2.0, Python 3.12.10,
+capstone 5.0.7, pefile 2024.8.26.
+
+Build and test
+--------------
+- Fresh CMake/Ninja Release build: 673/673 targets built, rc=0
+  (log build_final.log; last link dg_runtime_app_tests.exe).
+- ctest --test-dir build_final -j 8 --output-on-failure:
+  100% tests passed, 0 tests failed out of 205, total 21.42 s
+  (incl. #139 gameplay.session_controller Passed, #188 dg_ps4_runtime_flow_tests Passed).
+- dg_gameplay_session_tests.exe: Summary: 69/69 tests passed, 0 failed checks.
+
+Pin audit (tools/parity/fix12_pin_consistency_audit.py --repo-root final --build-dir build_final)
+------------------------------------------------------------------------------------------------
+verdict=PASS
+r15 full_round(20261229): entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580
+  sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+r15 full_round(12345):    entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580
+  sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+p20 playthrough: records=770 body=768 bytes=106429
+  sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+  final_tick=2795 deterministic=True
+p20 counters: session_entries=598, session_ticks=153,
+  session_trace_hash=84d8b725fc947348, script_executions=56,
+  script_commands_executed=974, audio_cue_records=13, audio_cue_bgm=4,
+  audio_cue_one_shot=9, audio_cue_scripts=4.
+artifacts: analysis/gameplay/r15_full_round_trace.txt OK;
+  analysis/parity/p20_full_playthrough.trace.jsonl OK;
+  analysis/parity/p20_trace_golden.json OK.
+40 pins checked, 0 stale/missing. Legacy advisory prose hits: 10 (see stale_pin_literals.txt).
+--refresh rerun: rc=0, pin refresh artifact content unchanged=True,
+  working tree status remains clean (0 lines).
+Independent raw r15 capture via Python subprocess stdout (LF, no UTF-16):
+  seed 20261229: 37580 bytes, 602 LF, 0 CR, sha256 4417b1ab...ec2, equals committed True.
+  seed 12345:    37580 bytes, sha256 d59f5e2c...9b.
+
+p20 and related gates
+---------------------
+- Fresh dg_playthrough.exe x2: both runs
+  ok=1 records=770 body_records=768 final_tick=2795 final_screen=load
+  sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77;
+  committed trace same bytes=106429/sha256.
+- p20_trace_tool.py validate: PASS (records=770, bytes=106429, sha a079...).
+- p20_trace_tool.py determinism (3 traces): PASS runs=3 identical=true.
+- p20_trace_tool.py check-golden: PASS.
+- run_parity.py validate: VALID records=770 sha256=a079...
+- p20_agent47_scoring_flow_audit.py: checks passed 79/79, RESULT PASS.
+- p20_agent9_host_integration_check.py: PASS checks=10 failed=[] skipped=[] gaps=[].
+- p20_agent31_acceptance.py run: initial PowerShell JSON argv quoting failed
+  (rc=2, invalid argv; harness issue only); rerun with JSON argv passed via Python
+  subprocess: PASS, rc=0, pass=True, 2 runs, exit codes [0,0], determinism
+  identical=True, both traces 106429 B sha256 a079...
+- p20_agent35_acceptance_audit.py: verdict PASS; av_cue_table regenerates=true,
+  bytes=25213, sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052.
+- p20_build_av_cue_table.py --check: OK, 25213 B, sha256 5c38fa85...f052.
+
+Original-exe / reference-flow / parity gates
+--------------------------------------------
+- par03_boundary_audit.py: vectors=171 checks=178 boundary=171/171 pass (0 fail),
+  defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS.
+- par03_independent_exe_audit.py --exe original:
+  checks=216 passed=216 failed=0 verdict=PASS
+  (cooked_data 93/93, defect_anchor 4/4, exe_identity 5/5, fresh_data_hash 24/24,
+  instruction_anchor 32/32, rodata 31/31, source_of_truth 10/10).
+- p07_validate.py --exe original: vectors 476/476 PASS, dossier 30/30
+  (resolved=18 partial=12 blocked=0) PASS, constants 111/111 PASS,
+  exe sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS;
+  OVERALL PASS.
+- fix12_agent57_overkill_exe_audit.py --exe original: 8/8 PASS,
+  JSON 18680 B sha256 b2f9ac0cd8e1c0303e18e1822bdf5be17f4864464f6937a9ec95c004d57c60b3.
+- fix12_agent57_overkill_branch_audit.py: checks=17 passed=17 failed=0 PASS,
+  JSON 14549 B sha256 539755931f9f7aa752be826739401ce558227075ec1935e6c2001118703f3629.
+- fix12_agent9_save_load_f2_f7_audit.py:
+  pass=1 checks=26/26 skipped=0 errors=0.
+- p20_agent21 reference flow fresh:
+  records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219
+  runs=2 deterministic=true checks=63 passed.
+  Fresh evidence JSON sha256=00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5
+  equals committed analysis/parity/p20_agent21_reference_flow_evidence.json (7960 B).
+  Fresh JSONL sha256=e11f4bbe...0219.
+- test_p20_agent21_reference_flow unittest: Ran 16 tests in ~5.5-5.7s, OK.
+- Full parity python unittest discovery (tests/parity, test_*.py):
+  Ran 407 tests in 147.615s, OK (skipped=4).
+
+Committed artifact hashes (owner tree, LF copies)
+------------------------------------------------
+analysis/gameplay/r15_full_round_trace.txt                    37580 B  4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+analysis/parity/p20_full_playthrough.trace.jsonl             106429 B  a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+analysis/parity/p20_trace_golden.json                          2624 B  7e396fa501613d6c7bd70723d2026c204c309f67a7c47ab559c87c05d5f3e107
+analysis/parity/p20_agent21_reference_flow_evidence.json       7960 B  00012d1fdae07d327da79cf9060c80b3dc6c37619cb7e9d19f3761b8f4906ec5
+analysis/parity/p20_av_cue_table.json                         25213 B  5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052
+
+Owner worktree status after all checks: clean (0 lines).
+Not covered by these host checks: PS4 console/hardware (0/12), live original runtime
+capture, remaining Blueprint bytecode, retry option live bytes, ShowGrowthLeft.

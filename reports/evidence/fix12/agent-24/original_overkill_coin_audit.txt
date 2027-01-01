@@ -1,0 +1,126 @@
+fix12 agent-24 — original-exe overkill/player-busted evidence (independent recheck)
+================================================================================
+
+Original shipping exe:
+  C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  151,393,064 bytes, image base 0x140000000
+  Disassembled by this helper with capstone 5.0.7 / pefile 2024.8.26 (mapping RVA via PE headers).
+
+1) IsFamOverkill 0x144df26b0 (capstone excerpt)
+------------------------------------------------
+  0x144df26bf: mov rbx, qword ptr [rcx + 0xb8]      ; Fam manager object
+  0x144df26d7: mov rbx, qword ptr [rbx + 0x340]     ; Fam status object
+  ...
+  0x144df26f5: call 0x144daa4d0                     ; GetExcessAlcohol(fam)
+  0x144df26fa: mov esi, eax                         ; excess
+  0x144df2701: mov rax, qword ptr [rdi + 0x2d0]     ; rule
+  0x144df270b: je 0x144df271f
+  0x144df270d: mov eax, dword ptr [rax + 0xec]      ; rule.OverkillAlcoholMargin
+  0x144df2713: mov ecx, 1
+  0x144df2718: cmp eax, ecx
+  0x144df271a: cmovl eax, ecx                       ; max(1, margin)
+  0x144df271f: mov eax, 0xa                         ; default margin 10 when rule null
+  0x144df2724: mov rcx, qword ptr [rdi + 0xb0]      ; player manager object
+  0x144df272b: test rcx, rcx
+  0x144df272e: je 0x144df2749
+  0x144df2730: mov rdx, qword ptr [rcx + 0x340]     ; player status object
+  0x144df2737: test rdx, rdx
+  0x144df273a: je 0x144df2749
+  0x144df273c: cmp byte ptr [rdx + 0x120], 0       ; player busted byte
+  0x144df2743: je 0x144df2749
+  0x144df2745: mov dl, 1                            ; dl = 1 when byte[+0x120] != 0
+  0x144df2747: jmp 0x144df274b
+  0x144df2749: xor dl, dl
+  0x144df274b: test rbx, rbx                        ; famStatus non-null
+  0x144df274e: je 0x144df2779
+  0x144df2750: test rcx, rcx                        ; player obj non-null
+  0x144df2753: je 0x144df2779
+  0x144df2755: cmp qword ptr [rcx + 0x340], 0       ; player status non-null
+  0x144df275d: je 0x144df2779
+  0x144df275f: cmp esi, eax                         ; excess vs margin
+  0x144df2761: jl 0x144df2779
+  0x144df2763: test dl, dl                          ; reject if player byte 0x120 != 0
+  0x144df2765: jne 0x144df2779
+  0x144df2767: mov al, 1
+  ...
+  0x144df2779: xor al, al                           ; return false
+
+2) CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill and adds bonus
+------------------------------------------------------------------------
+  0x144ded343: lea eax, [rdi + rsi]                 ; playerAlc + famAlc
+  0x144ded346: movsxd rcx, eax
+  0x144ded349: imul rbp, rcx                        ; mult * alcohol sum
+  0x144ded34d: mov rcx, rbx                         ; subsystem pointer
+  0x144ded350: call 0x144df26b0                     ; IsFamOverkill(subsystem)
+  0x144ded355: test al, al
+  0x144ded357: je 0x144ded3a1                       ; no bonus when blocked/false
+  0x144ded359: mov rcx, qword ptr [rbx + 0xb8]
+  0x144ded360: mov rcx, qword ptr [rcx + 0x340]     ; Fam status
+  0x144ded367: call 0x144daa4d0                     ; GetExcessAlcohol(fam)
+  0x144ded36c: mov rcx, qword ptr [rbx + 0x2d0]     ; rule
+  0x144ded376: je 0x144ded386
+  0x144ded378: mov ecx, dword ptr [rcx + 0xf0]      ; rule.OverkillCoinPerAlcohol
+  0x144ded380: cmovs ecx, r14d                      ; clamp negative
+  0x144ded386: mov ecx, 5                           ; default per-alcohol bonus 5
+  0x144ded38b: movsxd rcx, ecx
+  0x144ded393: imul rcx, rax                        ; per * excess
+  0x144ded397: add rcx, rbp                         ; base += per * excess
+  0x144ded39a: cvtsi2sd xmm0, rcx
+  ...
+  0x144ded3a1: xorps xmm0, xmm0
+  0x144ded3a4: cvtsi2sd xmm0, rbp                   ; base only when overkill false
+
+3) Why playerStatus.byte_0x120 = 1 on player bust (recovered bar rules)
+------------------------------------------------------------------------
+analysis/gameplay/bar_rules_recovered.json:
+- U06 formula: "IsBusted: byte[+0x120] != 0 ... Drink apply ... busted = !bustSkip && new >= max";
+  pseudocode: "IsBusted: 0x144cf8d45 movzx eax,byte[rcx+0x120]";
+  functions list role: "IsBusted internal: movzx eax,byte[rcx+0x120]".
+- U21 formula: "IsFamOverkill = famStatus && [MS+0xb0] && playerStatus && overflow(famStatus) >= thr && !playerStatus.busted ...";
+  pseudocode: "IsFamOverkill 0x144df26b0 ... true iff ... ov>=thr && byte[playerStatus+0x120]==0";
+  evidence: "player status byte+0x120==0"; function role "overflow threshold and player not busted".
+
+4) Recovered scoring vectors covering status byte 0x120
+--------------------------------------------------------
+analysis/gameplay/scoring_vectors.json:
+- H9_U10_007_overkill_status_byte_nonzero (runner is_fam_overkill):
+  inputs fam {alcohol 60, alcohol_max 40}, player_status {byte_0x120: 1}
+  expected false.
+- H7_U08_006_victory_reward_overkill_blocked_by_status (runner calc_victory_coin_reward):
+  inputs fam {alcohol 60, alcohol_max 40} (excess 20), player {alcohol 10},
+  player_status {byte_0x120: 1}
+  expected {alcohol_sum:70, base:140, multiplier:2, overkill:false,
+            pre_multiplier_reward:140, reward:140}.
+  (With overkill true and default per=5 it would instead be 140 + 5*20 = 240;
+  expected 140 proves the status byte blocks the bonus.)
+
+5) Port code hardcodes 0 in production scoring adapter (owner final af2ddd78)
+------------------------------------------------------------------------------
+src/gameplay/scoring.cpp:1887 (evaluate_victory_coin_reward):
+    status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+src/gameplay/scoring.cpp:2152 (evaluate_overkill):
+    status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+src/gameplay/main_game_session.cpp:2203 calls scoring::evaluate_overkill before
+player_busted is computed from player_app.outcome at lines 2242-2248.
+The recovered reference implementations in scoring_recovered.cpp:1042/1093 do
+honor player_status.byte_0x120 (vectors above), but the production adapter never
+passes the live busted flag.
+
+6) Arithmetic for the simultaneous-bust probe (probe_overkill_simultaneous_bust.txt)
+-------------------------------------------------------------------------------------
+player 17/14 (busted), Fam 17/6 (excess 11 >= margin 10), alcohol_sum 34.
+- Original with playerStatus.byte_0x120 = 1 (player busted): IsFamOverkill=false,
+  CalcVictoryCoinReward base = 2 * 34 = 68, reward 68 (no overkill bonus).
+- Port hardcoded 0: overkill=true, base = 2 * 34 + 5 * 11 = 68 + 55 = 123, reward 123.
+Difference: +55 coins on simultaneous player+Fam bust (BustBoth path executes
+decoded AddCoinBattleWin -> CalcVictoryCoinReward -> AddCoin, as observed in probe).
+
+Scope note: committed r15/p20 traces do not contain a simultaneous player+Fam bust
+(r15 seed20261229: tick20 overkill=true with isBustedPlayer=false; ticks26/152
+isBustedPlayer=true with fam=2/6 excess=0; p20 committed trace has 0 BustBoth rows
+and its only overkill=true is tick2590 with isBustedPlayer=false), so existing pins
+are not contradicted by this finding. Whether the original clears byte+0x120 after
+a coin-flip/save or restarts glass before a later turn's CalcVictoryCoinReward is
+not established by static evidence (B_RUNTIME_CAPTURE), so future-turn divergence
+cannot be ruled out either.
