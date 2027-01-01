@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-28",
   "branch": "agent-28/session-log",
-  "latest": "20270101T080628Z-sesd2ff1",
-  "updated_at": "2027-01-01T08:06:31Z",
+  "latest": "20270101T091306Z-sesd2fab",
+  "updated_at": "2027-01-01T09:13:08Z",
   "seasons": [
     {
       "id": "20261231T134116Z-sesd33aa",
@@ -200,6 +200,20 @@
       "json": "history/20270101T080628Z-sesd2ff1.json",
       "md_bytes": 2308116,
       "json_bytes": 2457107
+    },
+    {
+      "id": "20270101T091306Z-sesd2fab",
+      "archived_at": "2027-01-01T09:13:06Z",
+      "session_id": "ses_d2fab88e5ffeElG51gVS9Zbuoo",
+      "title": "fix12 par03 parity and PS4 crash",
+      "reason": "task_complete:fix12",
+      "run_id": "53111109965",
+      "session_updated": "2027-01-01T09:11:59Z",
+      "message_count": 233,
+      "md": "history/20270101T091306Z-sesd2fab.md",
+      "json": "history/20270101T091306Z-sesd2fab.json",
+      "md_bytes": 1719310,
+      "json_bytes": 1821580
     }
   ]
 }
