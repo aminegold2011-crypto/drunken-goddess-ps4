@@ -148,6 +148,7 @@ Summary `counters` (all values emitted by the run, none hand-written):
 ```
 audio_cue_bgm 5              audio_cue_one_shot 9        audio_cue_records 14
 audio_cue_scripts 5          script_dispatches 57        av_cue_table_sha256 5c38fa85...
+script_executions 57         script_commands_executed 1096 script_faults 0
 body_records 739             records 741                 final_tick 2674
 boot_harness_records 108     boot_harness_ticks 2550     menu_bound 27
 session_entries 568          session_ticks 32            session_states 15
@@ -163,12 +164,12 @@ Reference artifact committed with this task (byte-identical to a fresh run):
 
 - `analysis/parity/p20_full_playthrough.trace.jsonl` - 741 records, 100664
   bytes, sha256
-  `f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926`.
+  `9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8`.
 - `analysis/parity/p20_trace_golden.json` - p20 golden summary produced by
   `tools/parity/p20_trace_tool.py golden` (label `p20.full_playthrough`,
   covered screens, cue counts, save/load pairs, sha256/bytes/records); 2596
   bytes, sha256
-  `a25fd7264a22f092141f46e7496fd7c0262bb1c315bc993835e3fb9fc00ca443`.
+  `f7048b52ff0453433965d9b825bf70c66474dbe28d501d1fa60f096ea5f97676`.
 
 ## 4. Building and running
 
@@ -204,17 +205,17 @@ produce byte-identical traces and save files:
 
 | run | sha256 | bytes | records | final tick | final screen |
 | --- | --- | ---: | ---: | ---: | --- |
-| `run1` | `f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926` | 100664 | 741 | 2674 | `load` |
-| `run2` | `f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926` | 100664 | 741 | 2674 | `load` |
+| `run1` | `9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8` | 100664 | 741 | 2674 | `load` |
+| `run2` | `9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8` | 100664 | 741 | 2674 | `load` |
 
 Validation commands and expected output:
 
 ```powershell
 python tools\parity\run_parity.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# VALID ... records=741 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=f18f77d0...
+# VALID ... records=741 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=9d15b82d...
 
 python tools\parity\p20_trace_tool.py validate --trace analysis\parity\p20_full_playthrough.trace.jsonl
-# PASS ... sha256=f18f77d0... bytes=100664 records=741 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+# PASS ... sha256=9d15b82d... bytes=100664 records=741 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
 
 python tools\parity\p20_trace_tool.py determinism `
   --trace out\run1\trace.jsonl --trace out\run2\trace.jsonl
@@ -223,7 +224,7 @@ python tools\parity\p20_trace_tool.py determinism `
 python tools\parity\p20_trace_tool.py check-golden `
   --trace analysis\parity\p20_full_playthrough.trace.jsonl `
   --golden analysis\parity\p20_trace_golden.json
-# PASS golden=p20.full_playthrough trace_sha256=f18f77d0...
+# PASS golden=p20.full_playthrough trace_sha256=9d15b82d...
 
 # regenerate the cue table and verify it matches the committed one
 python tools\parity\p20_build_av_cue_table.py --check
@@ -263,12 +264,15 @@ Helper acceptance/integration audits are rerun against this branch:
   audio cue projection scope, original golden gate status); evidence in
   `analysis/parity/p20_agent35_acceptance_audit.json`.
 - `tools/parity/p20_agent47_scoring_flow_audit.py` (helper agent-47; fix12
-  merged-tree pins refreshed by helper agent-52: 568 / `aa251774ca587d40` /
+  merged-tree pins refreshed by helper agent-52 and re-refreshed after the
+  a51/a57 W1 FamOverkill bridge by helper agent-2: 568 / `aa251774ca587d40` /
   seed12345 568 / `11582cb9482299e1` / `base=800 coins=1600` /
-  `amount=1600 coin=0->1600`): 79/79 checks PASS on the merged trace with
+  `amount=1600 coin=0->1600`; combined-candidate summary
+  `script_commands_executed=1096` = 1089 + 7 W1 ShowOverkillBonus/FamOverkill
+  branch commands, body records unchanged): 79/79 checks PASS on the merged trace with
   default pins; `tools/parity/p20_agent31_acceptance.py run` with the
   `dg_playthrough.exe` runner: PASS on two fresh runs (identical trace sha256
-  `f18f77d0...`, 741 records / 100664 B), evidence in
+  `9d15b82d...`, 741 records / 100664 B), evidence in
   `analysis/parity/p20_agent31_full_run_acceptance.json`; agent-9 host
   integration 10/10 PASS (`analysis/parity/p20_agent9_host_integration.json`),
   agent-35 acceptance audit PASS (`analysis/parity/p20_agent35_acceptance_audit.json`),
@@ -286,12 +290,18 @@ Helper acceptance/integration audits are rerun against this branch:
   missing repo root fails with a non-empty error.
 - `dg_playthrough_cli` (ctest): runs the binary end-to-end and matches
   `ok=1 records=741 body_records=739 .* final_screen=load`.
-- `tests/parity/test_p20*.py` (150 tests, 1 skipped): helper tooling
-  (trace tool, import capture, agent-9 host integration, agent-21 reference
-  flow, agent-31 acceptance, agent-47 scoring flow, etc.).
-- Full host matrix on the merged branch (owner e2019bb3 + a22 bfffe9f8 +
-  agent-52 p20 refresh): `ctest --test-dir build -C Release
-  --output-on-failure -j 4` = **198/198 passed**.
+- `tests/parity/test_p20*.py` (134 tests via unittest discover, 2 skipped:
+  trace tool, agent-9 host integration, agent-31 acceptance, agent-47 scoring
+  flow, etc.; `test_p20_agent21_reference_flow.py` is a standalone runner whose
+  16 integration tests require `DG_P20_21_BUILD_DIR` pointing at a host build,
+  total 150 tests): helper tooling for the p20 trace.
+- Full host matrix on the combined fix12 integration candidate (owner
+  e2019bb3 + a16/a49/a25/a22 + a33 OnAborted + a46 CFG digest + a51/a57 W1
+  FamOverkill bridge + agent-52 p20 refresh + agent-2 W1 refresh):
+  `ctest --test-dir build -C Release --output-on-failure -j 4` =
+  **199/199 passed**; `dg_playthrough` trace
+  `9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8`
+  (741 records, 100664 B, `script_commands_executed=1096`).
 
 ## 7. Limitations
 

@@ -113,6 +113,12 @@ REQUIRED_CUE_TYPES: Tuple[str, ...] = (
 #: CMakeLists.txt change; owner agent-44 owns the repo build configuration).
 DRIVER_LIBS: Tuple[str, ...] = (
     "libdg_gameplay_session.a",
+    # fix12 agent-2: W1 P03-C bridge (agent-51) makes main_game_session call
+    # dg::event_runtime::apply_fam_overkill, and decoded StoryScriptRunner
+    # links dg_story; the standalone reference-flow driver must link both.
+    "libdg_event_runtime.a",
+    "libdg_story.a",
+    "libdg_gameplay_rules.a",
     "libdg_bar_rules.a",
     "libdg_scoring.a",
     "libdg_gameplay_data.a",
