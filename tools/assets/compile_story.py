@@ -1384,6 +1384,9 @@ def main(argv: list[str] | None = None) -> int:
         fragment_path = Path(args.fragment)
         split_dir = Path(args.split_dir) if args.split_dir else None
         if args.check:
+            schema_sha256_worktree = sha256_text(schema_text)
+            schema_eol_equivalent = False
+            schema_eol_variant: str | None = None
             ok, mismatches = check_artifacts(
                 compiled,
                 bundle_path=bundle_path,
@@ -1391,21 +1394,68 @@ def main(argv: list[str] | None = None) -> int:
                 fragment_path=fragment_path,
                 split_dir=split_dir,
             )
+            if not ok:
+                # The committed story_bundle.json pins the SHA-256 of the raw
+                # CRLF bytes of event_command_schema.json (553d6405...), which
+                # is also what src/story/src/bundle.cpp (kCommandSchemaSha256)
+                # enforces at runtime.  The repository stores that schema as an
+                # LF-normalized blob (d53eb1ef..., see .gitattributes default
+                # `text=auto eol=lf`), so a fresh checkout materializes LF bytes
+                # and the raw compile hashes differ even though the parsed JSON
+                # is identical.  Accept an alternate-EOL re-encoding of the
+                # schema ONLY when the regenerated artifacts byte-match the
+                # committed files; real metadata drift still fails below.
+                if "\r\n" in schema_text:
+                    alt_schema_text = schema_text.replace("\r\n", "\n")
+                    variant = "crlf->lf"
+                else:
+                    alt_schema_text = schema_text.replace("\n", "\r\n")
+                    variant = "lf->crlf"
+                if alt_schema_text != schema_text:
+                    alt_compiled = compile_from_text(decoded_text, alt_schema_text)
+                    alt_compiled.summary["localization_text_keys_checked"] = checked_keys
+                    alt_ok, alt_mismatches = check_artifacts(
+                        alt_compiled,
+                        bundle_path=bundle_path,
+                        index_path=index_path,
+                        fragment_path=fragment_path,
+                        split_dir=split_dir,
+                    )
+                    if alt_ok:
+                        ok = True
+                        mismatches = []
+                        compiled = alt_compiled
+                        schema_eol_equivalent = True
+                        schema_eol_variant = variant
+                    else:
+                        mismatches = mismatches + [
+                            f"schema {variant} retry: {item}" for item in alt_mismatches
+                        ]
             result = {
                 "ok": ok,
                 "checked": True,
                 "scripts": compiled.summary["scripts"],
                 "bundle_sha256": compiled.summary["bundle_sha256"],
                 "index_sha256": compiled.summary["index_sha256"],
+                "schema_sha256_worktree": schema_sha256_worktree,
+                "schema_sha256_used": compiled.bundle["source"]["command_schema_sha256"],
+                "schema_eol_equivalent": schema_eol_equivalent,
+                "schema_eol_variant": schema_eol_variant,
                 "mismatches": mismatches,
             }
             if args.json:
                 print(compact_dumps(result))
             elif not args.quiet:
                 if ok:
+                    note = (
+                        f" (schema EOL-equivalent via {schema_eol_variant}; "
+                        "committed artifacts match byte-exact)"
+                        if schema_eol_equivalent
+                        else ""
+                    )
                     print(
                         f"[compile_story] check OK: 126 scripts, bundle sha256="
-                        f"{compiled.summary['bundle_sha256']}"
+                        f"{compiled.summary['bundle_sha256']}{note}"
                     )
                 else:
                     for item in mismatches:
