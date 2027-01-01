@@ -189,7 +189,13 @@ without a `GA_MainGameState_GameOver` state transition:
 - `Ending_02` is a CDO-only package (2 exports, no functions, Q2): it keeps the
   ending-family widget flow with Ending ID 2, achieved ending 2, and a
   formatted-ID fallback message (`Ending ID 2`) without a GameOver transition.
-  The `Ending` template (`Ending ID=-1`) is unchanged.
+  Under the decoded `StoryScriptRunner` it literally runs the shared
+  `WB_Ending_Kari` -> `CS_Battle_GameOver` flow, so the recorded endings are
+  `[1, 2]` (script `AchieveEnding(1)` + widget `AchieveEnding(2)`) with the
+  `CS_Battle_GameOver` `END_000`/`END_HEADING_BAD` overlay; the shipped
+  ending-2 event script `CS_EVENT_100_00` (`END_010`/`END_010_VOICE`) is not
+  invoked by the dead CDO-only state. The `Ending` template (`Ending ID=-1`) is
+  unchanged.
 - `SessionContext::apply_script_execution_effects()` consumes each
   `StoryScriptRunner` `ScriptExecution.events` stream exactly once (cursor +
   reentrancy guard, also flushed from `MainGameSession::pump()`), mapping
@@ -197,12 +203,27 @@ without a `GA_MainGameState_GameOver` state transition:
   `ProgressService::achieve_ending(ending_id)` (deduped with the explicit
   WB_Ending_Kari call), `show_ending` -> `show_widget("WB_Ending")` +
   `WB_Ending.Heading`/`WB_Ending.Name` text keys + voice-key audio cue,
-  `hide_ending` -> `hide_widget("WB_Ending")`, and `fade_in`/`fade_out` ->
-  `PresentationService::start_camera_fade(duration)`. The hook adds no trace
-  rows, so the full-round memory-runner vs `StoryScriptRunner` trace equality
-  (568 entries, hash `aa251774ca587d40`) is preserved; the R2-3
-  `route_script_events()` EventRouter bridge stays an independent post-hoc
-  projection over `RuntimeState`.
+  `hide_ending` -> `hide_widget("WB_Ending")`, `fade_in`/`fade_out` ->
+  `PresentationService::start_camera_fade(duration)`, and `set_bgm_volume` ->
+  `PresentationService::set_bgm_volume(volume, duration)` (non-pure default
+  no-op for other host sinks; the memory sink records `volume/duration`). The
+  hook adds no trace rows, so the full-round memory-runner vs
+  `StoryScriptRunner` trace equality (568 entries, hash
+  `aa251774ca587d40`) is preserved; the R2-3 `route_script_events()`
+  EventRouter bridge stays an independent post-hoc projection over `RuntimeState`.
+- Decoded effects honor the script's simulated timeline:
+  `StoryScriptRunner` records one timestamp per event in
+  `ScriptExecution::event_times` (each latent `Wait` / `SetBGMVolume(wait)` /
+  `Fade(wait)` timer charges the `min(step_seconds, timer_remaining)` actually
+  consumed by the VM loop; host auto-advanced `WaitNext`/choices/external
+  waits are 0 s). Offset-0 effects apply at `run_script` time; later effects
+  are queued as `SessionContext::pending_script_effects` and released by
+  `SessionContext::advance_script_effects(dt)` from the active state's
+  `update` tick (base `SessionStateBase::update`, so terminal `Ending_*`
+  states tick too). For `CS_Battle_GameOver`, `AchieveEnding`/`ShowEnding`/
+  `FadeIn(0.5)`/`SetBGMVolume(0.3,0.3)` apply immediately at 0 s while
+  `HideEnding` is released at +2.0 s after the decoded `Wait(2.0)` +
+  `WaitNext` instead of hiding `WB_Ending` on entry.
 
 ## 4. State mapping (22 states)
 
@@ -502,7 +523,8 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
   fix12 F7 additionally applies those decoded ending commands end-to-end to
   session `ProgressService`/`PresentationService` through
   `SessionContext::apply_script_execution_effects()` when they run under
-  `StoryScriptRunner` (CS_Battle_GameOver verified), and fixes the
+  `StoryScriptRunner` (CS_Battle_GameOver verified, including `set_bgm_volume`
+  and the +2.0 s `Wait(2.0)` delay before `HideEnding`), and fixes the
   `Ending_01`/`WB_Ending_Kari` widget flow; live-original/console capture of
   those visuals remains PENDING.
 - `B-HELPER-SYMBOLS`: engine helper names (`0x144cec630`, `0x142892ed0`,

@@ -475,6 +475,15 @@ public:
     virtual void play_sequence(std::string_view sequence) = 0;
     virtual void set_camera_mode(std::string_view mode) = 0;
     virtual void start_camera_fade(double seconds) = 0;
+    // BCS_ChobiCommand_SetBGMVolume (0x144d653e0): Volume@0x98 Duration@0x9c
+    // Wait@0xa0 (analysis/gameplay/eventscript_handler_contract.json).
+    // Non-pure default keeps existing host sinks source-compatible; the
+    // memory sink records "volume/duration" so decoded script effects can be
+    // asserted (fix12 F7 agent-39).
+    virtual void set_bgm_volume(double volume, double duration) {
+        (void)volume;
+        (void)duration;
+    }
     virtual void show_choice_dialog(const scoring::ChoiceDialogModel& dialog) = 0;
     virtual void update_coin_display(int old_coin, int new_coin) = 0;
     virtual void set_draw_cards(int count) = 0;
@@ -494,6 +503,7 @@ public:
     void play_sequence(std::string_view sequence) override;
     void set_camera_mode(std::string_view mode) override;
     void start_camera_fade(double seconds) override;
+    void set_bgm_volume(double volume, double duration) override;
     void show_choice_dialog(const scoring::ChoiceDialogModel& dialog) override;
     void update_coin_display(int old_coin, int new_coin) override;
     void set_draw_cards(int count) override;
@@ -765,6 +775,23 @@ struct SessionContext {
     const ScriptRunner* applied_script_runner = nullptr;
     std::size_t applied_script_executions = 0;
     bool applying_script_effects = false;
+    // fix12 F7 (agent-39): decoded ScriptExecution::event_times carry a
+    // simulated offset in seconds (StoryScriptRunner charges latent Wait
+    // timers; host auto-advance of WaitNext/dialogue is 0 s). Offset 0
+    // effects apply at run_script time; later effects (for example
+    // CS_Battle_GameOver HideEnding after Wait(2.0)) are queued and released
+    // by advance_script_effects(dt) on the active state's update tick.
+    struct PendingScriptEffect {
+        double due_time = 0.0;
+        std::string kind;
+        double number = 0.0;   // achieve_ending id / BGM volume
+        double duration = 0.0; // fade / BGM ramp seconds
+        std::string heading_key;
+        std::string name_key;
+        std::string voice_key;
+    };
+    std::vector<PendingScriptEffect> pending_script_effects;
+    double script_effect_clock = 0.0;
     int last_coin_delta = 0;
     int last_xp_granted = 0;
     bool challenge_choice_only = false;
@@ -847,10 +874,14 @@ struct SessionContext {
     //                     Voice audio cue (name-convention hypothesis)
     //   hide_ending    -> hide_widget WB_Ending
     //   fade_in/out    -> presentation->start_camera_fade(duration)
+    //   set_bgm_volume -> presentation->set_bgm_volume(volume, duration)
     // Only applies to StoryScriptRunner (MemoryScriptRunner/RecordingRunner
     // stand-ins emit no decoded events); consumed-index tracking makes it
     // idempotent across synchronous callbacks, pump() and nested run_script.
+    // Effects are released at their decoded event_time on script_effect_clock,
+    // which advance_script_effects(dt) advances.
     void apply_script_execution_effects();
+    void advance_script_effects(double dt_seconds);
 
     const bar::RulesCatalog& rules_catalog() const;
     const scoring::ScoringCatalog& scoring_catalog() const;

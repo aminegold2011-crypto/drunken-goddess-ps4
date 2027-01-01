@@ -519,6 +519,12 @@ void MemoryPresentationService::start_camera_fade(double seconds) {
     push("camera_fade", oss.str());
 }
 
+void MemoryPresentationService::set_bgm_volume(double volume, double duration) {
+    std::ostringstream oss;
+    oss << std::fixed << std::setprecision(2) << volume << "/" << duration;
+    push("set_bgm_volume", oss.str());
+}
+
 void MemoryPresentationService::show_choice_dialog(const scoring::ChoiceDialogModel& dialog) {
     push("choice_dialog", choice_dialog_detail(dialog));
 }
@@ -647,7 +653,11 @@ void SessionContext::apply_script_execution_effects() {
     auto* story_runner = dynamic_cast<StoryScriptRunner*>(scripts.get());
     if (story_runner == nullptr) {
         // MemoryScriptRunner / RecordingRunner doubles record calls only and
-        // expose no decoded event stream.
+        // expose no decoded event stream; queued effects from a previous
+        // StoryScriptRunner cannot be advanced any more.
+        if (applied_script_runner != nullptr || !pending_script_effects.empty()) {
+            pending_script_effects.clear();
+        }
         applied_script_runner = nullptr;
         applied_script_executions = 0;
         return;
@@ -655,6 +665,7 @@ void SessionContext::apply_script_execution_effects() {
     if (applied_script_runner != scripts.get()) {
         applied_script_runner = scripts.get();
         applied_script_executions = 0;
+        pending_script_effects.clear();
     }
     if (applying_script_effects) {
         return;
@@ -672,60 +683,150 @@ void SessionContext::apply_script_execution_effects() {
         return value != nullptr && value->is_number() ? value->as_double()
                                                       : fallback;
     };
-    // Re-read executions().size() each pass and copy the event list: a
-    // presentation adapter may re-enter run_script and grow the runner's
-    // execution vector while effects are applied (the nested call returns
-    // early through the reentrancy guard and this outer loop consumes it).
-    while (applied_script_executions < story_runner->executions().size()) {
-        const std::size_t index = applied_script_executions++;
-        const std::vector<dg::story::OutputEvent> events =
-            story_runner->executions()[index].events;
-        for (const dg::story::OutputEvent& event : events) {
-            if (event.kind == "achieve_ending") {
-                const int ending_id =
-                    static_cast<int>(payload_number(event, "ending_id", 0.0));
-                if (ending_id > 0 && progress) {
-                    progress->achieve_ending(ending_id);
+    auto is_effect_kind = [](const std::string& kind) {
+        return kind == "achieve_ending" || kind == "show_ending" ||
+               kind == "hide_ending" || kind == "fade_in" ||
+               kind == "fade_out" || kind == "set_bgm_volume";
+    };
+    auto apply_effect = [this](const PendingScriptEffect& effect) {
+        if (effect.kind == "achieve_ending") {
+            const int ending_id = static_cast<int>(effect.number);
+            if (ending_id > 0 && progress) {
+                progress->achieve_ending(ending_id);
+            }
+        } else if (effect.kind == "show_ending") {
+            // BCS_ChobiCommand_ShowEnding (0x144d86610) applies the decoded
+            // Heading/Name/Voice text keys to the ending widget. ShowEnding
+            // x11 all carry T_ENDING_*, END_HEADING_*, END_*_VOICE and END_*
+            // (docs/gameplay/av_cues_recovered.md).
+            if (presentation) {
+                presentation->show_widget("WB_Ending");
+                if (!effect.heading_key.empty()) {
+                    presentation->set_text("WB_Ending.Heading", effect.heading_key);
                 }
-            } else if (event.kind == "show_ending") {
-                // BCS_ChobiCommand_ShowEnding (0x144d86610) applies the
-                // decoded Heading/Name/Voice text keys to the ending widget.
-                // ShowEnding x11 all carry T_ENDING_*, END_HEADING_*,
-                // END_*_VOICE and END_* (docs/gameplay/av_cues_recovered.md).
-                if (presentation) {
-                    presentation->show_widget("WB_Ending");
-                    const std::string heading_key =
-                        payload_string(event, "heading_key");
-                    if (!heading_key.empty()) {
-                        presentation->set_text("WB_Ending.Heading", heading_key);
-                    }
-                    const std::string name_key =
-                        payload_string(event, "name_key");
-                    if (!name_key.empty()) {
-                        presentation->set_text("WB_Ending.Name", name_key);
-                    }
-                    // Voice cue by key name convention (END_000_VOICE ->
-                    // /Game/Bacchus/Audio/Voice/END_000_VOICE); the exe-level
-                    // lookup is a documented hypothesis (av_cues_recovered.md).
-                    const std::string voice_key =
-                        payload_string(event, "voice_key");
-                    if (!voice_key.empty()) {
-                        presentation->play_audio(voice_key);
-                    }
+                if (!effect.name_key.empty()) {
+                    presentation->set_text("WB_Ending.Name", effect.name_key);
                 }
-            } else if (event.kind == "hide_ending") {
-                if (presentation) {
-                    presentation->hide_widget("WB_Ending");
+                // Voice cue by key name convention (END_000_VOICE ->
+                // /Game/Bacchus/Audio/Voice/END_000_VOICE); the exe-level
+                // lookup is a documented hypothesis (av_cues_recovered.md).
+                if (!effect.voice_key.empty()) {
+                    presentation->play_audio(effect.voice_key);
                 }
-            } else if (event.kind == "fade_in" || event.kind == "fade_out") {
-                if (presentation) {
-                    presentation->start_camera_fade(
-                        payload_number(event, "duration", 0.0));
+            }
+        } else if (effect.kind == "hide_ending") {
+            if (presentation) {
+                presentation->hide_widget("WB_Ending");
+            }
+        } else if (effect.kind == "fade_in" || effect.kind == "fade_out") {
+            if (presentation) {
+                presentation->start_camera_fade(effect.duration);
+            }
+        } else if (effect.kind == "set_bgm_volume") {
+            if (presentation) {
+                presentation->set_bgm_volume(effect.number, effect.duration);
+            }
+        }
+    };
+    auto build_effect = [&](const dg::story::OutputEvent& event) {
+        PendingScriptEffect effect;
+        effect.kind = event.kind;
+        if (event.kind == "achieve_ending") {
+            effect.number = payload_number(event, "ending_id", 0.0);
+        } else if (event.kind == "show_ending") {
+            effect.heading_key = payload_string(event, "heading_key");
+            effect.name_key = payload_string(event, "name_key");
+            effect.voice_key = payload_string(event, "voice_key");
+        } else if (event.kind == "fade_in" || event.kind == "fade_out") {
+            effect.duration = payload_number(event, "duration", 0.0);
+        } else if (event.kind == "set_bgm_volume") {
+            effect.number = payload_number(event, "volume", 0.0);
+            effect.duration = payload_number(event, "duration", 0.0);
+        }
+        return effect;
+    };
+    auto apply_due = [&]() {
+        bool applied_any = true;
+        while (applied_any) {
+            applied_any = false;
+            for (std::size_t i = 0; i < pending_script_effects.size(); ++i) {
+                if (pending_script_effects[i].due_time <=
+                    script_effect_clock + 1e-9) {
+                    const PendingScriptEffect effect = pending_script_effects[i];
+                    pending_script_effects.erase(
+                        pending_script_effects.begin() +
+                        static_cast<std::ptrdiff_t>(i));
+                    apply_effect(effect);
+                    applied_any = true;
+                    break;
                 }
+            }
+        }
+    };
+    bool processed_any = true;
+    while (processed_any) {
+        processed_any = false;
+        // Re-read executions().size() each pass and copy the event list: a
+        // presentation adapter may re-enter run_script and grow the runner's
+        // execution vector while effects are applied (the nested call returns
+        // early through the reentrancy guard and this outer loop consumes it).
+        while (applied_script_executions < story_runner->executions().size()) {
+            const std::size_t index = applied_script_executions++;
+            const std::vector<dg::story::OutputEvent> events =
+                story_runner->executions()[index].events;
+            const std::vector<double> event_times =
+                story_runner->executions()[index].event_times;
+            std::vector<PendingScriptEffect> scheduled;
+            for (std::size_t event_index = 0; event_index < events.size();
+                 ++event_index) {
+                const dg::story::OutputEvent& event = events[event_index];
+                if (!is_effect_kind(event.kind)) {
+                    continue;
+                }
+                PendingScriptEffect effect = build_effect(event);
+                const double sim_time =
+                    event_index < event_times.size() ? event_times[event_index]
+                                                     : 0.0;
+                if (sim_time <= 1e-9) {
+                    // sim_time 0 effects keep the pre-timeline contract:
+                    // visible to the caller before any pump() or tick.
+                    apply_effect(effect);
+                } else {
+                    // Decoded Wait/WaitNext timeline (StoryScriptRunner tags
+                    // each event with the simulated seconds from script
+                    // start). Released by advance_script_effects(dt).
+                    effect.due_time = script_effect_clock + sim_time;
+                    scheduled.push_back(std::move(effect));
+                }
+            }
+            if (!scheduled.empty()) {
+                pending_script_effects.insert(pending_script_effects.end(),
+                                               scheduled.begin(), scheduled.end());
+                std::stable_sort(
+                    pending_script_effects.begin(), pending_script_effects.end(),
+                    [](const PendingScriptEffect& a,
+                       const PendingScriptEffect& b) {
+                        return a.due_time < b.due_time;
+                    });
+            }
+            processed_any = true;
+        }
+        if (!pending_script_effects.empty()) {
+            const std::size_t before = pending_script_effects.size();
+            apply_due();
+            if (pending_script_effects.size() != before) {
+                processed_any = true;
             }
         }
     }
     applying_script_effects = false;
+}
+
+void SessionContext::advance_script_effects(double dt_seconds) {
+    if (dt_seconds > 0.0) {
+        script_effect_clock += dt_seconds;
+    }
+    apply_script_execution_effects();
 }
 
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
@@ -875,6 +976,22 @@ public:
     // Restores the CDO-driven context fields when a state below a popped
     // overlay becomes active again (for example SelectedGlassBoth after Cheer).
     void on_resume(StateMachine& sm) override { restore_active_context(sm); }
+
+    // fix12 F7 (agent-39): the active state's update tick advances the decoded
+    // script-effect timeline (Wait/WaitNext due times) before the state's own
+    // tick logic runs. Every session state derives from this base, so timed
+    // effects (for example CS_Battle_GameOver HideEnding at +2.0 s) release
+    // even while the top state is a terminal Ending_* state.
+    void update(StateMachine& sm, const TickContext& tick) override {
+        ctx_->current_tick = sm.tick_index();
+        ctx_->advance_script_effects(tick.dt);
+        update_session(sm, tick);
+    }
+
+    virtual void update_session(StateMachine& sm, const TickContext& tick) {
+        (void)sm;
+        (void)tick;
+    }
 
 protected:
     void restore_active_context(StateMachine& sm) {
@@ -2125,7 +2242,7 @@ public:
         return EventResult::PassThrough;
     }
 
-    void update(StateMachine& sm, const TickContext& tick) override {
+    void update_session(StateMachine& sm, const TickContext& tick) override {
         if (phase_ != Phase::WaitingDelay) {
             return;
         }
@@ -2389,7 +2506,8 @@ public:
         ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done);
     }
 
-    void update(StateMachine& sm, const dg::core::TickContext& tick) override {
+    void update_session(StateMachine& sm,
+                        const dg::core::TickContext& tick) override {
         (void)tick;
         auto flow = flow_;
         if (!flow || !flow->paused_after_start || flow->finished) {

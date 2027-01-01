@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\dgps4-a39\work\a39_par03_tools\fix12_agent43_cpp_exe_scoring_conformance.py", line 549, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\dgps4-a39\work\a39_par03_tools\fix12_agent43_cpp_exe_scoring_conformance.py", line 495, in main
+    evaluation = evaluate(probe_doc, harness_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dgps4-a39\work\a39_par03_tools\fix12_agent43_cpp_exe_scoring_conformance.py", line 415, in evaluate
+    ok, detail = compare_group(group, res["exe_emulated"], cpp)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dgps4-a39\work\a39_par03_tools\fix12_agent43_cpp_exe_scoring_conformance.py", line 224, in compare_group
+    if not strict_equal(exe[exe_key], state[cpp_key]):
+                                      ~~~~~^^^^^^^^^
+KeyError: 'cached_alcohol'

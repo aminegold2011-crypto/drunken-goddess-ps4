@@ -363,11 +363,47 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
         return execution;
     }
 
+    // fix12 F7 (agent-39): record the simulated time offset in seconds from
+    // script start for every emitted event (ScriptExecution::event_times).
+    // The VM pauses on latent Wait/SetBGMVolume(wait)/Fade(wait) commands;
+    // each Wait timer consumes min(step_seconds, timer_remaining) of simulated
+    // time until it expires, so events emitted after the timer expire carry
+    // the real offset (CS_Battle_GameOver Wait(2.0) -> HideEnding at 2.0 s).
+    // Host auto-advance of WaitNext/WaitConfirm/WaitChoice/external waits is
+    // zero-duration (deterministic offline input), see Options::auto_advance.
+    std::vector<double> event_times;
+    double sim_time = 0.0;
+    auto annotate_events = [&]() {
+        const std::size_t count = vm.events().size();
+        event_times.reserve(count);
+        while (event_times.size() < count) {
+            event_times.push_back(sim_time);
+        }
+    };
+    auto consume_timer = [&](dg::story::VmStatus before_status,
+                             double remaining_before) {
+        if (before_status != dg::story::VmStatus::WaitingTimer) {
+            return;
+        }
+        if (remaining_before <= 0.0) {
+            return;
+        }
+        const double consumed =
+            std::min(options_.step_seconds, remaining_before);
+        if (consumed > 0.0) {
+            sim_time += consumed;
+        }
+    };
+
     dg::story::VmStatus status = vm.step(0.0);
+    annotate_events();
     while (execution.steps < options_.max_steps) {
+        const dg::story::VmStatus before_status = status;
+        const double remaining_before = vm.timer_remaining();
         if (status == dg::story::VmStatus::WaitingTimer) {
             status = vm.step(options_.step_seconds);
             ++execution.timer_steps;
+            consume_timer(before_status, remaining_before);
         } else if (status == dg::story::VmStatus::WaitingAdvance &&
                    options_.auto_advance) {
             status = vm.advance();
@@ -386,6 +422,7 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
             break;
         }
         ++execution.steps;
+        annotate_events();
     }
     if (execution.steps >= options_.max_steps &&
         status != dg::story::VmStatus::Finished &&
@@ -400,6 +437,8 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
     execution.executed_commands = vm.executed_command_count();
     execution.unknown_commands = vm.unknown_command_count();
     execution.events = vm.events();
+    execution.event_times = event_times;
+    execution.event_times.resize(execution.events.size(), sim_time);
     execution.diagnostics = vm.diagnostics();
     if (execution.last_error.empty()) {
         execution.last_error = vm.last_error();

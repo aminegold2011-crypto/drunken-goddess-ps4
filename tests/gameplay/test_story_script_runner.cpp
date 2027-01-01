@@ -1,5 +1,6 @@
 // fix12 F8: decoded EventScript runner tests (CS_Battle_Lose args/switch,
 // CS_EVENT_020_00, CS_Battle_GameOver) and MainGameSession integration.
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -1057,12 +1058,40 @@ DG_TEST(fix12_f7_ending_flow_decoded_script_effects_applied_once) {
         DG_CHECK_EQ(execution->event_count("show_ending"), 1);
         DG_CHECK_EQ(execution->event_count("hide_ending"), 1);
         DG_CHECK_EQ(execution->event_count("fade_in"), 1);
+        DG_CHECK_EQ(execution->event_count("set_bgm_volume"), 1);
+        DG_CHECK_EQ(execution->event_times.size(), execution->events.size());
+        // Decoded timeline: immediate commands at t=0; Wait(2.0) followed by
+        // WaitNext (auto-advanced by the host with 0 s) then HideEnding all
+        // carry the 2.0 s mark consumed by the Wait timer.
+        auto event_time = [&](std::string_view kind, double& out) {
+            for (std::size_t i = 0; i < execution->events.size() &&
+                                    i < execution->event_times.size();
+                 ++i) {
+                if (execution->events[i].kind == kind) {
+                    out = execution->event_times[i];
+                    return true;
+                }
+            }
+            return false;
+        };
+        double show_time = -1.0;
+        double wait_next_time = -1.0;
+        double hide_time = -1.0;
+        DG_CHECK(event_time("show_ending", show_time));
+        DG_CHECK(event_time("wait_next", wait_next_time));
+        DG_CHECK(event_time("hide_ending", hide_time));
+        DG_CHECK(std::fabs(show_time) < 1e-9);
+        DG_CHECK(std::fabs(wait_next_time - 2.0) < 1e-6);
+        DG_CHECK(std::fabs(hide_time - 2.0) < 1e-6);
     }
 
     // Decoded execution effects reached the session services end-to-end:
     // AchieveEnding(1) (deduped with the explicit WB_Ending_Kari call),
     // ShowEnding (WB_Ending + Heading/Name text keys + Voice key audio),
-    // FadeIn(0.5), HideEnding (WB_Ending), then the direct WB_GameOver widget.
+    // FadeIn(0.5), SetBGMVolume(0.3, 0.3), then the direct WB_GameOver widget.
+    // HideEnding is after Wait(2.0)+WaitNext, so it is queued at +2.0 s and
+    // WB_Ending must persist across the wait instead of being hidden in the
+    // same entry tick.
     DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
     if (!rig.progress->achieved_endings().empty()) {
         DG_CHECK_EQ(rig.progress->achieved_endings()[0], 1);
@@ -1078,20 +1107,59 @@ DG_TEST(fix12_f7_ending_flow_decoded_script_effects_applied_once) {
         }
         return count;
     };
+    auto presentation_index = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int index = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                return index;
+            }
+            ++index;
+        }
+        return -1;
+    };
     DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_Ending"));
     DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Heading=END_HEADING_BAD"));
     DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Name=END_000"));
     DG_CHECK(rig.presentation->has("audio", "END_000_VOICE"));
-    DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending"));
     DG_CHECK(rig.presentation->has("camera_fade", "0.50"));
+    DG_CHECK(rig.presentation->has("set_bgm_volume", "0.30/0.30"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
     DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending_Kari"));
+    // has() is a substring match (WB_Ending also matches WB_Ending_Kari); use
+    // the exact count for the WB_Ending overlay.
     DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
-    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
     DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
     DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "set_bgm_volume", "0.30/0.30"), 1);
     DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+    DG_CHECK_EQ(ctx.pending_script_effects.size(), static_cast<std::size_t>(1));
+    if (!ctx.pending_script_effects.empty()) {
+        DG_CHECK_EQ(ctx.pending_script_effects[0].kind, std::string("hide_ending"));
+        DG_CHECK(std::fabs(ctx.pending_script_effects[0].due_time - 2.0) < 1e-6);
+    }
+
+    // 118 further ticks = 119 total (< 2.0 s at 60 Hz): still visible.
+    rig.step(118);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    // Tick 120 reaches 2.0 s and releases HideEnding exactly once.
+    rig.step();
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    const int show_index =
+        presentation_index(*rig.presentation, "show_widget", "WB_Ending");
+    const int fade_index =
+        presentation_index(*rig.presentation, "camera_fade", "0.50");
+    const int bgm_index =
+        presentation_index(*rig.presentation, "set_bgm_volume", "0.30/0.30");
+    const int hide_index =
+        presentation_index(*rig.presentation, "hide_widget", "WB_Ending");
+    DG_CHECK(show_index >= 0);
+    DG_CHECK(fade_index > show_index);
+    DG_CHECK(bgm_index > fade_index);
+    DG_CHECK(hide_index > bgm_index);
 
     // No GameOver state transition / second execution on later ticks or pump:
     // the execution replay cursor must not re-apply effects.
@@ -1103,7 +1171,56 @@ DG_TEST(fix12_f7_ending_flow_decoded_script_effects_applied_once) {
     DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
     DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
     DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
     DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
     DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "set_bgm_volume", "0.30/0.30"), 1);
     DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+}
+
+// fix12 F7 cross-review item 1 (agent-35): Ending_02 is a CDO-only dead asset
+// (Q2); the shared run_ending_family() hypothesis runs WB_Ending_Kari's
+// constant CS_Battle_GameOver script and then calls AchieveEnding(Ending ID).
+// Under the decoded StoryScriptRunner that literal asset flow therefore
+// records ending 1 (script AchieveEnding(1)) and ending 2 (widget call), and
+// plays the CS_Battle_GameOver overlay. The shipped ending-2 event script is
+// CS_EVENT_100_00 (END_HEADING_BAD / END_010 / END_010_VOICE), not wired into
+// this CDO-only state. Pin the behavior here so the seam is explicit.
+DG_TEST(fix12_f7_ending_02_runner_flow_matches_literal_wb_ending_kari_assets) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    SessionRig rig(runner);
+    rig.session.enter_ending(rig.machine, 2);
+    rig.step();
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_02"));
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(2));
+    if (rig.progress->achieved_endings().size() == 2) {
+        DG_CHECK_EQ(rig.progress->achieved_endings()[0], 1);
+        DG_CHECK_EQ(rig.progress->achieved_endings()[1], 2);
+    }
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Heading=END_HEADING_BAD"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Name=END_000"));
+    DG_CHECK(rig.presentation->has("audio", "END_000_VOICE"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    auto exact_count = [&](std::string_view kind, std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event :
+             rig.presentation->events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    DG_CHECK_EQ(exact_count("hide_widget", "WB_Ending"), 0);
+    rig.step(119);
+    DG_CHECK_EQ(exact_count("hide_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_02"));
 }

@@ -1,0 +1,26 @@
+{
+  "full_round": {
+    "bytes": 36773,
+    "entries": 589,
+    "header": "scenario=full_round",
+    "lines": 593,
+    "stdout_sha256": "3bc04f8a811676f9653ed9a57244f4aee46f5ec88af384b786862986a5e5818e",
+    "tail": [
+      "ticks=153",
+      "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+      "hash=571eb369dfbe3c52"
+    ]
+  },
+  "full_round_seed_12345": {
+    "bytes": 36773,
+    "entries": 589,
+    "header": "scenario=full_round",
+    "lines": 593,
+    "stdout_sha256": "57faddd0ff89097116606d7c7847129daa04b8121acf3d53203fb9811021c74d",
+    "tail": [
+      "ticks=153",
+      "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+      "hash=0d71289b94f44938"
+    ]
+  }
+}

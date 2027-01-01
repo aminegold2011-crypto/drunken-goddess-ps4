@@ -50,6 +50,12 @@ struct ScriptExecution {
     int externals = 0;
     int steps = 0;
     std::vector<dg::story::OutputEvent> events;
+    // fix12 F7 (agent-39): simulated time offset in seconds from script start
+    // for each events[i]. Latent Wait / SetBGMVolume(wait) / Fade(wait)
+    // commands advance the clock by the timer duration actually consumed by
+    // the VM loop; auto-advanced WaitNext/WaitChoice/external waits are 0 s
+    // (deterministic offline host input). Same size as events.
+    std::vector<double> event_times;
     std::vector<std::string> diagnostics;
     std::string last_error;
 
