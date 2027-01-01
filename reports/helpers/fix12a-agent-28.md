@@ -518,3 +518,170 @@ PASS 41/41 + 3/3 artifacts, reference flow 63/63 deterministic.
   single `CS_EVENT_010_00` on fresh save, default `bIsRecoverCoinFlip=false`
   without WB_CoinFlip, `out_coin_ui(WB_MainGame)` sink. Residual original
   runtime double-award capture and PS4 console evidence remain open.
+
+## Round 4 (2026-01-01) - owner head 91579662 verification, BustBoth/T27 player-busted overkill fix, pin/a28 audit gaps
+
+### Summary (Round 4)
+
+- Independent verification of owner head `origin/agent-25/fix12a` @ `91579662`
+  (merged into `agent-28/help-fix12a` as merge `8bbdee08`): fresh release build
+  (`work\build-r4`, 673 targets, exit 0), **ctest 205/205**, session tests
+  62/62 on owner tree (63/63 final), r15 seed 20261229 = 598 entries / 153 ticks /
+  `84d8b725fc947348`, seed 12345 = `e8295db5d337a882`, p20 playthrough
+  770/768/`a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`,
+  reference flow 818 records / `e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`,
+  pin audit 40 checked/0 stale, parity unittests 423 OK (3 skipped).
+- **OPEN mismatch confirmed and fixed (agent-31/a16 claim, independently
+  verified against original exe):** `IsFamOverkill 0x144df26b0` reads the
+  player status `byte_0x120` (`0x144df273c cmp byte ptr [rdx+0x120], 0`,
+  `0x144df2745 mov dl, 1`, `0x144df2763 test dl, dl`, `0x144df2765 jne
+  0x144df2779` -> return false) and `CalcVictoryCoinReward 0x144ded2b0` calls
+  it at `0x144ded350` (`test al, al` / `je 0x144ded3a1` skips the
+  `+Rule.OverkillCoinPerAlcohol(0xf0, CDO 5) * FamExcess` bonus). On `91579662`
+  `scoring.cpp` hardcoded `byte_0x120 = 0` in both `evaluate_overkill` and
+  `evaluate_victory_coin_reward`, and `main_game_session.cpp` Cheer evaluated
+  overkill before computing `player_busted`. By source inspection (owner tree)
+  BustBoth/T27 with Fam 17/6 (excess 11 >= margin 10) therefore produced
+  `overkill_excess=11` and base 123; the fixed regression test now asserts
+  `overkill=false`, `overkill_excess=0`, base/coins 68 (`2*(17+17)`), control
+  BustBartender with not-busted player keeps the bonus: base/coins 91
+  (`2*(1+17)+5*11`).
+- Added the missing player-busted gate through scoring, Cheer ordering,
+  victory-coin input, session victory-coin evaluator, story-runner
+  `on_overkill_evaluated` / `apply_fam_overkill`, event-router
+  `apply_battle_overkill`, `runtime_engine.cpp`, and `scoring_ui::bind_overkill`
+  (`predicate.player_status_byte_0x120`), all with defaulted trailing
+  `bool player_busted = false` so existing callers are source-compatible;
+  `ScoringHooks::overkill_predicate(int,int,bool)` signature unchanged.
+- **Pin registry gap fixed:** `tools/parity/fix12_pin_consistency_audit.py`
+  now registers a9's `test_fix12_agent9_saved_progress_bridge.cpp` fresh trace
+  size/hash + status hash (`598`, `84d8b725fc947348`), a9 audit tool constants
+  (`FRESH_TRACE_HASH`, `ALT_TRACE_HASH`, `PLAYTHROUGH_SHA`, `records=770`,
+  `body_records=768`), and a19 test trace hash
+  (`tests/parity/test_fix12a_agent19_result_command_audit.py`). Result:
+  **53 checked, 0 stale/missing** (was 40). Deliberately NOT mapped:
+  a9's `seeded.trace.size()` pin `597` (seeded runner trace size differs by one
+  from standalone r15 seed-CLI entries `598`; mapping it produced a false STALE
+  and is documented in the tool comment).
+- **Abort audit 6-arg readiness fixed (agent-31 warning):** owner tool
+  `tools/gameplay/fix12a_agent28_abort_callback_audit.py`
+  `gameover_callbacks_shared_completion` now accepts both the current 5-arg
+  call `run_script("CS_Battle_GameOver", true, on_done, args, on_done)` and the
+  fix12b/a21 6-arg form `(..., on_done, on_done)` (requires a[4]=="on_done" and
+  len in {5,6} with a[5]=="on_done"); owner tool remains 45/45 PASS on current
+  tree and no longer false-fails after fix12b merges.
+- Removed my stale r3 helper test
+  `tests/parity/test_fix12a_agent28_abort_callback_audit.py` (it asserted the
+  superseded 57-check helper tool, not owner's 45-check tool).
+
+### Changes (Round 4)
+
+- `src/gameplay/scoring.h` - `VictoryCoinInput::player_busted` (default false),
+  `evaluate_overkill(..., bool player_busted = false)`.
+- `src/gameplay/scoring.cpp` - both `status_obj["byte_0x120"]` assignments use
+  `player_busted` / `input.player_busted` (1.0 when busted, 0.0 otherwise).
+- `src/gameplay/main_game_session.cpp` - Cheer computes
+  `player_busted`/`fam_busted` (and sets `ctx.last_player_busted` /
+  `ctx.last_fam_busted`) BEFORE `evaluate_overkill(...)`, passes
+  `player_busted`; `VictoryCoinInput.player_busted = ctx.last_player_busted`;
+  story-runner `apply_fam_overkill(..., ctx.last_player_busted)`.
+- `src/event_runtime/include/dg/event_runtime/condition_providers.hpp`,
+  `src/event_runtime/src/condition_providers.cpp`,
+  `src/event_runtime/include/dg/event_runtime/event_router.hpp`,
+  `src/event_runtime/src/event_router.cpp`,
+  `src/ps4_app/runtime_engine.cpp` - pass-through `player_busted` (default
+  false), runtime engine passes `ctx.last_player_busted`.
+- `src/scoring_ui/scoring_ui.h` / `src/scoring_ui/scoring_ui.cpp` -
+  `bind_overkill(..., bool player_busted = false)` sets
+  `predicate.player_status_byte_0x120 = player_busted ? 1 : 0`.
+- Tests: `tests/gameplay/test_p16_agent47_scoring_facade.cpp` (busted coin
+  reward 84 not 144; `evaluate_overkill(24,14,hooks,true)` false with excess 10
+  and default boundary); `tests/gameplay/test_main_game_session_results.cpp`
+  (updated r15 BustBoth expectations + new
+  `fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus` with
+  BustBartender control); `tests/scoring_ui/test_scoring_ui.cpp` (busted
+  `bind_overkill` false at 120/100); `tests/event_runtime/test_event_router.cpp`
+  (`apply_battle_overkill(100,50,hooks,true)` false, reset with false).
+- Tools/docs: `tools/parity/fix12_pin_consistency_audit.py` (+9 pin entries),
+  `tools/gameplay/fix12a_agent28_abort_callback_audit.py` (5/6-arg GameOver),
+  new `tools/parity/fix12a_agent28_player_busted_overkill_audit.py` (27 checks:
+  6 exe disasm anchors + 12 port wiring + 4 regression-test anchors + 5 binary
+  runs), evidence under `reports/evidence/fix12a/agent-28/r4_*`.
+
+### Verification (Round 4)
+
+All commands run on this RDP (Windows, Python 3.12.10, pefile 2024.8.26,
+capstone 5.0.7, CMake 3.31.6, MinGW g++ 14.2.0, original exe present at
+`C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
+sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+151,393,064 B, image base 0x140000000):
+
+- `cmake --build work\build-r4 -j 8` -> exit 0 (673 targets first build;
+  incremental after fix 76/76, then 3/3).
+- `ctest --test-dir work\build-r4 --output-on-failure -j 6` -> **205/205**
+  (`reports/evidence/fix12a/agent-28/r4_ctest.txt`).
+- `work\build-r4\bin\dg_gameplay_session_tests.exe` -> **63/63**, 0 failed
+  (`r4_session_tests.txt`).
+- `dg_gameplay_session_trace.exe full_round --seed 20261229` -> 598 entries,
+  153 ticks, `hash=84d8b725fc947348`; `--seed 12345` -> 598 entries,
+  `hash=e8295db5d337a882` (`r4_r15_seed*.txt`).
+- `dg_playthrough.exe --repo-root repo --out work\r4f_pt` -> ok=1 records=770
+  body_records=768 final_tick=2795 final_screen=load sha256=
+  `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`;
+  `p20_trace_tool.py check-golden` -> PASS bytes=106429 records=770.
+- `python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir work\build-r4`
+  -> verdict=PASS, **53 checked, 0 stale/missing** (`r4_pin_consistency_audit.*`).
+- `python tools\parity\fix12a_agent28_player_busted_overkill_audit.py
+  --repo-root . --build-dir work\build-r4` -> **27/27 PASS** (exe anchors
+  0x144df2724/0x144df2730/0x144df273c/0x144df2745/0x144df2763/0x144df2765/
+  0x144df277e, calc 0x144ded350/0x144ded355/0x144ded357/0x144ded367/
+  0x144ded378; binary runs of session/scoring-facade/scoring-ui/event-runtime
+  tests) (`r4_player_busted_overkill_audit.*`).
+- `fix12a_agent28_abort_callback_audit.py --json ...` -> **45/45 PASS**
+  (`r4_abort_callback_audit.*`; GameOver line 2831 current 5-arg accepted).
+- `fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir work\build-r4`
+  -> pass=1 checks=26/26 errors=0 (`r4_agent9_save_load_audit.*`).
+- `fix12a_agent19_result_command_audit.py --repo . --trace work\r4f_r15_20261229.txt`
+  -> 1 result-script run, 7 checks, 0 mismatches (trace hash
+  `84d8b725fc947348`).
+- `fix12_agent57_overkill_exe_audit.py` -> 8/8 PASS (exe sha
+  `9c657b78...aa082`); `fix12_agent57_overkill_branch_audit.py` -> PASS
+  (all 6+ branch conditions incl. Event010/Event110 FamOverkill reachability);
+  `fix12_agent6_coin_flow_order_audit.py` -> 93/93 PASS decoded sha256
+  `4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c`;
+  `p20_agent47_scoring_flow_audit.py` -> 79/79 PASS; `fix12a_agent52_polarity_bridge_audit.py`
+  -> 42/42 PASS; `fix12_agent53_f2_markfamwon_polarity_audit.py --exe <orig>`
+  -> 36/36 PASS against original exe; `fix12_script_command_spec.py --exe <orig>`
+  -> 81 script checks + 7 exe checks PASS; `fix12_condition_default_probe.py
+  --exe <orig>` -> PASS (json bytes=29531 sha256=`d2069d3e05b8e9f1bd1f8a3953fae30edb8937057d3b22afdd31a0d7349725f4`);
+  `fix12a_agent56_restart_audit.py --repo . --exe <orig>` -> 26/26 PASS.
+- `python tools\parity\p20_agent21_reference_flow\run_reference_flow.py
+  --repo-root . --build-dir work\build-r4 --work-dir work\r4f_ref_flow --runs 2`
+  -> 818 records, 146463 bytes, sha256
+  `e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219`,
+  deterministic=true, 63 checks passed (`r4_reference_flow*.txt/json`).
+- `DG_P20_21_BUILD_DIR=work\build-r4 python -X utf8 -m unittest discover -s
+  tests/parity -p "test_*.py"` -> **Ran 423 tests, OK (skipped=3)**.
+- Evidence copies: 36 files, 306,447 B under
+  `reports/evidence/fix12a/agent-28/r4_*`.
+
+### Handoff / Next steps (Round 4)
+
+- Owner agent-25 / integrator agent-20: merge/cherry-pick this helper branch
+  (`agent-28/help-fix12a`, based on owner head `91579662` merged as `8bbdee08`)
+  to close the confirmed BustBoth/T27 player-busted overkill mismatches, the
+  a9/a19 pin-registry gap and the fix12b GameOver 6-arg audit readiness. All
+  existing trace/p20/reference-flow pins are UNCHANGED and green on the merged
+  tree (no refresh needed for this fix: 53 checked, 0 stale).
+- a16 / agent-31: the a16 code fix is now implemented and regression-tested
+  here (a16's branch only had FLEET commit, no code); one residual is
+  `scoring_ui::bind_overkill` caller plumbing only relevant if a future UI path
+  needs player_busted (default false matches prior behavior).
+- a29 (pin tool owner on fix12): my 9-entry PINS addition on fix12a overlaps
+  the generic registration task; if fix12 and fix12a merge into main, keep one
+  copy of the a9/a19 PINS rows to avoid duplicates (duplicate regexes would
+  double-count checked pins but stay green).
+- Still BLOCKED / console-PENDING: PS4 hardware run and live-original
+  double-award capture (no console/live capture available from this helper);
+  all claims above are host tests, disassembly anchors and deterministic
+  trace/evidence only.

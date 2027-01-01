@@ -1083,6 +1083,17 @@ DG_TEST(overkill_is_data_only_because_widget_tree_is_empty)
     const auto boundary_false = sui::bind_overkill(binder, 109, 100);
     DG_CHECK(!boundary_false.evaluation.overkill);
     DG_CHECK_EQ(boundary_false.evaluation.excess, 9);
+    // fix12a helper agent-28: player status byte_0x120 == 1 (busted player,
+    // BustBoth/T27) suppresses the Fam overkill predicate at the same overflow.
+    const auto player_busted = sui::bind_overkill(binder, 120, 100,
+                                                  scoring::ScoringHooks{}, true);
+    DG_CHECK(!player_busted.evaluation.overkill);
+    DG_CHECK_EQ(player_busted.evaluation.excess, 20);
+    DG_CHECK_EQ(player_busted.evaluation.reference_margin, 10);
+    DG_CHECK(player_busted.evaluation.resolved);
+    const auto player_not_busted = sui::bind_overkill(binder, 120, 100,
+                                                      scoring::ScoringHooks{}, false);
+    DG_CHECK(player_not_busted.evaluation.overkill);
 
     // H9/U10 native OnPaint composition metadata: 4 children + CDO band layout.
     DG_CHECK(over.native_composition);

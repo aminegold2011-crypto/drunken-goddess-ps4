@@ -1,0 +1,205 @@
+{
+  "binary_runs": [
+    {
+      "exe": "dg_gameplay_session_tests.exe",
+      "needle": "fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus",
+      "needle_found": true,
+      "ok": true,
+      "returncode": 0
+    },
+    {
+      "exe": "dg_p16_agent47_scoring_facade_tests.exe",
+      "needle": "p16_agent47_coin_signed_step_and_victory_parity",
+      "needle_found": true,
+      "ok": true,
+      "returncode": 0
+    },
+    {
+      "exe": "dg_p16_agent47_scoring_facade_tests.exe",
+      "needle": "p16_agent47_deck_bonus_and_overkill_parity",
+      "needle_found": true,
+      "ok": true,
+      "returncode": 0
+    },
+    {
+      "exe": "dg_scoring_ui_tests.exe",
+      "needle": "overkill_is_data_only_because_widget_tree_is_empty",
+      "needle_found": true,
+      "ok": true,
+      "returncode": 0
+    },
+    {
+      "exe": "dg_event_runtime_tests.exe",
+      "needle": "runtime_gameplay_apply_battle_overkill",
+      "needle_found": true,
+      "ok": true,
+      "returncode": 0
+    }
+  ],
+  "checks": [
+    {
+      "detail": {
+        "bytes": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "name": "exe.identity",
+      "ok": true
+    },
+    {
+      "detail": "IsFamOverkill reads playerStatus.byte_0x120 (0x144df273c)",
+      "name": "exe.is_fam_overkill_reads_player_status",
+      "ok": true
+    },
+    {
+      "detail": "byte!=0 sets dl=1 -> jne 0x144df2779 (return false)",
+      "name": "exe.is_fam_overkill_busted_flag_returns_false",
+      "ok": true
+    },
+    {
+      "detail": "returns true only if excess >= margin and not busted",
+      "name": "exe.is_fam_overkill_excess_margin",
+      "ok": true
+    },
+    {
+      "detail": "CalcVictoryCoinReward gates the bonus on IsFamOverkill",
+      "name": "exe.calc_victory_coin_calls_is_fam_overkill",
+      "ok": true
+    },
+    {
+      "detail": "rate Rule+0xf0 over GetExcessAlcohol; skipped when al==0",
+      "name": "exe.calc_victory_coin_bonus_block",
+      "ok": true
+    },
+    {
+      "detail": "VictoryCoinInput::player_busted",
+      "name": "port.coin_input_player_busted",
+      "ok": true
+    },
+    {
+      "detail": "evaluate_overkill(..., bool player_busted = false)",
+      "name": "port.overkill_signature_player_busted",
+      "ok": true
+    },
+    {
+      "detail": "evaluate_victory_coin_reward status byte",
+      "name": "port.coin_status_byte_120_from_player_busted",
+      "ok": true
+    },
+    {
+      "detail": "evaluate_overkill status byte",
+      "name": "port.overkill_status_byte_120_from_player_busted",
+      "ok": true
+    },
+    {
+      "detail": {
+        "evaluate_overkill_pos": 129745,
+        "player_busted_pos": 129472
+      },
+      "name": "port.cheer_flags_before_overkill",
+      "ok": true
+    },
+    {
+      "detail": "scoring::evaluate_overkill(\n            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks,\n            player_busted",
+      "name": "port.cheer_passes_player_busted",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "port.session_coin_input_player_busted",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "port.story_runner_overkill_receives_player_busted",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "port.runtime_engine_overkill_receives_player_busted",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "port.event_runtime_apply_fam_overkill_pass_through",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "port.event_router_apply_battle_overkill_pass_through",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "port.scoring_ui_bind_overkill_player_busted",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "tests.session_bust_both_overkill_gate",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "tests.facade_busted_overkill_and_reward",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "tests.scoring_ui_player_busted",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "tests.event_router_player_busted",
+      "ok": true
+    },
+    {
+      "detail": {
+        "needle_found": true,
+        "returncode": 0
+      },
+      "name": "binary.dg_gameplay_session_tests.exe.fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus",
+      "ok": true
+    },
+    {
+      "detail": {
+        "needle_found": true,
+        "returncode": 0
+      },
+      "name": "binary.dg_p16_agent47_scoring_facade_tests.exe.p16_agent47_coin_signed_step_and_victory_parity",
+      "ok": true
+    },
+    {
+      "detail": {
+        "needle_found": true,
+        "returncode": 0
+      },
+      "name": "binary.dg_p16_agent47_scoring_facade_tests.exe.p16_agent47_deck_bonus_and_overkill_parity",
+      "ok": true
+    },
+    {
+      "detail": {
+        "needle_found": true,
+        "returncode": 0
+      },
+      "name": "binary.dg_scoring_ui_tests.exe.overkill_is_data_only_because_widget_tree_is_empty",
+      "ok": true
+    },
+    {
+      "detail": {
+        "needle_found": true,
+        "returncode": 0
+      },
+      "name": "binary.dg_event_runtime_tests.exe.runtime_gameplay_apply_battle_overkill",
+      "ok": true
+    }
+  ],
+  "checks_failed": [],
+  "checks_passed": 27,
+  "checks_total": 27,
+  "exe": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "helper": "agent-28",
+  "task": "fix12a",
+  "tool": "tools/parity/fix12a_agent28_player_busted_overkill_audit.py",
+  "verdict": "PASS"
+}

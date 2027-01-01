@@ -472,6 +472,17 @@ DG_TEST(p16_agent47_coin_signed_step_and_victory_parity) {
     DG_CHECK_EQ(base.events[0].b, 144);
     DG_CHECK_EQ(base.events[0].c, 1);
   }
+  // fix12a helper agent-28: IsFamOverkill 0x144df26b0 requires player status
+  // byte_0x120 == 0 (0x144df273c); CalcVictoryCoinReward 0x144ded2b0 calls it
+  // at 0x144ded350, so a busted player (BustBoth/T27) drops the +5*excess
+  // overkill bonus: base = 2*42 = 84 (not 144).
+  VictoryCoinInput busted_input = base_input;
+  busted_input.player_busted = true;
+  const VictoryCoinReward busted_reward =
+      evaluate_victory_coin_reward(busted_input, ScoringHooks{});
+  DG_CHECK(busted_reward.resolved);
+  DG_CHECK_EQ(busted_reward.coins_before_multipliers, 84);
+  DG_CHECK_EQ(busted_reward.coins, 84);
   VictoryCoinInput below_margin;
   below_margin.alcohol_score = 42;
   below_margin.overkill_excess = 8;
@@ -578,6 +589,32 @@ DG_TEST(p16_agent47_deck_bonus_and_overkill_parity) {
   DG_CHECK(evaluate_overkill(24, 14, ScoringHooks{}).overkill);
   DG_CHECK_EQ(evaluate_overkill(10, 20, ScoringHooks{}).excess, 0);
   DG_CHECK_EQ(evaluate_overkill(24, 14, ScoringHooks{}).reference_margin, 10);
+
+  // Player status byte_0x120 == 1 (busted, BustBoth/T27) forces IsFamOverkill
+  // false even when the Fam overflow reaches the margin.
+  const OverkillEvaluation busted = evaluate_overkill(24, 14, ScoringHooks{}, true);
+  DG_CHECK(busted.resolved);
+  DG_CHECK_EQ(busted.excess, 10);
+  DG_CHECK_EQ(busted.reference_margin, 10);
+  DG_CHECK(!busted.overkill);
+  DG_CHECK(evaluate_overkill(24, 14, ScoringHooks{}, false).overkill);
+  bool busted_reference_false = false;
+  ScoringHooks busted_hooks;
+  busted_hooks.overkill_predicate = [&busted_reference_false](int intox, int max,
+                                                              bool reference) {
+    busted_reference_false = (intox == 24 && max == 14 && !reference);
+    return reference;
+  };
+  const OverkillEvaluation busted_override =
+      evaluate_overkill(24, 14, busted_hooks, true);
+  DG_CHECK(busted_reference_false);
+  DG_CHECK(busted_override.resolved);
+  DG_CHECK(!busted_override.overkill);
+  // Busted without reaching the margin stays false with the same hook.
+  const OverkillEvaluation busted_below =
+      evaluate_overkill(23, 14, ScoringHooks{}, true);
+  DG_CHECK(!busted_below.overkill);
+  DG_CHECK_EQ(busted_below.excess, 9);
 
   // Predicate hook receives the recovered reference answer.
   bool seen = false;

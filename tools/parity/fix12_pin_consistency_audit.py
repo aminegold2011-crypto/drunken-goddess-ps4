@@ -151,6 +151,31 @@ PINS: Tuple[Tuple[str, str, Sequence[str], int], ...] = (
      r'P86_SEED12345_HASH = "([0-9a-f]{16})"', ["r15.seed_hash"], 0),
     ("tools/parity/p20_agent47_scoring_flow_audit.py",
      r"P86_SEED12345_ENTRIES = (\d+)", ["r15.seed_entries"], 0),
+    # ---- fix12a a9/a19 trace-hash pins (a28 r4: were missing from refresh) --
+    ("tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+     r"fresh\.trace\.size\(\), static_cast<std::size_t>\((\d+)\)",
+     ["r15.entries"], 0),
+    ("tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+     r'fresh\.trace_hash, std::string\("([0-9a-f]{16})"\)', ["r15.hash"], 0),
+    # NOTE: a9's seeded.trace.size() (597) is the seeded runner trace size, one
+    # less than the standalone r15 CLI seed trace entries (598, initial record
+    # differs); it is intentionally NOT mapped to r15.seed_entries.
+    ("tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp",
+     r'status\.gameplay_trace_hash,\s*std::string\("([0-9a-f]{16})"\)',
+     ["r15.hash"], re.S),
+    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+     r'FRESH_TRACE_HASH = "([0-9a-f]{16})"', ["r15.hash"], 0),
+    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+     r'ALT_TRACE_HASH = "([0-9a-f]{16})"', ["r15.seed_hash"], 0),
+    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+     r'PLAYTHROUGH_SHA = "([0-9a-f]{64})"', ["p20.sha256"], 0),
+    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+     r'"records=(\d+)" in out_line', ["p20.records"], 0),
+    ("tools/parity/fix12_agent9_save_load_f2_f7_audit.py",
+     r'"body_records=(\d+)" in out_line', ["p20.body_records"], 0),
+    ("tests/parity/test_fix12a_agent19_result_command_audit.py",
+     r'self\.assertEqual\(postfix\["trace_summary"\]\["hash"\], "([0-9a-f]{16})"\)',
+     ["r15.hash"], 0),
 )
 
 # p20 agent-21 reference-flow pins are refreshed together with its evidence on

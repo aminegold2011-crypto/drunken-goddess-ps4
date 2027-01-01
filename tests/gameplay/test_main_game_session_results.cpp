@@ -542,6 +542,18 @@ DG_TEST(r15_cheer_bust_routing_bartender_and_both) {
         DG_CHECK(!ctx.menu_blocked);
         DG_CHECK_EQ(ctx.player_intoxication, 17);
         DG_CHECK_EQ(ctx.fam_intoxication, 17);
+        // fix12a helper agent-28: both busted, Fam 17/6 => excess 11 >= margin
+        // 10, but original IsFamOverkill 0x144df26b0 requires player status
+        // byte_0x120 == 0 (0x144df273c), so BustBoth/T27 (both busted) drops
+        // the overkill bonus: 2*(17+17) = 68, not 2*34 + 5*11 = 123.
+        DG_CHECK_EQ(ctx.overkill_excess, 0);
+        DG_CHECK_EQ(ctx.battle_alcohol_score, 34);
+        DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                           "fam=17/6 excess=11 margin=10 overkill=false alcohol_score=34"));
+        DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
+                           "base=68 coins=68 resolved=true unresolved="));
+        DG_CHECK(trace_has(ctx, "add_coin", "BustBoth", "amount=68"));
+        DG_CHECK_EQ(ctx.last_coin_delta, 68);
         DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
                            "isBustedPlayer=true isBustedBartender=true"));
         DG_CHECK(trace_has(ctx, "transition", "Cheer",
@@ -2005,6 +2017,66 @@ DG_TEST(r15_pause_menu_block_and_open) {
         DG_CHECK(trace_has(ctx, "menu_block", "Cheer", "bBlocksGameMenu=true"));
         DG_CHECK(!ctx.menu_blocked);
     }
+}
+
+DG_TEST(fix12a_agent28_bust_both_player_busted_blocks_fam_overkill_bonus) {
+    // Original IsFamOverkill 0x144df26b0 (0x144df273c cmp byte [rdx+0x120],0 /
+    // 0x144df2763 test dl,dl / jne false) reads the player status busted byte.
+    // CalcVictoryCoinReward 0x144ded2b0 (call @0x144ded350) only adds the
+    // overkill bonus when IsFamOverkill is true. Cheer must therefore evaluate
+    // overkill with player_busted=true for BustBoth and zero overkill_excess.
+    Rig rig;
+    rig.progress->set_coin(5);
+    rig.ctx().active_fam_rule_id = 0;
+    rig.ctx().has_miser_soul = false;
+    rig.ctx().player_intoxication = 8;
+    rig.ctx().player_alcohol_max = 14;
+    rig.ctx().fam_intoxication = 8;
+    rig.ctx().fam_alcohol_max = 6;
+    rig.ctx().player_drink_id = 40;
+    rig.ctx().fam_drink_id = 40;
+    rig.enter(StateIndex::Cheer);
+    const SessionContext& ctx = rig.ctx();
+    DG_CHECK(ctx.last_player_busted);
+    DG_CHECK(ctx.last_fam_busted);
+    DG_CHECK_EQ(ctx.last_bust_outcome, std::string("BustBoth"));
+    DG_CHECK_EQ(ctx.overkill_excess, 0);
+    DG_CHECK_EQ(ctx.battle_alcohol_score, 34);
+    DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                       "player=17/14 fam=17/6 excess=11 margin=10 overkill=false "
+                       "alcohol_score=34"));
+    DG_CHECK(trace_has(ctx, "victory_coin", "BustBoth",
+                       "base=68 coins=68 resolved=true unresolved="));
+    DG_CHECK(trace_has(ctx, "add_coin", "BustBoth", "amount=68 coin=5->73"));
+    DG_CHECK(trace_has(ctx, "script_command", "BustBoth",
+                       "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin"));
+    DG_CHECK(trace_has(ctx, "script_command", "BustBoth", "HideCoinUI"));
+    DG_CHECK(trace_has(ctx, "restart_main_game", "BustBoth",
+                       "RestartMainGame 0x144df5ed0"));
+    DG_CHECK_EQ(rig.progress->coin(), 73);
+    DG_CHECK_EQ(ctx.last_coin_delta, 68);
+    // Control: the same Fam excess 11 with a NOT-busted player in BustBartender
+    // still earns the bonus: 2*(1+17) + 5*11 = 91 (base), coins=91.
+    Rig control;
+    control.progress->set_coin(5);
+    control.ctx().active_fam_rule_id = 0;
+    control.ctx().has_miser_soul = false;
+    control.ctx().player_intoxication = 0;
+    control.ctx().player_alcohol_max = 14;
+    control.ctx().fam_intoxication = 8;
+    control.ctx().fam_alcohol_max = 6;
+    control.ctx().player_drink_id = 10;
+    control.ctx().fam_drink_id = 40;
+    control.enter(StateIndex::Cheer);
+    const SessionContext& cctx = control.ctx();
+    DG_CHECK(!cctx.last_player_busted);
+    DG_CHECK(cctx.last_fam_busted);
+    DG_CHECK_EQ(cctx.overkill_excess, 11);
+    DG_CHECK_EQ(cctx.battle_alcohol_score, 18);
+    DG_CHECK(trace_has(cctx, "victory_coin", "BustBartender",
+                       "base=91 coins=91 resolved=true"));
+    DG_CHECK(trace_has(cctx, "add_coin", "BustBartender", "amount=91 coin=5->96"));
+    DG_CHECK_EQ(control.progress->coin(), 96);
 }
 
 DG_TEST(p86_recovered_victory_coin_default_in_session) {
