@@ -1,0 +1,108 @@
+{
+  "task": "tam13",
+  "helper": "agent-11",
+  "il_dll_sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "compile_command": "python -X utf8 C:\\taming\\tools\\compile_real.py --src C:\\taming\\trial_batch --log C:\\taming\\logs\\batch_trial.log --json C:\\taming\\logs\\batch_trial.json --csc \"C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll\"",
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 12245,
+    "files_with_errors": 118,
+    "files_zero_error": 270,
+    "files_zero_error_zero_markers": 249
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 12096,
+    "files_with_errors": 108,
+    "files_zero_error": 280,
+    "files_zero_error_zero_markers": 259
+  },
+  "files": [
+    {
+      "file": "LockerMiniGame/ArinFaceScript.cs",
+      "baseline_errors": 26,
+      "baseline_markers": 30,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "16f5ecae84c57571cb580fefd42ce38610a2dcaa2e7430ad83074ef63c5a9f3f"
+    },
+    {
+      "file": "MassageActionTable.cs",
+      "baseline_errors": 21,
+      "baseline_markers": 30,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "6a9685a203ffb82b637dce35b4f3181f3104277de5c2f4320d2f84b22c1a0797"
+    },
+    {
+      "file": "WRMY/Lobby/ArinChat.cs",
+      "baseline_errors": 22,
+      "baseline_markers": 25,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "8baeac183dd934913c24a63f7eeb3665625457a2162111ba168fdeb81265e2e1"
+    },
+    {
+      "file": "LineFormat.cs",
+      "baseline_errors": 21,
+      "baseline_markers": 37,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "ed4856cf835d9d1d1d7065821e804978c90e552e0da74f496470da15c31919b2"
+    },
+    {
+      "file": "WRMY/Lobby/LaundryBasketTalk.cs",
+      "baseline_errors": 29,
+      "baseline_markers": 31,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "8918a265e030846e65301fa9448fb69b92e16082f09ddf14eb11c8cb54bac80c"
+    },
+    {
+      "file": "TMPro/Examples/Benchmark04.cs",
+      "baseline_errors": 6,
+      "baseline_markers": 12,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "96d9f490089182fb30d5e4f01d7326524c582d790417b4e86184afd196d29ce9"
+    },
+    {
+      "file": "TMPro/Examples/TMP_UiFrameRateCounter.cs",
+      "baseline_errors": 1,
+      "baseline_markers": 10,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "854e4d32a612a64b1241b3def829a521be0a58e9ae8362f1eaff74b34857d856"
+    },
+    {
+      "file": "WRMY/Lobby/MapHitArea.cs",
+      "baseline_errors": 10,
+      "baseline_markers": 31,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "02e9085363409ca0de667d48b2a1a29aad0d96bff700a39b67340fbe7cd1f2c9"
+    },
+    {
+      "file": "SoundManager.cs",
+      "baseline_errors": 2,
+      "baseline_markers": 18,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "1f50009ff39079f8928a91f8857dd51df9da97e0efbd8915d8deae76a7258c8d"
+    },
+    {
+      "file": "Reception/Controllers/StrainResolver.cs",
+      "baseline_errors": 11,
+      "baseline_markers": 38,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "00b5ab430b365cb0e206391a7234af11941f999c812cb4fc0af30ff68222ef79"
+    }
+  ],
+  "regressions": [],
+  "other_files_regressed": 0
+}

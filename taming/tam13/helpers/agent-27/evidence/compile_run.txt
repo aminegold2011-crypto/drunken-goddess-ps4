@@ -1,0 +1,59 @@
+tam13 helper agent-27 - full-tree compile evidence (ActionListPanel.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 -> C:\taming\il\out\ActionListPanel.il (236,364 B)
+  C# decompile -> C:\taming\out\alp_ilspy.cs (115,093 B)
+Scene reference: MassageRoom.unity MonoBehaviour &1316 serialized ActionListPanel fields (host-only)
+
+Candidate file:
+  C:\taming\cand\ActionListPanel.cs
+  17,869 bytes, 537 lines
+  SHA-256 8F6B3B53AE480F663C70C3F808DB5A64736769B129337157F6ED50CF2EEA2A49
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  HYPOTHESIS comment labels: 16
+  No unsafe, no Cpp2ILInjected, no placeholders.
+
+Tree construction:
+  C:\taming\merged = C:\taming\combined (raw388 + tam02 overrides + tam02 wip_partial)
+    + agent-38/tam09 (2 files) + agent-9/tam10 (12 files) + agent-18/tam11 (10 files)
+  C:\taming\merged calibrated baseline (--src C:\taming\merged):
+    {"rc": 1, "sources": 388, "refs": 167, "errors": 12245, "files_with_errors": 118,
+     "files_zero_error": 270, "files_zero_error_zero_markers": 249}
+    ActionListPanel.cs: 329 errors / 534 markers
+  C:\taming\cand = copy of C:\taming\merged with only C:\taming\cand\ActionListPanel.cs replaced
+    by the clean candidate; all other 387 sources byte-identical to merged.
+
+Command (after candidate):
+python C:\taming\tools\compile_real.py --src C:\taming\cand --log C:\taming\out\cand.log --json C:\taming\out\cand.json --out-dll C:\taming\out\cand.dll
+
+Harness output:
+{"rc": 1, "sources": 388, "refs": 167, "errors": 11916, "files_with_errors": 117, "files_zero_error": 271, "files_zero_error_zero_markers": 250}
+top codes: [('CS0030', 6714), ('CS1061', 1289), ('CS0019', 1282), ('CS0266', 794), ('CS0037', 689), ('CS0029', 299), ('CS1503', 275), ('CS0023', 217), ('CS1510', 72), ('CS1950', 43), ('CS1678', 28), ('CS0165', 27)]
+
+Per-file check (after errors / after markers, baseline errors / baseline markers):
+ActionListPanel.cs                       0 / 0   (baseline 329 / 534)
+
+Compiler diagnostics mentioning ActionListPanel.cs in C:\taming\out\cand.log: 0 lines.
+
+Totals:
+baseline: 12245 errors / 118 files_with_errors / 270 files_zero_error / 249 files_zero_error_zero_markers
+after:    11916 errors / 117 files_with_errors / 271 files_zero_error / 250 files_zero_error_zero_markers
+delta:    -329 errors / -1 files_with_errors / +1 files_zero_error / +1 files_zero_error_zero_markers
+
+Regression diff vs baseline_merged.json (all 388 files, per_file_errors and per_file_markers):
+error regressions: []
+marker regressions: []
+error decreases: [('ActionListPanel.cs', 329, 0)]
+marker decreases: [('ActionListPanel.cs', 534, 0)]
+
+Independent marker scan of taming/overrides/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs
+and taming/tam13/helpers/agent-27/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs:
+0 occurrences of //IL_, NoteDecompilerIssue, Method not found @ in both copies.
+
+Full evidence JSON committed alongside this file:
+  evidence/baseline_merged.json  (full per-file error/marker maps for the 388-file merged baseline)
+  evidence/after_actionlistpanel.json (full per-file error/marker maps for the candidate tree)
+  evidence/manifest.json (hashes, counts, recovered-IL inventory, HYPOTHESIS list)
+Full csc log (~2 MB) stayed host-local at C:\taming\out\cand.log and was not committed.

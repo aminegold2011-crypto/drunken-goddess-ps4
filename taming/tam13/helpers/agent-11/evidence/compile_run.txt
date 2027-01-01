@@ -1,0 +1,38 @@
+tam13 helper agent-11 - full-tree compile evidence
+
+IL source: C:\taming\il\Assembly-CSharp.dll
+IL SHA-256: 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+
+Trial tree: C:\taming\trial_batch (copy of calibrated merged tree with the 10 overrides
+under Assets/Scripts/Assembly-CSharp/ swapped in; baseline C:\taming\logs\merged.json)
+
+Command:
+python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\trial_batch --log C:\taming\logs\batch_trial.log --json C:\taming\logs\batch_trial.json --csc "C:\Program Files\dotnet\sdk\9.0.321\Roslyn\bincore\csc.dll"
+
+Harness output:
+{"rc": 1, "sources": 388, "refs": 167, "errors": 12096, "files_with_errors": 108, "files_zero_error": 280, "files_zero_error_zero_markers": 259}
+top codes: [('CS0030', 6908), ('CS1061', 1286), ('CS0019', 1258), ('CS0266', 785), ('CS0037', 711), ('CS0029', 315), ('CS1503', 275), ('CS0023', 210), ('CS1510', 70), ('CS1950', 43), ('CS0165', 27), ('CS1678', 26)]
+
+Per-file check from batch_trial.json (after errors / after markers, baseline errors / baseline markers):
+LockerMiniGame/ArinFaceScript.cs        0 / 0   (baseline 26 / 30)
+MassageActionTable.cs                   0 / 0   (baseline 21 / 30)
+WRMY/Lobby/ArinChat.cs                  0 / 0   (baseline 22 / 25)
+LineFormat.cs                           0 / 0   (baseline 21 / 37)
+WRMY/Lobby/LaundryBasketTalk.cs         0 / 0   (baseline 29 / 31)
+TMPro/Examples/Benchmark04.cs           0 / 0   (baseline 6 / 12)
+TMPro/Examples/TMP_UiFrameRateCounter.cs 0 / 0  (baseline 1 / 10)
+WRMY/Lobby/MapHitArea.cs                0 / 0   (baseline 10 / 31)
+SoundManager.cs                         0 / 0   (baseline 2 / 18)
+Reception/Controllers/StrainResolver.cs 0 / 0   (baseline 11 / 38)
+
+Independent marker scan of the 10 files copied into this helper directory
+(pattern: //IL_, NoteDecompilerIssue, "Method not found @"):
+0 matching files.
+
+Regression diff vs C:\taming\logs\merged.json (per_file_errors and per_file_markers):
+regressions [] 0
+
+Totals:
+baseline: 12245 errors / 118 files_with_errors / 270 files_zero_error / 249 files_zero_error_zero_markers
+after:    12096 errors / 108 files_with_errors / 280 files_zero_error / 259 files_zero_error_zero_markers
+delta:    -149 errors / -10 files_with_errors / +10 files_zero_error / +10 files_zero_error_zero_markers

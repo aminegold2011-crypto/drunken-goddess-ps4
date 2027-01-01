@@ -1,0 +1,413 @@
+{
+ "schema": "tam13-override-manifest/2",
+ "task": "tam13",
+ "branch": "agent-59/tam13",
+ "base_branch": "main",
+ "baseline_tree": "raw388 + parse fixtures + --baseline overrides (both trees), 388 sources",
+ "overrides": [
+  {
+   "path": "ActionListPanel.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ActionListPanel.cs",
+   "sha256": "f7b5e2155ec176129fd3e2a8f3fcc904f5591b5938345b4eb67590087a4d3f12",
+   "bytes": 18410,
+   "before_errors": 336,
+   "after_errors": 0,
+   "before_markers": 534,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-27 (helper branch agent-27/help-tam13 @08db98c2ff01a4d5ca8b7c73d91df7f9e180f444)",
+   "owner_adaptation": "owner adaptation: 2 direct reads/writes of private ButtonHoverScale.selectable replaced with public SetSelectable(...) calls (same semantics; canonical tam12 baseline keeps raw private field where helper's legacy tam02-wip baseline was public)"
+  },
+  {
+   "path": "Hstatus2Manager.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+   "sha256": "7e88009b2836b56f504b7d234014c0a7ded07ce5e20dac33f5e1b7c5de6ae5c4",
+   "bytes": 9972,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 4,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "LanguageDefault.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LanguageDefault.cs",
+   "sha256": "3057c7c11f15f8ceebeaa7bb70e78f8f7f85bdd6f16ae2ab21afb84d6bfc221c",
+   "bytes": 622,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 1,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "LanguageSetting.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LanguageSetting.cs",
+   "sha256": "07c3b96b94f0abb0e339b7adc324a61011f7c140f929f5d1fb5ae6b972bbb57d",
+   "bytes": 287,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 1,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "LineFormat.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LineFormat.cs",
+   "sha256": "ed4856cf835d9d1d1d7065821e804978c90e552e0da74f496470da15c31919b2",
+   "bytes": 3623,
+   "before_errors": 34,
+   "after_errors": 0,
+   "before_markers": 37,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)"
+  },
+  {
+   "path": "LockerMiniGame/SkillPathSet.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs",
+   "sha256": "4ba5f5790f35489a68b66a494c2e4f788994ce42e1621d3556eea954b319497c",
+   "bytes": 398,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 2,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "MassageActionTable.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MassageActionTable.cs",
+   "sha256": "6a9685a203ffb82b637dce35b4f3181f3104277de5c2f4320d2f84b22c1a0797",
+   "bytes": 5807,
+   "before_errors": 21,
+   "after_errors": 0,
+   "before_markers": 30,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)"
+  },
+  {
+   "path": "MeasureManager.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MeasureManager.cs",
+   "sha256": "fa28714ff0de0cfe491c648e7a07e89cc3a35cf1ffaef5ff5ae78cc84b4605d8",
+   "bytes": 6216,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 10,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "Reception/Controllers/DanaBikuBlink.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaBikuBlink.cs",
+   "sha256": "8bc689ed6dc2c1d7796bc8ec0dc9c4ad34a1e57054e48d282a39c6b0adc888f0",
+   "bytes": 2117,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 2,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "Reception/Controllers/PoseOutfitMapper.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/PoseOutfitMapper.cs",
+   "sha256": "d6a06e0fafb8f226b81d556071df4018c506d5b0d98a67aa57a601d400333394",
+   "bytes": 692,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 1,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "Reception/Controllers/SfxManager.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/SfxManager.cs",
+   "sha256": "03db08a1c07ff932b170b314ad71dc041fbf6e70ead6fe78d7cdec9310410e82",
+   "bytes": 1501,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 1,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "Reception/Controllers/StrainResolver.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/StrainResolver.cs",
+   "sha256": "00b5ab430b365cb0e206391a7234af11941f999c812cb4fc0af30ff68222ef79",
+   "bytes": 2441,
+   "before_errors": 11,
+   "after_errors": 0,
+   "before_markers": 38,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)"
+  },
+  {
+   "path": "Reception/Data/MenuDefinition.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/MenuDefinition.cs",
+   "sha256": "26b29ece5b33871569e4429968c0655d816d441e3e5b5b98bebff7c85855318e",
+   "bytes": 525,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 2,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "Reception/UI/FirstVisitGuideUI.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/FirstVisitGuideUI.cs",
+   "sha256": "0913e9c8c4cc2ecf3b56025b7f4a2c165bf544c975d938f611bdafd4f1426bd5",
+   "bytes": 3254,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 6,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "SoundManager.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/SoundManager.cs",
+   "sha256": "1f50009ff39079f8928a91f8857dd51df9da97e0efbd8915d8deae76a7258c8d",
+   "bytes": 4028,
+   "before_errors": 2,
+   "after_errors": 0,
+   "before_markers": 18,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)"
+  },
+  {
+   "path": "TMPro/Examples/Benchmark04.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/Benchmark04.cs",
+   "sha256": "96d9f490089182fb30d5e4f01d7326524c582d790417b4e86184afd196d29ce9",
+   "bytes": 2805,
+   "before_errors": 6,
+   "after_errors": 0,
+   "before_markers": 12,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)"
+  },
+  {
+   "path": "TMPro/Examples/SimpleScript.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/SimpleScript.cs",
+   "sha256": "8297d73db2fb16e46553e1c072d04c444ca7cb821451184d26c78b2e6097b287",
+   "bytes": 1105,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 3,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "TMPro/Examples/TMP_UiFrameRateCounter.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/TMPro/Examples/TMP_UiFrameRateCounter.cs",
+   "sha256": "854e4d32a612a64b1241b3def829a521be0a58e9ae8362f1eaff74b34857d856",
+   "bytes": 5772,
+   "before_errors": 1,
+   "after_errors": 0,
+   "before_markers": 10,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)"
+  },
+  {
+   "path": "WRMY/GameVersion.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/GameVersion.cs",
+   "sha256": "4aeedaabb1290f88cdb298103bafb9dc4fe6a091bf319e73a6fe278e167ccb5c",
+   "bytes": 508,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 1,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "WRMY/Lobby/ArinChat.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ArinChat.cs",
+   "sha256": "8baeac183dd934913c24a63f7eeb3665625457a2162111ba168fdeb81265e2e1",
+   "bytes": 6712,
+   "before_errors": 22,
+   "after_errors": 0,
+   "before_markers": 25,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)"
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageBox.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageBox.cs",
+   "sha256": "051b9f83a1720f3980b951e4292afc34e680aea92b0a1e740d9673278a11dfd1",
+   "bytes": 5391,
+   "before_errors": 59,
+   "after_errors": 0,
+   "before_markers": 88,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageCast.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs",
+   "sha256": "3f9ac8ccbb3d7fb662f0186af187d04a763e52fb7b420a107c9b22fd07f7f3d7",
+   "bytes": 452,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 3,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageSettings.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs",
+   "sha256": "c4e632231a3211df63bc0401b7a3fddd9b77466f91c53e8df672885f927ad8e3",
+   "bytes": 445,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 2,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "WRMY/Lobby/ChatState.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs",
+   "sha256": "9a9d4484e11f38c7c6d886063119c64be7149f0e1f1174a03e39b9be4a48ef6a",
+   "bytes": 477,
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 4,
+   "after_markers": 0,
+   "status": "il_reconstructed",
+   "contributor": "agent-59 (owner)"
+  },
+  {
+   "path": "WRMY/Lobby/LaundryBasketTalk.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/LaundryBasketTalk.cs",
+   "sha256": "143e97dee4bb4b6740ce7aa5c8cd162cf2aecb72f0f995b942f3e61d6f122b60",
+   "bytes": 6663,
+   "before_errors": 33,
+   "after_errors": 0,
+   "before_markers": 31,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)",
+   "owner_adaptation": "owner adaptation: 2 reads of private DialogueManager.isDialogue replaced with public IsOpen property (same semantics; canonical baseline private)"
+  },
+  {
+   "path": "WRMY/Lobby/MapHitArea.cs",
+   "override_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MapHitArea.cs",
+   "sha256": "02e9085363409ca0de667d48b2a1a29aad0d96bff700a39b67340fbe7cd1f2c9",
+   "bytes": 2468,
+   "before_errors": 10,
+   "after_errors": 0,
+   "before_markers": 31,
+   "after_markers": 0,
+   "status": "il_reconstructed_with_hypothesis",
+   "contributor": "agent-11 (helper branch agent-11/help-tam13 @8327f792396889b3cd7b0a50f4c987824e87f7b4)"
+  }
+ ],
+ "override_count": 26,
+ "clean_override_count": 26,
+ "hypothesis_override_count": 13,
+ "contributor_counts": {
+  "agent-59": 16,
+  "agent-11": 9,
+  "agent-27": 1
+ },
+ "helper_contributions": {
+  "agent-11": {
+   "branch": "agent-11/help-tam13",
+   "commit": "8327f792396889b3cd7b0a50f4c987824e87f7b4",
+   "integrated_files": [
+    "LineFormat.cs",
+    "MassageActionTable.cs",
+    "Reception/Controllers/StrainResolver.cs",
+    "SoundManager.cs",
+    "TMPro/Examples/Benchmark04.cs",
+    "TMPro/Examples/TMP_UiFrameRateCounter.cs",
+    "WRMY/Lobby/ArinChat.cs",
+    "WRMY/Lobby/LaundryBasketTalk.cs",
+    "WRMY/Lobby/MapHitArea.cs"
+   ],
+   "not_integrated": {
+    "LockerMiniGame/ArinFaceScript.cs": "helper file compiles to 0/0 only on the legacy tam02-wip_partial baseline where ArinStandingLook.Child/Show were publicized; on the canonical tam12 merged baseline ArinStandingLook.Child/Show are private and the file gives 4 x CS0122. Kept out of taming/overrides (helper copy remains at taming/tam13/helpers/agent-11/ and on the helper branch). Next step: recover ArinStandingLook.cs (or use its public SetFace) before promoting ArinFaceScript.cs."
+   },
+   "owner_adaptations": [
+    "ActionListPanel: helper file + 2 x ButtonHoverScale.selectable -> SetSelectable(...) public API",
+    "LaundryBasketTalk: 2 x DialogueManager.isDialogue -> IsOpen public property"
+   ]
+  },
+  "agent-27": {
+   "branch": "agent-27/help-tam13",
+   "commit": "08db98c2ff01a4d5ca8b7c73d91df7f9e180f444",
+   "integrated_files": [
+    "ActionListPanel.cs"
+   ],
+   "owner_adaptations": [
+    "ActionListPanel: 2 x ButtonHoverScale.selectable -> SetSelectable(...) public API"
+   ]
+  }
+ },
+ "totals": {
+  "before": {
+   "errors": 13389,
+   "files_with_errors": 122,
+   "files_zero_error_zero_markers": 249,
+   "markers_total": 24393
+  },
+  "after": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error_zero_markers": 275,
+   "markers_total": 23496
+  },
+  "delta": {
+   "errors": -540,
+   "files_with_errors": -11,
+   "files_zero_error": 11,
+   "files_zero_error_zero_markers": 26,
+   "markers": -897,
+   "hard_markers": 0
+  },
+  "conservation": {
+   "total_error_delta": -540,
+   "sum_target_error_delta": -535,
+   "sum_non_target_error_delta": -5,
+   "error_delta_conserved": true,
+   "total_marker_delta": -897,
+   "sum_target_marker_delta": -897,
+   "sum_non_target_marker_delta": 0,
+   "marker_delta_conserved": true,
+   "total_hard_marker_delta": 0,
+   "sum_target_hard_marker_delta": 0,
+   "sum_non_target_hard_marker_delta": 0,
+   "hard_marker_delta_conserved": true,
+   "zero_regressions": true,
+   "zero_marker_regressions": true,
+   "zero_hard_marker_regressions": true,
+   "all_deltas_conserved_with_0_regressions": true
+  },
+  "non_target_error_improvements": [
+   {
+    "path": "MassageTutorial.cs",
+    "before_errors": 425,
+    "after_errors": 420,
+    "delta": -5
+   }
+  ]
+ }
+}

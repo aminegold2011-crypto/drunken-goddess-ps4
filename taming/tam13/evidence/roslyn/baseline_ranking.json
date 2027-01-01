@@ -1,0 +1,426 @@
+{
+ "schema": "tam13-baseline-ranking/1",
+ "baseline": {
+  "sources": 388,
+  "refs": 271,
+  "errors": 13389,
+  "files_with_errors": 122,
+  "markers_total": 24393,
+  "files_zero_error_zero_markers": 249
+ },
+ "top_errors": [
+  {
+   "path": "DemoShowcase.cs",
+   "errors": 593,
+   "markers": 679
+  },
+  {
+   "path": "LockerMiniGame/ChangingRoomManager.cs",
+   "errors": 456,
+   "markers": 825
+  },
+  {
+   "path": "MassageTutorial.cs",
+   "errors": 425,
+   "markers": 639
+  },
+  {
+   "path": "FacePartTransitions.cs",
+   "errors": 423,
+   "markers": 446
+  },
+  {
+   "path": "Reception/Controllers/CommandExecutor.cs",
+   "errors": 422,
+   "markers": 1476
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDetailPage.cs",
+   "errors": 403,
+   "markers": 717
+  },
+  {
+   "path": "ArinRequest.cs",
+   "errors": 387,
+   "markers": 873
+  },
+  {
+   "path": "ActionListPanel.cs",
+   "errors": 336,
+   "markers": 534
+  },
+  {
+   "path": "WRMY/Lobby/OpeningStageScript.cs",
+   "errors": 302,
+   "markers": 627
+  },
+  {
+   "path": "Reception/Controllers/ExpressionResolver.cs",
+   "errors": 288,
+   "markers": 543
+  },
+  {
+   "path": "WRMY/Opening/PlayerNameEntry.cs",
+   "errors": 272,
+   "markers": 393
+  },
+  {
+   "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "errors": 269,
+   "markers": 395
+  },
+  {
+   "path": "TooltipPanel.cs",
+   "errors": 248,
+   "markers": 440
+  },
+  {
+   "path": "SleepCutController.cs",
+   "errors": 248,
+   "markers": 391
+  },
+  {
+   "path": "VoiceReferenceReel.cs",
+   "errors": 230,
+   "markers": 310
+  },
+  {
+   "path": "LockerMiniGame/LockerGameManager.cs",
+   "errors": 217,
+   "markers": 536
+  },
+  {
+   "path": "ResultPanel.cs",
+   "errors": 216,
+   "markers": 338
+  },
+  {
+   "path": "WRMY/Lobby/HStatusPage.cs",
+   "errors": 212,
+   "markers": 412
+  },
+  {
+   "path": "WRMY/Lobby/TimeSlotCard.cs",
+   "errors": 203,
+   "markers": 311
+  },
+  {
+   "path": "ArinMood.cs",
+   "errors": 184,
+   "markers": 361
+  },
+  {
+   "path": "WRMY/Lobby/ProfileArinLook.cs",
+   "errors": 182,
+   "markers": 302
+  },
+  {
+   "path": "S1Massage.cs",
+   "errors": 181,
+   "markers": 202
+  },
+  {
+   "path": "WRMY/Lobby/ChoiceOverlay.cs",
+   "errors": 178,
+   "markers": 345
+  },
+  {
+   "path": "DialogueManager.cs",
+   "errors": 165,
+   "markers": 247
+  },
+  {
+   "path": "WRMY/Opening/OpeningCuts.cs",
+   "errors": 164,
+   "markers": 379
+  },
+  {
+   "path": "WRMY/Legal/CreditsMenu.cs",
+   "errors": 160,
+   "markers": 270
+  },
+  {
+   "path": "RageReaction.cs",
+   "errors": 159,
+   "markers": 278
+  },
+  {
+   "path": "WRMY/Lobby/FertilityPage.cs",
+   "errors": 158,
+   "markers": 282
+  },
+  {
+   "path": "PlaybackSpeedButton.cs",
+   "errors": 154,
+   "markers": 241
+  },
+  {
+   "path": "WRMY/Lobby/SecretCodeWindow.cs",
+   "errors": 152,
+   "markers": 220
+  },
+  {
+   "path": "Reception/Controllers/GuestController.cs",
+   "errors": 150,
+   "markers": 271
+  },
+  {
+   "path": "BodyPoseController.cs",
+   "errors": 150,
+   "markers": 177
+  },
+  {
+   "path": "SelfActions.cs",
+   "errors": 149,
+   "markers": 363
+  },
+  {
+   "path": "FaceController.cs",
+   "errors": 147,
+   "markers": 185
+  },
+  {
+   "path": "SRouteMassage.cs",
+   "errors": 140,
+   "markers": 253
+  },
+  {
+   "path": "WRMY/Lobby/LobbyToast.cs",
+   "errors": 137,
+   "markers": 267
+  },
+  {
+   "path": "WRMY/Lobby/SensitivityPage.cs",
+   "errors": 134,
+   "markers": 250
+  },
+  {
+   "path": "MassageEnding.cs",
+   "errors": 131,
+   "markers": 255
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDatabasePage.cs",
+   "errors": 131,
+   "markers": 243
+  },
+  {
+   "path": "WRMY/Lobby/XwitterFeed.cs",
+   "errors": 131,
+   "markers": 162
+  }
+ ],
+ "zero_error_marker_only": [
+  {
+   "path": "Reception/Data/TouchPoseTable.cs",
+   "markers": 17
+  },
+  {
+   "path": "MeasureManager.cs",
+   "markers": 10
+  },
+  {
+   "path": "Reception/Data/TouchEffectTable.cs",
+   "markers": 8
+  },
+  {
+   "path": "Reception/UI/FirstVisitGuideUI.cs",
+   "markers": 6
+  },
+  {
+   "path": "Reception/Data/TouchPermissionTable.cs",
+   "markers": 5
+  },
+  {
+   "path": "Hstatus2Manager.cs",
+   "markers": 4
+  },
+  {
+   "path": "WRMY/Lobby/ChatState.cs",
+   "markers": 4
+  },
+  {
+   "path": "TMPro/Examples/SimpleScript.cs",
+   "markers": 3
+  },
+  {
+   "path": "TMPro/TMP_PhoneNumberValidator.cs",
+   "markers": 3
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageCast.cs",
+   "markers": 3
+  },
+  {
+   "path": "LockerMiniGame/SkillPathSet.cs",
+   "markers": 2
+  },
+  {
+   "path": "PCManager.cs",
+   "markers": 2
+  },
+  {
+   "path": "Reception/Controllers/DanaBikuBlink.cs",
+   "markers": 2
+  },
+  {
+   "path": "Reception/Data/MenuDefinition.cs",
+   "markers": 2
+  },
+  {
+   "path": "WRMY/Lobby/ChatStageSettings.cs",
+   "markers": 2
+  },
+  {
+   "path": "Cpp2ILInjected/Cpp2ILHelpers.cs",
+   "markers": 1
+  },
+  {
+   "path": "LanguageDefault.cs",
+   "markers": 1
+  },
+  {
+   "path": "LanguageSetting.cs",
+   "markers": 1
+  },
+  {
+   "path": "Reception/Controllers/PoseOutfitMapper.cs",
+   "markers": 1
+  },
+  {
+   "path": "Reception/Controllers/SfxManager.cs",
+   "markers": 1
+  },
+  {
+   "path": "WRMY/GameVersion.cs",
+   "markers": 1
+  }
+ ],
+ "after_top_errors": [
+  {
+   "path": "DemoShowcase.cs",
+   "errors": 593,
+   "markers": 679
+  },
+  {
+   "path": "LockerMiniGame/ChangingRoomManager.cs",
+   "errors": 456,
+   "markers": 825
+  },
+  {
+   "path": "FacePartTransitions.cs",
+   "errors": 423,
+   "markers": 446
+  },
+  {
+   "path": "Reception/Controllers/CommandExecutor.cs",
+   "errors": 422,
+   "markers": 1476
+  },
+  {
+   "path": "MassageTutorial.cs",
+   "errors": 420,
+   "markers": 639
+  },
+  {
+   "path": "WRMY/Lobby/MeasureDetailPage.cs",
+   "errors": 403,
+   "markers": 717
+  },
+  {
+   "path": "ArinRequest.cs",
+   "errors": 387,
+   "markers": 873
+  },
+  {
+   "path": "WRMY/Lobby/OpeningStageScript.cs",
+   "errors": 302,
+   "markers": 627
+  },
+  {
+   "path": "Reception/Controllers/ExpressionResolver.cs",
+   "errors": 288,
+   "markers": 543
+  },
+  {
+   "path": "WRMY/Opening/PlayerNameEntry.cs",
+   "errors": 272,
+   "markers": 393
+  },
+  {
+   "path": "WRMY/Legal/BuyFullVersionMenu.cs",
+   "errors": 269,
+   "markers": 395
+  },
+  {
+   "path": "SleepCutController.cs",
+   "errors": 248,
+   "markers": 391
+  },
+  {
+   "path": "TooltipPanel.cs",
+   "errors": 248,
+   "markers": 440
+  },
+  {
+   "path": "VoiceReferenceReel.cs",
+   "errors": 230,
+   "markers": 310
+  },
+  {
+   "path": "LockerMiniGame/LockerGameManager.cs",
+   "errors": 217,
+   "markers": 536
+  },
+  {
+   "path": "ResultPanel.cs",
+   "errors": 216,
+   "markers": 338
+  },
+  {
+   "path": "WRMY/Lobby/HStatusPage.cs",
+   "errors": 212,
+   "markers": 412
+  },
+  {
+   "path": "WRMY/Lobby/TimeSlotCard.cs",
+   "errors": 203,
+   "markers": 311
+  },
+  {
+   "path": "ArinMood.cs",
+   "errors": 184,
+   "markers": 361
+  },
+  {
+   "path": "WRMY/Lobby/ProfileArinLook.cs",
+   "errors": 182,
+   "markers": 302
+  },
+  {
+   "path": "S1Massage.cs",
+   "errors": 181,
+   "markers": 202
+  },
+  {
+   "path": "WRMY/Lobby/ChoiceOverlay.cs",
+   "errors": 178,
+   "markers": 345
+  },
+  {
+   "path": "DialogueManager.cs",
+   "errors": 165,
+   "markers": 247
+  },
+  {
+   "path": "WRMY/Opening/OpeningCuts.cs",
+   "errors": 164,
+   "markers": 379
+  },
+  {
+   "path": "WRMY/Legal/CreditsMenu.cs",
+   "errors": 160,
+   "markers": 270
+  }
+ ]
+}

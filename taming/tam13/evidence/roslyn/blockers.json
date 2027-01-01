@@ -1,0 +1,147 @@
+{
+ "schema": "tam13-blockers/2",
+ "note": "Clusters left without a clean override; raw/baseline files unchanged (after == before except MassageTutorial.cs -5 cascade from the ActionListPanel.cs override). Counts are from the fresh 388-source combined-tree Roslyn compile.",
+ "priority_clusters": [
+  {
+   "path": "DemoShowcase.cs",
+   "before_errors": 593,
+   "after_errors": 593,
+   "before_markers": 679,
+   "after_markers": 679,
+   "status": "blocked_documented",
+   "reason": "Cpp2IL IL loss spread across many methods (unmanaged-memory loads, unresolved Method not found calls, indirect jumps/calls, invalid instructions). tam09 documented blocker JSONs/notes under taming/tam09/evidence/blockers and taming/tam09/notes; tam13 helpers a18 (DemoShowcase) and a27 (ArinRequest/MassageTutorial/ExpressionResolver; a27 delivered ActionListPanel only) pushed no override for these before delivery. No partial/wip file was promoted to taming/overrides.",
+   "tam09_blocker_reference": null
+  },
+  {
+   "path": "ArinRequest.cs",
+   "before_errors": 387,
+   "after_errors": 387,
+   "before_markers": 873,
+   "after_markers": 873,
+   "status": "blocked_documented",
+   "reason": "Cpp2IL IL loss spread across many methods (unmanaged-memory loads, unresolved Method not found calls, indirect jumps/calls, invalid instructions). tam09 documented blocker JSONs/notes under taming/tam09/evidence/blockers and taming/tam09/notes; tam13 helpers a18 (DemoShowcase) and a27 (ArinRequest/MassageTutorial/ExpressionResolver; a27 delivered ActionListPanel only) pushed no override for these before delivery. No partial/wip file was promoted to taming/overrides.",
+   "tam09_blocker_reference": "ArinRequest.cs"
+  },
+  {
+   "path": "MassageTutorial.cs",
+   "before_errors": 425,
+   "after_errors": 420,
+   "before_markers": 639,
+   "after_markers": 639,
+   "status": "blocked_documented",
+   "reason": "Cpp2IL IL loss spread across many methods (unmanaged-memory loads, unresolved Method not found calls, indirect jumps/calls, invalid instructions). tam09 documented blocker JSONs/notes under taming/tam09/evidence/blockers and taming/tam09/notes; tam13 helpers a18 (DemoShowcase) and a27 (ArinRequest/MassageTutorial/ExpressionResolver; a27 delivered ActionListPanel only) pushed no override for these before delivery. No partial/wip file was promoted to taming/overrides.",
+   "tam09_blocker_reference": "MassageTutorial.cs"
+  },
+  {
+   "path": "Reception/Controllers/ExpressionResolver.cs",
+   "before_errors": 288,
+   "after_errors": 288,
+   "before_markers": 543,
+   "after_markers": 543,
+   "status": "blocked_documented",
+   "reason": "Cpp2IL IL loss spread across many methods (unmanaged-memory loads, unresolved Method not found calls, indirect jumps/calls, invalid instructions). tam09 documented blocker JSONs/notes under taming/tam09/evidence/blockers and taming/tam09/notes; tam13 helpers a18 (DemoShowcase) and a27 (ArinRequest/MassageTutorial/ExpressionResolver; a27 delivered ActionListPanel only) pushed no override for these before delivery. No partial/wip file was promoted to taming/overrides.",
+   "tam09_blocker_reference": "Reception/Controllers/ExpressionResolver.cs"
+  }
+ ],
+ "marker_only_not_shipped": [
+  {
+   "path": "Reception/Data/TouchPoseTable.cs",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 17,
+   "after_markers": 17,
+   "status": "blocked_documented",
+   "reason": "17 markers: //IL_ type-mismatch comments, elided Object..ctor note, and 6 x unresolved @180552BE0 (Il2CppClass<Object> indirect calls) guarding large switch dispatch blocks in Get(); switch tables/calls not recoverable from the managed IL dump alone."
+  },
+  {
+   "path": "Reception/Data/TouchEffectTable.cs",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 8,
+   "after_markers": 8,
+   "status": "blocked_documented",
+   "reason": "8 markers: indirect jump / jump-table notes (+45260C/+4524A4/+452524) whose target table contents are not present in the managed IL dump; needs native libil2cpp/metadata recovery."
+  },
+  {
+   "path": "Reception/Data/TouchPermissionTable.cs",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 5,
+   "after_markers": 5,
+   "status": "blocked_documented",
+   "reason": "5 markers: indirect jump / jump-table notes; table entries not recoverable from the managed IL dump alone."
+  },
+  {
+   "path": "TMPro/TMP_PhoneNumberValidator.cs",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 3,
+   "after_markers": 3,
+   "status": "blocked_documented",
+   "reason": "3 markers: Validate() body lost (3 invalid jump targets); third-party TMP example, not game logic."
+  },
+  {
+   "path": "PCManager.cs",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 2,
+   "after_markers": 2,
+   "status": "blocked_documented",
+   "reason": "2 markers: unresolved Method not found @1804EC260 in UpdateIcons demo branch. Same address appears in EroUnlocks.IsUnlocked / FertilityCycle / HStatus.Level / FertilityIcon (returns object/bool placeholder); target method not yet identified."
+  },
+  {
+   "path": "Cpp2ILInjected/Cpp2ILHelpers.cs",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 1,
+   "after_markers": 1,
+   "status": "structural_exception",
+   "reason": "Declares NoteDecompilerIssue(string), so it always contains the marker substring by definition; not a game source file and cannot be made 0-marker without breaking raw388 compilation."
+  }
+ ],
+ "helper_work_not_integrated": [
+  {
+   "path": "LockerMiniGame/ArinFaceScript.cs",
+   "helper": "agent-11",
+   "helper_branch": "agent-11/help-tam13",
+   "helper_before_errors": 33,
+   "helper_before_markers": 30,
+   "status": "blocked_canonical_baseline_visibility",
+   "reason": "Agent-11's clean file targets the legacy tam02-wip_partial baseline where ArinStandingLook.Child/Show were publicized. On the canonical tam12 merged baseline those methods are private in raw ArinStandingLook.cs, so applying the helper file yields 4 x CS0122 (ArinFaceScript.cs lines 122-125). Not promoted to taming/overrides; helper original kept at taming/tam13/helpers/agent-11/."
+  }
+ ],
+ "out_of_scope_tam12_marker_files": [
+  {
+   "path": "ActionEntryButton.cs",
+   "before_errors": 124,
+   "after_errors": 124,
+   "before_markers": 187,
+   "after_markers": 187,
+   "owner": "tam12"
+  },
+  {
+   "path": "ArinNextPanel.cs",
+   "before_errors": 89,
+   "after_errors": 89,
+   "before_markers": 121,
+   "after_markers": 121,
+   "owner": "tam12"
+  },
+  {
+   "path": "Reception/Controllers/CommandExecutor.cs",
+   "before_errors": 422,
+   "after_errors": 422,
+   "before_markers": 1476,
+   "after_markers": 1476,
+   "owner": "tam12"
+  },
+  {
+   "path": "WRMY/Lobby/HStatusPage.cs",
+   "before_errors": 212,
+   "after_errors": 212,
+   "before_markers": 412,
+   "after_markers": 412,
+   "owner": "tam12"
+  }
+ ]
+}
