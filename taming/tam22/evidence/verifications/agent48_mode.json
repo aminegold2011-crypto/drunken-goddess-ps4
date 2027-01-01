@@ -1,0 +1,43 @@
+{
+ "name": "agent48_mode",
+ "targets": [
+  {
+   "path": "ModeRuleHint.cs",
+   "override_file": "incoming\\agent-48\\ModeRuleHint.cs",
+   "override_sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+   "baseline_file_sha256": "411199628de53b8f74ed41ab30328bedbcb6e322a1a8b035037fa6223ca4f96f",
+   "baseline_file_markers": 180,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 10306,
+   "before_errors": 105,
+   "after_errors": 0,
+   "before_markers": 180,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -105,
+   "markers_delta": -180
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12744,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23316,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}

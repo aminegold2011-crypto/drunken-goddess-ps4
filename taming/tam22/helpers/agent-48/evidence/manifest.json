@@ -1,0 +1,170 @@
+{
+ "task": "tam22",
+ "helper": "agent-48",
+ "role": "helper",
+ "branch": "agent-48/help-tam22",
+ "date_utc": "2027-01-01",
+ "slice": "ModeRuleHint.cs (full-file clean override; 105 -> 0 errors, 180 -> 0 active markers)",
+ "il_source": {
+  "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+  "bytes": 3726848,
+  "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "tools": [
+   "ilspycmd 11.3.0.10298 IL dump (C:\\dgps4-a48\\work\\tam22\\il\\ModeRuleHint.il, 100,318 B) and C# decompile (ModeRuleHint.cs.decompiled, 43,321 B)",
+   "Cpp2IL lifted per-method IL sorted by offset (work\\tam22\\il\\*_sorted.txt)",
+   "raw stripped source baseline_w3\\ModeRuleHint.cs for field/method signatures and TrimStart char constants"
+  ],
+  "methods": {
+   "Start": "0x7c550",
+   "Update": "0x7c604",
+   "OnDisable": "0x7c8f0",
+   "OnPointerEnter": "0x7c95c",
+   "OnPointerExit": "0x7cc24",
+   "RuleKey": "0x7cc98",
+   "SetIconAlpha": "0x7cd28",
+   "Build": "0x7cd90",
+   "Fill": "0x7dc38",
+   "NewText": "0x7e528",
+   ".ctor": "0x7e924"
+  }
+ },
+ "compiler": {
+  "harness": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+  "sources": 388,
+  "refs": 271,
+  "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12744,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23316,
+  "hard_markers_total": 0
+ },
+ "delta": {
+  "errors": -105,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -180,
+  "hard_markers": 0,
+  "target_errors": -105,
+  "target_markers": -180
+ },
+ "files": [
+  {
+   "file": "ModeRuleHint.cs",
+   "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs",
+   "helper_copy": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/ModeRuleHint.cs",
+   "bytes": 10306,
+   "lines": 314,
+   "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+   "baseline_errors": 105,
+   "baseline_markers": 180,
+   "after_errors": 0,
+   "after_markers": 0,
+   "active_marker_scan": 0,
+   "hard_marker_scan": 0,
+   "compiler_diagnostics_for_file": 0,
+   "hypothesis_labels": 10,
+   "no_cpp2il_markers": true
+  }
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "target_zero_errors": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true
+  },
+  "all_ok": true
+ },
+ "il_recovered": [
+  "Fields/signatures: panelWidth=600f, panelPivot, panelOffset, titleFontSize=26, fontSize=21, four Color fields, normalAlpha=0.6f, hoverAlpha=1f, hideFadeSeconds=0.25f, private panel/content/icon/group; implements IPointerEnterHandler/IPointerExitHandler",
+  ".ctor: panelWidth=600f; panelPivot=(0,1)*; panelOffset=(30,-30)*; titleFontSize=26; fontSize=21; panel/border/text/bullet Color = default(Color); normalAlpha=0.6f; hoverAlpha=1f; hideFadeSeconds=0.25f (*HYPOTHESIS from lifted 1.0f/30.0f/-30.0f constants)",
+  "Start: icon=GetComponent<Graphic>(); SetIconAlpha(normalAlpha); group=GetComponent<CanvasGroup>(); if (group==null) group=gameObject.AddComponent<CanvasGroup>()",
+  "Update: group==null return; hiding = RuleKey()==\"hint_rule_normal\" && ActionOrderManager.Instance != null && ActionOrderManager.Instance.IsRejectChanceShown; target= hiding?0:1; fadeSeconds=max(0.01f,hideFadeSeconds); delta=target-group.alpha; step=Time.unscaledDeltaTime/fadeSeconds; if step<|delta| alpha += sign(delta)*step else target; group.blocksRaycasts=!hiding; if hiding && panel!=null && panel.activeSelf { panel.SetActive(false); SetIconAlpha(normalAlpha); }",
+  "OnDisable: if panel!=null panel.SetActive(false); SetIconAlpha(normalAlpha)",
+  "OnPointerEnter: key=RuleKey(); if key==null return; if panel==null Build(); isNormal = key==\"hint_rule_normal\"; rect=(RectTransform)panel.transform; pivot=panelPivot with pivot.x=1-panelPivot.x when isNormal; rect.pivot=pivot; if !isNormal rect.anchoredPosition=panelOffset*; Fill(LanguageManager.GetText(key)); panel.SetActive(true); SetIconAlpha(hoverAlpha)",
+  "OnPointerExit: if panel!=null panel.SetActive(false)",
+  "RuleKey: SRouteMassage.IsOn -> \"hint_rule_sroute\"; MRouteMassage.IsOn -> \"hint_rule_mroute\"; else \"hint_rule_normal\"",
+  "SetIconAlpha: if icon!=null { Color c=icon.color; c.a=alpha*; icon.color=c; }",
+  "Build: GameObject(\"RuleHintPanel\", RectTransform, Image) parented to transform; anchors/pivot/anchoredPosition zero; sizeDelta=(panelWidth,0)*; RoundedSprite.Apply(Image,14,false); borderColor; raycastTarget=false; Canvas overrideSorting=true sortingOrder=90; child \"Inner\" (RectTransform, Image, LayoutElement) parented to panelRect; anchors/offsets zero; ignoreLayout=true; RoundedSprite.Apply(innerImage,11,false); panelColor; raycastTarget=false; VerticalLayoutGroup padding=RectOffset(26,26,18,18)* spacing=8 childControlHeight/Width=true childForceExpandWidth=true childForceExpandHeight=false; ContentSizeFitter verticalFit=PreferredSize; content=panelRect; panel.SetActive(false)",
+  "Fill: iterate content children backwards, skip name==\"Inner\", SetActive(false)+Destroy; font=LanguageManager.GetCurrentFont(); text=Replace(\"\\\\n\",\"\\n\").Split('\\n', StringSplitOptions.None); per line: Trim -> TrimStart('\u30fb','\u00b7','\u2022','-') -> Trim; skip empty lines; line index 0 -> Title NewText(\"Title\", content, line, titleFontSize, textColor, font), fontStyle=Bold, \"Divider\" GameObject(RectTransform,Image,LayoutElement) parented to content, preferredHeight=2, color=bulletColor*, raycastTarget=false; later non-empty lines -> \"Row\" GameObject(RectTransform,HorizontalLayoutGroup) parented to content, spacing=8, childControlHeight/Width=true, childForceExpandHeight/Width=false, childAlignment=UpperLeft, bullet=TooltipPanel.NewBullet(row.transform, fontSize, bulletColor*), body=NewText(\"Body\", row.transform, line, fontSize, textColor, font), body LayoutElement.flexibleWidth=1, TooltipPanel.FitBulletToFirstLine(bullet, body)",
+  "NewText: GameObject(name, RectTransform, Text) parented to parent(false); Text text=value; fontSize=size; color=color; alignment=UpperLeft; lineSpacing=1.1f; supportRichText=true; horizontalOverflow=Wrap; verticalOverflow=Overflow; raycastTarget=false; if font!=null text.font=font; return text"
+ ],
+ "hypotheses": [
+  ".ctor panelPivot=(0,1) from lifted 1.0f constant 0x3F800000; panelOffset=(30,-30) from lifted 30.0f (0x41F00000) and -30.0f (0xC1F00000) constants",
+  "Update step<abs(delta): Mathf.Abs(delta) replaces the lifted unmanaged memory marker (181F44CD0) plus zero mask (num3 & 0)",
+  "SetIconAlpha: color.a = alpha store dropped in lifted IL (set_color receives a dead local)",
+  "OnPointerEnter: anchoredPosition = panelOffset for non-normal rules; field load dropped in lifted IL",
+  "Build: sizeDelta = new Vector2(panelWidth, 0f); panelWidth field load dropped in lifted IL",
+  "Build: RectOffset(26,26,18,18) bottom padding constant dropped in lifted IL (4th int arg)",
+  "Fill: bullet dot and divider image share bulletColor; field load dropped in lifted IL (shared lifted color local)",
+  "OnPointerExit: lifted IL emits an unresolved jump-target artifact/NRE after panel.SetActive(false); source ends after the SetActive call (no extra behaviour invented)"
+ ],
+ "evidence_files": {
+  "compile_before.json": {
+   "bytes": 19107,
+   "sha256": "35f2ab5d74e1ad93f91567ed80adfef610e0661feb27d167c44fdffb3c5fbab7"
+  },
+  "compile_after.json": {
+   "bytes": 19072,
+   "sha256": "8ed097891785c1faaa0a177260bac518631503072e5bfc089c0802c6750773d4"
+  },
+  "verification.json": {
+   "bytes": 4231,
+   "sha256": "ff206b139d7a63547a0c91f2cb0ebccc31beb8a0673d0043ccb4aeac68fea823"
+  },
+  "compile_run.txt": {
+   "bytes": 3490,
+   "sha256": "1646dcd68a270932acd9ce337e0fa4cb918eb485d6bc5024a9567462cb1661c9"
+  },
+  "baseline_ModeRuleHint_errors.txt": {
+   "bytes": 11992,
+   "sha256": "495129c75f741945cdeb729cb48f37eaa0847ef634381df69a2ee350bec418aa"
+  },
+  "build_evidence.py": {
+   "bytes": 27653,
+   "sha256": "4653bd792c715243992b55f1ddf20b7bfd03e6899abbe6c27d44172dafa695bd"
+  }
+ },
+ "not_done": [
+  "Only ModeRuleHint.cs delivered in this helper slice; other tam22 cluster-H files remain for other helpers/owner. No partial candidates were left behind."
+ ]
+}
