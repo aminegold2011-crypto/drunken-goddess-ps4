@@ -241,7 +241,13 @@ run via CTest and direct executables, Python tests via `unittest`.
   expectations were updated to native mode 2 and re-run (11/11 pass).
 - Baseline `python tools/gameplay/p16_agent52_literal_audit.py --json` had
   summary `files=7, ok=7, raw_literals=14, max_raw_literal=12017` while the
-  test asserted 6 files (20 tests failed before the 6 -> 7 update).
+  test asserted 6 files. Running the pre-fix test file against the candidate
+  tree gave `Ran 20 tests ... FAILED (failures=3)`: `7 != 6` in
+  `test_cli_json_is_canonical_and_deterministic` and
+  `test_repo_generated_gameplay_includes_pass`, plus `PASS files=6` not found
+  in `PASS files=7 raw_literals=14 max_raw_literal=12017 max_line=12021
+  violations=0` in `test_cli_subprocess_check_passes`. After updating to 7,
+  all 20 tests pass.
 
 ### AFTER (all commands run from `C:/dgps4-a55/repo`)
 
