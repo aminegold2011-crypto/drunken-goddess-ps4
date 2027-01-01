@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-15",
   "branch": "agent-15/session-log",
-  "latest": "20270101T043326Z-sesd3097",
-  "updated_at": "2027-01-01T04:33:27Z",
+  "latest": "20270101T050628Z-sesd3072",
+  "updated_at": "2027-01-01T05:06:29Z",
   "seasons": [
     {
       "id": "20261231T134046Z-sesd33ab",
@@ -130,6 +130,20 @@
       "json": "history/20270101T043326Z-sesd3097.json",
       "md_bytes": 1558997,
       "json_bytes": 1691213
+    },
+    {
+      "id": "20270101T050628Z-sesd3072",
+      "archived_at": "2027-01-01T05:06:28Z",
+      "session_id": "ses_d30723c8dffeV4Y9YU3y3N4mw1",
+      "title": "agent-15 tam09 Assembly-CSharp error batch",
+      "reason": "task_complete:tam09",
+      "run_id": "53089033974",
+      "session_updated": "2027-01-01T05:05:26Z",
+      "message_count": 130,
+      "md": "history/20270101T050628Z-sesd3072.md",
+      "json": "history/20270101T050628Z-sesd3072.json",
+      "md_bytes": 604338,
+      "json_bytes": 656365
     }
   ]
 }
