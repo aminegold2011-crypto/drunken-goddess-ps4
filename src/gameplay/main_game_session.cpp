@@ -934,7 +934,7 @@ void SessionContext::apply_script_execution_effects() {
 
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
                                 const ScriptRunArgs& args, ScriptDone on_aborted,
-                                ScriptDone on_failed) {
+                                ScriptDone on_failed, ScriptDone on_executed) {
     last_script = std::string(script_id);
     ++running_scripts;
     std::string detail = std::string(script_id) + (async ? " async" : " sync");
@@ -944,7 +944,14 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
     }
     record("script", active_trace_name(*this), current_tick, detail);
     std::string script_copy(script_id);
-    auto finish = [this, script_copy, cb = std::move(on_complete)]() {
+    auto finish = [this, script_copy, body = std::move(on_executed),
+                   cb = std::move(on_complete)]() {
+        // Original semantics (RunScriptAsync): the script's decoded commands
+        // execute inside the script body and OnCompleted fires only after the
+        // script finishes, so body effects record before script_completed.
+        if (body) {
+            body();
+        }
         if (running_scripts > 0) {
             --running_scripts;
         }
@@ -1410,10 +1417,27 @@ public:
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::Start, sm);
-        ctx.round_index += 1;
-        // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
-        // current level and 1-based round (DA_GameLevel_01..05).
-        refresh_recovered_level_state(ctx);
+        // fix12a helper agent-56: original RestartMainGame 0x144df5ed0 sets
+        // +0x459=1 (0x144df5ef8) before calling StartGamePhase override
+        // 0x144df8240. StartGamePhase branches at 0x144df831b (cmp byte
+        // [rdi+0x459],r13b) / 0x144df8322 (jne 0x144df8600), skipping
+        // 0x144df8328..0x144df85dc: no round/level parameter recompute
+        // (progress+0x274+1 at 0x144df836c, 0x144e35b20 at 0x144df8428) and
+        // no 0x144e06a30/[0x644] reset. Keep the same round and runtime
+        // mirrors on the T27 restart; only a normal Start advances 0->1.
+        const bool restart_main_game = ctx.start_game_phase_restart;
+        ctx.start_game_phase_restart = false;
+        if (restart_main_game) {
+            ctx.record("start_game_phase_restart", name(), sm.tick_index(),
+                       "RestartMainGame [0x459]=1 -> skip round_index advance/level refresh "
+                       "(0x144df831b/0x144df8322 jne 0x144df8600) round_index=" +
+                           std::to_string(ctx.round_index));
+        } else {
+            ctx.round_index += 1;
+            // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
+            // current level and 1-based round (DA_GameLevel_01..05).
+            refresh_recovered_level_state(ctx);
+        }
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_MainGame");
         }
@@ -2557,23 +2581,38 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
     }
     // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
     // and export 36 @41); Win/Draw run it once. Run the decoded occurrence
-    // count so the session trace/presentation matches the decoded script flow.
-    const int hide_coin_ui_runs =
-        plan.hide_coin_ui_count > 0 ? plan.hide_coin_ui_count
-                                    : (plan.runs_hide_coin_ui ? 1 : 0);
-    for (int i = 0; i < hide_coin_ui_runs; ++i) {
+    // count AND placement: occurrences decoded before HideOverkillBonus run
+    // here (Win export 126 @53 -> HideOverkillBonus @54; EVENT_010_00 export
+    // 35 @20 -> HideOverkillBonus @21), and occurrences decoded after
+    // HideOverkillBonus run below (EVENT_010_00 export 36 @41 sits between
+    // HideOverkillBonus @21 and ShowLevelUp @44).
+    auto emit_hide_coin_ui = [&ctx, state, tick]() {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
             // (non-empty guard) and call their local virtual OutCoinUI().
             ctx.presentation->out_coin_ui("WB_MainGame");
         }
+    };
+    const int hide_coin_ui_total =
+        plan.hide_coin_ui_count > 0
+            ? plan.hide_coin_ui_count
+            : (plan.runs_hide_coin_ui ? 1 : 0);
+    const int hide_coin_ui_after =
+        std::max(0, std::min(plan.hide_coin_ui_after_overkill_count,
+                             hide_coin_ui_total));
+    const int hide_coin_ui_before = hide_coin_ui_total - hide_coin_ui_after;
+    for (int i = 0; i < hide_coin_ui_before; ++i) {
+        emit_hide_coin_ui();
     }
     if (plan.runs_hide_overkill_bonus) {
         ctx.record("script_command", state, tick, "HideOverkillBonus");
         if (ctx.presentation) {
             ctx.presentation->hide_widget("WB_OverkillBonus");
         }
+    }
+    for (int i = 0; i < hide_coin_ui_after; ++i) {
+        emit_hide_coin_ui();
     }
     if (plan.runs_show_level_up) {
         ctx.record("script_command", state, tick, "ShowLevelUp");
@@ -2697,20 +2736,31 @@ public:
                    "MarkFamWon=" + bool_text(mark_fam_won_result) + " -> " +
                        script_id + " (SwitchValue @4546)");
         auto fired = std::make_shared<bool>(false);
-        auto on_script_finished = [self, machine, fired, script_id]() {
+        const scoring::BattleCoinFlowPlan plan =
+            scoring::plan_battle_coin_flow(script_id, ctx.scoring_hooks);
+        // Decoded CS_EVENT_010_00 / CS_Battle_Win commands execute inside the
+        // script (RunScriptAsync @4546) before OnCompleted: run_script calls
+        // this body before recording script_completed.
+        auto execute_script_body = [self, machine, script_id, plan]() {
+            if (self->active_state != StateIndex::BustBartender) {
+                return;
+            }
+            SessionContext& c = *self;
+            apply_battle_result_script_commands(c, "BustBartender",
+                                                machine->tick_index(), script_id, plan);
+        };
+        // OnCompleted continuation: PopCoin coin-UI host model -> Delay(3.0)
+        // @1687 (SkipOffset=1367) -> WB_MainGame Out Coin UI @1485 ->
+        // OnPressedAccept @1521 -> fade -> Turn.End @875 -> ChoiseSkillItem
+        // (T26). Host model: statically unlinked from the @6117 Bust path
+        // (see above).
+        auto on_script_completed = [self, machine, fired, script_id]() {
             if (*fired || self->active_state != StateIndex::BustBartender) {
                 return;
             }
             *fired = true;
             SessionContext& c = *self;
             const std::uint64_t tick = machine->tick_index();
-            const scoring::BattleCoinFlowPlan plan =
-                scoring::plan_battle_coin_flow(script_id, c.scoring_hooks);
-            apply_battle_result_script_commands(c, "BustBartender", tick, script_id, plan);
-            // PopCoin coin-UI continuation: Delay(3.0) @1687 (SkipOffset=1367)
-            // -> WB_MainGame Out Coin UI @1485 -> OnPressedAccept @1521 ->
-            // fade -> Turn.End @875 -> ChoiseSkillItem (T26). Host model:
-            // statically unlinked from the @6117 Bust path (see above).
             c.record("wait_delay", "BustBartender", tick,
                      "Delay=3.000000 SkipOffset=1367");
             c.record("coin_ui", "BustBartender", tick,
@@ -2723,11 +2773,29 @@ public:
                              " completion (MarkFamWon @4349 -> RunScriptAsync @4546; "
                              "port result continuation)");
         };
-        // Original OnCompleted/OnAborted/OnFailed callbacks are no-op pops;
-        // the port routes all three to the same continuation so a
-        // faulted/missing script cannot stall the turn.
-        ctx.run_script(script_id, true, on_script_finished, ScriptRunArgs{},
-                       on_script_finished);
+        // Original GA_MainGameState_BustBartender Kismet (re-probed on the
+        // shipping uasset by fix12a helper agent-28, probe sha256
+        // 8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c):
+        // OnCompleted @4279, OnAborted @4259, OnFailed @4239 and OnStarted
+        // @4299 are identical stubs: EX_LetObj stores Instance then
+        // EX_PopExecutionFlow. None of them runs decoded script commands,
+        // awards a coin, hides coin UI, sends Turn.End or transitions. Those
+        // effects belong to the CBS_ScriptAsset / widget continuation, so an
+        // aborted or faulted result script (which never completes its decoded
+        // command list) must leave the state active and run no continuation.
+        auto on_script_aborted = [self, machine, fired, script_id]() {
+            if (*fired || self->active_state != StateIndex::BustBartender) {
+                return;
+            }
+            *fired = true;
+            SessionContext& c = *self;
+            c.record("script_abort_handler", "BustBartender", machine->tick_index(),
+                     script_id +
+                         " OnAborted @4259/OnFailed @4239 -> store Instance + "
+                         "PopExecutionFlow (no continuation)");
+        };
+        ctx.run_script(script_id, true, on_script_completed, ScriptRunArgs{},
+                       on_script_aborted, {}, execute_script_body);
     }
 };
 
@@ -2761,15 +2829,18 @@ public:
         StateMachine* machine = &sm;
         const std::shared_ptr<SessionContext> self = ctx_;
         auto fired = std::make_shared<bool>(false);
-        auto on_script_finished = [self, machine, fired]() {
-            if (*fired || self->active_state != StateIndex::BustBoth) {
+        const scoring::BattleCoinFlowPlan plan =
+            scoring::plan_battle_coin_flow("CS_Battle_Draw", ctx.scoring_hooks);
+        // Decoded CS_Battle_Draw commands (orders 26 AddCoinBattleWin, 30
+        // HideCoinUI, 45 RestartMainGame) execute inside the script
+        // (RunScriptAsync @127) before OnCompleted: run_script calls this body
+        // before recording script_completed.
+        auto execute_script_body = [self, machine, plan]() {
+            if (self->active_state != StateIndex::BustBoth) {
                 return;
             }
-            *fired = true;
             SessionContext& c = *self;
             const std::uint64_t tick = machine->tick_index();
-            const scoring::BattleCoinFlowPlan plan =
-                scoring::plan_battle_coin_flow("CS_Battle_Draw", c.scoring_hooks);
             apply_battle_result_script_commands(c, "BustBoth", tick, "CS_Battle_Draw", plan);
             if (plan.runs_restart_main_game) {
                 c.record("script_command", "BustBoth", tick, "RestartMainGame");
@@ -2782,18 +2853,48 @@ public:
                 c.both_glass_slot = -1;
                 c.fam_glass_selected = false;
                 c.start_game_phase_finished_opening = true;
+                // Native RestartMainGame 0x144df5ed0 sets +0x459=1 at
+                // 0x144df5ef8 around the StartGamePhase override; T27's
+                // Start consumes the flag and skips round recompute.
+                c.start_game_phase_restart = true;
                 c.record("start_game_phase", "BustBoth", tick,
                          "StartGamePhase 0x144df8240 -> GA_MainGameState_Start");
+            }
+        };
+        // OnCompleted continuation: RestartMainGame -> StartGamePhase ->
+        // GA_MainGameState_Start (T27).
+        auto on_script_completed = [self, machine, fired, plan]() {
+            if (*fired || self->active_state != StateIndex::BustBoth) {
+                return;
+            }
+            *fired = true;
+            if (plan.runs_restart_main_game) {
                 replace_with(*machine, self, StateIndex::BustBoth, StateIndex::Start, "T27",
                              "CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> "
                              "GA_MainGameState_Start");
             }
         };
-        // OnCompleted/OnAborted/OnFailed all reach K2_EndAbility @10; the
-        // decoded CS_Battle_Draw commands are what drive the coin award,
-        // HideCoinUI and RestartMainGame.
-        ctx.run_script("CS_Battle_Draw", true, on_script_finished, ScriptRunArgs{},
-                       on_script_finished);
+        // Original GA_MainGameState_BustBoth Kismet (re-probed on the
+        // shipping uasset by fix12a helper agent-28, probe sha256
+        // 8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c):
+        // OnCompleted @556 -> @575 -> jump @10 K2_EndAbility, but OnAborted
+        // @532 -> @551 -> jump @10 and OnFailed @508 -> @527 -> jump @10 only
+        // store Instance and end the ability. Only a completed CS_Battle_Draw
+        // can let its decoded commands (AddCoinBattleWin @26 -> HideCoinUI @30
+        // -> RestartMainGame @45) take effect; abort/failure must not award a
+        // coin, hide the coin UI, restart or transition.
+        auto on_script_aborted = [self, machine, fired]() {
+            if (*fired || self->active_state != StateIndex::BustBoth) {
+                return;
+            }
+            *fired = true;
+            SessionContext& c = *self;
+            c.record("script_abort_handler", "BustBoth", machine->tick_index(),
+                     "CS_Battle_Draw OnAborted @532/OnFailed @508 -> "
+                     "K2_EndAbility @10 (no script commands)");
+        };
+        ctx.run_script("CS_Battle_Draw", true, on_script_completed, ScriptRunArgs{},
+                       on_script_aborted, {}, execute_script_body);
     }
 };
 

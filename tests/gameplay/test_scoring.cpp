@@ -1284,6 +1284,8 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(win.runs_add_coin_battle_win);
   DG_CHECK(win.runs_hide_coin_ui);
   DG_CHECK_EQ(win.hide_coin_ui_count, 1);
+  // CS_Battle_Win: HideCoinUI @53 runs BEFORE HideOverkillBonus @54.
+  DG_CHECK_EQ(win.hide_coin_ui_after_overkill_count, 0);
   DG_CHECK(win.runs_show_overkill_bonus);
   // ShowOverkillBonus is nested behind the decoded FamOverkill If; the
   // top-level HideOverkillBonus command (authentic export 54) is separate.
@@ -1299,6 +1301,9 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(draw.runs_add_coin_battle_win);
   DG_CHECK(draw.runs_hide_coin_ui);
   DG_CHECK_EQ(draw.hide_coin_ui_count, 1);
+  // CS_Battle_Draw has no HideOverkillBonus; its single HideCoinUI @30
+  // precedes RestartMainGame @45.
+  DG_CHECK_EQ(draw.hide_coin_ui_after_overkill_count, 0);
   DG_CHECK(draw.runs_restart_main_game);
   DG_CHECK(!draw.runs_show_overkill_bonus);
   DG_CHECK(!draw.runs_hide_overkill_bonus);
@@ -1319,6 +1324,9 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   // (after AddCoinBattleWin @8) and export 36 @exec index 41 (after
   // HideOverkillBonus @21, before ShowLevelUp @44).
   DG_CHECK_EQ(event010.hide_coin_ui_count, 2);
+  // The second HideCoinUI (export 36 @41) runs AFTER HideOverkillBonus @21
+  // and before ShowLevelUp @44; the first (@20) runs before HideOverkillBonus.
+  DG_CHECK_EQ(event010.hide_coin_ui_after_overkill_count, 1);
   DG_CHECK(event010.runs_show_overkill_bonus);
   // CS_EVENT_010_00 export order has HideOverkillBonus at index 21.
   DG_CHECK(event010.runs_hide_overkill_bonus);
@@ -1347,7 +1355,10 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(silver.known_script && silver.runs_hide_coin_ui && !silver.coin_award_unresolved);
   DG_CHECK_EQ(gold.hide_coin_ui_count, 1);
   DG_CHECK_EQ(silver.hide_coin_ui_count, 1);
+  DG_CHECK_EQ(gold.hide_coin_ui_after_overkill_count, 0);
+  DG_CHECK_EQ(silver.hide_coin_ui_after_overkill_count, 0);
   DG_CHECK_EQ(lose.hide_coin_ui_count, 0);
+  DG_CHECK_EQ(lose.hide_coin_ui_after_overkill_count, 0);
 
   BattleCoinFlowPlan from_lose = plan_battle_coin_flow("CS_Search_StartFromLose");
   DG_CHECK(from_lose.known_script);
