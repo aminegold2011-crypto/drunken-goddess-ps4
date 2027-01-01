@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-15",
   "branch": "agent-15/session-log",
-  "latest": "20270101T075953Z-sesd2fc3",
-  "updated_at": "2027-01-01T07:59:55Z",
+  "latest": "20270101T092700Z-sesd2faf",
+  "updated_at": "2027-01-01T09:27:02Z",
   "seasons": [
     {
       "id": "20261231T134046Z-sesd33ab",
@@ -242,6 +242,20 @@
       "json": "history/20270101T075953Z-sesd2fc3.json",
       "md_bytes": 145558,
       "json_bytes": 152302
+    },
+    {
+      "id": "20270101T092700Z-sesd2faf",
+      "archived_at": "2027-01-01T09:27:00Z",
+      "session_id": "ses_d2faff8e5ffesCTJgGuny8QPoD",
+      "title": "Fix12 par03 session mismatch debugging",
+      "reason": "task_complete:fix12",
+      "run_id": "53110238984",
+      "session_updated": "2027-01-01T09:25:44Z",
+      "message_count": 219,
+      "md": "history/20270101T092700Z-sesd2faf.md",
+      "json": "history/20270101T092700Z-sesd2faf.json",
+      "md_bytes": 2007435,
+      "json_bytes": 2105239
     }
   ]
 }
