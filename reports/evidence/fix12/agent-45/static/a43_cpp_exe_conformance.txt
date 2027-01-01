@@ -1,0 +1,25 @@
+exe_check {"sha256_from_probe": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082", "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe", "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082", "size": 151393064}
+probe_summary {'MATCH': 197}
+cpp_vs_exe_summary {'MATCH': 193} vectors 198
+  effective_total_xp {'MATCH': 19}
+  effective_total_xp_thunk_0x144e0ad70 {'MATCH': 5}
+  get_difficulty {'MATCH': 8}
+  calc_level_for_xp {'MATCH': 26}
+  get_cumulative_xp_table {'MATCH': 6}
+  get_difficulty_preview {'MATCH': 6}
+  apply_level_row {'MATCH': 11}
+  add_battle_xp {'MATCH': 19}
+  apply_coin_gained_multiplier {'MATCH': 16}
+  get_excess_alcohol {'MATCH': 6}
+  is_fam_overkill {'MATCH': 9}
+  calc_victory_coin_reward {'MATCH': 18}
+  add_coin_helper {'MATCH': 19}
+  set_coin_wrapper {'MATCH': 4}
+  calc_drink_deck_bonus {'MATCH': 21}
+register_residuals 5
+   add_coin_helper | old0_neg5_noop | register_residual: exe rax=-5 cpp return=0
+   add_coin_helper | old0_to_neg10_noop_return | register_residual: exe rax=-10 cpp return=0
+   add_coin_helper | old0_to_intmin_noop_return | register_residual: exe rax=-2147483648 cpp return=0
+   add_coin_helper | old0_cap100_to_neg5_noop_return | register_residual: exe rax=-5 cpp return=0
+   add_coin_helper | old0_neg_cap100_to_5_noop_return | register_residual: exe rax=-100 cpp return=0
+MISMATCHES:

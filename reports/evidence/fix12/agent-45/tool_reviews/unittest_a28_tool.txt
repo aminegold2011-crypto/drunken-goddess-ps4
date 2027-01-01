@@ -1,0 +1,13 @@
+test_distinct_on_aborted_handler_fails (tests.parity.test_fix12a_agent28_abort_callback_audit.GameOverCallbackContractTests.test_distinct_on_aborted_handler_fails) ... ok
+test_distinct_on_failed_handler_fails (tests.parity.test_fix12a_agent28_abort_callback_audit.GameOverCallbackContractTests.test_distinct_on_failed_handler_fails) ... ok
+test_empty_lambda_on_failed_fails (tests.parity.test_fix12a_agent28_abort_callback_audit.GameOverCallbackContractTests.test_empty_lambda_on_failed_fails) ... ok
+test_final_tree_six_arg_shared_on_done_passes (tests.parity.test_fix12a_agent28_abort_callback_audit.GameOverCallbackContractTests.test_final_tree_six_arg_shared_on_done_passes) ... ok
+test_legacy_five_arg_fallback_passes (tests.parity.test_fix12a_agent28_abort_callback_audit.GameOverCallbackContractTests.test_legacy_five_arg_fallback_passes) ... ok
+test_parser_reads_six_arg_gameover_call (tests.parity.test_fix12a_agent28_abort_callback_audit.GameOverCallbackContractTests.test_parser_reads_six_arg_gameover_call) ... ok
+test_wrong_arity_fails (tests.parity.test_fix12a_agent28_abort_callback_audit.GameOverCallbackContractTests.test_wrong_arity_fails) ... ok
+test_wrong_completion_handler_fails (tests.parity.test_fix12a_agent28_abort_callback_audit.GameOverCallbackContractTests.test_wrong_completion_handler_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+OK
