@@ -220,7 +220,7 @@ CATALOG = [
      0, "stale_fact", "evidence_table kRuleStool",
      "Evidence table describes the DemoBuild+Gold branch as missing asset.",
      "p06:U14", "high", "update_stale_fact",
-     "p06 U14 recovered_missing_asset_resolved: CS_EVENT_060_00 is absent + DemoBuild is hard-coded false (32 c0 c3 cc) => branch unreachable, do not fabricate; CS_EVENT_060_01 exists; T_SRS_G_NoGradient is present (512x1 white); update branch label.", "B01/C01/C02 blocker catalog in search_rules_recovered.json."),
+     "p06 U14 recovered_missing_asset_resolved: CS_EVENT_060_00 is absent + DemoBuild is hard-coded false (32 c0 c3 cc) => branch unreachable, do not fabricate; CS_EVENT_060_01 exists; T_SRS_G_NoGradient is present (512x1 white); update branch label.", "B01/B02/C01/C02/C03 blocker/caveat catalog in search_rules_recovered.json."),
     ("SRCH-U14-FALLBACK", "search", SEARCH_CPP, 521,
      "Recover the missing package from a full original build or confirm demo branch is unused; provide flat gradient fallback for PS4 materials.",
      0, "stale_fact", "unresolved U14 follow_up",
@@ -1087,7 +1087,7 @@ CATALOG = [
      0, "clean_room_header", "search_collection.h header flow list",
      "Header lists reconstructed event-script flows (search entry, stool, fam talk, bar talk).",
      "p06:U12", "medium", "update_stale_fact",
-     "p06 U12 recovered_with_caveats: search Blueprint K2 flow recovered from native/script evidence; reword header from 'reconstructed' to recovered dossier status and cite remaining U07 blocker only.", ""),
+     "p06 U12 recovered_with_caveats: search Blueprint K2 flow recovered from native/script evidence; reword header from 'reconstructed' to recovered dossier status and cite the U07 recovered semantics with its runtime TArray-population caveat (no longer a blocker).", ""),
     ("SRCH-EV-DISPATCH", "search", SEARCH_CPP, 380,
      "Dispatches spot script to reconstructed flow; no-DA reward actors fall to BlueprintOnly.\"},",
      0, "stale_fact", "evidence_table kRuleInteractDispatch",
@@ -1215,6 +1215,10 @@ GENERIC_ALLOWLIST = [
     ("p87_reroll_baseline_host_policy_note", r"Host policy: like a Blueprint HUD query with count=0, seed the native"),
     ("p87_accept_suggestion_unresolved_note", r"unresolved beyond the recovered Kismet call sites\)\. Default accepts\."),
     ("p87_reroll_cost_cdo_placeholder_note", r"replaces the CDO RerollCost placeholder; CDO RerollCost=10 matches L1R1"),
+    # U07 recovery caveat note added by agent-52: runtime population of the
+    # LookSettings sensitivity TArrays is genuinely unrecovered and explicitly
+    # not assumed; the recovered CDO fallback is 1.0f.
+    ("search_u07_tarray_caveat_note", r"not recovered and is not assumed here"),
 ]
 
 MIGRATION_GAPS = [
@@ -1242,8 +1246,8 @@ MIGRATION_GAPS = [
         "status": "open",
         "summary": "Baseline search_collection.cpp/search_runtime.cpp remain the wave-4 clean-room implementation: SplitMix64 host RNG, reference challenge-advance policy (5/10, 400/800), @text:Base glass label token, data_move_speed_known=false, unresolved U01-U21 table.",
         "recovered_rule": "p06:U02",
-        "required_rules": ["p06:U01..U21 (recovered except U07 blocker)"],
-        "action": "Port p06 recovered logic into search_collection/search_runtime: U02 CRT LCG/pass1/pass2, U09 alcohol->search count, U10 skip table/gates, U13 MoveSpeed 280/camera rate 1.5, U14 unreachable EVENT_060_00/no NoGradient fallback, U16 literal glass label '1', U17 default Op=Equal Value=1, U20 key return/strip, U01 resume/save fields (agent-58), U05 rabbit/memo; keep U07 IMC blocker explicit.",
+        "required_rules": ["p06:U01..U21 (U07 recovered_with_caveats: runtime LookSettings TArray population unknown; CDO 1.0f fallback)"],
+        "action": "Port p06 recovered logic into search_collection/search_runtime: U02 CRT LCG/pass1/pass2, U09 alcohol->search count, U10 skip table/gates, U13 MoveSpeed 280/camera rate 1.5, U14 unreachable EVENT_060_00/no NoGradient fallback, U16 literal glass label '1', U17 default Op=Equal Value=1, U20 key return/strip, U01 resume/save fields (agent-58), U05 rabbit/memo, U07 IMC_Search modifier chains + ModifyRawValue math (keep runtime sensitivity-TArray population caveat explicit; CDO 1.0f fallback).",
         "handoff": "agent-1 (search runtime owner) + agent-60 integration",
     },
     {
@@ -1504,13 +1508,13 @@ def scan(root: Path) -> dict:
                 severity = "high"
                 action = "replace_with_recovered"
                 resolution = (
-                    f"p0{rule[3]} {uid} is {status}: remove entry from clean-room unresolved table and implement recovered behavior ({rec_title})."
+                    f"{rule.split(':', 1)[0]} {uid} is {status}: remove entry from clean-room unresolved table and implement recovered behavior ({rec_title})."
                 )
             else:
                 severity = "medium"
                 action = "update_stale_fact"
                 resolution = (
-                    f"p0{rule[3]} {uid} is {status}: update unresolved text to recovered semantics and keep only the documented caveat ({rec_title})."
+                    f"{rule.split(':', 1)[0]} {uid} is {status}: update unresolved text to recovered semantics and keep only the documented caveat ({rec_title})."
                 )
             finding = make_finding(
                 cid, module_by_file[rel], rel, line_no, anchor, 0, "unresolved_table",

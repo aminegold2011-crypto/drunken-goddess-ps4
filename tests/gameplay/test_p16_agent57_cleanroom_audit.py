@@ -156,8 +156,8 @@ class CommittedInventoryTests(unittest.TestCase):
         self.assertEqual(sorted(recovered["scoring_items"]), sorted(scoring_u + hyps))
 
         by_id = {f["id"]: f for f in inv["findings"]}
-        self.assertEqual(by_id["SRCH-UNRES-U07"]["recovered_status"], "blocker")
-        self.assertEqual(by_id["SRCH-UNRES-U07"]["action"], "keep_explicit_blocker")
+        self.assertEqual(by_id["SRCH-UNRES-U07"]["recovered_status"], "recovered_with_caveats")
+        self.assertEqual(by_id["SRCH-UNRES-U07"]["action"], "update_stale_fact")
         self.assertEqual(by_id["SRCH-UNRES-U14"]["recovered_status"],
                          "recovered_missing_asset_resolved")
         self.assertEqual(by_id["SRCH-UNRES-U02"]["action"], "replace_with_recovered")
@@ -342,8 +342,8 @@ class SyntheticFixtureTests(unittest.TestCase):
         inv = TOOL.scan(self.tmp)
         ids = {f["id"]: f for f in inv["findings"]}
         self.assertIn("SRCH-UNRES-U07", ids)
-        self.assertEqual(ids["SRCH-UNRES-U07"]["recovered_status"], "blocker")
-        self.assertEqual(ids["SRCH-UNRES-U07"]["action"], "keep_explicit_blocker")
+        self.assertEqual(ids["SRCH-UNRES-U07"]["recovered_status"], "recovered_with_caveats")
+        self.assertEqual(ids["SRCH-UNRES-U07"]["action"], "update_stale_fact")
         self.assertIn("SRCH-UNRES-U16", ids)
         self.assertEqual(ids["SRCH-UNRES-U16"]["recovered_status"], "recovered")
         self.assertEqual(ids["SRCH-UNRES-U16"]["action"], "replace_with_recovered")

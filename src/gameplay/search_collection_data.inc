@@ -3896,7 +3896,7 @@ void populate_generated_catalog(Catalog& catalog) {
     catalog.souls.push_back(s);
   }
 
-  // ---- IMC_Search (b10: 15 mappings; all InheritSettingsFromAction) ----
+  // ---- IMC_Search (b10: 15 mappings; all InheritSettingsFromAction; U07 recovered modifier params) ----
   catalog.input_mappings.clear();
   {
     InputMappingDef m;
@@ -3905,6 +3905,12 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"InputModifierSwizzleAxis"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::SwizzleAxis;
+      md.swizzle_order = static_cast<std::uint8_t>(0);
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
@@ -3914,6 +3920,20 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"InputModifierSwizzleAxis", "InputModifierNegate"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::SwizzleAxis;
+      md.swizzle_order = static_cast<std::uint8_t>(0);
+      m.modifier_defs.push_back(md);
+    }
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::Negate;
+      md.negate_x = true;
+      md.negate_y = true;
+      md.negate_z = true;
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
@@ -3923,6 +3943,14 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"InputModifierNegate"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::Negate;
+      md.negate_x = true;
+      md.negate_y = true;
+      md.negate_z = true;
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
@@ -3941,6 +3969,12 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"InputModifierSwizzleAxis"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::SwizzleAxis;
+      md.swizzle_order = static_cast<std::uint8_t>(0);
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
@@ -3950,6 +3984,20 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"InputModifierSwizzleAxis", "InputModifierNegate"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::SwizzleAxis;
+      md.swizzle_order = static_cast<std::uint8_t>(0);
+      m.modifier_defs.push_back(md);
+    }
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::Negate;
+      md.negate_x = true;
+      md.negate_y = true;
+      md.negate_z = true;
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
@@ -3968,6 +4016,14 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"InputModifierNegate"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::Negate;
+      md.negate_x = true;
+      md.negate_y = true;
+      md.negate_z = true;
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
@@ -3977,6 +4033,22 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"InputModifierDeadZone", "InputModifierScalar"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::DeadZone;
+      md.dead_zone_lower = 0.2f;
+      md.dead_zone_upper = 1.0f;
+      md.dead_zone_type = static_cast<std::uint8_t>(1);
+      m.modifier_defs.push_back(md);
+    }
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::Scalar;
+      md.scalar_x = 1.0;
+      md.scalar_y = 1.0;
+      md.scalar_z = 1.0;
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
@@ -3995,6 +4067,12 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"BCS_InputModifier_LookSettings"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::LookSettings;
+      md.look_device = static_cast<std::uint8_t>(0);
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
@@ -4004,6 +4082,28 @@ void populate_generated_catalog(Catalog& catalog) {
     m.modifiers = {"InputModifierNegate", "InputModifierDeadZone", "BCS_InputModifier_LookSettings"};
     m.triggers = {};
     m.inherit_settings = true;
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::Negate;
+      md.negate_x = false;
+      md.negate_y = true;
+      md.negate_z = false;
+      m.modifier_defs.push_back(md);
+    }
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::DeadZone;
+      md.dead_zone_lower = 0.2f;
+      md.dead_zone_upper = 1.0f;
+      md.dead_zone_type = static_cast<std::uint8_t>(1);
+      m.modifier_defs.push_back(md);
+    }
+    {
+      InputModifierDef md;
+      md.kind = InputModifierKind::LookSettings;
+      md.look_device = static_cast<std::uint8_t>(1);
+      m.modifier_defs.push_back(md);
+    }
     catalog.input_mappings.push_back(m);
   }
   {
